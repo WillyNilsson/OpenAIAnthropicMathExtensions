@@ -8,6 +8,26 @@ import InformationUnification.QubitNoGo
 import InformationUnification.Channel
 import InformationUnification.Oscillation
 
+import InformationUnification.InformationBudget
+import InformationUnification.CapacitySupport
+import InformationUnification.CapacityOrders
+import InformationUnification.CapacityIntegral
+import InformationUnification.CapacityFractional
+import InformationUnification.QuantumBudget
+import InformationUnification.QuantumBudgetPSD
+import InformationUnification.QuantumDimension
+import InformationUnification.QuantumSupport
+import InformationUnification.QuantumFourier
+import InformationUnification.QuantumSeparation
+import InformationUnification.QuantumAsymptotics
+import InformationUnification.QuantumDepolarized
+import InformationUnification.QuantumDepolarizedLimit
+import InformationUnification.TensorTesting
+import InformationUnification.FiniteSample
+import InformationUnification.Canonical
+import InformationUnification.PhysicalSharpness
+import InformationUnification.Frontier
+
 /-! Audited entry point for the independent information-resource research.
 Each imported module supplies complete Lean proof terms. The publication's
 claim registry distinguishes these statements from remaining written proofs.

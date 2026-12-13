@@ -1,13 +1,15 @@
-# The finite-resource fluctuation frontier: exact reductions and a conjecture
+# The finite-resource fluctuation frontier: exceptional blocks and background reduction
 
 13 December 2026. A bounded follow-up investigation to `MAIN_RESULT.md`.
 Research direction: Willy Nilsson. Mathematical development and diagnostics:
-ChatGPT. The main manuscript was kept unchanged during this investigation.
+ChatGPT. This note preserves the initial variational reductions and numerical exploration; the subsequent dimension reduction is linked below.
 
 The statements in Sections 2–4 below have complete written proofs. They have
-not been formalized in Lean. Section 6 is an explicitly unproved dimension
-reduction conjecture. The numerical searches are neither global optimization
-certificates nor evidence of mathematical priority.
+not been formalized in Lean. The former dimension-two conjecture is now proved
+in the subsequent [dimension-two note](FRONTIER_DIMENSION_TWO.md), through
+the intermediate [dimension-three reduction](FRONTIER_DIMENSION_THREE.md).
+The full chain remains a written proof. Numerical searches are exploratory
+checks, not global optimization certificates or evidence of priority.
 
 ## 1. The frontier
 
@@ -344,31 +346,28 @@ block values for the tested resource pairs. Some came within about
 $10^{-6}$. This is suggestive but weak evidence: the searches are
 finite and have no global certification.
 
-## 6. The remaining explicit conjecture
+## 6. Subsequent dimension-two closure and the remaining scalar problem
 
-**Conjecture (two-dimensional exceptional blocks suffice).** In (F1),
-the supremum over all finite block dimensions equals the supremum over
-block dimensions one and two. For dimension two and $B>0$, Proposition
-2 already permits fixing $b=B$ in (F4). The conjecture would reduce
-the full dimension-independent finite-resource frontier to the compact
-three-variable optimization over $\delta,q,k$, including limits where
-$L\to0$.
+The former conjecture that exceptional blocks of dimensions at most two
+suffice now has a complete written proof. The first step reduces arbitrary
+dimension to at most three through endpoint stationarity, a shared
+polynomial, and an elementary dimension count. The second step considers
+the two variable coefficients of a cubic characteristic polynomial. Its
+trace-exponential Hessian is related to the information variance of an
+exponentially tilted simplex distribution. The established log-concave
+varentropy bound gives the required sign. A boundary minimum principle
+then replaces every three-dimensional block by one of dimension at most two.
 
-The search additionally suggests that $\delta=\Delta$ suffices, which
-would leave only two variables, but that is a second unproved reduction.
-It should not be folded into the first conjecture as though established.
+The complete proofs and their dependencies are in
+[FRONTIER_DIMENSION_THREE.md](FRONTIER_DIMENSION_THREE.md) and
+[FRONTIER_DIMENSION_TWO.md](FRONTIER_DIMENSION_TWO.md). They preserve the
+common-background dilution construction: a two-dimensional exceptional
+block is not being identified with a normalized pair of qubits attaining
+the full frontier.
 
-There is a concrete route for further work. Proposition 2 fixes the
-background state to a scalar combination of a projection and identity.
-If the extremal perturbation $L$ could also be restricted to two
-eigenvalues, the standard two-projection decomposition would split the
-pair into one- and two-dimensional invariant blocks. Numerator and
-denominator are additive over those blocks, so their ratio would be
-bounded by the largest block ratio. What is missing is precisely the
-justification for that two-eigenvalue restriction on $L$. Neither
-the numerical searches nor Lieb concavity in the *state* supplies it.
-
-This addendum therefore leaves a narrowly formulated, meaningful open
-step rather than a claimed closed-form frontier. The exact rare-block
-reduction, the spectral endpoint restriction, and the boundary value
-$F(0,\Delta)$ are the completed outcomes of this investigation.
+This gives an exact three-variable scalar supremum for every positive
+finite $(B,\Delta)$. It does not give a closed elementary expression for
+its maximizing parameters. The numerical suggestion that the contrast
+spread inside the block always saturates the allowance remains a separate
+conjecture. Proving that would reduce the scalar optimization to two
+variables; it is not needed for the dimension-two theorem.

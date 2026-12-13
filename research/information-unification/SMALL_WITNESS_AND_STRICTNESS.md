@@ -2,8 +2,10 @@
 
 13 December 2026. Addendum to `RENYI_RESOURCE_ENVELOPE.md`.
 The exact binary capacity witness and order-two strictness are formalized
-in `InformationUnification.Capacity`. General-order arguments below remain
-written proofs. See [the verification ledger](VERIFICATION.md). Priority is
+in `InformationUnification.Capacity`. The full non-strict fractional
+capacity envelope is now proved in `CapacityFractional`; the additional
+general-order strictness and uniqueness arguments below remain written
+proofs. See [the verification ledger](VERIFICATION.md). Priority is
 not established.
 The binary Z channel used here is an established example, not a discovery.
 

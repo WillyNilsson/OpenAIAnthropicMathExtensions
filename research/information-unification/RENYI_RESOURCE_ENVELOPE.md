@@ -1,10 +1,14 @@
 # Fixed-capacity Rényi moment envelopes
 
 Research note, 13 December 2026. Mathematical development by ChatGPT under
-Willy Nilsson's direction. The classical order-two envelope, strictness,
-optimality certificates and exact binary witness have Lean proofs. The
-general family and asymptotic statements below have written proofs; see
-[the verification ledger](VERIFICATION.md) for the exact boundary.
+Willy Nilsson's direction. The full finite classical envelope for
+$0<t\le1$ now has an end-to-end Lean proof for every actual capacity
+maximizer, including zero priors and unused outputs; positive-capacity
+strictness is formally proved at $t=1$. The quantum Fourier profiles,
+global-capacity witnesses, exact order-two maximum, and leading quantum
+upper asymptotic are also formalized. Matching fractional lower limits,
+small-capacity asymptotics and the above-order-two construction retain
+written proofs; see [the verification ledger](VERIFICATION.md).
 Priority is unestablished. This note extends the KL-cost weighting
 argument in `notes/dispersion.tex` of OpenAIAnthropicMathExtensions, pinned
 at `67286c6ccd2b4d862d930031dc0391fc69f4bbc7`.

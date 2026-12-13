@@ -7,19 +7,26 @@ branch of OpenAIAnthropicMathExtensions, based on commit
 
 This package develops the connection between capacity, information
 fluctuations, distinguishability and physical resources. Its Lean library
-proves a dimension-independent quantum resource bound, its channel and
-all-positive-order Petz extensions, an actual complex-qubit obstruction to
-any contrast-only bound, and a strict classical order-two capacity envelope.
+proves dimension-independent quantum resource bounds, their channel and
+positive-order Petz extensions, and the complete finite classical capacity
+envelope for orders between one and two. It also proves exact quantum
+constructions, strict classical/quantum separations, and an operational
+finite-copy testing limit for actual complex states.
 Two manuscripts give the complete written arguments and further results.
+A [companion argument](UNIFIED_ARGUMENT.md) expresses their shared proof
+mechanism through relative-entropy cost and distinguishes the three resource
+constraints used by the physical, classical and quantum results.
 The [claim registry](claims.json) distinguishes every principal formal
-claim from the written extensions and the one remaining frontier conjecture.
+claim from the written extensions and the remaining scalar optimization conjecture.
 Priority and independent expert review remain outstanding.
 
 ## Read the papers
 
 - [Plain-language guide to both papers](PLAIN_LANGUAGE.md)
 - [Physical information resources, fluctuations and distinguishability (PDF)](publication/Physical_Information_Resources.pdf)
-- [Rényi moments at capacity: verified order-two envelope and asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)
+- [Rényi moments at capacity: verified finite envelopes and asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)
+- [Information budgets: the common argument (PDF)](publication/Information_Budgets.pdf)
+- [The common information-budget argument (source)](UNIFIED_ARGUMENT.md)
 - [Verification evidence and exact limits](VERIFICATION.md)
 - [Successful hosted verification and archived evidence](evidence/hosted-ci-receipt.json)
 - [Compiled theorem statements and recursive axiom dependencies](evidence/theorems.json)
@@ -93,8 +100,12 @@ quantum ensembles. Its proof includes the matrix-logarithm and
 Nussbaum–Szkoła moment identities. Lean also proves the corresponding
 positive Petz-moment bounds for every $t\ge0$, and the fixed-contrast
 unbounded variance-to-information ratio for actual complex qubits.
-The canonical/BMV branch and the optimal limiting coefficients have written
-proofs and are identified separately in the verification ledger.
+Lean now also proves the exact large-background leading coefficient one,
+including a uniform upper bound over all finite dimensions and matching
+actual qubits. It proves the necessity of the local coefficient
+$B\coth(B/2)$ and the actual canonical comparison $c(B)V\le W\le V$.
+The BMV entropy-to-canonical-variance step, and hence the matching local
+upper coefficient, retain their written-proof status.
 
 [Complete statements, proofs, channel extension and prior-art discussion](MAIN_RESULT.md)
 
@@ -138,13 +149,17 @@ It also proves that the finite classical upper bound is always strict at
 positive capacity; the matching result is its leading asymptotic scale.
 
 **Formal scope:** the $t=1$ classical bound is proved strictly in Lean,
-including the underlying analytic inequality, both alphabet bounds, the
-zero-capacity equality case and the exact binary witness. Balance is proved
-sufficient for global Shannon optimality. A second theorem derives balance
-from an actual globally optimal strictly positive prior with positive output
-law, then gives the envelope without assuming the balance equations. Generic
-removal and reindexing of unused symbols remains a written interface.
-The $0<t<1$ family, quantum constructions and asymptotics are written proofs.
+including both alphabet bounds, the zero-capacity equality case and the exact
+binary witness. The complete finite family for every $0<t\le1$ is also
+formalized through explicit real Stieltjes integrals; its bound is non-strict. The theorem now starts from actual global Shannon optimality
+and includes deletion and reindexing of inactive inputs and unused outputs.
+The exact quantum Fourier capacity and every nonnegative-order profile are
+formalized, together with the unconditional dimension bound for arbitrary
+PSD ensembles. Consequently the quantum order-two maximum is exactly $d$
+at every $0<C\le\log d$. At zero information every moment equals one.
+The leading quantum upper asymptotic is proved with constant one, uniformly
+over actual ensembles. The fractional-order matching asymptotic and other
+limits retain their separately recorded scope in [the registry](claims.json).
 
 ### 3. What the physical example means for actual observations
 
@@ -163,7 +178,43 @@ same resource-constrained family.
 
 [Finite-copy proof, moment hierarchy and scope of the limit](FINITE_SAMPLE.md)
 
-### 4. A structural reduction of the remaining optimization
+**Formal scope:** both the finite-copy comparison and the displayed limit
+are now Lean theorems for actual complex tensor-product states. The testing
+error is defined as an infimum over all binary quantum effects. The proof
+constructs the optimal pure-state effect and proves the mixed-state bounds;
+it does not assume the testing formula as a scalar proxy.
+
+### 4. One family connects the physical and capacity results
+
+The formal Fourier pure-state construction has a faithful counterpart
+$\rho_x=bI+cP_x$, with $b>0$, $c\ge0$ and $db+c=1$. Lean computes its
+actual globally attained capacity, every nonnegative-order Petz moment,
+and the logarithmic interval-width bound $B=\log(b+c)-\log b$. The physical
+resource bounds then apply to these same matrices:
+
+$$
+V_{\rm cq}\le\kappa(2B)C-C^2,\qquad
+M_t\le1+A_t(2B)C.
+$$
+
+At fixed finite background width, the moment approaches one as capacity
+approaches zero. The pure family keeps its order-two moment equal to $d$
+at every positive capacity because it lies at an unbounded spectral-width
+boundary. The approach to that boundary, including the divergence of its
+logarithmic interval-width parameter, is now formalized. Lean also proves a
+strict binary quantum/classical separation at positive noise, so exact purity
+is not required for the separation. This makes the relationship between the
+two papers concrete.
+
+An exact two-state example also proves a classical/quantum separation in
+the smallest nontrivial dimension: the pure matrices with entries
+$\frac1{17}\bigl(\begin{smallmatrix}16&\pm4\\\pm4&1\end{smallmatrix}\bigr)$
+have global capacity $\log17-\frac{16}{17}\log16$, quantum moment two,
+and exceed every classical capacity-achieving channel with the same
+capacity and smaller alphabet size two. Positivity, capacity, moments and
+the strict comparison are all formalized.
+
+### 5. A structural reduction of the remaining optimization
 
 The [finite-frontier addendum](FRONTIER_EXPLORATION.md) proves that the
 largest variance-to-information ratio over arbitrary finite dimensions
@@ -173,10 +224,19 @@ state in this block can be restricted to two distinct eigenvalues, with
 unrestricted multiplicities. At zero background spectral width, the exact
 frontier is $\kappa(\Delta)$.
 
-These are complete written reductions. The further claim that blocks of
-dimension at most two suffice remains a conjecture. The exploratory code
-and stored numerical searches are in [exploration](exploration); they do
-not certify that conjecture or a global optimum.
+The subsequent [dimension-three proof](FRONTIER_DIMENSION_THREE.md) and
+[dimension-two closure](FRONTIER_DIMENSION_TWO.md) reduce the full frontier
+to an exact three-parameter scalar supremum over exceptional qubit blocks.
+The last step uses the established log-concave varentropy inequality to
+control the Hessian of a cubic trace exponential. This is a complete written
+proof that survived separate internal reviews. Its complete analytic and
+dimension interfaces have not been formalized in Lean. `Frontier.lean`
+checks selected algebraic identities with that boundary explicit.
+
+The scalar maximizer has not been solved in closed form. The additional
+suggestion that the block's internal contrast always saturates its allowance
+remains a conjecture. Numerical outputs in [exploration](exploration) are
+illustrations, with no claimed global certificates.
 
 ## Evidence and formal scope
 
@@ -184,17 +244,17 @@ The verification layers are deliberately explicit:
 
 | Layer | What it establishes |
 |---|---|
-| Written proofs | Physical-resource bounds and sharp regimes; channel extension; Rényi envelope, phase boundary and constructions; finite-copy error bound |
+| Written proofs | Complete physical and capacity arguments, including the BMV comparison, matching asymptotic constructions and the exact reduction of the physical frontier to exceptional qubit blocks |
 | Internal AI review | Separate derivations and adversarial readings of the two main manuscripts; no independent human review |
-| Lean library | Sharp scalar and measure bounds; actual quantum spectral identities, resource variance/Petz bounds and cq channel extension; fixed-contrast complex-qubit obstruction; strict classical order-two envelope, global optimality and exact binary witness |
+| Lean library | Full finite classical envelope; actual quantum spectral laws, dimension and resource bounds; exact capacity-optimal Fourier and faithful noisy constructions; strict quantum/classical separation; sharp large-background growth, canonical comparison and finite-copy testing limit |
 | Numerical diagnostics | Independent matrix reconstructions, random finite cases, capacity balance, tensor-product Helstrom checks and illustrative asymptotic examples |
 
-The BMV/canonical refinement, optimal asymptotic constants, full capacity
-moment family, finite-copy testing argument and frontier reductions remain
-written proofs. The two-dimensional frontier conjecture remains unproved.
-These boundaries are part of the publication, not claims certified by the
-adjacent Lean results. [VERIFICATION.md](VERIFICATION.md) records the exact
-compiled declarations, recursive axiom audit, source hashes and fresh replay.
+The BMV entropy comparison, some matching asymptotic constructions and the
+full variational frontier reductions retain their written-proof status.
+The exact boundaries are recorded claim by claim. [VERIFICATION.md](VERIFICATION.md)
+records the compiled declarations, recursive axiom audit, source hashes and
+fresh replay; formal correctness does not establish novelty or scientific
+acceptance.
 
 ## Relation to earlier work
 
@@ -226,6 +286,13 @@ python3 research/information-unification/diagnostics/renyi_envelope.py
 python3 research/information-unification/diagnostics/finite_copy.py
 ```
 
+After a successful local proof gate, `tools/record_evidence.py` packages its
+exact source hashes, compiled statements and replay logs. The
+[hosted evidence packager](tools/record_hosted_evidence.py) validates downloaded
+GitHub artifacts against their digests, checked commit, proof inputs, theorem
+catalogue and numerical results before refreshing the archived receipt. Its
+header documents the metadata schema and command.
+
 The three numerical scripts run without network access or changes to source
 files. Their stored outputs are in [results](results). The numerical
 dependencies are isolated to this research package. The default `Extensions`
@@ -233,11 +300,12 @@ Lean target and its theorem registry retain their existing scope.
 
 The optional frontier searches and their reproduction commands are described
 in the addendum. A [three-dimensional follow-up](exploration/THREE_DIMENSIONAL_SEARCH.md)
-records twelve further searches and their exact domain restrictions; these
-also leave the dimension-reduction conjecture open. Figure regeneration additionally uses
+records twelve earlier searches and their exact domain restrictions. Those
+numerical searches did not establish the dimension reduction; its subsequent
+written proof is linked above. Figure regeneration additionally uses
 `matplotlib==3.10.8` with `tools/plot_results.py`.
 
-To rebuild both manuscripts with Pandoc, Tectonic and the DejaVu fonts:
+To rebuild the two manuscripts and the companion argument with Pandoc, Tectonic and the DejaVu fonts:
 
 ```sh
 python3 research/information-unification/tools/build_publication.py
@@ -259,11 +327,12 @@ between integer alphabet sizes display the analytic formulas.
 
 ## Questions that remain
 
-The most useful next mathematical target is the **exact finite-resource
-frontier**: determine the largest possible variance-to-information ratio for
-given contrast and background spectrum, and then the finer boundary at fixed
-information. The addendum reduces the first question to exceptional blocks
-with two-eigenvalue background states. It is not yet known here whether
-blocks of dimension at most two suffice. For the Rényi result, the next target is the sharp
-finite-alphabet envelope and its equality cases. A focused literature review
-of these exact formulations is needed before making a priority claim.
+The physical frontier now has an exact three-parameter scalar characterization
+using exceptional blocks of dimension at most two. The next mathematical
+questions are whether the scalar maximizing parameters admit a simpler
+formula, whether internal contrast always saturates the allowance, and how
+the boundary changes when relative information itself is fixed. Completing
+the full frontier proof and the BMV analytic interface in Lean is a separate
+formalization task. For the Rényi result, the sharp finite-alphabet classical
+supremum and its equality cases remain open. A focused expert review of the
+exact formulations and their prior art is needed before making a priority claim.

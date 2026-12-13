@@ -4,7 +4,7 @@
 development and numerical investigation: ChatGPT.
 
 The two-dimensional exceptional-block conjecture in
-[the frontier note](../FRONTIER_EXPLORATION.md) remains unproved. This
+[the frontier note](../FRONTIER_EXPLORATION.md) was unresolved when these numerical searches ran. It is now settled by the written [dimension-two proof](../FRONTIER_DIMENSION_TWO.md). This
 follow-up provides a stronger numerical test, with no global certificate.
 
 After the written two-level-background reduction, a three-dimensional

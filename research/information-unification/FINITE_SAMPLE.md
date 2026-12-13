@@ -1,9 +1,12 @@
 # Finite-copy testing in the bounded-contrast qubit family
 
 13 December 2026. Mathematical development and writing by ChatGPT under Willy
-Nilsson's direction. This is a written calculation. The finite scalar moment
-identities have a separate Lean implementation; the tensor-product testing
-argument in this note has not been formalized in Lean.
+Nilsson's direction. The finite-copy testing comparison and its observation-scale
+limit are now formalized in `TensorTesting.lean` and `FiniteSample.lean` for
+actual complex tensor-product states and the infimum over all binary quantum
+effects. The proof constructs the optimal pure-state effect and proves the
+mixed-state comparison. The additional moment, Poisson and asymptotic-Chernoff
+interpretations below retain their separately stated written-proof scope.
 
 ## The question this calculation resolves
 

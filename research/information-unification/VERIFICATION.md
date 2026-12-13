@@ -2,60 +2,52 @@
 
 ## The formal result
 
-The independent `InformationUnification` library contains **151 public
-theorem statements** across nine modules. The strict build and compiled
-declaration audit pass with the repository's locked **Lean 4.33.1** and
-Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`.
-Only `propext`, `Classical.choice` and `Quot.sound` occur in the recursively
-collected axiom dependencies. No project theorem is admitted as an axiom.
-Private helpers and definitions are included in the axiom audit; the public
-theorem count excludes them.
+The independent `InformationUnification` library is checked with the locked
+**Lean 4.33.1** toolchain and Mathlib revision
+`0df444a360eaa60ab8c11dca51a86af692955474`. The exact public theorem count,
+module counts and source hashes are in the [local receipt](evidence/lean-local-receipt.json).
+The [compiled statement catalogue](evidence/theorems.json) records every
+public theorem's actual type and recursively collected axioms. Supporting
+lemmas contribute to the count; it is not a count of scientific discoveries.
 
-**Hosted verification passed.** GitHub Actions
-[run 49147846934](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49147846934)
-passed both the formal and numerical jobs at commit
-`abaffc3accc1019a91843bdac272a7f70c8d54bd`. The
-[hosted receipt](evidence/hosted-ci-receipt.json) preserves that result.
-The original [proof artifact](evidence/hosted-proof-evidence.zip) and
-[numerical artifact](evidence/hosted-numerical-evidence.zip) are included
-with their GitHub-matching SHA-256 digests, so their evidence does not depend
-on the hosted artifact retention period. Every recorded verification-input
-hash matches the publication's current proof and verification sources.
+The strict build uses `autoImplicit=false` and `warningAsError=true`.
+The recursive audit accepts only the standard foundations `propext`,
+`Classical.choice` and `Quot.sound`; it examines private helpers and
+definitions as well as public theorems. A separate fresh-kernel replay checks
+the imported proof objects. The final input hash check detects source changes
+during verification. Claim-reference validation checks that every formal
+claim names a compiled declaration; semantic agreement also requires reading
+that declaration's exact statement.
 
-The complete verification command also performs a fresh proof-object replay,
-checks that all formal claim references name currently compiled declarations,
-and checks that its source inputs stayed unchanged during verification.
-The [local receipt](evidence/lean-local-receipt.json) and
-[kernel replay log](evidence/kernel.log) record the completed run. The
-[hosted workflow](../../.github/workflows/information-unification.yml)
-independently repeats these steps on published commits, retaining its logs
-and hashes as artifacts. The local receipt identifies a checked working
-tree by content hashes; its recorded parent checkout is not misrepresented
-as the commit containing the new work.
-The local record predates a CI portability fix for runners without `rg`;
-the hosted input manifest records the current verification script. The
-formal theorem sources and compiled statements agree between the two runs.
+The [hosted receipt](evidence/hosted-ci-receipt.json) identifies the successful
+GitHub Actions run and checked commit. The archived proof and numerical
+artifacts preserve its raw evidence independently of GitHub's retention period.
+The [hosted input manifest](evidence/hosted-inputs.sha256) binds verification
+to file contents. A later documentation or evidence-packaging commit can
+share these exact proof inputs; the named checked commit is never replaced
+by an implied check of different source bytes.
 
-| Module | Public theorems | Main coverage |
-|---|---:|---|
-| `Core` | 26 | Exact three-atom law, raw moments, Gibbs normalization and quantitative parameter separation |
-| `SharpScalar` | 23 | Exact remainder kernel, sharp scalar variance bounds, probability-measure versions and all positive exponential orders |
-| `Quantum` | 19 | Actual spectral trace identities, Nussbaum–Szkoła law, matrix logarithms and real powers, state variance and Petz bounds |
-| `Qubit` | 17 | Actual two-level Gibbs states, normalization, positivity, logarithms, spectra and trace moments |
-| `QubitNoGo` | 17 | Real-to-complex transfers and unbounded variance-to-information ratio at fixed actual contrast spectrum |
-| `Channel` | 9 | Actual average state, operator-log Jensen, Holevo identity, joint information variance and Petz extension |
-| `Oscillation` | 9 | Entropy nonnegativity, contrast interval containing zero, state and ensemble width formulations |
-| `Capacity` | 29 | Strict classical order-two envelope, global optimality certificate, equality case and exact binary witness |
-| `CapacityOptimality` | 2 | Balance and strict envelope derived from actual global Shannon optimality of an interior prior |
+The module families are:
 
-The count measures exported statements, including supporting lemmas. It is
-not a count of independent scientific discoveries.
+| Modules | Coverage |
+|---|---|
+| `Core`, `SharpScalar` | Exact finite laws, Gibbs normalization, scalar and measure variance inequalities, all nonnegative exponential moments |
+| `Quantum`, `Channel`, `Oscillation` | Actual complex spectral laws, logarithms, powers, state and ensemble resource bounds |
+| `Qubit`, `QubitNoGo`, `PhysicalSharpness` | Actual fixed-contrast qubits, unbounded variance/information ratio, local lower necessity and exact large-background leading growth |
+| `Canonical` | Actual matrix integral canonical variance, spectral representation and comparison with ordinary variance |
+| `TensorTesting`, `FiniteSample` | Binary quantum effects, actual tensor powers, finite-copy comparison and observation-scale limit |
+| `InformationBudget` | Relative-entropy cost reweighting, zero-cell boundary, exact transfers, tail and fractional moment bounds |
+| `Capacity`, `CapacityOptimality`, `CapacitySupport` | Strict order-two envelope, actual global optimality, inactive-input/unused-output restriction, exact binary witness |
+| `CapacityOrders`, `CapacityIntegral`, `CapacityFractional` | Ordered-triple inequality, exact Stieltjes integrals and the full finite classical envelope for every 0<t<=1 |
+| `QuantumBudget`, `QuantumBudgetPSD`, `QuantumDimension`, `QuantumSupport` | Actual spectral likelihood laws, Donald decomposition, global capacity certificates and dimension bounds including singular averages |
+| `QuantumFourier`, `QuantumSeparation`, `QuantumAsymptotics` | Actual Fourier constructions at prescribed capacity, exact order-two maximum, binary separation and uniform leading quantum upper bound |
+| `QuantumDepolarized`, `QuantumDepolarizedLimit` | Faithful Fourier family, exact capacity and profiles, physical bounds, convergence to purity, diverging interval width and separation at positive noise |
+| `Frontier` | Selected noncommutative and scalar algebra for the written dimension reduction; not the complete analytic theorem |
 
 - [Lean entry point](lean/InformationUnification.lean)
-- [Exact compiled statements and recursive axiom lists](evidence/theorems.json)
-- [Current hosted input hashes](evidence/hosted-inputs.sha256)
 - [Claim-by-claim scope registry](claims.json)
 - [Claim-reference check](evidence/claims-validation.json)
+- [Fresh kernel replay log](evidence/kernel.log)
 
 ## What the central statements actually say
 
@@ -170,30 +162,127 @@ competing prior, including those with zeros. The companion
 same bound from actual global optimality of a strictly positive prior and
 positive induced output law, without supplied row-balance equations.
 Its proof uses a locally feasible two-sided simplex path and Fermat's theorem.
-Generic deletion and reindexing of inactive inputs and unused outputs remain
-a written interface, rather than a hidden formal claim.
+`CapacitySupport` then proves the complete generic support restriction:
+inactive inputs and unused outputs are removed, arbitrary competing priors
+are extended by zero, and actual global optimality and moments are transported.
+Its final theorem applies directly to any globally optimal prior, with zeros
+allowed, and returns the bound for the original alphabet sizes.
 
 The exact binary witness has capacity $\log(5/4)$, optimal prior
 $(3/5,2/5)$, a likelihood ratio $5/2>2$ and $M_1=11/8$. All these claims
 are formalized. Its uniqueness observation is a written supplement.
 
+### The complete classical fractional envelope
+
+`CapacityFractional.capacity_envelope_of_optimizer` proves, for every actual
+finite stochastic channel at a globally maximizing prior and every
+$0<t\le1$,
+
+$$
+M_t\le1+C\frac{d^{1+t}-(1+t)d+t}{d\log d-d+1},
+\qquad d=\min(|X|,|Y|).
+$$
+
+Zero capacity is handled separately by the proof and gives moment one.
+Zero likelihood cells and unused symbols are retained correctly. The
+fractional branch proves both remainder representations by real Stieltjes
+integrals, establishes their integrability, and derives the affine majorant
+from the proved weighted-triple inequality. The final theorem does not
+assume concavity or the target analytic inequality. This full-family result
+is non-strict; the strict positive-capacity order-two theorem remains stronger.
+
+### Quantum capacity, dimension and the spectral boundary
+
+`QuantumSupport.ensemble_likelihood_representation` covers arbitrary PSD
+normalized states and any probability prior. It derives the support property
+from the actual average matrix, including singular averages and zero input
+weights. Its finite likelihood law preserves actual Holevo information and
+every Petz moment with $t\ge0$.
+
+`QuantumDimension.ensemble_orderTwo_le_dimension` proves $M_1\le d$.
+`QuantumFourier` constructs actual rank-one matrices with global capacity
+$H(q)$ and exact profile $M_t=\sum q_j^{1-t}$. The existence of a positive
+spectrum at every $0<C\le\log d$ is proved by continuity and the
+intermediate value theorem. Together they give the exact quantum order-two
+maximum $d$; at zero information all nonnegative-order moments equal one.
+
+The rational binary construction in `QuantumSeparation` has actual global
+capacity $\log17-(16/17)\log16$ and moment two. It strictly exceeds the
+classical moment for every channel with the same capacity and smaller
+alphabet size two. The comparison includes arbitrary global maximizers.
+
+`QuantumAsymptotics.eventual_quantum_upper_bound` proves that, for fixed
+$C>0$, $0<t\le1$ and every $\varepsilon>0$, every sufficiently large
+output dimension and every actual ensemble with information $C$ satisfy
+
+$$
+M_t\le(1+\varepsilon)
+\frac{C^{1-t}d^t}{(\log d)^{1-t}}.
+$$
+
+This is the full uniform upper statement, not only the limit of a candidate
+scalar formula. The matching fractional-order lower limit remains written.
+`QuantumDepolarized` connects the constructions to physical resources using
+actual faithful states $bI+cP_x$, with exact global capacity, moment profile,
+logarithmic width and the corresponding variance/Petz resource bounds.
+`QuantumDepolarizedLimit` proves convergence of its capacity and profiles to
+the pure formulas, divergence of the displayed logarithmic interval-width
+parameter from the positive side, and an unconditional faithful binary
+separation at the same actual noisy capacity. The interval-width theorem
+alone does not assert minimal spectral oscillation in every dimension.
+
+### Physical sharpness, canonical variance and observation counts
+
+`PhysicalSharpness.asymptotically_sharp_resource_growth` proves the exact
+large-background coefficient one. It gives both the universal upper bound
+over all finite dimensions and matching actual faithful qubits. The local
+necessity theorem proves that no uniform coefficient in any positive
+contrast neighborhood can be below $B/\tanh(B/2)$.
+
+`Canonical.form_eq_spectral` identifies the actual matrix integral with
+its logarithmic-mean spectral expression. `relativeVariance_bounds` proves
+$c(B)V\le W\le V$. The further BMV estimate relating $W$ to relative
+entropy remains a separate written ingredient.
+
+`TensorTesting` defines optimal binary error as an infimum over actual
+effects, constructs the optimal pure-state effect, and proves tensor-power
+and mixed-state comparisons. `FiniteSample.physical_finite_copy_bound`
+proves the exact finite-copy chain, including the $ne^{-B}$ error bound.
+`physical_observation_scale_limit` proves the stated limiting error for
+$N/B^2\to\tau$ along $B\to\infty$.
+
 ## What remains a written proof
 
-The following statements have written arguments in the manuscripts and are
-not certified by the adjoining Lean declarations:
+The following assertions have complete written arguments, with the cited
+standard external theorems where applicable, and are not certified by the
+adjacent Lean declarations:
 
-- The canonical-covariance/BMV refinement and its skew-information identity.
-- The exact small-contrast and large-background limiting coefficients.
-- The $0<t<1$ classical capacity envelope and general operator-concavity proof.
-- Classical/quantum asymptotic envelopes, the Fourier quantum construction,
-  and the fixed-size unboundedness family above order two.
-- The tensor-product finite-copy testing error bound and sample-scale limit.
-- The exceptional-block frontier reduction, the restriction to two distinct
-  background eigenvalues, and the zero-background exact frontier.
+- The BMV/Stahl positive trace-exponential representation, its noncommutative
+  derivative/moment interface, the resulting entropy-to-canonical-variance
+  bound, the skew-information identity and the matching local upper limit.
+- The stated channel sharpness counterparts, matching classical and quantum
+  fractional lower asymptotics, fixed-dimension small-capacity asymptotics,
+  and the fixed-size supercritical-order construction. Full positive-capacity
+  fractional strictness is also separate from the formal weak envelope.
+- Additional Poisson, cumulant and asymptotic Chernoff interpretations in the
+  finite-copy note beyond the exact formal testing comparison and local limit.
+- The full exceptional-block equality, background spectrum reduction,
+  dimension-three reduction, dimension-two closure and exact three-parameter
+  frontier formula. `Frontier.lean` proves selected algebraic steps only.
 
-The further assertion that exceptional blocks of dimension at most two
-suffice is an **unproved conjecture**. Numerical searches do not certify it.
-Formal correctness of defined statements does not establish novelty,
+The two-dimensional exceptional-block conjecture has been settled by the
+included written proof. Its chain uses Lieb concavity, matrix differentiation,
+compactness, a real-linear dimension count, contour/divided-difference
+representations, the established log-concave varentropy bound, and a boundary
+minimum principle. All of those interfaces would have to be formalized to
+claim an end-to-end Lean theorem for the frontier. The separate internal reviews and the root review are documented as AI
+review, not independent human validation. The final [review record](reviews/FRONTIER_INTERNAL_REVIEW.md)
+records the analytic rederivation, boundary checks and normalization checks.
+
+The remaining claim that the exceptional block's internal contrast always
+saturates the allowance is still a conjecture. The scalar maximizer has not
+been determined in a closed elementary formula. Numerical searches do not
+certify either assertion. Formal correctness also does not establish novelty,
 physical modeling validity or scientific significance.
 
 ## Numerical and document checks
@@ -218,7 +307,7 @@ formulas where double precision cannot faithfully reconstruct the small
 eigenvalues. Positivity and limits follow from the mathematical arguments.
 Optional frontier searches are exploratory and are not release gates.
 
-The publication script rebuilds both PDFs from the included Markdown/TeX.
+The publication script rebuilds all three PDFs from the included Markdown/TeX.
 Rendered pages were inspected for layout and mathematical legibility. The
 final typesetting logs contain no missing-glyph or overfull-box warnings.
 Typography is separate from Lean verification.

@@ -20,7 +20,7 @@
 \newcommand{\lean}[1]{{\small\nolinkurl{#1}}}
 \setlength{\emergencystretch}{3em}
 \title{R\'enyi Moments at Capacity:\\
-A Verified Order-Two Envelope and Classical--Quantum Asymptotics}
+Verified Finite Envelopes and Classical--Quantum Asymptotics}
 \author{Willy Nilsson\\Research direction
 \and ChatGPT\\Mathematical development and Lean formalization}
 \date{13 December 2026}
@@ -36,17 +36,22 @@ output law, satisfies the strict order-two bound
  \sum_{x,y}p_xW_{xy}\frac{W_{xy}}{q_y}
  <1+C\frac{(d-1)^2}{d\log d-d+1},\qquad d=\min(n,m).
 \]
-The scalar comparison, finite-channel argument, strictness, global
-optimality certificate and its necessity for interior optima, zero-capacity
-equality case, and an exact rational binary witness are certified in Lean.
-Written proofs extend the bound to
-orders $1+t\in(1,2]$ and establish, at fixed $C>0$,
+The full finite classical envelope at orders $1+t\in(1,2]$ is certified
+in Lean directly from global capacity maximization, including zero input
+probabilities and unused outputs. Its order-two strictness, zero-capacity
+equality and exact rational binary witness are also formalized. Written
+proofs establish, at fixed $C>0$,
 $A_t(d,C)\sim Cd^t/\log d$ and
 $Q_t(d,C)\sim C^{1-t}d^t/(\log d)^{1-t}$ for the classical and quantum
 moment envelopes. We also obtain a fixed-dimension, vanishing-capacity
 comparison and an unboundedness construction above order two.
-Only the classical order-two core is Lean-certified here; the remaining
-family and asymptotic statements have written proofs. The scalar
+The exact quantum Fourier profiles and global-capacity witnesses, the
+quantum order-two maximum, a strict binary separation, and the leading
+quantum upper asymptotic are also Lean-certified, including singular average
+states. A faithful noisy family and persistence of separation connect the
+results to finite spectral resources. Matching fractional lower limits,
+small-capacity asymptotics and the supercritical construction retain written
+proofs. The scalar
 likelihood-capped inequality has substantial prior art, and priority for
 the combined capacity-constrained results is not established.
 \end{abstract}
@@ -111,9 +116,10 @@ positive globally optimal prior, with strictly positive induced output,
 is formalized in
 \lean{InformationUnification.CapacityOptimality.balanced_of_interior_optimizer}.
 The associated strict envelope is also formalized directly from actual
-global Shannon optimality. Generic reindexing after removal of inactive
-inputs and unused outputs remains a written interface. The converse
-certificate is formalized:
+global Shannon optimality. The module \lean{InformationUnification.CapacitySupport}
+proves the generic restriction and reindexing, extension of all competing
+priors, and return to the original alphabet sizes. The final theorem therefore
+accepts any globally maximizing prior. The converse certificate is formalized:
 
 \begin{proposition}[Global optimality certificate]\label{prop:certificate}
 If $(p,W,q,C)$ is balanced, then
@@ -330,11 +336,15 @@ The example refutes the shortcut $R\le d$ at a nonuniform capacity
 optimum. It does not claim that every possible use of existing
 inequalities must be weaker.
 
-\section{The full finite family: written analytic proof}
+\section{The full finite family}
 
-The rest of the manuscript has written proofs. The Lean certificate
-described above covers $t=1$; it does not certify the following analytic
-continuation, the asymptotic limits, or the quantum constructions.
+The full finite scalar and channel envelope below is now certified in Lean.
+The formal fractional proof uses a real Stieltjes integral comparison, which
+supplies the affine majorant directly. The broader operator-concavity
+formulation in the following written argument is not separately a Lean
+export. The later exact Fourier constructions and quantum leading upper
+bound are also formalized; matching lower limits and the other asymptotic
+regimes retain the status detailed in the verification section.
 
 Define, for $t>0$,
 \[
@@ -738,8 +748,9 @@ claim about the binary alphabet at a fixed positive capacity.
 
 The file
 \lean{research/information-unification/lean/InformationUnification/Capacity.lean}
-contains the order-two formalization. All names below have namespace
-\lean{InformationUnification.Capacity}.
+contains the order-two formalization. All short names below have namespace
+\lean{InformationUnification.Capacity}; explicitly prefixed module names
+use the common \lean{InformationUnification} namespace.
 
 \begin{center}
 \small
@@ -759,8 +770,9 @@ Exact Z-channel capacity & \lean{zChannel_capacity} & Certified\\[3pt]
 Ratio $5/2>2$ & \lean{zChannel_likelihood_exceeds_alphabet} & Certified\\[3pt]
 Moment $11/8$ & \lean{zChannel_orderTwo_exact} & Certified\\[3pt]
 Strict Z-channel envelope & \lean{zChannel_obeys_strict_envelope} & Certified\\[3pt]
-Lemma~\ref{lem:all-t-concavity}, $t<1$ & No corresponding export & Written proof\\[3pt]
-Theorems~\ref{thm:large-d}, \ref{thm:small-C}, \ref{thm:unbounded} & No corresponding exports & Written proofs\\
+Full finite fractional envelope & \lean{CapacityFractional.capacity_envelope_of_optimizer} & Certified\\[3pt]
+Operator-concavity formulation & Lemma~\ref{lem:all-t-concavity}; no operator export & Written proof\\[3pt]
+Matching lower limits, small-capacity and supercritical results & Parts of Theorems~\ref{thm:large-d}, \ref{thm:small-C}, \ref{thm:unbounded} & Written proofs\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -787,9 +799,30 @@ The first module uses the balanced certificate explicitly. The second
 derives it from global optimality using a two-sided locally feasible
 simplex path, an entropy derivative and Fermat's theorem. Neither module
 assumes a scalar concavity result or an entropy identity supplied by an
-external computation. Generic support restriction for a prior with zeros
-or an unused output symbol remains the written interface explained in
-Section~1.
+external computation. The support module proves the generic restriction
+for zero prior weights and unused outputs. The fractional modules establish
+both exact Stieltjes remainder representations, their integrability, a
+continuous weighted-triple comparison and the affine majorant, including
+zero likelihood ratios. This proves the full finite envelope without
+assuming the desired concavity or importing an unproved analytic bridge.
+
+The quantum modules prove actual spectral likelihood laws even for singular
+average states, deriving support compatibility from positivity. They prove
+the exact Fourier global-capacity/profile formulas and existence of a
+positive spectrum at every prescribed $0<C\le\log d$. The universal
+order-two dimension bound and those witnesses give $Q_1(d,C)=d$ exactly.
+At zero information all nonnegative-order moments equal one.
+\lean{QuantumAsymptotics.eventual_quantum_upper_bound} proves the leading
+upper direction of Theorem~\ref{thm:large-d} uniformly over actual ensembles,
+with constant one. The matching fractional lower limit remains written.
+
+The faithful family $\rho_x=bI+(1-db)P_x$, $0<b<1/d$, has formal exact
+capacity and moment formulas. Its capacity and each fixed nonnegative-order
+profile converge to the pure expressions as $b\downarrow0$, while its
+displayed logarithmic interval-width parameter diverges. A strict order-two
+separation persists at positive noise. The independent physical manuscript
+supplies bounds on the moments at bounded background width; the common
+argument is recorded in the companion note \emph{Information budgets}.
 
 \subsection{Known overlap and proposed increment}
 
@@ -823,8 +856,8 @@ fix the positive exponential moments of information. At a classical
 capacity optimum, row balance turns the relative-entropy budget into
 an additional useful probability measure. Its mean likelihood is
 bounded by the smaller alphabet, even when individual ratios exceed
-that alphabet. This yields the verified finite order-two theorem and
-the written family.
+that alphabet. This yields the verified complete finite family, with a stricter
+positive-capacity result at order two.
 
 In the fixed-capacity comparison, the classical leading moment loses a
 factor $\log d$, while the quantum construction loses only its
@@ -845,9 +878,9 @@ would not establish a variance theorem.
 Natural remaining questions are the exact fixed-$(d,C)$ classical
 supremum, its best small-capacity linear coefficient, a uniform finite
 gap below the displayed envelope, the unresolved above-order-two
-capacity range, and formal verification of the full analytic and
-asymptotic family. None is needed for the certified order-two theorem,
-and none is claimed solved here.
+capacity range, and formal verification of the remaining matching-limit
+and supercritical arguments. These questions are separate from the
+certified finite family and the proved quantum constructions.
 
 \begin{thebibliography}{9}
 \bibitem{pinned}

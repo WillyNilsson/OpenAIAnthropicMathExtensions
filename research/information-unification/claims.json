@@ -98,12 +98,15 @@
     },
     {
       "id": "capacity-interior-optimum",
-      "statement": "Actual global Shannon maximization by a strictly positive prior, with positive induced output probabilities, implies row balance and hence the strict finite order-two envelope. Generic reindexing after removal of inactive inputs and unused outputs remains a written interface.",
+      "statement": "Actual global Shannon maximization implies balance on the active inputs and used outputs. Exact support restriction, extension of competitor priors, optimality transport and return to the original alphabet sizes are formalized. The final strict order-two envelope accepts arbitrary globally maximizing priors, including zeros and unused outputs.",
       "status": "lean_verified",
       "source": "publication/capacity.tex",
       "lean_declarations": [
         "InformationUnification.CapacityOptimality.balanced_of_interior_optimizer",
-        "InformationUnification.CapacityOptimality.capacity_envelope_of_interior_optimizer"
+        "InformationUnification.CapacityOptimality.capacity_envelope_of_interior_optimizer",
+        "InformationUnification.CapacitySupport.capacity_envelope_of_optimizer",
+        "InformationUnification.CapacitySupport.capacity_envelope_of_optimizer_le",
+        "InformationUnification.CapacitySupport.orderTwo_zero_capacity_of_optimizer"
       ]
     },
     {
@@ -120,31 +123,36 @@
     },
     {
       "id": "canonical-refinement",
-      "statement": "The BMV/canonical-covariance refinement V <= [kappa(Delta) D - D^2]/c(B), its skew-information identity, and the minimum of the two branches.",
+      "statement": "The BMV entropy-to-canonical-variance estimate W <= kappa(Delta) D-D^2, the skew-information identity, and the resulting sharper entropy bound and minimum of branches. The actual canonical-to-ordinary comparison c(B)V <= W <= V is separately Lean-verified.",
       "status": "written_proof",
       "source": "MAIN_RESULT.md",
       "lean_declarations": []
     },
     {
       "id": "optimal-physical-limits",
-      "statement": "The exact small-contrast coefficient B coth(B/2), the large-background coefficient one, and their stated channel counterparts.",
+      "statement": "The exact small-contrast upper coefficient B coth(B/2), and the stated channel counterparts of the optimal limiting regimes. Large-background state optimality and local state lower necessity are separately Lean-verified below.",
       "status": "written_proof",
       "source": "MAIN_RESULT.md",
       "lean_declarations": []
     },
     {
-      "id": "capacity-all-orders-and-asymptotics",
-      "statement": "The 0<t<=1 classical capacity envelope, matching large-dimension classical/quantum asymptotics, fixed-dimension small-capacity quantum asymptotics, and the fixed-size unboundedness construction for t>1. Only the order-two classical special case is separately Lean-certified.",
+      "id": "capacity-matching-limits-and-supercritical-orders",
+      "statement": "Matching classical large-dimension asymptotics, the quantum matching fractional-order lower asymptotic, fixed-dimension small-capacity asymptotics, and the fixed-size unboundedness construction for t>1. The finite full classical 0<t<=1 family, quantum exact Fourier profiles, leading quantum upper bound, and exact order-two quantum maximum are separately Lean-verified.",
       "status": "written_proof",
       "source": "RENYI_RESOURCE_ENVELOPE.md",
       "lean_declarations": []
     },
     {
       "id": "finite-copy-discrimination",
-      "statement": "For the stated mixed qubit family, the optimal n-copy error differs from the explicit pure-state error by at most n exp(-B), with the resulting B-squared sample scale.",
-      "status": "written_proof",
+      "statement": "For the actual faithful mixed qubit family and its actual complex tensor powers, the optimal binary quantum testing error lies between the explicit pure error and that error plus 1-(1-epsilon_B)^n <= n exp(-B). If n/B^2 tends to tau along B tending to infinity, the error tends to (1-sqrt(1-exp(-tau*a^2)))/2.",
+      "status": "lean_verified",
       "source": "FINITE_SAMPLE.md",
-      "lean_declarations": []
+      "lean_declarations": [
+        "InformationUnification.TensorTesting.PurePair.optimalError",
+        "InformationUnification.TensorTesting.PurePair.tensorPower",
+        "InformationUnification.FiniteSample.physical_finite_copy_bound",
+        "InformationUnification.FiniteSample.physical_observation_scale_limit"
+      ]
     },
     {
       "id": "exceptional-block-reduction",
@@ -155,7 +163,176 @@
     },
     {
       "id": "two-dimensional-block-sufficiency",
-      "statement": "Exceptional blocks of dimension at most two suffice for the complete finite-resource ratio frontier.",
+      "statement": "The all-dimension finite-resource variance/relative-entropy frontier equals the supremum of exceptional blocks of dimensions at most two, and hence an explicit three-parameter scalar supremum. The complete proof combines dilution, Lieb concavity, a dimension-three stationary reduction, a cubic trace-exponential Hessian identity, log-concave varentropy, and a boundary minimum principle. The complete analytic/dimension chain is not Lean formalized.",
+      "status": "written_proof",
+      "source": "FRONTIER_DIMENSION_TWO.md",
+      "lean_declarations": []
+    },
+    {
+      "id": "information-cost-framework",
+      "statement": "For every normalized finite nonnegative likelihood law, relative-entropy cost defines an exact probability reweighting when information is positive, preserves zero-ratio reference costs, and transfers every divergence integrand vanishing at one. Exact variance, support-budget, order-two cost-budget and fractional tail/moment bounds are proved.",
+      "status": "lean_verified",
+      "source": "UNIFIED_ARGUMENT.md",
+      "lean_declarations": [
+        "InformationUnification.InformationBudget.cost_transfer_identity",
+        "InformationUnification.InformationBudget.zero_ratio_cost",
+        "InformationUnification.InformationBudget.variance_eq_cost_average",
+        "InformationUnification.InformationBudget.orderTwo_bound_from_cost",
+        "InformationUnification.InformationBudget.fractional_moment_bound"
+      ]
+    },
+    {
+      "id": "canonical-comparison",
+      "statement": "For actual faithful complex quantum states, the integral canonical variance is bounded between c(B) times ordinary relative variance and ordinary relative variance. The identification of the matrix integral with its logarithmic-mean spectral expression is proved.",
+      "status": "lean_verified",
+      "source": "MAIN_RESULT.md",
+      "lean_declarations": [
+        "InformationUnification.Canonical.form_eq_spectral",
+        "InformationUnification.Canonical.relativeVariance_bounds"
+      ]
+    },
+    {
+      "id": "physical-large-background-optimality",
+      "statement": "For each fixed positive contrast allowance and every epsilon>0, sufficiently large B gives a uniform variance coefficient (1+epsilon)B over every finite dimension, while actual faithful qubits require a coefficient exceeding (1-epsilon)B.",
+      "status": "lean_verified",
+      "source": "MAIN_RESULT.md",
+      "lean_declarations": [
+        "InformationUnification.PhysicalSharpness.asymptotically_sharp_resource_growth"
+      ]
+    },
+    {
+      "id": "physical-local-lower-necessity",
+      "statement": "Any coefficient valid for all actual faithful state pairs in any positive contrast neighborhood at fixed B>0 must be at least B/tanh(B/2). The matching local upper uses the separately written BMV branch.",
+      "status": "lean_verified",
+      "source": "MAIN_RESULT.md",
+      "lean_declarations": [
+        "InformationUnification.PhysicalSharpness.local_coefficient_necessary",
+        "InformationUnification.PhysicalSharpness.actual_qubit_witness"
+      ]
+    },
+    {
+      "id": "quantum-singular-likelihood-law",
+      "statement": "Every finite ensemble of normalized PSD complex states, with arbitrary probability prior and possibly singular actual average, has an exact normalized finite likelihood law preserving Holevo information and every nonnegative-order Petz moment. Support compatibility is derived from the actual average, not assumed.",
+      "status": "lean_verified",
+      "source": "UNIFIED_ARGUMENT.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumSupport.spectral_support",
+        "InformationUnification.QuantumSupport.ensemble_likelihood_representation",
+        "InformationUnification.QuantumSupport.ensemble_fractional_moment_bound"
+      ]
+    },
+    {
+      "id": "quantum-dimension-bound",
+      "statement": "Every finite PSD normalized-state ensemble satisfies the order-two moment bound by output dimension, including singular average states and zero prior weights, using the actual matrix generalized inverse.",
+      "status": "lean_verified",
+      "source": "RENYI_RESOURCE_ENVELOPE.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumDimension.ensemble_orderTwo_le_dimension"
+      ]
+    },
+    {
+      "id": "quantum-fourier-construction",
+      "statement": "Actual rank-one Fourier phase ensembles have global Holevo capacity H(q) and Petz moment sum q_j^(1-t) at every t>=0. Every prescribed 0<C<=log N is attained by a positive spectrum and an actual globally capacity-achieving ensemble with order-two moment N.",
+      "status": "lean_verified",
+      "source": "RENYI_RESOURCE_ENVELOPE.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumFourier.capacity_attained",
+        "InformationUnification.QuantumFourier.petzMoment_formula",
+        "InformationUnification.QuantumFourier.exists_capacity_attaining_ensemble"
+      ]
+    },
+    {
+      "id": "quantum-exact-order-two-maximum",
+      "statement": "At every prescribed positive capacity C<=log N the quantum order-two maximum is exactly N, with a global-capacity witness and universal upper bound. At zero information every nonnegative-order moment is exactly one.",
+      "status": "lean_verified",
+      "source": "RENYI_RESOURCE_ENVELOPE.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumAsymptotics.exact_fixed_capacity_orderTwo",
+        "InformationUnification.QuantumAsymptotics.quantum_moment_at_zero_information"
+      ]
+    },
+    {
+      "id": "quantum-leading-upper-asymptotic",
+      "statement": "For fixed C>0 and 0<t<=1, uniformly over actual PSD ensembles with information C, the normalized moment M_t*(log d)^(1-t)/(d^t*C^(1-t)) is eventually at most 1+epsilon for every epsilon>0. This is the upper direction; the matching fractional lower limit remains a written argument.",
+      "status": "lean_verified",
+      "source": "RENYI_RESOURCE_ENVELOPE.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumAsymptotics.eventual_quantum_upper_bound",
+        "InformationUnification.QuantumAsymptotics.normalizedEnvelope_tendsto"
+      ]
+    },
+    {
+      "id": "quantum-classical-binary-separation",
+      "statement": "The actual rational pure pair rho_plus/minus=(1/17)[[16,+/-4],[+/-4,1]] has global Holevo capacity log17-(16/17)log16 and order-two moment two, strictly larger than every classical capacity maximizer at the same capacity and min(input count,output count)=2.",
+      "status": "lean_verified",
+      "source": "UNIFIED_ARGUMENT.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumSeparation.capacity_attained",
+        "InformationUnification.QuantumSeparation.classical_orderTwo_lt_quantum_of_min_card_two"
+      ]
+    },
+    {
+      "id": "faithful-fourier-resource-bridge",
+      "statement": "The actual faithful ensemble bI+cP_x, b>0, c>=0, Nb+c=1, has an exact global capacity, Petz profile and logarithmic interval-width bound B=log(b+c)-log b. The physical inequalities V<=kappa(2B)C-C^2 and M_t<=1+A_t(2B)C apply to these same matrices.",
+      "status": "lean_verified",
+      "source": "UNIFIED_ARGUMENT.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumDepolarized.capacity_attained",
+        "InformationUnification.QuantumDepolarized.petzMoment_formula",
+        "InformationUnification.QuantumDepolarized.state_log_bounds",
+        "InformationUnification.QuantumDepolarized.information_variance_bound",
+        "InformationUnification.QuantumDepolarized.physical_profile_bound"
+      ]
+    },
+    {
+      "id": "capacity-full-fractional-envelope",
+      "statement": "Every actual finite stochastic channel at every globally Shannon-maximizing prior satisfies the full finite envelope for 0<t<=1 with d=min(input count,output count). Zero prior weights, unused outputs, zero capacity and zero likelihood cells are included. The real Stieltjes representation, affine majorant, support restriction and optimizer balance are all proved. The full-family result is non-strict; positive-capacity strictness at t=1 is separately formalized.",
+      "status": "lean_verified",
+      "source": "publication/capacity.tex",
+      "lean_declarations": [
+        "InformationUnification.CapacityIntegral.power_remainder_affine_majorant",
+        "InformationUnification.CapacityFractional.exists_scalar_majorant",
+        "InformationUnification.CapacityFractional.capacity_envelope_of_optimizer"
+      ]
+    },
+    {
+      "id": "frontier-dimension-three",
+      "statement": "The exceptional-block frontier reduces to dimension at most three by endpoint stationarity, a shared polynomial, spectral multiplicity bounds, an elementary real-linear dimension count and compactness away from the zero perturbation. It is an intermediate written theorem in the subsequent dimension-two proof.",
+      "status": "written_proof",
+      "source": "FRONTIER_DIMENSION_THREE.md",
+      "lean_declarations": []
+    },
+    {
+      "id": "frontier-algebraic-core",
+      "statement": "Exact noncommutative stationary commutator identities, a scalar quadratic endpoint exclusion, the arithmetic dimension implication, and the cubic-Hessian determinant algebra. Optimizer stationarity, analytic Hessian identifications, varentropy bounds and matrix dimension interfaces are explicit external proof steps; this claim does not certify the full frontier reduction.",
+      "status": "lean_verified",
+      "source": "FRONTIER_DIMENSION_THREE.md",
+      "lean_declarations": [
+        "InformationUnification.Frontier.stationary_polynomial_identity",
+        "InformationUnification.Frontier.stationary_polynomial_commutes",
+        "InformationUnification.Frontier.lower_endpoint_excluded",
+        "InformationUnification.Frontier.three_level_dimension_bound",
+        "InformationUnification.Frontier.cubic_hessian_determinant"
+      ]
+    },
+    {
+      "id": "faithful-quantum-separation-and-pure-limit",
+      "statement": "Along faithful Fourier states bI+(1-Nb)P_x, capacities and every nonnegative-order profile converge to the pure formulas as b tends to zero, while the displayed logarithmic interval-width bound tends to infinity from the positive side. A strict order-two quantum gap persists at positive noise; an unconditional binary witness exists, and the gap implies strict separation from every classical optimizer at the same actual noisy capacity and matching alphabet size.",
+      "status": "lean_verified",
+      "source": "UNIFIED_ARGUMENT.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumDepolarizedLimit.capacity_tendsto_pure",
+        "InformationUnification.QuantumDepolarizedLimit.profile_tendsto_pure",
+        "InformationUnification.QuantumDepolarizedLimit.width_tendsto_atTop",
+        "InformationUnification.QuantumDepolarizedLimit.exists_faithful_binary_gap",
+        "InformationUnification.QuantumDepolarizedLimit.gap_implies_classical_separation",
+        "InformationUnification.QuantumDepolarized.state_posDef",
+        "InformationUnification.QuantumDepolarized.capacity_attained"
+      ]
+    },
+    {
+      "id": "frontier-internal-contrast-saturation",
+      "statement": "The exact three-parameter exceptional-qubit frontier can always be optimized with internal contrast spread equal to the full contrast allowance. This would reduce the scalar optimization to two parameters, but is currently only a conjecture suggested by numerical searches.",
       "status": "conjecture",
       "source": "FRONTIER_EXPLORATION.md",
       "lean_declarations": []

@@ -1,23 +1,165 @@
-# What these two papers are saying
+# What the work says, in ordinary language
 
-Both papers start from a simple question: how much does an average leave out? Imagine two systems that provide the same amount of information on average. One might provide fairly steady evidence. Another might provide little evidence most of the time, with unusual events carrying much more weight. Knowing the average does not tell us how different those patterns can become. We investigated which additional limits actually control them.
+Research directed by Willy Nilsson. Mathematical development, formalization,
+implementation, writing and internal review by ChatGPT.
 
-The first paper concerns physical quantum systems. Suppose you prepare a system in two slightly different ways and ask how the information distinguishing those preparations can fluctuate. A natural quantity to track is the size of the change between the preparations. Our result identifies another necessary quantity: how uneven the underlying state already is. In a thermal model, this corresponds to the spread of its energy levels relative to temperature. A small change applied to a strongly biased background can behave differently from the same-sized change applied to a balanced one.
+## The question running through the work
 
-We made that distinction concrete with a two-level quantum system, a qubit. The size of the physical change stays fixed while the background becomes increasingly uneven. A standard average-information measure of the difference then approaches zero, while its standard mathematical measure of information fluctuations stays appreciable. Consequently, the fluctuations cannot always be bounded in proportion to average information using the change alone. Tracking the background imbalance supplies an additional resource that makes a valid bound possible.
+Imagine two sources of information. Both tell you the same amount on average.
+One gives you a fairly steady trickle. The other usually tells you almost
+nothing, then occasionally gives you something unusually revealing. Knowing
+the average does not tell you how different those experiences can be.
 
-We then proved explicit bounds using both quantities. One version has been checked in Lean for actual quantum states, including the mathematical steps connecting the states to their information measures. It covers finite systems described by strictly positive quantum states, and collections of such states with arbitrary mixing probabilities. It also controls a whole family of scores that emphasize unusually informative events. The qubit construction showing the failure of the change-only proportional bound is formally checked too.
+The work asks what else you need to know to put a reliable limit on that
+unevenness. In a physical system, it matters how unbalanced the system already
+is and how much you change it. In an ordinary communication channel, the
+number of possible input and output symbols matters, together with the fact
+that the channel is being used at its best average rate. In a quantum
+channel, the dimension gives a different kind of limit.
 
-The second paper asks a related question about communication systems used at their best possible average information rate, called capacity. If two systems have the same capacity and comparable limits on their number of symbols or quantum dimensions, how different can their unusually informative events be? We study particular mathematical scores, called likelihood moments. Classically, these average how much more likely an outcome becomes when its actual input is known. Larger powers emphasize the most extreme evidence more heavily. The quantum comparison uses the corresponding quantum quantity.
+There is a common mathematical reason these results fit together. Each
+possible event contributes some nonnegative amount to an information budget.
+We can reweight the events by those contributions and ask where the budget
+is being spent. The answer turns an average information quantity into a
+bound on more extreme behavior. The exact reweighting and the different
+resource constraints are proved in [the common argument](UNIFIED_ARGUMENT.md).
+The weighting trick itself uses established mathematics; the specific
+resource theorems and their combination are what this research investigates.
 
-Here is a concrete example. Set capacity to one bit per use. Allow at most 1,024 classical input and output symbols, or a quantum state space with 1,024 dimensions. For the order-two likelihood moment, every classical capacity-achieving system in the specified class lies below approximately **120.41**. A quantum construction with the same one-bit capacity achieves **1,024**. Both systems still have a one-bit capacity. The numbers 120.41 and 1,024 measure the distribution of informational evidence; they cannot be read as transmission speeds or numbers of bits delivered.
+## Why a small physical change can be misleading
 
-That comparison combines a formally verified classical bound with a written quantum construction. The classical formal work includes the underlying analytic inequality, the strictness of the bound, and the connection to actual global capacity maximization when the input probabilities are positive and all output symbols are used. It also checks a tiny two-symbol example showing why assuming equally likely inputs would miss an important part of the problem. Removing unused symbols in complete generality remains a written step in the interface to the formal theorem.
+Suppose we compare two ways of preparing a tiny quantum system. It is tempting
+to think that a small change in the preparation should give a small,
+uniformly controlled change in its information statistics. Our explicit
+two-level example shows that a bound proportional only to average information
+needs another ingredient: how uneven the background spectrum already is.
 
-The broader written results explain how the classical and quantum scores separate as systems grow, and as capacity becomes very small. They also construct a fixed-size, fixed-capacity family in which more aggressive rare-event scores grow without limit. These results concern specified information quantities. Turning a difference in those quantities into an advantage for a particular transmitter, receiver, or measurement procedure requires further work.
+The example keeps the contrast between the preparations fixed while making
+the background increasingly unbalanced. The average relative information
+shrinks, but its variance stays substantial. The variance divided by the
+average therefore grows without limit. Lean checks the actual quantum
+matrices, their logarithms, their spectra and this quantified failure of a
+contrast-only proportional bound.
 
-There are clear boundaries to the verification. A tighter physical inequality, its best limiting constants, the calculation connecting the qubit example to actual observation counts, the full capacity-moment family, and the remaining optimization reductions have written proofs. They have not all been translated into Lean. Whether two-level exceptional components inside a larger common background always suffice to approach the most extreme physical case remains a conjecture. Numerical searches provide examples and checks, without settling that question.
+Once both resources are included, we get explicit universal bounds. We also
+prove that the leading dependence on a large background is optimal: every
+finite-dimensional system obeys the upper bound, and actual two-level systems
+approach its leading coefficient. This last assertion is now a Lean theorem,
+including the universal quantifiers and the matching construction.
 
-My judgment is that the combination is scientifically interesting because it identifies a sufficient pair of physical resources and shows how much information variability an average capacity leaves uncontrolled. We now have explicit limits, counterexamples, and constructions that another researcher can inspect. Several ingredients and related inequalities already exist in the literature; establishing the exact original contribution still requires independent expert review. Willy directed the research toward these questions, and ChatGPT developed the mathematical arguments, formal verification, implementation, and manuscripts.
+## What the example means for actual observations
 
-The complete statements, assumptions and sources are in [the physical-resource paper](publication/Physical_Information_Resources.pdf), [the capacity paper](publication/Fixed_Capacity_Renyi_Envelopes.pdf), and [the verification ledger](VERIFICATION.md).
+An information score becomes more useful when we can connect it to an
+operational question. Here that question is: if somebody prepares one of two
+states with equal probability, how many copies do you need to tell which
+state they used?
+
+For the same physical family, we calculate the best possible error among all
+joint binary quantum measurements on the copies. Its difference from an
+explicit pure-state formula is bounded by the copy count times an
+exponentially small background term. In the relevant limit, the number of
+copies grows like the square of the background parameter. Doubling a large
+background therefore requires about four times as many copies to retain the
+same limiting error, within this model and scaling regime.
+
+The finite-copy inequality and that limit are now formalized in Lean. The
+proof includes the actual tensor-product states and the optimization over
+measurements. It does not merely verify a formula after assuming that the
+formula describes the experiment. See [the finite-copy calculation](FINITE_SAMPLE.md).
+
+## What classical and quantum channels can do at the same capacity
+
+We compare channels with the same best average information rate. We then
+look at a family of scores that place progressively more weight on unusually
+informative events. These scores are called likelihood moments.
+
+The classical result now has a complete Lean proof for the whole range of
+orders treated by the finite envelope, including every actual capacity-
+achieving input distribution and unused symbols. It gives a bound in terms
+of capacity and the smaller input or output alphabet. The order-two bound
+is strictly stronger than its displayed ceiling whenever capacity is positive.
+
+The quantum construction is also an actual matrix construction in Lean.
+In dimension d, its order-two score can reach d at every positive capacity
+up to the dimension's maximum capacity. No quantum ensemble in that
+dimension can exceed d, so this optimization is exact. At capacity zero,
+the score is one. That sharp distinction does not mean that tiny capacity
+can secretly transmit a large average amount of information: capacity and
+the rare-event score measure different features of the channel.
+
+The separation already occurs with two outputs. An exact pair of two-level
+quantum states has capacity about 0.323 bits and order-two score 2. Every
+classical channel with the same capacity and smaller alphabet size two has
+score below approximately 1.57914. These decimals are illustrations of exact
+logarithmic expressions; positivity, capacity optimality, the scores and the
+strict separation have formal proofs.
+
+The larger-dimensional quantum upper asymptotic is now formalized too, with
+its leading constant one. Some matching asymptotic limits and the behavior
+above order two still have written proofs rather than Lean certificates.
+The [claim registry](claims.json) records the distinction precisely.
+
+## The two sides meet in the same family of states
+
+The extreme quantum capacity example uses pure states. We also construct a
+version with a small uniform admixture so that every eigenvalue is positive.
+For these same states, Lean computes capacity, likelihood moments and the
+background spectral width, then applies the physical resource theorem.
+
+This explains a useful apparent tension. If the background resource stays
+bounded, the rare-event moment must return toward one as capacity goes to
+zero. The pure-state family can keep the moment large at every positive
+capacity because it lies at an unbounded spectral-width boundary. The
+physical and capacity results therefore fit together through an explicit
+construction. Lean also proves that the strict quantum–classical separation
+survives a small positive admixture, and checks the approach to the pure
+boundary together with its diverging background-width parameter.
+
+## The new structural result
+
+The remaining physical optimization originally ranged over quantum systems
+of every finite size. We now have a complete written proof that its most
+extreme values can be approached using a two-dimensional exceptional
+component placed inside a large common background. This turns the unrestricted
+matrix problem into an explicit optimization over just three real numbers.
+
+The qualification about the common background matters. We are not claiming
+that an ordinary normalized pair of two-level states always reaches the full
+answer. A small exceptional component can carry the effect while the shared
+background ensures the whole pair has the required normalization and resources.
+
+The proof uses an unexpected connection. An intermediate three-dimensional
+quantum calculation produces an ordinary probability distribution on a
+simplex. A known theorem limiting information fluctuations of log-concave
+distributions gives the sign needed to move the quantum optimizer to the
+boundary, where it splits into smaller components. Separate internal reviews
+rederived the difficult steps and found no substantive gap.
+
+The full dimension reduction is a written theorem, not yet a Lean theorem.
+Selected matrix-algebra identities and its canonical-variance ingredient are
+formalized. The exact three-number optimization has not been solved in a
+closed elementary formula. Its derivation is in
+[the dimension-two proof](FRONTIER_DIMENSION_TWO.md), with the preceding
+[dimension-three proof](FRONTIER_DIMENSION_THREE.md) preserved in full.
+
+## What has been established and what still needs review
+
+The package now contains complete arguments, explicit examples, a large
+formal library, reproducible diagnostics and exact claim-by-claim verification
+records. The main formal additions cover the full classical finite envelope,
+actual quantum constructions and support boundaries, the large-background
+physical optimum, and the connection to observation counts.
+
+The tighter physical branch still depends on the established BMV theorem and
+an analytic interface that has not been formalized here. The full frontier
+reduction and some asymptotic limits also remain written proofs. Independent
+expert review is still needed to assess originality, significance and whether
+the written arguments contain a missed issue. GitHub publication makes the
+work inspectable; it is not journal acceptance.
+
+The scientific value I would test next is the resource framework and the
+new dimension reduction. Together they explain what controls fluctuations,
+show which average quantities leave them uncontrolled, and reduce an
+unbounded search over system sizes to a concrete finite problem. That is a
+mathematical contribution within existing information theory and quantum
+mechanics. The work does not introduce new physical dynamics.

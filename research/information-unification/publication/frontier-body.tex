@@ -170,16 +170,16 @@ More generally, the supremum restricted to commuting pairs equals \(\kappa(\Delt
 
 \subsection{Numerical findings}\label{numerical-findings}
 
-Three reproducible scripts in \texttt{exploration/} were used, with deterministic seeds:
+Three reproducible scripts in \nolinkurl{exploration/} were used, with deterministic seeds:
 
 \begin{itemize}
 \tightlist
 \item
-  \texttt{explore\_frontier.py}: differential evolution over normalized qubit pairs for 42 resource pairs. Results: \texttt{frontier\_results.json}.
+  \nolinkurl{explore_frontier.py}: differential evolution over normalized qubit pairs for 42 resource pairs. Results: \nolinkurl{frontier_results.json}.
 \item
-  \texttt{explore\_blocks.py}: differential evolution over exceptional qubit blocks and their scalar logarithm shifts. Results: \texttt{block\_results.json}.
+  \nolinkurl{explore_blocks.py}: differential evolution over exceptional qubit blocks and their scalar logarithm shifts. Results: \nolinkurl{block_results.json}.
 \item
-  \texttt{explore\_higher\_blocks.py}: 30,000 random blocks in dimensions 3, 4, 6, and 8, including two-level and non-two-level spectra, with a numerical scalar-shift optimization. Results: \texttt{higher\_block\_results.json}.
+  \nolinkurl{explore_higher_blocks.py}: 30,000 random blocks in dimensions 3, 4, 6, and 8, including two-level and non-two-level spectra, with a numerical scalar-shift optimization. Results: \nolinkurl{higher_block_results.json}.
 \end{itemize}
 
 Each script requires Python 3, NumPy, and SciPy. They are self-contained, read no input files, and write JSON to standard output. From the directory containing the scripts, regenerate the accompanying results with:
@@ -251,12 +251,10 @@ Main proved upper bound
 
 The upper column is the minimum of the two proved bounds, rounded for orientation to six decimal places; rounding is not directed and these displayed decimals are not rigorous numerical interval bounds. The JSON files retain only the numerical search outputs. All higher-dimensional random searches stayed below the best qubit block values for the tested resource pairs. Some came within about \(10^{-6}\). This is suggestive but weak evidence: the searches are finite and have no global certification.
 
-\subsection{The remaining explicit conjecture}\label{the-remaining-explicit-conjecture}
+\subsection{Subsequent dimension-two closure and the remaining scalar problem}\label{subsequent-dimension-two-closure-and-the-remaining-scalar-problem}
 
-\textbf{Conjecture (two-dimensional exceptional blocks suffice).} In (F1), the supremum over all finite block dimensions equals the supremum over block dimensions one and two. For dimension two and \(B>0\), Proposition 2 already permits fixing \(b=B\) in (F4). The conjecture would reduce the full dimension-independent finite-resource frontier to the compact three-variable optimization over \(\delta,q,k\), including limits where \(L\to0\).
+The former conjecture that exceptional blocks of dimensions at most two suffice now has a complete written proof. The first step reduces arbitrary dimension to at most three through endpoint stationarity, a shared polynomial, and an elementary dimension count. The second step considers the two variable coefficients of a cubic characteristic polynomial. Its trace-exponential Hessian is related to the information variance of an exponentially tilted simplex distribution. The established log-concave varentropy bound gives the required sign. A boundary minimum principle then replaces every three-dimensional block by one of dimension at most two.
 
-The search additionally suggests that \(\delta=\Delta\) suffices, which would leave only two variables, but that is a second unproved reduction. It should not be folded into the first conjecture as though established.
+The complete proofs and their dependencies are in \url{FRONTIER_DIMENSION_THREE.md} and \url{FRONTIER_DIMENSION_TWO.md}. They preserve the common-background dilution construction: a two-dimensional exceptional block is not being identified with a normalized pair of qubits attaining the full frontier.
 
-There is a concrete route for further work. Proposition 2 fixes the background state to a scalar combination of a projection and identity. If the extremal perturbation \(L\) could also be restricted to two eigenvalues, the standard two-projection decomposition would split the pair into one- and two-dimensional invariant blocks. Numerator and denominator are additive over those blocks, so their ratio would be bounded by the largest block ratio. What is missing is precisely the justification for that two-eigenvalue restriction on \(L\). Neither the numerical searches nor Lieb concavity in the \emph{state} supplies it.
-
-This addendum therefore leaves a narrowly formulated, meaningful open step rather than a claimed closed-form frontier. The exact rare-block reduction, the spectral endpoint restriction, and the boundary value \(F(0,\Delta)\) are the completed outcomes of this investigation.
+This gives an exact three-variable scalar supremum for every positive finite \((B,\Delta)\). It does not give a closed elementary expression for its maximizing parameters. The numerical suggestion that the contrast spread inside the block always saturates the allowance remains a separate conjecture. Proving that would reduce the scalar optimization to two variables; it is not needed for the dimension-two theorem.
