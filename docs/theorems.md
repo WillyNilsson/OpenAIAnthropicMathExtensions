@@ -50,6 +50,9 @@ The [workflow](../.github/workflows/verify.yml) publishes the input hashes, stat
 | [Triangular change of variables and coordinate powers](#claim-transform) | Lean checked |
 | [Entropy and information variance of a Bernoulli law with parameter one sixth](#claim-sixth) | Lean checked |
 | [The two Bernoulli observables from the prime-logarithm family](#claim-prime-logs) | Lean checked |
+| [Rational coins and binary symmetric channels](#claim-binary-laws) | Conditional |
+| [Complete case split for algebraic Z-channel parameters](#claim-zchannel) | Conditional |
+| [Joint independence of the prime-indexed Z-channel triples](#claim-zfamily) | Conditional |
 
 <a id="claim-packing"></a>
 
@@ -893,6 +896,8 @@ A rank-size minor bound forces every such minor to vanish. The two-by-two exampl
 
 Clear powers of a common denominator and drop its coordinate. Polynomial relations in derived observables then reduce to polynomial substitution.
 
+[Algebraic relations in binary channels](../notes/entropy.tex)
+
 [`Extensions.Entropy.normalize`](../Extensions/Entropy.lean)
 
 Axioms used — Classical.choice, Quot.sound, propext
@@ -923,6 +928,8 @@ Axioms used — Classical.choice, Quot.sound, propext
 **Lean checked**
 
 An explicit polynomial inverse gives the affine step. Positive integral powers preserve independence.
+
+[Algebraic relations in binary channels](../notes/entropy.tex)
 
 [`Extensions.Entropy.reparametrize`](../Extensions/Entropy.lean)
 
@@ -973,6 +980,8 @@ Axioms used — Classical.choice, Quot.sound, propext
 
 Exact real formulas in bits, followed by algebraic independence assuming independence of the logarithms of two, three and five.
 
+[Algebraic relations in binary channels](../notes/entropy.tex)
+
 [`Extensions.Entropy.one_sixth`](../Extensions/Entropy.lean)
 
 Axioms used — Classical.choice, Quot.sound, propext
@@ -1000,6 +1009,8 @@ Axioms used — Classical.choice, Quot.sound, propext
 
 This portable theorem takes the imported statement as a hypothesis. The additional source build is tracked separately.
 
+[Algebraic relations in binary channels](../notes/entropy.tex)
+
 [`Extensions.Entropy.of_prime_logs`](../Extensions/Entropy.lean)
 
 Axioms used — Classical.choice, Quot.sound, propext
@@ -1009,3 +1020,37 @@ Axioms used — Classical.choice, Quot.sound, propext
   AlgebraicIndependent K Extensions.Entropy.primeLogs →
     AlgebraicIndependent K (Extensions.Entropy.pair (1 / 6))
 ```
+
+<a id="claim-binary-laws"></a>
+
+## Rational coins and binary symmetric channels
+
+**Conditional**
+
+The general classification uses the prime-logarithm result. Only the displayed one-sixth example is targeted by the upstream composition.
+
+[Algebraic relations in binary channels](../notes/entropy.tex)
+
+Uses [The two Bernoulli observables from the prime-logarithm family](#claim-prime-logs), [Triangular change of variables and coordinate powers](#claim-transform).
+
+<a id="claim-zchannel"></a>
+
+## Complete case split for algebraic Z-channel parameters
+
+**Conditional**
+
+Written proof using logarithm independence in the rational case and the complex Schanuel bound for irrational algebraic transition probabilities.
+
+[Algebraic relations in binary channels](../notes/entropy.tex)
+
+<a id="claim-zfamily"></a>
+
+## Joint independence of the prime-indexed Z-channel triples
+
+**Conditional**
+
+An application of the full Schanuel bound, outside the prime-logarithm-only build.
+
+[Algebraic relations in binary channels](../notes/entropy.tex)
+
+Uses [Complete case split for algebraic Z-channel parameters](#claim-zchannel).

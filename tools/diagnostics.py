@@ -33,6 +33,12 @@ def rows(note, report):
     if note == "arrays":
         return [["Alphabet", "Seeds", "Columns", "Pairs tested"]] + [
             [x["q"], x["rows"], x["columns"], x["pairs"]] for x in r["arrays"]]
+    if note == "entropy":
+        c = r["bernoulli"]["classes"]
+        return [["Bernoulli class", "Count"], ["Fair", c["fair"]],
+                ["Constant variance family", c["constant_variance"]],
+                ["Quadratic relation family", c["quadratic_relation"]],
+                ["Rank two", c["rank_two"]]]
     raise ValueError(f"No table for {note}")
 
 
@@ -76,7 +82,7 @@ def main():
     path = ROOT / "build/numbers.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(canonical(report), encoding="utf-8", newline="\n")
-    for topic in ("tree", "relay", "ports", "rectangles", "arrays"):
+    for topic in ("tree", "relay", "ports", "rectangles", "arrays", "entropy"):
         source = ROOT / "notes" / (topic + ".tex")
         old = source.read_text(encoding="utf-8")
         new = replace_table(old, topic, report)
