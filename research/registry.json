@@ -420,16 +420,20 @@
       "claims": [
         "bell-triangle",
         "port-effect",
+        "price-ratio",
         "public-path",
         "ray-descent",
         "separate-effects",
         "four-bit",
+        "triple-lp",
+        "coherent-secret",
         "six-sites",
+        "whole-six",
         "internal-price",
         "pure-network"
       ],
-      "claude_contribution": "independently identified the six-site test and its classical value, checked the proposed circuit and measurement inequality, and suggested the symmetric quantum capacity formula. Codex derived the protocol, sharp converse, integer classification and split-helper tradeoffs.",
-      "reviewed_commit": "07bab8640c21eb9e7e89cc9c2d134754cdb4c585",
+      "claude_contribution": "independently proposed the six-site test and classical value, checked the protocol and measurement inequality, and suggested the symmetric quantum formula, the general two-partition test, the gap bound and additional checks.",
+      "reviewed_commit": "324e15884e61c1752a0ff58844c5782d298125be",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -440,8 +444,10 @@
           "trusted helpers",
           "Steiner trees"
         ],
-        "plain_summary": "Three recipients and three trusted helpers can turn fifteen Bell pairs into four perfect secret bits. If they first process each link separately, even with unlimited classical coordination, their best rate is only 3.75 bits. We show exactly which networks through six sites have this advantage. We also show how much joint processing a helper needs and why producing coherent entanglement can take more internal resources than making a classical key."
-      }
+        "plain_summary": "Three recipients and three trusted helpers can turn fifteen Bell pairs into four perfect secret bits. With each link processed separately their best rate is only 3.75 bits. We classify this advantage for networks through six sites and bound it by a factor of 12/11 for three recipients with any number of helpers. The exact integer packing result also uses a finite computation."
+      },
+      "astra_contribution": "found the uncrossing proof for any number of helpers with three terminals, the simplex vertex argument, the reconstruction identities and tree allocation, and flagged the ancillary-entanglement caveat. Codex checked these arguments, formalized the coordinate and rigidity results and added the coherent omniscience proof.",
+      "astra_reviewed_commit": "324e15884e61c1752a0ff58844c5782d298125be"
     }
   },
   "claims": {
@@ -1685,27 +1691,37 @@
         "Extensions.Advantage.mixture"
       ]
     },
+    "price-ratio": {
+      "title": "Matching coordinates and rigidity",
+      "kind": "lean",
+      "scope": "The forward and inverse identities are proved over commutative rings. The ratio inequality and equality case follow from the listed real slacks. Allocation of direct edges on two integer lists is checked separately.",
+      "formal": [
+        "Extensions.Gap.reconstruction",
+        "Extensions.Gap.uniqueness",
+        "Extensions.Gap.ratio",
+        "Extensions.Gap.rigid",
+        "Extensions.Gap.direct_edges"
+      ]
+    },
     "public-path": {
       "title": "Overlap and transcript sums",
       "kind": "lean",
-      "scope": "Finite inequalities given local weights and the pointwise bound, including the two-occurrence discussion tree. The audit also lists its generated recursion principle.",
+      "scope": "Finite inequalities given local weights and the pointwise bound, including the two-occurrence discussion tree.",
       "formal": [
         "Extensions.Advantage.message",
         "Extensions.Advantage.sum_power",
         "Extensions.Advantage.causal_sum",
         "Extensions.Advantage.partition",
         "Extensions.Advantage.six_sets",
-        "Extensions.Advantage.low_rank_mass",
-        "Extensions.Advantage.Causal.brecOn"
+        "Extensions.Advantage.low_rank_mass"
       ]
     },
     "ray-descent": {
       "title": "Integer decomposition from a face certificate",
       "kind": "lean",
-      "scope": "General implication for nonnegative height matrices with closure and a finite certificate, including the generated recursion principle. The six-site enumeration is separate.",
+      "scope": "General implication for nonnegative height matrices with closure and a finite certificate. The six-site enumeration is separate.",
       "formal": [
-        "Extensions.Descent.integer_decomposition",
-        "Extensions.Descent.Certificate.brecOn"
+        "Extensions.Descent.integer_decomposition"
       ]
     },
     "separate-effects": {
@@ -1725,25 +1741,28 @@
     },
     "six-sites": {
       "kind": "partial",
-      "title": "Exact capacities and integer yields through six sites",
-      "scope": "The partition and matching inequalities, the finite polyhedral calculation and the reduction to the two-helper result are separate from the formalized components.",
+      "title": "Analytic capacities and the sharp ratio through six sites",
+      "scope": "The rate proof uses the weighted key formula, simplex analysis, explicit matching coordinates, the two-helper companion and the physical conversion arguments. No ray enumeration is needed for rates.",
       "uses": [
         "public-path",
         "bell-triangle",
         "port-effect",
-        "ray-descent",
         "duo",
-        "four-bit"
+        "four-bit",
+        "price-ratio",
+        "triple-lp",
+        "coherent-secret"
       ]
     },
     "internal-price": {
       "kind": "partial",
       "title": "Optimal measurement and internal entanglement costs",
-      "scope": "The Schmidt number requirement, the key budgets in the minimizing split and the symmetric three-cluster GHZ rate use additional written proofs.",
+      "scope": "The general two-partition inequality, optimal key budgets at a minimizing split and the symmetric three-cluster GHZ rate also use written proofs. Whole key yields without a deficit use the integer calculation.",
       "uses": [
         "port-effect",
         "six-sites",
-        "public-path"
+        "public-path",
+        "whole-six"
       ]
     },
     "pure-network": {
@@ -1752,6 +1771,32 @@
       "scope": "All joint and separate key rates through six sites extend by type projection and typical compression. The key construction measures before discussion. No exact integer formula for nonflat links is claimed.",
       "uses": [
         "separate-effects",
+        "six-sites"
+      ]
+    },
+    "triple-lp": {
+      "kind": "written",
+      "title": "Three-terminal capacity with arbitrarily many helpers",
+      "scope": "An uncrossing argument identifies the separate-link rate with the minimum of the two-block cut and half the simplex relaxation. The Karger et al. rounding bound limits quantum advantage to 12/11. Sharpness is established here for the cut comparison only.",
+      "uses": [
+        "separate-effects"
+      ]
+    },
+    "coherent-secret": {
+      "kind": "written",
+      "title": "Coherent conversion of linear omniscience",
+      "scope": "On arbitrary Bell graphs the classically achieved linear secret-key rate can be converted to GHZ entanglement by coherent linear maps, classical messages and phase correction.",
+      "uses": [
+        "separate-effects"
+      ]
+    },
+    "whole-six": {
+      "kind": "partial",
+      "title": "Computer-assisted integer packing through six sites",
+      "scope": "The remaining whole-bit claim uses exact finite computation for the three-terminal three-helper case. The finite data have not been formally connected to the Lean descent hypotheses.",
+      "uses": [
+        "ray-descent",
+        "price-ratio",
         "six-sites"
       ]
     }

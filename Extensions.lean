@@ -14,6 +14,7 @@ import Extensions.Elementary
 import Extensions.Endpoints
 import Extensions.Entropy
 import Extensions.Fields
+import Extensions.Gap
 import Extensions.Laws
 import Extensions.Minors
 import Extensions.OptimalZ

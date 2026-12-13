@@ -50,6 +50,9 @@ def metadata(item, tex):
     if item.get("claude_contribution"):
         models.append("Claude Fable 5.2")
         credit = " Claude Fable 5.2 " + item["claude_contribution"]
+    if item.get("astra_contribution"):
+        models.append("GPT-6.3 Astra")
+        credit += " GPT-6.3 Astra " + item["astra_contribution"]
     models.append("Lean 4.33.1")
     role = ("Willy Nilsson initiated the project, set the research direction and coordinated the work. "
             "ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran "

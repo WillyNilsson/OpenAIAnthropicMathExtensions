@@ -23,6 +23,10 @@ run_cmd do
       -- above. They do not count as authored theorem statements.
       if env.isProjectionFn name || name.isInternal || isPrivateName name then continue
       if isReservedName env name then continue
+      -- A Prop-valued inductive can export a recursor as a theorem.
+      -- Its dependencies have already passed the same audit above.
+      if let .str parent "brecOn" := name then
+        if let some (.inductInfo _) := env.find? parent then continue
       if let .str parent "congr_simp" := name then
         if env.contains parent then continue
       -- Lean generates constructor injectivity and size lemmas for data

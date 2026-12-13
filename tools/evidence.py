@@ -159,9 +159,11 @@ def validate(book, audit, notes, checks):
         require(p["issue"] > 0 and p["issue"] not in issues, "Invalid issue number")
         issues.add(p["issue"])
         require(all(p[key].strip() for key in ("title", "area", "short", "subtitle")), "Missing paper metadata")
-        if p.get("claude_contribution"):
-            require(SHA.fullmatch(p.get("reviewed_commit","")) and
-                    24 <= len(p["claude_contribution"]) <= 410, "Check the specific AI contribution")
+        for source, revision in (("claude_contribution","reviewed_commit"),
+                                 ("astra_contribution","astra_reviewed_commit")):
+            if source in p or revision in p:
+                require(SHA.fullmatch(p.get(revision,"")) and
+                        24 <= len(p.get(source,"")) <= 410, "Check the specific AI contribution")
         keys = p["claims"]
         require(keys and set(keys) <= claims.keys() and len(set(keys)) == len(keys), f"Invalid claims for {note}")
         require(set(p["checks"]) <= set(checks), "Unrecognized numerical evidence")

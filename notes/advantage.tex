@@ -1,22 +1,20 @@
 \begin{abstract}
-Does distilling keys on individual links and merging them suffice
-for conference key agreement with trusted helpers? We give a
-negative answer on a pure network.
-Fifteen Bell pairs yield four perfect key bits or four GHZ bits in
-one use. Replacing the links by independent private bits gives key
-capacity $15/4$ per use, even with unlimited public discussion.
-We prove the same ceiling for protocols that process links separately.
-We determine both capacities and their exact integer yields on
-every undirected Bell network of at most six sites. The rates extend
-to arbitrary pure links with their entanglement entropies as weights.
-The quantum answer is a partition minimum. The classical answer
-also tests six matchings. The ratio is at most $16/15$, attained
-only by the example up to scaling and relabeling. A bound on the
-Schmidt numbers of local measurement effects gives a sharp cost
-for the advantage. We also obtain distinct key and GHZ rates when
-communication inside a helper is restricted. The classification
-uses an exact finite computation. Lean checks the circuit amplitudes
-and several proof steps.
+Can three users make a longer conference key by processing
+independent quantum links jointly? With three trusted helpers,
+fifteen Bell pairs give four perfect secret bits by local measurements
+before public discussion. The separate-link capacity is $15/4$,
+even with arbitrary classical coordination. A coherent protocol
+produces four GHZ bits. For three users and any number of helpers
+we identify the separate-link rate with the smaller of a two-way
+cut and half a fractional multiway cut. This bounds the quantum
+advantage by a factor $12/11$. Through six sites we give exact
+capacities for pure links and classify the unique worst case,
+of ratio $16/15$. The rate proofs are analytic. An additional
+computer-assisted argument gives the exact whole-bit yields for
+Bell pairs. We quantify the joint processing needed for the gain
+and show how key and GHZ rates can differ when a helper has limited
+internal entanglement. Lean checks the circuit amplitudes,
+the reconstruction identities and several proof steps.
 \end{abstract}
 
 \section{A gap on six sites}
@@ -77,7 +75,10 @@ when all quantum measurements precede all public discussion.
 The first open question on p.~7 of Neumann, Kampermann, Bru{\ss}
 and Trushechkin \cite{pen} asks if bipartite key distillation on
 pure links followed by classical merging remains optimal with
-trusted helpers. The example gives a negative answer. We prove
+trusted helpers. We read bipartite distillation here as working
+on each original link separately, as in the discussion following
+their Theorem 4. Under that interpretation the example gives a
+negative answer. We prove
 the classical ceiling even for arbitrary processing within each
 link, with adaptive classical coordination between links. Our
 four-bit key uses a single round of local quantum measurements,
@@ -327,15 +328,18 @@ with three helpers in their Section III-B exhibits a gap from
 tree packing. A gap of that kind would be insufficient here. In
 the six-site example, the classical capacity is achieved by trees.
 The comparison with the full classical optimum is essential.
-The partition analysis of Pathegama and Bhattacharya \cite{pb}
-concerns classical sources. Our proof gives direct finite
-comparisons for the specified Bell and bit resources.
+Pathegama and Bhattacharya \cite{pb} classify the target counts
+for which a classical partition bound is universally tight.
+Their Proposition VI.1 recalls Chan's six-observer source of
+XORs of four independent bits. The present graph uses fifteen
+independent pair resources. The distinction matters for comparisons
+with Bell links.
 
-The only finite computation used as part of the proof of
-Theorem~\ref{main} concerns the three-terminal three-helper case.
-We give both the algorithm and the argument for why its checks
-suffice. The separation in Sections 1--2, including its matching
-upper bounds, does not depend on that enumeration.
+Only the exact packing of whole trees in the region of strict
+matching slack uses finite enumeration. The example, capacity
+formulas, sharp ratio and uniqueness do not rely on that calculation.
+The computation and the coherent split-helper routing argument
+are collected in the appendices.
 
 \section{A bound for every public transcript}\label{transcript}
 
@@ -449,7 +453,11 @@ Call a protocol \emph{link-separable in effect} if for every
 fixed public transcript and each specified local output the local
 effect is a sum of products of positive operators over the incident
 links. This includes any protocol that processes different links
-only through classical control and messages. To see the inclusion,
+only through classical control and messages, with quantum ancillas
+initially separable between the link processors. This restriction
+is essential. Entangled ancillas shared by two processors would
+already allow teleportation between them. Classical randomness
+inside a site can be shared without restriction. To see the inclusion,
 refine by all local classical histories. Along such a history each
 link has its own quantum registers and a fixed sequence of operations.
 Pulling back the final trace gives a product. Summing over the
@@ -652,6 +660,170 @@ Above the classical rate in a separating network, every helper
 must therefore have exponentially large Schmidt number on
 almost all paths of a reliable protocol, for a minimizing split.
 
+\subsection{Which other networks admit the measurement test?}
+
+The two-partition proof has a useful extension suggested by
+Claude Fable 5.2. It applies without a bound on the number of
+sites. Fix a helper $h$. Let $\mathcal A$ partition $V\setminus
+\{h\}$ into groups meeting $T$. Take a second such partition and
+add $h$ to exactly two of its groups, giving a family $\mathcal B$.
+Use the two enlarged groups to define the two ports at $h$.
+Halves whose partners lie in neither group can go to either port.
+Count repeated groups with multiplicity. Put
+\[
+  M=|\mathcal A|+|\mathcal B|,\quad
+  F_0=\sum_e x_e\bigl(2-\#\{S\in\mathcal A\uplus\mathcal B:e\subset S\}\bigr).
+\]
+
+\begin{proposition}\label{generaltest}
+On any set $B$ of paths where the effect at $h$ has Schmidt
+number at most $s$ across the indicated ports,
+$N^{M-2}\omega(B)^M\le s\,2^{F_0}$.
+\end{proposition}
+\begin{proof}
+First test all local keys. For the first partition in the proof
+of Theorem~\ref{schmidt} take $\mathcal A$ and the singleton $h$.
+The bound $A$ has numerator $2^{m_1}\prod_{\mathcal A}Q_S$.
+For the second use $\mathcal B$ with one port in each enlarged
+group, giving $B'=2^{m_2}\prod_{S\in\mathcal B:h\notin S}Q_S$.
+The unused port in each enlarged group still sees a maximally
+mixed marginal. The same coherent sum and mixture argument now
+gives $p^2\le s\,2^{F_0}\prod_S Q_S$, since $m_1+m_2=F_0$
+and each vertex occurs twice. Keep one key test per group for
+normalization. In the last overlap argument use exponents
+$2/M,1-2/M$ in place of $1/3,2/3$. The public tree sum is
+unchanged.
+\end{proof}
+
+\section{Three recipients and any number of helpers}\label{simplexchapter}
+
+Let $\lambda$ be the cheapest terminal-separating two-block cut,
+and $U$ the cheapest three-block cut separating all three terminals.
+In the simplex relaxation of C\u{a}linescu, Karloff and Rabani
+\cite{ckr}, assign a probability vector $p_v$ on the terminals
+to each vertex, fixing the three terminals at the corresponding
+unit vectors. Write
+\[
+  U_{\rm frac}=\min_p\sum_{uv}x_{uv}\,\tfrac12\|p_u-p_v\|_1 .
+\]
+This linear program has a direct interpretation for secret keys.
+The proof of the next result and the coordinate identities in
+Section~\ref{coordinates} grew out of a reading by GPT-6.3 Astra.
+
+\begin{theorem}[Three recipients]\label{three}
+With arbitrarily many helpers,
+\begin{equation}\label{simplex}
+ C_{\rm bit}=\min(\lambda,U_{\rm frac}/2),\qquad
+ C_{\rm Bell}\le\tau=\min(\lambda,U/2).
+\end{equation}
+Consequently $C_{\rm Bell}\le(12/11)C_{\rm bit}$.
+The constant $12/11$ is sharp for the ratio of the partition
+bound $\tau$ to the classical capacity.
+\end{theorem}
+\begin{proof}
+A two-block cut gives the first classical upper bound. For the
+second take the sets $\{v:p_{vi}\ge s\}$, one family for each
+terminal $i$ and $0<s\le1$. Integrate over $s$. This is a
+finite weighted cover, after collecting identical sets, of
+total weight three and vertex weight one. Its objective $B_w$
+in Theorem~\ref{link} is the simplex cost, since a link has
+coefficient $1-\sum_i\min(p_{ui},p_{vi})$. Thus
+$C_{\rm bit}\le U_{\rm frac}/2$.
+
+For the other direction, rescale to $y_S=w_S/(W-1)$. Then
+$\sum_{S\not\ni v} y_S=1$ at every vertex, and the objective
+is $\frac12\sum_S y_S x(\delta S)$, where $\delta S$ is the
+edge boundary. Indeed each edge is counted from its two directions.
+Conversely divide $y$ by $\sum_S y_S-1$ to recover $w$.
+These feasible $y$ form a compact polytope since every supported
+set omits some vertex. Among optimal $y$ minimize also
+$\sum_S y_S |S|(|V|-|S|)$.
+
+Two supported sets sharing a terminal must be nested. Otherwise
+move their smaller weight from both to their intersection and
+union, dropping $V$ if it occurs. The intersection contains a
+terminal and the omission constraints are unchanged. Cut
+submodularity prevents any increase in cost. The secondary
+objective drops by twice the moved weight times the product of
+the two nonzero difference sizes. This proves nesting.
+
+Return to $w$. No supported set contains all terminals. A maximal
+such set would contain every supported set, contradicting vertex
+coverage outside it. There is at most one type of two-terminal
+set since any two types would overlap on a terminal. Call its
+terminals $1,2$ and let its total weight be $b$, allowing $b=0$.
+The singleton-terminal types have masses $1-b,1-b,1$.
+
+Take the first two singleton types and weight $1-b$ from the
+\emph{largest} sets of type 3, splitting a weight if needed.
+This part has vertex coverage exactly $1-b$. A vertex appearing
+in type 1 or 2 belongs to every type $12$ set by nesting. Thus
+its type 3 coverage is at most $1-b$, all retained by taking the
+largest sets in the chain. For a vertex in neither type 1 nor
+type 2, the type 3 coverage is at least $1-b$ and we retain exactly
+$1-b$. The remaining part therefore has vertex coverage $b$.
+
+Divide the first part's three type coverages at each vertex by
+$1-b$ to obtain a simplex assignment. The triangle inequality
+applied to the differences of coverages on each edge shows that
+half its weighted boundary sum is at least $(1-b)U_{\rm frac}$.
+The remaining sets have types $12$ and $3$, each of total weight
+$b$, so give at least $b\lambda$. A zero-mass part is omitted.
+Since $W-1=2-b$, the value is at least
+\[
+           \frac{(1-b)U_{\rm frac}+b\lambda}{2-b}
+                  \ \ge\ \min(\lambda,U_{\rm frac}/2).
+\]
+This proves the classical identity. The Bell upper bound is
+Proposition~\ref{part}. The three-terminal rounding theorem of
+Karger and coauthors \cite{kksty} gives
+$U\le(12/11)U_{\rm frac}$, proving the comparison.
+
+For sharpness of the \emph{bound}, take the graphs of
+\cite{kksty}, Section 5 of the preprint. The graph with parameter
+$n$ has three-terminal cut at least $12n$ and an embedding of
+cost $11n+1$. Its edge multiplicities are the loads of $3n$
+paths between each pair of terminals. Every two-block cut therefore
+costs at least $6n$, counting paths with their prescribed
+multiplicities. Thus $\tau/C_{\rm bit}\ge12n/(11n+1)$.
+Whether quantum protocols attain the partition bound on those
+graphs is a further question.
+\end{proof}
+
+\subsection{The only fractional assignment needed on six sites}
+
+\begin{lemma}\label{midpoints}
+With three helpers, $U_{\rm frac}=\min(U,\min_\pi f_\pi/2)$.
+\end{lemma}
+\begin{proof}
+Fix an ordering of the vertex values in each of the three
+coordinates, allowing ties. The cost is linear on this closed
+polytope. Take an optimal vertex in an optimal ordering.
+Within each coordinate, identify tied values. Each unfixed
+value strictly between zero and one becomes a variable. Only
+the three helper normalization equations can now constrain
+the variables locally. Otherwise a nonzero null vector in
+both signs would preserve all strict inequalities for a
+sufficiently small step, contradicting extremality.
+
+The variables are thus determined by a nonsingular zero-one
+minor of order at most three, with integer right side. A
+nonintegral answer requires order three and determinant of
+magnitude two. Indeed a column of weight one permits expansion
+to a two-by-two minor. For a column of three ones, subtract the
+first row from the others and expand. Each remaining column of
+the two-by-two minor has a single weak sign and magnitude at
+most one entrywise, so its determinant has magnitude at most one.
+The only remaining nonsingular possibility has columns the three
+distinct pairs of rows. These pairs overlap, so their variables
+belong to three different simplex coordinates. The equations
+force all three values to be $1/2$. This gives the midpoints of
+the three distinct sides, with the missing terminal at each
+helper specified by a matching. The cost is $f_\pi/2$. Integral
+assignments have minimum $U$ and every matching assignment is
+feasible.
+\end{proof}
+
 \section{Why the bounds suffice}\label{geometry}
 
 A tree means an inclusion-minimal tree spanning all terminals.
@@ -676,9 +848,311 @@ Add isolated optional vertices if necessary. The theorem
 These cases exhaust networks through six sites except for three
 terminals and three helpers.
 
-\subsection{Two cones in sixteen coordinates}
+\subsection{An explicit decomposition at a deficient matching}\label{coordinates}
 
-For this last case take coordinates $(x,k)\ge0$ for the fifteen
+For three helpers suppose that a real demand $k\le\tau$ and
+a matching $\pi$ satisfy
+\begin{equation}\label{deficit}
+                      d=4k-f_\pi(x)\ge0 .
+\end{equation}
+Use labels with $\pi(T_i)=H_i$. Write $g_\pi$ for the graph in
+Section 1 with this omitted matching. There is a direct identity
+\[
+            (x,k)=d\,(g_\pi,4)+\sum_R y_R(\chi_R,1),
+\]
+where $\chi_R$ is the incidence vector of a tree and $y_R\ge0$.
+All multiplicities can be integral for integral data. We give
+the details since the reconstruction also determines all cases
+of equality in the ratio bound.
+
+For distinct $i,j,l$ set
+\[
+  m_i=x_{T_iH_i},\quad a_{ji}=x_{T_jH_i},\quad
+  e_i=x_{T_jT_l},\quad t_i=x_{H_jH_l},\quad
+  s_i=\deg(T_i)-k,\quad D_i=s_j+s_l-e_i .
+\]
+Let $z_{ij}$ be the crossing cost minus $2k$ for the three-block
+partition placing $H_j,H_l$ at $T_i$ and $H_i$ at $T_j$.
+Write $Z_j=\sum_{i\ne j}z_{ij}$. Then $s_i,z_{ij}\ge0$ by the
+ordinary tests, and $D_i\ge0$ by placing all helpers at $T_i$.
+Expanding the definitions gives
+\begin{align}
+  t_j&=d+Z_j,\label{stocks}\\
+  a_{ji}&=2d+Z_l+z_{lj}+D_i+m_i,\nonumber\\
+  k&=4d+\sum_i s_i+\sum_i m_i+\sum_{i\ne j}z_{ij}.\nonumber
+\end{align}
+For example, the crossing cost defining $z_{ij}$ is
+$\sum_v(e_v+m_v)+a_{li}+a_{jl}+a_{lj}+t_j+t_l$.
+These are linear identities. The two coordinate changes are
+checked as inverses over any commutative ring in
+\texttt{Extensions/Gap.lean}.
+
+Use $d$ copies of the displayed network. The residual terms
+in \eqref{stocks} have the following interpretation.
+\begin{itemize}
+\item Use $m_i$ stars at $H_i$, each joining all three terminals.
+\item Use $z_{ij}$ trees on the four edges
+$H_iH_l,T_jH_l,T_iH_l,T_lH_i$. For fixed $T_jH_i$ the load
+from all these trees is $Z_l+z_{lj}$.
+\item Use $s_j$ trees centered at $T_j$, each with an arm to
+both other terminals. For the $s_j+s_l$ requested connections
+of $T_j,T_l$ use $e_i$ direct links and $D_i$ paths through
+$H_i$. Allocate direct links to either list up to its size.
+At each center the choices for its two arms are independent,
+since their intermediate helpers are distinct. Pair the two
+lists of arms in any order, splitting amounts if necessary.
+\end{itemize}
+The equations account for every edge. For whole inputs the list
+operations need no division. In particular every other matching
+row is satisfied, strictly when $d>0$, since a different matching
+has $f_{\pi'}(g_\pi)\ge19$ and any tree has $f_{\pi'}\ge4$ by
+the classical one-bit converse.
+
+\begin{proof}[Capacity and rigidity in Theorem~\ref{main}]
+Theorem~\ref{three} and Lemma~\ref{midpoints} give the classical
+formula. If $\xi\ge\tau$, the private-bit rate is achievable by
+measuring links. To get coherent GHZ in this case we use the
+linear protocol below. Otherwise apply \eqref{stocks} at $k=\tau$
+to achieve the full demand using the coherent triangle and trees.
+For rational data scale to integral multiplicities. Real weights
+are approximated from below, since the finite minima are continuous.
+
+If the rates differ then $d=4(\tau-C_{\rm bit})>0$.
+Equation~\eqref{stocks} gives $\tau\ge4d$, hence
+$C_{\rm bit}\ge15\tau/16$. Equality forces all $s_i,m_i,z_{ij}$
+to vanish, then all $e_i$ vanish as well. This leaves exactly
+$d\,g_\pi$. We get also the quantitative bound
+\[
+   C_{\rm Bell}-C_{\rm bit}
+       \le \min\left(\min_i t_i/4,\ \min_{j\ne i} a_{ji}/8\right)
+\]
+for the deficient matching.
+\end{proof}
+
+\subsection{Making linear omniscience coherent}\label{cohom}
+
+In fact $G_{\rm Bell}\ge C_{\rm bit}$ for \emph{any} graph and
+terminal set. Use the fixed binary linear protocol in the proof
+of Theorem~\ref{link}. The product of Bell pairs is the uniform
+superposition over all global edge strings $u$, each site holding
+the incident coordinates. Coherently compute the prescribed local
+forms into fresh registers, measure them and broadcast the values
+$d$. The remaining state is the uniform superposition over an
+affine fiber $Mu=d$, with $M$ the public matrix. No phases have
+been introduced.
+
+Each terminal's incident projection is injective on the fiber by
+omniscience. At fixed $d$ it can reversibly relabel its occupied
+basis states by the common free bits $Ku$, using the complementary
+rows $K$ selected in that proof and setting any remaining registers
+to zero. This extends to a local isometry. Have helpers measure
+their incident coordinates in the Hadamard basis and announce the
+outcomes. On each term this contributes a common magnitude and
+a sign that is a known function of $u$. One terminal computes
+that sign from $Ku,d$ and cancels it. The resulting GHZ dimension
+is the size of the fiber, for every path of positive probability.
+This uses the principle of coherent linear network coding
+\cite{knc}. It also explains why capacity achievability here
+does not require an integral packing theorem.
+
+\subsection{Pure links and the measurement-first model}\label{pure}
+
+The same distinction holds for the precise measurement timing of
+\cite{pen}. In their equations (2)--(5), all participants make
+local measurements, possibly using a public seed, before classical
+postprocessing. Helpers are trusted. A pure input has no external
+purifying correlations, so their trace-distance test is the
+total variation test used here. On the example, regard each
+two-pair link as a single pure state of local dimension four.
+The key protocol of Section~\ref{circuit} uses one fixed local
+measurement per laboratory followed by public discussion. Hence
+it lies in their class $\mathrm{LOSR}+\mathrm{PP}$, while
+Theorem~\ref{link} bounds even adaptive processing of separate
+links. This answers the first question at the end of \cite{pen}
+negatively, with bipartite distillation understood as processing
+the original links individually. Allowing joint operations on
+different incident links already changes that benchmark.
+
+\begin{corollary}[Pure links]\label{nonflat}
+Replace the integer bundle on each edge $e$ by a known
+finite-dimensional pure bipartite state of entanglement entropy
+$x_e$. On networks of at most six sites the unrestricted GHZ rate
+and the key rate, even with all measurements before discussion
+for the key, equal $\tau(x)$. The separate-link key rate is
+$\min\{\tau(x),\xi(x)\}$. More generally on any network the
+separate-link key rate is $\min_w B_w(x)/(W-1)$.
+These are rate statements, with exponential strong converses at
+a fixed excess over the respective bounds.
+\end{corollary}
+\begin{proof}
+For the upper bounds, fix $\eta>0$. On $n$ copies of one link
+retain the Schmidt strings of probability at least
+$2^{-n(x_e+\eta)}$ and renormalize. The discarded mass is
+exponentially small by the bounded independent summands
+$-\log p$ on the nonzero Schmidt probabilities. The retained
+state has Schmidt rank at most $2^{n(x_e+\eta)}$. One endpoint
+can prepare it locally, compress to this support and teleport the
+second system using $\lceil n(x_e+\eta)\rceil$ Bell pairs.
+Corrections give exactly the retained state on each branch,
+independent of the extra public messages. The preparation acts
+separately on each link, so composition preserves separability
+of the final effects in Theorem~\ref{link}. For fixed preparation
+messages the pullback is by local maps within the links.
+
+Over finitely many edges the trace-distance loss is exponentially
+small. Output fidelity against the fixed pure target changes by
+at most this distance, and the key overlap by at most twice it,
+since the ideal law also uses the transcript marginal. Apply the
+Bell converses with $\eta$ small enough to preserve a positive
+rate gap, using continuity of the relevant finite minima. For
+the weighted bound it suffices to fix one witness $w$.
+
+For separate-link achievability measure in the Schmidt bases.
+The two records on a link coincide and have entropy $x_e$.
+Apply the classical formula as in Theorem~\ref{link}. For joint
+achievability, use Schmidt projection \cite{concentrate} on each
+link. The two endpoints obtain exactly the same type without
+communicating. Conditional on it they share a maximally entangled
+state of the type class size $D$. With probability tending to one
+$\log D\ge n(x_e-\eta/2)$, by the law of large numbers for
+types and the polynomial type-count correction. On a positive-rate
+link use $m=\lfloor n(x_e-\eta)_+\rfloor$ Bell pairs. When $m>0$,
+partition the type class into blocks of size $2^m$ and a remainder.
+Project locally onto these blocks at both ends. The block labels
+coincide, and the failure probability on a good type is at most
+$2^m/D$. If $m=0$ ignore the link. All successful blocks yield
+the prescribed inventory up to local relabeling.
+
+Decide the integer allocation for that inventory in advance.
+For a key, on each site use the local type and block outcomes
+immediately to make the specified tree and triangle measurements.
+No outcome from another site is needed. A site with a local failure
+can use dummy outcomes and announce failure at the start of public
+discussion. The success flags and block indices give no information
+about the key conditional on success. Thus the whole quantum
+stage is a local measurement followed by classical postprocessing,
+with vanishing unconditional error. For GHZ production run the
+coherent protocol on success. Let $\eta$ decrease to zero.
+\end{proof}
+
+\section{How much joint processing is necessary?}\label{ports}
+
+There are two ways to put a resource price on the separation.
+One restricts the Schmidt numbers of the final effects. The other
+restricts quantum communication inside each helper. For the latter,
+the requirements for key agreement and coherent distribution differ.
+
+\subsection{An exact cost for secret keys}
+
+For three terminals and three helpers fix a minimizing $\pi$ in
+\eqref{matching}. Form the associated ports of Section~\ref{joint}.
+
+\begin{corollary}\label{cost}
+For integer $0\le k\le\tau$ put $d=\max(0,4k-\min_\pi f_\pi)$.
+Among protocols producing $k$ perfect key bits, the least possible
+upper bound on $s_*(D)$ on paths of positive probability is $2^d$.
+The same answer holds if the upper bound must apply to all three
+helpers separately.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{schmidt} with $\omega=1$ gives necessity.
+For a deficit or equality use Section~\ref{coordinates}. Otherwise
+take trees by Appendix~\ref{whole}. In each exceptional
+copy measure the two internal qubits at each helper in the Bell
+basis and measure outward pairs for pads as in Section~\ref{circuit}.
+At fixed transcript the local effect is a sum of products of a
+rank-one Bell projector with computational-basis projectors.
+The former has Schmidt rank two across the ports. Trees use only
+basis measurements. Tensoring across copies, then coarse graining,
+gives Schmidt number at most $2^d$ everywhere.
+\end{proof}
+
+Now regard each helper as two laboratories connected by unlimited
+private classical communication and $b_i$ additional Bell pairs
+inside $H_i$. There is no other initial correlation between the
+ports and no unrestricted quantum coupling. The terminal laboratories
+remain intact. Public discussion between sites is as before.
+
+\begin{theorem}[Split helpers, key]\label{splitkey}
+The maximum perfect key length for this split is
+\[
+  \left\lfloor \min\left(\tau(x),
+                 \frac{\min_\pi f_\pi(x)+\min_i b_i}{4}
+                     \right)\right\rfloor .
+\]
+Without the floor the formula gives capacity under repetition.
+\end{theorem}
+\begin{proof}
+For fixed public path, refine a helper's local effect by the
+private messages between its two ports. Before contracting the
+internal resource, each term is a product of positive effects on
+the two sides, including the halves of those $b_i$ Bell pairs.
+Decompose both into rank-one terms. Contracting the shared pure
+state expresses each resulting vector as a sum of at most
+$2^{b_i}$ product vectors. Hence $s_i(d')\le 2^{b_i}$ for
+every public path $d'$. Apply Theorem~\ref{schmidt} and also
+Proposition~\ref{part} with each helper treated as a single site.
+To attain the bound, each exceptional copy needs just one internal
+Bell pair per helper. Teleport one triangle qubit to the other
+port and perform the Bell measurement there. The pads, labels
+and tree computations require only private classical cooperation
+within the helper. Apply the decomposition with $d\le\min_i b_i$.
+\end{proof}
+
+The formula is independent of how a minimizing tie is broken.
+A positive deficit already forces a unique matching. With no
+deficit, trees suffice for any split. For the original example
+with equal internal budgets, the key rate reaches four at one
+internal Bell pair per helper. Appendix~\ref{appendghz} shows
+that the coherent task then has rate only $3/2$.
+
+\section{Reproducibility and limits}
+
+The command \texttt{python diagnostics/advantage.py} runs the exact
+cone and face checks of Lemma~\ref{rays} and two independent
+diagnostics. The first sums the amplitudes for all 64 triples,
+checks decoding and the phase, and enumerates $16\cdot4096$
+label and pad combinations. The second compares
+\eqref{ghzprice} with all $3\cdot2^6+3^6=921$ terminal-bearing
+partitions of the expanded graph, grouped into 153 distinct forms.
+For $1\le c\le5$, $0\le t\le5$ and sorted internal capacities
+from zero through $c+t$, it constructs the residual trees explicitly
+and checks every edge load. This covers $2\,625$ inventories and
+$11\,038$ trees. These bounded routing tests illustrate the general
+proof. They play no role in the enumeration of the two cones.
+
+As an additional test take $c=7,t=3$ and internal capacities
+$(9,10,40)$. The exact yields are thirteen key and thirteen GHZ
+bits. Reducing the first budget to eight leaves thirteen key bits
+and reduces the GHZ yield to twelve. This checks an unequal and
+truncated example suggested by GPT-6.3 Astra.
+
+For a separate exact replication, \texttt{tools/normaliz\_check.py}
+takes a Normaliz executable \cite{normaliz}. It builds the cut
+rows anew from all labelings, and the trees from Pr\"ufer words.
+Using the dual algorithm and arbitrary-precision integers in
+Normaliz 3.11.1, the Hilbert bases agree element by element with
+the 225 and 219 generators of Appendix~\ref{whole}. This is
+independent of the double description and pivot code.
+
+The conclusions concern perfect independent resources and trusted
+helpers. A claim about secrecy from helpers would need different
+protocols and converses. Nor does the example assert that every
+partition optimum can be attained on arbitrary graphs. Theorem~\ref{three} leaves the quantum optimum open for more
+than three helpers. In particular, a gap between a cut bound and a tree
+packing is only a place to look for an advantage. One needs a
+quantum protocol there and a bound against all classical discussion.
+
+\appendix
+\section{Whole-bit yields on integer inventories}\label{whole}
+
+With three terminals and three helpers we still need to treat
+$k\le\tau$ when all $f_\pi>4k$. It suffices to pack $k$ trees.
+The following check treats all multiplicities at once. The
+additional ray and residual identities also check the construction
+of Section~\ref{coordinates} independently.
+
+Take coordinates $(x,k)\ge0$ for the fifteen
 inventories and the demand. Define the ordinary cone $P$ by
 \[
       x(\delta\mathcal P)-(|\mathcal P|-1)k\ge0
@@ -790,206 +1264,16 @@ descent implication in row-evaluation coordinates. The finite
 lists and tests here are checked by the separate integer program.
 \end{proof}
 
-\begin{proof}[Completion of Theorem~\ref{main}]
-For integer $k\le\tau$ let $X=(x,k)$ and set
-\begin{equation}\label{deficit}
-             d=\max\{0,4k-\min_\pi f_\pi(x)\}.
-\end{equation}
-If $d>0$, subtract $dG_\pi$ for the deficient matching.
-Lemma~\ref{rays} puts the residual in $P_0$. With $d=0$ we
-are already there. Integrality now packs $k-4d$ trees in the
-remaining inventory. The $d$ copies of Section~\ref{circuit}
-and these trees give $k$ GHZ bits or $k$ perfect key bits.
-When $k\le\xi$ only trees are needed and private bits suffice.
-The upper bounds are in Section~\ref{transcript}. Applying the
-integer result to $nx$ and dividing by $n$ gives both capacities.
-
-For any $\pi$ we have $f_\pi(x)\ge(15/4)k$ on $P$. Indeed a
-tree has $f_\pi\ge4$, an unused unit is strictly positive,
-and the only exceptional generator with equality is $G_\pi$.
-Taking $k=\tau$ proves the ratio bound. Equality for positive
-rate forces every nonzero term of a ray decomposition to lie
-on that one exceptional ray. The construction attains it.
+\begin{proof}[Whole-bit assertion in Theorem~\ref{main}]
+For integer $0\le k\le\tau$ use the reconstruction if any
+$f_\pi\le4k$. Otherwise $(x,k)\in P_0$ and the integer
+decomposition gives $k$ trees. In both cases private bits
+suffice whenever $k\le\xi$. Combine with the other cases
+of Section~\ref{geometry} and the one-shot upper bounds of
+Section~\ref{transcript}.
 \end{proof}
 
-\subsection{What the multiway-cut relaxation measures}
-
-For three terminals let $\lambda$ be the minimum two-block cut
-and $U$ the minimum three-block cut. In the simplex relaxation
-of C\u{a}linescu, Karloff and Rabani \cite{ckr}, assign each
-vertex a probability vector $p_v$ on the terminals, fixing the
-terminals at their respective unit vectors. Write
-\[
-         U_{\rm frac}=\min_p\sum_{uv}x_{uv}\,
-                               \tfrac12\|p_u-p_v\|_1 .
-\]
-For three helpers the classification is equivalently
-\begin{equation}\label{simplex}
-     C_{\rm bit}=\min(\lambda,U_{\rm frac}/2),\qquad
-     C_{\rm Bell}=G_{\rm Bell}=\min(\lambda,U/2).
-\end{equation}
-
-Indeed for any number of helpers, integrate the sets
-$A_i(s)=\{v:p_{vi}\ge s\}$ for $0<s\le1$ over each of the
-three coordinates. The total weight is three, each set contains
-one terminal, and each vertex has weight one. Thus
-$\sum_i\int H(X_{A_i(s)}\mid D)\,ds-H(X_V\mid D)$ obeys the
-same discussion and local-processing inequalities as in Section 1.
-The integrals are finite sums over intervals. Each edge contributes
-$\sum_i\max(p_{ui},p_{vi})-1=\tfrac12\|p_u-p_v\|_1$. A perfect
-key contributes $2\ell$, giving $C_{\rm bit}\le U_{\rm frac}/2$
-by continuity at fixed asymptotic rates. Conversely,
-$U_{\rm frac}\le U$ by integral assignments, and
-$U_{\rm frac}\le f_\pi/2$ by placing each helper halfway between
-its two unmatched terminals. Together with Theorem~\ref{main}
-these give \eqref{simplex}. This identifies the operational gap
-on the familiar example \cite{vaz}. The general upper bounds here
-do not decide achievability for larger networks.
-
-\subsection{Pure links and the measurement-first model}\label{pure}
-
-The same distinction holds for the precise measurement timing of
-\cite{pen}. In their equations (2)--(5), all participants make
-local measurements, possibly using a public seed, before classical
-postprocessing. Helpers are trusted. A pure input has no external
-purifying correlations, so their trace-distance test is the
-total variation test used here. On the example, regard each
-two-pair link as a single pure state of local dimension four.
-The key protocol of Section~\ref{circuit} uses one fixed local
-measurement per laboratory followed by public discussion. Hence
-it lies in their class $\mathrm{LOSR}+\mathrm{PP}$, while
-Theorem~\ref{link} bounds even adaptive processing of separate
-links. This answers the first question at the end of \cite{pen}
-negatively, with bipartite distillation understood as processing
-the original links individually. Allowing joint operations on
-different incident links already changes that benchmark.
-
-\begin{corollary}[Pure links]\label{nonflat}
-Replace the integer bundle on each edge $e$ by a known
-finite-dimensional pure bipartite state of entanglement entropy
-$x_e$. On networks of at most six sites the unrestricted GHZ rate
-and the key rate, even with all measurements before discussion
-for the key, equal $\tau(x)$. The separate-link key rate is
-$\min\{\tau(x),\xi(x)\}$. More generally on any network the
-separate-link key rate is $\min_w B_w(x)/(W-1)$.
-These are rate statements, with exponential strong converses at
-a fixed excess over the respective bounds.
-\end{corollary}
-\begin{proof}
-For the upper bounds, fix $\eta>0$. On $n$ copies of one link
-retain the Schmidt strings of probability at least
-$2^{-n(x_e+\eta)}$ and renormalize. The discarded mass is
-exponentially small by the bounded independent summands
-$-\log p$ on the nonzero Schmidt probabilities. The retained
-state has Schmidt rank at most $2^{n(x_e+\eta)}$. One endpoint
-can prepare it locally, compress to this support and teleport the
-second system using $\lceil n(x_e+\eta)\rceil$ Bell pairs.
-Corrections give exactly the retained state on each branch,
-independent of the extra public messages. The preparation acts
-separately on each link, so composition preserves separability
-of the final effects in Theorem~\ref{link}. For fixed preparation
-messages the pullback is by local maps within the links.
-
-Over finitely many edges the trace-distance loss is exponentially
-small. Output fidelity against the fixed pure target changes by
-at most this distance, and the key overlap by at most twice it,
-since the ideal law also uses the transcript marginal. Apply the
-Bell converses with $\eta$ small enough to preserve a positive
-rate gap, using continuity of the relevant finite minima. For
-the weighted bound it suffices to fix one witness $w$.
-
-For separate-link achievability measure in the Schmidt bases.
-The two records on a link coincide and have entropy $x_e$.
-Apply the classical formula as in Theorem~\ref{link}. For joint
-achievability, use Schmidt projection \cite{concentrate} on each
-link. The two endpoints obtain exactly the same type without
-communicating. Conditional on it they share a maximally entangled
-state of the type class size $D$. With probability tending to one
-$\log D\ge n(x_e-\eta/2)$, by the law of large numbers for
-types and the polynomial type-count correction. On a positive-rate
-link use $m=\lfloor n(x_e-\eta)_+\rfloor$ Bell pairs. When $m>0$,
-partition the type class into blocks of size $2^m$ and a remainder.
-Project locally onto these blocks at both ends. The block labels
-coincide, and the failure probability on a good type is at most
-$2^m/D$. If $m=0$ ignore the link. All successful blocks yield
-the prescribed inventory up to local relabeling.
-
-Decide the integer allocation for that inventory in advance.
-For a key, on each site use the local type and block outcomes
-immediately to make the specified tree and triangle measurements.
-No outcome from another site is needed. A site with a local failure
-can use dummy outcomes and announce failure at the start of public
-discussion. The success flags and block indices give no information
-about the key conditional on success. Thus the whole quantum
-stage is a local measurement followed by classical postprocessing,
-with vanishing unconditional error. For GHZ production run the
-coherent protocol on success. Let $\eta$ decrease to zero.
-\end{proof}
-
-\section{How much joint processing is necessary?}\label{ports}
-
-There are two ways to put a resource price on the separation.
-One restricts the Schmidt numbers of the final effects. The other
-restricts quantum communication inside each helper. For the latter,
-the requirements for key agreement and coherent distribution differ.
-
-\subsection{An exact cost for secret keys}
-
-For three terminals and three helpers fix a minimizing $\pi$ in
-\eqref{matching}. Form the associated ports of Section~\ref{joint}.
-
-\begin{corollary}\label{cost}
-For integer $0\le k\le\tau$ let $d$ be given by \eqref{deficit}.
-Among protocols producing $k$ perfect key bits, the least possible
-upper bound on $s_*(D)$ on paths of positive probability is $2^d$.
-The same answer holds if the upper bound must apply to all three
-helpers separately.
-\end{corollary}
-\begin{proof}
-Theorem~\ref{schmidt} with $\omega=1$ gives necessity.
-Use the decomposition of Section~\ref{geometry}. In each exceptional
-copy measure the two internal qubits at each helper in the Bell
-basis and measure outward pairs for pads as in Section~\ref{circuit}.
-At fixed transcript the local effect is a sum of products of a
-rank-one Bell projector with computational-basis projectors.
-The former has Schmidt rank two across the ports. Trees use only
-basis measurements. Tensoring across copies, then coarse graining,
-gives Schmidt number at most $2^d$ everywhere.
-\end{proof}
-
-Now regard each helper as two laboratories connected by unlimited
-private classical communication and $b_i$ additional Bell pairs
-inside $H_i$. There is no other initial correlation between the
-ports and no unrestricted quantum coupling. The terminal laboratories
-remain intact. Public discussion between sites is as before.
-
-\begin{theorem}[Split helpers, key]\label{splitkey}
-The maximum perfect key length for this split is
-\[
-  \left\lfloor \min\left(\tau(x),
-                 \frac{\min_\pi f_\pi(x)+\min_i b_i}{4}
-                     \right)\right\rfloor .
-\]
-Without the floor the formula gives capacity under repetition.
-\end{theorem}
-\begin{proof}
-For fixed public path, refine a helper's local effect by the
-private messages between its two ports. Before contracting the
-internal resource, each term is a product of positive effects on
-the two sides, including the halves of those $b_i$ Bell pairs.
-Decompose both into rank-one terms. Contracting the shared pure
-state expresses each resulting vector as a sum of at most
-$2^{b_i}$ product vectors. Hence $s_i(d')\le 2^{b_i}$ for
-every public path $d'$. Apply Theorem~\ref{schmidt} and also
-Proposition~\ref{part} with each helper treated as a single site.
-To attain the bound, each exceptional copy needs just one internal
-Bell pair per helper. Teleport one triangle qubit to the other
-port and perform the Bell measurement there. The pads, labels
-and tree computations require only private classical cooperation
-within the helper. Apply the decomposition with $d\le\min_i b_i$.
-\end{proof}
-
-\subsection{An exact cost for coherent distribution}
+\section{The internal cost of coherent distribution}\label{appendghz}
 
 We return to the symmetric outer inventory of \eqref{family},
 using the displayed omitted matching. The three internal budgets
@@ -1109,30 +1393,6 @@ $3$ & $4$ & $4$\\
 \end{center}
 % END CHECKED TABLE advantage
 
-\section{Reproducibility and limits}
-
-The command \texttt{python diagnostics/advantage.py} runs the exact
-cone and face checks of Lemma~\ref{rays} and two independent
-diagnostics. The first sums the amplitudes for all 64 triples,
-checks decoding and the phase, and enumerates $16\cdot4096$
-label and pad combinations. The second compares
-\eqref{ghzprice} with all $3\cdot2^6+3^6=921$ terminal-bearing
-partitions of the expanded graph, grouped into 153 distinct forms.
-For $1\le c\le5$, $0\le t\le5$ and sorted internal capacities
-from zero through $c+t$, it constructs the residual trees explicitly
-and checks every edge load. This covers $2\,625$ inventories and
-$11\,038$ trees. These bounded routing tests illustrate the general
-proof. They play no role in the enumeration of the two cones.
-
-The conclusions concern perfect independent resources and trusted
-helpers. A claim about secrecy from helpers would need different
-protocols and converses. Nor does the example assert that every
-partition optimum can be attained on arbitrary graphs. Determining
-the scope of \eqref{simplex} beyond six sites is a separate
-problem. In particular, a gap between a cut bound and a tree
-packing is only a place to look for an advantage. One needs a
-quantum protocol there and a bound against all classical discussion.
-
 \begin{thebibliography}{99}
 \bibitem{pen} J. Neumann, H. Kampermann, D. Bru{\ss} and A. Trushechkin,
 \href{https://arxiv.org/abs/2605.18399}{Bounds on quantum conference key
@@ -1177,10 +1437,17 @@ algorithm for multiway cut}, J. Comput. System Sci. 60 (2000), 564--574.
 \bibitem{vaz} V. V. Vazirani,
 \href{https://doi.org/10.1007/978-3-662-04565-7}{Approximation algorithms},
 Springer (2001), Example 19.2.
+\bibitem{kksty} D. R. Karger, P. Klein, C. Stein, M. Thorup and N. E. Young,
+\href{https://arxiv.org/abs/cs/0205051}{Rounding algorithms for a geometric
+embedding of minimum multiway cut}, Math. Oper. Res. 29 (2004),
+436--461, preprint Sections 4--5.
 \bibitem{dd} K. Fukuda and A. Prodon,
 \href{https://doi.org/10.1007/3-540-61576-8_77}{Double description
 method revisited}, Proc. Combinatorics and Computer Science,
 LNCS 1120 (1996), 91--111.
+\bibitem{normaliz} The Normaliz Team,
+\href{https://github.com/Normaliz/Normaliz/releases/tag/v3.11.1}{Normaliz 3.11.1},
+software for affine monoids and rational cones.
 \bibitem{ports} W. Nilsson,
 \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/07bab8640c21eb9e7e89cc9c2d134754cdb4c585/papers/ports.pdf}{Packing trees when each resource offers a choice of pairs},
 research note 03 (2026), two optional vertices, with Lean sources

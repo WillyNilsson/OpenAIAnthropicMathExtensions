@@ -167,7 +167,7 @@ def packet_list(spec):
     for name in selected(spec,book["papers"]):
         item = book["papers"][name]
         record = manifest["papers"][name]
-        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],r.MAX_BYTES)
+        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],90_000)
         modules = {}
         for file,digest in record["modules"].items():
             require(re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",file), "Invalid formal source path")
@@ -188,6 +188,8 @@ def packet_list(spec):
                 "checked_examples":checks,"portable_lean_sources":modules,
                 "build_scope":"Standard portable root compiled with warning-as-error, dependency audit "
                               "and fresh kernel replay. Separate application evidence has its own source commit."}
+        if item.get("astra_contribution"):
+            data["adopted_astra_contributions"] = item["astra_contribution"]
         data["research_context"] = review_context(context_data,name)
         data["bibliography"] = checked_text(ROOT/"papers"/(name+".bib"),
                                              record["bibliography_sha256"],32_000)

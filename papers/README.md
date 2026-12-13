@@ -18,7 +18,7 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 
 ## What is checked
 
-* **When Bell pairs beat private bits** gives a direct operational separation. Lean covers the circuit amplitudes, several inequalities and the integer descent implication. The classification also uses a finite computation and written proofs. The offline checker reconstructs both cones and every descent test.
+* **When Bell pairs beat private bits** gives a direct operational separation. The rate formulas are analytic. Lean covers the circuit amplitudes, matching reconstruction and rigidity, several inequalities and the integer descent implication. The additional whole-bit result uses finite computation. The offline checker reconstructs both cones and every descent test.
 
 * **Tree packing** has an end-to-end Lean partition criterion for one or two optional vertices. The proof covers connectivity, pruning, resource choices, the one-helper interval and the joint inequalities. For two helpers, the rounding theorem is formal at the level of component rows. The minimum-cut algorithms and the several-helper running time are written theorems.
 * **Rectangles** has Lean proofs for the largest-area solution over integers and the corresponding Hamming optimum over any field. Limits for general matrices, the denominator results and the tensor applications have written proofs.

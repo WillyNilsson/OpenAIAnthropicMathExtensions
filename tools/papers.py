@@ -69,9 +69,14 @@ def appendix(data, note):
         body.append(r"Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, " +
                     safe(item["claude_contribution"]) + r" See the \href{" +
                     URL + "/blob/main/reviews/" + note + ".md}{reading record}.")
-    elif review.is_file():
+    elif review.is_file() and not item.get("astra_contribution"):
         body.append(r"See the \href{" + URL + "/blob/main/reviews/" + note +
                     ".md}{reading record} for Claude feedback and our assessment.")
+    if item.get("astra_contribution"):
+        require(review.is_file() and item["astra_reviewed_commit"] in review.read_text(encoding="utf-8"),
+                "Missing source revision in Astra reading record")
+        body.append("GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, " +
+                    safe(item["astra_contribution"]))
     body += ["This research note makes no claim of peer review or priority.", r"\par\endgroup",
              r"\Needspace{12\baselineskip}"]
     if note == "ports":

@@ -363,6 +363,17 @@ def split_tests():
                 constructions += value-4*extra
                 mixed += int(extra>0)
                 tested += 1
+    # Unequal budgets outside the grid. The first budget alone is reduced.
+    # This suggested adversarial case tests both truncation and the transition.
+    sensitive = []
+    for amount in (9,8):
+        b = (amount,10,40)
+        actual = gate_cost(7,3,b)
+        require(actual==min(dot(v,(7,3,*b))//d for v,d in forms),"asymmetric cut")
+        units_used = route(7,3,b,actual)
+        key = min(14,(6*7+3*3+min(b))//4,(3*7+2*3)//2)
+        sensitive.append([actual,key,units_used])
+    require(sensitive==[[13,13,1],[12,13,0]],"asymmetric thresholds")
     # Exact per-copy values at n=8 full copies, including the two transitions.
     grid = []
     for amount in (0,4,8,12,16,18,20,22,24):
@@ -371,7 +382,7 @@ def split_tests():
         route(16,8,[amount]*3,g)
         grid.append([str(Fraction(v,8)) for v in (amount,c,g)])
     return {"inventories":tested,"using_coherent_units":mixed,"trees":constructions,
-            "partition_forms":len(forms),"grid":grid}
+            "asymmetric":sensitive,"partition_forms":len(forms),"grid":grid}
 
 
 def run():
