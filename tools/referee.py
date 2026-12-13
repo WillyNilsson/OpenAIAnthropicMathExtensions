@@ -140,6 +140,11 @@ def reserve_for_call(env, now, slot, cap, transport=post_json):
 def review(env, now, slot, payload, transport=post_json):
     ref = expected_receipt(env, now, slot, payload.get("max_tokens"))
     require(env.get("SLOT_RECEIPT") == ref, "Missing current reservation")
+    return _send_once(env, ref, payload, transport)
+
+
+def _send_once(env, ref, payload, transport):
+    """Only call after validating a live reservation and checking the maximum tariff."""
     require(payload.get("model") == MODEL and payload.get("service_tier") == "standard_only"
             and set(payload) == {"model","max_tokens","service_tier","output_config","system","messages"},
             "Unapproved request shape")
@@ -152,7 +157,8 @@ def review(env, now, slot, payload, transport=post_json):
     require(key not in answer, "Unsafe output")
     usage = data["usage"]
     i, o = usage["input_tokens"], usage["output_tokens"]
-    require(0 <= i <= WINDOW and 0 <= o <= payload["max_tokens"], "Unexpected token usage")
+    require(type(i) is int and type(o) is int and 0 < i <= WINDOW and 0 <= o <= payload["max_tokens"],
+            "Unexpected token usage")
     require(not usage.get("cache_creation_input_tokens") and not usage.get("cache_read_input_tokens"),
             "Unexpected cache billing")
     require(data["model"] == MODEL, "Unexpected model")

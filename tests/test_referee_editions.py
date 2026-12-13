@@ -1,0 +1,85 @@
+import datetime as dt
+import unittest
+from tools import editions as e
+from tools import referee as r
+
+NOW = r.EXPIRES - dt.timedelta(days=1)
+ENV = dict(GITHUB_REPOSITORY=r.REPO, GITHUB_REF='refs/heads/main',
+           GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_RUN_ATTEMPT='1',
+           GITHUB_ACTOR='WillyNilsson', GITHUB_TRIGGERING_ACTOR='WillyNilsson',
+           GITHUB_SHA='a'*40, GITHUB_RUN_ID='115', MATH_KEY='sk-'+'ant-'+'0'*43)
+
+
+class Editions(unittest.TestCase):
+    def setUp(self):
+        self.refs = {e.slot(i):name+"c"*32 for i,name in enumerate(e.ORIGINAL_COMMITS,1)}
+        self.packets=e.packet_list("tree-and-entropy")
+        self.sent=[]
+    def read(self,env):
+        return dict(self.refs)
+    def write(self,env,tag):
+        ref=e.PREFIX+tag
+        self.assertNotIn(ref,self.refs)
+        self.refs[ref]=env["GITHUB_SHA"]
+    def open(self):
+        return e.open_round(ENV,NOW,self.read,self.write)
+    def close(self,receipt,amount):
+        e.settle(dict(ENV,EDITION_RECEIPT=receipt,ACCOUNTED=str(amount)),NOW,self.read,self.write)
+    def reply(self,host,path,headers,data):
+        self.assertEqual((host,path),('api.anthropic.com','/v1/messages'))
+        self.assertNotIn("Authorization",headers)
+        self.assertNotIn(ENV["MATH_KEY"],str(data))
+        self.assertNotIn("tools",data)
+        self.sent.append(data["messages"])
+        return dict(model=r.MODEL,content=[{"type":"text","text":"Untrusted"}],
+                    usage={"input_tokens":10000,"output_tokens":5000},stop_reason="end_turn")
+    def test_roundtrip(self):
+        receipt=self.open()
+        results=[]
+        called=e.perform(dict(ENV,EDITION_RECEIPT=receipt),self.packets,results.append,lambda:NOW,self.reply)
+        self.assertEqual(called,760000)
+        self.assertEqual(results[1]['estimated_micro_usd'],280000)
+        self.assertNotIn("Untrusted",str(self.sent[1]))
+        self.close(receipt,called)
+        self.assertEqual(e.previous(self.refs),(1,760000))
+        self.assertTrue(self.open().startswith("2:760000:"))
+        with self.assertRaises(ValueError):
+            self.close(receipt,called)
+    def test_fail_closed(self):
+        with self.assertRaises(ValueError):
+            e.perform(ENV,self.packets,self.fail,lambda:NOW,self.fail)
+        receipt=self.open()
+        with self.assertRaises(ValueError):
+            self.open()
+        for bad in (0,-1,e.POOL+1,"bad"):
+            with self.assertRaises(ValueError):
+                self.close(receipt,bad)
+        with self.assertRaises(ValueError):
+            e.perform(dict(ENV,EDITION_RECEIPT=receipt),self.packets,self.fail,lambda:r.EXPIRES,self.fail)
+        with self.assertRaises(ValueError):
+            e.perform(dict(ENV,EDITION_RECEIPT=receipt,GITHUB_RUN_ATTEMPT="2"),
+                      self.packets,self.fail,lambda:NOW,self.fail)
+        with self.assertRaises(ValueError):
+            e.perform(dict(ENV,EDITION_RECEIPT=receipt,GITHUB_RUN_ID="900"),
+                      self.packets,self.fail,lambda:NOW,self.fail)
+        self.close(receipt,e.POOL)
+        with self.assertRaises(ValueError):
+            self.open()
+    def test_only_one_call_fits(self):
+        self.close(self.open(),e.POOL-e.MAX_HOLD)
+        receipt=self.open()
+        amount=e.perform(dict(ENV,EDITION_RECEIPT=receipt),self.packets,lambda _:None,lambda:NOW,self.reply)
+        self.assertEqual(len(self.sent),1)
+        self.close(receipt,amount)
+        with self.assertRaises(ValueError):
+            self.open()
+    def test_bad_baseline_and_no_injection(self):
+        self.assertEqual(e.HISTORIC+e.POOL,99_000_000)
+        self.assertEqual(e.MAX_HOLD,9_800_000)
+        self.assertGreaterEqual(e.HISTORIC,r.RESERVE+sum(v for _,v in e.PRIOR)+5*e.BUFFER)
+        for spec in ("../.env","tree-and-tree","bogus","tree;ls","$var"):
+            with self.assertRaises(ValueError):
+                e.packet_list(spec)
+        self.refs[e.slot(2)]='0'*40
+        with self.assertRaises(ValueError):
+            self.open()
