@@ -14,8 +14,14 @@ fi
 export PATH="$HOME/.elan/bin:$PATH"
 lean --version | tee "$output_dir/toolchain.txt"
 git rev-parse HEAD >> "$output_dir/toolchain.txt"
-mapfile -t proof_sources < <(rg --files Extensions research/information-unification/lean \
-  -g '*.lean' | sort)
+if command -v rg >/dev/null 2>&1; then
+  mapfile -t proof_sources < <(rg --files Extensions research/information-unification/lean \
+    -g '*.lean' | sort)
+else
+  mapfile -t proof_sources < <(find Extensions research/information-unification/lean \
+    -type f -name '*.lean' | sort)
+fi
+(("${#proof_sources[@]}" > 0))
 sha256sum lean-toolchain lakefile.toml lake-manifest.json Extensions.lean \
   "${proof_sources[@]}" research/information-unification/tools/Audit.lean \
   research/information-unification/tools/check-lean.sh \
