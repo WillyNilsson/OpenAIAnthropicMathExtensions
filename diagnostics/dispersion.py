@@ -1,0 +1,200 @@
+"""Independent numerical checks of the four fixed-information constructions.
+
+Units are nats. The dimension is represented by its logarithm for the
+asymptotic table. An orthogonal projector check reconstructs the quantum
+operators separately in small dimensions. Neither replaces a proof.
+"""
+from cmath import exp as phase
+from decimal import Decimal as D, localcontext
+from math import exp, fsum, log, pi, sqrt
+from random import Random
+
+
+def require(condition):
+    if not condition:
+        raise AssertionError("dispersion cross-check")
+
+
+def root():
+    lo, hi = D(3)/4, D(4)/5
+    for _ in range(185):
+        r = (lo+hi)/2
+        if 2*r+(1-r).ln() > 0:
+            lo = r
+        else:
+            hi = r
+    return (lo+hi)/2
+
+
+def stats(pairs):
+    require(all(p>0 and t>0 for p,t in pairs))
+    require(abs(sum(p for p,_ in pairs)-1) < D('1e-49'))
+    z = [(p,t.ln()) for p,t in pairs]
+    return sum(p*v for p,v in z),sum(p*v*v for p,v in z)
+
+
+def design(model, n, alpha, p):
+    """Return masses and likelihood ratios. The total dimension is n+1."""
+    if model == 'joint':
+        r = p/alpha
+        return [(p,n*alpha*alpha/p),
+                (2*(r-p),(1-alpha)/(1-r)),(1-2*r+p,(1-2*r+p)/(1-r)**2)]
+    if model == 'pure':
+        return [(p,n/p),(1-p,1/(1-p))]
+    if model != 'mixed':
+        raise ValueError(model)
+    s = p/alpha
+    u = (s-p)/n
+    w = 1-(s-p)
+    delta = p/(w-u)
+    return [(delta*w,w*n/s),((1-delta)*w,w/(1-s)),
+            ((n-delta)*u,1-alpha),(delta*u,u/(1-s))]
+
+
+def fixed(model, m, c, r):
+    d = D(2)**m
+    n = d-1
+    if model == 'classical':
+        info,second = stats([(r,n*r),(1-r,n*(1-r)/(n-1))])
+        require(info>=c)
+        return c*second/info, c/info
+    lo, hi = D(0),min(D('0.5'),2*c/d.ln())
+    require(stats(design(model,n,r,hi))[0] >= c)
+    for _ in range(182):
+        p = (lo+hi)/2
+        i,j = stats(design(model,n,r,p))
+        if i < c:
+            lo = p
+        else:
+            hi = p
+    require(abs(i-c) < D('1e-47'))
+    return j,p
+
+
+def asymptotic_table():
+    with localcontext() as ctx:
+        ctx.prec = 63
+        c = D(1)
+        alpha = root()
+        kappa = alpha.ln() + 2*(1-alpha)
+        models = {'classical': kappa, 'pure': -c, 'mixed': kappa-1, 'joint': 2*kappa-1}
+        rows = []
+        for m in (8,16,32,64,256,1024,4096,16384):
+            row = {'m':m}
+            ld = D(m)*D(2).ln()
+            for model, target in models.items():
+                second, p = fixed(model,m,c,alpha)
+                require(second>c*c and 0<p<1)
+                shift = ld if model == 'classical' else ld + ld.ln() - c.ln()
+                residual = second/c - shift
+                row[model] = format(residual,'.6f')
+                if m >= 4096:
+                    require(abs(residual-target) < D('0.005'))
+            rows.append(row)
+        return {'critical':format(alpha,'.15f'),'kappa':format(kappa,'.15f'),
+                'capacity_nats':1,'centered_second_moments':rows,
+                'predictions':{k:format(v,'.6f') for k,v in models.items()}}
+
+def projected_operators():
+    # A Fourier simplex realizes the prescribed average. Direct matrix
+    # products verify the first two quantum moments without using the
+    # four-atom classical representation in the moment calculation.
+    cases = 0
+    for d in (4,7,13,22):
+        n = d-1
+        for frac in (0.25,0.65,0.9):
+            for mass in (0.01,0.08):
+                s = mass/frac
+                u = (s-mass)/n
+                w = 1-s+mass
+                delta = mass/(w-u)
+                q = [1-s]+[s/n]*n
+                avg = [[0j]*d for _ in range(d)]
+                checks = []
+                for x in range(d):
+                    psi = [sqrt(1-delta)] + [sqrt(delta/n)*phase(2j*pi*x*i/d) for i in range(1,d)]
+                    proj = [[v*z.conjugate() for z in psi] for v in psi]
+                    rho = [[(i==j)*u + (w-u)*proj[i][j] for j in range(d)] for i in range(d)]
+                    diff = [[(log(u)-log(q[i]))*(i==j)+log(w/u)*proj[i][j]
+                             for j in range(d)] for i in range(d)]
+                    for i in range(d):
+                        for j in range(d):
+                            avg[i][j] += rho[i][j]/d
+                    first = sum(rho[i][j]*diff[j][i] for i in range(d) for j in range(d))
+                    second = sum(rho[i][j]*diff[j][k]*diff[k][i]
+                                 for i in range(d) for j in range(d) for k in range(d))
+                    checks.append((first,second))
+                require(max(abs(avg[i][j]-(i==j)*q[i]) for i in range(d) for j in range(d)) < 1e-12)
+                with localcontext() as ctx:
+                    ctx.prec = 63
+                    i0,j0 = stats(design('mixed',D(n),D(str(frac)),D(str(mass))))
+                for first,second in checks:
+                    require(abs(first-float(i0))<1e-11 and abs(second-float(j0))<1e-11)
+                    cases += 1
+    return cases
+
+
+def tests_of_bounds():
+    rng = Random(6072026)
+    count = 0
+    tilted = 0
+    a = 0.796812130020020
+    correction = log(a) + 2*(1-a)
+    for d in (3,7,19,53,211,509,2003,8191,16001):
+        L = log(d)
+        # Uniform input, with each row a cyclic shift. Only one row
+        # needs to be evaluated. Include highly nonuniform rows.
+        for j in range(25):
+            shape = [0 if rng.random()<0.12 else exp(-rng.random()*(j+1)) for _ in range(d)]
+            shape[0] += 0.2
+            total = fsum(shape)
+            law = [v/total for v in shape]
+            c = fsum(x*log(d*x) for x in law if x)
+            second = fsum(x*log(d*x)**2 for x in law if x)
+            require(second <= (2+log(1+d))*c + 1e-10)
+            masses = [((x*log(d*x) if x else 0)-x+1/d) for x in law]
+            require(abs(fsum(masses)-c)<1e-11)
+            require(fsum(k*d*x for k,x in zip(masses,law)) <= d*c+1e-10)
+            tilted += 1
+            if L+correction-1 >= 6:
+                k = L+correction-3
+                slack = 4/k+log(k/(k-1))
+                require(second <= c*(L+correction+exp(slack)-1)+1e-10)
+                count += 1
+    return {"tilted_moment":tilted,"finite_high_information_bound":count}
+
+
+def spread():
+    # Realize the two optimal input distributions by explicit stochastic
+    # matrices on the same pair of alphabets.
+    c = log(2)
+    a = 0.796812130020020
+    cases = 0
+    for n in (6,8,16,30,64):
+        divergence = a*log(n*a)+(1-a)*log(n*(1-a)/(n-1))
+        s = c/divergence
+        require(0<s<1)
+        q = [s/n]*n+[(1-s)/2]*2
+        high = [[s*(a if x==y else (1-a)/(n-1)) for y in range(n)] + [(1-s)/2]*2
+                for x in range(n)]
+        low = [[2*v if y%2==x else 0 for y,v in enumerate(q)] for x in range(2)]
+        values = []
+        for matrix in (high,low):
+            require(all(abs(fsum(column)/len(matrix)-q[j])<1e-12
+                        for j,column in enumerate(zip(*matrix))))
+            for row in matrix:
+                require(abs(fsum(row)-1)<1e-12)
+                require(abs(fsum(t*log(t/y) for t,y in zip(row,q) if t)-c)<1e-11)
+            values.append(fsum(t*(log(t/y)-c)**2 for t,y in zip(matrix[0],q) if t))
+        require(values[0]>0 and values[1]<1e-20)
+        cases += 1
+    return cases
+
+
+def run():
+    return {"asymptotics":asymptotic_table(),"matrix_trace_pairs":projected_operators(),
+            "balanced_channels":tests_of_bounds(), "two_optimal_input_laws":spread()}
+
+
+if __name__=="__main__":
+    print(run())

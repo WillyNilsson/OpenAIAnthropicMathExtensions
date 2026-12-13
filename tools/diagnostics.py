@@ -39,6 +39,12 @@ def rows(note, report):
                 ["Constant variance family", c["constant_variance"]],
                 ["Quadratic relation family", c["quadratic_relation"]],
                 ["Rank two", c["rank_two"]]]
+    if note == "dispersion":
+        a = r["asymptotics"]
+        fields = ("classical", "pure", "mixed", "joint")
+        data = [[x["m"], *(x[k] for k in fields)] for x in a["centered_second_moments"]]
+        return [[r"$\log_2 d$", "Classical", "Pure", "Mixed", "Joint"]] + data + [
+            [r"\midrule" + "\n" + "Limit", *(a["predictions"][k] for k in fields)]]
     raise ValueError(f"No table for {note}")
 
 
@@ -82,7 +88,7 @@ def main():
     path = ROOT / "build/numbers.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(canonical(report), encoding="utf-8", newline="\n")
-    for topic in ("tree", "relay", "ports", "rectangles", "arrays", "entropy"):
+    for topic in sorted(report):
         source = ROOT / "notes" / (topic + ".tex")
         old = source.read_text(encoding="utf-8")
         new = replace_table(old, topic, report)
