@@ -1,5 +1,6 @@
 import datetime as dt
 import unittest
+from unittest.mock import patch
 from tools import referee as r
 
 NOW = r.EXPIRES - dt.timedelta(days=1)
@@ -9,6 +10,22 @@ ENV = dict(GITHUB_REPOSITORY=r.REPO, GITHUB_REF='refs/heads/main',
            GITHUB_SHA='a'*40, SLOT_TOKEN='unit-test')
 
 class Safety(unittest.TestCase):
+    @patch("http.client.HTTPSConnection")
+    def test_default_transport(self, connection):
+        client = connection.return_value
+        response = client.getresponse.return_value
+        response.status = 201
+        response.read.return_value = (b'{"ref":"refs/tags/review-budget/slot-01",'
+                                      b'"object":{"sha":"' + b'a'*40 + b'"}}')
+        self.assertEqual(r.reserve(ENV, NOW, 1), r.verify_context(ENV,NOW,1))
+        connection.assert_called_once_with("api.github.com", timeout=540)
+        client.request.assert_called_once()
+        client.close.assert_called_once()
+        response.status = 307
+        with self.assertRaisesRegex(RuntimeError, 'HTTP 307'):
+            r.reserve(ENV, NOW, 1)
+        self.assertEqual(client.request.call_count, 2)
+
     def test_denials_precede_io(self):
         for k in ('GITHUB_REF', 'GITHUB_EVENT_NAME', 'GITHUB_RUN_ATTEMPT',
                   'GITHUB_ACTOR', 'GITHUB_TRIGGERING_ACTOR','GITHUB_REPOSITORY', 'GITHUB_SHA'):

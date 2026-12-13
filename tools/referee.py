@@ -14,7 +14,6 @@ import os
 from pathlib import Path
 import re
 import sys
-import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "WillyNilsson/OpenAIAnthropicMathExtensions"
@@ -79,7 +78,7 @@ def verify_context(env, now, slot):
     return "refs/tags/review-budget/slot-%02d" % slot
 
 
-def http(host, path, headers, payload):
+def post_json(host, path, headers, payload):
     # Standard library HTTP client: exactly one POST, no redirects and no retries.
     conn = http.client.HTTPSConnection(host, timeout=540)
     try:
@@ -96,7 +95,7 @@ def http(host, path, headers, payload):
         conn.close()
 
 
-def reserve(env, now, slot, transport=http):
+def reserve(env, now, slot, transport=post_json):
     ref = verify_context(env, now, slot)
     commit = env["GITHUB_SHA"]
     # Create, never PATCH or DELETE. An existing reference makes this fail.
@@ -109,7 +108,7 @@ def reserve(env, now, slot, transport=http):
     return ref
 
 
-def review(env, now, slot, payload, transport=http):
+def review(env, now, slot, payload, transport=post_json):
     ref = verify_context(env, now, slot)
     require(env.get("SLOT_RECEIPT") == ref, "Missing current reservation")
     key = env.get("MATH_KEY", "")
