@@ -1,0 +1,7 @@
+import FluctuationExtensions
+
+#print axioms FluctuationExtensions.finite_tail_bound
+#print axioms FluctuationExtensions.finite_tail_mean_bound
+#print axioms FluctuationExtensions.scalar_linear_remainder
+#print axioms FluctuationExtensions.third_moment_remainder_bound
+#print axioms FluctuationExtensions.third_moment_mean_bound
