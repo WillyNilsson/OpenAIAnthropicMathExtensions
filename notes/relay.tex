@@ -31,7 +31,7 @@ the most incident spokes minimizes the numerator. Each tree crosses any
 such partition into $r$ blocks at least $r-1$ times.
 
 \begin{theorem}[One helper]\label{main}
-There are $k$ edge-disjoint trees connecting the terminals if and only if
+Count a helper leaf as use. There are $k$ edge-disjoint trees connecting the terminals if and only if
 $0\le k\le\tau_T$, for integer $k\ge0$. More precisely, for such $k$ put
 \[
  d(\mathcal P)=k(|\mathcal P|-1)-x(\mathcal P),\qquad
@@ -56,6 +56,35 @@ has $d=1$, and the two-block partitions have $d=0$. The interval is
 $[1,2]$. One can take a path and the three-spoke star. Alternatively,
 use the two paths $a$--$b$--$c$--$h$ and $c$--$a$--$h$--$b$.
 In the first of the latter paths $h$ is a leaf.
+
+\begin{figure}[htb]
+\centering
+\begingroup\setlength{\unitlength}{1pt}
+\newcommand{\vertices}{
+  \color{navy}
+  \put(14,14){\circle*{5}}\put(122,14){\circle*{5}}\put(68,96){\circle*{5}}
+  \put(6,5){$a$}\put(124,5){$b$}\put(65,102){$c$}
+  \put(68,42){\color{white}\circle*{12}}\put(68,42){\circle{12}}
+  \put(68,42){\makebox(0,0){\small$h$}}}
+\begin{picture}(136,120)
+  \color{accent}\linethickness{2.1pt}
+  \Line(14,14)(122,14)\Line(122,14)(68,96)
+  \color{navy}\linethickness{0.9pt}
+  \Line(14,14)(68,42)\Line(122,14)(68,42)\Line(68,96)(68,42)
+  \vertices
+\end{picture}\qquad\qquad
+\begin{picture}(136,120)
+  \color{accent}\linethickness{2.1pt}
+  \Line(14,14)(122,14)\Line(122,14)(68,96)\Line(68,96)(68,42)
+  \color{navy}\linethickness{0.9pt}
+  \Line(68,96)(14,14)\Line(14,14)(68,42)\Line(68,42)(122,14)
+  \vertices
+\end{picture}\par
+\endgroup
+\caption{Two packings in the same graph. The heavy and light edges give
+the two trees. On the left $p=1$ and edge $ac$ is unused. On the right
+$p=2$ and the helper is a leaf of the heavy tree.}
+\end{figure}
 
 \section{Proof}
 
@@ -185,7 +214,7 @@ uniform key independent of the transcript. The helper is trusted. The key
 need not be secret from it.
 
 \begin{corollary}\label{sk}
-The largest number of perfect key bits in one instance is
+For keys with alphabet $\{0,1\}^k$ the largest number of perfect key bits in one instance is
 $\lfloor\tau_T\rfloor$. For $m$ independent instances it is
 $\lfloor m\tau_T\rfloor$. Consequently packing achieves secret key
 capacity $\tau_T$ in this source model.
@@ -236,6 +265,43 @@ with this pure target. A separable instrument can announce success
 with probability $q$ and produce conditional fidelity $F$.
 Local operations and classical communication (LOCC) are allowed.
 
+\begin{lemma}[Grouped overlap, after Shekhar and Elkouss]\label{holder}
+Let $r\ge2$ groups share a product of maximally entangled edges of
+ranks $D_e$ between distinct groups. Put $D=\prod_e D_e$. The overlap
+of a trace-preserving separable output with a GHZ state of local
+dimension $d$ is at most $D^{1/(r-1)}/d$.
+\end{lemma}
+\begin{proof}
+We include the argument of \cite[Section 8]{se} specialized to these
+edges. Use product Kraus operators $K_z=\bigotimes_v K_{zv}$ with
+local output dimension $d$. For input $\Psi$ let
+$a_{zx}=|\langle x,\ldots,x|K_z\Psi\rangle|$,
+$p_z=\|K_z\Psi\|^2$ and $w_z=\prod_v\|K_{zv}\|_F^2$,
+where the subscript $F$ denotes the Frobenius norm. Normalization
+and the trace of completeness give $\sum_z p_z=1$ and
+$\sum_z w_z=D^2$.
+
+Contracting the local rows at $x$ along all edge indices gives
+\[
+        a_{zx}\le D^{-1/2}\prod_v\|\langle x|K_{zv}\|_2 .
+\]
+Indeed merge two vertices at a time, contracting all common indices
+at once. Each step is matrix multiplication after reshaping, bounded
+in Frobenius norm by the product of the two norms, or an outer product
+when no indices are shared. H\"older over $x$ now gives
+$\sum_x a_{zx}^{2/r}\le (w_z/D)^{1/r}$.
+Interpolating between this sum and $\sum_x a_{zx}^2\le p_z$ yields
+\[
+    \left(\sum_x a_{zx}\right)^2\le
+          (w_z/D)^{1/(r-1)}p_z^{(r-2)/(r-1)} .
+\]
+For $r>2$ apply H\"older to the factors
+$(a_{zx}^{2/r})^{r/(2r-2)}$ and
+$(a_{zx}^2)^{(r-2)/(2r-2)}$. At $r=2$ use the first sum alone.
+Sum over $z$ by H\"older again and divide by $d$ to bound the overlap.
+Local ancillas may be absorbed into the local maps.
+\end{proof}
+
 \begin{corollary}\label{quantum}
 The exact deterministic yield is $\lfloor\tau_T\rfloor$ under either LOCC
 or separable channels. The best deterministic score $F^*_k$ obeys
@@ -253,9 +319,8 @@ the repeated GHZ labels to a single register. This channel takes the
 ideal target to the grouped ideal target and cannot decrease fidelity.
 Internal Bell pairs are now local. Complete the instrument on failure by
 outputting a fixed local product state. The resulting deterministic
-overlap is at least $qF$. Theorem 2.2 of Shekhar and Elkouss \cite{se}
-bounds the grouped overlap using, in particular, the singleton partition
-of the groups. For $r$ blocks and $b$ crossing Bell pairs this gives
+overlap is at least $qF$. Apply Lemma~\ref{holder} to $r$ blocks with
+$D=2^b$ for $b$ crossing Bell pairs and $d=2^k$. This gives
 $qF\le2^{b/(r-1)-k}$. Minimize over the partitions.
 
 In the other direction each packed tree distributes one GHZ bit
@@ -272,8 +337,25 @@ the vanishing-error asymptotic rate likewise equals $\tau_T(s)$, evaluating
 the same minimum at real weights. Indeed concentrate each of finitely
 many edges at any strictly smaller nonnegative rate (omit zero rates),
 pack the resulting integer supplies and use continuity. Conversely,
-group as above and apply the pure-edge strong converse in \cite[Theorem
-2.2]{se}. Edge concentration also follows from the Schmidt type
+group as above. The pure-edge strong converse in
+\cite[Theorem 2.2, Eq. (17)]{se} applies to independent pure edges,
+independent copies and trace-preserving separable channels at a target
+rate strictly above the grouped strength. To see the reduction directly,
+expand the product in joint edge types. There are polynomially many types
+at fixed local dimensions. In each, the normalized state has maximally
+entangled edges of ranks given by the type class sizes. Choose a minimizing
+partition at the entropy rates. On typical types, continuity of entropy
+and the type class upper bound make the grouped overlap exponentially
+small by Lemma~\ref{holder} whenever the target rate is strictly larger.
+For clarity, the square root of the overlap for a fixed channel is the
+norm of a linear map from the input vector to the list of target
+amplitudes indexed by Kraus branches. The map is contractive. By
+Cauchy--Schwarz the squared norm for the typical superposition is at most
+the number of types times the maximum such overlap. The atypical vector
+has norm tending to zero. This proves the claimed converse, including
+possible coherence between types.
+
+Edge concentration also follows from the Schmidt type
 measurement: conditioned on an empirical type the shared labels are uniform
 on its type class, whose log size per copy converges in probability to
 $s_e$. For any smaller bit rate the uniform class can be divided into
@@ -284,9 +366,8 @@ Ishihara, Roga and Takeoka \cite[Theorems 5 and 6]{irt} give the
 terminal partition upper bound in a channel setting and solve the
 symmetric complete network with one repeater. Here the finite statement
 allows arbitrary edge multiplicities and missing edges. The two
-distillation preprints are external inputs, especially the fidelity
-converse. Independent confirmation of their full proofs is outside
-this note.
+distillation preprints supply prior results. We have given the parts
+of the overlap argument used here so that the reader can check its scope.
 
 \subsection{Prices}
 
@@ -320,6 +401,7 @@ all feasible tree removals using Pr\"ufer words. The recursion removes
 one tree when its edge support is present and looks up the resulting
 smaller inventory. The empty packing starts the recursion. It uses no
 matroid or partition inequalities on the enumeration side.
+% BEGIN CHECKED TABLE relay
 \begin{center}
 \begin{tabular}{rrrr}
 \toprule
@@ -334,9 +416,16 @@ $|T|$ & Maximum copies per pair & Graphs & Feasible triples\\
 \bottomrule
 \end{tabular}
 \end{center}
+% END CHECKED TABLE relay
 A triple consists of a labeled graph, a positive $k$ and a feasible $p$.
 The two tests agreed including on disconnected graphs. Counts are not
-a proof for arbitrary sizes. The key-capacity argument uses independent
+a proof for arbitrary sizes. As a sensitivity check, for two terminals
+with $x$ direct edges and $u,v$ spokes, forbidding helper leaves leaves
+$(x+1)(1+\min(u,v))-1$ positive choices of $(k,p)$. Summing over
+$0\le x,u,v\le5$ gives $1{,}695$ in place of $2{,}575$. This changes
+the interval but leaves the maximum $k$ unchanged.
+
+The key-capacity argument uses independent
 uniform observations. The quantum argument uses preshared pairs, a
 complete instrument for the success bound, and free local communication.
 Rare postselection at unrestricted success probability is a different

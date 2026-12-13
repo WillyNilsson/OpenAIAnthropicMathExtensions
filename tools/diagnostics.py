@@ -1,0 +1,85 @@
+"""Replay all deterministic diagnostics and check the tables embedded in TeX."""
+import argparse
+import importlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+GOLD = ROOT / "research/expected.json"
+
+
+def rows(note, report):
+    r = report[note]
+    if note == "tree":
+        table = [[r"$n$", "Equal labels", "Independent", r"One optimal $(a,b)$"]]
+        for a in r["rows"]:
+            if a["n"] in (8, 32, 128, 512, 2048, 4096):
+                table.append([a["n"], a["equal"], a["independent"], r"$(%s,%s)$" % tuple(a["split"])])
+        return table
+    if note == "relay":
+        return [[r"$|T|$", "Maximum copies per pair", "Graphs", "Feasible triples"]] + [
+            [x["terminals"], x["max_multiplicity"], x["graphs"], x["positive_graph_k_p_triples"]]
+            for x in r["cases"]] + [[r"\midrule" + "\n", "Total", r["graphs"], r["positive_graph_k_p_triples"]]]
+    raise ValueError(f"No table for {note}")
+
+
+def table_for(note, report):
+    table = rows(note, report)
+    def line(values):
+        return " & ".join(f"{x:,}" if isinstance(x, int) else x for x in values) + r"\\"
+    return "\n".join([r"\begin{center}", r"\begin{tabular}{" + "r"*len(table[0]) + "}", r"\toprule",
+                       line(table[0]), r"\midrule", *map(line, table[1:]),
+                       r"\bottomrule", r"\end{tabular}", r"\end{center}"])
+
+
+def replace_table(text, note, report):
+    left, right = "% BEGIN CHECKED TABLE " + note, "% END CHECKED TABLE " + note
+    if text.count(left) != 1 or text.count(right) != 1:
+        raise ValueError("Missing or repeated table markers")
+    prefix, end = text.split(left)
+    _, tail = end.split(right)
+    return prefix + left + "\n" + table_for(note, report) + "\n" + right + tail
+
+
+def canonical(obj):
+    return json.dumps(obj, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+
+
+def calculate():
+    result = {}
+    for path in sorted((ROOT / "diagnostics").glob("[a-z]*.py")):
+        print("Checking", path.stem, flush=True)
+        result[path.stem] = importlib.import_module("diagnostics." + path.stem).run()
+    if not result:
+        raise ValueError("Empty diagnostics directory")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--update", action="store_true", help="explicitly refresh reviewed fixtures")
+    opt = parser.parse_args()
+    report = calculate()
+    path = ROOT / "build/numbers.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(canonical(report), encoding="utf-8", newline="\n")
+    for topic in ("tree", "relay"):
+        source = ROOT / "notes" / (topic + ".tex")
+        old = source.read_text(encoding="utf-8")
+        new = replace_table(old, topic, report)
+        if opt.update and new != old:
+            source.write_text(new, encoding="utf-8", newline="\n")
+        elif new != old:
+            raise SystemExit(f"Stale table in {source.name}")
+    if opt.update:
+        GOLD.parent.mkdir(exist_ok=True)
+        GOLD.write_text(canonical(report), encoding="utf-8", newline="\n")
+    if GOLD.read_text(encoding="utf-8") != canonical(report):
+        raise SystemExit("Results differ. Inspect the diff against build/numbers.json.")
+    print("All recorded numerical checks and generated tables agree.")
+
+
+if __name__ == "__main__":
+    main()

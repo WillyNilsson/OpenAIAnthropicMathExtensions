@@ -80,17 +80,19 @@ def predicted(capacity, info, stride):
     return answer
 
 
-def exhaustive(n, base):
+def exhaustive(n, base, *, forbid_leaf=False):
     edges = list(combinations(range(n + 1), 2))
     info = cuts(n, edges)
     stride = 1 + (base - 1) * len(edges) // (n - 1)
     moves = []
     for size in (n, n + 1):
         for tree in trees(size):
+            if forbid_leaf and size > n and sum(n in e for e in tree) == 1:
+                continue
             positions = [edges.index(e) for e in tree]
             moves.append((sum(1 << i for i in positions), sum(base**i for i in positions),
                           stride + (size - n)))
-    if len(set(moves)) != n**(n - 2) + (n + 1)**(n - 1):
+    if not forbid_leaf and len(set(moves)) != n**(n - 2) + (n + 1)**(n - 1):
         raise AssertionError("Prüfer enumeration")
     reachable = []
     histogram = Counter()
@@ -103,7 +105,14 @@ def exhaustive(n, base):
             if support & mask == mask:
                 answers |= reachable[state - decrement] << increment
         reachable.append(answers)
-        prediction = predicted(capacity, info, stride)
+        if forbid_leaf:
+            if n != 2:
+                raise ValueError("the independent no-leaf formula is for two terminals")
+            x, u, v = capacity
+            prediction = sum(1 << (stride * (i + j) + j)
+                             for i in range(x + 1) for j in range(min(u, v) + 1))
+        else:
+            prediction = predicted(capacity, info, stride)
         if answers != prediction:
             raise AssertionError((n, base, edges, capacity, bin(answers), bin(prediction)))
         histogram[(answers.bit_length() - 1) // stride] += 1
@@ -117,7 +126,11 @@ def exhaustive(n, base):
 
 def run():
     rows = [exhaustive(n, b) for n, b in ((2, 6), (3, 5), (4, 3), (5, 2))]
-    return {"cases": rows, "graphs": sum(r["graphs"] for r in rows),
+    alt = exhaustive(2, 6, forbid_leaf=True)
+    if (alt["positive_graph_k_p_triples"] != 1695 or
+            alt["histogram_by_max_tree_count"] != rows[0]["histogram_by_max_tree_count"]):
+        raise AssertionError("helper leaf sensitivity")
+    return {"cases": rows, "two_terminals_no_leaf": alt, "graphs": sum(r["graphs"] for r in rows),
             "positive_graph_k_p_triples": sum(r["positive_graph_k_p_triples"] for r in rows)}
 
 

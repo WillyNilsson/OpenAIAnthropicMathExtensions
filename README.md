@@ -1,18 +1,35 @@
 # OpenAI Anthropic Math Extensions
 
-[![Research checks](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml/badge.svg)](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml)
+[![Research checks](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml/badge.svg)](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml) · [Theorem registry](docs/theorems.md) · [Numerical results](research/expected.json) · [Release manifest](papers/manifest.json)
 
-Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This repository is unaffiliated with the named labs and researchers. It investigates consequences of public work, with specific credit to each source.
+Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
 
-The first [working manuscript](notes/tree.tex) studies the cost of preparing a known pure quantum state when vertices can be supplemented by arbitrary relays. It proposes a finite-fidelity reduction and a joint second-order law. These are written research claims. [Lean](Extensions) checks the finite inequalities used in the reduction. The measurement and limit arguments are outside those declarations. No priority claim or independent human review is implied.
+## Read the notes
 
-## Replay
+| Note | Question | Materials |
+|:--|:--|:--|
+| 01 · [Tree entanglement costs beyond the entropy rate](papers/tree.pdf) | Can extra relays improve fidelity? Can identical edge spectra lead to different second-order costs? | [TeX](notes/tree.tex) · [Checks](diagnostics/tree.py) · [Reading record](reviews/tree.md) |
+| 02 · [Packing trees with one optional vertex](papers/relay.pdf) | When can a single helper realize the partition bound by integer trees, and how many trees can use it? | [TeX](notes/relay.tex) · [Checks](diagnostics/relay.py) · [Reading record](reviews/relay.md) |
 
-From a clean checkout with elan and Git installed:
+The tree note proposes a one-shot reduction and a joint Gaussian limit. The relay note connects a question posed in [2010](https://arxiv.org/abs/1008.1079) with recent results on [secret keys](https://arxiv.org/abs/2611.29616) and [GHZ distillation](https://arxiv.org/abs/2611.37558). These are research manuscripts with written proofs. Only the exact statements in the [Lean index](docs/theorems.md) have machine-checked proof status.
 
-```sh
-bash tools/lean-ci.sh
+## Reproduce the results
+
+Use a clean Linux checkout with Git, curl, Bash, and Python 3.12.14. The workflow supplies a pinned Lean installer when needed, restores the locked Mathlib imports and rebuilds the project. It uses no third-party Python packages.
+
+~~~sh
 python3 -m unittest discover -s tests -v
-```
+bash tools/lean-ci.sh
+python3 tools/diagnostics.py
+python3 tools/evidence.py
+python3 tools/papers.py --check
+bash tools/pdf-ci.sh
+~~~
 
-The script restores the locked Mathlib imports, builds this repository, audits compiled constants and runs Lean's kernel on the combined module with `--fresh`. The [optional second reader](docs/referee.md) cannot mark a result verified.
+* **Proofs.** The [build](.github/workflows/verify.yml) treats Lean warnings as errors, inspects the compiled declarations and replays the combined module and its imports in a fresh kernel environment. Only standard Lean axioms are admitted. No project object files are downloaded.
+* **Diagnostics.** Independent algorithms check the examples and regenerate tables in memory. CI rejects differences from reviewed data. The graph test enumerates 107,658 labeled multigraphs with two through five terminals, plus a separate test under a different helper convention.
+* **Registry.** Every public Lean theorem has one record. Missing or extra declarations, unregistered modules, cycles, and unsupported status upgrades fail the build. The compiled type defines the scope of each formal claim.
+* **Manuscripts.** The generator combines the [common preamble](tools/preamble.tex), TeX bodies, current audited names, and claim metadata. CI checks the source and release hashes, compiles separate fresh PDFs with Tectonic, and checks the final logs. The OS and font bundle may affect binary PDF bytes. The release manifest attests the checked-in bytes. The workflow artifact contains the freshly generated copies and their own digests.
+* **Second reading.** The [optional Claude reviewer](docs/referee.md) needs a separate manual dispatch. Model feedback has no route to a verified status.
+
+For a reviewed change, use `python3 tools/diagnostics.py --update` only after inspecting the changed numbers. Run `python3 tools/evidence.py --update` after the proof build to refresh the index. Assemble with `python3 tools/papers.py`, typeset and inspect the pages, then use `python3 tools/papers.py --publish` to update the same current PDFs and manifest. These commands do not push changes.

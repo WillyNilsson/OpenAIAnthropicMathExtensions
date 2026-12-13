@@ -276,6 +276,42 @@ $\log\Phi$ makes equal offsets optimal (differentiate twice and use
 $x\Phi(x)+\Phi'(x)>0$, obtained by integrating $\Phi$).
 Thus the two edge spectra agree but the optimal second-order prices differ.
 
+\subsection{Integer check at ninety percent fidelity}
+For $n$ copies, strings of Hamming weight $j$ have probability
+$3^{n-j}/4^n$ each. Let $M_n(b)$ be the sum of the $2^b$ largest
+integer numerators. These are obtained from binomial layer counts with
+a partial last layer, so no numerical logarithms enter the thresholds.
+In the equal-label case the optimum is the smallest $2b$ with
+$10M_n(b)\ge 9\cdot 4^n$. In the independent case minimize $a+b$ with
+$10M_n(a)M_n(b)\ge 9\cdot16^n$. Both budget coordinates can be limited
+to $[0,n]$. Each must itself achieve the marginal threshold. For each
+eligible first coordinate the least feasible second coordinate can only
+decrease, giving a linear scan after computing the table. The displayed
+splits choose the smallest first coordinate among optimizers.
+
+% BEGIN CHECKED TABLE tree
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Equal labels & Independent & One optimal $(a,b)$\\
+\midrule
+8 & 14 & 15 & $(7,8)$\\
+32 & 56 & 58 & $(28,30)$\\
+128 & 220 & 223 & $(111,112)$\\
+512 & 860 & 870 & $(433,437)$\\
+2,048 & 3,390 & 3,410 & $(1704,1706)$\\
+4,096 & 6,744 & 6,774 & $(3384,3390)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE tree
+
+The columns are total Bell pairs on two unit edges. At $n=4096$ the
+difference is $30$ pairs. The Gaussian formula predicts a leading
+difference of approximately $0.48133\sqrt n$. The finite computation
+tests the example directly. It does not test the discontinuous spectral
+limit for general noncommuting states.
+
 \section{Scope}
 The main results here are written proofs offered for scrutiny. They
 require a fixed finite target, a fixed finite tree, and free local
