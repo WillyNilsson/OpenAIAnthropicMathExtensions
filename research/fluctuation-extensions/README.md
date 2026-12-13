@@ -98,6 +98,16 @@ systems. The moment version remains available under its explicit hypotheses.
 Read [the local-interaction proof, quantum counterexamples and scaling
 results](LARGE_SYSTEMS_AND_LOCAL_INTERACTIONS.md).
 
+## 2a. Thermal continuation: canonical control and energy conservation
+
+The focused follow-up manuscript is [Sharp interaction bounds for ordinary and canonical information fluctuations](https://github.com/WillyNilsson/thermal-information-fluctuations). It supplies three complementary results:
+
+- For arbitrary faithful bipartite quantum Gibbs states, the **canonical** mutual-information variance obeys the sharp interaction-only bound. This uses operator Jensen and the established BMV representation; no conservation assumption or bound on local energy widths is needed.
+- If the state commutes with a faithful product reference, the same sharp coefficient controls **ordinary conditional-information** variance, including fully quantum conditioning systems. Exactly energy-conserving Gibbs interactions satisfy the hypothesis.
+- Faithful **separable** two-qubit Gibbs states can have interaction, every fixed commutator order and every fixed imaginary-time-window norm tending to zero while ordinary V/I diverges and canonical V/I tends to two. Their absolute moments still vanish. Marginals stay fixed only within each fixed-background perturbation family.
+
+Read the [canonical proof](CANONICAL_INTERACTION_BOUND.md), [conservation theorem and stronger obstruction](ENERGY_CONSERVATION_AND_OBSTRUCTION.md), and [cross-thread interface](RESEARCH_INTERFACE.md). These quantum results remain written proofs. The actual finite classical Gibbs theorem is now proved in [ClassicalInteraction.lean](formal/FluctuationExtensions/ClassicalInteraction.lean), including normalization and actual marginals; its sharpness limit remains written.
+
 ## 3. Large systems and operational reliability
 
 For independent copies, I_n=nI, V_n=nV and C_n=nC for the entire cut
