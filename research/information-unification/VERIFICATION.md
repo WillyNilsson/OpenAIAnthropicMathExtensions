@@ -183,7 +183,8 @@ M_t\le1+C\frac{d^{1+t}-(1+t)d+t}{d\log d-d+1},
 \qquad d=\min(|X|,|Y|).
 $$
 
-Zero capacity is handled separately by the proof and gives moment one.
+The displayed quotient is used for $d\ge2$. Zero capacity, including the
+case $d=1$, is handled separately by the proof and gives moment one.
 Zero likelihood cells and unused symbols are retained correctly. The
 fractional branch proves both remainder representations by real Stieltjes
 integrals, establishes their integrability, and derives the affine majorant

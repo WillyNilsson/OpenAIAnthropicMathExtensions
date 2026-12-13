@@ -114,7 +114,7 @@ upper coefficient, retain their written-proof status.
 For a classical channel used at capacity, write
 $R=W(y\mid x)/q(y)$ and $M_t=\mathbb E R^t$. These moments give more
 weight to unusually informative events as $t$ grows. For a channel with
-at most $d$ inputs and outputs, capacity $C$ in nats, and $0<t\le1$,
+at most $d$ inputs and outputs, with $d\ge2$, capacity $C$ in nats, and $0<t\le1$,
 
 $$
 M_t\le1+C\frac{d^{1+t}-(1+t)d+t}{d\log d-d+1}.
