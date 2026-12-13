@@ -35,8 +35,11 @@ def appendix(data, note):
                 # Always extract names and scope from the current kernel audit.
                 require(entry["statement"], "Missing declaration")
                 desc.append(r"\texttt{" + safe(entry["name"].removeprefix("Extensions.")) + "}")
+            items = ", ".join(desc)
+            if len(desc) > 1:
+                items = items.replace(".", r".\allowbreak{}").replace(r"\_", r"\_\allowbreak{}")
             body += [r"\par\href{" + URL + "/blob/main/docs/theorems.md#claim-" + k + r"}{\textbf{" +
-                     safe(c["title"]) + r".}} " + ", ".join(desc) + ". " + safe(c["scope"])]
+                     safe(c["title"]) + r".}} " + items + ". " + safe(c["scope"])]
     else:
         body.append("The arguments in this note are written proofs. No theorem in this "
                     "note has been checked end to end by a proof assistant.")

@@ -26,6 +26,10 @@ def rows(note, report):
         return [[r"$|T|$", "Inventories", "Admitting a tree", r"Positive $(\text{inventory},k,p)$"]] + [
             [x["terminals"], x["instances"], x["connected"], x["positive_instance_k_p_triples"]]
             for x in r["exhaustive"]]
+    if note == "rectangles":
+        return [["Field size", "Order", "Matrices", "Shapes", "Weighted cases"]] + [
+            [x["field_size"], x["order"], x["matrices"], x["shapes"], x["matrices"]*x["shapes"]]
+            for x in r["compressed"]]
     raise ValueError(f"No table for {note}")
 
 
@@ -69,7 +73,7 @@ def main():
     path = ROOT / "build/numbers.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(canonical(report), encoding="utf-8", newline="\n")
-    for topic in ("tree", "relay", "ports"):
+    for topic in ("tree", "relay", "ports", "rectangles"):
         source = ROOT / "notes" / (topic + ".tex")
         old = source.read_text(encoding="utf-8")
         new = replace_table(old, topic, report)

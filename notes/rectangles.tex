@@ -1,0 +1,534 @@
+\begin{abstract}
+Let the ones of a zero-one matrix form disjoint rectangles with disjoint
+row sets and disjoint column sets. We charge the real rank of an integral
+approximation, allowing free entrywise corrections divisible by an integer
+$M\ge2$. The full squared Frobenius error curve is unchanged: keeping the
+largest rectangles is optimal. We prove this finite statement in Lean.
+Allowing a denominator $a$ changes the answer. We bound the resulting
+gain even for unequal rectangles. For binary tensors with such flattenings
+along a tree, the estimate gives a joint second-order cost formula for
+independent copies. The proof uses a single bounded weight per supported
+cell to avoid multiple counting across cuts.
+\end{abstract}
+
+\section{An arithmetic rank question}
+
+In its December 2026 manuscript on arithmetic tensor geometry, OpenAI
+\cite{atg} gives a rank lower bound for products of shared indices with
+two errors, a norm error and an unrestricted divisible error. We study
+the matrix question in that argument. We also ask how this obstruction
+behaves when several cuts must be approximated simultaneously. We do
+not use a spectral-system existence theorem or a bound on trace sums.
+
+Let $Y$ be the indicator of a union of $r$ nonempty rectangles
+$A_i\times B_i$ with $A_i$ pairwise disjoint and $B_i$ pairwise
+disjoint. Zero rows and columns are allowed. Write
+\[
+ h_i=|A_i|,\quad k_i=|B_i|,\quad p_i=h_i k_i,\quad
+ W=\|Y\|_F^2=\sum_i p_i.
+\]
+Use $p_{(1)}\ge\cdots\ge p_{(r)}$ for sorted areas.
+For integers $a\ge1$ and $M\ge2$ write
+\[
+              Y=Z+M G+E,\qquad
+       aZ,\ G\text{ integral},\qquad \operatorname{rank}_{\mathbb R} Z\le R.
+\]
+The rank of $G$ is arbitrary. Denote the minimum $\|E\|_F^2$ by
+$D_{a,M}(R)$. The minimum exists since the squared errors are nonnegative
+multiples of $1/a^2$. For $t\ge0$ put
+\[
+ P(t)=\sum_{j=1}^r p_{(j)}\min\{1,\max(0,t-j+1)\}.
+\]
+Thus $P$ linearly interpolates the prefix sums and saturates at $W$.
+
+\begin{theorem}[Integral optimum]\label{integer}
+For every $R\ge0$ integral and every $M\ge2$,
+\[
+                 D_{1,M}(R)=W-P(R).
+\]
+In particular a free correction of arbitrary size and rank buys no
+improvement over ordinary truncated singular value approximation.
+\end{theorem}
+
+Indeed the nonzero singular values of $Y$ are $\sqrt{p_i}$ by
+orthogonality of the row and column supports. The point requiring proof
+is that the divisible term cannot bypass this obstruction.
+
+\begin{theorem}[Denominator bound]\label{rational}
+Let natural logarithms be denoted by $\ln$, and put
+\[
+            K=K(a,M)=\frac{\ln(Ma)}{\ln(M/2)+1/4}.
+\]
+Then $W-P(KR)\le D_{a,M}(R)\le W-P(R)$.
+\end{theorem}
+
+The second theorem can lose a constant factor even for $a=1$, where
+Theorem~\ref{integer} is sharper. The proof for $a>1$ also gives the
+localized estimate needed for a joint limit.
+
+\section{A triangular minor proves the integral case}
+
+\begin{proof}[Proof of Theorem~\ref{integer}]
+Keeping any $R$ largest rectangles (all if $R\ge r$) and setting
+$G=0$ gives the upper bound. Each rectangle is an outer product.
+
+Order the blocks by nondecreasing \emph{row count} $h_i$, breaking
+ties arbitrarily. In each $A_i$ choose a row $u_i$ minimizing its entire
+squared error. For a column $v$ give it the charge
+\[
+                        c_v=\sum_i h_i |E_{u_i v}|^2 .
+\]
+Then $\sum_v c_v\le \|E\|_F^2$. Call $j$ retained if some $v_j\in B_j$
+has $E_{u_i v_j}=0$ for every $i\ge j$. If $j$ is omitted, every
+$v\in B_j$ has a nonzero integral error in some selected row of index
+$i\ge j$. Hence $c_v\ge h_i\ge h_j$. Omitted blocks therefore cost at
+least the sum of their areas.
+
+On the retained rows and columns, $Z$ is upper triangular modulo $M$
+with diagonal one. Its corresponding square minor has determinant
+congruent to one modulo $M$, hence nonzero over the reals. This works
+for composite moduli as well. At most $R$ blocks can be retained.
+\end{proof}
+
+The proof in \texttt{Extensions.Rectangle.integer\_optimum} uses a
+finite subset with at most $R$ indices and a bound on the omitted area.
+Ordering by row count affects the certificate. Maximizing the retained
+area at fixed cardinality amounts to sorting by area. The formal theorem
+expresses the exact decision problem for each integral error budget.
+It does not rely on a singular value decomposition.
+
+\section{An estimate invariant under diagonal similarity}
+
+\begin{lemma}\label{diag}
+Suppose $I_m=Z_0+MG_0+E_0$ with $aZ_0,G_0$ integral and
+$\operatorname{rank}Z_0\le R$. For every invertible positive diagonal $D$,
+\begin{equation}\label{potential}
+                  m-\|D E_0 D^{-1}\|_F^2\le K R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $B=I_m-E_0$. Let $\lambda_1,\ldots,\lambda_s$ be its nonzero
+complex eigenvalues with algebraic multiplicities, $t_i=|\lambda_i|$.
+The product of these eigenvalues, up to sign, is a nonzero characteristic
+coefficient, hence up to sign the sum of the principal minors of order
+$s$. The empty product convention covers $s=0$.
+
+Expand each such determinant in its rows, choosing $j$ rows from $Z_0$
+and $s-j$ from $M G_0$. For $j>R$ the term vanishes. Otherwise the
+term belongs to $M^{s-j}a^{-j}\mathbb Z\subseteq
+M^{s-R}a^{-R}\mathbb Z$, since $(Ma)^{R-j}$ is an integer. The sum of
+minors, being nonzero, has modulus at least $M^{s-R}a^{-R}$, and
+\begin{equation}\label{logs}
+                  \sum_{i=1}^s\ln(M/t_i)\le R\ln(Ma).
+\end{equation}
+Here the characteristic coefficient, rather than a particular minor,
+allows arbitrary similarities.
+
+The scalar inequality
+\[
+  \ln(M/t)\ge(\ln(M/2)+1/4)(2t-t^2),\qquad t>0,
+\]
+follows from $\ln(2/t)\ge 1-t/2$, the identity
+$1-t/2-(2t-t^2)/4=(t-2)^2/4$, and $2t-t^2\le1$.
+By unitary triangularization of $D E_0 D^{-1}$,
+\[
+ m-\|D E_0 D^{-1}\|_F^2
+   \le\sum_{i=1}^s(1-|1-\lambda_i|^2)
+   \le\sum_{i=1}^s(2t_i-t_i^2).
+\]
+Combining with \eqref{logs} proves the assertion. The argument does
+not require a diagonalizable matrix or equal rank and nonzero eigenvalue count.
+\end{proof}
+
+\section{Localizing the gain}
+
+For a supported cell $(u,v)$ define $g_{uv}=(1-|E_{uv}|^2)_+$.
+Let $G_i^+=\sum_{(u,v)\in A_i\times B_i}g_{uv}$, and let
+$L=\sum_{Y_{uv}=0}|E_{uv}|^2$ be the off-support loss. Then
+\begin{equation}\label{gain}
+     0\le G_i^+\le p_i,\qquad
+     W-\|E\|_F^2\le\sum_i G_i^+-L .
+\end{equation}
+
+\begin{lemma}[Weighted sampling]\label{sampling}
+For $0\le t_i\le1$,
+\[
+ \sum_i \frac{t_i}{p_i}G_i^+
+     \le KR + \sum_{i\ne j}\frac{t_it_j}{\sqrt{p_i p_j}}
+                            \sum_{A_i\times B_j}|E_{uv}|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Independently in each block sample one cell $(u_i,v_i)$ uniformly.
+Retain its index when $|E_{u_i v_i}|<1$ and an independent coin of
+probability $t_i$ succeeds. On the retained indices the chosen rows
+and columns restrict $Y$ to an identity matrix. Apply
+Lemma~\ref{diag} with $D_{ii}=(h_i/k_i)^{1/4}$, indexed by this subset.
+The left side of \eqref{potential} is the sum of the selected diagonal
+gains minus the scaled off-diagonal squared errors. The diagonal terms
+have exactly the expectations on the left in the claim.
+
+For an off-diagonal term, discard both tests on the diagonal errors
+when upper bounding its expectation, but keep the independent coins.
+The row $u_i$ and column $v_j$ for $i\ne j$ were sampled independently.
+The resulting coefficient is
+\[
+        \frac{t_it_j}{h_i k_j}\,\frac{D_{ii}^2}{D_{jj}^2}
+                      =\frac{t_it_j}{\sqrt{p_i p_j}}.
+\]
+Rectangles $A_i\times B_j$ with $i\ne j$ are disjoint and off support.
+This argument permits arbitrary correlation of the errors as fixed
+entries of the approximation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rational}]
+For $u>0$ take $t_i=\min(1,p_i/u)$. Then
+$t_i/\sqrt{p_i}\le1/\sqrt{u}$. Multiplying Lemma~\ref{sampling} by $u$
+gives
+\[
+             \sum_i \min(1,u/p_i)G_i^+\le u K R + L .
+\]
+The remaining fraction of the gains is at most $\sum_i(p_i-u)_+$.
+Use \eqref{gain} and minimize over $u>0$:
+\[
+    W-\|E\|_F^2\le \inf_{u>0}
+        \left(u K R+\sum_i(p_i-u)_+\right)=P(KR).
+\]
+For the last equality order the areas and use the slope on each interval
+between consecutive areas, taking $u\downarrow0$ if $KR\ge r$. Keeping
+whole rectangles proves the other bound.
+\end{proof}
+
+\begin{corollary}[Small blocks]\label{small}
+For every $u>0$ and $0<\theta\le1$,
+\[
+           \sum_{i:p_i\le u}G_i^+
+                 \le KR\,u/\theta+\theta L .
+\]
+\end{corollary}
+\begin{proof}
+In the sampling lemma put $t_i=\theta p_i/u$ on the indicated blocks,
+zero elsewhere. Then $t_it_j/\sqrt{p_i p_j}\le\theta^2/u$. Multiply
+by $u/\theta$.
+\end{proof}
+
+\section{Comparison, examples and a scaling obstruction}
+
+If all areas are equal, writing $\epsilon=\|E\|_F/\sqrt W<1$ gives
+$R\ge (1-\epsilon^2)r/K$. At $M=2^q$, $a=2^b$ this reads
+\[
+  R\ge(1-\epsilon^2)r\,
+                 \frac{q-1+1/(4\ln 2)}{q+b}.
+\]
+It stays positive as a fraction of $r$ for every fixed $\epsilon<1$
+and fixed $q,b$. At small errors the separate minor estimate of
+\cite{atg} can be stronger.
+
+In the equal-shape case the latter estimate admits a small refinement.
+Choose one row and column per block uniformly. With equal $h_i$ and
+equal $k_i$ the expected squared norm of the restricted error is at
+most $\epsilon^2 r$. Fix such a restriction and write $s$ for the
+rank of $B=I-E_0$. The kernel consumes $r-s$ units of squared error,
+so $s\ge(1-\epsilon^2)r$. On its orthogonal complement the remaining
+squared error is at most $s-(1-\epsilon^2)r\le\epsilon^2s$. Hence
+$\|B\|_F\le(1+\epsilon)\sqrt{s}$. A nonzero $s$-minor has modulus at
+most $(1+\epsilon)^s$ by the arithmetic-geometric mean inequality for
+squared singular values, and at least $M^{s-R}a^{-R}$ by row expansion.
+Thus
+\[
+         R\ge(1-\epsilon^2)r
+                   \frac{\ln M-\ln(1+\epsilon)}{\ln(Ma)} .
+\]
+This substitutes $\epsilon$ for the larger
+$\epsilon/\sqrt{1-\epsilon^2}$ in the logarithmic penalty of the
+matrix estimate of \cite{atg}. The two estimates can be combined by
+taking the larger on their common domain.
+
+For a concrete failure of the integral answer at larger denominators
+let $Y=I_m$ and $Z_{ij}=M^{j-i}$ for $1\le i,j\le m$. This is an outer
+product with $a=M^{m-1}$. Cancel its strictly upper triangular part
+by $M G$. The squared error is
+\[
+                \sum_{j=1}^{m-1}(m-j) M^{-2j} .
+\]
+For $m=2$, $M=8$ this is $1/64$, against the integral rank-one
+optimum $1$. As $M$ grows with $m$ fixed, the error tends to zero
+while $K(M^{m-1},M)\to m$. Thus the leading dependence on the ratio
+of logarithms cannot simply be dropped.
+
+\section{Several cuts of a binary tensor}
+
+Fix a finite tree with $m\ge1$ edges, a finite alphabet at each vertex
+(a singleton suffices at a relay), and a nonempty set $\mathcal C$ of valid
+labelings. Set $Y=\mathbf 1_{\mathcal C}$, $W=|\mathcal C|$. Assume
+each edge flattening has the disjoint-rectangle property. All subsequent
+logarithms are base two. A uniformly chosen valid word determines a
+rectangle label $J_e$ at each cut. Its probability at label $i$ is
+$p_{e,i}/W$, the area fraction. Define
+\[
+           I_e=-\log\Pr(J_e),\qquad H_e=\mathbb E I_e,
+\]
+where the probability is evaluated at the sampled label. All $I_e$ are
+evaluated on the \emph{same} word.
+
+For an integer vector $b\ge0$, let $F(b)$ denote the best arithmetic score
+\[
+               1-\|E\|_F^2/W
+\]
+over decompositions $Y=Z+MG+E$ as above with edge flattening ranks
+of $Z$ at most $2^{b_e}$. The denominator constraint is on entries
+of $Z$. The same $Z,G,E$ apply at every edge. The zero approximant gives
+score zero. This is a relative squared-error score, not quantum fidelity.
+
+\begin{theorem}[Simultaneous windows]\label{windows}
+For every $\gamma\ge0$ and $0<\theta\le1$,
+\begin{equation}\label{sandwich}
+ \Pr[I\le b]\ \le\ F(b)\ \le\
+ \Pr[I\le b+\gamma\mathbf 1]
+            + m\left(K\,2^{-\gamma}/\theta+\theta\right).
+\end{equation}
+The lower bound uses a zero-one approximation with integral local tree
+factors. The upper bound needs only the simultaneous rank bounds.
+\end{theorem}
+\begin{proof}
+Root the tree. For a subtree assignment its \emph{residual} is the binary
+function of outside labels given by the corresponding row of $Y$.
+Up to transposing the cut, the nonzero residuals are in bijection
+with the rectangles: rows within a rectangle are identical, and distinct
+nonzero rows have disjoint support.
+
+At edge $e$ retain only nonzero residuals whose probability is at least
+$2^{-b_e}$. There are at most $2^{b_e}$. A parent can compute the next
+residual from its own symbol and the incoming child residuals. Indeed,
+replacing a child assignment by any representative with the same residual
+leaves the indicator unchanged for every outside assignment. Make these
+replacements one child at a time. A zero residual can never extend to a
+valid word. These observations define a deterministic bottom-up computation
+which rejects whenever a needed residual is zero or discarded, and tests
+the final indicator at the root.
+
+Turn this computation into a tree tensor by indexing bonds by the retained
+residuals. A local factor is one precisely for a permitted transition,
+and zero otherwise. A rejected transition contributes no term, so no
+extra rejection index is needed. If a list is empty, the zero tensor
+suffices. Each accepted assignment has exactly one surviving internal
+labeling. The resulting integer tensor is the indicator of valid words
+passing all tests, and cutting a bond bounds its flattening rank by
+the bond size. Put $G=0$. This proves the lower bound.
+
+For the converse take an optimal approximation, so
+$\|E\|_F^2\le W$. On each valid word $x$ use the \emph{same} gain
+$g(x)=(1-|E_x|^2)_+$ at every cut. It lies between zero and one and
+its sum is at least $WF(b)$. At edge $e$, labels with
+$I_e>b_e+\gamma$ lie in rectangles with area at most
+$u=W2^{-b_e-\gamma}$. By Corollary~\ref{small} their total gain is at
+most $W(K2^{-\gamma}/\theta+\theta)$. The gain on a union is bounded
+by the sum of those bounds because gains are nonnegative. On the
+remaining words it is at most their count. Divide by $W$. Clipping
+the gains before summing is essential: a word with large error could
+otherwise contribute a negative value on several tails.
+\end{proof}
+
+\subsection{The cost of independent copies}
+
+Let $Y^{\otimes N}$ use the same tree with the $N$ labels at each vertex
+grouped. Products of rectangles again give rectangles. The new
+information vector is $S_N=\sum_{\nu=1}^N I^{(\nu)}$ for independent
+copies of the joint vector above. Fix positive lengths $\ell_e$ and
+$0<\eta<1$. Let $C_N(\eta)$ be the minimum of $\sum_e\ell_e b_e$ at
+score at least $\eta$. Allow a common denominator $a_N$ and modulus $M_N$
+depending on $N$, with $K_N=K(a_N,M_N)$.
+Let $V$ be the covariance of $I$, and $Z_{\rm G}$ a centered Gaussian
+with covariance $V$, including singular cases. Put
+\[
+       D_\eta=\min\{\ell\cdot z:\ \Pr[Z_{\rm G}\le z]\ge\eta\}.
+\]
+
+\begin{theorem}[Quantitative joint expansion]\label{limit}
+For fixed tree and fixed nonempty support as above,
+\[
+ C_N(\eta)=N\ell\cdot H+\sqrt N\,D_\eta+
+                 O\!\left(\log(N+1)+\log K_N\right).
+\]
+In particular $\log K_N=o(\sqrt N)$ suffices for the stated
+second-order coefficient. The conclusion also holds if the approximating
+$Z$ must itself have a tree representation by zero-one local factors.
+\end{theorem}
+\begin{proof}
+The Gaussian minimum exists: each marginal bounds its offset below,
+the feasible region is closed by continuity of probability from above
+using coordinatewise upper envelopes, and positive lengths give bounded
+sublevel sets there. A sufficiently large common offset is strictly
+feasible. A constant coordinate requires a nonnegative offset.
+
+Let $B(z)=\Pr[Z_{\rm G}\le z]$. Uniformly for all $z$,
+\[
+ \left|\Pr\left[(S_N-NH)/\sqrt N\le z\right]-B(z)\right|
+                  \le c/\sqrt N.
+\]
+To see this restrict to the range of $V$ and whiten there. Centered
+summands lie in this range almost surely, have finite third moment and
+give identity covariance after whitening. Orthants pull back to convex
+sets, so the multivariate Berry--Esseen bound \cite[Theorem 1.1]{raic}
+applies, with the normalization by $\sqrt N$ understood. If the range
+has dimension zero the comparison is exact.
+
+We use $D_{\eta+v}=D_\eta+O(|v|)$ locally. In fact $B$ is log-concave
+by Pr\'ekopa's marginal theorem \cite{pre}, applied to the Gaussian
+density on its support times the indicator of $\{(x,z):x\le z\}$.
+Consequently $s\mapsto D_{\exp(s)}$ is convex for $s<0$, by mixing
+feasible points. This finite convex function is locally Lipschitz.
+This reasoning allows flat coordinates and exact linear dependences.
+
+Use an optimizer at probability $\eta+(c+1)/\sqrt N$ for all large
+$N$. Round $NH+\sqrt N z$ up componentwise. The budgets are
+nonnegative for large $N$ by the marginal lower bounds (entropy zero
+implies a constant label). The left side of \eqref{sandwich} gives
+score at least $\eta$. This proves the upper cost bound with $O(1)$
+remainder.
+
+For the converse take $\theta=1/\sqrt N$ and
+$\gamma=\log(K_N N)$, which is nonnegative. The additive error on
+the right of \eqref{sandwich} is $2m/\sqrt N$. Thus any feasible
+budget gives Gaussian probability at least
+$\eta-(c+2m)/\sqrt N$ at $z=(b+\gamma\mathbf 1-NH)/\sqrt N$.
+Use the local Lipschitz bound and subtract $\gamma\sum_e\ell_e$
+from the resulting cost inequality. The lower construction already
+uses only zero-one local factors.
+\end{proof}
+
+\subsection{Two examples}
+
+At the three vertices of a path put symbols $(x,r,y)$, where
+$r=(i,j)$ ranges over $\{1,2,3,4\}^2$. Require $x=\mathbf1_{i=1}$.
+Set $y=x$ in the first example, and $y=\mathbf1_{j=1}$ in the second.
+The two cuts have rectangle areas $12,4$ in both examples. At unit
+lengths the first-order costs agree. The second-order coefficients are
+\[
+  2\sigma\Phi^{-1}(\eta)
+      \quad\text{and}\quad
+  2\sigma\Phi^{-1}(\sqrt\eta),\qquad
+  \sigma=\frac{\sqrt3}{4}\log 3 .
+\]
+Here $\Phi$ is the standard normal distribution function. In the first
+case the two information variables coincide. In the second they are
+independent and the concavity of $\ln\Phi$ makes equal offsets optimal.
+Thus a fixed precision denominator and unrestricted divisible correction
+retain a dependence on the correlations between the cut labels. The
+example has the same joint information variables as the two leaf
+examples in our companion note \cite{tree}, under a different score.
+
+For a second family let $\mathcal C$ be a subgroup of a product of
+finite groups, with any coset allowed. For every bipartition it gives
+a regular union of rectangles. Indeed if $(a,b),(a',b),(a,b')$ are in
+the subgroup, so is $(a',b)(a,b)^{-1}(a,b')=(a',b')$. Intersecting
+row supports coincide. Translations within the subgroup act transitively
+on the occupied rows and on the occupied columns, so the rectangle
+shapes are equal. Translating to a coset simply permutes local labels.
+Writing $S$ for one side of the cut gives
+\[
+        r_S=\frac{|\pi_S\mathcal C|\,|\pi_{S^c}\mathcal C|}
+                    {|\mathcal C|}.
+\]
+All information coordinates are constant. The exact integral bound
+and the denominator estimate apply simultaneously. This reasoning
+does not require commutativity of the groups. We infer no uniqueness
+statement about spectral functionals for nonabelian codes.
+
+\section{Spatial cost of one tensor network}
+
+Place the external vertices at points of Euclidean space. For a standard
+Gaussian vector $u$, split the terminals at the threshold $s$ of
+$u\cdot x$. Write $A=A(u,s)$ for one side. Assume the disjoint-rectangle
+property for the nontrivial cuts so obtained. Define
+\[
+  \mathcal W(f)=\sqrt{\pi/2}\ \mathbb E_u
+       \int_{\mathbb R} f(A(u,s))\,ds
+\]
+for cut functions zero on trivial cuts. This is a finite positive linear
+combination of cut values, since the total measure of nontrivial cuts is
+at most a constant times $\mathbb E\|u\|$ times the diameter. On each
+cut let $H(A),V(A)$ be the mean and variance of the information of
+the rectangle label, taking both zero on trivial cuts.
+
+\begin{corollary}\label{geometry}
+Suppose a single tensor network with bond dimensions $d_{vw}$ and
+possibly extra Euclidean vertices realizes $Z$ at score at least
+$\eta$ for $Y^{\otimes N}$. At fixed terminal locations,
+\[
+ \sum_{vw} \|v-w\|\log d_{vw}
+    \ \ge\ N\mathcal W(H)
+         +\sqrt N\,\Phi^{-1}(\eta)\mathcal W(\sqrt V)
+         -O\!\left(\log(N+1)+\log K_N\right).
+\]
+Here $v,w$ in distances denote the locations of the bond endpoints.
+\end{corollary}
+\begin{proof}
+Expand the network over all crossing bond labels to bound the rank at
+each cut by the product of crossing dimensions. Apply the one-edge
+converse of Theorem~\ref{limit}, grouping all alphabets on each side.
+Rounding a log rank up costs at most one. The error constants can be
+chosen uniformly over the finitely many terminal splits. Integrate and
+use $\sqrt{\pi/2}\,\mathbb E|u\cdot(v-w)|=\|v-w\|$ for each bond.
+\end{proof}
+
+For the group examples this recovers the integrated log rank as the
+leading coefficient, with no fluctuation term. For a binary shared
+index on three points that coefficient is half their perimeter. This
+follows by writing the range of three real projections as half the sum
+of their three pairwise absolute differences. The Gaussian integration
+and the abelian-code context come from \cite{atg}. Our corollary
+concerns one network. The maximizing term of a sum of networks could
+depend on the cut. The corollary does not establish a bound on the
+largest individual cost in such a sum.
+
+\section{Checks and scope}
+
+An independent finite test reduces matrices over the fields of two and
+three elements. It computes ranks by row reduction and checks the
+Hamming losses for unequal row and column multiplicities. Repeated
+target rows can be replaced in the candidate by a least erroneous row
+from the same class. This cannot increase field rank or Hamming loss.
+Then repeat for columns. Thus block-constant enumeration suffices to
+check the rank-budget optimum over each field. For each rank the
+truncated diagonal candidate also attains that rank.
+
+% BEGIN CHECKED TABLE rectangles
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Field size & Order & Matrices & Shapes & Weighted cases\\
+\midrule
+3 & 3 & 19,683 & 2 & 39,366\\
+2 & 4 & 65,536 & 3 & 196,608\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE rectangles
+
+The test also constructs the rank-one escapes at three moduli and checks
+all three cuts of the subgroup
+$\{(s,t,\operatorname{parity}(s)+\operatorname{parity}(t))\}$
+of $S_3\times S_3\times\mathbb Z/2$ and a coset. It does not certify the
+spectral or asymptotic arguments. The Lean proof of Theorem~\ref{integer}
+works directly over integral matrices at arbitrary modulus.
+
+\begin{thebibliography}{9}
+\bibitem{atg} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L457-L518}
+{Arithmetic tensor geometry}, manuscript dated December 9, 2026.
+See the theorem on rank under a norm error and a divisible error,
+the discussion of integrated cut ranks and the later Gaussian cut formula
+for abelian codes.
+\bibitem{raic} M. Rai\v{c},
+\href{https://arxiv.org/abs/1802.06475}{A multivariate Berry--Esseen
+theorem with explicit constants}, Bernoulli 25 (2019), 2824--2853.
+\bibitem{pre} A. Saumard and J. A. Wellner,
+\href{https://doi.org/10.1214/14-SS107}{Log-concavity and strong
+log-concavity: a review}, Statist. Surv. 8 (2014), Theorem 3.3.
+\bibitem{tree} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/tree.pdf}
+{Tree entanglement costs beyond the entropy rate}, research note 01
+(2026). The present proof uses a classical information vector on
+supported cells and does not invoke that note's ordered spectral limit.
+\end{thebibliography}
