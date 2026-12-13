@@ -1,0 +1,296 @@
+\begin{abstract}
+A resource lists the vertices it can join. Using it selects one pair of
+these vertices and consumes the resource. We ask how many disjoint trees
+can span all required vertices. With one optional vertex, terminal partition
+inequalities suffice, even for these sets of choices. We determine every
+possible count of trees using that vertex. The proof combines independent
+representatives with a partition optimization principle. We prove the latter
+in Lean for real weights. A related algorithm works for any fixed number
+of optional vertices, with no bound on the number of required vertices.
+\end{abstract}
+
+\section{Selecting pairs}
+
+Consider a finite set $T$ of $n\ge2$ required vertices, a disjoint set $R$
+of optional vertices, and an indexed family of resources. Each resource
+$e$ has a set of ports $U_e\subseteq T\cup R$ of size at least two. A
+resource can be left unused or spent on a single unordered pair of its
+ports. Distinct indices are distinct resources even when port sets coincide.
+A tree spans $T$ and a chosen subset of $R$. Trees in a packing cannot
+share resources. They may share vertices.
+
+This is the shrinking model for Steiner hypertrees \cite{hs}. For example,
+one resource with ports $a,b,c$ cannot span all three by itself. Using
+it for $ab$ exhausts it. A common random variable shared by three parties,
+or a GHZ state already shared by them, is a different resource. We count
+an optional vertex of degree one as used.
+
+\begin{theorem}[One optional vertex]\label{ports}
+Suppose $R=\{h\}$. For a partition $\mathcal P$ of $T$, define
+\begin{itemize}
+\item $x(\mathcal P)$ as the number of resources avoiding $h$ that meet
+at least two blocks,
+\item $Y$ as the number of resources containing $h$, and
+\item $y(B)$ as the number of those $Y$ resources whose terminal ports
+are all in $B$. For $\mathcal H\subseteq\mathcal P$, write
+$y[\mathcal H]=\sum_{B\in\mathcal H}y(B)$.
+\end{itemize}
+For an integer $k\ge0$ put
+$d(\mathcal P)=k(|\mathcal P|-1)-x(\mathcal P)$.
+There are $k$ disjoint trees exactly when
+\begin{equation}\label{ordinary}
+        d(\mathcal P)+y(B)\le Y
+        \qquad(\mathcal P\text{ a partition},\ B\in\mathcal P).
+\end{equation}
+In that case their possible helper counts are all integers from $L$ to $U$,
+where
+\begin{align*}
+ U&=\min\{k,Y-\max_{\mathcal P}d(\mathcal P)\},\\
+ L&=\max\left\{0,\ \max_{\mathcal P,\ \mathcal H\subseteq\mathcal P,\,
+                    |\mathcal H|\ge2}
+     \left\lceil\frac{d(\mathcal P)-Y+y[\mathcal H]}{|\mathcal H|-1}\right\rceil\right\}.
+\end{align*}
+\end{theorem}
+
+For ordinary edges, $y$ is additive on disjoint sets. Here $y$ may
+increase strictly upon merging blocks. A resource with ports $h,a,b$
+contributes once to $y(\{a,b\})$ and nothing to either singleton.
+Consequently $y[\mathcal H]$ must be a sum over blocks, even when
+their union is easy to compute.
+
+\section{The packing test for prescribed vertex sets}
+
+For each of $k$ trees prescribe its vertex set $V_i=T\cup R_i$,
+$R_i\subseteq R$. Given any subfamily $F$ of the resource indices $E$,
+let $c_i(F)$ be the number of connected components on $V_i$ after drawing
+the entire clique on $U_e\cap V_i$ for each $e\in F$. Count isolated
+vertices. Cliques are used only to compute ranks.
+
+\begin{lemma}[Independent representatives]\label{representatives}
+The prescribed trees exist if and only if
+\begin{equation}\label{rado}
+         |E\setminus F|\ \ge\ \sum_{i=1}^k(c_i(F)-1)
+                           \qquad(F\subseteq E).
+\end{equation}
+In particular the test is valid when some vertex sets repeat.
+\end{lemma}
+\begin{proof}
+Any tree on $V_i$ uses at least $c_i(F)-1$ resources outside $F$.
+For sufficiency let $N=\sum_i(|V_i|-1)$ and $m=|E|$.
+The empty test gives $m\ge N$. In the direct sum of real coordinate
+spaces indexed by the $V_i$, assign to $e$ the list of differences
+of unit vectors at each permitted pair in each summand. Incidence
+vectors of a forest are independent, as one sees by removing leaves.
+A cycle gives a signed dependence. The span of the lists for $F$ has
+dimension $\sum_i(|V_i|-c_i(F))$, using a spanning forest per summand.
+
+Adjoin $m-N$ fresh independent coordinates and offer all their unit
+vectors to every list. The span of every nonempty subfamily now has
+dimension at least its cardinality, precisely by \eqref{rado}. Rado's
+theorem \cite{rado} gives an independent choice from every list. At most
+$m-N$ choices are auxiliary and at most $N$ are incidence vectors. Thus
+each summand has a full tree of independently chosen pairs.
+
+For completeness the vector form of Rado's step follows by induction
+on the number of lists. Zero or one list is immediate. If a nonempty
+proper subfamily is tight, choose its representatives inductively.
+They span that subfamily. Pass to the quotient by its span and apply
+induction to the other lists. The dimension bounds in the quotient
+follow by adjoining the tight subfamily before applying the original
+bounds. Otherwise choose a nonzero vector from one list and quotient
+by its line. Each remaining nonempty subfamily had at least one unit of
+slack and loses at most one dimension. In either case lift the quotient
+representatives to their original lists.
+\end{proof}
+
+\begin{proposition}[Fixed number of optional vertices]\label{algorithm}
+For each fixed $r=|R|$, the packing decision problem with explicitly
+listed resources is polynomial in the input length, even when $k$ and
+$|T|$ vary.
+\end{proposition}
+\begin{proof}
+Reject $k>|E|/(n-1)$. There are at most $(k+1)^{2^r}$ possible vectors
+of counts for the vertex sets $T\cup R'$ with $R'\subseteq R$. For
+each vector of total $k$, create one item for every permitted triple
+(resource, tree index, pair). Require independence in two matroids.
+One allows at most one choice per resource. The other is the direct sum
+of the graphic matroids of the trees, with parallel copies distinguished
+by their resource. Testing independence uses a scan for duplicate
+resources and a forest test. Polynomial-time matroid intersection
+\cite{intersect} decides whether $N$ choices can be made. The number of
+items is at most $|E|k\binom{n+r}{2}$. This is a fixed-$r$ polynomial
+bound. Its exponent depends on $r$. It does not settle the different
+fixed-terminal question of \cite[Problem 3]{hs}.
+\end{proof}
+
+\begin{lemma}[One helper with prescribed count]\label{counts}
+When $R=\{h\}$, exactly $p$ of $k$ trees can use $h$ if and only if
+$0\le p\le k$ are integers and for every partition $\mathcal P$ and every $\mathcal H\subseteq\mathcal P$ as in Theorem~\ref{ports},
+\begin{equation}\label{full}
+ d(\mathcal P)+y[\mathcal H]\le Y+(|\mathcal H|-1)p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a=|\mathcal P|$ and $s=|\mathcal H|$. A tree avoiding $h$ must
+cross between terminal blocks at least $a-1$ times. For a tree using
+$h$, merge $h$ with all the marked blocks and count at least $a-s$
+crossings, keeping $h$ alone if there are no marks. Every counted
+resource either avoids $h$ and spans multiple blocks or contains $h$
+and does not have all its other ports in one marked block. Thus
+$(k-p)(a-1)+p(a-s)\le x(\mathcal P)+Y-y[\mathcal H]$.
+
+Conversely, for $F\subseteq E$, form the components $\mathcal P$
+on $T$ from the cliques in Lemma~\ref{representatives}, including the
+terminal pairs offered by resources with $h$. Mark each component touched
+by any resource in $F$ containing $h$. In the graph on $T\cup\{h\}$
+there are $a+1-s$ components. Every resource counted by
+$x(\mathcal P)+Y-y[\mathcal H]$ must lie outside $F$. Thus
+\eqref{full} implies \eqref{rado}.
+\end{proof}
+
+\section{A stability theorem for partition scores}
+
+For a function $f$ on subsets of a finite nonempty set $S$, write
+$f[\mathcal P]=\sum_{A\in\mathcal P}f(A)$. Suppose $f$ is
+\emph{intersecting supermodular}: for overlapping sets $A,B$,
+\[
+ f(A)+f(B)\le f(A\cup B)+f(A\cap B).
+\]
+Call a function $b$ superadditive on disjoint sets when
+$b(A)+b(B)\le b(A\cup B)$ for disjoint $A,B$.
+
+\begin{theorem}[Simultaneous bonuses]\label{bonus}
+Suppose $f$ is intersecting supermodular and $b$ is superadditive
+on disjoint sets. Put $M=\max_{\mathcal P}f[\mathcal P]$.
+If for every partition and every one of its blocks
+\[
+        f[\mathcal P]+b(A)\le M,
+\]
+then $f[\mathcal P]+b[\mathcal P]\le M$ for every partition.
+\end{theorem}
+\begin{proof}
+Choose an optimizer $\mathcal R$ for $f$. Among the optimizers for
+$f+b$ choose $\mathcal Q$ with fewest blocks. We first show that each
+$A\in\mathcal R$ lies in one block of $\mathcal Q$.
+
+Let $\mathcal H$ list the blocks of $\mathcal Q$ meeting $A$ and set
+$U=\bigcup\mathcal H$. Splitting just $A$ in $\mathcal R$ cannot improve
+the optimum, so $\sum_{B\in\mathcal H}f(A\cap B)\le f(A)$.
+Starting at $A$, adjoin the members of $\mathcal H$ successively.
+Each new intersection is exactly $A\cap B$, since the members are disjoint.
+Intersecting supermodularity gives
+\[
+ f(A)+f[\mathcal H]\le f(U)+\sum_{B\in\mathcal H}f(A\cap B).
+\]
+It follows that merging $\mathcal H$ cannot reduce $f$ or the bonus.
+Minimality forces $|\mathcal H|=1$.
+
+Now, for $B\in\mathcal Q$, merge in $\mathcal R$ just the blocks contained
+in $B$. They cover $B$. The single-bonus hypothesis on this new partition
+gives
+\[
+           f(B)+b(B)\le \sum_{A\in\mathcal R:\ A\subseteq B}f(A).
+\]
+Summing over $B$ gives the result by optimality of $\mathcal Q$.
+\end{proof}
+
+\begin{theorem}[Optimal parameter]\label{parameter}
+Assume the supermodular inequality for $f$ holds for all pairs, including
+disjoint ones, with $f(\varnothing)\le k$ and $k\ge0$. Let $w\ge0$ be
+superadditive on disjoint sets. If
+\[
+             f[\mathcal P]+w(A)\le c
+          \quad\text{for all }\mathcal P,\ A\in\mathcal P,
+\]
+the largest $p\in[0,k]$ satisfying
+\[
+ f[\mathcal P]+w[\mathcal H]\le c+(|\mathcal H|-1)p
+       \quad(\mathcal H\subseteq\mathcal P,\ \mathcal P\text{ arbitrary})
+\]
+is $\min(k,c-M)$ with $M=\max f[\mathcal P]$.
+\end{theorem}
+\begin{proof}
+The empty marking forces $p\le c-M$ and $t=c-M\ge0$ by the
+single-block tests and nonnegativity. Put $b(A)=(w(A)-t)_+$.
+This is superadditive on disjoint sets. For example, if both terms
+are positive, joining them subtracts $t$ just once. If only one term
+is positive use monotonicity of $w$ under adjoining a disjoint set.
+The single-bonus hypothesis follows from $f[\mathcal P]\le M$ and
+$f[\mathcal P]+w(A)\le c$. Theorem~\ref{bonus} now gives
+\[
+   f[\mathcal P] + w[\mathcal H] - |\mathcal H|t
+      \le f[\mathcal P]+b[\mathcal P]\le M ,
+\]
+which is the required test at $p=t$. If $k<t$, merge the nonempty
+family $\mathcal H$ and apply the single-block test. Each binary merge
+decreases $f[\mathcal P]$ by at most $f(\varnothing)\le k$ and the
+joined $w$ dominates the sum. This proves the test at $k$, including
+the empty marking by $k<t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ports}]
+Let $X$ count resources avoiding $h$. Set $f(A)=k$ plus the number
+of those resources whose ports all lie in $A$, $w(A)=y(A)$ and
+$c=k+X+Y$. The indicator that a fixed nonempty support lies in $A$
+is supermodular. If both sets contain the support then so does the
+intersection, and if at least one contains it then so does their union.
+The indicator vanishes at the empty set. These facts give all the
+hypotheses on $f,w$, with
+\[
+ f[\mathcal P]=k|\mathcal P|+X-x(\mathcal P),\qquad
+ f[\mathcal P]+w(B)-c=d(\mathcal P)+y(B)-Y .
+\]
+Thus Theorem~\ref{parameter} applied to \eqref{ordinary} gives exactly
+$U$ feasible in \eqref{full}. It is an integer. The empty marking supplies
+the upper endpoint, singleton markings are \eqref{ordinary}, and the
+remaining markings and $p\ge0$ give precisely the lower endpoint $L$.
+Lemma~\ref{counts} finishes both directions.
+\end{proof}
+
+\section{A check on the model}
+
+Take $T=\{a,b,c\}$ and resources with port sets $\{h,a,b\}$,
+$\{h,b,c\}$ and $\{h,a,c\}$. A terminal-only tree uses two resources.
+A spanning star uses all three. Two terminal-only trees would need
+at least four. Thus the maximum is one and both helper counts occur.
+If a resource containing $h$ were forced to use $h$, the first
+construction would no longer be allowed.
+
+Our test enumerates labeled trees from Pr\"ufer words. For each tree
+it recursively finds every assignment of distinct resources to the
+tree's edges. Subtracting these resource sets from available inventories
+gives all possible packings by induction. We compared the entire feasible
+$(k,p)$ set with Theorem~\ref{ports}. One family tests all subsets of the
+eleven port sets on four vertices of size at least two. The other tests
+all subsets of the ten triples and the full set on five vertices.
+Each has one optional vertex.
+
+% BEGIN CHECKED TABLE ports
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$|T|$ & Inventories & Admitting a tree & Positive $(\text{inventory},k,p)$\\
+\midrule
+3 & 2,048 & 1,991 & 8,952\\
+4 & 2,048 & 1,961 & 5,670\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE ports
+All counts agree. These checks cover no general case with two or more
+optional vertices. For those, the prescribed-set rank test remains valid.
+The existence of a single parameter as in Theorem~\ref{parameter}
+uses the one-helper structure.
+
+\begin{thebibliography}{9}
+\bibitem{hs} F. H\"orsch and Z. Szigeti,
+\href{https://arxiv.org/abs/2211.02525}{Steiner connectivity problems in
+hypergraphs}, preprint (2022). See the shrinking definition and Problem 3.
+\bibitem{rado} R. Rado,
+\href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence
+relations}, Quart. J. Math. 13 (1942), 83--89.
+\bibitem{intersect} E. L. Lawler,
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1971/Archive/ERL-m-333.pdf}
+{Matroid intersection algorithms}, Berkeley Electronics Research
+Laboratory, Memorandum ERL-M333.
+\end{thebibliography}

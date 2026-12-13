@@ -19,7 +19,12 @@ run_cmd do
         unless [`propext, `Classical.choice, `Quot.sound].contains ax do
           throwError "Disallowed dependency {ax} in {name}"
       unless info.isTheorem do continue
-      if name.isInternal || isPrivateName name then continue
+      -- All projections and generated simplification lemmas were audited
+      -- above. They do not count as authored theorem statements.
+      if env.isProjectionFn name || name.isInternal || isPrivateName name then continue
+      if isReservedName env name then continue
+      if let .str parent "congr_simp" := name then
+        if env.contains parent then continue
       let typ ← liftTermElabM do
         let fmt ← Meta.ppExpr info.type
         return fmt.pretty 100

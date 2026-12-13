@@ -22,6 +22,10 @@ def rows(note, report):
         return [[r"$|T|$", "Maximum copies per pair", "Graphs", "Feasible triples"]] + [
             [x["terminals"], x["max_multiplicity"], x["graphs"], x["positive_graph_k_p_triples"]]
             for x in r["cases"]] + [[r"\midrule" + "\n", "Total", r["graphs"], r["positive_graph_k_p_triples"]]]
+    if note == "ports":
+        return [[r"$|T|$", "Inventories", "Admitting a tree", r"Positive $(\text{inventory},k,p)$"]] + [
+            [x["terminals"], x["instances"], x["connected"], x["positive_instance_k_p_triples"]]
+            for x in r["exhaustive"]]
     raise ValueError(f"No table for {note}")
 
 
@@ -65,7 +69,7 @@ def main():
     path = ROOT / "build/numbers.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(canonical(report), encoding="utf-8", newline="\n")
-    for topic in ("tree", "relay"):
+    for topic in ("tree", "relay", "ports"):
         source = ROOT / "notes" / (topic + ".tex")
         old = source.read_text(encoding="utf-8")
         new = replace_table(old, topic, report)

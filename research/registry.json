@@ -31,10 +31,31 @@
       ],
       "claims": [
         "mixed",
+        "port-parameter",
         "one-helper",
         "key",
         "ghz",
         "price"
+      ]
+    },
+    "ports": {
+      "issue": 3,
+      "title": "Packing trees when each resource offers a choice of pairs",
+      "short": "Trees with selectable pairs",
+      "subtitle": "A partition inequality for one optional vertex",
+      "area": "Combinatorial optimization",
+      "checks": [
+        "ports"
+      ],
+      "claims": [
+        "refinement",
+        "bonus",
+        "parameter",
+        "support",
+        "port-parameter",
+        "rado",
+        "port-packing",
+        "fixed-optional"
       ]
     }
   },
@@ -113,12 +134,13 @@
       "scope": "Mixed forest criterion from the graphic rank formula and the matroid union theorem."
     },
     "one-helper": {
-      "title": "Every feasible count of one-helper trees forms the stated integer interval",
-      "kind": "written",
+      "title": "The feasible counts of helper trees form an integer interval",
+      "kind": "partial",
       "uses": [
-        "mixed"
+        "mixed",
+        "port-parameter"
       ],
-      "scope": "Loopless multigraph with exactly one optional vertex. Helper leaves count as use. Exhaustive checks cover specified small graphs."
+      "scope": "The upper endpoint inequalities follow from the selectable-pair formalization. Matroid union, the tree interpretation and integrality are written."
     },
     "key": {
       "title": "Single trusted helper achieves the partition bound by packing",
@@ -143,6 +165,65 @@
         "ghz"
       ],
       "scope": "Nonnegative linear costs and one fixed optional vertex. Success-weighted overlap uses a complete instrument."
+    },
+    "refinement": {
+      "title": "Refinement of optimal partitions",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.optimal_refinement"
+      ],
+      "scope": "A fewest-block optimizer with superadditive bonuses coarsens any optimizer of the original intersecting-supermodular score."
+    },
+    "bonus": {
+      "title": "Simultaneous bonuses",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.simultaneous_bonus"
+      ],
+      "scope": "If adding a bonus to one block never beats the original optimum, applying all bonuses together cannot beat it."
+    },
+    "parameter": {
+      "title": "Largest feasible parameter for all markings",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.largest_parameter"
+      ],
+      "scope": "The maximum is the minimum of the cap and the slack of an optimizing partition, under the displayed supermodularity and resource hypotheses."
+    },
+    "support": {
+      "title": "Supermodularity of internal resource weight",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.internal_supermodular"
+      ],
+      "scope": "Each nonnegative weight counts when the given block contains its entire finite support."
+    },
+    "port-parameter": {
+      "title": "Exact upper endpoint for finite supports",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.port_parameter"
+      ],
+      "scope": "Given the one-block tests, Lean derives the greatest parameter in the full family of real inequalities for nonnegative weights."
+    },
+    "rado": {
+      "title": "Independent representatives for prescribed vertex sets",
+      "kind": "written",
+      "scope": "An induction on finite lists of incidence vectors using quotient spaces."
+    },
+    "port-packing": {
+      "title": "Tree packings with a choice of pairs and one helper",
+      "kind": "partial",
+      "uses": [
+        "port-parameter",
+        "rado"
+      ],
+      "scope": "The passage from parameter inequalities to integer trees, including the incidence-vector argument, is written."
+    },
+    "fixed-optional": {
+      "title": "Decision for a fixed number of optional vertices",
+      "kind": "written",
+      "scope": "Explicitly listed resources. Enumeration of count profiles and standard polynomial-time matroid intersection."
     }
   }
 }

@@ -10,6 +10,9 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 |:--|:--|:--|
 | 01 · [Tree entanglement costs beyond the entropy rate](papers/tree.pdf) | Can extra relays improve fidelity? Can identical edge spectra lead to different second-order costs? | [TeX](notes/tree.tex) · [Checks](diagnostics/tree.py) · [Reading record](reviews/tree.md) |
 | 02 · [Packing trees with one optional vertex](papers/relay.pdf) | When can a single helper realize the partition bound by integer trees, and how many trees can use it? | [TeX](notes/relay.tex) · [Checks](diagnostics/relay.py) · [Reading record](reviews/relay.md) |
+| 03 · [Packing trees when each resource offers a choice of pairs](papers/ports.pdf) | Can every ordinary terminal cut be satisfied one at a time, yet the joint packing still fail? | [TeX](notes/ports.tex) · [Lean](Extensions/Partition.lean) · [Checks](diagnostics/ports.py) |
+
+The third note generalizes the one-helper argument to selectable pairs of ports. Lean checks the simultaneous partition inequality and its sharp parameter. The independent representative proof that turns these inequalities into actual trees remains written.
 
 The tree note proposes a one-shot reduction and a joint Gaussian limit. The relay note connects a question posed in [2010](https://arxiv.org/abs/1008.1079) with recent results on [secret keys](https://arxiv.org/abs/2611.29616) and [GHZ distillation](https://arxiv.org/abs/2611.37558). These are research manuscripts with written proofs. Only the exact statements in the [Lean index](docs/theorems.md) have machine-checked proof status.
 
@@ -28,7 +31,7 @@ bash tools/pdf-ci.sh
 
 * **Proofs.** The [build](.github/workflows/verify.yml) treats Lean warnings as errors, inspects the compiled declarations and replays the combined module and its imports in a fresh kernel environment. Only standard Lean axioms are admitted. No project object files are downloaded.
 * **Diagnostics.** Independent algorithms check the examples and regenerate tables in memory. CI rejects differences from reviewed data. The graph test enumerates 107,658 labeled multigraphs with two through five terminals, plus a separate test under a different helper convention.
-* **Registry.** Every public Lean theorem has one record. Missing or extra declarations, unregistered modules, cycles, and unsupported status upgrades fail the build. The compiled type defines the scope of each formal claim.
+* **Registry.** Every authored public Lean theorem has one record. Missing or extra declarations, unregistered modules, cycles, and unsupported status upgrades fail the build. The compiled type defines the scope of each formal claim.
 * **Manuscripts.** The generator combines the [common preamble](tools/preamble.tex), TeX bodies, current audited names, and claim metadata. CI checks the source and release hashes, compiles separate fresh PDFs with Tectonic, and checks the final logs. The OS and font bundle may affect binary PDF bytes. The release manifest attests the checked-in bytes. The workflow artifact contains the freshly generated copies and their own digests.
 * **Literature monitoring.** [Search arXiv, OpenAlex and Crossref](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/literature.yml) from the configured public topics. The [reading notes](docs/reading.md) distinguish search matches and sources used in the arguments.
 * **Second reading.** The [optional Claude reviewer](docs/referee.md) needs a separate manual dispatch. Model feedback has no route to a verified status.
