@@ -503,12 +503,10 @@
         "assist-collection",
         "assist-parallel",
         "assist-flat",
-        "assist-curve",
-        "assist-flow",
-        "equal-marginals"
+        "assist-curve"
       ],
-      "astra_contribution": "proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and full-row product law. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, table optima, graph examples, recovery curve and formal proofs.",
-      "astra_reviewed_commit": "8b16271d0b752905a9c5b460df477c59af85dcd8",
+      "astra_contribution": "proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and nonbinary rounding example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, recovery curve and formal proofs.",
+      "astra_reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -519,10 +517,51 @@
           "entanglement distillation",
           "second-order asymptotics"
         ],
-        "plain_summary": "Two parties want Bell pairs from a known pure state shared with separate helpers. We derive how fast failure can vanish. With two W paths the limiting success probability at the entropy point is about 8 percent even though each cut allows 50 percent. We give three states whose density matrices at every laboratory agree, yet their limiting squared fidelities are one half, four ninths and one quarter. Lean checks the matrix bound and the change in spectral tails at one helper. The operational results have written proofs."
+        "plain_summary": "Two parties want Bell pairs from a known pure state shared with separate helpers. We derive how fast failure can vanish. With two W paths the limiting success probability at the entropy point is about 8 percent even though each cut allows 50 percent. At a boundary, identical spectra on all separating cuts can give three different fidelities. We show how varying the target recovers the missing distribution. Lean checks the matrix bound and the change in spectral tails at one helper. The operational results have written proofs."
       },
-      "reviewed_commit": "8b16271d0b752905a9c5b460df477c59af85dcd8",
-      "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. A separate focused reading checked the compression and proposed clarifying the order of the projections."
+      "reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
+      "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control."
+    },
+    "graph": {
+      "issue": 13,
+      "title": "Graph entropy and entanglement of assistance",
+      "short": "Graph entropy and entanglement of assistance",
+      "subtitle": "Exact values for diagonal states and the cost of separating helpers",
+      "area": "Quantum information",
+      "checks": [
+        "graph"
+      ],
+      "claims": [
+        "star-entropy",
+        "star-measure",
+        "star-factor",
+        "star-values",
+        "edge-law",
+        "star-rate",
+        "star-moments",
+        "star-strong",
+        "assist-flow",
+        "star-major",
+        "equal-marginals",
+        "star-unbounded",
+        "star-fusion"
+      ],
+      "claude_contribution": "checked the graph entropy argument in a focused reading, proposed the high-rank ensemble calculation and a power inequality, and gave the parity correction for a finite graph example. Codex developed the graph entropy theorem, separate-helper rate and fluctuations, flow and overlap laws, exact entropy certificates, examples, calculations and Lean proofs.",
+      "reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
+      "astra_contribution": "suggested the full-row product law, a dual proof of high-rank fidelity multiplication and improvements to the interpretation of a flow decomposition. These contributions began during readings of the earlier many-helper manuscript.",
+      "astra_reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "entanglement of assistance",
+          "graph entropy",
+          "entanglement distillation",
+          "majorization",
+          "quantum information"
+        ],
+        "plain_summary": "How much entanglement can a helper create by measuring a purification of a classical probability table? The answer is a graph entropy. A constructive proof settles the values suggested by numerical searches in two examples from 1998. Lean checks the equality in finite Schmidt coordinates, including the two examples. Separate proofs show how much joint processing can matter when different helpers hold different copies. Two sources with identical local density matrices can have reliable rates that differ by arbitrarily many bits as the alphabet grows."
+      }
     }
   },
   "claims": {
@@ -2371,16 +2410,16 @@
       "title": "Exact success and fidelity with an orthogonal purifier",
       "kind": "written",
       "scope": "For a purified joint law the finite optima are a rectangular minimum and a constrained overlap. Full-row success is multiplicative for separate helpers. A type formula applies under full support with uniform rows and a larger column alphabet.",
-      "uses": [
-        "assist-project"
-      ]
+      "uses": []
     },
     "equal-marginals": {
       "title": "Three states indistinguishable by any one laboratory",
       "kind": "written",
       "scope": "With identical local density matrices, at the common full row dimension one exact success probability tends to a half, one is two to the negative block length and one is zero. The squared fidelity limits are a half, four ninths and a quarter. Both conclusions admit elementary proofs from the two finite formulas.",
       "uses": [
-        "assist-flow"
+        "assist-flow",
+        "edge-law",
+        "star-rate"
       ]
     },
     "assist-curve": {
@@ -2389,6 +2428,164 @@
       "scope": "When exactly one minimum cut is flat, changing the target dimension by a constant factor recovers the distribution of a conditional Gaussian probability. Its fractional moments determine the fidelity base at every fixed offset in bits per group as group count and block length diverge independently.",
       "uses": [
         "assist-flat"
+      ]
+    },
+    "star-entropy": {
+      "title": "Price bound for arbitrary complex ensembles",
+      "kind": "lean",
+      "scope": "For finite complex Schmidt expansions the entropy of the squared Schmidt coefficients is bounded by the cost of the product-basis probabilities. The ensemble upper bound uses only the mean diagonal.",
+      "formal": [
+        "Extensions.StarEntropy.log_deriv",
+        "Extensions.StarEntropy.log_monotone",
+        "Extensions.StarEntropy.log_tangent",
+        "Extensions.StarEntropy.log_top",
+        "Extensions.StarEntropy.log_bottom",
+        "Extensions.StarEntropy.log_compare",
+        "Extensions.StarEntropy.gibbs_edge",
+        "Extensions.StarEntropy.ent_compare",
+        "Extensions.StarEntropy.ortho.constant",
+        "Extensions.StarEntropy.compress.shift",
+        "Extensions.StarEntropy.compress.pair",
+        "Extensions.StarEntropy.compress.mass",
+        "Extensions.StarEntropy.ortho.mass",
+        "Extensions.StarEntropy.scalar_max",
+        "Extensions.StarEntropy.scalar_eq",
+        "Extensions.StarEntropy.compress.payoff_sum",
+        "Extensions.StarEntropy.compress.resolvent",
+        "Extensions.StarEntropy.ortho.joint_ok",
+        "Extensions.StarEntropy.ortho.joint_price",
+        "Extensions.StarEntropy.ortho.row_le",
+        "Extensions.StarEntropy.ortho.bill_le",
+        "Extensions.StarEntropy.schmidt_upper",
+        "Extensions.StarEntropy.weighted_log",
+        "Extensions.StarEntropy.ensemble_upper"
+      ]
+    },
+    "star-measure": {
+      "title": "Attainment by signed permutations",
+      "kind": "lean",
+      "scope": "A doubly stochastic factor and prices certify the greatest ensemble score. The constructed finite ensemble has the specified density matrix entry by entry, including off-diagonal cancellation.",
+      "formal": [
+        "Extensions.StarMeasure.score_bound",
+        "Extensions.StarMeasure.cancel",
+        "Extensions.StarMeasure.basis_ortho",
+        "Extensions.StarMeasure.coefficient",
+        "Extensions.StarMeasure.label_mass",
+        "Extensions.StarMeasure.signs_mean",
+        "Extensions.StarMeasure.per_weight",
+        "Extensions.StarMeasure.signs_sum",
+        "Extensions.StarMeasure.realize",
+        "Extensions.StarMeasure.identity_sum",
+        "Extensions.StarMeasure.certificate"
+      ]
+    },
+    "star-factor": {
+      "title": "Graph entropy equals the greatest ensemble entropy",
+      "kind": "lean",
+      "scope": "For every probability table on a finite nonempty square, the greatest finite ensemble score equals the least row and column price cost. The score domain uses normalized complex Schmidt expansions. Both sides use natural logs.",
+      "formal": [
+        "Extensions.StarFactor.val_nn",
+        "Extensions.StarFactor.maximum",
+        "Extensions.StarFactor.log_gain",
+        "Extensions.StarFactor.right_max",
+        "Extensions.StarFactor.arc_val",
+        "Extensions.StarFactor.price_test",
+        "Extensions.StarFactor.unit_in",
+        "Extensions.StarFactor.substochastic",
+        "Extensions.StarFactor.slack_equal",
+        "Extensions.StarFactor.no_cost_on_slack",
+        "Extensions.StarFactor.fill_sum",
+        "Extensions.StarFactor.fill",
+        "Extensions.StarFactor.diagonal_assistance"
+      ]
+    },
+    "star-values": {
+      "title": "The two 1998 entropy values",
+      "kind": "lean",
+      "scope": "Lean covers all diagonal two-qubit distributions and the exact radical expression for two copies of the uniform three-cell law, after grouping the registers of each terminal. The identification with the published examples is a separate comparison.",
+      "formal": [
+        "Extensions.StarExamples.qubit",
+        "Extensions.StarExamples.radical",
+        "Extensions.StarExamples.prices",
+        "Extensions.StarExamples.feasible_rest",
+        "Extensions.StarExamples.distribution",
+        "Extensions.StarExamples.two_copies",
+        "Extensions.StarExamples.product_law",
+        "Extensions.StarExamples.split_mass",
+        "Extensions.StarExamples.all_qubits"
+      ]
+    },
+    "edge-law": {
+      "title": "Uniform edge flow separation at every length",
+      "kind": "lean",
+      "scope": "The three degree lists agree. For all positive tensor powers the first table can transmit at least half the input. The other optimum fractions are exactly two to the negative block length and zero. The passage from classical flows to quantum protocols is written.",
+      "formal": [
+        "Extensions.EdgeLaw.zero",
+        "Extensions.EdgeLaw.saturated",
+        "Extensions.EdgeLaw.half_upper",
+        "Extensions.EdgeLaw.half_lower",
+        "Extensions.EdgeLaw.blocked_upper",
+        "Extensions.EdgeLaw.letter_counts",
+        "Extensions.EdgeLaw.col_count",
+        "Extensions.EdgeLaw.row_count",
+        "Extensions.EdgeLaw.exchange_mixed",
+        "Extensions.EdgeLaw.reverse_good",
+        "Extensions.EdgeLaw.reverse_degree",
+        "Extensions.EdgeLaw.on_edge",
+        "Extensions.EdgeLaw.off_edge",
+        "Extensions.EdgeLaw.pair_send",
+        "Extensions.EdgeLaw.mixed_lower",
+        "Extensions.EdgeLaw.contrast"
+      ]
+    },
+    "star-rate": {
+      "title": "Graph entropy is the rate with separate helpers",
+      "kind": "written",
+      "scope": "A common adjoint test, independent random endpoint choices and a Fourier multiplier control all adaptive LOCC protocols. The two criteria have a common normal profile. Average pure-state collaboration is additive across resources with separate helpers.",
+      "uses": [
+        "star-factor"
+      ]
+    },
+    "star-moments": {
+      "title": "Powers of the Schmidt probabilities and finite fidelity",
+      "kind": "written",
+      "scope": "A matching mixture attains each optimal average power functional. At or above the product of matching sizes the squared fidelity is explicit for independent helpers.",
+      "uses": [
+        "star-rate"
+      ]
+    },
+    "star-strong": {
+      "title": "A single-table strong converse exponent",
+      "kind": "written",
+      "scope": "The fidelity exponent is a distributional minimum or a scalar maximum. The same expression applies to exact success only in the stated initial range below the rank boundary.",
+      "uses": [
+        "star-moments"
+      ]
+    },
+    "star-major": {
+      "title": "When a pure terminal pair suffices for every ensemble",
+      "kind": "written",
+      "scope": "All expected Schmidt tails are optimized separately by the concave majorant of vertex cover masses. Equality between the entropy and the induced spectral entropy characterizes a universal pure representative.",
+      "uses": [
+        "assist-flow",
+        "star-rate"
+      ]
+    },
+    "star-unbounded": {
+      "title": "Unbounded rate gap at identical spectra",
+      "kind": "written",
+      "scope": "At growing alphabet sizes the gap in bits per copy is unbounded even though all bipartition spectra agree. An explicit Schmidt list works for every fixed assignment of copies to separate helpers.",
+      "uses": [
+        "star-rate",
+        "star-major"
+      ]
+    },
+    "star-fusion": {
+      "title": "The correction for large helper blocks",
+      "kind": "written",
+      "scope": "At a tie with nondegenerate surprisal difference the capacity per block has a constant correction beyond the square-root loss. The normal law about the exact center permits arbitrary relative growth when the limiting variance is positive.",
+      "uses": [
+        "star-rate"
       ]
     }
   }

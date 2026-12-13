@@ -64,7 +64,7 @@ def compare(v,t,counts):
         good = np.tensordot(S,N,axes=(1,0))
         op = np.linalg.svd(good,compute_uv=False)[:,0]**2
         for m in range(1,6):
-            check(np.mean(op**m)<=2*(np.pi*m)**m*t**(m-1)+1e-9,"moment")
+            check(np.mean(op**m)<=2*(2*m*t)**(m-1)+1e-9,"moment")
         tau = 4*max(t,op.max())
         witnessed = []
         costs = []

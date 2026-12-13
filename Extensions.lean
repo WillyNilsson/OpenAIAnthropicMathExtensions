@@ -14,6 +14,7 @@ import Extensions.Descent
 import Extensions.Design
 import Extensions.Dispersion
 import Extensions.Duo
+import Extensions.EdgeLaw
 import Extensions.Elementary
 import Extensions.Endpoints
 import Extensions.Entropy
@@ -40,6 +41,10 @@ import Extensions.Representatives
 import Extensions.Shorten
 import Extensions.SignTrace
 import Extensions.Six
+import Extensions.StarEntropy
+import Extensions.StarExamples
+import Extensions.StarFactor
+import Extensions.StarMeasure
 import Extensions.Tree
 import Extensions.Twin
 import Extensions.TwoHelpers

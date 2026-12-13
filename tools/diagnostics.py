@@ -12,6 +12,8 @@ GOLD = ROOT / "research/expected.json"
 
 def rows(note, report):
     r = report[note]
+    if note == "graph":
+        return [["Example","Lower bound","Upper bound"]] + r["capacities"]
     if note == "assistance":
         return [[r"$n$", r"$\Pr(3J\ge n)$", r"$\Pr(3(J_1+J_2)\ge 2n)$"]] + r["fluctuations"]
     if note == "tree":
