@@ -42,6 +42,30 @@ class Safety(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.make_packet(topic)
 
+    def test_long_review_needs_both_slots(self):
+        for bad in ["0-1","1-1","2-1","8-11","11-12","1-2-3","01","-1","1\n"]:
+            with self.assertRaises(ValueError):
+                r.slot_numbers(bad)
+        self.assertEqual(r.slot_numbers("10-11"), (10,11))
+        posted=[]
+        def reserve(host,path,headers,data):
+            posted.append(data["ref"])
+            return {"ref":data["ref"],"object":{"sha":data["sha"]}}
+        with self.assertRaises(ValueError):
+            r.reserve_for_call(ENV,NOW,11,r.LONG_OUTPUT,reserve)
+        self.assertFalse(posted)
+        receipt=r.reserve_for_call(ENV,NOW,10,r.LONG_OUTPUT,reserve)
+        self.assertEqual(len(posted),2)
+        self.assertEqual(receipt,",".join(posted))
+        self.assertLessEqual(r.WINDOW*r.INPUT_PRICE+r.LONG_OUTPUT*r.OUTPUT_PRICE,2*r.RESERVE)
+        req=r.make_packet("tree",extended=True)
+        self.assertEqual(req["max_tokens"],32768)
+        for wrong in [posted[0],posted[1],receipt[::-1]]:
+            with self.assertRaises(ValueError):
+                r.review({**ENV,"SLOT_RECEIPT":wrong},NOW,10,req,self.fail)
+        with self.assertRaises(ValueError):
+            r.review({**ENV,"SLOT_RECEIPT":receipt},NOW,10,{**req,"max_tokens":32769},self.fail)
+
     def test_budget_and_uniqueness(self):
         self.assertEqual((r.LIMIT,r.SLOTS,r.RESERVE),(99_000_000,11,9_000_000))
         self.assertLessEqual((r.WINDOW*8+r.MAX_OUTPUT*40)*r.SLOTS, r.LIMIT)

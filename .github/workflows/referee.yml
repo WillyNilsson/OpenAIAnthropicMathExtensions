@@ -8,7 +8,7 @@ on:
         default: tree
         type: string
       slot:
-        description: Unique non-reusable slot 1 to 11, or 0 for an offline dry run
+        description: One unused slot 1 to 11, a consecutive pair such as 5-6 for a long review, or 0 offline
         required: true
         default: '0'
         type: string
@@ -35,7 +35,8 @@ jobs:
       - name: Validate the public manuscript without a credential
         env:
           NOTE: ${{ inputs.manuscript }}
-        run: python3 tools/referee.py "$NOTE"
+          SLOT: ${{ inputs.slot }}
+        run: python3 tools/referee.py "$NOTE" --slot "$SLOT"
 
   reserve:
     needs: preview
