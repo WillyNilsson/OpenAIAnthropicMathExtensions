@@ -81,3 +81,11 @@ class Safety(unittest.TestCase):
         self.assertNotIn(env['MATH_KEY'],str(result))
         self.assertNotIn('omit',str(result))
         with self.assertRaises(ValueError):r.review(env,NOW,2,request,ok)
+        def partial(*args):
+            return {'content':[{'type':'thinking','thinking':'omit'}],
+                    'model':r.MODEL, 'stop_reason':'max_tokens',
+                    'usage':{'input_tokens':100,'output_tokens':r.MAX_OUTPUT}}
+        record = r.review(env,NOW,1,request,partial)
+        self.assertEqual((record['status'],record['text']), ('usage only',''))
+        self.assertNotIn('omit',str(record))
+        self.assertEqual(record['estimated_micro_usd'], 600800)

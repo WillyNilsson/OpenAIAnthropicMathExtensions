@@ -77,6 +77,7 @@ jobs:
           SLOT: ${{ inputs.slot }}
         run: python3 tools/referee.py "$NOTE" --stage review --slot "$SLOT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && hashFiles('build/referee.json') != ''
         with:
           name: untrusted-referee-feedback
           path: build/referee.json
