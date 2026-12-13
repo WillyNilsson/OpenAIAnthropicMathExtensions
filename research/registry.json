@@ -115,6 +115,8 @@
         "two-profile",
         "duo",
         "two-round",
+        "two-components",
+        "two-orientation",
         "two-plan",
         "nonleaf",
         "three-gap"
@@ -1648,9 +1650,11 @@
     "two-plan": {
       "title": "The projected relaxation for two helpers",
       "kind": "partial",
-      "scope": "The rounding and segment argument is formalized at component-row level. Its connection to the orientation relaxation and the clique increments is written.",
+      "scope": "The concrete component increments and the implication from explicit root-orientation allocations to actual integer tree profiles are formalized. The converse construction of root orientations from actual trees is written.",
       "uses": [
         "two-round",
+        "two-components",
+        "two-orientation",
         "fixed-optional",
         "rado"
       ]
@@ -1961,6 +1965,30 @@
       "uses": [
         "finite-rounding",
         "four-bit"
+      ]
+    },
+    "two-components": {
+      "title": "Actual components and integer profiles for two helpers",
+      "kind": "lean",
+      "scope": "The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.",
+      "formal": [
+        "Extensions.Duo.Stock.component_count_formula",
+        "Extensions.Duo.Stock.component_row_coefficients",
+        "Extensions.Duo.Stock.concrete_component_projection",
+        "Extensions.Duo.Stock.concrete_one_count_projection"
+      ]
+    },
+    "two-orientation": {
+      "title": "Integer tree profiles from concrete root orientations",
+      "kind": "lean",
+      "scope": "Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed.",
+      "formal": [
+        "Extensions.Choice.RootedAllocation.internal_bound",
+        "Extensions.Choice.RootedAllocation.component_deficit",
+        "Extensions.Duo.Stock.RootAllocation.component_bound",
+        "Extensions.Duo.Stock.RootAllocation.component_point",
+        "Extensions.Duo.Stock.orientation_to_packing",
+        "Extensions.Duo.Stock.orientation_to_one_count"
       ]
     }
   }
