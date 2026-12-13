@@ -4,8 +4,11 @@
 
 The independent `InformationUnification` library is checked with the locked
 **Lean 4.33.1** toolchain and Mathlib revision
-`0df444a360eaa60ab8c11dca51a86af692955474`. The exact public theorem count,
-module counts and source hashes are in the [local receipt](evidence/lean-local-receipt.json).
+`0df444a360eaa60ab8c11dca51a86af692955474`. The current release contains
+**807 public theorem declarations in 54 modules**, with **89 hashed proof
+inputs**. Both the complete local verification and independent hosted
+verification passed. The exact module counts and source hashes are in the
+[local receipt](evidence/lean-local-receipt.json).
 The [compiled statement catalogue](evidence/theorems.json) records every
 public theorem's actual type and recursively collected axioms. Supporting
 lemmas contribute to the count; it is not a count of scientific discoveries.
@@ -20,7 +23,11 @@ claim names a compiled declaration; semantic agreement also requires reading
 that declaration's exact statement.
 
 The [hosted receipt](evidence/hosted-ci-receipt.json) identifies the successful
-GitHub Actions run and checked commit. The archived proof and numerical
+GitHub Actions run and checked commit
+`c12e44d469301191c494d3b801f0a79e4e64e7d0` in
+`WillyNilsson/information-fluctuations`. Its compiled statements match the
+local catalogue exactly. All three numerical outputs match the tracked
+results byte for byte. The archived proof and numerical
 artifacts preserve its raw evidence independently of GitHub's retention period.
 The [hosted input manifest](evidence/hosted-inputs.sha256) binds verification
 to file contents. A later documentation or evidence-packaging commit can
@@ -41,12 +48,16 @@ The module families are:
 | `CapacityOrders`, `CapacityIntegral`, `CapacityFractional`, `CapacityStrict` | Ordered-triple inequality, exact Stieltjes integrals and the strict finite classical envelope for every 0<t<=1 at positive capacity |
 | `ClassicalErasure`, `ClassicalAsymptotics` | Actual erasure-channel capacity and profile; matching leading upper and lower constants, including a common bound on both alphabets |
 | `ClassicalSymmetric`, `ClassicalSupercritical` | Fixed-size actual channels at exactly fixed capacity with unbounded moments for every t>1 |
+| `QuantumClassical` | Exact diagonal embedding of actual information, Petz moments and global optimizers, including competing boundary priors; fixed-dimension quantum supercritical witnesses |
+| `CapacityJensen` | Complete cost-distribution refinement at every actual classical optimizer, including the removable scalar center and unused outputs |
 | `QuantumBudget`, `QuantumBudgetPSD`, `QuantumDimension`, `QuantumSupport` | Actual spectral likelihood laws, Donald decomposition, global capacity certificates and dimension bounds including singular averages |
 | `QuantumFourier`, `QuantumSeparation`, `QuantumAsymptotics`, `QuantumLower` | Actual Fourier constructions at prescribed capacity, exact order-two maximum, binary separation and matching leading quantum upper and lower constants |
 | `SmallCapacity`, `QuantumSmallCapacity`, `QuantumSmallLower` | Sharp fixed-dimension vanishing-capacity excess, with a uniform actual-ensemble upper bound and exact-capacity Fourier lower construction |
 | `QuantumDepolarized`, `QuantumDepolarizedLimit` | Faithful Fourier family, exact capacity and profiles, physical bounds, convergence to purity, diverging interval width and separation at positive noise |
 | `Frontier`, `FrontierDimension` | Noncommutative stationary algebra and an actual irreducible Hermitian-matrix dimension bound, including multiplicities and the commutant bridge |
 | `FrontierBlocks` | Strict matrix-remainder positivity, trace normalization, actual block-log/exp identities, and a normalized block with at least the full quotient and inherited resource widths |
+| `FrontierDilution`, `FrontierDilutionLimit`, `FrontierDilutionBoundary`, `FrontierEquivalence`, `FrontierZeroBackground` | Actual normalized-state dilution, boundary approximation and exact state/block threshold equivalence; the sharp zero-background state frontier |
+| `LocalChannel`, `LocalChannelQubit`, `ChannelLimits` | Actual ensemble local bounds, globally capacity-achieving binary witnesses, exact local coefficients and matching large-background growth |
 | `BoundaryMinimum`, `FrontierSaturation` | Actual Frechet-Hessian boundary minimum principle and scalar/probability-measure saturation comparison; the full matrix optimization chain remains written |
 
 - [Lean entry point](lean/InformationUnification.lean)
@@ -318,6 +329,32 @@ proves the exact finite-copy chain, including the $ne^{-B}$ error bound.
 `physical_observation_scale_limit` proves the stated limiting error for
 $N/B^2\to\tau$ along $B\to\infty$.
 
+### Sharp channel coefficients and the state/block bridge
+
+The [channel completion note](CHANNEL_FORMAL_COMPLETION.md) records the
+actual local ensemble inequality, matching faithful binary witnesses and
+the proved global capacity optimality of the uniform input. Both the
+arbitrary-prior and capacity-achieving local coefficients are exactly
+$B/\tanh(B/2)$ for $B>0$, in the sense of necessity and sufficiency of
+every strictly larger coefficient on some positive neighborhood. At
+exactly $B=0$, all rows coincide and the formal conclusion is $I=V=0$.
+For every fixed allowed contrast $\Delta>0$, `ChannelLimits` proves the
+uniform upper and capacity-achieving lower large-background coefficients
+with leading constant one. The lower witnesses may use less than the
+allowed contrast.
+
+The [frontier completion note](FRONTIER_FORMAL_COMPLETION.md) records the
+actual matrix dilution construction and its centered-variance limit.
+For every $\Delta>0$ and real threshold $R$,
+`FrontierDilution.state_block_threshold_equivalence` proves that an
+admissible finite normalized state pair has $V/D>R$ exactly when an
+admissible exceptional block has quotient above $R$. Dimension may grow
+in the construction; no background bound on the second state is imposed.
+`zero_background_threshold` then proves that the thresholds achieved at
+$B=0$ are exactly $R<\kappa(\Delta)$. Each finite positive-information
+pair remains strictly below that coefficient. This proves equality of
+suprema without claiming finite-pair attainment.
+
 ## What remains a written proof
 
 The following assertions have complete written arguments, with the cited
@@ -328,15 +365,10 @@ adjacent Lean declarations:
   sharp finite-contrast entropy-to-canonical-variance bound, and the
   skew-information identity. Actual noncommutative matrix derivatives and
   the exact local coefficient are now formalized independently of BMV.
-- The stated channel sharpness counterparts. Matching large-alphabet limits, the fixed-dimension
-  small-capacity quantum asymptotic and fixed-size classical supercritical
-  unboundedness are now formalized for actual capacity-achieving channels.
-  The diagonal quantum embedding of the supercritical classical family
-  remains a written consequence without a dedicated Lean export.
 - Additional Poisson, cumulant and asymptotic Chernoff interpretations in the
   finite-copy note beyond the exact formal testing comparison and local limit.
-- The full exceptional-block equality, background spectrum reduction,
-  dimension-three reduction, dimension-two closure and final exact
+- The background spectrum reduction, full dimension-three reduction,
+  dimension-two closure and final exact
   two-parameter frontier maximum. Several actual analytic and matrix steps
   are formalized, as specified below, without claiming the complete chain.
 
@@ -348,8 +380,9 @@ the established log-concave varentropy bound, and a boundary minimum principle.
 selects a normalized faithful trace-one block with quotient at least that
 of an actual block-diagonal pair. It proves all block logarithm and
 exponential identities and preserves the resource widths. It does not
-construct the simultaneous irreducible decomposition or the
-varying-dimension dilution limit.
+construct the simultaneous irreducible decomposition. The actual
+varying-dimension dilution limit and complete state/block equivalence
+are now separately formalized in the five modules listed above.
 The actual matrix dimension inequality and its irreducibility/commutant
 bridge are now proved in `FrontierDimension`. The abstract boundary
 minimum principle is proved from the actual Frechet Hessian in
@@ -399,8 +432,10 @@ Typography is separate from Lean verification.
 ## Provenance and review
 
 The research branch starts from the user-supplied pinned repository and adds
-a separate directory, Lean target and workflow. The default `Extensions`
-target retains its scope. The pinned project dependencies were not upgraded.
+a separate directory, Lean target and workflow. `Extensions` retains its
+scope; both `Extensions` and `InformationUnification` are now default build
+targets so external replays compile the research. The pinned project
+dependencies were not upgraded.
 Some short spectral-helper proof patterns were adapted from QICLean;
 the [third-party notice](third_party/NOTICE.md) records the source revision,
 modifications and Apache-2.0 license. QICLean is not a build dependency.

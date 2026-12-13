@@ -294,7 +294,7 @@ def main():
         safe_relative(name)
         require(name not in manifest, f"Duplicate manifest path: {name}")
         manifest[name] = digest
-    fixed_inputs = {"lean-toolchain", "lakefile.toml", "lake-manifest.json", "Extensions.lean",
+    fixed_inputs = {"lean-toolchain", "lakefile.toml", "lake-manifest.json", "certxiv.json", "Extensions.lean",
                     f"{PACKAGE}/tools/Audit.lean", f"{PACKAGE}/tools/check-lean.sh",
                     f"{PACKAGE}/tools/check_claims.py", f"{PACKAGE}/claims.json"}
     source_directories = ["Extensions", f"{PACKAGE}/lean"]

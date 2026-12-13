@@ -1,10 +1,18 @@
 # Capacity proof completion: exact scope and verification
 
-This note records the capacity results added after the release at
-`9c85e817994522f61e912f7466e802c373ce39f5`. It describes theorem statements and
-their proof coverage; formal verification does not establish a priority or
-novelty claim. Willy Nilsson supplied the research direction, and ChatGPT
-developed the mathematics and Lean formalization.
+This note records the capacity results developed after the release at
+`9c85e817994522f61e912f7466e802c373ce39f5`, including the subsequent
+`QuantumClassical` and `CapacityJensen` extensions. It describes theorem
+statements and their proof coverage; formal verification does not establish
+a priority or novelty claim. Willy Nilsson supplied the research direction,
+and ChatGPT developed the mathematics and Lean formalization.
+
+The KL-cost weighting and the weak alphabet-count budgets originate in
+Willy Nilsson's [Extremal information variance at fixed capacity](https://certxiv.org/abs/certxiv:2612.00076/extremal-information-variance-at-fixed-capacity),
+certXiv:2612.00076, version 1. The source used for this development was the
+earlier [pinned dispersion manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/67286c6ccd2b4d862d930031dc0391fc69f4bbc7/notes/dispersion.tex).
+The present work builds on those budgets to control positive-order moments
+and compare actual classical and quantum capacity-achieving constructions.
 
 All logarithms are natural. The parameter `t` is one less than the associated
 Rényi order. The quantity `M_t` is a likelihood moment, not a communication
@@ -16,14 +24,20 @@ M_t=\sum_{x,y}p_xW(y\mid x)
 \qquad q_y=\sum_xp_xW(y\mid x).
 \]
 
+Unused output letters have zero joint probability. Equivalently, one can
+set the ratio to zero there and keep the original alphabets, as the Lean
+definitions do. A zero transition probability also contributes zero to
+`M_t`.
+
 The quantum quantity is the actual Petz moment
 \(\sum_xp_x\operatorname{Tr}(\rho_x^{1+t}\sigma^{-t})\), with
 \(\sigma=\sum_xp_x\rho_x\). The existing support theorems handle singular
-averages and zero prior weights. Every capacity construction below proves
-optimality against all probability priors for the constructed channel or
-ensemble. The final statements do not ask the caller to supply row balance,
-an assumed optimum, or a proposed spectral moment formula for that
-construction.
+averages and zero prior weights. Classical upper bounds for
+capacity-achieving priors explicitly assume global maximization of the
+defined mutual information
+and derive the row-balance certificate. Every lower construction below
+proves global optimality against all probability priors and computes its
+actual classical or matrix moments.
 
 ## 1. Strictness of the finite classical envelope
 
@@ -46,6 +60,33 @@ cost. Combining that fact with a strictly deficient finite-channel cost
 budget gives the strict inequality. `exists_fractional_gap` also gives a
 quantitative gap certificate in terms of the unused cost budget and a
 positive supporting slope.
+
+`CapacityJensen.cost_mean_refinement_of_optimizer` proves the complete
+intermediate chain
+
+\[
+M_t\le1+Cg_t(T/C)<1+Cg_t(d),\qquad0<t\le1,
+\]
+
+from actual global capacity maximization, with `C>0` and
+`d=min(|X|,|Y|)`. The quantity
+
+\[
+T=\sum_{x,y}p_xW_{xy}\phi(R_{xy})
+ =\sum_{x,y}p_xq_y\phi(R_{xy})R_{xy},
+\qquad \phi(r)=r\log r-r+1,
+\]
+
+is identified in `costMoment_eq_charge_at_output`, even when some `q_y`
+vanish. A zero transition with `q_y>0` retains its reference-cost
+contribution `p_x*q_y*phi(0)` to `C`; it contributes zero to `T`.
+The formal proof extends the supporting-line argument below one, derives
+the removable center `g_t(1)=t*(1+t)` from the actual scalar functions, and
+includes the order-two endpoint by continuity. Inactive inputs and unused
+outputs are handled by exact restriction transport. The full scalar and
+operator-concavity formulation in the manuscript remains a written proof;
+the formal refinement follows directly from proved real Stieltjes
+majorants and continuity.
 
 ## 2. Matching bounds as the alphabet or dimension increases
 
@@ -166,17 +207,35 @@ moment cell grows at least as fast as
 used here and is a required imported module, not unfinished scratch work.
 
 The fixed-size capacity condition proved by this endpoint is
-**`0<C<log(d-1)`**. It does not claim the entire interval `C<log d`.
-The quantum consequence obtained by embedding the classical outputs as
-diagonal density matrices remains a **written consequence** in this
-release. There is no new Lean endpoint for that `t>1` quantum embedding.
+**`0<C<log(d-1)`**, with **`t>1`**. In particular these positive-capacity
+witnesses require `d>=3`; no binary unboundedness result or claim over the
+entire interval `C<log d` is made.
+`QuantumClassical.fixed_dimension_unbounded` now proves the quantum
+consequence with actual diagonal density matrices. Its general embedding
+theorems `information_eq_mutualInformation` and `petzMoment_eq_moment`
+identify the actual Holevo information with Shannon information and the
+actual Petz trace-power moments with the classical moments for every
+`t>=0`. `optimizer_preserved` transfers global optimality against every
+competing probability prior. Zero prior weights, singular competing
+averages and zero transitions are included in these identities and
+optimality comparisons. The final unbounded family has commuting PSD
+trace-one outputs, a strictly positive optimal prior and a positive-definite
+trace-one average. It has exactly `d=N+1` input labels and output dimension,
+with exact Holevo capacity `C` throughout the family. Individual outputs
+are not asserted to be faithful, and each individual finite ensemble has
+a finite moment; unboundedness is over the family at the same `C,t,d`.
 
 ## 5. Frozen files and verification record
 
-All nine new modules were compiled directly with the pinned project
-toolchain and `-DwarningAsError=true`, and their `.olean` exports were
-produced for downstream imports. The public theorem counts below come from
-the complete compiled release catalogue:
+The earlier completion, included in release
+`4cb0616db9d500020841ab89451e22ef26654725`, added the first nine modules in
+the table below. Its compiled catalogue counted 112 public theorem
+declarations. The subsequent `QuantumClassical` and `CapacityJensen`
+extensions add two modules with 16 public theorems each. All eleven listed
+modules were compiled directly with the pinned project toolchain and
+`-DwarningAsError=true`, and their `.olean` exports were produced for
+downstream imports. These are counts for the listed capacity extensions,
+not for the entire formal library:
 
 | Module | Public theorems |
 | --- | ---: |
@@ -189,20 +248,26 @@ the complete compiled release catalogue:
 | `SmallCapacity.lean` | 9 |
 | `QuantumSmallCapacity.lean` | 11 |
 | `QuantumSmallLower.lean` | 19 |
-| **Total new public theorems** | **112** |
+| `QuantumClassical.lean` | 16 |
+| `CapacityJensen.lean` | 16 |
+| **Total across the eleven listed modules** | **144** |
 
-The only change made here to an existing proof module was a visibility
-change in `CapacityFractional.lean`: `remainderMoment` became a public
+The earlier completion's only change to an existing proof module was a
+visibility change in `CapacityFractional.lean`: `remainderMoment` became a public
 definition, and `moment_eq_one_add_remainder` and
 `remainder_affine_bound` became public theorems. Their statements and proofs
 were unchanged. This exposes **two additional existing theorems and one
-existing definition** to the public API.
+existing definition** to the public API. The two subsequent extensions
+were implemented entirely in new modules.
 
-A separate strict import and axiom audit checked fourteen selected main
-endpoints and bridge results across the new modules. Every audited theorem
-depends only on `propext`, `Classical.choice`, and `Quot.sound`.
-The nine new source files contain no `sorry`, `admit`, new axiom declarations,
-or local linter-disabling directives. There are no unfinished capacity
-scratch modules in the proof tree. This record describes the targeted
-compilation and import audit; repository-wide fresh replay and release
-evidence are maintained separately by the release owner.
+The earlier strict import and axiom audit checked fourteen selected main
+endpoints and bridge results. Separate strict audits checked four selected
+`QuantumClassical` endpoints and five selected `CapacityJensen` endpoints,
+including the final optimizer endpoints and the cost-moment identification.
+Every audited theorem depends only on `propext`, `Classical.choice`, and
+`Quot.sound`. The listed source files contain no `sorry`, `admit`, new axiom
+declarations, or local linter-disabling directives. There are no unfinished
+capacity scratch modules in the proof tree. This record describes the
+targeted compilation and import audits; repository-wide fresh replay and
+release evidence are maintained separately in `VERIFICATION.md` and the
+claim registry.

@@ -3,6 +3,12 @@
 13 December 2026. Internal review by ChatGPT research agents, with root
 integration. This is not external peer review.
 
+This is the historical review of the completion release published at
+`4cb0616db9d500020841ab89451e22ef26654725`. The subsequent channel,
+cost-mean, quantum-embedding and dilution formalizations are reviewed in
+`CERTXIV_EXTENSION_REVIEW.md`; the written-only descriptions below record
+the boundary at the earlier release.
+
 ## Mathematical scope
 
 Separate agents checked the physical and capacity PDFs against the actual

@@ -87,6 +87,14 @@ of capacity and the smaller input or output alphabet. The order-two bound
 lies strictly below its displayed ceiling whenever capacity is positive.
 That strictness is now proved for the entire claimed range of moment orders.
 
+The latest refinement uses more of what we know about an individual
+classical channel. An alphabet-size bound treats every channel with the
+same number of symbols alike. The stronger bound accounts for how the
+channel distributes its information cost across possible events. This
+gives a tighter ceiling on the rare-event score, and Lean now checks the
+whole argument, including symbols that are never used and events with
+zero probability.
+
 The quantum construction is also an actual matrix construction in Lean.
 In dimension d, its order-two score can reach d at every positive capacity
 up to the dimension's maximum capacity. No quantum ensemble in that
@@ -163,7 +171,14 @@ The two remaining numbers lie in bounded intervals, and the exceptional
 component actually reaches a maximum there. The complete system approaches
 that value through the shared-background construction.
 
-The full dimension reduction is a written theorem. Lean now checks the
+Lean now checks the shared-background construction all the way through:
+the matrices are normalized, they respect the stated resource limits, and
+their fluctuation ratio approaches the exceptional component's value.
+It also proves the exact answer when the first state's background is
+completely uniform. That answer is approached by larger systems; each
+individual finite example stays below it.
+
+The full dimension reduction is a written theorem. Lean also checks the
 actual matrix dimension bound, the boundary-minimum argument, the
 canonical-variance ingredient and the scalar and probability-measure steps
 of the contrast argument. The full
@@ -186,7 +201,9 @@ physical coefficients, and the connection to observation counts.
 The tighter finite-contrast physical branch still depends on the established
 BMV theorem. Its matrix differentiation is now formalized, while its positive
 representing-measure theorem remains an external written input. The full frontier
-reduction and the stated sharp channel counterparts also remain written proofs. Independent
+reduction still has written steps. The sharp channel counterparts now have
+complete formal proofs, including actual channels used at their best input
+distribution. Independent
 expert review is still needed to assess originality, significance and whether
 the written arguments contain a missed issue. GitHub publication makes the
 work inspectable; it is not journal acceptance.

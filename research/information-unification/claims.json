@@ -130,10 +130,18 @@
     },
     {
       "id": "optimal-physical-limits",
-      "statement": "The stated channel counterparts of the optimal local and large-background regimes. The exact local state coefficient for every B>=0 and large-background state optimality are separately Lean-verified below.",
-      "status": "written_proof",
-      "source": "MAIN_RESULT.md",
-      "lean_declarations": []
+      "statement": "For actual faithful normalized finite quantum ensembles, pairwise log-contrast and individual background bounds imply the stated dimension-independent local joint-variance estimate, including -I^2. For every B>0 the sharp local coefficient is B/tanh(B/2), both for arbitrary priors and after restriction to actual global Holevo optimizers. Necessity uses actual faithful binary qubits; sufficiency applies to every strictly larger coefficient on some positive contrast neighborhood. At B=0 every actual ensemble has I=V=0. For every fixed allowed contrast Delta>0, the optimal large-background leading coefficient is one, with a uniform all-dimension upper bound and actual capacity-achieving binary lower witnesses. The contrast is at most Delta, not required to equal Delta. The local state coefficient and large-background state bounds are separately registered.",
+      "status": "lean_verified",
+      "source": "CHANNEL_FORMAL_COMPLETION.md",
+      "lean_declarations": [
+        "InformationUnification.LocalChannel.information_variance_bound",
+        "InformationUnification.LocalChannel.local_coefficient_sufficient",
+        "InformationUnification.LocalChannel.zero_background_information",
+        "InformationUnification.LocalChannelQubit.actual_sharp_channel_witness",
+        "InformationUnification.LocalChannelQubit.exact_local_channel_coefficient",
+        "InformationUnification.LocalChannelQubit.exact_local_capacity_coefficient",
+        "InformationUnification.ChannelLimits.asymptotically_sharp_resource_growth"
+      ]
     },
     {
       "id": "capacity-matching-limits-and-supercritical-orders",
@@ -162,10 +170,35 @@
     },
     {
       "id": "exceptional-block-reduction",
-      "statement": "The exact variational reduction of the all-dimension finite-resource ratio to exceptional blocks and to two-eigenvalue background states, and F(0,Delta)=kappa(Delta). Multiplicities remain unrestricted.",
+      "statement": "The restriction of exceptional-block optimization to two-eigenvalue background states using Lieb trace concavity, with unrestricted eigenvalue multiplicities. The exact normalized-state/exceptional-block equivalence and zero-background scalar frontier are separately Lean-verified.",
       "status": "written_proof",
       "source": "FRONTIER_EXPLORATION.md",
       "lean_declarations": []
+    },
+    {
+      "id": "frontier-dilution-equivalence",
+      "statement": "For every real background allowance B, positive contrast allowance Delta and real threshold R, an actual finite-dimensional faithful normalized state pair with D>0 and V/D>R exists if and only if an actual finite-dimensional normalized faithful exceptional block with nonzero Hermitian contrast has quotient above R under the same resource allowances. This equality of strict lower cuts is proved through actual growing-dimension dilution, normalization, matrix logarithms, ordinary centered variance, closed-boundary scaling and matrix reindexing. It does not assert fixed-dimension attainment, or any background bound on the second state.",
+      "status": "lean_verified",
+      "source": "FRONTIER_EXPLORATION.md",
+      "lean_declarations": [
+        "InformationUnification.FrontierDilution.relativeRatio_tendsto",
+        "InformationUnification.FrontierDilution.eventual_admissible",
+        "InformationUnification.FrontierDilution.exists_admissible_approximation",
+        "InformationUnification.FrontierDilution.state_to_exceptional",
+        "InformationUnification.FrontierDilution.state_block_threshold_equivalence"
+      ]
+    },
+    {
+      "id": "zero-background-frontier",
+      "statement": "For every positive contrast allowance Delta and real threshold R, an actual finite-dimensional faithful normalized state pair with zero first-state background width, D>0 and V/D>R exists exactly when R<kappa(Delta). Every such finite pair has V/D strictly below kappa(Delta), so this is a supremum statement rather than finite-pair attainment. The lower direction is realized by actual growing-dimension dilution of a one-dimensional exceptional block. This state-pair endpoint is distinct from the degenerate zero-background channel class, where I=V=0.",
+      "status": "lean_verified",
+      "source": "FRONTIER_EXPLORATION.md",
+      "lean_declarations": [
+        "InformationUnification.FrontierDilution.scalar_one_quotient",
+        "InformationUnification.FrontierDilution.scalar_one_exceptional",
+        "InformationUnification.FrontierDilution.zero_background_ratio_strict_upper",
+        "InformationUnification.FrontierDilution.zero_background_threshold"
+      ]
     },
     {
       "id": "two-dimensional-block-sufficiency",
@@ -386,6 +419,30 @@
       ]
     },
     {
+      "id": "capacity-cost-mean-refinement",
+      "statement": "For every actual finite globally capacity-achieving classical prior with positive capacity C and every 0<t<=1, M_t <= 1+C*g_t(T/C) < 1+C*g_t(d), where d is the smaller original alphabet size and T=sum p_x q_y phi(W_xy/q_y)*(W_xy/q_y). Zero prior weights and unused outputs are allowed. The scalar ratio's removable center g_t(1)=t(1+t), the exact cost-moment identification and restriction transport are proved.",
+      "status": "lean_verified",
+      "source": "publication/capacity.tex",
+      "lean_declarations": [
+        "InformationUnification.CapacityJensen.coefficient_tendsto_one",
+        "InformationUnification.CapacityJensen.costMoment_eq_charge_at_output",
+        "InformationUnification.CapacityJensen.cost_mean_bound_of_optimizer",
+        "InformationUnification.CapacityJensen.cost_mean_refinement_of_optimizer"
+      ]
+    },
+    {
+      "id": "quantum-supercritical-unboundedness",
+      "statement": "Diagonal embedding preserves actual Shannon/Holevo information, every nonnegative-order Petz likelihood moment, and global optimality against all probability priors, including boundary priors. For every 0<C<log N and t>1, actual commuting PSD trace-one quantum outputs on dimension N+1, with N+1 input labels, attain exactly Holevo capacity C under a strictly positive globally maximizing prior and have Petz moment above every prescribed real threshold. The actual average is positive definite and trace one. Individual outputs need not be faithful; the capacity range is 0<C<log(d-1), not the full interval C<log d.",
+      "status": "lean_verified",
+      "source": "publication/capacity.tex",
+      "lean_declarations": [
+        "InformationUnification.QuantumClassical.information_eq_mutualInformation",
+        "InformationUnification.QuantumClassical.petzMoment_eq_moment",
+        "InformationUnification.QuantumClassical.optimizer_preserved",
+        "InformationUnification.QuantumClassical.fixed_dimension_unbounded"
+      ]
+    },
+    {
       "id": "trace-exponential-calculus",
       "statement": "Actual noncommutative matrix exponential difference and Duhamel derivative identities, the trace gradient, second trace derivative at every Hermitian point, and the canonical curvature identity form_rho(logrho-logsigma)=W+D^2. No BMV representation is assumed in these derivative theorems.",
       "status": "lean_verified",
@@ -409,7 +466,7 @@
     },
     {
       "id": "frontier-actual-block-normalization",
-      "statement": "For actual positive-definite backgrounds and nonzero Hermitian perturbations, the exceptional trace-exponential remainder is strictly positive. Positive scaling and trace normalization preserve the quotient. Actual block-diagonal logarithm, exponential and additivity identities yield a nonzero block whose normalized faithful trace-one background has quotient at least the full quotient. Perturbation intervals and log-background widths pass to the selected block. This does not yet construct the irreducible decomposition or the varying-dimension dilution limit.",
+      "statement": "For actual positive-definite backgrounds and nonzero Hermitian perturbations, the exceptional trace-exponential remainder is strictly positive. Positive scaling and trace normalization preserve the quotient. Actual block-diagonal logarithm, exponential and additivity identities yield a nonzero block whose normalized faithful trace-one background has quotient at least the full quotient. Perturbation intervals and log-background widths pass to the selected block. This does not construct an irreducible decomposition; the varying-dimension dilution limit is separately Lean-verified.",
       "status": "lean_verified",
       "source": "FRONTIER_EXPLORATION.md",
       "lean_declarations": [

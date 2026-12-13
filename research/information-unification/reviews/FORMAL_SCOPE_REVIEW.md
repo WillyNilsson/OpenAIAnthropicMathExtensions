@@ -4,6 +4,10 @@
 This is a scientific statement review, not external peer review or a new
 claim of literature priority.
 
+This review covers the earlier completion release at
+`4cb0616db9d500020841ab89451e22ef26654725`. Later formal additions and
+changed status boundaries are reviewed in `CERTXIV_EXTENSION_REVIEW.md`.
+
 ## Scope and method
 
 Reviewed the new and changed claims relative to repository commit

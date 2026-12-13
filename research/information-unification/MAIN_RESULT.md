@@ -19,7 +19,7 @@ $$
    =\log\frac{\lambda_{\max}(\rho)}{\lambda_{\min}(\rho)}.
 $$
 
-The first is the contrast between the hypotheses. The second measures the spectral imbalance of the reference state in whose expectation the variance is computed. For Gibbs states $\rho=e^{-\beta H}/Z_H$, $\sigma=e^{-\beta K}/Z_K$, these are $|\beta|\operatorname{osc}(H-K)$ and $|\beta|\operatorname{osc}(H)$, respectively. A bounded perturbation does not bound the background Hamiltonian.
+The first is the contrast between the hypotheses. The second measures the spectral imbalance of the first state $\rho$, in whose expectation the variance is computed. For Gibbs states $\rho=e^{-\beta H}/Z_H$, $\sigma=e^{-\beta K}/Z_K$, these are $|\beta|\operatorname{osc}(H-K)$ and $|\beta|\operatorname{osc}(H)$, respectively. A bounded perturbation does not bound the background Hamiltonian.
 
 For $t>0$, set
 
@@ -459,6 +459,17 @@ and hence $V_b^{\rm ch}/C_b\to b/r_b$. All channels in this matching family have
 
 For completeness, the positive-capacity channel supremum has the same large-background limit as (15b): for fixed allowed contrast $\Delta>0$, its ratio to $B$ tends to one. The second bound of (22) gives the upper limit. For each fixed $B>0$, the weak-contrast binary qubit channels above lie within the allowed contrast bound and approach ratio $B\coth(B/2)$, giving the matching lower limit as $B\to\infty$. This statement permits contrast **at most** $\Delta$; it does not assert an extremum at contrast exactly $\Delta$.
 
+These channel sharpness statements now have complete Lean proofs in
+`LocalChannel`, `LocalChannelQubit` and `ChannelLimits`. The actual-channel
+upper proof uses a separate BMV-free finite-neighborhood estimate; its
+coefficient tends to $B/\tanh(B/2)$. The lower proof identifies the actual
+qubit averages, matrix logarithms, ordinary variances and globally optimal
+priors. The same formal witnesses establish the large-background lower
+bound, and the zero-background degeneracy is proved separately. The
+[channel formalization note](CHANNEL_FORMAL_COMPLETION.md) gives the exact
+finite-neighborhood hypothesis and quantified endpoints. This does not
+change the written-only status of the sharper finite-contrast BMV branch.
+
 ### 6.1 A common resource also controls all positive Petz likelihood moments
 
 The same distinction extends beyond variance. For $R>0$ and $t>0$, define
@@ -562,7 +573,7 @@ The following are primary sources, not claims that no others exist:
 6. M. Tomamichel and V. Y. F. Tan, *Second-Order Asymptotics for the Classical Capacity of Image-Additive Quantum Channels*, Communications in Mathematical Physics 338 (2015), [arXiv:1308.6503](https://arxiv.org/abs/1308.6503). This provides the established operational role of the capacity dispersion in Section 6.
 7. L. Schmitt, *Relative entropy representations via tracial joint spectral measures*, [arXiv:2609.12547](https://arxiv.org/abs/2609.12547), Proposition 6.5. Its tracial-joint variance is another classicalized variance below the ordinary quantum variance. Its measure is different from the BMV exponential-family law used here. That paper was checked as adjacent 2026 work; [the detailed comparison](PRIOR_ART_UPDATE.md) records its exact propositions and the direction of the variance inequality.
 8. N. LaRacuente and G. Smith, *Information Fragility or Robustness Under Quantum Channels*, Communications in Mathematical Physics 407, 237 (2026), [DOI:10.1007/s00220-026-05754-7](https://doi.org/10.1007/s00220-026-05754-7). Theorem 1.2 gives unbounded mutual-information loss ratios under arbitrarily weak noise. This is adjacent information-fragility work: its ratio compares information before and after a noise channel, whereas the ratio here is ordinary relative-entropy variance divided by relative entropy under a fixed log-contrast constraint. Broad claims that quantum information can be extremely fragile therefore belong to established work.
-9. J. Lambert and E. S. Sørensen, New Journal of Physics 25, 081201 (2023), [arXiv:2302.13515v3](https://arxiv.org/abs/2302.13515v3), Appendix B.1, equations (B2)/(B4). The local hyperbolic-tangent factor follows from their established qubit variance formulas; its verification here is not a priority claim.
+9. J. Lambert and E. S. Sørensen, *From Classical to Quantum Information Geometry: A Guide for Physicists*, New Journal of Physics 25, 081201 (2023), [arXiv:2302.13515v3](https://arxiv.org/abs/2302.13515v3), [DOI:10.1088/1367-2630/aceb14](https://doi.org/10.1088/1367-2630/aceb14), Appendix B.1, equations (B2)/(B4). The local hyperbolic-tangent factor follows from their established qubit variance formulas; its verification here is not a priority claim.
 
 The targeted literature search did not locate the exact combination of (1), the contrast-preserving family (3), and the channel consequence (19)–(20). This is not a priority determination. The construction uses familiar qubit geometry; the repair follows from established scalar and quantum methods. The defensible research candidate is the precise two-resource formulation, the finite-contrast inequality with locally sharp spectral penalty, and the explicit failure of a contrast-only information-fluctuation principle. Assessing publication significance requires a more complete prior-art review and expert reading.
 

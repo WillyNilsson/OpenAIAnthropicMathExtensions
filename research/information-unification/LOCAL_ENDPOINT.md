@@ -104,7 +104,8 @@ This endpoint argument makes no claim to a new scalar hyperbolic-function
 inequality. It completes the actual-state formal sharpness theorem for the
 research package.
 
-The sharp finite-contrast canonical inequality and the full local channel
-sharpness theorem retain their separately stated written/formal scope;
-this module proves the actual-state endpoint and the complete local
+The sharp finite-contrast canonical inequality retains its written-proof
+status. The channel sharpness theorem is formalized separately in
+`LocalChannelQubit`, with the nontrivial channel statement restricted to
+$B>0$. This module proves the actual-state endpoint and the complete local
 state coefficient.

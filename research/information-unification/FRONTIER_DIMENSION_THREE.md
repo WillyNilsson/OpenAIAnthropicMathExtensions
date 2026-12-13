@@ -418,6 +418,16 @@ primary reference is P. R. Halmos,
 [*Two Subspaces*](https://www.ams.org/tran/1969-144-00/S0002-9947-1969-0251519-5/S0002-9947-1969-0251519-5.pdf),
 Transactions of the American Mathematical Society 144 (1969), 381–389.
 
+The commutator/centralizer dimension estimate above belongs to the
+established additive Deligne–Simpson and Scott-type dimension machinery.
+See W. Crawley-Boevey, *On matrices in prescribed conjugacy classes with
+no common invariant subspace and sum zero*,
+[arXiv:math/0103101](https://arxiv.org/abs/math/0103101),
+[DOI:10.48550/arXiv.math/0103101](https://doi.org/10.48550/arXiv.math/0103101).
+The formal implementation of this estimate and its application to the
+present spectral restrictions do not assert a new general dimension
+inequality.
+
 ## Canonical bound and BMV
 
 The desired entropy/canonical-covariance comparison is equivalent to

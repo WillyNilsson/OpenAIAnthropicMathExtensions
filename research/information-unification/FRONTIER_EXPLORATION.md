@@ -4,8 +4,11 @@
 Research direction: Willy Nilsson. Mathematical development and diagnostics:
 ChatGPT. This note preserves the initial variational reductions and numerical exploration; the subsequent dimension reduction is linked below.
 
-The statements in Sections 2–4 below have complete written proofs. They have
-not been formalized in Lean. The former dimension-two conjecture is now proved
+The statements in Sections 2–4 below have complete written proofs. The exact
+state/block equivalence in Section 2 and zero-background formula in Section 4
+now also have complete Lean proofs, detailed in the
+[frontier completion note](FRONTIER_FORMAL_COMPLETION.md). The Lieb-concavity
+background reduction remains a written proof. The former dimension-two conjecture is now proved
 in the subsequent [dimension-two note](FRONTIER_DIMENSION_TWO.md), through
 the intermediate [dimension-three reduction](FRONTIER_DIMENSION_THREE.md).
 The full chain remains a written proof. Numerical searches are exploratory
@@ -104,8 +107,14 @@ rescaling, and the normalization of every positive block to trace one.
 For an actual block-diagonal pair it proves the logarithm/exponential
 identities and selects a normalized nonzero block whose quotient is at
 least the full quotient, preserving both resource widths. The subsequent
-varying-dimension dilution construction and complete variational equality
-remain written proofs.
+varying-dimension dilution construction and the exact state/block
+variational equality are now formalized in `FrontierDilution`,
+`FrontierDilutionLimit`, `FrontierDilutionBoundary` and `FrontierEquivalence`.
+The final theorem proves equality of all strict real thresholds over all
+finite positive dimensions. It includes actual normalized matrices,
+closed resource boundaries and the ordinary centered variance. It does
+not assert finite-dimensional attainment. The later restriction to
+two-eigenvalue backgrounds still uses the written Lieb-concavity argument.
 
 ### Upper comparison
 

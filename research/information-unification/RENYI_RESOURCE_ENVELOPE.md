@@ -8,13 +8,16 @@ strictness is formally proved throughout that range. The quantum Fourier
 profiles, global-capacity witnesses, exact order-two maximum, both matching
 large-alphabet limits, and both sides of the fixed-dimension small-capacity
 quantum asymptotic are also formalized. The above-order-two construction
-is formalized for actual classical channels at exactly fixed capacity;
-its diagonal quantum embedding remains a written consequence. See
+is formalized for actual classical channels and their actual diagonal
+quantum embeddings at exactly fixed capacity. The complete cost-mean
+refinement is also formalized, including its removable center and strict
+outer alphabet bound. See
 [the verification ledger](VERIFICATION.md) for precise declarations and
 the distinction from the stronger operator-concavity formulation.
 Priority is unestablished. This note extends the KL-cost weighting
 argument in `notes/dispersion.tex` of OpenAIAnthropicMathExtensions, pinned
-at `67286c6ccd2b4d862d930031dc0391fc69f4bbc7`.
+at `67286c6ccd2b4d862d930031dc0391fc69f4bbc7`, now published as
+[Extremal information variance at fixed capacity, version 1](https://certxiv.org/abs/certxiv:2612.00076/extremal-information-variance-at-fixed-capacity).
 
 ## 1. Precise question
 

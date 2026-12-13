@@ -22,7 +22,7 @@ else
     -type f -name '*.lean' | sort)
 fi
 (("${#proof_sources[@]}" > 0))
-sha256sum lean-toolchain lakefile.toml lake-manifest.json Extensions.lean \
+sha256sum lean-toolchain lakefile.toml lake-manifest.json certxiv.json Extensions.lean \
   "${proof_sources[@]}" research/information-unification/tools/Audit.lean \
   research/information-unification/tools/check-lean.sh \
   research/information-unification/tools/check_claims.py \
@@ -32,7 +32,7 @@ mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' \
   "${proof_sources[@]}" | sort -u)
 (("${#roots[@]}" > 0))
 lake exe cache get "${roots[@]}"
-lake build InformationUnification 2>&1 | tee "$output_dir/compile.log"
+lake build 2>&1 | tee "$output_dir/compile.log"
 lake env lean -DwarningAsError=true research/information-unification/tools/Audit.lean \
   | tee "$output_dir/audit.log"
 python3 research/information-unification/tools/check_claims.py "$output_dir/audit.log" \

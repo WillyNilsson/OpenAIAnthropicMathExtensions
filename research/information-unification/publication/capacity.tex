@@ -36,11 +36,12 @@ output law, satisfies the strict order-two bound
  \sum_{x,y}p_xW_{xy}\frac{W_{xy}}{q_y}
  <1+C\frac{(d-1)^2}{d\log d-d+1},\qquad d=\min(n,m).
 \]
-The full finite classical envelope at orders $1+t\in(1,2]$ is certified
-in Lean directly from global capacity maximization, including zero input
-probabilities and unused outputs. Strictness throughout this range,
+The full finite classical envelope and its KL-cost-mean refinement at
+orders $1+t\in(1,2]$ are certified in Lean directly from global capacity
+maximization, including zero input probabilities and unused outputs.
+Strictness throughout this range,
 zero-capacity equality and an exact rational binary witness are also
-formalized. We establish, at fixed $C>0$,
+formalized. We establish, at fixed $C>0$ and $0<t\le1$,
 $A_t(d,C)\sim Cd^t/\log d$ and
 $Q_t(d,C)\sim C^{1-t}d^t/(\log d)^{1-t}$ for the classical and quantum
 moment envelopes. We also obtain a fixed-dimension, vanishing-capacity
@@ -52,8 +53,10 @@ construction are Lean-certified, including singular quantum averages and
 actual global capacity maximizers. A faithful noisy family and persistence
 of separation connect the results to finite spectral resources. The
 fixed-dimension small-capacity quantum asymptotic is formalized in both
-directions as well. The supercritical classical-to-diagonal-quantum
-embedding remains a written consequence. The scalar
+directions as well. The actual diagonal quantum embedding is formalized
+for all $t\ge0$. The fixed-dimension quantum supercritical construction
+is certified for $t>1$ and $0<C<\log(d-1)$, including global optimality, faithful
+averages and commuting outputs. The scalar
 likelihood-capped inequality has substantial prior art, and priority for
 the combined capacity-constrained results is not established.
 \end{abstract}
@@ -66,8 +69,10 @@ vector $p$, and output $q=pW$, set
  R_{xy}=\frac{W_{xy}}{q_y},\qquad
  M_t(p,W)=\sum_{x,y}p_xW_{xy}R_{xy}^{t},\qquad t>0.
 \end{equation}
-Unused outputs are removed. A zero transition probability contributes
-zero. The associated joint and product laws are
+An unused output has zero joint probability. One may remove it or set
+$R_{xy}=0$ there and retain the original alphabets, as the formal
+definitions do. A zero transition probability contributes zero to $M_t$.
+The associated joint and product laws are
 $P_{xy}=p_xW_{xy}$ and $\mu_{xy}=p_xq_y$; hence
 $t^{-1}\log M_t$ is their R\'enyi divergence of order $1+t$.
 
@@ -105,7 +110,7 @@ The input weights are permitted to vanish, but \eqref{eq:balanced} is
 required even for an indexed zero-weight row.
 \end{definition}
 
-This is the explicit hypothesis of the formal development, using
+This is the explicit hypothesis of the initial cost-budget module, using
 \lean{Extensions.Dispersion.Balanced}. The usual application indexes only
 active inputs. At a capacity optimum, delete inactive inputs and unused
 outputs. The retained prior is interior to its input simplex, and
@@ -201,7 +206,8 @@ A single output would contradict $k_{xy}<C$ and the row total.
 \end{proof}
 
 The weak KL-cost count bounds already occur in the pinned dispersion
-manuscript \cite{pinned}; the present formal module imports those weak
+manuscript, now published as \emph{Extremal information variance at fixed
+capacity} \cite{pinned}; the present formal module imports those weak
 bounds and proves the strict versions and their equality consequences.
 
 \subsection{A scalar proof by integration of a square}
@@ -341,9 +347,18 @@ inequalities must be weaker.
 \section{The full finite family}
 
 The final finite alphabet envelope below is now certified in Lean,
-including strictness at positive capacity. The intermediate Jensen
-refinement using $g_t(T/C)$ remains a written consequence of scalar concavity;
-the Lean proof supplies a supporting-line deficit and the alphabet bound.
+including strictness at positive capacity. For $C>0$, $0<t\le1$, and
+$d=\min(n,m)$, the complete intermediate refinement is also certified:
+\[
+ M_t\le1+Cg_t(T/C)<1+Cg_t(d).
+\]
+The formal scalar extension proves the removable value $g_t(1)=t(1+t)$,
+and the final theorem accepts every actual capacity optimizer, including
+zero priors and unused outputs. Its cost moment is identified with the
+original $T=\sum_{x,y}p_xq_y\phi(R_{xy})R_{xy}
+=\sum_{x,y}p_xW_{xy}\phi(R_{xy})$. When $q_y>0$ and $W_{xy}=0$,
+the reference cost $p_xq_y\phi(0)$ contributes to $C$, while its
+contribution to $T$ is zero.
 The formal fractional proof uses a real Stieltjes integral comparison, which
 supplies the affine majorant directly. The broader operator-concavity
 formulation in the following written argument is not separately a Lean
@@ -741,7 +756,13 @@ The new-input/new-output cell alone contributes
 \]
 Both alphabet sizes remain $d$. Diagonal density matrices embed this
 classical channel without changing its Holevo capacity or its moments,
-giving quantum unboundedness as well.
+giving quantum unboundedness as well. This last step is formalized by
+\lean{QuantumClassical.fixed_dimension_unbounded}; its general embedding
+identities include all nonnegative moment orders, zero prior weights,
+unused outputs, and every competing probability prior. The constructed
+family has strictly positive optimal priors, commuting positive-semidefinite
+trace-one outputs, and a positive-definite average. Individual outputs
+need not be faithful.
 \end{proof}
 
 The theorem does not settle every $(d,C)$ above order two; its capacity
@@ -782,12 +803,14 @@ Moment $11/8$ & \lean{zChannel_orderTwo_exact} & Certified\\[3pt]
 Strict Z-channel envelope & \lean{zChannel_obeys_strict_envelope} & Certified\\[3pt]
 Full finite fractional envelope & \lean{CapacityFractional.capacity_envelope_of_optimizer} & Certified\\[3pt]
 Full fractional strictness & \lean{CapacityStrict.capacity_envelope_of_optimizer_strict} & Certified\\[3pt]
-Classical large-alphabet limits & \lean{ClassicalAsymptotics.eventual_classical_upper_bound}, \lean{ClassicalAsymptotics.eventual_classical_lower_bound_output_size} & Certified\\[3pt]
+Cost-mean refinement & \lean{CapacityJensen.cost_mean_refinement_of_optimizer} & Certified\\[3pt]
+Classical large-alphabet limits & \lean{ClassicalAsymptotics.eventual_classical_upper_bound_with_budget}, \lean{ClassicalAsymptotics.eventual_classical_lower_bound_output_size} & Certified\\[3pt]
 Quantum matching lower limit & \lean{QuantumLower.eventual_quantum_lower_bound} & Certified\\[3pt]
 Fixed-alphabet supercritical construction & \lean{ClassicalSupercritical.fixed_alphabet_unbounded} & Certified\\[3pt]
 Operator-concavity formulation & Lemma~\ref{lem:all-t-concavity}; no operator export & Written proof\\[3pt]
 Fixed-dimension small-capacity quantum asymptotic & \lean{QuantumSmallCapacity.eventual_quantum_upper_bound}, \lean{QuantumSmallLower.eventual_quantum_lower_bound} & Certified\\[3pt]
-Supercritical diagonal quantum embedding & Consequence of the classical family; no dedicated export & Written proof\\
+Diagonal information and moment identities & \lean{QuantumClassical.information_eq_mutualInformation}, \lean{QuantumClassical.petzMoment_eq_moment} & Certified\\[3pt]
+Supercritical diagonal quantum embedding & \lean{QuantumClassical.fixed_dimension_unbounded} & Certified\\
 \bottomrule
 \end{longtable}
 \par\endgroup
@@ -803,10 +826,12 @@ The main build command is
 \begin{verbatim}
 lake build InformationUnification
 \end{verbatim}
-The module contains no \lean{sorry} and no new axioms. An axiom audit
+The capacity modules contain no \lean{sorry} and no new axioms. An axiom audit
 of the main envelope, capacity certificate, Z-channel certificate, and
 equality theorem reports only the standard Lean foundations
 \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+Separate strict import audits of the diagonal embedding and cost-mean
+refinement report the same foundations.
 The pinned toolchain and mathlib revision are recorded by the repository.
 Neither successful compilation nor an axiom audit establishes novelty.
 
@@ -825,6 +850,16 @@ and multiplies the unused cost budget to yield a strict gap for every
 $0<t\le1$ at positive capacity. Its final theorem accepts arbitrary global
 maximizers, including zero prior weights and unused outputs.
 
+\lean{CapacityJensen.cost_mean_refinement_of_optimizer} adds the complete
+chain in \eqref{eq:finite-family}, again from arbitrary actual global
+optimizers and for every $0<t\le1$, $C>0$. It proves the exact cost-moment
+identity on the original alphabets, the removable value $g_t(1)=t(1+t)$,
+and the supporting-line extension at cost means below one. Continuity
+handles the possible centers zero and one and the endpoint $t=1$.
+The full scalar/operator-concavity statement in
+Lemma~\ref{lem:all-t-concavity} remains a written argument; the formal
+finite refinement follows from real affine majorants and continuity.
+
 \lean{ClassicalAsymptotics} proves the uniform leading upper bound, and
 \lean{ClassicalErasure} constructs actual global-capacity witnesses at
 exactly the specified capacity with the matching constant one. The erasure
@@ -834,6 +869,17 @@ with normalization by $N+1$, covering a common bound on both alphabets.
 square channels on $N+1$ symbols, with strictly positive optimal priors and
 induced output laws, for every $0<C<\log N$ and $t>1$. Their moments exceed
 every threshold while capacity and alphabet size stay fixed.
+
+\lean{QuantumClassical} constructs the actual diagonal density matrices
+and proves that their Holevo information equals Shannon information and
+their Petz moment equals the classical moment for all $t\ge0$. The
+identities allow zero prior weights and unused outputs; global optimality
+is transferred against every probability prior, including those with
+singular induced averages. Its final unboundedness theorem has dimension
+$d=N+1$, $t>1$, and $0<C<\log N=\log(d-1)$. It proves strict positivity
+of the selected optimal prior and of the average state, while allowing
+singular individual output states. It makes no claim for the binary case
+or the remaining capacity range up to $\log d$.
 
 The quantum modules prove actual spectral likelihood laws even for singular
 average states, deriving support compatibility from positivity. They prove
@@ -856,6 +902,8 @@ assumption. The lower family is globally capacity-achieving, including
 dimension two. The formal parameterization $C=e^{-L}$ ranges over all
 sufficiently small positive capacities. The inverse-entropy scaling of the
 exact entropy-solving mass is proved, rather than assumed.
+Both matching upper/lower comparisons use $0<t\le1$; the explicit
+quantum lower-limit constructions themselves hold for every $t>0$.
 
 The faithful family $\rho_x=bI+(1-db)P_x$, $0<b<1/d$, has formal exact
 capacity and moment formulas. Its capacity and each fixed nonnegative-order
@@ -924,8 +972,10 @@ certified finite family and the proved quantum constructions.
 
 \begin{thebibliography}{9}
 \bibitem{pinned}
-W. Nilsson, \emph{OpenAIAnthropicMathExtensions},
-\texttt{notes/dispersion.tex}, pinned commit
+W. Nilsson, \emph{Extremal information variance at fixed capacity},
+certXiv:2612.00076, version 1 (2026).
+\href{https://certxiv.org/abs/certxiv:2612.00076/extremal-information-variance-at-fixed-capacity}{Published article}.
+The earlier source used here is \texttt{notes/dispersion.tex}, pinned commit
 \texttt{67286c6ccd2b4d862d930031dc0391fc69f4bbc7}.
 \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/67286c6ccd2b4d862d930031dc0391fc69f4bbc7/notes/dispersion.tex}{Source manuscript}.
 

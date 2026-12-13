@@ -7,13 +7,16 @@ on first use. This script does not publish any files.
 """
 from pathlib import Path
 import json
+import posixpath
 import re
 import shutil
 import subprocess
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUB = ROOT / "publication"
 BUILD = PUB / "build"
+SOURCE_BASE = "https://github.com/WillyNilsson/information-fluctuations"
 
 
 def convert(source: str, target: str, first_heading: str | None,
@@ -79,6 +82,24 @@ def convert(source: str, target: str, first_heading: str | None,
     latex = re.sub(r"\\texttt\{([^{}]*)\}",
                    lambda m: "\\nolinkurl{" + m.group(1).replace(r"\_", "_") + "}",
                    latex)
+    # Journal PDFs must retain usable links to companion source files.
+    # Resolve Markdown's relative links from the research directory; leave
+    # external URLs and same-document anchors untouched.
+    def absolute_source_link(match):
+        target = match.group(1)
+        parsed = urlsplit(target)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return match.group(0)
+        relative = posixpath.normpath("research/information-unification/" + parsed.path)
+        if relative.startswith("../") or relative.startswith("/"):
+            raise ValueError(f"Source link escapes repository: {target}")
+        kind = "tree" if (ROOT / parsed.path).is_dir() else "blob"
+        url = f"{SOURCE_BASE}/{kind}/main/{relative}"
+        if parsed.fragment:
+            url += "#" + parsed.fragment
+        return "\\href{" + url + "}"
+
+    latex = re.sub(r"\\href\{([^{}]+)\}", absolute_source_link, latex)
     (PUB / target).write_text(latex)
 
 
@@ -104,6 +125,17 @@ def build(tex: str, pdf: str) -> None:
     print(f"Built {pdf}")
 
 
+def expand_inputs(source: Path, stack: tuple[str, ...] = ()) -> str:
+    """Produce the complete TeX source required for an archived PDF submission."""
+    if source.name in stack or source.parent.resolve() != PUB.resolve():
+        raise ValueError(f"Invalid or recursive publication input: {source}")
+    return re.sub(
+        r"\\input\{([^}]+)\}",
+        lambda match: expand_inputs(source.parent / match.group(1),
+                                    (*stack, source.name)),
+        source.read_text())
+
+
 def main() -> None:
     convert("MAIN_RESULT.md", "physical-body.tex", "## 1. Main statement", True)
     convert("FINITE_SAMPLE.md", "finite-copy-body.tex", "## The question", False)
@@ -113,11 +145,15 @@ def main() -> None:
     convert("FRONTIER_SATURATION.md", "frontier-saturation-body.tex", None, False, "F")
     convert("LOCAL_CANONICAL_BOUND.md", "local-canonical-body.tex", None, False, "G")
     convert("LOCAL_ENDPOINT.md", "local-endpoint-body.tex", None, False, "H")
+    convert("CHANNEL_FORMAL_COMPLETION.md", "local-channel-body.tex", None, False, "I")
     convert("UNIFIED_ARGUMENT.md", "unified-body.tex", None, True)
     build("physical.tex", "Physical_Information_Resources.pdf")
     if (PUB / "capacity.tex").exists():
         build("capacity.tex", "Fixed_Capacity_Renyi_Envelopes.pdf")
     build("unified.tex", "Information_Budgets.pdf")
+    for source in ("physical", "capacity", "unified"):
+        (PUB / f"{source}-submission.tex").write_text(
+            expand_inputs(PUB / f"{source}.tex"))
 
 
 if __name__ == "__main__":

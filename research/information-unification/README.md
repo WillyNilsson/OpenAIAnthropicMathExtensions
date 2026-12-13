@@ -26,7 +26,7 @@ Priority and independent expert review remain outstanding.
 - [Completion release: new results and remaining formal boundary](RELEASE_NOTES.md)
 - [Plain-language guide to both papers](PLAIN_LANGUAGE.md)
 - [Physical information resources, fluctuations and distinguishability (PDF)](publication/Physical_Information_Resources.pdf)
-- [Rényi moments at capacity: verified finite envelopes and asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)
+- [Rényi Moments at Capacity: Verified Finite Envelopes and Classical–Quantum Asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)
 - [Information budgets: the common argument (PDF)](publication/Information_Budgets.pdf)
 - [The common information-budget argument (source)](UNIFIED_ARGUMENT.md)
 - [Verification evidence and exact limits](VERIFICATION.md)
@@ -173,8 +173,12 @@ have their separately recorded scope in [the registry](claims.json).
 `QuantumSmallCapacity` and `QuantumSmallLower` also close both directions
 of the fixed-dimension, vanishing-capacity quantum asymptotic, including
 dimension two and exact capacity throughout the lower family. The
-diagonal quantum embedding of the supercritical classical example remains
-a written consequence.
+diagonal quantum embedding is now formalized in `QuantumClassical`,
+including exact Holevo capacity, global optimality against all priors,
+actual Petz moments and fixed-dimension unboundedness above order two.
+`CapacityJensen` additionally proves the sharper finite envelope obtained
+from the channel's actual information-cost distribution, with zero priors,
+unused outputs and the removable scalar center included.
 
 [Detailed capacity theorem coverage and audit](CAPACITY_FORMAL_COMPLETION.md)
 
@@ -241,6 +245,15 @@ state in this block can be restricted to two distinct eigenvalues, with
 unrestricted multiplicities. At zero background spectral width, the exact
 frontier is $\kappa(\Delta)$.
 
+The actual normalized-state/block equivalence, including growing-dimension
+dilution and closed-boundary approximation, now has a complete Lean proof.
+The zero-background formula is formalized as well: every ratio below the
+coefficient can be exceeded, while every finite positive-information pair
+remains strictly below it. The
+[frontier completion note](FRONTIER_FORMAL_COMPLETION.md) gives the exact
+statements. The Lieb-concavity restriction to two background eigenvalues
+remains part of the written dimension-reduction argument.
+
 The subsequent [dimension-three proof](FRONTIER_DIMENSION_THREE.md) and
 [dimension-two closure](FRONTIER_DIMENSION_TWO.md) reduce the full frontier
 to an exact three-parameter scalar supremum over exceptional qubit blocks.
@@ -275,9 +288,10 @@ The verification layers are deliberately explicit:
 | Lean library | Strict finite classical envelope; matching classical and quantum large-alphabet limits; fixed-size supercritical unboundedness; actual quantum constructions and support boundaries; exact local and large-background physical coefficients; noncommutative trace calculus; finite-copy testing; actual matrix dimension and boundary-minimum theorems |
 | Numerical diagnostics | Independent matrix reconstructions, random finite cases, capacity balance, tensor-product Helstrom checks and illustrative asymptotic examples |
 
-The finite-contrast BMV entropy comparison, the channel sharpness
-counterparts and the full variational frontier reductions retain their
-written-proof status.
+The finite-contrast BMV entropy comparison and the complete two-dimensional
+frontier reduction retain their written-proof status. The actual-channel
+sharpness counterparts are formalized in both directions, including
+capacity-achieving witnesses and the large-background limit.
 The exact boundaries are recorded claim by claim. [VERIFICATION.md](VERIFICATION.md)
 records the compiled declarations, recursive axiom audit, source hashes and
 fresh replay; formal correctness does not establish novelty or scientific
@@ -286,7 +300,7 @@ acceptance.
 ## Relation to earlier work
 
 The capacity project starts from the KL-cost weighting in the repository's
-[existing dispersion manuscript](../../notes/dispersion.tex). Sason and Verdú
+[existing dispersion manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/67286c6ccd2b4d862d930031dc0391fc69f4bbc7/notes/dispersion.tex). Sason and Verdú
 already give the same scalar formula under a pointwise likelihood-ratio cap.
 That also covers uniform optimal input distributions directly. The proposed
 extension covers arbitrary optimal inputs using a weighted-mean constraint
