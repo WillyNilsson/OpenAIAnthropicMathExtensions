@@ -24,8 +24,8 @@ AR = "{http://arxiv.org/schemas/atom}"
 def queries():
     values = json.loads((ROOT/"research/queries.json").read_text(encoding="utf-8"))
     ids = set()
-    if not isinstance(values, list) or not 1 <= len(values) <= 6:
-        raise ValueError("Provide up to six public queries")
+    if not isinstance(values, list) or not 1 <= len(values) <= 12:
+        raise ValueError("Provide up to twelve public queries")
     for row in values:
         name, term = row["id"], row["query"]
         if not re.fullmatch(r"[a-z][a-z0-9-]{0,30}", name) or name in ids:

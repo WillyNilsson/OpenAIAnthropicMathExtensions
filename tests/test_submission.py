@@ -30,3 +30,20 @@ class SubmissionFiles(unittest.TestCase):
                       bib.replace("10.1287/moor.8.4.538","10.1287/moor.8.4.540"),""):
             with self.assertRaises(ValueError):
                 sub.references(article,value)
+
+    def test_title_only_false_positive(self):
+        from tools.references import evaluate
+        bib = "@misc{note,\n  title = {Research article}\n}\n"
+        data = {"citation_summary":{"lookup_failed":0},"passed":True,"unparsed_lines":[],
+                "citations":[{"cite_key":"note","status":"verified",
+                              "doi":"10.1234/other","resolved_title":"Unrelated","similarity":.92}]}
+        self.assertIn("note (inferred match)",evaluate(bib,data)["needs_attention"])
+        data["citations"][0]["status"]="unresolved"
+        self.assertEqual(evaluate(bib,data)["unindexed_sources"],["note"])
+        bib = "@article{note,\n  doi = {10.1234/test}\n}\n"
+        self.assertEqual(evaluate(bib,data)["unresolved_identifiers"],["note"])
+        data["citations"][0]["status"]="verified"
+        self.assertIn("note (identifier changed)",evaluate(bib,data)["needs_attention"])
+        data["citations"][0]["doi"]="10.1234/TEST"
+        data["citations"][0]["resolved_title"]="Research article"
+        self.assertEqual(evaluate(bib,data)["matched"],["note"])

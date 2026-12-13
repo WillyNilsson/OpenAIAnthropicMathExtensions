@@ -17,3 +17,16 @@ For a fresh local search use `python3 tools/literature.py --topic all --days 540
 | [Hayashi and colleagues](https://arxiv.org/abs/quant-ph/0206097), 2002 | Error exponents in bipartite concentration provide a baseline for network extensions. |
 
 The initial local run of all three providers found both recent GHZ network preprints. It also exposed a frequency-unit false match in the query for GHZ distillation. A regression test now rejects that example. The monitor is a discovery aid. It has no authority over theorem status, the PDF generator or the reviewer.
+
+## Additional points of comparison
+
+| Source | Question to keep distinct |
+|:--|:--|
+| [Hörsch and Szigeti](https://arxiv.org/abs/2211.02525) and [Hastrich and Simonov](https://doi.org/10.4230/LIPIcs.STACS.2026.51) | Which vertices are required? Which number is fixed? A bound in terms of the number of optional vertices and a result for a fixed number of terminals use different parameters. |
+| [Martin](https://doi.org/10.1016/0167-6377(91)90028-N) and [Lenstra](https://doi.org/10.1287/moor.8.4.538) | The continuous orientation variables certify the component inequalities. Only type counts require integrality. |
+| [Bruck](https://doi.org/10.2140/pjm.1963.13.421) | The completion lemmas for nets of deficiency one and two are classical. The sampler paper uses them to transfer exclusions to smaller column counts. |
+| [Arithmetic tensor geometry](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026) | Compare the permitted denominator, modulus and error norm. The integer optimum and the arithmetic limit for identity targets have different hypotheses. |
+| [Reeb and Wolf](https://arxiv.org/abs/1304.0036), [Sakai and Iwata](https://arxiv.org/abs/1601.07678), [Tomamichel and Tan](https://arxiv.org/abs/1308.6503) | Keep entropy-constrained surprisal, information at a capacity-achieving input and general relative entropy variance separate. The pure-state row also follows from a known power-sum comparison. |
+| [Niven](https://doi.org/10.5948/9781614440116.011) and [the explicit logarithm inputs](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean) | Some single-number transcendence claims need only Gelfond–Schneider. Independence of a pair and independence of a whole family require separate arguments. |
+
+The journal checker can resolve an unrelated article with a similar title when the source is software or a research note without a DOI. Check the returned title as well as the status. We identify the repository, module or numbered note directly in the BibTeX metadata for those sources.

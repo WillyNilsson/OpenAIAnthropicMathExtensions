@@ -21,6 +21,10 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 
 Use [the theorem index](../docs/theorems.md) to compare a claim with the precise proposition checked by Lean. The default root replay does not rerun the two separate source builds. The [numerical entry point](../verify.py) reproduces the recorded examples in read-only Python. Each DOI or preprint identifier can also be compared with its original publication. Code, lab papers and web references may be absent from scholarly indexes.
 
+## Citation checks
+
+Run `python3 tools/references.py` to validate all local release files and match the bibliographies with the complete manuscripts. After the material is public, `python3 tools/references.py --paper ports --send-public` sends only that public article's text, abstract, title, references, requested tier and public repository address to [certXiv's reference checker](https://certxiv.org/developers). It requests no shared report, uses no account and cannot submit the work. The results are written under `build/references/`. Treat an inferred match on a source without a supplied identifier as a warning, even if an external tool marks it verified. Inspect the returned title and the original source. Reference checks do not assess the proofs.
+
 ## Editing and rebuilding
 
 Edit the canonical bodies in [notes](../notes), the claim and submission fields in [the registry](../research/registry.json), the BibTeX entries here and the recorded response to each critique in [reviews](../reviews). Follow the [build sequence](../README.md#reproduce-the-results). After inspecting the typeset files, `python3 tools/papers.py --publish` refreshes these local release files. The full TeX documents and metadata here are generated. CI recomputes them and rejects missing entries, unmatched links, stale references and digest changes.
