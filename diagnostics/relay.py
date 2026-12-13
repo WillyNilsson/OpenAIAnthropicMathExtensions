@@ -63,19 +63,24 @@ def margins(profile, total, k):
     return lower, upper
 
 
-def predicted(capacity, info, stride):
+def predicted(capacity, info, stride, forbid_leaf=False):
     profile = []
     for crossing, groups in info:
         x = sum(capacity[a] for a in crossing)
         y = sorted((sum(capacity[a] for a in g) for g in groups), reverse=True)
         profile.append((len(y) - 1, x, y))
     total = sum(profile[0][2])
+    largest = max(max(profile,key=lambda row:len(row[2]))[2])
     kmax = min((x + total - y[0]) // r for r, x, y in profile if r)
     answer = 0
     for k in range(kmax + 1):
         low, high = margins(profile, total, k)
         if not (0 <= low <= high <= k):
             raise AssertionError(("empty helper interval", k, capacity, low, high))
+        if forbid_leaf:
+            high = min(high,total//2,total-largest)
+            if high<low:
+                raise AssertionError("pruning altered maximum demand")
         answer |= ((1 << (high - low + 1)) - 1) << (stride * k + low)
     return answer
 
@@ -105,14 +110,13 @@ def exhaustive(n, base, *, forbid_leaf=False):
             if support & mask == mask:
                 answers |= reachable[state - decrement] << increment
         reachable.append(answers)
-        if forbid_leaf:
-            if n != 2:
-                raise ValueError("the independent no-leaf formula is for two terminals")
+        prediction = predicted(capacity,info,stride,forbid_leaf)
+        if forbid_leaf and n==2:
             x, u, v = capacity
-            prediction = sum(1 << (stride * (i + j) + j)
+            direct = sum(1 << (stride * (i + j) + j)
                              for i in range(x + 1) for j in range(min(u, v) + 1))
-        else:
-            prediction = predicted(capacity, info, stride)
+            if prediction!=direct:
+                raise AssertionError("two-terminal product test")
         if answers != prediction:
             raise AssertionError((n, base, edges, capacity, bin(answers), bin(prediction)))
         histogram[(answers.bit_length() - 1) // stride] += 1
@@ -180,6 +184,20 @@ def exponent_diagnostics():
     w = kl(.4,.5)
     if abs(u-2*kl(q,.25))>1e-12 or abs(v-2*kl(.57,.5))>1e-12 or not 0<one<u:
         raise AssertionError("tilt")
+    # Curvature check at capacity. Compare equal tilts to a single-cut tilt.
+    from math import log
+    limit = 1/(log(2)*(3/16)*log2(3)**2)
+    curvatures = []
+    for j in (6,9,12,15):
+        dx = 2**(-j)
+        rate = entropy(.25)+dx
+        both = maxima(lambda t:rate*t-2*pure(t/2))/(dx*dx)
+        single = maxima(lambda t:rate*t-pure(t))/(dx*dx)
+        if abs(both-2*single) > 1e-5:
+            raise AssertionError("balanced and marginal dual")
+        curvatures.append([j,format(both,'.5f'),format(single,'.5f')])
+    if abs(both-limit)>.003:
+        raise AssertionError("curvature at capacity")
     def score(pairs,den,bits,loss=False):
         # If both links have the same discrete distribution of yields,
         # their minimum has survival function equal to its square.
@@ -214,7 +232,7 @@ def exponent_diagnostics():
     if max(abs(float(got)-expected) for got,expected in zip(samples[-1][1:],(u,v,w,w)))>.009:
         raise AssertionError("exponent sample")
     return {"limit":[format(x,'.8f') for x in (u,v,w,w)],"one_cut":format(one,'.8f'),
-            "type_scores":samples}
+            "type_scores":samples,"near_capacity":curvatures,"curvature_limit":format(limit,'.6f')}
 
 
 def augmenting(n,links,k,p):
@@ -313,12 +331,15 @@ def diverse_checks():
 
 def run():
     rows = [exhaustive(n, b) for n, b in ((2, 6), (3, 5), (4, 3), (5, 2))]
-    alt = exhaustive(2, 6, forbid_leaf=True)
+    all_alt = [exhaustive(n,b,forbid_leaf=True) for n,b in ((2,6),(3,5),(4,3),(5,2))]
+    alt = all_alt[0]
+    if any(x["histogram_by_max_tree_count"]!=y["histogram_by_max_tree_count"] for x,y in zip(rows,all_alt)):
+        raise AssertionError("leaf-free demand")
     if (alt["positive_graph_k_p_triples"] != 1695 or
             alt["histogram_by_max_tree_count"] != rows[0]["histogram_by_max_tree_count"]):
         raise AssertionError("helper leaf sensitivity")
     return {"augmentations":diverse_checks(),"proper_marks":partial_markings(),"rates":exponent_diagnostics(),
-            "cases": rows, "two_terminals_no_leaf": alt, "graphs": sum(r["graphs"] for r in rows),
+            "cases": rows, "no_leaf":all_alt,"leaf_free_triples":sum(r["positive_graph_k_p_triples"] for r in all_alt), "graphs": sum(r["graphs"] for r in rows),
             "positive_graph_k_p_triples": sum(r["positive_graph_k_p_triples"] for r in rows)}
 
 

@@ -6,6 +6,7 @@ import Extensions.Completion
 import Extensions.Components
 import Extensions.Design
 import Extensions.Dispersion
+import Extensions.Duo
 import Extensions.Elementary
 import Extensions.Endpoints
 import Extensions.Entropy
@@ -23,5 +24,7 @@ import Extensions.RefinedAlphabet
 import Extensions.Representatives
 import Extensions.Six
 import Extensions.Tree
+import Extensions.Twin
+import Extensions.TwoHelpers
 import Extensions.Valuations
 import Extensions.Windows

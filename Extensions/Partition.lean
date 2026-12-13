@@ -25,32 +25,32 @@ structure Good (P : Finset (Finset V)) : Prop where
 
 def parts (P : Finset (Finset V)) (S : Finset V) : Prop := Good P ∧ region P = S
 
-private lemma in_region {v : V} : v ∈ region P ↔ ∃ A ∈ P, v ∈ A := by
+lemma in_region {v : V} : v ∈ region P ↔ ∃ A ∈ P, v ∈ A := by
   simp [region]
 
-private lemma inside (h : A ∈ P) : A ⊆ region P :=
+lemma inside (h : A ∈ P) : A ⊆ region P :=
   fun _ hv => in_region.mpr ⟨A,h,hv⟩
 
-private lemma subregion (h : H ⊆ P) : region H ⊆ region P := by
+lemma subregion (h : H ⊆ P) : region H ⊆ region P := by
   intro v hv
   obtain ⟨A,hA,hv⟩ := in_region.mp hv
   exact inside (h hA) hv
 
 omit [DecidableEq V] in
-private lemma subgood (h : Good P) (hs : H ⊆ P) : Good H :=
+lemma subgood (h : Good P) (hs : H ⊆ P) : Good H :=
   ⟨fun _ hA => h.live _ (hs hA),
    fun _ hA _ hB => h.unique _ (hs hA) _ (hs hB)⟩
 
 omit [DecidableEq V] in
-private lemma single_good (h : A.Nonempty) : Good {A} := by
+lemma single_good (h : A.Nonempty) : Good {A} := by
   constructor
   · simpa only [mem_singleton, forall_eq] using h
   · simp
 
-private lemma single_region (A : Finset V) : region {A} = A := by
+lemma single_region (A : Finset V) : region {A} = A := by
   simp [region]
 
-private lemma good_disjoint (h : Good P) (ha : A ∈ P) (hs : H ⊆ P)
+lemma good_disjoint (h : Good P) (ha : A ∈ P) (hs : H ⊆ P)
     (hx : A ∉ H) : Disjoint A (region H) := by
   apply disjoint_left.mpr
   intro v hv hm
@@ -58,7 +58,7 @@ private lemma good_disjoint (h : Good P) (ha : A ∈ P) (hs : H ⊆ P)
   have he := h.unique A ha C (hs hC) v hv hvC
   exact hx (he.symm ▸ hC)
 
-private lemma replace_parts (h : parts P S) (hs : H ⊆ P)
+lemma replace_parts (h : parts P S) (hs : H ⊆ P)
     (hq : parts Q (region H)) :
     parts ((P \ H) ∪ Q) S ∧ Disjoint (P \ H) Q := by
   have cross : ∀ A ∈ P \ H, ∀ B ∈ Q, Disjoint A B := by
@@ -88,7 +88,7 @@ private lemma replace_parts (h : parts P S) (hs : H ⊆ P)
 def Best (f : Finset V → ℝ) (P : Finset (Finset V)) (S : Finset V) : Prop :=
   parts P S ∧ ∀ Q, parts Q S → (∑ A ∈ Q, f A) ≤ ∑ A ∈ P, f A
 
-private lemma optimum_sub (f : Finset V → ℝ)
+lemma optimum_sub (f : Finset V → ℝ)
     (h : Best f P S) (hs : H ⊆ P) : Best f H (region H) := by
   refine ⟨⟨subgood h.1.1 hs, rfl⟩, ?_⟩
   intro Q hQ
@@ -98,7 +98,7 @@ private lemma optimum_sub (f : Finset V → ℝ)
   have e := sum_sdiff hs (f := f)
   linarith
 
-private lemma exists_best (f : Finset V → ℝ) (h : parts P S) :
+lemma exists_best (f : Finset V → ℝ) (h : parts P S) :
     ∃ Q, Best f Q S ∧ ∀ H, Best f H S → Q.card ≤ H.card := by
   classical
   let choices := (S.powerset.powerset).filter (fun Q => parts Q S)
@@ -126,7 +126,7 @@ private lemma region_insert (A : Finset V) (P : Finset (Finset V)) :
     region (insert A P) = A ∪ region P := by
   simp [region, biUnion_insert]
 
-private lemma union_gain (f : Finset V → ℝ) (hf : Intersecting f) (A : Finset V)
+lemma union_gain (f : Finset V → ℝ) (hf : Intersecting f) (A : Finset V)
     (h : Good P) (hit : ∀ B ∈ P, (A ∩ B).Nonempty) :
     f A + ∑ B ∈ P, f B ≤ f (A ∪ region P) + ∑ B ∈ P, f (A ∩ B) := by
   induction P using Finset.induction_on with
@@ -145,9 +145,10 @@ private lemma union_gain (f : Finset V → ℝ) (hf : Intersecting f) (A : Finse
     rw [sum_insert hB, sum_insert hB, region_insert, union_comm B (region P), ← union_assoc]
     linarith
 
-private lemma split_bound (f : Finset V → ℝ) (h : Best f P S) (ha : A ∈ P)
+/-- The nonempty intersections partition the region, without collisions. -/
+lemma split_parts (f : Finset V → ℝ)
     (g : Good H) (hit : ∀ B ∈ H, (A ∩ B).Nonempty) (cov : A ⊆ region H) :
-    (∑ B ∈ H, f (A ∩ B)) ≤ f A := by
+    ∃ Q, parts Q A ∧ ∑ B ∈ Q, f B = ∑ B ∈ H, f (A ∩ B) := by
   let fn := fun B => A ∩ B
   have gh : Good (H.image fn) := by
     constructor
@@ -168,15 +169,20 @@ private lemma split_bound (f : Finset V → ℝ) (h : Best f P S) (ha : A ∈ P)
     intro hx
     obtain ⟨B,hb,hm⟩ := in_region.mp (cov hx)
     exact in_region.mpr ⟨fn B, mem_image_of_mem fn hb, mem_inter.mpr ⟨hx,hm⟩⟩
-  have hx := optimum_sub f h (singleton_subset_iff.mpr ha)
   have inj : Set.InjOn fn (H : Set (Finset V)) := by
     intro B hB C hC he
     obtain ⟨v,hv⟩ := hit B hB
     have hw : v ∈ fn C := he ▸ (show v ∈ fn B from hv)
     exact g.unique B hB C hC v (mem_inter.mp hv).2 (mem_inter.mp hw).2
-  have dd := hx.2 (H.image fn) ⟨gh, rg.trans (single_region A).symm⟩
-  rw [sum_image inj, sum_singleton] at dd
-  exact dd
+  exact ⟨_,⟨gh,rg⟩,sum_image inj⟩
+
+private lemma split_bound (f : Finset V → ℝ) (h : Best f P S) (ha : A ∈ P)
+    (g : Good H) (hit : ∀ B ∈ H, (A ∩ B).Nonempty) (cov : A ⊆ region H) :
+    (∑ B ∈ H, f (A ∩ B)) ≤ f A := by
+  obtain ⟨Q,hQ,eQ⟩ := split_parts f g hit cov
+  have hx := optimum_sub f h (singleton_subset_iff.mpr ha)
+  have dd := hx.2 Q ⟨hQ.1,hQ.2.trans (single_region A).symm⟩
+  rwa [eQ,sum_singleton] at dd
 
 /-- A bonus that cannot decrease on merging disjoint blocks. -/
 def MergeBonus (b : Finset V → ℝ) : Prop :=
@@ -396,7 +402,7 @@ private lemma threshold_bonus (w : Finset V → ℝ) (hw : Resource w)
     rw [max_eq_right (sub_nonneg.mpr h')]
     exact le_max_of_le_right (by linarith)
 
-private lemma merge_resource (w : Finset V → ℝ) (hw : Resource w)
+lemma merge_resource (w : Finset V → ℝ) (hw : Resource w)
     (hg : Good H) : (∑ A ∈ H, w A) ≤ w (region H) := by
   induction H using Finset.induction_on with
   | empty => rw [sum_empty]; exact hw.nn _
@@ -406,7 +412,7 @@ private lemma merge_resource (w : Finset V → ℝ) (hw : Resource w)
     rw [region_insert, sum_insert ha]
     exact le_trans (add_le_add le_rfl (ih (subgood hg sub))) (hw.merge _ _ d)
 
-private lemma cap_merge (f : Finset V → ℝ) (k : ℝ)
+lemma cap_merge (f : Finset V → ℝ) (k : ℝ)
     (hf : ∀ A B, f A + f B ≤ f (A ∪ B) + f (A ∩ B)) (h0 : f ∅ ≤ k)
     (hg : Good H) (hne : H.Nonempty) :
     (∑ A ∈ H, f A) ≤ f (region H) + ((H.card:ℝ) - 1) * k := by

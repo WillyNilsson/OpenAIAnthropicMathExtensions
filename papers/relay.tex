@@ -11,7 +11,7 @@
 \definecolor{secondary}{HTML}{445A70}
 \definecolor{rulegray}{HTML}{B5C9CB}
 \hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
- pdfauthor={Willy Nilsson},pdftitle={Tree packings and GHZ fidelity with one helper}}
+ pdfauthor={Willy Nilsson},pdftitle={Tree packings and GHZ fidelity with up to two helpers}}
 \setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
@@ -25,7 +25,7 @@
 \allowdisplaybreaks[2]
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{navy}GHZ fidelity with one helper}
+\fancyhead[L]{\small\sffamily\color{navy}GHZ fidelity with up to two helpers}
 \fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
 \fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 02\quad\textbar\quad Combinatorics and information theory}
 \fancyfoot[R]{\sffamily\color{accent}\thepage}
@@ -54,28 +54,29 @@
 \vspace{4pt}
 {\color{accent}\hrule height 1.15pt}
 \vspace{12pt}
-{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright Tree packings and GHZ fidelity with one helper\par}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright Tree packings and GHZ fidelity with up to two helpers\par}
 \vspace{4pt}
-{\sffamily\large\color{secondary}\raggedright An integer interval, an exact exponent and the Gaussian critical window\par}
+{\sffamily\large\color{secondary}\raggedright Exact yields, fidelity exponents and the Gaussian critical window\par}
 \vspace{10pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
 \vspace{5pt}
 {\color{rulegray}\hrule}
 \begin{abstract}
-Let all but one vertex of a multigraph be terminals. We determine
-the full interval of helper counts in an edge-disjoint packing of
-Steiner trees. This yields an integer tree protocol for the single-helper
-secret-key problem of Nitinawarat and Narayan. For distribution of
-GHZ states, we combine packing with a grouped fidelity bound of
-Shekhar and Elkouss. We derive the optimal fidelity exponent for
-independent uses of pure bipartite links, including correlated public
-flags. A Gaussian minimum over active partitions determines the
-critical window, with sharp bounds at atoms. Above capacity the
-moderate-deviation constant uses the minimum variance on the convex
-hull of active partitions. Below capacity it uses the largest
-variance of a single active partition. The
-quantum and key results are written proofs. A separate Lean argument
-proves the underlying packing theorem in a more general model.
+Let all but at most two vertices of a multigraph be terminals.
+We use an integer packing theorem to give the exact number of
+perfect shared key bits from independent private edge bits, and of
+deterministic GHZ bits from ideal Bell pairs. The tree packing
+part has a Lean proof in a companion article. With one helper we
+also determine the interval of uses when a leaf is forbidden.
+For independent uses of pure bipartite quantum links with correlated
+public flags we derive the optimal fidelity exponent. A Gaussian
+minimum over active partitions determines the critical window,
+with sharp bounds at atoms. Above capacity the moderate-deviation
+constant uses the minimum variance on the convex hull of active
+partitions. Below capacity it uses the largest variance of one
+active partition. These information results are written proofs.
+A three-helper example separates both operational quantities from
+the fractional packing rate.
 \end{abstract}
 
 \Needspace{6\baselineskip}
@@ -107,9 +108,9 @@ Count a helper leaf as use. There are $k$ edge-disjoint trees connecting the ter
 $0\le k\le\tau_T$, for integer $k\ge0$. More precisely, for such $k$ put
 \[
  d(\mathcal P)=k(|\mathcal P|-1)-x(\mathcal P),\qquad
- D=\max_{\mathcal P}d(\mathcal P),\qquad U=\min(k,Y-D).
+ D_*=\max_{\mathcal P}d(\mathcal P),\qquad U=\min(k,Y-D_*).
 \]
-The trivial partition is included, so $D\ge0$. For a collection
+The trivial partition is included, so $D_*\ge0$. For a collection
 $\mathcal H\subseteq\mathcal P$ of blocks write $y(\mathcal H)=
 \sum_{B\in\mathcal H}y(B)$. Define
 \[
@@ -219,7 +220,7 @@ The deficit satisfies
   d(\mathcal P)+d(\mathcal R)\le
    d(\mathcal P\wedge\mathcal R)+d(\mathcal P\vee\mathcal R).
 \]
-In particular, if $d(\mathcal R)=D$, replacing $\mathcal P$ by
+In particular, if $d(\mathcal R)=D_*$, replacing $\mathcal P$ by
 $\mathcal P\vee\mathcal R$ cannot decrease its deficit.
 \end{lemma}
 \begin{proof}
@@ -231,7 +232,7 @@ $|\mathcal P|+|\mathcal R|\le
 An edge crosses the refinement exactly when it crosses at least one of the
 two original partitions. Crossing the coarsening requires crossing both.
 Thus the crossing counts satisfy the reverse inequality. Finally the
-refinement has deficit at most $D$.
+refinement has deficit at most $D_*$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
@@ -240,7 +241,7 @@ The necessary partition inequalities are exactly
            d(\mathcal P)+y(B)\le Y\qquad(B\in\mathcal P).
 \end{equation}
 They also hold for the trivial partition. Assume them, fix a maximizing
-partition $\mathcal R$ and put $p_0=Y-D\ge0$.
+partition $\mathcal R$ and put $p_0=Y-D_*\ge0$.
 For $s=0$ the test is precisely $p\le p_0$ when all partitions are
 considered. For $s=1$ it is \eqref{single}. We show for $s\ge2$ that the
 test holds both at $p_0$ and at $k$, hence at $U$.
@@ -254,9 +255,9 @@ It suffices to check this coarser partition even if only one mark remains.
 
 For each $B\in\mathcal Q$, merge just the blocks of $\mathcal R$
 inside $B$, leaving all others separate, to form $\mathcal R_B$.
-Set $\delta_B=D-d(\mathcal R_B)\ge0$. These losses add:
+Set $\delta_B=D_*-d(\mathcal R_B)\ge0$. These losses add:
 \[
-             d(\mathcal Q)=D-\sum_{B\in\mathcal Q}\delta_B .
+             d(\mathcal Q)=D_*-\sum_{B\in\mathcal Q}\delta_B .
 \]
 Indeed each merge loses its own block count and removes exactly the
 crossing edges of $\mathcal R$ internal to that block. By \eqref{single}
@@ -264,7 +265,7 @@ at $\mathcal R_B$, $y(B)\le p_0+\delta_B$. Therefore for any marked
 family $\mathcal J\subseteq\mathcal Q$,
 \[
  d(\mathcal Q)+y(\mathcal J)\le
- D+|\mathcal J|p_0-\sum_{B\notin\mathcal J}\delta_B
+ D_*+|\mathcal J|p_0-\sum_{B\notin\mathcal J}\delta_B
  \le Y+(|\mathcal J|-1)p_0 ,
 \]
 where the complementary sum ranges over $\mathcal Q$.
@@ -293,7 +294,8 @@ In the singleton partition the two marked blocks $\{a\},\{b\}$
 give $L=k$. Fully marked partitions alone give just $k/2$,
 as is seen from the singleton and three two-block partitions.
 This example is due to Claude Fable, who also observed the opposite
-extreme. With no terminal edges and $2k$ spokes at each of three
+extreme, a degenerate case where every tree must use the helper.
+With no terminal edges and $2k$ spokes at each of three
 terminals, two marked blocks never force a positive lower bound,
 while marking all three singleton blocks forces $p=k$.
 
@@ -321,16 +323,94 @@ endpoint are checked in the general model. The displayed ceiling
 formula is their arithmetic restatement.
 
 \Needspace{6\baselineskip}
+\subsection{Excluding a helper leaf}
+
+For one helper and a feasible $k$, suppose only trees in which the
+helper has degree at least two count as using it. We may prune its
+other occurrences. The attainable counts are exactly
+\[
+       L\le p\le
+        \min\left(U,\lfloor Y/2\rfloor,Y-\max_{t\in T}y(\{t\})\right).
+\]
+The two additional upper bounds, suggested by Fable, count the
+two necessary spokes and the spoke required away from any given
+terminal. A packing at $L$ cannot contain a helper leaf, since
+pruning would contradict minimality.
+
+For sufficiency, among packings with exactly $p$ occurrences of
+$h$, maximize its total degree, then minimize the number of its
+leaf occurrences. Suppose tree $A$ has just one spoke, to $t$.
+If a tree $B$ has at least three, choose a component of $B-h$
+missing $t$ and denote its spoke by $hu$. Exchange that spoke
+for an edge on the $t$--$u$ path in $A$ crossing into the
+component. Both trees remain connected with the same sizes and
+one leaf occurrence disappears. Thus at most $2p-1$ spokes are
+used. Any unused spoke away from $t$ can be inserted in $A$,
+dropping a terminal edge of the resulting cycle. So every unused
+spoke goes to $t$ and at least one exists. Every helper tree must
+already contain such a spoke by the same insertion argument.
+There are therefore at most $p-1$ spokes away from $t$, contrary
+to the bound on $p$. In the initial triangle example this leaves
+just $p=1$. The more general exchange for selectable pairs is
+in \cite{pairs}.
+
+\Needspace{6\baselineskip}
+\subsection{Up to two helpers}\label{extension}
+
+For the remaining sections take a set $H$ of at most two helpers.
+Define the terminal partition value on the whole vertex set by
+\[
+  \tau_T=\min_{\Pi}
+       \frac{\#\{\text{edges joining different blocks of }\Pi\}}
+            {|\Pi|-1},
+\]
+where $\Pi$ ranges over partitions of $T\cup H$ into at least two
+blocks, all meeting $T$. When there is one helper this is the
+previous definition.
+
+\begin{theorem}[Two-helper input to the information bounds]\label{pairpack}
+For every such inventory the maximum number of edge-disjoint
+trees spanning $T$ is $\lfloor\tau_T\rfloor$.
+\end{theorem}
+\begin{proof}
+We apply the two-optional-vertex theorem in the companion
+\cite{pairs}. The Lean declaration
+\texttt{Duo.Stock.tree\_packing} formalizes its equivalence between
+ordinary tests and disjoint minimal connected choices. If necessary
+adjoin isolated helpers to make two. Regard each indexed edge as
+a resource offering just its endpoints. Its terminal support is
+the set of its terminal endpoints. Its two bits record which
+helpers it meets. In particular a helper--helper edge has empty
+terminal support and both bits set. Assigning the two helpers to
+specified terminal blocks, possibly the same, lists all the
+partitions in the display. An edge is removed from the crossing
+count exactly when its endpoints belong to the same enlarged
+block. An isolated helper cannot occur in a connected tree through
+the terminals. The criterion for $k$ trees is thus
+$k\le\tau_T$. This paragraph is the written graph interpretation
+of the checked result.
+\end{proof}
+
+The proof behind this input selects, simultaneously for every
+subinventory, four integer counts for trees using neither helper,
+each one alone or both. It uses separate maxima for the gains of
+placing each helper in a terminal block. A compatibility inequality
+bounds the sum of those maxima even when their optimal placements
+overlap. The proof with one helper above uses no such two-placement
+step. The statement about the maximum number of trees is the only
+packing input needed in the applications below.
+
+\Needspace{6\baselineskip}
 \section{Applications and prior results}
 
 \Needspace{6\baselineskip}
-\subsection{One trusted helper in a pairwise independent network}
+\subsection{A pairwise independent network with trusted helpers}
 
 Give each edge an independent uniform random bit observed at its two
 endpoints. Allow authenticated public discussion, visible to a passive
 observer with no other side information. All terminals want a shared
-uniform key independent of the transcript. The helper is trusted. The key
-need not be secret from it.
+uniform key independent of the transcript. The helpers are trusted. The key
+need not be secret from them.
 
 \begin{corollary}\label{sk}
 For keys with alphabet $\{0,1\}^k$ the largest number of perfect key bits in one instance is
@@ -346,7 +426,7 @@ edge pairs away from the designated edge and reveal one difference per
 pair. From the transcript and any one edge bit all bits in this tree are
 recovered. The map from its bits to the root bit and the differences is
 bijective, proving uniformity and secrecy. Disjoint trees use independent
-bits. Apply Theorem~\ref{main} after replacing each edge by $m$ copies.
+bits. Apply Theorem~\ref{pairpack} after replacing each edge by $m$ copies.
 
 For completeness, group the vertices by a terminal-bearing partition into
 $r$ blocks, each of which can recover the key. If $W_i$ denotes the
@@ -375,17 +455,19 @@ limit. The same proof allows a secrecy and uniformity deficit
 $o(l_m)+o(m)$ by absorption.
 \end{proof}
 
-Nitinawarat and Narayan ask in Section III-C of \cite{nn} whether
-the maximal asymptotic tree packing rate attains perfect key capacity
-with a single helper. The corollary gives an affirmative answer in their
-unit-bit multigraph model. Pathegama and Bhattacharya \cite{pb} establish
-the partition formula at the level of general source capacity with up to
-two helpers. The packing argument above supplies an integer construction
-with one helper. A capacity identity alone does not imply such a construction.
-No claim of priority is made.
+Section III-C of Nitinawarat and Narayan \cite{nn} asks
+“whether the maximum rate of Steiner tree packing equals perfect
+SK capacity” when a lone helper assists the user terminals.
+Our result gives equality for this model and for two trusted helpers
+with independent uniform edge bits. Pathegama and Bhattacharya
+\cite{pb} establish the partition formula at the level of general
+source capacity with up to two helpers. The packing theorem supplies
+a finite integer protocol in the pairwise case. A general capacity
+formula alone does not provide such a protocol. No priority claim
+is intended.
 
 \Needspace{6\baselineskip}
-\subsection{GHZ distribution with one relay}
+\subsection{GHZ distribution with up to two relays}
 
 Now each edge is a Bell pair. The desired state on $T$ is the
 $2^k$-dimensional GHZ vector $2^{-k/2}\sum_{a=0}^{2^k-1}|a\rangle^{\otimes n}$,
@@ -396,9 +478,9 @@ Local operations and classical communication (LOCC) are allowed.
 
 \begin{lemma}[Grouped overlap, after Shekhar and Elkouss]\label{holder}
 Let $r\ge2$ groups share a product of maximally entangled edges of
-ranks $D_e$ between distinct groups. Put $D=\prod_e D_e$. The overlap
+ranks $D_e$ between distinct groups. Put $D_{\rm all}=\prod_e D_e$. The overlap
 of a trace-preserving separable output with a GHZ state of local
-dimension $d$ is at most $D^{1/(r-1)}/d$.
+dimension $d$ is at most $D_{\rm all}^{1/(r-1)}/d$.
 \end{lemma}
 \begin{proof}
 We include the argument of \cite[Section 8]{se} specialized to these
@@ -408,21 +490,21 @@ $a_{zx}=|\langle x,\ldots,x|K_z\Psi\rangle|$,
 $p_z=\|K_z\Psi\|^2$ and $w_z=\prod_v\|K_{zv}\|_F^2$,
 where the subscript $F$ denotes the Frobenius norm. Normalization
 and the trace of completeness give $\sum_z p_z=1$ and
-$\sum_z w_z=D^2$.
+$\sum_z w_z=D_{\rm all}^2$.
 
 Contracting the local rows at $x$ along all edge indices gives
 \[
-        a_{zx}\le D^{-1/2}\prod_v\|\langle x|K_{zv}\|_2 .
+        a_{zx}\le D_{\rm all}^{-1/2}\prod_v\|\langle x|K_{zv}\|_2 .
 \]
 Indeed merge two vertices at a time, contracting all common indices
 at once. Each step is matrix multiplication after reshaping, bounded
 in Frobenius norm by the product of the two norms, or an outer product
 when no indices are shared. H\"older over $x$ now gives
-$\sum_x a_{zx}^{2/r}\le (w_z/D)^{1/r}$.
+$\sum_x a_{zx}^{2/r}\le (w_z/D_{\rm all})^{1/r}$.
 Interpolating between this sum and $\sum_x a_{zx}^2\le p_z$ yields
 \[
     \left(\sum_x a_{zx}\right)^2\le
-          (w_z/D)^{1/(r-1)}p_z^{(r-2)/(r-1)} .
+          (w_z/D_{\rm all})^{1/(r-1)}p_z^{(r-2)/(r-1)} .
 \]
 For $r>2$ apply H\"older to the factors
 $(a_{zx}^{2/r})^{r/(2r-2)}$ and
@@ -450,17 +532,55 @@ ideal target to the grouped ideal target and cannot decrease fidelity.
 Internal Bell pairs are now local. Complete the instrument on failure by
 outputting a fixed local product state. The resulting deterministic
 overlap is at least $qF$. Apply Lemma~\ref{holder} to $r$ blocks with
-$D=2^b$ for $b$ crossing Bell pairs and $d=2^k$. This gives
+$D_{\rm all}=2^b$ for $b$ crossing Bell pairs and $d=2^k$. This gives
 $qF\le2^{b/(r-1)-k}$. Minimize over the partitions.
 
 In the other direction each packed tree distributes one GHZ bit
 deterministically. A terminal starts a coherent superposition of labels
 and extends it one edge at a time by a local controlled copy in the label
-basis followed by teleportation. If used, the helper measures its qubit
-in the $X$ basis and a terminal corrects the announced phase. When fewer
+basis followed by teleportation. Each participating helper measures its qubit
+in the $X$ basis. One terminal corrects the parity of the announced
+phase bits. When fewer
 than $k$ trees are available, append all-zero product states in the missing
 registers. This gives the lower score.
 \end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{A boundary example with three helpers}\label{three}
+
+The proof of the packing lower bound needs its restriction on the
+number of helpers. It is also important to distinguish a failure
+of tree packing from a separation between classical and quantum
+information. Consider the four-terminal example in \cite{pairs},
+with the parameters of the example in \cite[Section III-B]{nn}.
+Three helpers are each joined to a source terminal $o$ and to a
+different pair among the three other terminals. There are nine
+edges. Every terminal-spanning tree uses at least five edges,
+so even asymptotically at most $9/5$ disjoint trees per copy
+are possible. The partition upper bound is two.
+
+In both information models, two units can already be delivered
+in one copy. At $o$ take two independent bits $s,t$ and send
+$s,t,s+t$ respectively to the three helpers over $\mathbb F_2$.
+Each forwards its bit to its two neighbors. Every recipient sees
+two distinct forms and can recover both bits. For the key protocol,
+encrypt every edge transmission with the independent bit of that
+edge. The resulting public messages are jointly uniform even
+conditioned on $(s,t)$, so the two bits are a perfect key.
+
+For the quantum version start at $o$ in the uniform superposition
+of the four labels. Reversibly compute the three forms into fresh
+qubits and teleport one to each helper. Each helper uses a
+controlled copy in the computational basis into a zero register,
+and teleports the two registers onward. At each terminal the two
+received forms are mapped by a reversible binary linear change
+of basis to the original two registers $(s,t)$. Teleportation
+with correction implements identity channels on these registers,
+including their correlations. This gives exactly two GHZ bits.
+The use of coherent linear coding is in the tradition of
+\cite{knc}. The example attains the upper bounds by coding in
+both models and shows why a gap from routing alone says nothing
+about an advantage over classical key agreement.
 
 \Needspace{6\baselineskip}
 \section{Independent uses of a pure-edge network}\label{rates}
@@ -468,8 +588,8 @@ registers. This gives the lower score.
 The strong converse for pure edges in \cite[Theorem 2.2]{se}
 establishes vanishing fidelity above the threshold for a network in
 which all groups are recipients. We now derive the exponent, and the
-limit at a square-root displacement from capacity, for the one-helper
-model. We also allow a public random flag in each use. The single-edge
+limit at a square-root displacement from capacity, for networks with
+up to two helpers. We also allow a public random flag in each use. The single-edge
 problem of entanglement concentration with error exponents was studied
 in \cite{hayashi}. We use base-two logarithms throughout this section.
 
@@ -487,14 +607,14 @@ law. The flags can correlate the link resources, and everyone knows
 them. No coherent superposition of different flags is assumed.
 A constant flag gives the usual product of fixed pure edges.
 
-Let $\Pi$ range over the partitions of $T\cup\{h\}$ into $r_\Pi\ge2$
+Let $\Pi$ range over the partitions of $T\cup H$ into $r_\Pi\ge2$
 terminal-bearing blocks. Write
 \[
   w_{\Pi e}=\frac{\mathbf1_{\{e\ {\rm crosses}\ \Pi\}}}{r_\Pi-1},
   \qquad \tau(x)=\min_\Pi w_\Pi\cdot x,\qquad
   s_e=\sum_z p(z)H(p_{e|z}),\qquad C=\tau(s).
 \]
-Thus $\tau$ is the same partition quantity as in Theorem~\ref{main}.
+Thus $\tau$ is the same partition quantity as in Theorem~\ref{pairpack}.
 Let $F_N(k)$ be the supremum of the average squared fidelity for
 $k$ GHZ bits after $N$ uses, over deterministic LOCC or over
 trace-preserving separable channels. The following limits hold for
@@ -537,7 +657,7 @@ the projections on all $b$-subsets of labels, each scaled by
 $\binom{d-1}{b-1}^{-1/2}$ as Kraus operators. Completeness follows
 by counting subsets through a label. Announce the subset and relabel.
 We may therefore extract $\lfloor X_e\rfloor$ Bell pairs and use
-Theorem~\ref{main}. Rounding reduces $\tau$ by at most $m$, and taking
+Theorem~\ref{pairpack}. Rounding reduces $\tau$ by at most $m$, and taking
 its integer part costs less than one more bit. Padding as in
 Corollary~\ref{quantum} proves both lower bounds.
 
@@ -853,27 +973,26 @@ reduce to such an inventory.
 \section{Prices of Bell-pair inventories}
 
 Suppose any number of copies of an edge may be purchased at a fixed
-nonnegative unit price. Let $M>0$ be the cheapest tree price, the smaller
-of the minimum spanning tree prices on $T$ and on $T\cup\{h\}$, using
+nonnegative unit price. Let $M>0$ be the cheapest tree price, the least
+of the minimum spanning tree prices over $T\cup S$ with $S\subseteq H$, using
 infinity for an unavailable tree and assuming at least one exists.
-For any purchased inventory of cost $C$, replicating the inventory $m$
-times and applying Theorem~\ref{main} gives
+For any purchased inventory of cost $P$, replicating the inventory $m$
+times and applying Theorem~\ref{pairpack} gives
 \[
-              mC\ge M\lfloor m\tau_T\rfloor,
-       \qquad\text{hence}\qquad C\ge M\tau_T .
+              mP\ge M\lfloor m\tau_T\rfloor,
+       \qquad\text{hence}\qquad P\ge M\tau_T .
 \]
-Thus $kM$ is the exact deterministic cost, and $qF\le 2^{C/M-k}$.
-For budgets $C_m/m\to c$ and $k_m/m\to R$ the optimal deterministic
+Thus $kM$ is the exact deterministic cost, and $qF\le 2^{P/M-k}$.
+For budgets $P_m/m\to c$ and $k_m/m\to R$ the optimal deterministic
 fidelity satisfies
 \[
- -\lim_{m\to\infty}\frac1m\log_2 F^*_{k_m}(C_m)
+ -\lim_{m\to\infty}\frac1m\log_2 F^*_{k_m}(P_m)
                         =(R-c/M)_+ .
 \]
 For the matching lower bound on fidelity, buy
-$\min(k_m,\lfloor C_m/M\rfloor)$ cheapest trees and pad as above.
-The price result permits one fixed optional vertex. Choosing among
-several possible sites before a trial is different from allowing several
-simultaneous helpers.
+$\min(k_m,\lfloor P_m/M\rfloor)$ cheapest trees and pad as above.
+This price result permits both helpers to be used in the same trial.
+All candidate sites and prices are fixed in advance.
 
 \Needspace{6\baselineskip}
 \section{Finite checks and boundaries}
@@ -902,10 +1021,12 @@ $|T|$ & Maximum copies per pair & Graphs & Feasible triples\\
 A triple consists of a labeled graph, a positive $k$ and a feasible $p$.
 The two tests agreed including on disconnected graphs. Counts are not
 a proof for arbitrary sizes. As a sensitivity check, for two terminals
-with $x$ direct edges and $u,v$ spokes, forbidding helper leaves leaves
+with $x$ direct edges and $u,v$ spokes, excluding helper leaves gives
 $(x+1)(1+\min(u,v))-1$ positive choices of $(k,p)$. Summing over
 $0\le x,u,v\le5$ gives $1{,}695$ in place of $2{,}575$. This changes
-the interval but leaves the maximum $k$ unchanged. A separate
+the interval but leaves the maximum $k$ unchanged. Repeating the
+leaf-free enumeration on the full table gives $467{,}274$ positive
+triples. The stricter interval agrees in every case. A separate
 implementation uses shortest augmenting paths for graphic matroid
 union. On 120 seeded four- and five-terminal inventories with skewed
 spoke counts up to eight, it agrees on all 1,418 prescribed-count
@@ -948,6 +1069,15 @@ complete instrument for the success bound, and free classical communication.
 Rare postselection at unrestricted success probability is a different
 objective.
 
+A separate check suggested by Fable takes the two pure links with
+Schmidt probabilities $(3/4,1/4)$. Put
+$v=(3/16)(\log_2 3)^2$. Maximizing the dual at $R=C+2^{-15}$
+gives $E(R)/(R-C)^2$ approximately $3.06315$ with equal tilts
+and $1.53158$ under a single-cut restriction. The respective
+limits are $1/(v\ln 2)$ and $1/(2v\ln 2)$ because the two active
+links fluctuate independently. This is a numerical check on the
+moderate-deviation coefficient.
+
 \Needspace{29\baselineskip}
 \section*{Evidence and scope}
 \begingroup\small\raggedright
@@ -956,11 +1086,12 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-integer-interval}{\textbf{Integral helper counts and endpoint conditions.}} \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}largest\_\allowbreak{}pack}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}ordinary\_\allowbreak{}iff}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}realized\_\allowbreak{}iff}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}between}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}packing\_\allowbreak{}interval}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}below\_\allowbreak{}max}. An optimizer yields an integral maximum. Every intermediate count occurs. At or below any attained count the only remaining restrictions come from markings of size at least two.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-joint-profile}{\textbf{Subset reduction and joint integer feasibility.}} \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}ordinary\_\allowbreak{}iff\_\allowbreak{}merges}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}joint\_\allowbreak{}criterion}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}no\_\allowbreak{}holes}. For a fixed inventory, merges of one optimum suffice. Inequalities characterize all demand and helper-count pairs. Integer points between attainable pairs are attained.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-port-packing}{\textbf{Spanning tree packings with a choice of pairs and one helper.}} \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}prune}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}packing}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}count}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}interval}. An inclusion-minimal connected family defines each tree. The ordinary partition test is equivalent to existence of disjoint resource choices, and the integer helper counts form the stated interval.
-\par\textbf{Partially formalized.} The feasible counts of helper trees form an integer interval.
-\par\textbf{Written proof.} Packing with a prescribed helper count. Single trusted helper achieves the partition bound by packing. Deterministic GHZ yield and two fidelity bounds. An exact exponent with public flags. The critical window and moderate deviations. Moderate deviations on both sides of capacity. The infidelity exponent for flagged Bell supplies. Cheapest-tree price and fidelity exponent.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-duo}{\textbf{Two optional vertices, from port lists to disjoint trees.}} \texttt{Duo.\allowbreak{}Stock.\allowbreak{}tree\_\allowbreak{}packing}, \texttt{Duo.\allowbreak{}Stock.\allowbreak{}obtain\_\allowbreak{}pack}, \texttt{Duo.\allowbreak{}Stock.\allowbreak{}ordinary\_\allowbreak{}of\_\allowbreak{}pack}. The ordinary partition tests are equivalent to existence of four nonnegative type counts of total k and disjoint trees. Each resource offers at most one pair across all slots, including resources with only the two optional ports. Trees are minimal connected selections.
+\par\textbf{Partially formalized.} The feasible counts of helper trees form an integer interval. Partitions give the exact integral yield with up to two helpers.
+\par\textbf{Written proof.} Packing with a prescribed helper count. Optimal finite keys by packing with up to two trusted helpers. Deterministic GHZ yield and two fidelity bounds. An exact exponent with public flags. The critical window and moderate deviations. Moderate deviations on both sides of capacity. The infidelity exponent for flagged Bell supplies. Cheapest-tree price and fidelity exponent. Exact counts with helper leaves excluded. Two GHZ bits and two key bits with three helpers.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the complementary marking tests, the Gaussian atom sandwich and a sharp example, and the joint-demand scaling observation. It identified a shortfall column labeled as infidelity. Codex derived the flagged exponents, general sharpness at atoms and two-sided moderate deviations and calculated both loss columns. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/relay.md}{reading record}.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the necessary leaf restrictions, marking examples, Gaussian atom bounds, a curvature check and a distinction between shortfall and infidelity. Codex proved the nonleaf characterization, extended the operational arguments to two helpers using its packing theorem and derived the exponents and two-sided moderate deviations. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/relay.md}{reading record}.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
@@ -1002,6 +1133,9 @@ and A. Winter,
 \bibitem{pairs} W. Nilsson,
 \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/ports.pdf}{Packing trees when each resource offers a choice of pairs},
 companion manuscript (2026).
+\bibitem{knc} H. Kobayashi, F. Le Gall, H. Nishimura and M. Roetteler,
+\href{https://arxiv.org/abs/0908.1457}{General scheme for perfect quantum
+network coding with free classical communication} (2009).
 \bibitem{tutte} W. T. Tutte,
 \href{https://doi.org/10.1112/jlms/s1-36.1.221}{On the problem of decomposing a graph into $n$ connected factors},
 J. London Math. Soc. 36 (1961), 221--230.

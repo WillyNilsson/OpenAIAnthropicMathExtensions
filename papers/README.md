@@ -5,7 +5,7 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 | Research note | Manuscript | Journal preparation | Contributions |
 |:--|:--|:--|:--|
 | 01 · Tree entanglement costs beyond the entropy rate | [PDF](tree.pdf) · [Full TeX](tree.tex) | [Metadata](tree.json) · [BibTeX](tree.bib) | [Reading record](../reviews/tree.md) |
-| 02 · Tree packings and GHZ fidelity with one helper | [PDF](relay.pdf) · [Full TeX](relay.tex) | [Metadata](relay.json) · [BibTeX](relay.bib) | [Reading record](../reviews/relay.md) |
+| 02 · Tree packings and GHZ fidelity with up to two helpers | [PDF](relay.pdf) · [Full TeX](relay.tex) | [Metadata](relay.json) · [BibTeX](relay.bib) | [Reading record](../reviews/relay.md) |
 | 03 · Packing trees when each resource offers a choice of pairs | [PDF](ports.pdf) · [Full TeX](ports.tex) | [Metadata](ports.json) · [BibTeX](ports.bib) | [Reading record](../reviews/ports.md) |
 | 04 · Rank with unrestricted divisible errors | [PDF](rectangles.pdf) · [Full TeX](rectangles.tex) | [Metadata](rectangles.json) · [BibTeX](rectangles.bib) | [Reading record](../reviews/rectangles.md) |
 | 05 · The alphabet cost of pairwise independence | [PDF](arrays.pdf) · [Full TeX](arrays.tex) | [Metadata](arrays.json) · [BibTeX](arrays.bib) | [Reading record](../reviews/arrays.md) |
@@ -17,7 +17,7 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 
 ## What is checked
 
-* **Tree packing** has an end-to-end Lean result for one optional vertex. The proof covers connectivity, pruning, resource choices, the interval of counts and the joint inequalities. The minimum-cut algorithms and the several-helper running time are written theorems.
+* **Tree packing** has an end-to-end Lean partition criterion for one or two optional vertices. The proof covers connectivity, pruning, resource choices, the one-helper interval and the joint inequalities. For two helpers, the rounding theorem is formal at the level of component rows. The minimum-cut algorithms and the several-helper running time are written theorems.
 * **Rectangles** has Lean proofs for the largest-area solution over integers and the corresponding Hamming optimum over any field. Limits for general matrices, the denominator results and the tensor applications have written proofs.
 * **Arrays** has a portable elementary proof of both constant factors, the general first-power obstruction and the exact minima at 7, 22 and 70 columns. The decreasing window uses a separate analytic estimate.
 * **Prescribed information variance** has a Lean proof of both directions of the interval classification, including positive channels. The general likelihood polytope converse and the arithmetic decision procedure are written.

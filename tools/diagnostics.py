@@ -98,6 +98,17 @@ def replace_table(text, note, report):
         lines.append(r"\midrule")
         lines.append("Limit & " + " & ".join(rates["limit"]) + r"\\")
         rendered = rendered.split(a)[0] + a + "\n" + "\n".join(lines) + "\n" + b + rendered.split(b)[1]
+    if note == "ports":
+        a, b = "% BEGIN TWO HELPERS", "% END TWO HELPERS"
+        if rendered.count(a)!=1 or rendered.count(b)!=1:
+            raise ValueError("Missing or repeated two-helper table")
+        lines = [r"\begin{center}",r"\begin{tabular}{rrrrr}",r"\toprule",
+                 r"Terminals & Types & Inventories & Admitting a tree & Positive demands\\",r"\midrule"]
+        for x in report[note]["two_full"]["direct"]:
+            values = [x["terminals"],len(x["labels"]),x["inventories"],x["connected"],x["positive_demands"]]
+            lines.append(" & ".join(f"{z:,}" for z in values) + r"\\")
+        lines += [r"\bottomrule",r"\end{tabular}",r"\end{center}"]
+        rendered = rendered.split(a)[0] + a + "\n" + "\n".join(lines) + "\n" + b + rendered.split(b)[1]
     return rendered
 
 

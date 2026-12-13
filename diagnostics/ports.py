@@ -18,7 +18,7 @@ def profiles(n, ports):
         yield crossing, groups, internal
 
 
-def event_masks(n, ports):
+def event_masks(n, ports, forbid_leaf=False):
     # For each labelled tree assign distinct physical resources to its
     # edges via exhaustive backtracking over possible representatives.
     choices = {pair: [1 << i for i, s in enumerate(ports) if set(pair) <= s]
@@ -26,6 +26,8 @@ def event_masks(n, ports):
     result = set()
     for size in (n, n + 1):
         for tree in trees(size):
+            if forbid_leaf and size>n and sum(n in e for e in tree)==1:
+                continue
             ways = {0}
             for pair in tree:
                 ways = {a | b for a in ways for b in choices[pair] if not a & b}
@@ -37,32 +39,44 @@ def check(n, sizes):
     ports = [set(t) for d in sizes for t in combinations(range(n + 1), d)]
     profiles_all = list(profiles(n, ports))
     moves = event_masks(n, ports)
+    leaf_free = set(event_masks(n,ports,True))
     stride = 1 + len(ports) // (n - 1)
-    dp = []
-    feasible, nonempty = 0, 0
+    dp,free = [],[]
+    feasible,nonempty,proper = 0,0,0
     for state in range(1 << len(ports)):
-        outcomes = 1
+        outcomes,interior = 1,1
         for need, use in moves:
             if state & need == need:
                 outcomes |= dp[state ^ need] << (stride + use)
+                if (need,use) in leaf_free:
+                    interior |= free[state ^ need] << (stride+use)
         dp.append(outcomes)
+        free.append(interior)
         data = [(len(blocks) - 1, (cross & state).bit_count(),
                  sorted([(b & state).bit_count() for b in blocks],reverse=True))
                 for cross, _, blocks in profiles_all]
         y = (profiles_all[0][1] & state).bit_count()
         kmax = min((x + y - weights[0]) // r for r, x, weights in data if r)
-        predicted = 0
+        singleton = max(max(data,key=lambda d:len(d[2]))[2])
+        cap = min(y//2,y-singleton)
+        predicted,leaf_prediction = 0,0
         for k in range(kmax + 1):
             lo, hi = margins(data,y,k)
             if hi < lo:
                 raise AssertionError(("empty interval", state, n, k))
+            if lo>cap:
+                raise AssertionError("free minimum")
+            leaf_prediction |= sum(1 << (stride*k+p) for p in range(lo,min(cap,hi)+1))
             predicted |= sum(1 << (stride * k + p) for p in range(lo, hi + 1))
+        if interior!=leaf_prediction:
+            raise AssertionError('leaf-free interval')
+        proper += interior.bit_count()-1
         if outcomes != predicted:
             raise AssertionError((state, sizes, n, bin(outcomes), bin(predicted)))
         feasible += outcomes.bit_count() - 1
         nonempty += outcomes > 1
     return {"terminals": n, "port_set_sizes": list(sizes), "instances": len(dp),
-            "connected": nonempty, "positive_instance_k_p_triples": feasible}
+            "connected": nonempty, "positive_instance_k_p_triples": feasible,"leaf_free_triples":proper}
 
 
 def repeated():
@@ -72,7 +86,7 @@ def repeated():
     """
     from itertools import combinations_with_replacement, product
     labels = [u for u in range(1,16) if u.bit_count() in (2,3)]
-    def is_move(indices, vertices):
+    def is_move(indices, vertices,need=0):
         available = [[pair for pair in labels if pair.bit_count()==2 and
                       pair & vertices == pair and pair & labels[i] == pair] for i in indices]
         for edges in product(*available):
@@ -81,7 +95,7 @@ def repeated():
                 for edge in edges:
                     if reached & edge:
                         reached |= edge
-            if reached == vertices:
+            if reached == vertices and sum((e>>3)&1 for e in edges)>=need:
                 return True
         return False
 
@@ -92,7 +106,7 @@ def repeated():
             if ix.count(ix[0]) > 2 or not is_move(ix,15 if helper else 7):
                 continue
             mask = sum((1 << (2*i+ix.count(i)-1)) for i in set(ix))
-            moves.append((mask,sum(3**i for i in ix),stride+helper))
+            moves.append((mask,sum(3**i for i in ix),stride+helper,is_move(ix,15 if helper else 7,helper*2)))
 
     # Blocks in each partition are nonempty disjoint bit sets.
     partitions3 = ((7,), (1,6), (2,5), (3,4), (1,2,4))
@@ -110,15 +124,25 @@ def repeated():
             constraints.append((Q,mark,outside,allowed))
     all_demands = sum(1 << (k*stride+p) for k in range(11) for p in range(k+1))
     dp = []
+    fp = []
+    proper = 0
     hits,attached,active,ties,tied_sizes,total_opts=0,0,0,0,0,0
     for state,values in enumerate(product(range(3),repeat=len(labels))):
         c = values[::-1]
         on = sum(((1 << a)-1) << (2*i) for i,a in enumerate(c))
-        ans = 1
-        for need,step,shift in moves:
+        ans,leaf = 1,1
+        for need,step,shift,legal in moves:
             if on & need == need:
                 ans |= dp[state-step] << shift
+                if legal:
+                    leaf |= fp[state-step] << shift
         dp.append(ans)
+        fp.append(leaf)
+        y=sum(t for t,v in zip(c,labels) if v&8)
+        cap=min(y//2,y-max(t for t,v in zip(c,labels) if v in (9,10,12)))
+        if ans&sum((2**(min(k,cap)+1)-1)<<(k*stride) for k in range(11))!=leaf:
+            raise AssertionError("repeated leaf-free")
+        proper += leaf.bit_count()-1
         possible = all_demands
         single = {}
         zero = {}
@@ -155,9 +179,42 @@ def repeated():
                     raise AssertionError(("subsets",c,k,slack,R))
             active += passed and k<slack
             ties += passed and k==slack
-    return {"terminals":3,"instances":len(dp),"moves":len(moves),"connected":attached,
+    return {"terminals":3,"instances":len(dp),"moves":len(moves),"connected":attached,"leaf_free_triples":proper,
             "positive_instance_k_p_triples":hits,"strict_cap_cases":active,"ties":ties,
             "tied_sizes":tied_sizes,"total_optimizers":total_opts}
+
+
+def projected_bounds(k,p,rows):
+    """Eliminate second-only mass v from inequalities a*v+b*q<=c.
+    Return real q endpoints as integer pairs. A negative flag is None."""
+    low = [(1,-p,1),(0,0,1)]  # v >= (a*q+b)/d
+    high = [(0,k-p,1),(1,0,1)]
+    direct = []
+    for (d0,d1,d2,d12),cost in rows.items():
+        a,b = d2-d0,d12-d1
+        if not (a<=1 and b<=1 and b>=a-1 and (b!=1 or a==1)):
+            raise AssertionError("invalid two-helper increments")
+        rhs = cost-(k-p)*d0-p*d1
+        if a<b:
+            low.append((b,-rhs,b-a))
+        elif a>b:
+            high.append((-b,rhs,a-b))
+        else:
+            direct.append((b,rhs))
+    for f,g,h in low:
+        for i,j,z in high:
+            direct.append((f*z-i*h,j*h-g*z))
+    L,D,H,E = 0,1,k,1
+    for a,c in direct:
+        if a>0 and c*E<a*H:
+            H,E = c,a
+        if a<0 and -c*D>-a*L:
+            L,D = -c,-a
+        if a==0 and c<0:
+            return None
+    if L*E>H*D:
+        return None
+    return L,D,H,E
 
 
 def two_helpers():
@@ -209,9 +266,11 @@ def two_helpers():
                     blocks = [B for B in blocks if not B&L] + [sum(touched)]
         return len(blocks)-1
     test_index = {}
+    coefficients = []
     constraints = []
     for F0 in range(1<<dim):
         need = tuple(deficiency(W,F0) for W in vertex_sets)
+        coefficients.append(need)
         if need not in test_index:
             cuts = [0]*(dim+1)
             for z,index in profiles:
@@ -223,6 +282,7 @@ def two_helpers():
         constraints.append(test_index[need])
     dp = []
     checks = count = intervals = 0
+    projections = active = fractional = 0
     holes = []
     for state in range(1<<dim):
         ans = 1
@@ -233,24 +293,46 @@ def two_helpers():
         count += ans.bit_count()-1
         F0 = state
         ok = constraints[0][state.bit_count()]
+        tests = {}
         while True:
             ok &= constraints[F0][(state^F0).bit_count()]
+            row = coefficients[F0]
+            tests[row] = min(tests.get(row,dim),(state^F0).bit_count())
             checks += 1
             if not F0:
                 break
             F0 = (F0-1)&state
         if ok!=ans:
             raise AssertionError(("two-helper rank test",state))
-        by_count = {}
+        by_count,xy = {},{}
         for profile,index in profiles:
             if ans>>index & 1:
-                by_count.setdefault(sum(profile),set()).add(profile[1]+profile[3])
+                p,q = profile[1]+profile[3],profile[2]+profile[3]
+                by_count.setdefault(sum(profile),set()).add(p)
+                xy.setdefault((sum(profile),p),set()).add(q)
+        for k in range(state.bit_count()+1):
+            for p in range(k+1):
+                bounds = projected_bounds(k,p,tests)
+                actual = xy.get((k,p),set())
+                projections += 1
+                if bounds is None:
+                    if actual:
+                        raise AssertionError("lost projected point")
+                    continue
+                L,D,H,E = bounds
+                active += 1
+                fractional += int(L%D!=0 or H%E!=0)
+                if H%E or actual!=set(range(-(-L//D),H//E+1)):
+                    raise AssertionError(("two-helper rounding",state,k,p,bounds,actual))
         for k,uses in by_count.items():
             if k:
                 intervals += 1
                 if len(uses)!=max(uses)-min(uses)+1:
                     holes.append([state,k,sorted(uses)])
-    return {"inventories":len(dp),"rank_tests":checks,"positive_profiles":count,
+    if holes:
+        raise AssertionError("missing first-helper count")
+    return {"inventories":len(dp),"rank_tests":checks,"projected_tests":projections,
+            "nonempty":active,"fractional_endpoints":fractional,"positive_profiles":count,
             "root_orientations":orientations,"projected_intervals_checked":intervals,
             "projection_gaps":len(holes), "first_gap":holes[:1]}
 
@@ -380,6 +462,7 @@ class PortCuts:
         return score+p-(k+self.total), s-1
 
     def interval(self, k):
+        self.jumps = []
         if type(k) is not int or k < 0:
             raise ValueError("invalid demand")
         _, base = self.optimize(k)
@@ -393,6 +476,7 @@ class PortCuts:
                 return (p,top)
             if not 0 < penalty < previous:
                 raise AssertionError("marked slope failed to drop")
+            self.jumps.append((p,penalty))
             previous = penalty
             p += (gap+penalty-1)//penalty
         if p != top:
@@ -405,6 +489,7 @@ def flow_checks():
     from random import Random
     rng = Random(1977)
     inventories = demands = marks = tied = mixed = cuts = largest = 0
+    max_jumps = failures = 0
     for n in range(2, 8):
         terms = [tuple(sum(1 << i for i in range(n) if part[i]==j)
                        for j in range(max(part)+1)) for part in partitions(n)]
@@ -425,6 +510,13 @@ def flow_checks():
                 demands += 1
                 before = obj.cuts
                 interval = obj.interval(k)
+                J = len(obj.jumps)
+                max_jumps = max(max_jumps,J)
+                failures += J
+                if J and ((J+2)**2//4>obj.Y or J>n-1):
+                    raise AssertionError("magnitude bound")
+                if any((gap+1)*(pen+1)>obj.Y for gap,pen in obj.jumps):
+                    raise AssertionError("marked blocks consume excessive inventory")
                 if obj.cuts-before > (n+2)*(n-1):
                     raise AssertionError("interval cut bound")
                 ordinary = max(k*a+y[0]-z for R,a,z,y in data)
@@ -452,12 +544,168 @@ def flow_checks():
             cuts += obj.cuts
             largest = max(largest,obj.total.bit_length())
     return {"inventories":inventories,"demands":demands,"prescribed":marks,
-            "ties":tied,"different_sizes":mixed,"cuts":cuts,"max_total_bits":largest}
+            "failed_steps":failures,"max_jumps":max_jumps,"ties":tied,"different_sizes":mixed,"cuts":cuts,"max_total_bits":largest}
+
+
+def two_scores(n, labels):
+    """Terms of the two-helper ordinary tests, compiled as resource masks.
+    Port sets and terminal blocks are bit vectors on n+2 vertices."""
+    T = (1<<n)-1
+    rows = []
+    for part in partitions(n):
+        blocks = [sum(1<<j for j in range(n) if part[j]==i) for i in range(1+max(part))]
+        def mask(test):
+            return sum(1<<i for i,t in enumerate(labels) if test(t))
+        def internal(B):
+            return mask(lambda t:t&B==t)
+        unmarked = sum(map(internal,blocks))
+        first = [internal(B|(1<<n)) ^ internal(B) for B in blocks]
+        second = [internal(B|(2<<n)) ^ internal(B) for B in blocks]
+        # Independently distribute the optional vertices among the blocks.
+        tests=[]
+        for i in range(len(blocks)):
+            for j in range(len(blocks)):
+                inside = sum(internal(B | ((v==i)<<n) | ((v==j)<<(n+1)))
+                             for v,B in enumerate(blocks))
+                tests.append(((1<<len(labels))-1)^inside)
+        rows.append((len(blocks)-1,unmarked,first,second,tests))
+    return rows
+
+
+def two_witness(n,labels,rows,weights,evals):
+    c = sum(w for w,x in zip(weights,labels) if x==3<<n)
+    data = [(r,evals[x],max(evals[u] for u in a),max(evals[u] for u in b),
+             min(evals[u] for u in checks)) for r,x,a,b,checks in rows]
+    top = min(cost//r for r,x,a,b,cost in data if r)
+    for k in range(top+1):
+        m = max(x+k*r for r,x,a,b,cost in data)
+        D = sum(weights)-c-m
+        A = max(x+k*r+a for r,x,a,b,cost in data)-m
+        B = max(x+k*r+b for r,x,a,b,cost in data)-m
+        if not (0<=A<=D and 0<=B<=D and A+B<=D+c):
+            raise AssertionError("incompatible merger optima")
+        w = min(k,D)
+        q = min(k,B)
+        p = max(min(k,A),w-q)
+        result = (k-w,w-q,w-p,p+q-w)
+        if min(result)<0 or sum(result)!=k:
+            raise AssertionError("counts")
+        yield k,result
+
+
+def two_direct(n,labels):
+    """Assign actual resources to Prüfer trees independently of the formula."""
+    from itertools import product
+    rows = two_scores(n,labels)
+    slots = len(labels)//(n-1)+1
+    moves = set()
+    for type_id in range(4):
+        vertices = [1<<i for i in range(n)] + [(1<<(n+j)) for j in range(2) if type_id>>j&1]
+        for tree in trees(len(vertices)):
+            used = {0}
+            for i,j in tree:
+                need = vertices[i]|vertices[j]
+                choices = [1<<k for k,L in enumerate(labels) if L&need==need]
+                used = {a|b for a in used for b in choices if a&b==0}
+                if not used:
+                    break
+            moves.update((s,slots**type_id) for s in used)
+    by_size = {}
+    for typ in product(range(slots),repeat=4):
+        if sum(typ)<=slots-1:
+            value = sum(t*slots**i for i,t in enumerate(typ))
+            by_size.setdefault(sum(typ),0)
+            by_size[sum(typ)] |= 1<<value
+    cases = positive = 0
+    dp = []
+    for state in range(1<<len(labels)):
+        att = 1
+        for need,shift in moves:
+            if state&need==need:
+                att |= dp[state^need]<<shift
+        dp.append(att)
+        weights = [state>>j&1 for j in range(len(labels))]
+        class Bits:
+            def __getitem__(self,key):
+                return (state&key).bit_count()
+        for k,m in two_witness(n,labels,rows,weights,Bits()):
+            if not (att>>sum(v*slots**i for i,v in enumerate(m)))&1:
+                raise AssertionError(("unattainable witness",n,state,k,m))
+            cases += int(k>0)
+        if any(att&by_size[j] for j in range(k+1,slots)):
+            raise AssertionError("missed tree packing")
+        positive += k>0
+    return dict(terminals=n,labels=labels,trees=len(moves),inventories=len(dp),
+                connected=positive,positive_demands=cases)
+
+
+def two_multiple():
+    """Compare the predicted integer witness with every component
+    inequality on randomized inventories, including large multiplicities."""
+    from random import Random
+    rng = Random(2471)
+    count = tests = large = 0
+    for n in range(2,7):
+        options = [v for v in range(1,1<<(n+2)) if v.bit_count()>=2 and v!=3<<n]
+        for j in range(10):
+            labels = rng.sample(options,min(10,len(options)))+[3<<n]
+            rows = two_scores(n,labels)
+            weights = [rng.randrange(1,6) for x in labels]
+            weights[-1] = j%5
+            values = [0]
+            for t in weights:
+                values += [v+t for v in values]
+            def deficit(mask,typ):
+                parts = [1<<i for i in range(n+2) if i<n or (typ<<n)>>i&1]
+                for i,edge in enumerate(labels):
+                    if mask>>i&1:
+                        meet = [b for b in parts if b&edge]
+                        if meet:
+                            parts = [b for b in parts if not b&edge]+[sum(meet)]
+                return len(parts)-1
+            equations = [([deficit(mask,t) for t in range(4)],sum(weights)-values[mask])
+                         for mask in range(1<<len(labels))]
+            for k,profile in two_witness(n,labels,rows,weights,values):
+                count += 1
+                for coeff,cost in equations:
+                    tests += 1
+                    if sum(a*b for a,b in zip(coeff,profile))>cost:
+                        raise AssertionError("violated component row")
+            scale = (1<<127)+1
+            if k>0:
+                big = [w*scale for w in weights]
+                for d in (k*scale-1,k*scale):
+                    p = [(r,values[x]*scale,max(values[u] for u in a)*scale,
+                          max(values[u] for u in b)*scale) for r,x,a,b,_ in rows]
+                    m = max(x+d*r for r,x,a,b in p)
+                    D = sum(big)-big[-1]-m
+                    A = max(x+d*r+a for r,x,a,b in p)-m
+                    B = max(x+d*r+b for r,x,a,b in p)-m
+                    w = min(d,D)
+                    q = min(d,B)
+                    f = max(min(d,A),w-q)
+                    counts = (d-w,w-q,w-f,f+q-w)
+                    if min(counts)<0 or sum(counts)!=d or any(
+                            sum(a*b for a,b in zip(coeff,counts))>cost*scale
+                            for coeff,cost in equations):
+                        raise AssertionError("large multiplicity")
+                    large += 1
+    return {"inventories":50,"profiles":count,"constraint_tests":tests,"large":large}
+
+
+def two_all():
+    simple = [x for x in range(1,64) if x.bit_count()==2]
+    all_four = [x for x in range(1,16) if x.bit_count()>=2]
+    # All triple resources and all five four-vertex resources, plus
+    # the pure two-helper pair.
+    mixed = [x for x in range(1,32) if x.bit_count() in (3,4) or x==24]
+    return {"direct":[two_direct(2,all_four),two_direct(3,mixed),two_direct(4,simple)],
+            "multiple":two_multiple()}
 
 
 def run():
     return {"exhaustive":[check(3,(2,3,4)),check(4,(3,5))],"repeated":repeated(),
-            "two_helpers":two_helpers(),"mincuts":flow_checks()}
+            "two_helpers":two_helpers(),"two_full":two_all(),"mincuts":flow_checks()}
 
 
 if __name__ == "__main__":

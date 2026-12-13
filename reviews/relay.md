@@ -37,3 +37,16 @@ We adopted Fable's distinction between the probability of a shortfall and averag
 Fable highlighted the need for more detail in the moderate-deviation argument. Codex derived sharp endpoint attainability at every atom and a separate change-of-measure proof covering both sides of capacity. It removes the previous logarithmic restriction on the scale. These quantum statements are written arguments. The paper retains them because the distributional limits are its main application. The two-helper and non-graph checks live in the selectable-pair companion.
 
 The request SHA-256 was `d21032b62221aba8e2b7ccf1ecd1c34a449c0a47e999b85a6b6547ddf4c88fa3`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 140d2bbd
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/140d2bbdcd6ed364b6e24dac92031f036273a681/notes/relay.tex), its claim records and diagnostic code in [run 49117956805](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49117956805). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+The submitted input to this reading still had only one helper. We matched its request hash offline. The supplied records let Fable compare the grouped overlap argument with Shekhar and Elkouss, separate the source-capacity result from the packing statement, and identify which estimates promise fidelity rather than a probability of success.
+
+* The proposed nonleaf bounds were necessary. Codex found an exchange proof of sufficiency for every demand. The check now enumerates all four families of graphs under the stricter convention, with 467,274 positive triples.
+* We checked the open question directly in Section III-C and the concluding discussion of [Nitinawarat and Narayan](https://arxiv.org/abs/1008.1079). The trusted-helper premise is explicit. No claim is made that this question was still open immediately before the present work.
+* The proposed small-displacement test gives 3.06315 at a displacement of 2 to the power −15. The joint and one-cut limits differ by a factor of two, as predicted.
+* The subsequent [two-helper theorem](../notes/ports.tex) changes the attainable range of the operational statements. Its resource-level proof is in Lean. The conversion to this multigraph model and all operational results remain written deductions. The three-helper combination example distinguishes beating tree packing from beating classical key agreement.
+
+The request SHA-256 was `6d3725972540fb5cebf17293c0625b81735f2bd39db91be209d8eb30790c6033`. The GitHub archive for the round was artifact 16678888635, with SHA-256 `f5f8964a770f990aa90a99a5556fe1580cef2347e17c1d9592d38faa3bb39afd`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

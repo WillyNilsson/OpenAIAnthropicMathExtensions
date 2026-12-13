@@ -40,9 +40,9 @@
     },
     "relay": {
       "issue": 2,
-      "title": "Tree packings and GHZ fidelity with one helper",
-      "short": "GHZ fidelity with one helper",
-      "subtitle": "An integer interval, an exact exponent and the Gaussian critical window",
+      "title": "Tree packings and GHZ fidelity with up to two helpers",
+      "short": "GHZ fidelity with up to two helpers",
+      "subtitle": "Exact yields, fidelity exponents and the Gaussian critical window",
       "area": "Combinatorics and information theory",
       "checks": [
         "relay"
@@ -60,10 +60,14 @@
         "ghz-window",
         "ghz-moderate",
         "ghz-loss",
-        "price"
+        "price",
+        "duo",
+        "two-edge",
+        "nonleaf",
+        "coding-example"
       ],
-      "claude_contribution": "suggested the complementary marking tests, the Gaussian atom sandwich and a sharp example, and the joint-demand scaling observation. It identified a shortfall column labeled as infidelity. Codex derived the flagged exponents, general sharpness at atoms and two-sided moderate deviations and calculated both loss columns.",
-      "reviewed_commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+      "claude_contribution": "suggested the necessary leaf restrictions, marking examples, Gaussian atom bounds, a curvature check and a distinction between shortfall and infidelity. Codex proved the nonleaf characterization, extended the operational arguments to two helpers using its packing theorem and derived the exponents and two-sided moderate deviations.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-2",
@@ -74,14 +78,14 @@
           "strong converse",
           "public flags"
         ],
-        "plain_summary": "When can separated users obtain a shared quantum state through a network with one optional relay? The paper counts the trees they can use and derives how quickly the best possible fidelity falls above the achievable rate. The quantum conclusions are written proofs, with exact finite computations and a separate formal result on tree packing."
+        "plain_summary": "With up to two helpers, the same partition value determines exactly how many perfect private key bits or shared GHZ bits can be obtained from a network of ideal links. We derive the optimal fidelity exponent and limiting fluctuations for repeated use of pure links with public flags. The operational deductions are written proofs. The companion proves the packing criterion in Lean."
       }
     },
     "ports": {
       "issue": 3,
       "title": "Packing trees when each resource offers a choice of pairs",
       "short": "Trees with selectable pairs",
-      "subtitle": "A formally checked one-helper theorem and an algorithm for several helpers",
+      "subtitle": "The ordinary partition test with two optional vertices",
       "area": "Combinatorial optimization",
       "checks": [
         "ports",
@@ -106,10 +110,17 @@
         "joint-profile",
         "cuts",
         "fixed-optional",
-        "rado"
+        "rado",
+        "partition-tools",
+        "two-profile",
+        "duo",
+        "two-round",
+        "two-plan",
+        "nonleaf",
+        "three-gap"
       ],
-      "claude_contribution": "proposed localized mergers, the joint demand table, a minimum-cut reduction for a given optimizer and tests with repeated resources, two helpers and tied optimizers. Codex derived the insertion and clipped-score algorithms, the cut bounds and the multiple-helper formulation, and formalized the packing, insertion and segment results.",
-      "reviewed_commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+      "claude_contribution": "proposed the one-helper merger and flow tests, joint table, jump estimate, leaf restrictions and a two-tree special case of the projection question. Codex derived the full two-helper criterion, its algorithm and rounding proof, the nonleaf exchange and the three-helper calculation. It implemented the Lean proofs and exhaustive checks.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
       "submission": {
         "primary_category": "math.CO",
         "requested_tcb": "TCB-0",
@@ -120,7 +131,7 @@
           "representative selection",
           "Lean 4"
         ],
-        "plain_summary": "A link can connect one of several pairs, and using it consumes the link. A Lean proof determines which counts of disjoint trees through all users can use an optional helper. We give algorithms that find the full range of counts by solving ordinary minimum-cut problems. A separate written argument treats multiple helpers."
+        "plain_summary": "Each resource can connect one pair of its listed vertices. If all but at most two vertices are required, counting the resources that cross each partition into groups containing required vertices gives the exact maximum number of disjoint trees. Lean checks the equivalence for one and two optional vertices. With three optional vertices even fractional packing can fall short."
       }
     },
     "rectangles": {
@@ -490,20 +501,20 @@
       "scope": "The connected-pair theorem applies to ordinary graph edges by regarding their endpoints as their only ports. That identification and the separate argument via matroid union are written."
     },
     "key": {
-      "title": "Single trusted helper achieves the partition bound by packing",
+      "title": "Optimal finite keys by packing with up to two trusted helpers",
       "kind": "written",
       "uses": [
-        "one-helper"
+        "two-edge"
       ],
-      "scope": "Independent uniform edge bits, authenticated public discussion, no secrecy from the helper."
+      "scope": "Independent uniform private edge bits, authenticated public discussion, no secrecy from the helpers. The finite perfect-key and asymptotic statements are written."
     },
     "ghz": {
       "title": "Deterministic GHZ yield and two fidelity bounds",
       "kind": "written",
       "uses": [
-        "one-helper"
+        "two-edge"
       ],
-      "scope": "Flat entangled inputs, one optional vertex and a complete instrument. Fidelity bounds differ by less than a factor two."
+      "scope": "Bell-pair inputs, at most two helpers and a complete instrument. Fidelity bounds differ by less than a factor of two. This deduction from tree packing and the grouped overlap bound is written."
     },
     "price": {
       "title": "Cheapest-tree price and fidelity exponent",
@@ -511,7 +522,7 @@
       "uses": [
         "ghz"
       ],
-      "scope": "Nonnegative linear costs and one fixed optional vertex. Success-weighted overlap uses a complete instrument."
+      "scope": "Nonnegative linear costs and up to two fixed optional vertices. Success-weighted overlap uses a complete instrument."
     },
     "refinement": {
       "title": "Refinement of optimal partitions",
@@ -1522,6 +1533,99 @@
       "scope": "A 20-word path fails the root commutation condition at every root. Its three nonflat cuts give the logarithmic correction in the rectangle class.",
       "uses": [
         "information-windows"
+      ]
+    },
+    "partition-tools": {
+      "title": "Refining and combining partitions",
+      "scope": "Nonempty block intersections form a partition without collisions. These finite lemmas also control scores when splitting and merging blocks and selecting an optimizer.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.subgood",
+        "Extensions.Partition.replace_parts",
+        "Extensions.Partition.union_gain",
+        "Extensions.Partition.in_region",
+        "Extensions.Partition.single_region",
+        "Extensions.Partition.inside",
+        "Extensions.Partition.subregion",
+        "Extensions.Partition.cap_merge",
+        "Extensions.Partition.good_disjoint",
+        "Extensions.Partition.split_parts",
+        "Extensions.Partition.single_good",
+        "Extensions.Partition.exists_best",
+        "Extensions.Partition.optimum_sub",
+        "Extensions.Partition.merge_resource"
+      ]
+    },
+    "two-profile": {
+      "title": "One integer profile for all marked tests",
+      "scope": "A single optimal terminal partition supplies the two peaks. Under the two ordinary tests their sum is bounded, their scores restrict to subdomains, and the explicit integer type counts pass the connected and disconnected tests simultaneously.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Twin.certificate",
+        "Extensions.Twin.whole_profile",
+        "Extensions.Twin.compatible",
+        "Extensions.Twin.restrict_bonus",
+        "Extensions.Twin.peak_exists"
+      ]
+    },
+    "two-round": {
+      "title": "Rounding the component inequalities",
+      "scope": "Rounds the second-helper count and second-only count with demand and first count fixed. The real and integer projections agree on integer points. This formal result assumes the two inequalities on the component increments.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.TwoHelpers.interval",
+        "Extensions.TwoHelpers.fixed",
+        "Extensions.TwoHelpers.projected",
+        "Extensions.TwoHelpers.round"
+      ]
+    },
+    "duo": {
+      "title": "Two optional vertices, from port lists to disjoint trees",
+      "scope": "The ordinary partition tests are equivalent to existence of four nonnegative type counts of total k and disjoint trees. Each resource offers at most one pair across all slots, including resources with only the two optional ports. Trees are minimal connected selections.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Duo.Stock.tree_packing",
+        "Extensions.Duo.Stock.obtain_pack",
+        "Extensions.Duo.Stock.ordinary_of_pack"
+      ]
+    },
+    "two-plan": {
+      "title": "The projected relaxation for two helpers",
+      "kind": "partial",
+      "scope": "The rounding and segment argument is formalized at component-row level. Its connection to the orientation relaxation and the clique increments is written.",
+      "uses": [
+        "two-round",
+        "fixed-optional",
+        "rado"
+      ]
+    },
+    "nonleaf": {
+      "title": "Exact counts with helper leaves excluded",
+      "kind": "written",
+      "scope": "The lower endpoint is unchanged and the two extra upper tests are sufficient by a spoke exchange argument for arbitrary port sets.",
+      "uses": [
+        "port-packing"
+      ]
+    },
+    "three-gap": {
+      "title": "Three helpers can separate partition and fractional packing values",
+      "kind": "written",
+      "scope": "A four-terminal example has ordinary value two and fractional tree value nine fifths, as in the earlier secret-key literature."
+    },
+    "two-edge": {
+      "title": "Partitions give the exact integral yield with up to two helpers",
+      "kind": "partial",
+      "scope": "The translation from an ordinary multigraph to its two-port inventory is written. The packing equivalence for arbitrary resource lists is checked in Lean.",
+      "uses": [
+        "duo"
+      ]
+    },
+    "coding-example": {
+      "title": "Two GHZ bits and two key bits with three helpers",
+      "kind": "written",
+      "scope": "The combination network attains the cut value by coding in both models, although its fractional packing falls short.",
+      "uses": [
+        "three-gap"
       ]
     }
   }
