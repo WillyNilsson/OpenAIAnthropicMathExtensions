@@ -23,40 +23,55 @@ def alphabet_window(limit):
     values = sorted(powers)
     best = Fraction(0)
     where = []
+    second, at = Fraction(0), []
     for x in range(2,limit+1):
         q = values[bisect_left(values,x)]
         if q < x or 6*q > 7*x:
             raise AssertionError((x,q))
         ratio = Fraction(q,x)
+        if x != 6:
+            if ratio > second:
+                second, at = ratio, [[x,q]]
+            elif ratio == second:
+                at.append([x,q])
         if ratio > best:
             best,where = ratio,[(x,q)]
         elif ratio == best:
             where.append((x,q))
-    return {"through":limit,"largest_factor":str(best),"where":[list(z) for z in where]}
+    if limit >= 20 and (second != Fraction(23,20) or at != [[20,23]]):
+        raise AssertionError("unexpected second extremum")
+    return {"through":limit,"largest_factor":str(best),"where":[list(z) for z in where],
+            "excluding_six":str(second),"excluding_six_where":at}
 
 
 def cover_certificate():
     """Short independent cover up to the start of Dusart's estimate."""
-    powers = [2,3,4,5,7,9,11,13,16,19,23,27,32,37,43,49,53,61,71,83,97,113,131,151,173,199,233,271]
-    primes = [293,337,389,449,523,607,709,827,953,1109,1291,1499,1747,2039,2377,2767,3229,3767,4391,5119,5953,6917,8069,9413,10979,12809,14939,17419,20323,23689,27631,32237,37607,43867,51169,59693,69623,81223,94747,110533,128951,150439,175499,204749,238859,278651,325093,379273,442469]
+    cover = [
+        2, 3, 4, 5, 8, 9, 11, 13, 16, 19, 23,
+        27, 32, 37, 43, 49, 53, 61, 71, 81, 89, 103,
+        113, 131, 151, 173, 199, 229, 263, 293, 337, 383, 439,
+        503, 577, 661, 761, 863, 991, 1129, 1297, 1489, 1709, 1951,
+        2243, 2579, 2963, 3407, 3919, 4507, 5179, 5953, 6841, 7867, 9043,
+        10399, 11959, 13751, 15809, 18181, 20903, 24029, 27631, 31771, 36529, 41999,
+        48299, 55541, 63863, 73441, 84457, 97117, 111667, 128413, 147673, 169823, 195281,
+        224569, 258253, 296987, 341521, 392741, 451637]
     left = 2
-    for q in powers + primes:
-        if q in primes:
-            if any(q % p == 0 for p in range(2,isqrt(q)+1)):
-                raise AssertionError(("composite",q))
-        else:
-            p = next(p for p in range(2,q+1) if q % p == 0)
-            rem = q
-            while rem % p == 0:
-                rem //= p
-            if rem != 1:
-                raise AssertionError(("not a prime power",q))
-        if not (left <= q and 6*q <= 7*left):
+    for q in cover:
+        if left in (6,20):
+            left += 1
+        p = next((p for p in range(2,isqrt(q)+1) if q % p == 0),q)
+        rem = q
+        while rem % p == 0:
+            rem //= p
+        if rem != 1:
+            raise AssertionError(("not a prime power",q))
+        if not (left <= q and 20*q < 23*left):
             raise AssertionError(("range gap",left,q))
         left = q + 1
     if left <= 396738:
         raise AssertionError("certificate ends too soon")
-    return {"cover":powers+primes,"through":left-1}
+    return {"cover_excluding_6_and_20":cover,"through":left-1,
+            "order_examples":[7**(6*j+1) for j in range(4)]}
 
 
 def field(p, coeff):

@@ -8,8 +8,10 @@ echo "Local sources $(git rev-parse HEAD)"
 df -h .
 free -h
 mkdir -p build/logarithms/Extensions
-cp bridges/logarithms/{lean-toolchain,lakefile.toml,CertifiedEntropy.lean,Input.lean,Check.lean,revisions.json} build/logarithms/
-cp Extensions/Entropy.lean build/logarithms/Extensions/
+cp bridges/logarithms/lean-toolchain.in build/logarithms/lean-toolchain
+cp bridges/logarithms/lakefile.toml.in build/logarithms/lakefile.toml
+cp bridges/logarithms/{CertifiedEntropy.lean,Input.lean,Check.lean,revisions.json} build/logarithms/
+cp Extensions/Entropy.lean Extensions/Valuations.lean build/logarithms/Extensions/
 python3 bridges/logarithms/sources.py
 cd build/logarithms
 if [[ ! -x "$HOME/.elan/bin/lake" ]]; then
@@ -29,13 +31,13 @@ if pins != json.loads(Path("revisions.json").read_text()):
     raise SystemExit("Package revisions differ from upstream")
 print("Checked",len(pins),"Git revisions")
 PY
-mapfile -t roots < <(cat mathlib-imports.txt; awk '/^import Mathlib\./ {print $2}' Extensions/Entropy.lean Input.lean)
+mapfile -t roots < <(cat mathlib-imports.txt; awk '/^import Mathlib\./ {print $2}' Extensions/*.lean Input.lean)
 lake exe cache get "${roots[@]}"
 df -h .
 lake build Input
 time lake build CertifiedEntropy
 df -h .
 lake env lean -DwarningAsError=true Check.lean 2>&1 | tee axiom-audit.log
-test "$(grep -c '^Checked ' axiom-audit.log)" -eq 4
-lake env leanchecker -v CertifiedEntropy Input Extensions.Entropy
+test "$(grep -c '^Checked ' axiom-audit.log)" -eq 7
+lake env leanchecker -v CertifiedEntropy Input Extensions.Entropy Extensions.Valuations
 echo 'Application replay passed' | tee -a axiom-audit.log

@@ -17,7 +17,8 @@ mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean | so
 (("${#roots[@]}" > 0))
 lake exe cache get "${roots[@]}"
 git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
-lake build Extensions 2>&1 | tee build/compile.log
+lake build 2>&1 | tee build/compile.log
+lake env leanchecker 2>&1 | tee build/default-check.log
 lake env lean -DwarningAsError=true tools/Audit.lean | tee build/audit.log
 lake env leanchecker --fresh -v Extensions 2>&1 | tee build/kernel.log
 echo 'Fresh replay passed' >> build/kernel.log

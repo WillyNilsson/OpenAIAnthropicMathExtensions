@@ -70,6 +70,8 @@ def pins():
     revisions = unique((p["name"], p["rev"]) for p in packages)
     require("mathlib" in revisions and all(p["rev"] == revisions[p["name"]] for p in lake["require"]),
             "Direct dependencies differ from the lockfile")
+    require(lake["name"] == manifest["name"] == "Extensions" and
+            lake["defaultTargets"] == ["Extensions"], "The default replay must target the full library")
     require(lake["leanOptions"]["warningAsError"] and not lake["leanOptions"]["autoImplicit"],
             "Strict Lean options must remain enabled")
     return toolchain, revisions
@@ -157,6 +159,9 @@ def validate(book, audit, notes, checks):
         require(p["issue"] > 0 and p["issue"] not in issues, "Invalid issue number")
         issues.add(p["issue"])
         require(all(p[key].strip() for key in ("title", "area", "short", "subtitle")), "Missing paper metadata")
+        if p.get("claude_contribution"):
+            require(SHA.fullmatch(p.get("reviewed_commit","")) and
+                    24 <= len(p["claude_contribution"]) <= 410, "Check the specific AI contribution")
         keys = p["claims"]
         require(keys and set(keys) <= claims.keys() and len(set(keys)) == len(keys), f"Invalid claims for {note}")
         require(set(p["checks"]) <= set(checks), "Unrecognized numerical evidence")
@@ -186,8 +191,12 @@ def verify_linked(suite, item):
              if p.is_file() and p.name != "README.md"}
     paths.add(".github/workflows/" + item["workflow"] + ".yml")
     paths.update(k for k in inputs if re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",k))
-    require(paths == inputs.keys() and any(k.startswith("Extensions/") for k in paths),
-            "Incomplete source inventory")
+    # The first builds used plain filenames for what are now project templates.
+    # The old evidence stays historical until both build scripts have been replayed.
+    prior = {k.removesuffix(".in") if k.endswith(("/lean-toolchain.in", "/lakefile.toml.in"))
+             else k for k in paths}
+    require((paths == inputs.keys() or prior == inputs.keys()) and
+            any(k.startswith("Extensions/") for k in paths), "Incomplete source inventory")
     return all((ROOT/k).is_file() and sha(ROOT/k)==v for k,v in inputs.items())
 
 

@@ -1,0 +1,11 @@
+# Reading record for the alphabet cost of pairwise independence
+
+## Publication reading of 2696045d
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2696045d75d055338aebb1593fe041aa55b57834/notes/arrays.tex), its claim records and diagnostic code in [run 49096592387](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49096592387). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **New bound.** Fable proposed checking the second largest value of Q(x)/x after x = 6. The sieve confirms 23/20 at x = 20. The original prediction used 8/7 at x = 14 and 9/8 at x = 8 as examples. The latter is incorrect because 8 is itself a prime power. We give an independent interval certificate for the corrected statement. In Lean, `Alphabets.below_second` uses the decreasing window, and `Alphabets.twenty_tight` excludes 20, 21 and 22 as prime powers. The least alphabet of an arbitrary tight sampler at 21 columns is a separate question.
+* **Obstruction.** We adopt Fable's generalization of the determinant argument to odd primes dividing the order exactly once. It is a special case of the classical Bruck–Ryser theorem. Fable left infinitude open. Taking n = 7 raised to any exponent congruent to 1 modulo 6 gives infinitely many exact values, by reduction modulo 36. We do not rely on any claim about the current status of order 12.
+* **Scope.** We make the boundary between the field construction and arbitrary arrays explicit. An inequality between Q and the least alphabet suffices. The obstruction is written. We retain the quantum application as a corollary because its proof depends on the same pair-recovery property. The abstract and discussion of exact sizes were redrafted in light of the report.
+
+The request SHA-256 was `536c71e84c9a6143fb5c418941a9be6c133a1104c65b79fb032b07267b9357ed`. The GitHub archive for the round was artifact 16668559884, with SHA-256 `5505eac822d6fc855f527a233740b4355b48fa20c89ec8a392f3e876d685cc91`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

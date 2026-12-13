@@ -55,7 +55,14 @@ def appendix(data, note):
                     "records dependencies and the scope of each claim.")
     body.append(r"\par\textbf{Contributions.} Willy Nilsson directed the research. "
                 "ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.")
-    if (ROOT / "reviews" / (note + ".md")).is_file():
+    review = ROOT / "reviews" / (note + ".md")
+    if item.get("claude_contribution"):
+        require(review.is_file() and item["reviewed_commit"] in review.read_text(encoding="utf-8"),
+                "Missing source revision in reading record")
+        body.append(r"Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, " +
+                    safe(item["claude_contribution"]) + r" See the \href{" +
+                    URL + "/blob/main/reviews/" + note + ".md}{reading record}.")
+    elif review.is_file():
         body.append(r"See the \href{" + URL + "/blob/main/reviews/" + note +
                     ".md}{reading record} for Claude feedback and our assessment.")
     body += ["This research note makes no claim of peer review or priority.", r"\endgroup"]
@@ -90,7 +97,16 @@ def assemble(data):
         doc = DEST / (key + ".tex")
         if not doc.is_file() or doc.read_text(encoding="utf-8") != assembled:
             doc.write_text(assembled, encoding="utf-8", newline="\n")
-        records[key] = {"assembled_tex_sha256": sha(doc), "note_sha256": data["sources"][key]}
+        item = data["registry"]["papers"][key]
+        modules = {data["audit"][thm]["module"].replace(".", "/") + ".lean"
+                   for claim in item["claims"]
+                   for thm in data["registry"]["claims"][claim].get("formal", [])}
+        records[key] = {"assembled_tex_sha256": sha(doc), "note_sha256": data["sources"][key],
+                        "modules": {path: data["lean"]["inputs"][path] for path in sorted(modules)},
+                        "diagnostics": {k: sha(ROOT/"diagnostics"/(k + ".py")) for k in item["checks"]}}
+        review = ROOT/"reviews"/(key + ".md")
+        if review.is_file():
+            records[key]["reading_record_sha256"] = sha(review)
         print(f"Assembled {key} {sha(doc)[:12]}")
     return records
 

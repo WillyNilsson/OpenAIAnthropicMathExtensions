@@ -1,4 +1,4 @@
-import Extensions.Entropy
+import Extensions.Valuations
 import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.Analysis.Complex.Basic
 

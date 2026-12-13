@@ -13,8 +13,10 @@ git -C build/schoenfeld-rh-lean diff --exit-code HEAD
 df -h .
 free -h
 mkdir -p build/linked/Extensions
-cp bridges/primes/lean-toolchain bridges/primes/lakefile.toml bridges/primes/CertifiedAlphabet.lean bridges/primes/Check.lean build/linked/
-cp Extensions/Alphabets.lean Extensions/Arrays.lean build/linked/Extensions/
+cp bridges/primes/lean-toolchain.in build/linked/lean-toolchain
+cp bridges/primes/lakefile.toml.in build/linked/lakefile.toml
+cp bridges/primes/{CertifiedAlphabet.lean,Check.lean} build/linked/
+cp Extensions/Alphabets.lean Extensions/Arrays.lean Extensions/RefinedAlphabet.lean build/linked/Extensions/
 cd build/linked
 cmp lean-toolchain ../grh-lean/grh-compact/lean-toolchain
 cmp lean-toolchain ../schoenfeld-rh-lean/lean-toolchain
@@ -49,6 +51,6 @@ lake build Portable
 time lake build CertifiedAlphabet
 df -h .
 lake env lean -DwarningAsError=true Check.lean 2>&1 | tee axiom-audit.log
-test "$(grep -c '^Checked ' axiom-audit.log)" -eq 6
-lake env leanchecker -v CertifiedAlphabet Extensions.Alphabets Extensions.Arrays
+test "$(grep -c '^Checked ' axiom-audit.log)" -eq 8
+lake env leanchecker -v CertifiedAlphabet Extensions.Alphabets Extensions.Arrays Extensions.RefinedAlphabet
 echo 'Application replay passed' | tee -a axiom-audit.log

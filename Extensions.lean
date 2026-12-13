@@ -4,6 +4,9 @@ import Extensions.Certificate
 import Extensions.Dispersion
 import Extensions.Entropy
 import Extensions.Partition
+import Extensions.Potential
 import Extensions.Pruning
 import Extensions.Rectangle
+import Extensions.RefinedAlphabet
 import Extensions.Tree
+import Extensions.Valuations

@@ -8,3 +8,14 @@ An initial Claude Fable 5.2 request exhausted its output allowance without a rep
 * The reviewer proposed enumerating bounded half-integer approximants to a two-by-two identity at modulus 16. Instead of imposing a cutoff, we enumerated all 1,048,576 residue patterns of the scaled matrix modulo 32. The 48,640 with zero determinant form a superset of every rank-one lift. Their minimum squared error after rescaling is exactly one, also realized by an integer rank-one matrix. The new finite-modulus proposition explains the outcome without any enumeration.
 
 The referee's judgment cannot upgrade a claim. The integral equivalence has its own Lean proof. The proof with an arbitrary denominator and the joint limit are partly formalized.
+
+## Publication reading of 2696045d
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2696045d75d055338aebb1593fe041aa55b57834/notes/rectangles.tex), its claim records and diagnostic code in [run 49096592387](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49096592387). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **Stronger coefficient.** Fable proposed the explicit square-root coefficient from the tangent at one. We verified it in Lean as `Pruning.fable_gain`. Optimizing the tangent leads to the contact equation, an explicit quadratic remainder, and a stronger small-error branch. We proved the corresponding scalar and summation results in Lean.
+* **Examples.** Fable supplied the two coprime examples and suggested direct sums of chains. We checked the matrices, added independent residue tests and used a cyclic near-diagonal construction to show the sharp threshold at corank one. The numerical test distinguishes a congruence lower bound from a lift of the desired rank.
+* **Orientation.** We rejected the suggested reversal of the triangular orientation. At indices i ≥ j the error vanishes. The approximation agrees with the identity modulo M on and below the diagonal, so the approximation is upper triangular modulo M.
+* **Scope.** The matrix theorem is the formal core. The determinant, sampling and joint asymptotic arguments have their own status. We keep the applications with their proofs and separate them visibly from the checked integral optimum. Fable's suggested abstract informed that distinction.
+
+The request SHA-256 was `2bb16e3b1a9e311e4eb50c589417404b91b60d290893f81d31d6cee31c4527b1`. The GitHub archive for the round was artifact 16668559884, with SHA-256 `5505eac822d6fc855f527a233740b4355b48fa20c89ec8a392f3e876d685cc91`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

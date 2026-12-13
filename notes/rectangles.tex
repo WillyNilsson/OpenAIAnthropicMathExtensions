@@ -1,14 +1,16 @@
 \begin{abstract}
-Let the ones of a zero-one matrix form disjoint rectangles with disjoint
-row sets and disjoint column sets. We charge the real rank of an integral
-approximation, allowing free entrywise corrections divisible by an integer
-$M\ge2$. The full squared Frobenius error curve is unchanged: keeping the
-largest rectangles is optimal. We prove this finite statement in Lean.
-Allowing a denominator $a$ changes the answer. We bound the resulting
-gain even for unequal rectangles. For binary tensors with such flattenings
-along a tree, the estimate gives a joint second-order cost formula for
-independent copies. The proof uses a single bounded weight per supported
-cell to avoid multiple counting across cuts.
+Let the ones in a zero-one matrix form rectangles disjoint in both rows
+and columns. Approximate it by $Z+MG$, where $G$ is any integer matrix,
+$M\ge2$ an integer and $Z$ has real rank at most $R$.
+For integral $Z$ the minimum squared Frobenius error is the total area
+outside the $R$ largest rectangles. We prove this result in Lean.
+Allowing a denominator can lower the error even when it is coprime to
+$M$. We give a bound for unequal rectangles, optimize its scalar
+coefficient and exhibit a sharp modulus threshold for identity matrices
+at corank one. A second part applies the estimate to simultaneous
+approximation on tree cuts and proves a joint second-order cost formula.
+The denominator and asymptotic results are written proofs with
+machine-checked scalar and counting steps.
 \end{abstract}
 
 \section{An arithmetic rank question}
@@ -55,13 +57,17 @@ orthogonality of the row and column supports. The point requiring proof
 is that the divisible term cannot bypass this obstruction.
 
 \begin{theorem}[Denominator bound]\label{rational}
-Let natural logarithms be denoted by $\ln$, and put
+Use natural logarithms and let $\tau\in(1,2]$ be the unique root of
 \[
-            K=K(a,M)=\frac{\ln(Ma)}{\ln(M/2)+1/4}.
+    2(\tau-1)\ln(M/\tau)=2-\tau .
 \]
+Set $c_z=1/(2z(z-1))$ for $z>1$ and $K=K(a,M)=\ln(Ma)/c_\tau$.
 Then $W-P(KR)\le D_{a,M}(R)\le W-P(R)$.
 \end{theorem}
 
+The root exists because $2(z-1)\ln(M/z)+z-2$ ranges from $-1$ to
+$2\ln(M/2)$ on $[1,2]$, with positive derivative
+$2\ln(M/z)+2/z-1$ in the interior.
 The second theorem can lose a constant factor even for $a=1$, where
 Theorem~\ref{integer} is sharper. The proof for $a>1$ also gives the
 localized estimate needed for a joint limit.
@@ -85,7 +91,8 @@ $i\ge j$. Hence $c_v\ge h_i\ge h_j$. Omitted blocks therefore cost at
 least the sum of their areas.
 
 On the retained rows and columns, $Z$ is upper triangular modulo $M$
-with diagonal one. Its corresponding square minor has determinant
+with diagonal one. Indeed the entries \emph{below} the diagonal
+are zero modulo $M$, since $E$ vanishes there. The square minor has determinant
 congruent to one modulo $M$, hence nonzero over the reals. This works
 for composite moduli as well. At most $R$ blocks can be retained.
 \end{proof}
@@ -95,7 +102,11 @@ finite subset with at most $R$ indices and a bound on the omitted area.
 Ordering by row count affects the certificate. Maximizing the retained
 area at fixed cardinality amounts to sorting by area. The formal theorem
 expresses the exact decision problem for each integral error budget.
-It does not rely on a singular value decomposition.
+In Lean, \texttt{blocks} sums the indicator matrices of the specified
+rectangles and \texttt{cost} sums the squares of the natural absolute
+values of all entry differences. The hypotheses permit empty column
+sets, and require nonempty row sets in the stated monotone order.
+A singular value decomposition is unnecessary.
 
 \section{An estimate invariant under diagonal similarity}
 
@@ -124,21 +135,45 @@ minors, being nonzero, has modulus at least $M^{s-R}a^{-R}$, and
 Here the characteristic coefficient, rather than a particular minor,
 allows arbitrary similarities.
 
-The scalar inequality
-\[
-  \ln(M/t)\ge(\ln(M/2)+1/4)(2t-t^2),\qquad t>0,
-\]
-follows from $\ln(2/t)\ge 1-t/2$, the identity
-$1-t/2-(2t-t^2)/4=(t-2)^2/4$, and $2t-t^2\le1$.
+For $1<z\le\tau$ set $b_z=\ln(M/z)-c_z(2z-z^2)\le0$, with
+$b_\tau=0$. The tangent inequality $\ln(t/z)\le t/z-1$ yields
+\begin{equation}\label{tangent}
+ \ln(M/t)\ge c_z(2t-t^2)+b_z+c_z(t-z)^2,\qquad t>0 .
+\end{equation}
 By unitary triangularization of $D E_0 D^{-1}$,
 \[
  m-\|D E_0 D^{-1}\|_F^2
    \le\sum_{i=1}^s(1-|1-\lambda_i|^2)
    \le\sum_{i=1}^s(2t_i-t_i^2).
 \]
-Combining with \eqref{logs} proves the assertion. The argument does
-not require a diagonalizable matrix or equal rank and nonzero eigenvalue count.
+Since $s\le m$ and $b_z\le0$, combining with \eqref{logs} gives
+\begin{equation}\label{intercept}
+ c_z\big(m-\|D E_0 D^{-1}\|_F^2\big)+m b_z\le R\ln(Ma).
+\end{equation}
+Take $z=\tau$ to get \eqref{potential}. No diagonalizability or
+equality of rank and nonzero eigenvalue count is required.
 \end{proof}
+
+\subsection{How far can the scalar coefficient be pushed?}
+
+The original bound $\ln(M/2)+1/4$ follows from the tangent at two
+and $2t-t^2\le1$. A suggestion from Claude Fable gives a stronger
+closed expression for $M\ge3$. With $L_0=\ln M$ set
+\[
+ c_*=\frac{L_0+\sqrt{L_0^2-1}}2.
+\]
+Then $4c_*(L_0-c_*)=1$. Writing $t=1+y$, the difference between
+$L_0-y$ and $c_*(1-y^2)$ is $c_*(y-1/(2c_*))^2$.
+Thus $\ln(M/t)\ge c_*(2t-t^2)$ by $\ln t\le t-1$.
+
+Equation~\eqref{tangent} optimizes the coefficient further. When
+$M>2$, evaluation at $t=\tau<2$ forces any such coefficient to be at
+most $c_\tau$. At $M=2$ let $t\uparrow2$ to obtain the same conclusion
+with $c_\tau=1/4$. In particular $c_\tau\le\ln M$ by $t=1$,
+and $c_\tau\ge c_*$ for $M\ge3$. Hence $K\ge1$ and
+$c_\tau=\ln M+O(1/\ln M)$ as $M$ grows.
+These are statements about the best constant for this scalar
+inequality. Optimality for a particular matrix requires additional work.
 
 \section{Localizing the gain}
 
@@ -214,35 +249,40 @@ by $u/\theta$.
 
 \section{Comparison, examples and a scaling obstruction}
 
-If all areas are equal, writing $\epsilon=\|E\|_F/\sqrt W<1$ gives
-$R\ge (1-\epsilon^2)r/K$. At $M=2^q$, $a=2^b$ this reads
+There is a useful refinement at small error. Repeat the sampling
+proof with \eqref{intercept}. The expected number of retained indices
+is at most $\sum_i t_i$, so the negative intercept adds at most
+$-b_z\sum_i t_i$ to the right after multiplying the sampling
+inequality by $c_z$ and replacing $c_z K R$ by $R\ln(Ma)$.
+Put $A_z=c_z+b_z=\ln(M/z)+c_z(z-1)^2>0$. Using the same
+$t_i=\min(1,p_i/u)$, the off-support terms cancel, leaving
 \[
-  R\ge(1-\epsilon^2)r\,
-                 \frac{q-1+1/(4\ln 2)}{q+b}.
+ c_z(W-\|E\|_F^2)
+ \le uR\ln(Ma)+c_z\sum_i(p_i-u)_+-b_z\sum_i\min(p_i,u).
 \]
-It stays positive as a fraction of $r$ for every fixed $\epsilon<1$
-and fixed $q,b$. At small errors the separate minor estimate of
-\cite{atg} can be stronger.
+Since $\sum_i\min(p_i,u)=W-\sum_i(p_i-u)_+$, taking the infimum
+over $u>0$ proves
+\begin{equation}\label{better}
+ D_{a,M}(R)\ \ge\ \frac{A_z}{c_z}
+       \left[W-P\left(\frac{R\ln(Ma)}{A_z}\right)\right].
+\end{equation}
+Theorem~\ref{rational} uses $z=\tau$.
 
-In the equal-shape case the latter estimate admits a small refinement.
-Choose one row and column per block uniformly. With equal $h_i$ and
-equal $k_i$ the expected squared norm of the restricted error is at
-most $\epsilon^2 r$. Fix such a restriction and write $s$ for the
-rank of $B=I-E_0$. The kernel consumes $r-s$ units of squared error,
-so $s\ge(1-\epsilon^2)r$. On its orthogonal complement the remaining
-squared error is at most $s-(1-\epsilon^2)r\le\epsilon^2s$. Hence
-$\|B\|_F\le(1+\epsilon)\sqrt{s}$. A nonzero $s$-minor has modulus at
-most $(1+\epsilon)^s$ by the arithmetic-geometric mean inequality for
-squared singular values, and at least $M^{s-R}a^{-R}$ by row expansion.
-Thus
+For equal areas, let $\epsilon=\|E\|_F/\sqrt W<1$. Then
+$R\ln(Ma)/r\ge c_z(1-\epsilon^2)+b_z$ by the preceding inequality
+at $u=W/r$. Choosing $z=\min(1+\epsilon,\tau)$, with the limit
+$z\downarrow1$ at zero error, gives
 \[
-         R\ge(1-\epsilon^2)r
-                   \frac{\ln M-\ln(1+\epsilon)}{\ln(Ma)} .
+  \frac{R\ln(Ma)}{r}\ge
+ \begin{cases}
+  \ln M-\ln(1+\epsilon),& 0\le\epsilon\le\tau-1,\\
+  c_\tau(1-\epsilon^2),&\tau-1\le\epsilon<1.
+ \end{cases}
 \]
-This substitutes $\epsilon$ for the larger
-$\epsilon/\sqrt{1-\epsilon^2}$ in the logarithmic penalty of the
-matrix estimate of \cite{atg}. The two estimates can be combined by
-taking the larger on their common domain.
+The two branches agree at their boundary. In particular at small
+error the rank bound avoids the extra factor $1-\epsilon^2$ in
+a direct minor estimate. This comparison concerns the matrix
+inequality in \cite{atg}. It needs only equality of areas.
 
 For a concrete failure of the integral answer at larger denominators
 let $Y=I_m$ and $Z_{ij}=M^{j-i}$ for $1\le i,j\le m$. This is an outer
@@ -254,7 +294,22 @@ by $M G$. The squared error is
 For $m=2$, $M=8$ this is $1/64$, against the integral rank-one
 optimum $1$. As $M$ grows with $m$ fixed, the error tends to zero
 while $K(M^{m-1},M)\to m$. Thus the leading dependence on the ratio
-of logarithms cannot simply be dropped.
+of logarithms cannot simply be dropped. With $R$ disjoint copies
+of the length-$m$ chain, the rank is $R$ and the squared error is
+at most $R(m-1)/(M^2-1)$. Uncovered diagonal positions each add one.
+
+Coprimality does not restore the integral formula. For $Y=I_2$,
+Fable proposed the following two rank-one approximants. Each displayed
+correction is an integer multiple of the corresponding modulus.
+\[
+\begin{array}{c|c|c|c}
+ (a,M)& Z & MG & \|E\|_F^2\\ \hline
+ (3,2)&\left(\begin{smallmatrix}1&1/3\\4&4/3\end{smallmatrix}\right)&
+ \left(\begin{smallmatrix}0&0\\-4&0\end{smallmatrix}\right)&2/9\\[2pt]
+ (2,3)&\left(\begin{smallmatrix}1&1/2\\3&3/2\end{smallmatrix}\right)&
+ \left(\begin{smallmatrix}0&0\\-3&0\end{smallmatrix}\right)&1/2
+\end{array}
+\]
 
 \subsection{When a denominator cannot help}
 
@@ -284,7 +339,120 @@ modulo $32$ is four. Dividing by $a^2$ gives one, attained by
 $Z=\operatorname{diag}(1,0)$. This test has no assumed bound on entry
 magnitudes.
 
+\subsection{Which congruence classes have low-rank lifts?}
+
+The small examples suggest a precise question. A zero determinant
+modulo $aM$ need not signal an actual rank drop. For instance
+$2I_2$ has determinant zero modulo four, yet every lift has rank two.
+The distinction is elementary in Smith coordinates.
+
+\begin{lemma}[Rank of a congruence class]\label{smith}
+Let $B$ be an integral rectangular matrix, with Smith diagonal
+$d_1\mid\cdots\mid d_l$ including trailing zeros. For an integer
+$N\ge2$,
+\[
+ \min_{H\ {\rm integral}}\operatorname{rank}_{\mathbb R}(B+NH)
+       =\#\{i:N\nmid d_i\}.
+\]
+\end{lemma}
+\begin{proof}
+Unimodular row and column transformations preserve both the relevant
+set of lifts and their ranks. In Smith coordinates cancel each
+diagonal divisible by $N$. For the reverse inequality let $j$ be the
+last index whose diagonal is not divisible by $N$, if one exists.
+Choose a prime $p$ with $\nu_p(d_j)<\nu_p(N)$. For every lift,
+divide row $i$ of the first $j$-square minor by $p^{\nu_p(d_i)}$.
+The resulting integral minor is diagonal with nonzero entries
+modulo $p$, proving rank at least $j$.
+\end{proof}
+
+We apply the lemma to $B=aY-F$, where $F=aE$ is integral and
+$N=aM$. This also gives an exact finite algorithm for arbitrary
+$Y$ with integer entries. Enumerate the residues of $F$, center each
+entry to minimize its absolute value, and keep precisely those
+classes passing the Smith test. Changing a representative leaves the
+test unchanged.
+
+\begin{theorem}[The first possible loss]\label{firstloss}
+Let $Y=I_m$, $0\le R<m$, $k=m-R$, $a\ge2$. Then
+\[
+  D_{a,M}(R)\ge k/a^2 .
+\]
+Equality holds exactly when $k\le R$ and $M$ divides at least one of
+$a-1,a,a+1$.
+\end{theorem}
+\begin{proof}
+If $s$ rows of $F$ are touched, the untouched principal submatrix of
+$B$ is $aI_{m-s}$. Lemma~\ref{smith} forces $m-s\le R$. The same
+holds for columns. Thus $\|F\|_F^2\ge k$. Equality forces exactly
+$k$ signed units, in distinct rows and columns. Modulo any prime
+dividing $a$ the rank of every lift of $B$ is then at least $k$,
+so $k\le R$.
+
+Regard the units as directed edges. They form disjoint directed paths
+and cycles, allowing loops. Fix a prime $p\mid M$ and set
+$e=\nu_p(aM)>\nu_p(a)$. Isolated vertices give diagonal $a$ and
+cannot be cancelled modulo $p^e$. Each nontrivial component on $l$
+vertices has a unit minor of order $l-1$ by taking the consecutive
+edges of a spanning path in it. For $l=1$ the empty minor suffices.
+Its Smith form therefore has $l-1$ units, followed by its determinant
+up to sign. By reducing these blocks separately and using the row
+division argument of Lemma~\ref{smith}, the total rank drop modulo
+$p^e$ is at most the number of components with edges and with
+determinant divisible by $p^e$. We need a drop of at least $k$,
+so every edge must be a component on its own and every such
+determinant must be divisible by $p^e$.
+
+This holds for every $p\mid M$. A single off-diagonal edge has
+determinant $a^2$, which forces $M\mid a$. A loop has determinant
+$a\pm1$, which forces $M\mid a\pm1$.
+Conversely take $k$ disjoint pairs, possible since $2k\le m$.
+If $M\mid a$, put a unit off the diagonal in each pair of $F$.
+The corresponding two-by-two block of $B$ has Smith diagonal
+$(1,a^2)$. If $M\mid a\pm1$, use one signed loop in each pair so
+the block has diagonal $(a,a\pm1)$ and Smith diagonal
+$(1,a(a\pm1))$. In both cases each block has a rank-one lift by
+Lemma~\ref{smith}, attaining the required loss.
+\end{proof}
+
+Thus the exact minima in the two coprime examples above are $1/9$
+and $1/4$, respectively. The displayed approximants already show the
+benefit of denominators, although neither attains its minimum.
+
+\begin{theorem}[Sharp uniform threshold at corank one]\label{sharp}
+For $Y=I_m$, $m\ge2$, and $R=m-1$ the least real $B$ such that
+$M\ge B a^{m-1}$ always forces $D_{a,M}(R)=1$ is
+\[
+                      B_m=(1+1/\sqrt m)^m.
+\]
+The same is true when $a$ and $M$ must be coprime.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{largeM} gives sufficiency. To see the reverse,
+choose a prime $q$ and an integer $b$ coprime to $q$. Put
+$a=q^m$, $M=b^m$, $s=qb$. Form the upper bidiagonal matrix $B$
+with diagonal $s$ and superdiagonal one. Obtain $aZ$ from $B$ by
+placing $(-1)^m s^m$ at its lower left corner. This kills the
+determinant, as the only two contributing permutations are the
+identity and the full cycle. The minor on the first $m-1$ rows
+and columns is nonsingular. Since $s^m=aM$, the corner can be
+cancelled by a divisible correction. Thus
+\[
+ \frac{M}{a^{m-1}}=\left(\frac{b}{q^{m-1}}\right)^m,\qquad
+ \|E\|_F^2=m\left(1-\frac{b}{q^{m-1}}\right)^2+\frac{m-1}{a^2}.
+\]
+For every proposed smaller constant choose $1<t<1+1/\sqrt m$
+with $t^m$ greater than that constant. As primes $q$ tend to
+infinity take $b$ to be either $\lfloor t q^{m-1}\rfloor$ or its
+successor, choosing a value indivisible by $q$. Then the ratio
+tends to $t^m$ and the error to $m(1-t)^2<1$.
+\end{proof}
+
 \section{Several cuts of a binary tensor}
+
+The remaining sections give a written application of the matrix
+bounds. Their asymptotic conclusions are outside the formalized
+integral theorem.
 
 Fix a finite tree with $m\ge1$ edges, a finite alphabet at each vertex
 (a singleton suffices at a relay), and a nonempty set $\mathcal C$ of valid
@@ -543,7 +711,22 @@ Field size & Order & Matrices & Shapes & Weighted cases\\
 \end{center}
 % END CHECKED TABLE rectangles
 
-The test also constructs the rank-one escapes at three moduli and checks
+For $I_2$ and rank one we also enumerate all products of two integer
+vectors modulo $aM$. Every integral rank-one matrix has this form,
+by taking a primitive generator of its column line. For $M=2,\ldots,9$
+the minima multiplied by $a^2$ are
+\[
+ \begin{array}{c|rrrrrrrr}
+ M&2&3&4&5&6&7&8&9\\\hline
+ a=2&1&1&4&4&4&4&4&4\\
+ a=3&1&1&1&4&7&7&9&9
+ \end{array}
+\]
+We compare the Smith test with all vector products and separately
+test Theorem~\ref{firstloss} on small permutation patterns. The
+cyclic examples include two coprime witnesses at each order
+$m=2,\ldots,7$. The test also constructs the rank-one escapes at
+three moduli and checks
 all three cuts of the subgroup
 $\{(s,t,\operatorname{parity}(s)+\operatorname{parity}(t))\}$
 of $S_3\times S_3\times\mathbb Z/2$ and a coset. It does not certify the

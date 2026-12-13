@@ -1,15 +1,16 @@
 \begin{abstract}
 How large an alphabet suffices to generate $n$ pairwise independent
-uniform symbols from two seed symbols? In the index-one model we show
-that the least alphabet divided by $n-1$ is at most $7/6$, with equality
-at $n=7$. We give an elementary finite certificate with an unconditional
-prime estimate, and a second route through the explicit Schoenfeld estimate
-used in recent Lean verification work. The latter supplies a decreasing
-overhead bound. The same arrays, including nonlinear ones, have exact
-cut ranks and give sharp alphabet overhead for tree distribution of
-their coherent states. The field construction and counting lower bound
-are classical. Our focus is the finite comparison and its transfer
-between models.
+uniform symbols from two seed symbols? In the index-one model the
+least size lies between $n-1$ and $7(n-1)/6$. The upper factor is
+sharp at seven columns. Excluding that case, the field construction
+needs at most $23(n-1)/20$, attaining this factor only at 21 columns.
+We give an infinite family with minimum alphabet exactly $n$.
+One proof combines a short certificate with Dusart's prime interval.
+Another uses the explicit Schoenfeld estimate and gives a decreasing
+overhead bound. Lean checks the counting bound, the field construction
+and implications from the explicit estimate. Sharpness for arbitrary
+arrays uses a written proof of a Bruck--Ryser obstruction. We also
+derive exact cut ranks for the coherent states of these arrays.
 \end{abstract}
 
 \section{An alphabet rather than a rate}
@@ -25,8 +26,9 @@ of strength two and index one. Define
  q_*(n)=\min\{q\ge2:\ \text{a tight map exists}\},
  \qquad Q(x)=\min\{q\ge x:\ q\text{ is a prime power}\}.
 \]
-We optimize the common alphabet, not the entropy of an arbitrary
-independent source, nor a generator for a preassigned alphabet.
+We choose the common alphabet as part of the design. In general we
+claim only $q_*(n)\le Q(n-1)$. Equality at every size would require
+further results about the existence of nonlinear arrays.
 
 \begin{theorem}\label{factor}
 For every integer $n\ge3$, writing $x=n-1$,
@@ -35,6 +37,13 @@ For every integer $n\ge3$, writing $x=n-1$,
 \]
 At $n=7$ we have $x=6$ and $q_*(7)=Q(6)=7$.
 In particular $7/6$ is the sharp universal upper factor.
+For $x\ne6$ there is the stronger estimate
+\[
+ q_*(n)\le Q(x)\le 23x/20,\qquad
+ Q(x)=23x/20\ \Longleftrightarrow\ x=20 .
+\]
+This second sharp constant concerns the field construction.
+It does not settle the minimum alphabet at 21 columns.
 \end{theorem}
 
 \begin{proof}[The two combinatorial bounds]
@@ -54,65 +63,78 @@ terminology and applications to quantum states is \cite{go}.
 \subsection{An unconditional finite certificate}
 
 For $x>396738$, Dusart \cite[Proposition 6.8]{du} gives a prime
-between $x$ and $x(1+1/(25\ln^2 x))$, so the claimed factor follows.
-Here and below $\ln$ is natural logarithm. The following finite list
-covers the remaining integers. Start at $x=2$. At each listed $q$
-check $x\le q$ and $6q\le7x$, covering every integer from $x$ through
-$q$, then set $x=q+1$. The first two lines use prime powers. All
-subsequent entries are prime, verifiable by trial division up to the
-square root.
+between $x$ and $x(1+1/(25\ln^2 x))$, strictly below $23x/20$.
+Here and below $\ln$ is the natural logarithm. At $x=6,20$ the
+next prime powers are 7 and 23 by direct factorization.
+For all other positive integers $x\ge2$ through the threshold the
+following list suffices. Start with $x=2$. Before each step skip
+$x=6$ or $20$ if encountered. Check that the listed $q$ is a prime
+power by trial division and that $x\le q$ and $20q<23x$. This
+covers $x$ through $q$ inclusive. Continue at $q+1$.
 
 \begin{center}\small
 \begin{tabular}{l}
 \toprule
-2, 3, 4, 5, 7, 9, 11, 13, 16, 19, 23, 27, 32, 37\\
-43, 49, 53, 61, 71, 83, 97, 113, 131, 151, 173, 199, 233, 271\\
-293, 337, 389, 449, 523, 607, 709, 827\\
-953, 1109, 1291, 1499, 1747, 2039, 2377, 2767\\
-3229, 3767, 4391, 5119, 5953, 6917, 8069, 9413\\
-10979, 12809, 14939, 17419, 20323, 23689, 27631, 32237\\
-37607, 43867, 51169, 59693, 69623, 81223, 94747, 110533\\
-128951, 150439, 175499, 204749, 238859, 278651, 325093, 379273\\
-442469\\
+2, 3, 4, 5, 8, 9, 11, 13, 16, 19, 23, 27, 32, 37, 43, 49, 53, 61\\
+71, 81, 89, 103, 113, 131, 151, 173, 199, 229, 263, 293, 337, 383\\
+439, 503, 577, 661, 761, 863, 991, 1129, 1297, 1489, 1709, 1951\\
+2243, 2579, 2963, 3407, 3919, 4507, 5179, 5953, 6841, 7867, 9043\\
+10399, 11959, 13751, 15809, 18181, 20903, 24029, 27631, 31771\\
+36529, 41999, 48299, 55541, 63863, 73441, 84457, 97117, 111667\\
+128413, 147673, 169823, 195281, 224569, 258253, 296987, 341521\\
+392741, 451637\\
 \bottomrule
 \end{tabular}
 \end{center}
-The last entry exceeds $396738$. The reproducible code also performs
-a separate sieve check through $400000$.
+An independent sieve through $400000$ confirms the two worst ratios
+and both equality cases.
 
-\subsection{Why order six is exceptional}
+\subsection{An obstruction for arbitrary arrays}
 
-We include a short specialization of the Bruck--Ryser obstruction
-\cite{br}. Suppose a tight map exists at $q=6$, $n=7$. Regard the 36
-seeds as points. The six fibers of each column form one parallel
-class of lines. Two lines in distinct classes meet exactly once.
-The earlier counting inequality is an equality, so any two distinct
-points share one line. Adjoin a point at infinity to each class,
-put it on its six lines and add the line of all seven new points.
-This would be a projective plane on 43 points.
+The following specialization of the Bruck--Ryser theorem \cite{br}
+gives an elementary proof at order six and an infinite family.
 
-Let $A$ be its $43$ by $43$ integral line--point incidence matrix.
-Rows have size seven and distinct rows overlap once. Thus
-$AA^\top=6I+J$ with $J$ all ones and
-$|\det A|=7\cdot 6^{21}$. The rank modulo three is at least 22:
-if it were $r<22$, choose $r$ rows spanning the reduction. Subtract
-integer combinations of these from all remaining rows, forcing
-$3^{43-r}$ to divide the determinant.
+\begin{proposition}\label{obstruct}
+Suppose $x\equiv1,2\pmod4$ and some prime $p\equiv3\pmod4$
+divides $x$ exactly once. Then $q_*(x+1)\ge x+1$. If $x+1$ is a
+prime power then $q_*(x+1)=x+1$.
+\end{proposition}
+\begin{proof}
+A tight array with $x+1$ columns and alphabet $x$ would give an
+affine plane. Regard its $x^2$ seeds as points. The $x$ fibers of each
+column form one parallel class of lines. Lines from distinct classes
+meet exactly once. The counting bound is an equality, so any two
+points share one line. Adjoin a point at infinity to each class, put
+it on its $x$ lines and add the line of all $x+1$ new points.
 
-Over $\mathbb F_3$, row differences from a fixed row therefore span
-a space of dimension at least 21. They lie in the coordinate-sum-zero
-hyperplane and are pairwise orthogonal, including self-pairings, by
-the Gram matrix above. In the basis $e_i-e_{43}$, $1\le i\le42$, the
-hyperplane form has matrix $I+J$ and determinant $43=1$ in the field.
-Choose 21 independent differences and extend them to a basis of the
-hyperplane. In this basis the Gram matrix has the form
+Let $m=x(x+1)/2$ and $v=2m+1$. The resulting square line--point
+incidence matrix of order $v$ satisfies $AA^\top=xI+J$, where $J$
+is all ones. It follows that $|\det A|=(x+1)x^m$, with $p$-adic
+valuation exactly $m$. If the rank modulo $p$ is $r$, subtract integer
+combinations of $r$ spanning rows from the other rows to see that
+$p^{v-r}$ divides the determinant. Thus $r\ge m+1$.
+
+Over $\mathbb F_p$, differences from a fixed row therefore span at
+least $m$ dimensions in the coordinate-sum-zero hyperplane. Their
+pairwise inner products, including self-pairings, vanish by the Gram
+matrix. In the basis $e_i-e_v$, $1\le i<v$, the hyperplane form has
+matrix $I+J$ and determinant $v\equiv1\pmod p$. Extend $m$ independent
+differences to a basis of this hyperplane. The new Gram matrix is
 \[
-            \begin{pmatrix}0&B\\ B^\top&C\end{pmatrix}.
+  \begin{pmatrix}0&B\\ B^\top&C\end{pmatrix}.
 \]
-Its determinant is $(-1)^{21}\det(B)^2$, a nonsquare because the form
-is nonsingular. Changing basis multiplies the determinant by a square,
-a contradiction. This excludes $q=6$. The field of seven elements
-realizes the other endpoint, completing Theorem~\ref{factor}.
+Its determinant is $(-1)^m\det(B)^2$. Nonsingularity forces
+$\det B\ne0$, and $m$ is odd. Thus the determinant is a nonsquare,
+although a basis change multiplies the old determinant by a square.
+This contradiction excludes alphabet $x$. The field construction
+proves the last assertion.
+\end{proof}
+
+Taking $x=6$, $p=3$ completes Theorem~\ref{factor}.
+More generally let $n=7^{6j+1}$, $j\ge0$. Since $7^6\equiv1\pmod{36}$,
+we have $x=n-1\equiv6\pmod{36}$. Thus $x\equiv2\pmod4$ and
+$3$ divides $x$ exactly once. The proposition gives $q_*(n)=n$
+for this entire sequence.
 
 \section{A second route with a decreasing overhead}
 
@@ -152,6 +174,9 @@ The support of the jump measure is exactly the set of prime powers.
 Higher powers need not be subtracted because they already give field
 sizes. Since the relative factor is below $7/6$, this also provides
 a second route to the large-$x$ part of Theorem~\ref{factor}.
+For $x\ge1024$ the estimate $\rho(x)\le\rho(1024)<3/43$
+gives a strict bound of $23/20$. Indeed $\ln1024<7$,
+$\sqrt{1024}=32$ and $\pi>3.14$ suffice.
 \end{proof}
 
 This bound is useful for tracing the precise dependency through
@@ -270,14 +295,16 @@ Alphabet & Seeds & Columns & Pairs tested\\
 \end{center}
 % END CHECKED TABLE arrays
 
-The portable Lean project proves the implication from \eqref{psi}, the
-finite interval cover through 255, the counting lower bound, the
-finite-field construction and the composed implication for all $n\ge3$.
+The portable Lean project proves the interval implication from
+\eqref{psi}, the two finite covers below 256 and 1024, the counting
+bound, the field construction and both generator guarantees from
+\eqref{psi}. The base-two expression and the limit in
+Theorem~\ref{window} are elementary written deductions.
 The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/bridges/primes}
 {separate upstream build} is on the Lean version used by the source
 projects. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49067763209}
 {combined Lean 4.35.0 build} supplied the analytic input, audited the
-resulting prime-power bounds and generator theorem, and replayed
+original $7/6$ generator theorem, and replayed
 the application against the compiled imports. The order-six obstruction, the alternative
 Dusart route and the model transfers in this note are written arguments.
 

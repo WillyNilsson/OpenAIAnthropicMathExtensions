@@ -44,6 +44,10 @@ verification, novelty or human endorsements. An external proof may postdate your
 training. Treat verified source records as supplied evidence and state their limits.
 
 Review the CENTRAL mathematical result, not just the prose. Actively seek a counterexample.
+On a revised paper, scrutinize the new mathematics in particular. Check earlier reviewer
+suggestions from scratch, including those attributed to Claude. Do not treat earlier
+AI feedback as evidence. Read the actual Lean definitions in portable_lean_sources.
+Separate the PDF body from its generated evidence appendix, which you see as claim records.
 Then try to refute your own objection. Compare the natural-language theorem clause by
 clause to the supplied Lean types, hypotheses and numerical evidence. A checked lemma
 does not certify a surrounding paper. Distinguish the portable build from separate
@@ -98,7 +102,12 @@ def packet_list(spec):
     requests = []
     for name in selected(spec,book["papers"]):
         item = book["papers"][name]
-        body = checked_text(ROOT/"notes"/(name+".tex"),manifest["papers"][name]["note_sha256"],r.MAX_BYTES)
+        record = manifest["papers"][name]
+        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],r.MAX_BYTES)
+        modules = {}
+        for file,digest in record["modules"].items():
+            require(re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",file), "Invalid formal source path")
+            modules[file] = checked_text(ROOT/file,digest,80_000)
         evidence = []
         for claim in item["claims"]:
             section = '<a id="claim-' + claim + '"></a>'
@@ -108,15 +117,20 @@ def packet_list(spec):
         for module in item["checks"]:
             require(re.fullmatch(r"[a-z0-9_]+",module), "Unexpected diagnostic")
             checks[module] = {"observed": numbers[module],
-                              "source": checked_text(ROOT/"diagnostics"/(module+".py"),limit=40000)}
+                              "source": checked_text(ROOT/"diagnostics"/(module+".py"),record["diagnostics"][module],limit=40000)}
         data = {"article":item["title"], "source":body, "claims":evidence,
                 "catalogue":{k:p["title"] for k,p in book["papers"].items()},
-                "checked_examples":checks}
+                "checked_examples":checks,"portable_lean_sources":modules,
+                "build_scope":"Standard portable root compiled with warning-as-error, dependency audit "
+                              "and fresh kernel replay. Separate application evidence has its own source commit."}
+        if "reading_record_sha256" in record:
+            data["prior_decisions"] = checked_text(ROOT/"reviews"/(name+".md"),
+                                                   record["reading_record_sha256"],35_000)
         suite = {"entropy":"logarithms","arrays":"primes"}.get(name)
         if suite:
             data["upstream_ledger"] = {k:linked[suite][k] for k in ("commit","run","audit")}
         blob = json.dumps(data,ensure_ascii=False,sort_keys=True)
-        require(len(blob.encode())<=130_000, "Packet exceeds public material limit")
+        require(len(blob.encode())<=230_000, "Packet exceeds public material limit")
         require(not any(s in blob for s in ("sk-ant-","ghp_","github_pat_","PRIVATE KEY")),
                 "Potential credential in a public source")
         request = {"model":r.MODEL, "max_tokens":r.LONG_OUTPUT, "service_tier":"standard_only",

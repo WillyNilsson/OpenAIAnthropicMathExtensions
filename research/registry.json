@@ -71,18 +71,23 @@
         "triangular",
         "integral-optimum",
         "logarithmic",
+        "contact",
         "joint-tail",
         "fractional-bound",
         "finite-modulus",
+        "smith-lift",
+        "sharp-modulus",
         "information-windows",
         "spatial-price"
-      ]
+      ],
+      "claude_contribution": "proposed the improved explicit logarithmic coefficient and coprime examples. Codex derived the optimized tangent and the sharp determinant threshold from these suggestions.",
+      "reviewed_commit": "2696045d75d055338aebb1593fe041aa55b57834"
     },
     "arrays": {
       "issue": 5,
       "title": "The alphabet cost of pairwise independence",
       "short": "Pairwise independence",
-      "subtitle": "Prime powers, tight arrays and the cost of coherent sampling",
+      "subtitle": "Two uniform seed symbols, sharp overhead and exact alphabet sizes",
       "area": "Number theory and experimental design",
       "checks": [
         "arrays"
@@ -92,18 +97,21 @@
         "prime-window",
         "small-order",
         "prime-factor",
+        "second-factor",
         "array-build",
         "array-count",
         "array-existence",
         "array-sharp",
         "coherent"
-      ]
+      ],
+      "claude_contribution": "suggested testing the second factor 23/20 and extending the order-six argument to other prime divisors. We checked the bound and derived an infinite family with a known minimum.",
+      "reviewed_commit": "2696045d75d055338aebb1593fe041aa55b57834"
     },
     "entropy": {
       "issue": 6,
       "title": "Algebraic relations in binary information theory",
-      "short": "Algebraic relations in binary channels",
-      "subtitle": "Coins, Z-channels and an infinite family of independent triples",
+      "short": "Algebraic relations in binary information theory",
+      "subtitle": "A classification of rational coins and a family of one-sided channels",
       "area": "Information theory and transcendence",
       "checks": [
         "entropy"
@@ -113,10 +121,15 @@
         "transform",
         "sixth",
         "prime-logs",
+        "valuations",
+        "coins",
+        "reciprocal",
         "binary-laws",
         "zchannel",
         "zfamily"
-      ]
+      ],
+      "claude_contribution": "corrected the first independent example, proposed the Gelfond-Schneider deductions and isolated the reciprocal-integer Z-channel family. Codex developed the general Lean proofs.",
+      "reviewed_commit": "2696045d75d055338aebb1593fe041aa55b57834"
     },
     "dispersion": {
       "issue": 7,
@@ -335,6 +348,17 @@
         "Extensions.Pruning.spectral_certificate"
       ]
     },
+    "contact": {
+      "title": "An optimized scalar bound and its intercept",
+      "kind": "lean",
+      "scope": "A closed formula from the AI critique and a tangent with a quadratic remainder. Existence of a contact point and the summed inequality assume no matrix facts beyond the two explicit scalar hypotheses for the sum.",
+      "formal": [
+        "Extensions.Pruning.fable_gain",
+        "Extensions.Pruning.contact_gain",
+        "Extensions.Pruning.contact_exists",
+        "Extensions.Pruning.contact_certificate"
+      ]
+    },
     "joint-tail": {
       "title": "Finite simultaneous tail accounting",
       "kind": "lean",
@@ -348,7 +372,8 @@
       "kind": "partial",
       "scope": "Uses a characteristic coefficient, diagonal similarity and weighted random restriction in addition to the Lean inequalities.",
       "uses": [
-        "logarithmic"
+        "logarithmic",
+        "contact"
       ]
     },
     "information-windows": {
@@ -404,6 +429,17 @@
         "Extensions.Alphabets.alphabet_bound"
       ]
     },
+    "second-factor": {
+      "title": "Second extremal ratio for the field construction",
+      "kind": "lean",
+      "scope": "The interval cover below 1024 and the gap at 20 are finite results. The global strict bound away from 6 and 20, and the sampler guarantee excluding n = 7, use the displayed Schoenfeld estimate.",
+      "formal": [
+        "Extensions.Alphabets.short_cover",
+        "Extensions.Alphabets.below_second",
+        "Extensions.Alphabets.twenty_tight",
+        "Extensions.Alphabets.second_generator"
+      ]
+    },
     "array-build": {
       "title": "Pairwise bijections over a finite field",
       "kind": "lean",
@@ -432,11 +468,12 @@
     "array-sharp": {
       "title": "Sharp overhead for arbitrary tight arrays",
       "kind": "partial",
-      "scope": "The finite field construction and counting lower bound are checked. The order-six obstruction and independent argument via Dusart are written.",
+      "scope": "The order-six obstruction, a family with exact minimum n, and the independent route via Dusart are written. The bound excluding order six is sharp for the prime-power construction.",
       "uses": [
         "array-build",
         "array-count",
-        "small-order"
+        "small-order",
+        "second-factor"
       ]
     },
     "coherent": {
@@ -491,19 +528,47 @@
         "Extensions.Entropy.of_prime_logs"
       ]
     },
+    "valuations": {
+      "title": "Prime exponents and two ratios in bits",
+      "kind": "lean",
+      "scope": "Nonzero determinant on two odd prime columns gives independence for the two log ratios and then the information pair, assuming prime-logarithm independence.",
+      "formal": [
+        "Extensions.Entropy.rank_two",
+        "Extensions.Entropy.coin_of_minor"
+      ]
+    },
+    "coins": {
+      "title": "Full rational-coin dichotomy",
+      "kind": "lean",
+      "scope": "For reduced u and v with 0 < u at most v, the pair at u/(u+v) is independent exactly outside the exceptional families. This implication uses the prime-logarithm input. The two exceptional relations need no external input.",
+      "formal": [
+        "Extensions.Entropy.ordinary_coin",
+        "Extensions.Entropy.power_relations",
+        "Extensions.Entropy.coin_classification"
+      ]
+    },
+    "reciprocal": {
+      "title": "Reciprocal-integer Z-channels",
+      "kind": "lean",
+      "scope": "For k at least two the input weight is interior and the three-cell moments have the stated values. Their independence uses the prime-logarithm input. The maximizing property is a written proof.",
+      "formal": [
+        "Extensions.Entropy.zWeight_valid",
+        "Extensions.Entropy.zFormula",
+        "Extensions.Entropy.reciprocal_z"
+      ]
+    },
     "binary-laws": {
-      "title": "Rational coins and binary symmetric channels",
-      "kind": "conditional",
+      "title": "Degree of each exceptional family and the binary symmetric channel application",
+      "kind": "written",
+      "scope": "The degree-one cases use Gelfond-Schneider. The channel argument identifies capacity and dispersion by an affine transformation of the coin observables.",
       "uses": [
-        "prime-logs",
-        "transform"
-      ],
-      "scope": "The general classification uses the prime-logarithm result. Only the displayed one-sixth example is targeted by the upstream composition."
+        "coins"
+      ]
     },
     "zchannel": {
       "title": "Complete case split for algebraic Z-channel parameters",
       "kind": "conditional",
-      "scope": "Written proof using logarithm independence in the rational case and the complex Schanuel bound for irrational algebraic transition probabilities."
+      "scope": "The general rational case uses logarithm independence for algebraic arguments. The irrational algebraic case uses the stated Schanuel bound. The input optimization is written."
     },
     "zfamily": {
       "title": "Joint independence of the prime-indexed Z-channel triples",
@@ -585,6 +650,19 @@
         "optimal-fraction",
         "kl-bucket",
         "kl-square"
+      ]
+    },
+    "smith-lift": {
+      "title": "Rank of a congruence class and the first attainable loss",
+      "kind": "written",
+      "scope": "An application of Smith normal form gives an exact finite search for integer targets. For identity matrices the lower loss is attained precisely under the stated divisibility and rank conditions."
+    },
+    "sharp-modulus": {
+      "title": "Sharp modulus threshold for identity matrices at corank one",
+      "kind": "written",
+      "scope": "A cyclic integral construction reaches the threshold from below even with coprime parameters.",
+      "uses": [
+        "finite-modulus"
       ]
     }
   }
