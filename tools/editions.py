@@ -200,8 +200,13 @@ def packet_list(spec):
         data["bibliography"] = checked_text(ROOT/"papers"/(name+".bib"),
                                              record["bibliography_sha256"],32_000)
         if "reading_record_sha256" in record:
-            data["prior_decisions"] = checked_text(ROOT/"reviews"/(name+".md"),
-                                                   record["reading_record_sha256"],35_000)
+            prior = checked_text(ROOT/"reviews"/(name+".md"),
+                                 record["reading_record_sha256"],35_000)
+            # Bound historical context without truncating the proof or its evidence.
+            starts = [m.start() for m in re.finditer(r"(?m)^## Publication reading of ",prior)]
+            if len(starts)>2:
+                prior = "Latest two editorial decisions only. Earlier records omitted.\n"+prior[starts[-2]:]
+            data["prior_decisions"] = prior
         suite = {"entropy":"logarithms","arrays":"primes","laws":"logarithms","fields":"logarithms"}.get(name)
         if suite:
             data["upstream_ledger"] = composition(suite,linked)

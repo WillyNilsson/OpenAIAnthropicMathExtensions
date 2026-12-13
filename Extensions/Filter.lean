@@ -4,7 +4,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-! Finite inequalities for the unrestricted two-cut converse. The
-operator estimates, phase expansion and the construction of the
+operator estimates, sign expansion and the construction of the
 coefficient tensors are in the manuscript. -/
 namespace Extensions.Filter
 open Finset Real
@@ -23,7 +23,7 @@ private theorem weighted (p a b : I → ℝ) (pn : ∀ i, 0 ≤ p i) :
   exact h
 
 /-- On any nonnegative finite random variable, the fourth-moment
-bound used for seven independent groups of phases implies a lower
+bound on the magnitude of the separating polynomial gives a lower
 bound on the first moment. No normalization of weights is needed. -/
 theorem moment (p z : I → ℝ) (pn : ∀ i, 0 ≤ p i) (zn : ∀ i, 0 ≤ z i)
     (C : ℝ) (four : (∑ i, p i*(z i)^4) ≤ C*(∑ i, p i*(z i)^2)^2) :
@@ -70,6 +70,39 @@ theorem moment (p z : I → ℝ) (pn : ∀ i, 0 ≤ p i) (zn : ∀ i, 0 ≤ z i)
     _ ≤ a^2*(b*(C*b^2)) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left four b0) (sq_nonneg _)
     _ = b^3*(C*a^2) := by ring
+
+/-- A centered random variable with relative fourth moment at most
+fifteen is positive on mass at least 1/60. Apply this to a separating
+quadratic polynomial on helper signs. -/
+theorem depth (p y : I → ℝ) (pn : ∀ i, 0 ≤ p i)
+    (centered : (∑ i, p i*y i) = 0)
+    (pos : 0 < ∑ i, p i*(y i)^2)
+    (four : (∑ i, p i*(y i)^4) ≤ 15*(∑ i, p i*(y i)^2)^2) :
+    1 ≤ 60 * ∑ i, if 0 < y i then p i else 0 := by
+  let f : I → ℝ := fun i => if 0 < y i then 1 else 0
+  have bound := moment p (fun i => |y i|) pn (fun i => abs_nonneg _) 15 (by
+    simp_rw [Even.pow_abs (by decide : Even 4), sq_abs]
+    exact four)
+  simp_rw [sq_abs] at bound
+  have c := weighted p y f pn
+  have l : (∑ i, p i*|y i|) = 2 * ∑ i, p i*(y i*f i) := by
+    conv_rhs => rw [← sub_zero (2 * _), ← centered]
+    rw [mul_sum, ← sum_sub_distrib]
+    apply sum_congr rfl
+    intro i _
+    by_cases h : 0 < y i
+    · simp only [f,if_pos h,abs_of_pos h]
+      ring
+    simp only [f,if_neg h,abs_of_nonpos (not_lt.mp h)]
+    ring
+  have w : (∑ i, p i*(f i)^2) = ∑ i, if 0 < y i then p i else 0 := by
+    apply sum_congr rfl
+    intro i _
+    by_cases h : 0 < y i <;> simp [f,h]
+  rw [← w]
+  rw [l] at bound
+  apply le_of_mul_le_mul_left _ pos
+  linarith only [c,bound]
 
 /-- Sum of the clipped estimates over all paths after distributing
 the actual and alternative branch normalizations. -/

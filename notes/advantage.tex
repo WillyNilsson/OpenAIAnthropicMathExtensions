@@ -4,9 +4,10 @@ links jointly when three recipients want a shared secret key.
 On any finite network of independent Bell pairs with trusted helpers,
 the ratio to the optimal private-bit rate is strictly below $12/11$
 at positive rates. The supremum is $12/11$, even if every quantum
-measurement precedes public discussion. For any pure input, even with trusted helpers, we show that the
-unrestricted key and GHZ rates coincide. We give one-shot error
-bounds and show why full-size conversion can fail.
+measurement precedes public discussion. For any known pure input
+and any designated recipients, unrestricted key and GHZ rates
+coincide both at vanishing error and at zero error. Full-size
+conversion can fail at finite length.
 A six-site example gives four perfect key bits against a rate of
 $15/4$. For larger networks we convert a family of triangular grids
 into explicit binary Pauli measurements. The construction attains
@@ -21,6 +22,7 @@ The rate proofs are analytic. A separate integer packing result
 uses finite computation. Lean checks selected components.
 \end{abstract}
 
+\section*{Part I. The largest gain from joint processing}
 \section{A gap on six sites}
 
 Three terminals want a shared private string. Three other sites
@@ -130,13 +132,13 @@ and $G_{\rm Bell}$, respectively. All logarithms are base two.
 
 The principal question is how large $C_{\rm Bell}/C_{\rm bit}$
 can be. Theorem~\ref{sharp} answers it for three recipients.
-The first two sections give the small protocol and obstruction.
+Part I starts with the small protocol and obstruction.
 For the general proof one needs the network converses in
 Section~\ref{transcript}, the classical identity of
 Theorem~\ref{three} and the grid in Section~\ref{mesh}.
 Section~\ref{erase} establishes a conversion for arbitrary
 pure states with trusted helpers.
-Sections~\ref{fidelity} and \ref{cross} ask when the protocol
+Part II, Sections~\ref{fidelity} and \ref{cross}, asks when the protocol
 criterion is necessary and where the perfect-output cut rule fails.
 Theorem~\ref{filter} gives a finite-error bound even without a
 stabilizer restriction. The appendices give the six-site
@@ -589,12 +591,19 @@ with error $\varepsilon$. Let $F_R$ denote the supremum of squared
 fidelities obtainable by deterministic LOCC with the $R$-label
 GHZ state on the recipients. For $1\le R\le K$,
 \begin{align}
-  F_K &\ge 2^{-h}(1-\varepsilon)^2,\label{same}\\
+  F_K &\ge (\pi/4)^h(1-\varepsilon)^2,\label{same}\\
   F_R &\ge 1-\sqrt{2\varepsilon-\varepsilon^2}
                        -2\sqrt{2^h R/K}.\label{smaller}
 \end{align}
-In particular the unrestricted key and GHZ capacities on the
-chosen recipients coincide. This applies to every Bell graph.
+In addition, for $l=\lceil\log(64K)\rceil$,
+\begin{equation}\label{perfect-loss}
+ R\le K/(4l)^h\quad\Longrightarrow\quad F_R\ge(1-\varepsilon)^2 .
+\end{equation}
+For a perfect key this last conversion is exact. Consequently
+the unrestricted key and GHZ capacities on the chosen recipients
+coincide. They also coincide if zero error is required at every
+block length, possibly at a different rate. This applies to every
+Bell graph.
 \end{theorem}
 
 \begin{proof}
@@ -628,27 +637,38 @@ at the original $d$. No such assertion is needed for other words.
 The only remaining systems apart from the labels are at helpers.
 
 \paragraph{Helpers.}
-Each helper measures its entire remaining system in a rank-one
-POVM. In a fixed basis use bras with entries independently
-uniform in $\{1,-1,\mathrm i,-\mathrm i\}$, with the uniform
-base weight on all phase choices. The weighted outer products
-sum to the identity. Broadcast the chosen outcomes. Relative
-to the product base measure the scalar $Z_k$ obtained from a
-normalized diagonal residual satisfies
+Use the following random-basis argument suggested by Claude Fable
+5.2. Each helper makes a rank-one measurement in an independent
+Haar-random orthonormal basis and broadcasts the outcome. Use the
+uniform distribution on columns as base measure, absorbing a
+factor $\sqrt m$ into a bra at a site of dimension $m$. Let
+$Z_k$ be the resulting scalar from a unit diagonal residual.
+Averaging over bases and base outcomes,
 \[
-       \mathbb E |Z_k|^2=1,\qquad
-       \mathbb E |Z_k|^4\le 2^h,\qquad
-       \mathbb E |Z_k|\ge 2^{-h/2}.
+ \mathbb E |Z_k|^2=1,\qquad
+ \mathbb E |Z_k|^4\le 2^h,\qquad
+ \mathbb E |Z_k|\ge (\sqrt\pi/2)^h.
 \]
-The first statement is completeness. For the second, a linear
-combination of independent phases has fourth moment at most
-twice the square of its second moment, by expanding and pairing.
-Condition on all groups but one, and apply Cauchy--Schwarz to
-the products of squared coefficient magnitudes. Induction over
-the $h$ groups gives the bound since the contraction is
-multilinear. H\"older gives the last inequality. These estimates
-are conditional on $d$ and the earlier erasure outcomes.
-The $Z_k$ for different labels need not be independent.
+Indeed for one helper the squared norm after contraction of a
+unit vector is $\sum_i\lambda_i m|v_i|^2$, where $\lambda_i$
+are the eigenvalues of its reduced state and $v$ is a uniform
+complex unit vector. The mean is one. By convexity for the
+square and concavity for the square root, it suffices to check
+the two bounds at a vertex of the probability simplex.
+There $m|v_1|^2$ has second moment $2m/(m+1)$ and the mean
+of its square root is at least $\sqrt\pi/2$. To see both,
+write a standard complex Gaussian vector as $rv$ with independent
+radius. Its squared coordinate magnitudes are exponential with
+mean one. Use $\mathbb E r^4=m(m+1)$ and
+$\mathbb E r\le\sqrt m$. Apply the bounds successively to the
+remaining vector, scaling by its norm. No independence across
+labels is needed.
+
+For each fidelity bound we average only to prove existence.
+Fix a tuple of bases with performance at least its mean.
+The protocol uses finitely many outcomes. For instance, with
+one qubit helper $|v_1|^2$ is uniform on $[0,1]$, so the constant
+in \eqref{same} can be raised to $8/9$.
 
 One recipient can remove the diagonal phases, since all residual
 vectors and measurement outcomes for each possible label are known.
@@ -656,8 +676,8 @@ The correction is a diagonal unitary. By Jensen's inequality for
 the squared sum of the aligned amplitudes, followed by
 Cauchy--Schwarz in $d$,
 \[
- F_K\ge\frac{2^{-h}}K\sum_d\left(\sum_k\sqrt{p(d,k)}\right)^2
- \ge 2^{-h}\left(\sum_{d,k}\sqrt{p(d,k)p_D(d)/K}\right)^2 .
+ F_K\ge\frac{(\pi/4)^h}K\sum_d\left(\sum_k\sqrt{p(d,k)}\right)^2
+ \ge (\pi/4)^h\left(\sum_{d,k}\sqrt{p(d,k)p_D(d)/K}\right)^2 .
 \]
 This proves \eqref{same}, since each geometric mean bounds the
 corresponding minimum. In particular with $h=0$ a perfect key
@@ -701,11 +721,55 @@ subset gives the desired GHZ state exactly. On failures output
 a fixed state. This is a deterministic protocol. Put
 $\theta=\sqrt{2^h R/K}$ if this is at most one, the other case
 being trivial. Contractivity gives \eqref{smaller} on the original
-input. Finally sacrifice a diverging sublinear number of bits on
-a positive-rate sequence. The reverse implication follows by
-measuring GHZ as after Proposition~\ref{part}. The equality
-need not transfer to restricted measurement timings or to private
-communication between laboratories.
+input.
+
+\paragraph{Exact conversion after a small loss.}
+For \eqref{perfect-loss} we use a sign construction proposed by
+GPT-6.3 Astra. Start again with the ideal states after recipient
+erasure. At one helper let $p_k$ be the current label law and
+$\rho_k$ the corresponding unit-trace helper states, arbitrary at
+zeros. In an eigenbasis of $\sum_k p_k\rho_k$ take a vector $z$
+of independent uniform signs. Write $x_k=z^*\rho_k z$.
+Then $\sum p_k x_k=1$ identically and
+\[
+  \mathbb E x_k^l\le(2l-1)!!\le(2l)^l .
+\]
+By convexity it suffices to treat a pure state. Expand the
+$2l$ factors, take absolute values and cover all nonzero
+expectations by pairings of equal indices. Each pairing contributes
+one. Hence the probability that any $x_k$ exceeds $4l$ is at
+most $K2^{-l}\le1/64$. Call the other signs good.
+
+The identity is in the convex hull of $zz^*$ over good signs.
+Otherwise strict separation, after subtracting the mean, gives
+a real polynomial $Y=\sum_{i<j}a_{ij}z_i z_j$ strictly negative
+on all good signs. Set $\sigma^2=\mathbb E Y^2=\sum a_{ij}^2>0$.
+Then $\mathbb E Y^4\le15\sigma^4$. Indeed equal-edge pairings
+give at most $3\sigma^4$. The only remaining even graphs are
+four-cycles. Their contribution is at most
+$3\operatorname{Tr} B^4\le3(\operatorname{Tr} B^2)^2=12\sigma^4$,
+where $B$ has zero diagonal and symmetric entries $|a_{ij}|$.
+Each cycle has 24 orderings and eight oriented traversals with
+a starting vertex. H\"older and centering give
+$\mathbb E Y_+=\mathbb E|Y|/2\ge\sigma/(2\sqrt{15})$.
+Cauchy--Schwarz now gives $\Pr(Y>0)\ge1/60$, a contradiction.
+
+Use the convex weights $w_z$ for the POVM with effects
+$w_z zz^*$. Each outcome has probability $w_z$ and updates
+$p_k$ to $p_k x_k\le 4l p_k$. Iterate with the remaining
+helpers, adapting to announced outcomes. The final law on
+every ideal branch has maximum at most $(4l)^h/K$.
+After the diagonal phase correction, the uniform-subset
+procedure therefore gives the exact desired state on every
+ideal branch. Monotonicity of fidelity gives \eqref{perfect-loss}
+on the original input from the previous purification overlap.
+
+For any fixed number of helpers the loss in \eqref{perfect-loss}
+is at most $h\log(4l)+1$ bits after integer rounding on a
+positive-rate sequence, hence sublinear. Measuring GHZ gives
+the reverse implication as after Proposition~\ref{part}. The
+equality need not transfer to restricted measurement timings
+or to private communication between laboratories.
 \end{proof}
 
 \subsection{Why the finite-size loss matters}
@@ -891,7 +955,15 @@ key bits in one use.
 
 Here the lattice condition is on \emph{some} optimal assignment.
 The denominator need not be minimal. For $m=1$ the relaxation
-is exact and there is no advantage. We first prove the upper
+is exact and there is no advantage. Direct substitution yields
+\[
+ R_{3b}=R_{3b+1}=\frac{12b+4}{11b+4},\qquad
+ R_{3b-1}=\frac{4(3b-1)^2}{33b^2-21b+3}\qquad(b\ge1).
+\]
+Thus $R_m$ is nondecreasing. After clearing the positive
+denominators the signs of $R_{3b}-R_{3b-1}$ and
+$R_{3b+2}-R_{3b+1}$ are those of $b-1$ and $2b+1$.
+We first prove the upper
 bound. Then Sections~\ref{pauli}--\ref{witness} prove attainment.
 
 \subsection{Rounding at a fixed resolution}
@@ -1397,6 +1469,7 @@ The table therefore bounds the ratios by $14/13,40/37,13/12$,
 respectively. These additional bounds suggested by Claude Fable
 5.2 are upper bounds only.
 
+\section*{Part II. When the partition test fails}
 \section{An exact test for stabilizer protocols}\label{fidelity}
 
 Here we ask what the edge forms mean beyond the grid. In this
@@ -1596,8 +1669,8 @@ outer edges, numbered from zero in this order, are
 \]
 Each has multiplicity $2b$ for a positive integer $b$. Inside
 the helper network give $pq$ multiplicity $w\ge0$ and $ps,qr,rs$
-multiplicity $b$ each. The two helpers $p,q$ have public
-discussion only.
+multiplicity $b$ each. As elsewhere, classical discussion
+between helpers is public.
 
 \begin{center}
 \begin{minipage}{0.48\linewidth}\centering
@@ -1886,19 +1959,23 @@ the argument because exact tensor restriction alone cannot give
 this conclusion.
 
 \begin{theorem}\label{filter}
-Suppose $h=3b-w\ge0$, $D=2^{2b}$, $M=D^2$ and $K=2^\ell\le M$.
-Put $q=M/K$, $t=\lfloor h/6\rfloor$. For arbitrary public LOCC
+Suppose $\Delta=3b-w\ge0$, $D=2^{2b}$, $M=D^2$ and $K=2^\ell\le M$.
+Put $\xi=M/K$, $t=\lfloor\Delta/6\rfloor$. For arbitrary public LOCC
 on the crossed graph, the GHZ squared fidelity $F$ and, separately,
 the key overlap $1-\varepsilon$ satisfy
 \begin{equation}\label{filtered}
-  F,\quad 2^{-4}(1-\varepsilon)^2
-                  \ \le\ (\sqrt3+2)^2\,q/\sqrt{2t+1}.
+  F,\quad (\pi/4)^4(1-\varepsilon)^2
+                  \ \le\ (\sqrt3+2)^2\,\xi/\sqrt{2t+1}.
 \end{equation}
 For $w=2b$, keeping either performance measure bounded away
 from zero as $b\to\infty$ requires
 $\ell\le4b-\tfrac12\log b+O(1)$. The estimate does not exclude
 rates tending to four with a larger sublinear loss.
 \end{theorem}
+
+At full size the bound on $F$ becomes nontrivial only for
+$t\ge97$, hence $3b-w\ge582$. The obstruction to perfect
+output above applies at every positive deficit.
 
 \begin{proof}
 We first analyze a pure helper branch before the terminals act.
@@ -1972,9 +2049,9 @@ is at most $\sqrt\chi$ by its rank and Frobenius norm. Hence
 \[
  |\langle\phi,(1-g(T))\Gamma\rangle|
  \le\frac{\sqrt\chi\,8^t}{\sqrt K(2t+1)}
- \le\frac{\sqrt q}{2t+1}.
+ \le\frac{\sqrt\xi}{2t+1}.
 \]
-Combining gives $|\langle\phi,\Gamma\rangle|\le2\sqrt q/(2t+1)$.
+Combining gives $|\langle\phi,\Gamma\rangle|\le2\sqrt\xi/(2t+1)$.
 The estimate still holds for a product of local contractions
 embedding the $K$-dimensional legs into the $M$-dimensional ones.
 Each such contraction is a convex combination of isometries by
@@ -1999,20 +2076,22 @@ with squared norm the helper weight on the alternative input.
 Normalize it to get $\phi_d$ and divide each terminal matrix by
 its Hilbert--Schmidt norm over $\sqrt M$. The removed squared
 factors give exactly the three independent terminal weights.
-Zero factors give zero vectors and can be omitted.
+Complete the protocol on unreachable histories. Keep paths of
+zero actual probability if their replacement weight is positive.
+Only paths with zero replacement weight can be dropped outright.
 
 At each terminal project the output onto the left singular
-directions of $G_i$ with singular values at most $r\sqrt q$
-(including the null directions), for $r>0$. At most $K/r^2$
+directions of $G_i$ with singular values at most $\alpha\sqrt\xi$
+(including the null directions), for $\alpha>0$. At most $K/\alpha^2$
 dimensions are discarded. The discarded part of the target
-GHZ has squared norm at most $3/r^2$ by its uniform marginals.
+GHZ has squared norm at most $3/\alpha^2$ by its uniform marginals.
 For the retained part use the preceding contraction bound on
-the adjoints after dividing by $r\sqrt q$. Taking the Euclidean
+the adjoints after dividing by $\alpha\sqrt\xi$. Taking the Euclidean
 norm over branches gives
 \[
-      \sqrt F\le \frac{\sqrt3}{r}+\frac{2r^3q^2}{2t+1}.
+      \sqrt F\le \frac{\sqrt3}{\alpha}+\frac{2\alpha^3\xi^2}{2t+1}.
 \]
-Take $r=((2t+1)/q^2)^{1/4}$. The argument uses only the two
+Take $\alpha=((2t+1)/\xi^2)^{1/4}$. The argument uses only the two
 normalizations. It permits an average over auxiliary randomness
 and a different locally rotated target on each branch.
 
@@ -2049,10 +2128,20 @@ in the optional simulator. The separate NumPy diagnostic
 \texttt{tools/test\_crossed\_filter.py} checks the complex
 reshape, transpose and first-step operator bounds on 56 cases
 with port dimensions two through four. It uses no stabilizer
-reduction. These tests are separate from the proof of
-Theorem~\ref{filter}.
+reduction. A further complex example with $D=4$ attains the
+first-step norm bound. Dropping the transpose on the $C$ factor
+makes this test vector vanish.
 
-The same standard-library command runs the exact cone tests
+Run \texttt{python -m tools.test\_crossed\_ports} to reconstruct all six ports
+from the Pauli labels. This program takes
+eight inventories and checks all ten numerical hypotheses of
+\texttt{Crossing.obstruction}. At $(b,w,k)=(6,12,23)$ the
+constructed protocol forces the extension, with
+$(h_W,h_L,e,j,c_B,c_C)=(10,17,0,2,1,1)$. After shortening by
+one, two and three bits, the script tests 42 choices of extensions
+in total. Neither test establishes a universal converse.
+
+The main program \texttt{diagnostics/advantage.py} also runs the cone tests
 in Appendix~\ref{whole} and two other diagnostics. The first sums the amplitudes for all 64 triples,
 checks decoding and the phase, and enumerates $16\cdot4096$
 label and pad combinations. The second compares
@@ -2899,7 +2988,7 @@ G. Adesso and M. Lewenstein,
 \href{https://doi.org/10.1103/PhysRevLett.116.070402}{Assisted
 distillation of quantum coherence}, Phys. Rev. Lett. 116 (2016), 070402.
 \bibitem{regula} B. Regula, L. Lami and A. Streltsov,
-\href{https://doi.org/10.1103/PhysRevA.98.052329}{Non-asymptotic
+\href{https://doi.org/10.1103/PhysRevA.98.052329}{Nonasymptotic
 assisted distillation of quantum coherence}, Phys. Rev. A 98 (2018), 052329.
 \bibitem{se} S. Shekhar and D. Elkouss,
 \href{https://arxiv.org/abs/2611.37558}{An entanglement monotone for

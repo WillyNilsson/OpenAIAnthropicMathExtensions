@@ -82,3 +82,23 @@ The Fable request SHA-256 was `e3614dd79994cf829945927a857c7949c66416e9e4b30bc3d
 ### Additional arguments prepared for another reading
 
 Codex added the unrestricted logarithmic loss after working on the crossing proof. This uses a polynomial in a reduced state and an operator-norm estimate on a different flattening. A random phase comparison originally used in the key converse led to a general helper erasure protocol. [Sun, Lemma 3](https://arxiv.org/pdf/2611.32886#page=11) supplies the all-recipient erasure and exact all-recipient equivalence. The additional protocol deals with nonrecipients, and the tetrahedral example tests the full-size distinction. These extensions were outside the earlier inputs.
+
+## Publication reading of f89457df
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f89457df7a9a647e84e9cdb4eb7225277d6f99e2/notes/advantage.tex), its claim records and diagnostic code in [run 49156467015](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49156467015). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+GPT-6.3 Astra read the same public material separately. Its request SHA-256 was `54e6f23201773aca7543fb3066dfb65002b35e63868a2183d221d61dacb9b7e4`. The common input digest was `d2985ecd973f2a03bd1f58ae1c24f15b92a1c23d93d03653cfb1ad4955f9fe66`, recorded in paired artifact 16694296023 with SHA-256 `f2daf5e109be963e0e2ce526f856451241bf8e3db5a251df2a0385c33c45261f`. The two receipts matched. Neither model had the other report.
+
+### What the reports covered
+
+The inputs included the 23/6 construction and converse, the unrestricted logarithmic loss, the tetrahedral obstruction and a helper protocol using fourth-root phases. Neither reading found a defect in these arguments. Both emphasized that the asymptotic unrestricted rate of the seven-site crossing remains open. The submitted material allowed mathematical inspection of source and recorded results, with no tool access. It did not supply the optional simulator, Normaliz or NumPy experiments.
+
+### What changed after the readings
+
+Fable proposed Haar bras, the residue formulas for the grid, a separate second part, the threshold at which the finite-block bound becomes informative, and a test at a saturating inventory. The revised proof fixes a finite tuple of orthonormal measurement bases by averaging. At six copies with bridge size twelve, the constructed protocol has just one extension and the intermediate dimensions agree with Fable's predictions. Shortening it allowed 42 further extension choices. Both the placement and the dependency statement for the classical comparison are now explicit.
+
+Astra proposed exact conversion with a polylogarithmic loss in alphabet size using a sign measurement. This gives equality of the two zero-error rates as well. The argument, checked and incorporated after the readings, uses a fourth-moment bound for a separating quadratic polynomial. Astra also proposed a complex saturation test and flagged the need to keep zero-probability branches with positive weight on the replacement input. The test passes, and dropping the transpose fails on that input.
+
+Codex added the new proofs and tests including partial Lean coverage of the sign estimate, self-duality, the partial radical and the single-port step. The revised erasure constants and zero-error assertion postdate the submitted revision. They have written proofs and should be checked independently.
+
+The Fable request SHA-256 was `59ae13877cf5b8f7a8eaaf8e889bba50711f67bb32cad40dd6a0ebab72fca28e`. The GitHub archive for the round was artifact 16693709879, with SHA-256 `18aa4b6d52c149284e19496adf03bbded4537c5ab23c8e5238bde3b89f44471e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

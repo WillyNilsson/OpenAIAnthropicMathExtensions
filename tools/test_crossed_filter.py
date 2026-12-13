@@ -70,6 +70,27 @@ def test(rng,d,k,mode):
     return first
 
 
+def transpose_test():
+    """A complex saturated example. Dropping the transpose kills the vector."""
+    d = 4
+    u = np.kron(np.eye(2),np.array([[1,1],[1j,-1j]])/np.sqrt(2))
+    gamma = np.zeros((d,)*6,dtype=complex)
+    for r in range(d):
+        for s in range(d):
+            z = (r+s)%d
+            gamma[r,s,z,s,r,:] = u[:,z]/d
+    W = gamma.transpose(2,5,0,1,3,4).reshape(d*d,-1)
+    T = d*W@W.conj().T
+    # Compare with an independent sum of four rank-one projectors.
+    basis = np.stack([np.kron(np.eye(d)[z],u[:,z]) for z in range(d)],axis=1)
+    check(norm(T-basis@basis.conj().T)<1e-12)
+    check(norm(T@W-W)<1e-12 and norm(T.conj()@W)<1e-12)
+    Y = (T@W).reshape((d,)*6).transpose(2,0,5,3,4,1).reshape(d**3,d**3)
+    singular = np.linalg.svd(Y,compute_uv=False)
+    check(np.max(abs(singular[:16]-.25))<1e-12 and singular[16]<1e-12)
+    print("Saturated complex frame, correct and deliberately transposed tests passed.")
+
+
 def helper_checks(rng):
     # Tetrahedral frame. Compare the direct Cauchy test with the
     # analytic bound for product, entangled and adapted helper vectors.
@@ -137,6 +158,7 @@ def main():
     print("Complex tensor checks",len(seen),"largest scaled first-step norm",max(seen))
     print("Helper tests",helper_checks(rng))
     phase_check(rng)
+    transpose_test()
 
 
 if __name__=="__main__":

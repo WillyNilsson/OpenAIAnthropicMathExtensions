@@ -35,3 +35,14 @@ class GridTests(unittest.TestCase):
             self.assertEqual(actual,k)
             self.assertLessEqual(len(edges[3,4][1]),w)
         self.assertEqual(a.independent_coupling(),90)
+
+    def test_saturated_crossing(self):
+        from tools.test_crossed_ports import sweep
+        k,n,patterns = sweep(6,12)
+        self.assertEqual((k,n),(23,1))
+        self.assertEqual(patterns,[(10,17,0,2,1,1,(12,)*6,(0,)*6)])
+        self.assertEqual(sweep(5,8)[0],18)
+        k,n,patterns = sweep(6,12,drop=1)
+        self.assertEqual(k,22)
+        self.assertGreater(n,1)
+        self.assertGreater(len(patterns),1)
