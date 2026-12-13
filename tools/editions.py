@@ -104,7 +104,8 @@ def checked_text(path: Path, expected=None, limit=120_000):
 
 def selected(spec, names):
     ids = list(names) if spec == "all" else spec.split("-and-")
-    require(0 < len(ids) <= MAX_ARTICLES and len(set(ids)) == len(ids), "Invalid paper count")
+    require(ids and (spec=="all" or len(ids)<=MAX_ARTICLES)
+            and len(set(ids))==len(ids), "Invalid paper count")
     require(all(r.TOPIC.fullmatch(s) and s in names for s in ids), "Unknown paper")
     return ids
 
@@ -154,6 +155,51 @@ def composition(suite, linked):
     return data
 
 
+def duo_dependency(source, digest):
+    """Keep the complete cross-paper theorem, before later Ports-only refinements."""
+    boundary = "\n/-! Concrete component counts for the four optional-vertex types. -/\n"
+    require(source.count(boundary)==1, "Missing or ambiguous Duo source boundary")
+    prefix = source[:source.index(boundary)+1]
+    require("\ntheorem tree_packing (k : ℕ) :\n" in prefix,
+            "Duo excerpt must include the complete tree-packing section")
+    scope = {
+        "full_file_sha256":digest,
+        "excerpt_sha256":hashlib.sha256(prefix.encode("utf-8")).hexdigest(),
+        "first_line":1, "last_line":prefix.count("\n"),
+        "line_range":"inclusive", "full_file_lines":len(source.splitlines()),
+        "included_scope":"Exact contiguous prefix: imports, all preceding local definitions "
+                         "and proofs, and the complete Stock.tree_packing proof.",
+        "omitted_scope":"Later concrete component/profile refinements and namespace-closing "
+                        "lines are omitted. They are not premises of tree_packing. This "
+                        "excerpt is not a standalone Lean module. The Ports packet retains "
+                        "the complete pinned file."
+    }
+    return prefix, scope
+
+
+# These older support declarations are present with their complete definitions,
+# variable contexts and proofs in the full Ports source modules below. Keep the
+# new two-helper component/orientation types in both their audited and source views.
+PORTS_SOURCE_TYPES = frozenset({
+    "refinement", "insertion", "clipped", "bonus", "local-bonus", "parameter",
+    "support", "port-parameter", "partition-tools", "deletion", "components",
+    "super-count", "prescribed", "marked", "integer-interval", "port-packing",
+    "joint-profile"
+})
+
+
+def without_duplicate_types(section, formal, modules):
+    """Retain claim scope, names and axioms; source carries the complete types."""
+    links = re.findall(r"\[`([^`]+)`\]\(\.\./(Extensions/[A-Za-z0-9]+\.lean)\)",section)
+    require(len(links)==len(formal)>0 and {name for name,_ in links}==set(formal)
+            and all(path in modules for _,path in links),
+            "Every deduplicated declaration needs its complete portable source")
+    pattern = r"(?ms)^```lean\n.*?^```(?:\n|$)"
+    require(len(re.findall(pattern,section))==len(formal),
+            "Expected one audited type view per declaration")
+    return re.sub(pattern,"",section).strip()
+
+
 def packet_list(spec):
     manifest = json.loads(checked_text(ROOT/"papers/manifest.json"))
     def get(path):
@@ -169,20 +215,30 @@ def packet_list(spec):
         record = manifest["papers"][name]
         body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],144_000)
         modules = {}
+        source_scopes = {}
         for file,digest in record["modules"].items():
             require(re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",file), "Invalid formal source path")
             modules[file] = checked_text(ROOT/file,digest,80_000)
         if name == "advantage":
             # The two-helper specialization is a cross-paper dependency.
             path = "Extensions/Duo.lean"
-            modules[path] = checked_text(ROOT/path,manifest["papers"]["ports"]["modules"][path],80_000)
+            digest = manifest["papers"]["ports"]["modules"][path]
+            source = checked_text(ROOT/path,digest,80_000)
+            modules[path],source_scopes[path] = duo_dependency(source,digest)
         evidence = []
+        duplicate_types = []
         # Include the imported two-helper theorem with its audited type.
         imports = ["duo"] if name=="advantage" else []
         for claim in dict.fromkeys(item["claims"] + imports):
             section = '<a id="claim-' + claim + '"></a>'
             require(section in index, "Missing claim index")
-            evidence.append(index.split(section,1)[1].split('<a id="claim-',1)[0].strip())
+            entry = index.split(section,1)[1].split('<a id="claim-',1)[0].strip()
+            if name=="ports" and claim in PORTS_SOURCE_TYPES:
+                require(not source_scopes, "Ports support needs full source modules")
+                duplicate_types.append({"claim":claim,"heading":book["claims"][claim]["title"],
+                    "section_sha256":hashlib.sha256(entry.encode("utf-8")).hexdigest()})
+                entry = without_duplicate_types(entry,book["claims"][claim]["formal"],modules)
+            evidence.append(entry)
         checks = {}
         for module in item["checks"]:
             require(re.fullmatch(r"[a-z0-9_]+",module), "Unexpected diagnostic")
@@ -196,6 +252,20 @@ def packet_list(spec):
                               "and fresh kernel replay. Separate application evidence has its own source commit."}
         if item.get("astra_contribution"):
             data["adopted_astra_contributions"] = item["astra_contribution"]
+        if source_scopes:
+            data["portable_lean_source_scopes"] = source_scopes
+        if duplicate_types:
+            data["claim_index_scope"] = {
+                "source":"docs/theorems.md",
+                "full_file_sha256":manifest["inputs"]["docs/theorems.md"],
+                "duplicate_type_views_omitted":duplicate_types,
+                "scope":"Only duplicate pretty-printed type blocks are omitted from these "
+                        "older support records. Every claim description, declaration name, "
+                        "source link and exact axiom list remains. All portable Lean modules "
+                        "are supplied in full, including every hypothesis, definition, variable "
+                        "context and proof. New two-helper component and orientation theorem "
+                        "records retain their audited type blocks as well."
+            }
         data["research_context"] = review_context(context_data,name)
         data["bibliography"] = checked_text(ROOT/"papers"/(name+".bib"),
                                              record["bibliography_sha256"],32_000)
@@ -211,7 +281,8 @@ def packet_list(spec):
         if suite:
             data["upstream_ledger"] = composition(suite,linked)
         blob = json.dumps(data,ensure_ascii=False,sort_keys=True)
-        require(len(blob.encode())<=370_000, "Packet exceeds public material limit")
+        require(len(blob.encode())<=370_000,
+                f"{name} packet exceeds public material limit ({len(blob.encode())} bytes)")
         require(not any(s in blob for s in ("sk-ant-","ghp_","github_pat_","PRIVATE KEY")),
                 "Potential credential in a public source")
         request = {"model":r.MODEL, "max_tokens":REVIEW_OUTPUT, "service_tier":"standard_only",
@@ -450,6 +521,8 @@ def main():
                 print(json.dumps({k:data[k] for k in ("research_context","bibliography","upstream_ledger")
                                   if k in data},ensure_ascii=False,indent=2))
         return
+    require(args.papers!="all" and 1<=len(packets)<=MAX_ARTICLES,
+            "Select explicit articles before a live call")
     if args.stage=="reserve":
         receipt=open_round(os.environ,now())
         output("receipt",receipt)

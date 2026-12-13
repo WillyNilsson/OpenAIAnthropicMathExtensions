@@ -1,6 +1,7 @@
 import datetime as dt
 import unittest
 import json
+import hashlib
 from copy import deepcopy
 from tools import editions as e
 from tools import referee as r
@@ -150,6 +151,45 @@ class Editions(unittest.TestCase):
                                     for x in body["upstream_ledger"]["checks"]))
             if key=="rectangles":
                 self.assertIn("excludes",body["research_context"]["records"]["arithmetic"]["limits"])
+            if key=="advantage":
+                path = "Extensions/Duo.lean"
+                source = (e.ROOT/path).read_text(encoding="utf-8")
+                excerpt = body["portable_lean_sources"][path]
+                scope = body["portable_lean_source_scopes"][path]
+                self.assertEqual(scope["first_line"],1)
+                self.assertEqual(scope["line_range"],"inclusive")
+                self.assertEqual(excerpt,"".join(source.splitlines(keepends=True)[:scope["last_line"]]))
+                self.assertEqual(scope["full_file_sha256"],hashlib.sha256(source.encode()).hexdigest())
+                self.assertEqual(scope["excerpt_sha256"],hashlib.sha256(excerpt.encode()).hexdigest())
+                self.assertIn("structure Stock",excerpt)
+                self.assertIn("theorem tree_packing",excerpt)
+                self.assertTrue(excerpt.rstrip().endswith("exact I.ordinary_of_pack ((I.prune m).mpr p)"))
+                self.assertNotIn("def componentRow",excerpt)
+                self.assertIn("not a standalone Lean module",scope["omitted_scope"])
+                self.assertLessEqual(len(req["messages"][0]["content"].encode()),370_000)
+            if key=="ports":
+                for path,source in body["portable_lean_sources"].items():
+                    self.assertEqual(source,(e.ROOT/path).read_text(encoding="utf-8"))
+                self.assertNotIn("portable_lean_source_scopes",body)
+                scope = body["claim_index_scope"]
+                index = (e.ROOT/"docs/theorems.md").read_text(encoding="utf-8")
+                book = json.loads((e.ROOT/"research/registry.json").read_text(encoding="utf-8"))
+                self.assertEqual(scope["full_file_sha256"],hashlib.sha256(index.encode()).hexdigest())
+                for omitted in scope["duplicate_type_views_omitted"]:
+                    claim = omitted["claim"]
+                    original = index.split('<a id="claim-'+claim+'"></a>',1)[1].split('<a id="claim-',1)[0].strip()
+                    supplied = next(x for x in body["claims"] if x.startswith("## "+omitted["heading"]+"\n"))
+                    self.assertEqual(omitted["section_sha256"],hashlib.sha256(original.encode()).hexdigest())
+                    self.assertIn(book["claims"][claim]["scope"],supplied)
+                    self.assertEqual(original.count("Axioms used"),supplied.count("Axioms used"))
+                    for declaration in book["claims"][claim]["formal"]:
+                        self.assertIn(declaration,supplied)
+                    self.assertNotIn("```lean",supplied)
+                for claim in ("duo","two-components","two-orientation","two-plan"):
+                    title = book["claims"][claim]["title"]
+                    supplied = next(x for x in body["claims"] if x.startswith("## "+title+"\n"))
+                    self.assertIn("```lean",supplied)
+                self.assertLessEqual(len(req["messages"][0]["content"].encode()),370_000)
 
     def test_unpinned_context_is_rejected(self):
         db = json.loads((e.ROOT/"research/review-context.json").read_text(encoding="utf-8"))

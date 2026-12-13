@@ -6,6 +6,10 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 
 ## Current research
 
+[How reliably can helpers distill Bell pairs?](papers/assistance.pdf) The direct error rate for a general pure input with several separate helpers was left as a difficulty in [Vrana’s discussion](https://arxiv.org/pdf/2507.13778#page=29). Our proposed solution keeps each physical measurement local and uses a different hypothetical truncation for each cut. At the entropy threshold, even cuts whose operators fail to commute enter a joint Gaussian limit. For two W states with separate helpers the predicted limit is **8.04%**, compared with **50%** from each individual cut. The [exact counts](diagnostics/assistance.py) check the corresponding fluctuation events. The [operator tests](tools/test_assistance.py) are optional and use NumPy. The operational results have written proofs and selected inequalities are formalized.
+
+### Joint processing and conference keys
+
 [When Bell pairs beat private bits](papers/advantage.pdf) studies conference keys with three recipients and any number of trusted helpers. The proposed sharp advantage is **12/11 in the limit**. No finite graph attains it. Joint measurements can approach it even when every qubit is measured before the public discussion. The comparison allows unlimited classical interaction and collective processing within each original link.
 
 | Network | Bell pairs | Separate-link key rate | Joint key or GHZ bits | Ratio |
@@ -53,6 +57,7 @@ The [article files](papers/README.md) include complete TeX, PDFs, BibTeX, propos
 | 09 · [Capacity and optimal output fields](papers/fields.pdf) | Can a rational channel have any specified algebraic optimal output probability? | [TeX](notes/fields.tex) · [Lean example](Extensions/Fields.lean) · [Checks](diagnostics/fields.py) |
 | 10 · [Simultaneous tensor cuts through logarithmic order](papers/coherent.pdf) | How much can the common error across every cut save? | [TeX](notes/coherent.tex) · [Lean](Extensions/Windows.lean) · [Checks](diagnostics/coherent.py) |
 | 11 · [When Bell pairs beat private bits](papers/advantage.pdf) | Can joint measurements make a longer conference key with trusted helpers? | [TeX](notes/advantage.tex) · [Lean](Extensions/Advantage.lean) · [Checks](diagnostics/advantage.py) |
+| 12 · [Reliability of entanglement distillation with many helpers](papers/assistance.pdf) | How do tied minimum cuts change the probability of getting Bell pairs? | [TeX](notes/assistance.tex) · [Lean](Extensions/Assistance.lean) · [Checks](diagnostics/assistance.py) |
 
 **When arithmetic corrections help.** In [the matrix paper](notes/rectangles.tex), the integral optimum is restored once the modulus reaches a sharp cutoff depending only on the rank budget and denominator. [The tensor companion](notes/coherent.tex) uses one common loss across cuts to derive a logarithmic cost correction. Its four-site example fails commutation at every root. The full spectral and asymptotic arguments are written proofs.
 

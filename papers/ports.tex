@@ -75,9 +75,9 @@ and forbidding a leaf, and compute the endpoints with quadratically
 many minimum cuts. For $r$ optional vertices a mixed-integer
 formulation uses at most $2^r$ integer variables. Lean checks the ordinary partition criterion in both cases,
 including construction of disjoint choices and pruning to trees.
-It also checks the concrete component increments and constructs disjoint
-trees from feasible root-orientation allocations at integer demand and
-appearance counts.
+It also proves that the finite root-orientation formulation has exactly
+the same feasible integer demands and appearance counts as actual
+resource-disjoint tree selections.
 \end{abstract}
 
 \Needspace{6\baselineskip}
@@ -598,8 +598,13 @@ integral, so the inequality still holds.
 \end{itemize}
 This single rounding works simultaneously for every $F$. The
 four counts are now nonnegative integers. Lemma~\ref{representatives}
-gives actual trees. A specified integer $q$ stays fixed. Conversely
-a packing provides the orientations. Projection onto a single
+gives actual trees. A specified integer $q$ stays fixed. Conversely,
+orient each actual tree away from each of its possible roots, using
+one unit of incoming flow at every nonroot vertex and zero at the root.
+Sum these unit allocations over slots of the same helper type. Because
+the selected pairs have distinct resource indices across all slots,
+the aggregate allocation satisfies every shared capacity of one.
+Thus the same finite orientation formulation is feasible. Projection onto a single
 count at fixed $k$ gives an interval by convexity, and the same
 rounding fills every integer point of it.
 \end{proof}
@@ -1130,8 +1135,20 @@ helper types and a total capacity of one for each resource.
 \texttt{orientation\_to\_packing} constructs the disjoint trees at integer
 demand and appearance counts, and \texttt{orientation\_to\_one\_count}
 permits the second count to be real before rounding.
-The converse construction of root orientations from actual trees and
-the exchange argument for the nonleaf variant remain written.
+The converse is also formal. \texttt{Choice.Graph.rootFlow\_of\_minimal}
+constructs a $0/1$ endpoint flow from each actual minimal connected
+selection, and \texttt{card\_of\_minimal} proves its edge count.
+\texttt{Duo.Stock.rootAllocation\_of\_slots} sums these flows and derives
+all resource capacities from injectivity of the selected resource indices.
+For natural numbers $k,p,q$, \texttt{orientation\_iff\_packing} is the
+equivalence between the finite orientation feasibility predicate and
+\texttt{ProfilePacking} $k\ p\ q$. The latter explicitly supplies four
+natural type counts and actual disjoint minimal connected selections.
+\texttt{orientation\_one\_count\_iff} allows a real second count on the
+orientation side and supplies an integer second count on the packing side.
+The full allocation polytope is not asserted to be integral. The exchange
+argument for the nonleaf variant, the cut-operation bounds and the general
+optional-vertex running-time analysis remain written.
 
 \Needspace{30\baselineskip}
 \section*{Evidence and scope}
@@ -1159,7 +1176,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-round}{\textbf{Rounding the component inequalities.}} Rounds the second-helper count and second-only count with demand and first count fixed. The real and integer projections agree on integer points. This formal result assumes the two inequalities on the component increments.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-components}{\textbf{Actual components and integer profiles for two helpers.}} The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-orientation}{\textbf{Integer tree profiles from concrete root orientations.}} Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed. Transport and addition preserve the explicit endpoint-flow constraints.
-\par\textbf{Partially formalized.} The projected relaxation for two helpers.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-plan}{\textbf{The projected relaxation for two helpers.}} For every natural demand and pair of appearance counts, explicit root-orientation feasibility is equivalent to an actual resource-disjoint minimal connected tree profile with four natural type counts. With only the demand and first count fixed to naturals, a real feasible second count is equivalent to an integer second count realized by such a packing. The converse constructs 0/1 root flows from minimal connected selections and derives shared capacities from resource injectivity. This concerns the finite indexed unit-resource model; it does not assert integrality of the full allocation polytope or the nonleaf refinement.
 \par\textbf{Written proof.} Directed cuts for prescribed counts and extremal demands. Fixed-parameter decision for binary multiplicities. Alternative vector proof of the prescribed-set criterion. Exact counts with helper leaves excluded. Three helpers can separate partition and fractional packing values.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.

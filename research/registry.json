@@ -470,6 +470,41 @@
       },
       "astra_contribution": "contributed the uncrossing, reconstruction, small-component extension, stabilizer fidelity argument, physical port method and exact good-sign erasure proof. Codex derived finite rounding, binary interpolation, simplex certificate, measurement pullback, seven-site restriction and exact tradeoff, helper erasure at vanishing error, tetrahedral bound, logarithmic finite-error converse and formal checks.",
       "astra_reviewed_commit": "f89457df7a9a647e84e9cdb4eb7225277d6f99e2"
+    },
+    "assistance": {
+      "issue": 12,
+      "title": "Reliability of entanglement distillation with many helpers",
+      "short": "Entanglement distillation with many helpers",
+      "subtitle": "Error exponents and the joint fluctuations of minimum cuts",
+      "area": "Quantum information",
+      "checks": [
+        "assistance"
+      ],
+      "claims": [
+        "assist-local",
+        "assist-project",
+        "assist-finite",
+        "assist-direct",
+        "assist-joint",
+        "assist-window",
+        "assist-w",
+        "assist-dual",
+        "assist-smooth"
+      ],
+      "astra_contribution": "proposed the sign-frame argument in an earlier reading of the conference-key paper. Codex extended it to matrix tails and derived the direct exponent, covariance argument, spectral comparison and W example. The earlier reading did not cover this manuscript.",
+      "astra_reviewed_commit": "f89457df7a9a647e84e9cdb4eb7225277d6f99e2",
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "entanglement of assistance",
+          "error exponents",
+          "quantum information",
+          "entanglement distillation",
+          "second-order asymptotics"
+        ],
+        "plain_summary": "Two parties want Bell pairs from a pure state shared with several helpers. We derive how fast failure can vanish and show how ties between the minimum cuts change the probability of success. With two separate helpers and two W states the limiting probability at the entropy threshold is about 8 percent, although each individual cut permits 50 percent. The proofs are analytic. Lean checks component inequalities."
+      }
     }
   },
   "claims": {
@@ -1666,13 +1701,6 @@
         "Extensions.Duo.Stock.Trees.rootAllocation",
         "Extensions.Duo.Stock.orientation_iff_packing",
         "Extensions.Duo.Stock.orientation_one_count_iff"
-      ],
-      "uses": [
-        "two-round",
-        "two-components",
-        "two-orientation",
-        "deletion",
-        "components"
       ]
     },
     "nonleaf": {
@@ -2071,6 +2099,84 @@
       "scope": "The tetrahedral qubit example has perfect keys and a dimension-independent bound on GHZ fidelity at full size for all separable trace-preserving maps. The scalar supporting inequalities have Lean checks.",
       "uses": [
         "clip-helper"
+      ]
+    },
+    "assist-local": {
+      "title": "Frame identity and helper elimination",
+      "kind": "lean",
+      "scope": "Weighted signs with identity second moments. Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. Construction of the good frame and the matrix moment estimate are written proofs.",
+      "formal": [
+        "Extensions.Assistance.frame",
+        "Extensions.Assistance.eliminate",
+        "Extensions.Assistance.iterate"
+      ]
+    },
+    "assist-project": {
+      "title": "Projection loss and return to exact success",
+      "kind": "lean",
+      "scope": "Inner product bound in a real Hilbert space, heavy-subspace comparison, and the final recovery inequality. The quantum channel and measurement constructions are written.",
+      "formal": [
+        "Extensions.Assistance.adjoint",
+        "Extensions.Assistance.heavy",
+        "Extensions.Assistance.exact_recovery"
+      ]
+    },
+    "assist-finite": {
+      "title": "Direct one-shot bounds independent of local dimensions",
+      "kind": "partial",
+      "scope": "The spectral tail argument uses a different hypothetical truncation at each cut. The helper measurement at an actual history is the same for all cuts.",
+      "uses": [
+        "assist-local",
+        "assist-project"
+      ]
+    },
+    "assist-direct": {
+      "title": "Direct exponential rates with multiple separate helpers",
+      "kind": "partial",
+      "scope": "The rate maximizes the Rényi expression separately at each cut and then takes the minimum. Includes exact heralded success, unconditional squared fidelity and the lower moderate-deviation regime. Type estimates and limiting arguments are written.",
+      "uses": [
+        "assist-finite",
+        "assist-local"
+      ]
+    },
+    "assist-joint": {
+      "title": "A real covariance at all minimizing cuts",
+      "kind": "written",
+      "scope": "The submodular equality is differentiated on a unitary curve with a separate argument for null eigenvalues. The ordered central limit and the small perturbation estimate are written."
+    },
+    "assist-window": {
+      "title": "A joint Gaussian threshold for both performance measures",
+      "kind": "partial",
+      "scope": "At every continuity point of the minimum of the cut fluctuations. At a possible atom the theorem gives one-sided inequalities. No assertion about a universal third-order correction.",
+      "uses": [
+        "assist-joint",
+        "assist-finite",
+        "assist-project"
+      ]
+    },
+    "assist-w": {
+      "title": "An arcsine probability for two independent W states",
+      "kind": "written",
+      "scope": "One W state for each of two paths with separate helpers. The numerical count concerns classical fluctuation events. It does not evaluate the finite-copy LOCC optimum.",
+      "uses": [
+        "assist-window"
+      ]
+    },
+    "assist-dual": {
+      "title": "Convex test for the strong converse fidelity exponent",
+      "kind": "partial",
+      "scope": "A finite optimization controls the best squared fidelity under LOCC up to a polylogarithmic factor in target dimension for fixed helper count. A regularized formula follows. It does not give the strong converse exponent for exact success.",
+      "uses": [
+        "assist-finite",
+        "assist-project"
+      ]
+    },
+    "assist-smooth": {
+      "title": "A restricted simultaneous smoothing bound",
+      "kind": "written",
+      "scope": "All cuts separating two fixed parties at a common threshold. Auxiliary Bell products allow thresholds shifted by a graph cut. This does not imply unrestricted simultaneous typicality.",
+      "uses": [
+        "assist-dual"
       ]
     }
   }

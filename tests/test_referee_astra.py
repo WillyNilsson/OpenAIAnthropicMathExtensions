@@ -43,3 +43,10 @@ class PairedReviewTest(unittest.TestCase):
                 astra.compare(self.pair,a,{**f,k:v})
         with self.assertRaises(ValueError):
             astra.compare(self.pair,dict(a,input_sha256="y"),f)
+
+    def test_many_helper_evidence(self):
+        pair,request = astra.prepare("assistance", "0"*40)["assistance"]
+        self.assertIn("2507.13778",request["input"])
+        self.assertIn("Assistance.eliminate",request["input"])
+        self.assertEqual(pair["topic"],"assistance")
+        self.assertEqual(len(editions.selected("all",["paper"+str(i) for i in range(12)])),12)
