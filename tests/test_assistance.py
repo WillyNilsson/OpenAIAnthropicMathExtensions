@@ -24,6 +24,13 @@ class AssistanceTests(unittest.TestCase):
         self.assertTrue(states[188])
         self.assertFalse(states[189])
 
+    def test_many_group_base(self):
+        bounds = a.w_constant()
+        lo,hi = map(Q,bounds["minimum"])
+        self.assertLess(lo,hi)
+        self.assertLessEqual(hi-lo,Q(1,10**11))
+        self.assertLess(hi,Q(3,5))
+
     def test_sign_frame_constants(self):
         row = a.sign_moment()
         self.assertEqual(row["maximum_ratio"],"32/5")

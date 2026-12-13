@@ -209,13 +209,61 @@ def w_curve():
     return rows
 
 
+def w_constant():
+    """Rational bounds on the W exponent, independent of the graph quadrature."""
+    from math import isqrt
+    Q=Fraction
+    def atan_bounds(x):
+        # Alternating remainder on (0,1).
+        a=sum((-1)**k*x**(2*k+1)/(2*k+1) for k in range(25))
+        return a-x**51/51,a
+    a,b=atan_bounds(Q(1,5))
+    u,v=atan_bounds(Q(1,239))
+    pi0,pi1=16*a-4*v,16*b-4*u
+    scale=10**22
+    c0=Q(isqrt(int(2*scale**2/pi1)),scale)
+    c1=Q(1+isqrt(int(2*scale**2/pi0)),scale)
+    check(c0*c0*pi1<=2 and c1*c1*pi0>=2,"normalization")
+    def exp_pair(x):
+        check(0<=x<=2,"series interval")
+        term=total=Q(1)
+        for k in range(1,34):
+            term=term*x/k
+            total+=term
+        return total,total+term*x/34/(1-x/35)
+    def value(t):
+        # Enclose integral, value, and derivative of the positive function.
+        x=t*t/2
+        check(x<1,"alternating integral")
+        term=I=t
+        for j in range(1,33):
+            term=-term*x/j
+            I+=term/(2*j+1)
+        I0=I-term*x/(33*67)
+        tail0=1-c1*I
+        tail1=1-c0*I0
+        check(tail0>0,"positive tail")
+        a,b=exp_pair(4*x/3)
+        f0,f1=a*tail0,b*tail1
+        g0,g1=exp_pair(x/3)
+        return f0,f1,4*t*f0/3-c1*g1,4*t*f1/3-c0*g0
+    l,r=Q(1374403850,10**9),Q(1374403851,10**9)
+    f0,f1,dl,du=value(l)
+    check(du<0<value(r)[2],"minimum bracket")
+    # A supporting line at l gives a global lower bound on [l,r].
+    check(Q(59650807028,10**11)<f0+dl*(r-l) and
+          f1<Q(59650807029,10**11),"exponential base")
+    return {"minimum":["0.59650807028","0.59650807029"],
+            "location":["1.374403850","1.374403851"]}
+
+
 def run():
     compare_small()
     rows=[]
     for n in (3,30,300,3000,24000):
         x,y=thresholds(n)
         rows.append([n,decimal(x),decimal(y)])
-    return {"fluctuations":rows,"curve":w_curve(),"signs":sign_moment(),"dense":equal_coefficients(),
+    return {"fluctuations":rows,"curve":w_curve(),"w_constant":w_constant(),"signs":sign_moment(),"dense":equal_coefficients(),
             "parity":orientations(),"optimizer":w_stationary(),"pooled":pooled_checks()}
 
 

@@ -208,11 +208,113 @@ def opposite_test():
     print("Independent orientation spectra at block lengths 1 through 5")
 
 
+def pure_helper_control():
+    """For a decoupled helper, exponential branch-norm concentration can fail."""
+    for d in (2,4,8):
+        S = np.array(list(product((-1,1),repeat=d)))
+        norm2 = S.sum(axis=1)**2/d
+        if d==2:
+            check(set(norm2)=={0,2},"one pure qubit")
+        check(abs(norm2.var()-2*(1-1/d))<1e-12,"flat helper negative control")
+    print("Pure helper negative controls at local dimensions 2, 4 and 8")
+
+
+def four_site_sector():
+    """A two-row Schur sector of a genuinely four-site source."""
+    e = np.eye(2).ravel()/np.sqrt(2)
+    M = (2*np.outer(e,e)+np.eye(4)/2)/np.sqrt(7)
+    check(abs(np.linalg.norm(M)-1)<1e-10,"four-site normalization")
+    for n in (2,4,6):
+        half=n//2
+        # The spin-zero subspace is the kernel of the raising map at weight n/2.
+        center=[i for i in range(1<<n) if i.bit_count()==half]
+        low=[i for i in range(1<<n) if i.bit_count()==half-1]
+        raising=np.array([[float((x&y)==x) for y in center] for x in low])
+        _,sv,V=np.linalg.svd(raising,full_matrices=True)
+        check(min(sv)>1e-8,"weight map")
+        B=V[len(low):].T
+        f=B.shape[1]
+        Q=np.kron(B,B)
+        # Work only in the two weight subspaces. No four-party dense tensor power.
+        labels=np.array([[(2*((i>>k)&1)+((j>>k)&1)) for k in range(n)]
+                         for i in center for j in center])
+        tensor=np.ones((len(labels),len(labels)))
+        for k in range(n):
+            col=labels[:,k]
+            tensor*=M[col[:,None],col[None,:]]
+        W=Q.T@tensor@Q
+        values=np.linalg.eigvalsh(W)
+        check(f=={2:1,4:2,6:5}[n] and min(values)>0,"sector rank")
+        check(max(values)**2+1e-12>=(25/28)**n*(f/2**n)**2,"leading eigenvalue")
+        ratio=f*f*max(values)**2/np.dot(values,values)
+        print("Four-site sector",n,f*f,round(ratio,6))
+
+
+def rank_envelope():
+    """Construct nested spans for overlapping W cuts in uncompressed coordinates."""
+    W = np.zeros((2,2,2))
+    W[0,0,1] = W[0,1,0] = W[1,0,0] = 1/np.sqrt(3)
+    v = np.tensordot(W,W,axes=0).transpose(0,3,2,5,1,4).reshape(4,2,2,4)
+    for n in (1,2):
+        a = v if n==1 else np.tensordot(v,v,axes=0).transpose(
+            0,4,1,5,2,6,3,7).reshape(16,4,4,16)
+        # One-copy eigenvectors and the regularized surprise on tensor powers.
+        ops=[]
+        for X in cuts(4):
+            w = mat(v,X)
+            p,E = np.linalg.eigh(w@w.T)
+            tmp=np.where(p>1e-10,p,1/(n+1))
+            if n==2:
+                p=np.outer(tmp,tmp).ravel()
+                h=E.shape[0]
+                order = [v.shape[i] for i in X]
+                ix = np.arange(h*h).reshape(2*order)
+                order2 = [i+j*len(X) for i in range(len(X)) for j in (0,1)]
+                E=np.kron(E,E)[ix.transpose(order2).ravel()]
+            else:
+                p=tmp
+            ops.append((X,-np.log2(p),E))
+        def high(x,q,j):
+            X,e,U=q
+            p=U[:,e>j+1e-9]
+            y=p@(p.T@mat(x,X))
+            order=list(X)+[i for i in range(4) if i not in X]
+            return y.reshape([x.shape[i] for i in order]).transpose(np.argsort(order))
+        basis=[]
+        prev=np.zeros(a.size)
+        steps=[]
+        for j in range(5*n+1):
+            t=a
+            for op in reversed(ops):
+                t=high(t,op,j)
+            single=high(a,ops[0],j)
+            for vec in (a-t,a-single):
+                z=vec.ravel().copy()
+                for _ in range(2):
+                    for b in basis:
+                        z-=np.dot(b,z)*b
+                if np.linalg.norm(z)>1e-8:
+                    basis.append(z/np.linalg.norm(z))
+            q=sum((np.dot(b,a.ravel())*b for b in basis),start=np.zeros(a.size))
+            steps.append(q-prev)
+            prev=q
+            check(np.linalg.norm(a.ravel()-q)<=min(np.linalg.norm(t),
+                  np.linalg.norm(single))+1e-9,"two simultaneous upper tails")
+        gram=np.stack(steps)@np.stack(steps).T
+        check(np.max(abs(gram-np.diag(np.diag(gram))))<1e-8,"orthogonal increments")
+        check(abs(np.trace(gram)-1)<1e-9,"rank envelope")
+        print("Rank-envelope components",n,round(np.trace(gram),8),
+              np.count_nonzero(np.diag(gram)>1e-9))
+
+
 def main():
     rng = np.random.default_rng(479171)
     counts = [0,0,0]
     w = w_example()
     derivative_check()
+    pure_helper_control()
+    four_site_sector()
+    rank_envelope()
     simultaneous_bases()
     opposite_test()
     for t in (0.031,0.12,0.51):

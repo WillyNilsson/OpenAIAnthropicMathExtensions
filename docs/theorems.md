@@ -194,6 +194,9 @@ The [workflow](../.github/workflows/verify.yml) publishes the input hashes, stat
 | [Strong exponents on arbitrary networks of pairs and triples](#claim-assist-network) | Written proof |
 | [A strict separation of three exponents for two W resources](#claim-assist-w-strong) | Written proof |
 | [A sharp logarithmic rank transition and a parity effect](#claim-assist-opposite) | Written proof |
+| [Failure of the local Schur method on a four-site factor](#claim-assist-four) | Written proof |
+| [Arbitrarily many independent helper groups](#claim-assist-collection) | Written proof |
+| [Parallel W states attain the covariance rank bound](#claim-assist-parallel) | Written proof |
 
 ## Separate upstream checks
 
@@ -5911,3 +5914,39 @@ A four-laboratory pure state with perfectly opposed fluctuations has an exact su
 [Entanglement distillation with many helpers](../notes/assistance.tex)
 
 Uses [A sector bound for exact success and fidelity](#claim-assist-sectors), [Exact even crossing and two-step growth](#claim-rank-growth), [A joint Gaussian threshold for both performance measures](#claim-assist-window).
+
+<a id="claim-assist-four"></a>
+
+## Failure of the local Schur method on a four-site factor
+
+**Written proof**
+
+An explicit four-qubit source has one relevant crossing cut in a two-row sector where rank times largest squared Schmidt coefficient grows exponentially.
+
+[Entanglement distillation with many helpers](../notes/assistance.tex)
+
+Uses [A sector bound for exact success and fidelity](#claim-assist-sectors).
+
+<a id="claim-assist-collection"></a>
+
+## Arbitrarily many independent helper groups
+
+**Written proof**
+
+Each group holds n repetitions of a fixed pure source with its own separate helpers. The two terminals are common. Both success and failure obey a joint exponential law in the number of groups, with an endpoint exception in the success statement. The two limits can be taken at arbitrary relative speeds.
+
+[Entanglement distillation with many helpers](../notes/assistance.tex)
+
+Uses [A joint Gaussian threshold for both performance measures](#claim-assist-window), [Simultaneous helper measurements for the limiting Schmidt profile](#claim-assist-bases).
+
+<a id="claim-assist-parallel"></a>
+
+## Parallel W states attain the covariance rank bound
+
+**Written proof**
+
+For m separate W paths the rank is m plus one, and in the joint growing limit the success and fidelity decay at the entropy point with exponential base approximately 0.596508. The exact expression is an analytic result. The narrow bracket is checked in rational arithmetic.
+
+[Entanglement distillation with many helpers](../notes/assistance.tex)
+
+Uses [An arcsine probability for two independent W states](#claim-assist-w), [Arbitrarily many independent helper groups](#claim-assist-collection).

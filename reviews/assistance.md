@@ -31,3 +31,29 @@ Codex developed a common sequence of simultaneous helper basis measurements, a b
 The later proofs and the additional Lean modules were not part of this reading.
 
 The Fable request SHA-256 was `8254177f8a1a54f82a51b56d3e07bd57270071768d30eac7df78879af6d9a93d`. The GitHub archive for the round was artifact 16695769991, with SHA-256 `5b1ebf15ac9829351b17577f522a4f889b975cc43ca4ed90a870a63f9c78ec8b`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 612f037c
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/612f037c56b35f3f3ff63a318060444acd8fb944/notes/assistance.tex), its claim records and diagnostic code in [run 49165501121](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49165501121). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+GPT-6.3 Astra read the same public material separately. Its request SHA-256 was `3384f057b428a7f223a18e62b4cfafe0814af59a4d9db8336e7d966485401dd4`. The common input digest was `8abe749bb402957cb8f5df4df1f7e914817b9b1fad49e9659eb0bf4911b9bb56`, recorded in paired artifact 16697627771 with SHA-256 `21c3b6f1bda8aaa4ddd063c23d178402f7a8dfaf6ccd3ef845a4c46f2654826e`. The two receipts matched. Neither model had the other report.
+
+### What these readings covered
+
+Both readers assessed the proofs of the simultaneous basis measurements, the finite partition formula for nonuniform targets, the sector bounds and the opposite-fluctuation example. They had the source of the optional NumPy tests. They did not execute those tests, inspect the external papers or replay Lean. Both found that the mathematical arguments held under the intended hypotheses. In particular the sector argument must use independent repetitions that permit concatenating blocks. The uniform estimate on auxiliary vectors is an additive norm estimate. These qualifications are now explicit.
+
+Claude Fable 5.2 proposed the multiple-W covariance example that attains the rank bound and its fixed-helper Chernoff calculation. It also suggested a finite rational check excluding odd lengths and a detached pure-helper negative control. For one qubit the sign test produces 0 and 2. At larger block dimensions a uniform superposition gives a squared sign sum of variance tending to two, so the phenomenon persists without the values being limited to 0 and 2.
+
+GPT-6.3 Astra proposed a four-qubit obstruction to the incidence-wise Schur construction and a rectangular Gaussian argument extending the odd-length success estimate to the last feasible rank. The obstruction concerns a specific local sector method. It is not a counterexample to the many-helper direct or Gaussian laws.
+
+### Further work after the readings
+
+Codex developed a new bound for arbitrarily many independent groups of helpers. It uses a variable output rank for one group and an orthogonal decomposition built from nested spans for the converse. Tensor products of the rank representations use different separating sets across the separate groups. A two-sided probability estimate gives an exponential law for either joint limit, including the actual growing-group W result. The numerical bracket on the base of the exponential follows from rational interval arithmetic. These extensions were outside the material sent for the reading above.
+
+The two earlier notes from this repository are credited in the body with stable links. An external title lookup associated our tree note with an unrelated publication on a different topic. The manuscript now distinguishes these internal antecedents from its journal and preprint bibliography.
+
+### Local diagnostic record
+
+The extended NumPy program has SHA-256 `098a3ea802da00688e75c900a5490c15cd604aa9be0343ae3a68ecfa32571b7d`. It reported the covariance rows beginning with 4, 1, 1, -2 in units of one ninth, a nonzero commutator test of 0.33647032248 against numerical derivative 0.33647032249, and 246 recursive comparisons including 123 interior and 89 zero-residual cases. The program also passed 60 product columns, the detached helper tests at dimensions 2, 4 and 8, the first five orientation spectra, the Schur ranks 1, 4, 25 and the two nested-span checks. These are local numerical tests, separate from the portable proof replay.
+
+The Fable request SHA-256 was `0416c572ca6b42e98ab1f52da5c17382ffa8d4d7bb8c7e7a18dc7faf5a4650db`. The GitHub archive for the round was artifact 16697744013, with SHA-256 `41f24b5ace8e3de31988bb54835775518e54d761b62131231c9f1d26c03354a9`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
