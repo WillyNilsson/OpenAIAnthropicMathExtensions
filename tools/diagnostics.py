@@ -45,6 +45,10 @@ def rows(note, report):
         data = [[x["m"], *(x[k] for k in fields)] for x in a["centered_second_moments"]]
         return [[r"$\log_2 d$", "Classical", "Pure", "Mixed", "Joint"]] + data + [
             [r"\midrule" + "\n" + "Limit", *(a["predictions"][k] for k in fields)]]
+    if note == "laws":
+        return [[r"$2^C$", "Inputs", "Outputs", "All positive", r"$V_{\min}$", r"$V_{\max}$"]] + [
+            ["$"+x["B"]+"$", x["inputs"], x["outputs"], "Yes" if x["positive"] else "No",
+             "$"+x["minimum"]+"$", "$"+x["maximum"]+"$"] for x in r["examples"]]
     raise ValueError(f"No table for {note}")
 
 
@@ -64,6 +68,19 @@ def replace_table(text, note, report):
     prefix, end = text.split(left)
     _, tail = end.split(right)
     rendered = prefix + left + "\n" + table_for(note, report) + "\n" + right + tail
+    if note == "tree":
+        a, b = "% BEGIN ANTI ROWS", "% END ANTI ROWS"
+        if rendered.count(a) != 1 or rendered.count(b) != 1:
+            raise ValueError("Missing or repeated negative-correlation rows")
+        lines = []
+        for r in report["tree"]["anticorrelated"]:
+            if (r["lower"]!=r["partial_upper"] or r["structural"]!=r["splits"]
+                    or sum(r["split"])!=r["lower"]):
+                raise ValueError("Incomplete negative-correlation price certificate")
+            x, y = r["split"]
+            values = [r["n"],r["independent_exact"],r["lower"],f"$({x},{y})$",r["splits"]]
+            lines.append(" & ".join(map(str,values))+r"\\")
+        rendered = rendered.split(a)[0] + a + "\n" + "\n".join(lines) + "\n" + b + rendered.split(b)[1]
     if note == "relay":
         a, b = "% BEGIN RATE ROWS", "% END RATE ROWS"
         if rendered.count(a) != 1 or rendered.count(b) != 1:

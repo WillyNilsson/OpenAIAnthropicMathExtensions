@@ -110,7 +110,7 @@ def repeated():
             constraints.append((Q,mark,outside,allowed))
     all_demands = sum(1 << (k*stride+p) for k in range(11) for p in range(k+1))
     dp = []
-    hits,attached,active,ties=0,0,0,0
+    hits,attached,active,ties,tied_sizes,total_opts=0,0,0,0,0,0
     for state,values in enumerate(product(range(3),repeat=len(labels))):
         c = values[::-1]
         on = sum(((1 << a)-1) << (2*i) for i,a in enumerate(c))
@@ -139,19 +139,25 @@ def repeated():
             R = min(partitions3,key=lambda Q:zero[Q]-k*(len(Q)-1))
             slack = zero[R]-k*(len(R)-1)
             expect = bool(ans & (((1<<(k+1))-1) << (stride*k)))
-            passed = True
-            for h in range(1,len(R)+1):
-                for H in combinations(R,h):
-                    B = sum(H)
-                    merged = tuple(sorted([B]+[x for x in R if x not in H]))
-                    if single[merged,B] < k*(len(merged)-1):
-                        passed=False
-            if expect != passed:
-                raise AssertionError(("subsets",c,k,slack,R))
+            opts = [Q for Q in partitions3 if zero[Q]-k*(len(Q)-1)==slack]
+            total_opts += len(opts)
+            tied_sizes += len({len(Q) for Q in opts})>1
+            worst = max(k*(len(Q)-1)-value for (Q,_),value in single.items())
+            for R in opts:
+                excesses = []
+                for h in range(1,len(R)+1):
+                    for H in combinations(R,h):
+                        B = sum(H)
+                        merged = tuple(sorted([B]+[x for x in R if x not in H]))
+                        excesses.append(k*(len(merged)-1)-single[merged,B])
+                passed = max(excesses)<=0
+                if expect != passed or max(excesses)!=worst:
+                    raise AssertionError(("subsets",c,k,slack,R))
             active += passed and k<slack
             ties += passed and k==slack
     return {"terminals":3,"instances":len(dp),"moves":len(moves),"connected":attached,
-            "positive_instance_k_p_triples":hits,"strict_cap_cases":active,"ties":ties}
+            "positive_instance_k_p_triples":hits,"strict_cap_cases":active,"ties":ties,
+            "tied_sizes":tied_sizes,"total_optimizers":total_opts}
 
 
 def two_helpers():
@@ -249,9 +255,209 @@ def two_helpers():
             "projection_gaps":len(holes), "first_gap":holes[:1]}
 
 
+
+def closure(cost, offers, forced=None):
+    """Select prerequisite nodes at given costs and take all enabled rewards.
+    Edmonds-Karp. A structural arc costs more than any finite decision.
+    """
+    from collections import deque
+    n = len(cost)
+    start, end = n+len(offers), n+len(offers)+1
+    cap = [dict() for _ in range(end+1)]
+    inf = sum(cost) + sum(value for value, _ in offers) + 1
+
+    def arc(u, v, amount):
+        cap[u][v] = amount
+        cap[v][u] = 0
+
+    for i, amount in enumerate(cost):
+        arc(i, end, amount)
+    if forced is not None:
+        arc(start, forced, inf)
+    for i, (value, need) in enumerate(offers, n):
+        arc(start, i, value)
+        for j in need:
+            arc(i, j, inf)
+    while True:
+        parent = {start: None}
+        queue = deque([start])
+        while queue and end not in parent:
+            u = queue.popleft()
+            for v, c in cap[u].items():
+                if c and v not in parent:
+                    parent[v] = u
+                    queue.append(v)
+        if end not in parent:
+            return {i for i in range(n) if i in parent}
+        v, aug = end, inf
+        while v != start:
+            u = parent[v]
+            aug = min(aug, cap[u][v])
+            v = u
+        v = end
+        while v != start:
+            u = parent[v]
+            cap[u][v] -= aug
+            cap[v][u] += aug
+            v = u
+
+
+class PortCuts:
+    """Terminals 0..n-1 as bits. A resource is (support mask, helper bit, copies).
+    Operations use the multiplicities directly, including large integers.
+    """
+    def __init__(self, n, edges):
+        if type(n) is not int or n < 2:
+            raise ValueError("use at least two terminals")
+        self.n, self.edges, self.cuts = n, tuple(edges), 0
+        for support, helper, copies in self.edges:
+            if not (type(support) is int and 0 < support < (1 << n)
+                    and helper in (0, 1) and type(copies) is int and copies >= 0):
+                raise ValueError("invalid resource")
+        self.total = sum(c for a, h, c in self.edges)
+        self.Y = sum(c for a, h, c in self.edges if h)
+
+    def gain(self, block, helper):
+        return sum(c for a, h, c in self.edges if h == helper and a & block == a)
+
+    def optimize(self, k, p=None):
+        """Maximize sum g(B) for g=k+ordinary+(helper-p)_+.
+        Omit the clipped term when p is None.
+        """
+        def score(block):
+            bonus = 0 if p is None else max(0, self.gain(block, 1)-p)
+            return k + self.gain(block, 0) + bonus
+        blocks = [1]
+        for j in range(1, self.n):
+            costs = list(map(score, blocks))
+            if p is not None:
+                costs.append(p)
+            rewards = []
+            for support, helper, c in self.edges:
+                if not c or support >> (j+1) or (helper and p is None):
+                    continue
+                need = [i for i, b in enumerate(blocks) if support & b]
+                if helper:
+                    need.append(len(blocks))
+                rewards.append((c, need))
+            group = closure(costs, rewards)
+            self.cuts += 1
+            new = (1 << j) + sum(b for i, b in enumerate(blocks) if i in group)
+            blocks = [b for i, b in enumerate(blocks) if i not in group]+[new]
+        return tuple(blocks), sum(map(score, blocks))
+
+    def merged(self, blocks, k):
+        """Return the largest ordinary violation and its slope in k."""
+        d = k*(len(blocks)-1) + self.Y-self.total + sum(self.gain(b, 0) for b in blocks)
+        offers = []
+        for support, helper, c in self.edges:
+            need = [i for i, block in enumerate(blocks) if support & block]
+            if c and (helper or len(need)>1):
+                offers.append((c, need))
+        result = []
+        for i in range(len(blocks)):
+            A = closure([k]*len(blocks), offers, i)
+            self.cuts += 1
+            reward = sum(c for c, need in offers if A.issuperset(need))
+            result.append((d+reward-self.Y-k*(len(A)-1),len(blocks)-len(A)))
+        return max(result)
+
+    def maximum(self):
+        k, previous = self.total//(self.n-1), self.n
+        while True:
+            blocks, _ = self.optimize(k)
+            gap, slope = self.merged(blocks,k)
+            if gap <= 0:
+                return k
+            if not 0 < slope < previous:
+                raise AssertionError("ordinary slope failed to drop")
+            previous = slope
+            k -= (gap+slope-1)//slope
+
+    def violation(self, k, p):
+        blocks, score = self.optimize(k,p)
+        s = sum(self.gain(b, 1)>p for b in blocks)
+        return score+p-(k+self.total), s-1
+
+    def interval(self, k):
+        if type(k) is not int or k < 0:
+            raise ValueError("invalid demand")
+        _, base = self.optimize(k)
+        top = min(k, k+self.total-base)
+        if top < 0 or self.violation(k,top)[0] > 0:
+            return None
+        p, previous = 0, self.n
+        while p < top:
+            gap, penalty = self.violation(k,p)
+            if gap <= 0:
+                return (p,top)
+            if not 0 < penalty < previous:
+                raise AssertionError("marked slope failed to drop")
+            previous = penalty
+            p += (gap+penalty-1)//penalty
+        if p != top:
+            raise AssertionError("endpoint overrun")
+        return (p,top)
+
+
+def flow_checks():
+    """Compare min cuts with all partitions, including every tied optimizer."""
+    from random import Random
+    rng = Random(1977)
+    inventories = demands = marks = tied = mixed = cuts = largest = 0
+    for n in range(2, 8):
+        terms = [tuple(sum(1 << i for i in range(n) if part[i]==j)
+                       for j in range(max(part)+1)) for part in partitions(n)]
+        all_edges = [(t,h) for t in range(1,1<<n) for h in (0,1)
+                     if h or t.bit_count() >= 2]
+        for case in range(52):
+            scale = (1<<128)+7 if case%10==0 else 1
+            es = rng.sample(all_edges, rng.randrange(1,min(26,len(all_edges))+1))
+            obj = PortCuts(n,[(a,h,scale*rng.randint(1,5)) for a,h in es])
+            data = [(R,len(R)-1,
+                     obj.total-sum(obj.gain(b,0) for b in R),
+                     sorted((obj.gain(b,1) for b in R), reverse=True)) for R in terms]
+            limit = min((z-y[0])//a for R,a,z,y in data if a)
+            inventories += 1
+            if obj.maximum()!=limit or obj.cuts > n*(2*n-1):
+                raise AssertionError("maximum or cut bound")
+            for k in sorted({0,1,limit//2,limit,limit+1}):
+                demands += 1
+                before = obj.cuts
+                interval = obj.interval(k)
+                if obj.cuts-before > (n+2)*(n-1):
+                    raise AssertionError("interval cut bound")
+                ordinary = max(k*a+y[0]-z for R,a,z,y in data)
+                top0 = min(z-k*a for R,a,z,y in data)
+                top = min(k,top0)
+                low = 0
+                for R,a,z,y in data:
+                    extra = k*a-z+y[0]
+                    for j,weight in enumerate(y[1:], 1):
+                        extra += weight
+                        low = max(low,(extra+j-1)//j)
+                if interval != ((low,top) if k <= limit else None):
+                    raise AssertionError(("interval endpoints",obj.edges,k,interval,low,top))
+                optimizers = [R for R,a,z,y in data if z-k*a==top0]
+                mixed += len(set(map(len,optimizers)))>1
+                tied += len(optimizers)>1
+                for R in optimizers:
+                    if obj.merged(R,k)[0]!=ordinary:
+                        raise AssertionError("tied optimizer")
+                for p in sorted({0,k,k//2,k//3,max(0,top),min(k,low)}):
+                    marks += 1
+                    checked = max(k*a-z+p+sum(max(0,t-p) for t in y) for R,a,z,y in data)
+                    if checked != obj.violation(k,p)[0]:
+                        raise AssertionError("clipped objective")
+            cuts += obj.cuts
+            largest = max(largest,obj.total.bit_length())
+    return {"inventories":inventories,"demands":demands,"prescribed":marks,
+            "ties":tied,"different_sizes":mixed,"cuts":cuts,"max_total_bits":largest}
+
+
 def run():
     return {"exhaustive":[check(3,(2,3,4)),check(4,(3,5))],"repeated":repeated(),
-            "two_helpers":two_helpers()}
+            "two_helpers":two_helpers(),"mincuts":flow_checks()}
 
 
 if __name__ == "__main__":

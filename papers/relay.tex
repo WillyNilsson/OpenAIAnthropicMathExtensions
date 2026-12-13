@@ -70,8 +70,10 @@ GHZ states, we combine packing with a grouped fidelity bound of
 Shekhar and Elkouss. We derive the optimal fidelity exponent for
 independent uses of pure bipartite links, including correlated public
 flags. A Gaussian minimum over active partitions determines the
-critical window at continuity points. A variance minimization over
-their convex hull determines the moderate-deviation constant. The
+critical window, with sharp bounds at atoms. Above capacity the
+moderate-deviation constant uses the minimum variance on the convex
+hull of active partitions. Below capacity it uses the largest
+variance of a single active partition. The
 quantum and key results are written proofs. A separate Lean argument
 proves the underlying packing theorem in a more general model.
 \end{abstract}
@@ -96,7 +98,9 @@ of edges from $h$ to $B\subseteq T$, and $Y=y(T)$. Define
 This is the minimum normalized cut over partitions of all vertices in
 which every block contains a terminal. Assigning $h$ to a block with
 the most incident spokes minimizes the numerator. Each tree crosses any
-such partition into $r$ blocks at least $r-1$ times.
+such partition into $r$ blocks at least $r-1$ times. When $Y=0$ this
+reduces to the spanning-tree condition of Tutte and Nash-Williams
+\cite{tutte,nw}.
 
 \begin{theorem}[One helper]\label{main}
 Count a helper leaf as use. There are $k$ edge-disjoint trees connecting the terminals if and only if
@@ -288,7 +292,10 @@ taking both spokes in each tree and one of the $k$ edges at $c$.
 In the singleton partition the two marked blocks $\{a\},\{b\}$
 give $L=k$. Fully marked partitions alone give just $k/2$,
 as is seen from the singleton and three two-block partitions.
-The example was proposed by Claude Fable.
+This example is due to Claude Fable, who also observed the opposite
+extreme. With no terminal edges and $2k$ spokes at each of three
+terminals, two marked blocks never force a positive lower bound,
+while marking all three singleton blocks forces $p=k$.
 
 The tests are jointly linear in the two integer variables $k,p$.
 Together with $0\le p\le k$ they define a polygon whose integer
@@ -300,8 +307,8 @@ endpoint is the ceiling of a maximum of affine functions, including
 the zero function. This joint interpretation also applies to the
 selectable-pair formulation.
 
-A separate formal proof uses the more general selectable-pair
-model. Give each ordinary edge its two endpoints as ports. The
+The companion manuscript \cite{pairs} gives a separate formal proof
+in the more general selectable-pair model. Give each ordinary edge its two endpoints as ports. The
 only available unordered pair is then the edge itself.
 An ordinary edge has terminal support $\{u,v\}$ with the helper bit
 off. A spoke has support $\{u\}$ with the bit on. Connectedness is
@@ -627,18 +634,16 @@ partitions $w_\Pi\cdot s=C$, and set
 \begin{theorem}[Several active partitions]\label{moderate}
 Let $G$ be centered Gaussian with covariance $\Sigma$ and
 $V=\min_{\Pi\in\mathcal A} w_\Pi\cdot G$.
-If $k_N=NC+b\sqrt N+o(\sqrt N)$, then at every continuity point $b$
-of $V$,
+If $k_N=NC+b\sqrt N+o(\sqrt N)$, then
 \[
-                     F_N(k_N)\longrightarrow\Pr[V>b].
+ \Pr[V>b]\le\liminf_N F_N(k_N)\le\limsup_N F_N(k_N)\le\Pr[V\ge b].
 \]
+Both endpoints are attainable at every atom. At any continuity
+point the limit is $\Pr[V>b]$.
 If $v_*>0$ and $\delta\downarrow0$, then
 \[
  E(C+\delta)=\frac{\delta^2}{2\ln(2)\,v_*}+o(\delta^2).
 \]
-Thus $-\log F_N(k_N)\sim N\delta_N^2/(2\ln(2)v_*)$ whenever
-$\delta_N=k_N/N-C>0$ tends to zero and
-$N\delta_N^2/\log(N+1)\to\infty$.
 If $v_*=0$, then $E(R)=(R-C)_+$ for all $R\ge0$.
 \end{theorem}
 \begin{proof}
@@ -650,11 +655,30 @@ The multivariate central limit theorem therefore gives
 $(X-Ns)/\sqrt N\Rightarrow G$. Inactive partitions have a fixed
 positive gap in rate, so $(\tau(X)-NC)/\sqrt N\Rightarrow V$.
 Apply \eqref{lowtail} and \eqref{hightail} with $\gamma=N^{1/4}$.
-At an atom there need not be a unique limit. With two terminals,
-one Bell pair per use and no other edge, $C=1$ and $V=0$. Both
-$k_N=N$ and $k_N=N+1$ have $b=0$, but the optimal scores are one
-and one half, respectively. The same argument with the
-law of large numbers gives fidelity tending to one strictly below $C$.
+For each $\epsilon>0$ the lower event eventually contains the open
+tail above $b+\epsilon$ of the centered, scaled strength. The upper
+probability is bounded by the closed tail starting at $b-\epsilon$.
+The open and closed set inequalities for weak convergence, followed
+by $\epsilon\downarrow0$, prove the bounds. This sandwich at atoms
+was suggested by Claude Fable.
+
+An atom is possible only at zero, since every nonconstant Gaussian
+coordinate has a continuous law. If an active coordinate has zero
+variance, its sum of information values is exactly $NC$. For the
+type log sizes the corresponding weighted sum differs by
+$O(\log(N+1))$ with probability tending to one, by the type estimate.
+If $C>0$, take $k_N=\lfloor NC\pm N^{1/3}\rfloor$. With the minus
+sign the deterministic active coordinates pass the lower test with
+probability tending to one. The other active coordinates converge
+jointly and have no boundary mass at zero, so the upper endpoint
+$\Pr[V\ge0]$ is attained. With the plus sign a deterministic active
+coordinate fails the upper test, attaining $\Pr[V>0]=0$.
+If $C=0$, all active coordinates have zero variance by nonnegativity
+of information. Use $k_N=0$ and $k_N=\lfloor N^{1/3}\rfloor$.
+In particular, for two terminals and one Bell pair per use,
+$F_N(N+j)=2^{-j}$ for every fixed integer $j\ge0$ by the matching
+rank bound and padding. Thus intermediate limits can also occur.
+The law of large numbers gives fidelity tending to one strictly below $C$.
 
 For the exponent, on the full compact hull $W$ of the $w_\Pi$,
 the dual objective with $a=u w$ has the uniform expansion
@@ -678,7 +702,11 @@ By compactness the maximizing $u$ tends to zero. Positivity of its
 value forces $w\cdot s<C+\delta$, so the limiting directions are
 active and $w^\top\Sigma w\ge v_*-o(1)$. Equation~\eqref{taylor}
 gives $u=O(\delta)$ and maximizing the resulting quadratic proves
-the matching bound.
+the matching bound. More explicitly, on the compact set $u\ge u_0>0$
+the objective at $\delta=0$ has a strictly negative maximum, uniformly
+in $w$. Once $u$ is small and the active variance bound applies,
+the cubic remainder is bounded by $\ln(2)v_*u^2/8$, so positivity
+implies $u\le4\delta/(\ln(2)v_*)$.
 
 When $v_*=0$, choose $w$ attaining zero. The weighted information
 sum is constant almost surely. By conditional independence each edge
@@ -686,6 +714,12 @@ of positive weight has uniform Schmidt probabilities for each flag
 of positive mass. Also the weighted conditional entropy sum is always
 $C$. Hence $B(w)=C$, giving $E(R)\ge R-C$ by taking $u=1$.
 The reference law gives the reverse positive-part bound.
+There is even a finite upper bound $F_N(k)\le2^{-(k-NC)_+}$
+in this case. Conditional on the public sequence, some partition
+in the chosen convex combination has weighted conditional entropy
+sum at most $NC$. Every edge crossing this partition is maximally
+entangled on its support. Absorb the remaining states locally within
+groups and apply Lemma~\ref{holder}.
 \end{proof}
 
 For example, consider three terminals on a path of two links.
@@ -698,6 +732,89 @@ Restricting to either single-link partition gives just $0.01591631$.
 The mixture is essential for obtaining the sharp exponent from
 single-link costs. In the full graph the three-block partition
 already realizes their average.
+
+\Needspace{6\baselineskip}
+\subsection{Moderate deviations on both sides}\label{bothsides}
+
+The $O(\log N)$ remainder of Theorem~\ref{exponent} can obscure the
+answer if the rate approaches capacity slowly on the Gaussian scale.
+A direct change of measure avoids that loss. Put
+\[
+ v^*=\max_{\Pi\in\mathcal A} w_\Pi^\top\Sigma w_\Pi.
+\]
+
+\begin{theorem}[Moderate deviations]\label{fullmd}
+Let $\delta_N=|k_N/N-C|$ tend to zero with $N\delta_N^2\to\infty$.
+Along a sequence on the indicated side of capacity,
+\begin{align*}
+ \lim_{N\to\infty}\frac{-\log F_N(k_N)}{N\delta_N^2}
+       &=\frac{1}{2\ln(2)\,v_*} &&(k_N>NC),\\
+ \lim_{N\to\infty}\frac{-\log(1-F_N(k_N))}{N\delta_N^2}
+       &=\frac{1}{2\ln(2)\,v^*} &&(k_N<NC).
+\end{align*}
+A zero variance on the right gives $+\infty$, as does $-\log0$.
+\end{theorem}
+\begin{proof}
+Write $\delta=\delta_N$, $h=N\delta^{3/2}$ and let $S_N$ be the sum of
+the $N$ link information vectors. Then $h=o(N\delta)$ and
+$h/(N\delta^2+\log(N+1))\to\infty$. Except on an event of probability
+at most $mB_N2^{-h}$, we have
+$S_N-h\mathbf1\le X\le S_N$. The upper inequality always holds.
+This follows from the type-probability estimate above. Thus shifts by
+$O(h+1)$ in the strength threshold and errors exponentially small in
+$h$ suffice to replace $X$ by $S_N$.
+
+Here are the tail estimates, temporarily using natural logarithms.
+Write $D=S_N-Ns$ and let $w$ be fixed. The per-use log moment generating
+function for the centered scalar information in direction $w$ equals
+$v t^2/2+O(t^3)$ with $v=w^\top\Sigma w$. For $v>0$ the probability
+that $w\cdot D$ exceeds $N\delta+o(N\delta)$ has negative natural
+logarithm asymptotic to $N\delta^2/(2v)$. Indeed the upper bound uses
+the exponential Markov inequality at $t=\delta/v$. For the lower bound,
+tilt by $\exp(t w\cdot D)$ with $t=(1+\epsilon)\delta/v$ and
+$0<\epsilon<1$. Under the tilted product law,
+\[
+   \mathbb E_t D=N(t\Sigma w+O(t^2)),\qquad
+   \operatorname{Cov}_t D=O(N).
+\]
+These estimates follow by differentiating finite sums. With probability
+tending to one the scalar lies strictly above the threshold and below
+$(1+2\epsilon)N\delta$. Changing back costs at most
+\[
+  t(1+2\epsilon)N\delta-N(vt^2/2+O(t^3))
+\]
+in negative natural log, up to $o(1)$. Now let $\epsilon$ decrease
+to zero. The same proof applies to $-w$ and to non-strict thresholds.
+
+Above capacity all active inequalities must hold. Choose $w_*$ minimizing
+the variance on $W_*$. Necessity of the scalar test for $w_*$ gives
+the upper probability bound. For the matching lower bound when $v_*>0$,
+tilt in direction $w_*$ as above. Each active $w_\Pi$ satisfies
+$w_\Pi^\top\Sigma w_*\ge v_*$ by the one-sided derivative along the
+segment from $w_*$ to $w_\Pi$. Hence the tilted mean clears every
+active threshold by at least $(\epsilon/2)N\delta$ for large $N$,
+even with any fixed $O(h+1)$ shift. Each inactive constraint has a
+fixed rate gap. Chebyshev's inequality gives simultaneous success and
+the same bound on the change of measure. If $v_*=0$, the scalar test
+fails surely. Applying \eqref{lowtail} and \eqref{hightail} with the
+latter's $\gamma=h$ proves the first assertion. In the zero case
+\eqref{hightail} alone suffices.
+
+Below capacity, failure of a single inequality suffices for a shortfall.
+A finite union of the scalar lower tails has exponent determined by
+the largest active variance $v^*$. Inactive failures are exponentially
+small in $N$ by a fixed small exponential tilt. Active zero-variance
+directions cannot fail for $S_N$ here. The resulting estimates hold
+also for $\tau(X)$ at thresholds $k_N+O(h+1)$ by the first paragraph.
+Equation~\eqref{lowtail} bounds the infidelity from above, which
+suffices if $v^*=0$. Otherwise put $r=\Pr[\tau(X)\le k_N-h]$.
+By \eqref{hightail},
+\[
+  1-F_N(k_N)\ge r-2\sqrt{B_N2^{-h}}-B_N2^{-h}=r(1-o(1)).
+\]
+Indeed $-\ln r=O(N\delta^2)=o(h)$. This gives the other bound.
+Conversion to base two supplies the factor $1/\ln2$.
+\end{proof}
 
 \Needspace{6\baselineskip}
 \subsection{A complementary exponent for public erasures}
@@ -723,7 +840,8 @@ with an arbitrarily small mass on a strict-shortfall flag before
 rounding counts. This justifies both the weak inequality in the inner
 minimum and the floor convention. Ineligible partitions never
 have a strict shortfall. This argument uses publicly known supplies.
-It gives no below-capacity exponent for general pure edges.
+This fixed-rate argument leaves the general pure-edge reliability
+exponent open. Theorem~\ref{fullmd} addresses rates approaching capacity.
 
 Ishihara, Roga and Takeoka \cite[Theorems 5 and 6]{irt} give the
 terminal partition upper bound in a channel setting and solve the
@@ -798,21 +916,23 @@ The rate calculation uses two identically distributed links in series.
 For the pure example it sums the exact integer type expression $G_N$
 at $k=\lfloor0.9N\rfloor$. For independent fair erasures of one Bell
 pair per link it computes the optimal fidelity at rate $0.57$ and
-infidelity at rate $0.4$. In this path example the conditional
-partition strength is integral. Entries are negative base-two logs
+both shortfall probability and actual infidelity at rate $0.4$,
+using integer targets rounded down. On this path the smaller supply
+$J$ is the integral strength. The two loss columns use respectively
+$\Pr[J<k]$ and $\mathbb E[1-2^{-(k-J)_+}]$. Entries are negative base-two logs
 per copy, rounded after summation.
 \begin{center}
-\begin{tabular}{rrrr}
+\begin{tabular}{rrrrr}
 \toprule
-$N$ & Pure type expression & Erasure fidelity & Erasure infidelity\\
+$N$ & Pure proxy & Fidelity & Shortfall & Infidelity\\
 \midrule
 % BEGIN RATE ROWS
-32 & 0.140473 & 0.070431 & 0.100697\\
-128 & 0.077178 & 0.043075 & 0.046192\\
-512 & 0.046337 & 0.034946 & 0.035632\\
-2048 & 0.036916 & 0.031020 & 0.030971\\
+32 & 0.140473 & 0.070431 & 0.100697 & 0.120572\\
+128 & 0.077178 & 0.043075 & 0.046192 & 0.049996\\
+512 & 0.046337 & 0.034946 & 0.035632 & 0.036492\\
+2048 & 0.036916 & 0.031020 & 0.030971 & 0.031177\\
 \midrule
-Limit & 0.03183263 & 0.02836993 & 0.02904941\\
+Limit & 0.03183263 & 0.02836993 & 0.02904941 & 0.02904941\\
 % END RATE ROWS
 \bottomrule
 \end{tabular}
@@ -837,15 +957,15 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-joint-profile}{\textbf{Subset reduction and joint integer feasibility.}} \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}ordinary\_\allowbreak{}iff\_\allowbreak{}merges}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}joint\_\allowbreak{}criterion}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}no\_\allowbreak{}holes}. For a fixed inventory, merges of one optimum suffice. Inequalities characterize all demand and helper-count pairs. Integer points between attainable pairs are attained.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-port-packing}{\textbf{Spanning tree packings with a choice of pairs and one helper.}} \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}prune}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}packing}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}count}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}interval}. An inclusion-minimal connected family defines each tree. The ordinary partition test is equivalent to existence of disjoint resource choices, and the integer helper counts form the stated interval.
 \par\textbf{Partially formalized.} The feasible counts of helper trees form an integer interval.
-\par\textbf{Written proof.} Packing with a prescribed helper count. Single trusted helper achieves the partition bound by packing. Deterministic GHZ yield and two fidelity bounds. An exact exponent with public flags. The critical window and moderate deviations. The infidelity exponent for flagged Bell supplies. Cheapest-tree price and fidelity exponent.
+\par\textbf{Written proof.} Packing with a prescribed helper count. Single trusted helper achieves the partition bound by packing. Deterministic GHZ yield and two fidelity bounds. An exact exponent with public flags. The critical window and moderate deviations. Moderate deviations on both sides of capacity. The infidelity exponent for flagged Bell supplies. Cheapest-tree price and fidelity exponent.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, supplied the partial-marking and Gaussian-atom examples and the joint-demand scaling observation. Codex derived the flagged exponents and critical law, expanded the key converse and ran the independent augmentation test. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/relay.md}{reading record}.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the complementary marking tests, the Gaussian atom sandwich and a sharp example, and the joint-demand scaling observation. It identified a shortfall column labeled as infidelity. Codex derived the flagged exponents, general sharpness at atoms and two-sided moderate deviations and calculated both loss columns. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/relay.md}{reading record}.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{edmonds} J. Edmonds and D. R. Fulkerson,
 \href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p147_A1b.pdf}
 {Transversals and matroid partition}, J. Res. Natl. Bur. Standards B
@@ -879,5 +999,14 @@ and A. Winter,
 \href{https://doi.org/10.2140/pjm.1958.8.171}
 {On general minimax theorems}, Pacific Journal of Mathematics 8
 (1958), 171--176.
+\bibitem{pairs} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/ports.pdf}{Packing trees when each resource offers a choice of pairs},
+companion manuscript (2026).
+\bibitem{tutte} W. T. Tutte,
+\href{https://doi.org/10.1112/jlms/s1-36.1.221}{On the problem of decomposing a graph into $n$ connected factors},
+J. London Math. Soc. 36 (1961), 221--230.
+\bibitem{nw} C. S. J. A. Nash-Williams,
+\href{https://doi.org/10.1112/jlms/s1-36.1.445}{Edge-disjoint spanning trees of finite graphs},
+J. London Math. Soc. 36 (1961), 445--450.
 \end{thebibliography}
 \end{document}

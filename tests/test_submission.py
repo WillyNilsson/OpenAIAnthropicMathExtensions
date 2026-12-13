@@ -18,7 +18,8 @@ class SubmissionFiles(unittest.TestCase):
                 self.assertEqual(record[k],v)
             data = readj(tex.with_suffix(".json"))
             self.assertEqual(data["authors"], ["Willy Nilsson"])
-            self.assertIn("Claude Fable 5.2",data["ai_provenance"]["models"])
+            self.assertEqual("Claude Fable 5.2" in data["ai_provenance"]["models"],
+                             bool(entry.get("claude_contribution")))
             self.assertTrue({"terms_accepted","parent_email","birth_month","birth_year",
                              "private_review","api_key"}.isdisjoint(data))
 

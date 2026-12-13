@@ -268,6 +268,58 @@ def smith_three():
     return results
 
 
+def sparse_losses():
+    """Disjoint chains. Verify the small exact gap and the divisibility
+    of the largest k Smith entries using all minors on matrices up to 6."""
+    def entries(B):
+        prev, smith = 1, []
+        for t in range(1,len(B)+1):
+            value = determinantal_divisor(B,t)
+            if value and (not prev or value%prev):
+                raise AssertionError("gcd of minors")
+            smith.append(value//prev if value else 0)
+            prev = value
+        return smith
+    a, M = 4,8
+    hist = [0]*3
+    admitted = [0]*3
+    for loss in range(3):
+        for support in combinations(range(9),loss):
+            for signs in product([-1,1],repeat=loss):
+                B = [[a*int(i==j) for j in range(3)] for i in range(3)]
+                for z,sign in zip(support,signs):
+                    B[z//3][z%3] -= sign
+                hist[loss] += 1
+                admitted[loss] += entries(B)[-1]%(a*M)==0
+    if admitted[:2] != [0,0] or not admitted[2]:
+        raise AssertionError("finite gap")
+    chain_tests,exact,singular = 0,0,0
+    for m in range(2,7):
+        for R in range(1,m):
+            k=m-R
+            for j in range(1,R+1):
+                h=min(k,R//j)
+                s=R+h
+                a=8
+                M=a**j
+                B=[[a*int(i==l and i<s) for l in range(m)] for i in range(m)]
+                for block in range(h):
+                    for z in range(j):
+                        i=block*(j+1)+z
+                        B[i][i+1] = -1
+                smith = entries(B)
+                if (sum(d%(a*M)!=0 for d in smith)!=R or
+                        sum((a*(i==l)-B[i][l])**2 for i in range(m) for l in range(m))
+                        !=(m-s)*a*a+h*j):
+                    raise AssertionError(("sparse chains",m,R,j))
+                chain_tests += 1
+                if h==k and k*j<=a*a and M**k>(a+1)**(k*j-1):
+                    exact += 1
+                singular += h<k
+    return {"I3_a4_M8_rank2":{"tested_by_loss":hist,"admitted":admitted,"optimum":"1/8"},
+            "chain_tests":chain_tests,"exact_by_finite_test":exact,"singular":singular}
+
+
 def band_products():
     """Form both integer matrices and check their product and unit minor.
     No floating point eigenvalues or modular inversions are used."""
@@ -356,7 +408,7 @@ def run():
     rows = [compressed(3,3,[([1,1,1],[1,1,1]),([1,3,7],[9,2,1])]),
             compressed(4,2,[([1,1,1,1],[1,1,1,1]),([1,2,3,8],[20,5,4,1]),
                             ([1,5,25,125],[125,25,5,1])])]
-    return {"band":band_products(),"smith_three":smith_three(),
+    return {"sparse":sparse_losses(),"band":band_products(),"smith_three":smith_three(),
             "compressed":rows,"weighted_cases":sum(x["matrices"]*x["shapes"] for x in rows),
             "rank_one_examples":[dyadic_chain(m,q) for m in (2,4,8) for q in (1,3,10)],
             "nonabelian_cosets":subgroup_check(),"half_integral_2_by_2":two_by_two(),

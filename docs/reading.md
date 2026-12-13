@@ -30,3 +30,11 @@ The initial local run of all three providers found both recent GHZ network prepr
 | [Niven](https://doi.org/10.5948/9781614440116.011) and [the explicit logarithm inputs](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean) | Some single-number transcendence claims need only Gelfond–Schneider. Independence of a pair and independence of a whole family require separate arguments. |
 
 The journal checker can resolve an unrelated article with a similar title when the source is software or a research note without a DOI. Check the returned title as well as the status. We identify the repository, module or numbered note directly in the BibTeX metadata for those sources.
+
+## Prescribed limits and algorithmic comparisons
+
+* [Eskin and Oh, Theorem 1.2](https://arxiv.org/abs/math/0409507) allow points from the commensurator. This distinction matters for determinant normalization with an irrational scalar. The application in the matrix paper needs growing degree and qualitative equidistribution.
+* [Boche, Schaefer and Poor](https://arxiv.org/abs/2202.12617) study algorithms for input distributions. The new channel law paper works on explicitly given fractions. Its arithmetic comparison uses a different representation of the input.
+* [Gantumur](https://arxiv.org/abs/2512.02466) surveys the Chebyshev–Sylvester method including a period-210 example. Compare coefficients, lower and upper recurrences and explicit remainder terms.
+
+The [context supplied for AI readings](../research/review-context.json) lists pinned sources separately from the search results. The source identities and their intended scope can be inspected with `python3 -m tools.editions --papers all --show-context`.

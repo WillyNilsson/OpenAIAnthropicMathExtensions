@@ -16,7 +16,9 @@ URL = "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions"
 
 
 def safe(text):
-    conv = {"\\": r"\textbackslash{}", "^": r"\textasciicircum{}", "~": r"\textasciitilde{}"}
+    conv = {"\\": r"\textbackslash{}", "^": r"\textasciicircum{}", "~": r"\textasciitilde{}",
+            "≥": r"$\ge$", "≤": r"$\le$", "≠": r"$\ne$", "κ": r"$\kappa$",
+            "−": r"$-$", "²": r"\textsuperscript{2}"}
     return "".join(conv.get(c, "\\" + c if c in "#%$&_{}" else c) for c in text)
 
 
@@ -24,7 +26,7 @@ def appendix(data, note):
     item = data["registry"]["papers"][note]
     proof = data["registry"]["claims"]
     lean = [k for k in item["claims"] if proof[k]["kind"] == "lean"]
-    space = 30 if note == "ports" else 10 if len(lean) >= 6 else 29
+    space = 38 if note == "dispersion" else 30 if note == "ports" else 10 if len(lean) >= 6 else 29
     body = [r"\Needspace{" + str(space) + r"\baselineskip}", r"\section*{Evidence and scope}", r"\begingroup\small\raggedright"]
     if lean:
         body.append("The following parts have been checked in Lean. Links lead to the "
@@ -72,6 +74,8 @@ def appendix(data, note):
                     ".md}{reading record} for Claude feedback and our assessment.")
     body += ["This research note makes no claim of peer review or priority.", r"\par\endgroup",
              r"\Needspace{12\baselineskip}"]
+    if note == "ports":
+        body.append(r"\small")
     return "\n".join(body) + "\n\n"
 
 
@@ -168,7 +172,8 @@ def main():
                                                 DEST/(key+".tex"), args.publish))
         code = {k: sha(ROOT/k) for k in ("tools/preamble.tex", "tools/papers.py", "tools/evidence.py",
                                         "research/registry.json", "docs/theorems.md", "research/expected.json",
-                                        "research/upstream.json", "tools/submission.py", "verify.py", "certxiv.json")}
+                                        "research/upstream.json", "research/review-context.json",
+                                        "tools/submission.py", "verify.py", "certxiv.json")}
         proofs = hashlib.sha256("\n".join(sorted(k + "=" + v for k,v in data["lean"]["inputs"].items()))
                                 .encode()).hexdigest()
         manifest = {"schema": 2, "papers": records, "inputs": code, "lean_inputs_sha256": proofs}

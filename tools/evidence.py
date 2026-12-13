@@ -191,11 +191,7 @@ def verify_linked(suite, item):
              if p.is_file() and p.name != "README.md"}
     paths.add(".github/workflows/" + item["workflow"] + ".yml")
     paths.update(k for k in inputs if re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",k))
-    # The first builds used plain filenames for what are now project templates.
-    # The old evidence stays historical until both build scripts have been replayed.
-    prior = {k.removesuffix(".in") if k.endswith(("/lean-toolchain.in", "/lakefile.toml.in"))
-             else k for k in paths}
-    require((paths == inputs.keys() or prior == inputs.keys()) and
+    require(paths == inputs.keys() and
             any(k.startswith("Extensions/") for k in paths), "Incomplete source inventory")
     return all((ROOT/k).is_file() and sha(ROOT/k)==v for k,v in inputs.items())
 

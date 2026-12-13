@@ -72,7 +72,7 @@ For fixed $C>0$, as $d\to\infty$ the suprema are as follows.
 \toprule
 Model and constraint & $\sup J/C$\\
 \midrule
-Classical channel at capacity & $L+\kk+4(1-\aaopt)/L+O_C(L^{-2})$\\
+Classical channel at capacity & $L+\kk+4(1-\aaopt)/L+O(L^{-2})$\\
 Pure quantum outputs at capacity & $L+\log L-\log C-1+o(1)$\\
 General quantum outputs at capacity & $L+\log L-\log C+\kk-1+o(1)$\\
 Classical joint law, mutual information $C$ & $L+\log L-\log C+2\kk-1+o(1)$\\
@@ -150,7 +150,8 @@ Define, with endpoint values by continuity whenever finite,
 Here $0\le h\le1$. The derivative
 $f'(a)=(2a+\log(1-a))/a^2$ changes sign once from positive to
 negative at $\aaopt=0.796812\ldots$, by strict concavity of the
-numerator and its endpoint behavior. Thus $\max f=\kk$.
+numerator and its endpoint behavior. Thus $\max f=\kk$. At the endpoint $f(1)=0<\kk$, since
+$f(1/2)=0$ and $f$ increases strictly from $1/2$ to $\aaopt$.
 The least concave majorant $\G$ of $g$ on $[0,1]$ is $\kk a$ for
 $a\le\aaopt$ and $g(a)$ for $a\ge\aaopt$. Indeed the first line
 joins two contact points and is tangent at the second, beyond which
@@ -328,7 +329,8 @@ $F(t)=t(\log^2 t-\lambda\log t)$ and let $\Delta_x$ be the sum over
 $y$ with weights $q_y$ of the tangent at $z_y$ minus $F$, evaluated
 at $\tilde t$. A column with $z_y=0$ has $\tilde t=0$ on every active
 row and contributes zero to this difference. Lemma~\ref{lem:low}
-gives $\Delta_x\ge0$. Let $\Delta=\sum_xp_x\Delta_x$.
+gives $\Delta_x\ge0$ by the pointwise tangent domination established
+in its proof, with the smaller value of $k$ used here. Let $\Delta=\sum_xp_x\Delta_x$.
 
 Jensen's inequality for $t\log t$ on each column gives
 $C-\mathcal N=\sum_yq_y(\sum_xp_x\tilde t\log\tilde t-z_y\log z_y)\ge0$.
@@ -390,7 +392,9 @@ At $z=0$ every remaining active low value is zero and $\phi(0)\le2b$.
 For $1<t<e^k$ the tangent at $z$ dominates the tangent at one,
 by concavity on $[z,1]$. Consequently
 $\delta(t,z)\ge\lambda\phi(t)-t\log^2t\ge4\phi(t)$ by
-\eqref{eq:scalar}. Summing the charges gives
+\eqref{eq:scalar}. Summing the charges gives the following bound. Here
+$\sum_y q_y b_y=\pi$ is the high probability averaged over all
+rows, and $0\le w\le C$ because $r_x\ge0$.
 \[
    w\le e^{-k}C/(k-1)+2\pi+\Delta_x/4
            \le3C/(k-1)+\Delta_x/4 .
@@ -422,6 +426,42 @@ $f(b)-\kk\le-c(b-\aaopt)^2$ for some $c>0$ since
 $f''(\aaopt)<0$, while $A$ is Lipschitz. Completing the square gives
 a maximum of $A(\aaopt)/(k-1)+O((k-1)^{-2})$.
 This proves the upper expansion.
+\end{proof}
+
+\begin{corollary}[Explicit finite remainder]\label{finitecorr}
+For every $0<C\le L$ with $L+\kk\ge19$, put $K=L+\kk-8$.
+Under either alphabet constraint every capacity-achieving input satisfies
+\[
+  \frac JC\le L+\kk+\min\left\{
+       \frac1K+\frac9{K^2},\ \frac{4(1-\aaopt)}{K}+\frac{10}{K^2}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+The converse above holds at every such $C$, since only the matching
+construction used $C\le\aaopt L$. Here $k-1=K$. Claude Fable
+suggested the first bound by observing $A(b)\le1$. Indeed
+$1-s^2+2s\log s\ge0$ on $(0,1]$ by its derivative and its value at
+one. Put $s=\sqrt{1-b}$ and use continuity. This scalar step is
+also checked in Lean.
+
+To localize the second bound put $y=-\log(1-b)$ for $0<b<1$.
+Differentiation and the series for $y$ give
+\begin{align*}
+ -b^3 f''(b)&=2b+b/(1-b)-2y
+      = b+\sum_{j\ge3}(1-2/j)b^j\ge b,\\
+ -b^3 A'(b)&=y\big((2-b)y-2b\big),\qquad
+ (2-b)y-2b=\sum_{j\ge3}\frac{j-2}{j(j-1)}b^j
+                       \le\frac{b^3}{6(1-b)} .
+\end{align*}
+In particular $f(b)\le\kk-(b-\aaopt)^2/2$ and $A$ decreases.
+For $b\le\aaopt\le4/5$, $y\le2\aaopt\le8/5$, so $|A'(b)|\le4/3$.
+With $u=(\aaopt-b)_+$ we obtain
+\[
+  f(b)-\kk+A(b)/K
+   \le A(\aaopt)/K-u^2/2+4u/(3K)
+   \le A(\aaopt)/K+8/(9K^2).
+\]
+Use continuity at one and add the previous $9/K^2$ term.
 \end{proof}
 
 A complementary observation from Claude Fable is that the supremum
@@ -518,7 +558,8 @@ channel of capacity $C$ if and only if $e^C$ is rational.
 \end{corollary}
 \begin{proof}
 Nonnegativity and Theorem~\ref{refined} give the upper bound.
-Let $r=\lfloor\sqrt d\rfloor$ and let $N$ be the largest multiple
+Choose $d$ sufficiently large that $r=\lfloor\sqrt d\rfloor>e^C$.
+Let $N$ be the largest multiple
 of $r$ at most $d-r$. Use the symmetric signal with $a=\aaopt$,
 $s=C/D_N(a)$, and split the erasure into $r$ equally likely labels.
 Group the outputs into $r$ bins, each with $N/r$ signals and one
@@ -898,9 +939,21 @@ In 81 products with asymmetric binary channels, we check
 Three additional row checks use capacities down to $10^{-22}$.
 At $\log_2 d=4096$ and $\theta=0.93$, the symmetric construction
 gives $L(J/C-L-f(\theta))=0.337789$ against a limit of $0.337950$.
-These tests do not compute a global optimum. The portable Lean bound \texttt{channel\_bound} uses the output
-alphabet only. The input-count version, harmonic-mean improvement,
-coefficient of $1/L$ and all asymptotic statements are written proofs.
+A further $3{,}185$ numerical evaluations use a cyclic signal with
+two groups of wrong letters, varying the mass split and group sizes,
+and the symmetric reference. An erasure sets capacity to one nat.
+At $\log_2 d=4096$ the largest observed scaled correction was
+$0.812933$, below the explicit upper bound $0.818538$ from
+Corollary~\ref{finitecorr}. Nearly indistinguishable grid values
+cannot determine a maximizing channel.
+
+The portable Lean result \texttt{smaller\_alphabet} uses both alphabet
+bounds. It assumes equal divergence on every indexed input and a
+positive output law, obtained by deleting inactive letters here.
+The root interval and its optimality on the open interval are
+formalized. Uniqueness and the decimals come from analysis and
+bisection respectively. The harmonic-mean improvement, finite
+remainder and asymptotic statements are written proofs.
 The mixed and unrestricted asymptotics above hold for
 fixed positive information. Their analogues with a growing fraction
 of full capacity remain open here.

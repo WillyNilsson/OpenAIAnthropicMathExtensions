@@ -19,3 +19,15 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Definitions.** We explicitly impose the nondegenerate alphabet size in discussing the Lean predicate. The column obstruction and the conclusion about the minimum are written results. The proof at 7/6 using Dusart is independent of the separate source-composition build.
 
 The request SHA-256 was `136957c2b0f3f6ea8b623f7ea89c3954aa9903921a3780e809e94becc135d6ed`. The GitHub archive for the round was artifact 16670143814, with SHA-256 `f825a257465da2b5060f75ee34409cf159dcb4c28185f6454ea8e72777f78ba3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/arrays.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable suggested the cyclic order-four test, the congruence classes of densities 1/9 and 1/147, and using a density-zero result for sums of squares. We added both finite tests and a short elementary argument with reciprocal primes to give lower densities 1/2 and 1/4. The proof makes no claim that these are the exact densities. We also made the assumptions on the coherent-state application explicit.
+
+The report suggested adding a second formal input from Dusart so the constant factors could be obtained independently of the large external source projects. Codex instead developed a direct Chebyshev–Sylvester proof using one periodic floor sum, two step corrections, six iterations, and a list of 96 intermediate prime powers. The coefficients were selected by numerical linear optimization, then checked by integer arithmetic and Lean. The optimization has no evidentiary role. The decreasing estimate still has a separate upstream dependency.
+
+Codex also replaced the written determinant proof with a formal character-sum argument. The new proof starts at the bijections and covers the general first-power obstruction, the sharp case at 7 and both of Fable’s examples at 22 and 70.
+
+The request SHA-256 was `ec33c4c258bd8ae05611603c0089b3725fa26ebc9ba9ae15f16020aa208433e8`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

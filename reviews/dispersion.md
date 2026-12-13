@@ -18,3 +18,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Scope and checks.** We expanded the combination of the two error estimates, explicitly included the ratio loss in the quantum proof and changed the notation for the net mass. We retain the logarithmic mean inequality in the output case as an upper inequality. It is the linear majorant that sums to zero there. We added low-capacity row and transition checks, including above the optimizing fraction. The uniform estimates remain written proofs.
 
 The request SHA-256 was `328de508111c0c23649f0365a31f832fd2de8f79e309888b68e45dfc06eefd31`. The GitHub archive for the round was artifact 16671823302, with SHA-256 `4edfecb28edeca83afb71505b681f73b905ce8de445ae360e78304eb28a6a3e3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/dispersion.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable supplied a scalar bound on A and a resulting explicit finite correction, and proposed a cyclic signal with two groups of wrong symbols. We added the finite bound and 3,185 numerical comparisons. Codex obtained a second finite bound with the sharp leading coefficient by proving global curvature and a derivative bound on the increasing part of f.
+
+The Lean proofs now cover the tilted-moment argument for either alphabet as well as Fable’s scalar estimate. Endpoint comparisons and the distinction between the range of the upper bound and the matching construction are explicit. The analytic asymptotics, the localization proof and the noncommuting projection estimate remain written. We kept the four models together because the separation between them is the subject of the article.
+
+The request SHA-256 was `0552d43ef642c68678f42d7756fa76c6a0a36a7faf976909d29769884ff79f02`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

@@ -162,13 +162,12 @@ theorem tilted_moment (h : Balanced p W q C) :
 
 /-- A finite dimension bound on the variance in nats. The subtraction
 of C² uses the common mean contained in the row hypotheses. -/
-theorem channel_bound (h : Balanced p W q C) :
+private lemma bound_from_moment (h : Balanced p W q C) (d : ℝ) (dn : 0 ≤ d)
+    (test : (∑ i, ∑ j, (p i * charge q W i j) * (W i j / q j)) ≤ d * C) :
     (∑ i, ∑ j, p i * W i j * (log (W i j / q j))^2) - C^2 ≤
-      C * (2 + log (1 + Fintype.card Y) - C) := by
-  let d : ℝ := Fintype.card Y
+      C * (2 + log (1 + d) - C) := by
   let a := 2 + log (1+d) - d/(1+d)
   let b := 1/(1+d)
-  have dn : 0 ≤ d := by unfold d; positivity
   have bn : 0 ≤ b := by unfold b; positivity
   have total : (∑ i, ∑ j, p i * charge q W i j) = C := by
     calc
@@ -194,11 +193,47 @@ theorem channel_bound (h : Balanced p W q C) :
         simp only [sum_add_distrib, ← mul_sum]
         simp only [← mul_sum] at total
         rw [total]
-        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (tilted_moment h) bn)
+        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left test bn)
   have eq : a*C + b*(d*C) - C^2 = C * (2 + log (1+d) - C) := by
     unfold a b
     ring
   exact (sub_le_sub sq le_rfl).trans_eq eq
+
+theorem channel_bound (h : Balanced p W q C) :
+    (∑ i, ∑ j, p i * W i j * (log (W i j / q j))^2) - C^2 ≤
+      C * (2 + log (1 + Fintype.card Y) - C) :=
+  bound_from_moment h _ (Nat.cast_nonneg _) (tilted_moment h)
+
+/-- The input alphabet gives a second bound, including priors with zero cells. -/
+theorem input_moment (h : Balanced p W q C) :
+    (∑ i, ∑ j, (p i * charge q W i j) * (W i j / q j)) ≤ Fintype.card X * C := by
+  calc
+    _ ≤ ∑ _ : X, C := by
+      apply sum_le_sum
+      intro i _
+      rw [← row_sum h i]
+      apply sum_le_sum
+      intro j _
+      have b : p i * W i j ≤ q j := by
+        rw [← h.output]
+        exact single_le_sum (f := fun x => p x * W x j)
+          (fun x _ => mul_nonneg (h.pn x) (h.wn x j)) (mem_univ i)
+      rw [mul_comm (p i),mul_assoc]
+      exact mul_le_of_le_one_right (cell_nonneg h i j)
+        (by rw [← mul_div_assoc]; exact (div_le_one (h.qp j)).mpr b)
+    _ = _ := by simp
+
+/-- Finite variance bound in terms of the smaller alphabet. -/
+theorem smaller_alphabet (h : Balanced p W q C) :
+    (∑ i, ∑ j, p i * W i j * (log (W i j / q j))^2) - C^2 ≤
+      C * (2 + log (1 + (min (Fintype.card X) (Fintype.card Y) : ℕ)) - C) := by
+  apply bound_from_moment h _ (Nat.cast_nonneg _)
+  rcases le_total (Fintype.card X) (Fintype.card Y) with a|a
+  · rw [min_eq_left a]
+    exact input_moment h
+  rw [min_eq_right a]
+  exact tilted_moment h
+
 /-- Limiting gain for the symmetric signal in the classical construction. -/
 def correction (x : ℝ) : ℝ := log x - (1-x) * log (1-x) / x
 
@@ -299,6 +334,35 @@ theorem bucket_bound (C m u : ℝ) (hc : 0 < C) (hm : 0 ≤ m) :
   rw [log_mul (exp_pos u).ne' (div_pos hc h).ne',log_exp] at d
   rw [mul_comm, ← le_div_iff₀ h, mul_div_assoc]
   linarith
+
+/-- Fable's finite correction inequality, also at both endpoints. -/
+theorem clipped_log (t : ℝ) (ht : 0 ≤ t) (hu : t ≤ 1) :
+    t*(log t)^2 ≤ (1-t)^2 := by
+  rcases ht.eq_or_lt with h|h
+  · simp [← h]
+  let f := fun s : ℝ => 1-s^2+2*(s*log s)
+  have diff (x : ℝ) (hx : 0 < x) : HasDerivAt f (2*(1-x+log x)) x := by
+    have d := (((hasDerivAt_id' x).pow 2).const_sub 1).add
+      (((hasDerivAt_id' x).mul (hasDerivAt_log hx.ne')).const_mul 2)
+    unfold f
+    convert! d using 1
+    dsimp
+    field_simp
+    ring
+  have der : DifferentiableOn ℝ f (Set.Ioi 0) :=
+    fun z hz => (diff z hz).differentiableAt.differentiableWithinAt
+  have anti : AntitoneOn f (Set.Ioi 0) := by
+    apply antitoneOn_of_deriv_nonpos (convex_Ioi _) der.continuousOn (der.mono interior_subset)
+    intro x hx
+    have pos : 0 < x := interior_subset hx
+    rw [(diff _ pos).deriv]
+    linarith [log_le_sub_one_of_pos pos]
+  have low := anti (Set.mem_Ioi.mpr (sqrt_pos.mpr h)) (Set.mem_Ioi.mpr zero_lt_one)
+    (Real.sqrt_le_one.mpr hu)
+  simp [f,sq_sqrt ht,log_sqrt ht] at low
+  have b : √t * (-log t) ≤ 1-t := by linarith
+  have a := pow_le_pow_left₀ (mul_nonneg (sqrt_nonneg t) (neg_nonneg.mpr (log_nonpos ht hu))) b 2
+  rwa [mul_pow,sq_sqrt ht,neg_sq] at a
 
 end
 end Extensions.Dispersion

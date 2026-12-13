@@ -45,15 +45,21 @@ def metadata(item, tex):
             50<=len(opt["plain_summary"])<=1200, "Invalid evidence request or summary")
     abstract = " ".join(tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())
     require(100<len(abstract)<3200 and r"\cite" not in abstract, "Check the abstract")
+    models = ["ChatGPT","Codex"]
+    credit = ""
+    if item.get("claude_contribution"):
+        models.append("Claude Fable 5.2")
+        credit = " Claude Fable 5.2 " + item["claude_contribution"]
+    models.append("Lean 4.33.1")
     role = ("Willy Nilsson initiated the project, set the research direction and coordinated the work. "
             "ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran "
-            "the checks. Claude Fable 5.2 " + item["claude_contribution"] +
+            "the checks." + credit +
             " The named contributions are AI assistance. No independent human proof audit is claimed.")
     return dict(authors=["Willy Nilsson"],title=item["title"],abstract=abstract,
                 submitter_track="independent_or_student",source_repo_url=URL,
                 license_url="https://creativecommons.org/licenses/by/4.0/",
                 prior_venue_note="Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
-                ai_provenance={"models":["ChatGPT","Codex","Claude Fable 5.2","Lean 4.33.1"],
+                ai_provenance={"models":models,
                                "human_role":role},**opt)
 
 

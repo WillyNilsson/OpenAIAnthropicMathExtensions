@@ -7,10 +7,12 @@ approximation with simultaneous tree ranks. For independent copies we
 derive a joint Gaussian formula for the second-order cost. Its covariance
 uses the fluctuations of the marginal information operators. Equal edge
 entropies and even equal edge spectra can give different second-order costs.
-When the marginal outside the root commutes with the lifted subtree
+When the marginal outside a root system commutes with the lifted subtree
 marginals, we also determine the logarithmic correction up to bounded
 error. It is minus one half the sum of the lengths of the nonflat edges
-times the logarithm of the block length.
+times the logarithm of the block length. An exact product rule extends
+this correction to independent pieces meeting at shared vertices.
+The quantum arguments are written proofs.
 \end{abstract}
 
 \section{Setting and claim}
@@ -78,7 +80,9 @@ between its images. Therefore
    \qquad b_e=\min_t B_e(t).
 \]
 Choose one minimizing position per edge. There are finitely many constant
-intervals. Each cut splits the terminals in the prescribed way.
+intervals. Each cut splits the terminals in the prescribed way. In the
+finite-sum implementation we pad shorter lists with zero-length
+copies of genuine slices, retaining the same crossing indicators.
 
 Refine the successful map into product Kraus branches, resolving all
 discarded local registers in product bases. Each normalized terminal
@@ -361,7 +365,12 @@ $t_e=b_e+\frac12\log_2 n-\log_2 c_0$ for every $e\in J$. On flat edges
 take $b_e=\lceil nH_e\rceil$. Projecting on the intersection of the
 commuting spectral windows and normalizing achieves squared fidelity
 at least $\Pr[S_e\le t_e\text{ for all }e\in J]$. The vector has the
-required ranks since it lies in every window's range.
+required ranks at nonflat edges by the window ranks. On a flat edge,
+let $\Pi$ denote the product of the nonflat windows. Commutation gives
+$\Pi\rho^{\otimes n}\Pi\le\rho^{\otimes n}$. Taking the partial
+trace shows that the projected state stays within the original marginal
+support, of dimension $2^{nH_e}$. The same support argument applies
+if a flat window is omitted in \eqref{oneshotcomm} at full budget.
 
 \emph{Converse.} For a candidate vector $\phi$, let $P_e^\phi$ be its
 marginal support projection on edge $e$ and $P$ the product of those
@@ -413,6 +422,61 @@ Gaussian vector constraint feasible. Flat edges cost at least
 $nH_e+\log_2\eta$ bits each. Multiplying by the edge lengths and
 subtracting the common half-logarithm on $J$ proves the formula.
 \end{proof}
+
+\subsection{Gluing independent targets at a vertex}
+
+The logarithmic formula extends to some targets which fail
+\eqref{commute} for every rooting. The key is an exact product rule.
+Claude Fable suggested the case of one independent state per edge.
+
+\begin{proposition}[Articulation product]\label{glue}
+Split the edges of a tree into connected subtrees. Let the target
+be a product of pure states, one on the vertices of each subtree,
+using separate registers at shared vertices. Trivial registers are
+allowed. At fixed edge budgets the optimal score is the product of the
+optimal scores on the subtrees, for each block length.
+If each piece satisfies \eqref{commute} with its own choice of root,
+Theorem~\ref{third} holds for the whole tree.
+\end{proposition}
+\begin{proof}
+First split the tree into two pieces meeting only at $v$ and write
+the target as $\beta\otimes\gamma$. Root both at $v$.
+Let $P$ be the product of the support projections of an admissible
+unit vector $\phi$ on the first piece's branches leaving $v$.
+These branches exclude the registers at $v$. By nesting, the range
+of $P$ respects every descendant support bound on that piece.
+Thus $\chi=(P\otimes I)\beta$ has squared norm at most the first
+piece's optimal score, by normalizing it when nonzero.
+Since $P$ fixes $\phi$,
+\[
+ \langle\beta\otimes\gamma|\phi\rangle
+   =\langle\gamma|(\langle\chi|\otimes I)\phi\rangle .
+\]
+The contraction has norm at most $\|\chi\|$. It acts entirely on one
+side of every remaining cut and hence preserves the second piece's rank
+bounds. Normalizing gives the desired upper bound. A product of
+optimizers gives equality. To iterate, split off a piece meeting the
+rest at only one vertex. Such a piece exists because the incidence
+graph of pieces and shared vertices is a tree. It is connected, and a
+cycle would give a closed trail of distinct edges in the original tree.
+
+For the last assertion use the commuting bounds on each piece.
+The product of the lower probabilities is the joint probability for
+independent pieces. The upper errors add up to $O(n^{-1/2})$ by
+telescoping products of numbers in $[0,1]$. The covariance is block
+diagonal because the pure-state cut vectors can be computed on either
+side, with every other factor acting as a spectator on its support.
+The same Gaussian optimization as above now applies.
+\end{proof}
+
+In particular a product of bipartite edge states has score
+$\prod_e\sum_{j\le2^{b_e}}p_{e,j}^{\downarrow}$ for one copy, padding
+each decreasing spectrum with zeros. Here $D_\eta$ uses the product
+of the individual Gaussian distribution functions on the nonflat edges.
+On a path with three nonflat edge states, every rooting leaves some
+edge wholly away from the root. The pure projector on that edge fails
+to commute with its one-sided marginal, since the nonzero Schmidt
+probabilities are unequal. The product rule still applies.
 
 \section{An example that distinguishes correlations}
 On the path $A$--$R$--$B$ of unit edges, with all three vertices terminals,
@@ -510,6 +574,120 @@ integer $256\le n\le65536$ the residual after subtracting the first
 two terms and adding $\frac12\log_2 n$ lies between $-1.406$ and
 $-0.093$ bits. Only the biased leaf contributes a logarithmic
 correction. This finite range illustrates the rounding fluctuations.
+
+\subsection{Negative correlation and an exact finite separation}
+
+Claude Fable proposed the test law
+$p(0,0)=1/2$, $p(0,1)=p(1,0)=1/4$. The information correlation
+is $-1/3$. Identify binary strings with subsets of $[n]$. In units
+of $4^{-n}$ the weight of a pair $(x,y)$ is
+$2^{n-|x|-|y|}$ for disjoint sets and zero otherwise. The rectangle
+problem above now has a useful finite reduction. Put
+\[
+ R(i,j)=\sum_{t=0}^{\min(j,n-i)}\binom{n-i}{t}2^{n-i-t}.
+\]
+This is the weight of one row of size $i$ against the columns through
+layer $j$. Its full weight is $3^{n-i}$.
+
+\begin{proposition}[Two partial layers]\label{partial}
+For side cardinalities $A,B$ let $i,j$ be the smallest radii of
+Hamming balls containing at least $A,B$ strings respectively. Suppose
+$i,j\ge1$, $i+j\le n$, and in both orders
+\[
+   R(i-1,j-1)\ge 2R(i,j),\qquad R(i,j-1)\ge 3^{n-i-1}.
+\]
+There is an optimal rectangle taking every layer below $i,j$,
+respectively, and filling the remaining places from layers $i,j$.
+Write $f,g$ for the fractions taken of these two layers, $M$ for the
+weight of the entire $(i,j)$ cell and $W$ for the expected weight
+under independent uniform choices of the two partial layers. The
+optimal weight is between $W$ and
+\[
+ W+M\sqrt{\frac{ij}{(n-i)(n-j)}f(1-f)g(1-g)}.
+\]
+\end{proposition}
+\begin{proof}
+Fill both sides to their allowed cardinalities. Compare with the
+complete lower layers. Let $l$ be the number of missing rows below
+$i$ and $h$ the number taken above $i$. Use primed letters on the
+other side. The selected boundary row count exceeds the required one
+by $l-h$. In the lower-by-lower rectangle, losses from missing rows
+are at least $l R(i-1,j-1)$, with the corresponding column bound as
+well. Charge half to each side to avoid double counting.
+Contributions involving any higher layer are at most
+$h3^{n-i-1}+h'3^{n-j-1}$.
+
+Adjust each boundary set to the required size by adding or removing
+elements. The old boundary rows against lower columns exceeded the
+new contribution by at most $(l-h)R(i,j-1)$, including its sign.
+On the boundary cell, deleting excess rows can lose at most
+$(l-h)_+[R(i,j)-R(i,j-1)]$, with the analogous bound for columns.
+Together the old weight minus the adjusted rectangle's weight is
+at most the sum, in both orders, of
+\[
+ l\big[R(i,j)-\tfrac12 R(i-1,j-1)\big]
+   +h\big[3^{n-i-1}-R(i,j-1)\big]\le0 .
+\]
+This proves the reduction.
+
+For the remaining cell take conditional expectation $T$ from the
+uniform $j$-layer to the uniform $i$-layer given disjointness. Its
+adjoint reverses the layers. For $|D|=r$, the function
+$\mathbf1_{\{D\subseteq y\}}$ maps to
+\[
+ \frac{\binom jr}{\binom{n-i}r}\prod_{a\in D}(1-\mathbf1_{\{a\in x\}}).
+\]
+Filter the function space by spans of containment indicators of degree
+at most $r$. On successive quotients $T^*T$ acts by the scalar
+\[
+  \frac{\binom ir\binom jr}{\binom{n-i}r\binom{n-j}r}
+ \quad (r\le\min(i,j)),
+\]
+by expanding the product twice. For $r>i$ the first map has image
+in a lower degree and the quotient scalar is zero. The filtration
+through $j$ spans all functions. Self-adjointness and $i+j\le n$
+therefore bound the squared norm off constants by $ij/((n-i)(n-j))$.
+Apply Cauchy--Schwarz to the centered selection indicators. The
+independent choices already give the stated lower bound in expectation.
+\end{proof}
+
+At fidelity $1/2$ the following are exact integer costs on the unit
+path. The last column counts splits tested at one bit below the claimed
+cost, after interchanging leaves and removing individual budgets whose
+marginal mass is insufficient.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Independent & Negative correlation & Witness & Splits\\
+\midrule
+% BEGIN ANTI ROWS
+256 & 419 & 421 & $(209,212)$ & 7\\
+1024 & 1675 & 1678 & $(839,839)$ & 13\\
+4096 & 6681 & 6688 & $(3338,3350)$ & 27\\
+% END ANTI ROWS
+\bottomrule
+\end{tabular}
+\end{center}
+For each witness, $W\ge4^n/2$. Every tested split satisfies both
+hypotheses of Proposition~\ref{partial} and its upper bound is strictly
+below $4^n/2$, tested by squaring only after checking the sign.
+Monotonicity then rules out every smaller total. The integer calculation
+uses the cell weights $\binom ni\binom{n-i}j2^{n-i-j}$ on $i+j\le n$
+and bilinear interpolation at the two boundary fractions.
+
+There is a second certificate for the larger two examples. Subtract
+nonnegative prices per selected row and column from the rectangle
+weight. The resulting objective is supermodular on the disjoint union
+of the two sets of strings, since each nonnegative pair reward requires
+both endpoints. The largest maximizer is invariant under simultaneous
+coordinate permutations, a special case of the Lean lemma
+\texttt{symmetric\_closure}. It is also downward closed on each side,
+since replacing a string by a subset cannot decrease its pointwise
+weights and a largest maximizer contains every maximizing replacement.
+It therefore consists of two Hamming balls, allowing empty sides.
+The program checks candidate prices against the ball sums, adding
+back the prices of the allowed side cardinalities. This bound alone
+leaves a one-bit gap for $n=256$.
 
 \section{Scope}
 The main results here are written proofs offered for scrutiny. They

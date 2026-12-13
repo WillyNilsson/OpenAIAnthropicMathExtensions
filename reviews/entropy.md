@@ -26,3 +26,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Optimization.** We adopted the suggested change-of-average proof. Codex also proved the strict optimization statement in Lean and defined the capacity as the supremum over the closed interval. The original source-composition log linked above covers the two moments, and the portable extension applies those results to the supremum.
 
 The request SHA-256 was `a29a184e6855e2023819d70b5821b2ba71edcaaf54ec73cbee8e6e682ceb1d64`. The GitHub archive for the round was artifact 16670143814, with SHA-256 `f825a257465da2b5060f75ee34409cf159dcb4c28185f6454ea8e72777f78ba3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/entropy.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable observed that the family construction must remember all previous odd prime factors and highlighted the distinction between the three-cell computation and a matrix-defined quantity. We clarified the product in the construction and the coin symmetry. We added the matrix, the prior quantification, the mutual information and the joint variance in Lean. The conversion from an information variance to an operational dispersion remains a use of the coding literature.
+
+Fable suggested the classical Baker argument, which we checked and included. It also suggested combining the coin 1/31 with the channel 1/3. The ranks are 2, 2 and 3. Codex derived the displayed polynomial identity and added direct rational-substitution and rank checks. We distinguish the source replay for prime logarithms from applications of general logarithm independence and Schanuel’s statement.
+
+The request SHA-256 was `41fed675ff69b0d8609139e4765d5d74397777eeea226d01f4d46e75b148033f`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

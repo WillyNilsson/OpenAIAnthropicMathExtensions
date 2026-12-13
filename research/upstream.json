@@ -1,44 +1,47 @@
 {
   "primes": {
-    "title": "Sampling from two seed symbols",
+    "title": "Two exact prime-power bounds and their samplers",
     "lean": "Lean 4.35.0",
     "workflow": "prime-bridge",
-    "commit": "76575c5b6e756611bb64d08f85a56fa8541ed1bb",
-    "run": 49067763209,
-    "job": 150934012479,
-    "artifact_sha256": "dcf81f89e658ff2e8e670b2c84a79388c1d3e1e16e3814bc0e7def2a371a52c5",
-    "artifact_id": 16659872754,
-    "body_sha256": "629218eaee16f107a06b77143ce4450a5821c139582a82091996c2dfd59db7a3",
+    "commit": "e5062b49604c0ff69170c0f6523645a67adb8201",
+    "run": 49100120694,
+    "job": 151036079664,
+    "artifact_sha256": "a5a3c996e526374b38fb13233b87f1238f18dcff0e5d418aa5ef26fc04555c03",
+    "artifact_id": 16676780676,
+    "body_sha256": "5dc110639c1f59a7ab2e299511a1268ca267a2242494067ab4e40cafc79871b6",
     "checks": [
       "riemannHypothesis",
       "SchoenfeldRH.schoenfeldBoundStrict_iff_riemannHypothesis",
       "CertifiedAlphabet.schoenfeld",
       "CertifiedAlphabet.primePower",
       "CertifiedAlphabet.explicitWindow",
-      "CertifiedAlphabet.generator"
+      "CertifiedAlphabet.generator",
+      "CertifiedAlphabet.second",
+      "CertifiedAlphabet.secondGenerator"
     ],
     "inputs": {
       ".github/workflows/prime-bridge.yml": "10c8a9bfdf5fd27be27787c91fe6141ff9acd7a1acd6285d4e308490c514d0ab",
       "Extensions/Alphabets.lean": "cb1816466526a33fcdc533e450bb31699f07835c069fb9e4cd8d09d0b391e5f0",
       "Extensions/Arrays.lean": "f45304dfd7ac49c069ba4634d3ea51b8ad20046335a6f82814314b3c9aeb86be",
-      "bridges/primes/CertifiedAlphabet.lean": "2c495e2720652c59278f8e1bf2adcb93b5867d7374d78c033b9d2a3ed9803c5b",
-      "bridges/primes/Check.lean": "0020c0596957d84999ce631cc07b2a14f62e583d219d2355334e4ef342b75b64",
-      "bridges/primes/lakefile.toml": "4ce7cdde1356a5875e37ebcccf0a963e83f7ff9e97525a128871500e10f594fe",
-      "bridges/primes/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-      "bridges/primes/run.sh": "ce28e5d391ce71eef37323b16090f8de6162033cc7759e614bc99e3ae109c426"
+      "Extensions/RefinedAlphabet.lean": "107ba88c93bc0099a781232b49eb43cd288592dda8917cacab281276d74c3656",
+      "bridges/primes/CertifiedAlphabet.lean": "f056be70cbef26f075cb9932b9001d29efdbfa423bc3d7845f0c4f49bf5120b7",
+      "bridges/primes/Check.lean": "1df3a1e8d78f0e3fd494786453851e0910d1de0910631c6ce7043d792edacd48",
+      "bridges/primes/lakefile.toml.in": "3f3898ddd59b6cd64a976303bb783f5acd12a325ab32c547f59043116c4888a3",
+      "bridges/primes/lean-toolchain.in": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "bridges/primes/run.sh": "120192f0803a56586ec7f2ba3d221ca688fd73c9c75da444668a530992b4b43a"
     },
-    "audit": "CertifiedAlphabet.schoenfeld : Extensions.Alphabets.Schoenfeld\nCertifiedAlphabet.primePower (x : ℕ) (hx : 2 ≤ x) : ∃ q, IsPrimePow q ∧ x ≤ q ∧ 6 * q ≤ 7 * x\nCertifiedAlphabet.explicitWindow (x : ℝ) (hx : 256 ≤ x) :\n  ∃ q, IsPrimePow q ∧ x < ↑q ∧ ↑q ≤ x * (1 + Extensions.Alphabets.rho x) / (1 - Extensions.Alphabets.rho x)\nCertifiedAlphabet.generator (n : ℕ) (hn : 3 ≤ n) :\n  ∃ q,\n    IsPrimePow q ∧\n      n - 1 ≤ q ∧ 6 * q ≤ 7 * (n - 1) ∧ ∃ f, ∀ (i j : Fin n), i ≠ j → Function.Bijective fun x => (f x i, f x j)\nChecked riemannHypothesis via #[propext, Classical.choice, Quot.sound]\nChecked SchoenfeldRH.schoenfeldBoundStrict_iff_riemannHypothesis via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.schoenfeld via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.primePower via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.explicitWindow via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.generator via #[propext, Classical.choice, Quot.sound]\nApplication replay passed\n"
+    "audit": "CertifiedAlphabet.schoenfeld : Extensions.Alphabets.Schoenfeld\nCertifiedAlphabet.primePower (x : ℕ) (hx : 2 ≤ x) : ∃ q, IsPrimePow q ∧ x ≤ q ∧ 6 * q ≤ 7 * x\nCertifiedAlphabet.explicitWindow (x : ℝ) (hx : 256 ≤ x) :\n  ∃ q, IsPrimePow q ∧ x < ↑q ∧ ↑q ≤ x * (1 + Extensions.Alphabets.rho x) / (1 - Extensions.Alphabets.rho x)\nCertifiedAlphabet.generator (n : ℕ) (hn : 3 ≤ n) :\n  ∃ q,\n    IsPrimePow q ∧\n      n - 1 ≤ q ∧ 6 * q ≤ 7 * (n - 1) ∧ ∃ f, ∀ (i j : Fin n), i ≠ j → Function.Bijective fun x => (f x i, f x j)\nCertifiedAlphabet.second (x : ℕ) (hx : 2 ≤ x) (h6 : x ≠ 6) (h20 : x ≠ 20) : ∃ q, IsPrimePow q ∧ x ≤ q ∧ 20 * q < 23 * x\nCertifiedAlphabet.secondGenerator (n : ℕ) (hn : 3 ≤ n) (h7 : n ≠ 7) :\n  ∃ q,\n    IsPrimePow q ∧\n      n - 1 ≤ q ∧ 20 * q ≤ 23 * (n - 1) ∧ ∃ f, ∀ (i j : Fin n), i ≠ j → Function.Bijective fun x => (f x i, f x j)\nChecked riemannHypothesis via #[propext, Classical.choice, Quot.sound]\nChecked SchoenfeldRH.schoenfeldBoundStrict_iff_riemannHypothesis via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.schoenfeld via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.primePower via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.explicitWindow via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.generator via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.second via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.secondGenerator via #[propext, Classical.choice, Quot.sound]\nApplication replay passed\n"
   },
   "logarithms": {
-    "title": "Full rational-coin classification and reciprocal-integer Z-channel moments",
+    "title": "Rational coins and the capacity and dispersion of reciprocal-integer Z-channels",
     "lean": "Lean 4.34.1",
     "workflow": "logarithm-bridge",
-    "commit": "e5062b49604c0ff69170c0f6523645a67adb8201",
-    "run": 49100121422,
-    "job": 151036082597,
-    "artifact_sha256": "04aee25c62354b42466231a34db019a4ca6ad373719513bbcfaa06357ed2d0d2",
-    "artifact_id": 16671233289,
-    "body_sha256": "be570481a30a7274540c3b23228877751b9a05c4227ffd01e1643a81b8d0abe8",
+    "commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+    "run": 49106297185,
+    "job": 151055584148,
+    "artifact_sha256": "7fea4192d9d4d6d9d47950dc04479b02632dfa617bb9b0edbb9535fabd92722c",
+    "artifact_id": 16673219170,
+    "body_sha256": "4df5abdb8b10358c8716fdd500466a435469a5c708b851f53116d5fadf2c8e10",
     "checks": [
       "OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs",
       "LogApplication.transfer",
@@ -46,22 +49,26 @@
       "LogApplication.oneSixth",
       "Extensions.Entropy.zFormula",
       "LogApplication.coins",
-      "LogApplication.reciprocalZ"
+      "LogApplication.reciprocalZ",
+      "Extensions.Entropy.z_maximizer",
+      "Extensions.Entropy.z_capacity_eq",
+      "LogApplication.capacityVariance"
     ],
     "inputs": {
       ".github/workflows/logarithm-bridge.yml": "700a727cf043aa17896257c989123bd09d3decc45ad33f438e700120280357ed",
       "Extensions/Entropy.lean": "e9b1100950e7580dae657af5ffcf73c355f7900183a1c61e8187425908f97f03",
+      "Extensions/OptimalZ.lean": "538b642d457cb5c266e3e00336532c3ec70ee008c70db5187c86828d5e27d582",
       "Extensions/Valuations.lean": "a4ed0c916355f32d57c59d2fe2b6e7b5989bbfcf75f66367f806a30ac4efd3d2",
-      "bridges/logarithms/CertifiedEntropy.lean": "4beb35640b17f1ecb85b883ca6e8e2af110e7f81c207cc4f804f72465b790082",
-      "bridges/logarithms/Check.lean": "07b94035352db30be3a5a835fbd742b1d7f33b743a79c33fad509bd829fc6951",
-      "bridges/logarithms/Input.lean": "43952634fde08b7383b80fd46d4c3816f638c892776fffb5e00a6dce2cd68fd5",
-      "bridges/logarithms/lakefile.toml.in": "774e83e5351a70f3ca484b1d38ec1504edaad6160226ec13f849d991f3da4850",
+      "bridges/logarithms/CertifiedEntropy.lean": "7245ce1ad0984920401ab9cfd87ee38b007296386c8e1c4494e85cb27b7ae1b6",
+      "bridges/logarithms/Check.lean": "4285a934fcf9a76e3503c5be734e17a1c0c2f61141dcbdbaf745b509a0585bc0",
+      "bridges/logarithms/Input.lean": "5b34de75d288c4a91eed77bd386df392401a48cfa671ebcd72a43507877384bf",
+      "bridges/logarithms/lakefile.toml.in": "499733a1b660a209c48219101c7d109dff021c316bfe50585d2ce7cc2b8eae75",
       "bridges/logarithms/lean-toolchain.in": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
       "bridges/logarithms/modules.txt": "f474353c751528f383b1fe4fd7e871e5ab7a1defe6e376cbe0d22956bd5cce6e",
       "bridges/logarithms/revisions.json": "5c0dee886f094eb0056691db02d96d278ee07c696a90f0f92510834abe90d984",
-      "bridges/logarithms/run.sh": "41caacd228d4807123d4553badc8bb7f96ad8f53b0486fb957f0b2bf9f64662c",
+      "bridges/logarithms/run.sh": "482dfd5a6709042f8a04cf12fa15c581612c1f4f655eb03db6fa863f85ee1c5f",
       "bridges/logarithms/sources.py": "a51ff9b09cab62577527e56d2b91853552e8c7e2e16736b4f32121de979a2c23"
     },
-    "audit": "def Extensions.Entropy.info : ℝ → ℝ :=\nfun x => -Real.log x / Real.log 2\ndef Extensions.Entropy.mean : ℝ → ℝ :=\nfun p => p * Extensions.Entropy.info p + (1 - p) * Extensions.Entropy.info (1 - p)\ndef Extensions.Entropy.variance : ℝ → ℝ :=\nfun p =>\n  p * (Extensions.Entropy.info p - Extensions.Entropy.mean p) ^ 2 +\n    (1 - p) * (Extensions.Entropy.info (1 - p) - Extensions.Entropy.mean p) ^ 2\nLogApplication.oneSixth :\n  AlgebraicIndependent ↥(algebraicClosure ℚ ℂ) fun i =>\n    if i = true then ↑(Extensions.Entropy.variance (1 / 6)) else ↑(Extensions.Entropy.mean (1 / 6))\ndef Extensions.Entropy.Exceptional : ℕ → ℕ → Prop :=\nfun u v => u = 1 ∧ ((∃ m, v = 2 ^ m) ∨ ∃ m, 1 + v = 2 ^ m)\ndef Extensions.Entropy.zWeight : ℕ → ℝ :=\nfun k => ↑((k + 1) * k ^ k) / ↑(Extensions.Entropy.zNum k)\ndef Extensions.Entropy.zMean : ℝ → ℝ → ℝ :=\nfun a w =>\n  (1 - w) * Extensions.Entropy.info (1 - a * w) +\n      w * (1 - a) * (Extensions.Entropy.info (1 - a * w) - Extensions.Entropy.info (1 - a)) +\n    w * a * Extensions.Entropy.info w\ndef Extensions.Entropy.zVariance : ℝ → ℝ → ℝ :=\nfun a w =>\n  (1 - w) * (Extensions.Entropy.info (1 - a * w) - Extensions.Entropy.zMean a w) ^ 2 +\n      w * (1 - a) *\n        (Extensions.Entropy.info (1 - a * w) - Extensions.Entropy.info (1 - a) - Extensions.Entropy.zMean a w) ^ 2 +\n    w * a * (Extensions.Entropy.info w - Extensions.Entropy.zMean a w) ^ 2\ndef Extensions.Entropy.zPair : ℕ → Bool → ℂ :=\nfun k i =>\n  have a := 1 / (↑k + 1);\n  if i = true then ↑(Extensions.Entropy.zVariance a (Extensions.Entropy.zWeight k))\n  else ↑(Extensions.Entropy.zMean a (Extensions.Entropy.zWeight k))\nExtensions.Entropy.zFormula (k : ℕ) (hk : 2 ≤ k) :\n  have a := 1 / (↑k + 1);\n  have A := (Real.log ↑(Extensions.Entropy.zNum k) - Real.log ↑((k + 1) ^ (k + 1))) / Real.log 2;\n  have B := (Real.log ↑k - Real.log ↑(k + 1)) / Real.log 2;\n  Extensions.Entropy.zMean a (Extensions.Entropy.zWeight k) = A ∧\n    Extensions.Entropy.zVariance a (Extensions.Entropy.zWeight k) = Extensions.Entropy.zWeight k * ↑k * B ^ 2\nLogApplication.coins (u v : ℕ) (hu : 0 < u) (huv : u ≤ v) (hc : u.Coprime v) :\n  AlgebraicIndependent (↥(algebraicClosure ℚ ℂ)) (Extensions.Entropy.pair (↑u / (↑u + ↑v))) ↔\n    ¬Extensions.Entropy.Exceptional u v\nLogApplication.reciprocalZ (k : ℕ) (hk : 2 ≤ k) :\n  AlgebraicIndependent (↥(algebraicClosure ℚ ℂ)) (Extensions.Entropy.zPair k)\nChecked OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.transfer via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.input_from_source via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.oneSixth via #[propext, Classical.choice, Quot.sound]\nChecked Extensions.Entropy.zFormula via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.coins via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.reciprocalZ via #[propext, Classical.choice, Quot.sound]\nApplication replay passed\n"
+    "audit": "def Extensions.Entropy.info : ℝ → ℝ :=\nfun x => -Real.log x / Real.log 2\ndef Extensions.Entropy.mean : ℝ → ℝ :=\nfun p => p * Extensions.Entropy.info p + (1 - p) * Extensions.Entropy.info (1 - p)\ndef Extensions.Entropy.variance : ℝ → ℝ :=\nfun p =>\n  p * (Extensions.Entropy.info p - Extensions.Entropy.mean p) ^ 2 +\n    (1 - p) * (Extensions.Entropy.info (1 - p) - Extensions.Entropy.mean p) ^ 2\nLogApplication.oneSixth :\n  AlgebraicIndependent ↥(algebraicClosure ℚ ℂ) fun i =>\n    if i = true then ↑(Extensions.Entropy.variance (1 / 6)) else ↑(Extensions.Entropy.mean (1 / 6))\ndef Extensions.Entropy.Exceptional : ℕ → ℕ → Prop :=\nfun u v => u = 1 ∧ ((∃ m, v = 2 ^ m) ∨ ∃ m, 1 + v = 2 ^ m)\ndef Extensions.Entropy.zWeight : ℕ → ℝ :=\nfun k => ↑((k + 1) * k ^ k) / ↑(Extensions.Entropy.zNum k)\ndef Extensions.Entropy.zMean : ℝ → ℝ → ℝ :=\nfun a w =>\n  (1 - w) * Extensions.Entropy.info (1 - a * w) +\n      w * (1 - a) * (Extensions.Entropy.info (1 - a * w) - Extensions.Entropy.info (1 - a)) +\n    w * a * Extensions.Entropy.info w\ndef Extensions.Entropy.zVariance : ℝ → ℝ → ℝ :=\nfun a w =>\n  (1 - w) * (Extensions.Entropy.info (1 - a * w) - Extensions.Entropy.zMean a w) ^ 2 +\n      w * (1 - a) *\n        (Extensions.Entropy.info (1 - a * w) - Extensions.Entropy.info (1 - a) - Extensions.Entropy.zMean a w) ^ 2 +\n    w * a * (Extensions.Entropy.info w - Extensions.Entropy.zMean a w) ^ 2\ndef Extensions.Entropy.zPair : ℕ → Bool → ℂ :=\nfun k i =>\n  have a := 1 / (↑k + 1);\n  if i = true then ↑(Extensions.Entropy.zVariance a (Extensions.Entropy.zWeight k))\n  else ↑(Extensions.Entropy.zMean a (Extensions.Entropy.zWeight k))\nExtensions.Entropy.zFormula (k : ℕ) (hk : 2 ≤ k) :\n  have a := 1 / (↑k + 1);\n  have A := (Real.log ↑(Extensions.Entropy.zNum k) - Real.log ↑((k + 1) ^ (k + 1))) / Real.log 2;\n  have B := (Real.log ↑k - Real.log ↑(k + 1)) / Real.log 2;\n  Extensions.Entropy.zMean a (Extensions.Entropy.zWeight k) = A ∧\n    Extensions.Entropy.zVariance a (Extensions.Entropy.zWeight k) = Extensions.Entropy.zWeight k * ↑k * B ^ 2\nLogApplication.coins (u v : ℕ) (hu : 0 < u) (huv : u ≤ v) (hc : u.Coprime v) :\n  AlgebraicIndependent (↥(algebraicClosure ℚ ℂ)) (Extensions.Entropy.pair (↑u / (↑u + ↑v))) ↔\n    ¬Extensions.Entropy.Exceptional u v\nLogApplication.reciprocalZ (k : ℕ) (hk : 2 ≤ k) :\n  AlgebraicIndependent (↥(algebraicClosure ℚ ℂ)) (Extensions.Entropy.zPair k)\ndef Extensions.Entropy.zCapacity : ℝ → ℝ :=\nfun a => ⨆ w, Extensions.Entropy.zMean a ↑w\nExtensions.Entropy.z_maximizer (k : ℕ) (hk : 2 ≤ k) :\n  Extensions.Entropy.zWeight k ∈ Set.Icc 0 1 ∧\n    ∀ w ∈ Set.Icc 0 1,\n      w ≠ Extensions.Entropy.zWeight k →\n        Extensions.Entropy.zMean (1 / (↑k + 1)) w <\n          Extensions.Entropy.zMean (1 / (↑k + 1)) (Extensions.Entropy.zWeight k)\nExtensions.Entropy.z_capacity_eq (k : ℕ) (hk : 2 ≤ k) :\n  Extensions.Entropy.zCapacity (1 / (↑k + 1)) = Extensions.Entropy.zMean (1 / (↑k + 1)) (Extensions.Entropy.zWeight k)\nLogApplication.capacityVariance (k : ℕ) (hk : 2 ≤ k) :\n  have a := 1 / (↑k + 1);\n  AlgebraicIndependent ↥(algebraicClosure ℚ ℂ) fun i =>\n    if i = true then ↑(Extensions.Entropy.zVariance a (Extensions.Entropy.zWeight k))\n    else ↑(Extensions.Entropy.zCapacity a)\nChecked OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.transfer via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.input_from_source via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.oneSixth via #[propext, Classical.choice, Quot.sound]\nChecked Extensions.Entropy.zFormula via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.coins via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.reciprocalZ via #[propext, Classical.choice, Quot.sound]\nChecked Extensions.Entropy.z_maximizer via #[propext, Classical.choice, Quot.sound]\nChecked Extensions.Entropy.z_capacity_eq via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.capacityVariance via #[propext, Classical.choice, Quot.sound]\nApplication replay passed\n"
   }
 }

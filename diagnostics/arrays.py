@@ -142,6 +142,69 @@ def array(p,coeff):
             "hidden_columns":completion_checks(cols,q) if q<=9 else [0,0]}
 
 
+def order_four():
+    """The two-omitted-column conclusion fails at q=4 for the cyclic law."""
+    rows = list(range(16))
+    def graph(add):
+        triples = [(i//4,i%4,add(i//4,i%4)) for i in rows]
+        if any(len({(v[i],v[j]) for v in triples})!=16 for i,j in combinations(range(3),2)):
+            raise AssertionError("not a tight array")
+        nb = [{j for j in rows if all(a!=b for a,b in zip(triples[i],triples[j]))} for i in rows]
+        if any(len(B)!=6 for B in nb) or any(len(nb[i]&nb[j])!=2 for i,j in combinations(rows,2)):
+            raise AssertionError("intersection counts")
+        lines = [frozenset(c) for c in combinations(rows,4) if all(j in nb[i] for i,j in combinations(c,2))]
+        classes = [L for L in combinations(lines,4) if len(set().union(*L))==16]
+        return [len(lines),len(classes)]
+    result = {"cyclic":graph(lambda x,y:(x+y)%4), "field":graph(lambda x,y:x^y)}
+    if result!={"cyclic":[0,0],"field":[8,2]}:
+        raise AssertionError("order four exception")
+    return result
+
+
+def periodic():
+    """Reconstruct the certificate and the complete schedule independently."""
+    f = Fraction
+    kernel = {1:2,2:-2,3:-2,5:-2,6:1,7:-2,10:1,14:1,21:1,42:-1,70:-1,210:1}
+    lower = {6:1,11:-1,13:-1,14:1,19:-1}
+    upper = {6:1,10:1,11:-1,13:-1,15:2,17:-1,23:-1,28:1,36:1}
+    if sum(f(a,d) for d,a in kernel.items())!=0 or any(210%d for d in kernel):
+        raise AssertionError("period")
+    K = [sum(a*(t//d) for d,a in kernel.items()) for t in range(421)]
+    for t in range(1,421):
+        L = K[t]+sum(a for d,a in lower.items() if t>=d)
+        U = K[t]+sum(a for d,a in upper.items() if t>=d)
+        if not (0<=K[t]<=3 and L<=2<=U and (t<210 or K[t]==K[t-210])):
+            raise AssertionError(("certificate",t))
+    if [sum(-210*a//d for d,a in kernel.items() if d%p==0) for p in (2,3,5,7)] != [146,99,65,42]:
+        raise AssertionError("log coefficients")
+    a,b = 2**146*3**99*5**65*7**42, 2**572
+    if not (1000*a<839*b and 1000*b<1194*a):
+        raise AssertionError("log comparison")
+    l,u,e = f(0),f(54,10),0
+    bounds = []
+    for _ in range(6):
+        def step(c,terms,positive,negative):
+            return (c+sum(f(a,d)*(positive if a>0 else negative) for d,a in terms.items()))/2
+        l,u,e = (f(int(10000*step(f(1887,1000),lower,l,u)),10000),
+                 f(1+int(10000*step(f(18873,10000),upper,u,l)),10000),5*e+14)
+        bounds.append([str(l),str(u),e])
+    if not (l>=f(9361,10000) and u<=f(10666,10000) and e==54684):
+        raise AssertionError("rounds")
+    x, steps = 1024, 0
+    powers = set()
+    for p in range(2,20000):
+        if any(p%d==0 for d in range(2,isqrt(p)+1)):
+            continue
+        q = p
+        while q<331_000_000:
+            powers.add(q)
+            q *= p
+    while x < 2**28:
+        x = max(q for q in powers if x<=q and 20*q<23*x)+1
+        steps += 1
+    return {"period":210,"rounds":bounds,"tiles":steps,"through":x-1}
+
+
 def run():
     # The monic leading coefficient is implicit. For degree one use x.
     examples = [(2,[0]),(3,[0]),(2,[1,1]),(5,[0]),(7,[0]),(2,[1,1,0]),
@@ -150,7 +213,7 @@ def run():
     data = [array(p,c) for p,c in examples]
     if pow(23,330,4*9*121)!=1 or pow(7,6,36)!=1:
         raise AssertionError("prime-power progression")
-    return {"window":alphabet_window(400_000),
+    return {"periodic":periodic(),"order_four":order_four(),"window":alphabet_window(400_000),
             "completion_tests":[sum(x["hidden_columns"][j] for x in data) for j in (0,1)], "certificate":cover_certificate(), "arrays":data,
             "coordinate_pairs":sum(z["pairs"] for z in data)}
 

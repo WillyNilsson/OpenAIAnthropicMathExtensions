@@ -132,7 +132,174 @@ def flat_mixed(limit=65536):
             "selected":rows}
 
 
+
+def anti(n):
+    """p00=1/2, p01=p10=1/4. Exact lower and upper prices at score 1/2.
+    Hamming balls give an upper price. A union bound outside the chosen
+    layers gives a converse for arbitrary rectangles, including partial ties.
+    """
+    from math import comb
+    den = 4**n
+    size, mass, counts, num, cost = 0, 0, [], [], []
+    for j in range(n+1):
+        size += comb(n,j)
+        mass += comb(n,j)*3**(n-j)
+        counts.append(size)
+        num.append(mass)
+        cost.append((size-1).bit_length())
+        if 4*mass >= 3*den:
+            break
+    lo = bisect_left(num,den//2)
+    b0 = bisect_left(masses(n),den//2)
+    cap = 2*cost[-1]
+    while len(counts)<=n and cost[-1]<=cap-b0:
+        j = len(counts)
+        size += comb(n,j)
+        counts.append(size)
+        cost.append((size-1).bit_length())
+    start = max(0,lo-20)
+    stop = min(n,len(counts)+2)
+    while len(counts)<=stop:
+        size += comb(n,len(counts))
+        counts.append(size)
+    # A row sum through j in the trinomial distribution, in units of 4^-n.
+    # R(m,j) = sum_{i<=j} (m choose i) 2^(m-i).
+    # Propagate R(m,j) up in m by R(m+1,j)=3R(m,j)-(m choose j)2^(m-j).
+    def cumulative(j):
+        if j<0:
+            return [0]*(n+1)
+        vals = [3**i for i in range(j+1)]
+        last = 1
+        for m in range(j,n):
+            vals.append(3*vals[-1]-last)
+            last = 2*last*(m+1)//(m+1-j)
+        return vals
+    R = cumulative(start-1)
+    C = [comb(n,j) for j in range(stop+1)]
+    corner = sum(C[j]*R[n-j] for j in range(start))
+    H = {}
+    for i in range(start,stop+1):
+        base = C[i]*R[n-i]
+        # Include the horizontal strip and the vertical strip with j<start.
+        running = base
+        z = C[i]*comb(n-i,start) << max(0,n-i-start)
+        for j in range(start,stop+1):
+            running += z
+            if n>i+j:
+                z = z*(n-i-j)//(2*(j+1))
+            else:
+                z = 0
+            prev = H[i-1,j] if i>start else corner+sum(C[t]*R[n-t] for t in range(start,j+1))
+            H[i,j] = prev+running
+    if n<=8:
+        for (i,j),amt in H.items():
+            direct = sum(1<<(n-x.bit_count()-y.bit_count()) for x in range(1<<n)
+                         for y in range(1<<n) if not x&y and x.bit_count()<=i and y.bit_count()<=j)
+            if direct!=amt:
+                raise AssertionError("trinomial recurrence")
+    best,x,y = min((cost[i]+cost[j],i,j) for (i,j),v in H.items()
+                   if i<=j<len(cost) and i>=lo and 2*v>=den)
+    if not best<=cap:
+        raise AssertionError("union upper bound")
+    options = {}
+    for a in range(b0,best-b0+1):
+        # For a fixed number of bits, try several admissible converse thresholds.
+        cutoff = bisect_left(cost,a+1)-1
+        options[a] = [(i,(1<<a)*3**(n-i-1) if i<n else 0)
+                      for i in range(max(start,cutoff),min(stop,cutoff+3)+1)]
+    lower = best
+    for a in range(b0,best//2+1):
+        for b in range(a,best-a+1):
+            if all(2*(H[i,j]+aerr+berr)>=den
+                   for i,aerr in options[a] for j,berr in options[b]):
+                lower = min(lower,a+b)
+                break
+    # Complete layers plus a uniformly picked subset at each boundary.
+    # Independence of the two random subsets makes the expected mass
+    # bilinear in the two partial-layer fractions. One such pair achieves it.
+    def mix(a):
+        j = bisect_left(counts,1<<a)
+        if counts[j] == (1<<a):
+            return [(j,1)]
+        if not start<=j-1 or j>stop:
+            raise AssertionError("partial layer range")
+        q = F((1<<a)-counts[j-1],counts[j]-counts[j-1])
+        return [(j-1,1-q),(j,q)]
+    mixbest = best
+    split = [cost[x],cost[y]]
+    for a in range(b0,best//2+1):
+        for b in range(max(a,lower-a),mixbest-a):
+            if 2*sum(u*v*H[i,j] for i,u in mix(a) for j,v in mix(b))>=den:
+                mixbest = min(mixbest,a+b)
+                split = [a,b]
+                break
+    # Symmetric Lagrangian upper bound. The union of maximizing rectangles
+    # (coordinatewise) is still maximizing and is invariant under every
+    # simultaneous coordinate permutation. Its two sides are Hamming balls.
+    def excludes(a,b):
+        A,B = 1<<a,1<<b
+        i,j = bisect_left(counts,A),bisect_left(counts,B)
+        if i<=start or j<=start:
+            return False
+        for offset in (0,1):
+            alpha = (H[i,j-offset]-H[i-1,j-offset])//C[i]
+            beta = (H[i-1+offset,j]-H[i-1+offset,j-1])//C[j]
+            if min(alpha,beta)<=0:
+                continue
+            rhs = den//2-alpha*A-beta*B
+            # Empty sets and every smaller ball are covered by a
+            # single marginal. Beyond stop, even the *whole* extra row
+            # has weight <= its cost and may be deleted.
+            if rhs <= (num[start-1] if start else 0):
+                continue
+            if stop<n and min(alpha,beta)<3**(n-stop-1):
+                continue
+            row = [alpha*counts[t] for t in range(start,stop+1)]
+            col = [beta*counts[t] for t in range(start,stop+1)]
+            if all(H[x,y]<rhs+row[x-start]+col[y-start] for x,y in H):
+                return True
+        return False
+
+    original = lower
+    while lower<mixbest and all(excludes(a,lower-a) for a in range(b0,lower//2+1)):
+        lower += 1
+    def structural(a,b):
+        i,j = bisect_left(counts,1<<a),bisect_left(counts,1<<b)
+        if i<=start or j<=start or i+j>n:
+            return False
+        for v,w in ((i,j),(j,i)):
+            inside = (H[v,w-1]-H[v-1,w-1])//C[v]
+            full = (H[v,w]-H[v-1,w])//C[v]
+            before = (H[v-1,w-1]-H[v-2,w-1])//C[v-1] if v>=start+2 else cumulative(w-1)[n-v+1]
+            if 2*full>before or inside<3**(n-v-1):
+                return False
+        # The exchange lemma reduces the optimization to two partial
+        # layers. Use a purely rational comparison with the squared
+        # correlation bound for the uniform disjointness graph.
+        f = F((1<<a)-counts[i-1],C[i])
+        g = F((1<<b)-counts[j-1],C[j])
+        cell = H[i,j]-H[i-1,j]-H[i,j-1]+H[i-1,j-1]
+        expect = H[i-1,j-1]+f*(H[i,j-1]-H[i-1,j-1])+g*(H[i-1,j]-H[i-1,j-1])+f*g*cell
+        delta = den//2-expect
+        return delta>0 and delta**2*(n-i)*(n-j)>cell**2*i*j*f*g*(1-f)*(1-g)
+    dual = lower
+    if mixbest>0:
+        splits = list(range(b0,(mixbest-1)//2+1))
+        certificates = sum(structural(a,mixbest-1-a) for a in splits)
+        if certificates == len(splits):
+            lower = mixbest
+    else:
+        certificates = 0
+    if not lower<=mixbest<=best:
+        raise AssertionError("misordered bounds")
+    return {"n":n,"split":split,"plain_lower":original,"dual":dual,"structural":certificates,"splits":len(splits) if mixbest else 0,"lower":lower,"partial_upper":mixbest,
+            "hamming_upper":best,"thresholds":[x,y],
+            "independent_exact":price(n,1,2)["independent"]}
+
+
 def run():
+    for i in range(1,9):
+        anti(i)
     ns = [1, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
     rows = [price(n) for n in ns]
     # Brute-force label enumeration for all powers of two up to 12 bits.
@@ -162,7 +329,7 @@ def run():
             rem = [round(row[key] - 2*entropy*n - z*sqrt(n) + log2(n),5)
                    for key,z in zip(("equal","independent"),offsets)]
             residuals.append([numerator,n,row["equal"],row["independent"],*rem])
-    return {"flat_mixed":flat_mixed(),"target": "9/10", "rows": rows, "brute_force_comparisons": checks,
+    return {"anticorrelated":[anti(n) for n in (256,1024,4096)],"flat_mixed":flat_mixed(),"target": "9/10", "rows": rows, "brute_force_comparisons": checks,
             "gaussian_offsets_rounded": [round(2 * sigma * NormalDist().inv_cdf(p), 6)
                                           for p in (0.9, sqrt(0.9))],
             "log_corrected":[list(q) for q in residuals], "nested_cuts":nested_cuts(),

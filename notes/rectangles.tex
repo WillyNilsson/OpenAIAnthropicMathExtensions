@@ -3,17 +3,23 @@ Let the ones in a zero-one matrix form rectangles disjoint in both rows
 and columns. Approximate it by $Z+MG$, where $G$ is any integer matrix,
 $M\ge2$ an integer and $Z$ has real rank at most $R$.
 For integral $Z$ the minimum squared Frobenius error is the total area
-outside the $R$ largest rectangles. We prove this result in Lean.
+outside the $R$ largest rectangles. Lean checks the optimum for
+arbitrary block orderings, and the same formula for entry changes
+over any field.
 Allowing a denominator can lower the error even when it is coprime to
 $M$. We give a bound for unequal rectangles and optimize its scalar
 coefficient. For identity targets at every nontrivial rank, we
-determine a sharp asymptotic lower envelope. It has infinitely many
-zeros indexed by the possible determinant multipliers. A second part
-applies the estimate to simultaneous approximation on tree cuts and proves a joint second-order cost formula.
+determine the successive limits as denominator and modulus grow.
+At each critical scale the attainable limits for an arbitrary real
+target are described by a rank constraint and a common grid for its
+minors. The proof uses equidistribution of Hecke points. A separate
+part treats simultaneous approximation on tree cuts and a joint
+second-order cost formula.
 The denominator and asymptotic results are written proofs with
 machine-checked scalar and counting steps.
 \end{abstract}
 
+\section*{Part I. Matrix approximation}
 \section{An arithmetic rank question}
 
 In its December 2026 manuscript on arithmetic tensor geometry, OpenAI
@@ -107,7 +113,22 @@ In Lean, \texttt{blocks} sums the indicator matrices of the specified
 rectangles and \texttt{cost} sums the squares of the natural absolute
 values of all entry differences. The hypotheses permit empty column
 sets, and require nonempty row sets in the stated monotone order.
-A singular value decomposition is unnecessary.
+The declaration \texttt{largest\_integer} removes this ordering
+hypothesis by breaking ties with a finite enumeration. It proves
+that every choice of the largest areas has exactly the stated cost
+and beats or ties every legal competitor. The lemmas
+\texttt{top\_exists} and \texttt{top\_max} handle ties and $R\ge r$.
+
+\begin{corollary}[Field rigidity]\label{field}
+Over any field the minimum number of entries of $Y$ that must be
+changed to reach rank at most $R$ is $W-P(R)$.
+\end{corollary}
+\begin{proof}
+Use zero-one disagreement costs in the same row selection.
+The retained minor is unitriangular in the field itself. Keeping
+the largest rectangles attains the bound. The formal proof is
+\texttt{largest\_hamming}. Claude Fable suggested the field version.
+\end{proof}
 
 \section{An estimate invariant under diagonal similarity}
 
@@ -452,6 +473,55 @@ successor, choosing a value indivisible by $q$. Then the ratio
 tends to $t^m$ and the error to $m(1-t)^2<1$.
 \end{proof}
 
+\subsection{An exact family away from the first loss}
+
+Here is one answer to a finite test suggested by Claude Fable. Even at
+a zero of the limiting curve in the next section, a particular modulus
+can force a strictly positive loss.
+
+\begin{theorem}[Sparse chains]\label{chain}
+For $Y=I_m$, $1\le R<m$ and $k=m-R$,
+\[
+ D_{a,M}(R)\ \ge\
+   \min\left\{1,\ \frac{\lceil k\ln M/\ln(a+1)\rceil}{a^2}\right\}.
+\]
+Suppose $j$ is a positive integer with
+\[
+  M\mid a^j,\quad kj\le R,\quad kj\le a^2,\quad
+                       (a+1)^{kj-1}<M^k .
+\]
+Then $D_{a,M}(R)=kj/a^2$. In particular this holds for $M=a^j$ with
+fixed $j,k,m$, $kj\le R$ and all sufficiently large $a$.
+\end{theorem}
+\begin{proof}
+Assume the loss is less than one. Put $F=aE$, $L=\|F\|_F^2\in\mathbb Z$
+and $B=aI_m-F$. Then $B$ is nonsingular and the rank $u$ of $F$
+is at most its number of nonzero entries, at most $L$.
+Every $R$-minor of $B$ is divisible by $a^{\max(0,R-u)}$, by row
+expansion. This divides the product of its first $R$ Smith entries.
+The last $k$ entries are divisible by $aM$ by Lemma~\ref{smith}.
+Consequently
+\[
+               |\det B|\ge a^{m-u}M^k .
+\]
+If a row of $F$ has squared norm $b$, integrality gives
+$a+\sqrt b\le a+b\le a(1+1/a)^b$. Hadamard's inequality now yields
+$M^k\le a^u(1+1/a)^L\le(a+1)^L$, proving the lower bound.
+
+For equality take $F$ with a single $1$ in every first superdiagonal
+position of $k$ disjoint blocks of size $j+1$, zero elsewhere.
+The blocks fit because $kj\le R$. In each such block $B$ has
+determinant $a^{j+1}$ and a $j$-minor equal to $\pm1$. Thus the
+last Smith entry of that block is divisible by $aM$. We can drop
+one rank per block and keep the remaining diagonal entries.
+The error costs exactly $kj/a^2$, which meets the lower bound.
+\end{proof}
+
+For $m=3$, $R=2$, $a=4$ and $M=8$ take $j=2$. This gives
+$D_{4,8}(2)=1/8$ even though $2(aM)=a^3$. Of the 144 signed
+two-entry errors $F$ of squared norm two, 24 pass the Smith test.
+No choice at squared norm zero or one does.
+
 \section{An arithmetic error curve for every rank}\label{envelope}
 
 For identity targets, a determinant argument proposed by Claude Fable
@@ -476,8 +546,10 @@ Only the positive integers immediately on either side of $r^{-m}$
 need be tested, using one if $r^{-m}<1$. Thus $d_m$ is continuous
 on $(0,\infty)$. Its zeros are precisely $h^{-1/m}$ for positive
 integers $h$. For $r\ge1$ it equals $\min(1,m(r-1)^2)$. Sharpness
-is a statement of existence along sequences. A specific finite
-modulus can have larger error.
+here means existence along sequences. The function is capped at one,
+whereas the integral optimum is $m-R$. A finite modulus can have
+larger error. Section~\ref{general} explains when higher losses
+occur in the limit.
 
 \begin{proof}[Lower bound]
 Suppose the loss were strictly below $d_m(\rho)$. In particular
@@ -615,6 +687,192 @@ Use zero on the last coordinate. The limit of the error is one.
 The finite lower bound and continuity of $d_m$ finish the proof.
 \end{proof}
 
+\section{Limits for arbitrary real target matrices}\label{general}
+
+The preceding construction selects denominators and moduli. A theorem
+of Eskin and Oh gives a stronger conclusion for \emph{every} sequence
+at the prescribed scale, including sequences with common factors.
+It also removes the restrictions on the target. We give the argument
+separately so that the explicit witnesses above can be checked without
+homogeneous dynamics.
+
+Let the matrix size be $m$ by $n$, put $d=\min(m,n)$ and fix
+$1\le R<d$. The set of possible approximating matrices is
+\[
+ \mathcal L_{a,M}=
+ \{X=Z+MG:\ aZ,G\in\mathbb Z^{m\times n},\
+                       \operatorname{rank}Z\le R\}.
+\]
+Write $N=aM$ and $\rho_s=N^{(s-R)/s}/a$ for $R\le s\le d$.
+We use convergence of sets in the following two senses together.
+Every limit of a convergent subsequence of members belongs to the
+indicated set. Every member of that set is the limit of some choice
+of members along the full sequence.
+
+\begin{theorem}[Limits of rank-constrained lifts]\label{alltargets}
+Suppose $a,M\to\infty$ through integers.
+\begin{enumerate}
+\item If $\rho_s\to0$ and either $s=d$ or $\rho_{s+1}\to\infty$,
+then $\mathcal L_{a,M}$ converges to the real matrices of rank at most $s$.
+\item If $R<s\le d$ and $\rho_s\to r\in(0,\infty)$, the limit consists
+of all real matrices of rank at most $s$ whose $s$-minors all lie
+in $r^s\mathbb Z$.
+\end{enumerate}
+For any real target, the optimal squared Frobenius error tends to
+its squared distance from the indicated set. Convergence of these
+errors is uniform for targets in compact sets.
+\end{theorem}
+
+\begin{lemma}[Integral matrices in prescribed directions]\label{hecke}
+Fix $R<t$, $R\ge1$. For any $U\in{\rm SL}_t(\mathbb R)$ and
+any sequence of integers $N\to\infty$ there are integral matrices
+$B_N$ equivalent by unimodular operations to
+$\operatorname{diag}(I_R,NI_{t-R})$ with
+\[
+                         N^{-(t-R)/t} B_N\longrightarrow U.
+\]
+\end{lemma}
+\begin{proof}
+Take $G={\rm SL}_t(\mathbb R)$, $\Gamma={\rm SL}_t(\mathbb Z)$ and
+$g_N=N^{-(t-R)/t}\operatorname{diag}(I_R,NI_{t-R})$.
+This is the connected noncompact group of a $\mathbb Q$-simple
+split algebraic group and its standard arithmetic lattice.
+The scalar disappears under conjugation. Both conjugation directions
+send the principal congruence subgroup of level $N$ into $\Gamma$,
+so $g_N$ commensurates $\Gamma$ even when $g_N$ has irrational entries.
+There are at least $N$ left cosets in $\Gamma g_N\Gamma$.
+Indeed $\Gamma g_N(I+u e_1 e_t^\top)$ for $0\le u<N$ are distinct,
+since conjugation by $g_N$ divides this off-diagonal entry by $N$.
+
+Eskin and Oh \cite[Theorem 1.2]{eo} give equidistribution of these
+cosets on $\Gamma\backslash G$ as their number tends to infinity.
+Apply the theorem at the identity coset. Every open neighborhood of
+$U$ in $G$ projects to an open set of positive invariant measure.
+A nonnegative continuous function with compact support there and
+positive integral shows that every sufficiently large double coset
+meets the original neighborhood, after choosing a left translate.
+Use successively smaller neighborhoods. Undoing the scalar gives the
+claimed matrices. This qualitative argument gives no running time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{alltargets}]
+Each $t$-minor of $X\in\mathcal L_{a,M}$ for $t>R$ is a multiple of
+$N^{t-R}/a^t=\rho_t^t$. Expand a minor of $aX=aZ+NG$ by rows.
+At most $R$ rows can come from $aZ$ in a nonzero term.
+The ratio of consecutive minor spacings is $M$. Hence all minors of
+order $s+1$ vanish eventually along a bounded sequence when this
+order exists. At the critical scale, convergence forces every
+$s$-minor of the limit into $r^s\mathbb Z$. This proves necessity.
+
+First suppose $t\ge R$ and $\rho_t\to0$. Every real matrix of rank
+at most $t$ is a limit of matrices $PQ/b$ with $P,Q$ integral,
+of sizes $m$ by $t$ and $t$ by $n$, and $b$ a positive integer.
+This follows by approximating the two factors of a real rank
+factorization by rational matrices. For $t>R$ take the matrices
+in Lemma~\ref{hecke} with $U=I_t$. For $t=R$ simply use $B_N=I_t$.
+By construction $B_N$ has an integral lift of rank at most $R$
+modulo $N$. With $h$ the nearest integer to $1/(b\rho_t)$ we have
+\[
+       h P B_N Q/a \in\mathcal L_{a,M},\qquad
+       h P B_N Q/a \longrightarrow PQ/b.
+\]
+Approximating successively proves the first assertion. In the
+second assertion $\rho_{s-1}\to0$, so this also treats ranks below $s$.
+
+Now take a limiting candidate of rank exactly $s$ with the required
+minor condition. Its column and row spaces are rational. Indeed,
+normalize a basis of $s$ columns by an invertible $s$-row submatrix.
+Cramer's rule writes the entries as ratios of $s$-minors. Apply
+the same argument to the transpose. Therefore unimodular integer
+row and column operations put the matrix into a single $s$-square
+corner $D$, zero elsewhere. For example, take integer bases spanning
+the two spaces over the reals and apply Smith reduction to those
+basis matrices. The minor condition survives by Cauchy--Binet.
+Thus $\det D=h r^s$ for some nonzero integer $h$.
+Let $H=\operatorname{diag}(h,1,\ldots,1)$. Apply Lemma~\ref{hecke}
+at order $s$ with $U=H^{-1}D/r$, of determinant one.
+Now $H B_N/a\to D$ and each matrix has the required lift. Pad
+with zeros and undo both unimodular operations. This proves sufficiency
+along the original sequence.
+
+Finally zero is always a competitor. Closest matrices exist since
+$\mathcal L_{a,M}$ is contained in the discrete grid $a^{-1}\mathbb Z^{m\times n}$.
+They stay bounded for a fixed target, so necessity gives the lower
+limit on distances. Sufficiency gives the upper limit. Distance
+functions are $1$-Lipschitz. A finite net gives uniform convergence
+on compact sets, where squaring also preserves uniform convergence.
+\end{proof}
+
+\subsection{The successive transitions for the identity}
+
+\begin{corollary}\label{stair}
+For $Y=I_m$ the limiting loss in the first case of
+Theorem~\ref{alltargets} is $m-s$. In the second it is
+\[
+                           m-s+d_s(r).
+\]
+In particular at $s=m$ the lower envelope in Theorem~\ref{profile}
+is the limit along every sequence with the indicated scale.
+For arbitrary real targets the first case gives the sum of the
+squared singular values after the largest $s$.
+\end{corollary}
+\begin{proof}
+The first assertions about ordinary ranks follow from singular value
+truncation. In the critical case, a candidate of rank less than $s$
+costs at least $m-s+1$. The same lower bound holds with fewer than
+$s$ nonzero eigenvalues, counting algebraic multiplicity, by complex
+unitary triangularization. Otherwise the product of the $s$ nonzero
+eigenvalues is the sum of principal $s$-minors, hence a nonzero
+multiple of $r^s$. Triangularization bounds the loss below by
+$m-s+\sum_{j=1}^s(1-|\lambda_j|)^2$. Apply the product argument of
+Theorem~\ref{profile} to the moduli. Conversely use either a projection
+onto $s-1$ coordinates or the diagonal matrix with $s$ copies of
+$r h^{1/s}$ and $m-s$ zeros, with $h$ minimizing the formula.
+Both meet the minor condition.
+\end{proof}
+
+For example, if $\ln M/\ln a\to\alpha>0$, then
+$\ln(\rho_s^s)/\ln a\to\alpha(s-R)-R$.
+Away from equality the largest $s$ with negative limit determines
+the ordinary rank truncation. At equality the limiting minor spacing
+matters. This describes transitions beyond the cap of one in the
+single full-determinant estimate.
+
+\subsection{A finite lower bound for unequal rectangles}
+
+Claude Fable suggested averaging over principal submatrices of the
+identity. For any $R<s\le m$ this gives
+\[
+ D_{a,M}(R)\ \ge\ (m/s)\, d_s(\rho_s).
+\]
+Each diagonal position appears in $\binom{m-1}{s-1}$ tests, and an
+off-diagonal position in no more. The following weighted form uses
+every principal restriction at once.
+
+\begin{proposition}[Weighted restrictions]\label{weights}
+For the original rectangles let $\lambda_S\ge0$ be weights on index
+sets with $|S|>R\ge1$ and $\sum_{S\ni i}\lambda_S\le p_i$. Then
+\[
+             D_{a,M}(R)\ge
+                   \sum_S\lambda_S d_{|S|}(\rho_{|S|}).
+\]
+\end{proposition}
+\begin{proof}
+Select one uniform row and column in each rectangle independently.
+Apply the determinant lower bound to the identity restriction on $S$,
+conjugating its error by the diagonal matrix with entries $(h_i/k_i)^{1/4}$.
+The product argument still applies since conjugation preserves the
+determinant. The expected squared error on this scaled restriction is
+\[
+    \sum_{i,j\in S}\frac{\sum_{(u,v)\in A_i\times B_j}|E_{uv}|^2}
+                              {\sqrt{p_i p_j}} .
+\]
+After weighting and summing, each coefficient is at most one since
+$\sum_{S\ni i,j}\lambda_S\le\min(p_i,p_j)\le\sqrt{p_i p_j}$.
+The last summation step is formalized as \texttt{weighted\_tests}.
+\end{proof}
+
+\section*{Part II. Simultaneous tensor cuts}
 \section{Several cuts of a binary tensor}
 
 The remaining sections give a written application of the matrix
@@ -900,7 +1158,9 @@ diagonal witness for either rank. We also check the products in
 \eqref{bands} and the unit minor in 364 cases, covering all
 nontrivial ranks through order fourteen. For another 40 shears up to
 order five we verify every Smith entry via gcds of minors.
-The test constructs the rank-one escapes at three moduli and checks
+We test the sparse-chain construction in 35 cases through order six
+by computing the Smith entries, including 15 singular examples with
+unused coordinates. The test constructs the rank-one escapes at three moduli and checks
 all three cuts of the subgroup
 $\{(s,t,\operatorname{parity}(s)+\operatorname{parity}(t))\}$
 of $S_3\times S_3\times\mathbb Z/2$ and a coset. It does not certify the
@@ -926,4 +1186,8 @@ log-concavity: a review}, Statist. Surv. 8 (2014), Theorem 3.3.
 {Tree entanglement costs beyond the entropy rate}, research note 01
 (2026). The present proof uses a classical information vector on
 supported cells and does not invoke that note's ordered spectral limit.
+\bibitem{eo} A. Eskin and H. Oh,
+\href{https://doi.org/10.1017/S0143385705000428}{Ergodic theoretic proof of equidistribution of Hecke points},
+Ergodic Theory and Dynamical Systems 26 (2006), 163--167.
+See also \href{https://arxiv.org/abs/math/0409507}{the preprint}, Theorem 1.2.
 \end{thebibliography}

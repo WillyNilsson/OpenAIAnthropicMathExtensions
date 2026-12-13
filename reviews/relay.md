@@ -27,3 +27,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Extra mathematics and testing.** Fable proposed the joint polygon and its dilation under replication. We proved an inventory-level lattice-segment statement in the generalization. A graphic augmenting-path checker, separate from tree enumeration, compared 1,418 prescribed counts on 120 more networks.
 
 The request SHA-256 was `f2de767290d8d6c1ace7452dd3eecf738fa23d93fc5af5a997edec38df0ca33e`. The GitHub archive for the round was artifact 16671823302, with SHA-256 `4edfecb28edeca83afb71505b681f73b905ce8de445ae360e78304eb28a6a3e3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/relay.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+We adopted Fable's distinction between the probability of a shortfall and average infidelity. The table now computes both using exact integer numerators. They have the same exponent and different finite values. At 32 uses, the negative log per use is 0.100697 for a shortfall and 0.120572 for infidelity. We added the three-mark example and the two-sided probability bound at atoms. The graph dictionary remains a written specialization of the companion's formal proof.
+
+Fable highlighted the need for more detail in the moderate-deviation argument. Codex derived sharp endpoint attainability at every atom and a separate change-of-measure proof covering both sides of capacity. It removes the previous logarithmic restriction on the scale. These quantum statements are written arguments. The paper retains them because the distributional limits are its main application. The two-helper and non-graph checks live in the selectable-pair companion.
+
+The request SHA-256 was `d21032b62221aba8e2b7ccf1ecd1c34a449c0a47e999b85a6b6547ddf4c88fa3`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

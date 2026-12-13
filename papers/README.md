@@ -11,12 +11,15 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 | 05 · The alphabet cost of pairwise independence | [PDF](arrays.pdf) · [Full TeX](arrays.tex) | [Metadata](arrays.json) · [BibTeX](arrays.bib) | [Reading record](../reviews/arrays.md) |
 | 06 · Algebraic relations in binary information theory | [PDF](entropy.pdf) · [Full TeX](entropy.tex) | [Metadata](entropy.json) · [BibTeX](entropy.bib) | [Reading record](../reviews/entropy.md) |
 | 07 · Extremal information variance at fixed capacity | [PDF](dispersion.pdf) · [Full TeX](dispersion.tex) | [Metadata](dispersion.json) · [BibTeX](dispersion.bib) | [Reading record](../reviews/dispersion.md) |
+| 08 · Prescribing information variance at channel capacity | [PDF](laws.pdf) · [Full TeX](laws.tex) | [Metadata](laws.json) · [BibTeX](laws.bib) | [Verified declarations](../docs/theorems.md#claim-interval) |
 
 ## What is checked
 
-* **Tree packing** has an end-to-end Lean result for one optional vertex. The proof covers connectivity, pruning, resource choices, the interval of counts and the joint inequalities. The several-helper running time is a written theorem.
-* **Rectangles** has a Lean proof of the integral optimum. The sharp arithmetic envelope, denominator results and tensor applications are written arguments.
-* **Arrays and entropy** have portable Lean results with stated number-theory premises. See the [separate compiled applications](../docs/theorems.md#separate-upstream-checks) for the exact conclusions reached by connecting the upstream sources. Further results are labeled in the papers.
+* **Tree packing** has an end-to-end Lean result for one optional vertex. The proof covers connectivity, pruning, resource choices, the interval of counts and the joint inequalities. The minimum-cut algorithms and the several-helper running time are written theorems.
+* **Rectangles** has Lean proofs for the largest-area solution over integers and the corresponding Hamming optimum over any field. Limits for general matrices, the denominator results and the tensor applications have written proofs.
+* **Arrays** has a portable elementary proof of both constant factors, the general first-power obstruction and the exact minima at 7, 22 and 70 columns. The decreasing window uses a separate analytic estimate.
+* **Prescribed information variance** has a Lean proof of the channel construction and the exact interval with zeros allowed. The converse, positive refinement and arithmetic decision arguments are written.
+* **Binary information theory** has portable Lean results under the prime logarithm premise. See the [separate compiled applications](../docs/theorems.md#separate-upstream-checks) for the exact conclusions reached by connecting the upstream sources. Further results are labeled in the papers.
 * **Tree entanglement, GHZ fidelity and extremal variance** ask for numerical reproduction of the accompanying calculations. Their quantum and asymptotic statements are written proofs. Scalar and combinatorial Lean statements have their own entries.
 
 Use [the theorem index](../docs/theorems.md) to compare a claim with the precise proposition checked by Lean. The default root replay does not rerun the two separate source builds. The [numerical entry point](../verify.py) reproduces the recorded examples in read-only Python. Each DOI or preprint identifier can also be compared with its original publication. Code, lab papers and web references may be absent from scholarly indexes.

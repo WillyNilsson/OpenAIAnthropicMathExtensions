@@ -349,8 +349,47 @@ def moving_capacity():
     return {"scaled_coefficients":rows,"diluted_charges":3}
 
 
+def split_signal():
+    """Two orbits of wrong symbols in a cyclic channel. Count whole
+    orbits, with no exponentiation of large log-likelihood ratios."""
+    r = .796812130020020
+    corr = log(r)+2*(1-r)
+    count = 0
+    rows = []
+    for m in (64,128,256,512,1024,2048,4096):
+        d = 2**m
+        n = d-1
+        L = log(d)
+        K = L+corr-8
+        upper = L+corr+min(1/K+9/(K*K),4*(1-r)/K+10/(K*K))
+        best, symmetric = -1.e9,-1.e9
+        for delta in (-.08,-.02,-.002,0,.002,.02,.08):
+            a = r+delta
+            for near in (1,2**(m//2),n//100,n//2,n-2):
+                far = n-1-near
+                for frac in [None,0.,2**-40,.001,.02,.1,.25,.5,.75,.9,.98,.999,1.]:
+                    if frac is None:
+                        groups = [(a,1),(1-a,n-1)]
+                    else:
+                        groups = [(a,1),((1-a)*frac,near),((1-a)*(1-frac),far)]
+                    terms = [(w,log(w)+(log(n)-log(q))) for w,q in groups if w]
+                    D0 = fsum(w*x for w,x in terms)
+                    J0 = fsum(w*x*x for w,x in terms)
+                    # Add a common erasure to set the capacity to 1 nat.
+                    require(D0>=1 and abs(fsum(w for w,x in terms)-1)<1e-14)
+                    require(J0 <= D0*upper + 1e-8)
+                    score = L*(J0/D0-L-corr)
+                    if frac is None:
+                        symmetric = max(symmetric,score)
+                    else:
+                        best = max(best,score)
+                    count += 1
+        rows.append([m,format(symmetric,'.7f'),format(best,'.7f'),format(L*(upper-L-corr),'.7f')])
+    return {"cases":count,"signal_split_and_bound":rows}
+
+
 def run():
-    return {"transition":moving_capacity(),"stress":stress(), "asymmetric_products":asymmetric(),
+    return {"split_signal":split_signal(),"transition":moving_capacity(),"stress":stress(), "asymmetric_products":asymmetric(),
             "asymptotics":asymptotic_table(),"matrix_trace_pairs":projected_operators(),
             "balanced_channels":tests_of_bounds(), "two_optimal_input_laws":spread()}
 

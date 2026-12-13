@@ -30,3 +30,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Editorial choice.** We keep the proofs of the joint limit and spatial consequence in this long-form note. The opening and evidence section distinguish these applications from the formal core.
 
 The request SHA-256 was `597bf0fa51866c645aca83dd2880f62183a0f8fdffd1414cce7287537ca16ae4`. The GitHub archive for the round was artifact 16670143814, with SHA-256 `f825a257465da2b5060f75ee34409cf159dcb4c28185f6454ea8e72777f78ba3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/rectangles.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable observed that the triangular proof also handles Hamming loss over any field and that averaging principal submatrices strengthens the high-loss estimate. We formalized the field result in Lean. The earlier order assumption and block-selection formulation have been supplemented by a proof for every largest-area selection with unordered inputs. The weighted summation lemma generalizes the averaging argument. Sampling and similarity remain written.
+
+For the requested test with m=3, R=2, a=4 and M=8 the exact error is 1/8. We checked all scaled errors of squared norm at most two and proved a general sparse-chain formula. Seeking a bound beyond the cap of one led Codex to the successive rank transitions for arbitrary real matrices. The new argument invokes Eskin and Oh’s equidistribution theorem, which is outside the formalization. The earlier constructive proof still supplies explicit sequences without this input. The simultaneous tensor applications are a separate part of the article.
+
+The request SHA-256 was `1e24649d0a2ed31cf6d2d535ec57f1450f794ee783301f74f42fdb0471fa32a3`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

@@ -133,10 +133,14 @@ def z_numerics():
 
 def joint():
     # Stack the exponents of the two ratios, reducing rows over Q.
-    def degree(laws):
+    def degree(laws,channels=()):
         basis = {}
-        for u,v in laws:
-            for a,b in ((u+v,u),(v,u)):
+        pairs = [((u+v,u),(v,u)) for u,v in laws]
+        for k in channels:
+            n = k+1
+            pairs.append(((n**n+k**k,n**n),(k,n)))
+        for pair in pairs:
+            for a,b in pair:
                 row = Counter(factors(a))
                 row.subtract(factors(b))
                 active = {p:F(x) for p,x in row.items() if p!=2 and x}
@@ -155,6 +159,18 @@ def joint():
     ranks = [degree(ls) for ls in cases]
     if ranks != [2,2,2,4,5,6]:
         raise AssertionError(("joint rank",ranks))
+    # Separate rank-two pairs sharing a prime can have joint rank three.
+    mixed = [degree([(1,30)]),degree([], [2]),degree([(1,30)],[2])]
+    if mixed != [2,2,3]:
+        raise AssertionError("mixed rank")
+    for x,y,z in [(F(0),F(1),F(4)),(F(3,5),F(8,3),F(-2,3)),(F(2),F(4),F(-1))]:
+        # x,y,z stand for the three formal base-2 logarithms of 3, 5 and 31.
+        L = 1+x+y
+        H,V = z-F(30,31)*L,F(30,31**2)*L**2
+        C,D = z-3*x,F(24,31)*(1-x)**2
+        a,b = 30*V,F(93,8)*D
+        if ((C-H+3)**2-a-b)**2!=4*a*b:
+            raise AssertionError("mixed relation")
     # Coefficients of log 3, log 5 in 2*(H_2-1)+(18/5)*(H_1-1).
     if 2*F(-9,5)+F(18,5) != 0 or 2+F(18,5)*F(-5,6) != -1:
         raise AssertionError("elimination")
@@ -171,7 +187,7 @@ def joint():
             Vz = W*a*(X-Y)**2
             if (Vz/(W*a)-H**2-V/a)**2 != 4*H**2*V/a:
                 raise AssertionError("common-parameter identity")
-    return {"ranks":ranks,"channel_identity_samples":3*255}
+    return {"ranks":ranks,"channel_identity_samples":3*255,"mixed_ranks":mixed}
 
 
 def run():

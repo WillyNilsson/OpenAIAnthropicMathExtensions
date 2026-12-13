@@ -20,3 +20,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Additional test.** On Fable's suggested family with two optional vertices we enumerate every admissible four-count profile by explicit moves and by independent component-rank tests. The program also checks orientations of the single-tree witnesses at all roots. We did not independently solve all the continuous linear programs. No gaps in the projected count were found in this finite family. No general interval statement about such projections is claimed.
 
 The request SHA-256 was `22979993d0b3d7a0daff240184d8aa222b78b293fc7e25cbd843ffd6062a2cee`. The GitHub archive for the round was artifact 16671823302, with SHA-256 `4edfecb28edeca83afb71505b681f73b905ce8de445ae360e78304eb28a6a3e3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/ports.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable proposed charging each chosen block a cost of k, rewarding covered resources and forcing one block in turn. We checked the substitution in the merger test. It gives the largest violation, since the reduction is valid for any threshold. We adopted the closure construction and tested all tied maximizers. We removed an unsupported suggestion about gaps in projected integer counts.
+
+Finding the initial optimizer was left open in the report. Codex derived a successive insertion argument and used a second cost node for the clipped helper bonus. This lets the same algorithm handle a prescribed count directly. We proved the insertion, clipping and penalty lemmas in Lean. The cut count for both endpoints and for the largest demand follows by jumping between integer violations with strictly decreasing penalties. We compared with the earlier helper-free work of Frank, Király and Kriesell and of Baïou and Barahona. None of the flow code or complexity estimates is certified by the Lean replay.
+
+The request SHA-256 was `e998de2e2a945a3959421261f9ee2813805a6eccf31ac9fc807ae47bebadf035`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

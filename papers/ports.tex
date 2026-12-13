@@ -67,7 +67,10 @@ pair of those vertices. Given a set of terminals and one optional
 vertex, we characterize the number of disjoint trees that can span all
 terminals and every attainable number that use the optional vertex.
 Only partitions in which every block contains a terminal need be
-tested. We show how to reduce the tests to mergers of one optimizer.
+tested. We reduce the tests to mergers of one optimizer. A written
+algorithm tests a given count with at most $n-1$ directed minimum cuts
+on $n$ terminals. Both endpoints and the largest demand can each be
+found with $O(n^2)$ cuts, independently of multiplicity magnitudes.
 Lean checks the one-vertex existence and count tests, including
 the interval property, the maximal count and the integer inequalities
 for the lower endpoint. Its proof constructs a disjoint selection
@@ -428,9 +431,7 @@ By Corollary~\ref{shortcut} it suffices to test \eqref{ordinary}
 on the partitions obtained by merging one subfamily of a single
 maximizer of $d$, with the merged block distinguished. This works
 even when $k<Y-\max d$. The optimizer is for the given demand $k$.
-The reduction leaves up to $2^{|\mathcal R|}-1$ tests. Its purpose
-is to identify a sufficient family, with no polynomial running time
-implied.
+Section~\ref{cuts} shows how to optimize over these mergers.
 \end{proof}
 
 \Needspace{6\baselineskip}
@@ -460,8 +461,126 @@ multiplicities. Convexity now gives the segment property.
 This observation of Claude Fable gives a table of $n(n+3)/2$ integers
 independent of the demand. Its compact size says nothing about the time
 needed to find every entry. The analogous statement for complete type
-counts in the multi-helper case follows from \eqref{rado}. Projection
-to fewer counts can discard integer information.
+counts in the multi-helper case follows from \eqref{rado}. We leave open whether the count of one specified helper always has
+the interval property when more helpers are available.
+
+\Needspace{6\baselineskip}
+\section{Computing the interval with minimum cuts}\label{cuts}
+
+The helper-free case has a long history. Frank, Kir\'aly and Kriesell
+\cite{fkk} proved the partition criterion for disjoint hypertrees.
+Ba\"iou and Barahona \cite[Theorem 7 of the preprint]{bb} give a flow
+algorithm for separating the unmarked partition inequalities. We give
+the additional construction needed to prescribe how many trees use a
+helper. Throughout, $m$ is the number of listed resource types. Their
+multiplicities may be given in binary.
+
+\begin{theorem}[Number of directed minimum cuts]\label{cutbound}
+For $n\ge2$ terminals and one helper, the following bounds suffice.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Task & Cuts\\
+\midrule
+Test a specified $(k,p)$ & $n-1$\\
+Return $[L,U]$ or reject $k$ & $(n+2)(n-1)$\\
+Find the largest $k$ & $n(2n-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each network has $O(n+m)$ nodes and $O(n+m+\sum_e |U_e|)$ arcs.
+The algorithms are strongly polynomial and return counts. Listing
+all the trees can take much longer.
+\end{theorem}
+\begin{proof}
+\emph{One partition objective.}
+Keep $f,w,c$ from the proof of Theorem~\ref{ports}. For $0\le p\le k$
+maximize the left side minus the right side of \eqref{full}.
+With $\mathcal P$ fixed, mark precisely the blocks with $w(B)>p$.
+The maximum violation, possibly negative, is therefore
+\[
+  p-c+\max_{\mathcal P} g_p[\mathcal P],\qquad
+  g_p(B)=f(B)+(w(B)-p)_+ .
+\]
+This score is supermodular. For the clipped term, when both inputs are
+positive use supermodularity of $w$ and clip the intersection from below.
+When only one is positive use monotonicity at the union.
+
+\emph{Inserting a terminal.}
+Let $g$ denote $g_p$ or $f$. Suppose $\mathcal R$ is any optimal
+partition of the terminals already inserted. Add a new terminal $v$.
+Some optimum can be formed by joining $v$ to a subfamily
+$\mathcal A\subseteq\mathcal R$ and leaving the other blocks intact.
+To see this, take a fewest-block optimum on the enlarged set. The
+first paragraph of the proof of Theorem~\ref{bonus}, with zero bonus,
+still works for every old block. That paragraph only requires coverage
+of that block and its own splitting inequality. Hence each old block is
+contained in one new block. Away from the block of $v$ we can undo all
+mergers without loss by optimality on the old set.
+
+Thus it suffices to maximize
+\[
+   g\Big(\{v\}\cup\bigcup\mathcal A\Big)-g[\mathcal A].
+\]
+This is maximum-weight closure \cite{picard}. Give each old block a
+node of cost $g(B)$. For every ordinary resource whose support is already
+present after insertion, offer its multiplicity as profit conditional on
+selecting all old blocks it touches. For $g_p$ add one node of cost $p$
+and offer each present helper resource in the same way, requiring this
+extra node as well. Maximizing over the extra node contributes exactly
+the clipped bonus of the new block. The term $k$ of that block is
+constant. The procedure includes the choice $\mathcal A=\varnothing$.
+
+Connect the source to profit nodes and cost nodes to the sink with
+the indicated capacities. Direct dependency arcs from profits to
+prerequisites, each with capacity exceeding the sum of all finite
+weights. A minimum cut respects dependencies, and its capacity is
+total available profit minus the chosen net profit. Start with one
+terminal, then solve one cut per insertion. This proves the first bound.
+
+\emph{Both endpoints.}
+First maximize $f$ to compute $U$. Reject if $U<0$ or the prescribed
+test at $U$ fails. Otherwise start at $p=0$. Stop at the first
+feasible $p$. At a failed test take any maximizing partition and
+marking. The resulting violation is a line $a-tp$ with
+$t=|\mathcal H|-1$. Since $U$ is feasible and $p<U$, we have
+$1\le t\le n-1$. Jump directly to $\lceil a/t\rceil$. All skipped
+integers fail this same test. If another line is positive there, its
+penalty is strictly smaller than $t$, since it was at most the old
+line at $p$ and now exceeds it. Thus at most $n-1$ jumps and one final
+test suffice. Adding the first two optimizations gives the second bound.
+
+\emph{Maximum demand.}
+For a given $k$, find the largest violation of \eqref{ordinary}.
+After maximizing $f$, let $\mathcal R$ be the resulting partition.
+The subset test holds for every threshold $c$, so the largest violation
+is achieved by merging some nonempty $\mathcal A\subseteq\mathcal R$
+and distinguishing its union. Let $N(\mathcal A)$ count resources
+supported inside that union on their terminal ports which either have
+the helper port or meet multiple blocks of $\mathcal R$. The violation is
+\[
+ d(\mathcal R)-Y+k+N(\mathcal A)-k|\mathcal A|.
+\]
+Charge $k$ per selected block and offer each eligible resource as a
+profit requiring all its blocks. Force one block to the source side
+by a large arc and try every choice of forced block. This takes at
+most $n$ more cuts. This closure formulation of the subset test was
+suggested by Claude Fable.
+
+Start at the total multiplicity divided by $n-1$, rounded down.
+This upper bound counts the resources needed per tree. A violated
+maximizing line $sk-b$ has $1\le s\le n-1$ and $b\ge0$. Drop to
+$\lfloor b/s\rfloor$. Again no feasible value is skipped and a new
+violated maximizing line must have strictly smaller slope. There are
+at most $n$ evaluations in all. Network sizes follow by inspection.
+Capacities and intermediate numbers have polynomial bit length.
+Using shortest augmenting paths bounds the arithmetic work independently
+of capacity magnitudes.
+\end{proof}
+
+The insertion statement, clipped score, elimination of the markings
+and scalar penalty comparison have Lean proofs. The flow reductions
+and the operation counts are written arguments.
 
 \Needspace{6\baselineskip}
 \section{A check on the model}
@@ -503,7 +622,15 @@ enumerates candidate edges, tests connectivity directly and checks
 all markings. Across $59{,}049$ inventories, $58{,}789$ admit a tree
 and $671{,}864$ positive triples occur. It also checks the reduced
 subset test, including $155{,}459$ feasible demands at which the cap
-is strictly active.
+is strictly active. We compare maximum violations for all
+$344{,}602$ choices of optimizing partition, including $44{,}436$
+cases with ties across different block counts.
+
+A separate minimum-cut implementation tests $312$ inventories on two to
+seven terminals, with totals up to $135$ bits long. We compare maximum
+demands, $1{,}399$ interval decisions and $4{,}370$ specified counts with
+direct partition enumeration. All agree, including the violations from
+each tied optimizer. The comparisons use $50{,}091$ directed cuts in all.
 
 For two terminals and two optional vertices we test all $2{,}048$
 subsets of the eleven possible port sets. A direct search over the
@@ -547,6 +674,8 @@ written deductions.
 \begingroup\small\raggedright
 The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-refinement}{\textbf{Refinement of optimal partitions.}} A fewest-block optimizer with superadditive bonuses coarsens any optimizer of the original intersecting-supermodular score.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-insertion}{\textbf{Optimization after a terminal arrives.}} On a larger ground set an optimal partition with the fewest blocks preserves the old optimum up to mergers. After one insertion some optimum only merges blocks into the new terminal.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-clipped}{\textbf{One score for all markings.}} An optimizer of the clipped partition score decides all markings. The clipping preserves intersecting supermodularity for monotone bonuses, and clearing a violated maximizing line forces smaller penalties.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bonus}{\textbf{Simultaneous bonuses.}} If adding a bonus to one block never beats the original optimum, applying all bonuses together cannot beat it.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-local-bonus}{\textbf{Only mergers of a single optimizer are needed.}} \texttt{Partition.\allowbreak{}local\_\allowbreak{}bonus}, \texttt{Partition.\allowbreak{}single\_\allowbreak{}iff\_\allowbreak{}merges}, \texttt{Partition.\allowbreak{}reduced\_\allowbreak{}parameter}. The localized bonus lemma and the equivalence of subset tests and all single-block tests. The resulting parameter theorem covers either active constraint.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-parameter}{\textbf{Largest feasible parameter for all markings.}} The maximum is the minimum of the cap and the slack of an optimizing partition, under the displayed supermodularity and resource hypotheses.
@@ -560,13 +689,14 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-integer-interval}{\textbf{Integral helper counts and endpoint conditions.}} An optimizer yields an integral maximum. Every intermediate count occurs. At or below any attained count the only remaining restrictions come from markings of size at least two.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-port-packing}{\textbf{Spanning tree packings with a choice of pairs and one helper.}} \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}prune}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}packing}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}count}, \texttt{Choice.\allowbreak{}Inventory.\allowbreak{}tree\_\allowbreak{}interval}. An inclusion-minimal connected family defines each tree. The ordinary partition test is equivalent to existence of disjoint resource choices, and the integer helper counts form the stated interval.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-joint-profile}{\textbf{Subset reduction and joint integer feasibility.}} For a fixed inventory, merges of one optimum suffice. Inequalities characterize all demand and helper-count pairs. Integer points between attainable pairs are attained.
-\par\textbf{Written proof.} Fixed-parameter decision for binary multiplicities. Alternative vector proof of the prescribed-set criterion.
+\par\textbf{Written proof.} Directed cuts for prescribed counts and extremal demands. Fixed-parameter decision for binary multiplicities. Alternative vector proof of the prescribed-set criterion.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, proposed localized mergers, the joint demand table and repeated-resource and two-helper tests. Codex proved the reduction for both active constraints, formalized the packing and segment results, and derived the multiple-helper algorithm. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/ports.md}{reading record}.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, proposed localized mergers, the joint demand table, a minimum-cut reduction for a given optimizer and tests with repeated resources, two helpers and tied optimizers. Codex derived the insertion and clipped-score algorithms, the cut bounds and the multiple-helper formulation, and formalized the packing, insertion and segment results. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/ports.md}{reading record}.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
+\small
 
 \begin{thebibliography}{9}
 \bibitem{hs} F. H\"orsch and Z. Szigeti,
@@ -592,5 +722,14 @@ Theorem 1.
 \bibitem{stacs} N. Hastrich and K. Simonov,
 \href{https://doi.org/10.4230/LIPIcs.STACS.2026.51}
 {Structural parameterization of Steiner tree packing}, STACS (2026).
+\bibitem{fkk} A. Frank, T. Kir\'aly and M. Kriesell,
+\href{https://doi.org/10.1016/S0166-218X(02)00463-8}{On decomposing a hypergraph into $k$ connected sub-hypergraphs},
+Discrete Applied Mathematics 131 (2003), 373--383.
+\bibitem{bb} M. Ba\"iou and F. Barahona,
+\href{https://arxiv.org/abs/2111.05699}{On some algorithmic aspects of hypergraphic matroids},
+Discrete Mathematics 346 (2023), 113222.
+\bibitem{picard} J.-C. Picard,
+\href{https://doi.org/10.1287/mnsc.22.11.1268}{Maximal closure of a graph and applications to combinatorial problems},
+Management Science 22 (1976), 1268--1272.
 \end{thebibliography}
 \end{document}

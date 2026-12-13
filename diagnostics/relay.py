@@ -180,7 +180,7 @@ def exponent_diagnostics():
     w = kl(.4,.5)
     if abs(u-2*kl(q,.25))>1e-12 or abs(v-2*kl(.57,.5))>1e-12 or not 0<one<u:
         raise AssertionError("tilt")
-    def score(pairs,den,bits):
+    def score(pairs,den,bits,loss=False):
         # If both links have the same discrete distribution of yields,
         # their minimum has survival function equal to its square.
         if sum(count for _,count in pairs)!=den:
@@ -189,6 +189,8 @@ def exponent_diagnostics():
         for support,count in sorted(pairs):
             numerator += min(1<<bits,support)*count*(2*tail-count)
             tail -= count
+        if loss:
+            numerator = ((den*den)<<bits)-numerator
         return -(log2(numerator)-2*log2(den)-bits)
     samples = []
     for n in (32,128,512,2048):
@@ -205,10 +207,13 @@ def exponent_diagnostics():
         tail = sum(x for _,x in erased[2*n//5:])
         loss_num = (4**n-tail**2)
         err = -(log2(loss_num)-2*n)/n
-        samples.append([n,format(p,'.6f'),format(f,'.6f'),format(err,'.6f')])
-    if max(abs(float(got)-expected) for got,expected in zip(samples[-1][1:],(u,v,w)))>.009:
+        infidelity = score(erased,2**n,(2*n)//5,True)/n
+        if not err <= infidelity+1e-14 <= err+1/n+1e-13:
+            raise AssertionError("infidelity and shortfall")
+        samples.append([n,format(p,'.6f'),format(f,'.6f'),format(err,'.6f'),format(infidelity,'.6f')])
+    if max(abs(float(got)-expected) for got,expected in zip(samples[-1][1:],(u,v,w,w)))>.009:
         raise AssertionError("exponent sample")
-    return {"limit":[format(x,'.8f') for x in (u,v,w)],"one_cut":format(one,'.8f'),
+    return {"limit":[format(x,'.8f') for x in (u,v,w,w)],"one_cut":format(one,'.8f'),
             "type_scores":samples}
 
 

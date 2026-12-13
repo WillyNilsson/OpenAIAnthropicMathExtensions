@@ -197,12 +197,12 @@ private lemma no_merge (g : Finset V → ℝ) (h : Best g Q S)
   have e := card_sdiff_add_card_eq_card hs
   omega
 
-/-- An optimizer of an intersecting-supermodular block score refines any
-fewest-block optimizer after a merge-favouring bonus is added. -/
-theorem optimal_refinement (f b : Finset V → ℝ)
-    (hf : Intersecting f) (hb : MergeBonus b)
-    (hp : Best f P S) (hq : Best (fun A => f A + b A) Q S)
-    (small : ∀ H, Best (fun A => f A + b A) H S → Q.card ≤ H.card) :
+/-- A fewest-block optimum on a larger ground set preserves all the
+blocks of the old optimum, allowing mergers. -/
+theorem nested_refinement {T : Finset V} (f b : Finset V → ℝ)
+    (hf : Intersecting f) (hb : MergeBonus b) (st : S ⊆ T)
+    (hp : Best f P S) (hq : Best (fun A => f A + b A) Q T)
+    (small : ∀ H, Best (fun A => f A + b A) H T → Q.card ≤ H.card) :
     ∀ A ∈ P, ∃ B ∈ Q, A ⊆ B := by
   intro A hA
   let H := Q.filter (fun B => (A ∩ B).Nonempty)
@@ -210,7 +210,11 @@ theorem optimal_refinement (f b : Finset V → ℝ)
   have hit : ∀ B ∈ H, (A ∩ B).Nonempty := fun _ h => (mem_filter.mp h).2
   have cov : A ⊆ region H := by
     intro x hx
-    have mem : x ∈ region Q := by rw [hq.1.2, ← hp.1.2]; exact inside hA hx
+    have mem : x ∈ region Q := by
+      rw [hq.1.2]
+      apply st
+      rw [← hp.1.2]
+      exact inside hA hx
     obtain ⟨B,hB,hxB⟩ := in_region.mp mem
     exact in_region.mpr ⟨B,mem_filter.mpr ⟨hB,x,mem_inter.mpr ⟨hx,hxB⟩⟩,hxB⟩
   obtain ⟨x,hx⟩ := hp.1.1.live A hA
@@ -225,6 +229,81 @@ theorem optimal_refinement (f b : Finset V → ℝ)
   intro v hv
   obtain ⟨C,hC,hvC⟩ := in_region.mp (cov hv)
   exact (card_le_one.mp size C hC B hB) ▸ hvC
+
+/-- An optimizer of an intersecting-supermodular block score refines any
+fewest-block optimizer after a merge-favouring bonus is added. -/
+theorem optimal_refinement (f b : Finset V → ℝ)
+    (hf : Intersecting f) (hb : MergeBonus b)
+    (hp : Best f P S) (hq : Best (fun A => f A + b A) Q S)
+    (small : ∀ H, Best (fun A => f A + b A) H S → Q.card ≤ H.card) :
+    ∀ A ∈ P, ∃ B ∈ Q, A ⊆ B := by
+  exact nested_refinement f b hf hb (Subset.refl _) hp hq small
+
+/-- After inserting one element, an optimum can be found by merging it
+with a subfamily of ANY previous optimum and leaving the rest untouched. -/
+theorem insert_optimum (f : Finset V → ℝ) (hf : Intersecting f)
+    (hp : Best f P S) {v : V} (hv : v ∉ S) :
+    ∃ H ⊆ P, Best f (insert (insert v (region H)) (P \ H)) (insert v S) := by
+  obtain ⟨Q,hq,small⟩ := exists_best f
+    (show parts {insert v S} (insert v S) from
+      ⟨single_good (insert_nonempty _ _),single_region _⟩)
+  have ext : ∀ A ∈ P, ∃ B ∈ Q, A ⊆ B := by
+    refine nested_refinement f (fun _ => 0) hf ?_ (subset_insert v S) hp ?_ ?_
+    · intro H _ _
+      simp
+    · simpa using hq
+    · simpa using small
+  have vn : v ∈ region Q := by rw [hq.1.2]; exact mem_insert_self _ _
+  obtain ⟨B,hB,vB⟩ := in_region.mp vn
+  let H := P.filter (fun A => A ⊆ B)
+  have hs : H ⊆ P := filter_subset _ _
+  have avoid : ∀ A ∈ P, v ∉ A := by
+    intro A hA h
+    exact hv (hp.1.2 ▸ inside hA h)
+  have eq : insert v (region H) = B := by
+    ext x
+    constructor
+    · intro hx
+      rcases mem_insert.mp hx with rfl|hx
+      · exact vB
+      obtain ⟨C,hC,hx⟩ := in_region.mp hx
+      exact (mem_filter.mp hC).2 hx
+    intro hx
+    have xi : x ∈ insert v S := hq.1.2 ▸ inside hB hx
+    rcases mem_insert.mp xi with rfl|xs
+    · exact mem_insert_self _ _
+    obtain ⟨A,hA,hxA⟩ := in_region.mp (show x ∈ region P by rwa [hp.1.2])
+    obtain ⟨C,hC,sub⟩ := ext A hA
+    have eq := hq.1.1.unique C hC B hB x (sub hxA) hx
+    exact mem_insert_of_mem (in_region.mpr ⟨A,mem_filter.mpr ⟨hA,eq ▸ sub⟩,hxA⟩)
+  have rest : region (P \ H) = region (Q.erase B) := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨A,hA,hxA⟩ := in_region.mp hx
+      obtain ⟨hA,hout⟩ := mem_sdiff.mp hA
+      obtain ⟨C,hC,sub⟩ := ext A hA
+      have ne : C ≠ B := fun h => hout (mem_filter.mpr ⟨hA,h ▸ sub⟩)
+      exact in_region.mpr ⟨C,mem_erase.mpr ⟨ne,hC⟩,sub hxA⟩
+    intro hx
+    obtain ⟨C,hC,hxC⟩ := in_region.mp hx
+    obtain ⟨ne,hC⟩ := mem_erase.mp hC
+    have out : x ∉ B := fun h => ne (hq.1.1.unique C hC B hB x hxC h)
+    have xi : x ∈ insert v S := hq.1.2 ▸ inside hC hxC
+    have xs := (mem_insert.mp xi).resolve_left (fun h => out (h.symm ▸ vB))
+    obtain ⟨A,hA,hxA⟩ := in_region.mp (show x ∈ region P by rwa [hp.1.2])
+    exact in_region.mpr ⟨A,mem_sdiff.mpr ⟨hA,fun h => out ((mem_filter.mp h).2 hxA)⟩,hxA⟩
+  have prior := optimum_sub f hp (show P \ H ⊆ P from sdiff_subset)
+  have bound := prior.2 (Q.erase B) ⟨subgood hq.1.1 (erase_subset _ _),rest.symm⟩
+  have valid : parts (P \ H) (region (Q.erase B)) := ⟨prior.1.1,rest⟩
+  have step := replace_parts hq.1 (erase_subset B Q) valid
+  rw [sdiff_erase_self hB] at step
+  have ne : B ∉ P \ H := fun h => avoid _ (mem_sdiff.mp h).1 vB
+  refine ⟨H,hs,?_⟩
+  rw [eq,← singleton_union]
+  refine ⟨step.1,fun M hm => (hq.2 M hm).trans ?_⟩
+  rw [sum_union step.2,sum_singleton,← add_sum_erase _ _ hB]
+  exact add_le_add_right bound _
 
 private def withinBlocks (P : Finset (Finset V)) (B : Finset V) :=
   P.filter (fun A => A ⊆ B)
@@ -365,6 +444,70 @@ The empty marking and arbitrary nonempty markings both matter. -/
 def Feasible (f : Finset V → ℝ) (w : Finset V → ℝ) (S : Finset V) (k c p : ℝ) : Prop :=
   0 ≤ p ∧ p ≤ k ∧ ∀ Q, parts Q S → ∀ H ⊆ Q,
   (∑ A ∈ Q, f A) + (∑ A ∈ H, w A) ≤ c + ((H.card:ℝ) - 1) * p
+
+/-- The exponentially many markings collapse to one partition score. -/
+theorem prescribed_score (f w : Finset V → ℝ) (k c p : ℝ)
+    (pn : 0 ≤ p) (pk : p ≤ k)
+    (opt : Best (fun A => f A + max 0 (w A - p)) P S) :
+    Feasible f w S k c p ↔
+      (∑ A ∈ P, (f A + max 0 (w A - p))) ≤ c - p := by
+  constructor
+  · intro test
+    let H := P.filter (fun A => p < w A)
+    have bound := test.2.2 P opt.1 H (filter_subset _ _)
+    have eq : (∑ A ∈ P, max 0 (w A - p)) = ∑ A ∈ H, (w A - p) := by
+      unfold H
+      rw [sum_filter]
+      apply sum_congr rfl
+      intro A _
+      split
+      · exact max_eq_right (by linarith)
+      · exact max_eq_left (by linarith)
+    rw [sum_add_distrib,eq,sum_sub_distrib,sum_const,nsmul_eq_mul]
+    linarith
+  intro test
+  refine ⟨pn,pk,?_⟩
+  intro Q hQ H hs
+  have bound : (∑ A ∈ H, (w A - p)) ≤ ∑ A ∈ Q, max 0 (w A - p) := by
+    refine le_trans (b := ∑ A ∈ H, max 0 (w A - p)) (sum_le_sum fun i _ => le_max_right _ _) ?_
+    exact sum_le_sum_of_subset_of_nonneg hs (fun i _ _ => le_max_left _ _)
+  have limit := (opt.2 Q hQ).trans test
+  rw [sum_sub_distrib,sum_const,nsmul_eq_mul] at bound
+  rw [sum_add_distrib] at limit
+  linarith
+
+/-- Adding a clipped monotone supermodular score preserves intersecting
+supermodularity. This permits successive insertion for a prescribed count. -/
+theorem clipped_score (f w : Finset V → ℝ) (p : ℝ) (hf : Intersecting f)
+    (hw : Intersecting w) (mono : Monotone w) :
+    Intersecting (fun A => f A + max 0 (w A - p)) := by
+  intro A B ne
+  dsimp only
+  have fa := hf A B ne
+  have wa := hw A B ne
+  have left : w A ≤ w (A ∪ B) := mono subset_union_left
+  have right : w B ≤ w (A ∪ B) := mono subset_union_right
+  have u := le_max_right (0:ℝ) (w (A ∪ B) - p)
+  have i := le_max_right (0:ℝ) (w (A ∩ B) - p)
+  have un := le_max_left (0:ℝ) (w (A ∪ B) - p)
+  have inn := le_max_left (0:ℝ) (w (A ∩ B) - p)
+  rcases le_total 0 (w A - p) with a|a <;> rcases le_total 0 (w B - p) with b|b
+  · rw [max_eq_right a,max_eq_right b]
+    linarith
+  · rw [max_eq_right a,max_eq_left b]
+    linarith
+  · rw [max_eq_left a,max_eq_right b]
+    linarith
+  · rw [max_eq_left a,max_eq_left b]
+    linarith
+
+/-- If a maximizing violated inequality is cleared by increasing the
+parameter, every remaining violation has a strictly smaller penalty. -/
+theorem penalty_drop (a b s t p q : ℝ) (inc : p < q)
+    (best : b - t*p ≤ a - s*p) (clear : a - s*q ≤ 0)
+    (failed : 0 < b - t*q) : t < s := by
+  by_contra! h
+  nlinarith [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr inc.le)]
 
 private lemma bound_at_slack (f : Finset V → ℝ) (w : Finset V → ℝ) (c p : ℝ)
     (hf : Intersecting f) (hw : Resource w)
@@ -572,6 +715,37 @@ theorem port_parameter (S : Finset V) (hS : S.Nonempty)
     have u := internal_supermodular j t b hb A B
     rw [disjoint_iff_inter_eq_empty.mp dis, internal_zero j t b ht, add_zero] at u
     exact u
+
+/-- With nonnegative rewards for containing fixed supports and arbitrary
+single-vertex costs there is a largest maximizing set. Every permutation
+preserving the objective fixes that same maximizer. -/
+theorem symmetric_closure [Fintype V] (e : Finset E) (s : E → Finset V) (w : E → ℝ)
+    (hw : ∀ i ∈ e, 0 ≤ w i) (cost : V → ℝ) :
+    let gain := fun A => internal e s w A - ∑ x ∈ A, cost x
+    ∃ B, (∀ A, gain A ≤ gain B) ∧ (∀ A, gain A = gain B → A ⊆ B) ∧
+      ∀ σ : V ≃ V, (∀ A, gain (A.map σ.toEmbedding) = gain A) →
+        B.map σ.toEmbedding = B := by
+  intro gain
+  obtain ⟨S,_,best⟩ := exists_max_image (univ : Finset (Finset V)) gain univ_nonempty
+  have maxS : ∀ A, gain A ≤ gain S := fun A => best A (mem_univ _)
+  let opts := (univ : Finset (Finset V)).filter (fun A => gain A = gain S)
+  have incl (A) : A ∈ opts ↔ gain A = gain S := by simp [opts]
+  obtain ⟨B,hB,hmax⟩ := exists_max_image opts card ⟨S,(incl S).mpr rfl⟩
+  have eq := (incl B).mp hB
+  have largest : ∀ A, gain A = gain B → A ⊆ B := by
+    intro A h
+    have big : gain (A ∪ B) = gain S := by
+      have sub : gain A + gain B ≤ gain (A ∪ B) + gain (A ∩ B) := by
+        unfold gain
+        have modl : (∑ x ∈ A ∪ B, cost x) + (∑ x ∈ A ∩ B, cost x) =
+            (∑ x ∈ A, cost x) + (∑ x ∈ B, cost x) := sum_union_inter
+        linarith [internal_supermodular e s w hw A B]
+      exact le_antisymm (maxS _) (by linarith [maxS (A ∩ B)])
+    have sz := hmax (A ∪ B) ((incl _).mpr big)
+    exact union_eq_right.mp (eq_of_subset_of_card_le subset_union_right sz).symm
+  refine ⟨B,fun A => (maxS A).trans_eq eq.symm,largest,?_⟩
+  intro σ perm
+  exact eq_of_subset_of_card_le (largest _ (perm B)) (by simp)
 
 end
 end Extensions.Partition

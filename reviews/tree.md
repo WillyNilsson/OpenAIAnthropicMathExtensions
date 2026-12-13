@@ -30,3 +30,15 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **New test.** Fable suggested mixing one flat and one nonflat leaf. We followed the exact quantile through every length from 256 through 65,536. The residual after the predicted half-log correction spans about 1.31 bits. The proposed estimate of a band about one bit wide was only approximate.
 
 The request SHA-256 was `136691da0d533c312e55ccad5075fd7e967eb6afcb069ed4f59441fc32f2c2e1`. The GitHub archive for the round was artifact 16671823302, with SHA-256 `4edfecb28edeca83afb71505b681f73b905ce8de445ae360e78304eb28a6a3e3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/tree.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable found an omitted justification for flat edges in the commuting achievability argument. We added the support proof by domination and partial trace, and described how to pad the finite slice lists correctly. The root condition is unchanged. With no root system it can only hold for flat spectra.
+
+Fable proved the independent-edge factorization by contracting the state at a leaf. Codex extended this to products of connected pieces meeting at articulation vertices, using the product of support projections at the interface. This also extends the logarithmic correction beyond the class admitting a single commuting root.
+
+Fable proposed testing the label law with probabilities 1/2, 1/4 and 1/4 and predicted a price gap of about five to nine at 4096 copies. Codex derived a two-layer exchange lemma, a disjointness-graph bound, and an independent price certificate using symmetry. The measured integer difference is seven. We also checked the smaller examples, including 256 copies where the price bound alone misses by one. The general symmetry lemma is in Lean. The exchange and spectral arguments are written and the integer calculations are in Python.
+
+The request SHA-256 was `3f35a10d04e52580093c3430650e05517486c443d0c6fffa15ec3a3afedb7c13`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

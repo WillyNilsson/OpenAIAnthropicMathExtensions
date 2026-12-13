@@ -1,5 +1,7 @@
 import datetime as dt
 import unittest
+import json
+from copy import deepcopy
 from tools import editions as e
 from tools import referee as r
 
@@ -83,3 +85,35 @@ class Editions(unittest.TestCase):
         self.refs[e.slot(2)]='0'*40
         with self.assertRaises(ValueError):
             self.open()
+
+    def test_scoped_premises(self):
+        packets = dict(e.packet_list("all"))
+        for key,req in packets.items():
+            body = json.loads(req["messages"][0]["content"])
+            self.assertIn("Do not reject",req["system"])
+            self.assertIn("precise unsupported step",req["system"])
+            self.assertNotIn("tools",req)
+            self.assertIn("status",body["research_context"]["records"])
+            self.assertIn("title = {",body["bibliography"])
+            self.assertEqual("upstream_ledger" in body,key in {"arrays","entropy"})
+            if key=="arrays":
+                sources = body["upstream_ledger"]["application_sources"]
+                self.assertIn("schoenfeldBoundStrict_iff_riemannHypothesis.mpr",
+                              sources["bridges/primes/CertifiedAlphabet.lean"])
+                self.assertIn("rho",body["research_context"]["records"])
+            if key=="entropy":
+                records = body["research_context"]["records"]
+                self.assertIn("schanuel",records)
+                self.assertIn("algebraicIndependent_logarithms",records["logarithms"]["statement"])
+                self.assertIn("LogApplication.capacityVariance",body["upstream_ledger"]["checks"])
+            if key=="rectangles":
+                self.assertIn("excludes",body["research_context"]["records"]["arithmetic"]["limits"])
+
+    def test_unpinned_context_is_rejected(self):
+        db = json.loads((e.ROOT/"research/review-context.json").read_text(encoding="utf-8"))
+        for url in ["https://github.com/x/y/blob/main/unpinned", "https://arxiv.org/abs/test?key=1",
+                    "file:///tmp/body","https://example.net/test"]:
+            changed = deepcopy(db)
+            changed["research"]["status"]["sources"][0]["url"] = url
+            with self.assertRaises(ValueError):
+                e.review_context(changed,"tree")
