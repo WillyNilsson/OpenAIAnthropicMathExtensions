@@ -65,8 +65,97 @@ def check(n, sizes):
             "connected": nonempty, "positive_instance_k_p_triples": feasible}
 
 
+def repeated():
+    """Independent check with zero, one or two copies per pair and triple.
+    Use bit masks for port sets, mixed radix for inventories and a
+    separate connectivity search for the realizable single-tree moves.
+    """
+    from itertools import combinations_with_replacement, product
+    labels = [u for u in range(1,16) if u.bit_count() in (2,3)]
+    def is_move(indices, vertices):
+        available = [[pair for pair in labels if pair.bit_count()==2 and
+                      pair & vertices == pair and pair & labels[i] == pair] for i in indices]
+        for edges in product(*available):
+            reached = 1
+            for _ in edges:
+                for edge in edges:
+                    if reached & edge:
+                        reached |= edge
+            if reached == vertices:
+                return True
+        return False
+
+    stride = 11
+    moves = []
+    for helper in (0,1):
+        for ix in combinations_with_replacement(range(len(labels)),2+helper):
+            if ix.count(ix[0]) > 2 or not is_move(ix,15 if helper else 7):
+                continue
+            mask = sum((1 << (2*i+ix.count(i)-1)) for i in set(ix))
+            moves.append((mask,sum(3**i for i in ix),stride+helper))
+
+    # Blocks in each partition are nonempty disjoint bit sets.
+    partitions3 = ((7,), (1,6), (2,5), (3,4), (1,2,4))
+    constraints = []
+    for Q in partitions3:
+        for mark in range(1 << len(Q)):
+            outside = []
+            for i,t in enumerate(labels):
+                blocks = [B for j,B in enumerate(Q) if t & 8 == 0 or (mark >> j)&1]
+                if not any((t&7) & B == (t&7) for B in blocks):
+                    outside.append(i)
+            r,s = len(Q),mark.bit_count()
+            allowed = [sum(1 << (k*stride+p) for k in range(11) for p in range(k+1)
+                           if (k-p)*(r-1)+p*(r-s) <= total) for total in range(21)]
+            constraints.append((Q,mark,outside,allowed))
+    all_demands = sum(1 << (k*stride+p) for k in range(11) for p in range(k+1))
+    dp = []
+    hits,attached,active,ties=0,0,0,0
+    for state,values in enumerate(product(range(3),repeat=len(labels))):
+        c = values[::-1]
+        on = sum(((1 << a)-1) << (2*i) for i,a in enumerate(c))
+        ans = 1
+        for need,step,shift in moves:
+            if on & need == need:
+                ans |= dp[state-step] << shift
+        dp.append(ans)
+        possible = all_demands
+        single = {}
+        zero = {}
+        for Q,mark,outside,allowed in constraints:
+            total = sum(c[i] for i in outside)
+            possible &= allowed[total]
+            if mark == 0:
+                zero[Q] = total
+            if mark.bit_count()==1:
+                single[Q,Q[mark.bit_length()-1]]=total
+        if possible != ans:
+            raise AssertionError(("multiset",c,ans,possible))
+        hits += ans.bit_count()-1
+        attached += ans>1
+        # The zero-marking capacity is x(P)+Y. Maximizing d(P)
+        # is equivalent to minimizing its residual at demand k.
+        for k in range(1,1+sum(c)//2):
+            R = min(partitions3,key=lambda Q:zero[Q]-k*(len(Q)-1))
+            slack = zero[R]-k*(len(R)-1)
+            expect = bool(ans & (((1<<(k+1))-1) << (stride*k)))
+            passed = True
+            for h in range(1,len(R)+1):
+                for H in combinations(R,h):
+                    B = sum(H)
+                    merged = tuple(sorted([B]+[x for x in R if x not in H]))
+                    if single[merged,B] < k*(len(merged)-1):
+                        passed=False
+            if expect != passed:
+                raise AssertionError(("subsets",c,k,slack,R))
+            active += passed and k<slack
+            ties += passed and k==slack
+    return {"terminals":3,"instances":len(dp),"moves":len(moves),"connected":attached,
+            "positive_instance_k_p_triples":hits,"strict_cap_cases":active,"ties":ties}
+
+
 def run():
-    return {"exhaustive":[check(3,(2,3,4)),check(4,(3,5))]}
+    return {"exhaustive":[check(3,(2,3,4)),check(4,(3,5))],"repeated":repeated()}
 
 
 if __name__ == "__main__":

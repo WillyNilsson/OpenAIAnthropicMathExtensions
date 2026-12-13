@@ -191,8 +191,113 @@ def spread():
     return cases
 
 
+def stress():
+    """Analytic compression by symmetry permits tests at very large d.
+    All numbers in this check are diagnostics, including the grid search."""
+    r = 0.796812130020020
+    corr = log(r)+2*(1-r)
+    checked = 0
+    close = []
+    for m in (11,14,20,40,100,500):
+        d = 2**m
+        for n in (d-1,d):  # d outputs or d inputs
+            for offset in (-.06,-.01,0,.01,.06):
+                a = r+offset
+                L = log(d)
+                D0 = a*log(n*a)+(1-a)*log((1-a)*n/(n-1))
+                J0 = a*log(n*a)**2+(1-a)*log((1-a)*n/(n-1))**2
+                k = L+corr-3
+                limit = L+corr-1+k/(k-1)*exp(4/k)
+                for c in (1e-6,.1,1.,.5*L,r*L):
+                    # Adjust the signal if the chosen capacity exceeds its mean.
+                    alpha = max(a,c/log(n)+log(2)/log(n)) if c>D0 else a
+                    if alpha>=1:
+                        continue
+                    D = alpha*log(n*alpha)+(1-alpha)*log((1-alpha)*n/(n-1))
+                    J = alpha*log(n*alpha)**2+(1-alpha)*log((1-alpha)*n/(n-1))**2
+                    s = c/D
+                    require(0<s<=1+1e-13 and abs(s*D-c)<1e-10)
+                    require(s*J<=limit*c+1e-10)
+                    checked += 1
+                if n==d-1 and offset==0:
+                    close.append(format(L*(J0/D0-L-corr),'.7f'))
+    require(abs(float(close[-1])-4*(1-r))<.003)
+    return {"high_signal_cases":checked,"scaled_correction":close,
+            "limit":format(4*(1-r),'.7f')}
+
+
+def asymmetric():
+    """Test the net-moment identity and both entropy charges. Append a
+    two-row asymmetric channel, splitting labels into two likelihood classes
+    (right signal and wrong signal) to avoid materializing large matrices."""
+    r = .796812130020020
+    corr = log(r)+2*(1-r)
+    count = 0
+    def phi(t):
+        return t*log(t)-t+1 if t else 1.
+    for m in (24,50,100):
+        n = 2**m
+        L = log(2*n)
+        lam = L+corr-1
+        k = lam-6
+        for alpha in (.3,r,.95):
+            for signal in (.22,.8,1.):
+                for a in (.05,.3,.85):
+                    t = (1-a)**((1-a)/a)
+                    w = t/(1+a*t)
+                    P = [1-w,w]
+                    Q = [1-w*a,w*a]
+                    W = [[1.,0.],[1-a,a]]
+                    C = log(1+a*t)+signal*(alpha*log(n*alpha)+(1-alpha)*log(n*(1-alpha)/(n-1)))
+                    require(lam >= 4+8/C)
+                    row_moments, retained, losses = [0.,0.],[0.,0.],[0.,0.]
+                    net = charged = J = 0.
+                    for y in range(2):
+                        for flag in (0,1):
+                            q = Q[y]*(signal if flag else 1-signal)
+                            if q==0:
+                                continue
+                            options = ([(1/n,n*alpha),(1-1/n,(1-alpha)*n/(n-1))]
+                                       if flag else [(1.,1.)])
+                            cells = [(x,mass,t0*W[x][y]/Q[y]) for x in range(2)
+                                     for mass,t0 in options]
+                            z = fsum(P[x]*mass*t1 for x,mass,t1 in cells if t1<exp(k))
+                            z = min(z,1.)
+                            b = 1-z
+                            h = -z*log(z)/b if 0<z<1 else (1. if z==1 else 0.)
+                            A = z*log(z)**2/b**2 if 0<z<1 else (1. if z==1 else 0.)
+                            for x,mass,value in cells:
+                                prob = q*mass*value
+                                ell = log(value) if value else 0.
+                                row_moments[x] += prob*ell
+                                J += P[x]*prob*ell**2
+                                high = ell>=k
+                                low = 0. if high else value
+                                if z:
+                                    tangent = z*log(z)*(log(z)-lam)+(low-z)*(
+                                        log(z)**2+(2-lam)*log(z)-lam)
+                                    atom = low*ell*(ell-lam)
+                                    losses[x] += q*mass*(tangent-atom)
+                                if high:
+                                    require(b>0)
+                                    mu = prob*(ell-h)
+                                    retained[x] += mu
+                                    net += P[x]*(mu*(ell-lam+h)+prob*A)
+                                    charged += P[x]*mu*(ell-L-log(b))
+                    loss = fsum(px*d for px,d in zip(P,losses))
+                    charge = fsum(px*C*phi(rx/C) for px,rx in zip(P,retained))
+                    require(abs(J-lam*C-net+loss)<1e-8)
+                    require(charged<=charge+1e-8)
+                    for x in range(2):
+                        require(abs(row_moments[x]-C)<1e-9)
+                        require(C*phi(retained[x]/C)<=losses[x]+2*C/(k-1)**2+1e-8)
+                    count += 1
+    return count
+
+
 def run():
-    return {"asymptotics":asymptotic_table(),"matrix_trace_pairs":projected_operators(),
+    return {"stress":stress(), "asymmetric_products":asymmetric(),
+            "asymptotics":asymptotic_table(),"matrix_trace_pairs":projected_operators(),
             "balanced_channels":tests_of_bounds(), "two_optimal_input_laws":spread()}
 
 

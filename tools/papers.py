@@ -23,8 +23,8 @@ def appendix(data, note):
     item = data["registry"]["papers"][note]
     proof = data["registry"]["claims"]
     lean = [k for k in item["claims"] if proof[k]["kind"] == "lean"]
-    space = 10 if len(lean) >= 6 else 29
-    body = [r"\Needspace{" + str(space) + r"\baselineskip}", r"\section*{Evidence and scope}", r"\begingroup\small"]
+    space = 30 if note == "ports" else 10 if len(lean) >= 6 else 29
+    body = [r"\Needspace{" + str(space) + r"\baselineskip}", r"\section*{Evidence and scope}", r"\begingroup\small\raggedright"]
     if lean:
         body.append("The following parts have been checked in Lean. Links lead to the "
                     "exact types printed by Lean and the corresponding sources.")
@@ -39,8 +39,12 @@ def appendix(data, note):
             items = ", ".join(desc)
             if len(desc) > 1:
                 items = items.replace(".", r".\allowbreak{}").replace(r"\_", r"\_\allowbreak{}")
+            # The dense packing proof has many intermediate definitions.
+            # Keep full signatures one click away and name the key targets here.
+            if note == "ports" and k not in ("port-packing", "local-bonus", "prescribed"):
+                items = ""
             body += [r"\par\href{" + URL + "/blob/main/docs/theorems.md#claim-" + k + r"}{\textbf{" +
-                     safe(c["title"]) + r".}} " + items + ". " + safe(c["scope"])]
+                     safe(c["title"]) + r".}} " + (items + ". " if items else "") + safe(c["scope"])]
     else:
         body.append("The arguments in this note are written proofs. No theorem in this "
                     "note has been checked end to end by a proof assistant.")
@@ -65,7 +69,8 @@ def appendix(data, note):
     elif review.is_file():
         body.append(r"See the \href{" + URL + "/blob/main/reviews/" + note +
                     ".md}{reading record} for Claude feedback and our assessment.")
-    body += ["This research note makes no claim of peer review or priority.", r"\endgroup"]
+    body += ["This research note makes no claim of peer review or priority.", r"\par\endgroup",
+             r"\Needspace{12\baselineskip}"]
     return "\n".join(body) + "\n\n"
 
 
@@ -101,6 +106,15 @@ def assemble(data):
         modules = {data["audit"][thm]["module"].replace(".", "/") + ".lean"
                    for claim in item["claims"]
                    for thm in data["registry"]["claims"][claim].get("formal", [])}
+        pending = list(modules)
+        while pending:
+            path = pending.pop()
+            for dep in re.findall(r"^import (Extensions\.[A-Za-z0-9.]+)$",
+                                  (ROOT/path).read_text(encoding="utf-8"),re.MULTILINE):
+                other = dep.replace(".", "/") + ".lean"
+                if other not in modules:
+                    modules.add(other)
+                    pending.append(other)
         records[key] = {"assembled_tex_sha256": sha(doc), "note_sha256": data["sources"][key],
                         "modules": {path: data["lean"]["inputs"][path] for path in sorted(modules)},
                         "diagnostics": {k: sha(ROOT/"diagnostics"/(k + ".py")) for k in item["checks"]}}

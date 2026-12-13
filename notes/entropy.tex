@@ -7,8 +7,9 @@ classification from independence of the prime logarithms. We also
 derive independence of capacity and dispersion for every Z-channel
 whose success probability is the reciprocal of an integer at least
 three. Lean checks the coin dichotomy and the channel moment
-implication from the indicated input. The optimization over input
-laws is a written argument. A broader classification for algebraic
+implication from the indicated input. A separate Lean source build
+supplies that input. The degree column, the optimization over input
+laws and a joint rank formula are written arguments. A broader classification for algebraic
 parameters uses stronger stated hypotheses. We distinguish several
 consequences of the classical Gelfond--Schneider theorem.
 \end{abstract}
@@ -45,7 +46,11 @@ $\log p$ of the \emph{odd} primes are algebraically independent.
 Indeed take $\ln 2$ as a further variable, clear the denominators of
 a putative relation, and specialize that variable to one to see that
 the cleared polynomial was nonzero. The same argument applies to
-any independent logarithm coordinates including $\ln2$. A collection
+any independent logarithm coordinates including $\ln2$. In the actual
+Lean types the supplied family is indexed by the primes together with one
+extra coordinate for $\pi$. The proofs use only prime coordinates.
+The portable premise is therefore stronger than the prime-only
+assumption sufficient in the written argument. A collection
 of affine forms in independent variables has transcendence degree
 equal to the rank of its linear parts. To see this, extend a basis
 of those parts to an invertible linear change of coordinates.
@@ -172,7 +177,10 @@ The information density minus $\log Q$ takes values
 $0,\log b,-\log t$ on the events $(0,0),(1,0),(1,1)$ respectively.
 Its mean is zero conditional on either input. Equivalently the two
 row divergences agree, or the derivative of the mutual information
-vanishes. This proves optimality and the capacity formula. The second
+vanishes. Equivalently, if $q_*$ is the displayed output law, any
+input with output law $q'$ has mutual information $\log Q-D(q'\Vert q_*)$,
+by expanding the row divergences. This proves optimality and the
+capacity formula, with equality only at $w_*$. The second
 moment is $w_*(b+a\beta^2)(\log b)^2$, giving \eqref{z}.
 
 \begin{theorem}[Reciprocal-integer channels]\label{recip}
@@ -196,6 +204,71 @@ $-\log(1-aw_*)$, $\log b-\log(1-aw_*)$ and $-\log w_*$
 with their actual channel probabilities. The Lean statement identifies
 their moments and checks independence at the displayed input law.
 The preceding concavity argument identifies that law as the optimizer.
+
+\subsection{Joint rank and a relation between the two models}
+
+\begin{theorem}[Joint valuation rank]\label{joint}
+Consider finitely many reduced rational coins and finitely many
+Z-channels with $a=1/(k+1)$ for integers $k\ge1$. For each coin
+use the two rational arguments $N/u,v/u$. For each channel use
+$Q,b$ from \eqref{z}. Form the matrix of their prime valuations,
+one row per argument and one column per odd prime dividing any
+numerator or denominator. Under prime-logarithm independence,
+the transcendence degree of all the entropy--variance and
+capacity--dispersion pairs together is the rank of this matrix.
+\end{theorem}
+\begin{proof}
+Before the moment transformations the observables are affine
+forms in the independent odd-prime logarithms in bits. Their joint
+degree is the rank. Passing to each pair of moments generates a
+subfield of this field. Conversely, for a coin one recovers $\mu$
+by a square root and then $\lambda$ by an affine operation.
+For a channel the optimizer $w_*$ is rational, the capacity is
+already $\log Q$ and one recovers $\log b$ by a square root.
+Thus the larger field is algebraic over the smaller one. This remains
+true for zero variance.
+\end{proof}
+
+For example, the coins $1/6$ and $1/10$ each give an independent
+pair, yet the four numbers together have degree only two.
+Writing $H_1,H_2$ for the two entropies, elimination gives the
+unconditional relation
+\[
+ V(1/6)=\frac5{36}
+ \left(2(H_2-1)+\frac{18}{5}(H_1-1)\right)^2 .
+\]
+Indeed $H_2=1+\log5-(9/5)\log3$. The relation and the stacked
+valuation calculation were suggested by Claude Fable.
+
+Now set the coin probability equal to the channel parameter
+$1/(k+1)$, $k\ge2$. The four quantities obey
+\begin{equation}\label{cross}
+ \left(\frac{V_Z}{w_*k}-H^2-\frac Vk\right)^2
+                  =4H^2\frac Vk .
+\end{equation}
+This follows by writing $x=(\log k)/(k+1)$. Then $V=kx^2$ and
+$\log b=x-H$. If both $k$ and $k+1$ have odd prime divisors,
+the degree is exactly three. Indeed $k$, $k+1$ and
+$(k+1)^{k+1}+k^k$ have disjoint prime supports and each has an
+odd prime. If one of the first two is a power of two, the degree is
+two.
+
+There are infinitely many such four-tuples with joint degree exactly
+three per parameter. To construct them, take $P$ to be the product
+of the odd primes used at previous steps, initially one. Set
+\[
+                   k=P(4P+1)(4P-1)^{e},
+          \qquad e=\begin{cases}0&P\equiv1\pmod4,\\
+                                1&P\equiv3\pmod4.\end{cases}
+\]
+Then $k\equiv1\pmod4$. There is a new odd prime in $4P+1$,
+another in $(k+1)/2$ and a third in $(k+1)^{k+1}+k^k$.
+The last two integers are coprime to $P$ since each old prime
+divides $k$. The three new columns are disjoint among the three
+arguments within this step. Block triangularity now gives degree
+$3j$ after $j$ steps, while \eqref{cross} holds at every step.
+
+\subsection{Beyond rational log arguments}
 
 \begin{theorem}[Algebraic transition probabilities]\label{zclass}
 Let $a\in(0,1)$ be algebraic. For rational $a$ assume (L)
@@ -375,16 +448,21 @@ Of $19{,}947$ Z-channel parameters tested, $255$ had rational $t$ and
 eight had rational $\log b$. A separate 78-digit computation of row
 divergences and information density checks \eqref{z} to absolute
 tolerance $10^{-65}$ on 129 examples, including ten irrational
-algebraic parameters. These are consistency checks only.
+algebraic parameters. We also check the joint ranks for six lists of
+coins and the common-parameter identity at 765 rational substitutions
+for the formal logarithms. These are consistency checks only.
 
 The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/bridges/logarithms}
-{source composition} targets the $1/6$ result with the prime
-logarithms. The
-\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49068913327}
-{combined Lean 4.34.1 build} proved the claim at $1/6$ with only the
-three standard axioms and replayed the application against its compiled
-imports. The general coin equivalence and reciprocal-integer channel
-moments also compile as portable implications. The remaining
+{source composition} uses the pinned proof of joint independence
+of $\pi$ and the prime logarithms. The
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49100121422}
+{combined Lean 4.34.1 build} applied it to
+\texttt{LogApplication.coins} and \texttt{LogApplication.reciprocalZ}.
+Both applications list only the three standard axioms and were replayed
+against their compiled imports. The coin statement is the equivalence
+with the exceptional set. The channel result concerns the two moments
+at $w_*$. The degree statements, the optimizing property and
+Theorem~\ref{joint} are written arguments. The remaining
 Z-channel classification and joint independence theorem are written
 deductions using the indicated inputs. In
 particular, statistical independence of random variables is distinct

@@ -5,7 +5,7 @@
       "issue": 1,
       "title": "Tree entanglement costs beyond the entropy rate",
       "short": "Tree entanglement costs",
-      "subtitle": "Simultaneous Schmidt ranks and a joint Gaussian limit",
+      "subtitle": "Simultaneous tree ranks, Gaussian fluctuations and a logarithmic correction",
       "area": "Quantum information",
       "checks": [
         "tree"
@@ -17,14 +17,17 @@
         "tree-rank",
         "tree-window",
         "tree-rate",
+        "tree-third",
         "tree-labels"
-      ]
+      ],
+      "claude_contribution": "proposed the equal-label logarithmic term and its binomial proof, the fixed-supply counterexample and additional numerical checks. Codex derived the general commuting-marginal result.",
+      "reviewed_commit": "2696045d75d055338aebb1593fe041aa55b57834"
     },
     "relay": {
       "issue": 2,
-      "title": "Packing trees with one optional vertex",
-      "short": "Packing trees with one helper",
-      "subtitle": "Integer relay counts, secret keys and GHZ distribution",
+      "title": "Tree packings and GHZ fidelity with one helper",
+      "short": "GHZ fidelity with one helper",
+      "subtitle": "An integer interval, an exact exponent and the Gaussian critical window",
       "area": "Combinatorics and information theory",
       "checks": [
         "relay"
@@ -32,31 +35,47 @@
       "claims": [
         "mixed",
         "port-parameter",
+        "port-packing",
         "one-helper",
         "key",
         "ghz",
+        "ghz-exponent",
+        "ghz-window",
+        "ghz-loss",
         "price"
-      ]
+      ],
+      "claude_contribution": "supplied the partial-marking counterexample and pressed for a precise coherent-type converse. Codex derived the flagged exponent, critical window and variance optimization.",
+      "reviewed_commit": "2696045d75d055338aebb1593fe041aa55b57834"
     },
     "ports": {
       "issue": 3,
       "title": "Packing trees when each resource offers a choice of pairs",
       "short": "Trees with selectable pairs",
-      "subtitle": "A partition inequality for one optional vertex",
+      "subtitle": "A formally checked one-helper theorem and an algorithm for several helpers",
       "area": "Combinatorial optimization",
       "checks": [
-        "ports"
+        "ports",
+        "relay"
       ],
       "claims": [
         "refinement",
         "bonus",
+        "local-bonus",
         "parameter",
         "support",
         "port-parameter",
-        "rado",
+        "deletion",
+        "components",
+        "super-count",
+        "prescribed",
+        "marked",
+        "integer-interval",
         "port-packing",
-        "fixed-optional"
-      ]
+        "fixed-optional",
+        "rado"
+      ],
+      "claude_contribution": "suggested testing mergers of one optimizer, identified missing quantifiers and proposed repeated-resource checks. Codex extended the reduction to both regimes and proved the packing theorem in Lean.",
+      "reviewed_commit": "2696045d75d055338aebb1593fe041aa55b57834"
     },
     "rectangles": {
       "issue": 4,
@@ -124,12 +143,13 @@
         "valuations",
         "coins",
         "reciprocal",
+        "joint-log",
         "binary-laws",
         "zchannel",
         "zfamily"
       ],
-      "claude_contribution": "corrected the first independent example, proposed the Gelfond-Schneider deductions and isolated the reciprocal-integer Z-channel family. Codex developed the general Lean proofs.",
-      "reviewed_commit": "2696045d75d055338aebb1593fe041aa55b57834"
+      "claude_contribution": "corrected the first independent example and proposed the Gelfond-Schneider reductions, reciprocal channels, the joint coin rank formula and the 1/6 and 1/10 example. Codex derived the mixed-family relation and implemented the general Lean proofs.",
+      "reviewed_commit": "e5062b49604c0ff69170c0f6523645a67adb8201"
     },
     "dispersion": {
       "issue": 7,
@@ -146,10 +166,13 @@
         "optimal-fraction",
         "kl-bucket",
         "classical-dispersion",
+        "net-correction",
         "dispersion-gap",
         "quantum-dispersion",
         "joint-dispersion"
-      ]
+      ],
+      "claude_contribution": "identified the explicit finite estimate and derived the lower expansion with coefficient 4(1-a*). Codex proved the matching upper expansion and implemented the stress tests.",
+      "reviewed_commit": "cb0b747105afd1d92123d13785fc58aab59ad4ea"
     }
   },
   "claims": {
@@ -231,9 +254,9 @@
       "kind": "partial",
       "uses": [
         "mixed",
-        "port-parameter"
+        "port-packing"
       ],
-      "scope": "The upper endpoint inequalities follow from the selectable-pair formalization. Matroid union, the tree interpretation and integrality are written."
+      "scope": "The connected-pair theorem applies to ordinary graph edges by regarding their endpoints as their only ports. That identification and the separate argument via matroid union are written."
     },
     "key": {
       "title": "Single trusted helper achieves the partition bound by packing",
@@ -244,12 +267,12 @@
       "scope": "Independent uniform edge bits, authenticated public discussion, no secrecy from the helper."
     },
     "ghz": {
-      "title": "Exact deterministic GHZ yield and overlap bounds with one relay",
+      "title": "Deterministic GHZ yield and two fidelity bounds",
       "kind": "written",
       "uses": [
         "one-helper"
       ],
-      "scope": "Grouped overlap from Shekhar and Elkouss, with a proof specialized to flat edges and a coherent type reduction for pure edges."
+      "scope": "Flat entangled inputs, one optional vertex and a complete instrument. Fidelity bounds differ by less than a factor two."
     },
     "price": {
       "title": "Cheapest-tree price and fidelity exponent",
@@ -275,6 +298,16 @@
       ],
       "scope": "If adding a bonus to one block never beats the original optimum, applying all bonuses together cannot beat it."
     },
+    "local-bonus": {
+      "title": "Only mergers of a single optimizer are needed",
+      "kind": "lean",
+      "scope": "The localized bonus lemma and the equivalence of subset tests and all single-block tests. The resulting parameter theorem covers either active constraint.",
+      "formal": [
+        "Extensions.Partition.local_bonus",
+        "Extensions.Partition.single_iff_merges",
+        "Extensions.Partition.reduced_parameter"
+      ]
+    },
     "parameter": {
       "title": "Largest feasible parameter for all markings",
       "kind": "lean",
@@ -299,24 +332,94 @@
       ],
       "scope": "Given the one-block tests, Lean derives the greatest parameter in the full family of real inequalities for nonnegative weights."
     },
+    "deletion": {
+      "title": "A finite independent representative criterion",
+      "kind": "lean",
+      "scope": "For a nonincreasing integer supermodular deficit the deletion argument gives a feasible subfamily using each owner at most once.",
+      "formal": [
+        "Extensions.Choice.one_deletion",
+        "Extensions.Choice.choose"
+      ]
+    },
+    "components": {
+      "title": "Graph components as colors constant on edges",
+      "kind": "lean",
+      "scope": "The equivalence classes partition the prescribed vertices. Connectivity means every cut separating two vertices is crossed by some active edge.",
+      "formal": [
+        "Extensions.Choice.Graph.mem_block",
+        "Extensions.Choice.Graph.own",
+        "Extensions.Choice.Graph.eq_block",
+        "Extensions.Choice.Graph.constant_block",
+        "Extensions.Choice.Graph.classes_parts",
+        "Extensions.Choice.Graph.colors_le",
+        "Extensions.Choice.Graph.connected_iff",
+        "Extensions.Choice.Graph.connected_cuts"
+      ]
+    },
+    "super-count": {
+      "title": "Diminishing returns of adding one edge",
+      "kind": "lean",
+      "scope": "Antitonicity, the one-edge change bound and supermodularity of component count for graphs with labeled candidate edges.",
+      "formal": [
+        "Extensions.Choice.Graph.count_anti",
+        "Extensions.Choice.Graph.count_insert",
+        "Extensions.Choice.Graph.diminishing",
+        "Extensions.Choice.Graph.count_super"
+      ]
+    },
+    "prescribed": {
+      "title": "Prescribed connected spanning slots",
+      "kind": "lean",
+      "scope": "Exactly the component tests characterize choices that use distinct owners and connect every slot. A candidate is active in at most one slot.",
+      "formal": [
+        "Extensions.Choice.select_connected",
+        "Extensions.Choice.packing_iff"
+      ]
+    },
+    "marked": {
+      "title": "One optional vertex with prescribed slots",
+      "kind": "lean",
+      "scope": "All marked partition tests, including no marks, are equivalent to a collision-free choice connecting the given vertex sets. Their counting form is equivalent to the real-valued score inequalities.",
+      "formal": [
+        "Extensions.Choice.Inventory.pack_of_bound",
+        "Extensions.Choice.Inventory.bound_of_pack",
+        "Extensions.Choice.Inventory.pack_iff",
+        "Extensions.Choice.Inventory.bound_iff"
+      ]
+    },
+    "integer-interval": {
+      "title": "Integral helper counts and endpoint conditions",
+      "kind": "lean",
+      "scope": "An optimizer yields an integral maximum. Every intermediate count occurs. At or below any attained count the only remaining restrictions come from markings of size at least two.",
+      "formal": [
+        "Extensions.Choice.Inventory.largest_pack",
+        "Extensions.Choice.Inventory.ordinary_iff",
+        "Extensions.Choice.Inventory.realized_iff",
+        "Extensions.Choice.Inventory.between",
+        "Extensions.Choice.Inventory.packing_interval",
+        "Extensions.Choice.Inventory.below_max"
+      ]
+    },
     "rado": {
-      "title": "Independent representatives for prescribed vertex sets",
+      "title": "Alternative vector proof of the prescribed-set criterion",
       "kind": "written",
-      "scope": "An induction on finite lists of incidence vectors using quotient spaces."
+      "scope": "A separate induction on incidence vectors using quotient spaces. The Lean proof uses the deletion argument instead."
     },
     "port-packing": {
-      "title": "Tree packings with a choice of pairs and one helper",
-      "kind": "partial",
-      "uses": [
-        "port-parameter",
-        "rado"
-      ],
-      "scope": "The passage from parameter inequalities to integer trees, including the incidence-vector argument, is written."
+      "title": "Spanning tree packings with a choice of pairs and one helper",
+      "kind": "lean",
+      "scope": "An inclusion-minimal connected family defines each tree. The ordinary partition test is equivalent to existence of disjoint resource choices, and the integer helper counts form the stated interval.",
+      "formal": [
+        "Extensions.Choice.Inventory.prune",
+        "Extensions.Choice.Inventory.tree_packing",
+        "Extensions.Choice.Inventory.tree_count",
+        "Extensions.Choice.Inventory.tree_interval"
+      ]
     },
     "fixed-optional": {
-      "title": "Decision for a fixed number of optional vertices",
+      "title": "Fixed-parameter decision for binary multiplicities",
       "kind": "written",
-      "scope": "Explicitly listed resources. Enumeration of count profiles and standard polynomial-time matroid intersection."
+      "scope": "An orientation formulation and the prescribed-slot criterion reduce the decision problem to mixed-integer feasibility with one integer count per admissible vertex set."
     },
     "triangular": {
       "title": "A triangular minor paid for by errors",
@@ -629,7 +732,8 @@
       "kind": "written",
       "scope": "The spread has the same fixed-capacity asymptotics. A zero value at an optimal input requires the exponential of capacity to be rational and is achievable for every such capacity.",
       "uses": [
-        "classical-dispersion"
+        "classical-dispersion",
+        "net-correction"
       ]
     },
     "quantum-dispersion": {
@@ -663,6 +767,54 @@
       "scope": "A cyclic integral construction reaches the threshold from below even with coprime parameters.",
       "uses": [
         "finite-modulus"
+      ]
+    },
+    "tree-third": {
+      "title": "The bounded third-order remainder under commuting marginals",
+      "kind": "written",
+      "scope": "On a fixed rooted tree the marginal outside the root must commute with each lifted subtree marginal. Only edges with nonzero information variance contribute to the negative logarithmic term.",
+      "uses": [
+        "tree-rank",
+        "tree-rate"
+      ]
+    },
+    "ghz-exponent": {
+      "title": "An exact exponent with public flags",
+      "kind": "written",
+      "uses": [
+        "ghz"
+      ],
+      "scope": "A coherent type bound for independent uses, conditionally independent pure links, and a minimax expression for exponential decay of optimal average squared fidelity."
+    },
+    "ghz-window": {
+      "title": "The critical window and moderate deviations",
+      "kind": "written",
+      "uses": [
+        "ghz-exponent"
+      ],
+      "scope": "Gaussian minimum at continuity points. A variance minimum over the active hull determines the local exponent, with a separate zero-variance case."
+    },
+    "ghz-loss": {
+      "title": "The infidelity exponent for flagged Bell supplies",
+      "kind": "written",
+      "uses": [
+        "ghz"
+      ],
+      "scope": "Publicly known finite integer capacities and a rounded-down target rate. Allows dependence among links within each use."
+    },
+    "joint-log": {
+      "title": "Joint valuation rank for coins and reciprocal channels",
+      "kind": "conditional",
+      "scope": "Written proof using independence of prime logarithms. A common parameter gives an explicit relation and an infinite family with degree three per parameter."
+    },
+    "net-correction": {
+      "title": "The exact next coefficient at fixed classical capacity",
+      "kind": "written",
+      "scope": "An entropy calculation and a row-by-row tangent loss recover the coefficient 4(1-a*) of the inverse-logarithmic term for either alphabet constraint.",
+      "uses": [
+        "classical-dispersion",
+        "kl-square",
+        "optimal-fraction"
       ]
     }
   }

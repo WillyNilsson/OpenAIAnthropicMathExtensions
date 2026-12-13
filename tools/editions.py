@@ -120,6 +120,7 @@ def packet_list(spec):
                               "source": checked_text(ROOT/"diagnostics"/(module+".py"),record["diagnostics"][module],limit=40000)}
         data = {"article":item["title"], "source":body, "claims":evidence,
                 "catalogue":{k:p["title"] for k,p in book["papers"].items()},
+                "adopted_ai_contributions":item.get("claude_contribution"),
                 "checked_examples":checks,"portable_lean_sources":modules,
                 "build_scope":"Standard portable root compiled with warning-as-error, dependency audit "
                               "and fresh kernel replay. Separate application evidence has its own source commit."}

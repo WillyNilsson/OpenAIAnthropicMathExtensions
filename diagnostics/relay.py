@@ -124,13 +124,102 @@ def exhaustive(n, base, *, forbid_leaf=False):
             "histogram_by_max_tree_count": {str(k): histogram[k] for k in sorted(histogram)}}
 
 
+def partial_markings():
+    """A proper subfamily of marked blocks is essential. Also test
+    a larger family where using every block understates the endpoint."""
+    data = []
+    for k in (2,4,8,16,32):
+        edges = list(combinations(range(4),2))
+        capacities = [0,k//2,k,k//2,k,0]   # ab, ac, ah, bc, bh, ch
+        profile = [(len(blocks)-1, sum(capacities[i] for i in outside),
+                    sorted((sum(capacities[i] for i in group) for group in blocks),reverse=True))
+                   for outside,blocks in cuts(3,edges)]
+        interval = margins(profile,2*k,k)
+        full = max((k*r-x+r-1)//r for r,x,_ in profile if r)
+        if interval!=(k,k) or full*2!=k:
+            raise AssertionError(("markings",k,interval,full))
+        data.append([k,*interval,full])
+    return data
+
+
+def exponent_diagnostics():
+    """Two independent links in series, with three terminals.
+    Compute the exact type expression using integers. Compare the
+    limiting exponents by a primal optimizer and a different dual one.
+    """
+    from math import log2
+    def entropy(t):
+        return -t*log2(t)-(1-t)*log2(1-t)
+    def kl(t,p):
+        return t*log2(t/p)+(1-t)*log2((1-t)/(1-p))
+    def maxima(f):
+        lo,hi = 0.,1.
+        for _ in range(90):
+            a,b = (lo+lo+hi)/3,(lo+hi+hi)/3
+            if f(a)>f(b):
+                hi = b
+            else:
+                lo = a
+        return max(f(lo),f(hi),f(0.),f(1.))
+    def pure(s):
+        return (1+s)*log2(.25**(1/(1+s))+.75**(1/(1+s)))
+    def flags(s):
+        return log2((1+2**s)/2)
+    lo,hi = .25,.5
+    for _ in range(80):
+        q = (lo+hi)/2
+        if entropy(q) < .9:
+            lo=q
+        else:
+            hi=q
+    # In the path, the cost is the smaller link entropy.
+    # Symmetry permits equal tilts on both edges.
+    u = maxima(lambda t:.9*t-2*pure(t/2))
+    one = maxima(lambda t:.9*t-pure(t))
+    v = maxima(lambda t:.57*t-2*flags(t/2))
+    w = kl(.4,.5)
+    if abs(u-2*kl(q,.25))>1e-12 or abs(v-2*kl(.57,.5))>1e-12 or not 0<one<u:
+        raise AssertionError("tilt")
+    def score(pairs,den,bits):
+        # If both links have the same discrete distribution of yields,
+        # their minimum has survival function equal to its square.
+        if sum(count for _,count in pairs)!=den:
+            raise AssertionError("probabilities")
+        tail,numerator = den,0
+        for support,count in sorted(pairs):
+            numerator += min(1<<bits,support)*count*(2*tail-count)
+            tail -= count
+        return -(log2(numerator)-2*log2(den)-bits)
+    samples = []
+    for n in (32,128,512,2048):
+        power = 3**n
+        choose = 1
+        pure_pairs,erased = [],[]
+        for i in range(n+1):
+            pure_pairs.append((choose,choose*power))
+            erased.append((1<<i,choose))
+            power //= 3
+            choose = choose*(n-i)//(i+1)
+        p = score(pure_pairs,4**n,(9*n)//10)/n
+        f = score(erased,2**n,(57*n)//100)/n
+        tail = sum(x for _,x in erased[2*n//5:])
+        loss_num = (4**n-tail**2)
+        err = -(log2(loss_num)-2*n)/n
+        samples.append([n,format(p,'.6f'),format(f,'.6f'),format(err,'.6f')])
+    if max(abs(float(got)-expected) for got,expected in zip(samples[-1][1:],(u,v,w)))>.009:
+        raise AssertionError("exponent sample")
+    return {"limit":[format(x,'.8f') for x in (u,v,w)],"one_cut":format(one,'.8f'),
+            "type_scores":samples}
+
+
 def run():
     rows = [exhaustive(n, b) for n, b in ((2, 6), (3, 5), (4, 3), (5, 2))]
     alt = exhaustive(2, 6, forbid_leaf=True)
     if (alt["positive_graph_k_p_triples"] != 1695 or
             alt["histogram_by_max_tree_count"] != rows[0]["histogram_by_max_tree_count"]):
         raise AssertionError("helper leaf sensitivity")
-    return {"cases": rows, "two_terminals_no_leaf": alt, "graphs": sum(r["graphs"] for r in rows),
+    return {"proper_marks":partial_markings(),"rates":exponent_diagnostics(),
+            "cases": rows, "two_terminals_no_leaf": alt, "graphs": sum(r["graphs"] for r in rows),
             "positive_graph_k_p_triples": sum(r["positive_graph_k_p_triples"] for r in rows)}
 
 

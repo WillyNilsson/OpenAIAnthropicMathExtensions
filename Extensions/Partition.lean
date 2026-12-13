@@ -421,6 +421,88 @@ theorem largest_parameter (f : Finset V → ℝ) (w : Finset V → ℝ) (S : Fin
     simp only [sum_empty, add_zero, card_empty, Nat.cast_zero] at e
     linarith
 
+/-- Fable's localized version. Only merges within one fixed optimizer
+must be tested. The conclusion still ranges over every partition. -/
+theorem local_bonus (f b : Finset V → ℝ)
+    (hf : Intersecting f) (hb : MergeBonus b) (hp : Best f P S)
+    (one : ∀ H ⊆ P, H.Nonempty → f (region H) + b (region H) ≤ ∑ A ∈ H, f A)
+    (Q : Finset (Finset V)) (valid : parts Q S) :
+    (∑ A ∈ Q, (f A + b A)) ≤ ∑ A ∈ P, f A := by
+  obtain ⟨R,hr,hmin⟩ := exists_best (fun A => f A + b A) hp.1
+  have refines := optimal_refinement f b hf hb hp hr hmin
+  apply (hr.2 Q valid).trans
+  refine le_trans ?_ (sum_refinement f hp.1 hr.1 refines).le
+  apply sum_le_sum
+  intro B hB
+  have eq := members_of_refinement hp.1 hr.1 refines hB
+  have sub : withinBlocks P B ⊆ P := filter_subset _ _
+  have live : (withinBlocks P B).Nonempty := by
+    obtain ⟨x,hx⟩ := hr.1.1.live B hB
+    rw [← eq] at hx
+    obtain ⟨A,hA,_⟩ := in_region.mp hx
+    exact ⟨A,hA⟩
+  simpa only [eq] using one _ sub live
+
+/-- Single-block tests can be replaced by a single subset lattice,
+even when the slack exceeds the cap. -/
+theorem single_iff_merges (f w : Finset V → ℝ) (c : ℝ)
+    (hf : Intersecting f) (hw : Resource w) (hp : Best f P S) (hS : S.Nonempty) :
+    (∀ Q, parts Q S → ∀ A ∈ Q, (∑ B ∈ Q, f B) + w A ≤ c) ↔
+    (∀ H ⊆ P, H.Nonempty →
+      (∑ B ∈ P, f B) - (∑ B ∈ H, f B) + f (region H) + w (region H) ≤ c) := by
+  constructor
+  · intro test H sub live
+    obtain ⟨A,hA⟩ := live
+    obtain ⟨x,hx⟩ := hp.1.1.live _ (sub hA)
+    have ne : (region H).Nonempty := ⟨x, inside hA hx⟩
+    obtain ⟨new,dis⟩ := replace_parts hp.1 sub
+      ⟨single_good ne,single_region (region H)⟩
+    have e := test _ new _ (mem_union_right _ (mem_singleton_self _))
+    rw [sum_union dis, sum_singleton] at e
+    linarith only [e,sum_sdiff sub (f := f)]
+  intro test Q hQ A hA
+  let t := c - ∑ B ∈ P, f B
+  have ht : 0 ≤ t := by
+    obtain ⟨x,hx⟩ := hS
+    obtain ⟨B,hB,_⟩ := in_region.mp (hp.1.2.symm ▸ hx : x ∈ region P)
+    have e := test {B} (singleton_subset_iff.mpr hB) (singleton_nonempty B)
+    rw [single_region,sum_singleton] at e
+    unfold t
+    linarith [hw.nn B]
+  let b := fun H => max 0 (w H - t)
+  have reduced : ∀ H ⊆ P, H.Nonempty → f (region H) + b (region H) ≤ ∑ A ∈ H, f A := by
+    intro H sub live
+    obtain ⟨B,hB⟩ := live
+    obtain ⟨x,hx⟩ := hp.1.1.live _ (sub hB)
+    have ne : (region H).Nonempty := ⟨x, inside hB hx⟩
+    have e := (optimum_sub f hp sub).2 {region H} ⟨single_good ne,single_region (region H)⟩
+    rw [sum_singleton] at e
+    unfold b t
+    rw [add_max,add_zero]
+    exact max_le e (by linarith only [test H sub ⟨B,hB⟩])
+  have all := local_bonus f b hf (threshold_bonus w hw t ht) hp reduced Q hQ
+  rw [sum_add_distrib] at all
+  have lim : w A - t ≤ ∑ B ∈ Q, b B :=
+    (le_max_right _ _).trans (single_le_sum (f:=b) (fun _ _ => le_max_left _ _) hA)
+  unfold t at lim
+  linarith only [lim,all]
+
+/-- The same optimizer supplies the subset tests and the largest
+feasible parameter, including the case in which the cap is active. -/
+theorem reduced_parameter (f w : Finset V → ℝ) (k c : ℝ)
+    (hS : S.Nonempty) (hp : Best f P S)
+    (hf : ∀ A B, f A + f B ≤ f (A ∪ B) + f (A ∩ B))
+    (h0 : f ∅ ≤ k) (hw : Resource w) (hk : 0 ≤ k)
+    (test : ∀ H ⊆ P, H.Nonempty →
+      (∑ B ∈ P, f B) - (∑ B ∈ H, f B) + f (region H) + w (region H) ≤ c) :
+    let p := min k (c - ∑ B ∈ P, f B)
+    Feasible f w S k c p ∧ (∀ t, Feasible f w S k c t → t ≤ p) := by
+  have single := (single_iff_merges f w c (fun A B _ => hf A B) hw hp hS).mpr test
+  obtain ⟨Q,hq,e⟩ := largest_parameter f w S k c hS hf h0 hw hk single
+  have eq := le_antisymm (hp.2 Q hq.1) (hq.2 P hp.1)
+  rw [← eq]
+  exact e
+
 /-- Total weight of resources whose terminal supports lie entirely in A. -/
 def internal {E : Type*} (e : Finset E) (support : E → Finset V) (w : E → ℝ)
     (A : Finset V) := ∑ i ∈ e, if support i ⊆ A then w i else 0

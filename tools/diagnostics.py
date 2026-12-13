@@ -63,7 +63,17 @@ def replace_table(text, note, report):
         raise ValueError("Missing or repeated table markers")
     prefix, end = text.split(left)
     _, tail = end.split(right)
-    return prefix + left + "\n" + table_for(note, report) + "\n" + right + tail
+    rendered = prefix + left + "\n" + table_for(note, report) + "\n" + right + tail
+    if note == "relay":
+        a, b = "% BEGIN RATE ROWS", "% END RATE ROWS"
+        if rendered.count(a) != 1 or rendered.count(b) != 1:
+            raise ValueError("Missing or repeated rate rows")
+        rates = report["relay"]["rates"]
+        lines = [" & ".join(map(str,row)) + r"\\" for row in rates["type_scores"]]
+        lines.append(r"\midrule")
+        lines.append("Limit & " + " & ".join(rates["limit"]) + r"\\")
+        rendered = rendered.split(a)[0] + a + "\n" + "\n".join(lines) + "\n" + b + rendered.split(b)[1]
+    return rendered
 
 
 def canonical(obj):

@@ -1,12 +1,15 @@
 import Extensions.Alphabets
 import Extensions.Arrays
 import Extensions.Certificate
+import Extensions.Components
 import Extensions.Dispersion
 import Extensions.Entropy
+import Extensions.Packing
 import Extensions.Partition
 import Extensions.Potential
 import Extensions.Pruning
 import Extensions.Rectangle
 import Extensions.RefinedAlphabet
+import Extensions.Representatives
 import Extensions.Tree
 import Extensions.Valuations

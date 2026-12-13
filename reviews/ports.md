@@ -1,0 +1,12 @@
+# Reading record for packing trees with selectable pairs
+
+## Publication reading of 2696045d
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2696045d75d055338aebb1593fe041aa55b57834/notes/ports.tex), its claim records and diagnostic code in [run 49096592387](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49096592387). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **Fewer tests.** Fable proposed checking just one merge at a time in a fixed optimizing partition. It showed why this suffices for the bonus inequality and left the active cap open. Codex used the surplus over the optimum to recover every single-block test, which removes the restriction on the cap. The three Lean declarations are `local_bonus`, `single_iff_merges` and `reduced_parameter`.
+* **Building actual trees.** Fable singled out the gap between the score inequality and tree existence. We replaced reliance on the vector proof in the formalization with a deletion proof for integer component counts. The Lean proof now covers the choice of pairs, projection onto resource owners, all markings, pruning, the ordinary test, the count test and the interval. The alternative vector proof remains in the paper. We clarified its rank count and made the empty and singleton markings explicit.
+* **Stress test.** Fable suggested repeated resources on three terminals. A separate implementation checks all 59,049 inventories with multiplicities up to two, including both branches of the reduced test. The diagnostic enumerates exact witnesses for each inventory size by reconstructing connectivity and tracking attainable counts. We retain the larger single-copy tests.
+* **Complexity.** The new formulation with integer type counts and continuous rooted orientations is a separate written development. The optional-vertex running time has no Lean claim.
+
+The request SHA-256 was `4b5a4dc92201e27e4d51aa79eec3723d592d4246a974a390db985e67338ccfc3`. The GitHub archive for the round was artifact 16668559884, with SHA-256 `5505eac822d6fc855f527a233740b4355b48fa20c89ec8a392f3e876d685cc91`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

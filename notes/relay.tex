@@ -1,12 +1,16 @@
 \begin{abstract}
-Let all but one vertex of a multigraph be terminals. We derive an integer
-interval for the number of trees using the optional vertex in an
-edge-disjoint packing of a prescribed size. The interval is nonempty
-exactly when the ordinary terminal partition inequalities hold. This gives
-a tree protocol for the single-helper problem posed by Nitinawarat and
-Narayan and, using a recent quantum fidelity converse, an exact deterministic
-GHZ yield with one relay. The proof uses matroid union and the deficit of
-a partition of the terminals. It does not impose a weak-helper condition.
+Let all but one vertex of a multigraph be terminals. We determine
+the full interval of helper counts in an edge-disjoint packing of
+Steiner trees. This yields an integer tree protocol for the single-helper
+secret-key problem of Nitinawarat and Narayan. For distribution of
+GHZ states, we combine packing with a grouped fidelity bound of
+Shekhar and Elkouss. We derive the optimal fidelity exponent for
+independent uses of pure bipartite links, including correlated public
+flags. A Gaussian minimum over active partitions determines the
+critical window at continuity points. A variance minimization over
+their convex hull determines the moderate-deviation constant. The
+quantum and key results are written proofs. A separate Lean argument
+proves the underlying packing theorem in a more general model.
 \end{abstract}
 
 \section{The packing problem}
@@ -118,7 +122,8 @@ the terminal edges in $F$, and let $\mathcal H$ list the components
 incident with a spoke in $F$. Put $r=|\mathcal P|$ and $s=|\mathcal H|$.
 With $h$ included, $F$ has $r+1-s$ components, even when $s=0$.
 The two ranks are $n-r$ and $n-r+s$. The edges missing from $F$
-number at least $x(\mathcal P)+Y-y(\mathcal H)$. By \eqref{test} this
+number at least $x(\mathcal P)+Y-y(\mathcal H)$. Spokes into a marked
+block need not all be in $F$, which is why this is only a lower bound. By \eqref{test} this
 is at least
 \[
           (k-p)(r-1)+p(r-s),
@@ -202,6 +207,28 @@ We have exhibited the integer $U$ satisfying every test. For $s\ge2$,
 \eqref{test} is a lower bound on $p$, and their joint lower endpoint
 with $p\ge0$ is $L$. Lemma~\ref{mixed} finishes the proof.
 \end{proof}
+
+\subsection{Why partial markings matter}
+
+For any fixed number of marks it suffices to take the blocks of
+largest spoke count. Marking every block can miss the lower endpoint
+by a large factor. Let $k$ be positive and even. Use terminals $a,b,c$,
+$k/2$ copies each of $ac,bc$, and $k$ spokes each at $a,b$.
+A tree avoiding $h$ needs two edges at $c$ and one using $h$ needs
+at least one. Thus $p+2(k-p)\le k$ forces $p=k$. This is realized by
+taking both spokes in each tree and one of the $k$ edges at $c$.
+In the singleton partition the two marked blocks $\{a\},\{b\}$
+give $L=k$. Fully marked partitions alone give just $k/2$,
+as is seen from the singleton and three two-block partitions.
+The example was proposed by Claude Fable.
+
+A separate formal proof uses the more general selectable-pair
+model. Give each ordinary edge its two endpoints as ports. The
+only available unordered pair is then the edge itself. Tree
+connectedness and minimality, disjoint assignment and the marked
+and ordinary tests are proved there by a deletion argument.
+The translation of this graph notation and the independent
+matroid-union proof above are written.
 
 \section{Applications and prior results}
 
@@ -310,7 +337,8 @@ or separable channels. The best deterministic score $F^*_k$ obeys
        \le F^*_k \le \min(1,2^{\tau_T-k}).
 \]
 The same upper bound applies to $qF$ for any complete separable instrument
-with a designated success event.
+with a designated success event. The fidelity bounds can differ by
+a factor $2^{\tau_T-\lfloor\tau_T\rfloor}<2$.
 \end{corollary}
 \begin{proof}
 For the upper bound combine parties in each block of any terminal-bearing
@@ -332,51 +360,281 @@ than $k$ trees are available, append all-zero product states in the missing
 registers. This gives the lower score.
 \end{proof}
 
-For independent pure bipartite resources of entropies $s_e$ per copy,
-the vanishing-error asymptotic rate likewise equals $\tau_T(s)$, evaluating
-the same minimum at real weights. Indeed concentrate each of finitely
-many edges at any strictly smaller nonnegative rate (omit zero rates),
-pack the resulting integer supplies and use continuity. Conversely,
-group as above. The pure-edge strong converse in
-\cite[Theorem 2.2, Eq. (17)]{se} applies to independent pure edges,
-independent copies and trace-preserving separable channels at a target
-rate strictly above the grouped strength. To see the reduction directly,
-expand the product in joint edge types. There are polynomially many types
-at fixed local dimensions. In each, the normalized state has maximally
-entangled edges of ranks given by the type class sizes. Choose a minimizing
-partition at the entropy rates. On typical types, continuity of entropy
-and the type class upper bound make the grouped overlap exponentially
-small by Lemma~\ref{holder} whenever the target rate is strictly larger.
-For clarity, the square root of the overlap for a fixed channel is the
-norm of a linear map from the input vector to the list of target
-amplitudes indexed by Kraus branches. The map is contractive. By
-Cauchy--Schwarz the squared norm for the typical superposition is at most
-the number of types times the maximum such overlap. The atypical vector
-has norm tending to zero. This proves the claimed converse, including
-possible coherence between types.
+\section{Independent uses of a pure-edge network}\label{rates}
 
-Edge concentration also follows from the Schmidt type
-measurement: conditioned on an empirical type the shared labels are uniform
-on its type class, whose log size per copy converges in probability to
-$s_e$. For any smaller bit rate the uniform class can be divided into
-equal blocks of the desired power-of-two size, discarding a residual
-block of vanishing probability.
+The strong converse for pure edges in \cite[Theorem 2.2]{se}
+establishes vanishing fidelity above the threshold for a network in
+which all groups are recipients. We now derive the exponent, and the
+limit at a square-root displacement from capacity, for the one-helper
+model. We also allow a public random flag in each use. The single-edge
+problem of entanglement concentration with error exponents was studied
+in \cite{hayashi}. We use base-two logarithms throughout this section.
+
+\subsection{Resources and a finite bound}
+
+Let $\mathcal E$ be a fixed finite set of links, $m=|\mathcal E|$.
+A public flag $z$ is drawn from a fixed finite law $p$. Conditional
+on $z$ the input is a product of bipartite pure states on the links,
+with Schmidt \emph{probabilities} $p_{e|z}$. All copies, including
+their flags, are independent with the same law. Only positive
+probabilities are indexed. A missing link is represented by a one-term
+law. The flags can correlate the link resources, and everyone knows
+them. No coherent superposition of different flags is assumed.
+A constant flag gives the usual product of fixed pure edges.
+
+Let $\Pi$ range over the partitions of $T\cup\{h\}$ into $r_\Pi\ge2$
+terminal-bearing blocks. Write
+\[
+  w_{\Pi e}=\frac{\mathbf1_{\{e\ {\rm crosses}\ \Pi\}}}{r_\Pi-1},
+  \qquad \tau(x)=\min_\Pi w_\Pi\cdot x,\qquad
+  s_e=\sum_z p(z)H(p_{e|z}),\qquad C=\tau(s).
+\]
+Thus $\tau$ is the same partition quantity as in Theorem~\ref{main}.
+Let $F_N(k)$ be the supremum of the average squared fidelity for
+$k$ GHZ bits after $N$ uses, over deterministic LOCC or over
+trace-preserving separable channels. The following limits hold for
+either choice.
+
+For a fixed flag sequence split the Schmidt strings on each edge into
+types separately for each flag value. Let $d_e$ be the product over
+flags of the corresponding type class sizes, $X_e=\log d_e$, and
+put
+\[
+    G_N(k)=\mathbb E\,2^{-(k-\tau(X))_+},\qquad
+    B_N=(N+1)^{\sum_{e,z}|\operatorname{supp}p_{e|z}|}.
+\]
+The expectation uses the actual flag and Schmidt probabilities.
+There are at most $B_N$ joint conditional types per flag sequence.
+
+\begin{lemma}[Coherence between type classes]\label{types}
+For all $k,N$,
+\[
+                 2^{-m-1}G_N(k)\le F_N(k)\le B_N G_N(k).
+\]
+More precisely, for every $\gamma>0$,
+\begin{align}
+  \Pr[\tau(X)\ge k+m+1]&\le F_N(k),\label{lowtail}\\
+  \sqrt{F_N(k)}&\le
+     \sqrt{\Pr[\tau(X)>k-\gamma]}+\sqrt{B_N 2^{-\gamma}} .
+       \label{hightail}
+\end{align}
+\end{lemma}
+\begin{proof}
+Condition first on the public sequence. The pure input is a sum
+$\sum_j\sqrt{P_j}\,\Psi_j$ of orthonormal type vectors. The normalized
+vector in each class is precisely a product of maximally entangled
+edges, of ranks $d_e(j)$, since coefficients within each class agree.
+
+For achievability, measure the types in Schmidt bases, preserving each
+type subspace. A maximally entangled state of rank $d$ can be reduced
+deterministically to one of any integer rank $b\le d$. On one end use
+the projections on all $b$-subsets of labels, each scaled by
+$\binom{d-1}{b-1}^{-1/2}$ as Kraus operators. Completeness follows
+by counting subsets through a label. Announce the subset and relabel.
+We may therefore extract $\lfloor X_e\rfloor$ Bell pairs and use
+Theorem~\ref{main}. Rounding reduces $\tau$ by at most $m$, and taking
+its integer part costs less than one more bit. Padding as in
+Corollary~\ref{quantum} proves both lower bounds.
+
+For any fixed channel with Kraus maps $K_i$, let $g$ be the unit target
+and define the linear map $A v=(\langle g|K_i v\rangle)_i$.
+The squared norm of $A v$ is its unnormalized score. Completeness
+gives $\|A v\|^2\le\sum_i\|K_i v\|^2=\|v\|^2$. The grouped bound
+applied to the \emph{same channel} separately on each type gives
+$\|A\Psi_j\|^2\le 2^{-(k-\tau(X(j)))_+}$.
+For any subfamily $J$,
+\[
+ \left\|A\sum_{j\in J}\sqrt{P_j}\Psi_j\right\|^2
+       \le |J|\sum_{j\in J}P_j\|A\Psi_j\|^2
+\]
+by the triangle inequality and Cauchy--Schwarz. This proves the
+upper bound on the whole score. For \eqref{hightail} apply the last
+display to the low subfamily $\tau(X)\le k-\gamma$. On the rest use
+contractivity and orthogonality. Combine norms by the triangle
+inequality, then take the root mean square over public sequences
+using Minkowski's inequality. This retains coherence within the
+conditional pure input throughout the converse.
+\end{proof}
+
+\subsection{Exact exponent and a dual formula}
+
+Use $q$ for a trial flag distribution and $q_{e|z}$ for trial Schmidt
+laws on the given supports. Define
+\[
+  H_e(q)=\sum_z q(z)H(q_{e|z}),\qquad
+  I(q)=D(q\Vert p)+\sum_{z,e}q(z)D(q_{e|z}\Vert p_{e|z}).
+\]
+A zero flag mass contributes zero independently of its trial laws.
+Let $\lambda_\Pi\ge0$, $u=\sum_\Pi\lambda_\Pi\le1$ and
+$a=\sum_\Pi\lambda_\Pi w_\Pi$. Write
+\begin{align*}
+ B_{e,z}(v)&=(1+v)\log\sum_i p_{e|z}(i)^{1/(1+v)},\\
+ B(a)&=\log\sum_z p(z)2^{\sum_e B_{e,z}(a_e)} .
+\end{align*}
+
+\begin{theorem}[Fidelity exponent]\label{exponent}
+Uniformly over integers $k\ge0$,
+\begin{align*}
+    -\log F_N(k)&=N E(k/N)+O(\log(N+1)),\\
+    E(R)&=\min_q\{I(q)+(R-\tau(H(q)))_+\}\\
+        &=\max_{\lambda_\Pi\ge0,\ \sum\lambda_\Pi\le1}\{uR-B(a)\}.
+\end{align*}
+In particular $E(R)>0$ exactly when $R>C$.
+\end{theorem}
+\begin{proof}
+For a joint empirical specification, including the flag counts, the
+normalized negative log probability differs from $I(q)$ by at most
+$O(\log(N+1)/N)$. Each $X_e/N$ differs from $H_e(q)$ by the same
+order. These follow from the usual type class size bounds
+\cite{ct} applied to the flags and each conditional count.
+The number of specifications is polynomial. The sum defining $G_N$
+therefore has normalized negative log equal, within this error, to
+the smallest objective on the empirical grid. Conversely round
+the flag counts to total $N$, and then round conditional counts
+within each rounded flag total, preserving each sum. With finitely
+many cells each joint frequency changes by $O(1/N)$. Write conditional
+entropy as joint entropy minus flag entropy. Continuity of $x\log x$
+with modulus $O(\delta\log(1/\delta))$ near zero and positivity on
+the fixed reference supports give the same total error. Both the
+partition minimum and positive part are Lipschitz, uniformly in $k$.
+Lemma~\ref{types} now gives the first two lines of the theorem.
+
+For the last line use joint coordinates $q(z)q_{e|z}(i)$ with
+common flag marginals. They form a compact convex polytope.
+Conditional entropy is concave in these coordinates by the
+perspective construction, and $I$ is convex. The positive part is
+the maximum of $uR-\sum_e a_e H_e(q)$ over the displayed simplex.
+The minimax theorem \cite{sion} permits exchange with the minimum.
+For each fixed $a$, minimizing
+$D(q_{e|z}\Vert p_{e|z})-a_e H(q_{e|z})$ gives $-B_{e,z}(a_e)$.
+Indeed the residual is $(1+a_e)$ times the divergence to the law
+proportional to $p_{e|z}^{1/(1+a_e)}$. Minimizing over flags then
+gives $-B(a)$ by the same identity. Finally $I$ vanishes only at the
+reference law up to null events, proving the threshold assertion.
+\end{proof}
+
+\subsection{Critical window and moderate deviations}
+
+For one copy draw the flag $Z$ and conditionally independent labels
+$J_e$ with probabilities $p_{e|Z}$. Let $\Sigma$ be the covariance
+of the vector $-\log p_{e|Z}(J_e)$. Let $\mathcal A$ be the active
+partitions $w_\Pi\cdot s=C$, and set
+\[
+  W_*=\operatorname{conv}\{w_\Pi:\Pi\in\mathcal A\},\qquad
+  v_*=\min_{w\in W_*} w^\top\Sigma w .
+\]
+
+\begin{theorem}[Several active partitions]\label{moderate}
+Let $G$ be centered Gaussian with covariance $\Sigma$ and
+$V=\min_{\Pi\in\mathcal A} w_\Pi\cdot G$.
+If $k_N=NC+b\sqrt N+o(\sqrt N)$, then at every continuity point $b$
+of $V$,
+\[
+                     F_N(k_N)\longrightarrow\Pr[V>b].
+\]
+If $v_*>0$ and $\delta\downarrow0$, then
+\[
+ E(C+\delta)=\frac{\delta^2}{2\ln(2)\,v_*}+o(\delta^2).
+\]
+Thus $-\log F_N(k_N)\sim N\delta_N^2/(2\ln(2)v_*)$ whenever
+$\delta_N=k_N/N-C>0$ tends to zero and
+$N\delta_N^2/\log(N+1)\to\infty$.
+If $v_*=0$, then $E(R)=(R-C)_+$ for all $R\ge0$.
+\end{theorem}
+\begin{proof}
+For each edge its type-class log size equals the sum of its
+information values plus the logarithm of its conditional type
+probability. The chance that this last term is below $-\gamma$ is
+at most $B_N 2^{-\gamma}$, by summing over types.
+The multivariate central limit theorem therefore gives
+$(X-Ns)/\sqrt N\Rightarrow G$. Inactive partitions have a fixed
+positive gap in rate, so $(\tau(X)-NC)/\sqrt N\Rightarrow V$.
+Apply \eqref{lowtail} and \eqref{hightail} with $\gamma=N^{1/4}$.
+At an atom we do not assert this limit. The same argument with the
+law of large numbers gives fidelity tending to one strictly below $C$.
+
+For the exponent, on the full compact hull $W$ of the $w_\Pi$,
+the dual objective with $a=u w$ has the uniform expansion
+\begin{equation}\label{taylor}
+ B(u w)=u w\cdot s+\tfrac{\ln2}{2}u^2 w^\top\Sigma w+O(u^3).
+\end{equation}
+Differentiate the finite sums at zero. The first two derivatives of
+$B_{e,z}$ are the conditional entropy and $\ln2$ times the conditional
+information variance. Differentiating the outer logarithm adds
+$\ln2$ times the variance of the conditional mean. This gives
+\eqref{taylor} by total covariance. The function $B$ is convex,
+also directly from the variational representation in the last proof.
+
+When $v_*>0$, a minimizer $w_*$ of the quadratic on $W_*$ and
+$u=\delta/(\ln(2)v_*)$ prove the lower bound. At $\delta=0$ the
+objective is strictly negative for every $u>0$ and $w\in W$.
+Indeed $w\cdot s>C$ gives this by convexity. At equality $w$ is
+in $W_*$ and the positive second derivative gives strictness near
+zero, hence everywhere along that ray by convexity.
+By compactness the maximizing $u$ tends to zero. Positivity of its
+value forces $w\cdot s<C+\delta$, so the limiting directions are
+active and $w^\top\Sigma w\ge v_*-o(1)$. Equation~\eqref{taylor}
+gives $u=O(\delta)$ and maximizing the resulting quadratic proves
+the matching bound.
+
+When $v_*=0$, choose $w$ attaining zero. The weighted information
+sum is constant almost surely. By conditional independence each edge
+of positive weight has uniform Schmidt probabilities for each flag
+of positive mass. Also the weighted conditional entropy sum is always
+$C$. Hence $B(w)=C$, giving $E(R)\ge R-C$ by taking $u=1$.
+The reference law gives the reverse positive-part bound.
+\end{proof}
+
+For example, consider three terminals on a path of two links.
+With identical constant-flag probabilities $(3/4,1/4)$ the strength
+is the smaller link entropy. Both single-link cuts and their average
+are active. If the single-link information variance is $v$ then
+$v_*=v/2$. At $b=0$ the limiting fidelity is $1/4$. For rate $0.9$
+the exponent is approximately $0.03183263$ bits per copy.
+Restricting to either single-link partition gives just $0.01591631$.
+The mixture is essential for obtaining the sharp exponent from
+single-link costs. In the full graph the three-block partition
+already realizes their average.
+
+\subsection{A complementary exponent for public erasures}
+
+Suppose the flags specify nonnegative integer vectors $Y$ of Bell
+pair supplies and nothing else. They may correlate all links.
+For $k=\lfloor NR\rfloor$ and $R<C$,
+\begin{equation}\label{reliability}
+ \lim_{N\to\infty}-N^{-1}\log(1-F_N(k))=
+ \min_{\Pi:\ \min_z w_\Pi\cdot Y(z)<R}
+     \ \min_{q:\ w_\Pi\cdot\mathbb E_qY\le R}D(q\Vert p),
+\end{equation}
+with the minimum over the empty set and $-\log 0$ both infinite.
+Indeed, condition on total supplies $Y^{(N)}$. If $\tau(Y^{(N)})\ge k$
+perfect distribution is possible. Otherwise some partition certifies
+a deficit of at least $1/(n-1)$ by integrality, where $n=|T|$.
+Corollary~\ref{quantum} bounds the conditional infidelity below by
+$1-2^{-1/(n-1)}$. Thus average infidelity is within constant factors
+of the probability of a strict shortfall. A union over finitely
+many partitions gives \eqref{reliability} by the type bounds.
+For each eligible partition, mix any minimizing boundary distribution
+with an arbitrarily small mass on a strict-shortfall flag before
+rounding counts. This justifies both the weak inequality in the inner
+minimum and the floor convention. Ineligible partitions never
+have a strict shortfall. This argument uses publicly known supplies.
+It gives no below-capacity exponent for general pure edges.
 
 Ishihara, Roga and Takeoka \cite[Theorems 5 and 6]{irt} give the
 terminal partition upper bound in a channel setting and solve the
-symmetric complete network with one repeater. Here the finite statement
-allows arbitrary edge multiplicities and missing edges. The two
-distillation preprints supply prior results. We have given the parts
-of the overlap argument used here so that the reader can check its scope.
+symmetric complete network with one repeater. Here the input is a
+specified inventory of states. General quantum channels need not
+reduce to such an inventory.
 
-\subsection{Prices}
+\section{Prices of Bell-pair inventories}
 
 Suppose any number of copies of an edge may be purchased at a fixed
 nonnegative unit price. Let $M>0$ be the cheapest tree price, the smaller
 of the minimum spanning tree prices on $T$ and on $T\cup\{h\}$, using
 infinity for an unavailable tree and assuming at least one exists.
 For any purchased inventory of cost $C$, replicating the inventory $m$
-times gives
+times and applying Theorem~\ref{main} gives
 \[
               mC\ge M\lfloor m\tau_T\rfloor,
        \qquad\text{hence}\qquad C\ge M\tau_T .
@@ -425,9 +683,37 @@ $(x+1)(1+\min(u,v))-1$ positive choices of $(k,p)$. Summing over
 $0\le x,u,v\le5$ gives $1{,}695$ in place of $2{,}575$. This changes
 the interval but leaves the maximum $k$ unchanged.
 
+The rate calculation uses two identically distributed links in series.
+For the pure example it sums the exact integer type expression $G_N$
+at $k=\lfloor0.9N\rfloor$. For independent fair erasures of one Bell
+pair per link it computes the optimal fidelity at rate $0.57$ and
+infidelity at rate $0.4$. In this path example the conditional
+partition strength is integral. Entries are negative base-two logs
+per copy, rounded after summation.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & Pure type expression & Erasure fidelity & Erasure infidelity\\
+\midrule
+% BEGIN RATE ROWS
+32 & 0.140473 & 0.070431 & 0.100697\\
+128 & 0.077178 & 0.043075 & 0.046192\\
+512 & 0.046337 & 0.034946 & 0.035632\\
+2048 & 0.036916 & 0.031020 & 0.030971\\
+\midrule
+Limit & 0.03183263 & 0.02836993 & 0.02904941\\
+% END RATE ROWS
+\bottomrule
+\end{tabular}
+\end{center}
+The program compares the limiting expressions from the dual with
+a separate binary divergence calculation. In the pure column
+$G_N$ is an exponent proxy. No claim is made that it equals optimal
+fidelity at a finite block length.
+
 The key-capacity argument uses independent
 uniform observations. The quantum argument uses preshared pairs, a
-complete instrument for the success bound, and free local communication.
+complete instrument for the success bound, and free classical communication.
 Rare postselection at unrestricted success probability is a different
 objective.
 
@@ -453,4 +739,16 @@ GHZ distillation}, preprint (2026).
 \href{https://arxiv.org/abs/2611.38674}{Fundamental limits of multipartite
 entanglement and common key distribution in quantum networks},
 preprint (2026).
+\bibitem{hayashi} M. Hayashi, M. Koashi, K. Matsumoto, F. Morikoshi
+and A. Winter,
+\href{https://arxiv.org/abs/quant-ph/0206097}
+{Error exponents for entanglement concentration} (2002).
+\bibitem{ct} T. M. Cover and J. A. Thomas,
+\href{https://doi.org/10.1002/047174882X.ch11}
+{Information theory and statistics}, Chapter 11 in
+\emph{Elements of Information Theory}, second edition.
+\bibitem{sion} M. Sion,
+\href{https://doi.org/10.2140/pjm.1958.8.171}
+{On general minimax theorems}, Pacific Journal of Mathematics 8
+(1958), 171--176.
 \end{thebibliography}

@@ -2,8 +2,9 @@
 How much can information fluctuate if a channel's capacity is fixed?
 We optimize the second moment $J$ of information density, so the variance
 is $J-C^2$ at capacity $C$ nats. Write $L=\log d$ and fix $C>0$.
-For classical channels with at most $d$ outputs the largest $J/C$
-is $L+\kappa+o(1)$, where $\kappa=0.179239\ldots$.
+For classical channels with smaller alphabet of size at most $d$,
+the largest $J/C$ is $L+\kappa+4(1-a_*)/L+O_C(L^{-2})$,
+where $a_*=0.796812\ldots$ and $\kappa=0.179239\ldots$.
 For quantum outputs of dimension $d$ the answer increases to
 $L+\log L-\log C+\kappa-1+o(1)$. Pure outputs lose the constant
 $\kappa$. Dropping the capacity condition and fixing only classical
@@ -70,7 +71,7 @@ For fixed $C>0$, as $d\to\infty$ the suprema are as follows.
 \toprule
 Model and constraint & $\sup J/C$\\
 \midrule
-Classical channel at capacity & $L+\kk+O(1/L)$\\
+Classical channel at capacity & $L+\kk+4(1-\aaopt)/L+O_C(L^{-2})$\\
 Pure quantum outputs at capacity & $L+\log L-\log C-1+o(1)$\\
 General quantum outputs at capacity & $L+\log L-\log C+\kk-1+o(1)$\\
 Classical joint law, mutual information $C$ & $L+\log L-\log C+2\kk-1+o(1)$\\
@@ -273,17 +274,150 @@ $O_\delta(1/L)$ away from it. Equation~\eqref{eq:signal} completes
 the proof.
 \end{proof}
 
+\subsection{The next coefficient at fixed capacity}
+
+For $L+\kk\ge7$ the first part of the proof gives the explicit bound
+\begin{equation}\label{crude}
+  J/C\le L+\kk-1+\frac{k}{k-1}e^{4/k},\qquad k=L+\kk-3 .
+\end{equation}
+It is valid for either alphabet bound and all $0<C\le L$.
+The coefficient of $1/L$ in this upper bound is five.
+The matching example at leading order has a smaller coefficient.
+The following refinement closes that gap.
+
+\begin{theorem}[Fixed-capacity correction]\label{refined}
+For fixed $C>0$, the classical supremum satisfies
+\[
+  \sup J/C=L+\kk+\frac{4(1-\aaopt)}{L}+O_C(L^{-2}).
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound take $N=d-1$ and $a=\aaopt$ in the symmetric
+construction, with erasure probability chosen to give capacity $C$.
+Set $\Lambda=\log N+\log a$ and $e=(1-a)\log(1-a)$.
+Up to $O(1/N)$ corrections the two signal moments are
+$a\Lambda+e$ and $a\Lambda^2+(1-a)\log^2(1-a)$.
+Division gives
+\[
+ \frac{J_N(a)}{D_N(a)}
+     = L+f(a)+A(a)/L+O(L^{-2}),\qquad
+ A(b)=\frac{(1-b)\log^2(1-b)}{b^2}.
+\]
+Thus $A(\aaopt)=4(1-\aaopt)$. This lower expansion and the
+comparison with \eqref{crude} were suggested by Claude Fable.
+
+For the converse set $\lambda=L+\kk-1$ and now $k=\lambda-6$.
+Take $L$ large enough that $k>1$ and $\lambda\ge4+8/C$.
+Keep $H$ and $b_y$ from the proof of Theorem~\ref{thm:curve}.
+We charge the high cells the information \emph{net} of the
+low-column mean correction. On $H$ write
+\[
+ v_{xy}=\ell-h(b_y),\qquad n_{xy}=p_xW_{xy}v_{xy},\qquad
+ n_y=\sum_{x:(x,y)\in H} n_{xy},\qquad
+ r_x=\sum_{y:(x,y)\in H} W_{xy} v_{xy}.
+\]
+Use $N=\sum_x p_x r_x$ for the total in this part of the proof.
+All high values $v_{xy}$ are at least $k-1$.
+
+Let $\tilde t$ equal $t$ off $H$ and zero on $H$. Its column mean
+under $p_x$ is $z_y=1-b_y$. Put
+$F(t)=t(\log^2 t-\lambda\log t)$ and let $\Delta_x$ be the sum over
+$y$ with weights $q_y$ of the tangent at $z_y$ minus $F$, evaluated
+at $\tilde t$. A column with $z_y=0$ has $\tilde t=0$ on every active
+row and contributes zero to this difference. Lemma~\ref{lem:low}
+gives $\Delta_x\ge0$. Let $\Delta=\sum_xp_x\Delta_x$.
+
+Jensen's inequality for $t\log t$ on each column gives
+$C-N=\sum_yq_y(\sum_xp_x\tilde t\log\tilde t-z_y\log z_y)\ge0$.
+Summing the tangent identity over columns gives exactly
+\begin{equation}\label{eq:netcost}
+ J-\lambda C
+  =\sum_H n_{xy}(\ell-\lambda+h(b_y))
+     +\sum_H p_xW_{xy} A(b_y)-\Delta .
+\end{equation}
+Indeed $A(b)=(1-b)\log^2(1-b)/b+h(b)^2$, with continuous endpoint
+values. Expanding $v_{xy}(\ell-\lambda+h(b_y))$ cancels the last
+square. We next bound the excess of $\ell$ over $L+\log b_y$.
+
+\emph{First estimate.} For either alphabet constraint,
+\begin{equation}\label{eq:netentropy}
+ \sum_H n_{xy}(\ell-L-\log b_y)
+    \le N\log(C/N)+\sum_x p_xr_x\log(r_x/C)
+    \le \sum_x p_x C\phi(r_x/C).
+\end{equation}
+When the input alphabet is bounded, use
+$\ell-L-\log b_y\le-\log(dp_x)$ and the entropy bound for
+$p_xr_x/N$. For bounded output size let
+$\bar v_y=n_y/(q_y b_y)$ in each high column. Then on $H$
+\[
+ \ell-L-\log b_y
+   = \log\frac{C}{d n_y}
+      +\log\frac{W_{xy} v_{xy}}{C}
+      +\log\frac{\bar v_y}{v_{xy}} .
+\]
+The first term sums to at most $N\log(C/N)$ by the entropy of
+$n_y/N$. For the second use $W_{xy}v_{xy}\le r_x$.
+The last term sums to at most zero in each column by $\log t\le t-1$.
+Finally $N\log(C/N)\le C-N$ proves the second inequality, including
+the case $N=0$ by continuity.
+
+\emph{Second estimate.} We claim
+\begin{equation}\label{eq:rowloss}
+              C\phi(r_x/C)\le\Delta_x+\frac{2C}{(k-1)^2}.
+\end{equation}
+The left side is at most $(r_x-C)^2/C$ by $\log t\le t-1$.
+If $r_x\ge C$ the claim follows from $r_x\le Ck/(k-1)$ by the
+high-cell row bound. Otherwise let $w=C-r_x$. Among low cells
+in this row, write $E_s,E_b$ for the sums of $q_y\phi(t)$ over
+$0<\ell\le2$ and $2<\ell<k$ respectively. For $t>1$ the tangent
+at $z_y\le1$ dominates the tangent at one, by concavity on $[z_y,1]$.
+The difference of the latter tangent and $F(t)$ equals
+$\lambda\phi(t)-t\log^2t$. Consequently
+\[
+       \Delta_x\ge(\lambda-4)E_s+4E_b
+\]
+by \eqref{eq:scalar}. In contrast, the equal row divergence gives
+\[
+ w\le C/(k-1)+S+2E_b,\qquad
+ S=\sum_{0<\ell\le2,\ \ell<k} W_{xy}\ell,\qquad S^2\le4E_s .
+\]
+Here the first term bounds $\sum_H W_{xy}h(b_y)$ within the row.
+The last inequality follows by Cauchy--Schwarz and \eqref{eq:scalar}.
+When $\ell>2$, $t\ell\le2\phi(t)$.
+Multiply the bound for $w$ by $w/C\le1$ and apply
+$2w u\le w^2+u^2$ to $u=C/(k-1)+S$. We obtain
+\[
+ \frac{w^2}{C}\le\frac{2C}{(k-1)^2}+\frac{8E_s}{C}+4E_b ,
+\]
+which proves \eqref{eq:rowloss} by our choice of $\lambda$.
+
+Combining \eqref{eq:netcost}--\eqref{eq:rowloss} and $N\le C$
+gives a finite upper bound
+\[
+ \frac JC\le L+\kk+\frac{2}{(k-1)^2}
+    +\max_{0<b\le1}\left(f(b)-\kk+\frac{A(b)}{k-1}\right).
+\]
+The maximum is nonnegative by taking $b=\aaopt$. The function
+$A$ is bounded, $f$ tends to minus infinity at zero, and $f$ has a
+unique maximum at $\aaopt$. Hence for large $L$ all maximizing points
+are in a fixed small neighborhood of $\aaopt$. There
+$f(b)-\kk\le-c(b-\aaopt)^2$ for some $c>0$ since
+$f''(\aaopt)<0$, while $A$ is Lipschitz. Completing the square gives
+a maximum of $A(\aaopt)/(k-1)+O((k-1)^{-2})$.
+This proves the upper expansion.
+\end{proof}
+
 \subsection{Two optimal input laws for the same channel}
 
 \begin{corollary}\label{cor:gap}
 For fixed $C>0$ the largest possible difference $V_{\max}-V_{\min}$
 between optimal inputs on one classical channel with at most $d$
-inputs and outputs is $C(L+\kk-C)+O_C(1/L)$.
+inputs and outputs is $C(L+\kk-C+4(1-\aaopt)/L)+O_C(L^{-2})$.
 An optimal input of exactly zero variance is possible on some finite
 channel of capacity $C$ if and only if $e^C$ is rational.
 \end{corollary}
 \begin{proof}
-Nonnegativity and Theorem~\ref{thm:curve} give the upper bound.
+Nonnegativity and Theorem~\ref{refined} give the upper bound.
 Let $r=\lfloor\sqrt d\rfloor$ and let $N$ be the largest multiple
 of $r$ at most $d-r$. Use the symmetric signal with $a=\aaopt$,
 $s=C/D_N(a)$, and split the erasure into $r$ equally likely labels.
@@ -302,7 +436,8 @@ the two input laws are both optimal, and the new variance is
  z(1-z)\log^2((1-z)/(bz))=O(1/b),
 \]
 since $bz\le1$ and $v\log^2 v$ is bounded on $[0,1]$.
-The first variance has the required size by \eqref{eq:signal}.
+For the first variance use the lower expansion in
+Theorem~\ref{refined}, since $\log N=L+O(d^{-1/2})$.
 
 If $e^C=r/b$ with positive integers $b<r$, the same cyclic bin
 channel with $u$ uniform on $b$ bins attains zero exactly. Conversely,
@@ -652,29 +787,37 @@ logarithms for dimensions 4, 7, 13 and 22. It compares 276 pairs of
 trace moments with the four-cell formula and checks each average matrix.
 We also test 225 balanced channels with cyclic rows, the high-threshold
 bound in 75 eligible cases and two optimal input laws in five explicit
-channels. These are checks on calculations and examples. None computes
-a global optimum. The mixed and unrestricted asymptotics above hold for
+channels. A second grid covers 300 near-extremal signals under the
+two alphabet bounds. At $d=2^{500}$, $L(J/C-L-\kk)$ on the
+distinguished signal is $0.81424$ against $4(1-\aaopt)=0.81275\ldots$.
+In 81 products with asymmetric binary channels, we check
+\eqref{eq:netcost}, the bound by the sum of row charges in
+\eqref{eq:netentropy}, and \eqref{eq:rowloss} row by row.
+These tests do not compute a global optimum. The portable Lean bound \texttt{channel\_bound} uses the output
+alphabet only. The input-count version, harmonic-mean improvement,
+coefficient of $1/L$ and all asymptotic statements are written proofs.
+The mixed and unrestricted asymptotics above hold for
 fixed positive information. Their analogues with a growing fraction
 of full capacity remain open here.
 
 \begin{thebibliography}{9}
 \bibitem{ppv}
 Y. Polyanskiy, H. V. Poor and S. Verd\'u.
-\href{https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf}
+\href{https://doi.org/10.1109/TIT.2010.2043769}
 {Channel coding rate in the finite blocklength regime}.
-\emph{IEEE Transactions on Information Theory} 56 (2010), 2307--2359.
+IEEE Transactions on Information Theory 56 (2010), 2307--2359.
 
 \bibitem{tt}
 M. Tomamichel and V. Y. F. Tan.
 \href{https://arxiv.org/abs/1308.6503}
 {Second-order asymptotics for the classical capacity of image-additive quantum channels}.
-\emph{Communications in Mathematical Physics} 338 (2015), 103--137.
+Communications in Mathematical Physics 338 (2015), 103--137.
 
 \bibitem{rw}
 D. Reeb and M. M. Wolf.
 \href{https://arxiv.org/abs/1304.0036}
 {Tight bound on relative entropy by entropy difference}.
-\emph{IEEE Transactions on Information Theory} 61 (2015), 1458--1473.
+IEEE Transactions on Information Theory 61 (2015), 1458--1473.
 
 \bibitem{si}
 Y. Sakai and K. Iwata.

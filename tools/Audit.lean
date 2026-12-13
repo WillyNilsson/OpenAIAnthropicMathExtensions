@@ -25,6 +25,11 @@ run_cmd do
       if isReservedName env name then continue
       if let .str parent "congr_simp" := name then
         if env.contains parent then continue
+      -- Lean generates constructor injectivity and size lemmas for data
+      -- structures. Keep the dependency audit, omit only those derived rows.
+      if let .str parent suffix := name then
+        if suffix ∈ ["inj", "injEq", "sizeOf_spec"] then
+          if let some (.ctorInfo _) := env.find? parent then continue
       let typ ← liftTermElabM do
         let fmt ← Meta.ppExpr info.type
         return fmt.pretty 100
