@@ -318,7 +318,7 @@
     "duo": {
       "heading": "Companion proof of the two-helper criterion",
       "statement": "In the selectable-pair model an ordinary partition always assigns each optional vertex to a block containing a required vertex. For two optional vertices, the Lean declaration Duo.Stock.tree_packing identifies feasibility for k disjoint trees with the ordinary partition test. Integral graph edges are its special case of a separate resource with two endpoints per unit.",
-      "limits": "Apply the theorem only with at most two helpers. This companion result gives no three-helper decomposition. It was separately checked on the referenced revision.",
+      "limits": "Apply only with at most two helpers. The source of Extensions/Duo.lean is supplied in the packet. Its graph specialization is also used in the whole-bit proof for cases without the grid.",
       "sources": [
         {
           "url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/07bab8640c21eb9e7e89cc9c2d134754cdb4c585/Extensions/Duo.lean",
@@ -333,13 +333,32 @@
     "kksty": {
       "heading": "Karger, Klein, Stein, Thorup and Young, three-terminal multiway cuts",
       "statement": "Theorem 4.3 of arXiv:cs/0205051 gives rounding factor 12/11 for the three-terminal simplex relaxation. In Section 5, Theorem 5.1, the graph for N has a three-way cut lower bound of 12N and an embedding of cost 11N+1. Its capacities are the loads of 3N specified paths for each of the three unordered terminal pairs.",
-      "limits": "This concerns rounding integral cuts. It does not construct an LOCC protocol on that family. Check the normalization of the two-way and three-way cuts separately.",
+      "limits": "The original Karger et al. approximation is established mathematics. It uses a center with uniform coordinate marginals on [0,2/3] and one of two rays per side, or two corner cuts. Their paper does not supply a quantum protocol. Our particular finite-level rounding and graph weights require separate checking.",
       "sources": [
         {
           "url": "https://arxiv.org/abs/cs/0205051"
         },
         {
           "url": "https://doi.org/10.1287/moor.1030.0086"
+        }
+      ]
+    },
+    "grid": {
+      "heading": "Alternating forms, Pauli checks and a constant-sum coupling",
+      "statement": "Pebody, arXiv:1608.05740v3, Theorem 4, states that three nonincreasing probability mass functions on the nonnegative integers supported on 0 through p−1 admit a joint distribution with constant sum if their three expectations sum to p−1. It applies to arbitrary positive integer p. For Pauli observables the symplectic label pairing gives commutation, and a maximal independent commuting family of signed checks on d qubits with consistent signs has a one-dimensional common eigenspace. The explicit code also uses the minus eigenvalue for Y tensor Y on Phi plus.",
+      "limits": "These inputs do not supply a construction of compatible binary flags or of a graph protocol. Attack the interface, the full rank requirements and the time ordering directly. Pebody is used only for the exact continuous LP cost at a fixed denominator. The asymptotic supremum and the discrete upper proof do not rely on that theorem.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1608.05740v3"
+        },
+        {
+          "url": "https://arxiv.org/abs/quant-ph/9705052"
+        },
+        {
+          "url": "https://arxiv.org/abs/quant-ph/0406196"
+        },
+        {
+          "url": "https://arxiv.org/abs/2103.02202"
         }
       ]
     }
@@ -399,10 +418,11 @@
     "advantage": {
       "pen": "Try to refute the answer to the trusted-helper question. Recompute the protocol and all timing constraints. Check that the individual-link comparison allows the full intended classical postprocessing.",
       "multiway": "Attack the weighted product and entropy proofs independently and then the computation for arbitrary capacities. Verify the support descent and the bridge from real cones to every integer inventory.",
-      "duo": "Check the reduction for all remaining cases. For the split-helper graph reconstruct each upper cut and the routing for every integer, including odd residuals and disconnected cases. In the checked release, the type is I.Ordinary k iff there exists m with cardinality (slots m) equal to k and I.Trees m, for an arbitrary Stock of choices. The companion module is in the portable root, though only this source statement is in this paper's packet.",
+      "duo": "Check the actual two-helper file if needed. The sharp ratio for three terminals and all the grid arguments are logically independent of this dependency.",
       "ghz": "Try to break the public path argument, the coarse-graining and split-port contractions, the pure-link extension and the treatment of private messages. Distinguish this proof from the external all-terminal result.",
       "keys": "Separate the classical secret-key capacity question from Steiner tree packing. Scrutinize the claim of 4 versus 15/4 even without the finite computation.",
-      "kksty": "Re-prove or disprove the three-terminal uncrossing, including fractional weights at helper vertices. Verify the construction of the three-helper matching formula, the matrix inverse and the coherent conversion without the integer enumeration. Do not rely on any earlier AI decision."
+      "kksty": "Top priority: rederive the new sharp finite comparison. Test the common center marginal sampler, any endpoint and perturbation subtleties, grid loads and the claim of a strict 12/11 supremum. The current question is the attained operational rate, not just cut sharpness.",
+      "grid": "TOP PRIORITY. Treat the new binary grid theorem as the central article. Reconstruct the binary Pauli routing argument, the lifts for every face, simultaneous nondegeneracy and corner capacities from scratch. Then check the continuous simplex dual independently. Find an actual counterexample or a significant further theorem. Earlier reports only saw the six-site results and cannot support this proof."
     }
   }
 }

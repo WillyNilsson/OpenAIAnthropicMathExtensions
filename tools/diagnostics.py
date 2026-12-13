@@ -112,6 +112,19 @@ def replace_table(text, note, report):
             lines.append(" & ".join(f"{z:,}" for z in values) + r"\\")
         lines += [r"\bottomrule",r"\end{tabular}",r"\end{center}"]
         rendered = rendered.split(a)[0] + a + "\n" + "\n".join(lines) + "\n" + b + rendered.split(b)[1]
+    if note == "advantage":
+        a, b = "% BEGIN MESH ROWS", "% END MESH ROWS"
+        if rendered.count(a)!=1 or rendered.count(b)!=1:
+            raise ValueError("Missing or repeated grid table")
+        lines = [r"\begin{center}",r"\begin{tabular}{rrrrrr}",r"\toprule",
+                 r"$m$ & Sites & Bell pairs & Private-bit rate & GHZ bits & Gain\\",r"\midrule"]
+        for x in report[note]["triangles"]:
+            if x["budget"]!=x["used"] or x["rank"]!=3*x["GHZ"]:
+                raise ValueError("Unexpected grid consumption or rank")
+            row = [x["m"],x["sites"],x["budget"],"$"+x["private"]+"$",x["GHZ"],"$"+x["ratio"]+"$"]
+            lines.append(" & ".join(map(str,row))+r"\\")
+        lines += [r"\bottomrule",r"\end{tabular}",r"\end{center}"]
+        rendered = rendered.split(a)[0] + a + "\n" + "\n".join(lines) + "\n" + b + rendered.split(b)[1]
     return rendered
 
 

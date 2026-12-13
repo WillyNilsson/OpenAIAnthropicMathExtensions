@@ -1,20 +1,19 @@
 \begin{abstract}
-Can three users make a longer conference key by processing
-independent quantum links jointly? With three trusted helpers,
-fifteen Bell pairs give four perfect secret bits by local measurements
-before public discussion. The separate-link capacity is $15/4$,
-even with arbitrary classical coordination. A coherent protocol
-produces four GHZ bits. For three users and any number of helpers
-we identify the separate-link rate with the smaller of a two-way
-cut and half a fractional multiway cut. This bounds the quantum
-advantage by a factor $12/11$. Through six sites we give exact
-capacities for pure links and classify the unique worst case,
-of ratio $16/15$. The rate proofs are analytic. An additional
-computer-assisted argument gives the exact whole-bit yields for
-Bell pairs. We quantify the joint processing needed for the gain
-and show how key and GHZ rates can differ when a helper has limited
-internal entanglement. Lean checks the circuit amplitudes,
-the reconstruction identities and several proof steps.
+We determine the largest possible advantage of processing quantum
+links jointly when three recipients want a shared secret key.
+On any finite network of independent Bell pairs with trusted helpers,
+the ratio to the optimal private-bit rate is strictly below $12/11$
+at positive rates. The supremum is $12/11$, even if every quantum
+measurement precedes public discussion. The same supremum holds
+for deterministic GHZ distribution relative to the private-bit rate.
+A six-site example gives four perfect key bits against a rate of
+$15/4$. For larger networks we convert a family of triangular grids
+into explicit binary Pauli measurements. The construction attains
+a sharp finite-resolution version of the three-terminal multiway-cut
+bound. We also obtain a converse for separate link processing,
+a measurement cost and exact capacities through six sites.
+The rate proofs are analytic. A further whole-bit packing result
+uses finite computation. Lean checks selected proof components.
 \end{abstract}
 
 \section{A gap on six sites}
@@ -123,6 +122,15 @@ supremum of asymptotic rates per copy achievable on independent
 copies with $\varepsilon\to0$ or $F\to1$. Denote the classical
 key, quantum key and GHZ capacities by $C_{\rm bit},C_{\rm Bell}$
 and $G_{\rm Bell}$, respectively. All logarithms are base two.
+
+The principal question is how large $C_{\rm Bell}/C_{\rm bit}$
+can be. Theorem~\ref{sharp} answers it for three recipients.
+The first two sections give the small protocol and obstruction.
+For the general proof one needs the network converses in
+Section~\ref{transcript}, the classical identity of
+Theorem~\ref{three} and the grid in Section~\ref{mesh}.
+The cost of a joint measurement, exact six-site classification
+and appendices can be read separately.
 
 We use finite classical alphabets and finite protocols, allowing
 arbitrarily many rounds and arbitrarily large local registers at
@@ -543,6 +551,32 @@ link operations cannot reach four. Theorem~\ref{schmidt} below
 shows how few local restrictions are enough to force the same
 classical ceiling on six sites.
 
+\begin{corollary}[Distill first, merge later]\label{pairwise}
+The same ceiling $C_{\rm bit}(x)$ applies if the first stage
+uses joint operations to produce a new network of independent
+ideal pair keys or Bell pairs, possibly between different
+endpoints, and only this network and the public transcript are
+then used for separate-link processing and classical merging.
+\end{corollary}
+\begin{proof}
+Suppose the new fixed pair rates are $r_{uv}$. Across any cut
+$S$, pool each side and concatenate all the ideal crossing keys,
+measuring crossing Bell pairs when necessary. These keys are
+jointly uniform given the transcript. The two-group converse
+gives $r(\delta S)\le x(\delta S)$. The proof of
+Proposition~\ref{part} needs only a common output at the two
+groups, so it applies also to cuts isolating helpers. The same
+holds at vanishing error from the ideal product. But
+$B_w(r)=\frac12\sum_S w_S r(\delta S)$, so every weighted
+objective can only decrease. Apply Theorem~\ref{link}.
+A vanishing first-stage distance changes the final key error by
+at most twice that distance by data processing.
+\end{proof}
+This observation was proposed by Claude Fable 5.2. The joint
+ideal-product condition is essential. The three parity labels of
+Section~\ref{circuit} are pairwise independent, yet have a
+constraint involving all three.
+
 \subsection{The cost of a joint measurement}\label{joint}
 
 Use three terminals and three helpers and fix $\pi$. Relabel so
@@ -717,8 +751,6 @@ With arbitrarily many helpers,
  C_{\rm Bell}\le\tau=\min(\lambda,U/2).
 \end{equation}
 Consequently $C_{\rm Bell}\le(12/11)C_{\rm bit}$.
-The constant $12/11$ is sharp for the ratio of the partition
-bound $\tau$ to the classical capacity.
 \end{theorem}
 \begin{proof}
 A two-block cut gives the first classical upper bound. For the
@@ -779,16 +811,501 @@ Proposition~\ref{part}. The three-terminal rounding theorem of
 Karger and coauthors \cite{kksty} gives
 $U\le(12/11)U_{\rm frac}$, proving the comparison.
 
-For sharpness of the \emph{bound}, take the graphs of
-\cite{kksty}, Section 5 of the preprint. The graph with parameter
-$n$ has three-terminal cut at least $12n$ and an embedding of
-cost $11n+1$. Its edge multiplicities are the loads of $3n$
-paths between each pair of terminals. Every two-block cut therefore
-costs at least $6n$, counting paths with their prescribed
-multiplicities. Thus $\tau/C_{\rm bit}\ge12n/(11n+1)$.
-Whether quantum protocols attain the partition bound on those
-graphs is a further question.
+We give a finite refinement and a matching protocol next.
 \end{proof}
+
+\section{The sharp advantage for three terminals}\label{mesh}
+
+The simplex in Section~\ref{simplexchapter} plays two roles.
+Rounding its points gives an upper bound on the joint-measurement
+advantage. We will also build a protocol on the same lattice.
+The upper bound uses random cuts. The protocol assigns an
+alternating bilinear form to each face of a triangular grid.
+An edge has to supply only the difference between the forms
+on its two sides.
+
+\begin{theorem}[Sharp comparison]\label{sharp}
+For three terminals and any number of trusted helpers,
+\[
+ \sup_{x:C_{\rm bit}>0}\frac{C_{\rm Bell}}{C_{\rm bit}}
+ =\sup_{x:C_{\rm bit}>0}\frac{G_{\rm Bell}}{C_{\rm bit}}
+ =\frac{12}{11}.
+\]
+Neither supremum is attained by a finite network. The first
+supremum is unchanged if all quantum measurements have to precede
+public discussion.
+
+More precisely, suppose the simplex relaxation has an optimizer
+in the lattice with coordinates multiples of $1/m$, $m\ge2$.
+Put
+\begin{equation}\label{par}
+  u=\left\lfloor\frac{2m+1}{3}\right\rfloor,\quad
+  n=3u-m+1,\quad
+  a=\frac{u(2m+1-3u)}{2n},\quad
+  R_m=\frac{4m}{3m+u+a}.
+\end{equation}
+For each such $m$, the maximum of each ratio in this class is
+$R_m$. The maximum of $U/U_{\rm frac}$ for $U_{\rm frac}>0$
+in the same class is also $R_m$. A common example attains all
+three values. It produces $2n$ perfect GHZ bits or $2n$ private
+key bits in one use.
+\end{theorem}
+
+Here the lattice condition is on \emph{some} optimal assignment.
+The denominator need not be minimal. For $m=1$ the relaxation
+is exact and there is no advantage. We first prove the upper
+bound. Then Sections~\ref{pauli}--\ref{witness} prove attainment.
+
+\subsection{Rounding at a fixed resolution}
+
+We adapt the ball and corner construction of Karger, Klein,
+Stein, Thorup and Young \cite{kksty}. Their $12/11$ bound and
+asymptotically extremal grids motivate our comparison. We need
+a distribution of cuts at a particular finite resolution.
+Work in coordinates of sum $m$ and write $D=3m+u+a$.
+We have $m/2\le u<m$, $0\le a<1$, and $u+a>2m/3$.
+For the last inequality, put $\delta=2m+1-3u\in\{0,1,2\}$.
+If $\delta=0$ it is immediate, if $\delta=1$ then $a>0$,
+and if $\delta=2$ then $n=m$ and $a=u/m>1/3$.
+
+Choose an integer triple $A$ of sum $m-1$ so that the marginal
+weight of each coordinate is proportional to
+\[
+  \underbrace{1,\ldots,1}_{\text{levels }0,\ldots,u-1},\quad
+          a\ \text{ at level }u .
+\]
+Here is a direct sampler. To generate a triple of sum $3s$
+with identical uniform marginals on $\{0,\ldots,2s\}$, take
+$X$ uniform, set $Y=(X+s)\bmod(2s+1)$ and $Z=3s-X-Y$.
+As $X$ increases, $Z$ lists the evens and then the odds in
+descending order within each list. Write $X_i$ for the three
+entries.
+\begin{itemize}
+\item For $m=3b+1$, take $s=b$ and keep the triple.
+\item For $m=3b$, take $s=b$ and decrement one coordinate,
+choosing $i$ with probability $X_i/(3b)$.
+\item For $m=3b-1$, take $s=b-1$ and increment one coordinate,
+choosing $i$ with probability $(X_i+1)/(3b)$.
+\end{itemize}
+In the decrement case each level below $2b$ has mass
+$(1+1/(3b))/(2b+1)$ and the top level has mass $1/(3(2b+1))$.
+In the increment case the levels below $2b-1$ each have mass
+$(1-1/(3b))/(2b-1)$ and the top level has mass $1/(3b)$.
+These give the stated weights.
+
+With probability $p=4(u+a)/D$ use a ball cut. Center it at
+$A+(1/3,1/3,1/3)$ and perturb by an arbitrarily small continuous
+displacement in the plane of sum $m$, staying in the same open
+coordinate intervals. This avoids segments through the center
+almost surely. Draw the three lines of constant coordinates
+through the center. Of the six resulting rays, two reach each
+side. Pick one of those two uniformly on each side. The three
+rays separate the triangle into three regions with one corner
+each. No lattice vertex lies on a ray.
+
+Otherwise choose two of the three corners uniformly and cut out
+the two caps $x_i>j+1/2$ at those corners. Use a common level
+$j$ in $u,\ldots,m-1$, with weight $1-a$ at $u$ and one above
+$u$, normalized by $m-u-a$. The caps are disjoint.
+
+Consider a segment joining two lattice points. Each unit step
+of a coordinate below level $u$ contributes at most
+$p/(2(u+a))=2/D$ to its separation probability. Here a step at
+level $j$ crosses $(j,j+1)$, and a particular ray has conditional
+probability $1/2$. Above level $u$ the contribution is
+$(1-p)2/(3(m-u-a))=2/D$. At $u$ the two contributions have
+fractions $a$ and $1-a$ of that value. By the union bound the
+separation probability is at most $2/D$ times the sum of absolute
+coordinate changes, namely $R_m$ times the simplex distance in
+unit normalization. Thus $U\le R_m U_{\rm frac}$ at an optimal
+lattice assignment. Theorem~\ref{three} gives the same ratio
+bound for both operational tasks.
+
+There is always a rational optimizer on a finite graph, even with
+real costs. On each closed coordinate ordering the cost is linear
+on a compact rational polytope. Take an optimal vertex. Therefore
+the strict inequality $R_m<12/11$ applies at some finite resolution
+on each graph. Since $u/m\to2/3$ and $a<1$, we have
+$R_m\to12/11$.
+
+\subsection{From alternating forms to a deterministic protocol}\label{pauli}
+
+All vector spaces in the construction are over $\mathbb F_2$.
+Let $X$ have dimension $k$, put $Y=X^*\oplus X^*$, and set
+$V_*=X\oplus Y$. Write $v=(x,y_0,y_1)$. Use the alternating forms
+\[
+  B_i(v,v')=y_i'(x)+y_i(x')\quad(i=0,1),\qquad B_2=0.
+\]
+At terminal $i$ we prescribe the sum of the two forms indexed
+by the other terminals.
+
+\begin{lemma}[Pauli measurements]\label{routing}
+Suppose every edge $e$ carries an alternating form $L_e$ on
+$V_*$ of rank at most $2x_e$. Suppose the incident forms sum to
+zero at every helper and to the prescribed form at every terminal.
+Then $k$ GHZ bits can be made deterministically. Alternatively
+the parties can make $k$ perfect key bits with all measurements
+before discussion.
+\end{lemma}
+\begin{proof}
+A pair of linear functionals $a,b$ specifies single-qubit Paulis
+on check $v$ by the binary labels $(a(v),b(v))$, using
+$I,X,Z,Y$ for $00,10,01,11$ respectively. The commutation bit
+of two checks is $(a\wedge b)(v,v')=a(v)b(v')+b(v)a(v')$.
+By splitting off symplectic planes, an alternating form of rank
+$2d$ is a sum of $d$ such wedges. Indeed choose two vectors
+pairing to one, split off their orthogonal complement and repeat.
+Give one Bell pair to each wedge, using the same Pauli label on
+both ends. We use only the elementary stabilizer rules
+\cite{gottesman,ag}.
+
+On the intended three output registers, each of $k$ qubits,
+take the checks with labels
+\[
+                  (x,y_1),\quad (x,y_0),\quad(x,y_0+y_1)
+\]
+in terminal order, using a basis and its dual. Use the $3k$
+coordinate checks. They are $XXX$ on each triple and two
+independent $ZZ$ checks on it. At each terminal prepare $k$
+additional local Bell pairs, retaining one half of each for
+output. For each check measure the tensor product of its incident
+edge Paulis and, at a terminal, its output-check Pauli on the
+\emph{other} halves of these local pairs. All measurements at
+a site commute. At helpers this is the zero-sum hypothesis.
+At terminals the extra register contributes exactly the prescribed
+commutation form and cancels the incident sum.
+
+For each check, multiply the initial Bell-pair eigenvalue relations.
+The product of all the local measured operators times the desired
+output check has a known eigenvalue, with one minus sign per
+$Y\otimes Y$ on a Bell pair. This identity survives every local
+projection because the operators commute. Thus the product of
+the broadcast signs determines each output eigenvalue. The
+$3k$ signed output checks have a one-dimensional common eigenspace
+on every occurring branch. Flip signs by single-qubit Paulis,
+using a $Z$ for the triple $X$ check and an $X$ at the nonshared
+end of each pair check. The result is exactly $k$ GHZ bits.
+
+For a key, measure the retained halves in the computational
+basis locally. These measurements commute with the local tests.
+Correct the bit flips classically after the test outcomes are
+public. The corrected string is uniform on every public branch
+by the preceding GHZ identity. This also proves secrecy when
+the signs themselves are correlated.
+\end{proof}
+
+\subsection{The triangular networks}\label{trinet}
+
+Use the parameters of \eqref{par} and put $k=2n$. Take all
+nonnegative integer triples of sum $m$ as vertices, with the
+corners as terminals. Join nearest neighbors, which differ by
+moving a unit between two coordinates. The upright faces have
+indices $c$ of sum $m-1$, with vertices $c+e_i$ for the three
+coordinate vectors $e_i$. Downward faces have indices $b$ of
+sum $m-2$, with vertices $b+e_i+e_j$ for $i<j$. All indices
+are nonnegative. Face $b$ meets the upright face $b+e_i$
+across an edge of constant coordinate $i$ equal to $b_i+1$.
+
+Give this interior edge one Bell pair when $b_i<u$ and zero
+otherwise. A boundary edge on side $i$ of upright face $c$ has
+$c_i=0$. Give it
+\begin{equation}\label{border}
+       W(c_j)=2(n-u)+(c_j-u)_++(c_l-u)_+,
+              \qquad \{i,j,l\}=\{0,1,2\}.
+\end{equation}
+For $m=2$ this is the graph of Section 1. For $m=3b$ the
+interior multiplicities are those of the construction in
+Section 5 of \cite{kksty}, with one additional unit on each
+boundary edge. Zero-weight edges may be kept for indexing.
+
+\begin{center}
+\begin{minipage}{0.45\linewidth}
+\centering
+\begingroup\setlength{\unitlength}{1.05pt}
+\begin{picture}(164,145)(-10,-12)
+\color{accent}\linethickness{0.65pt}
+\Line(12,20)(132,20)\Line(24,0)(84,100)\Line(120,0)(60,100)
+\Line(24,40)(120,40)\Line(48,0)(96,80)\Line(96,0)(48,80)
+\Line(36,60)(108,60)\Line(72,0)(108,60)\Line(72,0)(36,60)
+\Line(48,80)(96,80)\Line(96,0)(120,40)\Line(48,0)(24,40)
+\color{navy}\linethickness{2.1pt}
+\Line(0,0)(72,120)\Line(144,0)(72,120)\Line(0,0)(144,0)
+\linethickness{3.4pt}
+\Line(0,0)(24,0)\Line(0,0)(12,20)
+\Line(144,0)(120,0)\Line(144,0)(132,20)
+\Line(72,120)(60,100)\Line(72,120)(84,100)
+\newcommand{\gridrow}[3]{\multiput(#1,#2)(24,0){#3}{\circle*{3.5}}}
+\gridrow{0}{0}{7}\gridrow{12}{20}{6}\gridrow{24}{40}{5}
+\gridrow{36}{60}{4}\gridrow{48}{80}{3}\gridrow{60}{100}{2}
+\put(0,0){\circle*{7}}\put(144,0){\circle*{7}}\put(72,120){\circle*{7}}
+\put(0,-9){\makebox(0,0){$T_1$}}\put(144,-9){\makebox(0,0){$T_2$}}
+\put(72,129){\makebox(0,0){$T_0$}}
+\end{picture}
+\endgroup
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\small
+{\sffamily\bfseries\color{navy}A whole-bit gap}\par
+For $m=6$ there are 28 sites. Each thin interior edge carries
+one Bell pair. The boundary edges carry six, or seven next to
+a terminal. The total is 156.
+\medskip
+
+The three corners can obtain \textbf{14 perfect key bits} in
+one use. With private classical bits the optimum is \textbf{13}
+per use even in the asymptotic limit.
+\end{minipage}
+\end{center}
+
+Each terminal has degree $k$ counting multiplicities. If $T_m$
+is the total number of Bell pairs, summing boundary edges and
+interior lines in each of the three directions gives
+\begin{align*}
+ T_m &= 3\left[2m(n-u)+(m-1-u)(m-u)+mu-u(u+1)/2\right]\\
+     &= n(3m+u+a).
+\end{align*}
+The displayed grid embedding, divided by $m$, has simplex cost
+$T_m/m$. Thus it suffices to realize $k$ GHZ bits to get ratio
+at least $2km/T_m=R_m$. To establish the exact result for a
+specified denominator we also show the embedding is optimal.
+
+Assign each bounded face a form on $V_*$ and use $B_i$ outside
+side $i$. Label each edge by the difference of the two adjacent
+forms. At each nonterminal the incident forms telescope to zero.
+At corner $i$ the two exterior forms are $B_j,B_l$, giving the
+required difference there. It remains to construct face forms
+at distance at most the edge budget, where
+\[
+                       d(F,G)=\tfrac12\operatorname{rank}(F-G).
+\]
+Rank subadditivity gives the triangle inequality. If the two
+forms agree on pairs of vectors in a subspace of codimension $r$,
+then $d(F,G)\le r$. In an adapted basis their difference is
+supported on $r$ rows and $r$ columns.
+
+\subsection{A form at distance one from three neighbors}\label{orthlift}
+
+Let $E$ be the dual space of binary polynomials of degree less
+than $n$. Use three nested families $E_i(p)$ of dimension $p$,
+for $0\le p\le n$. They are spanned respectively by the first
+$p$ low coefficients, the first $p$ high coefficients in descending
+order, and the first $p$ coefficients in powers of $z+1$.
+For $p+q+r=n$ these three spaces sum directly to $E$. A polynomial
+annihilated by all three has degree less than $n-q=p+r$ and
+is divisible by $z^p(z+1)^r$, so must vanish.
+
+Set $X=E\oplus E$ and $U_i(p)=E_i(p)\oplus E_i(p)$.
+In $W=X_0\oplus X_1\oplus X_2$ with three copies of $X$ put
+$W(t)=\bigoplus_i U_i(t_i)$. Map $W\oplus Y$ to $V_*$
+by $\pi(w,y)=(\sum_i w_i,y)$. For an alternating form $\beta$
+on $W$ vanishing on each individual copy define
+\[
+  \Omega((w,y),(w',y'))=\beta(w,w')+
+                \sum_{i=0}^1\bigl(y_i'(w_i)+y_i(w_i')\bigr).
+\]
+When $\sum t_i=n$, the restriction of $\pi$ to $W(t)\oplus Y$
+is an isomorphism. Use its inverse to pull $\Omega$ back to
+$V_*$, calling the result $F(t)$. In particular
+$F(ne_i)=B_i$. The two lifts agree on $U_i(t_i)\oplus Y$
+when comparing $F(t)$ with $B_i$, so
+\begin{equation}\label{exterior}
+                        d(F(t),B_i)\le 2(n-t_i).
+\end{equation}
+On an upright face $c$ with every $c_i\le u$, assign
+$F(t)$ for $t_i=u-c_i$.
+
+On a downward face $b$ with every $b_i<u$, take $t_i=u-b_i$.
+Now the $t_i$ are positive and sum to $n+1$. The map on
+$W(t)\oplus Y$ is surjective, with a two-dimensional kernel
+$R_t$. The three neighboring forms are $F(t-e_i)$. We choose
+a single $\beta$ making \emph{every} such kernel nondegenerate.
+
+\begin{lemma}[Binary pairing]\label{pairing}
+Such a choice exists over $\mathbb F_2$ for all positive
+triples of sum $n+1$ simultaneously.
+\end{lemma}
+\begin{proof}
+First work with just one copy of $E$. For the triple $(p,q,r)$
+there is one nonzero relation $(v_0,v_1,v_2)$ among the three
+lists. The coefficients in positions $p$ and $q$ of the first
+two lists both equal one, since reducing either list by one
+restores independence.
+
+Choose a bilinear pairing $J$ between the first and second lists'
+ambient spaces in their respective ordered bases. Require
+$J(v_0,v_1)=1$ for every relation. Process pairs $(p,q)$ by
+increasing $p+q$. In the equation for $(p,q)$ the matrix entry
+$J_{pq}$ occurs with coefficient one. Every other entry has smaller
+index sum. No two triples ask for the same entry because
+$r=n+1-p-q$. Set unused entries to zero. This solves all equations.
+
+Write $w_i=(w_i^{(1)},w_i^{(2)})$ in the two copies of $E$. Set
+\[
+ \beta(w,w')=J(w_0^{(1)},(w'_1)^{(2)})
+                +J((w'_0)^{(1)},w_1^{(2)}).
+\]
+This vanishes within each $X_i$. On the two relation vectors,
+one in each copy of $E$, its value is one, as required.
+\end{proof}
+
+Take the $\Omega$-orthogonal complement of $R_t$ inside
+$W(t)\oplus Y$. It projects isomorphically to $V_*$ by
+nondegeneracy on $R_t$. Use its inverse section $s$ to pull
+back $\Omega$ for the downward face. Each neighboring section
+has the form $s+D_i$ with $D_i$ taking values in $R_t$.
+By orthogonality the difference of the two pullbacks is
+\[
+                          D_i^*(\Omega|_{R_t}).
+\]
+Its rank is at most two. This gives distance at most one to all
+three neighbors at once. The general plane-elimination identity
+is checked by \texttt{Face.common\_center} in Lean.
+
+\subsection{Completing the corners}
+
+Fix $i$ and order the remaining indices $j,l$. Construct a chain
+of forms $H_0,\ldots,H_{2n}$ by prescribing
+\[
+              H_{2h}=F(t),\qquad (t_i,t_j,t_l)=(0,h,n-h).
+\]
+Its ends are $B_l,B_j$. Consecutive even entries are at distance
+at most two. Their lifts agree on a subspace of codimension two,
+using the smaller space at each index. Fill in an odd entry by
+splitting the difference of rank at most four into at most two
+wedges. Adjacent entries are now at distance at most one.
+
+For an upright or downward index $c$ with $c_i\ge u$, use
+$H_{n+c_l-c_j}$. The index $i$ is unique since $2u>m-1$.
+The chain index lies in $[0,2n]$, since
+$|c_l-c_j|\le m-1-u\le n$. At an upright index with $c_i=u$,
+the chain index equals $2(u-c_j)$, so the two prescriptions agree.
+From a downward face in this corner to its three neighbors the
+chain index changes by $0,-1,+1$ respectively for directions
+$i,j,l$. These are exactly the allowed budgets after taking
+absolute values. All other downward faces were handled above.
+
+For an upright boundary face with all $c_i\le u$, use
+\eqref{exterior} at the zero coordinate to get the required
+$2(n-u)$. In corner $i$ on side $j$, the chain distance to
+$B_j$ is at most $n-c_l$ since $c_j=0$. This equals
+\eqref{border} for that side. The other side is symmetric.
+This completes the construction. Lemma~\ref{routing} gives
+$k$ perfect bits for both tasks. The terminal degree bound gives
+$\lambda=k$. The rounding bound on the displayed embedding
+also gives $2k\le U\le R_m T_m/m=2k$.
+
+\subsection{Optimality over the continuous simplex}\label{witness}
+
+The preceding construction already proves convergence to the sharp
+supremum. For the finite-resolution assertion it matters that a
+better, off-grid embedding cannot exist. We give a dual certificate.
+Its only additional ingredient is a coupling theorem developed
+for a question on tri-colored sum-free sets \cite{pebody}.
+
+Put $h=m-u$, $t=h-1$, $l=2u-m+1$ and
+$\rho=t(n-1)/(ml)$. We have $0\le\rho<1$ since
+$ml-t(n-1)=u(4-\delta)>0$. For $1\le j\le m-1$ put
+\[
+  L_j=\begin{cases}
+           2&j<h,\\
+           2\rho&h\le j\le u,\\
+           0&j>u .
+       \end{cases}
+\]
+There are nonnegative masses $M(v)$ on the positive triples of
+sum $m$ with these three identical marginals, in the sense that
+$\sum_{v:v_i=j} M(v)=L_j$ for every coordinate $i$.
+For $t=0$ take zero masses. Otherwise $u\le m-2$. The total
+mass and first moment satisfy
+\[
+     \sum_j L_j=2t+2\rho l,\qquad
+     \sum_j j L_j=t(t+1)+m\rho l=\frac m3(2t+2\rho l).
+\]
+Normalize the masses $L_j$ and shift $j$ down by one.
+These are nonincreasing probabilities on $\{0,\ldots,m-3\}$,
+of mean $(m-3)/3$. Pebody's Theorem 4 \cite{pebody} couples three
+such laws with constant sum $m-3$. Shift back and restore the
+total mass.
+
+For each coordinate $i$ assign antisymmetric edge values
+$g_i(v,w)$ bounded in magnitude by the multiplicity $x_{vw}$.
+When $v_i\ne w_i$ use $x_{vw}\operatorname{sign}(v_i-w_i)$.
+We fill the free component on each edge so that at every nonterminal
+$v$ the three divergences $\sum_w g_i(v,w)$ are equal. This
+suffices. For any proposed simplex assignment $p$ its cost is at
+least
+\[
+       \tfrac12\sum_{v,i} p_{vi}\sum_w g_i(v,w).
+\]
+At nonterminals this depends only on $\sum_i p_{vi}=1$.
+At terminals the assignment is fixed. Equality holds for the
+displayed grid because the nonconstant coordinates use the
+indicated signs.
+
+On an interior line of constant coordinate $i$ equal to $j>0$,
+orient the line from one boundary endpoint to the other.
+Start the free component at $-L_j/2$ and increase it by
+$M(v)$ at each interior vertex. It ends at $L_j/2$ and respects
+the budgets, including zero-capacity lines. At an interior
+vertex the forced contributions cancel in opposite pairs
+of equal weights. Thus every divergence there is $M(v)$.
+
+At a boundary vertex $(0,b,c)$ with $b,c>0$, the forced part
+of the second divergence is
+\[
+ W(b-1)-W(b)+{\bf1}_{c\le u}={\bf1}_{b\le u}.
+\]
+After the interior lines the two active divergences are equal to
+$\mu_b={\bf1}_{b\le u}-L_b/2={\bf1}_{c\le u}-L_c/2$.
+This is $1-\rho$ in the middle interval and zero elsewhere.
+The forced part of the first divergence is
+$-{\bf1}_{b\le u}-{\bf1}_{c\le u}$. On this side, in order of
+increasing $b$, start the first component at $-A$ and increase
+it at each noncorner by
+$\mu_b+{\bf1}_{b\le u}+{\bf1}_{c\le u}$, where
+$2A=2u+l(1-\rho)$. It ends at $A$. The bound
+$A\le 2l=2(n-u)$ follows from
+$l(1-\rho)=u(4-\delta)/m$ and $2l-u=3-\delta$.
+This gives the desired divergences within the boundary capacities.
+Repeat on the other two sides.
+
+\begin{proof}[Conclusion of Theorem~\ref{sharp}]
+We have proved $U_{\rm frac}=T_m/m$. Since
+$\lambda=k$, $U=2k$ and $2km/T_m=R_m\ge1$, the classical
+rate is $T_m/(2m)$, and both quantum rates are $k$. Their
+ratios and $U/U_{\rm frac}$ are all $R_m$. Taking $m$ to infinity
+proves the supremum assertions.
+\end{proof}
+
+\subsection{Concrete costs and binary checks}
+
+The table lists the full inventory, including every parallel
+Bell pair. The last column is the attained ratio. At $m=6$
+the advantage is one whole key bit per network use even against
+the optimal asymptotic separate-link rate.
+% BEGIN MESH ROWS
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & Sites & Bell pairs & Private-bit rate & GHZ bits & Gain\\
+\midrule
+2 & 6 & 15 & $15/4$ & 4 & $16/15$\\
+3 & 10 & 45 & $15/2$ & 8 & $16/15$\\
+4 & 15 & 90 & $45/4$ & 12 & $16/15$\\
+5 & 21 & 93 & $93/10$ & 10 & $100/93$\\
+6 & 28 & 156 & $13$ & 14 & $14/13$\\
+7 & 36 & 234 & $117/7$ & 18 & $14/13$\\
+8 & 45 & 237 & $237/16$ & 16 & $256/237$\\
+9 & 55 & 333 & $37/2$ & 20 & $40/37$\\
+10 & 66 & 444 & $111/5$ & 24 & $40/37$\\
+11 & 78 & 447 & $447/22$ & 22 & $484/447$\\
+12 & 91 & 576 & $24$ & 26 & $13/12$\\
+13 & 105 & 720 & $360/13$ & 30 & $13/12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END MESH ROWS
+
+\section{Why the six-site bounds suffice}\label{geometry}
 
 \subsection{The only fractional assignment needed on six sites}
 
@@ -824,7 +1341,7 @@ assignments have minimum $U$ and every matching assignment is
 feasible.
 \end{proof}
 
-\section{Why the bounds suffice}\label{geometry}
+\subsection{Trees and the other terminal counts}
 
 A tree means an inclusion-minimal tree spanning all terminals.
 Helpers may be omitted. Classically one tree gives one bit by
@@ -955,6 +1472,53 @@ This uses the principle of coherent linear network coding
 \cite{knc}. It also explains why capacity achievability here
 does not require an integral packing theorem.
 
+\subsection{Many small helper components}
+
+A refinement proposed by GPT-6.3 Astra gives a larger class with
+an exact quantum rate. It allows arbitrarily many helpers.
+
+\begin{corollary}\label{components}
+For three terminals, if each connected component induced by the
+helpers has at most three vertices, then
+$C_{\rm Bell}=G_{\rm Bell}=\tau$. For the key, all measurements
+can precede public discussion.
+\end{corollary}
+\begin{proof}
+Separate the components together with their incident terminal
+edges, keeping direct terminal edges apart. The minima $U$,
+$U_{\rm frac}$ and the cheapest cut isolating any specified
+terminal from the other two add over the pieces. Indeed their
+terminal labels are fixed, and the remaining choices are disjoint.
+
+For each three-helper piece with $U_{\rm frac}<U$ use a minimizing
+matching and put $k=U/2$ and $d=2U-f_\pi>0$ locally.
+Now $s_i$ in \eqref{stocks} can be negative, but $D_i,z_{ij}$
+are still nonnegative by the three-block tests. Since $e_i=0$,
+the edge identities decompose the entire piece into $d$ copies
+of $g_\pi$, the stars and $z$-trees, and $D_i$ paths between
+$T_j,T_l$ through $H_i$. Leave the paths unpaired. Let $E$ be
+the total star and $z$-tree weight.
+
+The three-way minima of these objects sum to
+$8d+2E+\sum_i D_i=U$. For each isolated terminal $i$, their
+two-way minima sum to $4d+E+D_j+D_l=\deg(T_i)$, attained by
+isolating the terminal alone. Thus removing the exceptional copies
+decreases those cut values by exactly $8d$ and $4d$ respectively.
+In the remainder the simplex and integral three-way values agree.
+A tree connecting all three corners costs at least two in the
+simplex, because the sum of distances from the common branch
+point (possibly a terminal) to the three simplex corners is two. A terminal-pair path costs at least one.
+Pieces with at most two helpers have integral simplex optimum
+by the minor argument of Lemma~\ref{midpoints}.
+
+Across all pieces, if $d_*$ copies were removed in total, the
+remaining partition bound is $\tau-4d_*$. It equals the
+private-bit capacity there by Theorem~\ref{three}. Use linear
+omniscience, or its coherent version, on the remainder and
+Section~\ref{circuit} on the copies. Scale rational data to
+integral allocations and use continuity for real rates.
+\end{proof}
+
 \subsection{Pure links and the measurement-first model}\label{pure}
 
 The same distinction holds for the precise measurement timing of
@@ -1023,9 +1587,14 @@ coincide, and the failure probability on a good type is at most
 $2^m/D$. If $m=0$ ignore the link. All successful blocks yield
 the prescribed inventory up to local relabeling.
 
-Decide the integer allocation for that inventory in advance.
-For a key, on each site use the local type and block outcomes
-immediately to make the specified tree and triangle measurements.
+To obtain the rate without any integer packing assumption,
+fix rational weights strictly below the positive entropies and
+predetermine a large block protocol at these weights. Use the
+linear construction if the partition optimum is classical,
+and the rational decomposition of Section~\ref{coordinates}
+in the deficient case. Round down to whole blocks and discard
+the bounded remainder. For a key use the local type and block
+outcomes immediately to make the prescribed measurements.
 No outcome from another site is needed. A site with a local failure
 can use dummy outcomes and announce failure at the start of public
 discussion. The success flags and block indices give no information
@@ -1048,6 +1617,7 @@ For three terminals and three helpers fix a minimizing $\pi$ in
 \eqref{matching}. Form the associated ports of Section~\ref{joint}.
 
 \begin{corollary}\label{cost}
+Use the ports of any minimizing matching in \eqref{matching}.
 For integer $0\le k\le\tau$ put $d=\max(0,4k-\min_\pi f_\pi)$.
 Among protocols producing $k$ perfect key bits, the least possible
 upper bound on $s_*(D)$ on paths of positive probability is $2^d$.
@@ -1074,7 +1644,8 @@ ports and no unrestricted quantum coupling. The terminal laboratories
 remain intact. Public discussion between sites is as before.
 
 \begin{theorem}[Split helpers, key]\label{splitkey}
-The maximum perfect key length for this split is
+For three terminals and three helpers split according to a
+minimizer in \eqref{matching}, the maximum perfect key length is
 \[
   \left\lfloor \min\left(\tau(x),
                  \frac{\min_\pi f_\pi(x)+\min_i b_i}{4}
@@ -1108,9 +1679,22 @@ that the coherent task then has rate only $3/2$.
 
 \section{Reproducibility and limits}
 
-The command \texttt{python diagnostics/advantage.py} runs the exact
-cone and face checks of Lemma~\ref{rays} and two independent
-diagnostics. The first sums the amplitudes for all 64 triples,
+The command \texttt{python diagnostics/advantage.py} constructs
+the binary Pauli labels, tests local commutations and output
+rank, and verifies the rounding probabilities and a rational
+simplex dual for every $2\le m\le13$. It finds the required
+couplings for those sizes by exact rational simplex pivots and
+checks all marginals directly. The optional simulator
+\texttt{tools/simulate\_grid.py} takes only the generated edge
+labels and constructs the physical local Pauli observables in
+Stim 1.16.0 \cite{stim}. For $m=2,\ldots,13,15$, 98 coherent
+trials checked all stabilizer signs before and after correction.
+In 49 further trials the output qubits were measured before any
+classical messages and all three corrected strings agreed.
+Secrecy and the all-size guarantee use the proof above.
+
+The same standard-library command runs the exact cone tests
+in Appendix~\ref{whole} and two other diagnostics. The first sums the amplitudes for all 64 triples,
 checks decoding and the phase, and enumerates $16\cdot4096$
 label and pad combinations. The second compares
 \eqref{ghzprice} with all $3\cdot2^6+3^6=921$ terminal-bearing
@@ -1128,18 +1712,20 @@ and reduces the GHZ yield to twelve. This checks an unequal and
 truncated example suggested by GPT-6.3 Astra.
 
 For a separate exact replication, \texttt{tools/normaliz\_check.py}
-takes a Normaliz executable \cite{normaliz}. It builds the cut
+takes an executable of Normaliz by Bruns, Ichim, S\"oger and
+von der Ohe. See \cite{normaliz} for the algorithms. It builds the cut
 rows anew from all labelings, and the trees from Pr\"ufer words.
 Using the dual algorithm and arbitrary-precision integers in
-Normaliz 3.11.1, the Hilbert bases agree element by element with
+\href{https://github.com/Normaliz/Normaliz/releases/tag/v3.11.1}{Normaliz 3.11.1},
+the Hilbert bases agree element by element with
 the 225 and 219 generators of Appendix~\ref{whole}. This is
 independent of the double description and pivot code.
 
 The conclusions concern perfect independent resources and trusted
 helpers. A claim about secrecy from helpers would need different
 protocols and converses. Nor does the example assert that every
-partition optimum can be attained on arbitrary graphs. Theorem~\ref{three} leaves the quantum optimum open for more
-than three helpers. In particular, a gap between a cut bound and a tree
+partition optimum can be attained on arbitrary graphs. The maximum ratio is determined here. The exact quantum capacity
+of each individual larger graph remains a separate question. In particular, a gap between a cut bound and a tree
 packing is only a place to look for an advantage. One needs a
 quantum protocol there and a bound against all classical discussion.
 
@@ -1445,9 +2031,22 @@ embedding of minimum multiway cut}, Math. Oper. Res. 29 (2004),
 \href{https://doi.org/10.1007/3-540-61576-8_77}{Double description
 method revisited}, Proc. Combinatorics and Computer Science,
 LNCS 1120 (1996), 91--111.
-\bibitem{normaliz} The Normaliz Team,
-\href{https://github.com/Normaliz/Normaliz/releases/tag/v3.11.1}{Normaliz 3.11.1},
-software for affine monoids and rational cones.
+\bibitem{pebody} L. Pebody,
+\href{https://arxiv.org/abs/1608.05740}{Proof of a conjecture of
+Kleinberg--Sawin--Speyer}, preprint (2016, revised 2018), Theorem 4.
+\bibitem{gottesman} D. Gottesman,
+\href{https://arxiv.org/abs/quant-ph/9705052}{Stabilizer codes and quantum error
+correction}, PhD thesis, Caltech (1997).
+\bibitem{ag} S. Aaronson and D. Gottesman,
+\href{https://arxiv.org/abs/quant-ph/0406196}{Improved simulation of
+stabilizer circuits}, Phys. Rev. A 70 (2004), 052328.
+\bibitem{stim} C. Gidney,
+\href{https://arxiv.org/abs/2103.02202}{Stim: a fast stabilizer circuit
+simulator}, Quantum 5 (2021), 497.
+\bibitem{normaliz} W. Bruns and B. Ichim,
+\href{https://doi.org/10.1016/j.jalgebra.2010.01.031}{Normaliz:
+algorithms for affine monoids and rational cones}, J. Algebra 324
+(2010), 1098--1113.
 \bibitem{ports} W. Nilsson,
 \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/07bab8640c21eb9e7e89cc9c2d134754cdb4c585/papers/ports.pdf}{Packing trees when each resource offers a choice of pairs},
 research note 03 (2026), two optional vertices, with Lean sources

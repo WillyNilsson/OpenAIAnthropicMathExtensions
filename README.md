@@ -6,11 +6,20 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 
 ## Current research
 
-[When Bell pairs beat private bits](papers/advantage.pdf) addresses the first question on [page 7 of Neumann and coauthors](https://arxiv.org/pdf/2605.18399#page=7). Three recipients assisted by three trusted helpers obtain four perfect key bits from fifteen Bell pairs. Processing the links separately gives an asymptotic optimum of 15/4, even with arbitrary classical coordination. The [triangle circuit](Extensions/Circuit.lean) also gives four coherent GHZ bits with teleportation.
+[When Bell pairs beat private bits](papers/advantage.pdf) studies conference keys with three recipients and any number of trusted helpers. The proposed sharp advantage is **12/11 in the limit**. No finite graph attains it. Joint measurements can approach it even when every qubit is measured before the public discussion. The comparison allows unlimited classical interaction and collective processing within each original link.
 
-The graph and its multiway-cut values were known from [Vazirani, Example 19.2](https://doi.org/10.1007/978-3-662-04565-7). The research question is what they imply about communication. For three recipients and **any number of helpers** the separate-link rate is the smaller of the two-way cut and half the simplex relaxation of multiway cut. Combined with [three-terminal rounding](https://arxiv.org/abs/cs/0205051), this limits the quantum advantage to 12/11. Whether that limit can be reached is open here.
+| Network | Bell pairs | Separate-link key rate | Joint key or GHZ bits | Ratio |
+|:--|--:|--:|--:|--:|
+| Six sites | 15 | 15/4 | 4 | 16/15 |
+| 28 sites | 156 | 13 | 14 | 14/13 |
+| 91 sites | 576 | 24 | 26 | 13/12 |
 
-The manuscript now gives an analytic classification of the rates through six sites, with sharp ratio 16/15. [Lean checks](Extensions/Gap.lean) include the inverse coordinate identities and the equality condition. The [integer enumeration](diagnostics/advantage.py) is needed for an additional whole-tree assertion. Both Hilbert bases also passed a [separate Normaliz check](tools/normaliz_check.py). The full operator arguments and the finite enumeration remain outside Lean. See the [reading record](reviews/advantage.md) for specific contributions by Claude Fable 5.2 and GPT-6.3 Astra.
+The six-site example addresses [Neumann and coauthors’ first question on page 7](https://arxiv.org/pdf/2605.18399#page=7). Its graph and cut values appeared in [Vazirani, Example 19.2](https://doi.org/10.1007/978-3-662-04565-7). The larger construction builds on [three-terminal rounding](https://arxiv.org/abs/cs/0205051). Each triangular face gets an alternating form. A shared edge needs only enough Bell pairs to implement the difference between adjacent forms. [Pebody’s constant-sum theorem](https://arxiv.org/abs/1608.05740) enters the proof that the grid assignment minimizes the continuous relaxation.
+
+* The [manuscript](notes/advantage.tex) gives a written proof. Its [reading record](reviews/advantage.md) identifies which revisions the two AI readers actually evaluated.
+* [Lean](docs/theorems.md#claim-plane) checks the common lift through a symplectic plane, the [rounding arithmetic](Extensions/Mesh.lean), the [six-site amplitudes](Extensions/Circuit.lean) and [matching reconstruction](Extensions/Gap.lean). The full physical reduction and the finite enumeration remain outside Lean.
+* `python3 diagnostics/advantage.py` constructs the protocols and checks the dual witnesses for lattice denominators 2 through 13. After installing [Stim 1.16.0](https://pypi.org/project/stim/1.16.0/) optionally run `python3 tools/simulate_grid.py --size 6 --samples 42` for the 28-site circuit. No simulator is needed for the default tests.
+* For the separate whole-bit result `python3 tools/normaliz_check.py --exe /path/to/normaliz` reproduces both Hilbert bases independently of the standard-library computation.
 
 ## Two applications checked with their dependencies
 

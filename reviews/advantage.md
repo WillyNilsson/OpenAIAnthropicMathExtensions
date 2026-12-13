@@ -26,3 +26,21 @@ Astra flagged that entangled ancillary pairs between supposedly separate process
 Following Fable's replication suggestion, Codex generated both cones independently from all three-color labelings and constructed comparison trees from Prüfer words. [Normaliz 3.11.1](https://github.com/Normaliz/Normaliz/releases/tag/v3.11.1) in dual, arbitrary-precision mode matched all 225 and 219 Hilbert generators. The downloaded Windows64 archive matched the publisher's SHA-256 `22bf4417bb4f123d8dcd651f87f8ff1234228351b18432384448bc106d4b02a3`. The [standalone test](../tools/normaliz_check.py) is optional. Astra's unequal-budget test passed with thirteen perfect key bits in both cases and thirteen versus twelve GHZ bits.
 
 The Fable request SHA-256 was `b408857aacf23e2901db100b2ea25005924e31ba4a80bac8b7b4a4e76c00e5f5`. The GitHub archive for the round was artifact 16688816534, with SHA-256 `66caadb68fdfacf7860bf323966279c81e69db7a2e2c523285d84b96658d86ae`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 41e93750
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/41e93750ab12ae37103ab1f1deda8f628a81ce2d/notes/advantage.tex), its claim records and diagnostic code in [run 49144946092](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49144946092). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Both models read the analytic replacement for the rate proof, before the sharp grid theorem was developed. They questioned whether the pure-link extension depended on the integer appendix. The revised proof fixes a rational block plan before concentration and uses the linear protocol in the classical-rate case. Fable proposed a stronger converse allowing the first stage to be an arbitrary network transformation to independent ideal pair resources. We specify that a subsequent merger may not retain other private side information. Astra observed that the same reconstruction works for arbitrarily many helper components of size at most three if one keeps the residual terminal-pair paths separate. Both arguments were checked before use.
+
+We checked the [three-terminal rounding and graph construction](https://arxiv.org/pdf/cs/0205051) at Theorems 4.3 and 5.1, the [PIN program](https://arxiv.org/pdf/1007.3518) at Proposition 3.1, the conference-key question and the earlier helper examples. The next input includes the actual two-helper Lean module. The software version link is separated from the algorithm paper because a bibliographic search had matched the release to an older book chapter.
+
+### Simultaneous GPT-6.3 Astra reading
+
+The confirmed GPT-6.3 Astra request digest was `5016fe301b1c7e8607650a3edca11926272a99b67862afb0b5f8fb4ea78313aa`. The [paired workflow](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49144946092) recorded the common digest `d4a161e75e9a16af5be1db832af43b9dceaf1a24c46cfe2f16292ebc01d95065` in artifact 16689680203, SHA-256 `9aa0ed05998416c0b35770c643a0364ca4424b108de7641fb735c729035e7dc6`. The two completed receipts match the respective request fingerprints.
+
+### Subsequent work
+
+Codex derived the discrete rounding probabilities, binary face interpolation, stabilizer protocol and continuous simplex certificate after these inputs were frozen. Neither of the two reports above evaluated that construction. The protocol is a proof claim supported by explicit finite checks, separate from the earlier six-site classification.
+
+The Fable request SHA-256 was `4f785429bfb812f486b8dfec2a14d84741882f5a981dd53ea500507f9b0e2cd3`. The GitHub archive for the round was artifact 16689756733, with SHA-256 `86833838ffd16b1fa31b807667af40bd0a563a83d9e745bf9b386761858c38d0`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

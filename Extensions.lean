@@ -13,9 +13,11 @@ import Extensions.Duo
 import Extensions.Elementary
 import Extensions.Endpoints
 import Extensions.Entropy
+import Extensions.Face
 import Extensions.Fields
 import Extensions.Gap
 import Extensions.Laws
+import Extensions.Mesh
 import Extensions.Minors
 import Extensions.OptimalZ
 import Extensions.Packing

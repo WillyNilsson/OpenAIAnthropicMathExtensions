@@ -1,4 +1,4 @@
-"""An exact six-lab calculation, using only the Python standard library.
+"""Exact finite-denominator and six-laboratory calculations, using only the Python standard library.
 
 The final coordinate of a ray is the number of requested bits. The
 first fifteen are edge inventories in lexicographic order. All incidence
@@ -8,7 +8,7 @@ No floating point geometry, LP tolerances or solver certificates.
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations, permutations, product
-from math import gcd
+from math import comb, gcd
 
 
 T = range(3)
@@ -385,8 +385,381 @@ def split_tests():
             "asymmetric":sensitive,"partition_forms":len(forms),"grid":grid}
 
 
+# Symmetric zero-diagonal matrices denote alternating forms over F_2.
+# Rows, vectors and linear forms are represented by bit sets.
+def parity(x):
+    return x.bit_count() & 1
+
+
+def bxor(seq):
+    val = 0
+    for v in seq:
+        val ^= v
+    return val
+
+
+def plus_form(v,w):
+    return tuple(a^b for a,b in zip(v,w))
+
+
+def matrix_rank(rows):
+    basis = {}
+    for value in rows:
+        while value:
+            pivot = value.bit_length()-1
+            if pivot not in basis:
+                basis[pivot] = value
+                break
+            value ^= basis[pivot]
+    return len(basis)
+
+
+def simple_form(u,v,dim):
+    rows = [0]*dim
+    for i in bits(u):
+        rows[i] ^= v
+    for i in bits(v):
+        rows[i] ^= u
+    return tuple(rows)
+
+
+def wedges(form):
+    """Split an alternating matrix into individual Bell-pair labels."""
+    rest = form
+    labels = []
+    for i in range(len(form)):
+        if rest[i]:
+            j = next(bits(rest[i]))
+            u,v = rest[i],rest[j]
+            require(not (u>>i&1 or v>>j&1) and v>>i&1, "not alternating")
+            labels.append((u,v))
+            rest = plus_form(rest,simple_form(u,v,len(form)))
+    require(not any(rest) and 2*len(labels)==matrix_rank(form),"rank factorization")
+    return labels
+
+
+def triples(total):
+    for i in range(total+1):
+        for j in range(total+1-i):
+            yield i,j,total-i-j
+
+
+def vertex_add(a,i):
+    return tuple(x+int(i==j) for j,x in enumerate(a))
+
+
+def binary_flags(n):
+    return [[1<<j for j in range(n)], [1<<(n-1-j) for j in range(n)],
+            [sum((comb(i,j)%2)<<i for i in range(j,n)) for j in range(n)]]
+
+
+def flag_lifts(flags,counts):
+    """Project the first counts[i] flag vectors. Return a right inverse and
+    a kernel basis in coordinates given by the three ordered flag bases."""
+    n = len(flags[0])
+    pivots = {}
+    kernel = []
+    def reduce(x,w):
+        while x:
+            t = x.bit_length()-1
+            if t not in pivots:
+                break
+            a,b = pivots[t]
+            x ^= a
+            w ^= b
+        return x,w
+    for i,c in enumerate(counts):
+        for j in range(c):
+            x,w = reduce(flags[i][j],1<<(i*n+j))
+            if x:
+                pivots[x.bit_length()-1] = (x,w)
+            else:
+                kernel.append(w)
+    require(len(pivots)==n and len(kernel)==sum(counts)-n,"three-flag direct sum")
+    return [reduce(1<<j,0)[1] for j in range(n)], kernel
+
+
+def cross_pair(flags):
+    # b[i] is the i-th row of the triangularly determined bilinear pairing.
+    n = len(flags[0])
+    b = [0]*n
+    mask = (1<<n)-1
+    def val(x,y):
+        return parity(bxor(b[i] for i in bits(x&mask)) & (y>>n))
+    for total in range(2,n+1):
+        for p in range(1,total):
+            q = total-p
+            _,(v,) = flag_lifts(flags,(p,q,n+1-total))
+            require(v>>(p-1)&1 and v>>(n+q-1)&1,"last two coefficients")
+            if not val(v,v):
+                b[p-1] |= 1<<(q-1)
+            require(val(v,v)==1,"triangular construction")
+    return val
+
+
+def face_form(flags,pair,counts):
+    """Bilinear lifts on the two lanes. The last two blocks of
+    V = X + X* + X* are ordered by flag 0 and flag 1 respectively."""
+    n = len(flags[0])
+    k = 2*n
+    right,kernel = flag_lifts(flags,counts)
+    require(len(kernel) in (0,1),"invalid face type")
+    # Row i of to_x is the projection of the i-th flag coordinate,
+    # for the first two color terms of the alternating form.
+    to_x = flags[0]+flags[1]
+    mask = (1<<n)-1
+    def xy(w,y):
+        uv = bxor(to_x[j] for j in bits(w&mask))
+        wv = bxor(to_x[n+j] for j in bits((w>>n)&mask))
+        return parity(uv&y) ^ parity(wv&(y>>k))
+    # A vector before projection is (w_first,w_second,y), the middle
+    # entries of y belong to the second lane of the first dual block.
+    def omega(u,v):
+        x,z,y = u
+        a,b,c = v
+        return (pair(x,b)^pair(a,z)^xy(x,c)^xy(z,c>>n)^xy(a,y)^xy(b,y>>n))
+    lift = [(w,0,0) for w in right]+[(0,w,0) for w in right]+[(0,0,1<<i) for i in range(2*k)]
+    if kernel:
+        v = kernel[0]
+        d,e = (v,0,0),(0,v,0)
+        require(omega(d,e)==1,"singular relation plane")
+        lift = [(x^(v if omega((x,z,y),e) else 0), z^(v if omega((x,z,y),d) else 0), y)
+                for x,z,y in lift]
+        require(all(not omega(t,d) and not omega(t,e) for t in lift),"orthogonality")
+    form = [0]*len(lift)
+    for i,u in enumerate(lift):
+        for j in range(i):
+            if omega(u,lift[j]):
+                form[i] |= 1<<j
+                form[j] |= 1<<i
+    return tuple(form)
+
+
+def triangular_protocol(m,emit=False):
+    """Compile the binary grid code. With emit=True return one record
+    per edge with budget and X,Z labels in binary check coordinates.
+    The j-th bit of each label specifies that check on one qubit."""
+    require(isinstance(m,int) and m>=2,"grid size")
+    u = (2*m+1)//3
+    n = 3*u-m+1
+    k = 2*n
+    flags = binary_flags(n)
+    pair = cross_pair(flags)
+    zero = (0,)*(3*k)
+    def surface(t):
+        return face_form(flags,pair,tuple(t))
+    outside = [surface([n*int(i==j) for j in range(3)]) for i in range(3)]
+    def corner_path(i):
+        j,l = [h for h in range(3) if h!=i]
+        chain = [outside[l]]
+        for x in range(1,n+1):
+            t = [0]*3
+            t[j],t[l] = x,n-x
+            nxt = surface(t)
+            diff = wedges(plus_form(chain[-1],nxt))
+            require(len(diff)==2,"corner geodesic")
+            chain.extend([plus_form(chain[-1],simple_form(*diff[0],3*k)),nxt])
+        require(chain[-1]==outside[j],"endpoint")
+        return j,l,chain
+    sides = [corner_path(i) for i in range(3)]
+    def face(c):
+        if max(c)<u:
+            return surface([u-x for x in c])
+        i = c.index(max(c))
+        j,l,path = sides[i]
+        h = n+c[l]-c[j]
+        require(0<=h<=2*n,"side index")
+        val = path[h]
+        if c[i]==u and sum(c)==m-1:
+            require(val==surface([u-x for x in c]),"seam")
+        return val
+    up = {a:face(a) for a in triples(m-1)}
+    records = {}
+    def connect(a,i,other,budget):
+        v,w = sorted(vertex_add(a,j) for j in range(3) if j!=i)
+        require((v,w) not in records,"repeated edge")
+        labels = wedges(plus_form(up[a],other))
+        require(len(labels)<=budget,"edge over budget")
+        records[v,w] = (budget,labels)
+    for b in triples(m-2):
+        center = face(b)
+        for i in range(3):
+            connect(vertex_add(b,i),i,center,int(b[i]<u))
+    for a in up:
+        for i in range(3):
+            if a[i]==0:
+                budget = 2*(n-u)+sum(max(0,x-u) for j,x in enumerate(a) if j!=i)
+                connect(a,i,outside[i],budget)
+    sites = list(triples(m))
+    require(len(records)==3*m*(m+1)//2,"triangular edge count")
+    load = sum(row[0] for row in records.values())
+    require(2*load==2*n*(3*m+u)+u*(2*m+1-3*u),"embedding cost")
+    # Recover the physical local checks from just the explicit edge labels.
+    # Append checks on the measured ancilla halves, leaving output qubits alone.
+    local = {v:[] for v in sites}
+    terminal = []
+    for (v,w),(cap,labels) in records.items():
+        local[v].extend(labels)
+        local[w].extend(labels)
+        require(sum(abs(a-b) for a,b in zip(v,w))==2,"metric step")
+    for v in sites:
+        if max(v)==m:
+            i = v.index(m)
+            anc = [(1<<j,bxor(1<<(k+h*k+j) for h in (0,1) if h!=i))
+                   for j in range(k)]
+            require(len(local[v])==k,"terminal degree saturation")
+            local[v].extend(anc)
+            terminal.extend(anc)
+        sym = zero
+        for a,b in local[v]:
+            sym = plus_form(sym,simple_form(a,b,3*k))
+        require(sym==zero,"noncommuting local Pauli measurements")
+    require(matrix_rank([x for row in terminal for x in row])==3*k,"incomplete GHZ signs")
+    simplex = simplex_witness(m,records)
+    ratio = balanced_centers(m,u,n)
+    require(simplex*ratio==2*k,"sharp comparison")
+    if emit:
+        return records
+    return dict(m=m,sites=len(sites),budget=load,used=sum(len(x) for _,x in records.values()),
+                rank=3*k,GHZ=k,private=str(simplex/2),ratio=str(ratio))
+
+
+
+def symmetric_coupling(level,m):
+    """Find a nonnegative rational witness by phase I simplex. The
+    proof of existence is separate and does not depend on these examples."""
+    active = [i for i in level if level[i]]
+    cols = [(a,b,m-a-b) for a in active for b in active
+            if a<=b<=m-a-b and m-a-b in active]
+    d,n = len(active),len(cols)
+    # Symmetrizing a triple gives incidence count / 3 at each level.
+    tab = [[Fraction(col.count(h)) for col in cols] +
+           [Fraction(j==i) for j in range(d)]+[3*level[h]]
+           for i,h in enumerate(active)]
+    basis = [n+i for i in range(d)]
+    for _ in range(5000):
+        artificial = [t for i,t in enumerate(tab) if basis[i]>=n]
+        if not any(t[-1] for t in artificial):
+            break
+        enter = next((j for j in range(n+d)
+                      if sum(t[j] for t in artificial)>int(j>=n)),None)
+        require(enter is not None,"infeasible marginal system")
+        i = min((k for k,t in enumerate(tab) if t[enter]>0),
+                key=lambda k:(tab[k][-1]/tab[k][enter],basis[k]))
+        basis[i] = enter
+        pivot = tab[i][enter]
+        tab[i] = [x/pivot for x in tab[i]]
+        for k,t in enumerate(tab):
+            if k!=i and t[enter]:
+                tab[k] = [a-t[enter]*b for a,b in zip(t,tab[i])]
+    mass = Counter()
+    for col,t in zip(basis,tab):
+        require(t[-1]>=0 and (not t[-1] or col<n),"missing nonnegative coupling")
+        if t[-1]:
+            for v in permutations(cols[col]):
+                mass[v] += t[-1]/6
+    for i in range(3):
+        got = Counter()
+        for v,val in mass.items():
+            require(min(v)>0 and sum(v)==m,"interior triple")
+            got[v[i]] += val
+        require(got==Counter(level),"marginal")
+    return mass
+
+
+def balanced_centers(m,u,n):
+    """Check all choices of the discrete ball and the per-step intensities."""
+    a = Fraction(u*(2*m+1-3*u),2*n)
+    D = 3*m+u+a
+    prob = 4*(u+a)/D
+    centers = Counter()
+    s = (m-1)//3
+    for x in range(2*s+1):
+        y = (x+s)%(2*s+1)
+        v = (x,y,3*s-x-y)
+        inc = m-1-3*s
+        # The remainder 2 is realized instead by decrement from s+1.
+        if inc==2:
+            continue
+        if inc==0:
+            centers[v] += Fraction(1,2*s+1)
+        else:
+            for i,h in enumerate(v):
+                centers[vertex_add(v,i)] += Fraction(h+1,(2*s+1)*(3*s+3))
+    if m%3==0:
+        s = m//3
+        for x in range(2*s+1):
+            y = (x+s)%(2*s+1)
+            v = (x,y,3*s-x-y)
+            for i,h in enumerate(v):
+                if h:
+                    w = tuple(t-int(i==j) for j,t in enumerate(v))
+                    centers[w] += Fraction(h,(2*s+1)*3*s)
+    require(sum(centers.values())==1 and all(min(v)>=0 and max(v)<=u and sum(v)==m-1
+                                              for v in centers),"centers")
+    for i in range(3):
+        for j in range(m):
+            marginal = sum(p for v,p in centers.items() if v[i]==j)
+            corner = (1-a if j==u else int(j>u))/(m-u-a)
+            require(prob*marginal/2+(1-prob)*Fraction(2,3)*corner==2/D,"step intensity")
+    return 4*m/D
+
+
+def simplex_witness(m, graph):
+    """Tight rational lower bound on the three-label simplex objective.
+    Every flow is checked against the actual edge inventory."""
+    u = (2*m+1)//3
+    n,h = 3*u-m+1,m-u
+    r = Fraction((h-1)*(n-1),m*(2*u-m+1))
+    require(0<=r<1,"middle level")
+    level = {j:2*Fraction(1 if j<h else r if j<=u else 0) for j in range(1,m)}
+    mass = symmetric_coupling(level,m)
+    def common(j):
+        return int(j<=u)-level[j]/2
+    start = -u-(2*u-m+1)*(1-r)/2
+    # Supply the free component on each coordinate line.
+    constant = {}
+    for i in range(3):
+        j,l = (i+1)%3,(i+2)%3
+        for h in range(m):
+            flow = start if h==0 else -level[h]/2
+            last = None
+            for b in range(m-h+1):
+                c = m-h-b
+                a = [0]*3
+                a[i],a[j],a[l] = h,b,c
+                v = tuple(a)
+                if last is not None:
+                    edge = tuple(sorted((last,v)))
+                    require(edge not in constant,"duplicate constant")
+                    constant[edge] = (i,flow if edge[0]==last else -flow)
+                if b and c:
+                    flow += mass[v] if h else common(b)+int(b<=u)+int(c<=u)
+                last = v
+    require(set(constant)==set(graph),"line coverage")
+    div = Counter()
+    for (v,w),(cap,_) in graph.items():
+        lab,value = constant[v,w]
+        for j in range(3):
+            delta = v[j]-w[j]
+            require((delta==0)==(lab==j),"wrong coordinate")
+            f = value if not delta else cap*delta
+            require(abs(f)<=cap and f*delta==cap*abs(delta),"capacity or alignment")
+            div[v,j] += f
+            div[w,j] -= f
+    score = 0
+    for v in triples(m):
+        active = [div[v,i] for i in range(3) if v[i]]
+        if max(v)!=m:
+            require(max(active)==min(div[v,i] for i in range(3)),"optimality witness")
+        score += active[0]
+    require(score*m==2*sum(w for w,_ in graph.values()),"simplex optimum")
+    return score/2
+
+
 def run():
-    return {"algebra":polyhedral(),"protocol":circuit(),"split":split_tests()}
+    return {"algebra":polyhedral(),"protocol":circuit(),"split":split_tests(),
+            "triangles":[triangular_protocol(m) for m in range(2,14)]}
 
 
 if __name__=="__main__":

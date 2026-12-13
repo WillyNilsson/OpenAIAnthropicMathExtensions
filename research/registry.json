@@ -412,13 +412,15 @@
       "issue": 11,
       "title": "When Bell pairs beat private bits",
       "short": "When Bell pairs beat private bits",
-      "subtitle": "Conference keys, trusted helpers and the cost of joint measurements",
+      "subtitle": "The sharp 12/11 limit for conference keys with three recipients",
       "area": "Quantum information",
       "checks": [
         "advantage"
       ],
       "claims": [
         "bell-triangle",
+        "plane",
+        "mesh",
         "port-effect",
         "price-ratio",
         "public-path",
@@ -426,14 +428,20 @@
         "separate-effects",
         "four-bit",
         "triple-lp",
+        "finite-rounding",
+        "gridcode",
+        "gridoptimal",
+        "sharp-three",
+        "merged",
+        "components-three",
         "coherent-secret",
         "six-sites",
         "whole-six",
         "internal-price",
         "pure-network"
       ],
-      "claude_contribution": "independently proposed the six-site test and classical value, checked the protocol and measurement inequality, and suggested the symmetric quantum formula, the general two-partition test, the gap bound and additional checks.",
-      "reviewed_commit": "324e15884e61c1752a0ff58844c5782d298125be",
+      "claude_contribution": "independently proposed the six-site example and classical value, checked the first protocol, and suggested the symmetric formula, two-partition test, gap bound, independent replications and converse for pair distillation followed by merging.",
+      "reviewed_commit": "41e93750ab12ae37103ab1f1deda8f628a81ce2d",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -444,10 +452,10 @@
           "trusted helpers",
           "Steiner trees"
         ],
-        "plain_summary": "Three recipients and three trusted helpers can turn fifteen Bell pairs into four perfect secret bits. With each link processed separately their best rate is only 3.75 bits. We classify this advantage for networks through six sites and bound it by a factor of 12/11 for three recipients with any number of helpers. The exact integer packing result also uses a finite computation."
+        "plain_summary": "Three recipients want a shared secret key with help from other trusted sites. Processing independent quantum links jointly can improve their rate by almost 9.1 percent over the best strategy that processes the links separately. No finite network reaches a factor of 12/11, yet a family of explicit qubit protocols approaches it. We give sharp finite bounds using multiway cuts and give circuits that attain them. In one 28-site example the recipients get 14 bits instead of 13."
       },
-      "astra_contribution": "found the uncrossing proof for any number of helpers with three terminals, the simplex vertex argument, the reconstruction identities and tree allocation, and flagged the ancillary-entanglement caveat. Codex checked these arguments, formalized the coordinate and rigidity results and added the coherent omniscience proof.",
-      "astra_reviewed_commit": "324e15884e61c1752a0ff58844c5782d298125be"
+      "astra_contribution": "found the uncrossing and simplex vertex arguments, matching reconstruction and small-component extension. Codex derived the sharp finite rounding, binary grid protocol, simplex dual certificate, coherent omniscience proof and formal checks.",
+      "astra_reviewed_commit": "41e93750ab12ae37103ab1f1deda8f628a81ce2d"
     }
   },
   "claims": {
@@ -1681,6 +1689,35 @@
         "Extensions.Circuit.ciphertext"
       ]
     },
+    "plane": {
+      "title": "Orthogonal lift of a relation plane",
+      "kind": "lean",
+      "scope": "For an alternating form over a field with a symplectic two-vector kernel basis and one section, Lean constructs a common section whose pulled-back form differs from every other section by one explicit wedge. The flag realization is a written proof.",
+      "formal": [
+        "Extensions.Face.common_center",
+        "Extensions.Face.difference",
+        "Extensions.Face.orthogonal",
+        "Extensions.Face.same_lift",
+        "Extensions.Face.retract_apply",
+        "Extensions.Face.right_inverse",
+        "Extensions.Face.kill_plane"
+      ]
+    },
+    "mesh": {
+      "title": "Rounding and inventory identities",
+      "kind": "lean",
+      "scope": "Integer parameter bounds, center moment, three per-level probabilities, strict comparison, flow bounds and the arithmetic linking total grid load to the attained ratio. This does not formalize the geometric partition sampler.",
+      "formal": [
+        "Extensions.Mesh.parameters",
+        "Extensions.Mesh.center_mean",
+        "Extensions.Mesh.tail_bounds",
+        "Extensions.Mesh.step_weights",
+        "Extensions.Mesh.strict",
+        "Extensions.Mesh.marginal_bounds",
+        "Extensions.Mesh.exact_load",
+        "Extensions.Mesh.sharp_identity"
+      ]
+    },
     "port-effect": {
       "title": "Two bounds on a coherent sum",
       "kind": "lean",
@@ -1777,7 +1814,7 @@
     "triple-lp": {
       "kind": "written",
       "title": "Three-terminal capacity with arbitrarily many helpers",
-      "scope": "An uncrossing argument identifies the separate-link rate with the minimum of the two-block cut and half the simplex relaxation. The Karger et al. rounding bound limits quantum advantage to 12/11. Sharpness is established here for the cut comparison only.",
+      "scope": "Uncrossing identifies the separate-link rate with the minimum of the two-block cut and half the simplex relaxation. This part is independent of the quantum construction.",
       "uses": [
         "separate-effects"
       ]
@@ -1798,6 +1835,63 @@
         "ray-descent",
         "price-ratio",
         "six-sites"
+      ]
+    },
+    "finite-rounding": {
+      "kind": "partial",
+      "title": "Strict upper bound at every finite denominator",
+      "scope": "A discrete version of ball and corner rounding gives the finite factor. The sampler construction and geometric argument are written, with arithmetic identities checked by Lean.",
+      "uses": [
+        "triple-lp",
+        "mesh",
+        "public-path"
+      ]
+    },
+    "gridcode": {
+      "kind": "partial",
+      "title": "Binary Pauli protocols attaining the grid rates",
+      "scope": "The proof constructs a simultaneous symplectic pairing of all relation planes and realizes the terminal signs. The plane lemma and arithmetic are formal. The flag construction, physical reductions, wire assignment and simulator are outside Lean.",
+      "uses": [
+        "plane",
+        "mesh"
+      ]
+    },
+    "gridoptimal": {
+      "kind": "written",
+      "title": "An exact certificate for the continuous simplex optimum",
+      "scope": "The constant-sum coupling theorem of Pebody applied to the three identical decreasing marginals supplies the interior masses. A separate exact rational program checks concrete instances."
+    },
+    "sharp-three": {
+      "kind": "partial",
+      "title": "The sharp three-terminal advantage is twelve elevenths in the limit",
+      "scope": "Each lattice denominator has a matching example. The comparison for each positive-rate finite graph is strict. The all-graph supremum follows independently of the continuous simplex witness. Partial Lean support covers component statements only.",
+      "uses": [
+        "finite-rounding",
+        "gridcode",
+        "gridoptimal",
+        "plane",
+        "mesh",
+        "separate-effects"
+      ]
+    },
+    "merged": {
+      "kind": "written",
+      "title": "Pair distillation followed by separate processing",
+      "scope": "Rearranging links first into an independent ideal network by joint quantum operations cannot raise the final separate-link capacity. This does not cover retaining arbitrary side records.",
+      "uses": [
+        "public-path",
+        "separate-effects"
+      ]
+    },
+    "components-three": {
+      "kind": "partial",
+      "title": "Optimal rate with many small helper components",
+      "scope": "The reduction treats any number of helper components of size at most three for three recipients. It uses the reconstruction without combining the terminal-pair paths until after pooling.",
+      "uses": [
+        "coherent-secret",
+        "triple-lp",
+        "price-ratio",
+        "four-bit"
       ]
     }
   }

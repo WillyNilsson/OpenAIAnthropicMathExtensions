@@ -167,11 +167,15 @@ def packet_list(spec):
     for name in selected(spec,book["papers"]):
         item = book["papers"][name]
         record = manifest["papers"][name]
-        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],90_000)
+        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],120_000)
         modules = {}
         for file,digest in record["modules"].items():
             require(re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",file), "Invalid formal source path")
             modules[file] = checked_text(ROOT/file,digest,80_000)
+        if name == "advantage":
+            # The two-helper specialization is a cross-paper dependency.
+            path = "Extensions/Duo.lean"
+            modules[path] = checked_text(ROOT/path,manifest["papers"]["ports"]["modules"][path],80_000)
         evidence = []
         for claim in item["claims"]:
             section = '<a id="claim-' + claim + '"></a>'
