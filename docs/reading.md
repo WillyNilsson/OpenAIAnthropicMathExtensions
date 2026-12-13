@@ -1,0 +1,19 @@
+# Public reading list
+
+The [literature workflow](../.github/workflows/literature.yml) runs when its public queries or implementation change and on manual dispatch. The artifact `reading-candidates` contains Markdown and JSON, including one status per provider and query. Searches send only [configured public phrases](../research/queries.json), use no API keys, and make serial requests with pauses. On error the provider is set aside for the rest of the run. A partial result is labeled incomplete.
+
+For a fresh local search use `python3 tools/literature.py --topic all --days 540`. The current digest is replaced in `build/literature`. Search matches are untrusted metadata. Equivalent URLs, DOIs or normalized titles are grouped with all known links retained. This can both miss duplicates and conflate identically titled papers. Review the linked abstracts. arXiv covers its own corpus, Crossref is filtered on title words, and OpenAlex can retrieve works whose titles do not mention the phrase.
+
+## Questions that guided the first readings
+
+| Work | What we use or compare |
+|:--|:--|
+| [Yamasaki, Soeda and Murao](https://arxiv.org/abs/1705.00006), 2017 | Fixed-tree exact and finite-length bounds. Compare the fidelity conventions before inferring an improvement. |
+| [Nitinawarat and Narayan](https://arxiv.org/abs/1008.1079), 2010 | Section III-C poses the one-helper packing question. More helpers require a separate argument. |
+| [Pathegama and Bhattacharya](https://arxiv.org/abs/2611.29616), 2026 | Establishes when the partition upper bound is universally tight for secret key capacity. Look separately for integer packings. |
+| [Shekhar and Elkouss](https://arxiv.org/abs/2611.37558), 2026 | Provides the all-parties overlap bound. Group terminal-bearing blocks to handle a relay. |
+| [Ishihara, Roga and Takeoka](https://arxiv.org/abs/2611.38674), 2026 | Gives the subset upper bound and symmetric single-repeater example. Compare nonuniform capacities and finite costs. |
+| [Sun](https://arxiv.org/abs/2611.32886), 2026 | Studies independent GHZ resources on subsets. A multipartite resource shared by three or more parties differs from independent bipartite edges. |
+| [Hayashi and colleagues](https://arxiv.org/abs/quant-ph/0206097), 2002 | Error exponents in bipartite concentration provide a baseline for network extensions. |
+
+The initial local run of all three providers found both recent GHZ network preprints. It also exposed a frequency-unit false match in the query for GHZ distillation. A regression test now rejects that example. The monitor is a discovery aid. It has no authority over theorem status, the PDF generator or the reviewer.

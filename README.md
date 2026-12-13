@@ -1,6 +1,6 @@
 # OpenAI Anthropic Math Extensions
 
-[![Research checks](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml/badge.svg)](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml) · [Theorem registry](docs/theorems.md) · [Numerical results](research/expected.json) · [Release manifest](papers/manifest.json)
+[![Research checks](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml/badge.svg)](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml) · [Theorem registry](docs/theorems.md) · [Numerical results](research/expected.json) · [Release manifest](papers/manifest.json) · [Reading list](docs/reading.md)
 
 Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
 
@@ -30,6 +30,7 @@ bash tools/pdf-ci.sh
 * **Diagnostics.** Independent algorithms check the examples and regenerate tables in memory. CI rejects differences from reviewed data. The graph test enumerates 107,658 labeled multigraphs with two through five terminals, plus a separate test under a different helper convention.
 * **Registry.** Every public Lean theorem has one record. Missing or extra declarations, unregistered modules, cycles, and unsupported status upgrades fail the build. The compiled type defines the scope of each formal claim.
 * **Manuscripts.** The generator combines the [common preamble](tools/preamble.tex), TeX bodies, current audited names, and claim metadata. CI checks the source and release hashes, compiles separate fresh PDFs with Tectonic, and checks the final logs. The OS and font bundle may affect binary PDF bytes. The release manifest attests the checked-in bytes. The workflow artifact contains the freshly generated copies and their own digests.
+* **Literature monitoring.** [Search arXiv, OpenAlex and Crossref](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/literature.yml) from the configured public topics. The [reading notes](docs/reading.md) distinguish search matches and sources used in the arguments.
 * **Second reading.** The [optional Claude reviewer](docs/referee.md) needs a separate manual dispatch. Model feedback has no route to a verified status.
 
 For a reviewed change, use `python3 tools/diagnostics.py --update` only after inspecting the changed numbers. Run `python3 tools/evidence.py --update` after the proof build to refresh the index. Assemble with `python3 tools/papers.py`, typeset and inspect the pages, then use `python3 tools/papers.py --publish` to update the same current PDFs and manifest. These commands do not push changes.
