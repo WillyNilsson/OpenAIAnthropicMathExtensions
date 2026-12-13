@@ -85,10 +85,15 @@ many separate groups of helpers. For parallel W states at the
 entropy threshold, success decays exponentially in the number
 of helpers with base $0.596508\ldots$ as both the number of
 helpers and the copies per helper diverge.
-A separate endpoint law explains how identical cut spectra
-can give limiting squared fidelities of $1/2$, $4/9$ and $1/4$.
-The operational results are written proofs. Lean checks the finite
-sign-frame construction and auxiliary inequalities.
+Three explicit states with identical local density matrices
+and identical spectra on every cut have limiting squared
+fidelities $1/2$, $4/9$ and $1/4$ at full dimension. We solve
+both finite optimizations for a purified classical law. At a
+unique flat minimum cut the fidelity curve recovers a hidden
+probability distribution, which also determines the cost of
+losing a fixed number of bits per group. Lean checks the
+matrix concentration argument, the joint measurement bound for
+one helper and auxiliary results. The protocols have written proofs.
 \end{abstract}
 
 \newcommand{\E}{\mathbb E}
@@ -157,8 +162,16 @@ on the same side could collaborate as a single party. What
 forces the much lower success probability? The fluctuations
 at the four cuts are correlated. We show that, to second order,
 the worst fluctuation determines the answer. The proof covers
-arbitrary pure inputs, including ones whose cut projections cannot
-be measured together.
+arbitrary pure inputs at continuity points of the limit law,
+including ones whose cut projections cannot be measured together.
+
+What happens at a discontinuity? Section~\ref{tables}
+gives an elementary example where every laboratory sees exactly
+the same density matrix in three experiments, yet the answers
+differ. Theorem~\ref{samegraph} and its proof can be read
+directly after the definitions and the first paragraph of
+the converse in Section~\ref{finite}. Sections~\ref{atom}
+and \ref{curve} explain what the spectra miss.
 
 \Needspace{6\baselineskip}
 \subsection{Resources and conventions}
@@ -166,8 +179,8 @@ be measured together.
 There are two distinct terminals $A,B$ and $h\ge0$ helpers.
 The known joint input $\psi$ is a unit vector on a tensor product
 of finite-dimensional complex Hilbert spaces, one per laboratory.
-The number of laboratories is fixed except in Sections~\ref{teams}
-and \ref{atom}.
+The number of laboratories is fixed except in statements involving
+separate groups.
 Only local operations and classical communication (LOCC) are
 available. We allow unrestricted private workspaces initialized
 locally, and arbitrary finite protocols with finite outcome sets.
@@ -360,10 +373,10 @@ Use $\E Y_+=\E |Y|/2$ and Cauchy--Schwarz to obtain
 $\Pr(Y>0)\ge1/60$, a contradiction.
 \end{proof}
 
-We use a trace-moment estimate for Rademacher series.
-Related matrix concentration bounds appear in \cite{tropp}.
-Keeping the initial second moment in the proof avoids an
-ambient dimension factor.
+We use the discrete proof of the matrix Khintchine estimate
+in Tropp \cite[Sections 4.3--4.6]{tropp}. We keep the actual
+second moment and give an elementary proof of the paired trace
+inequality for the formalization.
 
 \begin{lemma}\label{matrix}
 Let $t>0$. Suppose the rectangular complex matrices $N_i$ obey
@@ -374,31 +387,43 @@ Let $t>0$. Suppose the rectangular complex matrices $N_i$ obey
 For independent uniform signs $z_i$ and integer $m\ge1$,
 \begin{equation}\label{moment}
         \E\left\|\sum_i z_iN_i\right\|_{\op}^{2m}
-                  \le 2(\pi m)^m t^{m-1}.
+                  \le 2(2mt)^{m-1}.
 \end{equation}
 \end{lemma}
 \begin{proof}
 Use Hermitian dilations
 $D_i=\left(\begin{smallmatrix}0&N_i\\N_i^*&0\end{smallmatrix}\right)$.
-Then $\sum D_i^2\le t I$. For $G=\sum g_iD_i$ with independent
-standard real Gaussians, $\E\Tr G^2\le2$. At each $j\ge2$,
-Gaussian integration by parts gives
+Then $V=\sum D_i^2\le t I$. For $X=\sum z_iD_i$ we have
+$\E\Tr X^2=\Tr V\le2$. Fix $i$, put $D=z_iD_i$ and let $Y$
+be $X$ with the $i$th sign flipped. For $r\ge0$ put
 \[
- \E\Tr G^{2j}
- =\sum_i\sum_{k=0}^{2j-2}
-       \E\Tr(D_iG^kD_iG^{2j-2-k})
- \le(2j-1)t\,\E\Tr G^{2j-2}.
+ a_j=\Re\Tr(DX^j DY^{2r-j}),\qquad b_j=a_j+a_{2r-j}
+                 \qquad (0\le j\le 2r).
 \]
-Indeed in an eigenbasis of $G$ bound each product of powers of two
-eigenvalues in absolute value by the weighted arithmetic mean of
-their absolute $(2j-2)$nd powers. The weights on a pair of indices
-are the symmetric squared moduli of the entries of $D_i$. This
-bounds the individual trace by $\Tr(D_i^2 G^{2j-2})$.
+We have $b_j\le b_0$. Indeed $a_{k+l}$ is the real
+Hilbert--Schmidt inner product of $X^kDY^{r-k}$ and
+$X^lDY^{r-l}$ for $0\le k,l\le r$, by trace cyclicity.
+At a maximizing $j$, reflected if necessary so $j\le r$, apply
+twice the inner product bound $2\langle u,v\rangle\le
+\|u\|^2+\|v\|^2$, at pairs $(0,j)$ and $(r,r-j)$. This gives
+$2b_j\le b_0+b_{2j}\le b_0+b_j$.
 
-Conditional on the Gaussian signs, the mean of $G$ is
-$\sqrt{2/\pi}\sum z_iD_i$. Jensen for the operator norm raised
-to $2m$ and $\|G\|_{\op}^{2m}\le\Tr G^{2m}$ prove \eqref{moment},
-since $(\pi/2)^m(2m-1)!!\le(\pi m)^m$.
+Expand the difference of the two odd powers with $X-Y=2D$.
+Then
+\[
+ \Re\Tr D(X^{2r+1}-Y^{2r+1})=2\sum_{j=0}^{2r}a_j
+  \le(2r+1)\Tr D_i^2(X^{2r}+Y^{2r}).
+\]
+Sign symmetry makes the two contributions on the left equal in
+expectation, including the minus sign. Divide by two and sum over
+$i$. Hence
+\[
+ \E\Tr X^{2r+2}\le(2r+1)\E\Tr(VX^{2r})
+                \le(2r+1)t\,\E\Tr X^{2r}.
+\]
+Iterate from the second moment and use
+$\|X\|_{\op}^{2m}\le\Tr X^{2m}$. Dilation preserves the
+operator norm.
 \end{proof}
 
 \Needspace{6\baselineskip}
@@ -440,7 +465,7 @@ Take $t\ge1/T$, $m=m_h(T)$ and $L=L_h(T)$.
 By Lemma~\ref{matrix} and Markov's inequality, for each cut
 \[
  \Pr\left\{\left\|\sum z_i N_i\right\|_{\op}^2>Lt\right\}
-    \le 2t^{-1}(\pi/8)^m\le 2T2^{-m}.
+    \le \frac{4^{-m}}{mt}\le 2T2^{-m}.
 \]
 The union over at most $2^h$ cuts has probability at most $1/128$.
 Lemma~\ref{signs} gives weights supported entirely on good signs.
@@ -490,6 +515,309 @@ branch has maximum squared Schmidt coefficient at most $Lt$.
 Use $L$ in place of $4L$ at each step and apply majorization
 directly at the end. This proves the deterministic assertion.
 \hfill$\square$
+
+\Needspace{6\baselineskip}
+\section{An exact test and three states with identical marginals}\label{tables}
+
+What if even the spectra of \emph{all} the cuts are known?
+We give three pure states whose density matrices at each
+individual laboratory are identical. At the natural target size
+the limiting success probabilities alone would miss one
+distinction. One state succeeds with probability tending to a
+half, one succeeds with probability $2^{-n}$, and the last
+cannot succeed at all. The limiting squared fidelities are
+also distinct. This section proves these facts directly without
+the quantum Gaussian limit.
+
+\Needspace{6\baselineskip}
+\subsection{The two finite optimizations}
+
+Suppose the input is
+\[
+     \psi(p)=\sum_{i,j}\sqrt{p_{ij}}\ket i_A\ket j_B\ket{i,j}_C
+\]
+with one helper $C$ and arbitrary finite joint law $p$. This
+includes any purification of a bipartite state diagonal in a
+local product basis, up to a local isometry. Buscemi and Datta
+\cite[Section 4]{bd} consider one-shot distillation via a
+measurement by a purifying helper and subsequent terminal
+operations. Here, on this class, two classical optimizations
+give exact answers even against unrestricted adaptive LOCC.
+One helper measurement and terminal corrections suffice.
+
+Let $\mathcal Q_K$ be the set of nonnegative tables with total
+mass at most one, and each row and column sum at most $1/K$.
+\begin{theorem}\label{pairlaw}
+For every integer $K\ge1$,
+\begin{align}
+ P_K(\psi(p))&=\min_{\substack{I,J\\ |I|+|J|<K}}
+           \frac{K\,p(I^c\times J^c)}{K-|I|-|J|},\label{flow}\\
+ F_K(\psi(p))&=\max_{q\in\mathcal Q_K}
+                    \left(\sum_{ij}\sqrt{p_{ij}q_{ij}}\right)^2 .
+                    \label{hellinger}
+\end{align}
+Here $I,J$ are subsets of the row and column alphabets.
+Both optima are attained.
+\end{theorem}
+\begin{proof}
+First consider exact success. The empty choice bounds the
+expression by one. Outside $I^c\times J^c$ the input splits
+into a component supported on $I$ at Alice and another on $J$
+at Bob. On a refined successful branch these have combined
+matrix rank at most $r=|I|+|J|$. Indeed refine discarded systems
+in local orthonormal bases so that every branch maps by a
+product operator to just the terminal output spaces. The pure
+successful target is unchanged on each nonzero refinement.
+Its squared distance from matrices of rank at most $r$ is
+$1-r/K$, by projection onto their column spaces. Apply this
+to each subnormalized output and sum, using completeness on
+the rectangle component. This gives
+$P_K(1-r/K)\le p(I^c\times J^c)$.
+
+For sufficiency let $z>0$ be the right side. Send flow $z$
+from a source through rows, then columns, to a sink. The
+capacities at each row and column are $z/K$ and that of the
+middle arc $ij$ is $p_{ij}$. A cut with $I$ the rows on the
+sink side and $J$ the columns on the source side costs
+$(|I|+|J|)z/K+p(I^c\times J^c)$. All such cuts cost at least
+$z$, so a flow exists by max-flow min-cut \cite{ff}. Write $x_{ij}$ for the middle flow.
+Then $Kx/z$ is a convex combination of size-$K$ matchings.
+For this decomposition scale the outer capacities to one and
+\emph{replace} the middle capacities by one. The scaled flow
+already obeys this by the outer bounds. Only the average must
+respect the original middle bounds. Close the network by a
+fixed return flow $K$. At an extreme point a fractional arc would
+lie in a subgraph of fractional arcs with no vertex of degree
+one, by integral balance. A cycle there allows two opposite
+perturbations, a contradiction.
+
+For a matching of weight $w$ prescribe total outcome probability
+$zw$, and the pure output uniform on its $K$ entries with
+all $2^K$ sign choices equally likely. The ensemble is diagonal
+after averaging signs. Summing the contributions gives exactly
+the subdistribution $x$. To implement it, a helper bra for each
+assigned unnormalized terminal vector has on $(i,j)$ its
+coefficient divided by $\sqrt{p_{ij}}$, taken as zero at zeros.
+The resulting effects sum to the diagonal with entries
+$x_{ij}/p_{ij}\le1$ on the support. Complete by a failure
+outcome. Sign correction and relabeling give $\Bell_K$ exactly.
+This proves \eqref{flow} even against adaptive LOCC.
+
+For fidelity take the common vector $v$ from \eqref{common}.
+Retain its coefficients on just the kets in $\psi(p)$ and let
+$q_{ij}$ be their squared moduli. The two terminal operator-norm
+bounds give the row and column constraints separately by testing
+on a basis vector. The total is at most one. Taking absolute
+values proves the upper bound in \eqref{hellinger}.
+
+Conversely, fill any missing mass of $q$ by $K$ equal entries
+on fresh disjoint rows and columns. Pad $p$ by zeros, enlarging
+the helper label space locally as well. This gives a probability
+law $\tilde q$ for which $\psi(\tilde q)$ has deterministic
+success, since $x=\tilde q$ is feasible at $z=1$. Apply that
+same channel to $\psi(p)$. Its squared fidelity is at least
+$|\langle\psi(p),\psi(\tilde q)\rangle|^2$ by monotonicity.
+Equivalently the adjoint of the target test is a positive
+contraction having $\psi(\tilde q)$ as a unit eigenvector with
+eigenvalue one. This proves equality, including when $K$
+exceeds a local dimension. The feasible set is compact.
+\end{proof}
+
+For a diagonal table the second optimization reduces to the
+pure-state distillation norm of Regula and coauthors
+\cite[Theorem 15 and Eq.~(59)]{rfwg}. In general row and
+column bounds are both needed. Deterministic success holds
+exactly when the original table satisfies both.
+
+\begin{corollary}\label{fullproduct}
+Take independent such tables with separate helpers and joint
+terminals. Write $d_i$ for the number of rows of table $i$.
+At full row dimension $K=\prod_i d_i$,
+\[
+           P_K\left(\bigotimes_i\psi_i\right)=\prod_i P_{d_i}(\psi_i).
+\]
+No support or uniformity assumptions are needed.
+\end{corollary}
+\begin{proof}
+For each factor choose minimizing sets in \eqref{flow} and
+write $\psi_i=g_i+b_i$, with $g_i$ on the retained rectangle
+and $r_i=|I_i|+|J_i|<d_i$. On a refined successful branch,
+apply the helper bras first in the product Kraus map, keeping
+the terminal maps for last. This is just an order of evaluation.
+In each factor the image of $b_i$ has matrix rank at most $r_i$,
+hence column space in a subspace $U_i$ of Alice's space with
+$\dim U_i\le r_i$.
+
+Every product term except the all-$g$ term has column space
+orthogonal to $\bigotimes_i U_i^\perp$. The sum of those terms
+has rank at most $K-\prod_i(d_i-r_i)$, even after joint terminal
+maps. The same distance argument gives
+$P_K\prod_i(1-r_i/d_i)\le\prod_i\|g_i\|^2$.
+Use \eqref{flow} for each factor. Independent protocols attain
+this bound.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{The same three local density matrices}\label{examples}
+
+Use a simple bipartite graph with eight rows, two heavy columns
+of degree four and eight light columns of degree one. Each row
+has degree two. Choose $k\in\{0,2,4\}$ and use the following
+neighbor lists. Give $k$ rows both heavy columns (HH), $k$
+rows two fresh light columns (LL), and each remaining row one
+heavy and one fresh light column (HL). Divide the HL rows
+equally between the heavy columns.
+
+Give each edge probability $1/16$ in $\psi(p)$. Number the
+edges from 1 to 16 for the helper's basis, using the same
+16-dimensional space for all three graphs. The local density
+matrices, in fixed bases, are
+\[
+         I_8/8,\qquad
+         \operatorname{diag}(1/4,1/4,1/16,\ldots,1/16),\qquad
+         I_{16}/16.
+\]
+Indeed edges have distinct pairs of endpoints. Purity gives
+identical spectra on every bipartition. The two terminal
+entropies are three bits each.
+
+\begin{theorem}\label{samegraph}
+For $n$ copies with a single helper and $K=8^n$, write
+$T\sim\operatorname{Binomial}(n,1/2)$ and set
+\[
+ h_n=\E[2^{2T-n}\mathbf1_{\{2T\le n\}}],\qquad
+                 z_n=\frac{\Pr(2T>n)}{1-h_n}\ \to\ \frac12.
+\]
+The following probabilities are exact at every $n\ge1$.
+\[
+\begin{array}{c|ccc|c|c}
+ k&\#\mathrm{HH}&\#\mathrm{HL}&\#\mathrm{LL}&
+           P_{8^n}&\lim_n F_{8^n}\\ \hline
+ 0&0&8&0&z_n&1/2\\
+ 2&2&4&2&2^{-n}&4/9\\
+ 4&4&0&4&0&1/4
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Every present edge of the product table has mass $16^{-n}$.
+For $k=4$, the $4^n$ all-HH rows have just $2^n$ possible
+columns. Use these rows as $I^c$ and these columns as $J$ in
+\eqref{flow}. For $k=2$, the six HH or HL rows have precisely
+six neighbors. Take their $6^n$ row words and as $J$ all
+$6^n$ corresponding column words except one constant word on
+a light column. Exactly one edge remains in the rectangle and
+$K-|I|-|J|=1$. Thus success is at most $8^n/16^n$.
+Match the HH rows to distinct heavy columns, and match the other
+six rows to distinct light columns. The product matching
+achieves the bound by sending $16^{-n}$ on each edge.
+
+For $k=0$ every row word has the same conditional distribution
+of the light count $T$. A column with $s$ light positions has
+mass $2^{n-2s}/K$. Thus the columns with $2s\le n$ number
+$Kh_n$. Use these columns and no deleted rows in \eqref{flow}
+to get $z_n$. We have $z_n\le1$ since $h_n\le\Pr(2T\le n)$.
+For achievability cap each column at $z_n/K$, reducing all
+its edges proportionally. This changes exactly the columns
+with $2s\le n$, up to ties. For odd $n$ the others have
+mass at most $1/(2K)$ and $z_n\ge1/2$. For even $n$ they have
+mass at most $1/(4K)$ and $\Pr(2T>n)\ge1/4$, since the central
+binomial probability decreases from $1/2$ at $n=2$.
+The resulting total is $z_n h_n+\Pr(2T>n)=z_n$.
+Every row transmits equally because the column factors depend
+only on $s$. This is a feasible flow. Finally
+$h_n=O(n^{-1/2})$ by the maximum binomial mass and the geometric
+weights, proving the limit.
+
+For fidelity let $x,y$ denote row and column words, and let
+$T=T(y)$ count light positions. Put $b=n^{1/4}$ and
+$f_\pm(x)=\Pr(T>n/2\pm b\mid x)$. Equation~\eqref{hellinger}
+gives
+\[
+ \E\sqrt{f_+}-2^{-b/2}
+          \ \le\ \sqrt{F_K}\ \le\ \E\sqrt{f_-}+2^{-b}.
+\]
+Indeed at most $K2^{-2b}$ columns have $T\le n/2-b$, so their
+$q$-mass is at most $2^{-2b}$. Use Cauchy--Schwarz on these
+columns and then row by row on the rest. In the other direction
+use
+\[
+     q_{xy}=\frac{p^{\otimes n}_{xy}\mathbf1_{\{T>n/2+b\}}}
+                      {\max(f_+(x),2^{-b})}.
+\]
+Its row sums are at most $1/K$, its column sums at most
+$2^{-b}/K$, and rows with $f_+<2^{-b}$ cost at most the
+displayed error in root fidelity.
+
+For $k=0$, both conditional tails tend to the constant $1/2$.
+For $k=4$ they are indicators with means tending to $1/2$.
+For $k=2$ put $S=\#\mathrm{LL}-\#\mathrm{HH}$ and
+$L=\#\mathrm{HL}$ in the uniform row word. Conditionally,
+$2T-n$ is $S$ plus $L$ independent uniform signs. Since
+$S/\sqrt{n/2}$ tends in law to a standard normal $N$ and
+$L/n\to1/2$ in probability, both conditional tails tend in law
+to $\Phi(N)$, with $\Phi$ the standard normal distribution
+function. Here the sign central limit theorem is uniform in
+its argument by continuity of the limiting distribution
+function. Thus $\Phi(N)$ is uniform on $[0,1]$ and the middle
+limit is $(\int_0^1\sqrt x\,dx)^2=4/9$.
+\end{proof}
+
+Splitting $mn$ copies among $m$ separate helpers, one per block
+of $n$ copies and with common terminals, gives exact success
+$z_n^m,2^{-mn},0$ respectively by Corollary~\ref{fullproduct}.
+For the first graph, merging the helpers instead gives $z_{mn}$.
+For any common grouping, the three resources still have
+identical spectra on every cut, by tensor multiplication.
+
+\Needspace{6\baselineskip}
+\subsection{The full-rank success exponent}
+Suppose Alice's law is uniform on $d$ letters, Bob has more
+than $d$ letters, and $W(j\mid i)=d\,p_{ij}>0$ everywhere.
+For $n$ copies with a single helper, at $K=d^n$ the limit of
+$-n^{-1}\log P_K$ is
+\begin{equation}\label{fullflow}
+       \sup_q\ \min_{V:\ H(qV)\ge H(q)}
+                  \sum_i q_i D(V(\cdot\mid i)\|W(\cdot\mid i)).
+\end{equation}
+Here $q$ is a law on Alice's letters, $V$ a conditional law for
+Bob and $qV$ the induced Bob law. The same exponent per copy
+holds with $m$ separate helpers, each purifying its own block
+of $n$ copies, at any $m=m_n$. This follows at once from
+Corollary~\ref{fullproduct}.
+
+For the converse choose a row type $q_n\to q$ and let $I^c$
+be that entire class. Put in $J$ all column classes of entropy
+below $H(q_n)-\delta$. Their combined cardinality is
+$o(|I^c|)$ by the type bounds. Thus \eqref{flow} bounds success
+by $1+o(1)$ times the conditional probability of landing outside
+$J$ for a fixed row of that type. For a conditional type $V$
+the probability lies between a polynomial inverse times
+$2^{-n\sum q_{n,i}D(V_i\|W_i)}$ and this exponential itself,
+by applying the type estimate on each set of identical row
+letters. Compactness, followed by $\delta\downarrow0$, gives
+the lower bound on the exponent, including at a point mass.
+
+Conversely, for each row type choose a minimizing channel in
+\eqref{fullflow} for that type. Mix in an arbitrarily small
+fixed fraction of the uniform law on Bob's alphabet, making
+the entropy inequality strict by a uniform margin, by concavity
+and the larger alphabet. This changes the cost by uniformly
+little since $W$ has full support. Round the joint frequencies
+within each row letter to a conditional type. The total joint
+frequency change is $O(1/n)$ and the cost is continuous as
+a function of the joint law, including at zero rows.
+For each row use only its selected conditional class and scale
+the available probabilities there down to send the same
+fraction $z$ of that row's mass. By the conditional type bound
+one can take $z$ at the exponent in \eqref{fullflow} plus
+arbitrarily small slack. The flow from a given row type is
+uniform on the chosen column type by permutation symmetry.
+There are exponentially more columns in that type than rows
+of the given type. Summing over polynomially many row types
+therefore respects the column caps $z/d^n$. The construction
+in the proof of \eqref{flow} achieves this probability.
 
 \Needspace{6\baselineskip}
 \section{Exponential reliability}\label{reliability}
@@ -1367,10 +1695,10 @@ compute $N_i$ as in Section~\ref{finite}, incorporating the
 column phases into the matrices. Both variance bounds are at
 most the current threshold $t'$. The proof of
 Lemma~\ref{matrix} starting with
-$\E\Tr G^2\le d_n t'$ gives
+$\E\Tr X^2\le d_n t'$ gives
 \[
     \Pr\{\|\textstyle\sum_i z_i N_i\|_{\op}^2>8m t'\}
-                        \le d_n(\pi/8)^m ,
+                        \le d_n 4^{-m} ,
 \]
 where $d_n$ is the sum of the two matrix dimensions.
 Both $d_n$ and the total number of comparisons are at most
@@ -2705,6 +3033,8 @@ The limit is consequently the characteristic function obtained
 by using the same $M$ in every block and a fresh independent
 copy of $N$ in each block. Return to indicators in this finite
 Gaussian expectation by the same bounded marginal approximations.
+Only unconditional marginal continuity is needed for the
+integrated errors. The conditional laws may have atoms.
 A block now contributes $a_u$ or $b_u$ after conditioning on $M$.
 This proves the word assertion. Cyclicity of trace gives each
 moment of $T_L^{1/2} T_R T_L^{1/2}$ from these words. Approximate
@@ -2775,12 +3105,13 @@ For a uniform sign vector $z$ put $M(z)=\sum z_i M_i$. Then
 \end{align*}
 The diagonal terms cancel and each off-diagonal sign pair meets
 only itself and its reversal. Thus the expected trace norm of
-the difference is at most $\sqrt{2Dt}=o(1)$. Restoring the
-truncated terms in both reductions adds at most $4\sqrt e$ in
-conditional mean. This follows by the trace norm bound
-$(\|a\|+\|b\|)\|a-b\|$ for the difference of the two rank-one
-operators, Cauchy--Schwarz and the identity second moments.
-The truncation was therefore not a physical operation.
+the difference is at most $\sqrt{2Dt}=o(1)$. Let $E_i$ be the
+discarded slices. The common column projection gives
+$M(z)E(z)^*=0$ for every sign. Restoring the terms adds
+positive semidefinite matrices in both row reductions.
+Their trace norms are $e$ and $\|E(z)\|_{\hs}^2$ respectively,
+hence the total restoration cost in conditional mean is $2e$.
+The protocol never applies the truncation.
 
 The $\ell^1$ distance between the ordered eigenvalue lists of
 two Hermitian matrices is at most the trace norm of the difference.
@@ -2809,7 +3140,9 @@ For any vector $w$ the contribution to root fidelity at size
 $D$ on a given channel is at most $\|w[X]\|_1/\sqrt D$ for
 \emph{any} separating cut $X$. This follows from
 \eqref{common} and trace duality. Write $\Psi_n=g_n(-u)+e_n$
-for fixed $u>0$. By telescoping, $e_n$ is a fixed sum of
+for fixed $u>0$. In the expansion
+$I-Q_1\cdots Q_s=\sum_i(I-Q_i)Q_{i+1}\cdots Q_s$ the rejected
+projection is leftmost. Thus $e_n$ is a fixed sum of
 bounded-norm terms each of rank $O(D2^{-u\sqrt n})$ on its own
 cut. Thus the sum of their individual root bounds is $o(1)$.
 
@@ -2872,7 +3205,209 @@ This completes the proof.
 \hfill$\square$
 
 \Needspace{6\baselineskip}
-\subsection{Identical cut spectra, different answers}
+\subsection{The fidelity curve recovers a distribution}\label{curve}
+
+Still assume a unique flat minimizing cut. Put
+$X=a_0(M)b_0(M)\in[0,1]$, so that $\E X=p$. For independent
+copies let $X^{[m]}=\prod_{j=1}^m X_j$. For any random variable
+$Y\in[0,1]$ and $a>0$ define
+\[
+  B_Y(a)=\max\{\E[\sqrt Y f]:0\le f\le1,\ \E f^2\le a\},
+        \qquad D_Y(a)=B_Y(a)^2/a .
+\]
+We may condition $f$ on $Y$. If $a\ge\Pr(Y>0)$ take
+$f=\mathbf1_{\{Y>0\}}$. Otherwise choose $\lambda>0$ so that
+$f=\min(1,\sqrt Y/\lambda)$ has $\E f^2=a$.
+Continuity gives existence and pointwise maximization of
+$2\sqrt Y f-\lambda f^2$ proves optimality.
+
+\begin{theorem}\label{recovery}
+For fixed $m$ and any $K_n/d^{nm}\to a>0$,
+\begin{equation}\label{recover}
+                  F_{K_n}\longrightarrow D_{X^{[m]}}(a).
+\end{equation}
+The curve for $m=1$ determines the entire distribution of $X$.
+\end{theorem}
+
+\begin{proof}
+First, for a bipartite input with a list of $L$ squared Schmidt
+coefficients $\mu_i$ including zeros, the optimal squared
+fidelity at $K$ equals $D_Y(K/L)$ where $Y=L\mu_i$ with uniform
+index. We need only $Y\le1$ here. This is the distillation norm
+formula \cite[Theorem 15 and Eq.~(59)]{rfwg}. To see it
+directly, pair with the common vector of \eqref{common} on
+the matching Schmidt labels. The moduli of its entries multiplied
+by $\sqrt K$ are feasible $f_i$. Conversely, if the rank is at
+most $K$, align the Schmidt bases. Otherwise put
+$u=\lambda^2/L$ and retain the $\ell$ entries exceeding $u$.
+The remaining mass is $(K-\ell)u$. Replacing the remaining
+entries by $K-\ell$ copies of $u$ majorizes the original list
+and attains the claimed fidelity by Nielsen's criterion.
+This works by homogeneity for unnormalized inputs. Root
+fidelity as a function of the amplitude list is 1-Lipschitz
+in Euclidean norm by the common dual formula.
+
+The functional is continuous under weak convergence of laws
+on $[0,1]$ and convergence of $a$ to a positive number.
+For instance couple by quantiles. The change in $B_Y$ for
+fixed $a$ is at most the $L^2$ distance of the square roots,
+using conditional expectation to transport feasible tests.
+The distance goes to zero by bounded convergence at continuity
+points of the limiting quantile function. Decreasing a budget
+multiplies feasible tests by the square root of the budget
+ratio, giving continuity in $a$.
+
+Set $L=D^m$. For a fixed $u$, the rescaled squared Schmidt
+list of $g_n(u)^{\otimes m}$ on the designated cut has
+uniform-index law converging to the product of $m$ independent
+copies of $a_u(M)b_u(M)$. Indeed Lemma~\ref{compressed} proves
+convergence of all moments on $[0,1]$. For the upper bound
+expand with $-u$ as in Theorem~\ref{flatlaw}, $u>0$.
+Every discarded summand contributes $o(1)$ in root fidelity
+since the factor $\sqrt{L/K_n}$ stays bounded. For the main
+term permit the two sides to collaborate internally.
+
+For the lower bound apply the separate measurements preserving
+the ordered singular values to $g_n(u)$ in each of the $m$
+groups. Tensoring the resulting squared lists changes the
+mean $\ell^1$ error by at most the sum of the individual
+errors. Square roots therefore have mean Euclidean error
+$o(1)$. Choose the optimal bipartite conversion on each
+terminal outcome. The same comparison with the physical input
+as before costs at most
+$m\|g_n(u)-g_n(-u)\|+o(1)$ in root fidelity. Let $u\downarrow0$
+and apply continuity to obtain \eqref{recover}.
+
+Finally, from the one-group curve read off $B_X(a)$ and form
+\[
+ G(t)=\sup_{0\le a\le1}\{2 B_X(a)-ta\}
+     =\E \max_{0\le v\le1}\{2\sqrt X v-tv^2\},
+          \quad B_X(0)=0,\quad t>0 .
+\]
+The unique maximizer is $\min(1,\sqrt X/t)$.
+Differentiating the piecewise scalar expression under the
+expectation gives $-s G'(\sqrt s)=\E\min(X,s)$ for $s>0$.
+Its right derivative in $s$ is $\Pr(X>s)$. Thus even a
+mass at zero is recovered.
+\end{proof}
+
+For the three graphs in Section~\ref{examples} the laws of $X$
+are respectively constant $1/2$, uniform on $[0,1]$ and
+an indicator of mean $1/2$. Indeed the compressed variable
+at Bob is the conditional mean of his centered surprisal
+given Alice's row. It is $-1,0,1$ on HH, HL, LL, so its
+variance is $k/4$. The residual variance is $1-k/4$.
+For $0<a\le1/2$ all three curves equal $1/2$. On
+$1/2\le a\le1$ they are respectively
+\[
+ \frac12,\qquad
+ \frac1a\left(\frac23-\frac{(2-2a)^{3/2}}6\right)^2,\qquad
+ \frac1{4a}.
+\]
+Thus it is the demand near full dimension that separates them.
+
+\Needspace{6\baselineskip}
+\subsection{A fixed number of bits per group}
+
+There is a further scale between fixed offsets in the total
+demand and the $\sqrt n$ offsets per group in Section~\ref{teams}.
+Use the same $X$ and allow the total demand to vary.
+
+\begin{theorem}\label{atomteams}
+As $m,n\to\infty$ at any relative speeds, suppose
+\[
+ R_{n,m}=\frac1m\log(d^{nm}/K_{n,m})\ \longrightarrow\ R\in\mathbb R .
+\]
+Then the limiting squared fidelity per group is
+\begin{equation}\label{atombase}
+ \lim F_{K_{n,m}}^{1/m}
+      =\min_{1/2\le s\le1}2^{R(1/s-1)}(\E X^s)^{1/s}.
+\end{equation}
+If $p>0$, this equals $p$ exactly when
+$R\ge \E[X\log(X/p)]/p$, with the convention $0\log0=0$.
+For the three graphs these transition points in bits are
+$0$, $1-1/(2\ln 2)$ and $1$, respectively.
+\end{theorem}
+\begin{proof}
+For $1/2\le s<1$, put $\beta=1/(2s)-1/2>0$. By
+\eqref{common}, the test vector at any cut has Schatten
+norm of order conjugate to $2s$ at most $K^{-\beta}$. Indeed
+its singular values have squared sum at most one and maximum
+at most $1/\sqrt K$. Thus a term $w$ contributes at most
+$K^{-\beta}\|w[X']\|_{2s}$ in root fidelity at any chosen
+cut $X'$, by Schatten duality.
+
+Expand in the $m$ groups as in Theorem~\ref{flatlaw}, at
+$-u$ with fixed $u>0$. In each group divide the Schatten norm
+by $D^\beta$. The discarded terms have normalized norm $o(1)$
+on their respective cuts, since they have bounded Euclidean norm
+and rank $O(D2^{-u\sqrt n})$. The main term at the designated
+cut has normalized norm tending to
+$(\E(a_{-u}b_{-u})^s)^{1/(2s)}$ by the same moment convergence.
+Combining cuts and multiplying the norms gives
+\[
+ F_{K_{n,m}}^{1/(2m)}
+ \le 2^{\beta R_{n,m}}
+       \left((\E(a_{-u}b_{-u})^s)^{1/(2s)}+o(1)\right),
+\]
+with error independent of $m$. Let $u\downarrow0$, and include
+$s=1$ by continuity after taking the limit superior. This
+settles also $p=0$.
+
+For the converse direction take $p>0$. Let
+$L(s)=\log\E X^s$ and $d_s=sL'(s)-L(s)$. Under the law tilted
+by $X^s/2^{L(s)}$, the mean of $\log X$ is $L'(s)$. Its
+variance is finite even if $X$ approaches zero. The derivative
+of $(R+L(s))/s-R$ is $(d_s-R)/s^2$. Since $d_s$ is
+nondecreasing by convexity, a minimizer $s$ has $d_s=R$ in
+the interior, $d_s\ge R$ at $1/2$, or $d_s\le R$ at $1$.
+This also gives the stated condition for saturation at $p$.
+
+Consider a block of $l$ groups. There is an event where
+$\log X^{[l]}=lL'(s)+o(l)$ with original probability
+$b_l=2^{-l d_s+o(l)}$. Indeed take deviations at most $l^{2/3}$
+under the product tilted law, whose probability tends to one,
+and undo the tilt. For $a_l=2^{-lR}$ use its indicator times
+$\min(1,\sqrt{a_l/b_l})$ in the definition of $B$.
+It follows that
+\[
+ \liminf_{l\to\infty}\frac1l\log D_{X^{[l]}}(a_l)
+   \ge L'(s)-d_s-\max(0,d_s-R)
+   =\frac{R+L(s)}s-R.
+\]
+The final equality uses the three minimizer cases.
+
+To transfer this bound to arbitrary relative speeds, first fix
+$R'<R$ and $l$. Partition the $m$ groups into blocks of length
+$l$ and one remainder. For each nonempty block of length $j$
+request $\lceil D^j 2^{-jR'}\rceil$. Their product is at
+least the required dimension eventually. Apply the fixed-block
+protocols from Theorem~\ref{recovery}, then reduce the product
+dimension deterministically. Fidelity cannot decrease relative
+to the corresponding ideal targets. The finitely many possible
+nonempty remainders have positive limiting fidelity since $p>0$.
+Taking the $m$th root and then the limit inferior gives at least
+$D_{X^{[l]}}(2^{-lR'})^{1/l}$. Now send $l$ to infinity and
+$R'$ up to $R$, using continuity of the minimum. This last step
+avoids multiplying a fixed-block additive error by $m$.
+\end{proof}
+
+For the uniform law the transition occurs at about $0.279$
+bits per group. No unbounded loss per group is needed to
+reach the base $1/2$. More generally \eqref{recover} is
+uniform after taking $m$th roots whenever $R_{n,m}$ stays
+in a fixed compact interval, with $a=K_{n,m}/D^m$ on the
+right. Indeed the classical quantity itself has limit
+\eqref{atombase} along every sequence with $m\to\infty$ and
+$R_{n,m}\to R$. The lower bound is the tilted test above,
+valid also at a moving offset by the same exponent calculation.
+For the upper bound apply H\"older to $\E\sqrt{X^{[m]}}f$ with
+exponents $2s$ and its conjugate, using $f\le1$ and
+$\E f^2\le a$. Take subsequences with converging offset and
+either fixed $m$ or diverging $m$.
+
+\Needspace{6\baselineskip}
+\subsection{Identical terminal spectra, different answers}
 
 An example proposed by GPT-6.3 Astra led to this endpoint
 analysis. Another way to obtain its three distinct
@@ -2925,6 +3460,28 @@ using only the first two Alice labels have only the all-zero
 Bob word, so the separating ranks of this part and its
 complement sum to at most $1+4^{nm}-2^{nm}<4^{nm}$.
 
+\paragraph{A two-sided check of the transpose.}
+Let $W_i$ be $p(\cdot\mid i)$ at $c=1/\sqrt2$ and let $W'_i$
+reverse the sign of $c$. On $AC:BD$ use the two embeddings
+\[
+ U\ket i=\sum_x\sqrt{W_i(x)}\ket x_A\ket{i,x}_C,\qquad
+ V\ket i=\sum_y\sqrt{W'_i(y)}\ket y_B\ket{i,y}_D .
+\]
+The state $(U\otimes V)\Bell_4$ has tight cuts $A,AC,ACD$.
+The $AD$ marginal is diagonal with labels $(i,x,y)$ and has
+entropy above two. The compressed means are opposites with
+variance $1/2$ and each residual has variance $1/2$. Consequently
+$a_0,b_0$ have joint law $(Z,1-Z)$ for uniform $Z$ on $[0,1]$.
+Here $p=1/6$ and the fidelity limit is
+$(\int_0^1\sqrt{z(1-z)}\,dz)^2=\pi^2/64$.
+Replace $U,V$ by $UR,V\overline R$ for
+\[
+ R=2^{-1/2}\begin{pmatrix}1&-i\\1&i\end{pmatrix}\otimes I_2.
+\]
+The state stays fixed. The compressed observables are now
+purely imaginary, so omitting the transpose would change their
+cross covariance from $-1/2$ to $1/2$.
+
 \paragraph{A finite realization of the lower endpoint.}
 For clarity, the $c=1$ source even gives the exact answer
 \[
@@ -2966,100 +3523,6 @@ atom the exact-success base is zero, the squared-fidelity base is
 $1/4$ and the formal substitution in $b_+$ gives $1/2$.
 
 \Needspace{6\baselineskip}
-\subsection{An exact flow test for a classical joint law with a purifier}
-
-The preceding example has a useful finite generalization.
-Suppose the input is
-\[
-                  \sum_{i,j}\sqrt{p_{ij}}\ket i_A\ket j_B\ket{i,j}_C
-\]
-with one helper $C$ and arbitrary finite joint law $p$. Then
-\begin{equation}\label{flow}
- P_K=\min_{\substack{I,J\\ |I|+|J|<K}}
-           \frac{K\,p(I^c\times J^c)}{K-|I|-|J|},
-\end{equation}
-with $I,J$ subsets of the row and column alphabets. The empty
-choice bounds this by one. Indeed outside $I^c\times J^c$ the
-input splits into a component supported on $I$ at Alice and
-another supported on $J$ at Bob. The rank argument gives the
-upper bound.
-
-For sufficiency let $z>0$ be the right side. Send flow $z$
-from a source through rows, then columns, to a sink. The
-capacities at each row and column are $z/K$ and that of the
-middle arc $ij$ is $p_{ij}$. A cut with $I$ the rows on the
-sink side and $J$ the columns on the source side costs
-$(|I|+|J|)z/K+p(I^c\times J^c)$. All such cuts cost at least
-$z$, so a flow exists by max-flow min-cut \cite{ff}. Write $x_{ij}$ for the middle flow.
-Then $Kx/z$ is a convex combination of size-$K$ matchings.
-Indeed scale the outer capacities to one, impose capacity one
-on each middle arc as well, and close the network by a fixed
-return flow $K$. At an extreme point a fractional arc would
-lie in a subgraph of fractional arcs with no vertex of degree
-one, by integral balance. A cycle there allows two opposite
-perturbations, a contradiction.
-
-For a matching of weight $w$ prescribe total outcome probability
-$zw$, and the pure output uniform on its $K$ entries with
-independent random signs. This ensemble contribution is diagonal
-after averaging signs. Summing the contributions gives exactly
-the subdistribution $x$. To implement it, a helper bra for each
-assigned unnormalized terminal vector has on $(i,j)$ its
-coefficient divided by $\sqrt{p_{ij}}$, taken as zero at zeros.
-The resulting effects sum to the diagonal with entries
-$x_{ij}/p_{ij}\le1$ on the support. Complete by a failure
-outcome. Sign correction and relabeling give $\Bell_K$ exactly.
-This proves \eqref{flow} even against adaptive LOCC.
-
-\paragraph{The full-rank success exponent.}
-Suppose Alice's law is uniform on $d$ letters, Bob has more
-than $d$ letters, and $W(j\mid i)=d\,p_{ij}>0$ everywhere.
-For $n$ copies with a single helper, at $K=d^n$ the limit of
-$-n^{-1}\log P_K$ is
-\begin{equation}\label{fullflow}
-       \sup_q\ \min_{V:\ H(qV)\ge H(q)}
-                  \sum_i q_i D(V(\cdot\mid i)\|W(\cdot\mid i)).
-\end{equation}
-Here $q$ is a law on Alice's letters, $V$ a conditional law for
-Bob and $qV$ the induced Bob law. The same exponent per copy
-holds with $m$ separate helpers, each purifying its own block
-of $n$ copies, at any $m=m_n$. For this last statement compare
-independent block protocols and the upper bound obtained by
-combining all helpers into one.
-
-For the converse choose a row type $q_n\to q$ and let $I^c$
-be that entire class. Put in $J$ all column classes of entropy
-below $H(q_n)-\delta$. Their combined cardinality is
-$o(|I^c|)$ by the type bounds. Thus \eqref{flow} bounds success
-by $1+o(1)$ times the conditional probability of landing outside
-$J$ for a fixed row of that type. For a conditional type $V$
-the probability lies between a polynomial inverse times
-$2^{-n\sum q_{n,i}D(V_i\|W_i)}$ and this exponential itself,
-by applying the type estimate on each set of identical row
-letters. Compactness, followed by $\delta\downarrow0$, gives
-the lower bound on the exponent, including at a point mass.
-
-Conversely, for each row type choose a minimizing channel in
-\eqref{fullflow} for that type. Mix in an arbitrarily small
-fixed fraction of the uniform law on Bob's alphabet, making
-the entropy inequality strict by a uniform margin, by concavity
-and the larger alphabet. This changes the cost by uniformly
-little since $W$ has full support. Round the joint frequencies
-within each row letter to a conditional type. The total joint
-frequency change is $O(1/n)$ and the cost is continuous as
-a function of the joint law, including at zero rows.
-For each row use only its selected conditional class and scale
-the available probabilities there down to send the same
-fraction $z$ of that row's mass. By the conditional type bound
-one can take $z$ at the exponent in \eqref{fullflow} plus
-arbitrarily small slack. The flow from a given row type is
-uniform on the chosen column type by permutation symmetry.
-There are exponentially more columns in that type than rows
-of the given type. Summing over polynomially many row types
-therefore respects the column caps $z/d^n$. The construction
-in the proof of \eqref{flow} achieves this probability.
-
-\Needspace{6\baselineskip}
 \section{Checks and limitations}
 
 The standard-library program \texttt{diagnostics/assistance.py}
@@ -3089,10 +3552,14 @@ $3b^2$ by the two-pair expansion. If $\E A^4\le27a^2$, then
 $\E A^2B^2\le9ab$ by Cauchy--Schwarz, so
 $\E(A+zB)^4\le27a^2+54ab+3b^2\le27(a+b)^2$.
 This induction gives depth $1/108$, enough because the excluded
-fraction is at most $1/128$. The formal result proves existence
-of a finite weighted sign frame under that fraction bound. It
-does not formalize the matrix concentration estimate ensuring
-the bound.
+fraction is at most $1/128$. Lean also checks the matrix argument in
+Lemma~\ref{matrix} through the sign-flip recurrence, the
+simultaneous two-sided matrix bound, the spectral truncations
+and \eqref{step}. In \texttt{CutStep.one\_helper} the inputs
+are arbitrary families of complex rectangular slices with total
+squared norm at most one per cut. Identifying them as
+flattenings of the same state and implementing a physical
+instrument are written arguments.
 
 For \eqref{blockopt} the code pools consecutive bins whenever
 their slopes increase. It checks all prefix constraints, total
@@ -3149,13 +3616,53 @@ demand given by nonzero ternary $2\times3$ tables at $K=1,2,3$
 and nonzero binary $3\times3$ tables at $K=1,2,3,4$.
 They compare the rectangle expression with an augmenting-path
 flow and explicitly decompose the transmitted mass into matchings.
+
+A separate integer flow implementation starts at demand one
+and uses the ratio of each violated residual cut as the next
+demand. For Theorem~\ref{samegraph} it finds the following
+values without the proposed expressions as input.
+\[
+ \begin{array}{c|cccc|c}
+    k & P_8 & P_{8^2} & P_{8^3} & P_{8^4} & F_8\ \text{(one copy)}\\ \hline
+    0 & 2/3 & 4/7 & 32/51 & 80/143 & 0.93301270189\ldots\\
+    2 & 1/2 & 1/4 & 1/8 & 1/16 & 0.85068910116\ldots\\
+    4 & 0 & 0 & 0 & 0 & 0.72855339059\ldots
+ \end{array}
+\]
+The last column comes from rational bounds of width $10^{-11}$
+starting at the displayed decimals. Set $r=8q$ on the edges.
+Then $F_8$ is the maximum of $(\sum_e\sqrt{r_e})^2/128$
+under nonnegativity and row and column caps of one.
+The program verifies a feasible table and bounds the square
+roots below by integer square roots after scaling. For an upper
+bound take nonnegative row and column prices $\alpha_i,\beta_j$.
+For $h_{ij}=\alpha_i+\beta_j>0$ on the edges,
+\[
+ \sum_e\sqrt{r_e}\le\sum_i\alpha_i+\sum_j\beta_j
+                              +\sum_{ij\ \mathrm{edge}}\frac1{4h_{ij}},
+\]
+by $\sqrt r\le hr+1/(4h)$. Floating point only proposes a
+candidate. The interval checks use rational arithmetic.
+
 An optional test of \eqref{continuous} at $c=1/\sqrt2$ computes
-the squared normalized trace of the compressed high-surprisal
-projection at zero. At $n=1,7,31,127,255$ the values are
-approximately $0.426777,0.441630,0.443905,0.444320,0.444383$,
-consistent with $4/9$. These are checks of an intermediate
-quantity, not finite operational optima. The signed Gram
-variance estimate was tested at 18 complex matrix families.
+$(\tau_n\sqrt{T_R})^2$ for the compressed high-surprisal
+projection at zero. The unrooted $(\tau_n T_R)^2$ is always
+$1/4$ for the odd lengths checked, regardless of $c$. The
+square-root calculation gives the following values, consistent
+with a limit of $4/9$.
+\[
+\begin{array}{c|ccccc}
+ n&1&7&31&127&255\\ \hline
+ (\tau_n\sqrt{T_R})^2 &0.426777&0.441630&0.443905&0.444320&0.444383
+\end{array}
+\]
+For the two-sided example at $n=255$
+the complementary conditional binomial tails give $0.166486$
+and $0.154098$ as approximations to $1/6$ and $\pi^2/64$.
+These compression tests evaluate intermediate quantities.
+The program also checks the complex basis rotation, 18 signed
+Gram variance cases, 33 points on the fidelity curves, eight
+inversion tests and 105 finite product roots.
 
 Use \texttt{python tools/test\_assistance.py --convolve} with
 \texttt{python-flint} 0.9.0 for a further exact integer test.
@@ -3165,10 +3672,11 @@ approximately $0.388202,0.463502,0.514729$. They are classical
 fluctuation checks. The code also tests $n=300$ and reproduces
 the two-factor table independently.
 
-The Lean frame norm identity is over real coefficients. The
-calculation with complex Fourier columns is written. Among
-Sections~\ref{simultaneous}--\ref{atom}, only the stated integer
-arithmetic in Section~\ref{opposite} has formal coverage.
+The checked matrix sums have real signs and complex entries. The
+calculation with complex Fourier columns is written. The Gaussian limits, flow-to-protocol arguments, fidelity
+optimizations and exponent theorems have written proofs.
+The formal scope in Section~\ref{opposite} is limited to the
+stated integer arithmetic.
 Our input must be pure and known. The protocols need not be
 efficient. The displays for multiple minimizers apply at the
 scale of $\sqrt n$ and do not determine a general correction
@@ -3176,21 +3684,23 @@ at an atom. The full-dimension calculation in Section~\ref{atom}
 uses the unique flat minimizer hypothesis. The estimates on both sides of the entropy threshold
 use different error criteria as specified in their statements.
 
-\Needspace{29\baselineskip}
+\Needspace{10\baselineskip}
 \section*{Evidence and scope}
 \begingroup\small\raggedright
 The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
-\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-local}{\textbf{Frame identity and helper elimination.}} \texttt{Assistance.\allowbreak{}frame}, \texttt{Assistance.\allowbreak{}eliminate}, \texttt{Assistance.\allowbreak{}iterate}. For weighted signs with identity second moments, Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. The matrix moment input is a written proof.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-local}{\textbf{Frame identity and helper elimination.}} \texttt{Assistance.\allowbreak{}frame}, \texttt{Assistance.\allowbreak{}eliminate}, \texttt{Assistance.\allowbreak{}iterate}. For weighted signs with identity second moments, Lean checks the real inner-product identity, the step with given projection estimates, and adaptive iteration. The complex matrix version below also proves the projection estimates.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-project}{\textbf{Projection loss and return to exact success.}} \texttt{Assistance.\allowbreak{}adjoint}, \texttt{Assistance.\allowbreak{}heavy}, \texttt{Assistance.\allowbreak{}exact\_\allowbreak{}recovery}. Inner product bound in a real Hilbert space, heavy-subspace comparison, and the final recovery inequality. The quantum channel and measurement constructions are written.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-cube-bounds}{\textbf{Sign-cube moments.}} \texttt{Cube.\allowbreak{}avg\_\allowbreak{}const}, \texttt{Cube.\allowbreak{}halves}, \texttt{Cube.\allowbreak{}split\_\allowbreak{}vec}, \texttt{Cube.\allowbreak{}split\_\allowbreak{}box}, \texttt{Cube.\allowbreak{}split\_\allowbreak{}moments}, \texttt{Cube.\allowbreak{}linear\_\allowbreak{}moment}, \texttt{Cube.\allowbreak{}mixed}, \texttt{Cube.\allowbreak{}quadratic\_\allowbreak{}moment}. Induction over all sign dimensions and real linear functionals. The centered quadratic bound uses 27, which suffices for the stated exclusion threshold.
-\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-finite-frames}{\textbf{A finite frame on good sign vectors.}} \texttt{Filter.\allowbreak{}depth\_\allowbreak{}general}, \texttt{Frame.\allowbreak{}supported\_\allowbreak{}hull}, \texttt{Frame.\allowbreak{}choose\_\allowbreak{}frame}, \texttt{Frame.\allowbreak{}finite\_\allowbreak{}sign\_\allowbreak{}frame}. If at most one sign pattern in 128 is excluded, in the uniform probability sense, a finite weighted list supported on the remaining signs has identity second moments. The matrix bound on the excluded probability is a written proof.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-finite-frames}{\textbf{A finite frame on good sign vectors.}} \texttt{Filter.\allowbreak{}depth\_\allowbreak{}general}, \texttt{Frame.\allowbreak{}supported\_\allowbreak{}hull}, \texttt{Frame.\allowbreak{}choose\_\allowbreak{}frame}, \texttt{Frame.\allowbreak{}finite\_\allowbreak{}sign\_\allowbreak{}frame}. Every admissible set of signs excluding at most 1/128 of the cube supports a finite weighted list with identity second moments. The fourth-moment constant 27 suffices.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-signed-matrices}{\textbf{A common frame for rectangular matrices.}} \texttt{SignTrace.\allowbreak{}rectangular\_\allowbreak{}frame}. For independent signs Lean proves the even trace moment bound by a sign-flip recurrence. Given row and column variance caps, total squared norm at most one per cut and a numerical threshold, one finite weighted list controls both Gram matrices for every cut. The signs in this list can be dependent.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-signed-tails}{\textbf{Spectral tails after one helper.}} \texttt{CutStep.\allowbreak{}one\_\allowbreak{}helper}. Lean constructs the truncations and a common measurement for arbitrary complex matrix families of total squared norm at most one per cut. Above the new threshold the expected eigenvalue mass is at most four times the sum of the two precursor tails. The physical interpretation uses a common eigenbasis.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-rank-growth}{\textbf{Exact even crossing and two-step growth.}} \texttt{Parity.\allowbreak{}partial\_\allowbreak{}sum}, \texttt{Parity.\allowbreak{}crossing}, \texttt{Parity.\allowbreak{}center\_\allowbreak{}ratio}, \texttt{Parity.\allowbreak{}binomial\_\allowbreak{}step}, \texttt{Parity.\allowbreak{}row\_\allowbreak{}growth}, \texttt{Parity.\allowbreak{}normalized\_\allowbreak{}growth}. For the integer binomial sum with alphabet size two, two-step growth and the exact inequalities at 186 and 188 are checked by the kernel. The connection to achievable ranks is written.
 \par\textbf{Partially formalized.} Direct one-shot bounds independent of local dimensions.
-\par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect. Failure of the local Schur method on a four-site factor. Arbitrarily many independent helper groups. Parallel W states attain the covariance rank bound. Fidelity at an atom with a unique flat minimizing cut. A rectangular flow law with an orthogonal purifier.
+\par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect. Failure of the local Schur method on a four-site factor. Arbitrarily many independent helper groups. Parallel W states attain the covariance rank bound. Fidelity at an atom with a unique flat minimizing cut. Recovering a distribution from the demand curve. Exact success and fidelity with an orthogonal purifier. Three states indistinguishable by any one laboratory.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
-GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame, covariance identity, two-W success exponent, opposite-fluctuation and four-site tests, odd endpoint argument and flagged atomic example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity analysis, growing-group and flat-cut theorems, flow laws and formal proofs.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. A separate focused reading checked the compression and proposed clarifying the order of the projections. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
+GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and full-row product law. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, table optima, graph examples, recovery curve and formal proofs.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
@@ -3212,8 +3722,14 @@ arXiv:1403.2543 (2014).
 \href{https://arxiv.org/abs/2507.13778}{Error exponents for tripartite-to-bipartite entanglement transformations},
 arXiv:2507.13778 (2025).
 \bibitem{tropp} J. A. Tropp,
-\href{https://arxiv.org/abs/1004.4389}{User-friendly tail bounds for sums of random matrices},
-arXiv:1004.4389 (2010).
+\href{https://arxiv.org/abs/1506.04711}{The Expected Norm of a Sum of Independent Random Matrices: An Elementary Approach},
+arXiv:1506.04711 (2015).
+\bibitem{bd} F. Buscemi and N. Datta,
+\href{https://arxiv.org/abs/1009.4464}{General theory of environment-assisted entanglement distillation},
+arXiv:1009.4464 (2010).
+\bibitem{rfwg} B. Regula, K. Fang, X. Wang and M. Gu,
+\href{https://arxiv.org/abs/1906.01648}{One-shot entanglement distillation beyond local operations and classical communication},
+arXiv:1906.01648 (2019).
 \bibitem{nielsen} M. A. Nielsen,
 \href{https://doi.org/10.1103/PhysRevLett.83.436}{Conditions for a class of entanglement transformations},
 Phys. Rev. Lett. 83 (1999), 436--439.

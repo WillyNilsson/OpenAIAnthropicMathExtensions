@@ -483,6 +483,8 @@
         "assist-project",
         "cube-bounds",
         "finite-frames",
+        "signed-matrices",
+        "signed-tails",
         "rank-growth",
         "assist-finite",
         "assist-direct",
@@ -501,10 +503,12 @@
         "assist-collection",
         "assist-parallel",
         "assist-flat",
-        "assist-flow"
+        "assist-curve",
+        "assist-flow",
+        "equal-marginals"
       ],
-      "astra_contribution": "proposed the sign frame, covariance identity, two-W success exponent, opposite-fluctuation and four-site tests, odd endpoint argument and flagged atomic example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity analysis, growing-group and flat-cut theorems, flow laws and formal proofs.",
-      "astra_reviewed_commit": "ee2166da5ea0b7751098ba5e56123912395640e5",
+      "astra_contribution": "proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and full-row product law. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, table optima, graph examples, recovery curve and formal proofs.",
+      "astra_reviewed_commit": "8b16271d0b752905a9c5b460df477c59af85dcd8",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -515,10 +519,10 @@
           "entanglement distillation",
           "second-order asymptotics"
         ],
-        "plain_summary": "Two parties want Bell pairs from a known pure state shared with separate helpers. We derive how fast failure can vanish and why several equally restrictive cuts can reduce the success probability. With two W paths the limiting probability at the entropy point is about 8 percent instead of the 50 percent permitted by each individual cut. With more paths it decays exponentially. At certain boundaries, even identical spectra on every cut can give different fidelities. Lean checks the sign frame, integer comparisons and auxiliary inequalities. The operational results are written proofs."
+        "plain_summary": "Two parties want Bell pairs from a known pure state shared with separate helpers. We derive how fast failure can vanish. With two W paths the limiting success probability at the entropy point is about 8 percent even though each cut allows 50 percent. We give three states whose density matrices at every laboratory agree, yet their limiting squared fidelities are one half, four ninths and one quarter. Lean checks the matrix bound and the change in spectral tails at one helper. The operational results have written proofs."
       },
-      "reviewed_commit": "ee2166da5ea0b7751098ba5e56123912395640e5",
-      "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification."
+      "reviewed_commit": "8b16271d0b752905a9c5b460df477c59af85dcd8",
+      "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. A separate focused reading checked the compression and proposed clarifying the order of the projections."
     }
   },
   "claims": {
@@ -2078,7 +2082,7 @@
     "assist-local": {
       "title": "Frame identity and helper elimination",
       "kind": "lean",
-      "scope": "For weighted signs with identity second moments, Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. The matrix moment input is a written proof.",
+      "scope": "For weighted signs with identity second moments, Lean checks the real inner-product identity, the step with given projection estimates, and adaptive iteration. The complex matrix version below also proves the projection estimates.",
       "formal": [
         "Extensions.Assistance.frame",
         "Extensions.Assistance.eliminate",
@@ -2103,7 +2107,9 @@
         "assist-local",
         "assist-project",
         "cube-bounds",
-        "finite-frames"
+        "finite-frames",
+        "signed-matrices",
+        "signed-tails"
       ]
     },
     "assist-direct": {
@@ -2173,12 +2179,90 @@
     "finite-frames": {
       "title": "A finite frame on good sign vectors",
       "kind": "lean",
-      "scope": "If at most one sign pattern in 128 is excluded, in the uniform probability sense, a finite weighted list supported on the remaining signs has identity second moments. The matrix bound on the excluded probability is a written proof.",
+      "scope": "Every admissible set of signs excluding at most 1/128 of the cube supports a finite weighted list with identity second moments. The fourth-moment constant 27 suffices.",
       "formal": [
         "Extensions.Filter.depth_general",
         "Extensions.Frame.supported_hull",
         "Extensions.Frame.choose_frame",
         "Extensions.Frame.finite_sign_frame"
+      ]
+    },
+    "signed-matrices": {
+      "title": "A common frame for rectangular matrices",
+      "kind": "lean",
+      "scope": "For independent signs Lean proves the even trace moment bound by a sign-flip recurrence. Given row and column variance caps, total squared norm at most one per cut and a numerical threshold, one finite weighted list controls both Gram matrices for every cut. The signs in this list can be dependent.",
+      "formal": [
+        "Extensions.SignTrace.hs",
+        "Extensions.SignTrace.gram",
+        "Extensions.SignTrace.paired",
+        "Extensions.SignTrace.telescope",
+        "Extensions.SignTrace.one_flip",
+        "Extensions.SignTrace.term_herm",
+        "Extensions.SignTrace.W_herm",
+        "Extensions.SignTrace.term_flip",
+        "Extensions.SignTrace.term_sq",
+        "Extensions.SignTrace.W_flip",
+        "Extensions.SignTrace.flip_average",
+        "Extensions.SignTrace.recurrence",
+        "Extensions.SignTrace.even_nonneg",
+        "Extensions.SignTrace.variance_bound",
+        "Extensions.SignTrace.moment_step",
+        "Extensions.SignTrace.second_moment",
+        "Extensions.SignTrace.moment",
+        "Extensions.SignTrace.power_spectrum",
+        "Extensions.SignTrace.square_bound",
+        "Extensions.SignTrace.scale",
+        "Extensions.SignTrace.finite_markov",
+        "Extensions.SignTrace.common_frame",
+        "Extensions.SignTrace.dilation_herm",
+        "Extensions.SignTrace.series_dilation",
+        "Extensions.SignTrace.diagonal_psd",
+        "Extensions.SignTrace.diagonal_trace",
+        "Extensions.SignTrace.dilation_square",
+        "Extensions.SignTrace.dilation_variance",
+        "Extensions.SignTrace.diagonal_gap",
+        "Extensions.SignTrace.dilation_trace",
+        "Extensions.SignTrace.rectangular_frame"
+      ]
+    },
+    "signed-tails": {
+      "title": "Spectral tails after one helper",
+      "kind": "lean",
+      "scope": "Lean constructs the truncations and a common measurement for arbitrary complex matrix families of total squared norm at most one per cut. Above the new threshold the expected eigenvalue mass is at most four times the sum of the two precursor tails. The physical interpretation uses a common eigenbasis.",
+      "formal": [
+        "Extensions.CutStep.func_herm",
+        "Extensions.CutStep.func_psd",
+        "Extensions.CutStep.func_mul",
+        "Extensions.CutStep.func_sub",
+        "Extensions.CutStep.func_const",
+        "Extensions.CutStep.func_trace",
+        "Extensions.CutStep.split_cut",
+        "Extensions.CutStep.trace_nn",
+        "Extensions.CutStep.mass_nn",
+        "Extensions.CutStep.mass_left",
+        "Extensions.CutStep.adj_mass",
+        "Extensions.CutStep.proj.comp",
+        "Extensions.CutStep.proj.psd",
+        "Extensions.CutStep.proj.mass_left_eq",
+        "Extensions.CutStep.proj.mass_right_eq",
+        "Extensions.CutStep.proj.mass_split",
+        "Extensions.CutStep.proj.contract",
+        "Extensions.CutStep.proj.contract_right",
+        "Extensions.CutStep.row_herm",
+        "Extensions.CutStep.col_herm",
+        "Extensions.CutStep.residual",
+        "Extensions.CutStep.adj_row",
+        "Extensions.CutStep.row_drop",
+        "Extensions.CutStep.col_drop",
+        "Extensions.CutStep.truncate",
+        "Extensions.CutStep.mass_sum",
+        "Extensions.CutStep.mass_bound",
+        "Extensions.CutStep.output_herm",
+        "Extensions.CutStep.transfer",
+        "Extensions.CutStep.series_mass",
+        "Extensions.CutStep.orth_mass",
+        "Extensions.CutStep.mass_frame",
+        "Extensions.CutStep.one_helper"
       ]
     },
     "rank-growth": {
@@ -2284,11 +2368,27 @@
       ]
     },
     "assist-flow": {
-      "title": "A rectangular flow law with an orthogonal purifier",
+      "title": "Exact success and fidelity with an orthogonal purifier",
       "kind": "written",
-      "scope": "For one helper purifying a classical joint law, the exact finite probability equals the optimal mass of a fractional matching. At uniform row marginal and full support on a larger column alphabet, a conditional type expression gives the full-rank exponent.",
+      "scope": "For a purified joint law the finite optima are a rectangular minimum and a constrained overlap. Full-row success is multiplicative for separate helpers. A type formula applies under full support with uniform rows and a larger column alphabet.",
       "uses": [
-        "assist-sectors"
+        "assist-project"
+      ]
+    },
+    "equal-marginals": {
+      "title": "Three states indistinguishable by any one laboratory",
+      "kind": "written",
+      "scope": "With identical local density matrices, at the common full row dimension one exact success probability tends to a half, one is two to the negative block length and one is zero. The squared fidelity limits are a half, four ninths and a quarter. Both conclusions admit elementary proofs from the two finite formulas.",
+      "uses": [
+        "assist-flow"
+      ]
+    },
+    "assist-curve": {
+      "title": "Recovering a distribution from the demand curve",
+      "kind": "written",
+      "scope": "When exactly one minimum cut is flat, changing the target dimension by a constant factor recovers the distribution of a conditional Gaussian probability. Its fractional moments determine the fidelity base at every fixed offset in bits per group as group count and block length diverge independently.",
+      "uses": [
+        "assist-flat"
       ]
     }
   }

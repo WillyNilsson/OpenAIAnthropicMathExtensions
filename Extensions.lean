@@ -9,6 +9,7 @@ import Extensions.Completion
 import Extensions.Components
 import Extensions.Crossing
 import Extensions.Cube
+import Extensions.CutStep
 import Extensions.Descent
 import Extensions.Design
 import Extensions.Dispersion
@@ -37,6 +38,7 @@ import Extensions.Rectangle
 import Extensions.RefinedAlphabet
 import Extensions.Representatives
 import Extensions.Shorten
+import Extensions.SignTrace
 import Extensions.Six
 import Extensions.Tree
 import Extensions.Twin

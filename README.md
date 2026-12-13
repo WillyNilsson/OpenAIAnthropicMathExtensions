@@ -6,13 +6,23 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 
 ## Current research
 
-[How reliably can helpers distill Bell pairs?](papers/assistance.pdf) The direct error rate for a general pure input with several separate helpers was left as a difficulty in [Vrana’s discussion](https://arxiv.org/pdf/2507.13778#page=29). Our proposed solution keeps each physical measurement local and uses a different hypothetical truncation for each cut. At the entropy threshold, even cuts whose operators fail to commute enter a joint Gaussian limit. For two W states with separate helpers the predicted limit is **8.04%**, compared with **50%** from each individual cut. The [exact counts](diagnostics/assistance.py) check the corresponding fluctuation events. The [operator tests](tools/test_assistance.py) are optional and use NumPy. The operational results have written proofs and Lean checks the sign frame, projection inequalities and selected rank calculations.
+[How reliably can helpers distill Bell pairs?](papers/assistance.pdf) The direct error rate for a general pure input with several separate helpers was left as a difficulty in [Vrana’s discussion](https://arxiv.org/pdf/2507.13778#page=29). Our proposed solution keeps each physical measurement local and uses a different hypothetical truncation for each cut. At the entropy threshold, even cuts whose operators fail to commute enter a joint Gaussian limit. For two W states with separate helpers the predicted limit is **8.04%**, compared with **50%** from each individual cut. The [exact counts](diagnostics/assistance.py) check the corresponding fluctuation events. The [operator tests](tools/test_assistance.py) are optional and use NumPy. Lean checks the [matrix concentration argument](Extensions/SignTrace.lean) and [one-helper spectral tail estimate](Extensions/CutStep.lean). The operational results have written proofs.
 
-The helpers can use one sequence of simultaneous local basis measurements for the entire second-order profile. Above capacity, a decomposition by locally observed sectors gives both the exact-success and fidelity exponents for networks of independent pure pairs and triples, with a qualification at the largest rank. At the maximum nominal rate for two W states the fidelity exponent is about **0.13334**, while the exponent for exact success is about **1.16993**. A separate four-party example has a parity effect. For the target in Section 10, positive success occurs precisely at even block lengths from 188 onward.
+The helpers can use one sequence of simultaneous local basis measurements for the entire second-order profile. Above capacity, a decomposition by locally observed sectors gives both the exact-success and fidelity exponents for networks of independent pure pairs and triples, with a qualification at the largest rank. At the maximum nominal rate for two W states the fidelity exponent is about **0.13334**, while the exponent for exact success is about **1.16993**. A separate four-party example has a parity effect. For the target in Section 11, positive success occurs precisely at even block lengths from 188 onward.
 
 The [many-group theorem](notes/assistance.tex) lets the number of copies per group and the number of separate helper groups diverge at arbitrary relative speeds. Alice and Bob can each act jointly across all groups. For one W path per helper, targeting the entropy rate gives a single-cut limit of one half. With m separate helpers the mth root of optimal success tends to **0.59650807028…**. The exponent is derived analytically. The numerical interval is checked by rational arithmetic.
 
-When the limiting Gaussian law has an atom, the cut spectra alone may not predict the fidelity. Section 12 gives sources with the same spectra across every separating cut and limiting squared fidelities of **1/2, 4/9 and 1/4**. The formula requires a unique flat minimizing cut. The article also gives a finite exact flow calculation for joint probability tables with a purifying helper.
+### Three identical sets of local observations
+
+Section 3 of [the many-helper paper](papers/assistance.pdf) gives three pure states. Alice, Bob and the helper have exactly the same individual density matrices in the three experiments, and **every bipartition has the same spectrum**. Yet at the full target of three Bell pairs per copy, what the parties can accomplish together differs.
+
+| Rows with two heavy neighbors | Exact success on n copies | Squared fidelity on one copy | Limiting squared fidelity |
+|:--|:--|--:|--:|
+| 0 | Tends to 1/2 | 93.3013% | 1/2 |
+| 2 | 2⁻ⁿ | 85.0689% | 4/9 |
+| 4 | Always zero | 72.8553% | 1/4 |
+
+The two finite optimizations work for any joint probability table with one helper holding a purification. The [exact checks](diagnostics/assistance.py) include a sparse flow solver through four copies and rational bounds of width 10⁻¹¹ on the single-copy fidelities. Section 13 identifies a distribution that the spectra miss when exactly one minimizing cut is flat. Varying the target dimension recovers this distribution, which also determines the fidelity cost per group.
 
 ### Joint processing and conference keys
 

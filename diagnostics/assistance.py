@@ -1,7 +1,7 @@
 """Independent finite tests for the two-recipient reliability theorem.
 
-The integer tables are probabilities for classical fluctuation events.
-They are not finite-block LOCC optima. No external dependencies.
+The W tables are classical fluctuation events. The graph checks use
+finite flow and fidelity bounds. No external dependencies.
 """
 from fractions import Fraction
 from itertools import product
@@ -331,6 +331,168 @@ def flow_test(table,k):
     return k*best/p
 
 
+def same_spectra(k):
+    """Eight rows, two heavy columns, eight private leaves, one helper per group."""
+    check(k in (0,2,4),"three graph parameters")
+    active=4-k
+    leaves=iter(range(2,10))
+    table=[(0,1)]*k+[(next(leaves),next(leaves)) for _ in range(k)]
+    table.extend((i,next(leaves)) for i in range(2) for _ in range(active))
+    pairs=[(i,j) for i,row in enumerate(table) for j in row]
+    check(len(pairs)==len(set(pairs))==16,"orthogonal edge labels")
+    check(all(len(row)==2 for row in table),"uniform first marginal")
+    check([sum(j==b for i,j in pairs) for b in range(10)]==[4]*2+[1]*8,
+          "common second marginal")
+    bias=[sum(1 if j>=2 else -1 for j in row) for row in table]
+    check(sum(bias)==0 and sum(i*i for i in bias)==8*k,"compressed variance")
+    return table
+
+
+def tensor_success(table,n):
+    """Find the exact full-row success for a uniform edge law from sparse cuts.
+
+    Repeatedly replace a failed demand by the ratio of a violated cut.
+    The start is the trivial upper bound. Stop with a matching feasible flow.
+    No conjectured value, optimizing rectangle or answer enters this routine.
+    """
+    check(n>=1 and table and all(row and len(set(row))==len(row) for row in table),
+          "simple graph")
+    a,b=len(table),1+max(max(row) for row in table)
+    left,right=a**n,b**n
+    size=sum(map(len,table))**n
+    edges=[]
+    for i,letters in enumerate(product(table,repeat=n)):
+        for destination in product(*letters):
+            j=0
+            for d in destination:
+                j=j*b+d
+            edges.append((i,left+j))
+    check(len(edges)==size,"all tensor edges")
+    source=left+right
+    sink=source+1
+    answer=Fraction(1)
+    while answer:
+        # In integer units a middle capacity is answer.denominator*left.
+        u,v=answer.numerator*size,answer.denominator*left
+        adj=[[] for _ in range(sink+1)]
+        cap=[]
+        def arc(i,j,w):
+            k=len(cap)
+            adj[i].append((j,k))
+            adj[j].append((i,k+1))
+            cap.extend((w,0))
+        for i in range(left):
+            arc(source,i,u)
+        for i,j in edges:
+            arc(i,j,v)
+        for j in range(left,source):
+            arc(j,sink,u)
+        sent=0
+        while sent<left*u:
+            level=[-1]*(sink+1)
+            level[source]=0
+            queue=[source]
+            for i in queue:
+                for j,k in adj[i]:
+                    if cap[k] and level[j]<0:
+                        level[j]=level[i]+1
+                        queue.append(j)
+            if level[sink]<0:
+                break
+            pos=[0]*(sink+1)
+            def push(i,limit):
+                if i==sink:
+                    return limit
+                while pos[i]<len(adj[i]):
+                    j,k=adj[i][pos[i]]
+                    if cap[k] and level[j]==level[i]+1:
+                        amount=push(j,min(limit,cap[k]))
+                        if amount:
+                            cap[k]-=amount
+                            cap[k^1]+=amount
+                            return amount
+                    pos[i]+=1
+                return 0
+            while (delta:=push(source,left*u-sent)):
+                sent+=delta
+        if sent==left*u:
+            return answer
+        deficit=sum(l>=0 for l in level[:left])-sum(l>=0 for l in level[left:source])
+        crossing=sum(level[i]>=0>level[j] for i,j in edges)
+        check(deficit>0 and sent==(left-deficit)*u+crossing*v,"residual cut certificate")
+        upper=Fraction(left*crossing,size*deficit)
+        check(upper<answer,"strict demand improvement")
+        answer=upper
+    return answer
+
+
+def graph_formula(k,n):
+    if k==4:
+        return Fraction(0)
+    if k==2:
+        return Fraction(1,2**n)
+    check(k==0 and n>=1,"graph formula domain")
+    # H columns have at most half their letters in the leaf alphabet.
+    count=sum(comb(n,s)*2**(n-s)*8**s for s in range(n//2+1))
+    above=Fraction(sum(comb(n,s) for s in range(n//2+1,n+1)),2**n)
+    return above/(1-Fraction(count,8**n))
+
+
+def fidelity_one(k):
+    """Primal and dual rational bounds at one copy, target dimension eight."""
+    from math import isqrt, sqrt
+    graph=same_spectra(k)
+    # First propose a feasible r=8q with a common value u on mixed heavy edges.
+    # Bisection only proposes it. Both certificates below use rational arithmetic.
+    u=r=Fraction(1,4)
+    if k==2:
+        lo,hi=0.,.5
+        for _ in range(40):
+            v=(lo+hi)/2
+            if 1/sqrt(v)>1/sqrt(.5-v)+1/sqrt(1-v):
+                lo=v
+            else:
+                hi=v
+        u=Fraction(lo)
+        r=Fraction(1,2)-u
+    scale=10**14
+    def down(x):
+        return Fraction(isqrt(x*scale**2//1),scale)
+    a=1/(2*down(1-u))
+    row_price=[0]*k+[1/(2*down(Fraction(1,2)))]*k+[a]*(8-2*k)
+    col_price=[1/(2*down(r)) if k else 1-a]*2+[0]*8
+    check(min(row_price+col_price)>=0,"nonnegative dual prices")
+    lo,hi=Fraction(0),sum(row_price)+sum(col_price)
+    col=[0]*10
+    for i,neighbors in enumerate(graph):
+        total=0
+        for j in neighbors:
+            x=r if i<k else Fraction(1,2) if i<2*k else u if j<2 else 1-u
+            total+=x
+            col[j]+=x
+            lo+=down(x)
+            h=row_price[i]+col_price[j]
+            check(x>=0 and h>0 and down(x)**2<=x,"certified edge terms")
+            # sqrt(x) <= h*x+1/(4*h), with equality at the stationary point.
+            hi+=1/(4*h)
+        check(total<=1,"feasible row")
+    check(max(col)<=1,"feasible column")
+    lo,hi=lo**2/128,hi**2/128
+    check(0<=lo<=hi<=1 and hi-lo<Fraction(1,10**11),"one-copy fidelity interval")
+    unit=10**11
+    return [str(Fraction(int(lo*unit),unit)),str(Fraction(int(hi*unit)+1,unit))]
+
+
+def graph_flows():
+    results=[]
+    for k in (0,2,4):
+        graph=same_spectra(k)
+        actual=[tensor_success(graph,n) for n in range(1,5)]
+        check(actual==[graph_formula(k,n) for n in range(1,5)],"tensor optimum")
+        results.append([str(x) for x in actual])
+    return results
+
+
 def flow_suite():
     from itertools import product
     count=0
@@ -349,7 +511,8 @@ def flow_suite():
         value=flow_test(table,4)
         check(value==min(Fraction(2,3),1-Fraction(a,4)),"atom family flow")
         cases.append(str(value))
-    return dict(binary_and_ternary=count,atom_family=cases)
+    return dict(binary_and_ternary=count,atom_family=cases,equal_marginals=graph_flows(),
+                fidelity=[fidelity_one(k) for k in (0,2,4)])
 
 
 def run():

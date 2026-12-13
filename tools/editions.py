@@ -168,7 +168,8 @@ def packet_list(spec):
     for name in selected(spec,book["papers"]):
         item = book["papers"][name]
         record = manifest["papers"][name]
-        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],144_000)
+        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],
+                            176_000 if name=="assistance" else 144_000)
         modules = {}
         for file,digest in record["modules"].items():
             require(re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",file), "Invalid formal source path")

@@ -331,11 +331,80 @@ def convolve():
                   round(float(p)*sqrt(m)/.5965080702838688**m,8),flush=True)
 
 
+def fidelity_curve():
+    """Finite water filling, inversion, and product law at the atomic threshold."""
+    def water(x,a,w=None):
+        if w is None:
+            w=np.ones(len(x))/len(x)
+        if a>=w@(x>0):
+            return (w@np.sqrt(x))**2/a
+        lo,hi=min(x[x>0]),max(x)/a
+        for _ in range(65):
+            t=np.sqrt(lo*hi)
+            if w@np.minimum(1,x/t)>a:
+                lo=t
+            else:
+                hi=t
+        f=np.minimum(1,np.sqrt(x/hi))
+        check(abs(w@(f*f)-a)<1e-10*a,"water budget")
+        return (w@(f*np.sqrt(x)))**2/a
+
+    points=8192
+    uniform=(np.arange(points)+.5)/points
+    panels=[np.array([.5]),uniform,np.array([0.,1.])]
+    laws=0
+    for a in [.05,.125,.25,.5,.56,.7,.83,.97,1.,1.35,2.]:
+        exp=[.5]*3 if a<=.5 else [.5,(2/3-(2-2*a)**1.5/6)**2/a,1/(4*a)] if a<=1 \
+            else np.array([.5,4/9,1/4])/a
+        for x,e in zip(panels,exp):
+            check(abs(water(x,a)-e)<1e-6,"graph fidelity curve")
+            laws+=1
+
+    # Recover the survival function at test points in a discrete example.
+    x=np.array([0.,.1,.1,.15,.4,.7,.95])
+    def G(t):
+        a=np.mean(np.minimum(1,x/t**2))
+        return 2*np.sqrt(a*water(x,a))-t*a
+    def clipped(s):
+        t=np.sqrt(s)
+        h=2e-5
+        return s*(G(t-h)-G(t+h))/(2*h)
+    for s in [.03,.08,.105,.19,.3,.49,.87,.97]:
+        check(abs(clipped(s)-np.minimum(s,x).mean())<1e-8,"integrated survival")
+        check(abs((clipped(s+.001)-clipped(s))/.001-np.mean(x>s))<1e-6,"inversion")
+    # Tensor law for discrete X. The tilted exponent is an upper bound at
+    # every block length, and is attained in the root limit.
+    from math import comb
+    for v in (.23,.4,.78):
+        def rate(s):
+            z=v**s
+            return s*z*np.log2(v)/(1+z)-np.log2((1+z)/2)
+        for R in [0.,rate(.5)/2,(rate(.5)+rate(1))/2,rate(1),1.]:
+            lo,hi=.5,1.
+            for _ in range(55):
+                s=(lo+hi)/2
+                if rate(s)>=R:
+                    hi=s
+                else:
+                    lo=s
+            base=2**((R+np.log2((1+v**s)/2))/s-R)
+            last=0.
+            for k in (1,2,4,8,16,32,64):
+                atoms=v**np.arange(k+1)
+                w=np.array([comb(k,i)/2**k for i in range(k+1)])
+                ans=water(atoms,2**(-k*R),w)**(1/k)
+                check(last-1e-9<=ans<=base+1e-9,"block root interval")
+                last=ans
+            check(base-last<.02,"finite product approximation")
+    print("Fixed offsets",laws,"distribution recovery points",8,"product roots",3*5*7)
+
+
 def atom_checks():
-    """Compression laws of the four-by-five example, plus a matrix variance test."""
+    """Test compressed square roots, complex rotations and signed variances."""
     from math import comb
     for correlation,expected in [(0,.5),(1/np.sqrt(2),4/9),(1,.25)]:
         probabilities=[]
+        opposite=[]
         for n in (1,7,31,127,255):
             # For each Alice type, the conditional count is a sum of two binomials.
             tables=[]
@@ -344,13 +413,43 @@ def atom_checks():
                 for k in range(n):
                     table.append(np.convolve(table[-1],[1-p,p]))
                 tables.append(table)
-            total=0.
+            tails=[]
             for k in range(n+1):
                 x=np.convolve(tables[0][k],tables[1][n-k])
-                total+=(comb(n,k)/2**n)*np.sqrt(x[n//2+1:].sum())
-            probabilities.append(total**2)
+                tails.append(x[n//2+1:].sum())
+            w=np.array([comb(n,k)/2**n for k in range(n+1)])
+            tails=np.array(tails)
+            check(abs(w@tails-.5)<1e-12,"raw compressed trace at odd length")
+            check(np.max(abs(tails+tails[::-1]-1))<1e-12,"complementary counts")
+            probabilities.append((w@np.sqrt(tails))**2)
+            opposite.append((w@(tails*tails[::-1]),(w@np.sqrt(tails*tails[::-1]))**2))
         check(abs(probabilities[-1]-expected)<.001,"conditional Gaussian example")
-        print("Compressed trace squared",round(correlation,8),[round(x,9) for x in probabilities])
+        print("Squared mean square root",round(correlation,8),[round(float(x),9) for x in probabilities])
+        if 0<correlation<1:
+            check(abs(probabilities[0]-(1+correlation)/4)<1e-12,"rooted one-copy trace")
+            check(np.max(abs(np.array(opposite[-1])-[1/6,np.pi**2/64]))<.001,
+                  "opposite sides")
+            print("Two-sided compression at n=255",*(round(x,9) for x in opposite[-1]))
+    # Rotate the Schmidt embeddings by R and its complex conjugate.
+    # A missing transpose reverses the sign of the compressed covariance.
+    def embedding(c):
+        U=np.zeros((100,4))
+        for i in range(4):
+            high=(1+c*(1 if i<2 else -1))/2
+            for j in range(5):
+                U[20*j+5*i+j,i]=np.sqrt(high if j==0 else (1-high)/4)
+        return U
+    R=np.kron(np.array([[1,-1j],[1,1j]])/np.sqrt(2),np.eye(2))
+    U,V=embedding(1/np.sqrt(2)),embedding(-1/np.sqrt(2))
+    L,Z=U@R,V@R.conj()
+    check(np.linalg.norm(U@V.T-L@Z.T)<1e-13,"Schmidt gauge")
+    D=np.repeat([-1,1,1,1,1],20)
+    x=L.conj().T@(D[:,None]*L)
+    y=Z.conj().T@(D[:,None]*Z)
+    check(abs(np.trace(x@y.T)/4+.5)<1e-13 and abs(np.trace(x@y)/4-.5)<1e-13,
+          "transpose changes the covariance")
+    print("Opposite sides, covariance with and without transpose",
+          round(np.trace(x@y.T).real/4,6),round(np.trace(x@y).real/4,6))
     rng=np.random.default_rng(413308)
     tests=0
     for h in range(1,7):
@@ -374,6 +473,7 @@ def main():
     w = w_example()
     derivative_check()
     atom_checks()
+    fidelity_curve()
     pure_helper_control()
     four_site_sector()
     rank_envelope()
