@@ -143,6 +143,11 @@ def review(env, now, slot, payload, transport=post_json):
     return _send_once(env, ref, payload, transport)
 
 
+def request_digest(payload):
+    """Same deterministic fingerprint in offline previews and live receipts."""
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
 def _send_once(env, ref, payload, transport):
     """Only call after validating a live reservation and checking the maximum tariff."""
     require(payload.get("model") == MODEL and payload.get("service_tier") == "standard_only"
@@ -164,7 +169,7 @@ def _send_once(env, ref, payload, transport):
     require(data["model"] == MODEL, "Unexpected model")
     status = "untrusted model feedback" if answer.strip() else "usage only"
     return {"status": status, "commit": env["GITHUB_SHA"],
-            "request_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(),
+            "request_sha256": request_digest(payload),
             "model": data["model"], "reservation": ref, "stop_reason": data.get("stop_reason"),
             "input_tokens": i, "output_tokens": o,
             "estimated_micro_usd": i * INPUT_PRICE + o * OUTPUT_PRICE,

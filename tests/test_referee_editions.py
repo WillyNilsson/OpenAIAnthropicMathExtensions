@@ -95,7 +95,7 @@ class Editions(unittest.TestCase):
             self.assertNotIn("tools",req)
             self.assertIn("status",body["research_context"]["records"])
             self.assertIn("title = {",body["bibliography"])
-            self.assertEqual("upstream_ledger" in body,key in {"arrays","entropy"})
+            self.assertEqual("upstream_ledger" in body,key in {"arrays","entropy","laws"})
             if key=="arrays":
                 sources = body["upstream_ledger"]["application_sources"]
                 self.assertIn("schoenfeldBoundStrict_iff_riemannHypothesis.mpr",
@@ -106,6 +106,10 @@ class Editions(unittest.TestCase):
                 self.assertIn("schanuel",records)
                 self.assertIn("algebraicIndependent_logarithms",records["logarithms"]["statement"])
                 self.assertIn("LogApplication.capacityVariance",body["upstream_ledger"]["checks"])
+                self.assertIn("LogApplication.matrix",body["upstream_ledger"]["checks"])
+            if key=="laws":
+                self.assertTrue(any(x.endswith(".algebraicIndependent_logarithms")
+                                    for x in body["upstream_ledger"]["checks"]))
             if key=="rectangles":
                 self.assertIn("excludes",body["research_context"]["records"]["arithmetic"]["limits"])
 

@@ -303,6 +303,9 @@
         "likelihood",
         "moments",
         "interval",
+        "positive",
+        "fiber",
+        "interval-iff",
         "all-polytopes",
         "input-tilt",
         "width",
@@ -319,7 +322,7 @@
           "rational matrices",
           "Lean 4"
         ],
-        "plain_summary": "Two different ways of using the same communication channel can achieve the same maximum average rate and still have different fluctuations. We characterize the entire interval of fluctuations in a class of rational channels and build a single channel with any prescribed admissible endpoints. Lean checks the construction allowing zero entries."
+        "plain_summary": "A communication channel can have many ways of achieving its maximum average rate, yet the fluctuations can differ. We characterize all possible intervals of fluctuations in a class of rational channels. Lean checks the equivalence in both directions, including channels with only positive entries."
       }
     }
   },
@@ -1274,10 +1277,40 @@
         "Extensions.Prescribe.prescribe_interval"
       ]
     },
+    "positive": {
+      "title": "Strictly positive interval construction",
+      "kind": "lean",
+      "scope": "Positive lower endpoints can be realized without a single zero transition probability. Conversely, positive entries and positive capacity rule out zero variance even over the reals.",
+      "formal": [
+        "Extensions.Prescribe.full_row",
+        "Extensions.Prescribe.positive_interval",
+        "Extensions.Prescribe.zero_impossible"
+      ]
+    },
+    "fiber": {
+      "title": "Replacing extreme inputs by rational ones",
+      "kind": "lean",
+      "scope": "A rational linear projection preserves signs on finitely many positive coordinates. Inside a rational output fiber, extrapolation preserves the variance at an extreme optimizer.",
+      "formal": [
+        "Extensions.Endpoints.positive_projection",
+        "Extensions.Endpoints.rational_input",
+        "Extensions.Endpoints.information_le",
+        "Extensions.Endpoints.stationary",
+        "Extensions.Endpoints.necessary"
+      ]
+    },
+    "interval-iff": {
+      "title": "Complete variance interval classification",
+      "kind": "lean",
+      "scope": "For each rational B greater than one and ordered pair of real endpoints, existence of a rational matrix at capacity ln B with common positive rational output and exactly that interval is equivalent to membership of both endpoints in the log-square cone. Requiring a positive matrix adds exactly a positive lower endpoint.",
+      "formal": [
+        "Extensions.Endpoints.classification"
+      ]
+    },
     "all-polytopes": {
       "title": "Converse on rational channels with rational optimal output",
       "kind": "partial",
-      "scope": "The common-alphabet construction is formal. The characterization by vertices, the strict-positivity variant and its reflection argument are written deductions.",
+      "scope": "The construction and mixture formula are formal. The description of the entire likelihood polytope via active vertices is written separately from the formal variance theorem.",
       "uses": [
         "likelihood",
         "interval"

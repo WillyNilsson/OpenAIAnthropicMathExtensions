@@ -9,9 +9,9 @@ of information variances are exactly the intervals whose endpoints
 are finite sums of squared logarithms of positive rationals with
 nonnegative rational coefficients. If every channel entry must be
 positive, exactly the intervals with positive lower endpoint remain.
-Lean checks the common-alphabet construction, its optimality and
-the prescription of both endpoints allowing zero entries. The
-converse and strict-positivity refinement are written proofs.
+Lean checks both directions of the variance interval classification,
+including the strictly positive variant. The general likelihood
+polytope converse is a written argument.
 We also give a conditional decision procedure for polynomial
 relations between the extremal variances of rational channels.
 \end{abstract}
@@ -210,6 +210,41 @@ are rational, as is the mixing weight. This gives strictly positive
 rows. Taking just the endpoint laws completes the proof.
 \end{proof}
 
+\subsection{A direct converse for the formal statement}
+
+The variance converse can bypass the vertex description.
+We give the argument because rational input probabilities are
+\emph{not} part of the hypothesis. Let $p$ attain either extreme
+variance and let its positive output $q_*$ be rational.
+
+First find a rational linear functional $f:\mathbb R\to\mathbb Q$
+with $f(1)>0$ and $f(p_x)>0$ for every $p_x>0$. Choose a basis of
+$\mathbb R$ over $\mathbb Q$. Only finitely many basis vectors occur
+in these finitely many coordinates and in one. Assign each of these
+basis vectors a rational number close enough to its real value to
+preserve all the strict inequalities. Extend by linearity, with
+arbitrary rational values on the rest of the basis. Put
+\[
+                        a_x=f(p_x)/f(1).
+\]
+Then $a$ is a rational probability vector with exactly the same
+support. Rationality of $W$ and $q_*$ gives $aW=q_*$.
+
+For small $\epsilon>0$ the vector $b=p+\epsilon(p-a)$ is still a
+probability law with the same output. On this set of inputs mutual
+information is linear. Since $p$ is an interior point of the segment
+from $a$ to $b$ when $a\ne p$, both endpoints attain capacity.
+On that segment information variance is also linear, because
+the mean and output law are fixed. Extremality at $p$ forces
+$V(a,W)=V(p,W)$. The expression
+\[
+     \sum_{x,y:\,a_x W_{xy}>0}a_x W_{xy}
+                     \log^2\!\left(\frac{W_{xy}}{Bq_{*,y}}\right)
+\]
+is therefore a presentation in $\mathcal V$ of the required
+endpoint. Here the coefficients and log arguments are rational.
+The sum itself may be transcendental.
+
 \subsection{Two small witnesses}
 
 For $B=5/4$ take cyclic shifts of two five-entry rows,
@@ -294,7 +329,8 @@ positive algebraic numbers is algebraically independent over $K$.
 \end{description}
 The first is a restriction of the declaration adjoining $\pi$ to
 the prime logarithms. The second uses the separate logarithms
-declaration. We keep the inputs visible to identify precisely what
+declaration. A \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49117855320}{source build} checked the types and axioms of both declarations.
+The deductions here are written. We keep the inputs visible to identify precisely what
 is used below. They are unnecessary for Theorems~\ref{laws} and
 \ref{var}.
 
@@ -415,8 +451,15 @@ The theorems \texttt{prescribe\_channel} and
 actual joint information density under all optimal input laws.
 The component bound for the smaller alphabet in
 Proposition~\ref{size} is checked for balanced rows.
-The necessity statements, strictly positive refinement, dimension
-construction and arithmetic applications are written arguments.
+The theorem \texttt{Endpoints.classification} states the complete
+equivalence of Theorem~\ref{var} in natural units, for each ordered
+pair of endpoints and with a flag requiring strict positivity.
+Its channel side includes a positive rational output common to all
+optimizers after removal of unused symbols. Its other side quantifies
+over finite rational presentations of the two variances. It uses no
+transcendence hypothesis. The necessity of the full likelihood-polytope
+description, dimension construction and arithmetic applications are
+written arguments.
 
 The diagnostic reconstructs both small channel matrices and checks
 26 mixtures of their input laws. It also checks 480 row laws grouped

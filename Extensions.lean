@@ -7,6 +7,7 @@ import Extensions.Components
 import Extensions.Design
 import Extensions.Dispersion
 import Extensions.Elementary
+import Extensions.Endpoints
 import Extensions.Entropy
 import Extensions.Laws
 import Extensions.OptimalZ

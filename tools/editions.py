@@ -193,7 +193,7 @@ def packet_list(spec):
         if "reading_record_sha256" in record:
             data["prior_decisions"] = checked_text(ROOT/"reviews"/(name+".md"),
                                                    record["reading_record_sha256"],35_000)
-        suite = {"entropy":"logarithms","arrays":"primes"}.get(name)
+        suite = {"entropy":"logarithms","arrays":"primes","laws":"logarithms"}.get(name)
         if suite:
             data["upstream_ledger"] = composition(suite,linked)
         blob = json.dumps(data,ensure_ascii=False,sort_keys=True)
@@ -366,6 +366,7 @@ def main():
             print("Offline preview:",name,len(json.dumps(req).encode()),"bytes",req["model"],
                   "source snapshot",brief["checked_through"],", ".join(brief["records"]))
             if args.show_context:
+                print("Request SHA-256",r.request_digest(req))
                 print(json.dumps({k:data[k] for k in ("research_context","bibliography","upstream_ledger")
                                   if k in data},ensure_ascii=False,indent=2))
         return

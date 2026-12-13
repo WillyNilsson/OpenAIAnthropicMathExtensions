@@ -43,7 +43,7 @@ def lookup(payload):
     try:
         conn.request("POST","/api/v1/audit",body=data,headers={
             "Content-Type":"application/json","Accept":"application/json",
-            "User-Agent":"OpenResearch-bibliography/1.0"})
+            "User-Agent":"OpenResearch-bibliography/1.0 (+https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions)"})
         resp = conn.getresponse()
         require(resp.status==200,"Reference checker HTTP "+str(resp.status))
         raw = resp.read(5000001)
