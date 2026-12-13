@@ -11,6 +11,17 @@ collected axiom dependencies. No project theorem is admitted as an axiom.
 Private helpers and definitions are included in the axiom audit; the public
 theorem count excludes them.
 
+**Hosted verification passed.** GitHub Actions
+[run 49147846934](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49147846934)
+passed both the formal and numerical jobs at commit
+`abaffc3accc1019a91843bdac272a7f70c8d54bd`. The
+[hosted receipt](evidence/hosted-ci-receipt.json) preserves that result.
+The original [proof artifact](evidence/hosted-proof-evidence.zip) and
+[numerical artifact](evidence/hosted-numerical-evidence.zip) are included
+with their GitHub-matching SHA-256 digests, so their evidence does not depend
+on the hosted artifact retention period. Every recorded verification-input
+hash matches the publication's current proof and verification sources.
+
 The complete verification command also performs a fresh proof-object replay,
 checks that all formal claim references name currently compiled declarations,
 and checks that its source inputs stayed unchanged during verification.
@@ -21,6 +32,9 @@ independently repeats these steps on published commits, retaining its logs
 and hashes as artifacts. The local receipt identifies a checked working
 tree by content hashes; its recorded parent checkout is not misrepresented
 as the commit containing the new work.
+The local record predates a CI portability fix for runners without `rg`;
+the hosted input manifest records the current verification script. The
+formal theorem sources and compiled statements agree between the two runs.
 
 | Module | Public theorems | Main coverage |
 |---|---:|---|
@@ -39,7 +53,7 @@ not a count of independent scientific discoveries.
 
 - [Lean entry point](lean/InformationUnification.lean)
 - [Exact compiled statements and recursive axiom lists](evidence/theorems.json)
-- [Input hashes](evidence/inputs.sha256)
+- [Current hosted input hashes](evidence/hosted-inputs.sha256)
 - [Claim-by-claim scope registry](claims.json)
 - [Claim-reference check](evidence/claims-validation.json)
 

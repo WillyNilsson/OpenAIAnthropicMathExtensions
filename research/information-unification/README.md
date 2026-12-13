@@ -17,9 +17,11 @@ Priority and independent expert review remain outstanding.
 
 ## Read the papers
 
+- [Plain-language guide to both papers](PLAIN_LANGUAGE.md)
 - [Physical information resources, fluctuations and distinguishability (PDF)](publication/Physical_Information_Resources.pdf)
 - [Rényi moments at capacity: verified order-two envelope and asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)
 - [Verification evidence and exact limits](VERIFICATION.md)
+- [Successful hosted verification and archived evidence](evidence/hosted-ci-receipt.json)
 - [Compiled theorem statements and recursive axiom dependencies](evidence/theorems.json)
 
 The PDFs and their Markdown/LaTeX sources are included. The dedicated
