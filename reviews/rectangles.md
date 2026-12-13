@@ -1,0 +1,10 @@
+# Reading record for unrestricted divisible errors
+
+An initial Claude Fable 5.2 request exhausted its output allowance without a report. A separate [extended review](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49066419853) finished normally on [this source](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/a467b2f046e729534ce553fcaa92a8dbef1e0547/notes/rectangles.tex). The model reviewed the manuscript text alone. It ran no code and read neither the Lean artifacts nor the bibliography.
+
+* The reviewer found no mathematical counterexample and highlighted which constants might be nonuniform. The revision states the fixed model parameters and handles the finitely many small block lengths separately. It also makes clear why singular Gaussian support and varying arithmetic parameters are allowed.
+* We made the integer rank budget and the child-side residual labels explicit. We extended the similarity estimate to every invertible matrix. Only positive diagonal similarities are needed by the proof.
+* We checked [the source manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L518). The file is dated December 9 in a directory labeled December 11, 2026. The comparison concerns the matrix estimate in the linked lines. The log-concavity citation is [Saumard and Wellner, Theorem 3.3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4847755/).
+* The reviewer proposed enumerating bounded half-integer approximants to a two-by-two identity at modulus 16. Instead of imposing a cutoff, we enumerated all 1,048,576 residue patterns of the scaled matrix modulo 32. The 48,640 with zero determinant form a superset of every rank-one lift. Their minimum squared error after rescaling is exactly one, also realized by an integer rank-one matrix. The new finite-modulus proposition explains the outcome without any enumeration.
+
+The referee's judgment cannot upgrade a claim. The integral equivalence has its own Lean proof. The proof with an arbitrary denominator and the joint limit are partly formalized.

@@ -97,13 +97,35 @@ def subgroup_check():
     return records
 
 
+def two_by_two():
+    """All residue patterns for the proposed half-integral 2-by-2 test.
+
+    Rank <= 1 over the reals implies zero determinant modulo 32 after
+    multiplying Z by 2. This necessary condition suffices for a lower
+    bound. The upper witness diag(1,0) is an actual integer matrix.
+    """
+    best = None
+    feasible = 0
+    square = [min(i,32-i)**2 for i in range(32)]
+    for a,b,c,d in product(range(32),repeat=4):
+        if (a*d-b*c) % 32:
+            continue
+        feasible += 1
+        total = square[(a-2)%32]+square[b]+square[c]+square[(d-2)%32]
+        best = min(best,total) if best is not None else total
+    if best != 4:
+        raise AssertionError("half-integral test")
+    return {"patterns":32**4, "zero_determinant_mod_32":feasible,
+            "minimum_squared_loss":str(F(best,4))}
+
+
 def run():
     rows = [compressed(3,3,[([1,1,1],[1,1,1]),([1,3,7],[9,2,1])]),
             compressed(4,2,[([1,1,1,1],[1,1,1,1]),([1,2,3,8],[20,5,4,1]),
                             ([1,5,25,125],[125,25,5,1])])]
     return {"compressed":rows,"weighted_cases":sum(x["matrices"]*x["shapes"] for x in rows),
             "rank_one_examples":[dyadic_chain(m,q) for m in (2,4,8) for q in (1,3,10)],
-            "nonabelian_cosets":subgroup_check()}
+            "nonabelian_cosets":subgroup_check(),"half_integral_2_by_2":two_by_two()}
 
 
 if __name__ == "__main__":

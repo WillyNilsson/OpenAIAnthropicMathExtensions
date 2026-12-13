@@ -23,7 +23,8 @@ def appendix(data, note):
     item = data["registry"]["papers"][note]
     proof = data["registry"]["claims"]
     lean = [k for k in item["claims"] if proof[k]["kind"] == "lean"]
-    body = [r"\Needspace{29\baselineskip}", r"\section*{Evidence and scope}", r"\begingroup\small"]
+    space = 10 if len(lean) >= 6 else 29
+    body = [r"\Needspace{" + str(space) + r"\baselineskip}", r"\section*{Evidence and scope}", r"\begingroup\small"]
     if lean:
         body.append("The following parts have been checked in Lean. Links lead to the "
                     "exact types printed by Lean and the corresponding sources.")

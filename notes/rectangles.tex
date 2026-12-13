@@ -33,7 +33,7 @@ For integers $a\ge1$ and $M\ge2$ write
               Y=Z+M G+E,\qquad
        aZ,\ G\text{ integral},\qquad \operatorname{rank}_{\mathbb R} Z\le R.
 \]
-The rank of $G$ is arbitrary. Denote the minimum $\|E\|_F^2$ by
+Throughout $R$ is a nonnegative integer. The rank of $G$ is arbitrary. Denote the minimum $\|E\|_F^2$ by
 $D_{a,M}(R)$. The minimum exists since the squared errors are nonnegative
 multiples of $1/a^2$. For $t\ge0$ put
 \[
@@ -101,7 +101,7 @@ It does not rely on a singular value decomposition.
 
 \begin{lemma}\label{diag}
 Suppose $I_m=Z_0+MG_0+E_0$ with $aZ_0,G_0$ integral and
-$\operatorname{rank}Z_0\le R$. For every invertible positive diagonal $D$,
+$\operatorname{rank}Z_0\le R$. For every invertible square matrix $D$ of order $m$,
 \begin{equation}\label{potential}
                   m-\|D E_0 D^{-1}\|_F^2\le K R .
 \end{equation}
@@ -256,6 +256,34 @@ optimum $1$. As $M$ grows with $m$ fixed, the error tends to zero
 while $K(M^{m-1},M)\to m$. Thus the leading dependence on the ratio
 of logarithms cannot simply be dropped.
 
+\subsection{When a denominator cannot help}
+
+\begin{proposition}[A finite-modulus test]\label{largeM}
+Let $R<r$, $s=R+1$ and $D_0=W-P(R)$. If
+\[
+           \left(\frac{a(\sqrt W+\sqrt{D_0})}{\sqrt s}\right)^s
+                       \le aM ,
+\]
+then $D_{a,M}(R)=D_0$.
+\end{proposition}
+\begin{proof}
+Suppose $\|E\|_F^2<D_0$. The integral matrix $B=a(Y-E)=aZ+aM G$
+has all minors of order $s$ divisible by $aM$, by reduction modulo
+$aM$ and the rank of $aZ$. However, each such minor has modulus at most
+$(\|B\|_F/\sqrt s)^s<aM$. Thus $\operatorname{rank}(Y-E)\le R$,
+contradicting the ordinary best rank-$R$ approximation error. Whole
+rectangles attain equality.
+\end{proof}
+
+For $Y=I_2$, $a=2$, $M=16$, $R=1$, the test compares
+$6+4\sqrt2$ to $32$. It gives exact error $1$. As an independent
+check we considered all $32^4$ residues of $2Z$. The $48{,}640$ with
+zero determinant modulo $32$ include every possible rank-one lift.
+The minimum squared residual against $2I_2$ after centering each entry
+modulo $32$ is four. Dividing by $a^2$ gives one, attained by
+$Z=\operatorname{diag}(1,0)$. This test has no assumed bound on entry
+magnitudes.
+
 \section{Several cuts of a binary tensor}
 
 Fix a finite tree with $m\ge1$ edges, a finite alphabet at each vertex
@@ -307,8 +335,8 @@ valid word. These observations define a deterministic bottom-up computation
 which rejects whenever a needed residual is zero or discarded, and tests
 the final indicator at the root.
 
-Turn this computation into a tree tensor by indexing bonds by the retained
-residuals. A local factor is one precisely for a permitted transition,
+Turn this computation into a tree tensor by indexing each bond by the
+retained residuals on its child side. A local factor is one precisely for a permitted transition,
 and zero otherwise. A rejected transition contributes no term, so no
 extra rejection index is needed. If a list is empty, the zero tensor
 suffices. Each accepted assignment has exactly one surviving internal
@@ -351,7 +379,9 @@ For fixed tree and fixed nonempty support as above,
                  O\!\left(\log(N+1)+\log K_N\right).
 \]
 In particular $\log K_N=o(\sqrt N)$ suffices for the stated
-second-order coefficient. The conclusion also holds if the approximating
+second-order coefficient. The implied constant depends only on the fixed
+tree, support, lengths and $\eta$, uniformly in both arithmetic parameters.
+No uniformity as $\eta$ approaches an endpoint is asserted. The conclusion also holds if the approximating
 $Z$ must itself have a tree representation by zero-one local factors.
 \end{theorem}
 \begin{proof}
@@ -374,8 +404,11 @@ applies, with the normalization by $\sqrt N$ understood. If the range
 has dimension zero the comparison is exact.
 
 We use $D_{\eta+v}=D_\eta+O(|v|)$ locally. In fact $B$ is log-concave
-by Pr\'ekopa's marginal theorem \cite{pre}, applied to the Gaussian
-density on its support times the indicator of $\{(x,z):x\le z\}$.
+by Pr\'ekopa's marginal theorem \cite[Theorem 3.3]{pre}. Use a standard
+Gaussian on a Euclidean space of dimension $\operatorname{rank}V$ and
+a fixed linear map $L$ to the support of $Z_{\rm G}$. Multiply its
+density by the indicator of the convex set $\{(x,z):Lx\le z\}$ and
+integrate out $x$. For zero rank the indicator itself is log-concave.
 Consequently $s\mapsto D_{\exp(s)}$ is convex for $s<0$, by mixing
 feasible points. This finite convex function is locally Lipschitz.
 This reasoning allows flat coordinates and exact linear dependences.
@@ -394,7 +427,9 @@ budget gives Gaussian probability at least
 $\eta-(c+2m)/\sqrt N$ at $z=(b+\gamma\mathbf 1-NH)/\sqrt N$.
 Use the local Lipschitz bound and subtract $\gamma\sum_e\ell_e$
 from the resulting cost inequality. The lower construction already
-uses only zero-one local factors.
+uses only zero-one local factors. The finitely many $N$ for which either
+probability shift falls outside $(0,1)$ can be absorbed in the constant:
+use the zero lower bound and exact preparation with every label retained.
 \end{proof}
 
 \subsection{Two examples}
@@ -462,6 +497,8 @@ $\eta$ for $Y^{\otimes N}$. At fixed terminal locations,
          -O\!\left(\log(N+1)+\log K_N\right).
 \]
 Here $v,w$ in distances denote the locations of the bond endpoints.
+The remainder can depend on terminal geometry and the fixed target
+and score, uniformly in the number and placement of extra vertices.
 \end{corollary}
 \begin{proof}
 Expand the network over all crossing bond labels to bound the rank at
@@ -516,7 +553,8 @@ works directly over integral matrices at arbitrary modulus.
 \begin{thebibliography}{9}
 \bibitem{atg} OpenAI,
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L457-L518}
-{Arithmetic tensor geometry}, manuscript dated December 9, 2026.
+{Arithmetic tensor geometry}, manuscript dated December 9, 2026,
+in the December 11 release directory.
 See the theorem on rank under a norm error and a divisible error,
 the discussion of integrated cut ranks and the later Gaussian cut formula
 for abelian codes.

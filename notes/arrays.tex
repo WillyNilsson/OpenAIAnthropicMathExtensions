@@ -1,0 +1,317 @@
+\begin{abstract}
+How large an alphabet suffices to generate $n$ pairwise independent
+uniform symbols from two seed symbols? In the index-one model we show
+that the least alphabet divided by $n-1$ is at most $7/6$, with equality
+at $n=7$. We give an elementary finite certificate with an unconditional
+prime estimate, and a second route through the explicit Schoenfeld estimate
+used in recent Lean verification work. The latter supplies a decreasing
+overhead bound. The same arrays, including nonlinear ones, have exact
+cut ranks and give sharp alphabet overhead for tree distribution of
+their coherent states. The field construction and counting lower bound
+are classical. Our focus is the finite comparison and its transfer
+between models.
+\end{abstract}
+
+\section{An alphabet rather than a rate}
+
+Let $n\ge3$. Call a map $f:[q]^2\to[q]^n$ tight if projection onto any
+two distinct output coordinates is a bijection from the seed space
+$[q]^2$ to $[q]^2$. Here $[q]$ is an alphabet of size $q\ge2$.
+A uniform seed makes every pair of outputs uniform and independent.
+The sample space is as small as possible, since every output pair
+has $q^2$ possibilities. Equivalently, the image is an orthogonal array
+of strength two and index one. Define
+\[
+ q_*(n)=\min\{q\ge2:\ \text{a tight map exists}\},
+ \qquad Q(x)=\min\{q\ge x:\ q\text{ is a prime power}\}.
+\]
+We optimize the common alphabet, not the entropy of an arbitrary
+independent source, nor a generator for a preassigned alphabet.
+
+\begin{theorem}\label{factor}
+For every integer $n\ge3$, writing $x=n-1$,
+\[
+       x\le q_*(n)\le Q(x)\le 7x/6 .
+\]
+At $n=7$ we have $x=6$ and $q_*(7)=Q(6)=7$.
+In particular $7/6$ is the sharp universal upper factor.
+\end{theorem}
+
+\begin{proof}[The two combinatorial bounds]
+Fix one seed. At each coordinate, exactly $q-1$ other seeds agree
+with the fixed seed, by pairing that coordinate with any other.
+These $n$ sets are disjoint by pairwise injectivity. Thus
+$n(q-1)\le q^2-1$, giving $q\ge n-1$.
+
+Conversely, take a finite field $\mathbb F_q$ and let $a,b$ range
+independently over it. Use the $q$ coordinates $a+tb$ with
+$t\in\mathbb F_q$, and one more coordinate $b$. Any two determine
+$a,b$ uniquely. Take any $n\le q+1$ coordinates. This is the usual
+affine-plane construction. A convenient source for orthogonal array
+terminology and applications to quantum states is \cite{go}.
+\end{proof}
+
+\subsection{An unconditional finite certificate}
+
+For $x>396738$, Dusart \cite[Proposition 6.8]{du} gives a prime
+between $x$ and $x(1+1/(25\ln^2 x))$, so the claimed factor follows.
+Here and below $\ln$ is natural logarithm. The following finite list
+covers the remaining integers. Start at $x=2$. At each listed $q$
+check $x\le q$ and $6q\le7x$, covering every integer from $x$ through
+$q$, then set $x=q+1$. The first two lines use prime powers. All
+subsequent entries are prime, verifiable by trial division up to the
+square root.
+
+\begin{center}\small
+\begin{tabular}{l}
+\toprule
+2, 3, 4, 5, 7, 9, 11, 13, 16, 19, 23, 27, 32, 37\\
+43, 49, 53, 61, 71, 83, 97, 113, 131, 151, 173, 199, 233, 271\\
+293, 337, 389, 449, 523, 607, 709, 827\\
+953, 1109, 1291, 1499, 1747, 2039, 2377, 2767\\
+3229, 3767, 4391, 5119, 5953, 6917, 8069, 9413\\
+10979, 12809, 14939, 17419, 20323, 23689, 27631, 32237\\
+37607, 43867, 51169, 59693, 69623, 81223, 94747, 110533\\
+128951, 150439, 175499, 204749, 238859, 278651, 325093, 379273\\
+442469\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last entry exceeds $396738$. The reproducible code also performs
+a separate sieve check through $400000$.
+
+\subsection{Why order six is exceptional}
+
+We include a short specialization of the Bruck--Ryser obstruction
+\cite{br}. Suppose a tight map exists at $q=6$, $n=7$. Regard the 36
+seeds as points. The six fibers of each column form one parallel
+class of lines. Two lines in distinct classes meet exactly once.
+The earlier counting inequality is an equality, so any two distinct
+points share one line. Adjoin a point at infinity to each class,
+put it on its six lines and add the line of all seven new points.
+This would be a projective plane on 43 points.
+
+Let $A$ be its $43$ by $43$ integral line--point incidence matrix.
+Rows have size seven and distinct rows overlap once. Thus
+$AA^\top=6I+J$ with $J$ all ones and
+$|\det A|=7\cdot 6^{21}$. The rank modulo three is at least 22:
+if it were $r<22$, choose $r$ rows spanning the reduction. Subtract
+integer combinations of these from all remaining rows, forcing
+$3^{43-r}$ to divide the determinant.
+
+Over $\mathbb F_3$, row differences from a fixed row therefore span
+a space of dimension at least 21. They lie in the coordinate-sum-zero
+hyperplane and are pairwise orthogonal, including self-pairings, by
+the Gram matrix above. In the basis $e_i-e_{43}$, $1\le i\le42$, the
+hyperplane form has matrix $I+J$ and determinant $43=1$ in the field.
+Choose 21 independent differences and extend them to a basis of the
+hyperplane. In this basis the Gram matrix has the form
+\[
+            \begin{pmatrix}0&B\\ B^\top&C\end{pmatrix}.
+\]
+Its determinant is $(-1)^{21}\det(B)^2$, a nonsquare because the form
+is nonsingular. Changing basis multiplies the determinant by a square,
+a contradiction. This excludes $q=6$. The field of seven elements
+realizes the other endpoint, completing Theorem~\ref{factor}.
+
+\section{A second route with a decreasing overhead}
+
+Write $\psi(t)=\sum_{p^j\le t}\ln p$, summing over primes and positive
+exponents. We use the explicit input
+\begin{equation}\label{psi}
+          |\psi(t)-t|<\sqrt t\,\ln^2 t/(8\pi),\qquad t\ge73.2 .
+\end{equation}
+Schoenfeld \cite{sch} derived this under the Riemann hypothesis. The
+shorter Lean work based on Alp\"oge's proof with Claude \cite{rh}
+and the separate Lean equivalence project \cite{equiv} allow the exact
+input to be connected by theorem application. Sutherland reports
+independent machine checks \cite{checks}. We distinguish the portable
+implication from the separate combined build. The unconditional proof
+of the constant in Section 1 does not require this input.
+
+\begin{theorem}[Calibrated prime-power window]\label{window}
+Assume \eqref{psi}. For real $x\ge256$ put
+$\rho(x)=\ln^2(x)/(8\pi\sqrt x)$. Then
+\[
+  Q(x)\le x\frac{1+\rho(x)}{1-\rho(x)},\qquad
+  \log_2(Q(x)/x)\le
+              \log_2\frac{1+\rho(x)}{1-\rho(x)}.
+\]
+There is even a prime power strictly greater than $x$ in this window.
+The upper bound on the extra bits decreases to zero.
+\end{theorem}
+\begin{proof}
+The logarithmic derivative of $\rho$ is
+$(2/\ln x-1/2)/x\le0$ here. Also $\rho(256)<1/13$.
+For instance $\ln2<0.694$ and $\pi>3.14$ suffice. Let
+$y=x(1+\rho(x))/(1-\rho(x))$. Then
+\[
+      \psi(y)>y(1-\rho(y))\ge x(1+\rho(x))>\psi(x).
+\]
+The support of the jump measure is exactly the set of prime powers.
+Higher powers need not be subtracted because they already give field
+sizes. Since the relative factor is below $7/6$, this also provides
+a second route to the large-$x$ part of Theorem~\ref{factor}.
+\end{proof}
+
+This bound is useful for tracing the precise dependency through
+$\psi$. It is not the best asymptotic short-interval estimate assuming
+RH. For example, Carneiro, Milinovich and Soundararajan
+\cite[Theorem 5]{cms} give the smaller asymptotic increment
+$(22/25)\sqrt x\ln x$ for a prime, valid for $x\ge4$.
+
+\section{Two transfers}
+
+\subsection{Randomized sampling and exact quadrature}
+
+Let $X_i$ denote the outputs on a uniform seed. For any real functions
+$g_i$ on the alphabet with means $\mu_i$ and variances $v_i$ under
+the uniform law, pairwise independence gives
+\[
+  \mathbb E\left(\frac1n\sum_i g_i(X_i)\right)=\frac1n\sum_i\mu_i,
+  \qquad
+  \operatorname{Var}\left(\frac1n\sum_i g_i(X_i)\right)=
+                     \frac1{n^2}\sum_i v_i .
+\]
+Thus two seed symbols reproduce the mean and variance of this estimator
+under full independence. Averaging over the $q^2$ seeds also integrates
+exactly any sum of terms each depending on at most two coordinates,
+since every such projection is uniform. Higher joint distributions
+need not agree. The alphabet comparison pertains to $n$ coordinates,
+with the alphabet chosen as part of the design.
+
+\subsection{Coherent arrays and tree prices}
+
+For a tight array let $\mathcal C$ be its $q^2$ distinct words and
+consider both the binary support tensor $Y=\mathbf1_\mathcal C$ and
+the normalized pure state
+\[
+                    |\psi\rangle=q^{-1}\sum_{x\in\mathcal C}|x\rangle.
+\]
+Assume $n\ge4$. For a split with $j$ coordinates on one side write
+$u(j)=\min(2,j,n-j)$. Either side with at least two coordinates
+determines the seed. Consequently every flattening is a union of
+equal rectangles with disjoint row sets and disjoint column sets.
+If both sides contain at least two coordinates, it consists of $q^2$
+isolated ones. When one side is a singleton, each of its $q$ symbols
+has $q$ extensions with disjoint opposite supports. The rank is
+$q^{u(j)}$ and the nonzero squared Schmidt coefficients of the
+normalized state are all $q^{-u(j)}$. In particular any two sites
+have maximally mixed joint state \cite{go}. These conclusions use no
+linearity of the array.
+
+Place the sites at terminals of a fixed tree with positive edge lengths,
+all branching points available at tree distances. As in \cite{tree}
+charge for ideal Bell pairs by distance and allow free classical
+communication. Use one metric on the whole network, even if it includes
+extra relays. Write $j_e$ for one side's terminal count and
+$B=\sum_e\ell_e u(j_e)$, on the subtree spanned by the terminals.
+
+\begin{corollary}\label{coherent}
+The exact cost of preparing $N$ copies is
+\[
+            \sum_e\ell_e\left\lceil N u(j_e)\log_2 q\right\rceil .
+\]
+At any fixed positive squared fidelity threshold up to and including one,
+the cost divided by $N$ tends to $B\log_2 q$. The same limit holds for
+integer tensor approximation on this tree at fixed positive normalized
+squared-error score, with arbitrary correction divisible by any common
+integer $M\ge2$.
+\end{corollary}
+\begin{proof}
+Across edge $e$, a rank-$r$ normalized vector has squared overlap at
+most $r/q^{Nu(j_e)}$ by the flat spectrum. The simultaneous slice argument
+of \cite{tree} imposes these ranks across the tree even with additional
+relays, and the recursive preparation there attains the exact cost.
+For a fixed threshold $\eta>0$, the cut lower bounds lose at most
+$-\log_2\eta$ bits per edge relative to the real-valued exact log ranks.
+
+For the integer approximation take the same cost per binary bond unit
+on this tree. The exact integer result in \cite{rect} bounds the gain
+on each cut by the retained fraction of its equal rectangles. This
+gives the same lower bound. Keeping all residual labels realizes $Y$
+exactly by the bottom-up construction of \cite{rect}, proving the limit.
+\end{proof}
+
+Optimizing among these arrays gives the asymptotic price $B\log_2 q_*(n)$.
+Compared with the counting lower bound $B\log_2(n-1)$, the additive
+gap per unit $B$ is at most $\log_2(7/6)$ bits and is exactly this large
+at $n=7$. Theorem~\ref{window} decreases the upper bound for $n\ge257$.
+These are statements about this minimal-support family. They do not
+exclude other quantum states at smaller local dimension.
+
+\section{Checks and provenance}
+
+The finite-field test constructs the full $q+1$ columns for the following
+alphabet sizes. It uses polynomial remainder arithmetic, verifies that
+multiplication by each nonzero element permutes the field and tests
+every coordinate pair on all $q^2$ seeds. In total it checks $2{,}735$
+coordinate pairs.
+% BEGIN CHECKED TABLE arrays
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Alphabet & Seeds & Columns & Pairs tested\\
+\midrule
+2 & 4 & 3 & 3\\
+3 & 9 & 4 & 6\\
+4 & 16 & 5 & 10\\
+5 & 25 & 6 & 15\\
+7 & 49 & 8 & 28\\
+8 & 64 & 9 & 36\\
+9 & 81 & 10 & 45\\
+16 & 256 & 17 & 136\\
+25 & 625 & 26 & 325\\
+27 & 729 & 28 & 378\\
+32 & 1,024 & 33 & 528\\
+49 & 2,401 & 50 & 1,225\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE arrays
+
+The portable Lean project proves the implication from \eqref{psi}, the
+finite interval cover through 255, the counting lower bound, the
+finite-field construction and the composed implication for all $n\ge3$.
+The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/bridges/primes}
+{separate upstream build} is on the Lean version used by the source
+projects. Its \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/prime-bridge.yml}
+{build records} identify whether the analytic input has been supplied and
+audited on a particular revision. The order-six obstruction, the alternative
+Dusart route and the model transfers in this note are written arguments.
+
+\begin{thebibliography}{10}
+\bibitem{go} D. Goyeneche and K. \.Zyczkowski,
+\href{https://arxiv.org/abs/1404.3586}{Genuinely multipartite entangled
+states and orthogonal arrays}, Phys. Rev. A 90, 022316 (2014).
+\bibitem{du} P. Dusart,
+\href{https://arxiv.org/abs/1002.0442}{Estimates of some functions over
+primes without R.H.}, preprint (2010), Proposition 6.8.
+\bibitem{br} R. H. Bruck and H. J. Ryser,
+\href{https://doi.org/10.4153/CJM-1949-009-2}{The nonexistence of certain
+finite projective planes}, Canad. J. Math. 1 (1949), 88--93.
+\bibitem{sch} L. Schoenfeld,
+\href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{Sharper bounds
+for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II}, Math. Comp.
+30 (1976), Theorem 10.
+\bibitem{rh} L. Alp\"oge with Claude,
+\href{https://alpo.ge/remark.pdf}{proof background}, and
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}
+{the shorter Lean edition} by the Anthropic team and Claude (2026).
+\bibitem{equiv} A. V. Sutherland,
+\href{https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627}
+{Schoenfeld's bound for $\psi$ is equivalent to the Riemann hypothesis},
+Lean sources (2026).
+\bibitem{checks} A. V. Sutherland,
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification files for the
+shorter Lean proof of RH and GRH for Dirichlet $L$-functions} (2026).
+\bibitem{cms} E. Carneiro, M. B. Milinovich and K. Soundararajan,
+\href{https://arxiv.org/abs/1708.04122}{Fourier optimization and prime gaps},
+Theorem 5.
+\bibitem{tree} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/tree.pdf}
+{Tree entanglement costs beyond the entropy rate}, research note 01 (2026).
+\bibitem{rect} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/rectangles.pdf}
+{Rank with unrestricted divisible errors}, research note 04 (2026).
+\end{thebibliography}
