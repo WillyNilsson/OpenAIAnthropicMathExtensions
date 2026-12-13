@@ -78,6 +78,16 @@ replay and checked GitHub commit. The registry contains 42 claim groups:
 36 formal groups and six written-proof groups. These groups, and the
 supporting theorem count, are not counts of independent discoveries.
 
+The completed release gate checks **666 public theorems in 44 modules**
+against **78 hashed proof inputs**, using the pinned Lean 4.33.1 toolchain.
+The strict build, recursive axiom audit, claim validation, fresh-kernel
+replay and final hash recheck passed locally. The independent
+[hosted run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49168220473)
+passed for source commit `e5900af18b338b9b95fa8eee762286a640919f43`.
+Its complete compiled statement catalogue and input manifest match the
+local run exactly. The evidence-packaging commit preserves these same
+proof inputs and archives both original GitHub artifacts.
+
 A separate [formal-scope review](reviews/FORMAL_SCOPE_REVIEW.md) checked
 the new registry statements against their actual compiled Lean types.
 It also reviewed the saturation proof's degenerate and boundary cases.

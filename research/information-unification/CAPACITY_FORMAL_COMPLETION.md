@@ -175,20 +175,21 @@ release. There is no new Lean endpoint for that `t>1` quantum embedding.
 
 All nine new modules were compiled directly with the pinned project
 toolchain and `-DwarningAsError=true`, and their `.olean` exports were
-produced for downstream imports. The public theorem counts are:
+produced for downstream imports. The public theorem counts below come from
+the complete compiled release catalogue:
 
 | Module | Public theorems |
 | --- | ---: |
 | `CapacityStrict.lean` | 8 |
-| `QuantumLower.lean` | 19 |
+| `QuantumLower.lean` | 21 |
 | `ClassicalErasure.lean` | 7 |
 | `ClassicalAsymptotics.lean` | 9 |
 | `ClassicalSymmetric.lean` | 11 |
-| `ClassicalSupercritical.lean` | 15 |
+| `ClassicalSupercritical.lean` | 17 |
 | `SmallCapacity.lean` | 9 |
 | `QuantumSmallCapacity.lean` | 11 |
 | `QuantumSmallLower.lean` | 19 |
-| **Total new public theorems** | **108** |
+| **Total new public theorems** | **112** |
 
 The only change made here to an existing proof module was a visibility
 change in `CapacityFractional.lean`: `remainderMoment` became a public

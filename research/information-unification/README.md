@@ -23,6 +23,7 @@ Priority and independent expert review remain outstanding.
 
 ## Read the papers
 
+- [Completion release: new results and remaining formal boundary](RELEASE_NOTES.md)
 - [Plain-language guide to both papers](PLAIN_LANGUAGE.md)
 - [Physical information resources, fluctuations and distinguishability (PDF)](publication/Physical_Information_Resources.pdf)
 - [Rényi moments at capacity: verified finite envelopes and asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)

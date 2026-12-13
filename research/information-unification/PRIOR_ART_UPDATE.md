@@ -100,3 +100,16 @@ positivity results. This is relevant established representation theory,
 not an additional theorem of this package. The noncommutative Duhamel
 derivatives in `TraceExponential.lean` are likewise standard analytic
 identities whose actual-matrix formalization supports the new applications.
+
+## The familiar local factor
+
+J. Lambert and E. S. Sørensen, *From Classical to Quantum Information
+Geometry: A Guide for Physicists*, New Journal of Physics **25**, 081201
+(2023), [primary PDF](https://arxiv.org/pdf/2302.13515v3), Appendix B.1
+(B2)/(B4), give the transverse-qubit ordinary and canonical variances.
+With $B=2\beta|\Delta_{\rm paper}|$, their ratio implies the local
+factor $B/\tanh(B/2)$ by a Gibbs-tilt expansion. This implication is our
+translation of their formulas. The factor and qubit mechanism are
+established ingredients; the present local result supplies an explicit
+dimension-uniform formulation and Lean verification. This comparison does
+not establish priority for the separate finite-resource frontier.
