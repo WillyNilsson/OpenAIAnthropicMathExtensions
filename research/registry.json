@@ -115,6 +115,8 @@
         "two-profile",
         "duo",
         "two-round",
+        "two-components",
+        "two-orientation",
         "two-plan",
         "nonleaf",
         "three-gap"
@@ -1652,12 +1654,25 @@
     },
     "two-plan": {
       "title": "The projected relaxation for two helpers",
-      "kind": "partial",
-      "scope": "The rounding and segment argument is formalized at component-row level. Its connection to the orientation relaxation and the clique increments is written.",
+      "kind": "lean",
+      "scope": "For every natural demand and pair of appearance counts, explicit root-orientation feasibility is equivalent to an actual resource-disjoint minimal connected tree profile with four natural type counts. With only the demand and first count fixed to naturals, a real feasible second count is equivalent to an integer second count realized by such a packing. The converse constructs 0/1 root flows from minimal connected selections and derives shared capacities from resource injectivity. This concerns the finite indexed unit-resource model; it does not assert integrality of the full allocation polytope or the nonleaf refinement.",
+      "formal": [
+        "Extensions.Choice.Graph.count_empty",
+        "Extensions.Choice.Graph.nodes_le_count_add_card",
+        "Extensions.Choice.Graph.connected_card_lower",
+        "Extensions.Choice.Graph.card_of_minimal",
+        "Extensions.Choice.Graph.rootFlow_of_minimal",
+        "Extensions.Duo.Stock.rootAllocation_of_slots",
+        "Extensions.Duo.Stock.Trees.rootAllocation",
+        "Extensions.Duo.Stock.orientation_iff_packing",
+        "Extensions.Duo.Stock.orientation_one_count_iff"
+      ],
       "uses": [
         "two-round",
-        "fixed-optional",
-        "rado"
+        "two-components",
+        "two-orientation",
+        "deletion",
+        "components"
       ]
     },
     "nonleaf": {
@@ -1762,27 +1777,6 @@
         "Extensions.Crossing.obstruction",
         "Extensions.Crossing.split_use",
         "Extensions.Crossing.mixed"
-      ]
-    },
-    "filter-moments": {
-      "title": "Fourth moment and path estimates",
-      "kind": "lean",
-      "scope": "A centered fourth-moment estimate implies mass at least 1/60 on positive values. Lean also sums the clipped bounds given both path normalizations. The polynomial expansion, convex separation, Haar and complex operator arguments are written.",
-      "formal": [
-        "Extensions.Filter.moment",
-        "Extensions.Filter.depth",
-        "Extensions.Filter.branch_sum"
-      ]
-    },
-    "clip-helper": {
-      "title": "Clipping and tetrahedral estimates",
-      "kind": "lean",
-      "scope": "Lean proves the quadratic majorant, tangent identity, numerical constant and the finite clipping inequality. The POVM and conversion arguments are written.",
-      "formal": [
-        "Extensions.Erasure.upper",
-        "Extensions.Erasure.tangent",
-        "Extensions.Erasure.constant",
-        "Extensions.Erasure.clip_loss"
       ]
     },
     "port-effect": {
@@ -1994,6 +1988,61 @@
       "uses": [
         "finite-rounding",
         "four-bit"
+      ]
+    },
+    "two-components": {
+      "title": "Actual components and integer profiles for two helpers",
+      "kind": "lean",
+      "scope": "The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.",
+      "formal": [
+        "Extensions.Duo.Stock.component_count_formula",
+        "Extensions.Duo.Stock.component_row_coefficients",
+        "Extensions.Duo.Stock.component_row_test",
+        "Extensions.Duo.Stock.packing_of_component_point",
+        "Extensions.Duo.Stock.concrete_integer_projection",
+        "Extensions.Duo.Stock.slot_component_count",
+        "Extensions.Duo.Stock.packing_component_point",
+        "Extensions.Duo.Stock.concrete_component_projection",
+        "Extensions.Duo.Stock.concrete_one_count_projection"
+      ]
+    },
+    "two-orientation": {
+      "title": "Integer tree profiles from concrete root orientations",
+      "kind": "lean",
+      "scope": "Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed. Transport and addition preserve the explicit endpoint-flow constraints.",
+      "formal": [
+        "Extensions.Choice.RootedAllocation.internal_bound",
+        "Extensions.Choice.RootedAllocation.component_deficit",
+        "Extensions.Choice.RootedAllocation.transfer",
+        "Extensions.Choice.RootedAllocation.congr",
+        "Extensions.Choice.RootedAllocation.sum",
+        "Extensions.Duo.Stock.type_candidate_owner",
+        "Extensions.Duo.Stock.type_candidate_active",
+        "Extensions.Duo.Stock.RootAllocation.component_bound",
+        "Extensions.Duo.Stock.RootAllocation.component_point",
+        "Extensions.Duo.Stock.orientation_to_packing",
+        "Extensions.Duo.Stock.orientation_to_one_count"
+      ]
+    },
+    "filter-moments": {
+      "title": "Fourth moment and path estimates",
+      "kind": "lean",
+      "scope": "A centered fourth-moment estimate implies mass at least 1/60 on positive values. Lean also sums the clipped bounds given both path normalizations. The polynomial expansion, convex separation, Haar and complex operator arguments are written.",
+      "formal": [
+        "Extensions.Filter.moment",
+        "Extensions.Filter.depth",
+        "Extensions.Filter.branch_sum"
+      ]
+    },
+    "clip-helper": {
+      "title": "Clipping and tetrahedral estimates",
+      "kind": "lean",
+      "scope": "Lean proves the quadratic majorant, tangent identity, numerical constant and the finite clipping inequality. The POVM and conversion arguments are written.",
+      "formal": [
+        "Extensions.Erasure.upper",
+        "Extensions.Erasure.tangent",
+        "Extensions.Erasure.constant",
+        "Extensions.Erasure.clip_loss"
       ]
     },
     "logarithmic-loss": {

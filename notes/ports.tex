@@ -12,7 +12,9 @@ and forbidding a leaf, and compute the endpoints with quadratically
 many minimum cuts. For $r$ optional vertices a mixed-integer
 formulation uses at most $2^r$ integer variables. Lean checks the ordinary partition criterion in both cases,
 including construction of disjoint choices and pruning to trees.
-It also checks the rounding of the two-vertex component inequalities.
+It also proves that the finite root-orientation formulation has exactly
+the same feasible integer demands and appearance counts as actual
+resource-disjoint tree selections.
 \end{abstract}
 
 \section{Selecting pairs}
@@ -202,8 +204,9 @@ integer-dimension mixed-integer programming theorem
 Explicitly printing all trees can require exponential output length.
 \end{proof}
 
-This part, including the translation from a general system of cliques
-to the candidate-level tests, is a written proof. The same proof
+The arbitrary-helper reduction, including its translation from a general
+system of cliques to the candidate-level tests and its mixed-integer running
+time, is a written proof. The same proof
 permits any listed collection of admissible vertex sets
 with the number of sets as parameter. Linear restrictions on the integer
 counts, such as limits on total appearances at specified vertices, can
@@ -525,8 +528,13 @@ integral, so the inequality still holds.
 \end{itemize}
 This single rounding works simultaneously for every $F$. The
 four counts are now nonnegative integers. Lemma~\ref{representatives}
-gives actual trees. A specified integer $q$ stays fixed. Conversely
-a packing provides the orientations. Projection onto a single
+gives actual trees. A specified integer $q$ stays fixed. Conversely,
+orient each actual tree away from each of its possible roots, using
+one unit of incoming flow at every nonroot vertex and zero at the root.
+Sum these unit allocations over slots of the same helper type. Because
+the selected pairs have distinct resource indices across all slots,
+the aggregate allocation satisfies every shared capacity of one.
+Thus the same finite orientation formulation is feasible. Projection onto a single
 count at fixed $k$ gives an interval by convexity, and the same
 rounding fills every integer point of it.
 \end{proof}
@@ -1033,12 +1041,38 @@ scores to the actual cliques.
 directions, with minimal connectedness as the tree definition and
 no witness supplied by the caller.
 
-Separately, the declarations in
-\texttt{Extensions.TwoHelpers} prove simultaneous rounding, the two
-projection equivalences and the single-count interval property for
-the component rows. For this rounding statement the interpretation of the increments
-by clique components and the orientation formulation are written.
-The exchange argument for the nonleaf variant is also written.
+The declarations in \texttt{Extensions.TwoHelpers} prove simultaneous
+rounding and projection statements for component rows.
+\texttt{Duo.Stock.component\_count\_formula} and
+\texttt{component\_row\_coefficients} now identify those rows with the
+actual four clique graphs and prove their increment conditions, including
+resources whose only ports are the two helpers.
+\texttt{concrete\_component\_projection} characterizes actual integer
+tree profiles by these concrete component inequalities.
+
+The structures in \texttt{Extensions.RootFlow} specify nonnegative
+allocations on finite candidate pairs and a separate split into incoming
+endpoint flows for every root. The root splits share the same allocation.
+Their internal-set and component bounds are proved from these flow equations.
+\texttt{Duo.Stock.RootAllocation} adds the actual indexed pairs of the four
+helper types and a total capacity of one for each resource.
+\texttt{orientation\_to\_packing} constructs the disjoint trees at integer
+demand and appearance counts, and \texttt{orientation\_to\_one\_count}
+permits the second count to be real before rounding.
+The converse is also formal. \texttt{Choice.Graph.rootFlow\_of\_minimal}
+constructs a $0/1$ endpoint flow from each actual minimal connected
+selection, and \texttt{card\_of\_minimal} proves its edge count.
+\texttt{Duo.Stock.rootAllocation\_of\_slots} sums these flows and derives
+all resource capacities from injectivity of the selected resource indices.
+For natural numbers $k,p,q$, \texttt{orientation\_iff\_packing} is the
+equivalence between the finite orientation feasibility predicate and
+\texttt{ProfilePacking} $k\ p\ q$. The latter explicitly supplies four
+natural type counts and actual disjoint minimal connected selections.
+\texttt{orientation\_one\_count\_iff} allows a real second count on the
+orientation side and supplies an integer second count on the packing side.
+The full allocation polytope is not asserted to be integral. The exchange
+argument for the nonleaf variant, the cut-operation bounds and the general
+optional-vertex running-time analysis remain written.
 
 \begin{thebibliography}{10}
 \bibitem{nn} S. Nitinawarat and P. Narayan,

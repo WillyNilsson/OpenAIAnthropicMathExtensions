@@ -75,7 +75,9 @@ and forbidding a leaf, and compute the endpoints with quadratically
 many minimum cuts. For $r$ optional vertices a mixed-integer
 formulation uses at most $2^r$ integer variables. Lean checks the ordinary partition criterion in both cases,
 including construction of disjoint choices and pruning to trees.
-It also checks the rounding of the two-vertex component inequalities.
+It also checks the concrete component increments and constructs disjoint
+trees from feasible root-orientation allocations at integer demand and
+appearance counts.
 \end{abstract}
 
 \Needspace{6\baselineskip}
@@ -268,8 +270,9 @@ integer-dimension mixed-integer programming theorem
 Explicitly printing all trees can require exponential output length.
 \end{proof}
 
-This part, including the translation from a general system of cliques
-to the candidate-level tests, is a written proof. The same proof
+The arbitrary-helper reduction, including its translation from a general
+system of cliques to the candidate-level tests and its mixed-integer running
+time, is a written proof. The same proof
 permits any listed collection of admissible vertex sets
 with the number of sets as parameter. Linear restrictions on the integer
 counts, such as limits on total appearances at specified vertices, can
@@ -1109,12 +1112,26 @@ scores to the actual cliques.
 directions, with minimal connectedness as the tree definition and
 no witness supplied by the caller.
 
-Separately, the declarations in
-\texttt{Extensions.TwoHelpers} prove simultaneous rounding, the two
-projection equivalences and the single-count interval property for
-the component rows. For this rounding statement the interpretation of the increments
-by clique components and the orientation formulation are written.
-The exchange argument for the nonleaf variant is also written.
+The declarations in \texttt{Extensions.TwoHelpers} prove simultaneous
+rounding and projection statements for component rows.
+\texttt{Duo.Stock.component\_count\_formula} and
+\texttt{component\_row\_coefficients} now identify those rows with the
+actual four clique graphs and prove their increment conditions, including
+resources whose only ports are the two helpers.
+\texttt{concrete\_component\_projection} characterizes actual integer
+tree profiles by these concrete component inequalities.
+
+The structures in \texttt{Extensions.RootFlow} specify nonnegative
+allocations on finite candidate pairs and a separate split into incoming
+endpoint flows for every root. The root splits share the same allocation.
+Their internal-set and component bounds are proved from these flow equations.
+\texttt{Duo.Stock.RootAllocation} adds the actual indexed pairs of the four
+helper types and a total capacity of one for each resource.
+\texttt{orientation\_to\_packing} constructs the disjoint trees at integer
+demand and appearance counts, and \texttt{orientation\_to\_one\_count}
+permits the second count to be real before rounding.
+The converse construction of root orientations from actual trees and
+the exchange argument for the nonleaf variant remain written.
 
 \Needspace{30\baselineskip}
 \section*{Evidence and scope}
@@ -1140,6 +1157,8 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-profile}{\textbf{One integer profile for all marked tests.}} A single optimal terminal partition supplies the two peaks. Under the two ordinary tests their sum is bounded, their scores restrict to subdomains, and the explicit integer type counts pass the connected and disconnected tests simultaneously.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-duo}{\textbf{Two optional vertices, from port lists to disjoint trees.}} The ordinary partition tests are equivalent to existence of four nonnegative type counts of total k and disjoint trees. Each resource offers at most one pair across all slots, including resources with only the two optional ports. Trees are minimal connected selections.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-round}{\textbf{Rounding the component inequalities.}} Rounds the second-helper count and second-only count with demand and first count fixed. The real and integer projections agree on integer points. This formal result assumes the two inequalities on the component increments.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-components}{\textbf{Actual components and integer profiles for two helpers.}} The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-orientation}{\textbf{Integer tree profiles from concrete root orientations.}} Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed. Transport and addition preserve the explicit endpoint-flow constraints.
 \par\textbf{Partially formalized.} The projected relaxation for two helpers.
 \par\textbf{Written proof.} Directed cuts for prescribed counts and extremal demands. Fixed-parameter decision for binary multiplicities. Alternative vector proof of the prescribed-set criterion. Exact counts with helper leaves excluded. Three helpers can separate partition and fractional packing values.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
