@@ -757,9 +757,122 @@ def simplex_witness(m, graph):
     return score/2
 
 
+def grid_cuts(m):
+    """Independent enumeration at m=3,4 from coordinate adjacency.
+    Record the union of minimum cuts. This suffices to check all
+    single-pair deletions, since an integral cut loses at most one."""
+    require(m in (3,4),"exhaustive range")
+    vertices = [(i,j,m-i-j) for i in range(m+1) for j in range(m+1-i)]
+    sites = sorted(vertices,key=lambda v:max(v)!=m)
+    edges = []
+    for i,j in combinations(range(len(sites)),2):
+        a,b = sites[i],sites[j]
+        if sum(abs(c-d) for c,d in zip(a,b))!=2:
+            continue
+        fixed = next(c for c,d in zip(a,b) if c==d)
+        if fixed==0:
+            capacity = 4 if m==3 else 6
+        else:
+            capacity = int(fixed<(3 if m==3 else 4))
+        if capacity:
+            edges.append((i,j,capacity))
+    expected = triangular_protocol(m,emit=True)
+    require(sum(cap for _,_,cap in edges)==sum(x for x,_ in expected.values()),"definition")
+    for i,j,cap in edges:
+        require(expected[tuple(sorted((sites[i],sites[j])))][0]==cap,"edge inventory")
+    triple = 10**8
+    covered = 0
+    count = 0
+    for word in product(range(3),repeat=len(sites)-3):
+        choice = (0,1,2)+word
+        val = sum(cap for i,j,cap in edges if choice[i]!=choice[j])
+        if val<triple:
+            triple,count,covered = val,0,0
+        if val==triple:
+            count += 1
+            covered |= sum(1<<e for e,(i,j,_) in enumerate(edges) if choice[i]!=choice[j])
+    binary = 10**8
+    for start in ((0,0,1),(0,1,0),(1,0,0)):
+        for word in product(range(2),repeat=len(sites)-3):
+            choice = start+word
+            binary = min(binary,sum(cap for i,j,cap in edges if choice[i]!=choice[j]))
+    require((triple,binary)==((16,8) if m==3 else (24,12)),"independent cuts")
+    require(covered==(1<<len(edges))-1,"deletion not witnessed")
+    return dict(m=m,two=binary,three=triple,minimum_cuts=count,all_edges=len(edges),
+                checked_three=3**(len(sites)-3),checked_two=3*2**(len(sites)-3))
+
+
+def independent_coupling():
+    """A second m=14 mass certificate, supplied by GPT-6.3 Astra."""
+    z = {(2,3,9):26,(1,5,8):21,(2,4,8):4,(3,3,8):1,
+         (1,6,7):14,(2,5,7):5,(3,4,7):7,(4,4,6):12}
+    counts = Counter()
+    for v,count in z.items():
+        require(sum(v)==14,"sum")
+        for a in v:
+            counts[a] += count
+    require(all(counts[j]==(35 if j<5 else 26) for j in range(1,10)),"marginal")
+    return sum(z.values())
+
+
+def crossed_network():
+    """Seven sites with three crossed helper cuts. Helpers have
+    labels 3=p, 4=q, 5=r, 6=s. The split helper is the old H0."""
+    inventory = {(0,5):2,(0,6):2,(1,6):2,(1,4):2,(2,3):2,(2,5):2,
+                 (3,4):2,(3,6):1,(4,5):1,(5,6):1}
+    def cut(labels):
+        return sum(c for (i,j),c in inventory.items() if labels[i]!=labels[j])
+    pairs = [cut(base+w) for base in ((0,0,1),(0,1,0),(1,0,0))
+             for w in product(range(2),repeat=4)]
+    triples0 = [cut((0,1,2)+w) for w in product(range(3),repeat=4)]
+    require(min(pairs)==4 and min(triples0)==8,"crossed partition values")
+    # Collapsing p and q to the same simplex midpoint gives cost 7.5.
+    simplex = [(2,0,0),(0,2,0),(0,0,2),(0,1,1),(0,1,1),(1,0,1),(1,1,0)]
+    require(sum(c*sum(abs(a-b) for a,b in zip(simplex[i],simplex[j]))
+                for (i,j),c in inventory.items())==30,"midpoints")
+    def endpoint(i,v):
+        if i!=0:
+            return 5 if i==1 else 6
+        return 3 if v in (2,6) else 4
+    yields = []
+    for n in range(1,5):
+        used = Counter()
+        requests = [int(i<n-1) for i in T]
+        packed = 0
+        for i in T:
+            j,l = [u for u in T if u!=i]
+            choices = [j]*min(n,1+requests[j]) + [l]*max(0,n-1-requests[j])
+            for arm in [None]*requests[i]+choices:
+                raw = [(j,endpoint(l,j)),(l,endpoint(j,l))]
+                if arm is None:
+                    raw += [(i,endpoint(j,i)),(i,endpoint(l,i))]
+                else:
+                    raw.append((i,endpoint(arm,i)))
+                    raw.append((endpoint(j,endpoint(l,0)),endpoint(l,endpoint(j,0))))
+                nodes = {a for e in raw for a in e}
+                if {3,4}<=nodes:
+                    raw.append((3,4))
+                seen = {0}
+                for _ in raw:
+                    for e in raw:
+                        if seen&set(e):
+                            seen.update(e)
+                require(len(nodes)==len(raw)+1 and nodes==seen and set(T)<=nodes,"tree")
+                used.update(tuple(sorted(e)) for e in raw)
+                packed += 1
+        require(all(count<=n*inventory[e] for e,count in used.items()),"tree budget")
+        require(packed==4*n-1,"tree count")
+        yields.append([n,packed,used[3,4]])
+    return {"two":min(pairs),"three":min(triples0),"tested":len(pairs)+len(triples0),
+            "yields":yields}
+
+
 def run():
     return {"algebra":polyhedral(),"protocol":circuit(),"split":split_tests(),
-            "triangles":[triangular_protocol(m) for m in range(2,14)]}
+            "triangles":[triangular_protocol(m) for m in range(2,15)],
+            "independent_coupling":independent_coupling(),
+            "independent_cuts":[grid_cuts(m) for m in (3,4)],
+            "crossed":crossed_network()}
 
 
 if __name__=="__main__":

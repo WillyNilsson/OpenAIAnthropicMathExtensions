@@ -421,6 +421,9 @@
         "bell-triangle",
         "plane",
         "mesh",
+        "lift",
+        "shorten",
+        "cross-rank",
         "port-effect",
         "price-ratio",
         "public-path",
@@ -432,6 +435,10 @@
         "gridcode",
         "gridoptimal",
         "sharp-three",
+        "helper-bound",
+        "stab-converse",
+        "perfect-key",
+        "crossed",
         "merged",
         "components-three",
         "coherent-secret",
@@ -440,8 +447,8 @@
         "internal-price",
         "pure-network"
       ],
-      "claude_contribution": "independently proposed the six-site example and classical value, checked the first protocol, and suggested the symmetric formula, two-partition test, gap bound, independent replications and converse for pair distillation followed by merging.",
-      "reviewed_commit": "41e93750ab12ae37103ab1f1deda8f628a81ce2d",
+      "claude_contribution": "independently proposed the six-site example and classical value, checked the sharp bound and suggested the helper-count approach, gap estimate, two-partition test, distill-first converse and deletion test.",
+      "reviewed_commit": "e88f330f1c2a31fd1a3715d0bb3b9b7ef845b3f4",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -454,8 +461,8 @@
         ],
         "plain_summary": "Three recipients want a shared secret key with help from other trusted sites. Processing independent quantum links jointly can improve their rate by almost 9.1 percent over the best strategy that processes the links separately. No finite network reaches a factor of 12/11, yet a family of explicit qubit protocols approaches it. We give sharp finite bounds using multiway cuts and give circuits that attain them. In one 28-site example the recipients get 14 bits instead of 13."
       },
-      "astra_contribution": "found the uncrossing and simplex vertex arguments, matching reconstruction and small-component extension. Codex derived the sharp finite rounding, binary grid protocol, simplex dual certificate, coherent omniscience proof and formal checks.",
-      "astra_reviewed_commit": "41e93750ab12ae37103ab1f1deda8f628a81ce2d"
+      "astra_contribution": "contributed the uncrossing, reconstruction, small-component extension and stabilizer fidelity argument. Codex derived the finite rounding, binary interpolation, simplex certificate, measurement pullback, seven-site obstruction and formal checks.",
+      "astra_reviewed_commit": "e88f330f1c2a31fd1a3715d0bb3b9b7ef845b3f4"
     }
   },
   "claims": {
@@ -1718,6 +1725,34 @@
         "Extensions.Mesh.sharp_identity"
       ]
     },
+    "lift": {
+      "title": "Preservation under local Pauli updates",
+      "kind": "lean",
+      "scope": "For a supplied branch of signless stabilizer updates and inverse Clifford maps, there is a linear map back into the initial subspace preserving all local pairings. Physical ancillas, signs and projectors are treated in the text.",
+      "formal": [
+        "Extensions.Lift.project",
+        "Extensions.Lift.local_zero",
+        "Extensions.Lift.pairing",
+        "Extensions.Lift.pullback"
+      ]
+    },
+    "shorten": {
+      "title": "Shortening a GHZ check space",
+      "kind": "lean",
+      "scope": "For a list of linear constraints, one loses at most one dimension of the common-label register per equation while preserving every slot pairing. This works over any field.",
+      "formal": [
+        "Extensions.Shorten.compress"
+      ]
+    },
+    "cross-rank": {
+      "title": "Crossed-cut dimension inequality",
+      "kind": "lean",
+      "scope": "The final bound follows from explicit dimension inequalities. The subspace construction and their derivation are written proofs. A separate natural-number lemma checks the internal edge load in the packing.",
+      "formal": [
+        "Extensions.Crossing.obstruction",
+        "Extensions.Crossing.split_use"
+      ]
+    },
     "port-effect": {
       "title": "Two bounds on a coherent sum",
       "kind": "lean",
@@ -1840,7 +1875,7 @@
     "finite-rounding": {
       "kind": "partial",
       "title": "Strict upper bound at every finite denominator",
-      "scope": "A discrete version of ball and corner rounding gives the finite factor. The sampler construction and geometric argument are written, with arithmetic identities checked by Lean.",
+      "scope": "The denominator-dependent upper bound uses a discrete ball and corner sampler. The arithmetic is formal. The sampler geometry, fractional weights and their application to capacities are written arguments.",
       "uses": [
         "triple-lp",
         "mesh",
@@ -1891,6 +1926,40 @@
         "coherent-secret",
         "triple-lp",
         "price-ratio",
+        "four-bit"
+      ]
+    },
+    "stab-converse": {
+      "kind": "partial",
+      "title": "Pure stabilizer conversion and optimal GHZ fidelity",
+      "scope": "A linear map preserving local commutation forms is necessary and sufficient for exact conversion under local stabilizer operations. A hyperplane argument gives the optimal finite GHZ fidelity and the cost of deleting one edge unit. The branch and shortening parts have Lean proofs.",
+      "uses": [
+        "lift",
+        "shorten",
+        "gridcode"
+      ]
+    },
+    "perfect-key": {
+      "kind": "written",
+      "title": "Heralded perfect common keys and diagonal restriction",
+      "scope": "Pure inputs, public discussion only, exact keys independent of the public record on a nonzero success event. The polynomial argument gives no quantitative success or approximate conversion."
+    },
+    "crossed": {
+      "kind": "partial",
+      "title": "Seven-site obstruction and a strict stabilizer rate loss",
+      "scope": "No perfect 4b bits for b positive copies even with heralding. For one through four copies the exact whole-bit answer is 4b minus one. The bound 55/14 applies to stabilizer GHZ rates. No unrestricted asymptotic loss follows.",
+      "uses": [
+        "stab-converse",
+        "cross-rank",
+        "perfect-key"
+      ]
+    },
+    "helper-bound": {
+      "kind": "written",
+      "title": "At most six helpers cannot beat sixteen fifteenths",
+      "scope": "For three recipients a grouped zero-one determinant bound on coordinate ties gives a common denominator of at most four.",
+      "uses": [
+        "finite-rounding",
         "four-bit"
       ]
     }

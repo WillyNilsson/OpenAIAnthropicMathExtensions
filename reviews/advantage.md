@@ -44,3 +44,21 @@ The confirmed GPT-6.3 Astra request digest was `5016fe301b1c7e8607650a3edca11926
 Codex derived the discrete rounding probabilities, binary face interpolation, stabilizer protocol and continuous simplex certificate after these inputs were frozen. Neither of the two reports above evaluated that construction. The protocol is a proof claim supported by explicit finite checks, separate from the earlier six-site classification.
 
 The Fable request SHA-256 was `4f785429bfb812f486b8dfec2a14d84741882f5a981dd53ea500507f9b0e2cd3`. The GitHub archive for the round was artifact 16689756733, with SHA-256 `86833838ffd16b1fa31b807667af40bd0a563a83d9e745bf9b386761858c38d0`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of e88f330f
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e88f330f1c2a31fd1a3715d0bb3b9b7ef845b3f4/notes/advantage.tex), its claim records and diagnostic code in [run 49148502268](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49148502268). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable and Astra each rederived the finite rounding, relation-plane construction, corner budgets and continuous simplex witness. They found no fatal flaw. Neither could check the execution reports directly. We highlighted the dependence of the continuous optimum on [Pebody's Theorem 4](https://arxiv.org/pdf/1608.05740#page=3), checked against the statement, and separated that dependence from the supremum argument. We also verified the boundary capacities in [Karger and coauthors](https://arxiv.org/pdf/cs/0205051#page=26) by counting the paths on each boundary segment.
+
+Fable proposed bounding the lattice denominator by a zero-one determinant and a test that removes one pair. Codex refined the determinant argument using the three coordinate groups, obtaining the 16/15 bound through six helpers. Direct enumeration for the two suggested small grids found 27 and 83 minimum three-way cuts, covering all 18 and 30 edges. The narrow reading path now goes through the three-recipient result before the longer six-site and split-helper appendices.
+
+### Independent GPT-6.3 Astra reading
+
+Astra's completed request had SHA-256 `1e885ec1b31af227316e6ff8c1d9ac4477638e0286d2005cc0fd83d5130cc824`. The [paired workflow](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49148502268) recorded the common digest `b5c3271b31417f1bb63065032e76b62dc99a043aed6c5712ad8d66fe75839084` in artifact 16690533299, SHA-256 `fb9f342f340fd5b829fc43e52556417c3cae2880a99c0e33ef0951527d719b36`. Both receipts matched their source and prompt fingerprints. Its proposed independent 90-triple coupling for denominator 14 passed the exact test, as did the 723-pair network.
+
+### Additions after that reading
+
+Codex developed a reverse-measurement proof of necessity for local commutation forms. Astra independently proposed necessity via stabilizer Choi vectors and contributed the argument from intersection codimension to an exact fidelity formula. Codex reworked the shortening argument one hyperplane at a time and implemented both algebraic steps in Lean. The local restriction lemma for perfect keys, the crossed seven-site example and its strict stabilizer bound were developed by Codex. The newly added arguments were outside the two inputs in this round.
+
+The Fable request SHA-256 was `5bcffa93d66100d39a625e2a4558a0cf831f06a53d39e042cdf24a5c5d93084e`. The GitHub archive for the round was artifact 16691476082, with SHA-256 `e9578af63f7a661c4e3601fcfdbd197effa0304ab3c7ec427c21efd7334d68dd`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

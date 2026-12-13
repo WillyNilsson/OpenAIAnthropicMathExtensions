@@ -6,6 +6,7 @@ import Extensions.Certificate
 import Extensions.Circuit
 import Extensions.Completion
 import Extensions.Components
+import Extensions.Crossing
 import Extensions.Descent
 import Extensions.Design
 import Extensions.Dispersion
@@ -17,6 +18,7 @@ import Extensions.Face
 import Extensions.Fields
 import Extensions.Gap
 import Extensions.Laws
+import Extensions.Lift
 import Extensions.Mesh
 import Extensions.Minors
 import Extensions.OptimalZ
@@ -28,6 +30,7 @@ import Extensions.Pruning
 import Extensions.Rectangle
 import Extensions.RefinedAlphabet
 import Extensions.Representatives
+import Extensions.Shorten
 import Extensions.Six
 import Extensions.Tree
 import Extensions.Twin
