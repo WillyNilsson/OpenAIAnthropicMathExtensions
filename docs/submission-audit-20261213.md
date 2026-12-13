@@ -4,7 +4,7 @@ Project direction: Willy Nilsson. Technical verification and this audit: ChatGPT
 
 ## Result
 
-The exact source revision `07bab8640c21eb9e7e89cc9c2d134754cdb4c585` passed a fresh local build, an empty-environment Lean kernel replay, the 202-declaration axiom audit, all ten numerical suites, the 135-claim evidence validation, and the ten manuscript release-hash checks. This branch adds evidence and a submission-scope assessment. It changes no mathematical theorem, manuscript or expected numerical result.
+The exact source revision `07bab8640c21eb9e7e89cc9c2d134754cdb4c585` passed a fresh local build, an empty-environment Lean kernel replay, the 202-declaration axiom audit, all ten numerical suites, the 135-claim evidence validation, and the ten manuscript release-hash checks. The first preparation commit added that evidence and a submission-scope assessment. The subsequent focused reviews described below add two editorial scope clarifications to the Laws manuscript. They change no mathematical theorem, Lean proof or expected numerical result.
 
 These are meaningful reproducibility results. They do not turn the written or conditional parts of the papers into formal theorems. The existing claim registry is careful about this distinction and passed the independent replay without requiring a scope change.
 
@@ -43,6 +43,39 @@ The first default `leanchecker` attempt was killed with exit 137. Lean 4.33.1 la
 For a submission whose headline claim is closely matched by a large formal theorem, the first two papers are the strongest starting points from this bundle. The alphabet paper is also strong when its formal core and external bridge are described separately. This is an assessment of preparation and claim alignment, not a ranking of scientific importance or a guarantee of originality.
 
 The information-variance, optimal-field, entanglement and coherent-cut directions remain scientifically interesting. Their ambitious conclusions depend on substantial written arguments, so they should receive direct mathematical review before being described as completely machine-verified papers. The fresh build is not an independent proof of those omitted arguments.
+
+## Focused review of the two leading candidates
+
+The [Laws review](targeted-review-laws-20261213.md) unfolds the actual probability,
+channel, capacity and joint-variance definitions. Its headline theorem concerns
+rational stochastic channels, optimization over all real input distributions,
+and the complete interval of variances attained at capacity. The construction
+direction builds cyclic stochastic rows and proves the required capacity and
+variance identities. The reverse implication derives the cone conditions; it
+does not assume the interval witness as a construction premise.
+
+The same review reconstructed the written likelihood-polytope converse, sharp
+positive floor and attainment condition, and arithmetic-decision argument. No
+material gap was found in that bounded inspection. Two clarifications make the
+existing scope easier to read: the Gram proposition repeats the (P) condition
+before its final assertion about algebraic cone members, and the reproduction
+section explicitly lists the sharp floor and attainment criterion as written
+arguments. Only the affected Laws PDF and its release metadata were rebuilt;
+the other nine releases were preserved. The review records the actual check.
+
+The [Ports review](targeted-review-ports-20261213.md) confirms that the core
+one- and two-helper conclusions select actual permitted endpoint pairs, use
+each resource at most once across all slots, and construct connected minimal
+edge sets. Its headline hypotheses contain concrete partition inequalities,
+not an assumed packing or exchange witness. The targeted written review also
+reconstructed the orientation-to-component bridge, the cut-count reductions
+and the nonleaf-helper exchange, including pure helper-pair resources. No
+correction was indicated. Its separate rounding theorem retains the explicit
+component-increment hypotheses recorded in the registry.
+
+These reviews strengthen the source-to-prose assessment of the two candidates.
+They do not expand their formal claims or establish exhaustive novelty. They
+required no further Lean rebuild because all proof inputs remained unchanged.
 
 ## External bridges and provenance
 
