@@ -127,8 +127,8 @@
       "issue": 4,
       "title": "Rank with unrestricted divisible errors",
       "short": "Rank with divisible errors",
-      "subtitle": "Exact integral and field costs, limiting matrices and simultaneous tensor cuts",
-      "area": "Arithmetic tensor geometry",
+      "subtitle": "Sharp thresholds, arithmetic lifts and limits for real target matrices",
+      "area": "Matrix approximation and number theory",
       "checks": [
         "rectangles"
       ],
@@ -140,7 +140,8 @@
         "weighted",
         "logarithmic",
         "contact",
-        "joint-tail",
+        "divisibility",
+        "rank-cutoff",
         "fractional-bound",
         "finite-modulus",
         "smith-lift",
@@ -149,11 +150,10 @@
         "chains",
         "limits",
         "levels",
-        "information-windows",
-        "spatial-price"
+        "order-two"
       ],
-      "claude_contribution": "suggested sharpening the coefficient, the determinant test, field rigidity, an order-three test and averaging principal submatrices. Codex derived the weighted version, the sparse chains and the limiting matrix sets via Hecke points. It formalized both exact largest-area theorems.",
-      "reviewed_commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+      "claude_contribution": "suggested refining the scalar coefficient and determinant test, studying field rigidity, averaging principal submatrices and testing twice the denominator. Codex derived the dimension-free cutoff, the order-two rate, the weighted and sparse results and the limiting matrix sets via Hecke points. It formalized the exact integer and field optima, the minor divisibilities and the cutoff implication.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
       "submission": {
         "primary_category": "math.CO",
         "requested_tcb": "TCB-0",
@@ -161,10 +161,10 @@
           "matrix rank",
           "modular approximation",
           "Smith normal form",
-          "tensor networks",
+          "Hecke points",
           "Lean 4"
         ],
-        "plain_summary": "Which matrices can be approximated if large multiples of a modulus are free? Lean checks the exact integral cost for disjoint rectangles and the number of entries one has to change over a field. With rational denominators a written argument characterizes the limiting matrices at each scale, using equidistribution of Hecke points."
+        "plain_summary": "How much does the cost of approximating a block matrix drop when a multiple of an integer is free? We give the exact cutoff that restores the ordinary rank cost for all block sizes. It depends only on the allowed rank and denominator. Lean checks the integral optimum, the field version and steps in the proof of the cutoff. The general limit theorem uses equidistribution of Hecke points."
       }
     },
     "arrays": {
@@ -194,10 +194,11 @@
         "array-sharp",
         "completion-applications",
         "array-density",
-        "coherent"
+        "array-gap",
+        "array-worst"
       ],
-      "claude_contribution": "suggested the 23/20 factor, deletion and order-four tests, completion examples, and congruence and density questions. Codex derived the two infinite families and the density proof, and formalized one-column completion, the character-sum obstruction and an elementary proof of both field bounds using a period-210 floor sum.",
-      "reviewed_commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+      "claude_contribution": "suggested the 23/20 factor, deletion and order-four tests, completion and density questions, the two-order gap and a non-Desarguesian test. Codex derived the infinite families, the density proof and the five-order reduction. It formalized one-column completion, the character-sum obstruction and the elementary field guarantees from period-210 floor sums.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
       "submission": {
         "primary_category": "math.CO",
         "requested_tcb": "TCB-0",
@@ -359,6 +360,41 @@
         "plain_summary": "A channel can have rational transition probabilities even when the output achieving maximum information is irrational. We characterize the possible capacities, prescribe the number field of the optimal output and set individual output probabilities in advance. Lean checks the motivating nine-input channel. The general construction is a written proof."
       },
       "claude_contribution": "posed the rational-output question while reviewing the earlier variance paper. Codex constructed the counterexample, generalized it to a prescription theorem and proved the explicit nine-input example in Lean.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
+    },
+    "coherent": {
+      "issue": 10,
+      "title": "Simultaneous tensor cuts through logarithmic order",
+      "short": "Simultaneous tensor cuts",
+      "area": "Tensor networks and quantum information",
+      "subtitle": "A common error estimate for arithmetic approximation and pure-state preparation",
+      "checks": [
+        "coherent"
+      ],
+      "claims": [
+        "joint-tail",
+        "shared-loss",
+        "logarithmic",
+        "divisibility",
+        "rank-one-support",
+        "information-windows",
+        "noncommuting",
+        "spatial-price",
+        "coherent"
+      ],
+      "submission": {
+        "primary_category": "math.PR",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "tensor networks",
+          "quantum information",
+          "arithmetic tensor geometry",
+          "multivariate normal approximation",
+          "Lean 4"
+        ],
+        "plain_summary": "Two networks can have identical data at each individual cut and different costs when every cut must work at once. For a class of tensors built from rank-one rectangles, we find the joint Gaussian correction and a logarithmic saving per fluctuating cut. The estimate applies both to quantum preparation and to approximation allowing a divisible error. Lean checks finite components of the argument."
+      },
+      "claude_contribution": "recommended separating the simultaneous cuts and coherent-array applications from two earlier notes. Codex combined these questions and developed the common-loss argument, the third-order formula, the noncommuting example and the joint spatial bound.",
       "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
     }
   },
@@ -695,7 +731,7 @@
     "logarithmic": {
       "title": "A logarithmic inequality for the spectral estimate",
       "kind": "lean",
-      "scope": "The real scalar inequality and its sum with given spectral and product bounds are formalized. The characteristic polynomial reduction is written.",
+      "scope": "Checks the scalar inequality and its sum under the spectral and product bounds. The passage from matrices to eigenvalues is written.",
       "formal": [
         "Extensions.Pruning.logarithmic_gain",
         "Extensions.Pruning.spectral_certificate"
@@ -726,22 +762,25 @@
       "scope": "Uses a characteristic coefficient, diagonal similarity and weighted random restriction in addition to the Lean inequalities.",
       "uses": [
         "logarithmic",
-        "contact"
+        "contact",
+        "divisibility"
       ]
     },
     "information-windows": {
-      "title": "Joint arithmetic approximation windows and second-order costs",
+      "title": "Simultaneous score windows and third-order costs",
       "kind": "partial",
-      "scope": "Written sampling, residual-label construction, convex Gaussian approximation and cost optimization use the finite tail lemma.",
+      "scope": "The common loss estimate is formal. Sampling and label truncation, the joint normal approximation and the logarithmic correction for arithmetic and complex tensors are written.",
       "uses": [
-        "fractional-bound",
-        "joint-tail"
+        "logarithmic",
+        "divisibility",
+        "joint-tail",
+        "shared-loss"
       ]
     },
     "spatial-price": {
       "title": "Integrated cut cost for a single Euclidean network",
       "kind": "written",
-      "scope": "The cutwise lower bound is integrated over thresholds. The conclusion does not apply to the largest summand of arbitrary sums.",
+      "scope": "The joint converse on all positive-measure terminal splits improves the integrated marginal bound for one network. It does not claim a largest-summand bound.",
       "uses": [
         "information-windows"
       ]
@@ -892,18 +931,22 @@
     "coherent": {
       "title": "Uniform cut spectra and tree prices of coherent arrays",
       "kind": "partial",
-      "scope": "The transfer to sampling and to flat quantum and arithmetic cut costs uses written arguments beyond the integral matrix equivalence.",
+      "scope": "The exact spectra and coherent costs are written. The comparison with the counting lower bound uses the separate sharp alphabet theorem in the arrays paper.",
       "uses": [
         "array-sharp",
-        "integral-optimum",
-        "tree-rank"
+        "elementary",
+        "order-six",
+        "tree-rank",
+        "information-windows"
       ]
     },
     "finite-modulus": {
       "title": "A sufficient modulus for the integral optimum at a fixed denominator",
       "kind": "written",
-      "scope": "A rank-size minor bound forces every such minor to vanish. The two-by-two example also has a complete residue enumeration.",
-      "uses": []
+      "scope": "The determinant test uses only the largest R+1 areas. The two-by-two example also has a complete residue enumeration.",
+      "uses": [
+        "divisibility"
+      ]
     },
     "normalize": {
       "title": "Algebraically independent coordinates after division by one of them",
@@ -1106,11 +1149,13 @@
       "scope": "An application of Smith normal form gives an exact finite search for integer targets. For identity matrices the lower loss is attained precisely under the stated divisibility and rank conditions."
     },
     "sharp-modulus": {
-      "title": "Sharp modulus threshold for identity matrices at corank one",
-      "kind": "written",
-      "scope": "A cyclic integral construction reaches the threshold from below even with coprime parameters.",
+      "title": "Sharp modulus threshold for all rectangle sizes",
+      "kind": "partial",
+      "scope": "A cutoff depending only on the rank budget and denominator suffices for arbitrary disjoint blocks and is sharp for every identity order above the rank. Divisibility and the last scalar implication are formal. The spectral conversion, sampling and attaining sequence are written.",
       "uses": [
-        "finite-modulus"
+        "rank-cutoff",
+        "divisibility",
+        "fractional-bound"
       ]
     },
     "tree-third": {
@@ -1243,7 +1288,7 @@
     "levels": {
       "title": "Successive identity losses and weighted bounds",
       "kind": "partial",
-      "scope": "The change from m to an effective size s gives a limiting cost of m−s plus the s-dimensional arithmetic envelope. A separate finite bound averages restricted identities with individual area budgets.",
+      "scope": "The limiting cost is the sum of an ordinary rank loss and the critical arithmetic envelope. A weighted finite lower bound retaining all possible eigenvalue counts converges to the same value for identity targets.",
       "uses": [
         "matrix-envelope",
         "limits",
@@ -1411,6 +1456,72 @@
       "scope": "Inverting the two-point exponential moment bound gives the sharp infimum at rational exponentiated capacity among positive rational channels with rational optimal output, together with the arithmetic condition for attainment.",
       "uses": [
         "all-polytopes"
+      ]
+    },
+    "divisibility": {
+      "title": "Divisibility of minors and characteristic coefficients",
+      "kind": "lean",
+      "scope": "An integer matrix of real rank at most R plus any integral multiple of N has every minor of order s and the corresponding characteristic coefficient divisible by N to the power s minus R, truncated at zero.",
+      "formal": [
+        "Extensions.Minors.minor",
+        "Extensions.Minors.coefficient"
+      ]
+    },
+    "rank-cutoff": {
+      "title": "Spectral step of the uniform threshold",
+      "kind": "lean",
+      "scope": "The product bound in logarithmic form and the triangularization inequality imply the stated gain bound at the explicit threshold for every number of nonzero eigenvalues.",
+      "formal": [
+        "Extensions.Windows.threshold"
+      ]
+    },
+    "order-two": {
+      "title": "Uniform rate for identity matrices of order two",
+      "kind": "written",
+      "scope": "A unit entry and a difference of squares give an error within 50/a of the arithmetic envelope for every denominator and modulus.",
+      "uses": [
+        "matrix-envelope",
+        "smith-lift"
+      ]
+    },
+    "array-worst": {
+      "title": "Five plane orders control the second worst overhead",
+      "kind": "written",
+      "scope": "The four-case formula uses the computer-assisted order ten nonexistence result, Bruck’s deficiency-three theorem, Dusart’s prime estimate and an explicit finite sieve. No plane existence claim at the remaining orders is made.",
+      "uses": [
+        "array-gap",
+        "array-sharp",
+        "completion-applications"
+      ]
+    },
+    "array-gap": {
+      "title": "Skipping two orders on a set of density one quarter",
+      "kind": "written",
+      "scope": "One- and two-column completion exclude the two intermediate alphabets in a positive-density family. The final alternative uses a prime power if available.",
+      "uses": [
+        "array-density",
+        "completion-applications"
+      ]
+    },
+    "shared-loss": {
+      "title": "Cancellation of a common off-support loss",
+      "kind": "lean",
+      "scope": "The finite intersection bound cancels a single loss when the tail estimates have total error allowance at most that loss.",
+      "formal": [
+        "Extensions.Windows.shared_loss"
+      ]
+    },
+    "rank-one-support": {
+      "title": "The exact integral rank-one score",
+      "kind": "written",
+      "scope": "A modular reduction and leaf induction identify the score with the best mismatch cost of a Cartesian product at all integral moduli."
+    },
+    "noncommuting": {
+      "title": "A four-site noncommuting example",
+      "kind": "written",
+      "scope": "A 20-word path fails the root commutation condition at every root. Its three nonflat cuts give the logarithmic correction in the rectangle class.",
+      "uses": [
+        "information-windows"
       ]
     }
   }

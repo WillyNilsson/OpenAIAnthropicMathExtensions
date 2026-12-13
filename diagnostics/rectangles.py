@@ -1,7 +1,7 @@
 """Small independent checks on rectangle rigidity and dyadic rank-one escapes."""
 from fractions import Fraction as F
 from itertools import permutations, product, combinations
-from math import log, factorial, gcd, isqrt
+from math import log, gcd, isqrt
 
 
 def mod_rank(rows, p):
@@ -69,32 +69,41 @@ def dyadic_chain(m, q):
             "integer_optimum_at_rank_one":m-1, "relative_error":round(float(error/m)**0.5,9)}
 
 
-def subgroup_check():
-    """Graph of the sign homomorphism S3 -> C2, with a second branch.
-
-    C = {(s,t,parity(s)+parity(t))}. Nonabelian under coordinate products.
-    Test C and a translated coset on all three bipartitions.
-    """
-    syms = list(permutations(range(3)))
-    parity = lambda s: sum(s[i] > s[j] for i,j in combinations(range(3),2)) % 2
-    records = []
-    for flip in range(2):
-        points = [(s,t,(parity(s)+parity(t)+flip)%2) for s,t in product(syms,repeat=2)]
-        if len(set(points)) != factorial(3)**2:
-            raise AssertionError("size")
-        for i in range(3):
-            pairs = {(v[i], tuple(a for j,a in enumerate(v) if j!=i)) for v in points}
-            u, w = sorted({a for a,_ in pairs}), sorted({b for _,b in pairs})
-            matrix = [[int((a,b) in pairs) for b in w] for a in u]
-            rows = {tuple(row) for row in matrix}
-            if any(not sum(row) for row in rows) or any(sum(x*y for x,y in zip(a,b))
-                    for a,b in combinations(rows,2)):
-                raise AssertionError("not a disjoint rectangle union")
-            r = len(rows)
-            if len(u)*len(w) != r*len(points) or mod_rank(matrix,2)!=r:
-                raise AssertionError("group flattening")
-            records.append([flip,i,len(u),len(w),r])
-    return records
+def twice_denominator():
+    """Exact Smith minima for I2 at M=2a. A loss below a^2 bounds all
+    four scaled errors by a. Index off-diagonal pairs by product mod N."""
+    result = []
+    for a in range(2,41):
+        N = 2*a*a
+        pairs = {}
+        for u,v in product(range(1-a,a),repeat=2):
+            c = u*u+v*v
+            if c<a*a:
+                pairs.setdefault((u*v)%N,[]).append((c,u,v))
+        best,witness = a*a,[a,0,0,0]
+        for x,y in product(range(1,2*a),repeat=2):
+            cost = (a-x)**2+(a-y)**2
+            if cost>=best:
+                continue
+            for extra,u,v in pairs.get(x*y%N,()):
+                if cost+extra>=best:
+                    continue
+                # Largest Smith entry equals |det|/gcd(all entries)
+                # with zero used in the singular case.
+                if (x*y-u*v)%(N*gcd(x,y,u,v))==0:
+                    best,witness = cost+extra,[x,u,v,y]
+        # Ceil((6-4 sqrt(2))a^2) = 6a^2 - floor(sqrt(32 a^4)).
+        lower = 6*a*a-isqrt(32*a**4)
+        if best<lower:
+            raise AssertionError("determinant envelope")
+        t = 1+isqrt(N-1)
+        j = isqrt(t*t-N)
+        v = t*t-j*j-N
+        lift = 2*(t-a)**2+2*j*j+1+v*v
+        if not (best<=lift<lower+50*a and 0<=v<=2*j and (t-j)*(t+j)-v==N):
+            raise AssertionError("order-two interpolation")
+        result.append(dict(a=a,numerator=best,floor=lower,witness=witness,explicit=lift))
+    return result
 
 
 def two_by_two():
@@ -411,7 +420,7 @@ def run():
     return {"sparse":sparse_losses(),"band":band_products(),"smith_three":smith_three(),
             "compressed":rows,"weighted_cases":sum(x["matrices"]*x["shapes"] for x in rows),
             "rank_one_examples":[dyadic_chain(m,q) for m in (2,4,8) for q in (1,3,10)],
-            "nonabelian_cosets":subgroup_check(),"half_integral_2_by_2":two_by_two(),
+            "noncoprime":twice_denominator(),"half_integral_2_by_2":two_by_two(),
             "rank_one_grid":rank_one_grid(), "cyclic":cyclic_witnesses(), "first_loss":first_loss()}
 
 

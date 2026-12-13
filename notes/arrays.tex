@@ -7,10 +7,12 @@ needs at most $23(n-1)/20$, attaining this factor only at 21 columns.
 We give infinite families with minimum alphabet exactly $n$ and
 exactly $n+1$, respectively. The counting bound fails on a set of
 lower density at least one half. Lean checks the counting bound, both constant-factor constructions,
-a completion lemma and the obstruction for arbitrary arrays. It uses two elementary floor inequalities of period $210$
-with step corrections. A separate route via the Schoenfeld estimate
-gives decreasing overhead. A finite character sum supplies the Bruck--Ryser obstruction.
-The density argument is written.
+a one-column completion lemma and the first-power case of the
+Bruck--Ryser obstruction. The elementary construction uses a pair
+of corrected period-$210$ floor inequalities. A separate route via the Schoenfeld estimate
+gives decreasing overhead. A written argument reduces the sharp
+factor for all arrays after the seven-column exception to plane
+existence at five orders, using the order-ten nonexistence result.
 \end{abstract}
 
 \section{An alphabet rather than a rate}
@@ -60,38 +62,9 @@ affine-plane construction. A convenient source for orthogonal array
 terminology and applications to quantum states is \cite{go}.
 \end{proof}
 
-\subsection{An unconditional finite certificate}
-
-For $x>396738$, Dusart \cite[Proposition 6.8]{du} gives a prime
-between $x$ and $x(1+1/(25\ln^2 x))$, strictly below $23x/20$.
-Here and below $\ln$ is the natural logarithm. At $x=6,20$ the
-next prime powers are 7 and 23 by direct factorization.
-For all other positive integers $x\ge2$ through the threshold the
-following list suffices. Start with $x=2$. Before each step skip
-$x=6$ or $20$ if encountered. Check that the listed $q$ is a prime
-power by trial division and that $x\le q$ and $20q<23x$. This
-covers $x$ through $q$ inclusive. Continue at $q+1$.
-
-\begin{center}\small
-\begin{tabular}{l}
-\toprule
-2, 3, 4, 5, 8, 9, 11, 13, 16, 19, 23, 27, 32, 37, 43, 49, 53, 61\\
-71, 81, 89, 103, 113, 131, 151, 173, 199, 229, 263, 293, 337, 383\\
-439, 503, 577, 661, 761, 863, 991, 1129, 1297, 1489, 1709, 1951\\
-2243, 2579, 2963, 3407, 3919, 4507, 5179, 5953, 6841, 7867, 9043\\
-10399, 11959, 13751, 15809, 18181, 20903, 24029, 27631, 31771\\
-36529, 41999, 48299, 55541, 63863, 73441, 84457, 97117, 111667\\
-128413, 147673, 169823, 195281, 224569, 258253, 296987, 341521\\
-392741, 451637\\
-\bottomrule
-\end{tabular}
-\end{center}
-An independent sieve through $400000$ confirms the two worst ratios
-and both equality cases.
-
 \subsection{An elementary proof checked from the floor sums}
 
-Here is another route to both constant factors. It fits in the portable
+We prove both constant factors directly. The argument fits in the portable
 Lean project and needs neither a prime-interval theorem nor any
 hypothesis on zeta zeros. It uses the classical Chebyshev--Sylvester
 method. For its history, including a different period-$210$ scheme and
@@ -173,7 +146,18 @@ The last enclosure implies
   \psi(N)-\psi(x)\ge0.9361N-1.0666x-109368 B>0.
 \]
 Thus some prime power is strictly between $x$ and $23x/20$.
-Below $1024$ use the prefix of the earlier list through $1129$.
+Below $1024$ begin at $x=2$, skipping the exceptional arguments
+$6,20$ where direct factorization gives $7,23$. For each listed
+prime power $q$ check $x\le q$ and $20q<23x$, then continue at $q+1$.
+\begin{center}\small
+\begin{tabular}{l}
+\toprule
+2, 3, 4, 5, 8, 9, 11, 13, 16, 19, 23, 27, 32, 37, 43, 49, 53, 61\\
+71, 81, 89, 103, 113, 131, 151, 173, 199, 229, 263, 293, 337, 383\\
+439, 503, 577, 661, 761, 863, 991, 1129\\
+\bottomrule
+\end{tabular}
+\end{center}
 From $1024$ to $2^{28}-1$, a second list of $96$ prime powers in
 \texttt{Elementary.lean} suffices. To reproduce it, start at $1024$
 and repeatedly choose the largest $p^k$ with $p<20000$ prime, $k\ge1$
@@ -341,6 +325,24 @@ from a projective plane and using parallel classes as coordinates,
 or by the completion of an affine plane above. We make no assertion
 about existence of that plane.
 
+\begin{proposition}[A two-order gap]\label{gap}
+Suppose $n\equiv1\pmod4$, $n\ge5$, and each of $n,n+1$ has a
+prime congruent to three modulo four dividing it exactly once.
+Then $q_*(n)=n-1$ or $q_*(n)\ge n+2$. If $n+2$ is a prime power
+the two possible values are $n-1$ and $n+2$, with the former
+occurring exactly when a projective plane of order $n-1$ exists.
+\end{proposition}
+\begin{proof}
+Order $n$ would complete by Lemma~\ref{complete1}, and order $n+1$
+by Lemma~\ref{complete2}. Proposition~\ref{obstruct} rules out
+both completions. A plane at order $n-1$ is equivalent to the full
+array there. A prime power $n+2$ supplies the claimed upper bound.
+\end{proof}
+For instance $q_*(69)\in\{68,71\}$ and
+$q_*(77)\in\{76,79\}$. The congruences for $Q_0$ above give this
+dichotomy at every $n=Q_0-2$. The question of the plane of order
+$n-1$ is left separate in each case.
+
 \subsection{How often the counting bound fails}
 
 Claude Fable suggested replacing the sparse families by congruence
@@ -380,8 +382,73 @@ density zero. For $n\equiv2\pmod4$ it excludes both orders $n-1,n$
 outside a set of density zero, using Lemma~\ref{complete1} for
 alphabet $n$. The two exceptional sets can be discarded together.
 \end{proof}
-These are lower bounds. They give no plane construction in the
-remaining residue classes.
+The same argument shows that the hypotheses of
+Proposition~\ref{gap} hold on a set of natural density $1/4$.
+The assertions do not give plane constructions in the remaining
+residue classes.
+
+\subsection{Which plane orders control the second factor?}
+
+The field construction and the optimum over all arrays need not
+have the same worst cases. Write $\Pi_j$ for existence of a
+projective plane of order $j$ and set
+\[
+             A=\sup_{n\ge3,\ n\ne7}\frac{q_*(n)}{n-1}.
+\]
+The following finite reduction uses the computer-assisted
+nonexistence result at order ten \cite{lam,bright} and a classical
+completion result. We do not decide the remaining plane questions.
+
+\begin{theorem}\label{four}
+The supremum is attained. Its value is given by the first
+applicable row of the following table.
+\[
+ \begin{array}{lcc}
+ \text{Condition} & A & \text{Attaining }n\\\hline
+ \neg\Pi_{20} &23/20&21\\
+ \Pi_{20}\ \text{and}\ \neg\Pi_{15}&8/7&15\\
+ \Pi_{20},\Pi_{15}\ \text{and none of } \Pi_{34},\Pi_{35},\Pi_{36}
+      &37/33&34\\
+ \text{Otherwise}&11/10&11
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+A sieve through $400000$ gives precisely the pairs
+\[
+          (x,Q(x))=(6,7),(10,11),(14,16),(20,23),(33,37)
+\]
+with $10Q(x)\ge11x$. To reproduce this finite step, sieve the
+integers through twice the endpoint by marking multiples of each
+prime starting at its square. Mark all powers of the surviving
+primes, including the first powers. Scan marked integers in increasing
+order, testing the first marked integer at least $x$ for every
+$2\le x\le400000$. The last prime power needed is within the
+sieved range, as also follows from Theorem~\ref{factor}.
+For larger $x$, Dusart \cite[Proposition 6.8]{du} gives a prime
+between $x$ and $x(1+1/(25\ln^2 x))$, strictly below $11x/10$.
+This appeal to a prime estimate is confined to the finite reduction,
+independent of the elementary proof of Theorem~\ref{factor}.
+
+Omit $x=6$. At $x=10$ a full array is excluded by nonexistence
+of the plane, so $q_*(11)=11$. At $x=14$, order 14 fails by the
+obstruction at seven. Order 15 is possible exactly under $\Pi_{15}$
+by one-column completion. Otherwise the field of order 16 suffices.
+At $x=20$ use the dichotomy already proved.
+
+At $x=33$, order 33 fails by the obstruction at three. Orders
+34 and 35 are possible exactly when their planes exist, by
+Lemmas~\ref{complete1} and \ref{complete2}. A 34-column array
+of order 36 is a net of deficiency three. The corollary of Bruck's
+Theorem 4.3 \cite{bruck} embeds such a net in an affine plane
+since $36>p(2)=23$ in his notation, by his equation (4.18).
+Conversely deleting columns of the full array gives the required
+array in all three cases. If any of these planes exists the ratio
+is at most $36/33<11/10$. Otherwise it is $37/33$ by the field
+construction. Comparing the four cases proves the table.
+\end{proof}
+
+
 
 \section{A decreasing overhead from an explicit estimate}
 
@@ -431,9 +498,7 @@ RH. For example, Carneiro, Milinovich and Soundararajan
 \cite[Theorem 5]{cms} give the smaller asymptotic increment
 $(22/25)\sqrt x\ln x$ for a prime, valid for $x\ge4$.
 
-\section{Two transfers}
-
-\subsection{Randomized sampling and exact quadrature}
+\section{Randomized sampling and exact quadrature}
 
 Let $X_i$ denote the outputs on a uniform seed. For any real functions
 $g_i$ on the alphabet with means $\mu_i$ and variances $v_i$ under
@@ -450,71 +515,6 @@ exactly any sum of terms each depending on at most two coordinates,
 since every such projection is uniform. Higher joint distributions
 need not agree. The alphabet comparison pertains to $n$ coordinates,
 with the alphabet chosen as part of the design.
-
-\subsection{Coherent arrays and tree prices}
-
-For a tight array let $\mathcal C$ be its $q^2$ distinct words and
-consider both the binary support tensor $Y=\mathbf1_\mathcal C$ and
-the normalized pure state
-\[
-                    |\psi\rangle=q^{-1}\sum_{x\in\mathcal C}|x\rangle.
-\]
-Assume $n\ge4$. For a split with $j$ coordinates on one side write
-$u(j)=\min(2,j,n-j)$. Either side with at least two coordinates
-determines the seed. Consequently every flattening is a union of
-equal rectangles with disjoint row sets and disjoint column sets.
-If both sides contain at least two coordinates, it consists of $q^2$
-isolated ones. When one side is a singleton, each of its $q$ symbols
-has $q$ extensions with disjoint opposite supports. The rank is
-$q^{u(j)}$ and the nonzero squared Schmidt coefficients of the
-normalized state are all $q^{-u(j)}$. In particular any two sites
-have maximally mixed joint state \cite{go}. These conclusions use no
-linearity of the array.
-
-Place the sites at terminals of a fixed tree with positive edge lengths,
-all branching points available at tree distances. As in \cite{tree}
-charge for ideal Bell pairs by distance and allow free classical
-communication. Use one metric on the whole network, even if it includes
-extra relays. Write $j_e$ for one side's terminal count and
-$B=\sum_e\ell_e u(j_e)$, on the subtree spanned by the terminals.
-
-The following application uses the tree reduction of \cite{tree}
-and the integral approximation theorem and construction of \cite{rect}.
-We state this dependence explicitly because both companions contain
-written arguments beyond their Lean results.
-
-\begin{corollary}[Using the two companion results]\label{coherent}
-The exact cost of preparing $N$ copies is
-\[
-            \sum_e\ell_e\left\lceil N u(j_e)\log_2 q\right\rceil .
-\]
-At any fixed positive squared fidelity threshold up to and including one,
-the cost divided by $N$ tends to $B\log_2 q$. The same limit holds for
-integer tensor approximation on this tree at fixed positive normalized
-squared-error score, with arbitrary correction divisible by any common
-integer $M\ge2$.
-\end{corollary}
-\begin{proof}
-Across edge $e$, a rank-$r$ normalized vector has squared overlap at
-most $r/q^{Nu(j_e)}$ by the flat spectrum. The simultaneous slice argument
-of \cite{tree} imposes these ranks across the tree even with additional
-relays, and the recursive preparation there attains the exact cost.
-For a fixed threshold $\eta>0$, the cut lower bounds lose at most
-$-\log_2\eta$ bits per edge relative to the real-valued exact log ranks.
-
-For the integer approximation take the same cost per binary bond unit
-on this tree. The exact integer result in \cite{rect} bounds the gain
-on each cut by the retained fraction of its equal rectangles. This
-gives the same lower bound. Keeping all residual labels realizes $Y$
-exactly by the bottom-up construction of \cite{rect}, proving the limit.
-\end{proof}
-
-Optimizing among these arrays gives the asymptotic price $B\log_2 q_*(n)$.
-Compared with the counting lower bound $B\log_2(n-1)$, the additive
-gap per unit $B$ is at most $\log_2(7/6)$ bits and is exactly this large
-at $n=7$. Theorem~\ref{window} decreases the upper bound for $n\ge257$.
-These are statements about this minimal-support family. They do not
-exclude other quantum states at smaller local dimension.
 
 \section{Checks and provenance}
 
@@ -553,6 +553,24 @@ two-column deletions. The cyclic and field arrays of order four
 both pass the degree and common-neighbor checks. Their graphs have
 zero and eight four-cliques respectively.
 
+At Fable's suggestion we also tested the two-column argument
+outside field planes. Write $\mathbb F_9=\mathbb F_3[t]/(t^2+1)$.
+Replace $a+sb$ by $a+s b^3$ for nonsquare $s$, retaining ordinary
+multiplication on squares and the original column $b$. Differences
+of distinct slope maps are additive permutations. For slopes of
+opposite square class a nonzero kernel vector would have its square
+equal to a nonsquare. The cases of the same class and zero slope are
+immediate. Thus these columns again give a tight array.
+
+An incidence check certifies failure of Desargues' theorem.
+Encode $c+dt$ by $c+3d$ and $(a,b)$ by $9a+b$ using these integer
+codes. The triangles $(74,5,55)$ and $(37,6,12)$ have corresponding
+vertices joined through point zero. Intersections of corresponding
+sides, in pair order $12,13,23$, are $67,50,18$, which are not
+collinear. The script constructs all lines as coordinate fibers,
+checks this witness and recovers every one of the ten single
+deletions and all 45 pairs of deletions in the twisted example.
+
 In Lean, \texttt{Tight} records the pairwise bijections. The restriction
 $q\ge2$ in the paper excludes degenerate alphabets that can satisfy
 that predicate alone. The code proves Lemma~\ref{complete1}.
@@ -571,8 +589,8 @@ The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/mai
 projects. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49100120694}
 {combined Lean 4.35.0 build} supplied the analytic input, audited the
 two generator theorems with factors $7/6$ and $23/20$, and replayed
-the application against its compiled imports. The Dusart route and the model transfers
-in this note are written arguments.
+the application against its compiled imports. The finite reduction, its external inputs and the sampling
+application are outside that replay.
 
 \begin{thebibliography}{10}
 \bibitem{go} D. Goyeneche and K. \.Zyczkowski,
@@ -606,12 +624,13 @@ shorter Lean proof of RH and GRH for Dirichlet $L$-functions} (2026).
 \bibitem{cms} E. Carneiro, M. B. Milinovich and K. Soundararajan,
 \href{https://arxiv.org/abs/1708.04122}{Fourier optimization and prime gaps},
 Theorem 5.
-\bibitem{tree} W. Nilsson,
-\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/tree.pdf}
-{Tree entanglement costs beyond the entropy rate}, research note 01 (2026).
-\bibitem{rect} W. Nilsson,
-\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/rectangles.pdf}
-{Rank with unrestricted divisible errors}, research note 04 (2026).
+\bibitem{lam} C. W. H. Lam, L. Thiel and S. Swiercz,
+\href{https://doi.org/10.4153/CJM-1989-049-4}{The non-existence of finite
+projective planes of order 10}, Canad. J. Math. 41 (1989), 1117--1123.
+\bibitem{bright} C. Bright, K. K. H. Cheung, B. Stevens, I. Kotsireas
+and V. Ganesh,
+\href{https://arxiv.org/abs/2012.04715}{A SAT-based resolution of
+Lam's problem} (2020).
 \bibitem{cs} T. Gantumur,
 \href{https://arxiv.org/abs/2512.02466}{An expository review of the Chebyshev--Sylvester method in prime number theory} (2025).
 \end{thebibliography}

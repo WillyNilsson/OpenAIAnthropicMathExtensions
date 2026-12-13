@@ -26,6 +26,10 @@ def rows(note, report):
         return [[r"$|T|$", "Inventories", "Admitting a tree", r"Positive $(\text{inventory},k,p)$"]] + [
             [x["terminals"], x["instances"], x["connected"], x["positive_instance_k_p_triples"]]
             for x in r["exhaustive"]]
+    if note == "coherent":
+        return [["Case", r"$|Q|$", "Masks", "Products", "Kept", "Gain"]] + [
+            [x[k] for k in ("case","entries","masks","rank_one","kept","best_gain")]
+            for x in r["paths"]]
     if note == "rectangles":
         return [["Field size", "Order", "Matrices", "Shapes", "Weighted cases"]] + [
             [x["field_size"], x["order"], x["matrices"], x["shapes"], x["matrices"]*x["shapes"]]

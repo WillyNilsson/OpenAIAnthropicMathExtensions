@@ -27,7 +27,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{navy}Rank with divisible errors}
 \fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
-\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 04\quad\textbar\quad Arithmetic tensor geometry}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 04\quad\textbar\quad Matrix approximation and number theory}
 \fancyfoot[R]{\sffamily\color{accent}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{start}{
@@ -56,7 +56,7 @@
 \vspace{12pt}
 {\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright Rank with unrestricted divisible errors\par}
 \vspace{4pt}
-{\sffamily\large\color{secondary}\raggedright Exact integral and field costs, limiting matrices and simultaneous tensor cuts\par}
+{\sffamily\large\color{secondary}\raggedright Sharp thresholds, arithmetic lifts and limits for real target matrices\par}
 \vspace{10pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
 \vspace{5pt}
@@ -71,27 +71,30 @@ arbitrary block orderings, and the same formula for entry changes
 over any field.
 Allowing a denominator can lower the error even when it is coprime to
 $M$. We give a bound for unequal rectangles and optimize its scalar
-coefficient. For identity targets at every nontrivial rank, we
-determine the successive limits as denominator and modulus grow.
+coefficient. For every rank budget $R\ge1$ we prove that
+$M\ge a^R(1+1/\sqrt{R+1})^{R+1}$ restores the integral optimum,
+independently of the number and sizes of the rectangles. The constant
+is sharp, even on identity matrices with coprime parameters.
 At each critical scale the attainable limits for an arbitrary real
 target are described by a rank constraint and a common grid for its
-minors. The proof uses equidistribution of Hecke points. A separate
-part treats simultaneous approximation on tree cuts and a joint
-second-order cost formula.
+minors. We obtain the limiting errors for identities at all ranks
+along every sequence at these scales using Eskin and Oh's theorem on
+Hecke points. At the full determinant scale we also give explicit
+sequences attaining the lower envelope.
 The denominator and asymptotic results are written proofs with
 machine-checked scalar and counting steps.
 \end{abstract}
 
-\section*{Part I. Matrix approximation}
 \Needspace{6\baselineskip}
 \section{An arithmetic rank question}
 
 In its December 2026 manuscript on arithmetic tensor geometry, OpenAI
 \cite{atg} gives a rank lower bound for products of shared indices with
 two errors, a norm error and an unrestricted divisible error. We study
-the matrix question in that argument. We also ask how this obstruction
-behaves when several cuts must be approximated simultaneously. We do
-not use a spectral-system existence theorem or a bound on trace sums.
+the matrix question in that argument. We ask when an arbitrary correction of this kind can lower
+the cost and which matrices survive when both arithmetic parameters
+grow. We do not need a spectral-system existence theorem or a trace
+sum bound.
 
 Let $Y$ be the indicator of a union of $r$ nonempty rectangles
 $A_i\times B_i$ with $A_i$ pairwise disjoint and $B_i$ pairwise
@@ -133,15 +136,20 @@ Use natural logarithms and let $\tau\in(1,2]$ be the unique root of
     2(\tau-1)\ln(M/\tau)=2-\tau .
 \]
 Set $c_z=1/(2z(z-1))$ for $z>1$ and $K=K(a,M)=\ln(Ma)/c_\tau$.
-Then $W-P(KR)\le D_{a,M}(R)\le W-P(R)$.
+Then $W-P(KR)\le D_{a,M}(R)\le W-P(R)$. More generally, for
+$1<z\le\tau$ put $A_z=\ln(M/z)+c_z(z-1)^2$. We have
+\[
+ D_{a,M}(R)\ge \frac{A_z}{c_z}
+       \left[W-P\left(\frac{R\ln(Ma)}{A_z}\right)\right].
+\]
 \end{theorem}
 
 The root exists because $2(z-1)\ln(M/z)+z-2$ ranges from $-1$ to
 $2\ln(M/2)$ on $[1,2]$, with positive derivative
 $2\ln(M/z)+2/z-1$ in the interior.
 The second theorem can lose a constant factor even for $a=1$, where
-Theorem~\ref{integer} is sharper. The proof for $a>1$ also gives the
-localized estimate needed for a joint limit.
+Theorem~\ref{integer} is sharper. The proof also gives a localized estimate on
+small blocks. The sharp uniform threshold is Theorem~\ref{sharp}.
 
 \Needspace{6\baselineskip}
 \section{A triangular minor proves the integral case}
@@ -357,7 +365,8 @@ over $u>0$ proves
  D_{a,M}(R)\ \ge\ \frac{A_z}{c_z}
        \left[W-P\left(\frac{R\ln(Ma)}{A_z}\right)\right].
 \end{equation}
-Theorem~\ref{rational} uses $z=\tau$.
+This proves the general assertion of Theorem~\ref{rational}. The
+simpler form uses $z=\tau$.
 
 For equal areas, let $\epsilon=\|E\|_F/\sqrt W<1$. Then
 $R\ln(Ma)/r\ge c_z(1-\epsilon^2)+b_z$ by the preceding inequality
@@ -407,9 +416,9 @@ correction is an integer multiple of the corresponding modulus.
 \subsection{When a denominator cannot help}
 
 \begin{proposition}[A finite-modulus test]\label{largeM}
-Let $R<r$, $s=R+1$ and $D_0=W-P(R)$. If
+Let $R<r$, $s=R+1$, $P_s=P(s)$ and $D_0=W-P(R)$. If
 \[
-           \left(\frac{a(\sqrt W+\sqrt{D_0})}{\sqrt s}\right)^s
+           \left(\frac{a(\sqrt{P_s}+\sqrt{D_0})}{\sqrt s}\right)^s
                        \le aM ,
 \]
 then $D_{a,M}(R)=D_0$.
@@ -417,8 +426,14 @@ then $D_{a,M}(R)=D_0$.
 \begin{proof}
 Suppose $\|E\|_F^2<D_0$. The integral matrix $B=a(Y-E)=aZ+aM G$
 has all minors of order $s$ divisible by $aM$, by reduction modulo
-$aM$ and the rank of $aZ$. However, each such minor has modulus at most
-$(\|B\|_F/\sqrt s)^s<aM$. Thus $\operatorname{rank}(Y-E)\le R$,
+$aM$ and the rank of $aZ$. An $s$-by-$s$ submatrix of $Y$
+meets at most $s$ rectangles, so its squared Frobenius norm is at
+most $P_s$. This direct observation suffices for the refinement
+suggested by Claude Fable. By the triangle inequality and the
+arithmetic-geometric mean inequality for squared singular values,
+each minor of $B$ has modulus strictly below
+$(a(\sqrt{P_s}+\sqrt{D_0})/\sqrt s)^s\le aM$.
+Thus $\operatorname{rank}(Y-E)\le R$,
 contradicting the ordinary best rank-$R$ approximation error. Whole
 rectangles attain equality.
 \end{proof}
@@ -473,7 +488,8 @@ Let $Y=I_m$, $0\le R<m$, $k=m-R$, $a\ge2$. Then
   D_{a,M}(R)\ge k/a^2 .
 \]
 Equality holds exactly when $k\le R$ and $M$ divides at least one of
-$a-1,a,a+1$.
+$a-1,a,a+1$. In particular equality is impossible at $R=0$,
+where the loss is $m$.
 \end{theorem}
 \begin{proof}
 If $s$ rows of $F$ are touched, the untouched principal submatrix of
@@ -515,17 +531,49 @@ Thus the exact minima in the two coprime examples above are $1/9$
 and $1/4$, respectively. The displayed approximants already show the
 benefit of denominators, although neither attains its minimum.
 
-\begin{theorem}[Sharp uniform threshold at corank one]\label{sharp}
-For $Y=I_m$, $m\ge2$, and $R=m-1$ the least real $B$ such that
-$M\ge B a^{m-1}$ always forces $D_{a,M}(R)=1$ is
+\begin{theorem}[Uniform modulus threshold]\label{sharp}
+For every $1\le R<r$ set
 \[
-                      B_m=(1+1/\sqrt m)^m.
+           z_R=1+1/\sqrt{R+1},\qquad B_{R+1}=z_R^{R+1}.
 \]
-The same is true when $a$ and $M$ must be coprime.
+Then $M\ge B_{R+1} a^R$ forces $D_{a,M}(R)=W-P(R)$.
+The constant is best possible for every fixed $R$ and $r$, even
+for the identity of order $r$ and even for coprime $a,M$.
 \end{theorem}
-\begin{proof}
-Proposition~\ref{largeM} gives sufficiency. To see the reverse,
-choose a prime $q$ and an integer $b$ coprime to $q$. Put
+
+For example, at rank one $M\ge(3/2+\sqrt 2)a$ suffices regardless
+of the number, sizes or aspect ratios of the blocks. A bound based
+only on the total Frobenius norm would grow with the number of blocks.
+The proof below uses the number of nonzero eigenvalues in a
+characteristic coefficient and the sign of a tangent intercept.
+The reverse construction uses just $R+1$ coordinates.
+
+\begin{proof}[Sufficiency]
+Put $z=z_R$, $c=c_z$ and $b=\ln(M/z)-c(2z-z^2)$. In the notation
+of Lemma~\ref{diag} the tangent estimate holds at \emph{every}
+$z>1$. We now want a nonnegative intercept. Since
+$\ln z\ge(z-1)/z\ge c(z-1)^2$ and
+$(R+1)(2z-z^2)=R$, our modulus condition gives
+\[
+ \begin{aligned}
+ b&\ge R\ln a+R\big(\ln z-c/(R+1)\big)\ge0,\\
+ R\ln(Ma)&\le (R+1)\ln(M/z)= c R+(R+1)b .
+ \end{aligned}
+\]
+If $s\le R$ the gain $m-\|D E_0 D^{-1}\|_F^2$ is at most $R$
+since each $2t_i-t_i^2\le1$. If $s\ge R+1$, sum the tangents
+\emph{before} replacing $s$ by any bound. This gives
+\[
+ c\big(m-\|D E_0 D^{-1}\|_F^2\big)+s b
+       \le R\ln(Ma)\le c R+(R+1)b .
+\]
+Thus in either case the gain is at most $R$. In the sampling proof
+of Lemma~\ref{sampling} and Theorem~\ref{rational} we can therefore
+replace $K$ by one. This proves the claim for unequal rectangles.
+\end{proof}
+
+\begin{proof}[Sharpness]
+First take $m=R+1$. Choose a prime $q$ and an integer $b$ coprime to $q$. Put
 $a=q^m$, $M=b^m$, $s=qb$. Form the upper bidiagonal matrix $B$
 with diagonal $s$ and superdiagonal one. Obtain $aZ$ from $B$ by
 placing $(-1)^m s^m$ at its lower left corner. This kills the
@@ -541,7 +589,9 @@ For every proposed smaller constant choose $1<t<1+1/\sqrt m$
 with $t^m$ greater than that constant. As primes $q$ tend to
 infinity take $b$ to be either $\lfloor t q^{m-1}\rfloor$ or its
 successor, choosing a value indivisible by $q$. Then the ratio
-tends to $t^m$ and the error to $m(1-t)^2<1$.
+tends to $t^m$ and the error to $m(1-t)^2<1$. For any larger
+identity of order $r$ extend the approximant by zero. The error
+increases by exactly $r-m$, so the strict improvement persists.
 \end{proof}
 
 \Needspace{6\baselineskip}
@@ -650,6 +700,46 @@ $y\mapsto(e^y-1)^2$ is convex for $y>-\ln2$. Apply Jensen to
 $\ln x_i$ to get a loss at least $m(\rho h^{1/m}-1)^2$, a
 contradiction also in this case.
 \end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Every modulus in order two}
+
+There is an elementary quantitative alternative at $m=2$, $R=1$.
+Uniformly for all $a,M$,
+\begin{equation}\label{order2}
+             0\le D_{a,M}(1)-d_2(\sqrt{M/a})\le 50/a .
+\end{equation}
+Indeed, if the envelope is one use the ordinary truncation. Otherwise
+choose the minimizing $h$ in its definition and put $T=\sqrt{h aM}$.
+Then $T<2a$ and $2(T-a)^2/a^2=d_2(\sqrt{M/a})$. Put
+\[
+  t=\lceil T\rceil,\quad j=\lfloor\sqrt{t^2-T^2}\rfloor,\quad
+  v=t^2-j^2-T^2,\qquad
+  B=\begin{pmatrix}t-j&1\\ v&t+j\end{pmatrix}.
+\]
+This integral matrix has determinant $h aM$ and a unit entry.
+Lemma~\ref{smith} gives a rank-one lift modulo $aM$.
+Its scaled loss is $2(t-a)^2+2j^2+1+v^2$. Now
+$t^2-T^2\le2t\le4a$, $0\le v\le2j$ by integrality, and
+$2(t-a)^2-2(T-a)^2\le4a+2$. These bounds prove
+\eqref{order2}. In particular the denominator need not be selected
+along a favorable subsequence. The displayed constant has slack.
+
+At $M=2a$ the limit is $6-4\sqrt2$. Following a test suggested by
+Claude Fable, we enumerated exact minima for $2\le a\le40$.
+Among improvements over unit loss each scaled error entry has
+absolute value less than $a$. Group the off-diagonal pairs by their
+product modulo $aM$, then apply the Smith test to every matching
+diagonal pair. Some squared losses multiplied by $a^2$ are
+\[
+\begin{array}{c|rrrrrrr}
+ a&5&6&7&12&29&35&40\\\hline
+ a^2 D_{a,2a}(1)&10&13&22&52&290&421&565.
+\end{array}
+\]
+The two predictions $D_{5,10}(1)=2/5$ and
+$D_{12,24}(1)\le13/36$ hold, the latter with equality. The
+convergence is not monotone, as the change from six to seven shows.
 
 \Needspace{6\baselineskip}
 \subsection{Integer matrices with prescribed rank drops}
@@ -813,6 +903,9 @@ Take $G={\rm SL}_t(\mathbb R)$, $\Gamma={\rm SL}_t(\mathbb Z)$ and
 $g_N=N^{-(t-R)/t}\operatorname{diag}(I_R,NI_{t-R})$.
 This is the connected noncompact group of a $\mathbb Q$-simple
 split algebraic group and its standard arithmetic lattice.
+Here a commensurator element $g$ is one for which
+$\Gamma\cap g\Gamma g^{-1}$ has finite index in both groups.
+The degree is the cardinality of $\Gamma\backslash\Gamma g\Gamma$.
 The scalar disappears under conjugation. Both conjugation directions
 send the principal congruence subgroup of level $N$ into $\Gamma$,
 so $g_N$ commensurates $\Gamma$ even when $g_N$ has irrational entries.
@@ -950,249 +1043,49 @@ $\sum_{S\ni i,j}\lambda_S\le\min(p_i,p_j)\le\sqrt{p_i p_j}$.
 The last summation step is formalized as \texttt{weighted\_tests}.
 \end{proof}
 
-\section*{Part II. Simultaneous tensor cuts}
-\Needspace{6\baselineskip}
-\section{Several cuts of a binary tensor}
-
-The remaining sections give a written application of the matrix
-bounds. Their asymptotic conclusions are outside the formalized
-integral theorem.
-
-Fix a finite tree with $m\ge1$ edges, a finite alphabet at each vertex
-(a singleton suffices at a relay), and a nonempty set $\mathcal C$ of valid
-labelings. Set $Y=\mathbf 1_{\mathcal C}$, $W=|\mathcal C|$. Assume
-each edge flattening has the disjoint-rectangle property. All subsequent
-logarithms are base two. A uniformly chosen valid word determines a
-rectangle label $J_e$ at each cut. Its probability at label $i$ is
-$p_{e,i}/W$, the area fraction. Define
+One can use the number of nonzero eigenvalues to retain several
+levels of this bound at once. For $R\ge1$ put
 \[
-           I_e=-\log\Pr(J_e),\qquad H_e=\mathbb E I_e,
+ g_s(x)=\begin{cases}
+           d_s(x),&0<x<1,\\
+           s(x-1)^2,&x\ge1 ,
+        \end{cases}
 \]
-where the probability is evaluated at the sampled label. All $I_e$ are
-evaluated on the \emph{same} word.
-
-For an integer vector $b\ge0$, let $F(b)$ denote the best arithmetic score
+and, for $j>R$,
 \[
-               1-\|E\|_F^2/W
-\]
-over decompositions $Y=Z+MG+E$ as above with edge flattening ranks
-of $Z$ at most $2^{b_e}$. The denominator constraint is on entries
-of $Z$. The same $Z,G,E$ apply at every edge. The zero approximant gives
-score zero. This is a relative squared-error score, not quantum fidelity.
-
-\begin{theorem}[Simultaneous windows]\label{windows}
-For every $\gamma\ge0$ and $0<\theta\le1$,
-\begin{equation}\label{sandwich}
- \Pr[I\le b]\ \le\ F(b)\ \le\
- \Pr[I\le b+\gamma\mathbf 1]
-            + m\left(K\,2^{-\gamma}/\theta+\theta\right).
-\end{equation}
-The lower bound uses a zero-one approximation with integral local tree
-factors. The upper bound needs only the simultaneous rank bounds.
-\end{theorem}
-\begin{proof}
-Root the tree. For a subtree assignment its \emph{residual} is the binary
-function of outside labels given by the corresponding row of $Y$.
-Up to transposing the cut, the nonzero residuals are in bijection
-with the rectangles: rows within a rectangle are identical, and distinct
-nonzero rows have disjoint support.
-
-At edge $e$ retain only nonzero residuals whose probability is at least
-$2^{-b_e}$. There are at most $2^{b_e}$. A parent can compute the next
-residual from its own symbol and the incoming child residuals. Indeed,
-replacing a child assignment by any representative with the same residual
-leaves the indicator unchanged for every outside assignment. Make these
-replacements one child at a time. A zero residual can never extend to a
-valid word. These observations define a deterministic bottom-up computation
-which rejects whenever a needed residual is zero or discarded, and tests
-the final indicator at the root.
-
-Turn this computation into a tree tensor by indexing each bond by the
-retained residuals on its child side. A local factor is one precisely for a permitted transition,
-and zero otherwise. A rejected transition contributes no term, so no
-extra rejection index is needed. If a list is empty, the zero tensor
-suffices. Each accepted assignment has exactly one surviving internal
-labeling. The resulting integer tensor is the indicator of valid words
-passing all tests, and cutting a bond bounds its flattening rank by
-the bond size. Put $G=0$. This proves the lower bound.
-
-For the converse take an optimal approximation, so
-$\|E\|_F^2\le W$. On each valid word $x$ use the \emph{same} gain
-$g(x)=(1-|E_x|^2)_+$ at every cut. It lies between zero and one and
-its sum is at least $WF(b)$. At edge $e$, labels with
-$I_e>b_e+\gamma$ lie in rectangles with area at most
-$u=W2^{-b_e-\gamma}$. By Corollary~\ref{small} their total gain is at
-most $W(K2^{-\gamma}/\theta+\theta)$. The gain on a union is bounded
-by the sum of those bounds because gains are nonnegative. On the
-remaining words it is at most their count. Divide by $W$. Clipping
-the gains before summing is essential: a word with large error could
-otherwise contribute a negative value on several tails.
-\end{proof}
-
-\Needspace{6\baselineskip}
-\subsection{The cost of independent copies}
-
-Let $Y^{\otimes N}$ use the same tree with the $N$ labels at each vertex
-grouped. Products of rectangles again give rectangles. The new
-information vector is $S_N=\sum_{\nu=1}^N I^{(\nu)}$ for independent
-copies of the joint vector above. Fix positive lengths $\ell_e$ and
-$0<\eta<1$. Let $C_N(\eta)$ be the minimum of $\sum_e\ell_e b_e$ at
-score at least $\eta$. Allow a common denominator $a_N$ and modulus $M_N$
-depending on $N$, with $K_N=K(a_N,M_N)$.
-Let $V$ be the covariance of $I$, and $Z_{\rm G}$ a centered Gaussian
-with covariance $V$, including singular cases. Put
-\[
-       D_\eta=\min\{\ell\cdot z:\ \Pr[Z_{\rm G}\le z]\ge\eta\}.
+ L_j=\min\left(\{j-R\}\cup
+           \{j-s+g_s(\rho_s): R<s\le j\}\right).
 \]
 
-\begin{theorem}[Quantitative joint expansion]\label{limit}
-For fixed tree and fixed nonempty support as above,
+\begin{corollary}[Finite lower bound at all scales]\label{finitelevels}
+In Proposition~\ref{weights} one may replace $d_{|S|}(\rho_{|S|})$
+by $L_{|S|}$. In particular, with $p_{(r+1)}=0$,
 \[
- C_N(\eta)=N\ell\cdot H+\sqrt N\,D_\eta+
-                 O\!\left(\log(N+1)+\log K_N\right).
+           D_{a,M}(R)\ge
+      \sum_{j=R+1}^r (p_{(j)}-p_{(j+1)})L_j .
 \]
-In particular $\log K_N=o(\sqrt N)$ suffices for the stated
-second-order coefficient. The implied constant depends only on the fixed
-tree, support, lengths and $\eta$, uniformly in both arithmetic parameters.
-No uniformity as $\eta$ approaches an endpoint is asserted. The conclusion also holds if the approximating
-$Z$ must itself have a tree representation by zero-one local factors.
-\end{theorem}
-\begin{proof}
-The Gaussian minimum exists: each marginal bounds its offset below,
-the feasible region is closed by continuity of probability from above
-using coordinatewise upper envelopes, and positive lengths give bounded
-sublevel sets there. A sufficiently large common offset is strictly
-feasible. A constant coordinate requires a nonnegative offset.
-
-Let $B(z)=\Pr[Z_{\rm G}\le z]$. Uniformly for all $z$,
-\[
- \left|\Pr\left[(S_N-NH)/\sqrt N\le z\right]-B(z)\right|
-                  \le c/\sqrt N.
-\]
-To see this restrict to the range of $V$ and whiten there. Centered
-summands lie in this range almost surely, have finite third moment and
-give identity covariance after whitening. Orthants pull back to convex
-sets, so the multivariate Berry--Esseen bound \cite[Theorem 1.1]{raic}
-applies, with the normalization by $\sqrt N$ understood. If the range
-has dimension zero the comparison is exact.
-
-We use $D_{\eta+v}=D_\eta+O(|v|)$ locally. In fact $B$ is log-concave
-by Pr\'ekopa's marginal theorem \cite[Theorem 3.3]{pre}. Use a standard
-Gaussian on a Euclidean space of dimension $\operatorname{rank}V$ and
-a fixed linear map $L$ to the support of $Z_{\rm G}$. Multiply its
-density by the indicator of the convex set $\{(x,z):Lx\le z\}$ and
-integrate out $x$. For zero rank the indicator itself is log-concave.
-Consequently $s\mapsto D_{\exp(s)}$ is convex for $s<0$, by mixing
-feasible points. This finite convex function is locally Lipschitz.
-This reasoning allows flat coordinates and exact linear dependences.
-
-Use an optimizer at probability $\eta+(c+1)/\sqrt N$ for all large
-$N$. Round $NH+\sqrt N z$ up componentwise. The budgets are
-nonnegative for large $N$ by the marginal lower bounds (entropy zero
-implies a constant label). The left side of \eqref{sandwich} gives
-score at least $\eta$. This proves the upper cost bound with $O(1)$
-remainder.
-
-For the converse take $\theta=1/\sqrt N$ and
-$\gamma=\log(K_N N)$, which is nonnegative. The additive error on
-the right of \eqref{sandwich} is $2m/\sqrt N$. Thus any feasible
-budget gives Gaussian probability at least
-$\eta-(c+2m)/\sqrt N$ at $z=(b+\gamma\mathbf 1-NH)/\sqrt N$.
-Use the local Lipschitz bound and subtract $\gamma\sum_e\ell_e$
-from the resulting cost inequality. The lower construction already
-uses only zero-one local factors. The finitely many $N$ for which either
-probability shift falls outside $(0,1)$ can be absorbed in the constant:
-use the zero lower bound and exact preparation with every label retained.
-\end{proof}
-
-\Needspace{6\baselineskip}
-\subsection{Two examples}
-
-At the three vertices of a path put symbols $(x,r,y)$, where
-$r=(i,j)$ ranges over $\{1,2,3,4\}^2$. Require $x=\mathbf1_{i=1}$.
-Set $y=x$ in the first example, and $y=\mathbf1_{j=1}$ in the second.
-The two cuts have rectangle areas $12,4$ in both examples. At unit
-lengths the first-order costs agree. The second-order coefficients are
-\[
-  2\sigma\Phi^{-1}(\eta)
-      \quad\text{and}\quad
-  2\sigma\Phi^{-1}(\sqrt\eta),\qquad
-  \sigma=\frac{\sqrt3}{4}\log 3 .
-\]
-Here $\Phi$ is the standard normal distribution function. In the first
-case the two information variables coincide. In the second they are
-independent and the concavity of $\ln\Phi$ makes equal offsets optimal.
-Thus a fixed precision denominator and unrestricted divisible correction
-retain a dependence on the correlations between the cut labels. The
-example has the same joint information variables as the two leaf
-examples in our companion note \cite{tree}, under a different score.
-
-For a second family let $\mathcal C$ be a subgroup of a product of
-finite groups, with any coset allowed. For every bipartition it gives
-a regular union of rectangles. Indeed if $(a,b),(a',b),(a,b')$ are in
-the subgroup, so is $(a',b)(a,b)^{-1}(a,b')=(a',b')$. Intersecting
-row supports coincide. Translations within the subgroup act transitively
-on the occupied rows and on the occupied columns, so the rectangle
-shapes are equal. Translating to a coset simply permutes local labels.
-Writing $S$ for one side of the cut gives
-\[
-        r_S=\frac{|\pi_S\mathcal C|\,|\pi_{S^c}\mathcal C|}
-                    {|\mathcal C|}.
-\]
-All information coordinates are constant. The exact integral bound
-and the denominator estimate apply simultaneously. This reasoning
-does not require commutativity of the groups. We infer no uniqueness
-statement about spectral functionals for nonabelian codes.
-
-\Needspace{6\baselineskip}
-\section{Spatial cost of one tensor network}
-
-Place the external vertices at points of Euclidean space. For a standard
-Gaussian vector $u$, split the terminals at the threshold $s$ of
-$u\cdot x$. Write $A=A(u,s)$ for one side. Assume the disjoint-rectangle
-property for the nontrivial cuts so obtained. Define
-\[
-  \mathcal W(f)=\sqrt{\pi/2}\ \mathbb E_u
-       \int_{\mathbb R} f(A(u,s))\,ds
-\]
-for cut functions zero on trivial cuts. This is a finite positive linear
-combination of cut values, since the total measure of nontrivial cuts is
-at most a constant times $\mathbb E\|u\|$ times the diameter. On each
-cut let $H(A),V(A)$ be the mean and variance of the information of
-the rectangle label, taking both zero on trivial cuts.
-
-\begin{corollary}\label{geometry}
-Suppose a single tensor network with bond dimensions $d_{vw}$ and
-possibly extra Euclidean vertices realizes $Z$ at score at least
-$\eta$ for $Y^{\otimes N}$. At fixed terminal locations,
-\[
- \sum_{vw} \|v-w\|\log d_{vw}
-    \ \ge\ N\mathcal W(H)
-         +\sqrt N\,\Phi^{-1}(\eta)\mathcal W(\sqrt V)
-         -O\!\left(\log(N+1)+\log K_N\right).
-\]
-Here $v,w$ in distances denote the locations of the bond endpoints.
-The remainder can depend on terminal geometry and the fixed target
-and score, uniformly in the number and placement of extra vertices.
+For an identity matrix the right side is $L_r$. It converges to the
+exact loss in each regime of Corollary~\ref{stair}.
 \end{corollary}
 \begin{proof}
-Expand the network over all crossing bond labels to bound the rank at
-each cut by the product of crossing dimensions. Apply the one-edge
-converse of Theorem~\ref{limit}, grouping all alphabets on each side.
-Rounding a log rank up costs at most one. The error constants can be
-chosen uniformly over the finitely many terminal splits. Integrate and
-use $\sqrt{\pi/2}\,\mathbb E|u\cdot(v-w)|=\|v-w\|$ for each bond.
-\end{proof}
+On a restriction of order $j$ take the $s$ nonzero eigenvalues of
+the approximant, with multiplicity. Triangularization after similarity
+already charges $j-s$. This suffices if $s\le R$. Otherwise the
+product of the remaining moduli is $h\rho_s^s$ for some integer
+$h\ge1$, by the characteristic coefficient argument. When
+$\rho_s\ge1$, arithmetic and geometric means charge at least
+$s(\rho_s-1)^2$ in addition. When $\rho_s<1$ the proof of
+Theorem~\ref{profile} applied to the moduli charges at least
+$d_s(\rho_s)$. Apply the same weighted summation, taking the first
+$j$ indices in area order with weight $p_{(j)}-p_{(j+1)}$.
+Each index is charged at most its area by telescoping.
 
-For the group examples this recovers the integrated log rank as the
-leading coefficient, with no fluctuation term. For a binary shared
-index on three points that coefficient is half their perimeter. This
-follows by writing the range of three real projections as half the sum
-of their three pairwise absolute differences. The Gaussian integration
-and the abelian-code context come from \cite{atg}. Our corollary
-concerns one network. The maximizing term of a sum of networks could
-depend on the cut. The corollary does not establish a bound on the
-largest individual cost in such a sum.
+At a critical scale $s$, all terms with index larger than $s$
+diverge, those below have $g_i(\rho_i)\to0$, and the two relevant
+possibilities are $r-s+1$ and $r-s+g_s(\rho_s)$. Their limiting
+minimum is $r-s+d_s(\lim\rho_s)$. At an ordinary rank scale the
+last vanishing term or the baseline gives $r-s$.
+\end{proof}
 
 \Needspace{6\baselineskip}
 \section{Checks and scope}
@@ -1243,12 +1136,14 @@ nontrivial ranks through order fourteen. For another 40 shears up to
 order five we verify every Smith entry via gcds of minors.
 We test the sparse-chain construction in 35 cases through order six
 by computing the Smith entries, including 15 singular examples with
-unused coordinates. The test constructs the rank-one escapes at three moduli and checks
-all three cuts of the subgroup
-$\{(s,t,\operatorname{parity}(s)+\operatorname{parity}(t))\}$
-of $S_3\times S_3\times\mathbb Z/2$ and a coset. It does not certify the
-spectral or asymptotic arguments. The Lean proof of Theorem~\ref{integer}
+unused coordinates. The test also constructs rank-one escapes at three
+moduli. These computations do not certify the spectral or asymptotic
+arguments. The Lean proof of Theorem~\ref{integer}
 works directly over integral matrices at arbitrary modulus.
+The theorems \texttt{Minors.minor} and \texttt{Minors.coefficient}
+check the divisibilities for arbitrary integer matrices from the
+real rank hypothesis. The lemma \texttt{Windows.threshold} proves the rank-only cutoff
+from the displayed spectral product and triangularization hypotheses.
 
 \Needspace{10\baselineskip}
 \section*{Evidence and scope}
@@ -1259,14 +1154,15 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-top}{\textbf{Optimality of every largest-area selection.}} \texttt{Rectangle.\allowbreak{}top\_\allowbreak{}exists}, \texttt{Rectangle.\allowbreak{}top\_\allowbreak{}max}, \texttt{Rectangle.\allowbreak{}largest\_\allowbreak{}integer}. A largest-area selection always exists, includes ties in any order, and minimizes the squared error over all integral competitors with arbitrary divisible corrections. No prescribed ordering of the input rectangles is needed.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-rigidity}{\textbf{Field rigidity of disjoint rectangles.}} \texttt{Rectangle.largest\_hamming}. Over any field, the minimum number of entries changed at rank at most R is the area omitted by keeping a selection of the largest blocks.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-weighted}{\textbf{Summation of overlapping tests.}} \texttt{Rectangle.weighted\_tests}. The weighted sum of principal-test lower bounds is paid for by the total matrix cost if each coordinate satisfies its own budget.
-\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-logarithmic}{\textbf{A logarithmic inequality for the spectral estimate.}} \texttt{Pruning.\allowbreak{}logarithmic\_\allowbreak{}gain}, \texttt{Pruning.\allowbreak{}spectral\_\allowbreak{}certificate}. The real scalar inequality and its sum with given spectral and product bounds are formalized. The characteristic polynomial reduction is written.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-logarithmic}{\textbf{A logarithmic inequality for the spectral estimate.}} \texttt{Pruning.\allowbreak{}logarithmic\_\allowbreak{}gain}, \texttt{Pruning.\allowbreak{}spectral\_\allowbreak{}certificate}. Checks the scalar inequality and its sum under the spectral and product bounds. The passage from matrices to eigenvalues is written.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-contact}{\textbf{An optimized scalar bound and its intercept.}} \texttt{Pruning.\allowbreak{}fable\_\allowbreak{}gain}, \texttt{Pruning.\allowbreak{}contact\_\allowbreak{}gain}, \texttt{Pruning.\allowbreak{}contact\_\allowbreak{}exists}, \texttt{Pruning.\allowbreak{}contact\_\allowbreak{}certificate}. A closed formula from the AI critique and a tangent with a quadratic remainder. Existence of a contact point and the summed inequality assume no matrix facts beyond the two explicit scalar hypotheses for the sum.
-\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-joint-tail}{\textbf{Finite simultaneous tail accounting.}} \texttt{Pruning.joint\_tail}. A bounded common gain on a finite sample space can be summed against overlapping tail events.
-\par\textbf{Partially formalized.} Bounded denominators and unequal rectangle sizes. Successive identity losses and weighted bounds. Joint arithmetic approximation windows and second-order costs.
-\par\textbf{Written proof.} A sufficient modulus for the integral optimum at a fixed denominator. Rank of a congruence class and the first attainable loss. Sharp modulus threshold for identity matrices at corank one. Sharp arithmetic lower envelope for identity targets at every nontrivial rank. Sparse errors with exact finite prices. All limiting matrices at every rank transition. Integrated cut cost for a single Euclidean network.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-divisibility}{\textbf{Divisibility of minors and characteristic coefficients.}} \texttt{Minors.\allowbreak{}minor}, \texttt{Minors.\allowbreak{}coefficient}. An integer matrix of real rank at most R plus any integral multiple of N has every minor of order s and the corresponding characteristic coefficient divisible by N to the power s minus R, truncated at zero.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-rank-cutoff}{\textbf{Spectral step of the uniform threshold.}} \texttt{Windows.threshold}. The product bound in logarithmic form and the triangularization inequality imply the stated gain bound at the explicit threshold for every number of nonzero eigenvalues.
+\par\textbf{Partially formalized.} Bounded denominators and unequal rectangle sizes. Sharp modulus threshold for all rectangle sizes. Successive identity losses and weighted bounds.
+\par\textbf{Written proof.} A sufficient modulus for the integral optimum at a fixed denominator. Rank of a congruence class and the first attainable loss. Sharp arithmetic lower envelope for identity targets at every nontrivial rank. Sparse errors with exact finite prices. All limiting matrices at every rank transition. Uniform rate for identity matrices of order two.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested sharpening the coefficient, the determinant test, field rigidity, an order-three test and averaging principal submatrices. Codex derived the weighted version, the sparse chains and the limiting matrix sets via Hecke points. It formalized both exact largest-area theorems. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/rectangles.md}{reading record}.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested refining the scalar coefficient and determinant test, studying field rigidity, averaging principal submatrices and testing twice the denominator. Codex derived the dimension-free cutoff, the order-two rate, the weighted and sparse results and the limiting matrix sets via Hecke points. It formalized the exact integer and field optima, the minor divisibilities and the cutoff implication. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/rectangles.md}{reading record}.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
@@ -1276,20 +1172,7 @@ This research note makes no claim of peer review or priority.
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L457-L518}
 {Arithmetic tensor geometry}, manuscript dated December 9, 2026,
 in the December 11 release directory.
-See the theorem on rank under a norm error and a divisible error,
-the discussion of integrated cut ranks and the later Gaussian cut formula
-for abelian codes.
-\bibitem{raic} M. Rai\v{c},
-\href{https://arxiv.org/abs/1802.06475}{A multivariate Berry--Esseen
-theorem with explicit constants}, Bernoulli 25 (2019), 2824--2853.
-\bibitem{pre} A. Saumard and J. A. Wellner,
-\href{https://doi.org/10.1214/14-SS107}{Log-concavity and strong
-log-concavity: a review}, Statist. Surv. 8 (2014), Theorem 3.3.
-\bibitem{tree} W. Nilsson,
-\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/tree.pdf}
-{Tree entanglement costs beyond the entropy rate}, research note 01
-(2026). The present proof uses a classical information vector on
-supported cells and does not invoke that note's ordered spectral limit.
+See the theorem on rank under a norm error and a divisible error.
 \bibitem{eo} A. Eskin and H. Oh,
 \href{https://doi.org/10.1017/S0143385705000428}{Ergodic theoretic proof of equidistribution of Hecke points},
 Ergodic Theory and Dynamical Systems 26 (2006), 163--167.

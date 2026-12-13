@@ -13,6 +13,7 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 | 07 · Extremal information variance at fixed capacity | [PDF](dispersion.pdf) · [Full TeX](dispersion.tex) | [Metadata](dispersion.json) · [BibTeX](dispersion.bib) | [Reading record](../reviews/dispersion.md) |
 | 08 · Prescribing information variance at channel capacity | [PDF](laws.pdf) · [Full TeX](laws.tex) | [Metadata](laws.json) · [BibTeX](laws.bib) | [Reading record](../reviews/laws.md) |
 | 09 · Prescribing the capacity and optimal output field of a rational channel | [PDF](fields.pdf) · [Full TeX](fields.tex) | [Metadata](fields.json) · [BibTeX](fields.bib) | [Reading record](../reviews/fields.md) |
+| 10 · Simultaneous tensor cuts through logarithmic order | [PDF](coherent.pdf) · [Full TeX](coherent.tex) | [Metadata](coherent.json) · [BibTeX](coherent.bib) | [Reading record](../reviews/coherent.md) |
 
 ## What is checked
 
@@ -20,6 +21,7 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 * **Rectangles** has Lean proofs for the largest-area solution over integers and the corresponding Hamming optimum over any field. Limits for general matrices, the denominator results and the tensor applications have written proofs.
 * **Arrays** has a portable elementary proof of both constant factors, the general first-power obstruction and the exact minima at 7, 22 and 70 columns. The decreasing window uses a separate analytic estimate.
 * **Prescribed information variance** has a Lean proof of both directions of the interval classification, including positive channels. The general likelihood polytope converse and the arithmetic decision procedure are written.
+* **Simultaneous tensor cuts** gives joint bounds for arithmetic error and complex overlap through logarithmic order. Lean proves the finite shared-loss implication. The geometric, quantum and asymptotic arguments are written.
 * **Optimal output fields** includes an exact Lean proof for the nine-input example, a positive example and rational tests of the interpolation systems. The general realization theorem is a written proof.
 * **Binary information theory** has portable Lean results under the prime logarithm premise. See the [separate compiled applications](../docs/theorems.md#separate-upstream-checks) for the exact conclusions reached by connecting the upstream sources. Further results are labeled in the papers.
 * **Tree entanglement, GHZ fidelity and extremal variance** ask for numerical reproduction of the accompanying calculations. Their quantum and asymptotic statements are written proofs. Scalar and combinatorial Lean statements have their own entries.

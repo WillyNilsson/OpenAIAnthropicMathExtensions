@@ -21,6 +21,7 @@ def alphabet_window(limit):
                 powers.add(q)
                 q *= p
     values = sorted(powers)
+    exceptions = []
     best = Fraction(0)
     where = []
     second, at = Fraction(0), []
@@ -28,6 +29,8 @@ def alphabet_window(limit):
         q = values[bisect_left(values,x)]
         if q < x or 6*q > 7*x:
             raise AssertionError((x,q))
+        if 10*q>=11*x:
+            exceptions.append([x,q])
         ratio = Fraction(q,x)
         if x != 6:
             if ratio > second:
@@ -40,7 +43,7 @@ def alphabet_window(limit):
             where.append((x,q))
     if limit >= 20 and (second != Fraction(23,20) or at != [[20,23]]):
         raise AssertionError("unexpected second extremum")
-    return {"through":limit,"largest_factor":str(best),"where":[list(z) for z in where],
+    return {"at_least_11_over_10":exceptions,"through":limit,"largest_factor":str(best),"where":[list(z) for z in where],
             "excluding_six":str(second),"excluding_six_where":at}
 
 
@@ -142,6 +145,39 @@ def array(p,coeff):
             "hidden_columns":completion_checks(cols,q) if q<=9 else [0,0]}
 
 
+def nearfield():
+    """Order nine with a Frobenius twist. Include an incidence certificate
+    that the projective completion is not Desarguesian."""
+    q,add,mul = field(3,[1,0])
+    squares = {mul[i][i] for i in range(1,q)}
+    def act(a,y):
+        return mul[a][y if a in squares else mul[mul[y][y]][y]]
+    table = [[add[x][act(a,y)] for x in range(q) for y in range(q)] for a in range(q)]
+    table.append([y for x in range(q) for y in range(q)])
+    for c,d in combinations(table,2):
+        if len(set(zip(c,d)))!=q*q:
+            raise AssertionError("twisted columns")
+    def line(x,y):
+        result = [(j,c[x]) for j,c in enumerate(table) if c[x]==c[y]]
+        if len(result)!=1:
+            raise ValueError("two different points required")
+        return result[0]
+    def meet(l,r):
+        i,a = l
+        j,b = r
+        return next(x for x in range(q*q) if table[i][x]==a and table[j][x]==b)
+    first,second = [74,5,55],[37,6,12]
+    through = [line(a,b) for a,b in zip(first,second)]
+    cross = [meet(line(first[i],first[j]),line(second[i],second[j]))
+             for i,j in combinations(range(3),2)]
+    if not (len(set(through))==3 and all(table[i][0]==v for i,v in through)
+            and all(line(t[0],t[1])!=line(t[1],t[2]) for t in (first,second,cross))
+            and len(set([0]+first+second+cross))==10):
+        raise AssertionError("Desargues witness")
+    return {"hidden":completion_checks(table,q),"triangles":[first,second],
+            "crossings":cross,"through_origin":through}
+
+
 def order_four():
     """The two-omitted-column conclusion fails at q=4 for the cyclic law."""
     rows = list(range(16))
@@ -213,7 +249,7 @@ def run():
     data = [array(p,c) for p,c in examples]
     if pow(23,330,4*9*121)!=1 or pow(7,6,36)!=1:
         raise AssertionError("prime-power progression")
-    return {"periodic":periodic(),"order_four":order_four(),"window":alphabet_window(400_000),
+    return {"twisted_order_nine":nearfield(),"periodic":periodic(),"order_four":order_four(),"window":alphabet_window(400_000),
             "completion_tests":[sum(x["hidden_columns"][j] for x in data) for j in (0,1)], "certificate":cover_certificate(), "arrays":data,
             "coordinate_pairs":sum(z["pairs"] for z in data)}
 

@@ -31,3 +31,16 @@ The report suggested adding a second formal input from Dusart so the constant fa
 Codex also replaced the written determinant proof with a formal character-sum argument. The new proof starts at the bijections and covers the general first-power obstruction, the sharp case at 7 and both of Fable’s examples at 22 and 70.
 
 The request SHA-256 was `ec33c4c258bd8ae05611603c0089b3725fa26ebc9ba9ae15f16020aa208433e8`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 140d2bbd
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/140d2bbdcd6ed364b6e24dac92031f036273a681/notes/arrays.tex), its claim records and diagnostic code in [run 49117956805](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49117956805). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable recommended a sharper distinction between the elementary construction and the route through the Schoenfeld estimate. The supplied record was used to compare the function, strict inequality, threshold and direction of implication. The separately compiled proof links the precise input to the guarantee. The main constant factors have an independent portable proof. Reconstruction of this reading matched the request hash.
+
+* Fable proposed the gap dichotomy, including the examples at 69 and 77. We checked the proof, linked its density to the existing argument and added it. Its two-column step is a separate completion argument.
+* Extending the reviewer's short list of possible exceptional sizes, we reduced the supremum for all arrays after excluding seven columns to four alternatives. The reduction uses [Bruck’s completion result](https://doi.org/10.2140/pjm.1963.13.421) at deficiency three and [order-ten nonexistence](https://arxiv.org/abs/2012.04715). This does not claim to resolve the outstanding plane cases.
+* The requested test on a non-Desarguesian example now includes a direct certificate of a failure of Desargues' theorem in a twisted array over nine symbols. All ten single deletions and 45 pairs recovered the missing fibers. The computation does not establish a general completion theorem.
+* We moved the coherent-state application to the [tensor companion](../notes/coherent.tex), made the first-power restriction explicit and retained Dusart only where we need the sharper asymptotic cutoff.
+
+The request SHA-256 was `20183b73aff3cdbf894c732ad06d15f42d3cefb4ace30e7dfe69c8e8951439b0`. The GitHub archive for the round was artifact 16678888635, with SHA-256 `f5f8964a770f990aa90a99a5556fe1580cef2347e17c1d9592d38faa3bb39afd`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

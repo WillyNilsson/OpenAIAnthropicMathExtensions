@@ -29,7 +29,7 @@ ORIGINAL_COMMITS = ("a8351744","abc64d12","d9e0f280","bfed06f7",
 HISTORIC = 13_000_000
 POOL = r.LIMIT - HISTORIC
 MAX_ROUNDS = 35
-MAX_ARTICLES = 9
+MAX_ARTICLES = 10
 REVIEW_OUTPUT = 65_536
 MAX_COST = r.WINDOW*r.INPUT_PRICE + REVIEW_OUTPUT*r.OUTPUT_PRICE
 # Each known request is rounded up to whole cents with a further ten-cent margin.

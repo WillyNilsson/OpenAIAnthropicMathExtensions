@@ -11,6 +11,7 @@ import Extensions.Endpoints
 import Extensions.Entropy
 import Extensions.Fields
 import Extensions.Laws
+import Extensions.Minors
 import Extensions.OptimalZ
 import Extensions.Packing
 import Extensions.Partition
@@ -23,3 +24,4 @@ import Extensions.Representatives
 import Extensions.Six
 import Extensions.Tree
 import Extensions.Valuations
+import Extensions.Windows
