@@ -134,7 +134,8 @@ def main():
         for key in records:
             records[key]["pdf_sha256"] = sha(PUBLISHED / (key + ".pdf"))
         code = {k: sha(ROOT/k) for k in ("tools/preamble.tex", "tools/papers.py", "tools/evidence.py",
-                                        "research/registry.json", "docs/theorems.md", "research/expected.json")}
+                                        "research/registry.json", "docs/theorems.md", "research/expected.json",
+                                        "research/upstream.json")}
         proofs = hashlib.sha256("\n".join(sorted(k + "=" + v for k,v in data["lean"]["inputs"].items()))
                                 .encode()).hexdigest()
         manifest = {"schema": 1, "papers": records, "inputs": code, "lean_inputs_sha256": proofs}

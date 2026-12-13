@@ -53,6 +53,19 @@ class Records(unittest.TestCase):
         e.pins()
         self.assertTrue(e.modules())
 
+    def test_upstream_receipts(self):
+        examples = e.readj(e.ROOT/"research/upstream.json")
+        for key, item in examples.items():
+            with self.subTest(key=key):
+                e.verify_linked(key,item)
+                wrong = deepcopy(item)
+                wrong["audit"] += "unexpected"
+                with self.assertRaises(ValueError):
+                    e.verify_linked(key,wrong)
+                other = deepcopy(item)
+                other["inputs"][next(iter(other["inputs"]))] = "0"*64
+                self.assertFalse(e.verify_linked(key,other))
+
     def test_typesetting_guards(self):
         self.assertEqual(safe(r"50%_#"),r"50\%\_\#")
         with self.assertRaises(ValueError):

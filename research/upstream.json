@@ -1,0 +1,63 @@
+{
+  "primes": {
+    "title": "Sampling from two seed symbols",
+    "lean": "Lean 4.35.0",
+    "workflow": "prime-bridge",
+    "commit": "76575c5b6e756611bb64d08f85a56fa8541ed1bb",
+    "run": 49067763209,
+    "job": 150934012479,
+    "artifact_sha256": "dcf81f89e658ff2e8e670b2c84a79388c1d3e1e16e3814bc0e7def2a371a52c5",
+    "artifact_id": 16659872754,
+    "body_sha256": "629218eaee16f107a06b77143ce4450a5821c139582a82091996c2dfd59db7a3",
+    "checks": [
+      "riemannHypothesis",
+      "SchoenfeldRH.schoenfeldBoundStrict_iff_riemannHypothesis",
+      "CertifiedAlphabet.schoenfeld",
+      "CertifiedAlphabet.primePower",
+      "CertifiedAlphabet.explicitWindow",
+      "CertifiedAlphabet.generator"
+    ],
+    "inputs": {
+      ".github/workflows/prime-bridge.yml": "10c8a9bfdf5fd27be27787c91fe6141ff9acd7a1acd6285d4e308490c514d0ab",
+      "Extensions/Alphabets.lean": "cb1816466526a33fcdc533e450bb31699f07835c069fb9e4cd8d09d0b391e5f0",
+      "Extensions/Arrays.lean": "f45304dfd7ac49c069ba4634d3ea51b8ad20046335a6f82814314b3c9aeb86be",
+      "bridges/primes/CertifiedAlphabet.lean": "2c495e2720652c59278f8e1bf2adcb93b5867d7374d78c033b9d2a3ed9803c5b",
+      "bridges/primes/Check.lean": "0020c0596957d84999ce631cc07b2a14f62e583d219d2355334e4ef342b75b64",
+      "bridges/primes/lakefile.toml": "4ce7cdde1356a5875e37ebcccf0a963e83f7ff9e97525a128871500e10f594fe",
+      "bridges/primes/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "bridges/primes/run.sh": "ce28e5d391ce71eef37323b16090f8de6162033cc7759e614bc99e3ae109c426"
+    },
+    "audit": "CertifiedAlphabet.schoenfeld : Extensions.Alphabets.Schoenfeld\nCertifiedAlphabet.primePower (x : ℕ) (hx : 2 ≤ x) : ∃ q, IsPrimePow q ∧ x ≤ q ∧ 6 * q ≤ 7 * x\nCertifiedAlphabet.explicitWindow (x : ℝ) (hx : 256 ≤ x) :\n  ∃ q, IsPrimePow q ∧ x < ↑q ∧ ↑q ≤ x * (1 + Extensions.Alphabets.rho x) / (1 - Extensions.Alphabets.rho x)\nCertifiedAlphabet.generator (n : ℕ) (hn : 3 ≤ n) :\n  ∃ q,\n    IsPrimePow q ∧\n      n - 1 ≤ q ∧ 6 * q ≤ 7 * (n - 1) ∧ ∃ f, ∀ (i j : Fin n), i ≠ j → Function.Bijective fun x => (f x i, f x j)\nChecked riemannHypothesis via #[propext, Classical.choice, Quot.sound]\nChecked SchoenfeldRH.schoenfeldBoundStrict_iff_riemannHypothesis via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.schoenfeld via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.primePower via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.explicitWindow via #[propext, Classical.choice, Quot.sound]\nChecked CertifiedAlphabet.generator via #[propext, Classical.choice, Quot.sound]\nApplication replay passed\n"
+  },
+  "logarithms": {
+    "title": "Entropy and variance at one sixth",
+    "lean": "Lean 4.34.1",
+    "workflow": "logarithm-bridge",
+    "commit": "896d37385c62b0d8ce8096156f6c163db4793af1",
+    "run": 49068913327,
+    "job": 150937659544,
+    "artifact_sha256": "0ceb6096aa2c7d70d16b387022135b99c46e2ed15d924bcff36d14269a2ad171",
+    "artifact_id": 16658560494,
+    "body_sha256": "f37527729d7879ac140d2296a8f828ac978b628dd2bea72adaae6cf44934a0ab",
+    "checks": [
+      "OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs",
+      "LogApplication.transfer",
+      "LogApplication.input_from_source",
+      "LogApplication.oneSixth"
+    ],
+    "inputs": {
+      ".github/workflows/logarithm-bridge.yml": "700a727cf043aa17896257c989123bd09d3decc45ad33f438e700120280357ed",
+      "Extensions/Entropy.lean": "e9b1100950e7580dae657af5ffcf73c355f7900183a1c61e8187425908f97f03",
+      "bridges/logarithms/CertifiedEntropy.lean": "ac34b65d1d28448ad1d03caff4796491a5d7dea41aa36936e5b240c6a28b2ff7",
+      "bridges/logarithms/Check.lean": "c0f3625fa7523ad4707ae411fef51aae4ce179130b5885b38ab7ed3f0b211da9",
+      "bridges/logarithms/Input.lean": "5c9df04d776dc5ebd3bd15fc7c5d58182cda6a12c6322e36625547afad6ef35b",
+      "bridges/logarithms/lakefile.toml": "e96ff3abd35ca5fb23ac751a5583d06a3013bca51fbd0b3e22dfd1f2f18fb2e7",
+      "bridges/logarithms/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+      "bridges/logarithms/modules.txt": "f474353c751528f383b1fe4fd7e871e5ab7a1defe6e376cbe0d22956bd5cce6e",
+      "bridges/logarithms/revisions.json": "5c0dee886f094eb0056691db02d96d278ee07c696a90f0f92510834abe90d984",
+      "bridges/logarithms/run.sh": "7c82265a4de53a022250c43d6f9ecc05925d908fd6b083f36daeb6aa0d342a46",
+      "bridges/logarithms/sources.py": "a51ff9b09cab62577527e56d2b91853552e8c7e2e16736b4f32121de979a2c23"
+    },
+    "audit": "def Extensions.Entropy.info : ℝ → ℝ :=\nfun x => -Real.log x / Real.log 2\ndef Extensions.Entropy.mean : ℝ → ℝ :=\nfun p => p * Extensions.Entropy.info p + (1 - p) * Extensions.Entropy.info (1 - p)\ndef Extensions.Entropy.variance : ℝ → ℝ :=\nfun p =>\n  p * (Extensions.Entropy.info p - Extensions.Entropy.mean p) ^ 2 +\n    (1 - p) * (Extensions.Entropy.info (1 - p) - Extensions.Entropy.mean p) ^ 2\nLogApplication.oneSixth :\n  AlgebraicIndependent ↥(algebraicClosure ℚ ℂ) fun i =>\n    if i = true then ↑(Extensions.Entropy.variance (1 / 6)) else ↑(Extensions.Entropy.mean (1 / 6))\nChecked OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.transfer via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.input_from_source via #[propext, Classical.choice, Quot.sound]\nChecked LogApplication.oneSixth via #[propext, Classical.choice, Quot.sound]\nApplication replay passed\n"
+  }
+}

@@ -4,6 +4,15 @@
 
 Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
 
+## Two applications checked with their dependencies
+
+| Conclusion | Source build and result |
+|:--|:--|
+| For every integer n ≥ 3 there is a pairwise-independent sampler on q symbols using two uniform seed symbols with n−1 ≤ q ≤ 7(n−1)/6. | [Prime-power and sampler proof](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49067763209) · [source](bridges/primes/CertifiedAlphabet.lean) |
+| The entropy and information variance of a Bernoulli(1/6) law in bits are algebraically independent over the algebraic numbers. | [Logarithm and entropy proof](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49068913327) · [source](bridges/logarithms/CertifiedEntropy.lean) |
+
+Both runs compiled the relevant upstream proofs and replayed our application modules against their compiled imports. The [audits](docs/theorems.md#separate-upstream-checks) list only the standard axioms. The sharpness argument at order six and the broader channel classification are separate written proofs.
+
 ## Read the notes
 
 | Note | Question | Materials |
@@ -13,7 +22,7 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 | 03 · [Packing trees when each resource offers a choice of pairs](papers/ports.pdf) | Can every ordinary terminal cut be satisfied one at a time, yet the joint packing still fail? | [TeX](notes/ports.tex) · [Lean](Extensions/Partition.lean) · [Checks](diagnostics/ports.py) |
 | 04 · [Rank with unrestricted divisible errors](papers/rectangles.pdf) | Can large multiples of a modulus conceal a low-rank approximation? What changes if we allow a denominator? | [TeX](notes/rectangles.tex) · [Lean](Extensions/Rectangle.lean) · [Checks](diagnostics/rectangles.py) · [Reading record](reviews/rectangles.md) |
 | 05 · [The alphabet cost of pairwise independence](papers/arrays.pdf) | How large an alphabet suffices to generate many pairwise independent samples from two symbols? | [TeX](notes/arrays.tex) · [Upstream proof build](bridges/primes) · [Checks](diagnostics/arrays.py) |
-| 06 · [Algebraic relations in binary information theory](papers/entropy.pdf) | When can entropy and variance satisfy a polynomial equation, and what happens to optimized channels? | [TeX](notes/entropy.tex) · [Lean](Extensions/Entropy.lean) · [Upstream proof build](bridges/logarithms) · [Checks](diagnostics/entropy.py) |
+| 06 · [Algebraic relations in binary information theory](papers/entropy.pdf) | When can entropy and variance satisfy a polynomial equation, and what happens to optimized channels? | [TeX](notes/entropy.tex) · [Lean](Extensions/Entropy.lean) · [Upstream proof build](bridges/logarithms) · [Checks](diagnostics/entropy.py) · [Reading record](reviews/entropy.md) |
 
 **A fully formalized result.** For a zero-one matrix made of rectangles disjoint in both rows and columns, adding unrestricted multiples of an integer modulus does not improve the optimal squared error of a rank-constrained integer approximation. See [the precise Lean statement](docs/theorems.md#claim-integral-optimum). This extends a matrix question in OpenAI’s [Arithmetic tensor geometry](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L518). The denominator bound and the joint limit are partly formalized.
 

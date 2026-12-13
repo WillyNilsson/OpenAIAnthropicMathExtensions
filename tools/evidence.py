@@ -166,6 +166,31 @@ def validate(book, audit, notes, checks):
     require(all(k in covered or c["kind"] == "lean" for k,c in claims.items()), "Orphaned research claim")
 
 
+def verify_linked(suite, item):
+    """Tie an archived replay transcript to the exact sources that were run."""
+    require(SHORT_ID.fullmatch(suite) and SHORT_ID.fullmatch(item["workflow"]), "Invalid bridge")
+    require(SHA.fullmatch(item["commit"]) and type(item["run"]) is int and
+            type(item["job"]) is int and type(item["artifact_id"]) is int,
+            "Invalid source run metadata")
+    require(re.fullmatch("[0-9a-f]{64}",item["artifact_sha256"]), "Invalid artifact digest")
+    content = item["audit"]
+    require(hashlib.sha256(content.encode()).hexdigest() == item["body_sha256"],
+            "Archived transcript digest mismatch")
+    lines = content.strip().splitlines()
+    require(lines[-1] == "Application replay passed", "No successful application replay")
+    recorded = [s for s in lines if s.startswith("Checked ")]
+    expected = ["Checked " + k + " via #[propext, Classical.choice, Quot.sound]" for k in item["checks"]]
+    require(expected and expected == recorded, "Upstream axiom list mismatch")
+    inputs = item["inputs"]
+    paths = {p.relative_to(ROOT).as_posix() for p in (ROOT/"bridges"/suite).glob("*")
+             if p.is_file() and p.name != "README.md"}
+    paths.add(".github/workflows/" + item["workflow"] + ".yml")
+    paths.update(k for k in inputs if re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",k))
+    require(paths == inputs.keys() and any(k.startswith("Extensions/") for k in paths),
+            "Incomplete source inventory")
+    return all((ROOT/k).is_file() and sha(ROOT/k)==v for k,v in inputs.items())
+
+
 def collect():
     book = readj(ROOT/"research/registry.json")
     checked, audit = validated_audit()
@@ -176,7 +201,10 @@ def collect():
     toolchain, packages = pins()
     rev = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip()
     require(SHA.fullmatch(rev), "Invalid revision")
-    return {"base_commit": rev, "toolchain": toolchain, "revisions": packages,
+    linked = readj(ROOT/"research/upstream.json")
+    for key, evidence in linked.items():
+        evidence["same_sources"] = verify_linked(key, evidence)
+    return {"base_commit": rev, "toolchain": toolchain, "revisions": packages, "linked": linked,
             "lean": checked, "audit": audit, "registry": book, "diagnostics_sha256": sha(actual),
             "sources": {p.stem: sha(p) for p in files}}
 
@@ -193,6 +221,20 @@ def index(data):
           "| Research question or statement | Evidence |", "|:--|:--|"]
     for k, c in claims.items():
         md.append(f'| [{c["title"]}](#claim-{k}) | {STATUSES[c["kind"]]} |')
+    md += ["", "## Separate upstream checks", "",
+           "Each source build compiled the pinned imported proofs, inspected the axioms of the listed results "
+           "and replayed the application modules against their compiled imports. These are additional runs, "
+           "outside the portable theorem count. The [archived records](../research/upstream.json) include "
+           "the artifact and log hashes. Regular CI checks the records and compares their source hashes "
+           "with the current files. Only a new upstream run repeats the upstream build."]
+    repo = "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions"
+    for suite, item in data["linked"].items():
+        state = "Verified on matching sources" if item["same_sources"] else "Historical result, inputs changed"
+        link = f'{repo}/actions/runs/{item["run"]}/job/{item["job"]}'
+        md += ["", "### " + item["title"], "",
+               f'**{state}** · {item["lean"]} · [Run {item["run"]}]({link}) · '
+               f'[Source at {item["commit"][:10]}]({repo}/tree/{item["commit"]}/bridges/{suite})',
+               "", "```text", item["audit"].strip(), "```"]
     for k, c in claims.items():
         md += ["", f'<a id="claim-{k}"></a>', "", "## " + c["title"], "",
                f'**{STATUSES[c["kind"]]}**', "", c["scope"]]

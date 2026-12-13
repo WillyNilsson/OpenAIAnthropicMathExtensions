@@ -1,11 +1,12 @@
 \begin{abstract}
 Does knowing the entropy of a coin impose a polynomial equation on its
-information variance? Using recent logarithm independence results we
-classify the exceptions for rational coins. We then classify algebraic
-relations between capacity, dispersion and the optimizing input of a
-binary Z-channel with algebraic transition probability. In the irrational
-case we use the stronger complex Schanuel bound. We exhibit an infinite
-family whose triples are jointly algebraically independent. The finite
+information variance? From an explicit logarithm independence hypothesis
+we classify the exceptions for rational coins. We also study capacity,
+dispersion and the optimizing input of a binary Z-channel with algebraic
+transition probability. For irrational parameters and an infinite family
+of jointly independent triples we use the real case of the Schanuel bound.
+For the $1/6$ coin we separately checked the full implication with the
+upstream prime-logarithm proof in Lean. The finite
 calculations test identities and rational ranks. They cannot detect
 transcendence numerically.
 \end{abstract}
@@ -16,7 +17,9 @@ Write $K=\overline{\mathbb Q}\subset\mathbb C$. Algebraic independence
 means that no nonzero polynomial with coefficients in $K$ vanishes on
 the tuple. Transcendence degree is also over $K$. Write $\log$ for
 base two and $\ln$ for natural logarithms. We use two distinct external
-inputs, with the smaller one sufficient for most rational examples.
+inputs. The coin classification uses only prime logarithms. For rational
+Z-channel parameters the argument also uses logarithms of other positive
+algebraic numbers.
 \begin{description}
 \item[(L)] A rationally linearly independent list of real logarithms of
 positive algebraic numbers is algebraically independent over $K$.
@@ -98,8 +101,10 @@ gives the displayed relations. In both degree-one rows the entropy
 has nonzero linear part.
 \end{proof}
 
-For the first independent example in increasing denominator,
-$p=1/6$, we obtain
+Under (L) the first independent example in increasing denominator
+with $p\le1/2$ is $2/5$. The columns for three and five are
+$(-3,1)$ and $(5,0)$, with determinant $-5$. The first such example
+with numerator one is $p=1/6$. Here
 \[
                H=1+\log3-\tfrac56\log5,\qquad
                V=\tfrac5{36}(\log5)^2.
@@ -148,7 +153,7 @@ vanishes. This proves optimality and the capacity formula. The second
 moment is $w_*(b+a\beta^2)(\log b)^2$, giving \eqref{z}.
 
 \begin{theorem}[Algebraic transition probabilities]\label{zclass}
-Let $a$ be algebraic. Assume (L) for rational $a$ and (S) otherwise.
+Let $a\in(0,1)$ be algebraic. Assume (L) for rational $a$ and (S) otherwise.
 The capacity $C$ is transcendental in all cases. The pair $C,V_Z$
 is algebraically independent except when $b=2^{-m}$ for a positive
 integer $m$. In that case $V_Z$ is algebraic. More precisely,
@@ -319,9 +324,12 @@ algebraic parameters. These are consistency checks only.
 
 The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/bridges/logarithms}
 {source composition} targets the $1/6$ result with the prime
-logarithms. Its status is recorded independently. The Z-channel
-classification and the infinite family are written deductions using
-the indicated inputs. They do not appear in the upstream proof. In
+logarithms. The
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49068913327}
+{combined Lean 4.34.1 build} proved the claim at $1/6$ with only the
+three standard axioms and replayed the application against its compiled
+imports. The Z-channel classification and the infinite family are
+written deductions using the indicated inputs. In
 particular, statistical independence of random variables is distinct
 from algebraic independence of real constants. The latter is the
 subject of this paper.

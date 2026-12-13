@@ -54,6 +54,55 @@ The [workflow](../.github/workflows/verify.yml) publishes the input hashes, stat
 | [Complete case split for algebraic Z-channel parameters](#claim-zchannel) | Conditional |
 | [Joint independence of the prime-indexed Z-channel triples](#claim-zfamily) | Conditional |
 
+## Separate upstream checks
+
+Each source build compiled the pinned imported proofs, inspected the axioms of the listed results and replayed the application modules against their compiled imports. These are additional runs, outside the portable theorem count. The [archived records](../research/upstream.json) include the artifact and log hashes. Regular CI checks the records and compares their source hashes with the current files. Only a new upstream run repeats the upstream build.
+
+### Sampling from two seed symbols
+
+**Verified on matching sources** · Lean 4.35.0 · [Run 49067763209](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49067763209/job/150934012479) · [Source at 76575c5b6e](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/76575c5b6e756611bb64d08f85a56fa8541ed1bb/bridges/primes)
+
+```text
+CertifiedAlphabet.schoenfeld : Extensions.Alphabets.Schoenfeld
+CertifiedAlphabet.primePower (x : ℕ) (hx : 2 ≤ x) : ∃ q, IsPrimePow q ∧ x ≤ q ∧ 6 * q ≤ 7 * x
+CertifiedAlphabet.explicitWindow (x : ℝ) (hx : 256 ≤ x) :
+  ∃ q, IsPrimePow q ∧ x < ↑q ∧ ↑q ≤ x * (1 + Extensions.Alphabets.rho x) / (1 - Extensions.Alphabets.rho x)
+CertifiedAlphabet.generator (n : ℕ) (hn : 3 ≤ n) :
+  ∃ q,
+    IsPrimePow q ∧
+      n - 1 ≤ q ∧ 6 * q ≤ 7 * (n - 1) ∧ ∃ f, ∀ (i j : Fin n), i ≠ j → Function.Bijective fun x => (f x i, f x j)
+Checked riemannHypothesis via #[propext, Classical.choice, Quot.sound]
+Checked SchoenfeldRH.schoenfeldBoundStrict_iff_riemannHypothesis via #[propext, Classical.choice, Quot.sound]
+Checked CertifiedAlphabet.schoenfeld via #[propext, Classical.choice, Quot.sound]
+Checked CertifiedAlphabet.primePower via #[propext, Classical.choice, Quot.sound]
+Checked CertifiedAlphabet.explicitWindow via #[propext, Classical.choice, Quot.sound]
+Checked CertifiedAlphabet.generator via #[propext, Classical.choice, Quot.sound]
+Application replay passed
+```
+
+### Entropy and variance at one sixth
+
+**Verified on matching sources** · Lean 4.34.1 · [Run 49068913327](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49068913327/job/150937659544) · [Source at 896d37385c](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/896d37385c62b0d8ce8096156f6c163db4793af1/bridges/logarithms)
+
+```text
+def Extensions.Entropy.info : ℝ → ℝ :=
+fun x => -Real.log x / Real.log 2
+def Extensions.Entropy.mean : ℝ → ℝ :=
+fun p => p * Extensions.Entropy.info p + (1 - p) * Extensions.Entropy.info (1 - p)
+def Extensions.Entropy.variance : ℝ → ℝ :=
+fun p =>
+  p * (Extensions.Entropy.info p - Extensions.Entropy.mean p) ^ 2 +
+    (1 - p) * (Extensions.Entropy.info (1 - p) - Extensions.Entropy.mean p) ^ 2
+LogApplication.oneSixth :
+  AlgebraicIndependent ↥(algebraicClosure ℚ ℂ) fun i =>
+    if i = true then ↑(Extensions.Entropy.variance (1 / 6)) else ↑(Extensions.Entropy.mean (1 / 6))
+Checked OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs via #[propext, Classical.choice, Quot.sound]
+Checked LogApplication.transfer via #[propext, Classical.choice, Quot.sound]
+Checked LogApplication.input_from_source via #[propext, Classical.choice, Quot.sound]
+Checked LogApplication.oneSixth via #[propext, Classical.choice, Quot.sound]
+Application replay passed
+```
+
 <a id="claim-packing"></a>
 
 ## Weak duality and exact slack for finite weighted inequalities

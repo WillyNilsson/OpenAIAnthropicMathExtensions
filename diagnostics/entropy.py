@@ -135,9 +135,14 @@ def run():
     # Two distinct exceptional curves H, V and one fully independent pair.
     if [rank(coordinates(1,d-1)) for d in (2,3,4,5,6)] != [0,1,1,1,2]:
         raise AssertionError("small cases")
+    first = [(u,n) for n in range(2,7) for u in range(1,n//2+1)
+             if gcd(u,n)==1 and rank(coordinates(u,n-u))==2]
+    if first != [(2,5),(1,6)]:
+        raise AssertionError("smallest rank-two cases by denominator")
     if F(5,6)*(1-F(5,6)) != F(5,36):
         raise AssertionError("variance coefficient")
-    return {"bernoulli":bernoulli(512),"rational_z":rational_z(256),
+    return {"bernoulli":bernoulli(512),"first_rank_two":[list(e) for e in first],
+            "rational_z":rational_z(256),
             "z_information_density":z_numerics()}
 
 
