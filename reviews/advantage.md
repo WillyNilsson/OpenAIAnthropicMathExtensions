@@ -62,3 +62,23 @@ Astra's completed request had SHA-256 `1e885ec1b31af227316e6ff8c1d9ac4477638e028
 Codex developed a reverse-measurement proof of necessity for local commutation forms. Astra independently proposed necessity via stabilizer Choi vectors and contributed the argument from intersection codimension to an exact fidelity formula. Codex reworked the shortening argument one hyperplane at a time and implemented both algebraic steps in Lean. The local restriction lemma for perfect keys, the crossed seven-site example and its strict stabilizer bound were developed by Codex. The newly added arguments were outside the two inputs in this round.
 
 The Fable request SHA-256 was `5bcffa93d66100d39a625e2a4558a0cf831f06a53d39e042cdf24a5c5d93084e`. The GitHub archive for the round was artifact 16691476082, with SHA-256 `e9578af63f7a661c4e3601fcfdbd197effa0304ab3c7ec427c21efd7334d68dd`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 46076d8a
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/46076d8a5777b2e0bcf186c04b7e6888372fb83d/notes/advantage.tex), its claim records and diagnostic code in [run 49151452588](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49151452588). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Both models read the exact stabilizer test, the seven-site perfect-output obstruction and the preliminary stabilizer upper bound 55/14. Each found the principal proof sound on the supplied evidence. We specified that the heralding flag is public, made the whole-bit inference explicit after a deletion, and supplied the imported two-helper claim in later input packets. The lattice denominator bounds for seven, eight and nine helpers follow from the three column groups and Claude's refinement. They do not assert sharpness at these helper counts.
+
+### Independent GPT-6.3 Astra reading
+
+Astra's completed request had SHA-256 `7efb0de9667d8350098d16e34bd6af3af3632cb560a2dbaa5c6482a47cafc755`. The [paired workflow](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49151452588) recorded the common digest `cf3e3f3a12815721e963f67ed92fd067248f8d16808151bac3afeb43fb18d9e4` in artifact 16691663230, SHA-256 `3ff43bf1ad766164ef802189abb78370c9422675625d103bf31a53828cd792bf`. The two receipts matched. Astra introduced physical symplectic ports and a Lagrangian extension of the logical checks. This gave a proposed stronger 31/8 bound. Astra also suggested varying the lower bridge and testing the case one Bell pair short of full teleportation.
+
+### Subsequent sharpening
+
+Codex represented each physical bundle with minimal rank, tracked the projected support of lost checks across two cuts together, and found the additional joint dimension inequality. The new upper bound is attained by separating the inventory into four-copy tree plans and whole coherent blocks. For the original crossing this gives 23/6 exactly within the stabilizer class. The revised manuscript gives an integer formula at every bridge budget. The two reports above predate this last calculation.
+
+The Fable request SHA-256 was `e3614dd79994cf829945927a857c7949c66416e9e4b30bc3d2f1e01780c132f9`. The GitHub archive for the round was artifact 16692745858, with SHA-256 `3199c50b9912c12abd419e9791d175439d14f784fe3622d602bdeddbc508cc4b`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+### Additional arguments prepared for another reading
+
+Codex added the unrestricted logarithmic loss after working on the crossing proof. This uses a polynomial in a reduced state and an operator-norm estimate on a different flattening. A random phase comparison originally used in the key converse led to a general helper erasure protocol. [Sun, Lemma 3](https://arxiv.org/pdf/2611.32886#page=11) supplies the all-recipient erasure and exact all-recipient equivalence. The additional protocol deals with nonrecipients, and the tetrahedral example tests the full-size distinction. These extensions were outside the earlier inputs.

@@ -7,7 +7,7 @@ import random
 import sys
 import stim
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from diagnostics.advantage import triangular_protocol
+from diagnostics.advantage import crossed_protocol, triangular_protocol
 
 
 def ensure(ok,why):
@@ -18,6 +18,16 @@ def ensure(ok,why):
 def simulate(m,samples):
     graph = triangular_protocol(m,emit=True)
     k = 2*(3*((2*m+1)//3)-m+1)
+    terminals = [tuple(m*int(i==corner) for i in range(3)) for corner in range(3)]
+    return dict(m=m,**run(graph,k,terminals,samples))
+
+
+def simulate_cross(b,w,samples):
+    k,graph = crossed_protocol(b,w)
+    return dict(copies=b,bridge=w,**run(graph,k,list(range(3)),samples))
+
+
+def run(graph,k,terminals,samples):
     checks = 3*k
     pairs = sum(len(labels) for cap,labels in graph.values())
     qubits = 2*(pairs+checks)
@@ -37,7 +47,7 @@ def simulate(m,samples):
             j += 1
     outputs = {}
     for corner in range(3):
-        v = tuple(m*int(i==corner) for i in range(3))
+        v = terminals[corner]
         for bit in range(k):
             # X X X, then Z on corners 1 and 2, then Z on 0 and 2.
             z = (int(corner!=0)<<(k+bit)) | (int(corner!=1)<<(2*k+bit))
@@ -96,7 +106,7 @@ def simulate(m,samples):
                 else:
                     sim.x(outputs[0,row-2*k])
         ensure(all(sim.peek_observable_expectation(op)==1 for op in targets),"not GHZ")
-    return dict(m=m,sites=len(local),qubits=qubits,checks=checks,
+    return dict(GHZ=k,sites=len(local),qubits=qubits,checks=checks,
                 measured=len(measures),coherent=samples-samples//3,keys=samples//3,
                 corrections=corrections)
 
@@ -105,6 +115,14 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--size",type=int,default=6)
     parser.add_argument("--samples",type=int,default=18)
+    parser.add_argument("--cross",type=int,nargs=2,metavar=("COPIES","BRIDGE"),
+                        help="simulate the crossed network instead of the lattice")
     args = parser.parse_args()
     ensure(2<=args.size<=24 and 1<=args.samples<=1000,"range")
-    print("Stim",stim.__version__,simulate(args.size,args.samples))
+    if args.cross is not None:
+        b,w = args.cross
+        ensure(1<=b<=20 and 0<=w<=80,"crossed range")
+        result = simulate_cross(b,w,args.samples)
+    else:
+        result = simulate(args.size,args.samples)
+    print("Stim",stim.__version__,result)

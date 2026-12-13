@@ -167,7 +167,7 @@ def packet_list(spec):
     for name in selected(spec,book["papers"]):
         item = book["papers"][name]
         record = manifest["papers"][name]
-        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],120_000)
+        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],144_000)
         modules = {}
         for file,digest in record["modules"].items():
             require(re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",file), "Invalid formal source path")
@@ -177,7 +177,9 @@ def packet_list(spec):
             path = "Extensions/Duo.lean"
             modules[path] = checked_text(ROOT/path,manifest["papers"]["ports"]["modules"][path],80_000)
         evidence = []
-        for claim in item["claims"]:
+        # Include the imported two-helper theorem with its audited type.
+        imports = ["duo"] if name=="advantage" else []
+        for claim in dict.fromkeys(item["claims"] + imports):
             section = '<a id="claim-' + claim + '"></a>'
             require(section in index, "Missing claim index")
             evidence.append(index.split(section,1)[1].split('<a id="claim-',1)[0].strip())

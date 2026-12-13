@@ -815,7 +815,7 @@ def independent_coupling():
     return sum(z.values())
 
 
-def crossed_network():
+def crossed_blocks():
     """Seven sites with three crossed helper cuts. Helpers have
     labels 3=p, 4=q, 5=r, 6=s. The split helper is the old H0."""
     inventory = {(0,5):2,(0,6):2,(1,6):2,(1,4):2,(2,3):2,(2,5):2,
@@ -834,14 +834,15 @@ def crossed_network():
         if i!=0:
             return 5 if i==1 else 6
         return 3 if v in (2,6) else 4
-    yields = []
+    blocks = []
     for n in range(1,5):
         used = Counter()
         requests = [int(i<n-1) for i in T]
-        packed = 0
+        packed = []
         for i in T:
             j,l = [u for u in T if u!=i]
-            choices = [j]*min(n,1+requests[j]) + [l]*max(0,n-1-requests[j])
+            count = n-1-requests[l]
+            choices = [j]*count+[l]*(n-count)
             for arm in [None]*requests[i]+choices:
                 raw = [(j,endpoint(l,j)),(l,endpoint(j,l))]
                 if arm is None:
@@ -859,12 +860,101 @@ def crossed_network():
                             seen.update(e)
                 require(len(nodes)==len(raw)+1 and nodes==seen and set(T)<=nodes,"tree")
                 used.update(tuple(sorted(e)) for e in raw)
-                packed += 1
+                packed.append([tuple(sorted(e)) for e in raw])
         require(all(count<=n*inventory[e] for e,count in used.items()),"tree budget")
-        require(packed==4*n-1,"tree count")
-        yields.append([n,packed,used[3,4]])
-    return {"two":min(pairs),"three":min(triples0),"tested":len(pairs)+len(triples0),
-            "yields":yields}
+        require(len(packed)==4*n-1 and used[3,4]==2*(n-1),"tree count")
+        blocks.append(packed)
+    return inventory,blocks
+
+
+def crossed_counts(b,w):
+    require(type(b) is int and type(w) is int and b>=1 and w>=0,"crossed budgets")
+    k = min(4*b,(6*b+w)//2,(21*b+w)//6)
+    if 4*k>=15*b:
+        d = 4*b-k
+        return k, b-4*d, [4]*d
+    total = 4*b-k
+    left = b-total
+    return k,0,[1+min(3,max(0,left-3*i)) for i in range(total)]
+
+
+def crossed_protocol(b,w):
+    """Produce actual binary edge labels in the same format as the grid."""
+    inventory,blocks = crossed_blocks()
+    k,full,trees = crossed_counts(b,w)
+    data = {edge:(c*b if edge!=(3,4) else w,[]) for edge,c in inventory.items()}
+    at = 0
+    # Embed each small check register into the common 3*k label space.
+    def lift(x,width):
+        return sum(((x>>(j*width))&((1<<width)-1))<<(k*j+at) for j in T)
+    def unit(v):
+        return v.index(2) if 2 in v else (3,5,6)[v.index(0)]
+    original = triangular_protocol(2,emit=True)
+    for _ in range(full):
+        for (u,v),(_,labels) in original.items():
+            i,j = sorted([unit(u),unit(v)])
+            # Split the old H0 into p (C,s) and q (B,r).
+            bridge = (i,j) in ((2,3),(3,6))
+            if i==3 and j==5:
+                i = 4
+            if (i,j)==(1,3):
+                j = 4
+            for x,z in labels:
+                row = lift(x,4),lift(z,4)
+                data[i,j][1].append(row)
+                if bridge:
+                    data[3,4][1].append(row)
+        at += 4
+    for size in trees:
+        for tree in blocks[size-1]:
+            for edge in tree:
+                side = {edge[0]}
+                for _ in tree:
+                    for e in tree:
+                        if e!=edge and side&set(e):
+                            side.update(e)
+                z = bxor((4,2,6)[i] for i in T if i in side)
+                require(z!=0,"redundant tree link")
+                data[edge][1].append((lift(1,1),lift(z,1)))
+            at += 1
+    require(at==k and all(len(rows)<=cap for cap,rows in data.values()),"allocation")
+    for v in range(7):
+        total = (0,)*(3*k)
+        for edge,(_,rows) in data.items():
+            if v in edge:
+                for x,z in rows:
+                    total = plus_form(total,simple_form(x,z,3*k))
+        if v<3:
+            for i in range(k):
+                total = plus_form(total,simple_form(1<<i,bxor(1<<(k+h*k+i)
+                                  for h in (0,1) if h!=v),3*k))
+        require(not any(total),"incorrect local form")
+    return k,data
+
+
+def crossed_network():
+    inventory,blocks = crossed_blocks()
+    checked = 0
+    tests = []
+    cuts = [(max(t),t+w) for t in ((0,0,1),(0,1,0),(1,0,0),(0,1,2))
+            for w in product(range(max(t)+1),repeat=4)]
+    for b in range(1,21):
+        for w in range(3*b+2):
+            k,full,plans = crossed_counts(b,w)
+            require(full>=0 and all(1<=n<=4 for n in plans) and
+                    full+sum(plans)==b and 3*full+sum(2*(n-1) for n in plans)<=w
+                    and k==4*full+sum(len(blocks[n-1]) for n in plans),"resource identity")
+            value = min(2*sum(w if (i,j)==(3,4) else count*b
+                              for (i,j),count in inventory.items() if p[i]!=p[j])//d
+                        for d,p in cuts)
+            require(value==min(8*b,6*b+w),"ordinary bound")
+            if w==3*b-1:
+                require(k==4*b-1,"last missing pair")
+            checked += 1
+    for b,w in ((1,0),(2,2),(4,6),(6,12),(8,16),(8,18),(9,26),(10,30)):
+        k,network = crossed_protocol(b,w)
+        tests.append([b,w,k,len(network[3,4][1])])
+    return {"cuts":len(cuts),"checked":checked,"circuits":tests}
 
 
 def run():
