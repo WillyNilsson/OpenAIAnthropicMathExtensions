@@ -104,7 +104,8 @@ def checked_text(path: Path, expected=None, limit=120_000):
 
 def selected(spec, names):
     ids = list(names) if spec == "all" else spec.split("-and-")
-    require(0 < len(ids) <= MAX_ARTICLES and len(set(ids)) == len(ids), "Invalid paper count")
+    require(ids and (spec=="all" or len(ids)<=MAX_ARTICLES)
+            and len(set(ids))==len(ids), "Invalid paper count")
     require(all(r.TOPIC.fullmatch(s) and s in names for s in ids), "Unknown paper")
     return ids
 
@@ -450,6 +451,8 @@ def main():
                 print(json.dumps({k:data[k] for k in ("research_context","bibliography","upstream_ledger")
                                   if k in data},ensure_ascii=False,indent=2))
         return
+    require(args.papers!="all" and 1<=len(packets)<=MAX_ARTICLES,
+            "Select explicit articles before a live call")
     if args.stage=="reserve":
         receipt=open_round(os.environ,now())
         output("receipt",receipt)

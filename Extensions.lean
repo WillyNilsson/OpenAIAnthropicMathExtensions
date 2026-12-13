@@ -1,6 +1,7 @@
 import Extensions.Advantage
 import Extensions.Alphabets
 import Extensions.Arrays
+import Extensions.Assistance
 import Extensions.Binary
 import Extensions.Certificate
 import Extensions.Circuit
