@@ -29,8 +29,9 @@ ORIGINAL_COMMITS = ("a8351744","abc64d12","d9e0f280","bfed06f7",
 HISTORIC = 13_000_000
 POOL = r.LIMIT - HISTORIC
 MAX_ROUNDS = 35
-MAX_ARTICLES = 8
-MAX_COST = r.WINDOW*r.INPUT_PRICE + r.LONG_OUTPUT*r.OUTPUT_PRICE
+MAX_ARTICLES = 9
+REVIEW_OUTPUT = 65_536
+MAX_COST = r.WINDOW*r.INPUT_PRICE + REVIEW_OUTPUT*r.OUTPUT_PRICE
 # Each known request is rounded up to whole cents with a further ten-cent margin.
 BUFFER = 100_000
 MAX_HOLD = ((MAX_COST+9999)//10000)*10000 + BUFFER
@@ -72,7 +73,7 @@ source-composition builds. A repository replay is scoped to the targets it build
 A Python reproduction is evidence for its computed quantities only. A model comment
 cannot confer proof status. Do not optimize a score or manufacture an apparent priority.
 
-Return plain text, at most 1800 words, in these six sections. Keep enough of the 32768
+Return plain text, at most 1800 words, in these six sections. Keep enough of the 65536
 generated tokens for the complete answer.
 1. Recommendation. Ready for preflight, revise, or hold. Identify the strongest single
 defensible article, and whether to narrow or combine it with its closest companion.
@@ -193,15 +194,15 @@ def packet_list(spec):
         if "reading_record_sha256" in record:
             data["prior_decisions"] = checked_text(ROOT/"reviews"/(name+".md"),
                                                    record["reading_record_sha256"],35_000)
-        suite = {"entropy":"logarithms","arrays":"primes","laws":"logarithms"}.get(name)
+        suite = {"entropy":"logarithms","arrays":"primes","laws":"logarithms","fields":"logarithms"}.get(name)
         if suite:
             data["upstream_ledger"] = composition(suite,linked)
         blob = json.dumps(data,ensure_ascii=False,sort_keys=True)
         require(len(blob.encode())<=370_000, "Packet exceeds public material limit")
         require(not any(s in blob for s in ("sk-ant-","ghp_","github_pat_","PRIVATE KEY")),
                 "Potential credential in a public source")
-        request = {"model":r.MODEL, "max_tokens":r.LONG_OUTPUT, "service_tier":"standard_only",
-                   "output_config":{"effort":"low"}, "system":SYSTEM,
+        request = {"model":r.MODEL, "max_tokens":REVIEW_OUTPUT, "service_tier":"standard_only",
+                   "output_config":{"effort":"high"}, "stream":True, "system":SYSTEM,
                    "messages":[{"role":"user","content":blob}]}
         requests.append((name,request))
     return requests
@@ -212,7 +213,7 @@ def context(env,now):
     require(r.SLOTS == 11 and ORIGINAL == 8 and POOL==86_000_000 and
             r.RESERVE+sum(x[1] for x in PRIOR)+len(PRIOR)*BUFFER <= HISTORIC and
             HISTORIC + POOL == r.LIMIT == 99_000_000, "Changed review allocation")
-    require(MAX_COST==9_699_328 and r.MODEL=="claude-fable-5-2", "Recheck price sheet")
+    require(MAX_COST==11_010_048 and r.MODEL=="claude-fable-5-2", "Recheck price sheet")
     require(re.fullmatch(r"[1-9]\d{0,19}",env.get("GITHUB_RUN_ID","")), "Missing workflow run")
     return env["GITHUB_SHA"]
 
@@ -314,7 +315,72 @@ def settle(env,now,reader=read_tags,writer=create):
             "Unsupported settlement")
     writer(env,f"edition-{n:02d}-charged-{amount}")
 
-def perform(env, packets, save, now, transport=r.post_json):
+def read_message(events):
+    """Retain the public answer and cumulative usage, never reasoning or raw events."""
+    model = reason = None
+    usage = {}
+    text, active = [], set()
+    total = 0
+    final_usage = False
+    for raw in events:
+        total += len(raw)
+        require(total<=32_000_000 and len(raw)<=8_000_000, "Stream size limit")
+        if not raw.startswith(b"data:"):
+            continue
+        msg=json.loads(raw[5:])
+        typ=msg.get("type")
+        require(typ!="error", "Provider reported a stream error. No retry.")
+        if typ=="message_start":
+            item=msg["message"]
+            require(model is None and item["model"]==r.MODEL and not item["content"],"Invalid start")
+            model=item["model"]
+            usage.update(item["usage"])
+        elif typ=="content_block_start":
+            if msg["content_block"]["type"]=="text":
+                active.add(msg["index"])
+                text.append(msg["content_block"].get("text",""))
+        elif typ=="content_block_delta" and msg["delta"]["type"]=="text_delta":
+            require(msg["index"] in active, "Unmatched text block")
+            text.append(msg["delta"]["text"])
+        elif typ=="content_block_stop":
+            active.discard(msg["index"])
+        elif typ=="message_delta":
+            reason=msg["delta"].get("stop_reason") or reason
+            for key,amount in msg.get("usage",{}).items():
+                if key in {"input_tokens","output_tokens","cache_read_input_tokens",
+                           "cache_creation_input_tokens"}:
+                    require(type(amount) is int and amount>=0, "Invalid token count")
+                    usage[key]=max(usage.get(key,0) or 0,amount)
+                    if key=="output_tokens":
+                        final_usage=True
+        elif typ=="message_stop":
+            require(model==r.MODEL and not active and final_usage and
+                    reason in {"end_turn","max_tokens","refusal","pause_turn","stop_sequence"},
+                    "Incomplete stream receipt")
+            return dict(model=model,usage=usage,stop_reason=reason,
+                        content=[{"type":"text","text":"".join(text)}])
+    raise ValueError("Missing end of stream. No retry.")
+
+
+def stream_message(host,path,headers,payload):
+    # Single request, no redirect, SDK, retry, fallback, or raw response logs.
+    require((host,path)==("api.anthropic.com","/v1/messages") and
+            payload.get("stream") is True,"Unapproved streaming endpoint")
+    conn=http.client.HTTPSConnection(host,timeout=540)
+    try:
+        conn.request("POST",path,json.dumps(payload).encode(),
+                     {"Content-Type":"application/json","User-Agent":"MathExtensions/1",**headers})
+        response=conn.getresponse()
+        if response.status!=200:
+            raise RuntimeError(f"Provider returned HTTP {response.status}. No retry.")
+        require(response.getheader("Content-Type","").split(";")[0].strip()=="text/event-stream",
+                "Unexpected content type")
+        return read_message(response)
+    finally:
+        conn.close()
+
+
+def perform(env, packets, save, now, transport=stream_message):
     """Reviewed material is fixed BEFORE the first call. Output is never executed."""
     n,spent = parse_receipt(env,now())
     require(1<=len(packets)<=MAX_ARTICLES, "Invalid number of manuscripts")
@@ -323,7 +389,8 @@ def perform(env, packets, save, now, transport=r.post_json):
     for name,payload in packets:
         if spent+total+MAX_HOLD > POOL:
             break
-        require(payload.get("max_tokens")==r.LONG_OUTPUT, "Unreviewed price ceiling")
+        require(payload.get("max_tokens")==REVIEW_OUTPUT and payload.get("stream") is True and
+                payload.get("output_config")=={"effort":"high"}, "Unreviewed request profile")
         require(parse_receipt(env,now())==(n,spent), "Expired or changed context")
         result = r._send_once(env,PREFIX+started(n),payload,transport)
         cost = result["estimated_micro_usd"]

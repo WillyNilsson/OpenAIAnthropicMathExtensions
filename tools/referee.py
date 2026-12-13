@@ -150,8 +150,11 @@ def request_digest(payload):
 
 def _send_once(env, ref, payload, transport):
     """Only call after validating a live reservation and checking the maximum tariff."""
+    allowed = {"model","max_tokens","service_tier","output_config","system","messages"}
+    if payload.get("stream") is True:
+        allowed.add("stream")
     require(payload.get("model") == MODEL and payload.get("service_tier") == "standard_only"
-            and set(payload) == {"model","max_tokens","service_tier","output_config","system","messages"},
+            and set(payload) == allowed,
             "Unapproved request shape")
     key = env.get("MATH_KEY", "")
     require(key.startswith("sk-ant-") and len(key) >= 30 and key == key.strip(),

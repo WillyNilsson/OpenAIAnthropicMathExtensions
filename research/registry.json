@@ -264,6 +264,7 @@
         "kl-square",
         "kl-dimension",
         "input-tilt",
+        "clip",
         "optimal-fraction",
         "kl-bucket",
         "classical-dispersion",
@@ -307,6 +308,7 @@
         "fiber",
         "interval-iff",
         "all-polytopes",
+        "positive-floor",
         "input-tilt",
         "width",
         "normalize",
@@ -323,7 +325,41 @@
           "Lean 4"
         ],
         "plain_summary": "A communication channel can have many ways of achieving its maximum average rate, yet the fluctuations can differ. We characterize all possible intervals of fluctuations in a class of rational channels. Lean checks the equivalence in both directions, including channels with only positive entries."
-      }
+      },
+      "claude_contribution": "proposed the elementary positivity bound, an independent vertex computation and the separation of soundness from termination. Codex derived the sharp two-point infimum, its rational attainment condition and the full interval proof in Lean.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
+    },
+    "fields": {
+      "issue": 9,
+      "title": "Prescribing the capacity and optimal output field of a rational channel",
+      "short": "Capacity and optimal output fields",
+      "area": "Information theory and number fields",
+      "subtitle": "Positive transition matrices with specified algebraic output probabilities",
+      "checks": [
+        "fields"
+      ],
+      "claims": [
+        "center",
+        "golden",
+        "laurent",
+        "real-fields",
+        "variance-field"
+      ],
+      "submission": {
+        "primary_category": "math.NT",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "discrete memoryless channels",
+          "channel capacity",
+          "number fields",
+          "algebraic probabilities",
+          "Laurent polynomials",
+          "Lean 4"
+        ],
+        "plain_summary": "A channel can have rational transition probabilities even when the output achieving maximum information is irrational. We characterize the possible capacities, prescribe the number field of the optimal output and set individual output probabilities in advance. Lean checks the motivating nine-input channel. The general construction is a written proof."
+      },
+      "claude_contribution": "posed the rational-output question while reviewing the earlier variance paper. Codex constructed the counterexample, generalized it to a prescription theorem and proved the explicit nine-input example in Lean.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
     }
   },
   "claims": {
@@ -1000,13 +1036,12 @@
       ]
     },
     "input-tilt": {
-      "title": "Both alphabet bounds and a clipped logarithm",
+      "title": "The smaller alphabet in the second moment bound",
       "kind": "lean",
-      "scope": "For balanced rows the tilted first moment and variance bounds use the smaller alphabet. A separate inequality t log² t ≤ (1−t)² on the unit interval supports the explicit finite remainder.",
+      "scope": "For balanced rows the tilted first moment and variance bounds use the smaller alphabet.",
       "formal": [
         "Extensions.Dispersion.input_moment",
-        "Extensions.Dispersion.smaller_alphabet",
-        "Extensions.Dispersion.clipped_log"
+        "Extensions.Dispersion.smaller_alphabet"
       ]
     },
     "optimal-fraction": {
@@ -1221,7 +1256,8 @@
       "scope": "An explicit bound at L+κ ≥ 19 gives the coefficient 4(1−a*) and an upper remainder at most 10/(L+κ−8)² using the shifted denominator. It applies for all positive capacities.",
       "uses": [
         "net-correction",
-        "input-tilt"
+        "input-tilt",
+        "clip"
       ]
     },
     "center": {
@@ -1329,6 +1365,53 @@
       "title": "Exact arithmetic of optimal variances",
       "kind": "conditional",
       "scope": "The Gram representation and algebraicity of the optimal output for rational matrices are written. Uniqueness and the proposed decision procedure use the two external logarithm statements specified in the text."
+    },
+    "golden": {
+      "title": "A rational channel with an irrational optimal output",
+      "kind": "lean",
+      "scope": "The explicit nine-input rational matrix has capacity ln 3, a unique optimizer, an irrational output entry and exact joint variance 2 √5 times the square of the natural log of the golden ratio.",
+      "formal": [
+        "Extensions.Fields.golden_channel",
+        "Extensions.Fields.golden_variance"
+      ]
+    },
+    "laurent": {
+      "title": "Positive rational Laurent interpolation",
+      "kind": "written",
+      "scope": "In any number field embedded in the reals a generator realizes each positive target and arbitrary Euler derivative, with strictly positive rational coefficients on a support of size twice the degree."
+    },
+    "real-fields": {
+      "title": "Classifying capacities and prescribing optimal fields",
+      "kind": "written",
+      "scope": "For B greater than one the field K of the output can be prescribed exactly if and only if a positive integer power of B lies in K. The construction permits strict positivity, a unique full-support optimizer and an arbitrary list of positive K-valued output entries of sum less than one.",
+      "uses": [
+        "laurent",
+        "center"
+      ]
+    },
+    "variance-field": {
+      "title": "Detecting irrational outputs by extremal variance",
+      "kind": "conditional",
+      "scope": "Under the specified logarithm independence statement and at rational exponentiated capacity, extremal variance membership in the rational log-square cone detects rational outputs. Distinct quadratic fields give independent variances at fixed capacity.",
+      "uses": [
+        "real-fields"
+      ]
+    },
+    "clip": {
+      "title": "Clipped logarithm bound",
+      "kind": "lean",
+      "scope": "A scalar logarithm inequality on the unit interval used in the explicit finite remainder.",
+      "formal": [
+        "Extensions.Dispersion.clipped_log"
+      ]
+    },
+    "positive-floor": {
+      "title": "Sharp variance floor for bounded likelihood losses",
+      "kind": "written",
+      "scope": "Inverting the two-point exponential moment bound gives the sharp infimum at rational exponentiated capacity among positive rational channels with rational optimal output, together with the arithmetic condition for attainment.",
+      "uses": [
+        "all-polytopes"
+      ]
     }
   }
 }

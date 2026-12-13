@@ -45,6 +45,10 @@ def rows(note, report):
         data = [[x["m"], *(x[k] for k in fields)] for x in a["centered_second_moments"]]
         return [[r"$\log_2 d$", "Classical", "Pure", "Mixed", "Joint"]] + data + [
             [r"\midrule" + "\n" + "Limit", *(a["predictions"][k] for k in fields)]]
+    if note == "fields":
+        return [[r"$d$", r"$N$", "Systems", "Monomials", "Columns", "Rows"]] + [
+            [x[k] for k in ("degree","common_N","systems","monomials","columns_before_split","corners")]
+            for x in r["systems"]]
     if note == "laws":
         return [[r"$2^C$", "Inputs", "Outputs", "All positive", r"$V_{\min}$", r"$V_{\max}$"]] + [
             ["$"+x["B"]+"$", x["inputs"], x["outputs"], "Yes" if x["positive"] else "No",

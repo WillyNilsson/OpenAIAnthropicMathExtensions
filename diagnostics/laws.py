@@ -4,7 +4,7 @@ of their coefficients is sufficient for every check below.
 """
 from collections import Counter
 from fractions import Fraction as Q
-from math import lcm
+from math import gcd, lcm
 from random import Random
 
 
@@ -94,6 +94,111 @@ def shifts(row):
     return [row[t:]+row[:t] for t in range(len(row))]
 
 
+def vertices(W):
+    width = len(W)
+    m = len(W[0])
+    J = lcm(m,*(w.denominator for row in W for w in row))
+    # Integer rays in the homogeneous problem. Cut the orthant
+    # successively with the first m-1 column constraints.
+    rays = [(1<<i,tuple(int(i==j) for j in range(width))) for i in range(width)]
+    for col in range(m-1):
+        a = [int(row[col]*J)-J//m for row in W]
+        positive,negative,on = [],[],[]
+        have = [0]*width
+        for i,(mask,r) in enumerate(rays):
+            value = sum(v*t for v,t in zip(a,r))
+            if not value:
+                on.append((mask,r))
+            else:
+                (positive if value>0 else negative).append((value,mask,r))
+            for j,t in enumerate(r):
+                if t:
+                    have[j] |= 1<<i
+        # A pair is adjacent precisely when only those two rays have
+        # support in the union. An edge has at most col+2 coordinates.
+        for vp,mp,rp in positive:
+            for vn,mn,rn in negative:
+                face = mp|mn
+                if face.bit_count()>col+2:
+                    continue
+                forbid = (1<<width)-1-face
+                others = 0
+                while forbid:
+                    bit = forbid & -forbid
+                    others |= have[bit.bit_length()-1]
+                    forbid -= bit
+                if len(rays)-others.bit_count()!=2:
+                    continue
+                point = [vp*y-vn*x for x,y in zip(rp,rn)]
+                g = gcd(*point)
+                on.append((face,tuple(t//g for t in point)))
+        rays = on
+    return rays
+
+
+def independent(W,B,variances):
+    """Primal and entropy upper bounds, including one strictly slack row."""
+    m = len(W[0])
+    q = [Q(1,m)]*m
+    def entropy_factor(row):
+        # 2^(D H) for common denominator D. No logarithm evaluations.
+        D = lcm(*(w.denominator for w in row))
+        v = Q(1)
+        for w in row:
+            if w:
+                v /= w**int(w*D)
+        return D,v
+    for row in W:
+        D,v = entropy_factor(row)
+        require(v==(m/B)**D,"exact active entropy")
+    D,v = entropy_factor(q)
+    require(v==m**D and v>(m/B)**D,"extra row strictly worse")
+    require([sum(c)/len(W) for c in zip(*W)]==q,"uniform input hits upper bound")
+    rays = vertices(W)
+    require(len({mask for mask,r in rays})==len(rays),"distinct supports")
+    J = lcm(m,*(v.denominator for row in W for v in row))
+    columns = [[int(v*J) for v in col] for col in zip(*W)]
+    values = set()
+    for mask,r in rays:
+        s = sum(r)
+        require(min(r)>=0 and s>0 and mask==sum(1<<j for j,t in enumerate(r) if t),"support")
+        require(all(sum(t*w for t,w in zip(r,c))==s*(J//m) for c in columns),"vertex output")
+        values.add((sum(r[:m])*variances[0]+sum(r[m:])*variances[1])/s)
+    require(min(values)==min(variances) and max(values)==max(variances),"vertex extremes")
+    return {"vertices":len(rays),"distinct_vertex_variances":len(values),
+            "min_support":min(mask.bit_count() for mask,r in rays),
+            "max_support":max(mask.bit_count() for mask,r in rays)}
+
+
+def bracket():
+    count = 0
+    exact = 0
+    for B in map(Q,("5/4","3/2","2","3")):
+        for r in map(Q,("8/7","3/2","5/4","2","9/5")):
+            for n in range(1,9):
+                if r**n<=B:
+                    continue
+                def law(m):
+                    return [(Q(m,n+m),r**(-n)),(Q(n,n+m),r**m)]
+                m = 1
+                while inverse(law(m))<B:
+                    m += 1
+                    require(m<4000,"diagnostic range")
+                low,high = law(m-1),law(m)
+                x,y = inverse(low),inverse(high)
+                require(x<B<=y,"bracket")
+                t = (B-x)/(y-x)
+                mixture = [(w*p,u) for w,a in ((1-t,low),(t,high)) for p,u in a if w*p]
+                require(inverse(mixture)==B and min(u for p,u in mixture)==r**(-n),"support bound")
+                mean,gram = moments(mixture)
+                require(not any(mean.values()) and
+                        gram==moments([(n*(m-1+t),r)])[1],"variance grid")
+                histogram(B,[mixture],True)
+                count += 1
+                exact += int(t==1)
+    return {"brackets":count,"two_point_equalities":exact}
+
+
 def example(B,rows):
     N = len(rows[0])
     q = [Q(1,N)]*N
@@ -110,6 +215,7 @@ def example(B,rows):
         require(inverse(law)==B*sum(w>0 for w in row)/N,"reciprocal identity")
     # Check all shifted rows against the actual output of each mixed prior.
     W = [v for row in rows for v in shifts(row)]
+    seen = 0
     for j in range(13):
         t = Q(j,12)
         p = [(1-t)/N]*N+[t/N]*N
@@ -119,7 +225,9 @@ def example(B,rows):
         mean,gram = moments(law)
         require(not any(mean.values()) and
                 gram[2,2]==(1-t)*variances[0]+t*variances[1],"mixed moments")
-    return {"B":str(B),"outputs":N,"inputs":len(W),"positive":min(map(min,W))>0,
+        seen += 1
+    return {"mixtures":seen,"fiber":independent(W,B,variances),
+            "B":str(B),"outputs":N,"inputs":len(W),"positive":min(map(min,W))>0,
             "minimum":str(min(variances)),"maximum":str(max(variances))}
 
 
@@ -177,7 +285,8 @@ def run():
     else:
         raise AssertionError("impossible positive endpoint accepted")
     counts = [bins(b,m) for b in (2,3,4) for m in (1,2,3)]
-    return {"bin_tests":len(counts),"bin_rows":sum(counts),"examples":[small,full],"mixture_checks":26,"histograms":count,
+    return {"bin_tests":len(counts),"bin_rows":sum(counts),"examples":[small,full],"mixture_checks":small["mixtures"]+full["mixtures"],
+            "lower_envelope":bracket(),"histograms":count,
             "row_laws":3*count,"largest_output_count_bits":largest}
 
 

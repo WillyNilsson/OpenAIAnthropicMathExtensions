@@ -9,6 +9,7 @@ import Extensions.Dispersion
 import Extensions.Elementary
 import Extensions.Endpoints
 import Extensions.Entropy
+import Extensions.Fields
 import Extensions.Laws
 import Extensions.OptimalZ
 import Extensions.Packing

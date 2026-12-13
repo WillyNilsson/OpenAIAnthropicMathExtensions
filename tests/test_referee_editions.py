@@ -77,7 +77,7 @@ class Editions(unittest.TestCase):
             self.open()
     def test_bad_baseline_and_no_injection(self):
         self.assertEqual(e.HISTORIC+e.POOL,99_000_000)
-        self.assertEqual(e.MAX_HOLD,9_800_000)
+        self.assertEqual(e.MAX_HOLD,11_120_000)
         self.assertGreaterEqual(e.HISTORIC,r.RESERVE+sum(v for _,v in e.PRIOR)+5*e.BUFFER)
         for spec in ("../.env","tree-and-tree","bogus","tree;ls","$var"):
             with self.assertRaises(ValueError):
@@ -85,6 +85,44 @@ class Editions(unittest.TestCase):
         self.refs[e.slot(2)]='0'*40
         with self.assertRaises(ValueError):
             self.open()
+
+    def test_receipt_requires_complete_stream(self):
+        def event(typ,**data):
+            return b"data: "+json.dumps(dict(type=typ,**data)).encode()+b"\n"
+        transcript = [
+            event("message_start",message=dict(model=r.MODEL,content=[],usage=dict(
+                input_tokens=11000,output_tokens=1,cache_creation_input_tokens=0))),
+            event("content_block_start",index=0,content_block=dict(type="thinking")),
+            event("content_block_delta",index=0,delta=dict(type="thinking_delta",thinking="private")),
+            event("content_block_stop",index=0),
+            event("content_block_start",index=1,content_block=dict(type="text",text="A")),
+            event("content_block_delta",index=1,delta=dict(type="text_delta",text="B")),
+            event("content_block_stop",index=1),
+            event("message_delta",delta={},usage=dict(output_tokens=44000)),
+            event("message_delta",delta=dict(stop_reason="end_turn"),usage=dict(output_tokens=45000)),
+            event("message_stop")]
+        answer=e.read_message(transcript)
+        self.assertEqual(answer["content"],[{"type":"text","text":"AB"}])
+        self.assertNotIn("private",str(answer))
+        self.assertEqual(answer["usage"]["input_tokens"],11000)
+        self.assertEqual(answer["usage"]["output_tokens"],45000)
+        for incomplete in (transcript[:-1],transcript[:7]+transcript[-1:],
+                           transcript[:-1]+[event("error"),transcript[-1]]):
+            with self.assertRaises(ValueError):
+                e.read_message(incomplete)
+
+    def test_high_effort_cap(self):
+        self.assertEqual(e.REVIEW_OUTPUT,65536)
+        self.assertEqual(e.MAX_COST,11_010_048)
+        self.assertGreaterEqual(e.MAX_HOLD,e.MAX_COST+e.BUFFER)
+        payload=self.packets[0][1]
+        self.assertEqual(payload["output_config"],{"effort":"high"})
+        self.assertTrue(payload["stream"])
+        env=dict(ENV,EDITION_RECEIPT=self.open())
+        for unsafe in (dict(payload,max_tokens=65537),dict(payload,stream=False),
+                       dict(payload,tools=["any"]),dict(payload,output_config={"effort":"low"})):
+            with self.assertRaises(ValueError):
+                e.perform(env,[("tree",unsafe)],self.fail,lambda:NOW,self.fail)
 
     def test_scoped_premises(self):
         packets = dict(e.packet_list("all"))
@@ -95,7 +133,7 @@ class Editions(unittest.TestCase):
             self.assertNotIn("tools",req)
             self.assertIn("status",body["research_context"]["records"])
             self.assertIn("title = {",body["bibliography"])
-            self.assertEqual("upstream_ledger" in body,key in {"arrays","entropy","laws"})
+            self.assertEqual("upstream_ledger" in body,key in {"arrays","entropy","laws","fields"})
             if key=="arrays":
                 sources = body["upstream_ledger"]["application_sources"]
                 self.assertIn("schoenfeldBoundStrict_iff_riemannHypothesis.mpr",
@@ -107,7 +145,7 @@ class Editions(unittest.TestCase):
                 self.assertIn("algebraicIndependent_logarithms",records["logarithms"]["statement"])
                 self.assertIn("LogApplication.capacityVariance",body["upstream_ledger"]["checks"])
                 self.assertIn("LogApplication.matrix",body["upstream_ledger"]["checks"])
-            if key=="laws":
+            if key in {"laws","fields"}:
                 self.assertTrue(any(x.endswith(".algebraicIndependent_logarithms")
                                     for x in body["upstream_ledger"]["checks"]))
             if key=="rectangles":
