@@ -426,12 +426,16 @@
         "lift",
         "shorten",
         "cross-rank",
+        "filter-moments",
+        "clip-helper",
         "port-effect",
         "price-ratio",
         "public-path",
         "ray-descent",
         "separate-effects",
         "four-bit",
+        "pure-helpers",
+        "tetra",
         "triple-lp",
         "finite-rounding",
         "gridcode",
@@ -441,6 +445,7 @@
         "stab-converse",
         "perfect-key",
         "crossed",
+        "logarithmic-loss",
         "merged",
         "components-three",
         "coherent-secret",
@@ -450,7 +455,7 @@
         "pure-network"
       ],
       "claude_contribution": "independently proposed the six-site example and classical value, checked the sharp bound and suggested the helper-count approach, gap estimate, two-partition test, distill-first converse and deletion test.",
-      "reviewed_commit": "e88f330f1c2a31fd1a3715d0bb3b9b7ef845b3f4",
+      "reviewed_commit": "46076d8a5777b2e0bcf186c04b7e6888372fb83d",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -461,10 +466,10 @@
           "trusted helpers",
           "Steiner trees"
         ],
-        "plain_summary": "Three recipients want a shared secret key with help from other trusted sites. Processing independent quantum links jointly can improve their rate by almost 9.1 percent over the best strategy that processes the links separately. No finite network reaches a factor of 12/11, yet a family of explicit qubit protocols approaches it. We give sharp finite bounds using multiway cuts and give circuits that attain them. In one 28-site example the recipients get 14 bits instead of 13."
+        "plain_summary": "Three recipients want a shared secret key with help from trusted sites. Processing independent quantum links jointly can improve their rate by almost 9.1 percent over the best strategy that processes the links separately. No finite graph reaches a factor of 12/11, yet explicit qubit protocols approach it. We also show how to convert key protocols on pure inputs to shared entanglement at the same asymptotic rate and why a finite loss can be necessary. The full operational theorems are written proofs. Lean checks the parts listed in the paper."
       },
-      "astra_contribution": "contributed the uncrossing, reconstruction, small-component extension and stabilizer fidelity argument. Codex derived the finite rounding, binary interpolation, simplex certificate, measurement pullback, seven-site obstruction and formal checks.",
-      "astra_reviewed_commit": "e88f330f1c2a31fd1a3715d0bb3b9b7ef845b3f4"
+      "astra_contribution": "contributed the uncrossing, reconstruction, small-component extension, stabilizer fidelity argument and physical port method. Codex derived the finite rounding, binary interpolation, simplex certificate, measurement pullback, seven-site restriction and exact tradeoff, helper erasure, tetrahedral bound, logarithmic finite-error converse and formal checks.",
+      "astra_reviewed_commit": "46076d8a5777b2e0bcf186c04b7e6888372fb83d"
     }
   },
   "claims": {
@@ -1749,12 +1754,15 @@
       ]
     },
     "cross-rank": {
-      "title": "Crossed-cut dimension inequality",
+      "title": "Restriction loss and overlapping corrections",
       "kind": "lean",
-      "scope": "The final bound follows from explicit dimension inequalities. The subspace construction and their derivation are written proofs. A separate natural-number lemma checks the internal edge load in the packing.",
+      "scope": "An alternating rank restriction lemma, a combined dimension bound for independent difference spaces, final resource inequality and integer allocation arithmetic. The application to terminal port spaces is written.",
       "formal": [
+        "Extensions.Crossing.rank_loss",
+        "Extensions.Crossing.combined",
         "Extensions.Crossing.obstruction",
-        "Extensions.Crossing.split_use"
+        "Extensions.Crossing.split_use",
+        "Extensions.Crossing.mixed"
       ]
     },
     "port-effect": {
@@ -1855,7 +1863,8 @@
       "title": "Three-terminal capacity with arbitrarily many helpers",
       "scope": "Uncrossing identifies the separate-link rate with the minimum of the two-block cut and half the simplex relaxation. This part is independent of the quantum construction.",
       "uses": [
-        "separate-effects"
+        "separate-effects",
+        "pure-helpers"
       ]
     },
     "coherent-secret": {
@@ -1898,7 +1907,7 @@
     "gridoptimal": {
       "kind": "written",
       "title": "An exact certificate for the continuous simplex optimum",
-      "scope": "The constant-sum coupling theorem of Pebody applied to the three identical decreasing marginals supplies the interior masses. A separate exact rational program checks concrete instances."
+      "scope": "Pebody's constant-sum theorem supplies the interior masses. The boundary flow proof and its connection to the continuous optimum are written arguments. A separate exact rational program checks denominators 2 through 14."
     },
     "sharp-three": {
       "kind": "partial",
@@ -1950,8 +1959,8 @@
     },
     "crossed": {
       "kind": "partial",
-      "title": "Seven-site obstruction and a strict stabilizer rate loss",
-      "scope": "No perfect 4b bits for b positive copies even with heralding. For one through four copies the exact whole-bit answer is 4b minus one. The bound 55/14 applies to stabilizer GHZ rates. No unrestricted asymptotic loss follows.",
+      "title": "Seven-site obstruction and exact stabilizer tradeoff",
+      "scope": "For b outer copies with internal capacity w the optimal whole stabilizer GHZ count is the floor of min(4b, 3b+w/2, (21b+w)/6). Perfect 4b bits for either task, even with public heralding, require w at least 3b. The unrestricted vanishing-error rates remain open here.",
       "uses": [
         "stab-converse",
         "cross-rank",
@@ -1999,6 +2008,54 @@
         "Extensions.Duo.Stock.RootAllocation.component_point",
         "Extensions.Duo.Stock.orientation_to_packing",
         "Extensions.Duo.Stock.orientation_to_one_count"
+      ]
+    },
+    "filter-moments": {
+      "title": "Fourth moment and path estimates",
+      "kind": "lean",
+      "scope": "For nonnegative finite variables Lean turns a fourth-moment estimate into a first-moment lower bound. It also checks the sum over clipped branches given both normalizations. The complex operator estimates and random-phase expansion are written proofs.",
+      "formal": [
+        "Extensions.Filter.moment",
+        "Extensions.Filter.branch_sum"
+      ]
+    },
+    "clip-helper": {
+      "title": "Clipping and tetrahedral estimates",
+      "kind": "lean",
+      "scope": "Lean proves the quadratic majorant, tangent identity, numerical constant and the finite clipping inequality. The POVM and conversion arguments are written.",
+      "formal": [
+        "Extensions.Erasure.upper",
+        "Extensions.Erasure.tangent",
+        "Extensions.Erasure.constant",
+        "Extensions.Erasure.clip_loss"
+      ]
+    },
+    "logarithmic-loss": {
+      "title": "An unrestricted logarithmic loss on the crossed graph",
+      "kind": "partial",
+      "scope": "For w equal to twice the number of copies, fixed positive unconditional key overlap or GHZ fidelity requires a loss of at least one half log base two of the copy count up to a constant. The operator bound uses two different flattenings, and the key argument averages random bras. The unrestricted rate is still open.",
+      "uses": [
+        "filter-moments",
+        "crossed",
+        "public-path",
+        "pure-helpers"
+      ]
+    },
+    "pure-helpers": {
+      "kind": "partial",
+      "title": "Private-key and GHZ rates coincide with trusted helpers on pure inputs",
+      "scope": "A quantitative protocol extends the all-recipient residual erasure of Sun to nonrecipients. The argument assumes pure inputs, public discussion, no other eavesdropper system, fixed sites and arbitrary local quantum memory. The capacity assertion is asymptotic.",
+      "uses": [
+        "clip-helper",
+        "filter-moments"
+      ]
+    },
+    "tetra": {
+      "kind": "partial",
+      "title": "A uniform full-size fidelity gap with one helper",
+      "scope": "The tetrahedral qubit example has perfect keys and a dimension-independent bound on GHZ fidelity at full size for all separable trace-preserving maps. The scalar supporting inequalities have Lean checks.",
+      "uses": [
+        "clip-helper"
       ]
     }
   }

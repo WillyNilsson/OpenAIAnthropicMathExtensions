@@ -28,3 +28,10 @@ class GridTests(unittest.TestCase):
             self.assertGreaterEqual(val,Fraction(16,15))
             if m%3==0:
                 self.assertEqual(val,Fraction(4*m+4,11*(m//3)+4))
+
+    def test_internal_tradeoff(self):
+        for b,w,k in [(6,12,23),(8,16,30),(8,18,31),(6,17,23),(6,18,24)]:
+            actual,edges = a.crossed_protocol(b,w)
+            self.assertEqual(actual,k)
+            self.assertLessEqual(len(edges[3,4][1]),w)
+        self.assertEqual(a.independent_coupling(),90)

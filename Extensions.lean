@@ -14,8 +14,10 @@ import Extensions.Duo
 import Extensions.Elementary
 import Extensions.Endpoints
 import Extensions.Entropy
+import Extensions.Erasure
 import Extensions.Face
 import Extensions.Fields
+import Extensions.Filter
 import Extensions.Gap
 import Extensions.Laws
 import Extensions.Lift
