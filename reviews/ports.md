@@ -10,3 +10,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Complexity.** The new formulation with integer type counts and continuous rooted orientations is a separate written development. The optional-vertex running time has no Lean claim.
 
 The request SHA-256 was `4b5a4dc92201e27e4d51aa79eec3723d592d4246a974a390db985e67338ccfc3`. The GitHub archive for the round was artifact 16668559884, with SHA-256 `5505eac822d6fc855f527a233740b4355b48fa20c89ec8a392f3e876d685cc91`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 98e9d9c2
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/98e9d9c2cde9d65135b7ede4eaf6958b535bc42b/notes/ports.tex), its claim records and diagnostic code in [run 49103545114](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49103545114). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **Scope.** Fable compared the definitions with each clause. We adopted the request to instantiate the subset test at the level of an actual inventory, using the true internal resources and their nonempty supports. We specify the existential lower endpoint, the inequalities giving its ceiling, the connectivity definition and the separate status of the orientation formulation.
+* **Joint profiles.** Fable proposed the table indexed by block count and number of marks. We checked it by grouping the prescribed-count inequalities and proved the segment property and joint linear characterization in Lean. The reduction to a table and the replication statement are written consequences.
+* **Additional test.** On Fable's suggested family with two optional vertices we enumerate every admissible four-count profile by explicit moves and by independent component-rank tests. The program also checks orientations of the single-tree witnesses at all roots. We did not independently solve all the continuous linear programs. No gaps in the projected count were found in this finite family. No general interval statement about such projections is claimed.
+
+The request SHA-256 was `22979993d0b3d7a0daff240184d8aa222b78b293fc7e25cbd843ffd6062a2cee`. The GitHub archive for the round was artifact 16671823302, with SHA-256 `4edfecb28edeca83afb71505b681f73b905ce8de445ae360e78304eb28a6a3e3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

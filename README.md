@@ -11,9 +11,11 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 | For every integer n ≥ 3 there is a pairwise-independent sampler on q symbols using two uniform seed symbols with n−1 ≤ q ≤ 7(n−1)/6. | [Prime-power and sampler proof](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49067763209) · [source](bridges/primes/CertifiedAlphabet.lean) |
 | For every reduced rational coin, entropy and information variance are algebraically independent exactly outside the exceptional families. For every integer k ≥ 2 the specified Z-channel moments at a = 1/(k+1) are also independent. | [Logarithm, coin and channel proofs](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49100121422) · [source](bridges/logarithms/CertifiedEntropy.lean) |
 
-Both runs compiled the relevant upstream proofs and replayed our application modules against their compiled imports. The [audits](docs/theorems.md#separate-upstream-checks) list only the standard axioms. The order-six obstruction and the general algebraic Z-channel classification use written proofs. The portable core now also checks the [full rational-coin classification](docs/theorems.md#claim-coins), the [reciprocal-integer Z-channel moments](docs/theorems.md#claim-reciprocal) and a [23/20 sampler bound](docs/theorems.md#claim-second-factor) under their stated number-theoretic inputs. See the run-specific records for which hypotheses have been supplied separately.
+Both runs compiled the relevant upstream proofs and replayed our application modules against their compiled imports. The [audits](docs/theorems.md#separate-upstream-checks) list only the standard axioms. The order-six obstruction and the general algebraic Z-channel classification use written proofs. The portable core checks the [full rational-coin classification](docs/theorems.md#claim-coins), the [reciprocal-integer Z-channel moments](docs/theorems.md#claim-reciprocal) and a [23/20 sampler bound](docs/theorems.md#claim-second-factor) under their stated number-theoretic inputs. See the run-specific records for which hypotheses have been supplied separately.
 
 ## Read the notes
+
+The [article files](papers/README.md) include complete TeX, PDFs, BibTeX, proposed certXiv metadata and AI contribution records for every paper. The links labeled TeX below lead to the editable source bodies.
 
 | Note | Question | Materials |
 |:--|:--|:--|

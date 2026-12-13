@@ -652,6 +652,82 @@ theorem tree_interval (K : Finset J) (ordinary : I.Ordinary K.card) :
         (∃ H ⊆ K, I.Trees K H ∧ H.card = n) ↔ L ≤ n ∧ n ≤ I.maxUse K.card P := by
   simpa only [Realized,I.prune] using I.packing_interval K ordinary
 
+omit [DecidableEq E] in
+/-- Instantiation of the one-optimizer reduction on the actual inventory.
+A subset of the maximizing partition is merged in one test. -/
+theorem ordinary_iff_merges (k : ℕ) {P : Finset (Finset V)}
+    (hp : Partition.Best (I.score k) P I.T) :
+    I.Ordinary k ↔ ∀ H ⊆ P, H.Nonempty →
+      (∑ A ∈ P, I.score k A) - (∑ A ∈ H, I.score k A) +
+        I.score k (Partition.region H) + I.bonus (Partition.region H) ≤
+          (k:ℝ) + I.S.card := by
+  refine Partition.single_iff_merges _ _ _ ?_ ?_ hp I.live
+  · intro A B _
+    unfold score
+    linarith only [Partition.internal_supermodular I.plain I.support
+      (fun _ => 1) (fun _ _ => zero_le_one) A B]
+  constructor
+  · intro A
+    unfold bonus Partition.internal
+    apply sum_nonneg
+    intro i _
+    split <;> norm_num
+  intro A B d
+  have sm := Partition.internal_supermodular I.extra I.support (fun _ => 1)
+    (fun _ _ => zero_le_one) A B
+  have e : Partition.internal I.extra I.support (fun _ => 1) ∅ = 0 := by
+    unfold Partition.internal
+    apply sum_eq_zero
+    intro i hi
+    have ne := I.nonempty i (mem_filter.mp hi).1
+    rw [if_neg (show ¬ I.support i ⊆ ∅ from fun sub => ne.ne_empty (subset_empty.mp sub))]
+  rw [disjoint_iff_inter_eq_empty.mp d,e,add_zero] at sm
+  exact sm
+
+/-- A common set of linear inequalities describes both demand and use. -/
+theorem joint_criterion (K : Finset J) (n : ℕ) :
+    (∃ H ⊆ K, I.Trees K H ∧ H.card = n) ↔
+      n ≤ K.card ∧ ∀ P, Partition.parts P I.T → ∀ M ⊆ P,
+        P.card*K.card + n + (I.covered P M).card ≤
+          K.card + I.S.card + M.card*n := by
+  rw [I.tree_count]
+  have eq : ∀ P, Partition.parts P I.T → ∀ M ⊆ P,
+    ((∑ A ∈ P, I.score K.card A) + (∑ A ∈ M, I.bonus A) ≤
+       K.card + (I.S.card:ℝ) + ((M.card:ℝ) - 1) * n) ↔
+    P.card*K.card + n + (I.covered P M).card ≤ K.card + I.S.card + M.card*n := by
+    intro P hp M sm
+    have cast : ∀ a b : ℕ, (a:ℝ) ≤ b ↔ a ≤ b := by intro a b; norm_cast
+    rw [← cast]
+    push_cast
+    unfold score
+    rw [sum_add_distrib,sum_const,nsmul_eq_mul,I.covered_count hp sm]
+    constructor <;> intro t <;> linarith only [t]
+  constructor
+  · intro h
+    exact ⟨by exact_mod_cast h.2.1,fun P hp M sm => (eq P hp M sm).mp (h.2.2 P hp M sm)⟩
+  rintro ⟨h,hh⟩
+  exact ⟨Nat.cast_nonneg _,by exact_mod_cast h,fun P hp M sm => (eq P hp M sm).mpr (hh P hp M sm)⟩
+
+/-- Every lattice point on a segment between realizable pairs is realizable. -/
+theorem no_holes (K L M : Finset J) (r s t a b : ℕ)
+    (u : ∃ H ⊆ K, I.Trees K H ∧ H.card = r)
+    (v : ∃ H ⊆ L, I.Trees L H ∧ H.card = s)
+    (pos : 0 < a+b) (size : (a+b)*M.card = a*K.card+b*L.card)
+    (use : (a+b)*t = a*r+b*s) :
+    ∃ H ⊆ M, I.Trees M H ∧ H.card = t := by
+  rw [I.joint_criterion] at u v ⊢
+  constructor
+  · apply Nat.le_of_mul_le_mul_left _ pos
+    rw [size,use]
+    exact Nat.add_le_add (Nat.mul_le_mul_left a u.1) (Nat.mul_le_mul_left b v.1)
+  intro P hp H sub
+  have y := Nat.mul_le_mul_left a (u.2 P hp H sub)
+  have z := Nat.mul_le_mul_left b (v.2 P hp H sub)
+  apply Nat.le_of_mul_le_mul_left _ pos
+  simp only [Nat.mul_add]
+  rw [mul_left_comm _ P.card M.card, mul_left_comm _ H.card t, size, use]
+  exact (by nlinarith only [y,z])
+
 end Inventory
 end
 end Extensions.Choice

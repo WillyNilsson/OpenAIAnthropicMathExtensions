@@ -1,0 +1,28 @@
+# Current article files
+
+Each row identifies one proposed article. The PDF, complete TeX source, bibliography, public metadata and reading record belong together. [One manifest](manifest.json) records their hashes. The submission metadata includes a proposed licence and verification tier. Nothing in this directory accepts a licence, sends a paper to a journal or records a journal decision.
+
+| Research note | Manuscript | Journal preparation | Contributions |
+|:--|:--|:--|:--|
+| 01 · Tree entanglement costs beyond the entropy rate | [PDF](tree.pdf) · [Full TeX](tree.tex) | [Metadata](tree.json) · [BibTeX](tree.bib) | [Reading record](../reviews/tree.md) |
+| 02 · Tree packings and GHZ fidelity with one helper | [PDF](relay.pdf) · [Full TeX](relay.tex) | [Metadata](relay.json) · [BibTeX](relay.bib) | [Reading record](../reviews/relay.md) |
+| 03 · Packing trees when each resource offers a choice of pairs | [PDF](ports.pdf) · [Full TeX](ports.tex) | [Metadata](ports.json) · [BibTeX](ports.bib) | [Reading record](../reviews/ports.md) |
+| 04 · Rank with unrestricted divisible errors | [PDF](rectangles.pdf) · [Full TeX](rectangles.tex) | [Metadata](rectangles.json) · [BibTeX](rectangles.bib) | [Reading record](../reviews/rectangles.md) |
+| 05 · The alphabet cost of pairwise independence | [PDF](arrays.pdf) · [Full TeX](arrays.tex) | [Metadata](arrays.json) · [BibTeX](arrays.bib) | [Reading record](../reviews/arrays.md) |
+| 06 · Algebraic relations in binary information theory | [PDF](entropy.pdf) · [Full TeX](entropy.tex) | [Metadata](entropy.json) · [BibTeX](entropy.bib) | [Reading record](../reviews/entropy.md) |
+| 07 · Extremal information variance at fixed capacity | [PDF](dispersion.pdf) · [Full TeX](dispersion.tex) | [Metadata](dispersion.json) · [BibTeX](dispersion.bib) | [Reading record](../reviews/dispersion.md) |
+
+## What is checked
+
+* **Tree packing** has an end-to-end Lean result for one optional vertex. The proof covers connectivity, pruning, resource choices, the interval of counts and the joint inequalities. The several-helper running time is a written theorem.
+* **Rectangles** has a Lean proof of the integral optimum. The sharp arithmetic envelope, denominator results and tensor applications are written arguments.
+* **Arrays and entropy** have portable Lean results with stated number-theory premises. See the [separate compiled applications](../docs/theorems.md#separate-upstream-checks) for the exact conclusions reached by connecting the upstream sources. Further results are labeled in the papers.
+* **Tree entanglement, GHZ fidelity and extremal variance** ask for numerical reproduction of the accompanying calculations. Their quantum and asymptotic statements are written proofs. Scalar and combinatorial Lean statements have their own entries.
+
+Use [the theorem index](../docs/theorems.md) to compare a claim with the precise proposition checked by Lean. The default root replay does not rerun the two separate source builds. The [numerical entry point](../verify.py) reproduces the recorded examples in read-only Python. Each DOI or preprint identifier can also be compared with its original publication. Code, lab papers and web references may be absent from scholarly indexes.
+
+## Editing and rebuilding
+
+Edit the canonical bodies in [notes](../notes), the claim and submission fields in [the registry](../research/registry.json), the BibTeX entries here and the recorded response to each critique in [reviews](../reviews). Follow the [build sequence](../README.md#reproduce-the-results). After inspecting the typeset files, `python3 tools/papers.py --publish` refreshes these local release files. The full TeX documents and metadata here are generated. CI recomputes them and rejects missing entries, unmatched links, stale references and digest changes.
+
+AI-assisted readings are separate from human peer review. The reading records name the model, reviewed revision, feedback run and specific ideas accepted or declined. The author is responsible for any publication decision.

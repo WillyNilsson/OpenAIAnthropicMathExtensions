@@ -26,5 +26,14 @@ theorem reciprocalZ (k : ℕ) (hk : 2 ≤ k) :
     AlgebraicIndependent (algebraicClosure ℚ ℂ) (Entropy.zPair k) :=
   Entropy.reciprocal_z (K := algebraicClosure ℚ ℂ) input_from_source k hk
 
+/-- Capacity is a supremum over all binary input probabilities.
+The variance is taken at the unique maximizing probability. -/
+theorem capacityVariance (k : ℕ) (hk : 2 ≤ k) :
+    let a := 1/((k:ℝ)+1)
+    AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Bool =>
+       if i then (Entropy.zVariance a (Entropy.zWeight k) : ℂ)
+       else (Entropy.zCapacity a : ℂ)) :=
+  Entropy.optimal_z (K := algebraicClosure ℚ ℂ) input_from_source k hk
+
 end
 end LogApplication

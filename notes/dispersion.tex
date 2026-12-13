@@ -3,14 +3,15 @@ How much can information fluctuate if a channel's capacity is fixed?
 We optimize the second moment $J$ of information density, so the variance
 is $J-C^2$ at capacity $C$ nats. Write $L=\log d$ and fix $C>0$.
 For classical channels with smaller alphabet of size at most $d$,
-the largest $J/C$ is $L+\kappa+4(1-a_*)/L+O_C(L^{-2})$,
+the largest $J/C$ is $L+\kappa+4(1-a_*)/L+O(L^{-2})$,
 where $a_*=0.796812\ldots$ and $\kappa=0.179239\ldots$.
 For quantum outputs of dimension $d$ the answer increases to
 $L+\log L-\log C+\kappa-1+o(1)$. Pure outputs lose the constant
 $\kappa$. Dropping the capacity condition and fixing only classical
 mutual information gives yet another constant, $2\kappa-1$.
-We also derive the classical transition up to full capacity and the
-largest gap between two optimal input laws of a single classical channel.
+The classical correction holds uniformly down to arbitrarily small
+positive capacity. We also derive the transition up to full capacity
+and the largest gap between two optimal input laws of a single classical channel.
 The asymptotics are written proofs. Lean checks a finite channel bound
 and several ingredients of the optimization.
 \end{abstract}
@@ -93,7 +94,7 @@ output families of the same dimension.
 
 Reeb and Wolf \cite{rw} optimize the variance of surprisal at fixed
 dimension. At fixed entropy the pure-state extremizer also follows from
-Sakai and Iwata \cite{si}. Their power-sum comparison is tight for one
+Sakai and Iwata \cite[Theorem 1]{si}. Their power-sum comparison is tight for one
 large probability and a uniform remainder. The power sums agree to
 first order at exponent one, so the second derivatives give the
 second-moment comparison. We give a common threshold proof to exhibit
@@ -286,14 +287,15 @@ The matching example at leading order has a smaller coefficient.
 The following refinement closes that gap.
 
 \begin{theorem}[Fixed-capacity correction]\label{refined}
-For fixed $C>0$, the classical supremum satisfies
+Uniformly for $0<C\le\aaopt L$, even when $C$ tends to zero, the
+classical supremum satisfies
 \[
-  \sup J/C=L+\kk+\frac{4(1-\aaopt)}{L}+O_C(L^{-2}).
+  \sup J/C=L+\kk+\frac{4(1-\aaopt)}{L}+O(L^{-2}).
 \]
 \end{theorem}
 \begin{proof}
-For the lower bound take $N=d-1$ and $a=\aaopt$ in the symmetric
-construction, with erasure probability chosen to give capacity $C$.
+For the lower bound take $N=d-1$, $a=\aaopt+1/L$ in the symmetric
+construction and use the erasure rate from Theorem~\ref{thm:curve}.
 Set $\Lambda=\log N+\log a$ and $e=(1-a)\log(1-a)$.
 Up to $O(1/N)$ corrections the two signal moments are
 $a\Lambda+e$ and $a\Lambda^2+(1-a)\log^2(1-a)$.
@@ -303,11 +305,12 @@ Division gives
      = L+f(a)+A(a)/L+O(L^{-2}),\qquad
  A(b)=\frac{(1-b)\log^2(1-b)}{b^2}.
 \]
-Thus $A(\aaopt)=4(1-\aaopt)$. This lower expansion and the
-comparison with \eqref{crude} were suggested by Claude Fable.
+Since $f'(\aaopt)=0$ and $A(\aaopt)=4(1-\aaopt)$, this gives the
+claimed lower bound. The expansion at the critical signal fraction
+and comparison with \eqref{crude} were suggested by Claude Fable.
 
-For the converse set $\lambda=L+\kk-1$ and now $k=\lambda-6$.
-Take $L$ large enough that $k>1$ and $\lambda\ge4+8/C$.
+For the converse first take arbitrary $\lambda\ge18$ and set
+$k=\lambda-6$. We will choose $\lambda$ only at the end.
 Keep $H$ and $b_y$ from the proof of Theorem~\ref{thm:curve}.
 We charge the high cells the information \emph{net} of the
 low-column mean correction. On $H$ write
@@ -316,7 +319,7 @@ low-column mean correction. On $H$ write
  n_y=\sum_{x:(x,y)\in H} n_{xy},\qquad
  r_x=\sum_{y:(x,y)\in H} W_{xy} v_{xy}.
 \]
-Use $N=\sum_x p_x r_x$ for the total in this part of the proof.
+Use $\mathcal N=\sum_x p_x r_x$ for the total in this part of the proof.
 All high values $v_{xy}$ are at least $k-1$.
 
 Let $\tilde t$ equal $t$ off $H$ and zero on $H$. Its column mean
@@ -328,7 +331,7 @@ row and contributes zero to this difference. Lemma~\ref{lem:low}
 gives $\Delta_x\ge0$. Let $\Delta=\sum_xp_x\Delta_x$.
 
 Jensen's inequality for $t\log t$ on each column gives
-$C-N=\sum_yq_y(\sum_xp_x\tilde t\log\tilde t-z_y\log z_y)\ge0$.
+$C-\mathcal N=\sum_yq_y(\sum_xp_x\tilde t\log\tilde t-z_y\log z_y)\ge0$.
 Summing the tangent identity over columns gives exactly
 \begin{equation}\label{eq:netcost}
  J-\lambda C
@@ -342,12 +345,12 @@ square. We next bound the excess of $\ell$ over $L+\log b_y$.
 \emph{First estimate.} For either alphabet constraint,
 \begin{equation}\label{eq:netentropy}
  \sum_H n_{xy}(\ell-L-\log b_y)
-    \le N\log(C/N)+\sum_x p_xr_x\log(r_x/C)
+    \le \mathcal N\log(C/\mathcal N)+\sum_x p_xr_x\log(r_x/C)
     \le \sum_x p_x C\phi(r_x/C).
 \end{equation}
 When the input alphabet is bounded, use
 $\ell-L-\log b_y\le-\log(dp_x)$ and the entropy bound for
-$p_xr_x/N$. For bounded output size let
+$p_xr_x/\mathcal N$. For bounded output size let
 $\bar v_y=n_y/(q_y b_y)$ in each high column. Then on $H$
 \[
  \ell-L-\log b_y
@@ -355,46 +358,60 @@ $\bar v_y=n_y/(q_y b_y)$ in each high column. Then on $H$
       +\log\frac{W_{xy} v_{xy}}{C}
       +\log\frac{\bar v_y}{v_{xy}} .
 \]
-The first term sums to at most $N\log(C/N)$ by the entropy of
-$n_y/N$. For the second use $W_{xy}v_{xy}\le r_x$.
+The first term sums to at most $\mathcal N\log(C/\mathcal N)$ by the entropy of
+$n_y/\mathcal N$. For the second use $W_{xy}v_{xy}\le r_x$.
 The last term sums to at most zero in each column by $\log t\le t-1$.
-Finally $N\log(C/N)\le C-N$ proves the second inequality, including
-the case $N=0$ by continuity.
+Finally $\mathcal N\log(C/\mathcal N)\le C-\mathcal N$ proves the second inequality, including
+the case $\mathcal N=0$ by continuity.
 
-\emph{Second estimate.} We claim
+\emph{Second estimate.} We claim a bound uniform down to arbitrarily
+small $C>0$,
 \begin{equation}\label{eq:rowloss}
-              C\phi(r_x/C)\le\Delta_x+\frac{2C}{(k-1)^2}.
+              C\phi(r_x/C)\le\tfrac12\Delta_x+\frac{9C}{(k-1)^2}.
 \end{equation}
 The left side is at most $(r_x-C)^2/C$ by $\log t\le t-1$.
 If $r_x\ge C$ the claim follows from $r_x\le Ck/(k-1)$ by the
-high-cell row bound. Otherwise let $w=C-r_x$. Among low cells
-in this row, write $E_s,E_b$ for the sums of $q_y\phi(t)$ over
-$0<\ell\le2$ and $2<\ell<k$ respectively. For $t>1$ the tangent
-at $z_y\le1$ dominates the tangent at one, by concavity on $[z_y,1]$.
-The difference of the latter tangent and $F(t)$ equals
-$\lambda\phi(t)-t\log^2t$. Consequently
-\[
-       \Delta_x\ge(\lambda-4)E_s+4E_b
-\]
-by \eqref{eq:scalar}. In contrast, the equal row divergence gives
-\[
- w\le C/(k-1)+S+2E_b,\qquad
- S=\sum_{0<\ell\le2,\ \ell<k} W_{xy}\ell,\qquad S^2\le4E_s .
-\]
-Here the first term bounds $\sum_H W_{xy}h(b_y)$ within the row.
-The last inequality follows by Cauchy--Schwarz and \eqref{eq:scalar}.
-When $\ell>2$, $t\ell\le2\phi(t)$.
-Multiply the bound for $w$ by $w/C\le1$ and apply
-$2w u\le w^2+u^2$ to $u=C/(k-1)+S$. We obtain
-\[
- \frac{w^2}{C}\le\frac{2C}{(k-1)^2}+\frac{8E_s}{C}+4E_b ,
-\]
-which proves \eqref{eq:rowloss} by our choice of $\lambda$.
+high-cell row bound. Otherwise put $w=C-r_x$. The key observation
+is that the linear terms in the divergence must be retained.
+Indeed on a high cell the difference between $K_{xy}$ and $W_{xy}v_{xy}$
+equals $W_{xy}(h(b_y)-1)+q_y\le q_y$.
+The sum of these $q_y$ in the row is at most $e^{-k}C/(k-1)$,
+by the row bound on high probability.
 
-Combining \eqref{eq:netcost}--\eqref{eq:rowloss} and $N\le C$
-gives a finite upper bound
+For a low cell let $\delta(t,z)$ denote the tangent difference used
+in $\Delta_x$, where $z=z_y$ and $b=1-z$. For $0\le t\le1$ and
+$z>0$ we have $\delta(t,z)\ge(\lambda-2)(t-z)^2/2$ by the second
+derivative in Lemma~\ref{lem:low} and continuity at zero. Thus
 \[
- \frac JC\le L+\kk+\frac{2}{(k-1)^2}
+  \phi(t)\le(1-t)^2\le2b^2+2(t-z)^2
+            \le2b+\delta(t,z)/4.
+\]
+At $z=0$ every remaining active low value is zero and $\phi(0)\le2b$.
+For $1<t<e^k$ the tangent at $z$ dominates the tangent at one,
+by concavity on $[z,1]$. Consequently
+$\delta(t,z)\ge\lambda\phi(t)-t\log^2t\ge4\phi(t)$ by
+\eqref{eq:scalar}. Summing the charges gives
+\[
+   w\le e^{-k}C/(k-1)+2\pi+\Delta_x/4
+           \le3C/(k-1)+\Delta_x/4 .
+\]
+Multiply by $w/C\le1$ and use $2wu\le w^2+u^2$ at $u=3C/(k-1)$
+to obtain \eqref{eq:rowloss}. No inverse power of the capacity
+appears in the final estimate.
+
+Write $R_{xy}=\ell-L-\log b_y$ on $H$. Combining the estimates gives
+\begin{align}
+ J-\lambda C
+ &=\sum_H n_{xy}\left(L-\lambda+f(b_y)+R_{xy}
+                         +\frac{A(b_y)}{v_{xy}}\right)-\Delta ,
+                                      \label{eq:basic-net}\\
+ \sum_H n_{xy} R_{xy}
+ &\le \tfrac12\Delta+9C/(k-1)^2 .       \label{eq:residual}
+\end{align}
+Take $\lambda=L+\kk-1$. Since $v_{xy}\ge k-1$, $A\ge0$ and
+$\mathcal N\le C$, this implies
+\[
+ \frac JC\le L+\kk+\frac{9}{(k-1)^2}
     +\max_{0<b\le1}\left(f(b)-\kk+\frac{A(b)}{k-1}\right).
 \]
 The maximum is nonnegative by taking $b=\aaopt$. The function
@@ -405,6 +422,89 @@ $f(b)-\kk\le-c(b-\aaopt)^2$ for some $c>0$ since
 $f''(\aaopt)<0$, while $A$ is Lipschitz. Completing the square gives
 a maximum of $A(\aaopt)/(k-1)+O((k-1)^{-2})$.
 This proves the upper expansion.
+\end{proof}
+
+A complementary observation from Claude Fable is that the supremum
+of $J/C$ is nonincreasing in $C$ when we bound the smaller alphabet.
+If there are more than $d$ active inputs, fix the output law and
+maximize $J$ over probabilities on the active rows with that output.
+The objective is linear and a vertex has at most $d$ positive entries,
+by linear dependence of any larger set of rows. Restrict to that
+support. A fresh erasure output of probability $1-u$ now multiplies
+both $C$ and $J$ by $u$, preserving optimality and the input count.
+This monotonicity alone gives no uniform upper estimate at small
+capacity. The row estimate above does, and the construction uses at
+most $d$ letters on \emph{each} side.
+
+\subsection{Above the transition}
+
+\begin{theorem}\label{secondcurve}
+For fixed $\delta>0$ and $\aaopt\le\theta=C/L\le1-\delta$,
+uniformly as $d$ increases,
+\[
+  \sup J/C=L+f(\theta)
+       +\frac{A(\theta)+H_2(\theta)f'(\theta)}{L}
+       +O_\delta(L^{-2}).
+\]
+\end{theorem}
+\begin{proof}
+Use the symmetric channel with $D_d(a)=C$. Equation~\eqref{eq:signal}
+gives $a=\theta+H_2(\theta)/L+O_\delta(L^{-2})$.
+The division in Theorem~\ref{refined} holds uniformly for these $a$
+with $N=d$, proving the lower bound by Taylor expansion.
+
+For the converse put
+$c=g(\theta)-\theta g'(\theta)=-\theta^2 f'(\theta)\ge0$,
+$\lambda=L+g'(\theta)-1$ and $k=\lambda-6$.
+All shifts from $L$ are bounded in terms of $\delta$.
+The additional constraint is
+$\sum_H n_{xy}/(b_y v_{xy})=\sum_{y:b_y>0}q_y\le1$.
+Thus in \eqref{eq:basic-net} we may add $cL$ outside the sum and
+subtract $cL/(b_y v_{xy})$ inside it to get an upper bound.
+
+For an individual high cell abbreviate $b=b_y$, $v=v_{xy}$,
+$R=R_{xy}$. We claim
+\begin{align}
+ f(b)-\frac{cL}{bv}+\frac{A(b)}v
+ &\le g'(\theta)+
+   \frac{A(\theta)+(c/\theta)(\log\theta-h(\theta)+R)}{L}
+    +O_\delta\left(\frac{1+R^2}{L^2}\right). \label{eq:tangent2}
+\end{align}
+For sufficiently small $b$ this follows from $f(b)\to-\infty$,
+boundedness of $A$ and $R\ge k-L$. Otherwise $b$ lies in a fixed
+interval $[\epsilon,1]$. On it
+\[
+ f(b)-c/b\le g'(\theta)-u_\delta(b-\theta)^2
+\]
+for a constant $u_\delta>0$. Indeed the supporting tangent to $\G$
+at $\theta$ strictly dominates $g$ at all other positive arguments.
+At $\theta=\aaopt$ equality with the tangent on the linear segment
+belongs to $\G$, whereas $g$ itself is strictly smaller there except
+at the endpoints. Uniform strict concavity of $g$ near the allowed
+$\theta$, followed by compactness off the diagonal, gives the bound.
+Use $-L/v\le-1+(v-L)/L$ and
+$A(b)/v\le A(b)/L+O_\delta(L^{-2})$. The resulting numerator at
+order $1/L$ is $A(b)+(c/b)(\log b-h(b)+R)$.
+Replacing $b$ by $\theta$ costs at most
+$O_\delta((1+|R|)|b-\theta|)$ in this numerator, by smoothness
+near $\theta$ and boundedness away from it. Complete the square
+against the strict tangent gap to obtain \eqref{eq:tangent2}.
+
+The remainders sum with weights $n_{xy}$ to $O_\delta(1/L)$.
+To see this, $\sum_H n_{xy}R_{xy}^2=O_\delta(L)$.
+The positive part of $\ell-L$ has bounded fourth moment by
+$\E e^\ell\le d$. Its negative part on $H$ is bounded.
+Also $\sum_H p_xW_{xy}|\log b_y|^4\le\sup_{b\in[0,1]} b|\log b|^4$.
+Use $v\le L+(\ell-L)_+$ and Cauchy--Schwarz.
+
+The coefficient of $\sum n_{xy}R_{xy}$ is now
+$1+c/(\theta L)\le2$ for large $L$, so \eqref{eq:residual}
+absorbs that term into $\Delta$ up to $O_\delta(C/L^2)$.
+The remaining coefficient of $\mathcal N$ is
+$1+O_\delta(1/L)>0$, so use $\mathcal N\le C$.
+Divide by $C\ge\aaopt L$ and use
+$g'(\theta)+c/\theta=f(\theta)$ and
+$(c/\theta)(\log\theta-h(\theta))=H_2(\theta)f'(\theta)$.
 \end{proof}
 
 \subsection{Two optimal input laws for the same channel}
@@ -597,7 +697,9 @@ have $\ell\ge k+\log\eta$, so
   C\ge\eta(k+\log\eta-1)\tr(RP).
 \]
 Multiplication by $\lambda-b$ makes the error $O_C(\varepsilon/\eta)=o(1)$.
-On $A$, $\ell\le T$ and $(\lambda-b)/T\to1$.
+On $A$, $\ell\le T$ and $(\lambda-b)/T\to1$. The possible
+shortfall from replacing this ratio by one is $o(1)$, since the total
+weighted mass is bounded by $Ck/(k-1)$.
 Sum the row bounds with weights $p_x$ to obtain the assertion.
 \end{proof}
 
@@ -793,6 +895,9 @@ distinguished signal is $0.81424$ against $4(1-\aaopt)=0.81275\ldots$.
 In 81 products with asymmetric binary channels, we check
 \eqref{eq:netcost}, the bound by the sum of row charges in
 \eqref{eq:netentropy}, and \eqref{eq:rowloss} row by row.
+Three additional row checks use capacities down to $10^{-22}$.
+At $\log_2 d=4096$ and $\theta=0.93$, the symmetric construction
+gives $L(J/C-L-f(\theta))=0.337789$ against a limit of $0.337950$.
 These tests do not compute a global optimum. The portable Lean bound \texttt{channel\_bound} uses the output
 alphabet only. The input-count version, harmonic-mean improvement,
 coefficient of $1/L$ and all asymptotic statements are written proofs.

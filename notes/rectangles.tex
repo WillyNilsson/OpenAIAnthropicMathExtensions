@@ -5,10 +5,11 @@ $M\ge2$ an integer and $Z$ has real rank at most $R$.
 For integral $Z$ the minimum squared Frobenius error is the total area
 outside the $R$ largest rectangles. We prove this result in Lean.
 Allowing a denominator can lower the error even when it is coprime to
-$M$. We give a bound for unequal rectangles, optimize its scalar
-coefficient and exhibit a sharp modulus threshold for identity matrices
-at corank one. A second part applies the estimate to simultaneous
-approximation on tree cuts and proves a joint second-order cost formula.
+$M$. We give a bound for unequal rectangles and optimize its scalar
+coefficient. For identity targets at every nontrivial rank, we
+determine a sharp asymptotic lower envelope. It has infinitely many
+zeros indexed by the possible determinant multipliers. A second part
+applies the estimate to simultaneous approximation on tree cuts and proves a joint second-order cost formula.
 The denominator and asymptotic results are written proofs with
 machine-checked scalar and counting steps.
 \end{abstract}
@@ -279,8 +280,9 @@ $z\downarrow1$ at zero error, gives
   c_\tau(1-\epsilon^2),&\tau-1\le\epsilon<1.
  \end{cases}
 \]
-The two branches agree at their boundary. In particular at small
-error the rank bound avoids the extra factor $1-\epsilon^2$ in
+The two branches agree at their boundary. The first interval shrinks
+as $\tau-1\sim1/(2\ln M)$, directly from the contact equation.
+Within that interval the rank bound avoids the extra factor $1-\epsilon^2$ in
 a direct minor estimate. This comparison concerns the matrix
 inequality in \cite{atg}. It needs only equality of areas.
 
@@ -396,8 +398,10 @@ cannot be cancelled modulo $p^e$. Each nontrivial component on $l$
 vertices has a unit minor of order $l-1$ by taking the consecutive
 edges of a spanning path in it. For $l=1$ the empty minor suffices.
 Its Smith form therefore has $l-1$ units, followed by its determinant
-up to sign. By reducing these blocks separately and using the row
-division argument of Lemma~\ref{smith}, the total rank drop modulo
+up to sign. For this fixed prime reduce the blocks separately. The
+Smith entries of a direct sum cannot in general be obtained by simply
+sorting all the integer entries from the blocks. Here the row
+division argument of Lemma~\ref{smith} shows that the rank drop modulo
 $p^e$ is at most the number of components with edges and with
 determinant divisible by $p^e$. We need a drop of at least $k$,
 so every edge must be a component on its own and every such
@@ -446,6 +450,169 @@ with $t^m$ greater than that constant. As primes $q$ tend to
 infinity take $b$ to be either $\lfloor t q^{m-1}\rfloor$ or its
 successor, choosing a value indivisible by $q$. Then the ratio
 tends to $t^m$ and the error to $m(1-t)^2<1$.
+\end{proof}
+
+\section{An arithmetic error curve for every rank}\label{envelope}
+
+For identity targets, a determinant argument proposed by Claude Fable
+removes the small-error restriction in the first branch whenever
+$I-E$ is nonsingular. Keeping the integer multiplier in that argument
+gives a more detailed conclusion. We prove that it is sharp as a lower
+envelope, including below the first determinant scale.
+
+\begin{theorem}[Sharp lower envelope]\label{profile}
+Fix $m\ge2$ and $1\le R<m$. For $Y=I_m$ set
+$k=m-R$, $N=aM$ and $\rho=N^{k/m}/a$. Define
+\[
+  d_m(r)=\min\left\{1,\ m\min_{h\in\mathbb Z_{\ge1}}
+                          (r h^{1/m}-1)^2\right\}\quad(r>0).
+\]
+For every $a,M$ we have $D_{a,M}(R)\ge d_m(\rho)$.
+For every $r>0$ there is a sequence of coprime pairs $a,M$ with
+both tending to infinity, $\rho\to r$ and $D_{a,M}(R)\to d_m(r)$.
+\end{theorem}
+
+Only the positive integers immediately on either side of $r^{-m}$
+need be tested, using one if $r^{-m}<1$. Thus $d_m$ is continuous
+on $(0,\infty)$. Its zeros are precisely $h^{-1/m}$ for positive
+integers $h$. For $r\ge1$ it equals $\min(1,m(r-1)^2)$. Sharpness
+is a statement of existence along sequences. A specific finite
+modulus can have larger error.
+
+\begin{proof}[Lower bound]
+Suppose the loss were strictly below $d_m(\rho)$. In particular
+$\|E\|_F<1$, so $B=a(I-E)$ is nonsingular. Its determinant is an
+integer multiple of $N^k$, since $B=aZ+NG$ and any determinant term
+taking more than $R$ rows from $aZ$ vanishes. Thus
+$|\det B|=h N^k$ for some integer $h\ge1$. With $x_i$ the singular
+values of $B/a$,
+\[
+   \prod_{i=1}^m x_i=h\rho^m,\qquad
+   \sum_{i=1}^m(x_i-1)^2\le\|E\|_F^2 ,
+\]
+where the inequality follows by bounding the trace by the sum of
+singular values. If $\rho\ge1$, the arithmetic mean of the $x_i$
+is at least $\rho h^{1/m}\ge1$, giving the result by convexity
+of squared distance.
+
+If $\rho<1$, take $h_0=\lfloor\rho^{-m}\rfloor$. Then
+$h_0\rho^m\ge1/2$, so
+\[
+ d_m(\rho)\le m(1-2^{-1/m})^2\le(\ln2)^2/m<1/4 .
+\]
+Our strict improvement would force every $x_i>1/2$. Now
+$y\mapsto(e^y-1)^2$ is convex for $y>-\ln2$. Apply Jensen to
+$\ln x_i$ to get a loss at least $m(\rho h^{1/m}-1)^2$, a
+contradiction also in this case.
+\end{proof}
+
+\subsection{Integer matrices with prescribed rank drops}
+
+For a positive integer $t\ge2$ put $N=t^m$. We construct integral
+matrices $B_t,C_t$ such that
+\begin{equation}\label{bands}
+ B_t C_t=NI_m,\qquad \det B_t=N^k,\qquad
+ B_t/t^k=I_m+O_m(1/t)
+\end{equation}
+and the Smith diagonal of $B_t$ consists of $R$ ones and $k$ entries
+equal to $N$. The asymptotic estimate holds entrywise. In particular
+$B_t$ has an integral lift of rank $R$ modulo $N$.
+
+Write $X_i=I_m+e_i e_{i+1}^{\top}$. Form the product in the indicated
+order from left to right,
+\[
+ U=\prod_{j=1}^k (X_{j+R-1} X_{j+R-2}\cdots X_j).
+\]
+Read a term of a matrix product as a path of row indices. Within a
+descending group the path can advance by at most one. Hence $U$ is
+upper triangular of bandwidth at most $k$. Also $U_{i,i+k}=1$
+for $1\le i\le R$, as the path must advance in every group and the
+unique such path is available. The inverse has upper bandwidth at most
+$R$. Indeed its groups occur in decreasing $j$, each with indices
+ascending from $j$ through $j+R-1$. A path that first advances in group
+$j$ starts at least at $j$, and can never go past $j+R$, since all
+later groups end earlier.
+
+With $D=\operatorname{diag}(t^i)_{1\le i\le m}$ take
+\[
+           B_t=t^kDUD^{-1},\qquad C_t=t^RDU^{-1}D^{-1}.
+\]
+The two bandwidth bounds give integrality. The diagonal and product
+give \eqref{bands}. The first $R$ rows and last $R$ columns of $B_t$
+form a lower unitriangular matrix. Its minor is one. Thus the first
+$R$ Smith entries are one. Each remaining entry divides $N$ since
+$B_t C_t=NI$. Their product is $N^k$, proving the assertion.
+
+We also need the rational shear
+$S=I_m+e_1e_m^\top/d$ for an integer $d\ge1$ with $d^2\mid t$.
+Then $SB_t$ and $C_t S^{-1}$ are integral, since the last row of
+$B_t$ and the first column of $C_t$ have only their diagonal entries.
+The distinguished minor of $SB_t$ remains one modulo each prime
+dividing $t$, because $t^k/d$ is divisible by each such prime.
+A different prime cannot divide any Smith entry, by the determinant.
+Thus $SB_t$ has the same Smith diagonal as $B_t$, by the same
+product argument.
+
+\subsection{Adjusting the determinant multiplier}
+
+We show that every positive real diagonal matrix $D_0$ of determinant
+one is a limit of matrices $P S Q$ with $P,Q$ unimodular integral
+and $S$ a shear of the form above. Approximate the first $m-1$
+diagonals by positive fractions $u_i/v_i$ with all these integers
+pairwise coprime. This is possible successively. Take a large fresh
+prime $v_i$ and choose a nearby numerator congruent to one modulo
+the product of all earlier integers. Among two successive choices
+at least one is indivisible by $v_i$. The relative adjustment tends
+to zero. Take the last diagonal as the reciprocal of the product
+and denote this rational matrix by $D'$.
+
+Let $d=\prod_{i<m}u_iv_i$. For each prime dividing $d$, the valuations
+of the entries of $D'$ on the diagonal consist of one $\nu_p(d)$,
+one $-\nu_p(d)$, and zeros elsewhere. Hence the Smith entries of
+$dD'$ are $1,d,\ldots,d,d^2$. To see this, the valuation of the gcd
+of the minors of each size is the corresponding sum of the smallest
+valuations of the diagonal entries. The matrix $dS$ has the same
+Smith entries by reducing its two-by-two corner on indices $1,m$.
+Therefore $D'=PSQ$ as claimed.
+
+\begin{proof}[Attainment in Theorem~\ref{profile}]
+Fix the desired $r>0$ and a minimizing positive integer $h$ in the
+formula for $d_m$. Set $H=\operatorname{diag}(h,1,\ldots,1)$.
+Approximate $h^{1/m}H^{-1}$ by $D'=PSQ$ as above. For this fixed
+approximation choose coprime integers $u_0,v_0$ with
+\[
+ u_0=(2d)^j,\qquad
+ v_0\equiv1\pmod{2d},\qquad
+ v_0\sim r^{1/(k(m-1))}u_0^{R/k}.
+\]
+The fixed progression permits this as $j\to\infty$.
+Take $u=u_0^{m-1}$, $v=v_0^{m-1}$, $a=u^m$, $M=v^m$ and $t=uv$.
+Then $aM=t^m$, $d^2\mid t$ for all large $j$, and
+$\rho=t^k/a=(v_0^k/u_0^R)^{m-1}\to r$.
+
+The integral matrix $HPSB_tQ$ admits a lift of rank at most $R$
+modulo $aM$. Indeed multiply a lift of $SB_t$ on the left by $HP$
+and on the right by $Q$. Dividing the original representative by $a$
+gives a permissible approximation, tending to $rHD'$ by
+\eqref{bands}. Letting $D'$ approach $h^{1/m}H^{-1}$ and taking
+a diagonal sequence gives limiting loss at most
+$m(rh^{1/m}-1)^2$. The choices of $P,Q,d$ are fixed before each
+large-$t$ limit, so no uniform bound on their sizes is needed.
+
+It remains to attain the cap of one when it is smaller. At $R=m-1$
+keep $m-1$ diagonal entries. Otherwise set $T=(u_0v_0)^m$, so
+$aM=T^{m-1}$. On an $(m-1)$-square block use \eqref{bands} at the
+same rank $R$ and corank $k-1$, with $T$ in place of $t$. Its diagonal
+after division by $a$ is
+\[
+                  T^{k-1}/a=\rho/(u_0v_0)^R\longrightarrow0 .
+\]
+Multiply the entire integer block by the nearest integer to
+$a/T^{k-1}$. This preserves the existence of a lift of rank at most
+$R$. The scaled approximation tends to the identity on the block,
+since its relative off-diagonal entries are $O_m(1/T)$.
+Use zero on the last coordinate. The limit of the error is one.
+The finite lower bound and continuity of $d_m$ finish the proof.
 \end{proof}
 
 \section{Several cuts of a binary tensor}
@@ -725,8 +892,15 @@ the minima multiplied by $a^2$ are
 We compare the Smith test with all vector products and separately
 test Theorem~\ref{firstloss} on small permutation patterns. The
 cyclic examples include two coprime witnesses at each order
-$m=2,\ldots,7$. The test also constructs the rank-one escapes at
-three moduli and checks
+$m=2,\ldots,7$. At order three, denominator two and moduli $2,3,4$,
+the exact losses at rank one are $5/4,5/4,2$. At rank two they
+are $1/4,1/4,1/2$. The search enumerates all centered errors with
+scaled loss below eight. Every omitted case costs at least the
+diagonal witness for either rank. We also check the products in
+\eqref{bands} and the unit minor in 364 cases, covering all
+nontrivial ranks through order fourteen. For another 40 shears up to
+order five we verify every Smith entry via gcds of minors.
+The test constructs the rank-one escapes at three moduli and checks
 all three cuts of the subgroup
 $\{(s,t,\operatorname{parity}(s)+\operatorname{parity}(t))\}$
 of $S_3\times S_3\times\mathbb Z/2$ and a coset. It does not certify the

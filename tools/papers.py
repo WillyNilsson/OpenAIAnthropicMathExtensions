@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.evidence import ROOT, OUT, STATUSES, collect, sha, readj, require, writej
+from tools import submission
 
 DEST = OUT / "papers"
 PUBLISHED = ROOT / "papers"
@@ -163,12 +164,14 @@ def main():
         require({p.stem for p in PUBLISHED.glob("*.pdf")} == set(records), "Unregistered release PDF")
         for key in records:
             records[key]["pdf_sha256"] = sha(PUBLISHED / (key + ".pdf"))
+            records[key].update(submission.track(key, data["registry"]["papers"][key],
+                                                DEST/(key+".tex"), args.publish))
         code = {k: sha(ROOT/k) for k in ("tools/preamble.tex", "tools/papers.py", "tools/evidence.py",
                                         "research/registry.json", "docs/theorems.md", "research/expected.json",
-                                        "research/upstream.json")}
+                                        "research/upstream.json", "tools/submission.py", "verify.py", "certxiv.json")}
         proofs = hashlib.sha256("\n".join(sorted(k + "=" + v for k,v in data["lean"]["inputs"].items()))
                                 .encode()).hexdigest()
-        manifest = {"schema": 1, "papers": records, "inputs": code, "lean_inputs_sha256": proofs}
+        manifest = {"schema": 2, "papers": records, "inputs": code, "lean_inputs_sha256": proofs}
         path = PUBLISHED / "manifest.json"
         if args.publish:
             writej(path, manifest)

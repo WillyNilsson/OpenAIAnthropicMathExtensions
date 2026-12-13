@@ -9,3 +9,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Scope.** We make the boundary between the field construction and arbitrary arrays explicit. An inequality between Q and the least alphabet suffices. The obstruction is written. We retain the quantum application as a corollary because its proof depends on the same pair-recovery property. The abstract and discussion of exact sizes were redrafted in light of the report.
 
 The request SHA-256 was `536c71e84c9a6143fb5c418941a9be6c133a1104c65b79fb032b07267b9357ed`. The GitHub archive for the round was artifact 16668559884, with SHA-256 `5505eac822d6fc855f527a233740b4355b48fa20c89ec8a392f3e876d685cc91`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of e5062b49
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e5062b49604c0ff69170c0f6523645a67adb8201/notes/arrays.tex), its claim records and diagnostic code in [run 49100121156](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49100121156). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **Completion.** Fable proposed the classical one-column completion proof and the examples at 22 and 70 columns. We checked the attribution against Bruck's 1963 paper, which credits the deficiency-two result to Shrikhande and describes the first as folklore. Codex implemented deficiency-one completion in Lean, wrote out a graph proof for deficiency two and deduced an infinite family with minimum n+1 using the progression of powers of 23. The 21-column consequence is an equivalence with a projective-plane existence question.
+* **Experiments.** The suggested deletion check recovers the missing fibers without consulting the hidden entries until the comparison. We checked 45 single deletions and 124 double deletions. The minimum over all arrays is separate from the prime-power search.
+* **Definitions.** We explicitly impose the nondegenerate alphabet size in discussing the Lean predicate. The column obstruction and the conclusion about the minimum are written results. The proof at 7/6 using Dusart is independent of the separate source-composition build.
+
+The request SHA-256 was `136957c2b0f3f6ea8b623f7ea89c3954aa9903921a3780e809e94becc135d6ed`. The GitHub archive for the round was artifact 16670143814, with SHA-256 `f825a257465da2b5060f75ee34409cf159dcb4c28185f6454ea8e72777f78ba3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

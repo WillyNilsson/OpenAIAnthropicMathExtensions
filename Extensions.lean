@@ -1,9 +1,11 @@
 import Extensions.Alphabets
 import Extensions.Arrays
 import Extensions.Certificate
+import Extensions.Completion
 import Extensions.Components
 import Extensions.Dispersion
 import Extensions.Entropy
+import Extensions.OptimalZ
 import Extensions.Packing
 import Extensions.Partition
 import Extensions.Potential

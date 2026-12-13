@@ -222,13 +222,28 @@ give $L=k$. Fully marked partitions alone give just $k/2$,
 as is seen from the singleton and three two-block partitions.
 The example was proposed by Claude Fable.
 
+The tests are jointly linear in the two integer variables $k,p$.
+Together with $0\le p\le k$ they define a polygon whose integer
+points are exactly the feasible pairs. Replacing every edge by $m$
+copies dilates this polygon by $m$. In particular there are no missing
+lattice points between any two feasible pairs. The upper endpoint
+as a function of $k$ is the minimum of affine functions. The lower
+endpoint is the ceiling of a maximum of affine functions, including
+the zero function. This joint interpretation also applies to the
+selectable-pair formulation.
+
 A separate formal proof uses the more general selectable-pair
 model. Give each ordinary edge its two endpoints as ports. The
-only available unordered pair is then the edge itself. Tree
-connectedness and minimality, disjoint assignment and the marked
+only available unordered pair is then the edge itself.
+An ordinary edge has terminal support $\{u,v\}$ with the helper bit
+off. A spoke has support $\{u\}$ with the bit on. Connectedness is
+specified by crossing every separating cut, and a tree by minimal
+connectedness. The disjoint assignment and the marked
 and ordinary tests are proved there by a deletion argument.
 The translation of this graph notation and the independent
-matroid-union proof above are written.
+matroid-union proof above are written. The integer tests for the lower
+endpoint are checked in the general model. The displayed ceiling
+formula is their arithmetic restatement.
 
 \section{Applications and prior results}
 
@@ -267,11 +282,20 @@ the sum of marginal conditional entropies by at least that much. Given
 the transcript, local processing to a common key $K$ therefore gives
 $(r-1)H(K\mid\text{transcript})$ at most the initial crossing count,
 by data processing of relative entropy to the product of the marginals.
-This proves the finite converse for exact keys. The usual capacity
-converse under vanishing error is also the terminal partition bound
-\cite{pb}. Alternatively, for a sequence of keys of length $O(m)$,
-Fano's inequality costs $o(m)$ and asymptotic uniformity and secrecy
-cost $o(m)$ under the usual normalized entropy criteria.
+This proves the finite converse for exact keys. Here is the vanishing-error step. For $m$ copies let $K_i$
+be one terminal's estimate in block $i$, with alphabet of size
+$2^{l_m}$ and transcript $D$. Suppose the largest disagreement
+probability with $K_1$ is $\epsilon_m\to0$, and
+$H(K_1\mid D)\ge l_m-o(m)$. Put $h_m=1+\epsilon_m l_m$.
+Fano's inequality gives conditional entropy at most $h_m$
+for either estimate given the other and $D$. Thus each marginal
+entropy is at least $H(K_1\mid D)-h_m$, while the joint entropy
+is at most $H(K_1\mid D)+(r-1)h_m$. By data processing the initial
+crossing count is at least
+$(r-1)(l_m-o(m)-2h_m)$. This first gives $l_m=O(m)$ and then the
+partition converse upon division by $m(r-1)$ and passage to the
+limit. The same proof allows a secrecy and uniformity deficit
+$o(l_m)+o(m)$ by absorption.
 \end{proof}
 
 Nitinawarat and Narayan ask in Section III-C of \cite{nn} whether
@@ -373,7 +397,8 @@ in \cite{hayashi}. We use base-two logarithms throughout this section.
 \subsection{Resources and a finite bound}
 
 Let $\mathcal E$ be a fixed finite set of links, $m=|\mathcal E|$.
-A public flag $z$ is drawn from a fixed finite law $p$. Conditional
+A public flag $z$ is drawn from a fixed finite law $p$ with strictly
+positive mass on every listed flag. Conditional
 on $z$ the input is a product of bipartite pure states on the links,
 with Schmidt \emph{probabilities} $p_{e|z}$. All copies, including
 their flags, are independent with the same law. Only positive
@@ -550,7 +575,10 @@ The multivariate central limit theorem therefore gives
 $(X-Ns)/\sqrt N\Rightarrow G$. Inactive partitions have a fixed
 positive gap in rate, so $(\tau(X)-NC)/\sqrt N\Rightarrow V$.
 Apply \eqref{lowtail} and \eqref{hightail} with $\gamma=N^{1/4}$.
-At an atom we do not assert this limit. The same argument with the
+At an atom there need not be a unique limit. With two terminals,
+one Bell pair per use and no other edge, $C=1$ and $V=0$. Both
+$k_N=N$ and $k_N=N+1$ have $b=0$, but the optimal scores are one
+and one half, respectively. The same argument with the
 law of large numbers gives fidelity tending to one strictly below $C$.
 
 For the exponent, on the full compact hull $W$ of the $w_\Pi$,
@@ -681,7 +709,12 @@ a proof for arbitrary sizes. As a sensitivity check, for two terminals
 with $x$ direct edges and $u,v$ spokes, forbidding helper leaves leaves
 $(x+1)(1+\min(u,v))-1$ positive choices of $(k,p)$. Summing over
 $0\le x,u,v\le5$ gives $1{,}695$ in place of $2{,}575$. This changes
-the interval but leaves the maximum $k$ unchanged.
+the interval but leaves the maximum $k$ unchanged. A separate
+implementation uses shortest augmenting paths for graphic matroid
+union. On 120 seeded four- and five-terminal inventories with skewed
+spoke counts up to eight, it agrees on all 1,418 prescribed-count
+tests, of which 615 are feasible. Every successful augmentation is
+checked for cycles and slot membership.
 
 The rate calculation uses two identically distributed links in series.
 For the pure example it sums the exact integer type expression $G_N$
@@ -724,7 +757,7 @@ objective.
 69 (1965), 147--153.
 \bibitem{union} A. Kostochka,
 \href{https://kostochk.web.illinois.edu/math583/matroids3.pdf}
-{Matroid notes}, Theorem 16 (union rank formula).
+{Matroids and their properties}, Theorem 16 (union rank formula).
 \bibitem{nn} S. Nitinawarat and P. Narayan,
 \href{https://arxiv.org/abs/1008.1079}{Perfect omniscience, perfect secrecy,
 and Steiner tree packing}, IEEE Trans. Inform. Theory 56 (2010), 6490--6500,

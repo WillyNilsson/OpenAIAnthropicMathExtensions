@@ -20,3 +20,13 @@ Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/Wil
 * **Scope.** The three portable Lean tools address finite slice choices, scalar telescoping and comparison. The quantum reduction, ordered operator limit and rate expansions remain written results.
 
 The request SHA-256 was `b231c2014bf7c0d8d990be89fc198f68dd469be92aa05ce27e6b8ef4ec0fe35a`. The GitHub archive for the round was artifact 16668559884, with SHA-256 `5505eac822d6fc855f527a233740b4355b48fa20c89ec8a392f3e876d685cc91`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 98e9d9c2
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/98e9d9c2cde9d65135b7ede4eaf6958b535bc42b/notes/tree.tex), its claim records and diagnostic code in [run 49103545114](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49103545114). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **Root and order.** Fable suggested proving invariance of the information vectors, gave a case where moving the root loses commutation and proposed a one-shot formulation. We checked these statements and included them. The third-order result needs a suitable rooting. The second-order statement does not require commutation.
+* **Discontinuous windows.** We expanded the product approximation with explicit norm bounds, one fixed smooth function at a time. We classify the quantum reduction and projection estimates as written. The Lean results are scalar tools only.
+* **New test.** Fable suggested mixing one flat and one nonflat leaf. We followed the exact quantile through every length from 256 through 65,536. The residual after the predicted half-log correction spans about 1.31 bits. The proposed estimate of a band about one bit wide was only approximate.
+
+The request SHA-256 was `136691da0d533c312e55ccad5075fd7e967eb6afcb069ed4f59441fc32f2c2e1`. The GitHub archive for the round was artifact 16671823302, with SHA-256 `4edfecb28edeca83afb71505b681f73b905ce8de445ae360e78304eb28a6a3e3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

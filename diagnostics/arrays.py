@@ -97,6 +97,37 @@ def field(p, coeff):
     return q,plus,times
 
 
+def completion_checks(cols,q):
+    """Hide one or two columns of the field construction. Compute the
+    graph of noncoincidence using only the visible columns, then compare
+    recovered cliques with the hidden fibers as sets of sets."""
+    ix = range(q*q)
+    def complement(removed):
+        visible = [col for i,col in enumerate(cols) if i not in removed]
+        return [{y for y in ix if y!=x and all(c[x]!=c[y] for c in visible)} for x in ix]
+    def true_lines(removed):
+        return {frozenset(x for x in ix if cols[i][x]==a) for i in removed for a in range(q)}
+    counts = [0,0]
+    for i in range(q+1):
+        nb = complement([i])
+        lines = {frozenset(nb[x]|{x}) for x in ix}
+        if lines!=true_lines([i]):
+            raise AssertionError(("one missing column",q,i))
+        counts[0] += 1
+    if q>=5:
+        for i,j in combinations(range(q+1),2):
+            nb = complement([i,j])
+            if any(len(nb[x])!=2*(q-1) or
+                   any(len(nb[x]&nb[y])!=(q-2 if y in nb[x] else 2) for y in ix if y!=x)
+                   for x in ix):
+                raise AssertionError("intersection counts")
+            cliques = {frozenset({x,y}|(nb[x]&nb[y])) for x in ix for y in nb[x]}
+            if cliques!=true_lines([i,j]):
+                raise AssertionError(("two missing columns",q,i,j))
+            counts[1] += 1
+    return counts
+
+
 def array(p,coeff):
     q,plus,times = field(p,coeff)
     cols = [[plus[x][times[t][y]] for x in range(q) for y in range(q)] for t in range(q)]
@@ -107,7 +138,8 @@ def array(p,coeff):
         if len(pairs) != q*q:
             raise AssertionError((q,i,j))
         count += 1
-    return {"q":q, "rows":q*q, "columns":q+1, "pairs":count}
+    return {"q":q, "rows":q*q, "columns":q+1, "pairs":count,
+            "hidden_columns":completion_checks(cols,q) if q<=9 else [0,0]}
 
 
 def run():
@@ -116,7 +148,10 @@ def run():
                 (3,[1,0]),(2,[1,1,0,0]),(5,[2,0]),(3,[1,2,0]),
                 (2,[1,0,1,0,0]),(7,[1,0])]
     data = [array(p,c) for p,c in examples]
-    return {"window":alphabet_window(400_000), "certificate":cover_certificate(), "arrays":data,
+    if pow(23,330,4*9*121)!=1 or pow(7,6,36)!=1:
+        raise AssertionError("prime-power progression")
+    return {"window":alphabet_window(400_000),
+            "completion_tests":[sum(x["hidden_columns"][j] for x in data) for j in (0,1)], "certificate":cover_certificate(), "arrays":data,
             "coordinate_pairs":sum(z["pairs"] for z in data)}
 
 

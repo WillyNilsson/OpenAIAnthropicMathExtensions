@@ -226,12 +226,28 @@ of the product of those scalar functions. Indeed their characteristic
 functions converge by the preceding exponential calculation with the
 smooth factors on both sides, including at frequency zero. This also
 covers zero limiting mass. The limiting measure has no atom at the
-endpoint since $V_{ee}>0$. Thus the moving endpoint gives the same
-limit as the fixed one, and smooth compactly supported contractions can
-make the limiting squared error arbitrarily small. All factors to the left
-have norm at most one. Choose the smooth replacements successively with
-arbitrarily small total error. The classical products satisfy the same
-error bounds. Apply the result to the word and its adjoint times itself.
+endpoint since $V_{ee}>0$. Let $P_{e,n}$ denote the half-line projection at endpoint $z_{e,n}$
+and let $g$ be a smooth compactly supported contraction. Denote the
+classical product of the fixed right-hand factors by $B(Z)$.
+For any left product of contractions $A_n$,
+\begin{align*}
+ \limsup_n\|A_n(P_{e,n}-g(Y_{e,n}))B_n\Psi\|^2
+ &\le \lim_n\|(P_{e,n}-g(Y_{e,n}))B_n\Psi\|^2\\
+ &=\mathbb E\big[|\mathbf1_{\{Z_e\le z_e\}}-g(Z_e)|^2|B(Z)|^2\big].
+\end{align*}
+For the equality, bracket the moving discontinuity by a fixed small
+interval about $z_e$ and use weak convergence outside it. Then take
+the interval length to zero. This applies to the bounded integrand
+also on the tails by tightness. For a word of length $l$ and
+$\epsilon>0$, choose $g$ at this step to make the last expression
+less than $(\epsilon/l)^2$. This is possible by a smooth cutoff at
+large absolute value and a smooth transition near the atomless
+endpoint. Fix it before proceeding one position to the left.
+Classically the identical expression bounds the squared error after
+multiplication by the remaining bounded factors. Telescoping now costs
+at most $\epsilon$ in limiting norm on either side. The smooth products
+converge as already proved. Let $\epsilon$ decrease to zero.
+Apply the result to the word and its adjoint times itself.
 In the classical limit the indicators are idempotent.
 \end{proof}
 
@@ -295,8 +311,30 @@ It implies pairwise commutation of all lifted marginal operators by
 taking partial traces to each ancestor. Disjoint supports commute
 directly.
 
+The quantities in the expansion are independent of the rooting.
+For any bipartition, applying the same scalar function of a marginal
+on either side to the pure target gives the same vector, by the
+Schmidt decomposition. In particular $X_e\psi$, its Gram matrix,
+and the entropy and rank data are unchanged by exchanging sides.
+Condition~\eqref{commute} can depend on the root. If the root
+carries no system, $\rho$ is pure. Commutation then forces $\psi$
+to be an eigenvector of every lifted marginal, making every positive
+spectrum flat.
+
+Here is a useful one-shot form of the argument. Let $N_e(t)$ count
+positive eigenvalues at least $2^{-t}$, including multiplicity.
+Write $S_e$ for the information values in the joint spectral law.
+For thresholds with $N_e(t_e)\le2^{b_e}$ and any $\gamma_e\ge0$,
+\begin{equation}\label{oneshotcomm}
+ \Pr[S_e\le t_e\ \forall e]\le F_1(b)
+ \le\Pr[S_e\le b_e+\gamma_e\ \forall e]+\sum_e 2^{-\gamma_e}.
+\end{equation}
+The left side uses the intersection of the windows. The right side
+is the support argument below with arbitrary thresholds and a single
+copy. Zero eigenvalues have zero probability in this law.
+
 \begin{theorem}[Third order]\label{third}
-Under \eqref{commute}, let $J$ be the set of edges with nonzero
+Suppose \eqref{commute} holds for some rooting. Let $J$ be the set of edges with nonzero
 information variance. At every fixed $0<\eta<1$,
 \[
  C_n(\eta)=n\sum_e\ell_e H_e+\sqrt n\,D_\eta
@@ -398,7 +436,13 @@ takes a minimum of the two offsets. In the second, concavity of
 $\log\Phi$ makes equal offsets optimal (differentiate twice and use
 $x\Phi(x)+\Phi'(x)>0$, obtained by integrating $\Phi$).
 Thus the two edge spectra agree but the optimal second-order prices differ.
-Both also have the correction $-\log_2 n+O(1)$ by Theorem~\ref{third}.
+The commutation condition holds with root $R$. For independent
+nonuniform binary labels it fails with root $A$. The non-root marginal
+then factors as the diagonal $X$ law on a register at $R$ times
+the projector onto $\sum_y\sqrt{p_Y(y)}|y,y\rangle$ on the other
+register and $B$. The projector does not commute with the nonflat
+marginal on $B$. The previously established cost is unchanged.
+Both examples have the correction $-\log_2 n+O(1)$ by Theorem~\ref{third}.
 In the equal-label case there is a direct check. If $j$ is the smallest
 binomial quantile reaching $\eta$, Berry--Esseen gives
 $j=n/4+\sqrt{3n}\,\Phi^{-1}(\eta)/4+O(1)$. The number of required
@@ -450,11 +494,22 @@ independent split is $(3393,3382)$. Direct enumeration verifies both
 costs for 324 small parameter combinations.
 For a separate order check use a root purification of
 $\rho=(2/3)|v\rangle\langle v|+(1/3)|01\rangle\langle01|$
-on two vertices in a chain. Take $v=(3|00\rangle+4|11\rangle)/5$.
+on two vertices in a chain, with the first qubit at the leaf. Take $v=(3|00\rangle+4|11\rangle)/5$.
 The leading joint eigenspace and the leading first-qubit eigenspace
 have noncommuting projections. With the joint projection applied
 first the squared norm is $6/25$. Reversing the order gives $54/625$.
 Taking $v=|00\rangle$ instead gives $2/3$ in both orders.
+
+As a further test take independent labels with one fair leaf and one
+Bernoulli$(1/4)$ leaf. At fidelity $9/10$ the fair leaf needs all
+$n$ bits, since giving it one less caps the marginal score at $1/2$.
+The total price is $n$ plus the biased leaf's quantile price. An
+exact integer recurrence follows the last binomial layer, whose
+index increases by either zero or one at the next copy. At every
+integer $256\le n\le65536$ the residual after subtracting the first
+two terms and adding $\frac12\log_2 n$ lies between $-1.406$ and
+$-0.093$ bits. Only the biased leaf contributes a logarithmic
+correction. This finite range illustrates the rounding fluctuations.
 
 \section{Scope}
 The main results here are written proofs offered for scrutiny. They

@@ -1,16 +1,17 @@
 \begin{abstract}
 When do the entropy and information variance of a rational coin
 satisfy a polynomial equation over the algebraic numbers?
-For a reduced probability $p=u/(u+v)\le1/2$, dependence occurs exactly
+For a reduced probability $0<p=u/(u+v)\le1/2$, dependence occurs exactly
 when $u=1$ and either $v$ or $v+1$ is a power of two. We deduce this
 classification from independence of the prime logarithms. We also
 derive independence of capacity and dispersion for every Z-channel
 whose success probability is the reciprocal of an integer at least
-three. Lean checks the coin dichotomy and the channel moment
-implication from the indicated input. A separate Lean source build
-supplies that input. The degree column, the optimization over input
-laws and a joint rank formula are written arguments. A broader classification for algebraic
-parameters uses stronger stated hypotheses. We distinguish several
+three. Lean checks the coin dichotomy and channel independence under
+the indicated input, and proves uniqueness of the maximizing input
+law. A separate source build supplies the logarithm theorem to the
+coin and moment calculations. The transcendence degrees and a joint
+rank formula are written arguments. A broader classification for
+algebraic parameters uses stronger hypotheses. We distinguish several
 consequences of the classical Gelfond--Schneider theorem.
 \end{abstract}
 
@@ -203,7 +204,12 @@ The formal calculation uses the three information values
 $-\log(1-aw_*)$, $\log b-\log(1-aw_*)$ and $-\log w_*$
 with their actual channel probabilities. The Lean statement identifies
 their moments and checks independence at the displayed input law.
-The preceding concavity argument identifies that law as the optimizer.
+The portable theorem \texttt{z\_maximizer} proves the strict
+comparison against all other probabilities, including zero and one,
+by the elementary tangent inequality for logarithms. We define
+\texttt{zCapacity} as the supremum of the actual information mean
+over the closed unit interval. The declaration \texttt{optimal\_z}
+then connects the capacity and the variance at its unique optimizer.
 
 \subsection{Joint rank and a relation between the two models}
 
@@ -461,7 +467,7 @@ of $\pi$ and the prime logarithms. The
 Both applications list only the three standard axioms and were replayed
 against their compiled imports. The coin statement is the equivalence
 with the exceptional set. The channel result concerns the two moments
-at $w_*$. The degree statements, the optimizing property and
+at $w_*$. The portable build also checks the optimizer. The degree statements and
 Theorem~\ref{joint} are written arguments. The remaining
 Z-channel classification and joint independence theorem are written
 deductions using the indicated inputs. In
@@ -472,11 +478,11 @@ subject of this paper.
 \begin{thebibliography}{9}
 \bibitem{logs} OpenAI,
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean}
-{Numerical periods of mixed Tate motives and one-motives},
+{Numerical periods of mixed Tate motives and 1-motives},
 Lean statements and proofs of the logarithm results, December 2026.
 \bibitem{sch} OpenAI,
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}
-{Schanuel bound}, Lean source, December 2026. See also
+{The full Schanuel bound over the rationals}, Lean source, December 2026. See also
 \href{https://math.mit.edu/~drew/schanuel/}{A. V. Sutherland's verification
 page} for the distinction between exported proof checks and per-module
 replay.

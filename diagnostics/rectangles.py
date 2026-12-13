@@ -62,7 +62,7 @@ def dyadic_chain(m, q):
     exact = sum((m-d)*F(1,M**(2*d)) for d in range(1,m))
     if error != exact or error >= m-1:
         raise AssertionError("chain loss")
-    factor = log(M*a)/(log(M/2)+0.25)
+    factor = log(M*a)/contact(M)
     if m-error > factor:
         raise AssertionError("capacity bound")
     return {"order":m,"q":q,"b":q*(m-1),"squared_error":str(error),
@@ -231,11 +231,133 @@ def cyclic_witnesses():
     return records
 
 
+def smith_three():
+    """Exact optima at size three. The diagonal candidate costs at
+    most eight in scaled units, so a branch at eight needs no descendants."""
+    results = []
+    for M in (2,3,4):
+        n = 2*M
+        losses = [8,4]
+        reached = 0
+        values = sorted(range(-n//2,n//2),key=abs)
+        def search(f,loss):
+            nonlocal reached
+            if len(f)<9:
+                for v in values:
+                    if loss+v*v >= 8:
+                        break
+                    search(f+[v],loss+v*v)
+                return
+            reached += 1
+            g = [2*(i%4==0)-v for i,v in enumerate(f)]
+            a,b,c,d,e,l,x,y,z = g
+            g1 = gcd(*g)
+            g2 = gcd(a*e-b*d,a*l-c*d,b*l-c*e,a*y-b*x,a*z-c*x,b*z-c*y,
+                     d*y-e*x,d*z-l*x,e*z-l*y)
+            det = a*(e*z-l*y)-b*(d*z-l*x)+c*(d*y-e*x)
+            if not g1 or g2%g1 or (g2 and det%g2):
+                raise AssertionError("determinantal divisors")
+            if g2%(n*g1)==0:
+                losses[0] = min(loss,losses[0])
+            if not g2 or det%(n*g2)==0:
+                losses[1] = min(loss,losses[1])
+        search([],0)
+        if losses[0]<=2 or (losses[1]==1) != (M<=3):
+            raise AssertionError((M,losses))
+        results.append({"M":M,"visited":reached,"loss_at_ranks_1_2":[str(F(x,4)) for x in losses]})
+    return results
+
+
+def band_products():
+    """Form both integer matrices and check their product and unit minor.
+    No floating point eigenvalues or modular inversions are used."""
+    checked, shears = 0,0
+    witnesses = []
+    for m in range(2,15):
+        for R in range(1,m):
+            k = m-R
+            ix = range(m)
+            steps = [i for j in range(k) for i in reversed(range(j,j+R))]
+            def upper(actions,sgn,power,t):
+                mat = [[int(i==j) for j in ix] for i in ix]
+                for col in actions:
+                    for row in mat:
+                        row[col+1] += sgn*row[col]
+                for i,j in product(ix,repeat=2):
+                    if mat[i][j]:
+                        if not 0<=j-i<=power:
+                            raise AssertionError("band")
+                        mat[i][j] *= t**(power+i-j)
+                return mat
+            for t in (2,3,11,101):
+                A = upper(steps,1,k,t)
+                B = upper(reversed(steps),-1,R,t)
+                if any(sum(A[i][l]*B[l][j] for l in ix)!=t**m*int(i==j)
+                       for i,j in product(ix,repeat=2)):
+                    raise AssertionError("matrix product")
+                if any(A[i][j+k] != int(i==j) for i in range(R) for j in range(i,R)):
+                    raise AssertionError("unit minor")
+                checked += 1
+            if m<=5:
+                for d in (2,3,6,35):
+                    t = d*d
+                    A = upper(steps,1,k,t)
+                    B = upper(reversed(steps),-1,R,t)
+                    if any(x%d for x in A[-1]) or any(row[0]%d for row in B):
+                        raise AssertionError("nonintegral shear")
+                    A[0] = [x+y//d for x,y in zip(A[0],A[-1])]
+                    for row in B:
+                        row[-1] -= row[0]//d
+                    if any(sum(A[i][l]*B[l][j] for l in ix)!=t**m*int(i==j)
+                           for i,j in product(ix,repeat=2)):
+                        raise AssertionError("shear inverses")
+                    for size in range(1,m+1):
+                        if determinantal_divisor(A,size)!=(t**m)**max(0,size-R):
+                            raise AssertionError(("shear Smith factors",m,R,d,size))
+                    shears += 1
+            if (m,R)==(5,3):
+                # Coprime samples just below the first unit of loss.
+                # Choose v/u^(R/k) so rho=v^k/u^R approaches 5/4.
+                for u in (11,101,1009):
+                    v = isqrt(5*u**R//4)
+                    while gcd(u,v)!=1:
+                        v += 1
+                    t = u*v
+                    A = upper(steps,1,k,t)
+                    a = u**m
+                    rho = F(t**k,a)
+                    loss = F(sum((A[i][j]-a*int(i==j))**2 for i,j in product(ix,repeat=2)), a*a)
+                    diagonal = m*(rho-1)**2
+                    if rho < 1 or not diagonal<loss<1:
+                        raise AssertionError(("profile",u,v,rho,loss))
+                    witnesses.append([u,v,str(rho),str(loss),str(loss-diagonal)])
+    return {"products":checked,"shears":shears,"m5_rank3":witnesses}
+
+
+def contact(M):
+    lo,hi = 1.,2.
+    for _ in range(65):
+        t = (lo+hi)/2
+        if 2*(t-1)*log(M/t)+t-2<0:
+            lo=t
+        else:
+            hi=t
+    t = (lo+hi)/2
+    coeff = 1/(2*t*(t-1))
+    if coeff+1e-10<log(M/2)+.25 or coeff>log(M)+1e-10:
+        raise AssertionError("contact comparison")
+    for x in (.02,.5,1.,t,1.8,2.,3.,5.,M+2.):
+        if log(M/x) < coeff*(2*x-x*x+(x-t)**2)-1e-10:
+            raise AssertionError("tangent")
+    return coeff
+
+
 def run():
     rows = [compressed(3,3,[([1,1,1],[1,1,1]),([1,3,7],[9,2,1])]),
             compressed(4,2,[([1,1,1,1],[1,1,1,1]),([1,2,3,8],[20,5,4,1]),
                             ([1,5,25,125],[125,25,5,1])])]
-    return {"compressed":rows,"weighted_cases":sum(x["matrices"]*x["shapes"] for x in rows),
+    return {"band":band_products(),"smith_three":smith_three(),
+            "compressed":rows,"weighted_cases":sum(x["matrices"]*x["shapes"] for x in rows),
             "rank_one_examples":[dyadic_chain(m,q) for m in (2,4,8) for q in (1,3,10)],
             "nonabelian_cosets":subgroup_check(),"half_integral_2_by_2":two_by_two(),
             "rank_one_grid":rank_one_grid(), "cyclic":cyclic_witnesses(), "first_loss":first_loss()}

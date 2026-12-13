@@ -11,7 +11,7 @@ mkdir -p build/logarithms/Extensions
 cp bridges/logarithms/lean-toolchain.in build/logarithms/lean-toolchain
 cp bridges/logarithms/lakefile.toml.in build/logarithms/lakefile.toml
 cp bridges/logarithms/{CertifiedEntropy.lean,Input.lean,Check.lean,revisions.json} build/logarithms/
-cp Extensions/Entropy.lean Extensions/Valuations.lean build/logarithms/Extensions/
+cp Extensions/Entropy.lean Extensions/Valuations.lean Extensions/OptimalZ.lean build/logarithms/Extensions/
 python3 bridges/logarithms/sources.py
 cd build/logarithms
 if [[ ! -x "$HOME/.elan/bin/lake" ]]; then
@@ -38,6 +38,6 @@ lake build Input
 time lake build CertifiedEntropy
 df -h .
 lake env lean -DwarningAsError=true Check.lean 2>&1 | tee axiom-audit.log
-test "$(grep -c '^Checked ' axiom-audit.log)" -eq 7
-lake env leanchecker -v CertifiedEntropy Input Extensions.Entropy Extensions.Valuations
+test "$(grep -c '^Checked ' axiom-audit.log)" -eq 10
+lake env leanchecker -v CertifiedEntropy Input Extensions.Entropy Extensions.Valuations Extensions.OptimalZ
 echo 'Application replay passed' | tee -a axiom-audit.log

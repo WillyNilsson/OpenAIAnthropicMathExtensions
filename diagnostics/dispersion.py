@@ -235,7 +235,7 @@ def asymmetric():
     count = 0
     def phi(t):
         return t*log(t)-t+1 if t else 1.
-    for m in (24,50,100):
+    for m in (28,50,100):
         n = 2**m
         L = log(2*n)
         lam = L+corr-1
@@ -249,7 +249,7 @@ def asymmetric():
                     Q = [1-w*a,w*a]
                     W = [[1.,0.],[1-a,a]]
                     C = log(1+a*t)+signal*(alpha*log(n*alpha)+(1-alpha)*log(n*(1-alpha)/(n-1)))
-                    require(lam >= 4+8/C)
+                    require(lam >= 18)
                     row_moments, retained, losses = [0.,0.],[0.,0.],[0.,0.]
                     net = charged = J = 0.
                     for y in range(2):
@@ -290,13 +290,67 @@ def asymmetric():
                     require(charged<=charge+1e-8)
                     for x in range(2):
                         require(abs(row_moments[x]-C)<1e-9)
-                        require(C*phi(retained[x]/C)<=losses[x]+2*C/(k-1)**2+1e-8)
+                        require(C*phi(retained[x]/C)<=losses[x]/2+9*C/(k-1)**2+1e-8)
                     count += 1
     return count
 
 
+def moving_capacity():
+    """Refined row charge under dilution and both branches of the transition."""
+    rows = []
+    with localcontext() as ctx:
+        ctx.prec = 63
+        r = root()
+        one = D(1)
+        for m in (64,256,1024,4096):
+            n = D(2)**m
+            L = n.ln()
+            for theta in (D('0.2'),r,D('0.82'),D('0.93')):
+                a = max(r,theta)
+                h = -(one-a)*(one-a).ln()/a
+                f = a.ln()+h
+                slope = (2*a+(one-a).ln())/a**2
+                H = -a*a.ln()-(one-a)*(one-a).ln()
+                target = (one-a)*(one-a).ln()**2/a**2 + H*slope
+                if theta<=r:
+                    signal = r+1/L
+                    size = n-1
+                else:
+                    lo,hi = theta,one
+                    for _ in range(144):
+                        z = (lo+hi)/2
+                        mean,_ = stats([(z,n*z),(one-z,n*(one-z)/(n-1))])
+                        if mean<theta*L:
+                            lo=z
+                        else:
+                            hi=z
+                    signal = hi
+                    size = n
+                mean,second = stats([(signal,size*signal),(one-signal,size*(one-signal)/(size-1))])
+                require(mean>=theta*L)
+                scaled = L*(second/mean-L-f)
+                rows.append([m,format(theta,'.6f'),format(scaled,'.6f'),format(target,'.6f')])
+                if m==4096:
+                    require(abs(scaled-target)<D('0.008'))
+        for small in (D('1e-22'),D('1e-9'),D('0.05')):
+            lam = L+r.ln()+2*(1-r)-1
+            k = lam-6
+            N=n-1
+            mean,second = stats([(r,N*r),(1-r,N*(1-r)/(N-1))])
+            scale = small/mean
+            z = N*(1-r)/(N-1)
+            base = 1-r
+            F = lambda t:t*t.ln()*(t.ln()-lam)
+            tangent = lambda t:F(base)+(t-base)*(base.ln()**2+(2-lam)*base.ln()-lam)
+            loss = scale*(tangent(0)/N+(1-1/N)*(tangent(z)-F(z)))
+            net = scale*r*((N*r).ln()-2*(1-r))
+            charge = net*(net/small).ln()-net+small
+            require(charge<=loss/2+9*small/(k-1)**2)
+    return {"scaled_coefficients":rows,"diluted_charges":3}
+
+
 def run():
-    return {"stress":stress(), "asymmetric_products":asymmetric(),
+    return {"transition":moving_capacity(),"stress":stress(), "asymmetric_products":asymmetric(),
             "asymptotics":asymptotic_table(),"matrix_trace_pairs":projected_operators(),
             "balanced_channels":tests_of_bounds(), "two_optimal_input_laws":spread()}
 

@@ -5,9 +5,11 @@ vertex, we characterize the number of disjoint trees that can span all
 terminals and every attainable number that use the optional vertex.
 Only partitions in which every block contains a terminal need be
 tested. We show how to reduce the tests to mergers of one optimizer.
-The proof of the one-vertex theorem is formalized in Lean, from
-selecting individual pairs to pruning connected subgraphs to trees.
-For $r$ optional vertices we give a separate mixed-integer formulation
+Lean checks the one-vertex existence and count tests, including
+the interval property, the maximal count and the integer inequalities
+for the lower endpoint. Its proof constructs a disjoint selection
+and prunes it to minimal connected subgraphs.
+For $r$ optional vertices we give a separate written proof using a mixed-integer formulation
 with at most $2^r$ integer variables. This implies fixed-parameter
 tractability in $r$, even with multiplicities encoded in binary.
 \end{abstract}
@@ -194,7 +196,9 @@ integer-dimension mixed-integer programming theorem
 Explicitly printing all trees can require exponential output length.
 \end{proof}
 
-The same proof permits any listed collection of admissible vertex sets
+This part, including the translation from a general system of cliques
+to the candidate-level tests, is a written proof. The same proof
+permits any listed collection of admissible vertex sets
 with the number of sets as parameter. Linear restrictions on the integer
 counts, such as limits on total appearances at specified vertices, can
 be added unchanged. The parameter here differs from the fixed-terminal
@@ -356,8 +360,40 @@ no other integer does. Lemma~\ref{counts} finishes both directions.
 By Corollary~\ref{shortcut} it suffices to test \eqref{ordinary}
 on the partitions obtained by merging one subfamily of a single
 maximizer of $d$, with the merged block distinguished. This works
-even when $k<Y-\max d$.
+even when $k<Y-\max d$. The optimizer is for the given demand $k$.
+The reduction leaves up to $2^{|\mathcal R|}-1$ tests. Its purpose
+is to identify a sufficient family, with no polynomial running time
+implied.
 \end{proof}
+
+\subsection{One table for all demands}
+
+\begin{corollary}[Joint demand and helper use]\label{polygon}
+For $1\le a\le n$ and $0\le s\le a$ put
+\[
+ c_{a,s}=\min_{\substack{|\mathcal P|=a,\ \mathcal H\subseteq\mathcal P\\
+                         |\mathcal H|=s}}
+  \left(x(\mathcal P)+Y-y[\mathcal H]\right).
+\]
+All attainable pairs $(k,p)$ are exactly the integer points of
+\[
+   0\le p\le k,\qquad
+   (a-1)k-(s-1)p\le c_{a,s}\quad(1\le a\le n,\ 0\le s\le a).
+\]
+In particular every integer point on a segment joining two attainable
+pairs is attainable. If each resource is replaced by $m$ copies, the
+polygon is dilated by $m$ before taking its integer points.
+\end{corollary}
+\begin{proof}
+Group \eqref{full} by the two cardinalities. The smallest right-hand
+side in each group suffices, and each right-hand side scales with the
+multiplicities. Convexity now gives the segment property.
+\end{proof}
+This observation of Claude Fable gives a table of $n(n+3)/2$ integers
+independent of the demand. Its compact size says nothing about the time
+needed to find every entry. The analogous statement for complete type
+counts in the multi-helper case follows from \eqref{rado}. Projection
+to fewer counts can discard integer information.
 
 \section{A check on the model}
 
@@ -389,10 +425,8 @@ $|T|$ & Inventories & Admitting a tree & Positive $(\text{inventory},k,p)$\\
 \end{tabular}
 \end{center}
 % END CHECKED TABLE ports
-All counts agree. These checks cover no general case with two or more
-optional vertices. For those, the prescribed-set rank test remains valid.
-The existence of a single parameter as in Theorem~\ref{parameter}
-uses the one-helper structure.
+All counts agree. The existence of a single parameter as in
+Theorem~\ref{parameter} uses the one-helper structure.
 
 An independent test allows zero, one or two copies of each pair
 and triple on three terminals and a helper. It works with bit sets,
@@ -401,6 +435,16 @@ all markings. Across $59{,}049$ inventories, $58{,}789$ admit a tree
 and $671{,}864$ positive triples occur. It also checks the reduced
 subset test, including $155{,}459$ feasible demands at which the cap
 is strictly active.
+
+For two terminals and two optional vertices we test all $2{,}048$
+subsets of the eleven possible port sets. A direct search over the
+four vertex-set types agrees with $177{,}147$ subinventory tests
+and gives $43{,}773$ positive profiles. We check all possible roots
+on the selected single-tree witnesses. There were no gaps in the
+projected count for the first optional vertex in $6{,}176$ positive
+inventory--demand cases. This last result is finite evidence only.
+The test uses the rank formula and explicit orientations. It does
+not call a mixed-integer solver.
 
 \subsection{Reading the Lean statements}
 
@@ -417,8 +461,16 @@ is equivalent to existence of such disjoint trees. The statements
 \texttt{tree\_count}, \texttt{tree\_interval} and
 \texttt{below\_max} give the count test, integrality and lower
 inequalities. The ceiling formula displays those integer inequalities
-in conventional notation. The mixed-integer running time argument is
-a written proof.
+in conventional notation. The equivalence of a minimal connected
+graph with the usual graph-theoretic definition of a tree is used as
+a definition here. The code permits a nonempty terminal set and a
+single terminal port even if the resource has no second port. Such
+a resource then offers no pair. The declarations
+\texttt{ordinary\_iff\_merges}, \texttt{joint\_criterion} and
+\texttt{no\_holes} give the inventory-level subset test, the linear
+inequalities and closure under integral points on rational segments.
+The table minimization and the mixed-integer running time argument are
+written deductions.
 
 \begin{thebibliography}{9}
 \bibitem{hs} F. H\"orsch and Z. Szigeti,

@@ -88,6 +88,50 @@ def nested_cuts():
     return out
 
 
+def flat_mixed(limit=65536):
+    """Exact 90 percent target for a biased leaf and an independent fair leaf.
+    Increment the binomial quantile by zero or one at each new copy.
+    No list of strings or rank-size multiplication is needed.
+    """
+    eta = NormalDist().inv_cdf(.9)
+    entropy = 2-.75*log2(3)
+    sigma = sqrt(3)*log2(3)/4
+    # F = binomial cumulative numerator through j, G = numerator
+    # at j, A = number strictly below j times one layer-j weight.
+    j,F,G,A,weight,den = 0,1,1,0,1,1
+    lower,upper = 1e9,-1e9
+    rows = []
+    for n in range(1,limit+1):
+        den *= 4
+        F = 4*F-G
+        if 10*F<9*den:
+            j += 1
+            A = 2*A+G
+            G = G*n//j
+            F += G
+        else:
+            prev = G
+            G = G*(3*n)//(n-j)
+            A = 6*A+3*prev-G
+            weight *= 3
+        if not 10*(F-G)<9*den<=10*F:
+            raise AssertionError("binomial quantile")
+        target = 10*(A+G-F)+9*den
+        unit = 10*weight
+        b = max(0,target.bit_length()-unit.bit_length())
+        if (unit<<b)<target:
+            b += 1
+        if n<=50 and 2*b!=price(n)["equal"]:
+            raise AssertionError("quantile vs sorted layers")
+        if n>=256:
+            value = b-n*entropy-eta*sigma*sqrt(n)+.5*log2(n)
+            lower,upper = min(lower,value),max(upper,value)
+            if n in (256,1024,4096,16384,65536):
+                rows.append([n,b+n,format(value,'.5f')])
+    return {"from":256,"through":limit,"extrema":[format(x,'.5f') for x in (lower,upper)],
+            "selected":rows}
+
+
 def run():
     ns = [1, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
     rows = [price(n) for n in ns]
@@ -118,7 +162,7 @@ def run():
             rem = [round(row[key] - 2*entropy*n - z*sqrt(n) + log2(n),5)
                    for key,z in zip(("equal","independent"),offsets)]
             residuals.append([numerator,n,row["equal"],row["independent"],*rem])
-    return {"target": "9/10", "rows": rows, "brute_force_comparisons": checks,
+    return {"flat_mixed":flat_mixed(),"target": "9/10", "rows": rows, "brute_force_comparisons": checks,
             "gaussian_offsets_rounded": [round(2 * sigma * NormalDist().inv_cdf(p), 6)
                                           for p in (0.9, sqrt(0.9))],
             "log_corrected":[list(q) for q in residuals], "nested_cuts":nested_cuts(),

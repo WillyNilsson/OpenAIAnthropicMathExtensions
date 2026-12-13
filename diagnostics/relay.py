@@ -212,13 +212,107 @@ def exponent_diagnostics():
             "type_scores":samples}
 
 
+def augmenting(n,links,k,p):
+    """Unweighted graphic matroid union by shortest augmenting paths.
+    Each physical edge has a unique index, including parallel copies."""
+    goal = k*(n-1)+p
+    if len(links)<goal:
+        return False
+    owner = [-1]*len(links)
+    for done in range(goal+1):
+        adj = [[[] for _ in range(n+1)] for _ in range(k)]
+        for idx,c in enumerate(owner):
+            if c>=0:
+                x,y = links[idx]
+                if c>=p and n in (x,y):
+                    raise AssertionError("misplaced spoke")
+                adj[c][x].append((y,idx))
+                adj[c][y].append((x,idx))
+        paths = []
+        for c in range(k):
+            by_pair = {}
+            for x in range(n+1):
+                todo = [(x,-1,())]
+                found = {x}
+                while todo:
+                    v,parent,path = todo.pop()
+                    by_pair[x,v] = path
+                    for y,j in adj[c][v]:
+                        if parent==j:
+                            continue
+                        if y in found:
+                            raise AssertionError("exchange cycle")
+                        todo.append((y,j,path+(j,)))
+                        found.add(y)
+            paths.append(by_pair)
+        if done==goal:
+            return True
+        queue = [i for i,f in enumerate(owner) if f<0]
+        prev = {i:None for i in queue}
+        last = None
+        for i in queue:
+            edge = links[i]
+            for c in range(k):
+                if owner[i]==c or (c>=p and n in edge):
+                    continue
+                path = paths[c].get(edge)
+                if path is None:
+                    last = i,c
+                    break
+                for evict in path:
+                    if evict not in prev:
+                        prev[evict] = i,c
+                        queue.append(evict)
+            if last:
+                break
+        if not last:
+            return False
+        while last:
+            i,c = last
+            owner[i] = c
+            last = prev[i]
+    raise AssertionError("missed termination")
+
+
+def diverse_checks():
+    from random import Random
+    rng = Random(54012)
+    cases = passed = strict = 0
+    for n in (4,5):
+        edge_types = list(combinations(range(n+1),2))
+        info = cuts(n,edge_types)
+        for t in range(60):
+            capacity = [rng.randrange(0,9 if (j==n and i<3) else 4) if j<n or i<3 else 0
+                        for i,j in edge_types]
+            if t%2:
+                capacity = [a if i==n or j==n or rng.random()>.3 else 0
+                            for a,(i,j) in zip(capacity,edge_types)]
+            links = [pair for pair,a in zip(edge_types,capacity) for _ in range(a)]
+            rng.shuffle(links)
+            profile = [(len(blocks)-1,sum(capacity[i] for i in outside),
+                        sorted((sum(capacity[i] for i in block) for block in blocks),reverse=True))
+                       for outside,blocks in info]
+            y = sum(profile[0][2])
+            kmax = min((outside+y-w[0])//r for r,outside,w in profile if r)
+            for k in sorted({kmax,kmax+1,max(1,kmax-1)}):
+                low,high = margins(profile,y,k)
+                for p in range(k+1):
+                    direct = augmenting(n,links,k,p)
+                    if direct!=(low<=p<=high):
+                        raise AssertionError(("graphic augmentation",n,capacity,k,p,low,high))
+                    cases += 1
+                    passed += direct
+                    strict += direct and low==high and p<k
+    return {"inventories":120,"checked_counts":cases,"attainable":passed,"forced_below_k":strict}
+
+
 def run():
     rows = [exhaustive(n, b) for n, b in ((2, 6), (3, 5), (4, 3), (5, 2))]
     alt = exhaustive(2, 6, forbid_leaf=True)
     if (alt["positive_graph_k_p_triples"] != 1695 or
             alt["histogram_by_max_tree_count"] != rows[0]["histogram_by_max_tree_count"]):
         raise AssertionError("helper leaf sensitivity")
-    return {"proper_marks":partial_markings(),"rates":exponent_diagnostics(),
+    return {"augmentations":diverse_checks(),"proper_marks":partial_markings(),"rates":exponent_diagnostics(),
             "cases": rows, "two_terminals_no_leaf": alt, "graphs": sum(r["graphs"] for r in rows),
             "positive_graph_k_p_triples": sum(r["positive_graph_k_p_triples"] for r in rows)}
 

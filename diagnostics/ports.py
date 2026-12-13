@@ -154,8 +154,104 @@ def repeated():
             "positive_instance_k_p_triples":hits,"strict_cap_cases":active,"ties":ties}
 
 
+def two_helpers():
+    """Two terminals, two optional vertices and eleven resource labels.
+    All subsets of the labels. Compare complete four-count profiles with
+    a separate component test over every subinventory."""
+    from itertools import product
+    labels = [x for x in range(1,16) if x.bit_count()>=2]
+    vertex_sets = [3,7,11,15]
+    weights = [1,2,2,3]
+    radix = 12
+    dim = len(labels)
+    steps = []
+    orientations = 0
+    # A marked slot of type i spends one additional unit of that count.
+    for i,W in enumerate(vertex_sets):
+        choices = [[edge for edge in labels if edge.bit_count()==2 and
+                    (edge & W) == edge and edge & x == edge] for x in labels]
+        for ix in combinations(range(dim),weights[i]):
+            for edges in product(*(choices[j] for j in ix)):
+                for root in (1,2,4,8):
+                    if not root & W:
+                        continue
+                    reached,children = root,[]
+                    for _ in edges:
+                        for edge in edges:
+                            if (reached & edge).bit_count()==1:
+                                children.append(edge ^ (reached & edge))
+                                reached |= edge
+                    if reached!=W:
+                        break
+                    if len(children)!=weights[i] or sum(children)!=W-root:
+                        raise AssertionError("root orientation")
+                else:
+                    orientations += W.bit_count()
+                    steps.append((sum(1<<j for j in ix),radix**i))
+                    break
+
+    profiles = []
+    for z in product(*(range(dim//w+1) for w in weights)):
+        if sum(a*b for a,b in zip(z,weights))<=dim:
+            profiles.append((z,sum(a*radix**j for j,a in enumerate(z))))
+    def deficiency(W,F):
+        blocks = [p for p in (1,2,4,8) if p & W]
+        for j,L in enumerate(labels):
+            if F>>j & 1:
+                touched = [B for B in blocks if B&L]
+                if touched:
+                    blocks = [B for B in blocks if not B&L] + [sum(touched)]
+        return len(blocks)-1
+    test_index = {}
+    constraints = []
+    for F0 in range(1<<dim):
+        need = tuple(deficiency(W,F0) for W in vertex_sets)
+        if need not in test_index:
+            cuts = [0]*(dim+1)
+            for z,index in profiles:
+                required = sum(a*b for a,b in zip(z,need))
+                cuts[required] |= 1<<index
+            for j in range(1,dim+1):
+                cuts[j] |= cuts[j-1]
+            test_index[need]=cuts
+        constraints.append(test_index[need])
+    dp = []
+    checks = count = intervals = 0
+    holes = []
+    for state in range(1<<dim):
+        ans = 1
+        for tree,shift in steps:
+            if tree & state == tree:
+                ans |= dp[state^tree]<<shift
+        dp.append(ans)
+        count += ans.bit_count()-1
+        F0 = state
+        ok = constraints[0][state.bit_count()]
+        while True:
+            ok &= constraints[F0][(state^F0).bit_count()]
+            checks += 1
+            if not F0:
+                break
+            F0 = (F0-1)&state
+        if ok!=ans:
+            raise AssertionError(("two-helper rank test",state))
+        by_count = {}
+        for profile,index in profiles:
+            if ans>>index & 1:
+                by_count.setdefault(sum(profile),set()).add(profile[1]+profile[3])
+        for k,uses in by_count.items():
+            if k:
+                intervals += 1
+                if len(uses)!=max(uses)-min(uses)+1:
+                    holes.append([state,k,sorted(uses)])
+    return {"inventories":len(dp),"rank_tests":checks,"positive_profiles":count,
+            "root_orientations":orientations,"projected_intervals_checked":intervals,
+            "projection_gaps":len(holes), "first_gap":holes[:1]}
+
+
 def run():
-    return {"exhaustive":[check(3,(2,3,4)),check(4,(3,5))],"repeated":repeated()}
+    return {"exhaustive":[check(3,(2,3,4)),check(4,(3,5))],"repeated":repeated(),
+            "two_helpers":two_helpers()}
 
 
 if __name__ == "__main__":
