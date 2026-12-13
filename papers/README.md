@@ -14,8 +14,11 @@ Each row identifies one proposed article. The PDF, complete TeX source, bibliogr
 | 08 · Prescribing information variance at channel capacity | [PDF](laws.pdf) · [Full TeX](laws.tex) | [Metadata](laws.json) · [BibTeX](laws.bib) | [Reading record](../reviews/laws.md) |
 | 09 · Prescribing the capacity and optimal output field of a rational channel | [PDF](fields.pdf) · [Full TeX](fields.tex) | [Metadata](fields.json) · [BibTeX](fields.bib) | [Reading record](../reviews/fields.md) |
 | 10 · Simultaneous tensor cuts through logarithmic order | [PDF](coherent.pdf) · [Full TeX](coherent.tex) | [Metadata](coherent.json) · [BibTeX](coherent.bib) | [Reading record](../reviews/coherent.md) |
+| 11 · When Bell pairs beat private bits | [PDF](advantage.pdf) · [Full TeX](advantage.tex) | [Metadata](advantage.json) · [BibTeX](advantage.bib) | [Reading record](../reviews/advantage.md) |
 
 ## What is checked
+
+* **When Bell pairs beat private bits** gives a direct operational separation. Lean covers the circuit amplitudes, several inequalities and the integer descent implication. The classification also uses a finite computation and written proofs. The offline checker reconstructs both cones and every descent test.
 
 * **Tree packing** has an end-to-end Lean partition criterion for one or two optional vertices. The proof covers connectivity, pruning, resource choices, the one-helper interval and the joint inequalities. For two helpers, the rounding theorem is formal at the level of component rows. The minimum-cut algorithms and the several-helper running time are written theorems.
 * **Rectangles** has Lean proofs for the largest-area solution over integers and the corresponding Hamming optimum over any field. Limits for general matrices, the denominator results and the tensor applications have written proofs.

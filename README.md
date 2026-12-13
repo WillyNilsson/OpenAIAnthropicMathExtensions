@@ -4,6 +4,12 @@
 
 Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
 
+## Current research
+
+[When Bell pairs beat private bits](papers/advantage.pdf) addresses the first question on [page 7 of Neumann and coauthors](https://arxiv.org/pdf/2605.18399#page=7). Three recipients assisted by three trusted helpers obtain four perfect key bits from fifteen Bell pairs. Processing the links separately gives an asymptotic optimum of 15/4, even with arbitrary classical coordination. The [triangle circuit](Extensions/Circuit.lean) also gives four coherent GHZ bits with teleportation.
+
+The graph and its multiway-cut values were known from [Vazirani, Example 19.2](https://doi.org/10.1007/978-3-662-04565-7). The research question is what they imply about communication. The manuscript classifies the exact rates through six sites. It includes a written proof, [integer enumeration](diagnostics/advantage.py) and [formal components](docs/theorems.md#claim-bell-triangle). The full physical reduction and the finite enumeration remain outside Lean.
+
 ## Two applications checked with their dependencies
 
 | Conclusion | Source build and result |
@@ -29,6 +35,7 @@ The [article files](papers/README.md) include complete TeX, PDFs, BibTeX, propos
 | 08 · [Prescribing information variance at channel capacity](papers/laws.pdf) | Which distributions and variance intervals can one channel realize at capacity? | [TeX](notes/laws.tex) · [Lean](Extensions/Prescribe.lean) · [Checks](diagnostics/laws.py) |
 | 09 · [Capacity and optimal output fields](papers/fields.pdf) | Can a rational channel have any specified algebraic optimal output probability? | [TeX](notes/fields.tex) · [Lean example](Extensions/Fields.lean) · [Checks](diagnostics/fields.py) |
 | 10 · [Simultaneous tensor cuts through logarithmic order](papers/coherent.pdf) | How much can the common error across every cut save? | [TeX](notes/coherent.tex) · [Lean](Extensions/Windows.lean) · [Checks](diagnostics/coherent.py) |
+| 11 · [When Bell pairs beat private bits](papers/advantage.pdf) | Can joint measurements make a longer conference key with trusted helpers? | [TeX](notes/advantage.tex) · [Lean](Extensions/Advantage.lean) · [Checks](diagnostics/advantage.py) |
 
 **When arithmetic corrections help.** In [the matrix paper](notes/rectangles.tex), the integral optimum is restored once the modulus reaches a sharp cutoff depending only on the rank budget and denominator. [The tensor companion](notes/coherent.tex) uses one common loss across cuts to derive a logarithmic cost correction. Its four-site example fails commutation at every root. The full spectral and asymptotic arguments are written proofs.
 
@@ -68,6 +75,6 @@ bash tools/pdf-ci.sh
 * **Registry.** Every authored public Lean theorem has one record. Missing or extra declarations, unregistered modules, cycles, and unsupported status upgrades fail the build. The compiled type defines the scope of each formal claim.
 * **Manuscripts.** The generator combines the [common preamble](tools/preamble.tex), TeX bodies, current audited names, and claim metadata. CI checks the source and release hashes, compiles separate fresh PDFs with Tectonic, and checks the final logs. The OS and font bundle may affect binary PDF bytes. The release manifest attests the checked-in bytes. The workflow artifact contains the freshly generated copies and their own digests.
 * **Literature monitoring.** [Search arXiv, OpenAlex and Crossref](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/literature.yml) from the configured public topics. The [reading notes](docs/reading.md) distinguish search matches and sources used in the arguments.
-* **Second reading.** The [optional Claude reviewer](docs/referee.md) needs a separate manual dispatch. Model feedback has no route to a verified status.
+* **Second reading.** The [paired reviewer inputs](docs/referee.md) use a separate manual dispatch. The workflow can call Fable. Astra is run locally against the same public input digest. Model feedback has no route to a verified status.
 
 For a reviewed change, use `python3 tools/diagnostics.py --update` only after inspecting the changed numbers. Run `python3 tools/evidence.py --update` after the proof build to refresh the index. Assemble with `python3 tools/papers.py`, typeset and inspect the pages, then use `python3 tools/papers.py --publish` to update the same current PDFs and manifest. These commands do not push changes.

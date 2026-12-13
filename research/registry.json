@@ -407,6 +407,41 @@
       },
       "claude_contribution": "recommended separating the simultaneous cuts and coherent-array applications from two earlier notes. Codex combined these questions and developed the common-loss argument, the third-order formula, the noncommuting example and the joint spatial bound.",
       "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
+    },
+    "advantage": {
+      "issue": 11,
+      "title": "When Bell pairs beat private bits",
+      "short": "When Bell pairs beat private bits",
+      "subtitle": "Conference keys, trusted helpers and the cost of joint measurements",
+      "area": "Quantum information",
+      "checks": [
+        "advantage"
+      ],
+      "claims": [
+        "bell-triangle",
+        "port-effect",
+        "public-path",
+        "ray-descent",
+        "separate-effects",
+        "four-bit",
+        "six-sites",
+        "internal-price",
+        "pure-network"
+      ],
+      "claude_contribution": "independently identified the six-site test and its classical value, checked the proposed circuit and measurement inequality, and suggested the symmetric quantum capacity formula. Codex derived the protocol, sharp converse, integer classification and split-helper tradeoffs.",
+      "reviewed_commit": "07bab8640c21eb9e7e89cc9c2d134754cdb4c585",
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "quantum networks",
+          "conference key agreement",
+          "GHZ distillation",
+          "trusted helpers",
+          "Steiner trees"
+        ],
+        "plain_summary": "Three recipients and three trusted helpers can turn fifteen Bell pairs into four perfect secret bits. If they first process each link separately, even with unlimited classical coordination, their best rate is only 3.75 bits. We show exactly which networks through six sites have this advantage. We also show how much joint processing a helper needs and why producing coherent entanglement can take more internal resources than making a classical key."
+      }
     }
   },
   "claims": {
@@ -1626,6 +1661,98 @@
       "scope": "The combination network attains the cut value by coding in both models, although its fractional packing falls short.",
       "uses": [
         "three-gap"
+      ]
+    },
+    "bell-triangle": {
+      "title": "Bell triangle and four-bit decoding",
+      "kind": "lean",
+      "scope": "Exact real coefficients with a common normalization removed, all three label maps, phase correction and ciphertext bijection. The delivered registers and ideal teleportation are assumed.",
+      "formal": [
+        "Extensions.Circuit.interference",
+        "Extensions.Circuit.measured",
+        "Extensions.Circuit.recover",
+        "Extensions.Circuit.four_ghz",
+        "Extensions.Circuit.ciphertext"
+      ]
+    },
+    "port-effect": {
+      "title": "Two bounds on a coherent sum",
+      "kind": "lean",
+      "scope": "Schmidt-weight inequality, complex amplitudes and summation over mixtures. The physical partitions and operator reduction are written arguments.",
+      "formal": [
+        "Extensions.Advantage.schmidt",
+        "Extensions.Advantage.coherent_response",
+        "Extensions.Advantage.mixture"
+      ]
+    },
+    "public-path": {
+      "title": "Overlap and transcript sums",
+      "kind": "lean",
+      "scope": "Finite inequalities given local weights and the pointwise bound, including the two-occurrence discussion tree. The audit also lists its generated recursion principle.",
+      "formal": [
+        "Extensions.Advantage.message",
+        "Extensions.Advantage.sum_power",
+        "Extensions.Advantage.causal_sum",
+        "Extensions.Advantage.partition",
+        "Extensions.Advantage.six_sets",
+        "Extensions.Advantage.low_rank_mass",
+        "Extensions.Advantage.Causal.brecOn"
+      ]
+    },
+    "ray-descent": {
+      "title": "Integer decomposition from a face certificate",
+      "kind": "lean",
+      "scope": "General implication for nonnegative height matrices with closure and a finite certificate, including the generated recursion principle. The six-site enumeration is separate.",
+      "formal": [
+        "Extensions.Descent.integer_decomposition",
+        "Extensions.Descent.Certificate.brecOn"
+      ]
+    },
+    "separate-effects": {
+      "kind": "written",
+      "title": "Separate-link strong converse on arbitrary networks",
+      "scope": "For separable final effects over incident links, a weighted product inequality gives the classical key rate. A direct linear construction gives achievability."
+    },
+    "four-bit": {
+      "kind": "partial",
+      "title": "Four key or GHZ bits against a classical rate of fifteen quarters",
+      "scope": "The measurement-first construction and entropy converse are mathematical arguments. Ideal links, trusted helpers and secrecy from an external listener are essential.",
+      "uses": [
+        "bell-triangle",
+        "separate-effects",
+        "public-path"
+      ]
+    },
+    "six-sites": {
+      "kind": "partial",
+      "title": "Exact capacities and integer yields through six sites",
+      "scope": "The partition and matching inequalities, the finite polyhedral calculation and the reduction to the two-helper result are separate from the formalized components.",
+      "uses": [
+        "public-path",
+        "bell-triangle",
+        "port-effect",
+        "ray-descent",
+        "duo",
+        "four-bit"
+      ]
+    },
+    "internal-price": {
+      "kind": "partial",
+      "title": "Optimal measurement and internal entanglement costs",
+      "scope": "The Schmidt number requirement, the key budgets in the minimizing split and the symmetric three-cluster GHZ rate use additional written proofs.",
+      "uses": [
+        "port-effect",
+        "six-sites",
+        "public-path"
+      ]
+    },
+    "pure-network": {
+      "kind": "written",
+      "title": "Pure-link extension and measurement timing",
+      "scope": "All joint and separate key rates through six sites extend by type projection and typical compression. The key construction measures before discussion. No exact integer formula for nonflat links is claimed.",
+      "uses": [
+        "separate-effects",
+        "six-sites"
       ]
     }
   }

@@ -26,6 +26,9 @@ def rows(note, report):
         return [[r"$|T|$", "Inventories", "Admitting a tree", r"Positive $(\text{inventory},k,p)$"]] + [
             [x["terminals"], x["instances"], x["connected"], x["positive_instance_k_p_triples"]]
             for x in r["exhaustive"]]
+    if note == "advantage":
+        return [[r"$b$ per helper", "Key bits per copy", "GHZ bits per copy"]] + [
+            ["$"+value+"$" for value in row] for row in r["split"]["grid"]]
     if note == "coherent":
         return [["Case", r"$|Q|$", "Masks", "Products", "Kept", "Gain"]] + [
             [x[k] for k in ("case","entries","masks","rank_one","kept","best_gain")]

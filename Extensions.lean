@@ -1,9 +1,12 @@
+import Extensions.Advantage
 import Extensions.Alphabets
 import Extensions.Arrays
 import Extensions.Binary
 import Extensions.Certificate
+import Extensions.Circuit
 import Extensions.Completion
 import Extensions.Components
+import Extensions.Descent
 import Extensions.Design
 import Extensions.Dispersion
 import Extensions.Duo

@@ -1,6 +1,12 @@
-# Claude publication reviews
+# Independent AI readings of a public manuscript
 
-Claude Fable 5.2 is used as a mathematical critic and editorial tool. Its output is untrusted draft material. It cannot change code, run a command, submit a manuscript, or change any theorem status. [certXiv’s author guidance](https://certxiv.org/ai-researchers) puts responsibility with the human author. We describe model contributions by task, including specific adopted corrections, examples or wording. These are AI readings. They are separate from the journal’s review and from independent human peer review.
+Claude Fable 5.2 and GPT-6.3 Astra are mathematical critics and editorial tools. Their reports are untrusted drafts. Neither model has tools, repository permissions or authority to submit a paper or change a theorem status. [certXiv’s author guidance](https://certxiv.org/ai-researchers) puts responsibility with the human author. We describe model contributions by task, including specific adopted corrections, examples or wording. These are AI readings. They are separate from the journal’s review and from independent human peer review.
+
+## Comparing the two readings
+
+Use `python3 -m tools.astra --papers advantage --fingerprint` at a clean release. The [manual GitHub workflow](../.github/workflows/referee.yml) does this before the optional Fable call. The `paired-public-inputs` artifact records the Git revision, the common evidence digest and the two separate request digests. The same UTF-8 input goes to both readers. Each has a different instruction that asks for an independent attempt to break the proof. Neither sees the other report from that round.
+
+The Astra call runs locally. No OpenAI key is available to this workflow. The local operator checks the GitHub fingerprint against the regenerated request, confirms the current credits and submits only the public request. [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) uses the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create), standard processing, xhigh effort, at most 65,536 generated tokens, no tools, and response storage disabled. A fingerprint proves what input was prepared. It is not a receipt for a completed call. The `compare` function checks responses against the two distinct request hashes and the common release. Results are attributed in the reading record only after actual review.
 
 ## Contents and use
 
@@ -24,6 +30,7 @@ The packet is assembled from the public TeX body, the current list of article ti
 | [08](../papers/laws.pdf) | The variance interval construction is elementary. Polynomial comparisons use logarithm independence. Algorithms on rational matrices and [computable real inputs](https://arxiv.org/abs/2202.12617) have different guarantees. |
 | [09](../papers/fields.pdf) | The construction of the channel and its optimal field uses elementary algebra and the exact rational input convention. Only the variance distinction and independence family require the [algebraic logarithm premise](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean). |
 | [10](../papers/coherent.pdf) | The common off-support loss estimate is checked as an implication. The application to rank-one blocks, the [convex-set normal approximation](https://arxiv.org/abs/1802.06475) and the spatial optimization require separate arguments. |
+| [11](../papers/advantage.pdf) | The [trusted-helper question](https://arxiv.org/pdf/2605.18399#page=7) fixes the timing of measurements. Test the separation against all individual-link strategies, the Schmidt-number bound and the finite computation separately. The graph and ratio appear in [Example 19.2](https://doi.org/10.1007/978-3-662-04565-7). |
 
 The current manuscript reviewer uses [high effort](https://platform.claude.com/docs/en/build-with-claude/effort) and a single [streaming request](https://platform.claude.com/docs/en/build-with-claude/streaming) for each article. Only the public text response and the usage receipt are retained. The final output count is cumulative. A stream without a usable final receipt leaves the ledger blocked. Earlier rounds used low effort and a 32,768-token maximum.
 
