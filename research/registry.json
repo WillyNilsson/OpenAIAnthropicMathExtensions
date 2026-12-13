@@ -481,16 +481,25 @@
       "claims": [
         "assist-local",
         "assist-project",
+        "cube-bounds",
+        "finite-frames",
+        "rank-growth",
         "assist-finite",
         "assist-direct",
         "assist-joint",
         "assist-window",
         "assist-w",
         "assist-dual",
-        "assist-smooth"
+        "assist-smooth",
+        "assist-bases",
+        "assist-target",
+        "assist-sectors",
+        "assist-network",
+        "assist-w-strong",
+        "assist-opposite"
       ],
-      "astra_contribution": "proposed the sign-frame argument in an earlier reading of the conference-key paper. Codex extended it to matrix tails and derived the direct exponent, covariance argument, spectral comparison and W example. The earlier reading did not cover this manuscript.",
-      "astra_reviewed_commit": "f89457df7a9a647e84e9cdb4eb7225277d6f99e2",
+      "astra_contribution": "proposed the sign frame in the conference-key work, then the vector identity, the two-W exact exponent and the opposite-fluctuation input and rank obstruction. Codex derived the simultaneous basis and general target results, sector bounds, network formulas, two-W fidelity gap, sharp parity analysis, probability orders and formal proofs.",
+      "astra_reviewed_commit": "d4602e0b8a7ec28460954c4e0f6a7b64733208ca",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -501,8 +510,10 @@
           "entanglement distillation",
           "second-order asymptotics"
         ],
-        "plain_summary": "Two parties want Bell pairs from a pure state shared with several helpers. We derive how fast failure can vanish and show how ties between the minimum cuts change the probability of success. With two separate helpers and two W states the limiting probability at the entropy threshold is about 8 percent, although each individual cut permits 50 percent. The proofs are analytic. Lean checks component inequalities."
-      }
+        "plain_summary": "Two parties want Bell pairs from a known pure state shared with many helpers. We study how fast failure can vanish, what happens when several cuts tie, and how likely exact success is above capacity. For two W states and separate helpers the threshold probability is about 8 percent even though each individual cut permits 50 percent. We also obtain a law for unequal target probabilities and an explicit parity effect. The operational proofs are written. Lean checks the sign frame and other listed components."
+      },
+      "reviewed_commit": "d4602e0b8a7ec28460954c4e0f6a7b64733208ca",
+      "claude_contribution": "suggested the sharper finite converse, the single-cut relaxation and the dense fourth-moment check, and read the earlier threshold and direct proofs."
     }
   },
   "claims": {
@@ -2062,7 +2073,7 @@
     "assist-local": {
       "title": "Frame identity and helper elimination",
       "kind": "lean",
-      "scope": "Weighted signs with identity second moments. Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. Construction of the good frame and the matrix moment estimate are written proofs.",
+      "scope": "For weighted signs with identity second moments, Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. The matrix moment input is a written proof.",
       "formal": [
         "Extensions.Assistance.frame",
         "Extensions.Assistance.eliminate",
@@ -2085,12 +2096,14 @@
       "scope": "The spectral tail argument uses a different hypothetical truncation at each cut. The helper measurement at an actual history is the same for all cuts.",
       "uses": [
         "assist-local",
-        "assist-project"
+        "assist-project",
+        "cube-bounds",
+        "finite-frames"
       ]
     },
     "assist-direct": {
       "title": "Direct exponential rates with multiple separate helpers",
-      "kind": "partial",
+      "kind": "written",
       "scope": "The rate maximizes the Rényi expression separately at each cut and then takes the minimum. Includes exact heralded success, unconditional squared fidelity and the lower moderate-deviation regime. Type estimates and limiting arguments are written.",
       "uses": [
         "assist-finite",
@@ -2100,11 +2113,11 @@
     "assist-joint": {
       "title": "A real covariance at all minimizing cuts",
       "kind": "written",
-      "scope": "The submodular equality is differentiated on a unitary curve with a separate argument for null eigenvalues. The ordered central limit and the small perturbation estimate are written."
+      "scope": "Entropy submodularity is differentiated on a unitary curve with a separate argument for null eigenvalues. The modular vector relation reduces the covariance rank to at most the helper count plus one. The ordered central limit and the small perturbation estimate are written."
     },
     "assist-window": {
       "title": "A joint Gaussian threshold for both performance measures",
-      "kind": "partial",
+      "kind": "written",
       "scope": "At every continuity point of the minimum of the cut fluctuations. At a possible atom the theorem gives one-sided inequalities. No assertion about a universal third-order correction.",
       "uses": [
         "assist-joint",
@@ -2122,7 +2135,7 @@
     },
     "assist-dual": {
       "title": "Convex test for the strong converse fidelity exponent",
-      "kind": "partial",
+      "kind": "written",
       "scope": "A finite optimization controls the best squared fidelity under LOCC up to a polylogarithmic factor in target dimension for fixed helper count. A regularized formula follows. It does not give the strong converse exponent for exact success.",
       "uses": [
         "assist-finite",
@@ -2135,6 +2148,98 @@
       "scope": "All cuts separating two fixed parties at a common threshold. Auxiliary Bell products allow thresholds shifted by a graph cut. This does not imply unrestricted simultaneous typicality.",
       "uses": [
         "assist-dual"
+      ]
+    },
+    "cube-bounds": {
+      "title": "Sign-cube moments",
+      "kind": "lean",
+      "scope": "Induction over all sign dimensions and real linear functionals. The centered quadratic bound uses 27, which suffices for the stated exclusion threshold.",
+      "formal": [
+        "Extensions.Cube.avg_const",
+        "Extensions.Cube.halves",
+        "Extensions.Cube.split_vec",
+        "Extensions.Cube.split_box",
+        "Extensions.Cube.split_moments",
+        "Extensions.Cube.linear_moment",
+        "Extensions.Cube.mixed",
+        "Extensions.Cube.quadratic_moment"
+      ]
+    },
+    "finite-frames": {
+      "title": "A finite frame on good sign vectors",
+      "kind": "lean",
+      "scope": "If at most one sign pattern in 128 is excluded, in the uniform probability sense, a finite weighted list supported on the remaining signs has identity second moments. The matrix bound on the excluded probability is a written proof.",
+      "formal": [
+        "Extensions.Filter.depth_general",
+        "Extensions.Frame.supported_hull",
+        "Extensions.Frame.choose_frame",
+        "Extensions.Frame.finite_sign_frame"
+      ]
+    },
+    "rank-growth": {
+      "title": "Exact even crossing and two-step growth",
+      "kind": "lean",
+      "scope": "For the integer binomial sum with alphabet size two, two-step growth and the exact inequalities at 186 and 188 are checked by the kernel. The connection to achievable ranks is written.",
+      "formal": [
+        "Extensions.Parity.partial_sum",
+        "Extensions.Parity.crossing",
+        "Extensions.Parity.center_ratio",
+        "Extensions.Parity.binomial_step",
+        "Extensions.Parity.row_growth",
+        "Extensions.Parity.normalized_growth"
+      ]
+    },
+    "assist-bases": {
+      "title": "Simultaneous helper measurements for the limiting Schmidt profile",
+      "kind": "written",
+      "scope": "One sequence of local basis choices independent of the requested target. Convergence in probability at continuity points. Direct rates, deterministic first order, the threshold and the strong fidelity exponent follow on the same sequence.",
+      "uses": [
+        "assist-finite",
+        "assist-joint",
+        "assist-window",
+        "assist-dual"
+      ]
+    },
+    "assist-target": {
+      "title": "Second-order approximation of nonuniform pure pairs",
+      "kind": "written",
+      "scope": "A finite partition variational formula with a root fidelity error bound. Positive minimum entropy input and positive-variance entangled target. The lower bound uses the simultaneous profile.",
+      "uses": [
+        "assist-bases"
+      ]
+    },
+    "assist-sectors": {
+      "title": "A sector bound for exact success and fidelity",
+      "kind": "written",
+      "scope": "Locally measurable sectors with polynomial count and polynomial ratio between rank and inverse largest Schmidt probability on every separating cut. Different sectors can minimize at different cuts.",
+      "uses": [
+        "assist-finite"
+      ]
+    },
+    "assist-network": {
+      "title": "Strong exponents on arbitrary networks of pairs and triples",
+      "kind": "written",
+      "scope": "Regularized convex-hull formulas from Schur-Weyl outcomes on independent known pure factors, each held at two or three sites. The constrained exact exponent has an endpoint qualification. Pair networks admit a single-letter reduction.",
+      "uses": [
+        "assist-sectors"
+      ]
+    },
+    "assist-w-strong": {
+      "title": "A strict separation of three exponents for two W resources",
+      "kind": "written",
+      "scope": "Exact success and fidelity exponents calculated by excitation counts. At the maximum nominal rate a single-cut fidelity converse is strictly weaker than the joint converse.",
+      "uses": [
+        "assist-network"
+      ]
+    },
+    "assist-opposite": {
+      "title": "A sharp logarithmic rank transition and a parity effect",
+      "kind": "written",
+      "scope": "A four-laboratory pure state with perfectly opposed fluctuations has an exact support formula and asymptotically sharp orders for success and fidelity. The all-input theorem about a possible atom is unchanged.",
+      "uses": [
+        "assist-sectors",
+        "rank-growth",
+        "assist-window"
       ]
     }
   }

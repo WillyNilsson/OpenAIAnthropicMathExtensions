@@ -71,16 +71,14 @@ theorem moment (p z : I → ℝ) (pn : ∀ i, 0 ≤ p i) (zn : ∀ i, 0 ≤ z i)
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left four b0) (sq_nonneg _)
     _ = b^3*(C*a^2) := by ring
 
-/-- A centered random variable with relative fourth moment at most
-fifteen is positive on mass at least 1/60. Apply this to a separating
-quadratic polynomial on helper signs. -/
-theorem depth (p y : I → ℝ) (pn : ∀ i, 0 ≤ p i)
+/-- Lower half-space bound with a variable fourth-moment constant. -/
+theorem depth_general (C : ℝ) (hc : 0 ≤ C) (p y : I → ℝ) (pn : ∀ i, 0 ≤ p i)
     (centered : (∑ i, p i*y i) = 0)
     (pos : 0 < ∑ i, p i*(y i)^2)
-    (four : (∑ i, p i*(y i)^4) ≤ 15*(∑ i, p i*(y i)^2)^2) :
-    1 ≤ 60 * ∑ i, if 0 < y i then p i else 0 := by
+    (four : (∑ i, p i*(y i)^4) ≤ C*(∑ i, p i*(y i)^2)^2) :
+    1 ≤ 4*C * ∑ i, if 0 < y i then p i else 0 := by
   let f : I → ℝ := fun i => if 0 < y i then 1 else 0
-  have bound := moment p (fun i => |y i|) pn (fun i => abs_nonneg _) 15 (by
+  have bound := moment p (fun i => |y i|) pn (fun i => abs_nonneg _) C (by
     simp_rw [Even.pow_abs (by decide : Even 4), sq_abs]
     exact four)
   simp_rw [sq_abs] at bound
@@ -102,7 +100,18 @@ theorem depth (p y : I → ℝ) (pn : ∀ i, 0 ≤ p i)
   rw [← w]
   rw [l] at bound
   apply le_of_mul_le_mul_left _ pos
-  linarith only [c,bound]
+  linarith only [mul_le_mul_of_nonneg_left c hc, bound]
+
+/-- A centered random variable with relative fourth moment at most
+fifteen is positive on mass at least 1/60. Apply this to a separating
+quadratic polynomial on helper signs. -/
+theorem depth (p y : I → ℝ) (pn : ∀ i, 0 ≤ p i)
+    (centered : (∑ i, p i*y i) = 0)
+    (pos : 0 < ∑ i, p i*(y i)^2)
+    (four : (∑ i, p i*(y i)^4) ≤ 15*(∑ i, p i*(y i)^2)^2) :
+    1 ≤ 60 * ∑ i, if 0 < y i then p i else 0 := by
+  convert depth_general 15 (by norm_num) p y pn centered pos four using 1
+  norm_num
 
 /-- Sum of the clipped estimates over all paths after distributing
 the actual and alternative branch normalizations. -/

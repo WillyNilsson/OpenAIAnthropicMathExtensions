@@ -127,6 +127,18 @@ def replace_table(text, note, report):
             lines.append(" & ".join(map(str,row))+r"\\")
         lines += [r"\bottomrule",r"\end{tabular}",r"\end{center}"]
         rendered = rendered.split(a)[0] + a + "\n" + "\n".join(lines) + "\n" + b + rendered.split(b)[1]
+    if note == "assistance":
+        a, b = "% BEGIN GAUSSIAN CURVES", "% END GAUSSIAN CURVES"
+        if rendered.count(a)!=1 or rendered.count(b)!=1:
+            raise ValueError("Missing or repeated Gaussian plot")
+        curve = report[note]["curve"]
+        lines = []
+        for j,color in [(1,"navy"),(2,"accent")]:
+            lines.append(r"\color{"+color+r"}\linethickness{1.6pt}")
+            points = [(36+(row[0]+30)*7,row[j]*.00014+33) for row in curve]
+            for (x,y),(xx,yy) in zip(points,points[1:]):
+                lines.append(r"\Line(%d,%.3f)(%d,%.3f)"%(x,y,xx,yy))
+        rendered = rendered.split(a)[0]+a+"\n"+"\n".join(lines)+"\n"+b+rendered.split(b)[1]
     return rendered
 
 

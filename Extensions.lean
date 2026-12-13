@@ -8,6 +8,7 @@ import Extensions.Circuit
 import Extensions.Completion
 import Extensions.Components
 import Extensions.Crossing
+import Extensions.Cube
 import Extensions.Descent
 import Extensions.Design
 import Extensions.Dispersion
@@ -19,6 +20,7 @@ import Extensions.Erasure
 import Extensions.Face
 import Extensions.Fields
 import Extensions.Filter
+import Extensions.Frame
 import Extensions.Gap
 import Extensions.Laws
 import Extensions.Lift
@@ -26,6 +28,7 @@ import Extensions.Mesh
 import Extensions.Minors
 import Extensions.OptimalZ
 import Extensions.Packing
+import Extensions.Parity
 import Extensions.Partition
 import Extensions.Potential
 import Extensions.Prescribe

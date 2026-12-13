@@ -147,11 +147,74 @@ def derivative_check():
     print("Crossed commutator test away from a minimum",measured,derivative)
 
 
+def simultaneous_bases():
+    """Enumerate phase-weighted sign frames in genuinely overlapping cuts."""
+    rng = np.random.default_rng(763417)
+    tests = 0
+    for dims in [(2,2,2,2),(4,2,2,4),(2,2,3,2,2)]:
+        m = dims[1:-1]
+        phases = [np.exp(2j*np.pi*np.outer(np.arange(i),np.arange(i))/i) for i in m]
+        signs = [np.array(list(product((-1,1),repeat=i))) for i in m]
+        allS = np.ones((1,1))
+        fourier = np.ones((1,1),dtype=complex)
+        for a,b in zip(signs,phases):
+            allS,fourier = np.kron(allS,a),np.kron(fourier,b)
+        for _ in range(3):
+            t = rng.normal(size=dims)+1j*rng.normal(size=dims)
+            t /= np.linalg.norm(t)
+            v = mat(t,range(1,t.ndim-1))
+            rhs = 0
+            for bits in product([0,1],repeat=len(m)):
+                if any(bits):
+                    X = mat(t,[i+1 for i,b in enumerate(bits) if b])
+                    rhs += 2**sum(bits)*np.linalg.norm(X@X.conj().T)**2
+            weights = []
+            for column in fourier:
+                bra = allS*column
+                g = np.linalg.norm(bra@v,axis=1)**2
+                check(abs(g.mean()-1)<1e-10,"uniform sign expectation")
+                check(g.var()<=rhs+1e-11,"purity control of sign norm")
+                weights.append(g)
+                tests += 1
+            check(np.max(abs(np.mean(weights,axis=0)-1))<1e-11,"all Fourier columns")
+    print("Fixed columns in product bases",tests)
+
+
+def opposite_test():
+    """Embed a single Gaussian label vector in all orientation blocks."""
+    rng = np.random.default_rng(75319)
+    for n in range(1,6):
+        h = rng.normal(size=(2,)*n)+1j*rng.normal(size=(2,)*n)
+        h /= np.linalg.norm(h)
+        # Fill physical terminal labels without using any flattening routine.
+        out = np.zeros((3**n,3**n),dtype=complex)
+        for x in product(range(2),repeat=n):
+            for orient in product(range(2),repeat=n):
+                a=b=0
+                for bit,pos in zip(x,orient):
+                    a,b = 3*a+pos*(bit+1),3*b+(1-pos)*(bit+1)
+                out[a,b] = h[x]/np.sqrt(2**n)
+        singular = np.linalg.svd(out,compute_uv=False)
+        blocks=[]
+        for orient in product(range(2),repeat=n):
+            S=[i for i,j in enumerate(orient) if j]
+            blocks.extend(np.linalg.svd(mat(h,S),compute_uv=False))
+        vals=np.sort(singular)[::-1]
+        count=len(blocks)
+        check(np.max(abs(vals[:count]-np.sort(blocks)[::-1]/np.sqrt(2**n)))<1e-10,
+              "orientation spectrum")
+        check(np.count_nonzero(vals>1e-10)==count,"generic support")
+        check(abs(np.dot(vals,vals)-1)<1e-12,"probability")
+    print("Independent orientation spectra at block lengths 1 through 5")
+
+
 def main():
     rng = np.random.default_rng(479171)
     counts = [0,0,0]
     w = w_example()
     derivative_check()
+    simultaneous_bases()
+    opposite_test()
     for t in (0.031,0.12,0.51):
         compare(w,t,counts)
     for shape in ((3,2,2,3),(4,3,2,3),(6,2,2,2,5),(16,2,16)):

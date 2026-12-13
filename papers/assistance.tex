@@ -74,10 +74,15 @@ all minimizing cuts enter a joint Gaussian limit, even when their
 marginal observables do not commute. With two independent W states
 and separate helpers, the limiting probability of success at the
 threshold is $\arcsin(1/4)/\pi$, about $8.04\%$.
-The proof also gives a restricted simultaneous smoothing theorem
-and a convex characterization of the fidelity exponent above
-capacity. The operational results are written proofs. Lean checks
-selected inequalities.
+One sequence of simultaneous local basis measurements at the
+helpers achieves the limiting Schmidt profile. This also gives a
+formula for conversion to an arbitrary nonuniform entangled pair.
+Above capacity we give a regularized convex characterization of
+the fidelity exponent. We determine both exponents on networks
+of independent pure resources on at most three sites per resource,
+with an endpoint qualification for exact success.
+The operational results are written proofs. Lean checks the finite
+sign-frame construction and auxiliary inequalities.
 \end{abstract}
 
 \newcommand{\E}{\mathbb E}
@@ -115,7 +120,8 @@ pairs between Alice and Bob.
 \color{accent}\linethickness{1.9pt}
 \Line(24,66)(168,66)
 \put(24,66){\circle*{10}}\put(168,66){\circle*{10}}
-\put(96,108){\circle{10}}\put(96,24){\circle{10}}
+\color{white}\put(96,108){\circle*{11}}\put(96,24){\circle*{11}}
+\color{accent}\put(96,108){\circle{10}}\put(96,24){\circle{10}}
 \color{navy}
 \put(11,66){\makebox(0,0){$A$}}
 \put(181,66){\makebox(0,0){$B$}}
@@ -220,7 +226,16 @@ Theorem~\ref{gauss}. Section~\ref{convex} treats an optimization
 with a simultaneous constraint on every separating cut. Its
 regularization describes the strong converse exponent for
 \emph{fidelity}. We make no corresponding claim about the full
-strong converse exponent for exact heralded success.
+strong converse exponent for exact heralded success on an
+arbitrary pure input.
+
+The rest of the paper asks what can be recovered beyond a single
+Bell demand. Sections~\ref{simultaneous} and \ref{other} use one
+sequence of simultaneous helper measurements for the whole
+second-order profile, including nonuniform pure targets.
+Section~\ref{above} gives both exponents on networks of pairs
+and triples. Section~\ref{opposite} resolves a logarithmic
+transition in an example with opposite fluctuations.
 
 \Needspace{6\baselineskip}
 \section{A finite-block comparison}\label{finite}
@@ -279,11 +294,21 @@ preservation of separability in the stated input-output sense
 was used.
 
 Set $w=\langle v,\psi\rangle v$, with inner products linear in
-the second argument. Then $\|\psi-w\|^2\le 1-F$. If $P$ projects
+the second argument. For the real Hilbert space version first
+fix the phase of $v$ so this coefficient is real nonnegative. Then $\|\psi-w\|^2\le 1-F$. If $P$ projects
 onto the $r$ eigenvectors of $\rho_X$ with eigenvalues greater
 than $c/K$, put $b=\|P\psi\|^2=b_X(\psi,c/K)$, with the
 unmentioned factors acting as identities. We have
 $\|Pw\|\le\sqrt{r/K}\le\sqrt{b/c}$, proving \eqref{lower}.
+
+A refinement suggested by Claude Fable 5.2 is sometimes useful.
+With $x=\|Pv\|\le\sqrt{b/c}$, split the overlap at $P$ to get
+\[
+  \sqrt F\le x\sqrt b+\sqrt{(1-x^2)(1-b)}
+      \le b/\sqrt c+\sqrt{(1-b/c)(1-b)} .
+\]
+The right side before substitution is increasing for
+$0\le x\le\sqrt b$. This retains information at $b$ close to one.
 
 \Needspace{6\baselineskip}
 \subsection{A finite measurement with all outcomes controlled}
@@ -404,7 +429,8 @@ By Lemma~\ref{matrix} and Markov's inequality, for each cut
 The union over at most $2^h$ cuts has probability at most $1/128$.
 Lemma~\ref{signs} gives weights supported entirely on good signs.
 Use the finite POVM with bras $\sqrt{w_z}\,z^*$ in the chosen
-eigenbasis and announce $z$. Its outcome probability is exactly
+eigenbasis, including zero eigendirections, and announce $z$.
+Index the instrument by supported outcomes. Its probability is
 $w_z$, with remaining normalized vector $\xi_z$.
 
 For a fixed outcome let $J$ project onto the eigenvalues of the
@@ -539,7 +565,10 @@ $1/K_n$ by \eqref{lower} with $c\downarrow1$.
 
 The rate in \eqref{primal} tends to $H$ as $r\downarrow0$.
 There is also a direct estimate in the region immediately below
-$H$. Write $V_X$ for the variance of $-\log p_X(i)$ under
+$H$.
+
+\begin{proposition}\label{md}
+Write $V_X$ for the variance of $-\log p_X(i)$ under
 $p_X$ and let $\tight=\{X:S_X=H\}$. Suppose
 $V_*=\max_{X\in\tight}V_X>0$ and $a_n\to0$, $\sqrt n a_n\to+\infty$.
 For $\log K_n=n(H-a_n)+o(na_n)$ both error measures $e_n$ obey
@@ -548,7 +577,8 @@ For $\log K_n=n(H-a_n)+o(na_n)$ both error measures $e_n$ obey
 \end{equation}
 The natural logarithm on the left corresponds to $V_X$ in
 squared bits.
-
+\end{proposition}
+\begin{proof}
 Here are details to avoid polynomial losses when $na_n^2$ grows
 slowly. Use $T=K_n(n+1)^{2h+2}$ in \eqref{upper} and $c=2$ in
 \eqref{lower}. The displacement of either per-copy threshold is
@@ -566,6 +596,7 @@ $\eta a_n/2$ of $-(1+\eta)a_n$. On that interval the likelihood
 ratio back to the original law is at least
 $\exp(nf(t)-nt(1+2\eta)a_n)$. Let $\eta\downarrow0$. This
 proves \eqref{moderate} by the two finite-block bounds.
+\end{proof}
 
 \Needspace{6\baselineskip}
 \section{The joint law at the threshold}\label{fluct}
@@ -631,6 +662,55 @@ $O(t^2)$ remainder by the eigenvalue perturbation bound.
 The constant derivative term has zero trace against the marginal
 variation on the support. The remaining term gives the displayed
 commutator.
+
+In fact the derivative argument gives a vector identity,
+as pointed out by GPT-6.3 Astra. Write $M=L_X+L_Y-L_{X\cap Y}
+-L_{X\cup Y}$. Differentiate the same deficit along a normalized
+perturbation of $\psi$ with any real tangent vector $w$ to the
+unit sphere. The derivative $2\operatorname{Re}\langle w,M\psi\rangle$
+vanishes, so $M\psi$ is a real multiple of $\psi$. Its expectation
+is zero. Hence $M\psi=0$, and the Gaussian variables satisfy the
+same additive relation almost surely.
+
+\paragraph{A small representation of the joint law.}
+There can be $2^h$ minimizing cuts. Yet their covariance has
+rank at most $h+1$, and sampling the minimum only requires
+a weighted closure problem on at most $h$ elements.
+
+Indeed put $I=\bigcap\tight$ and $U=\bigcup\tight$.
+On $U\setminus I$ declare $a\preceq b$ if every minimizer
+containing $b$ contains $a$. Identify equivalent elements to
+obtain a partial order. The minimizing sets consist of $I$
+adjoined to arbitrary downward closed sets of classes.
+For each class $b$ the intersection of minimizers containing
+it is $I$ together with the principal ideal at $b$.
+Take unions of such intersections to realize every ideal.
+
+For a class $b$ write $J_b$ for that intersection and
+$J_b^-$ for $J_b$ with the entire class $b$ removed. Both are
+minimizers. Put $v_X=D_X\psi$. The vector identity just proved
+gives
+\[
+           v_X=v_I+\sum_{b\subseteq X\setminus I}
+                         (v_{J_b}-v_{J_b^-}).
+\]
+To see this, remove a maximal class from $X$ and apply the
+identity to the smaller set and $J_b$. Repeat to reach $I$.
+This proves the rank bound. Take joint Gaussian coordinates
+with the real Gram matrix of $v_I$ and these differences.
+Then $Z$ is the base coordinate plus the minimum sum of the
+class weights over downward closed sets.
+
+For given real weights, this last minimum is a directed cut
+calculation of the kind used by Picard \cite{closure}. Give a negative-weight class a link from the source
+of capacity its absolute weight. Give a positive-weight class a
+link to the sink of capacity its weight. Link each class to
+its predecessors with capacity above the sum of absolute weights.
+Then a minimum cut leaves a downward closed collection on the
+source side, and its cost is that collection's weight plus the
+sum of all negative magnitudes. This reduction presumes the
+order and the Gram data. It requires no sampling of simultaneous
+quantum measurement outcomes.
 
 \Needspace{6\baselineskip}
 \subsection{Ordered products of projections}\label{products}
@@ -874,6 +954,160 @@ For example, integrate first in $x$ and substitute
 $y=\sqrt{1+a^2}\tan\theta$ in the remaining integral. Division
 by $4\pi$ proves the number on the first page.
 
+More generally one cut has standard deviation $2/3$. In these
+units, $x=3r/2$, the probability with separate laboratories is
+\[
+  \int_{2x}^\infty \frac{e^{-z^2/2}}{\sqrt{2\pi}}
+   \left(2\Pr\{U\le (z-2x)/\sqrt3\}-1\right)^2\,dz ,
+\]
+by conditioning on $N=z$ after rotation.
+
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\centering
+\begingroup\setlength{\unitlength}{0.99pt}
+\begin{picture}(398,201)
+\put(36,192){\makebox(0,0)[l]{\small\sffamily\bfseries\color{navy}Limiting probability of exact success}}
+\color{rulegray}\linethickness{0.4pt}
+\Line(36,33)(386,33)\Line(36,68)(386,68)\Line(36,103)(386,103)
+\Line(36,138)(386,138)\Line(36,173)(386,173)
+\color{secondary}
+\Line(246,33)(246,173)
+\footnotesize\sffamily
+\put(30,33){\makebox(0,0)[r]{0}}
+\put(30,68){\makebox(0,0)[r]{25}}
+\put(30,103){\makebox(0,0)[r]{50}}
+\put(30,138){\makebox(0,0)[r]{75}}
+\put(30,173){\makebox(0,0)[r]{100\%}}
+\put(36,21){\makebox(0,0){$-3$}}
+\put(106,21){\makebox(0,0){$-2$}}
+\put(176,21){\makebox(0,0){$-1$}}
+\put(246,21){\makebox(0,0){$0$}}
+\put(316,21){\makebox(0,0){$1$}}
+\put(386,21){\makebox(0,0){$2$}}
+\put(211,4){\makebox(0,0){Offset from entropy in single-cut standard deviations}}
+% BEGIN GAUSSIAN CURVES
+\color{navy}\linethickness{1.6pt}
+\Line(36,172.811)(43,172.739)
+\Line(43,172.739)(50,172.642)
+\Line(50,172.642)(57,172.515)
+\Line(57,172.515)(64,172.347)
+\Line(64,172.347)(71,172.131)
+\Line(71,172.131)(78,171.852)
+\Line(78,171.852)(85,171.499)
+\Line(85,171.499)(92,171.054)
+\Line(92,171.054)(99,170.499)
+\Line(99,170.499)(106,169.815)
+\Line(106,169.815)(113,168.980)
+\Line(113,168.980)(120,167.970)
+\Line(120,167.970)(127,166.761)
+\Line(127,166.761)(134,165.328)
+\Line(134,165.328)(141,163.647)
+\Line(141,163.647)(148,161.694)
+\Line(148,161.694)(155,159.448)
+\Line(155,159.448)(162,156.890)
+\Line(162,156.890)(169,154.007)
+\Line(169,154.007)(176,150.788)
+\Line(176,150.788)(183,147.232)
+\Line(183,147.232)(190,143.340)
+\Line(190,143.340)(197,139.125)
+\Line(197,139.125)(204,134.605)
+\Line(204,134.605)(211,129.805)
+\Line(211,129.805)(218,124.759)
+\Line(218,124.759)(225,119.508)
+\Line(225,119.508)(232,114.096)
+\Line(232,114.096)(239,108.576)
+\Line(239,108.576)(246,103.000)
+\Line(246,103.000)(253,97.424)
+\Line(253,97.424)(260,91.904)
+\Line(260,91.904)(267,86.492)
+\Line(267,86.492)(274,81.241)
+\Line(274,81.241)(281,76.195)
+\Line(281,76.195)(288,71.395)
+\Line(288,71.395)(295,66.875)
+\Line(295,66.875)(302,62.660)
+\Line(302,62.660)(309,58.768)
+\Line(309,58.768)(316,55.212)
+\Line(316,55.212)(323,51.993)
+\Line(323,51.993)(330,49.110)
+\Line(330,49.110)(337,46.552)
+\Line(337,46.552)(344,44.306)
+\Line(344,44.306)(351,42.353)
+\Line(351,42.353)(358,40.672)
+\Line(358,40.672)(365,39.239)
+\Line(365,39.239)(372,38.030)
+\Line(372,38.030)(379,37.020)
+\Line(379,37.020)(386,36.185)
+\color{accent}\linethickness{1.6pt}
+\Line(36,172.253)(43,171.971)
+\Line(43,171.971)(50,171.596)
+\Line(50,171.596)(57,171.102)
+\Line(57,171.102)(64,170.460)
+\Line(64,170.460)(71,169.635)
+\Line(71,169.635)(78,168.586)
+\Line(78,168.586)(85,167.269)
+\Line(85,167.269)(92,165.634)
+\Line(92,165.634)(99,163.629)
+\Line(99,163.629)(106,161.202)
+\Line(106,161.202)(113,158.299)
+\Line(113,158.299)(120,154.874)
+\Line(120,154.874)(127,150.888)
+\Line(127,150.888)(134,146.311)
+\Line(134,146.311)(141,141.133)
+\Line(141,141.133)(148,135.361)
+\Line(148,135.361)(155,129.027)
+\Line(155,129.027)(162,122.185)
+\Line(162,122.185)(169,114.921)
+\Line(169,114.921)(176,107.340)
+\Line(176,107.340)(183,99.575)
+\Line(183,99.575)(190,91.770)
+\Line(190,91.770)(197,84.082)
+\Line(197,84.082)(204,76.666)
+\Line(204,76.666)(211,69.667)
+\Line(211,69.667)(218,63.212)
+\Line(218,63.212)(225,57.397)
+\Line(225,57.397)(232,52.287)
+\Line(232,52.287)(239,47.910)
+\Line(239,47.910)(246,44.260)
+\Line(246,44.260)(253,41.299)
+\Line(253,41.299)(260,38.963)
+\Line(260,38.963)(267,37.173)
+\Line(267,37.173)(274,35.842)
+\Line(274,35.842)(281,34.882)
+\Line(281,34.882)(288,34.211)
+\Line(288,34.211)(295,33.756)
+\Line(295,33.756)(302,33.458)
+\Line(302,33.458)(309,33.269)
+\Line(309,33.269)(316,33.153)
+\Line(316,33.153)(323,33.084)
+\Line(323,33.084)(330,33.045)
+\Line(330,33.045)(337,33.023)
+\Line(337,33.023)(344,33.012)
+\Line(344,33.012)(351,33.006)
+\Line(351,33.006)(358,33.003)
+\Line(358,33.003)(365,33.001)
+\Line(365,33.001)(372,33.001)
+\Line(372,33.001)(379,33.000)
+\Line(379,33.000)(386,33.000)
+% END GAUSSIAN CURVES
+\color{navy}\put(246,103){\circle*{5}}
+\put(254,106){\makebox(0,0)[l]{50\%}}
+\Line(274,158)(292,158)
+\put(298,158){\makebox(0,0)[l]{One cut}}
+\color{accent}\put(246,44.26){\circle*{5}}
+\put(254,48){\makebox(0,0)[l]{8.04\%}}
+\Line(274,142)(292,142)
+\put(298,142){\makebox(0,0)[l]{Four separate labs}}
+\end{picture}\endgroup
+\par\smallskip
+\raggedright\small
+At one standard deviation below the threshold the limiting
+probabilities are about $84\%$ and $53\%$. Each plotted joint
+value is a numerical integral. The value at zero was derived
+exactly above.
+\end{minipage}
+\end{center}
+
 \Needspace{6\baselineskip}
 \subsection{An independent count}
 
@@ -1029,7 +1263,868 @@ basis of that cut. Each product bra is a contraction on the
 flattening, and the coefficients sum to $\sqrt{d_X}$. Normalize
 as before. This is a mathematical construction of a vector. It
 does not give the laboratories any free entangled pairs in the
-distillation model.
+distillation model. As GPT-6.3 Astra observed, the thresholds
+$\log T-\log d_X$ are supermodular because graph cut costs are
+submodular. This restricts which lists of marginal requirements
+can be imposed this way.
+
+\Needspace{6\baselineskip}
+\section{The helpers can measure simultaneously}\label{simultaneous}
+
+The one-shot theorem allowed the next helper's basis to depend
+on the previous outcomes. For independent repetitions that
+adaptation can be dispensed with. The proof gives more than the
+ability to prepare a particular number of Bell pairs.
+
+For a normalized pure state of $A,B$ let $D_\lambda(l)$ denote
+the sum of its $l$ largest Schmidt probabilities, padding the
+decreasing list $\lambda$ by zeros. Set $D_\lambda(0)=0$.
+
+\begin{theorem}\label{basislaw}
+For a fixed pure input with $H>0$ there is a sequence of local
+orthonormal basis measurements at the helpers, chosen in advance
+and performed simultaneously. After the outcomes are announced
+there is a pure state of $A,B$. Its random Schmidt list $\lambda_n$
+satisfies, in probability at each continuity point $x$,
+\begin{equation}\label{profile}
+  D_{\lambda_n}\bigl(\lfloor 2^{nH+\sqrt n x}\rfloor\bigr)
+                  \ \longrightarrow\ \Pr\{Z\le x\}.
+\end{equation}
+The same sequence permits the direct rates of
+Theorem~\ref{direct}, the deterministic first-order rate,
+the moderate-deviation law \eqref{moderate}, the threshold
+bounds of Theorem~\ref{gauss} and the fidelity exponent of
+\eqref{regular}. Only the final protocol between $A$ and $B$
+needs to depend on the target.
+\end{theorem}
+
+\Needspace{6\baselineskip}
+\subsection{Choice of product bases}
+
+If a nonempty collection of helpers has a pure marginal, it
+factors off. Remove such a group and repeat. The removed
+laboratories can measure in arbitrary bases and their outcomes
+can be ignored. This reduction preserves both operational optima.
+One active party can simulate the public communications of the
+removed group by maintaining its private state locally and
+following its prescribed instruments. There is no quantum link
+between the group and the rest. Entropies add across the product,
+and every minimum cut splits the removed factors with entropy
+zero. Thus the original Gaussian list just repeats the surviving
+minimum fluctuations. All nonempty subsets of the remaining
+helpers have strictly mixed marginals. It suffices to work on
+this reduced input. The case without helpers allows empty
+products below.
+
+At each helper fix coordinates of its block space. Use the
+Fourier basis multiplied in these coordinates by independent
+uniform signs, independently at different helpers. Average over
+outcome columns with a \emph{uniform reference law} at each
+helper. Thus the bra for a specified column, after absorbing
+the square root of the local dimension, has entries of modulus
+one. Its random entries are signs times fixed unit phases.
+Write $V_y$ for contraction at all helpers with the scaled bras
+of column tuple $y$. For fixed bases
+\[
+  \E_y V_y^* V_y=I,\qquad
+  \Pr_{\rm actual}(y)=\Pr_{\rm ref}(y)\|V_y\Psi_n\|^2 .
+\]
+Below the first expectation always refers to the reference
+law when the variable is $y$. We first obtain two controls
+on the choice of bases.
+
+\paragraph{Operator norms.}
+For a list of at most exponentially many specified input
+vectors and initial thresholds $t>0$, all the comparisons
+leading to \eqref{step} can be made with the same bases, using
+$L=Cn$ for a sufficiently large fixed $C$. Here the states
+along prefixes are \emph{unnormalized} and $b_X$ means the sum
+of the squared singular values that exceed the specified threshold.
+To see the simultaneous assertion, expose the
+random bases in a prescribed order, conditioning at each step
+on the earlier choices. For each prefix, next column and cut,
+compute $N_i$ as in Section~\ref{finite}, incorporating the
+column phases into the matrices. Both variance bounds are at
+most the current threshold $t'$. The proof of
+Lemma~\ref{matrix} starting with
+$\E\Tr G^2\le d_n t'$ gives
+\[
+    \Pr\{\|\textstyle\sum_i z_i N_i\|_{\op}^2>8m t'\}
+                        \le d_n(\pi/8)^m ,
+\]
+where $d_n$ is the sum of the two matrix dimensions.
+Both $d_n$ and the total number of comparisons are at most
+exponential in $n$. Choose $m$ a sufficiently large integer
+multiple of $n$ and $L=8m$. A union bound succeeds with
+probability tending to one. The order of exposure is used
+only in this proof.
+
+Average now over the actual list of columns with the uniform
+reference law. The frame identity still holds with the phases
+by orthogonality of Fourier columns. Iterating \eqref{step} for
+any tested vector $v$ gives
+\begin{equation}\label{branch}
+  \E_y b_A(V_y v,(4L)^h t)
+      \le4^h\sum_{X\in\Cuts} b_X(v,t).
+\end{equation}
+If every initial separating operator norm squared is at most
+$t$, the final operator norm squared is at most $L^h t$ on
+\emph{every} column tuple. The same induction works for all
+bipartitions, allowing the empty side, when all start below
+the threshold. This gives in particular
+$\|V_y v\|^2\le L^h$ when $\|v\|\le1$ and we include that test.
+
+\paragraph{Branch norms.}
+For a fixed column tuple and vector $v$, the squared norm
+$\|V_y v\|^2$ is a real polynomial in the signs of degree at
+most $2h$, with mean $\|v\|^2$ over the bases. Its variance is
+bounded by
+\begin{equation}\label{signvar}
+  \sum_{\varnothing\ne S\subseteq\{\text{helpers}\}}
+              2^{|S|}\Tr[(\rho_S^v)^2] ,
+\end{equation}
+where $\rho_S^v$ is the possibly unnormalized reduction.
+Indeed expand in products of distinct signs. At an active
+site there is an unordered pair of different coordinates.
+Inactive indices are traced out. For fixed active set $S$
+each coefficient sums at most $2^{|S|}$ phased entries of
+$\rho_S^v$, one per orientation. Cauchy--Schwarz and orthogonality
+of the monomials give \eqref{signvar}.
+
+This bound is exponentially small for $\Psi_n$. It remains so
+for any fixed finite combination with bounded coefficients of
+$\zeta_{j,n}^{\otimes n}$, where $\zeta_{j,n}\to\psi$ are unit
+vectors. In fact for the cross terms of a partial trace,
+\[
+ \|\Tr_{S^c}|a\rangle\langle b|\|_{\hs}^2
+  =\Tr(\rho_{S^c}^a\rho_{S^c}^b)
+  \le\sqrt{\Tr[(\rho_{S^c}^a)^2]\Tr[(\rho_{S^c}^b)^2]} .
+\]
+For each product power the purities on $S^c$ equal those on
+$S$, and the one-copy purities on $S$ stay bounded away from
+one by the initial reduction.
+
+For any real multilinear sign polynomial $Y$ of degree at most
+$l$ and integer $q\ge1$,
+$\|Y\|_{2q}\le(2q-1)^{l/2}\|Y\|_2$. For completeness, write
+$Y=a+z b$ in the last sign. By the binomial theorem,
+\[
+     \E_z(a+z b)^{2q}\le (a^2+(2q-1)b^2)^q ,
+\]
+since $\binom{2q}{2j}\le\binom qj(2q-1)^j$, as is seen by
+successive ratios. Take the $L^q$ norm of the right-hand base
+and apply the triangle inequality and induction on the number
+of signs to $a,b$ of degrees at most $l,l-1$. Constants give
+the initial case.
+
+Apply this estimate with $q=n$ to the centered squared norm.
+The probability of error above $1/n$ is at most
+$\exp(-\Omega(n^2))$ for each fixed product combination above.
+A union bound over all columns therefore gives
+\begin{equation}\label{uniformmass}
+             \max_y\left|\|V_y\Psi_n\|^2-1\right|=o(1)
+\end{equation}
+with high probability, and similarly for the other tested
+combinations relative to their own squared norms.
+Polarization gives the corresponding inner product assertion.
+
+\Needspace{6\baselineskip}
+\subsection{One sequence for all target sizes}
+
+Use \eqref{branch} on $\Psi_n$ simultaneously for the dyadic
+thresholds $2^{-j}$ with $0\le j\le n^2$. The loss in threshold
+is polynomial. On all columns the actual branch norm squared
+is at least $1/2$ for large $n$. Hence if
+$2^j\ge4K(4L)^h$, the expected tail of the \emph{normalized}
+output above $1/(2K)$, under the physical law, is at most
+$4^h\sum_X b_X(\Psi_n,2^{-j})$. The weight in the physical law
+cancels the normalization. Apply the last projection of
+Theorem~\ref{oneshot}. The extra constant factor and dyadic
+rounding have no effect on the direct or moderate-deviation
+limits. The residual-free bound gives the deterministic rate
+as well.
+
+For the fidelity exponent include optimizers $v$ in \eqref{test}
+on the reduced input at all dyadic target sizes $K\le2^{n^2}$.
+Test both the separating thresholds $1/K$ and the all-cut
+threshold $1$. Thus
+\[
+       \|V_yv\|^2\le L^h,\qquad
+       \|(V_yv)[A]\|_{\op}^2\le L^h/K .
+\]
+On each actual branch apply the bipartite case of
+Theorem~\ref{testbound} to the normalized state using feasible
+test vector $V_yv/L^{h/2}$. After averaging, the resulting
+fidelity is at least
+\[
+ \frac{\E_y|\langle V_yv,V_y\Psi_n\rangle|^2}{2L^h}
+            \ge \frac{|\langle v,\Psi_n\rangle|^2}{2L^h}.
+\]
+This suffices for \eqref{regular}.
+
+\Needspace{6\baselineskip}
+\subsection{The entire profile at the threshold}
+
+Let $x<u$ be fixed, $u\ne0$, with $p(u)>0$ in \eqref{limits}.
+Put $l_n=\lfloor 2^{nH+\sqrt n x}\rfloor$ and let $\phi_n$
+be the normalized auxiliary vector of Section~\ref{defects}
+at $u$. Include the comparison \eqref{branch} for $\phi_n$
+at $t=1/[n l_n(4L)^h]$. By \eqref{individual} its right-hand
+side tends to zero. Consequently, in reference probability,
+the squared norm of $V_y\phi_n$ in \emph{any} subspace of
+dimension $l_n$ on Alice's side is $o(1)$, uniformly over the
+subspaces. Indeed it is at most the tail above $1/(nl_n)$
+plus $1/n$.
+
+For these same measurements we have, in reference probability,
+\[
+       \|V_y\phi_n\|\to1,\qquad
+       \langle V_y\Psi_n,V_y\phi_n\rangle\to\sqrt{p(u)} .
+\]
+To arrange this, approximate $\phi_n$ in norm to any fixed
+accuracy by the finite combinations of Lemma~\ref{ordered},
+using \eqref{limits} for the normalization. Apply the uniform
+control after \eqref{uniformmass} to those combinations and their
+polarizations with $\Psi_n$. The squared approximation error is
+unchanged in reference mean, by the frame identity. Markov's
+inequality lets the accuracy tend to zero. By \eqref{uniformmass}
+both probability laws give the same convergence.
+
+In the last inner product project out the top $l_n$ left Schmidt
+directions of $V_y\Psi_n$. This costs $o(1)$ in probability by
+the uniform subspace bound. Cauchy--Schwarz on the rest shows
+that $1-D_{\lambda_n}(l_n)$ is at least $p(u)-o(1)$ in probability.
+
+All these requirements can be met by a single sequence. Take
+a countable dense set of pairs $x<u$ and a sequence of fixed
+approximation accuracies tending to zero. For any finite initial
+list the probability of satisfying the basis estimates tends to
+one. Increase the list length sufficiently slowly by a diagonal
+choice, always keeping at most $n$ extra tests. The same constant
+in $L=Cn$ suffices. Passing down to $u=x$ and using monotonicity
+at continuity points gives the lower tail bound of \eqref{profile}.
+
+For the reverse bound the expectation of the tail beyond
+position $l$ in any achievable pure ensemble is at most $P_l$.
+Indeed clip each branch's Schmidt probabilities to the value at
+position $l$ by a one-sided filter. Its retained mass includes
+the whole tail and is at least $l$ times the clipping value.
+At a positive retained mass, majorization gives $\Bell_l$
+exactly. A zero clipping value implies zero tail. The converse
+of \eqref{window} now bounds the expected tail. A bounded
+variable with the matching lower bound in probability must
+converge in probability. This proves \eqref{profile}. Approaching
+any offset from above also gives the lower side of \eqref{window}
+on this sequence, by the same clipping argument.
+\hfill$\square$
+
+\Needspace{6\baselineskip}
+\section{Conversion to a nonuniform pure state}\label{other}
+
+A single demand for Bell pairs uses one point of \eqref{profile}.
+A target with unequal Schmidt probabilities can use the entire
+profile. Kumagai and Hayashi \cite{kh} treat second-order pure
+conversions without helpers. We give a finite approximation
+formula that allows the input fluctuation to be the minimum
+of several correlated Gaussians.
+
+Take a fixed pure bipartite target $\eta$ with Schmidt entropy
+$H_0>0$ and positive surprisal variance $V_0$. Continue to assume
+$H>0$. Request $m_n=nH/H_0+s\sqrt n+o(\sqrt n)$ copies, where
+$m_n$ are integers. Write
+\[
+  D(x)=\Pr(Z\le x),\qquad
+  Q(x)=\Pr\{N\le x\},\qquad
+  N\sim\mathcal N(s H_0, H V_0/H_0).
+\]
+Choose any partition $-\infty=x_0<x_1<\cdots<x_m=+\infty$
+with finite endpoints at continuity points of $D$.
+Put $q_i=Q(x_i)-Q(x_{i-1})$. Define
+\begin{equation}\label{blockopt}
+ U(x_1,\ldots,x_{m-1})
+   =\max_p\ \sum_{i=1}^m\sqrt{p_i q_i},
+ \qquad
+       \sum_{i=1}^j p_i\ge D(x_j)\quad(1\le j<m),
+\end{equation}
+where $p$ runs over probability vectors on the bins.
+
+\begin{theorem}\label{anytarget}
+The optimal squared fidelity tends to the square of the infimum
+of \eqref{blockopt} over these partitions. If
+$|q_i-1/m|\le 1/m^2$ for all $i$, the value of \eqref{blockopt}
+exceeds the limiting root fidelity by at most $4/\sqrt m$.
+The same measurement sequence as in Theorem~\ref{basislaw}
+achieves the limit.
+\end{theorem}
+
+\begin{proof}
+Place a boundary after rank
+$l_j=\lfloor2^{nH+\sqrt n x_j}\rfloor$ at interior endpoints,
+and use rank zero and the whole remaining list at the extremes.
+For the target, the sorted Schmidt mass up to $l_j$ tends to
+$Q(x_j)$. Indeed for any sorted law $p$ the top $l$ mass is
+at least the probability of surprisal at most $\log l$ and
+at most the probability of surprisal at most $\log l+b$ plus
+$2^{-b}$. Take $b=n^{1/4}$ and apply the ordinary central limit
+theorem. Thus the target mass $q_{i,n}$ in each bin tends to
+$q_i>0$.
+
+For an arbitrary protocol refine to pure branches. On a branch
+with sorted Schmidt law $\lambda$, the overlap amplitude is at
+most the sum of the square roots of the coordinatewise products
+of $\lambda$ and the sorted target law, by the singular-value
+trace inequality. Group into bins and apply Cauchy--Schwarz
+inside each bin. Taking the Euclidean norm over branches with
+their probability weights and using the triangle inequality gives
+an upper bound on the overall root fidelity of
+$\sum_i\sqrt{\bar p_{i,n} q_{i,n}}$, where $\bar p_{i,n}$ is
+the average branch mass in bin $i$. The tail argument at the
+end of Theorem~\ref{basislaw} applies to every such protocol.
+Thus every limit point of the average masses obeys the constraints
+in \eqref{blockopt}. This gives the upper bound for each partition.
+
+For a lower bound take $m\ge2$ near-equal target bins as stated.
+These exist by perturbing the Gaussian quantiles slightly if an
+endpoint would meet an atom. Take an optimizer $p$ of
+\eqref{blockopt}. With probability tending to one the post-helper
+state obeys $D_{\lambda_n}(l_j)\le D(x_j)+\delta$ at every
+interior endpoint, for any fixed $\delta>0$.
+
+Construct an output law in the target Schmidt basis. Place
+$p_1$ at the first coordinate, then for every $i<m$ put
+$p_{i+1}$ in bin $i$ in proportion to the target weights
+there. Add any coincident masses. The cumulative probability
+at \emph{each} position in bin $i$ is at least
+$\sum_{j\le i}p_j$. Move mass $\delta$ from the rightmost
+occupied positions to the first, or as much as possible if
+less remains. Each nonempty prefix now has at least its previous
+mass plus $\delta$, capped at one. Thus it dominates the input
+prefix at every rank. Sorting only increases prefix sums.
+Nielsen's criterion and local permutations realize the desired
+output on the typical branches.
+
+Before the last adjustment the overlap is at least
+$\sum_{i=1}^{m-1}\sqrt{p_{i+1}q_{i,n}}$. The adjustment costs
+at most $\sqrt{2\delta}$ in amplitude by the Euclidean distance
+of square-root vectors. Pass to the limit and then let
+$\delta\downarrow0$. Comparing to \eqref{blockopt} loses at most
+\[
+     \sqrt{q_1}+
+         \left(\sum_{i=1}^{m-1}
+            (\sqrt{q_{i+1}}-\sqrt{q_i})^2\right)^{1/2}
+          \le 4/\sqrt m ,
+\]
+using $(\sqrt a-\sqrt b)^2\le |a-b|$. This lower bound together
+with the bound for every partition proves both assertions.
+\end{proof}
+
+The finite optimization is particularly simple. Plot the points
+$(Q(x_j),D(x_j))$ including $(0,0)$ and $(1,1)$. Take their
+least concave majorant, linear between contacts. The optimizer
+$p_i$ consists of its successive increments at the prescribed
+abscissae. Indeed in a maximal linear stretch the ratio $p_i/q_i$
+is constant. At a decrease in slope the cumulative constraint
+is tight. To verify optimality where slopes are positive,
+the tangent coefficients of the objective are
+$\tfrac12\sqrt{q_i/p_i}$. These are nondecreasing and can jump
+only at contacts. Summation by parts therefore bounds the
+directional derivative toward any feasible point by zero.
+If a slope vanishes, a preceding contact already requires total
+mass one, forcing the remaining bins to be empty.
+
+\Needspace{6\baselineskip}
+\section{How unlikely is exact success above capacity?}\label{above}
+
+The regularized formula \eqref{regular} treats fidelity for an
+arbitrary pure input. An exact success flag can have a very
+different exponent. Here we give a general reduction for networks
+of independent pure states shared by pairs or triples. The network
+and the states are fixed, and the number of copies grows.
+
+\Needspace{6\baselineskip}
+\subsection{Orthogonal sectors}
+
+Suppose the input at block length $n$ has an orthogonal
+decomposition
+\[
+  \Psi_n=\sum_{s\in S_n}\sqrt{p_s}\,\psi_s
+\]
+into unit vectors obtained by local projective measurements
+with their outcomes announced. Omit zero probabilities. Suppose
+$N_n=|S_n|$ and $D_n\ge1$ are at most polynomial in $n$.
+For each sector and separating cut let $r_{sX}\ge1$ obey
+\begin{equation}\label{flat}
+      \|\psi_s[X]\|_{\op}^2\le 1/r_{sX},\qquad
+      \operatorname{rank}\psi_s[X]\le D_n r_{sX}.
+\end{equation}
+Set $r_s=\min_X r_{sX}$. Since $r_s$ is at most exponential,
+$A_n=\max_s L_h(r_s)^h$ is at most polynomial.
+
+\begin{proposition}\label{sectors}
+With probabilities and expectations under $p_s$,
+\begin{align}
+  \Pr\{r_s\ge K A_n\}&\le P_K(\Psi_n)
+       \le2\Pr\{r_s\ge K/(2N_n D_n)\},\label{sectorP}\\
+  \frac1{2A_n}\E\min(1,r_s/K)&\le F_K(\Psi_n)
+       \le N_nD_n\E\min(1,r_s/K).\label{sectorF}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Measure the sector and use Theorem~\ref{oneshot}.
+For fidelity one can also embed a smaller exact output in the
+target, taking at least a product if the integer floor is zero.
+
+For the converse do \emph{not} assume the input sector was
+measured. Refine successful paths to product Kraus operators
+with pure outputs on $A,B$. This is possible by reading local
+environments, since a pure target admits only collinear nonzero
+refinements. On a given successful branch the image of sector
+$s$ has terminal matrix rank at most $D_n r_s$. Indeed use a
+cut minimizing its score. Every factor of the Kraus operator is
+local on one side of that cut, and at the output only the two
+terminals remain. Different sectors can use different cuts.
+
+Call a sector bad if $r_s<K/(2N_nD_n)$. On each successful
+branch the image of the sum of all bad components has rank at
+most $K/2$. Its squared distance to the true branch output,
+which is proportional to $\Bell_K$, is at least half the branch
+probability by projection onto the orthogonal complement of
+the column space. This difference is precisely the image of the
+good part. Summing over success branches by trace nonincrease
+proves \eqref{sectorP}.
+
+For fidelity, a normalized sector alone gives squared overlap
+at most $\min(1,D_n r_s/K)$ by the same rank observation on
+each refined branch. Combine the vectors of overlap amplitudes
+across branches by the triangle inequality and then Cauchy--Schwarz
+over sectors. This gives \eqref{sectorF}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{A rate region from finite measurements}
+
+For each $n$ and $s$ form the point
+\[
+    a_X=n^{-1}\log r_{sX},\qquad c=-n^{-1}\log p_s .
+\]
+Let $\mathcal D$ be the closed convex hull of all these points
+over all positive block lengths. Write $a_*=\min_X a_X$ and
+$R_*=\sup_{\mathcal D}a_*$. For $K_n=2^{\lceil nR\rceil}$
+denote the limits of $-n^{-1}\log P_{K_n}(\Psi_n)$ and
+$-n^{-1}\log F_{K_n}(\Psi_n)$ by $E_P(R),E_F(R)$ respectively
+where the limits exist.
+
+\begin{theorem}\label{region}
+Under \eqref{flat}, for $0\le R<R_*$,
+\[
+   E_P(R)=\inf\{c:(a,c)\in\mathcal D,\ a_*\ge R\}.
+\]
+At $R>R_*$ positive success is eventually impossible. For all
+$R\ge0$,
+\[
+   E_F(R)=\inf_{(a,c)\in\mathcal D}\bigl\{c+(R-a_*)_+\bigr\}.
+\]
+At $R_*$ the constrained infimum gives the best success exponent
+if the requested rates may approach $R_*$ with vanishing slack.
+It need not give the exponent at the exact rounded demand.
+\end{theorem}
+\begin{proof}
+For the converse in \eqref{sectorP} pick the most likely qualifying
+sector. Polynomial factors cost $o(1)$ in normalized logarithms.
+Along any subsequence with bounded exponent take a converging
+subsequence of its points. The $a_X$ are bounded by the fixed
+one-copy log dimensions and $c$ is bounded on this subsequence.
+The limit belongs to $\mathcal D$, has $a_*\ge R$ and costs at
+most the candidate exponent. If $R>R_*$ the qualifying set
+is empty for large $n$. Similarly use the largest term of
+\eqref{sectorF} for fidelity.
+
+Conversely choose a fixed finite convex combination of points.
+Use their respective measurements on disjoint blocks, in the
+prescribed proportions by number of input copies. Keep the
+specified outcomes in every block. The product state conditioned
+on them has largest squared Schmidt coefficient on cut $X$ at
+most $2^{-na_X+o(n)}$, at probability $2^{-nc+o(n)}$. Rounding
+the numbers of blocks down leaves a bounded number of unused
+copies, which can be discarded. Apply the deterministic part of
+Theorem~\ref{oneshot} \emph{once}, on all retained blocks together.
+It costs only $o(n)$ bits. Thus $a_*>R$ suffices for exact
+success at the claimed exponent. For fidelity embed the smaller
+state as needed, at additional exponent $(R-a_*)_+$.
+
+Approximate points of the closed hull by finite combinations.
+When $R<R_*$ one can mix in an arbitrarily small proportion of
+a fixed point with $a_*>R$ to make a boundary constraint strict.
+At $R_*$ take a diagonal sequence with vanishing rate slack.
+If the constraint has infinite cost the converse applies to any
+sequence approaching the endpoint.
+\end{proof}
+
+\paragraph{Networks of pairs and triples.}
+Consider an arbitrary fixed collection of independent pure
+resources, each held at two or three distinct laboratories.
+Several resources can meet at a laboratory. For each incidence,
+perform the local Schur--Weyl measurement on the $n$ copies
+belonging to that resource. We recall the ingredients from
+spectrum estimation \cite{kw} and the tripartite argument of
+Vrana \cite{vrana}, in particular his equations (73)--(74)
+and the reasoning at (154).
+
+In one local space of dimension $d$ the decomposition is
+\[
+   (\mathbb C^d)^{\otimes n}=\bigoplus_{\lambda}
+                    U_\lambda\otimes [\lambda] .
+\]
+There are at most $(n+1)^d$ labels. The dimension of $U_\lambda$
+is at most $(n+1)^{d(d-1)/2}$ and $[\lambda]$ is irreducible
+for the permutations of copies. On a resource, simultaneous
+permutation invariance survives conditioning on the local
+labels, as their projections commute with permutations.
+By Schur's lemma the marginal on any one incidence in that
+sector is $\sigma_\lambda\otimes I_{[\lambda]}/f_\lambda$,
+where $f_\lambda=\dim[\lambda]$. Its rank lies between
+$f_\lambda$ and $\dim(U_\lambda) f_\lambda$.
+
+Every cut that splits such a resource isolates one of its
+incidences. For a pair use a fixed side. The two sides have
+the same nonzero spectrum. Take $r_{sX}$ to be the product
+of the corresponding $f_\lambda$ over all split resources.
+Since the conditional state is still a product across resources,
+\eqref{flat} follows with polynomial $N_n,D_n$. Thus the
+exponents in Theorem~\ref{region} are specified entirely by
+these fixed local measurements at finite block lengths. This
+is a regularized description. An arbitrary four-party pure
+resource can have cuts of type two against two, for which this
+argument supplies no such dimension control.
+
+\paragraph{Networks of pairs alone.}
+Here there is an explicit single-letter expression. Write $p_e$
+for the nonzero Schmidt probability list of each link. For a
+choice of laws $q_e$ on their respective supports put
+\[
+       B(q)=\min_{X\in\Cuts}\sum_{e\in\delta X} H(q_e),
+       \qquad D(q)=\sum_e D(q_e\|p_e).
+\]
+Here $\delta X$ consists of edges crossing the cut. For
+$R<\min_X\sum_{e\in\delta X}\log|\operatorname{supp}p_e|$
+and $R\ge0$ the exact success exponent is
+$\min_{B(q)\ge R}D(q)$. The fidelity exponent for all $R\ge0$
+is $\min_q[D(q)+(R-B(q))_+]$.
+
+Indeed measure the empirical Schmidt type on each link.
+Each conditional link is maximally entangled of dimension its
+type-class size. The logarithm of this size divided by $n$
+is $H(q_e)+O(\log(n+1)/n)$ and is at most $H(q_e)$.
+The exponent of the sector probability is at least $D(q)$ and
+equals it up to $O(\log(n+1)/n)$. Products of crossing sizes
+give the scores without any rank slack. Apply
+Theorem~\ref{region}. Convex combinations do not improve these
+expressions by concavity of entropies and convexity of divergence.
+Conversely all laws can be approximated simultaneously by types.
+Uniform laws attain the limiting support threshold.
+
+The endpoint qualification matters even for one full-rank
+bipartite link of dimension two with unequal probabilities.
+At $K_n=2^n$ the optimal exact success probability is
+$(2\min_i p_i)^n$. The smallest Schmidt probability cannot
+increase on average under local measurements, by concavity of
+the sum of probabilities after the first $2^n-1$, evaluated
+on the unmeasured side with zero padding. A single filter
+attains the bound. The vanishing-slack exponent instead uses
+the divergence of the uniform law from $p$.
+
+\Needspace{6\baselineskip}
+\subsection{The exponents for two W states}\label{wstrong}
+
+We now return to the two W states of Section 1. This application
+of the rank bound on bad sectors was suggested by GPT-6.3 Astra.
+It also exhibits a strict gap from optimizing one cut at a time.
+
+Write
+\[
+  d(x)=D((x,x,1-2x)\|(1/3,1/3,1/3)),\qquad 1/3\le x\le1/2.
+\]
+For $H<R\le2$ let $x_R\in(1/3,1/2]$ solve $2h_2(x_R)=R$.
+Then
+\begin{equation}\label{wexponents}
+   E_P(R)=2d(x_R),\qquad
+   E_F(R)=\min_{1/3\le x\le1/2}\{2d(x)+(R-2h_2(x))_+\}.
+\end{equation}
+The second formula holds at every $R\ge0$.
+
+Indeed use the three excitation counts as a locally measured
+type on each W resource. For a law $(a,b,c)$ one terminal
+marginal is uniform on $\binom{n}{na}$ symbols, and the other
+is uniform on $\binom{n}{nb}$. Different positions of that
+terminal's ones have disjoint complementary support, with equal
+numbers of completions. The minimum score is the product over
+the two resources of the smaller of these two binomials.
+There are four choices of cut, so each resource can be minimized
+independently. The normalized scores approach
+$\sum_{j=1}^2\min(h_2(a_j),h_2(b_j))$ in the minimum, and the
+cost is the sum of the two type divergences up to vanishing
+terms. As for pairs, finite convex combinations cannot improve
+the type optimization.
+
+Averaging $a_j,b_j$ within each law, then averaging the two laws,
+does not decrease the minimum score and does not increase cost.
+Values of their common $x$ below $1/3$ are dominated by $1/3$.
+The function $d$ is increasing thereafter. This proves the
+claims by Theorem~\ref{region} except for exact success at
+$R=2$. There the converse still applies. Measuring the two
+helpers in the computational basis and obtaining only zeros
+gives the full $2n$ pairs with probability $(2/3)^{2n}$, as
+needed.
+
+For comparison, keeping just one cut in \eqref{test} bounds the
+fidelity exponent below by
+\[
+                 \min_q\{D(q\|p_X)+(R-H(q))_+\}.
+\]
+This follows already from the single-link formula by grouping
+the laboratories. A direct derivation suggested by Claude Fable
+5.2 is to group the overlap on that cut by Schmidt types.
+Within a type the input norm is at most $2^{-nD(q\|p_X)/2}$ and
+the feasible vector's projected norm is at most
+$\min(1,2^{n(H(q)-R)/2})$. The number of types is polynomial.
+
+For two W resources this bound is strictly weaker at $R>H$.
+Every cut has the same product marginal spectrum up to zeros.
+The minimizer of the second formula in \eqref{wexponents}
+has $x>1/3$, since the right derivative at $1/3$ is negative.
+Use independent Bernoulli laws with parameter $x$ for the
+two individual cut spectra. Each has entropy $h_2(x)$, but
+\[
+ d(x)= D((x,1-x)\|(1/3,2/3))
+          +(1-x)D\bigl((x,1-2x)/(1-x)\ \|\ (1/2,1/2)\bigr).
+\]
+The second term is positive. Thus even the best single-cut
+estimate loses information.
+
+At the full rate $R=2$, the minimizer in the fidelity expression
+is the unique solution of $x^3=(1-x)(1-2x)^2$ in $(1/3,1/2)$,
+by differentiating the strictly convex objective. The individual
+cut calculation at full rank is the squared overlap with
+a uniform vector in the Schmidt bases, by the entry cap on the
+test singular values. The three exponents in bits per repetition
+are
+\[
+\begin{array}{lr}
+ \text{One cut, fidelity} & 2[1-\log(1+2\sqrt2/3)]\simeq0.08371\\
+ \text{All laboratories, fidelity} & E_F(2)\simeq0.13334\\
+ \text{All laboratories, exact success} & 2\log(3/2)\simeq1.16993 .
+\end{array}
+\]
+
+\Needspace{6\baselineskip}
+\section{When the threshold probability is zero}\label{opposite}
+
+The following example, suggested by GPT-6.3 Astra, has two
+minimizers, each with positive variance, but their fluctuations
+are exactly opposite. It allows a calculation below the
+$\sqrt n$ scale.
+
+In laboratory order $A,B,C,D$ use the pure state, for $d\ge2$,
+\[
+   \psi_d=\frac1{\sqrt{2d}}\sum_{i=1}^d
+            \bigl(\ket{i,0,i,i}+\ket{0,i,i,i}\bigr).
+\]
+The two terminal entropies equal $H=1+\tfrac12\log d$.
+The two mixed separating cuts have entropy $\log(2d)$, since on
+either side the position of the nonzero terminal and the label
+are distinguishable in the Schmidt expansion. For the minimizing
+cuts use the $A$ and $B$ sides respectively. On each term one
+terminal has probability $1/2$ and the other $1/(2d)$.
+Consequently $Z=-|G|$ with $G$ a centered Gaussian of variance
+$(\log d)^2/4$. Theorem~\ref{gauss} gives limiting success
+and fidelity zero at the entropy point.
+
+Put
+\[
+  M_n=2^{nH},\qquad
+  R_n=\sum_{k=0}^n\binom nk d^{\min(k,n-k)},\qquad
+  c_n=\sqrt{2/\pi}
+  \begin{cases}
+     (d+1)/(d-1),& n\text{ even},\\
+     2\sqrt d/(d-1),& n\text{ odd}.
+  \end{cases}
+\]
+Use arbitrary integer Bell dimensions here. This avoids
+conflating a parity effect with rounding to powers of two.
+
+\begin{theorem}\label{critical}
+For $n$ copies, $P_K>0$ exactly when $K\le R_n$, and
+$R_n\sim c_n M_n/\sqrt n$. For $K_n\sim c M_n n^{-\gamma}$
+with $c>0$ fixed and $\gamma\le1/2$,
+\[
+                       F_{K_n}=\Theta(n^{\gamma-1}).
+\]
+At $\gamma=1/2$, along either parity with $c<c_n$ we also have
+$P_{K_n}=\Theta(n^{-1/2})$. For every fixed $\gamma>1/2$,
+\[
+       P_{K_n}\sim F_{K_n}\sim
+       2(\gamma-1/2)\sqrt{2/\pi}\,
+                          \frac{\log_d n}{\sqrt n}.
+\]
+\end{theorem}
+
+For example, at $d=2$ and $K_n=\lceil 2.3M_n/\sqrt n\rceil$,
+positive success is possible \emph{exactly} at even $n\ge188$.
+The two limiting constants are approximately $2.394$ and $2.257$.
+These targets allow arbitrary positive success probability.
+
+\begin{proof}
+Expand the input into $2^n$ orthogonal components of equal
+squared mass, according to the subset $S$ of positions where
+$A$ has a nonzero letter. In that component the rank on the
+smaller terminal cut is
+$r_S=d^{\min(|S|,n-|S|)}$. On every refined branch the terminal
+matrix rank is therefore at most $\sum_S r_S=R_n$.
+Writing $j=|k-n/2|$ gives
+\[
+        R_n=M_n\sum_{k=0}^n 2^{-n}\binom nk d^{-j}.
+\]
+Stirling's formula gives $\sqrt{2/(\pi n)}(1+o(1))$ for the
+binomial mass at fixed $j$, uniformly also for $j=O(\log n)$.
+It gives $O(1/\sqrt n)$ for the maximum. Sum the geometric
+series at integer and half-integer distances to get the stated
+asymptotics.
+
+\paragraph{A common construction.}
+The helpers can prepare, up to local corrections at the
+terminals, the coefficient matrix
+\begin{equation}\label{orient}
+             2^{-n/2}\bigoplus_{S\subseteq[n]}\alpha[S]
+\end{equation}
+for any unit tensor $\alpha\in(\mathbb C^d)^{\otimes n}$.
+The flattening $\alpha[S]$ separates the positions in $S$ from
+the other positions. In fact $D$ measures in the Fourier basis
+and $C$ cancels the announced phases on its matching register.
+The common label string is then maximally entangled with the
+orthonormal terminal vectors obtained by summing over nonzero
+positions for each fixed label string. At $C$ use the POVM of
+conjugates of the tensor-product shift and phase orbit of
+$\alpha$. The average of the orbit projectors is $I/d^n$, by
+averaging phases and then shifts, so multiplying this average
+by $d^n$ gives a POVM. Both terminals can undo the announced
+unitaries on their nonzero letters, acting identically on the
+zero letter. In each position exactly one terminal carries the
+label, proving \eqref{orient}.
+
+A generic $\alpha$ has full rank in every flattening, since
+each individual rank failure is a proper algebraic condition
+and there are finitely many. A local filter can equalize its
+nonzero Schmidt coefficients with positive probability. This
+proves the exact support criterion.
+
+The normalized ranks $\sqrt n R_n/M_n$ increase strictly along
+each parity. In the sum for $R_n/M_n$, compare terms at a fixed
+signed distance from the center. From $n$ to $n+2$ the binomial
+mass times $\sqrt n$ grows by the factor
+\[
+  \sqrt{\frac{n+2}n}\,
+    \frac{(n+1)(n+2)}{4(k+1)(n+1-k)}
+        \ \ge\ \frac{n+1}{\sqrt{n(n+2)}}>1 .
+\]
+Thus at $d=2$ the odd sequence stays below $2.3$. For the even
+sequence the exact comparisons on either side are
+\[
+  100\cdot186\,R_{186}^2<529\cdot 2^{558},\qquad
+  100\cdot188\,R_{188}^2>529\cdot 2^{564}.
+\]
+These can be checked by the displayed binomial sum with
+$\binom n0=1$ and
+$\binom n{k+1}=\binom nk(n-k)/(k+1)$. The Lean kernel checks
+both integer comparisons and the two-step growth at $d=2$.
+
+\paragraph{A sharper fidelity bound.}
+For a collection $\mathcal S$ of orientations, the norm of
+the vector of target amplitudes across refined branches coming
+from this part is at most
+\begin{equation}\label{orientation-bound}
+        \frac{2^{-n/2}}{\sqrt K}
+                         \sum_{S\in\mathcal S}\sqrt{r_S}.
+\end{equation}
+Indeed use the pure-sector rank bound separately and the
+triangle inequality as in Proposition~\ref{sectors}.
+For all orientations the square of this estimate is at most
+$C_d M_n/(nK)$ by the central binomial bound and the geometric
+sum with ratio $d^{-1/2}$. This gives the asserted upper
+bounds when $\gamma\le1/2$.
+
+\paragraph{Enough well-conditioned singular values.}
+For each fixed $0<\delta<1$ we can choose $\alpha$ such that
+at least $(1-\delta)R_n$ squared Schmidt coefficients of
+\eqref{orient} are at least $\epsilon/M_n$, for some
+$\epsilon=\epsilon(\delta)>0$ independent of $n$.
+To see this take a uniform complex unit vector. In one flattening
+of dimensions $r\times s$, $r=r_S\le s$, its matrix has the law
+of a standard complex Gaussian matrix $G$ divided by its
+Hilbert--Schmidt norm. Denote the $r$ squared singular values
+after normalization by $\lambda_i$. Then
+\[
+                   \E\sum_{i=1}^r\ln(r\lambda_i)\ge-Cr
+\]
+for an absolute constant $C$. Indeed Gram--Schmidt expresses
+$\det(GG^*)$ as the product of successive squared residual
+lengths. At step $i$ this length has the law of the sum of
+$s-i+1$ independent mean-one exponentials, by rotational
+invariance. Its expected logarithm is at least
+$\ln(s-i+1)+\E\ln E$ for one such exponential $E$, by comparison
+with the geometric mean. Use
+$\E\ln\|G\|_{\hs}^2\le\ln(rs)$ and
+$\prod_{i=1}^r(s-i+1)/s\ge r!/r^r\ge e^{-r}$.
+
+The positive logarithms sum to at most $\sum r\lambda_i=r$.
+Hence the expected number below $\epsilon/r$ is at most
+$(C+1)r/\ln(1/\epsilon)$. Sum over $S$ and choose $\epsilon$
+small enough. The claimed statement follows since
+$2^{-n}/r_S\ge1/M_n$.
+
+If $K\le(1-\delta)R_n$, filter $K$ entries down to
+$\epsilon/M_n$ each, discarding the other entries. This yields
+success probability at least $K\epsilon/M_n$. In particular
+this proves the lower probability assertion at the critical
+scale for $c<c_n$. For any fixed $c>0$ and $\gamma\le1/2$
+choose a sufficiently small fixed $c'>0$ and perform this
+construction at rank $\lfloor c'M_n/\sqrt n\rfloor\le K_n$.
+Embedding at size $K_n$ gives fidelity at least a constant
+times $n^{\gamma-1}$.
+
+\paragraph{Below the rank transition.}
+Let $\gamma>1/2$ and $a_n=(\gamma-1/2)\log_d n$. Keep the
+central orientations $j\le a_n$. Their total mass is
+\[
+             \tau_n\sim 2a_n\sqrt{2/(\pi n)}.
+\]
+Their contribution to root fidelity is at most $\sqrt{\tau_n}$
+by contractivity of the protocol in a dilation. For the rest
+the square of \eqref{orientation-bound} is
+$O(M_n d^{-a_n}/(n K_n))=O(1/\sqrt n)=o(\tau_n)$.
+This proves the upper bound.
+
+For the matching protocol choose one $\alpha$ with all central
+flattenings having squared operator norm at most $C'/r_S$ for
+an absolute constant $C'$. For clarity, take a standard complex
+Gaussian tensor and normalize by its Euclidean length. In each
+$r\times s$ flattening with $r\le s$, take $1/4$-nets of the two
+unit spheres of sizes at most $9^{2r},9^{2s}$ by volume packing.
+The operator norm is at most twice the largest absolute tested
+matrix entry between net vectors, by approximation on both sides.
+Each tested entry has tail $\Pr(|g|>u)=e^{-u^2}$. Thus the
+unnormalized norm is $O(\sqrt s)$ except with probability
+at most $e^{-s}$, with an absolute choice of the constant.
+Here $s\ge d^{n/2}$, so a union bound over $2^n$ flattenings
+suffices. The common squared length is at least $d^n/2$ with
+probability tending to one by Chebyshev.
+
+Prepare \eqref{orient}. Alice projects onto the union of central
+orientations without distinguishing them. This succeeds with
+probability $\tau_n$. The maximum normalized Schmidt probability
+is at most $C'd^{a_n}/(M_n\tau_n)=o(1/K_n)$. Hence the remaining
+conversion is deterministic on success, proving the result.
+\end{proof}
 
 \Needspace{6\baselineskip}
 \section{Checks and limitations}
@@ -1042,8 +2137,40 @@ $1024$ choices of coefficients in $\{-1,1\}$ on the ten pairs
 of five signs, using every sign vector. The largest observed
 fourth-moment ratio is $32/5$ and the smallest positive mass
 is $3/16$. Lemma~\ref{signs} is proved for arbitrary real
-coefficients.
+coefficients. In a further test suggested by Claude Fable 5.2,
+take all coefficients equal to one. For $d$ signs,
+$Y=((\sum_i z_i)^2-d)/2$. The exact fourth-moment ratio from
+the binomial law is $5387/390$ at $d=40$ and
+$59937017/3999000$ at $d=4000$. The constant 15 is approached
+as $d$ grows. Indeed the moments of the normalized sign sum
+through order eight converge to Gaussian moments by counting
+pairings, with equalities of three or more indices contributing
+lower order. The centered square of a standard Gaussian has
+fourth moment 60 and second moment two.
 
+The Lean frame proof uses a different, sufficient constant.
+Exposing one sign writes a centered quadratic as $A+zB$ with
+$A$ centered quadratic and $B$ linear on the remaining signs.
+Put $a=\E A^2$, $b=\E B^2$. The linear fourth moment is at most
+$3b^2$ by the two-pair expansion. If $\E A^4\le27a^2$, then
+$\E A^2B^2\le9ab$ by Cauchy--Schwarz, so
+$\E(A+zB)^4\le27a^2+54ab+3b^2\le27(a+b)^2$.
+This induction gives depth $1/108$, enough because the excluded
+fraction is at most $1/128$. The formal result proves existence
+of a finite weighted sign frame under that fraction bound. It
+does not formalize the matrix concentration estimate ensuring
+the bound.
+
+For \eqref{blockopt} the code pools consecutive bins whenever
+their slopes increase. It checks all prefix constraints, total
+mass, monotonicity of slopes and equality at slope drops for
+$1680$ pairs of four-bin laws. These use multiples of $1/6$
+for the input and positive multiples of $1/7$ for the target.
+The stationary equation of \eqref{wexponents} is bracketed by
+rational bisection. The parity comparison at $d=2$ is recomputed
+independently in integers.
+
+\Needspace{10\baselineskip}
 The optional NumPy command \texttt{python tools/test\_assistance.py}
 constructs the four lifted marginal observables on the two W
 states. In a binary ordering of the helper choices it finds
@@ -1066,7 +2193,11 @@ strictly between $10^{-6}$ and $1-10^{-6}$ and 89 have residual
 squared norm below $10^{-10}$. This tests the local accounting
 of \eqref{step}. It does not supply the all-dimension
 concentration or the existence of the supported frame, which
-are proved in Section~\ref{finite}.
+are proved in Section~\ref{finite}. The program also exhausts
+signs for 60 fixed columns of product Fourier bases, checks
+\eqref{signvar} and the reference weights, and compares the
+spectrum in \eqref{orient} with an independent expansion in the
+physical terminal coordinates for $d=2$ through five copies.
 
 Our input must be pure and known. The protocols need not be
 efficient. The displays for multiple minimizers apply at the
@@ -1078,27 +2209,31 @@ use different error criteria as specified in their statements.
 \section*{Evidence and scope}
 \begingroup\small\raggedright
 The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
-\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-local}{\textbf{Frame identity and helper elimination.}} \texttt{Assistance.\allowbreak{}frame}, \texttt{Assistance.\allowbreak{}eliminate}, \texttt{Assistance.\allowbreak{}iterate}. Weighted signs with identity second moments. Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. Construction of the good frame and the matrix moment estimate are written proofs.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-local}{\textbf{Frame identity and helper elimination.}} \texttt{Assistance.\allowbreak{}frame}, \texttt{Assistance.\allowbreak{}eliminate}, \texttt{Assistance.\allowbreak{}iterate}. For weighted signs with identity second moments, Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. The matrix moment input is a written proof.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-project}{\textbf{Projection loss and return to exact success.}} \texttt{Assistance.\allowbreak{}adjoint}, \texttt{Assistance.\allowbreak{}heavy}, \texttt{Assistance.\allowbreak{}exact\_\allowbreak{}recovery}. Inner product bound in a real Hilbert space, heavy-subspace comparison, and the final recovery inequality. The quantum channel and measurement constructions are written.
-\par\textbf{Partially formalized.} Direct one-shot bounds independent of local dimensions. Direct exponential rates with multiple separate helpers. A joint Gaussian threshold for both performance measures. Convex test for the strong converse fidelity exponent.
-\par\textbf{Written proof.} A real covariance at all minimizing cuts. An arcsine probability for two independent W states. A restricted simultaneous smoothing bound.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-cube-bounds}{\textbf{Sign-cube moments.}} \texttt{Cube.\allowbreak{}avg\_\allowbreak{}const}, \texttt{Cube.\allowbreak{}halves}, \texttt{Cube.\allowbreak{}split\_\allowbreak{}vec}, \texttt{Cube.\allowbreak{}split\_\allowbreak{}box}, \texttt{Cube.\allowbreak{}split\_\allowbreak{}moments}, \texttt{Cube.\allowbreak{}linear\_\allowbreak{}moment}, \texttt{Cube.\allowbreak{}mixed}, \texttt{Cube.\allowbreak{}quadratic\_\allowbreak{}moment}. Induction over all sign dimensions and real linear functionals. The centered quadratic bound uses 27, which suffices for the stated exclusion threshold.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-finite-frames}{\textbf{A finite frame on good sign vectors.}} \texttt{Filter.\allowbreak{}depth\_\allowbreak{}general}, \texttt{Frame.\allowbreak{}supported\_\allowbreak{}hull}, \texttt{Frame.\allowbreak{}choose\_\allowbreak{}frame}, \texttt{Frame.\allowbreak{}finite\_\allowbreak{}sign\_\allowbreak{}frame}. If at most one sign pattern in 128 is excluded, in the uniform probability sense, a finite weighted list supported on the remaining signs has identity second moments. The matrix bound on the excluded probability is a written proof.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-rank-growth}{\textbf{Exact even crossing and two-step growth.}} \texttt{Parity.\allowbreak{}partial\_\allowbreak{}sum}, \texttt{Parity.\allowbreak{}crossing}, \texttt{Parity.\allowbreak{}center\_\allowbreak{}ratio}, \texttt{Parity.\allowbreak{}binomial\_\allowbreak{}step}, \texttt{Parity.\allowbreak{}row\_\allowbreak{}growth}, \texttt{Parity.\allowbreak{}normalized\_\allowbreak{}growth}. For the integer binomial sum with alphabet size two, two-step growth and the exact inequalities at 186 and 188 are checked by the kernel. The connection to achievable ranks is written.
+\par\textbf{Partially formalized.} Direct one-shot bounds independent of local dimensions.
+\par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign-frame argument in an earlier reading of the conference-key paper. Codex extended it to matrix tails and derived the direct exponent, covariance argument, spectral comparison and W example. The earlier reading did not cover this manuscript.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the sharper finite converse, the single-cut relaxation and the dense fourth-moment check, and read the earlier threshold and direct proofs. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
+GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame in the conference-key work, then the vector identity, the two-W exact exponent and the opposite-fluctuation input and rank obstruction. Codex derived the simultaneous basis and general target results, sector bounds, network formulas, two-W fidelity gap, sharp parity analysis, probability orders and formal proofs.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
 
 \begin{thebibliography}{99}
 \bibitem{svw} J. A. Smolin, F. Verstraete and A. Winter,
-\href{https://arxiv.org/abs/quant-ph/0505038}{Entanglement of assistance and multipartite state distillation},
-arXiv:quant-ph/0505038 (2005).
+\href{https://doi.org/10.1103/PhysRevA.72.052317}{Entanglement of assistance and multipartite state distillation},
+Phys. Rev. A 72 (2005), 052317.
 \bibitem{how} M. Horodecki, J. Oppenheim and A. Winter,
-\href{https://arxiv.org/abs/quant-ph/0512247}{Quantum state merging and negative information},
-arXiv:quant-ph/0512247 (2005).
+\href{https://doi.org/10.1007/s00220-006-0118-x}{Quantum state merging and negative information},
+Commun. Math. Phys. 269 (2007), 107--136.
 \bibitem{hk} M. Hayashi, M. Koashi, K. Matsumoto, F. Morikoshi and A. Winter,
-\href{https://arxiv.org/abs/quant-ph/0206097}{Error exponents for entanglement concentration},
-arXiv:quant-ph/0206097 (2002).
+\href{https://doi.org/10.1088/0305-4470/36/2/316}{Error exponents for entanglement concentration},
+J. Phys. A 36 (2003), 527--553.
 \bibitem{dl} N. Datta and F. Leditzky,
 \href{https://arxiv.org/abs/1403.2543}{Second-order asymptotics for source coding, dense coding and pure-state entanglement conversions},
 arXiv:1403.2543 (2014).
@@ -1106,7 +2241,7 @@ arXiv:1403.2543 (2014).
 \href{https://arxiv.org/abs/2507.13778}{Error exponents for tripartite-to-bipartite entanglement transformations},
 arXiv:2507.13778 (2025).
 \bibitem{tree} W. Nilsson,
-\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d9121c695022d603916677340701119bb0c363e2/papers/tree.pdf}{Tree entanglement costs beyond the entropy rate},
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d9121c695022d603916677340701119bb0c363e2/papers/tree.pdf}{Tree entanglement costs beyond the entropy rate. Simultaneous tree ranks, Gaussian fluctuations and a logarithmic correction},
 research note 01 (2026), public repository.
 \bibitem{keys} W. Nilsson,
 \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d9121c695022d603916677340701119bb0c363e2/papers/advantage.pdf}{When Bell pairs beat private bits},
@@ -1115,11 +2250,14 @@ research note 11 (2026), public repository.
 \href{https://arxiv.org/abs/1004.4389}{User-friendly tail bounds for sums of random matrices},
 arXiv:1004.4389 (2010).
 \bibitem{nielsen} M. A. Nielsen,
-\href{https://arxiv.org/abs/quant-ph/9811053}{Conditions for a class of entanglement transformations},
-arXiv:quant-ph/9811053 (1998).
+\href{https://doi.org/10.1103/PhysRevLett.83.436}{Conditions for a class of entanglement transformations},
+Phys. Rev. Lett. 83 (1999), 436--439.
 \bibitem{ssa} E. H. Lieb and M. B. Ruskai,
 \href{https://doi.org/10.1063/1.1666274}{Proof of the strong subadditivity of quantum-mechanical entropy},
 J. Math. Phys. 14 (1973), 1938--1941.
+\bibitem{closure} J.-C. Picard,
+\href{https://doi.org/10.1287/mnsc.22.11.1268}{Maximal Closure of a Graph and Applications to Combinatorial Problems},
+Management Science 22 (1976), 1268--1272.
 \bibitem{qclt} K. Yamagata, A. Fujiwara and R. D. Gill,
 \href{https://arxiv.org/abs/1210.3749}{Quantum local asymptotic normality based on a new quantum likelihood ratio},
 arXiv:1210.3749 (2012).
@@ -1129,5 +2267,11 @@ arXiv:1312.7642 (2013).
 \bibitem{collins} B. Collins,
 \href{https://arxiv.org/abs/2609.25726}{The Failure of Simultaneous Quantum Typicality},
 arXiv:2609.25726 (2026).
+\bibitem{kh} W. Kumagai and M. Hayashi,
+\href{https://arxiv.org/abs/1306.4166}{Second-Order Asymptotics of Conversions of Distributions and Entangled States Based on Rayleigh-Normal Probability Distributions},
+arXiv:1306.4166 (2013).
+\bibitem{kw} M. Keyl and R. F. Werner,
+\href{https://arxiv.org/abs/quant-ph/0102027}{Estimating the spectrum of a density operator},
+arXiv:quant-ph/0102027 (2001).
 \end{thebibliography}
 \end{document}

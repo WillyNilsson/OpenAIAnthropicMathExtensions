@@ -197,6 +197,8 @@ def packet_list(spec):
                               "and fresh kernel replay. Separate application evidence has its own source commit."}
         if item.get("astra_contribution"):
             data["adopted_astra_contributions"] = item["astra_contribution"]
+        if name == "assistance":
+            data["optional_numpy_source"] = get("tools/test_assistance.py")
         data["research_context"] = review_context(context_data,name)
         data["bibliography"] = checked_text(ROOT/"papers"/(name+".bib"),
                                              record["bibliography_sha256"],32_000)

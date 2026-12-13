@@ -178,7 +178,7 @@ def main():
         code = {k: sha(ROOT/k) for k in ("tools/preamble.tex", "tools/papers.py", "tools/evidence.py",
                                         "research/registry.json", "docs/theorems.md", "research/expected.json",
                                         "research/upstream.json", "research/review-context.json",
-                                        "tools/submission.py", "verify.py", "certxiv.json")}
+                                        "tools/submission.py", "tools/test_assistance.py", "verify.py", "certxiv.json")}
         proofs = hashlib.sha256("\n".join(sorted(k + "=" + v for k,v in data["lean"]["inputs"].items()))
                                 .encode()).hexdigest()
         manifest = {"schema": 2, "papers": records, "inputs": code, "lean_inputs_sha256": proofs}

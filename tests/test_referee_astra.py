@@ -48,5 +48,7 @@ class PairedReviewTest(unittest.TestCase):
         pair,request = astra.prepare("assistance", "0"*40)["assistance"]
         self.assertIn("2507.13778",request["input"])
         self.assertIn("Assistance.eliminate",request["input"])
+        self.assertIn("Frame.finite_sign_frame",request["input"])
+        self.assertIn("def opposite_test()",request["input"])
         self.assertEqual(pair["topic"],"assistance")
         self.assertEqual(len(editions.selected("all",["paper"+str(i) for i in range(12)])),12)
