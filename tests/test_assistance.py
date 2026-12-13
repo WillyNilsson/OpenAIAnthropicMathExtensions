@@ -31,6 +31,14 @@ class AssistanceTests(unittest.TestCase):
         self.assertLessEqual(hi-lo,Q(1,10**11))
         self.assertLess(hi,Q(3,5))
 
+    def test_rectangle_and_matching(self):
+        self.assertEqual(a.flow_test([[1,0],[0,2]],2),Q(2,3))
+        self.assertEqual(a.flow_test([[1,1],[1,1]],2),1)
+        self.assertEqual(a.flow_test([[1,1],[0,0]],2),0)
+        self.assertEqual(a.flow_test([[1,0],[0,1]],3),0)
+        with self.assertRaises(AssertionError):
+            a.flow_test([[0,0],[0,0]],2)
+
     def test_sign_frame_constants(self):
         row = a.sign_moment()
         self.assertEqual(row["maximum_ratio"],"32/5")

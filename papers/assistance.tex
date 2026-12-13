@@ -67,9 +67,9 @@ pure state. Any number of other laboratories may help by local
 operations and classical communication. We give bounds on the
 failure probability at finite block length in terms of the large
 Schmidt coefficients across the cuts separating the two parties.
-They determine the rate at every positive direct error exponent,
-extending the tripartite formula to arbitrarily many helpers.
-The same result holds for infidelity. At the entropy threshold
+They determine the rate at every positive direct error exponent
+for both exact success and infidelity. For one helper the formula
+reduces to Vrana's tripartite result. At the entropy threshold
 all minimizing cuts enter a joint Gaussian limit, even when their
 marginal observables do not commute. With two independent W states
 and separate helpers, the limiting probability of success at the
@@ -85,6 +85,8 @@ many separate groups of helpers. For parallel W states at the
 entropy threshold, success decays exponentially in the number
 of helpers with base $0.596508\ldots$ as both the number of
 helpers and the copies per helper diverge.
+A separate endpoint law explains how identical cut spectra
+can give limiting squared fidelities of $1/2$, $4/9$ and $1/4$.
 The operational results are written proofs. Lean checks the finite
 sign-frame construction and auxiliary inequalities.
 \end{abstract}
@@ -164,7 +166,8 @@ be measured together.
 There are two distinct terminals $A,B$ and $h\ge0$ helpers.
 The known joint input $\psi$ is a unit vector on a tensor product
 of finite-dimensional complex Hilbert spaces, one per laboratory.
-The number of laboratories is fixed except in Section~\ref{teams}.
+The number of laboratories is fixed except in Sections~\ref{teams}
+and \ref{atom}.
 Only local operations and classical communication (LOCC) are
 available. We allow unrestricted private workspaces initialized
 locally, and arbitrary finite protocols with finite outcome sets.
@@ -244,7 +247,9 @@ Section~\ref{above} gives both exponents on networks of pairs
 and triples. Section~\ref{opposite} resolves a logarithmic
 transition in an example with opposite fluctuations.
 Section~\ref{teams} returns to general pure states and lets
-the number of separate helper groups grow.
+the number of separate helper groups grow. Section~\ref{atom}
+treats a boundary at which the Gaussian minimum alone no longer
+determines the answer.
 
 \Needspace{6\baselineskip}
 \section{A finite-block comparison}\label{finite}
@@ -746,7 +751,8 @@ For any fixed finite word of bounded continuous functions of
 one $A_{X,n}$ at a time with $X\in\tight$, its expectation on
 $\Psi_n$ tends to the classical expectation of the same word
 in the variables $G_X$. The same holds for half-line indicators
-whose endpoints are continuity points of the respective marginals.
+with endpoints converging to continuity points of the respective
+marginals. The limits use the limiting endpoints.
 Any fixed product of the corresponding projections on $\Psi_n$
 can be approximated in norm to arbitrary fixed accuracy for all
 sufficiently large $n$ by a finite linear combination of vectors
@@ -788,7 +794,10 @@ functions, also at $t=0$ for the total mass. A zero limiting mass
 is immediate. Thus the squared norm error at that replacement
 converges to the squared approximation error in the weighted
 law. The weight is at most one, the other factors are contractions
-and the word length is fixed. The same approximation works for
+and the word length is fixed. For moving endpoints, replacing
+by the limiting endpoint costs vanishing norm since the interval
+between them lies in every fixed neighborhood eventually and
+the weighted limiting measure has no atom there. The same approximation works for
 the classical expectation. This proves the claimed convergence.
 
 Each exponential product acts on $\Psi_n$ as $n$ identical
@@ -2240,8 +2249,8 @@ of the Gaussian coordinates for \emph{one} group. Set
 \]
 
 \begin{theorem}\label{growth}
-Suppose $Z$ is nonconstant. As $n,m\to\infty$ at arbitrary
-relative speeds,
+Suppose $Z$ is nonconstant. For every sequence of integer pairs
+$(n,m)$ with both entries tending to infinity,
 \begin{align}
   \lim P_{n,m}^{1/m}=\lim F_{n,m}^{1/m}&=b_+(x),\label{manyP}\\
   \lim (1-P_{n,m})^{1/m}=\lim (1-F_{n,m})^{1/m}
@@ -2305,8 +2314,11 @@ rank at most $C 2^j$, allowing a different separating cut for
 each summand. Indeed telescope $u_i$ as in the converse of
 Theorem~\ref{gauss}. Each term has a leftmost low-surprisal
 projection on one cut, of rank at most $e^{d_X}2^i$ on that side.
-Sum the geometric series and include the $u'_i$. All constants
-in this section are independent of $m,n$.
+Group the terms by cut since the low-surprisal ranges
+for $i\le j$ are nested on that cut. Include $u'_i$ at $X_0$.
+This uses no bound on the sizes of the coefficients or on
+individual summand norms. All constants in this section are
+independent of $m,n$.
 
 By best approximation in $W_j$,
 \begin{equation}\label{twocaps}
@@ -2409,8 +2421,26 @@ In each display the variables are independent copies for that
 $n$. The normalized thresholds for the means of $Y_n^\pm$
 both tend to $x$.
 
-For clarity, these triangular arrays obey the ordinary exponential
-tilting conclusion at speed $m$. For either variable the log
+In particular, writing $\delta_{n,m}=2^{-m n^{1/4}/2}$, we have
+\[
+ 1-F_{n,m}\ge
+ \Pr\{\textstyle\sum_i B_i\le\log K-m b_n\}
+                              -2\delta_{n,m}-\delta_{n,m}^2 .
+\]
+The following probabilistic step applies to both arrays.
+
+\begin{lemma}\label{arraytilt}
+Let $Y_n$ converge weakly to a nonconstant real $Z$ with
+$\Pr(|Y_n|>t)\le C e^{-ct^2}$ uniformly for $t\ge1$ and
+large $n$, with $c,C>0$. For $m$ independent copies of $Y_n$
+take the sample mean and any thresholds tending to $x$ as both
+$m,n\to\infty$. The $m$th root of the upper-tail probability
+tends to $b_+(x)$, excluding an atom at the upper endpoint.
+For the lower tail the limit is $b_-(x)$, excluding an atom at
+the lower endpoint. Either strict or weak comparisons work.
+\end{lemma}
+\begin{proof}
+The log
 moment generating function and its first two derivatives at
 each fixed real $s$ converge to $\Lambda,\Lambda',\Lambda''$
 by weak convergence and the uniform tails. Markov's inequality
@@ -2429,7 +2459,10 @@ interval shrink. This gives a lower bound $e^{\Lambda(s)-sy}$.
 Let $y$ decrease to $\max(x,\E Z)$. Beyond the upper endpoint,
 or at a finite endpoint without an atom, the upper bound is
 already zero. The same proof for the opposite sign gives
-$b_-(x)$ for lower tails. The lower endpoint is unbounded since
+$b_-(x)$ for lower tails.
+\end{proof}
+
+In our application the lower endpoint is unbounded since
 at least one marginal has positive variance.
 
 The additive error in root fidelity has $m$th root tending to
@@ -2488,6 +2521,543 @@ and the copies per group diverge, without an order of limits.
 Any individual cut, taken alone, gives limiting probability
 one half at that demand since it has the Bernoulli spectrum
 on $mn$ repetitions.
+
+Two further consequences suggested by Claude Fable 5.2 are useful
+for interpreting the scale. The mean is
+$\E Z=-1/\sqrt{3\pi}$. Thus the transition in the joint limit
+is displaced below $mnH$ by $m\sqrt{n/(3\pi)}$ bits to leading
+order. If all the helpers instead work in a single laboratory,
+there are $mn$ copies with just one helper, and the threshold
+probability tends to $1/6$.
+
+There is also a prefactor for the Gaussian probabilities $p_m$.
+Let $t_*$ be the minimizer above, $s_*=\sqrt6\,t_*$ and
+$b=b_+(0)$. Then
+\[
+      p_m\sim \frac{3b^m}{2t_*\sqrt{2\pi(3-t_*^2)m}} .
+\]
+Indeed $\Lambda''(s_*)=2/9-2t_*^2/27$ by differentiation at the
+minimum. Under exponential tilt at $s_*$ the mean is zero and
+the two independent summands in $Z$ remain independent, one
+being a Gaussian with unchanged variance. The tilted sum divided
+by $\sqrt m$ therefore has a uniformly bounded density $f_m$
+converging to the centered Gaussian density of variance
+$\Lambda''(s_*)$, even along arguments tending to zero. This
+follows by writing the density as the expectation of the fixed
+Gaussian kernel against the other centered summand's normalized
+sum and applying the central limit theorem. Changing measure
+back gives
+\[
+       p_m=\frac{b^m}{\sqrt m}
+                \int_0^\infty e^{-s_*y} f_m(y/\sqrt m)\,dy .
+\]
+Dominated convergence gives the formula. This prefactor concerns
+the Gaussian limit taken first. Theorem~\ref{growth} establishes
+the exponential base in the joint limit.
+
+\Needspace{6\baselineskip}
+\section{At an atom of the fluctuation law}\label{atom}
+
+The exclusion at the upper endpoint in Theorem~\ref{growth}
+is substantive. In this section assume there is just one
+\emph{flat} minimizing cut $X_*$, meaning that its nonzero
+Schmidt probabilities are all equal. Other cuts may minimize
+as well. Write $H=\log d>0$. We determine the limiting fidelity
+at the exact dimension $d^n$ and, more generally, its exponential
+base for any number of separate groups. A component of the
+fluctuations that is invisible in their covariance alone enters
+the answer.
+
+\Needspace{6\baselineskip}
+\subsection{The conditional Gaussian quantity}
+
+Let $S=X_*$, $\bar S=X_*^c$. In Schmidt coordinates
+\[
+           \psi=(U\otimes V)\Bell_d
+\]
+for isometries from $\mathbb C^d$ into the two sides. Use only
+the following two lists of tight cut sides
+\[
+  \mathcal L=\{X:X\in\tight,\ X\subsetneq S\},\qquad
+  \mathcal R=\{X^c:X\in\tight,\ S\subsetneq X\}.
+\]
+Thus each selected side lies entirely in $S$ or in $\bar S$.
+We may use either side of a cut for its own centered surprisal
+$D_i$, since $D_X\psi=D_{X^c}\psi$ by the Schmidt expansion.
+Set
+\[
+ A_i=\begin{cases}
+       U^*D_i U & i\in\mathcal L,\\
+       (V^*D_i V)^{\mathsf T}& i\in\mathcal R .
+     \end{cases}
+ \qquad
+ C^0_{ij}=d^{-1}\Tr(A_iA_j).
+\]
+Here the unmentioned registers on the same side of the flat cut
+carry the identity in the lifted operator. The transpose uses
+the displayed Schmidt bases.
+
+Let $C$ denote the covariance on just these two lists. There are
+independent centered real Gaussians $M,N$ with covariances
+$C^0,C-C^0$ respectively, and $N_{\mathcal L},N_{\mathcal R}$
+are independent. Indeed project the vectors $D_i\psi$ onto
+$\operatorname{ran}U\otimes\operatorname{ran}V$.
+Their projected Gram matrix is $C^0$, using the identity that
+an operator on one side of $\Bell_d$ acts as its transpose
+on the other. The residuals from the two lists are orthogonal,
+since they leave the support on different sides. Both matrices
+are real by the trace identity and the real covariance proof.
+
+Write
+\[
+  a_u(M)=\Pr(M_i+N_i>u\text{ for all }i\in\mathcal L\mid M),
+ \quad
+  b_u(M)=\Pr(M_i+N_i>u\text{ for all }i\in\mathcal R\mid M),
+\]
+with value one for an empty list. Put $p=\Pr(Z=0)$.
+Then $\E\,a_0 b_0=p$. Indeed the flat fluctuation is zero.
+Any minimizing set $X$ incomparable with $S$ has
+$G_X=G_{X\cap S}+G_{X\cup S}$ by the modular identity in
+Section~\ref{fluct}. All other individual minimizing coordinates
+are nondegenerate. In particular crossing cuts impose no
+additional condition at zero.
+
+\begin{theorem}\label{flatlaw}
+Give $m$ separate groups $n$ copies each as in Section~\ref{teams}.
+At $K=d^{nm}$,
+\[
+  \lim_{n\to\infty} F_{n,m}^{1/m}
+       =\left(\E\sqrt{a_0(M)b_0(M)}\right)^2\in[p^2,p],
+\]
+uniformly over all positive integers $m$. If any $A_i$ is
+nonzero, then $P_{n,m}\le\exp(-c\,nm)$ for some $c>0$ and all
+sufficiently large $n$. These statements include fixed $m=1$.
+\end{theorem}
+
+\Needspace{6\baselineskip}
+\subsection{Compression at the flat cut}
+
+Write $D=d^n$. For a real $u$, form ordered products $Y_L,Y_R$
+of the high-surprisal projections of Section~\ref{products}
+on $\mathcal L,\mathcal R$ respectively, at threshold
+$nH+\sqrt n u$ and acting on the designated sides. Define
+\[
+ g_n(u)=(Y_L\otimes Y_R)\Psi_n,\qquad
+                     J_n(u)=D^{-1/2}\|g_n(u)[S]\|_1 ,
+\]
+where the matrix norm is the sum of singular values.
+
+\begin{lemma}\label{compressed}
+For every fixed $u$,
+$\lim_n J_n(u)=\E\sqrt{a_u(M)b_u(M)}$.
+\end{lemma}
+\begin{proof}
+Put $U_n=U^{\otimes n}$, $V_n=V^{\otimes n}$, and
+\[
+ T_L=U_n^*Y_L^*Y_L U_n,\qquad
+ T_R=(V_n^*Y_R^*Y_R V_n)^{\mathsf T},\qquad
+ \tau_n=D^{-1}\Tr.
+\]
+Both are positive contractions. Polar decomposition on the two
+sides of $g_n(u)[S]$ gives
+\[
+             J_n(u)=\tau_n\sqrt{T_L^{1/2} T_R T_L^{1/2}} .
+\]
+We show that the normalized trace of every word in $T_L,T_R$
+converges to the expectation of the same word in $a_u,b_u$.
+
+First replace each indicator in the products $Y$ by a bounded
+trigonometric polynomial as in Lemma~\ref{ordered}. This gives
+arbitrarily small limiting error in normalized Hilbert--Schmidt
+norm on $Y_L U_n$ or $Y_R V_n$. Indeed this error is exactly
+the vector error obtained by operating on the corresponding
+side of $\Psi_n$, by flatness. Lemma~\ref{ordered} still applies
+with sides reversed at any of the cuts. The ordered quadratic
+terms depend only on $D_i\psi$, unchanged by reversal.
+All products are contractions. Replacing the two factors in
+each Gram operator and telescoping therefore gives arbitrarily
+small trace error for any fixed word.
+
+Expand the polynomials. Call the factors between an embedding
+and its adjoint in a single occurrence of $T_L$ or $T_R$ a
+block. In a term of the expansion, let $t_j$ be the signed
+frequency of occurrence $j$, with observable index $i_j$ and
+block number $b(j)$. At right blocks transpose the compressed
+product, including the reversal of order. Each term in normalized
+trace factors as the $n$th power of a one-copy normalized trace.
+The linear term vanishes. The one-copy expansion is
+\[
+    1-\frac1{2n}\sum_{j,k}t_jt_k
+        \left(C^0_{i_j i_k}+
+        \mathbf1_{\{b(j)=b(k)\}}(C-C^0)_{i_j i_k}\right)
+       +O\!\left(\frac{\log^3(n+1)}{n^{3/2}}\right).
+\]
+For two generators inside one block this uses the full
+expectation of their ordered product on $\psi$.
+For generators in different blocks each is separately compressed,
+so the pairing is the normalized trace of the product of the
+$A_i$. In particular the transposes are essential between sides.
+The regularization on the kernel does not change either pairing.
+In fact the flat-side support is contained in the support of
+every lifted marginal on its subregisters.
+
+The limit is consequently the characteristic function obtained
+by using the same $M$ in every block and a fresh independent
+copy of $N$ in each block. Return to indicators in this finite
+Gaussian expectation by the same bounded marginal approximations.
+A block now contributes $a_u$ or $b_u$ after conditioning on $M$.
+This proves the word assertion. Cyclicity of trace gives each
+moment of $T_L^{1/2} T_R T_L^{1/2}$ from these words. Approximate
+the square root uniformly on $[0,1]$ to finish.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Preserving the singular values}
+
+Fix $u>0$ and use $g=g_n(u)$ as an auxiliary, possibly
+unnormalized input. Its rank across the designated cut is at
+most $D$. For any fixed $J>0$,
+\begin{equation}\label{othercuts}
+       b_X(g,1/(Dn^J))\to0\qquad (X\in\Cuts,\ X\ne S).
+\end{equation}
+For a comparable tight cut, move its own projection to the front
+as in \eqref{individual}. For a tight crossing cut $X$, insert
+the additional leading projection $Q_X(u)$ at norm cost $o(1)$.
+Indeed on the Gaussian event from the two lists its coordinate
+is greater than $2u$, by the sum identity. The ordered lemma
+applied to the squared norm of the removed part gives the claim.
+For a nontight cut use the positive entropy gap as before.
+In all cases the argument of Section~\ref{defects} now supplies
+a separate arbitrarily accurate approximant at that cut with
+operator norm squared at most $2^{-nH-\sqrt n u+o(\sqrt n)}$.
+Projection on a subspace of rank $Dn^J$ proves \eqref{othercuts}.
+No normalization by the mass of the Gaussian event is required.
+
+We show that the terminals can obtain root fidelity at least
+$J_n(u)-o(1)$ on $g$, with squared fidelity defined linearly
+on an unnormalized input density matrix. Eliminate the helpers
+one by one in any prescribed order. On the auxiliary branch use
+an eigenbasis of the next helper and the POVM of \emph{all}
+uniform signs, using the scaled contraction convention of
+Section~\ref{finite}. The auxiliary branch norm is unchanged
+for every sign. If the norm is zero take any basis. Use the
+uniform reference probabilities in the following averages.
+
+At every step, the designated cut is the surviving part of
+$S:\bar S$ and still has rank at most $D$. Every other
+separating cut has expected tail $o(1)$ at a threshold $t$
+with $Dt=o(1)$. Indeed start at $1/(Dn^{h+3})$ and multiply
+by $4L$ each step with $L=Cn$ for a sufficiently large constant.
+For a nondesignated cut neither predecessor is designated.
+Apply the proof of \eqref{step} using uniform signs. For bad signs
+bound the new tail by one. Their probability is exponentially
+small by \eqref{moment}, since $\log(1/t)=O(n)$ and the branch
+norms are at most one. Iteration and \eqref{othercuts} give the
+assertion.
+
+Consider the side $Y$ of the designated cut opposite the helper
+being removed, and let $X$ be the helper's side with that
+helper deleted. Both contain a terminal. The cut isolating
+$X$ before the step is nondesignated. On one branch project
+the $X$ marginal analytically onto eigenvalues at most $t$.
+If the removed squared norm is $e$, then $\E e=o(1)$.
+Flatten the truncated helper slices as $M_i$ with $Y$ indexing
+the rows and $X$ the columns. Their common row-side support
+has dimension at most $D$ because the projection acts entirely
+on the other side. Also $R=\sum M_i^* M_i\le tI$ and
+$\Tr R\le1$.
+
+For a uniform sign vector $z$ put $M(z)=\sum z_i M_i$. Then
+\begin{align*}
+ \E_z\left\|M(z)M(z)^*-\sum_i M_iM_i^*\right\|_{\hs}^2
+    &\le 2\sum_{i,j}\|M_iM_j^*\|_{\hs}^2\\
+    &=2\Tr(R^2)\le2t .
+\end{align*}
+The diagonal terms cancel and each off-diagonal sign pair meets
+only itself and its reversal. Thus the expected trace norm of
+the difference is at most $\sqrt{2Dt}=o(1)$. Restoring the
+truncated terms in both reductions adds at most $4\sqrt e$ in
+conditional mean. This follows by the trace norm bound
+$(\|a\|+\|b\|)\|a-b\|$ for the difference of the two rank-one
+operators, Cauchy--Schwarz and the identity second moments.
+The truncation was therefore not a physical operation.
+
+The $\ell^1$ distance between the ordered eigenvalue lists of
+two Hermitian matrices is at most the trace norm of the difference.
+For completeness, write the difference as its positive part
+minus its negative part. Adding the positive part first gives a
+common upper bound in matrix order. Each ordered eigenvalue is
+then an upper bound by the variational principle. Summing the
+two differences gives the asserted trace norm. At each step we
+may read the nonzero Schmidt list on either side. Summing over
+the fixed number of steps, the final squared Schmidt lists are
+within $o(1)$ in mean $\ell^1$ of the initial list on $S$, with
+zeros added to length $D$.
+
+Align each terminal Schmidt basis with the first $D$ target
+coordinates, completing local operations on unused subspaces.
+For two such lists the difference of the sums of square roots
+divided by $\sqrt D$ is at most the square root of their
+$\ell^1$ distance. The root of the mean squared fidelity is at
+least the mean amplitude. This proves the claimed lower bound
+on $g$.
+
+\Needspace{6\baselineskip}
+\subsection{Proof of Theorem~\ref{flatlaw}}
+
+For any vector $w$ the contribution to root fidelity at size
+$D$ on a given channel is at most $\|w[X]\|_1/\sqrt D$ for
+\emph{any} separating cut $X$. This follows from
+\eqref{common} and trace duality. Write $\Psi_n=g_n(-u)+e_n$
+for fixed $u>0$. By telescoping, $e_n$ is a fixed sum of
+bounded-norm terms each of rank $O(D2^{-u\sqrt n})$ on its own
+cut. Thus the sum of their individual root bounds is $o(1)$.
+
+Tensor these decompositions over the $m$ groups. For each
+product term one can combine its chosen cuts as in
+Theorem~\ref{growth}. The trace norms multiply. The triangle
+inequality now bounds $F_{n,m}^{1/(2m)}$ above by $J_n(-u)+o(1)$,
+with the error independent of $m$.
+
+For the other direction, use the channel just constructed on
+one group, designed for $g_n(u)$. Its root fidelity on $\Psi_n$
+is at least
+\[
+             J_n(u)-\|g_n(u)-g_n(-u)\|-o(1),
+\]
+by the triangle inequality for the projected dilation and
+the bound on $e_n$. Independent use on all groups gives the
+same lower bound on $F_{n,m}^{1/(2m)}$. The squared norm
+difference tends to $\E(a_{-u}b_{-u}-a_u b_u)$ by the ordered
+lemma. Let $u\downarrow0$ and use Lemma~\ref{compressed}.
+All involved individual Gaussian marginals are continuous at
+zero. This gives the limit and the interval follows from
+$0\le a_0 b_0\le1$ and Jensen.
+
+Finally suppose $A_i\ne0$. Let $T$ be the selected smaller
+side $i$ and use $N'=nm$ copies. In Schmidt coordinates
+of the flat cut use an eigenbasis of the compressed observable
+on the side containing $T$ and the conjugate basis on the
+other. The eigenvalues $a_j$ are the centered mean surprisals
+on $T$ conditional on the opposite Schmidt label. They have
+mean zero under the uniform law and positive variance.
+Choose a law $q$ close to uniform with
+\[
+                   \sum_j q_j a_j<-2\gamma,\qquad
+                   H(q)>H-\gamma/2
+\]
+for some $\gamma>0$. Indeed a small perturbation proportional
+to $-a_j$ gives a first-order decrease of the first quantity and
+only a second-order entropy cost.
+
+Select all opposite label strings of a type approaching $q$.
+There are $r\ge2^{N'(H-\gamma/2)}$ such rows for large $N'$,
+of total squared mass $r/K$. On $T$ take the low-surprisal
+projection on the original support with threshold
+$N'(H-\gamma)$ and rank $s\le2^{N'(H-\gamma)}=o(r)$.
+These two projections are on disjoint sides. The selected rows
+outside the low-surprisal projection have total squared mass
+at most $(r/K)\exp(-\Omega(N'))$, by the exponential Markov
+bound for bounded independent variables conditional on each
+label string. The other components consist of the unselected
+rows, of rank at most $K-r$ on the flat cut, and a term of
+rank at most $s$ on the cut separating $T$. On a successful
+product branch the image of their sum thus has rank at most
+$K-r+s$. The distance argument of Proposition~\ref{sectors}
+gives
+\[
+      P_{n,m}(r-s)/K\le(r/K)\exp(-\Omega(N')).
+\]
+This completes the proof.
+\hfill$\square$
+
+\Needspace{6\baselineskip}
+\subsection{Identical cut spectra, different answers}
+
+An example proposed by GPT-6.3 Astra led to this endpoint
+analysis. Another way to obtain its three distinct
+exponential bases is the following family. Use labels
+$i=1,\ldots,4$, $j=0,\ldots,4$ and a single helper $C$.
+For $0\le c\le1$ let
+\[
+  \psi_c=\frac12\sum_{i,j}\sqrt{p(j\mid i)}
+                  \ket i_A\ket j_B\ket{i,j}_C,\qquad
+  p(0\mid i)=\frac{1+\sigma_i c}{2},
+\]
+where $\sigma_1=\sigma_2=1$ and $\sigma_3=\sigma_4=-1$.
+Divide the remaining probability equally over $j=1,\ldots,4$.
+
+Alice is uniform on four letters. Bob has spectrum
+$(1/2,1/8,1/8,1/8,1/8)$ for every $c$. Both entropies are two bits. The minimizing variances are zero and one and the joint
+law is always $Z=\min(0,N)$ for a standard normal $N$.
+At zero the Chernoff expression $b_+(0)$ is $1/2$.
+The compressed observable is diagonal with entries $-\sigma_i c$.
+Consequently Theorem~\ref{flatlaw} gives, with $\Phi$ the
+standard normal distribution function,
+\begin{equation}\label{continuous}
+     \lim_{n\to\infty} F_{n,m}^{1/m}
+        =\left(\E\sqrt{\Phi(cN/\sqrt{1-c^2})}\right)^2 ,
+\end{equation}
+using the limiting indicator at $c=1$.
+At $c=0,1/\sqrt2,1$ the answers are respectively
+$1/2,4/9,1/4$. The middle identity uses that $\Phi(N)$ is
+uniform on $[0,1]$.
+
+The expression decreases strictly and continuously.
+For the strict comparison realize the argument as a conditional
+probability of a positive standard normal given a second normal
+of correlation $c$ with it. To decrease the correlation from
+$c'>0$ to $0\le c<c'$, mix the observation with fresh independent
+standard Gaussian noise, retaining coefficient $c/c'$.
+The new conditional probability is the conditional mean of the
+old one, with nonzero conditional variance of the latter.
+Strict Jensen gives the claim, and continuity follows by bounded
+convergence.
+
+At $c=0$ the state factors into a flat link and a pure link with
+Bob's stated spectrum. Concentrate the second link to rank $4^n$
+with exact success tending to $1/2$ by \eqref{window} in the
+bipartite case, then swap through the flat link. This attains
+the same success base as \eqref{continuous}. For $c>0$ the exact
+success base at speed $m$ is zero by Theorem~\ref{flatlaw}.
+At $c=1$ success is actually impossible. The $2^{nm}$ rows
+using only the first two Alice labels have only the all-zero
+Bob word, so the separating ranks of this part and its
+complement sum to at most $1+4^{nm}-2^{nm}<4^{nm}$.
+
+\paragraph{A finite realization of the lower endpoint.}
+For clarity, the $c=1$ source even gives the exact answer
+\[
+ P_{n,m}=0,\qquad
+ F_{n,m}=\left(\E\min(1,2^{T-n/2})\right)^{2m},
+            \quad T\sim\operatorname{Binomial}(n,1/2).
+\]
+Here is the coherent flag construction behind Astra's example.
+Record, at all three parties, which half of Alice's labels
+occurred. This flag is also readable from whether Bob's label
+is zero. Within a group a fixed pattern with $k$ active Bob
+positions has mass $2^{-n}$. Its remaining state consists,
+up to local relabeling, of $n$ Bell pairs from Alice to the
+helper and $2k$ from Bob to the helper. Thus its smaller
+terminal rank is $r_k=\min(2^n,4^k)$. Applying the triangle
+bound for root fidelity with that rank on each pattern, and
+multiplying for independent pattern tuples, gives the upper
+bound.
+
+At the helper, coherently controlled by the pattern, perform
+Bell measurements on the smaller inventory and as many matching
+halves of the larger one. Measure unused halves in the computational
+basis. Use additional local zero qubits measured in the Fourier
+basis to pad the output to $3n$ bits. Implement the whole operation
+as a controlled change to a measurement basis followed by a
+common readout, keeping no auxiliary pattern records. Each
+outcome has probability $2^{-3n}$ for each pattern. Measure the
+helper's pattern register in a Fourier basis as well. After the
+announcements, the terminals can undo phases and align the
+resulting rank-$r_k$ maximally entangled vector in each pattern
+block by local controlled operations. The blocks have orthogonal
+support at both terminals and their original amplitudes are
+preserved. Their ranks sum to at most $4^n$, so they can be
+aligned with disjoint matching parts of the target. This attains
+the amplitude bound. By the binomial central limit theorem the
+expectation in the formula tends to $1/2$. Terms below the center
+contribute $O(n^{-1/2})$ by the geometric weights. Thus at this
+atom the exact-success base is zero, the squared-fidelity base is
+$1/4$ and the formal substitution in $b_+$ gives $1/2$.
+
+\Needspace{6\baselineskip}
+\subsection{An exact flow test for a classical joint law with a purifier}
+
+The preceding example has a useful finite generalization.
+Suppose the input is
+\[
+                  \sum_{i,j}\sqrt{p_{ij}}\ket i_A\ket j_B\ket{i,j}_C
+\]
+with one helper $C$ and arbitrary finite joint law $p$. Then
+\begin{equation}\label{flow}
+ P_K=\min_{\substack{I,J\\ |I|+|J|<K}}
+           \frac{K\,p(I^c\times J^c)}{K-|I|-|J|},
+\end{equation}
+with $I,J$ subsets of the row and column alphabets. The empty
+choice bounds this by one. Indeed outside $I^c\times J^c$ the
+input splits into a component supported on $I$ at Alice and
+another supported on $J$ at Bob. The rank argument gives the
+upper bound.
+
+For sufficiency let $z>0$ be the right side. Send flow $z$
+from a source through rows, then columns, to a sink. The
+capacities at each row and column are $z/K$ and that of the
+middle arc $ij$ is $p_{ij}$. A cut with $I$ the rows on the
+sink side and $J$ the columns on the source side costs
+$(|I|+|J|)z/K+p(I^c\times J^c)$. All such cuts cost at least
+$z$, so a flow exists by max-flow min-cut \cite{ff}. Write $x_{ij}$ for the middle flow.
+Then $Kx/z$ is a convex combination of size-$K$ matchings.
+Indeed scale the outer capacities to one, impose capacity one
+on each middle arc as well, and close the network by a fixed
+return flow $K$. At an extreme point a fractional arc would
+lie in a subgraph of fractional arcs with no vertex of degree
+one, by integral balance. A cycle there allows two opposite
+perturbations, a contradiction.
+
+For a matching of weight $w$ prescribe total outcome probability
+$zw$, and the pure output uniform on its $K$ entries with
+independent random signs. This ensemble contribution is diagonal
+after averaging signs. Summing the contributions gives exactly
+the subdistribution $x$. To implement it, a helper bra for each
+assigned unnormalized terminal vector has on $(i,j)$ its
+coefficient divided by $\sqrt{p_{ij}}$, taken as zero at zeros.
+The resulting effects sum to the diagonal with entries
+$x_{ij}/p_{ij}\le1$ on the support. Complete by a failure
+outcome. Sign correction and relabeling give $\Bell_K$ exactly.
+This proves \eqref{flow} even against adaptive LOCC.
+
+\paragraph{The full-rank success exponent.}
+Suppose Alice's law is uniform on $d$ letters, Bob has more
+than $d$ letters, and $W(j\mid i)=d\,p_{ij}>0$ everywhere.
+For $n$ copies with a single helper, at $K=d^n$ the limit of
+$-n^{-1}\log P_K$ is
+\begin{equation}\label{fullflow}
+       \sup_q\ \min_{V:\ H(qV)\ge H(q)}
+                  \sum_i q_i D(V(\cdot\mid i)\|W(\cdot\mid i)).
+\end{equation}
+Here $q$ is a law on Alice's letters, $V$ a conditional law for
+Bob and $qV$ the induced Bob law. The same exponent per copy
+holds with $m$ separate helpers, each purifying its own block
+of $n$ copies, at any $m=m_n$. For this last statement compare
+independent block protocols and the upper bound obtained by
+combining all helpers into one.
+
+For the converse choose a row type $q_n\to q$ and let $I^c$
+be that entire class. Put in $J$ all column classes of entropy
+below $H(q_n)-\delta$. Their combined cardinality is
+$o(|I^c|)$ by the type bounds. Thus \eqref{flow} bounds success
+by $1+o(1)$ times the conditional probability of landing outside
+$J$ for a fixed row of that type. For a conditional type $V$
+the probability lies between a polynomial inverse times
+$2^{-n\sum q_{n,i}D(V_i\|W_i)}$ and this exponential itself,
+by applying the type estimate on each set of identical row
+letters. Compactness, followed by $\delta\downarrow0$, gives
+the lower bound on the exponent, including at a point mass.
+
+Conversely, for each row type choose a minimizing channel in
+\eqref{fullflow} for that type. Mix in an arbitrarily small
+fixed fraction of the uniform law on Bob's alphabet, making
+the entropy inequality strict by a uniform margin, by concavity
+and the larger alphabet. This changes the cost by uniformly
+little since $W$ has full support. Round the joint frequencies
+within each row letter to a conditional type. The total joint
+frequency change is $O(1/n)$ and the cost is continuous as
+a function of the joint law, including at zero rows.
+For each row use only its selected conditional class and scale
+the available probabilities there down to send the same
+fraction $z$ of that row's mass. By the conditional type bound
+one can take $z$ at the exponent in \eqref{fullflow} plus
+arbitrarily small slack. The flow from a given row type is
+uniform on the chosen column type by permutation symmetry.
+There are exponentially more columns in that type than rows
+of the given type. Summing over polynomially many row types
+therefore respects the column caps $z/d^n$. The construction
+in the proof of \eqref{flow} achieves this probability.
 
 \Needspace{6\baselineskip}
 \section{Checks and limitations}
@@ -2574,14 +3144,36 @@ of Theorem~\ref{growth} on one and two repetitions of the
 two-W example, and checks orthogonality, total mass and both
 upper bounds in \eqref{twocaps}.
 
+The endpoint tests include all $4228$ choices of table and
+demand given by nonzero ternary $2\times3$ tables at $K=1,2,3$
+and nonzero binary $3\times3$ tables at $K=1,2,3,4$.
+They compare the rectangle expression with an augmenting-path
+flow and explicitly decompose the transmitted mass into matchings.
+An optional test of \eqref{continuous} at $c=1/\sqrt2$ computes
+the squared normalized trace of the compressed high-surprisal
+projection at zero. At $n=1,7,31,127,255$ the values are
+approximately $0.426777,0.441630,0.443905,0.444320,0.444383$,
+consistent with $4/9$. These are checks of an intermediate
+quantity, not finite operational optima. The signed Gram
+variance estimate was tested at 18 complex matrix families.
+
+Use \texttt{python tools/test\_assistance.py --convolve} with
+\texttt{python-flint} 0.9.0 for a further exact integer test.
+At $n=3000$, with $J_i$ from Section~\ref{wexample}, the
+$m$th roots of $\Pr(3\sum_i J_i\ge mn)$ for $m=4,8,16$ are
+approximately $0.388202,0.463502,0.514729$. They are classical
+fluctuation checks. The code also tests $n=300$ and reproduces
+the two-factor table independently.
+
 The Lean frame norm identity is over real coefficients. The
 calculation with complex Fourier columns is written. Among
-Sections~\ref{simultaneous}--\ref{teams}, only the stated integer
+Sections~\ref{simultaneous}--\ref{atom}, only the stated integer
 arithmetic in Section~\ref{opposite} has formal coverage.
 Our input must be pure and known. The protocols need not be
 efficient. The displays for multiple minimizers apply at the
-scale of $\sqrt n$ and do not determine the smaller correction
-at an atom. The estimates on both sides of the entropy threshold
+scale of $\sqrt n$ and do not determine a general correction
+at an atom. The full-dimension calculation in Section~\ref{atom}
+uses the unique flat minimizer hypothesis. The estimates on both sides of the entropy threshold
 use different error criteria as specified in their statements.
 
 \Needspace{29\baselineskip}
@@ -2594,11 +3186,11 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-finite-frames}{\textbf{A finite frame on good sign vectors.}} \texttt{Filter.\allowbreak{}depth\_\allowbreak{}general}, \texttt{Frame.\allowbreak{}supported\_\allowbreak{}hull}, \texttt{Frame.\allowbreak{}choose\_\allowbreak{}frame}, \texttt{Frame.\allowbreak{}finite\_\allowbreak{}sign\_\allowbreak{}frame}. If at most one sign pattern in 128 is excluded, in the uniform probability sense, a finite weighted list supported on the remaining signs has identity second moments. The matrix bound on the excluded probability is a written proof.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-rank-growth}{\textbf{Exact even crossing and two-step growth.}} \texttt{Parity.\allowbreak{}partial\_\allowbreak{}sum}, \texttt{Parity.\allowbreak{}crossing}, \texttt{Parity.\allowbreak{}center\_\allowbreak{}ratio}, \texttt{Parity.\allowbreak{}binomial\_\allowbreak{}step}, \texttt{Parity.\allowbreak{}row\_\allowbreak{}growth}, \texttt{Parity.\allowbreak{}normalized\_\allowbreak{}growth}. For the integer binomial sum with alphabet size two, two-step growth and the exact inequalities at 186 and 188 are checked by the kernel. The connection to achievable ranks is written.
 \par\textbf{Partially formalized.} Direct one-shot bounds independent of local dimensions.
-\par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect. Failure of the local Schur method on a four-site factor. Arbitrarily many independent helper groups. Parallel W states attain the covariance rank bound.
+\par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect. Failure of the local Schur method on a four-site factor. Arbitrarily many independent helper groups. Parallel W states attain the covariance rank bound. Fidelity at an atom with a unique flat minimizing cut. A rectangular flow law with an orthogonal purifier.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the sharper finite converse, single-cut relaxation, dense fourth-moment check, rational odd-length bound, pure-helper control and parallel W example with its fixed-group Chernoff bound. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
-GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame, vector identity, two-W exact exponent, opposite-fluctuation input, rank obstruction, odd endpoint argument and four-site Schur counterexample. Codex derived the simultaneous basis and general target results, sector bounds, network formulas, two-W fidelity gap, sharp parity analysis, probability orders, growing-group theorem and formal proofs.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
+GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame, covariance identity, two-W success exponent, opposite-fluctuation and four-site tests, odd endpoint argument and flagged atomic example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity analysis, growing-group and flat-cut theorems, flow laws and formal proofs.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
@@ -2646,5 +3238,8 @@ IEEE Trans. Inform. Theory 63 (2017), 1829--1857.
 \bibitem{kw} M. Keyl and R. F. Werner,
 \href{https://doi.org/10.1103/PhysRevA.64.052311}{Estimating the spectrum of a density operator},
 Phys. Rev. A 64 (2001), 052311.
+\bibitem{ff} L. R. Ford and D. R. Fulkerson,
+\href{https://doi.org/10.4153/CJM-1956-045-5}{Maximal Flow Through a Network},
+Canad. J. Math. 8 (1956), 399--404.
 \end{thebibliography}
 \end{document}

@@ -197,6 +197,8 @@ The [workflow](../.github/workflows/verify.yml) publishes the input hashes, stat
 | [Failure of the local Schur method on a four-site factor](#claim-assist-four) | Written proof |
 | [Arbitrarily many independent helper groups](#claim-assist-collection) | Written proof |
 | [Parallel W states attain the covariance rank bound](#claim-assist-parallel) | Written proof |
+| [Fidelity at an atom with a unique flat minimizing cut](#claim-assist-flat) | Written proof |
+| [A rectangular flow law with an orthogonal purifier](#claim-assist-flow) | Written proof |
 
 ## Separate upstream checks
 
@@ -5950,3 +5952,27 @@ For m separate W paths the rank is m plus one, and in the joint growing limit th
 [Entanglement distillation with many helpers](../notes/assistance.tex)
 
 Uses [An arcsine probability for two independent W states](#claim-assist-w), [Arbitrarily many independent helper groups](#claim-assist-collection).
+
+<a id="claim-assist-flat"></a>
+
+## Fidelity at an atom with a unique flat minimizing cut
+
+**Written proof**
+
+The Gaussian minimum does not determine the full-dimension answer at this endpoint. A compressed covariance and independent residual coordinates determine the fidelity base uniformly in the number of groups. A nonzero compressed centered observable forces exponentially small exact success in total copies.
+
+[Entanglement distillation with many helpers](../notes/assistance.tex)
+
+Uses [A real covariance at all minimizing cuts](#claim-assist-joint), [A joint Gaussian threshold for both performance measures](#claim-assist-window), [Arbitrarily many independent helper groups](#claim-assist-collection).
+
+<a id="claim-assist-flow"></a>
+
+## A rectangular flow law with an orthogonal purifier
+
+**Written proof**
+
+For one helper purifying a classical joint law, the exact finite probability equals the optimal mass of a fractional matching. At uniform row marginal and full support on a larger column alphabet, a conditional type expression gives the full-rank exponent.
+
+[Entanglement distillation with many helpers](../notes/assistance.tex)
+
+Uses [A sector bound for exact success and fidelity](#claim-assist-sectors).

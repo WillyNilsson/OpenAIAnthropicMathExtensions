@@ -257,13 +257,108 @@ def w_constant():
             "location":["1.374403850","1.374403851"]}
 
 
+def flow_test(table,k):
+    """Test the rectangular cuts by exact flow and constructive matching removal."""
+    from itertools import combinations, permutations
+    from math import lcm
+    r,c=len(table),len(table[0])
+    check(k>0 and all(len(row)==c and min(row)>=0 for row in table),"flow inputs")
+    p=sum(map(sum,table))
+    check(p>0,"positive mass")
+    best=Fraction(p,k)
+    for a in range(min(r,k-1)+1):
+        for I in combinations(range(r),a):
+            for b in range(min(c,k-1-a)+1):
+                for J in combinations(range(c),b):
+                    cut=sum(table[i][j] for i in range(r) if i not in I
+                            for j in range(c) if j not in J)
+                    best=min(best,Fraction(cut,k-a-b))
+    # Reverse check at the bound and at a strictly larger rational.
+    scale=lcm(best.denominator,2)
+    u=int(scale*best)
+    def flow(t):
+        source=r+c
+        sink=source+1
+        size=sink+1
+        cap=[[0]*size for i in range(size)]
+        for i in range(r):
+            cap[source][i]=t
+            for j in range(c):
+                cap[i][r+j]=scale*table[i][j]
+        for j in range(c):
+            cap[r+j][sink]=t
+        total=0
+        while total<k*t:
+            prev={source:source}
+            queue=[source]
+            for a in queue:
+                for b in range(size):
+                    if b not in prev and cap[a][b]>0:
+                        prev[b]=a
+                        queue.append(b)
+            if sink not in prev:
+                break
+            amount=k*t-total
+            b=sink
+            while b!=source:
+                amount=min(amount,cap[prev[b]][b])
+                b=prev[b]
+            b=sink
+            while b!=source:
+                a=prev[b]
+                cap[a][b]-=amount
+                cap[b][a]+=amount
+                b=a
+            total+=amount
+        return total,[[cap[r+j][i] for j in range(c)] for i in range(r)]
+    total,x=flow(u)
+    check(total==k*u and flow(u+1)[0]<k*(u+1),"rectangular min cut")
+    # Each matching of weight one removes one unit from all tight vertices.
+    while u:
+        rows=[sum(row) for row in x]
+        cols=[sum(col) for col in zip(*x)]
+        check(sum(rows)==k*u and max(rows+cols)<=u,"intermediate capacities")
+        pair=next((list(zip(I,J)) for I in combinations(range(r),k)
+                   for J in permutations(range(c),k)
+                   if all(x[i][j] for i,j in zip(I,J))
+                   and all(v<u or i in I for i,v in enumerate(rows))
+                   and all(v<u or j in J for j,v in enumerate(cols))),None)
+        check(pair is not None,"saturated matching")
+        for i,j in pair:
+            x[i][j]-=1
+        u-=1
+    check(not any(map(any,x)),"decomposition")
+    return k*best/p
+
+
+def flow_suite():
+    from itertools import product
+    count=0
+    for r,c,h in ((2,3,3),(3,3,2)):
+        for t in product(range(h),repeat=r*c):
+            if not any(t):
+                continue
+            table=[t[i*c:i*c+c] for i in range(r)]
+            for k in range(1,r+2):
+                flow_test(table,k)
+                count+=1
+    cases=[]
+    for a in (0,1,2,3,4):
+        # c=a/4. Multiply the joint distribution by 128.
+        table=[[4*(4+b)]+[4-b]*4 for b in (a,a,-a,-a)]
+        value=flow_test(table,4)
+        check(value==min(Fraction(2,3),1-Fraction(a,4)),"atom family flow")
+        cases.append(str(value))
+    return dict(binary_and_ternary=count,atom_family=cases)
+
+
 def run():
     compare_small()
     rows=[]
     for n in (3,30,300,3000,24000):
         x,y=thresholds(n)
         rows.append([n,decimal(x),decimal(y)])
-    return {"fluctuations":rows,"curve":w_curve(),"w_constant":w_constant(),"signs":sign_moment(),"dense":equal_coefficients(),
+    return {"flows":flow_suite(),"fluctuations":rows,"curve":w_curve(),"w_constant":w_constant(),"signs":sign_moment(),"dense":equal_coefficients(),
             "parity":orientations(),"optimizer":w_stationary(),"pooled":pooled_checks()}
 
 

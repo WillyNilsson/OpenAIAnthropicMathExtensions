@@ -12,6 +12,8 @@ The helpers can use one sequence of simultaneous local basis measurements for th
 
 The [many-group theorem](notes/assistance.tex) lets the number of copies per group and the number of separate helper groups diverge at arbitrary relative speeds. Alice and Bob can each act jointly across all groups. For one W path per helper, targeting the entropy rate gives a single-cut limit of one half. With m separate helpers the mth root of optimal success tends to **0.59650807028…**. The exponent is derived analytically. The numerical interval is checked by rational arithmetic.
 
+When the limiting Gaussian law has an atom, the cut spectra alone may not predict the fidelity. Section 12 gives sources with the same spectra across every separating cut and limiting squared fidelities of **1/2, 4/9 and 1/4**. The formula requires a unique flat minimizing cut. The article also gives a finite exact flow calculation for joint probability tables with a purifying helper.
+
 ### Joint processing and conference keys
 
 [When Bell pairs beat private bits](papers/advantage.pdf) studies conference keys with three recipients and any number of trusted helpers. The proposed sharp advantage is **12/11 in the limit**. No finite graph attains it. Joint measurements can approach it even when every qubit is measured before the public discussion. The comparison allows unlimited classical interaction and collective processing within each original link.

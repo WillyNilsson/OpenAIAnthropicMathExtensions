@@ -57,3 +57,25 @@ The two earlier notes from this repository are credited in the body with stable 
 The extended NumPy program has SHA-256 `098a3ea802da00688e75c900a5490c15cd604aa9be0343ae3a68ecfa32571b7d`. It reported the covariance rows beginning with 4, 1, 1, -2 in units of one ninth, a nonzero commutator test of 0.33647032248 against numerical derivative 0.33647032249, and 246 recursive comparisons including 123 interior and 89 zero-residual cases. The program also passed 60 product columns, the detached helper tests at dimensions 2, 4 and 8, the first five orientation spectra, the Schur ranks 1, 4, 25 and the two nested-span checks. These are local numerical tests, separate from the portable proof replay.
 
 The Fable request SHA-256 was `0416c572ca6b42e98ab1f52da5c17382ffa8d4d7bb8c7e7a18dc7faf5a4650db`. The GitHub archive for the round was artifact 16697744013, with SHA-256 `41f24b5ace8e3de31988bb54835775518e54d761b62131231c9f1d26c03354a9`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of ee2166da
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ee2166da5ea0b7751098ba5e56123912395640e5/notes/assistance.tex), its claim records and diagnostic code in [run 49167710107](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49167710107). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+GPT-6.3 Astra read the same public material separately. Its request SHA-256 was `55f74b8cac5e4a6af868321a9fa1ec82c602cc0134da8bfe59359c2fa0d8ffa1`. The common input digest was `aac634be1e040df984c6cd385316657228c96dd1aba202c31ea673b67035cc6d`, recorded in paired artifact 16698746646 with SHA-256 `ed7f1d7498e2fd5248aac6dca07ffd1c93439aa5f09e5398a59b6062738dd2e5`. The two receipts matched. Neither model had the other report.
+
+### Growing groups
+
+Both readers assessed the two-sided limit at arbitrary relative speeds and found no fatal mathematical error. In particular neither reading used a product of asymptotic fixed-group fidelity guarantees to justify a limit with arbitrarily many groups. The exact variable ranks, orthogonal increments and the rapidly decaying additive bound matter. The earlier finite tests usefully check parts of the argument, though neither model ran them.
+
+Fable suggested grouping the low-surprisal ranges by cut before adding rank bounds, allowing moving endpoints explicitly in the ordered lemma and separating the triangular-array tilt argument. Its parallel-W follow-up gave the critical offset and a sharp prefactor for the Gaussian probabilities. The manuscript proves the latter using the normal component of the tilted law. The prefactor is for a particular order of limits. The growth theorem makes no claim to a uniform prefactor.
+
+Astra supplied an independent argument from excitation sectors and emphasized the complementary error bound. Most importantly it found a flagged resource with a flat terminal marginal where the excluded endpoint substitution actually fails. It proposed a pattern-controlled Bell protocol with Fourier erasure. That construction suggested the question of what extra information would identify the endpoint.
+
+### New work requiring its own inspection
+
+The subsequent unique-flat-cut theorem, the compressed Gaussian mean, its signed matrix variance argument, the family interpolating between distinct answers at identical cut spectra and the rectangular flow calculation were developed by Codex after these reports. Our endpoint example has a helper holding an orthogonal copy of each pair of labels. It realizes the same three distinct bases as Astra's flag example. The exact finite formula uses its protocol with uniform padding.
+
+The revised optional program has SHA-256 `81b5f988433bcbeee2fceded54321f272dd9638d540b16a733bfa3948725e9e0`. A local rerun covered all 18 signed variance cases and the conditional compression tests. Fable's proposed convolution was run by exact truncated polynomial multiplication for 300 and 3000 repetitions at group counts 2, 4, 8 and 16 using python-flint 0.9.0. At 3000 repetitions the last root was 0.51472946. These numbers concern the classical proxy. The code separately checks all 4228 listed flow instances with rational capacities and constructive matching decompositions.
+
+The Fable request SHA-256 was `a4c7badb073d42af029e14dd81e57468bc2ef9dfcd4b594d395a0dd9917d3fb2`. The GitHub archive for the round was artifact 16699082597, with SHA-256 `2f0f011905ae343431e0dcd2f04f4c1c43bd710756829986e27a4d2794b72ca7`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

@@ -307,11 +307,73 @@ def rank_envelope():
               np.count_nonzero(np.diag(gram)>1e-9))
 
 
+def convolve():
+    """Optional exact count requested by Fable. Requires python-flint 0.9.0."""
+    from flint import fmpz_poly
+    from fractions import Fraction
+    from pathlib import Path
+    from math import sqrt
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from diagnostics.assistance import minima,thresholds
+    for n in (300,3000):
+        # For J=min(counts), track n/2-J. Only the lowest mn/6+1
+        # coefficients are needed. Limit the largest result to 8001 cells.
+        top = 16*n//6
+        power = fmpz_poly(list(reversed(minima(n))))
+        for m in (2,4,8,16):
+            power = power.mul_low(power,top+1)
+            p=Fraction(int(sum(power[i] for i in range(m*n//6+1))),3**(n*m))
+            if m==2:
+                check(p==thresholds(n)[1],"two-fold convolution")
+            print("classical proxy",n,m,format(float(p),".10g"),
+                  round(float(p)**(1/m),8),
+                  round(float(p)*sqrt(m)/.5965080702838688**m,8),flush=True)
+
+
+def atom_checks():
+    """Compression laws of the four-by-five example, plus a matrix variance test."""
+    from math import comb
+    for correlation,expected in [(0,.5),(1/np.sqrt(2),4/9),(1,.25)]:
+        probabilities=[]
+        for n in (1,7,31,127,255):
+            # For each Alice type, the conditional count is a sum of two binomials.
+            tables=[]
+            for p in [(1-correlation)/2,(1+correlation)/2]:
+                table=[np.array([1.])]
+                for k in range(n):
+                    table.append(np.convolve(table[-1],[1-p,p]))
+                tables.append(table)
+            total=0.
+            for k in range(n+1):
+                x=np.convolve(tables[0][k],tables[1][n-k])
+                total+=(comb(n,k)/2**n)*np.sqrt(x[n//2+1:].sum())
+            probabilities.append(total**2)
+        check(abs(probabilities[-1]-expected)<.001,"conditional Gaussian example")
+        print("Compressed trace squared",round(correlation,8),[round(x,9) for x in probabilities])
+    rng=np.random.default_rng(413308)
+    tests=0
+    for h in range(1,7):
+        for r,k in ((2,9),(3,2),(4,7)):
+            X=rng.normal(size=(h,r,k))+1j*rng.normal(size=(h,r,k))
+            X/=np.linalg.norm(X)
+            S=sum(t@t.conj().T for t in X)
+            R=sum(t.conj().T@t for t in X)
+            errors=[]
+            for z in product((-1,1),repeat=h):
+                V=np.tensordot(z,X,axes=1)
+                errors.append(np.linalg.norm(V@V.conj().T-S)**2)
+            check(np.mean(errors)<=2*np.linalg.norm(R)**2+1e-10,"Gram variance")
+            tests+=1
+    print("Signed Gram variance tests",tests)
+
+
 def main():
     rng = np.random.default_rng(479171)
     counts = [0,0,0]
     w = w_example()
     derivative_check()
+    atom_checks()
     pure_helper_control()
     four_site_sector()
     rank_envelope()
@@ -335,4 +397,10 @@ def main():
 
 
 if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--convolve",action="store_true",help="also run large exact counts with python-flint")
+    options=parser.parse_args()
     main()
+    if options.convolve:
+        convolve()
