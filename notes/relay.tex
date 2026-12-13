@@ -1,0 +1,367 @@
+\begin{abstract}
+Let all but one vertex of a multigraph be terminals. We derive an integer
+interval for the number of trees using the optional vertex in an
+edge-disjoint packing of a prescribed size. The interval is nonempty
+exactly when the ordinary terminal partition inequalities hold. This gives
+a tree protocol for the single-helper problem posed by Nitinawarat and
+Narayan and, using a recent quantum fidelity converse, an exact deterministic
+GHZ yield with one relay. The proof uses matroid union and the deficit of
+a partition of the terminals. It does not impose a weak-helper condition.
+\end{abstract}
+
+\section{The packing problem}
+
+Let $T$ be a set of $n\ge2$ terminals, $h$ one additional vertex and $G$
+a finite undirected loopless multigraph on $T\cup\{h\}$. Edge copies are
+distinct and have unit capacity. A tree must connect all terminals and
+may include $h$. A tree containing $h$ as a leaf counts as using it. Such
+a leaf may always be pruned if only the total number of trees matters.
+
+Write $x(\mathcal P)$ for the number of terminal--terminal edges joining
+different blocks of a partition $\mathcal P$ of $T$, $y(B)$ for the number
+of edges from $h$ to $B\subseteq T$, and $Y=y(T)$. Define
+\[
+  \tau_T=\min_{\mathcal P:\,|\mathcal P|\ge2}
+     \frac{x(\mathcal P)+Y-\max_{B\in\mathcal P}y(B)}
+          {|\mathcal P|-1}.
+\]
+This is the minimum normalized cut over partitions of all vertices in
+which every block contains a terminal. Assigning $h$ to a block with
+the most incident spokes minimizes the numerator. Each tree crosses any
+such partition into $r$ blocks at least $r-1$ times.
+
+\begin{theorem}[One helper]\label{main}
+There are $k$ edge-disjoint trees connecting the terminals if and only if
+$0\le k\le\tau_T$, for integer $k\ge0$. More precisely, for such $k$ put
+\[
+ d(\mathcal P)=k(|\mathcal P|-1)-x(\mathcal P),\qquad
+ D=\max_{\mathcal P}d(\mathcal P),\qquad U=\min(k,Y-D).
+\]
+The trivial partition is included, so $D\ge0$. For a collection
+$\mathcal H\subseteq\mathcal P$ of blocks write $y(\mathcal H)=
+\sum_{B\in\mathcal H}y(B)$. Define
+\[
+ L=\max\left(0,\ \max_{\mathcal P,\ \mathcal H\subseteq\mathcal P,\
+                   |\mathcal H|\ge2}
+ \left\lceil\frac{d(\mathcal P)-Y+y(\mathcal H)}
+                   {|\mathcal H|-1}\right\rceil\right).
+\]
+Then $L\le U$. The possible numbers of trees using $h$ in a packing
+of $k$ trees are exactly the integers in $[L,U]$.
+\end{theorem}
+
+For example, take three terminals with one copy of each side of the
+triangle and one spoke per terminal. For $k=2$ the singleton partition
+has $d=1$, and the two-block partitions have $d=0$. The interval is
+$[1,2]$. One can take a path and the three-spoke star. Alternatively,
+use the two paths $a$--$b$--$c$--$h$ and $c$--$a$--$h$--$b$.
+In the first of the latter paths $h$ is a leaf.
+
+\section{Proof}
+
+\subsection{Fixing the number of relay trees}
+
+Fix $0\le p\le k$, an integer. The matroid union theorem
+\cite{edmonds,union} says that the largest size of a union of independent
+sets of matroids with ranks $r_i$ on a common ground set $E$ equals
+\[
+                    \min_{F\subseteq E} |E\setminus F|+\sum_i r_i(F).
+\]
+The union may be taken disjoint by removing duplicate assignments. Use
+$k-p$ copies of the graphic matroid on the terminals, treating spokes
+as loops, and $p$ copies of the graphic matroid on all vertices. We seek
+total size $(k-p)(n-1)+pn$. This forces each forest to be a tree on its
+required vertex set, including when some of the original graphs are
+disconnected.
+
+\begin{lemma}[Mixed packing test]\label{mixed}
+Such a packing exists exactly when for every partition $\mathcal P$ of
+$T$ and every $\mathcal H\subseteq\mathcal P$,
+\begin{equation}\label{test}
+           d(\mathcal P)+y(\mathcal H)
+                  \ \le\ Y+(|\mathcal H|-1)p .
+\end{equation}
+This includes $\mathcal H=\varnothing$.
+\end{lemma}
+\begin{proof}
+For sufficiency let $\mathcal P$ consist of the terminal components of
+the terminal edges in $F$, and let $\mathcal H$ list the components
+incident with a spoke in $F$. Put $r=|\mathcal P|$ and $s=|\mathcal H|$.
+With $h$ included, $F$ has $r+1-s$ components, even when $s=0$.
+The two ranks are $n-r$ and $n-r+s$. The edges missing from $F$
+number at least $x(\mathcal P)+Y-y(\mathcal H)$. By \eqref{test} this
+is at least
+\[
+          (k-p)(r-1)+p(r-s),
+\]
+the exact total shortfall in ranks. Thus the union has the desired size.
+
+For necessity take any $\mathcal P,\mathcal H$. A tree avoiding $h$
+uses at least $r-1$ terminal edges crossing the partition. For a tree
+using $h$, merge $h$ and the $s$ marked blocks into one block (keep $h$
+alone when $s=0$). This tree must cross at least $r-s$ times. All
+edges counted are among the $x(\mathcal P)+Y-y(\mathcal H)$ available
+copies. Sum over the disjoint trees.
+\end{proof}
+
+\subsection{Why the interval cannot be empty}
+
+Write $\mathcal P\wedge\mathcal R$ for common refinement and
+$\mathcal P\vee\mathcal R$ for the least common coarsening.
+\begin{lemma}\label{deficit}
+The deficit satisfies
+\[
+  d(\mathcal P)+d(\mathcal R)\le
+   d(\mathcal P\wedge\mathcal R)+d(\mathcal P\vee\mathcal R).
+\]
+In particular, if $d(\mathcal R)=D$, replacing $\mathcal P$ by
+$\mathcal P\vee\mathcal R$ cannot decrease its deficit.
+\end{lemma}
+\begin{proof}
+In the bipartite graph on the two block sets put an edge at each nonempty
+intersection. Its edges are the blocks of the refinement and its components
+are the blocks of the coarsening. Counting a spanning forest gives
+$|\mathcal P|+|\mathcal R|\le
+|\mathcal P\wedge\mathcal R|+|\mathcal P\vee\mathcal R|$.
+An edge crosses the refinement exactly when it crosses at least one of the
+two original partitions. Crossing the coarsening requires crossing both.
+Thus the crossing counts satisfy the reverse inequality. Finally the
+refinement has deficit at most $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The necessary partition inequalities are exactly
+\begin{equation}\label{single}
+           d(\mathcal P)+y(B)\le Y\qquad(B\in\mathcal P).
+\end{equation}
+They also hold for the trivial partition. Assume them, fix a maximizing
+partition $\mathcal R$ and put $p_0=Y-D\ge0$.
+For $s=0$ the test is precisely $p\le p_0$ when all partitions are
+considered. For $s=1$ it is \eqref{single}. We show for $s\ge2$ that the
+test holds both at $p_0$ and at $k$, hence at $U$.
+
+First consider $p_0$. Replace $\mathcal P$ by
+$\mathcal Q=\mathcal P\vee\mathcal R$ and mark every block of
+$\mathcal Q$ containing a marked block of $\mathcal P$. The left side
+of \eqref{test} can only increase by Lemma~\ref{deficit} and
+nonnegativity of the spokes. The right side can only decrease.
+It suffices to check this coarser partition even if only one mark remains.
+
+For each $B\in\mathcal Q$, merge just the blocks of $\mathcal R$
+inside $B$, leaving all others separate, to form $\mathcal R_B$.
+Set $\delta_B=D-d(\mathcal R_B)\ge0$. These losses add:
+\[
+             d(\mathcal Q)=D-\sum_{B\in\mathcal Q}\delta_B .
+\]
+Indeed each merge loses its own block count and removes exactly the
+crossing edges of $\mathcal R$ internal to that block. By \eqref{single}
+at $\mathcal R_B$, $y(B)\le p_0+\delta_B$. Therefore for any marked
+family $\mathcal J\subseteq\mathcal Q$,
+\[
+ d(\mathcal Q)+y(\mathcal J)\le
+ D+|\mathcal J|p_0-\sum_{B\notin\mathcal J}\delta_B
+ \le Y+(|\mathcal J|-1)p_0 ,
+\]
+where the complementary sum ranges over $\mathcal Q$.
+
+For $p=k$, merge the $s$ marked blocks of the original partition into one.
+The deficit falls by at most $k(s-1)$ because crossing edges can only
+disappear. Use \eqref{single} for the merged block. This proves the
+second bound.
+
+We have exhibited the integer $U$ satisfying every test. For $s\ge2$,
+\eqref{test} is a lower bound on $p$, and their joint lower endpoint
+with $p\ge0$ is $L$. Lemma~\ref{mixed} finishes the proof.
+\end{proof}
+
+\section{Applications and prior results}
+
+\subsection{One trusted helper in a pairwise independent network}
+
+Give each edge an independent uniform random bit observed at its two
+endpoints. Allow authenticated public discussion, visible to a passive
+observer with no other side information. All terminals want a shared
+uniform key independent of the transcript. The helper is trusted. The key
+need not be secret from it.
+
+\begin{corollary}\label{sk}
+The largest number of perfect key bits in one instance is
+$\lfloor\tau_T\rfloor$. For $m$ independent instances it is
+$\lfloor m\tau_T\rfloor$. Consequently packing achieves secret key
+capacity $\tau_T$ in this source model.
+\end{corollary}
+\begin{proof}
+Use one tree per bit, as in \cite{nn}. Designate a root edge. At each
+vertex, reveal the XOR of its edge toward the root edge with each incident
+edge away from it. Equivalently, orient the edges of a tree of adjacent
+edge pairs away from the designated edge and reveal one difference per
+pair. From the transcript and any one edge bit all bits in this tree are
+recovered. The map from its bits to the root bit and the differences is
+bijective, proving uniformity and secrecy. Disjoint trees use independent
+bits. Apply Theorem~\ref{main} after replacing each edge by $m$ copies.
+
+For completeness, group the vertices by a terminal-bearing partition into
+$r$ blocks, each of which can recover the key. If $W_i$ denotes the
+observations and independent private coins of block $i$, their total
+correlation $\sum_i H(W_i)-H(W_1,\ldots,W_r)$ equals the number of crossing
+bits. Conditioning on an interactive transcript cannot raise this
+quantity. Indeed a message determined by one block and the previous
+transcript decreases joint entropy by its conditional entropy and decreases
+the sum of marginal conditional entropies by at least that much. Given
+the transcript, local processing to a common key $K$ therefore gives
+$(r-1)H(K\mid\text{transcript})$ at most the initial crossing count,
+by data processing of relative entropy to the product of the marginals.
+This proves the finite converse for exact keys. The usual capacity
+converse under vanishing error is also the terminal partition bound
+\cite{pb}. Alternatively, for a sequence of keys of length $O(m)$,
+Fano's inequality costs $o(m)$ and asymptotic uniformity and secrecy
+cost $o(m)$ under the usual normalized entropy criteria.
+\end{proof}
+
+Nitinawarat and Narayan ask in Section III-C of \cite{nn} whether
+the maximal asymptotic tree packing rate attains perfect key capacity
+with a single helper. The corollary gives an affirmative answer in their
+unit-bit multigraph model. Pathegama and Bhattacharya \cite{pb} establish
+the partition formula at the level of general source capacity with up to
+two helpers. The packing argument above supplies an integer construction
+with one helper. A capacity identity alone does not imply such a construction.
+No claim of priority is made.
+
+\subsection{GHZ distribution with one relay}
+
+Now each edge is a Bell pair. The desired state on $T$ is the
+$2^k$-dimensional GHZ vector $2^{-k/2}\sum_{a=0}^{2^k-1}|a\rangle^{\otimes n}$,
+equivalent to $k$ qubit GHZ states. Write $F$ for squared overlap fidelity
+with this pure target. A separable instrument can announce success
+with probability $q$ and produce conditional fidelity $F$.
+Local operations and classical communication (LOCC) are allowed.
+
+\begin{corollary}\label{quantum}
+The exact deterministic yield is $\lfloor\tau_T\rfloor$ under either LOCC
+or separable channels. The best deterministic score $F^*_k$ obeys
+\[
+  \min(1,2^{\lfloor\tau_T\rfloor-k})
+       \le F^*_k \le \min(1,2^{\tau_T-k}).
+\]
+The same upper bound applies to $qF$ for any complete separable instrument
+with a designated success event.
+\end{corollary}
+\begin{proof}
+For the upper bound combine parties in each block of any terminal-bearing
+partition. Within each block, a local isometry and discards can reduce
+the repeated GHZ labels to a single register. This channel takes the
+ideal target to the grouped ideal target and cannot decrease fidelity.
+Internal Bell pairs are now local. Complete the instrument on failure by
+outputting a fixed local product state. The resulting deterministic
+overlap is at least $qF$. Theorem 2.2 of Shekhar and Elkouss \cite{se}
+bounds the grouped overlap using, in particular, the singleton partition
+of the groups. For $r$ blocks and $b$ crossing Bell pairs this gives
+$qF\le2^{b/(r-1)-k}$. Minimize over the partitions.
+
+In the other direction each packed tree distributes one GHZ bit
+deterministically. A terminal starts a coherent superposition of labels
+and extends it one edge at a time by a local controlled copy in the label
+basis followed by teleportation. If used, the helper measures its qubit
+in the $X$ basis and a terminal corrects the announced phase. When fewer
+than $k$ trees are available, append all-zero product states in the missing
+registers. This gives the lower score.
+\end{proof}
+
+For independent pure bipartite resources of entropies $s_e$ per copy,
+the vanishing-error asymptotic rate likewise equals $\tau_T(s)$, evaluating
+the same minimum at real weights. Indeed concentrate each of finitely
+many edges at any strictly smaller nonnegative rate (omit zero rates),
+pack the resulting integer supplies and use continuity. Conversely,
+group as above and apply the pure-edge strong converse in \cite[Theorem
+2.2]{se}. Edge concentration also follows from the Schmidt type
+measurement: conditioned on an empirical type the shared labels are uniform
+on its type class, whose log size per copy converges in probability to
+$s_e$. For any smaller bit rate the uniform class can be divided into
+equal blocks of the desired power-of-two size, discarding a residual
+block of vanishing probability.
+
+Ishihara, Roga and Takeoka \cite[Theorems 5 and 6]{irt} give the
+terminal partition upper bound in a channel setting and solve the
+symmetric complete network with one repeater. Here the finite statement
+allows arbitrary edge multiplicities and missing edges. The two
+distillation preprints are external inputs, especially the fidelity
+converse. Independent confirmation of their full proofs is outside
+this note.
+
+\subsection{Prices}
+
+Suppose any number of copies of an edge may be purchased at a fixed
+nonnegative unit price. Let $M>0$ be the cheapest tree price, the smaller
+of the minimum spanning tree prices on $T$ and on $T\cup\{h\}$, using
+infinity for an unavailable tree and assuming at least one exists.
+For any purchased inventory of cost $C$, replicating the inventory $m$
+times gives
+\[
+              mC\ge M\lfloor m\tau_T\rfloor,
+       \qquad\text{hence}\qquad C\ge M\tau_T .
+\]
+Thus $kM$ is the exact deterministic cost, and $qF\le 2^{C/M-k}$.
+For budgets $C_m/m\to c$ and $k_m/m\to R$ the optimal deterministic
+fidelity satisfies
+\[
+ -\lim_{m\to\infty}\frac1m\log_2 F^*_{k_m}(C_m)
+                        =(R-c/M)_+ .
+\]
+For the matching lower bound on fidelity, buy
+$\min(k_m,\lfloor C_m/M\rfloor)$ cheapest trees and pad as above.
+The price result permits one fixed optional vertex. Choosing among
+several possible sites before a trial is different from allowing several
+simultaneous helpers.
+
+\section{Finite checks and boundaries}
+
+The reproducible enumerator compares the entire interval prediction with
+all feasible tree removals using Pr\"ufer words. The recursion removes
+one tree when its edge support is present and looks up the resulting
+smaller inventory. The empty packing starts the recursion. It uses no
+matroid or partition inequalities on the enumeration side.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$|T|$ & Maximum copies per pair & Graphs & Feasible triples\\
+\midrule
+2 & 5 & 216 & 2,575\\
+3 & 4 & 15,625 & 178,713\\
+4 & 2 & 59,049 & 292,587\\
+5 & 1 & 32,768 & 64,861\\
+\midrule
+ & Total & 107,658 & 538,736\\
+\bottomrule
+\end{tabular}
+\end{center}
+A triple consists of a labeled graph, a positive $k$ and a feasible $p$.
+The two tests agreed including on disconnected graphs. Counts are not
+a proof for arbitrary sizes. The key-capacity argument uses independent
+uniform observations. The quantum argument uses preshared pairs, a
+complete instrument for the success bound, and free local communication.
+Rare postselection at unrestricted success probability is a different
+objective.
+
+\begin{thebibliography}{9}
+\bibitem{edmonds} J. Edmonds and D. R. Fulkerson,
+\href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p147_A1b.pdf}
+{Transversals and matroid partition}, J. Res. Natl. Bur. Standards B
+69 (1965), 147--153.
+\bibitem{union} A. Kostochka,
+\href{https://kostochk.web.illinois.edu/math583/matroids3.pdf}
+{Matroid notes}, Theorem 16 (union rank formula).
+\bibitem{nn} S. Nitinawarat and P. Narayan,
+\href{https://arxiv.org/abs/1008.1079}{Perfect omniscience, perfect secrecy,
+and Steiner tree packing}, IEEE Trans. Inform. Theory 56 (2010), 6490--6500,
+especially Section III-C.
+\bibitem{pb} M. Pathegama and S. Bhattacharya,
+\href{https://arxiv.org/abs/2611.29616}{Tightness of the partition bound
+for multiterminal secret key capacity}, preprint (2026).
+\bibitem{se} S. Shekhar and D. Elkouss,
+\href{https://arxiv.org/abs/2611.37558}{An entanglement monotone for
+GHZ distillation}, preprint (2026).
+\bibitem{irt} M. Ishihara, W. Roga and M. Takeoka,
+\href{https://arxiv.org/abs/2611.38674}{Fundamental limits of multipartite
+entanglement and common key distribution in quantum networks},
+preprint (2026).
+\end{thebibliography}
