@@ -1,0 +1,84 @@
+name: Optional proof review
+on:
+  workflow_dispatch:
+    inputs:
+      manuscript:
+        description: Public note id, for example tree
+        required: true
+        default: tree
+        type: string
+      slot:
+        description: Unique non-reusable slot 1 to 11, or 0 for an offline dry run
+        required: true
+        default: '0'
+        type: string
+      credits_only:
+        description: I confirmed only promotional balance, no auto-reload or invoicing and the documented rates
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: bounded-review
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.repository == 'WillyNilsson/OpenAIAnthropicMathExtensions' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_referee.py -v
+      - name: Validate the public manuscript without a credential
+        env:
+          NOTE: ${{ inputs.manuscript }}
+        run: python3 tools/referee.py "$NOTE"
+
+  reserve:
+    needs: preview
+    if: inputs.credits_only && inputs.slot != '0' && github.run_attempt == 1 && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    outputs:
+      receipt: ${{ steps.slot.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: slot
+        name: Atomically reserve a non-reusable slot before spending
+        env:
+          SLOT_TOKEN: ${{ github.token }}
+          NOTE: ${{ inputs.manuscript }}
+          SLOT: ${{ inputs.slot }}
+        run: python3 tools/referee.py "$NOTE" --stage reserve --slot "$SLOT"
+
+  critique:
+    needs: reserve
+    if: github.run_attempt == 1 && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/main' && inputs.credits_only
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: One stateless review with no tools or retry
+        env:
+          SLOT_RECEIPT: ${{ needs.reserve.outputs.receipt }}
+          MATH_KEY: ${{ secrets.MATH_KEY }}
+          NOTE: ${{ inputs.manuscript }}
+          SLOT: ${{ inputs.slot }}
+        run: python3 tools/referee.py "$NOTE" --stage review --slot "$SLOT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: untrusted-referee-feedback
+          path: build/referee.json
+          retention-days: 7
+          if-no-files-found: error
