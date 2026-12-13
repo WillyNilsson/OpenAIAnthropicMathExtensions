@@ -1,0 +1,67 @@
+The formal library uses the repository's locked Lean 4.33.1 toolchain and
+Mathlib revision. It uses no admitted project theorems. The audit checks compiled
+declarations and their recursively collected axioms; a separate fresh-kernel
+replay checks the imported proof objects. The standard logical axioms accepted
+by the audit are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+\paragraph{Sharp scalar and measure bounds.}
+The scalar exponential-remainder inequality is formalized with its exact
+coefficient, including the removable zero endpoint. Both finite laws and
+general probability measures are covered with their support, normalization
+and integrability hypotheses stated explicitly. The same integral kernel gives
+all nonnegative exponential moments.
+
+\paragraph{Arbitrary quantum states.}
+The declaration
+\nolinkurl{InformationUnification.Quantum.faithful_state_variance_bound}
+proves the bound with coefficient $\kappa(B+M)$ for arbitrary finite-dimensional
+positive-definite complex matrices of trace one. Its hypotheses are a Loewner
+interval for $\log\rho$ and the upper operator bound
+$\log\rho-\log\sigma\le M I$. The spectral support transfer, first and second
+moment identities and centered trace-variance identity are proved in Lean.
+The declaration
+\nolinkurl{InformationUnification.Quantum.faithful_state_petz_moment_bound}
+uses actual matrix real powers to prove the positive Petz-moment extension.
+The \nolinkurl{InformationUnification.Oscillation} module proves that every
+Loewner interval containing a normalized log contrast contains zero. Its
+state variance and Petz declarations therefore give the bounds directly
+under the original contrast-width hypothesis, with coefficient
+$\kappa(B+\Delta)$ and its positive-moment counterpart.
+
+\paragraph{Quantum ensembles.}
+The \nolinkurl{InformationUnification.Channel} module proves positivity and
+normalization of the actual average matrix, the operator-logarithm Jensen
+inequality, pairwise-to-mixture contrast transfer and the Holevo entropy
+identity. The ensemble variance includes fluctuations of the individual
+row means. The final \nolinkurl{InformationUnification.Oscillation}
+declarations prove the variance and all-positive-order Petz bounds for any
+normalized nonnegative prior, including zero weights, under pairwise
+log-contrast width and common background-width hypotheses.
+
+\paragraph{The two-level family.}
+The qubit module constructs strictly positive matrix exponentials, identifies
+their CFC logarithms, proves their trace normalization and exact spectra, and
+computes their relative entropy and ordinary centered information variance.
+The accompanying no-go module proves that, for every $a>0$ and every real
+threshold, there are faithful normalized complex qubits with actual
+log-contrast spectrum $\{-a,a\}$ and variance-to-information ratio above
+that threshold. Its real-to-complex positivity, logarithm, spectrum and
+trace-variance transfers are proved rather than assumed.
+
+\paragraph{Written proof coverage.}
+The canonical-covariance branch involving BMV, the optimal asymptotic constants,
+the finite-copy testing theorem and the exceptional-block variational
+reductions have written proofs in this manuscript. They are not certified by
+the formal declarations above. The assertion that blocks of dimension at most
+two suffice for the complete finite-resource frontier remains a conjecture.
+
+\paragraph{Reproduction.}
+Run the repository's
+\nolinkurl{research/information-unification/tools/check-lean.sh}
+to build the library, audit the exact compiled statements, replay the proofs
+in a fresh kernel environment and check the recorded source hashes.
+\nolinkurl{research/information-unification/VERIFICATION.md}
+and the accompanying claim registry record the exact revision and evidence.
+Numerical scripts check examples and matrix identities separately; their
+floating-point outputs are not proof certificates.
