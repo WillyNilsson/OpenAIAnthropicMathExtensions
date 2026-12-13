@@ -9,8 +9,10 @@ two; the present note preserves the independent three-dimensional proof
 step on which that conclusion rests.
 The new three-dimensional reduction is not yet a Lean theorem: it uses
 finite-dimensional differential calculus, a compactness argument, and a
-real-linear dimension count whose matrix interfaces have not been
-formalized in this package. The ordinary/canonical covariance comparison
+dimension count. The actual matrix dimension inequality, spectral
+multiplicity bounds and the irreducibility interface now have separate
+Lean proofs in `FrontierDimension.lean`; optimizer stationarity and
+compactness remain written interfaces. The ordinary/canonical covariance comparison
 used in the compactness argument now has a separate actual-matrix Lean
 proof in `Canonical.lean`.
 

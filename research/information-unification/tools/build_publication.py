@@ -6,6 +6,7 @@ packages named in the templates. Tectonic may download its pinned TeX bundle
 on first use. This script does not publish any files.
 """
 from pathlib import Path
+import json
 import re
 import shutil
 import subprocess
@@ -29,15 +30,46 @@ def convert(source: str, target: str, first_heading: str | None,
         text = re.sub(r"^(#{2,6})", lambda m: m.group(1)[1:], text,
                       flags=re.MULTILINE)
     text = text.replace("∎", r"$\square$")
+    source_format = "markdown+tex_math_dollars+tex_math_single_backslash+raw_tex"
     if tag_prefix:
         tags = set(re.findall(r"\\tag\{(\d+)\}", text))
-        text = re.sub(r"\\tag\{(\d+)\}",
-                      lambda m: "\\tag{" + tag_prefix + m.group(1) + "}", text)
-        text = re.sub(r"\((\d+)\)",
-                      lambda m: ("(" + tag_prefix + m.group(1) + ")"
-                                 if m.group(1) in tags else m.group(0)), text)
+        # Work on Pandoc's parsed nodes: f(1) and f^{(5)} are mathematics,
+        # while prose '(1)' can be an equation reference. Never perform a
+        # global parenthesized-number replacement inside a formula or code.
+        parsed = subprocess.run(
+            ["pandoc", "--from=" + source_format, "--to=json"],
+            input=text, text=True, capture_output=True, check=True)
+        document = json.loads(parsed.stdout)
+
+        def prefix_nodes(node):
+            if isinstance(node, dict):
+                kind = node.get("t")
+                if kind in ("Code", "CodeBlock"):
+                    return
+                if kind == "Math":
+                    node["c"][1] = re.sub(
+                        r"\\tag\{(\d+)\}",
+                        lambda m: "\\tag{" + tag_prefix + m.group(1) + "}",
+                        node["c"][1])
+                    return
+                if kind == "Str":
+                    node["c"] = re.sub(
+                        r"\((\d+)\)",
+                        lambda m: ("(" + tag_prefix + m.group(1) + ")"
+                                   if m.group(1) in tags else m.group(0)),
+                        node["c"])
+                    return
+                for value in node.values():
+                    prefix_nodes(value)
+            elif isinstance(node, list):
+                for value in node:
+                    prefix_nodes(value)
+
+        prefix_nodes(document)
+        text = json.dumps(document)
+        source_format = "json"
     proc = subprocess.run(
-        ["pandoc", "--from=markdown+tex_math_dollars+tex_math_single_backslash+raw_tex", "--to=latex",
+        ["pandoc", "--from=" + source_format, "--to=latex",
          "--no-highlight", "--wrap=none"], input=text, text=True,
         capture_output=True, check=True)
     latex = proc.stdout.replace(r"\begin{verbatim}",
@@ -78,6 +110,9 @@ def main() -> None:
     convert("FRONTIER_EXPLORATION.md", "frontier-body.tex", "## 1. The frontier", False)
     convert("FRONTIER_DIMENSION_THREE.md", "frontier-three-body.tex", None, False)
     convert("FRONTIER_DIMENSION_TWO.md", "frontier-two-body.tex", None, False, "E")
+    convert("FRONTIER_SATURATION.md", "frontier-saturation-body.tex", None, False, "F")
+    convert("LOCAL_CANONICAL_BOUND.md", "local-canonical-body.tex", None, False, "G")
+    convert("LOCAL_ENDPOINT.md", "local-endpoint-body.tex", None, False, "H")
     convert("UNIFIED_ARGUMENT.md", "unified-body.tex", None, True)
     build("physical.tex", "Physical_Information_Resources.pdf")
     if (PUB / "capacity.tex").exists():

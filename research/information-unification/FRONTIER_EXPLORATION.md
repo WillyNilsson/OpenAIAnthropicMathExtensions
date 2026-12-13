@@ -96,6 +96,17 @@ Taylor's integral remainder proves $G>0$. For $L=0$, both numerator
 and denominator vanish; that case is excluded. Its directional limits
 are still approached by nonzero admissible $L$.
 
+`FrontierBlocks.lean` now verifies this strict positivity directly for
+actual matrices, using the exact Nussbaum–Szkoła spectral remainder.
+It also proves the homogeneous unnormalized form, whose denominator
+subtracts $\operatorname{Tr}\omega$, its invariance under positive
+rescaling, and the normalization of every positive block to trace one.
+For an actual block-diagonal pair it proves the logarithm/exponential
+identities and selects a normalized nonzero block whose quotient is at
+least the full quotient, preserving both resource widths. The subsequent
+varying-dimension dilution construction and complete variational equality
+remain written proofs.
+
 ### Upper comparison
 
 Take any normalized pair in the definition of $F$, and set
@@ -346,7 +357,7 @@ block values for the tested resource pairs. Some came within about
 $10^{-6}$. This is suggestive but weak evidence: the searches are
 finite and have no global certification.
 
-## 6. Subsequent dimension-two closure and the remaining scalar problem
+## 6. Subsequent dimension-two closure and contrast saturation
 
 The former conjecture that exceptional blocks of dimensions at most two
 suffice now has a complete written proof. The first step reduces arbitrary
@@ -365,9 +376,13 @@ common-background dilution construction: a two-dimensional exceptional
 block is not being identified with a normalized pair of qubits attaining
 the full frontier.
 
-This gives an exact three-variable scalar supremum for every positive
-finite $(B,\Delta)$. It does not give a closed elementary expression for
-its maximizing parameters. The numerical suggestion that the contrast
-spread inside the block always saturates the allowance remains a separate
-conjecture. Proving that would reduce the scalar optimization to two
-variables; it is not needed for the dimension-two theorem.
+That step gives an exact three-variable scalar supremum for every positive
+finite $(B,\Delta)$. The subsequent
+[saturation proof](FRONTIER_SATURATION.md) establishes the numerical
+suggestion about full internal contrast. An affine-ratio coordinate moves
+the block to a boundary, and a projection BMV measure proves that a
+semidefinite boundary block is dominated by a full-width projection.
+The result is an attained maximum over two bounded scalar variables.
+A closed elementary expression for those maximizing parameters is not
+asserted. The numerical searches above remain exploratory records; the
+proof does not rely on their outputs.

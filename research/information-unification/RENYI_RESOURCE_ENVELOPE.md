@@ -4,11 +4,14 @@ Research note, 13 December 2026. Mathematical development by ChatGPT under
 Willy Nilsson's direction. The full finite classical envelope for
 $0<t\le1$ now has an end-to-end Lean proof for every actual capacity
 maximizer, including zero priors and unused outputs; positive-capacity
-strictness is formally proved at $t=1$. The quantum Fourier profiles,
-global-capacity witnesses, exact order-two maximum, and leading quantum
-upper asymptotic are also formalized. Matching fractional lower limits,
-small-capacity asymptotics and the above-order-two construction retain
-written proofs; see [the verification ledger](VERIFICATION.md).
+strictness is formally proved throughout that range. The quantum Fourier
+profiles, global-capacity witnesses, exact order-two maximum, both matching
+large-alphabet limits, and both sides of the fixed-dimension small-capacity
+quantum asymptotic are also formalized. The above-order-two construction
+is formalized for actual classical channels at exactly fixed capacity;
+its diagonal quantum embedding remains a written consequence. See
+[the verification ledger](VERIFICATION.md) for precise declarations and
+the distinction from the stronger operator-concavity formulation.
 Priority is unestablished. This note extends the KL-cost weighting
 argument in `notes/dispersion.tex` of OpenAIAnthropicMathExtensions, pinned
 at `67286c6ccd2b4d862d930031dc0391fc69f4bbc7`.
@@ -402,8 +405,9 @@ Petz moments, Fourier ensembles and erasure channels are established
 ingredients. Fixed-Shannon-entropy extremal Renyi norms, for example
 Sakai and Iwata (2016), substantially overlap with the pure-state lower
 construction and with the generic quantum moment envelope. The proposed
-increment is the sharp all-orders classical capacity-optimal envelope,
-its comparison with the quantum envelope, the fixed-dimension small-capacity
+increment is the strict finite classical capacity-optimal envelope for
+$0<t\le1$, its sharp large-alphabet scale and comparison with the quantum
+envelope, the fixed-dimension small-capacity
 comparison, and the order-two boundary in
 one formulation. A targeted search did not locate this exact theorem;
 that is not a priority conclusion. Expert/literature review is needed.

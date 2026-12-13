@@ -125,6 +125,20 @@ every \(\varepsilon>0\), sufficiently large \(B\) gives a universal
 coefficient \((1+\varepsilon)B\), while actual qubit states require a
 coefficient greater than \((1-\varepsilon)B\).
 
+The exact local coefficient at fixed \(B\ge0\) is now formalized as well.
+The actual trace-exponential curvature is the canonical quadratic form
+\(W+D^2\). Its monotonicity in the positive matrix argument and a
+dimension-independent operator-norm estimate give
+\[
+\bigl(1-\delta e^{B+\delta}\bigr)(W+D^2)\le2D.
+\]
+Together with \(c(B)V\le W\), this yields the limiting coefficient
+\(B/\tanh(B/2)\), with continuous value two at zero. Actual two-level
+states prove necessity, including a maximally mixed witness for zero
+background width. This local
+argument does not use the positive BMV measure required by the sharper
+finite-contrast branch; both proof routes are recorded with their exact scope.
+
 ### B. A bound under the relative-entropy cost law
 
 At a classical channel's capacity-achieving prior, every active row has
@@ -157,8 +171,9 @@ The full \(0<t\le1\) finite classical family is now formalized in
 an affine majorant from exact real Stieltjes integrals and a proved weighted
 covariance inequality. The final theorem assumes only an actual globally
 maximizing prior and a stochastic channel; zero cells and support transport
-are included. The full-family bound is non-strict, with the stronger
-positive-capacity strictness separately proved at \(t=1\).
+are included. `CapacityStrict` proves strictness at every positive capacity
+throughout \(0<t\le1\). Its quantitative certificate is the product of a
+strictly positive supporting slope and the unused KL-cost budget.
 
 ### C. A dimension budget under the compared law
 
@@ -217,8 +232,27 @@ is \(H(q)\) and its complete profile is
 \(M_t=\sum_jq_j^{1-t}\). Lean proves the existence of such a spectrum
 at every \(0<C\le\log d\), and hence the exact order-two maximum
 \(Q_1(d,C)=d\). At zero information every moment is one, also formally
-proved. The fractional-order matching asymptotic remains a written limit
-argument applied to the formalized exact construction.
+proved. `QuantumLower` now solves the spectrum's entropy constraint exactly
+and proves the matching fractional-order lower limit for those actual
+capacity-achieving states. The upper and lower leading constants agree.
+The classical upper limit and the corresponding erasure-channel lower
+limit are separately formalized as well.
+
+The complementary limit at fixed dimension is formalized in
+`QuantumSmallCapacity` and `QuantumSmallLower`:
+\[
+Q_t(d,C)-1\sim(d-1)^t
+\left(\frac{C}{\log(1/C)}\right)^{1-t},\qquad C\downarrow0,
+\quad d\ge2,\quad0<t\le1.
+\]
+The upper proof removes the unit baseline from the second-moment budget,
+leaving the sharp resource \(d-1\). Its finite precursor follows from
+\(\phi(r)\ge(\sqrt r-1)^2\), a likelihood split, and weighted Hölder.
+The lower proof solves the small entropy constraint exactly and proves
+the required inverse-entropy scaling before returning to actual Fourier
+matrices. Thus both large-dimension and small-capacity limits share the
+same information-cost framework, with different parts of its budget
+becoming active.
 
 ### D. A finite-resource bridge between the constructions
 
@@ -284,13 +318,18 @@ The remaining questions are mathematically specific. The sharper
 canonical-variance branch uses a positive trace-exponential representation
 whose proof is the BMV/Stahl theorem. The finite-resource frontier now has a complete written reduction to
 exceptional blocks of dimension at most two, and hence an explicit
-three-parameter scalar supremum. The new proof connects a cubic
+two-parameter scalar maximum. The dimension proof connects a cubic
 trace-exponential Hessian with the established varentropy bound for a
 log-concave distribution on a five-dimensional simplex. It preserves the
 distinction between optimizing a value and block diagonalizing every
 admissible pair: many pairs with two-level backgrounds are irreducible in
 higher dimensions. The full dimension reduction is not yet a Lean theorem;
-its algebraic core and canonical covariance comparison are formalized.
+its actual matrix dimension inequality, boundary minimum principle,
+trace-exponential derivatives, algebraic core and canonical covariance
+comparison are formalized. The final reduction from three
+parameters to two follows from the now-proved saturation of internal
+contrast. Its scalar shift inequality and positive-measure transfer are
+also formalized; the projection's BMV representation remains a written input.
 The remaining scalar maximizer has not been solved in closed form.
 
 ## 5. Relation to the source arguments

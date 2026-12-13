@@ -278,6 +278,27 @@ $$
 
 The supremum permits arbitrary finite dimension. The upper bound follows from (1), the monotonicity of $1/c(B)$, and $\kappa(\delta)\to2$. The qubit construction with $b=B$ and $a=\delta/2$ proves the matching lower limit. At $B=0$, the result has limiting value two: $\rho$ is maximally mixed, every pair commutes, and an arbitrarily small diagonal perturbation of a two-level $\sigma$ supplies the lower limit.
 
+There is now a separate, fully formalized proof of (15a) for $B>0$ that
+avoids BMV. For $\delta e^{B+\delta}<1$, the actual matrix trace-exponential
+remainder and canonical comparison give
+
+$$
+\bigl(1-\delta e^{B+\delta}\bigr)(W+D^2)\le2D,
+\qquad
+V\le\frac{2D}{c(B)(1-\delta e^{B+\delta})}.
+$$
+
+This estimate is weaker than (1) at finite contrast, but its coefficient
+has the same limit. `LocalCanonical.exact_local_coefficient` combines
+this uniform upper bound with the actual qubit lower witnesses. The
+[complete direct proof](LOCAL_CANONICAL_BOUND.md) identifies every matrix
+derivative and uses the Euclidean operator norm, so its neighborhood is
+uniform over all dimensions. `LocalEndpoint.exact_local_coefficient_nonnegative`
+also closes the two-sided $B=0$ endpoint with actual maximally mixed
+qubits. The [endpoint proof](LOCAL_ENDPOINT.md) uses
+$\log\cosh a\le a^2/2$ and verifies the piecewise closed form of the
+optimal coefficient for every $B\ge0$.
+
 There is a second exact regime. Write $F(B,\delta)$ for the supremum in (15a), before taking its limit. For every fixed $\delta>0$,
 
 $$

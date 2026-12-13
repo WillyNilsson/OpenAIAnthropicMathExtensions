@@ -47,6 +47,13 @@ finite-dimensional system obeys the upper bound, and actual two-level systems
 approach its leading coefficient. This last assertion is now a Lean theorem,
 including the universal quantifiers and the matching construction.
 
+We have now also checked the exact answer when the change between the two
+preparations becomes very small. For each fixed background imbalance, the
+proof gives the best possible coefficient controlling the fluctuations.
+Every system obeys the limiting bound, and explicit two-level systems
+approach it. Lean checks both sides, using a new proof of this step that
+works directly with the quantum matrices.
+
 ## What the example means for actual observations
 
 An information score becomes more useful when we can connect it to an
@@ -77,7 +84,8 @@ The classical result now has a complete Lean proof for the whole range of
 orders treated by the finite envelope, including every actual capacity-
 achieving input distribution and unused symbols. It gives a bound in terms
 of capacity and the smaller input or output alphabet. The order-two bound
-is strictly stronger than its displayed ceiling whenever capacity is positive.
+lies strictly below its displayed ceiling whenever capacity is positive.
+That strictness is now proved for the entire claimed range of moment orders.
 
 The quantum construction is also an actual matrix construction in Lean.
 In dimension d, its order-two score can reach d at every positive capacity
@@ -94,10 +102,24 @@ score below approximately 1.57914. These decimals are illustrations of exact
 logarithmic expressions; positivity, capacity optimality, the scores and the
 strict separation have formal proofs.
 
-The larger-dimensional quantum upper asymptotic is now formalized too, with
-its leading constant one. Some matching asymptotic limits and the behavior
-above order two still have written proofs rather than Lean certificates.
+The larger-dimensional quantum asymptotic is now formalized in both
+directions. Every channel obeys the leading upper bound, and explicit
+channels with exactly the same prescribed capacity approach it. The
+classical leading upper bound and its matching construction are formalized
+too. There is also a sharp change when the score puts still more weight on
+rare events. Beyond the threshold order, even a fixed classical alphabet
+and an exactly fixed positive capacity cannot put any finite ceiling on
+the score. The constructed channels can exceed any proposed ceiling while
+remaining globally optimal for average information. Lean checks that
+construction and its capacity exactly. Other limits have their own scope.
 The [claim registry](claims.json) records the distinction precisely.
+
+We have also finished the opposite limit: keep the quantum system's size
+fixed and let its best average information rate shrink toward zero. The
+proof identifies exactly how quickly each score can remain above its
+uninformative value. Every system obeys the upper limit, and explicit
+systems approach it while keeping precisely the required capacity. This
+includes the smallest nontrivial quantum system, with two levels.
 
 ## The two sides meet in the same family of states
 
@@ -121,7 +143,7 @@ The remaining physical optimization originally ranged over quantum systems
 of every finite size. We now have a complete written proof that its most
 extreme values can be approached using a two-dimensional exceptional
 component placed inside a large common background. This turns the unrestricted
-matrix problem into an explicit optimization over just three real numbers.
+matrix problem into an explicit optimization over just two real numbers.
 
 The qualification about the common background matters. We are not claiming
 that an ordinary normalized pair of two-level states always reaches the full
@@ -135,24 +157,36 @@ distributions gives the sign needed to move the quantum optimizer to the
 boundary, where it splits into smaller components. Separate internal reviews
 rederived the difficult steps and found no substantive gap.
 
-The full dimension reduction is a written theorem, not yet a Lean theorem.
-Selected matrix-algebra identities and its canonical-variance ingredient are
-formalized. The exact three-number optimization has not been solved in a
-closed elementary formula. Its derivation is in
+The latest step proves that the exceptional component can always use the
+full allowed contrast. That removes one adjustable number from the search.
+The two remaining numbers lie in bounded intervals, and the exceptional
+component actually reaches a maximum there. The complete system approaches
+that value through the shared-background construction.
+
+The full dimension reduction is a written theorem. Lean now checks the
+actual matrix dimension bound, the boundary-minimum argument, the
+canonical-variance ingredient and the scalar and probability-measure steps
+of the contrast argument. The full
+analytic chain still needs formalization. The maximizing two numbers have
+not been expressed in a closed elementary formula. The derivation is in
 [the dimension-two proof](FRONTIER_DIMENSION_TWO.md), with the preceding
-[dimension-three proof](FRONTIER_DIMENSION_THREE.md) preserved in full.
+[dimension-three proof](FRONTIER_DIMENSION_THREE.md) and the final
+[contrast-saturation proof](FRONTIER_SATURATION.md) preserved in full.
 
 ## What has been established and what still needs review
 
 The package now contains complete arguments, explicit examples, a large
 formal library, reproducible diagnostics and exact claim-by-claim verification
-records. The main formal additions cover the full classical finite envelope,
-actual quantum constructions and support boundaries, the large-background
-physical optimum, and the connection to observation counts.
+records. The main formal additions cover the strict classical finite
+envelope, both sides of the classical and quantum large-alphabet limits,
+fixed-alphabet unboundedness beyond the threshold, actual quantum
+constructions and support boundaries, the exact local and large-background
+physical coefficients, and the connection to observation counts.
 
-The tighter physical branch still depends on the established BMV theorem and
-an analytic interface that has not been formalized here. The full frontier
-reduction and some asymptotic limits also remain written proofs. Independent
+The tighter finite-contrast physical branch still depends on the established
+BMV theorem. Its matrix differentiation is now formalized, while its positive
+representing-measure theorem remains an external written input. The full frontier
+reduction and the stated sharp channel counterparts also remain written proofs. Independent
 expert review is still needed to assess originality, significance and whether
 the written arguments contain a missed issue. GitHub publication makes the
 work inspectable; it is not journal acceptance.

@@ -27,6 +27,22 @@ import InformationUnification.FiniteSample
 import InformationUnification.Canonical
 import InformationUnification.PhysicalSharpness
 import InformationUnification.Frontier
+import InformationUnification.CapacityStrict
+import InformationUnification.ClassicalErasure
+import InformationUnification.ClassicalAsymptotics
+import InformationUnification.ClassicalSymmetric
+import InformationUnification.ClassicalSupercritical
+import InformationUnification.QuantumLower
+import InformationUnification.SmallCapacity
+import InformationUnification.QuantumSmallCapacity
+import InformationUnification.QuantumSmallLower
+import InformationUnification.TraceExponential
+import InformationUnification.LocalCanonical
+import InformationUnification.LocalEndpoint
+import InformationUnification.FrontierDimension
+import InformationUnification.FrontierBlocks
+import InformationUnification.FrontierSaturation
+import InformationUnification.BoundaryMinimum
 
 /-! Audited entry point for the independent information-resource research.
 Each imported module supplies complete Lean proof terms. The publication's

@@ -24,7 +24,7 @@ def powerRemainder (t r : ℝ) : ℝ := r^(1+t)-(1+t)*r+t
 
 def coefficient (t d : ℝ) : ℝ := powerRemainder t d/phi d
 
-private def remainderMoment (p : X → ℝ) (W : X → Y → ℝ) (q : Y → ℝ) (t : ℝ) : ℝ :=
+def remainderMoment (p : X → ℝ) (W : X → Y → ℝ) (q : Y → ℝ) (t : ℝ) : ℝ :=
   ∑ i, ∑ j, p i*q j*powerRemainder t (W i j/q j)
 
 variable {p : X → ℝ} {W : X → Y → ℝ} {q : Y → ℝ} {C : ℝ}
@@ -32,7 +32,7 @@ variable {p : X → ℝ} {W : X → Y → ℝ} {q : Y → ℝ} {C : ℝ}
 theorem moment_one : moment p W q 1 = orderTwoMoment p W q := by
   simp [moment, orderTwoMoment]
 
-private theorem moment_eq_one_add_remainder (h : Balanced p W q C)
+theorem moment_eq_one_add_remainder (h : Balanced p W q C)
     {t : ℝ} (ht : 0 ≤ t) : moment p W q t = 1+remainderMoment p W q t := by
   have he : remainderMoment p W q t = moment p W q t-1 := by
     calc
@@ -54,7 +54,7 @@ private theorem moment_eq_one_add_remainder (h : Balanced p W q C)
         ring
   linarith
 
-private theorem remainder_affine_bound (h : Balanced p W q C) {t a b : ℝ}
+theorem remainder_affine_bound (h : Balanced p W q C) {t a b : ℝ}
     (hs : ∀ r : ℝ, 0 ≤ r → powerRemainder t r ≤ (a+b*r)*phi r) :
     remainderMoment p W q t ≤ a*C+b*
       (∑ i, ∑ j, (p i*charge q W i j)*(W i j/q j)) := by

@@ -34,15 +34,20 @@ The module families are:
 | `Core`, `SharpScalar` | Exact finite laws, Gibbs normalization, scalar and measure variance inequalities, all nonnegative exponential moments |
 | `Quantum`, `Channel`, `Oscillation` | Actual complex spectral laws, logarithms, powers, state and ensemble resource bounds |
 | `Qubit`, `QubitNoGo`, `PhysicalSharpness` | Actual fixed-contrast qubits, unbounded variance/information ratio, local lower necessity and exact large-background leading growth |
-| `Canonical` | Actual matrix integral canonical variance, spectral representation and comparison with ordinary variance |
+| `Canonical`, `TraceExponential`, `LocalCanonical`, `LocalEndpoint` | Actual canonical variance and spectral comparison; noncommutative exponential difference and derivative identities; exact local coefficient for every B>=0 with a dimension-independent upper bound |
 | `TensorTesting`, `FiniteSample` | Binary quantum effects, actual tensor powers, finite-copy comparison and observation-scale limit |
 | `InformationBudget` | Relative-entropy cost reweighting, zero-cell boundary, exact transfers, tail and fractional moment bounds |
 | `Capacity`, `CapacityOptimality`, `CapacitySupport` | Strict order-two envelope, actual global optimality, inactive-input/unused-output restriction, exact binary witness |
-| `CapacityOrders`, `CapacityIntegral`, `CapacityFractional` | Ordered-triple inequality, exact Stieltjes integrals and the full finite classical envelope for every 0<t<=1 |
+| `CapacityOrders`, `CapacityIntegral`, `CapacityFractional`, `CapacityStrict` | Ordered-triple inequality, exact Stieltjes integrals and the strict finite classical envelope for every 0<t<=1 at positive capacity |
+| `ClassicalErasure`, `ClassicalAsymptotics` | Actual erasure-channel capacity and profile; matching leading upper and lower constants, including a common bound on both alphabets |
+| `ClassicalSymmetric`, `ClassicalSupercritical` | Fixed-size actual channels at exactly fixed capacity with unbounded moments for every t>1 |
 | `QuantumBudget`, `QuantumBudgetPSD`, `QuantumDimension`, `QuantumSupport` | Actual spectral likelihood laws, Donald decomposition, global capacity certificates and dimension bounds including singular averages |
-| `QuantumFourier`, `QuantumSeparation`, `QuantumAsymptotics` | Actual Fourier constructions at prescribed capacity, exact order-two maximum, binary separation and uniform leading quantum upper bound |
+| `QuantumFourier`, `QuantumSeparation`, `QuantumAsymptotics`, `QuantumLower` | Actual Fourier constructions at prescribed capacity, exact order-two maximum, binary separation and matching leading quantum upper and lower constants |
+| `SmallCapacity`, `QuantumSmallCapacity`, `QuantumSmallLower` | Sharp fixed-dimension vanishing-capacity excess, with a uniform actual-ensemble upper bound and exact-capacity Fourier lower construction |
 | `QuantumDepolarized`, `QuantumDepolarizedLimit` | Faithful Fourier family, exact capacity and profiles, physical bounds, convergence to purity, diverging interval width and separation at positive noise |
-| `Frontier` | Selected noncommutative and scalar algebra for the written dimension reduction; not the complete analytic theorem |
+| `Frontier`, `FrontierDimension` | Noncommutative stationary algebra and an actual irreducible Hermitian-matrix dimension bound, including multiplicities and the commutant bridge |
+| `FrontierBlocks` | Strict matrix-remainder positivity, trace normalization, actual block-log/exp identities, and a normalized block with at least the full quotient and inherited resource widths |
+| `BoundaryMinimum`, `FrontierSaturation` | Actual Frechet-Hessian boundary minimum principle and scalar/probability-measure saturation comparison; the full matrix optimization chain remains written |
 
 - [Lean entry point](lean/InformationUnification.lean)
 - [Claim-by-claim scope registry](claims.json)
@@ -190,7 +195,24 @@ fractional branch proves both remainder representations by real Stieltjes
 integrals, establishes their integrability, and derives the affine majorant
 from the proved weighted-triple inequality. The final theorem does not
 assume concavity or the target analytic inequality. This full-family result
-is non-strict; the strict positive-capacity order-two theorem remains stronger.
+is strengthened by `CapacityStrict.capacity_envelope_of_optimizer_strict`
+to a strict inequality at every positive capacity and every $0<t\le1$.
+The supporting affine slope is proved strictly positive; it multiplies
+the unused information-cost budget to give a quantitative gap. The final
+strict theorem includes arbitrary globally maximizing priors and unused
+outputs.
+
+`ClassicalErasure` constructs actual erasure channels with exact global
+capacity $C$, and `ClassicalAsymptotics` proves the matching leading upper
+and lower constants as alphabet size tends to infinity. The lower channel
+has $N$ inputs and $N+1$ outputs. Its normalization using $N+1$ is also
+proved, so a bound on both alphabets gives the same constant one.
+
+`ClassicalSupercritical.fixed_alphabet_unbounded` proves that for
+$0<C<\log N$ and $t>1$, square channels on `Option (Fin N)` attain exactly
+capacity $C$ and exceed every prescribed moment threshold. Their globally
+maximizing priors and induced output laws are strictly positive. Both the
+alphabet size $N+1$ and the capacity stay fixed.
 
 ### Quantum capacity, dimension and the spectral boundary
 
@@ -222,7 +244,10 @@ M_t\le(1+\varepsilon)
 $$
 
 This is the full uniform upper statement, not only the limit of a candidate
-scalar formula. The matching fractional-order lower limit remains written.
+scalar formula. `QuantumLower` constructs actual globally capacity-achieving
+Fourier channels at exactly the prescribed capacity and proves the matching
+normalized lower limit with constant one. The entropy-solving spike
+spectrum and its asymptotic are part of the proof.
 `QuantumDepolarized` connects the constructions to physical resources using
 actual faithful states $bI+cP_x$, with exact global capacity, moment profile,
 logarithmic width and the corresponding variance/Petz resource bounds.
@@ -231,6 +256,23 @@ the pure formulas, divergence of the displayed logarithmic interval-width
 parameter from the positive side, and an unconditional faithful binary
 separation at the same actual noisy capacity. The interval-width theorem
 alone does not assert minimal spectral oscillation in every dimension.
+
+For every fixed $d\ge2$ and $0<t\le1$, `QuantumSmallCapacity` and
+`QuantumSmallLower` prove both sides of the sharp vanishing-capacity scale
+
+$$
+Q_t(d,C)-1\sim(d-1)^t
+\left(\frac{C}{\log(1/C)}\right)^{1-t},\qquad C\downarrow0.
+$$
+
+The upper theorem is uniform over actual normalized PSD ensembles with
+information $C$; it requires no capacity-optimality assumption. The lower
+theorem constructs actual globally capacity-achieving Fourier channels
+with exactly that capacity. The proof derives the entropy-solving mass
+and its inverse-entropy asymptotic, including dimension two. The formal
+parameterization $C=e^{-L}$ ranges over all sufficiently small positive
+capacities, not a subsequence. At $t=1$ the excess is exactly $d-1$,
+consistent with the previously proved order-two maximum.
 
 ### Physical sharpness, canonical variance and observation counts
 
@@ -243,7 +285,31 @@ contrast neighborhood can be below $B/\tanh(B/2)$.
 `Canonical.form_eq_spectral` identifies the actual matrix integral with
 its logarithmic-mean spectral expression. `relativeVariance_bounds` proves
 $c(B)V\le W\le V$. The further BMV estimate relating $W$ to relative
-entropy remains a separate written ingredient.
+entropy remains a separate written ingredient for the sharp finite-contrast
+branch. It is no longer needed for the exact local coefficient.
+
+`TraceExponential` proves actual noncommutative exponential difference and
+Duhamel derivative identities, the trace gradient and canonical second
+derivative, and the centering identity $\mathcal K_\rho(L)=W+D^2$.
+`LocalCanonical` proves monotonicity of the canonical form in its positive
+matrix argument, the Euclidean operator-norm perturbation estimate and
+the actual normalized-state inequality
+
+$$
+(1-\delta e^{B+\delta})(W+D^2)\le2D,
+\qquad \delta e^{B+\delta}<1.
+$$
+
+Its coefficient has no dependence on dimension. The resulting explicit
+variance coefficient tends to $B/\tanh(B/2)$. The theorem
+`LocalCanonical.exact_local_coefficient` proves, for $B>0$, both that every
+strictly larger coefficient works on some positive contrast neighborhood
+in every finite dimension and that every valid coefficient on any such
+neighborhood is at least this value. `LocalEndpoint` closes the two-sided
+$B=0$ endpoint with actual maximally mixed qubit witnesses. Its final
+`exact_local_coefficient_nonnegative` covers every $B\ge0$, and
+`local_coefficient_closed_form` identifies the coefficient as two at zero
+and $B/\tanh(B/2)$ elsewhere.
 
 `TensorTesting` defines optimal binary error as an infimum over actual
 effects, constructs the optimal pure-state effect, and proves tensor-power
@@ -258,32 +324,49 @@ The following assertions have complete written arguments, with the cited
 standard external theorems where applicable, and are not certified by the
 adjacent Lean declarations:
 
-- The BMV/Stahl positive trace-exponential representation, its noncommutative
-  derivative/moment interface, the resulting entropy-to-canonical-variance
-  bound, the skew-information identity and the matching local upper limit.
-- The stated channel sharpness counterparts, matching classical and quantum
-  fractional lower asymptotics, fixed-dimension small-capacity asymptotics,
-  and the fixed-size supercritical-order construction. Full positive-capacity
-  fractional strictness is also separate from the formal weak envelope.
+- The BMV/Stahl positive trace-exponential representation, the resulting
+  sharp finite-contrast entropy-to-canonical-variance bound, and the
+  skew-information identity. Actual noncommutative matrix derivatives and
+  the exact local coefficient are now formalized independently of BMV.
+- The stated channel sharpness counterparts. Matching large-alphabet limits, the fixed-dimension
+  small-capacity quantum asymptotic and fixed-size classical supercritical
+  unboundedness are now formalized for actual capacity-achieving channels.
+  The diagonal quantum embedding of the supercritical classical family
+  remains a written consequence without a dedicated Lean export.
 - Additional Poisson, cumulant and asymptotic Chernoff interpretations in the
   finite-copy note beyond the exact formal testing comparison and local limit.
 - The full exceptional-block equality, background spectrum reduction,
-  dimension-three reduction, dimension-two closure and exact three-parameter
-  frontier formula. `Frontier.lean` proves selected algebraic steps only.
+  dimension-three reduction, dimension-two closure and final exact
+  two-parameter frontier maximum. Several actual analytic and matrix steps
+  are formalized, as specified below, without claiming the complete chain.
 
 The two-dimensional exceptional-block conjecture has been settled by the
 included written proof. Its chain uses Lieb concavity, matrix differentiation,
-compactness, a real-linear dimension count, contour/divided-difference
-representations, the established log-concave varentropy bound, and a boundary
-minimum principle. All of those interfaces would have to be formalized to
-claim an end-to-end Lean theorem for the frontier. The separate internal reviews and the root review are documented as AI
+compactness, a dimension count, contour/divided-difference representations,
+the established log-concave varentropy bound, and a boundary minimum principle.
+`FrontierBlocks` proves strict positivity of the actual remainder and
+selects a normalized faithful trace-one block with quotient at least that
+of an actual block-diagonal pair. It proves all block logarithm and
+exponential identities and preserves the resource widths. It does not
+construct the simultaneous irreducible decomposition or the
+varying-dimension dilution limit.
+The actual matrix dimension inequality and its irreducibility/commutant
+bridge are now proved in `FrontierDimension`. The abstract boundary
+minimum principle is proved from the actual Frechet Hessian in
+`BoundaryMinimum`, using a negative quadratic perturbation. The optimizer,
+Lieb, cubic-Hessian and varentropy interfaces still have to be connected
+in Lean to certify the full frontier theorem. The separate internal reviews and the root review are documented as AI
 review, not independent human validation. The final [review record](reviews/FRONTIER_INTERNAL_REVIEW.md)
 records the analytic rederivation, boundary checks and normalization checks.
 
-The remaining claim that the exceptional block's internal contrast always
-saturates the allowance is still a conjecture. The scalar maximizer has not
-been determined in a closed elementary formula. Numerical searches do not
-certify either assertion. Formal correctness also does not establish novelty,
+The internal-contrast saturation claim now has a complete written proof in
+`FRONTIER_SATURATION.md`, reducing the scalar problem to a maximum over two
+bounded variables. `FrontierSaturation` proves its scalar and actual
+probability-measure inequalities, with explicit support and integrability
+hypotheses. The matrix BMV measure and the full optimization chain remain
+written. Attainment is for the exceptional block; normalized states approach
+its value through dilution. The maximizing parameters have not been
+determined in a closed elementary formula. Formal correctness also does not establish novelty,
 physical modeling validity or scientific significance.
 
 ## Numerical and document checks

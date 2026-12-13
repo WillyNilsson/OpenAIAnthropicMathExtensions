@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,array,booktabs}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable}
 \usepackage{xurl,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -38,20 +38,22 @@ output law, satisfies the strict order-two bound
 \]
 The full finite classical envelope at orders $1+t\in(1,2]$ is certified
 in Lean directly from global capacity maximization, including zero input
-probabilities and unused outputs. Its order-two strictness, zero-capacity
-equality and exact rational binary witness are also formalized. Written
-proofs establish, at fixed $C>0$,
+probabilities and unused outputs. Strictness throughout this range,
+zero-capacity equality and an exact rational binary witness are also
+formalized. We establish, at fixed $C>0$,
 $A_t(d,C)\sim Cd^t/\log d$ and
 $Q_t(d,C)\sim C^{1-t}d^t/(\log d)^{1-t}$ for the classical and quantum
 moment envelopes. We also obtain a fixed-dimension, vanishing-capacity
 comparison and an unboundedness construction above order two.
 The exact quantum Fourier profiles and global-capacity witnesses, the
-quantum order-two maximum, a strict binary separation, and the leading
-quantum upper asymptotic are also Lean-certified, including singular average
-states. A faithful noisy family and persistence of separation connect the
-results to finite spectral resources. Matching fractional lower limits,
-small-capacity asymptotics and the supercritical construction retain written
-proofs. The scalar
+quantum order-two maximum, a strict binary separation, matching classical
+and quantum large-alphabet limits, and the fixed-alphabet supercritical
+construction are Lean-certified, including singular quantum averages and
+actual global capacity maximizers. A faithful noisy family and persistence
+of separation connect the results to finite spectral resources. The
+fixed-dimension small-capacity quantum asymptotic is formalized in both
+directions as well. The supercritical classical-to-diagonal-quantum
+embedding remains a written consequence. The scalar
 likelihood-capped inequality has substantial prior art, and priority for
 the combined capacity-constrained results is not established.
 \end{abstract}
@@ -338,13 +340,17 @@ inequalities must be weaker.
 
 \section{The full finite family}
 
-The full finite scalar and channel envelope below is now certified in Lean.
+The final finite alphabet envelope below is now certified in Lean,
+including strictness at positive capacity. The intermediate Jensen
+refinement using $g_t(T/C)$ remains a written consequence of scalar concavity;
+the Lean proof supplies a supporting-line deficit and the alphabet bound.
 The formal fractional proof uses a real Stieltjes integral comparison, which
 supplies the affine majorant directly. The broader operator-concavity
 formulation in the following written argument is not separately a Lean
-export. The later exact Fourier constructions and quantum leading upper
-bound are also formalized; matching lower limits and the other asymptotic
-regimes retain the status detailed in the verification section.
+export. Strictness at positive capacity, the later exact Fourier and
+erasure constructions, both matching large-alphabet limits, and the
+fixed-alphabet supercritical construction are also formalized. Each further
+regime has the precise status detailed in the verification section.
 
 Define, for $t>0$,
 \[
@@ -752,12 +758,16 @@ contains the order-two formalization. All short names below have namespace
 \lean{InformationUnification.Capacity}; explicitly prefixed module names
 use the common \lean{InformationUnification} namespace.
 
-\begin{center}
-\small
-\begin{tabular}{@{}p{0.25\textwidth}p{0.51\textwidth}p{0.16\textwidth}@{}}
+\begingroup\small
+\begin{longtable}{@{}p{0.25\textwidth}p{0.51\textwidth}p{0.16\textwidth}@{}}
 \toprule
 Claim & Principal Lean export & Status\\
 \midrule
+\endfirsthead
+\toprule
+Claim & Principal Lean export & Status\\
+\midrule
+\endhead
 Global capacity certificate & \lean{balanced_maximizes_mutualInformation} & Certified\\[3pt]
 Attained information & \lean{balanced_mutualInformation} & Certified\\[3pt]
 Scalar majorant & \lean{exists_chiSquare_majorant} & Certified\\[3pt]
@@ -771,11 +781,16 @@ Ratio $5/2>2$ & \lean{zChannel_likelihood_exceeds_alphabet} & Certified\\[3pt]
 Moment $11/8$ & \lean{zChannel_orderTwo_exact} & Certified\\[3pt]
 Strict Z-channel envelope & \lean{zChannel_obeys_strict_envelope} & Certified\\[3pt]
 Full finite fractional envelope & \lean{CapacityFractional.capacity_envelope_of_optimizer} & Certified\\[3pt]
+Full fractional strictness & \lean{CapacityStrict.capacity_envelope_of_optimizer_strict} & Certified\\[3pt]
+Classical large-alphabet limits & \lean{ClassicalAsymptotics.eventual_classical_upper_bound}, \lean{ClassicalAsymptotics.eventual_classical_lower_bound_output_size} & Certified\\[3pt]
+Quantum matching lower limit & \lean{QuantumLower.eventual_quantum_lower_bound} & Certified\\[3pt]
+Fixed-alphabet supercritical construction & \lean{ClassicalSupercritical.fixed_alphabet_unbounded} & Certified\\[3pt]
 Operator-concavity formulation & Lemma~\ref{lem:all-t-concavity}; no operator export & Written proof\\[3pt]
-Matching lower limits, small-capacity and supercritical results & Parts of Theorems~\ref{thm:large-d}, \ref{thm:small-C}, \ref{thm:unbounded} & Written proofs\\
+Fixed-dimension small-capacity quantum asymptotic & \lean{QuantumSmallCapacity.eventual_quantum_upper_bound}, \lean{QuantumSmallLower.eventual_quantum_lower_bound} & Certified\\[3pt]
+Supercritical diagonal quantum embedding & Consequence of the classical family; no dedicated export & Written proof\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
+\par\endgroup
 
 The companion module \lean{InformationUnification.CapacityOptimality}
 exports \lean{balanced_of_interior_optimizer} and
@@ -805,6 +820,20 @@ both exact Stieltjes remainder representations, their integrability, a
 continuous weighted-triple comparison and the affine majorant, including
 zero likelihood ratios. This proves the full finite envelope without
 assuming the desired concavity or importing an unproved analytic bridge.
+\lean{CapacityStrict} proves that the supporting affine slope is positive
+and multiplies the unused cost budget to yield a strict gap for every
+$0<t\le1$ at positive capacity. Its final theorem accepts arbitrary global
+maximizers, including zero prior weights and unused outputs.
+
+\lean{ClassicalAsymptotics} proves the uniform leading upper bound, and
+\lean{ClassicalErasure} constructs actual global-capacity witnesses at
+exactly the specified capacity with the matching constant one. The erasure
+channel has $N$ inputs and $N+1$ outputs; the lower limit is also proved
+with normalization by $N+1$, covering a common bound on both alphabets.
+\lean{ClassicalSupercritical.fixed_alphabet_unbounded} constructs actual
+square channels on $N+1$ symbols, with strictly positive optimal priors and
+induced output laws, for every $0<C<\log N$ and $t>1$. Their moments exceed
+every threshold while capacity and alphabet size stay fixed.
 
 The quantum modules prove actual spectral likelihood laws even for singular
 average states, deriving support compatibility from positivity. They prove
@@ -814,7 +843,19 @@ order-two dimension bound and those witnesses give $Q_1(d,C)=d$ exactly.
 At zero information all nonnegative-order moments equal one.
 \lean{QuantumAsymptotics.eventual_quantum_upper_bound} proves the leading
 upper direction of Theorem~\ref{thm:large-d} uniformly over actual ensembles,
-with constant one. The matching fractional lower limit remains written.
+with constant one. \lean{QuantumLower} proves the matching lower limit
+using an entropy-solving spike spectrum, then connects it to actual
+Fourier matrices, exact Holevo capacity and Petz moments. The two sides
+therefore have the same leading constant.
+
+\lean{QuantumSmallCapacity} and \lean{QuantumSmallLower} prove both sides
+of the fixed-dimension quantum excess asymptotic in
+Theorem~\ref{thm:small-C}. The upper bound applies to all actual PSD
+ensembles at the stated information, without a capacity-optimality
+assumption. The lower family is globally capacity-achieving, including
+dimension two. The formal parameterization $C=e^{-L}$ ranges over all
+sufficiently small positive capacities. The inverse-entropy scaling of the
+exact entropy-solving mass is proved, rather than assumed.
 
 The faithful family $\rho_x=bI+(1-db)P_x$, $0<b<1/d$, has formal exact
 capacity and moment formulas. Its capacity and each fixed nonnegative-order
@@ -856,8 +897,8 @@ fix the positive exponential moments of information. At a classical
 capacity optimum, row balance turns the relative-entropy budget into
 an additional useful probability measure. Its mean likelihood is
 bounded by the smaller alphabet, even when individual ratios exceed
-that alphabet. This yields the verified complete finite family, with a stricter
-positive-capacity result at order two.
+that alphabet. This yields the verified finite alphabet envelope, with
+strictness at positive capacity throughout $0<t\le1$.
 
 In the fixed-capacity comparison, the classical leading moment loses a
 factor $\log d$, while the quantum construction loses only its
@@ -877,9 +918,8 @@ would not establish a variance theorem.
 
 Natural remaining questions are the exact fixed-$(d,C)$ classical
 supremum, its best small-capacity linear coefficient, a uniform finite
-gap below the displayed envelope, the unresolved above-order-two
-capacity range, and formal verification of the remaining matching-limit
-and supercritical arguments. These questions are separate from the
+gap below the displayed envelope and the unresolved above-order-two
+capacity range. These questions are separate from the
 certified finite family and the proved quantum constructions.
 
 \begin{thebibliography}{9}

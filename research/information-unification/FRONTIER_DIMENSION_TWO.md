@@ -7,9 +7,12 @@ development and independent checks: ChatGPT research agents.
 dimension-three-to-dimension-two reduction. It uses the established
 log-concave varentropy theorem of Fradelizi–Madiman–Wang, as well as standard
 contour and divided-difference formulas. These ingredients and their
-application below have **not** been formalized in Lean. In particular,
-`Frontier.lean` verifies selected algebraic identities for the preceding
-dimension-three reduction; it is not a formal proof of this note.
+application below have **not** been formalized in Lean. The abstract boundary
+minimum principle is now proved from the actual Frechet Hessian in
+`BoundaryMinimum.lean`, and the actual matrix dimension inequality is proved
+in `FrontierDimension.lean`. Together with the algebraic identities in
+`Frontier.lean`, these certify substantial ingredients, but not the complete
+analytic theorem in this note.
 
 The dimension-three reduction is preserved separately in
 `FRONTIER_DIMENSION_THREE.md`. The exact exceptional-block and background
@@ -17,7 +20,11 @@ spectrum reductions are in `FRONTIER_EXPLORATION.md`. This note proves the
 two-dimensional conjecture stated there, conditional only on those written
 reductions and the cited established theorems. It does not assert a closed
 elementary formula for the remaining three-parameter scalar optimization or
-attainment by a normalized pair of qubit states.
+attainment by a normalized pair of qubit states. The subsequent
+[saturation theorem](FRONTIER_SATURATION.md) proves that the internal
+contrast can use its full allowance. It turns the three-parameter supremum
+below into an attained maximum over two bounded parameters. The present
+note preserves the dimension-reduction step used by that theorem.
 
 ## 1. Statement and the remaining task
 
@@ -63,7 +70,7 @@ multiplicities before the dimension reduction.
 \[
 \boxed{\quad
 F(B,\Delta)=
-\sup_{1\le d\le2}\ \sup_{(\omega,L)\text{ satisfying }(1)}
+\sup_{1\le d\le2}\ \sup_{(\omega,L)\text{ satisfying the resource bounds}}
 \frac{\operatorname{Tr}\omega L^2}
 {\operatorname{Tr}\omega L+\operatorname{Tr}e^{\log\omega-L}-1}.
 \quad}
@@ -102,36 +109,34 @@ F_{vv}>0,\qquad
 For every affine function \(\ell\), the minimum of \(F-\ell\) on \(\Omega\) is attained on
 the boundary of \(\Omega\).
 
-**Proof.** Write \(J=F-\ell\) and let \(m\) be its global minimum, which exists by
-compactness. If one minimizer is on the boundary, the claim is proved.
-Otherwise choose an interior minimizer \((u_0,v_0)\). It satisfies \(J_v=0\).
-
-Every vertical section of the interior of a triangle is an interval.
-Because \(J_{vv}=F_{vv}>0\), the function \(J_v\) is strictly increasing on that
-interval, so it has at most one zero. The implicit function theorem
-therefore glues the zeros through \((u_0,v_0)\) into a unique \(C^1\) graph
-\(v=v(u)\) on a maximal open interval \(I\) containing \(u_0\). Set
-\(g(u)=J(u,v(u))\). The equation \(J_v=0\) gives
+**Proof.** Put \(J=F-\ell\). For \(\varepsilon>0\), consider
+\(J_\varepsilon(u,v)=J(u,v)-\varepsilon u^2\). Its Hessian determinant is
 
 \[
-g''(u)=J_{uu}-\frac{J_{uv}^2}{J_{vv}}
-=\frac{\det\operatorname{Hess}F}{F_{vv}}\le0.
+\det\operatorname{Hess}J_\varepsilon
+=\det\operatorname{Hess}F-2\varepsilon F_{vv}<0.
 \tag{4}
 \]
 
-Thus \(g\) is concave. It also satisfies \(g\ge m\) everywhere and \(g(u_0)=m\).
-A concave function with an interior global minimum is constant on its
-interval: apply the defining concavity inequality to points on opposite
-sides of \(u_0\), then vary those two points. Consequently \(g\equiv m\) on \(I\).
+An interior local minimum of a twice differentiable function has a
+positive-semidefinite Hessian and hence a nonnegative determinant.
+Consequently every global minimum of \(J_\varepsilon\), which exists by
+compactness, lies on the boundary of \(\Omega\).
 
-The graph reaches the boundary. Indeed, compactness and (3) give a positive
-lower bound for \(F_{vv}\) and a finite upper bound for \(|F_{uv}|\) on \(\Omega\).
-Hence \(v'=-F_{uv}/F_{vv}\) is bounded on \(I\). The interval \(I\) is bounded because
-\(\Omega\) is bounded. At either endpoint of \(I\), the graph therefore has a limit
-in \(\Omega\). If that limit lay in the interior, the implicit function theorem
-and uniqueness of the vertical zero would extend the graph, contradicting
-maximality. It lies on the boundary, and continuity gives \(J=m\) there.
-This proves the lemma. \(\square\)
+Let \(m_\partial=\min_{\partial\Omega}J\) and
+\(R=\max_{(u,v)\in\Omega}u^2\). The boundary is nonempty and compact, so
+both quantities exist. If \(x_\varepsilon\) is a boundary minimizer of
+\(J_\varepsilon\), then for every \(x\in\Omega\),
+
+\[
+J(x)\ge J_\varepsilon(x)
+\ge J_\varepsilon(x_\varepsilon)
+\ge m_\partial-\varepsilon R.
+\]
+
+Letting \(\varepsilon\downarrow0\) gives \(J(x)\ge m_\partial\) throughout
+\(\Omega\), proving the claim. This perturbation argument also works for
+any nonempty compact planar domain. \(\square\)
 
 Only the non-strict determinant inequality is needed. No strictness or
 equality characterization of the log-concave theorem below is assumed.
@@ -521,8 +526,10 @@ Every point of this polygon is real-rooted: it still represents the
 Hermitian matrix \(D+\eta vv^*\).
 
 Lemma 2 applies to a compact convex polygon just as to a triangle. Its
-proof uses only compactness, an interior starting point, and the fact that
-vertical sections of the interior are intervals. Hence an affine
+proof uses compactness and a negative quadratic perturbation: the
+perturbed Hessian has a strictly negative direction at every interior
+point, and its boundary minima pass to a boundary minimum of the original
+function. Hence an affine
 perturbation of \(F\) has a minimum on the polygon boundary. Such a boundary
 point has a zero weight; if all weights were positive, it would have a
 relative neighborhood inside the weight simplex and hence inside the
@@ -565,11 +572,15 @@ The complete dependency chain is:
 3. The written dimension-three argument in `FRONTIER_DIMENSION_THREE.md`,
    including its compactness, endpoint variation, and real dimension count.
 4. The contour and Genocchi–Hermite divided-difference identities, the
-   established log-concave varentropy theorem, and the explicit minimum
-   propagation argument above.
+   established log-concave varentropy theorem, and the quadratic-perturbation
+   boundary minimum argument above.
 
-Only selected algebraic and canonical-variance ingredients of this chain
-have current Lean proofs. Neither (2) nor (19) is a Lean theorem in the
+The actual matrix dimension inequality, the boundary minimum principle,
+the trace-exponential derivatives, and selected algebraic and
+canonical-variance ingredients have Lean proofs. The boundary theorem uses
+the actual Frechet Hessian of a globally $C^2$ function; the trace-exponential
+application satisfies this regularity. Neither the specialized cubic
+Hessian/varentropy interface nor (19) is a complete Lean theorem in the
 present package. This distinction must be retained in any abstract,
 manuscript, release note, or public summary.
 

@@ -66,6 +66,8 @@ The denominator is strictly positive for every nonzero \(L\). To see this, put \
 
 In an eigenbasis of \(H_t\), this is a sum of strictly positive weights times \(|L_{ij}|^2\), so strict positivity follows from \(L\ne0\). Taylor's integral remainder proves \(G>0\). For \(L=0\), both numerator and denominator vanish; that case is excluded. Its directional limits are still approached by nonzero admissible \(L\).
 
+\nolinkurl{FrontierBlocks.lean} now verifies this strict positivity directly for actual matrices, using the exact Nussbaum--Szkoła spectral remainder. It also proves the homogeneous unnormalized form, whose denominator subtracts \(\operatorname{Tr}\omega\), its invariance under positive rescaling, and the normalization of every positive block to trace one. For an actual block-diagonal pair it proves the logarithm/exponential identities and selects a normalized nonzero block whose quotient is at least the full quotient, preserving both resource widths. The subsequent varying-dimension dilution construction and complete variational equality remain written proofs.
+
 \subsubsection{Upper comparison}\label{upper-comparison}
 
 Take any normalized pair in the definition of \(F\), and set \(\omega=\rho\), \(L=\log\rho-\log\sigma\). Then \(\operatorname{Tr}e^{\log\omega-L}=1\), so \(G=D\), and
@@ -251,10 +253,10 @@ Main proved upper bound
 
 The upper column is the minimum of the two proved bounds, rounded for orientation to six decimal places; rounding is not directed and these displayed decimals are not rigorous numerical interval bounds. The JSON files retain only the numerical search outputs. All higher-dimensional random searches stayed below the best qubit block values for the tested resource pairs. Some came within about \(10^{-6}\). This is suggestive but weak evidence: the searches are finite and have no global certification.
 
-\subsection{Subsequent dimension-two closure and the remaining scalar problem}\label{subsequent-dimension-two-closure-and-the-remaining-scalar-problem}
+\subsection{Subsequent dimension-two closure and contrast saturation}\label{subsequent-dimension-two-closure-and-contrast-saturation}
 
 The former conjecture that exceptional blocks of dimensions at most two suffice now has a complete written proof. The first step reduces arbitrary dimension to at most three through endpoint stationarity, a shared polynomial, and an elementary dimension count. The second step considers the two variable coefficients of a cubic characteristic polynomial. Its trace-exponential Hessian is related to the information variance of an exponentially tilted simplex distribution. The established log-concave varentropy bound gives the required sign. A boundary minimum principle then replaces every three-dimensional block by one of dimension at most two.
 
 The complete proofs and their dependencies are in \url{FRONTIER_DIMENSION_THREE.md} and \url{FRONTIER_DIMENSION_TWO.md}. They preserve the common-background dilution construction: a two-dimensional exceptional block is not being identified with a normalized pair of qubits attaining the full frontier.
 
-This gives an exact three-variable scalar supremum for every positive finite \((B,\Delta)\). It does not give a closed elementary expression for its maximizing parameters. The numerical suggestion that the contrast spread inside the block always saturates the allowance remains a separate conjecture. Proving that would reduce the scalar optimization to two variables; it is not needed for the dimension-two theorem.
+That step gives an exact three-variable scalar supremum for every positive finite \((B,\Delta)\). The subsequent \href{FRONTIER_SATURATION.md}{saturation proof} establishes the numerical suggestion about full internal contrast. An affine-ratio coordinate moves the block to a boundary, and a projection BMV measure proves that a semidefinite boundary block is dominated by a full-width projection. The result is an attained maximum over two bounded scalar variables. A closed elementary expression for those maximizing parameters is not asserted. The numerical searches above remain exploratory records; the proof does not rely on their outputs.

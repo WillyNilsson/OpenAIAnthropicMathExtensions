@@ -17,7 +17,8 @@ A [companion argument](UNIFIED_ARGUMENT.md) expresses their shared proof
 mechanism through relative-entropy cost and distinguishes the three resource
 constraints used by the physical, classical and quantum results.
 The [claim registry](claims.json) distinguishes every principal formal
-claim from the written extensions and the remaining scalar optimization conjecture.
+claim from the written extensions. The former internal-contrast conjecture
+now has a written proof and yields a two-variable maximum.
 Priority and independent expert review remain outstanding.
 
 ## Read the papers
@@ -102,10 +103,12 @@ positive Petz-moment bounds for every $t\ge0$, and the fixed-contrast
 unbounded variance-to-information ratio for actual complex qubits.
 Lean now also proves the exact large-background leading coefficient one,
 including a uniform upper bound over all finite dimensions and matching
-actual qubits. It proves the necessity of the local coefficient
-$B\coth(B/2)$ and the actual canonical comparison $c(B)V\le W\le V$.
-The BMV entropy-to-canonical-variance step, and hence the matching local
-upper coefficient, retain their written-proof status.
+actual qubits. The exact local coefficient $B\coth(B/2)$ is formalized in
+both directions for every $B\ge0$, with value two at zero. The new proof uses actual noncommutative
+trace-exponential derivatives and a dimension-independent operator-norm
+estimate, together with the canonical comparison $c(B)V\le W\le V$.
+It does not require BMV. The sharper finite-contrast BMV branch retains its
+written-proof status.
 
 [Complete statements, proofs, channel extension and prior-art discussion](MAIN_RESULT.md)
 
@@ -151,15 +154,28 @@ positive capacity; the matching result is its leading asymptotic scale.
 **Formal scope:** the $t=1$ classical bound is proved strictly in Lean,
 including both alphabet bounds, the zero-capacity equality case and the exact
 binary witness. The complete finite family for every $0<t\le1$ is also
-formalized through explicit real Stieltjes integrals; its bound is non-strict. The theorem now starts from actual global Shannon optimality
+formalized through explicit real Stieltjes integrals, and `CapacityStrict`
+proves strictness throughout that range at positive capacity. The theorem starts from actual global Shannon optimality
 and includes deletion and reindexing of inactive inputs and unused outputs.
 The exact quantum Fourier capacity and every nonnegative-order profile are
 formalized, together with the unconditional dimension bound for arbitrary
 PSD ensembles. Consequently the quantum order-two maximum is exactly $d$
 at every $0<C\le\log d$. At zero information every moment equals one.
 The leading quantum upper asymptotic is proved with constant one, uniformly
-over actual ensembles. The fractional-order matching asymptotic and other
-limits retain their separately recorded scope in [the registry](claims.json).
+over actual ensembles. `QuantumLower` now constructs actual globally optimal
+Fourier channels with exactly the prescribed capacity and matching leading
+constant. The classical leading upper bound and the matching erasure
+construction are also formalized. At every order $t>1$, Lean also proves
+unbounded moments at exactly fixed capacity on a fixed alphabet, using
+actual channels and globally maximizing positive priors. Other limits
+have their separately recorded scope in [the registry](claims.json).
+`QuantumSmallCapacity` and `QuantumSmallLower` also close both directions
+of the fixed-dimension, vanishing-capacity quantum asymptotic, including
+dimension two and exact capacity throughout the lower family. The
+diagonal quantum embedding of the supercritical classical example remains
+a written consequence.
+
+[Detailed capacity theorem coverage and audit](CAPACITY_FORMAL_COMPLETION.md)
 
 ### 3. What the physical example means for actual observations
 
@@ -229,14 +245,23 @@ The subsequent [dimension-three proof](FRONTIER_DIMENSION_THREE.md) and
 to an exact three-parameter scalar supremum over exceptional qubit blocks.
 The last step uses the established log-concave varentropy inequality to
 control the Hessian of a cubic trace exponential. This is a complete written
-proof that survived separate internal reviews. Its complete analytic and
-dimension interfaces have not been formalized in Lean. `Frontier.lean`
-checks selected algebraic identities with that boundary explicit.
+proof that survived separate internal reviews. Its complete analytic
+chain has not been formalized in Lean. `FrontierDimension.lean`
+now proves the actual irreducible-matrix dimension bound, alongside the
+previous algebraic identities in `Frontier.lean`. `BoundaryMinimum.lean`
+proves the boundary-minimum principle from the actual Frechet Hessian by
+a negative quadratic perturbation. The specialized cubic Hessian and
+log-concave varentropy interfaces remain written.
 
-The scalar maximizer has not been solved in closed form. The additional
-suggestion that the block's internal contrast always saturates its allowance
-remains a conjecture. Numerical outputs in [exploration](exploration) are
-illustrations, with no claimed global certificates.
+The new [saturation theorem](FRONTIER_SATURATION.md) proves that the internal
+contrast can always use its full allowance. The frontier is therefore an
+explicit maximum over two bounded scalar variables, attained by an
+exceptional block and approached by the normalized dilution construction.
+Its scalar and positive-measure comparison steps are Lean-verified in
+`FrontierSaturation.lean`; its full matrix chain remains written. The
+maximizing parameters have not been expressed in a closed elementary
+formula. Numerical outputs in [exploration](exploration) are illustrations,
+with no claimed global optimization certificates.
 
 ## Evidence and formal scope
 
@@ -246,11 +271,12 @@ The verification layers are deliberately explicit:
 |---|---|
 | Written proofs | Complete physical and capacity arguments, including the BMV comparison, matching asymptotic constructions and the exact reduction of the physical frontier to exceptional qubit blocks |
 | Internal AI review | Separate derivations and adversarial readings of the two main manuscripts; no independent human review |
-| Lean library | Full finite classical envelope; actual quantum spectral laws, dimension and resource bounds; exact capacity-optimal Fourier and faithful noisy constructions; strict quantum/classical separation; sharp large-background growth, canonical comparison and finite-copy testing limit |
+| Lean library | Strict finite classical envelope; matching classical and quantum large-alphabet limits; fixed-size supercritical unboundedness; actual quantum constructions and support boundaries; exact local and large-background physical coefficients; noncommutative trace calculus; finite-copy testing; actual matrix dimension and boundary-minimum theorems |
 | Numerical diagnostics | Independent matrix reconstructions, random finite cases, capacity balance, tensor-product Helstrom checks and illustrative asymptotic examples |
 
-The BMV entropy comparison, some matching asymptotic constructions and the
-full variational frontier reductions retain their written-proof status.
+The finite-contrast BMV entropy comparison, the channel sharpness
+counterparts and the full variational frontier reductions retain their
+written-proof status.
 The exact boundaries are recorded claim by claim. [VERIFICATION.md](VERIFICATION.md)
 records the compiled declarations, recursive axiom audit, source hashes and
 fresh replay; formal correctness does not establish novelty or scientific
@@ -327,10 +353,10 @@ between integer alphabet sizes display the analytic formulas.
 
 ## Questions that remain
 
-The physical frontier now has an exact three-parameter scalar characterization
+The physical frontier now has an exact two-parameter scalar characterization
 using exceptional blocks of dimension at most two. The next mathematical
 questions are whether the scalar maximizing parameters admit a simpler
-formula, whether internal contrast always saturates the allowance, and how
+formula and how
 the boundary changes when relative information itself is fixed. Completing
 the full frontier proof and the BMV analytic interface in Lean is a separate
 formalization task. For the Rényi result, the sharp finite-alphabet classical

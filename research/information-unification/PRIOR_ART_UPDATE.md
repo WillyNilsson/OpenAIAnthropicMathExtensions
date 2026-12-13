@@ -65,7 +65,10 @@ The frontier here maximizes $V/d$ over all finite dimensions at prescribed
 $(B,\Delta)$. The written chain in `FRONTIER_EXPLORATION.md`,
 `FRONTIER_DIMENSION_THREE.md`, and `FRONTIER_DIMENSION_TWO.md` identifies it
 with an exceptional-block supremum, reduces that block to dimension at most
-two, and gives a three-parameter scalar optimization. No corresponding
+two, and gives a three-parameter scalar optimization. The subsequent
+`FRONTIER_SATURATION.md` reduces this further to an attained two-variable
+maximum using a projection BMV measure and a scalar remainder inequality.
+No corresponding
 resource-constrained extremal or dimension-reduction statement was located
 in Schmitt v1.
 
@@ -76,3 +79,24 @@ Schmitt should be included alongside the prior BMV and Nussbaum–Szkoła
 machinery. Neither this review nor the available Lean certificates settle
 mathematical priority. The complete frontier reduction also remains a
 written proof, separate from the formalized statements in this package.
+
+## Established tools in the new formal interfaces
+
+The matrix centralizer dimension inequality formalized in
+`FrontierDimension.lean` belongs to the established additive
+Deligne–Simpson/Scott-type dimension machinery. The new implementation
+derives it from the trace pairing and rank–nullity, then connects it to
+actual Hermitian eigenvalue multiplicities. This is a formalization and an
+application within the frontier proof, not a claim that the dimension
+inequality was discovered here. A primary contextual reference is W.
+Crawley-Boevey, *On matrices in prescribed conjugacy classes with no common
+invariant subspace and sum zero*, Duke Mathematical Journal **118** (2003),
+[author preprint](https://arxiv.org/abs/math/0103101).
+
+O. Heinävaara, *Tracial joint spectral measures*,
+[author preprint](https://arxiv.org/abs/2310.03227), supplies a newer
+structural route to Stahl's BMV theorem and stronger trace-derivative
+positivity results. This is relevant established representation theory,
+not an additional theorem of this package. The noncommutative Duhamel
+derivatives in `TraceExponential.lean` are likewise standard analytic
+identities whose actual-matrix formalization supports the new applications.

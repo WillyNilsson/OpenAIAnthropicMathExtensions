@@ -130,17 +130,23 @@
     },
     {
       "id": "optimal-physical-limits",
-      "statement": "The exact small-contrast upper coefficient B coth(B/2), and the stated channel counterparts of the optimal limiting regimes. Large-background state optimality and local state lower necessity are separately Lean-verified below.",
+      "statement": "The stated channel counterparts of the optimal local and large-background regimes. The exact local state coefficient for every B>=0 and large-background state optimality are separately Lean-verified below.",
       "status": "written_proof",
       "source": "MAIN_RESULT.md",
       "lean_declarations": []
     },
     {
       "id": "capacity-matching-limits-and-supercritical-orders",
-      "statement": "Matching classical large-dimension asymptotics, the quantum matching fractional-order lower asymptotic, fixed-dimension small-capacity asymptotics, and the fixed-size unboundedness construction for t>1. The finite full classical 0<t<=1 family, quantum exact Fourier profiles, leading quantum upper bound, and exact order-two quantum maximum are separately Lean-verified.",
-      "status": "written_proof",
+      "statement": "For every fixed integer d>=2 and 0<t<=1, the sharp quantum moment excess as C tends to zero is (d-1)^t(C/log(1/C))^(1-t), with leading constant one. The uniform upper bound applies to arbitrary actual normalized PSD ensembles at information C, including singular averages and zero priors, without optimality assumptions. Matching actual Fourier ensembles have exactly capacity C and a globally optimal prior. The exact entropy-solving mass and inverse-entropy scaling are proved. The parameterization C=exp(-L) covers every sufficiently small positive C.",
+      "status": "lean_verified",
       "source": "RENYI_RESOURCE_ENVELOPE.md",
-      "lean_declarations": []
+      "lean_declarations": [
+        "InformationUnification.SmallCapacity.finite_excess_bound",
+        "InformationUnification.QuantumSmallCapacity.normalizedEnvelope_tendsto",
+        "InformationUnification.QuantumSmallCapacity.eventual_quantum_upper_bound",
+        "InformationUnification.QuantumSmallLower.mass_capacity_ratio_tendsto",
+        "InformationUnification.QuantumSmallLower.eventual_quantum_lower_bound"
+      ]
     },
     {
       "id": "finite-copy-discrimination",
@@ -202,7 +208,7 @@
     },
     {
       "id": "physical-local-lower-necessity",
-      "statement": "Any coefficient valid for all actual faithful state pairs in any positive contrast neighborhood at fixed B>0 must be at least B/tanh(B/2). The matching local upper uses the separately written BMV branch.",
+      "statement": "Any coefficient valid for all actual faithful state pairs in any positive contrast neighborhood at fixed B>0 must be at least B/tanh(B/2). The matching local upper is now separately Lean-verified by an actual matrix argument that does not use BMV.",
       "status": "lean_verified",
       "source": "MAIN_RESULT.md",
       "lean_declarations": [
@@ -253,7 +259,7 @@
     },
     {
       "id": "quantum-leading-upper-asymptotic",
-      "statement": "For fixed C>0 and 0<t<=1, uniformly over actual PSD ensembles with information C, the normalized moment M_t*(log d)^(1-t)/(d^t*C^(1-t)) is eventually at most 1+epsilon for every epsilon>0. This is the upper direction; the matching fractional lower limit remains a written argument.",
+      "statement": "For fixed C>0 and 0<t<=1, uniformly over actual PSD ensembles with information C, the normalized moment M_t*(log d)^(1-t)/(d^t*C^(1-t)) is eventually at most 1+epsilon for every epsilon>0. The matching actual Fourier-channel lower limit is separately formalized.",
       "status": "lean_verified",
       "source": "RENYI_RESOURCE_ENVELOPE.md",
       "lean_declarations": [
@@ -286,7 +292,7 @@
     },
     {
       "id": "capacity-full-fractional-envelope",
-      "statement": "Every actual finite stochastic channel at every globally Shannon-maximizing prior satisfies the full finite envelope for 0<t<=1 with d=min(input count,output count). Zero prior weights, unused outputs, zero capacity and zero likelihood cells are included. The real Stieltjes representation, affine majorant, support restriction and optimizer balance are all proved. The full-family result is non-strict; positive-capacity strictness at t=1 is separately formalized.",
+      "statement": "Every actual finite stochastic channel at every globally Shannon-maximizing prior satisfies the full finite envelope for 0<t<=1 with d=min(input count,output count). Zero prior weights, unused outputs, zero capacity and zero likelihood cells are included. The real Stieltjes representation, affine majorant, support restriction and optimizer balance are all proved. Strictness at positive capacity throughout the range is separately formalized.",
       "status": "lean_verified",
       "source": "publication/capacity.tex",
       "lean_declarations": [
@@ -304,7 +310,7 @@
     },
     {
       "id": "frontier-algebraic-core",
-      "statement": "Exact noncommutative stationary commutator identities, a scalar quadratic endpoint exclusion, the arithmetic dimension implication, and the cubic-Hessian determinant algebra. Optimizer stationarity, analytic Hessian identifications, varentropy bounds and matrix dimension interfaces are explicit external proof steps; this claim does not certify the full frontier reduction.",
+      "statement": "Exact noncommutative stationary commutator identities, a scalar quadratic endpoint exclusion, the arithmetic dimension implication, and the cubic-Hessian determinant algebra. Optimizer stationarity, analytic Hessian identifications and varentropy bounds remain written steps. The actual matrix dimension inequality and boundary minimum principle are separately Lean-verified; this algebraic claim alone does not certify the full frontier reduction.",
       "status": "lean_verified",
       "source": "FRONTIER_DIMENSION_THREE.md",
       "lean_declarations": [
@@ -332,10 +338,129 @@
     },
     {
       "id": "frontier-internal-contrast-saturation",
-      "statement": "The exact three-parameter exceptional-qubit frontier can always be optimized with internal contrast spread equal to the full contrast allowance. This would reduce the scalar optimization to two parameters, but is currently only a conjecture suggested by numerical searches.",
-      "status": "conjecture",
-      "source": "FRONTIER_EXPLORATION.md",
+      "statement": "For B>0 and Delta>0, the all-dimension finite-resource frontier equals an attained maximum over two bounded scalar parameters of an exceptional qubit whose internal contrast spread is exactly the full allowance. The proof combines the preceding written qubit reduction with a fractional-linear coordinate and a projection BMV remainder comparison. Attainment is for the exceptional block; normalized states approach the value by dilution. The complete matrix chain is a written proof. B=0 has the separate kappa(Delta) formula; Delta=0 is excluded.",
+      "status": "written_proof",
+      "source": "FRONTIER_SATURATION.md",
       "lean_declarations": []
+    },
+    {
+      "id": "capacity-full-fractional-strictness",
+      "statement": "Every actual finite stochastic channel at a globally Shannon-maximizing prior of positive capacity satisfies the strict envelope for every 0<t<=1, including zero priors and unused outputs. A quantitative gap is the positive supporting slope times the unused KL-cost budget.",
+      "status": "lean_verified",
+      "source": "publication/capacity.tex",
+      "lean_declarations": [
+        "InformationUnification.CapacityStrict.capacity_envelope_of_optimizer_strict",
+        "InformationUnification.CapacityStrict.exists_fractional_gap"
+      ]
+    },
+    {
+      "id": "quantum-leading-lower-asymptotic",
+      "statement": "Actual normalized PSD Fourier states with a globally capacity-achieving uniform prior and exactly prescribed positive capacity realize the matching leading lower constant one. The entropy-solving spike spectrum, its normalized asymptotic and its connection to actual Holevo and Petz definitions are proved.",
+      "status": "lean_verified",
+      "source": "RENYI_RESOURCE_ENVELOPE.md",
+      "lean_declarations": [
+        "InformationUnification.QuantumLower.normalizedMoment_tendsto",
+        "InformationUnification.QuantumLower.actual_capacity_and_profile",
+        "InformationUnification.QuantumLower.eventual_quantum_lower_bound"
+      ]
+    },
+    {
+      "id": "classical-leading-asymptotic",
+      "statement": "For fixed C>0 and 0<t<=1, the classical leading coefficient one is proved by a uniform upper bound for all actual global optimizers and a matching actual erasure construction at exactly prescribed capacity. The lower construction has N inputs and N+1 outputs; its normalization by N+1 is separately proved, covering a common bound on both alphabets. The lower construction itself works for every t>0.",
+      "status": "lean_verified",
+      "source": "RENYI_RESOURCE_ENVELOPE.md",
+      "lean_declarations": [
+        "InformationUnification.ClassicalAsymptotics.eventual_classical_upper_bound",
+        "InformationUnification.ClassicalAsymptotics.eventual_classical_upper_bound_with_budget",
+        "InformationUnification.ClassicalAsymptotics.eventual_classical_lower_bound_output_size",
+        "InformationUnification.ClassicalErasure.eventual_classical_lower_bound"
+      ]
+    },
+    {
+      "id": "classical-supercritical-unboundedness",
+      "statement": "For every 0<C<log N and t>1, actual square channels on Option(Fin N) with a strictly positive globally maximizing prior and positive output law attain exactly capacity C and have moment above every prescribed real threshold. The alphabet size N+1 and capacity stay fixed.",
+      "status": "lean_verified",
+      "source": "RENYI_RESOURCE_ENVELOPE.md",
+      "lean_declarations": [
+        "InformationUnification.ClassicalSupercritical.fixed_alphabet_unbounded"
+      ]
+    },
+    {
+      "id": "trace-exponential-calculus",
+      "statement": "Actual noncommutative matrix exponential difference and Duhamel derivative identities, the trace gradient, second trace derivative at every Hermitian point, and the canonical curvature identity form_rho(logrho-logsigma)=W+D^2. No BMV representation is assumed in these derivative theorems.",
+      "status": "lean_verified",
+      "source": "MAIN_RESULT.md",
+      "lean_declarations": [
+        "InformationUnification.TraceExponential.exp_sub_exp_eq_integral",
+        "InformationUnification.TraceExponential.hasDerivAt_exp_affine",
+        "InformationUnification.TraceExponential.hasDerivAt_deriv_traceExp",
+        "InformationUnification.TraceExponential.form_logContrast"
+      ]
+    },
+    {
+      "id": "frontier-actual-matrix-dimension",
+      "statement": "An actual irreducible Hermitian matrix triple summing to zero, with real spectra of cardinalities at most 3,3,2, has dimension at most three. The commutator/trace-pairing dimension inequality, actual spectral multiplicity bounds, and irreducibility-to-scalar-commutant bridge are proved, not supplied as scalar hypotheses. This is a formalization of standard dimension machinery used by the frontier argument.",
+      "status": "lean_verified",
+      "source": "FRONTIER_DIMENSION_THREE.md",
+      "lean_declarations": [
+        "InformationUnification.FrontierDimension.centralizer_dimension_inequality",
+        "InformationUnification.FrontierDimension.irreducible_hermitian_triple_dimension_bound"
+      ]
+    },
+    {
+      "id": "frontier-actual-block-normalization",
+      "statement": "For actual positive-definite backgrounds and nonzero Hermitian perturbations, the exceptional trace-exponential remainder is strictly positive. Positive scaling and trace normalization preserve the quotient. Actual block-diagonal logarithm, exponential and additivity identities yield a nonzero block whose normalized faithful trace-one background has quotient at least the full quotient. Perturbation intervals and log-background widths pass to the selected block. This does not yet construct the irreducible decomposition or the varying-dimension dilution limit.",
+      "status": "lean_verified",
+      "source": "FRONTIER_EXPLORATION.md",
+      "lean_declarations": [
+        "InformationUnification.FrontierBlocks.expRemainder_positive",
+        "InformationUnification.FrontierBlocks.denominator_positive",
+        "InformationUnification.FrontierBlocks.quotient_normalizedBackground",
+        "InformationUnification.FrontierBlocks.log_blockDiagonal",
+        "InformationUnification.FrontierBlocks.exists_normalized_block_quotient_ge",
+        "InformationUnification.FrontierBlocks.blockDiagonal_component_interval",
+        "InformationUnification.FrontierBlocks.normalized_block_log_interval"
+      ]
+    },
+    {
+      "id": "frontier-saturation-scalar-core",
+      "statement": "The exponential-remainder shift, scaling and reflection inequalities, their actual positive-probability-measure quotient comparison on support [0,1] with explicit integrability and positive-denominator hypotheses, affine-ratio endpoint bound, and qubit coordinate algebra. Construction of a matrix BMV measure and the full frontier saturation theorem remain written.",
+      "status": "lean_verified",
+      "source": "FRONTIER_SATURATION.md",
+      "lean_declarations": [
+        "InformationUnification.FrontierSaturation.remainder_positive_shift",
+        "InformationUnification.FrontierSaturation.probability_shift_comparison",
+        "InformationUnification.FrontierSaturation.probability_shift_ratio",
+        "InformationUnification.FrontierSaturation.affine_ratio_endpoint_bound",
+        "InformationUnification.FrontierSaturation.coordinate_numerator"
+      ]
+    },
+    {
+      "id": "physical-exact-local-coefficient",
+      "statement": "For actual faithful normalized states in every finite dimension, with B,delta>=0 and delta exp(B+delta)<1, the operator-norm estimate (1-delta exp(B+delta))(W+D^2)<=2D gives an explicit uniform local variance coefficient. For every B>=0, every coefficient strictly above K(B) works in some positive contrast neighborhood, while every coefficient that works in any such neighborhood is at least K(B), where K(0)=2 and K(B)=B/tanh(B/2) for B>0. Actual noncommutative derivatives, canonical curvature, dimension-independent norm estimates, normalized-state transfers and the actual maximally mixed qubit endpoint are proved without BMV. The piecewise closed form is separately verified.",
+      "status": "lean_verified",
+      "source": "LOCAL_CANONICAL_BOUND.md",
+      "lean_declarations": [
+        "InformationUnification.LocalCanonical.state_local_canonical_bound",
+        "InformationUnification.LocalCanonical.state_local_variance_bound",
+        "InformationUnification.LocalCanonical.local_coefficient_uniform",
+        "InformationUnification.LocalCanonical.localCoefficient_tendsto_zero",
+        "InformationUnification.LocalCanonical.local_coefficient_sufficient",
+        "InformationUnification.LocalCanonical.exact_local_coefficient",
+        "InformationUnification.LocalEndpoint.actual_zero_background_witness",
+        "InformationUnification.LocalEndpoint.exact_local_coefficient_nonnegative",
+        "InformationUnification.LocalEndpoint.local_coefficient_closed_form"
+      ]
+    },
+    {
+      "id": "frontier-boundary-minimum",
+      "statement": "A globally C2 real function on the plane whose actual Frechet Hessian has positive yy entry and nonpositive symmetric determinant on the interior of a nonempty compact set has a global minimum on its boundary. The proof uses a negative quadratic perturbation and actual directional derivatives; no minimum principle or Hessian identification is supplied as a hypothesis. The cubic matrix trace-exponential Hessian identification is still separate.",
+      "status": "lean_verified",
+      "source": "FRONTIER_DIMENSION_TWO.md",
+      "lean_declarations": [
+        "InformationUnification.BoundaryMinimum.secondAlong_eq_hessian",
+        "InformationUnification.BoundaryMinimum.boundary_minimum"
+      ]
     }
   ]
 }
