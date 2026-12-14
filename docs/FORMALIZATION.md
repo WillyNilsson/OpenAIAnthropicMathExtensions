@@ -8,9 +8,10 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 |---|---|---|---|
 | P1 · `bell-finite-operational-completion` | completed | The actual finite Bell trace-distance minimum over all allowed channels, attained and reduced exactly to count variables. | This finite theorem does not prove the manuscript’s asymptotic analytic claims or establish novelty. |
 | P1 · `bell-finite-ppt-construction` | completed | An actual complex-linear trace-preserving channel, completely positive before and after the specified input/output partial transposes, from the explicit finite coefficient hypotheses. | This historical completed task proves the coefficient-to-channel construction. Fourier instantiation, arbitrary-channel necessity, exact error optimum and count reduction are closed by the later quantum-completion task. All asymptotic claims remain separate written interfaces. |
-| P1 · `bell-formation-analytic-closure` | available | Formalize the remaining positive-polynomial extremal approximation, potential-theory curve and exponential strong converse, using the complete operational and mean-constrained cost bridges. | Candidate vanishing-error result. Exact zero-error formulas and noisy-Bell distillation are not presented as new. The asymptotic curve and half-pair identity remain proposed written results requiring specialist review. |
+| P1 · `bell-formation-analytic-closure` | available | Formalize the remaining positive-polynomial extremal approximation and potential-theory evaluation of the explicit Bell cost curve, using the complete operational and mean-constrained cost bridges. | Candidate vanishing-error result. Exact zero-error formulas and noisy-Bell distillation are not presented as new. The asymptotic curve and half-pair identity remain proposed written results requiring specialist review. |
 | P1 · `bell-mean-operational-completion` | completed | The actual tensor-state preparation cost equals the infimum of normalized logarithms of attained exact-mean finite Fourier minima, for every p in [0,1]. | This theorem identifies costs; it does not evaluate the proposed explicit analytic curve, claim novelty certification, or provide an optimal block length. |
 | P1 · `bell-operational-realization` | handoff | Connect the finite Bell ensemble optimum to actual helper instruments, local filters and the general LOCC terminal upper bound. | The existing60-declaration ensemble theorem does not prove every physical conversion step. |
+| P1 · `bell-strong-converse-completion` | completed | For every p in [1/2,1], prove an exponential strong converse for actual CP/TP/PPT Bell preparation when the true extended-real limsup resource rate is below the actual operational cost, simultaneously in global trace distance and squared purification fidelity. | The threshold is the actual vanishing-global-error operational cost, already identified with the finite mean-cost infimum. This result does not evaluate the proposed analytic curve or half-pair point, optimize the exponential constant, certify novelty, or claim independent human review. |
 | P1 · `channel-capacity-endpoint` | completed | Capacity attainment, uniqueness of the actual optimal output and the zero-capacity endpoint. | The general positive-capacity number-field prescription remains a separate written construction. |
 | P1 · `cut-covariance-realization` | handoff | Construct actual finite quantum states realizing every stated positive definite cut covariance, with exactly the prescribed minimizing-cut lattice. | The scalar Quantile module does not prove this construction. Exact rank-one restrictions and the positive semidefinite closure must remain distinct. |
 | P1 · `general-helper-one-shot` | available | The simultaneous physical one-helper and iterated many-helper one-shot theorem. | The existing spectral estimate is a component; asymptotic conclusions need additional proofs. |
@@ -73,7 +74,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `bell-formation-asymptotic`
 
-**Missing:** Potential theory, positive-polynomial approximation, complex branch/boundary control, the analytic evaluation and strong-converse estimates. The two sharper length-dependent filtering schedules remain written quantitative refinements. Actual tensor identification, asymptotic Fourier-rate equivalence, the generic finite filtering channel and the complete qualitative mean-cost identity including endpoints and finite minimum attainment are now formalized.
+**Missing:** Potential theory, positive-polynomial approximation, complex branch/boundary control and the analytic curve evaluation. The two sharper length-dependent filtering schedules remain written quantitative refinements. Actual tensor identification, asymptotic Fourier-rate equivalence, the generic finite filtering channel and the complete qualitative mean-cost identity including endpoints and finite minimum attainment are formalized. The operational exponential strong converse in trace distance and squared purification fidelity is now proved separately at the actual cost, independently of this analytic evaluation; its clean combined verification passed and is recorded in bell-strong-converse-completion.
 
 **Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
 
@@ -85,7 +86,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `bell-asymptotic-fourier`, `bell-mean-cost`, `bell-mean-attainment`
 
-**Missing:** No remaining obligation within this exact qualitative cost identity. The potential-theory evaluation, strong converse and two sharper schedules remain separately written.
+**Missing:** No remaining obligation within this exact qualitative cost identity. The potential-theory evaluation and two sharper schedules remain separately written. The operational exponential strong converse is tracked separately in bell-strong-converse-completion.
 
 **Acceptance:** Compile actual laws, tensor states, channels, error criteria, all-length limits, endpoint laws and minimum attainment; inspect theorem types and replay the combined root from fresh imported environments.
 
@@ -106,6 +107,22 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 **Acceptance:** Prove the claimed physical success probability under the stated operation class, including zero support.
 
 **Depends on:** helper-measurement
+
+## bell-strong-converse-completion
+
+**Claims:** `bell-mean-regularity`, `bell-exponential-tilt`, `bell-binomial-tail`, `bell-count-test`, `bell-purification-fidelity`, `bell-strong-converse`
+
+**Intended result claims:** `bell-mean-regularity`, `bell-exponential-tilt`, `bell-binomial-tail`, `bell-count-test`, `bell-purification-fidelity`, `bell-strong-converse`
+
+**Missing:** No remaining obligation within the full operational exponential strong-converse theorem. The clean combined build, ordinary replay, compiled type/axiom audit and fresh imported-environment replay passed for all 1,676 public declarations. The explicit potential-theory curve and two sharper filtering schedules are separate written obligations.
+
+**Acceptance:** Compile the actual subprobability, exponential-tilt, target-tail, quantum-effect and purification-fidelity statements under the pinned project; inspect all 98 public theorem types and axioms; replay the combined root from fresh imported environments; check the p=1 pure endpoint and vacuous p=1/2 strict-subcost case against the manuscript before marking this entry completed.
+
+**Depends on:** bell-mean-operational-completion
+
+**Reservation:** [2026-12-14-bell-strong-converse](../research/tasks/2026-12-14-bell-strong-converse.json)
+
+**Evidence:** research/bell-strong-converse/verification/ROOT_VERIFICATION.json · research/bell-strong-converse/proof-freeze.json · research/bell-strong-converse/compiled-statements.json · research/bell-strong-converse/semantic-review.md · research/bell-strong-converse/HANDOFF.md · docs/theorems.md
 
 ## channel-capacity-endpoint
 
@@ -594,7 +611,7 @@ This is the complete current non-Lean claim list, including conditional results.
 
 ### PPT formation of dephased Bell states through a Fourier-norm extremal problem
 
-- `bell-formation-asymptotic` (written): Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The proposed explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. The actual tensor identity, asymptotic Fourier formulation and full qualitative mean-constrained cost identity are formalized separately. Potential theory, positive-polynomial approximation, analytic curve evaluation, exponential strong converse, and the two sharper quantitative filtering schedules remain written. Exact zero-error PPT cost is a different task; no uniform block-size convergence bound is asserted.
+- `bell-formation-asymptotic` (written): Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The proposed explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. The actual tensor identity, asymptotic Fourier formulation, full qualitative mean-constrained cost identity and exponential strong converse at the actual operational cost are formalized separately. Potential theory, positive-polynomial approximation, analytic curve evaluation and the two sharper quantitative filtering schedules remain written. Exact zero-error PPT cost is a different task; no uniform block-size convergence bound or optimal strong-converse exponent is asserted.
 
 ### A matrix envelope for PPT entanglement distillation
 

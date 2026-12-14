@@ -8,7 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-bell-strong-converse](../research/tasks/2026-12-14-bell-strong-converse.json) | active | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-strong-converse` | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
+| [2026-12-14-bell-strong-converse](../research/tasks/2026-12-14-bell-strong-converse.json) | ready | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-strong-converse` | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
 ## Results, reusable ideas and requests
@@ -17,7 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | ongoing | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
+| [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | machine-verified | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | machine-verified | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
@@ -64,21 +64,21 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Bell exponential strong converse from the operational cost
 
-**ongoing** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T19:53:57Z
+**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T20:42:46.367226Z
 
 Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve.
 
-The two other Lean workstreams were checked before this reservation: four-laboratory label construction/lower bounds and repetition covariance/tensor theory remain separate. This task will investigate a direct exponential-tilting proof of the formation strong converse from the verified mean-constrained finite infimum. The prospective route uses uniform-law mixing, interior continuity, a two-case count-tail bound and the actual quantum measurement reduction. It could remove potential theory from the strong-converse dependency chain. No new formal theorem or completed proof is asserted at this starting checkpoint. The remaining explicit analytic curve and positive-polynomial approximation are separate obligations.
+The operational exponential strong converse is fully formalized for the manuscript interval: every actual CP/TP/PPT channel sequence whose limsup resource rate is below the actual Bell formation cost has global trace distance tending to one and squared purification fidelity tending to zero exponentially. The proof uses the verified mean-constrained Fourier cost, uniform mixing, mean correction, a two-case positive exponential tilt and a physical count test. It is independent of the written analytic cost curve. The clean combined build, ordinary replay, compiled type/axiom audit and fresh imported-environment replay passed for 1,676 public declarations, including 98 additions in six modules. All 154 unit tests and local manuscript/release gates passed. Both other Lean chats were inspected before implementation and again before publication; four-laboratory and repetition work remains separate. Potential theory, the explicit half-pair value and two sharper filtering schedules remain written. The verified source update is ready for supervisor integration; hosted CI is a separate subsequent observation.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** An exponential strong converse directly from a finite mean-constrained Fourier cost. A squared-purification-fidelity bound from an actual binary effect, over all finite common ancillary dimensions.
 
-**Needs / next question:** Derive and compile a finite exponential output test bound and its actual CP/TP/PPT global-trace-distance strong converse below the operational cost, including endpoint cases. Audit theorem types and axioms, replay the combined root cleanly, review manuscript correspondence and literature, and publish source-pinned evidence preserving the two Lean specialists and the unproved analytic curve.
+**Needs / next question:** Supervisor integration of the source-pinned stacked PR and assessment of the remaining positive-polynomial approximation interface before a new external scientific edition.
 
-**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+**Limits:** The explicit analytic curve, half-pair point and two sharper quantitative schedules remain written. No optimal exponent, independent human review or exhaustive novelty determination is claimed.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Clean strict root build, ordinary replay, compiled actual types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests and all local release gates passed. The 134 exact proof inputs match the recorded audit; all 1,578 prior records remain identical. Exact receipt: research/bell-strong-converse/verification/ROOT_VERIFICATION.json. Source pinning follows publication; hosted PR CI is separate.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** The unchanged pinned root Lean 4.33.1/Mathlib project; no theorem counts or proof status imported from the two other specialists.
 
 **Observed branch:** `formalize/2026-12-14-bell-strong-converse` · **Source:** `5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f`
 

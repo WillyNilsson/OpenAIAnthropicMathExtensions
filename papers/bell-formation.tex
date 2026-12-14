@@ -56,7 +56,7 @@
 \vspace{12pt}
 {\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright PPT formation of dephased Bell states through a Fourier-norm extremal problem\par}
 \vspace{4pt}
-{\sffamily\large\color{secondary}\raggedright Finite quantum completion, asymptotic cost and an exact half-pair point\par}
+{\sffamily\large\color{secondary}\raggedright Finite quantum completion, asymptotic cost and an exponential strong converse\par}
 \vspace{10pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
 \vspace{5pt}
@@ -106,9 +106,11 @@ i.i.d.\ tensor target, the equivalence of operational and normalized-law
 asymptotic rates, and the identity between this cost and the
 mean-constrained finite-block infimum, including both endpoint laws
 and attainment of every finite-block minimum.
-The potential-theoretic evaluation, the exponential strong converse
-and the two sharper quantitative filtering schedules remain written
-proofs.
+It also proves the exponential strong converse directly at the
+operational cost, for both global trace distance and squared
+purification fidelity, without using the potential-theoretic formula.
+The explicit analytic evaluation and the two sharper quantitative
+filtering schedules remain written proofs.
 \end{abstract}
 
 \Needspace{6\baselineskip}
@@ -132,6 +134,20 @@ The logarithms are natural. Division by $\ln2$ converts the answer to
 Bell pairs per output. Rounding $M_n$ up to a power of two does not
 change a rate. The requirement concerns the full output state, including
 all correlations among its copies.
+
+We use squared fidelity in the purification convention of
+Uhlmann~\cite{U76},
+\begin{equation}
+ F_{\rm sq}(\rho,\sigma)
+ =\sup_{\substack{k\ge1,\ A,B\in\C^{d\times k}\\
+                  AA^*=\rho,\ BB^*=\sigma}}
+       |\Tr(AB^*)|^2.
+ \label{eq:fidelity-definition}
+\end{equation}
+The supremum ranges over every finite common ancillary dimension.
+For density matrices these amplitude matrices represent normalized
+purifications. Positive square roots supply witnesses, and
+Cauchy--Schwarz bounds the supremum by one.
 
 For $b>0$ and $x\ge0$, define
 \begin{align}
@@ -167,6 +183,11 @@ If $\limsup_n n^{-1}\ln M_n<C_{\PPT}(\rho_c)$, every corresponding
 output sequence has trace distance tending to one exponentially. Its
 squared fidelity with the target tends to zero exponentially.
 \end{theorem}
+
+The strong-converse part has a proof independent of the analytic
+evaluation in \eqref{eq:main}. Section~\ref{sec:strong-converse}
+proves it directly at the operational cost in
+\eqref{eq:cost-definition}, using the finite-mean characterization.
 
 The finite result is stated for arbitrary laws and therefore also
 applies to correlated targets. For $s\in\{+1,-1\}^n$ and
@@ -214,7 +235,8 @@ It includes an explicit completion of every feasible subnormalized law.
 
 Vidal, D\"ur, and Cirac computed the LOCC cost of mixtures of two Bell
 states \cite{VDC02}. Thus the LOCC benchmark for this precise family
-is already known. Rains computed the PPT distillable entanglement
+is already known. Fang's more recent treatment covers all two-qubit
+Bell-diagonal states under LOCC \cite{Fang26}. Rains computed the PPT distillable entanglement
 of maximally correlated states and developed the corresponding
 semidefinite and polynomial methods \cite{Rains01}.
 Irreversibility under PPT operations was established
@@ -248,6 +270,17 @@ cost formula for the operation class used here. We also do not invoke
 the general additivity claim for $E_\kappa$ in \cite{WW20};
 \cite{LMR25} gives a counterexample to that claim while establishing
 the corrected zero-error computation framework.
+
+Kondra, Brinster, Kampermann, Bru\ss{}, and Wyderka
+\cite{KBKBW26} establish exponential formation converses under
+completely PPT-preserving operations and exact thresholds for
+antisymmetric families. Their general fidelity bound uses a
+computable lower bound on cost. Our strong-converse argument reaches
+the full vanishing-error cost of this Bell family through its
+mean-constrained Fourier representation. The existence of exponential
+formation converses is therefore established prior work; the
+family-specific full threshold and its direct proof are the
+contributions examined here.
 
 \Needspace{6\baselineskip}
 \section{Quantum reduction and the finite linear program}
@@ -909,13 +942,15 @@ $f_m'(x)\to a_b(x)$. Tilt the probability polynomial by
  \widetilde G_m(w)=G_m(e^xw)/G_m(e^x).
 \]
 Its plus-count mean fraction tends to $p_x=1/2+a_b(x)$.
-Because $G_m(e^x)\ge1$, dilation of the imaginary axis and
+The normalizer obeys
+$m^{-1}\ln G_m(e^x)=x/2+h_b(x)+o_m(1)$. Dilation of the imaginary
+axis and
 \[
  \frac{\sqrt{1+e^{2x}|w|^2}}{\sqrt{1+|w|^2}}\le e^x
 \]
 show from \eqref{eq:weighted-bound} and
 \eqref{eq:norm-compare} that the tilted Fourier budget has
-upper rate at most $e_b+x+o_m(1)$.
+upper rate at most $e_b+x/2-h_b(x)+o_m(1)$.
 
 For $p=(1+c_b)/2\in(0,1)$, append the independent mean-correction
 signs from Theorem~\ref{thm:mean}. First choose $x>0$ small and
@@ -967,27 +1002,160 @@ $1/2-1/\pi\simeq0.1816901$.
 
 \Needspace{6\baselineskip}
 \subsection{Exponential strong converse}
+\label{sec:strong-converse}
 
-Fix a rate $R<e_b$. Choose $b'<b$ with $R<e_{b'}$ and a
-number $p_0$ strictly between $(1+c_{b'})/2$ and
-$(1+c_b)/2$. For any output, its measured subprobability $q$
-satisfies $B(q)\le M_n$. Lemma~\ref{lem:mean-bound} applies
-for all large $n$. Therefore for each $x>0$,
+This proof uses the mean-constrained characterization
+$C_{\PPT}(\rho_c)=L((1+c)/2)$ from Theorem~\ref{thm:mean}.
+It does not use the obstacle function, its explicit evaluation,
+or the positive-polynomial approximation theorem.
+
+\begin{lemma}[Mean regularity and a one-sided constraint]
+\label{lem:mean-regularity}
+For $0<p<1$ and $0\le u\le1$,
+\begin{equation}
+ L(p)\le L(u)+\frac{|p-u|\ln2}{\min(p,1-p)}.
+ \label{eq:mean-regularity}
+\end{equation}
+If $u\ge1/2$ and a normalized law $\mu$ on $n\ge1$ signs
+has $\EE_\mu J\ge nu$, then $B(\mu)\ge e^{nL(u)}$.
+Consequently, if $1/2<p<1$ and $R<L(p)$, there is
+$1/2<u<p$ with $R<L(u)$.
+\end{lemma}
+\begin{proof}
+Repeat a fixed law on $m\ge1$ signs with mean $mu$ a total of
+$k$ times and append the
+mean-correction reserve from Theorem~\ref{thm:mean}. The reserve
+length divided by $km$ tends to $|p-u|/\min(p,1-p)$, and each
+reserve sign costs at most $\ln2$. Taking $k$ to infinity removes
+the integer rounding term. Taking the infimum over the original
+blocks proves \eqref{eq:mean-regularity}.
+
+The uniform sign law has mean $n/2$ and Fourier budget one.
+Mixing it with $\mu$ lowers the mean exactly to $nu$ without
+increasing the budget, since $B(\mu)\ge1$. The definition of
+$L(u)$ gives the second assertion. Finally choose $u<p$ close
+enough that the correction term in \eqref{eq:mean-regularity}
+is smaller than $L(p)-R$. All costs here are finite real numbers:
+their lower bound is zero and their upper bound is $\ln2$.
+\end{proof}
+
+\begin{lemma}[Finite exponential-tilt bound]
+\label{lem:tilted-tail}
+Let $q\ge0$ on $n\ge1$ signs satisfy $\sum_s q_s\le1$ and
+$B(q)\le e^{nR}$. For $x>0$, $1/2\le u\le1$, $\ell\le L(u)$,
+and any real $t$,
+\begin{equation}
+ q\{J\ge nt\}\le
+ \max\left\{e^{-nx(t-u)},
+             e^{-n[\ell-R-x(1-t)]}\right\}.
+ \label{eq:tilted-tail}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $Q=\sum_s q_s e^{xJ(s)}$. If $Q=0$, positivity of the
+exponential forces $q=0$, and the result follows. Otherwise
+$\mu_s=q_s e^{xJ(s)}/Q$ is a probability law. Since
 \[
- q\{J\ge np_0\}\le
- \exp\!\left(n\left[h_{b'}(x)-x(p_0-1/2)\right]\right).
+ e^{xJ(s)}=\prod_{i=1}^n
+   \left(\frac{e^x+1}{2}+\frac{e^x-1}{2}s_i\right),
 \]
-The exponent is negative for all sufficiently small fixed $x$,
-because $h_{b'}'(0+)=c_{b'}/2$. On the target, the same event
-has probability $1-e^{-\Omega(n)}$ by the binomial tail
-bound. This event includes the test for the target support;
-its missing mass is correctly charged to failure. The
-probability difference proves $T\ge1-e^{-\Omega(n)}$.
-Fidelity is monotone under measurement, and for this binary
-test its square root is at most the sum of the square roots
-of the two small error probabilities. Squared fidelity
-therefore also vanishes exponentially. At $c=1$, choose
-any finite $b'$ with $R<e_{b'}$ and use the same test.
+and multiplication by a sign permutes the Fourier coefficients,
+the two nonnegative coefficients in each factor give
+\[
+ B(\mu)\le e^{nx}B(q)/Q.
+\]
+If $\EE_\mu J\le nu$, Jensen's inequality and the original
+subnormalization give
+\[
+ e^{-x\EE_\mu J}\le\EE_\mu e^{-xJ}
+       =\frac{\sum_s q_s}{Q}\le\frac1Q,
+ \qquad Q\le e^{nxu}.
+\]
+If $\EE_\mu J\ge nu$, Lemma~\ref{lem:mean-regularity}
+instead gives $e^{n\ell}\le B(\mu)$, so
+$Q\le e^{n(x+R-\ell)}$. In either case,
+$q\{J\ge nt\}\le e^{-nxt}Q$, which proves the bound.
+\end{proof}
+
+\begin{theorem}[Operational exponential strong converse]
+\label{thm:strong-converse}
+Fix $0\le c\le1$ and $R<C_{\PPT}(\rho_c)$. There is
+$\gamma>0$ such that every completely PPT-preserving formation
+channel with integer input rank $M\ge1$ and $n^{-1}\ln M\le R$
+satisfies, at every positive integer length $n$,
+\begin{align}
+ T\!\left(\rho_c^{\otimes n},\Lambda(\proj{\Phi_M})\right)
+    &\ge 1-2e^{-\gamma n},\nonumber\\
+ F_{\rm sq}\!\left(\rho_c^{\otimes n},\Lambda(\proj{\Phi_M})\right)
+    &\le 4e^{-\gamma n}.
+ \label{eq:strong-converse}
+\end{align}
+For any channel sequence with
+$\limsup_n n^{-1}\ln M_n<C_{\PPT}(\rho_c)$, the same conclusions
+hold for some fixed $\gamma>0$ at every sufficiently large length.
+Both assertions are formalized in Lean, including the endpoints.
+\end{theorem}
+\begin{proof}
+First suppose $p=(1+c)/2$ lies strictly between $1/2$ and one.
+Choose $u$ from Lemma~\ref{lem:mean-regularity}, set
+\[
+ \ell=L(u),\qquad t=(u+p)/2,\qquad x=(\ell-R)/2>0.
+\]
+Then $u<t<p$ and
+$\ell-R-x(1-t)=x(1+t)\ge x>0$. By
+Lemma~\ref{lem:necessity}, any actual output
+$\sigma=\Lambda(\proj{\Phi_M})$ has measured sublaw
+$q_s=\bra{\Phi_s}\sigma\ket{\Phi_s}$ satisfying the hypotheses
+of Lemma~\ref{lem:tilted-tail}. Hence
+\[
+ q\{J\ge nt\}\le e^{-\beta n},\qquad
+ \beta=\min\{x(t-u),x\}>0.
+\]
+
+The target count has law $\bin(n,p)$. For any $y>0$, its
+exponential moment gives
+\[
+ \PP_p\{J<nt\}
+   \le\left[(1-p+pe^{-y})e^{yt}\right]^n.
+\]
+The bracket equals one at $y=0$ and has derivative $t-p<0$
+there. Choose one positive $y$ for which it lies in $(0,1)$,
+and let $\gamma_0>0$ be its negative logarithm. With
+$\gamma=\min\{\beta,\gamma_0\}$, target rejection and output
+acceptance are each at most $e^{-\gamma n}$.
+
+The actual quantum test is the projection
+\[
+ E=\sum_{J(s)\ge nt}\proj{\Phi_s},\qquad 0\le E\le I.
+\]
+Its rejection outcome $I-E$ includes the entire complement of the
+Bell-sign subspace. Thus no assumption on output support or
+diagonality is needed. The probability difference gives the first
+bound in \eqref{eq:strong-converse}. For any two purifications,
+splitting their overlap with $\sqrt E$ and $\sqrt{I-E}$ and
+applying Cauchy--Schwarz gives
+\[
+ |\langle\psi_\rho,\psi_\sigma\rangle|
+ \le\sqrt{\Tr(E\rho)\Tr(E\sigma)}
+       +\sqrt{\Tr((I-E)\rho)\Tr((I-E)\sigma)}.
+\]
+Taking the supremum in \eqref{eq:fidelity-definition} yields
+\[
+ F_{\rm sq}(\rho,\sigma)
+ \le2\bigl(\Tr(E\sigma)+\Tr((I-E)\rho)\bigr),
+\]
+which proves the second bound directly.
+
+At $p=1$, Fourier inversion gives
+$q_{(+1,\ldots,+1)}\le B(q)/2^n\le M/2^n$. The one-word
+test gives $T\ge1-M/2^n$ and $F_{\rm sq}\le2M/2^n$.
+Since the endpoint cost is $\ln2$, choose $\gamma=\ln2-R$.
+At $p=1/2$, the cost is zero and $M\ge1$ makes the premise
+$n^{-1}\ln M\le R<0$ impossible. Finally, a strict limsup gap
+provides an intermediate real rate $R$ that eventually bounds
+every finite rate. The uniform finite estimates then apply at all
+sufficiently large integer lengths.
+\end{proof}
 
 \Needspace{6\baselineskip}
 \subsection{Known rates and strict separation}
@@ -1193,10 +1361,24 @@ the smaller-overhead schedule in Corollary~\ref{cor:sqrt-filter}
 remain written quantitative refinements; their generic finite
 filter, budget and error inequalities are formalized.
 
+Theorem~\ref{thm:strong-converse} is also formalized end to end.
+The new proof derives interior mean-cost regularity, the actual
+positive exponential tilt and its two-case Fourier tail bound, the
+binomial target tail, and the physical count projection. It then
+proves both inequalities for arbitrary CP/TP/PPT outputs and their
+sequence-level consequences under the literal extended-real limsup.
+The endpoint arguments cover the entire manuscript interval
+$0\le c\le1$. Squared fidelity is defined by all finite
+common-ancilla purifications; existence, boundedness and the binary
+test inequality are proved. The exported statement
+\texttt{Extensions.BellStrongConverse.operational\_strong\_converse}
+uses the actual operational cost as its threshold, without any
+potential-theory premise or output-convergence assumption.
+
 The generated evidence appendix gives the exact compiled statements.
 The finite rational checker supplies separate evidence for its
 displayed examples. These results do not formalize the remaining
-potential-theoretic evaluation or exponential strong converse.
+potential-theoretic evaluation, including the half-pair value.
 
 The proof depends on the classical maximum principle and
 boundary point lemma, elementary potential theory, and
@@ -1285,7 +1467,13 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-mean-correction}{\textbf{Exact independent mean correction and interior converse.}} \texttt{BellMeanCorrection.\allowbreak{}countMean\_\allowbreak{}product}, \texttt{BellMeanCorrection.\allowbreak{}countMean\_\allowbreak{}join}, \texttt{BellMeanCorrection.\allowbreak{}countMean\_\allowbreak{}difference\_\allowbreak{}le}, \texttt{BellMeanCorrection.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}rate}, \texttt{BellMeanCorrection.\allowbreak{}MeanBlock.\allowbreak{}rate\_\allowbreak{}nonneg}, \texttt{BellMeanCorrection.\allowbreak{}meanCost\_\allowbreak{}nonneg}, \texttt{BellMeanCorrection.\allowbreak{}correctionLength\_\allowbreak{}pos}, \texttt{BellMeanCorrection.\allowbreak{}correctionLength\_\allowbreak{}bound}, \texttt{BellMeanCorrection.\allowbreak{}correctionParameter\_\allowbreak{}mem}, \texttt{BellMeanCorrection.\allowbreak{}correctedLaw\_\allowbreak{}isLaw}, \texttt{BellMeanCorrection.\allowbreak{}correctedLaw\_\allowbreak{}mean}, \texttt{BellMeanCorrection.\allowbreak{}correctedLaw\_\allowbreak{}budget}, \texttt{BellMeanCorrection.\allowbreak{}correctedBlock\_\allowbreak{}rate\_\allowbreak{}bound}, \texttt{BellMeanCorrection.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}approx\_\allowbreak{}block}, \texttt{BellMeanCorrection.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}approximation\_\allowbreak{}rate}, \texttt{BellMeanCorrection.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}fourierCost}, \texttt{BellMeanCorrection.\allowbreak{}fourierCost\_\allowbreak{}le\_\allowbreak{}meanCost}, \texttt{BellMeanCorrection.\allowbreak{}meanCost\_\allowbreak{}eq\_\allowbreak{}fourierCost}, \texttt{BellMeanCorrection.\allowbreak{}iid\_\allowbreak{}quantumCost\_\allowbreak{}eq\_\allowbreak{}meanCost}. An actual independent product reserve corrects any normalized block to the specified interior mean. Its parameter lies in [0,1], its cost is bounded, and total variation controls the mean defect. Proves the vanishing-overhead converse for all approximating sequences and the exact interior mean-cost/Fourier/operational cost identities.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-mean-cost}{\textbf{Complete mean-cost identity including deterministic endpoints.}} \texttt{BellMeanEndpoints.\allowbreak{}pointLaw\_\allowbreak{}isLaw}, \texttt{BellMeanEndpoints.\allowbreak{}transform\_\allowbreak{}pointLaw}, \texttt{BellMeanEndpoints.\allowbreak{}budget\_\allowbreak{}pointLaw}, \texttt{BellMeanEndpoints.\allowbreak{}plusCount\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff}, \texttt{BellMeanEndpoints.\allowbreak{}plusCount\_\allowbreak{}eq\_\allowbreak{}size\_\allowbreak{}iff}, \texttt{BellMeanEndpoints.\allowbreak{}law\_\allowbreak{}eq\_\allowbreak{}pointLaw\_\allowbreak{}of\_\allowbreak{}support}, \texttt{BellMeanEndpoints.\allowbreak{}law\_\allowbreak{}eq\_\allowbreak{}pointLaw\_\allowbreak{}of\_\allowbreak{}mean\_\allowbreak{}zero}, \texttt{BellMeanEndpoints.\allowbreak{}law\_\allowbreak{}eq\_\allowbreak{}pointLaw\_\allowbreak{}of\_\allowbreak{}mean\_\allowbreak{}size}, \texttt{BellMeanEndpoints.\allowbreak{}productLaw\_\allowbreak{}zero}, \texttt{BellMeanEndpoints.\allowbreak{}productLaw\_\allowbreak{}one}, \texttt{BellMeanEndpoints.\allowbreak{}transform\_\allowbreak{}difference\_\allowbreak{}le}, \texttt{BellMeanEndpoints.\allowbreak{}transform\_\allowbreak{}abs\_\allowbreak{}lower\_\allowbreak{}of\_\allowbreak{}pointLaw}, \texttt{BellMeanEndpoints.\allowbreak{}budget\_\allowbreak{}lower\_\allowbreak{}of\_\allowbreak{}pointLaw}, \texttt{BellMeanEndpoints.\allowbreak{}upperRate\_\allowbreak{}pow\_\allowbreak{}two}, \texttt{BellMeanEndpoints.\allowbreak{}pointLaw\_\allowbreak{}approximation\_\allowbreak{}rate}, \texttt{BellMeanEndpoints.\allowbreak{}pointLaw\_\allowbreak{}fourierCost}, \texttt{BellMeanEndpoints.\allowbreak{}fourierCost\_\allowbreak{}zero}, \texttt{BellMeanEndpoints.\allowbreak{}fourierCost\_\allowbreak{}one}, \texttt{BellMeanEndpoints.\allowbreak{}meanBlock\_\allowbreak{}zero\_\allowbreak{}law}, \texttt{BellMeanEndpoints.\allowbreak{}meanBlock\_\allowbreak{}one\_\allowbreak{}law}, \texttt{BellMeanEndpoints.\allowbreak{}meanBlock\_\allowbreak{}zero\_\allowbreak{}rate}, \texttt{BellMeanEndpoints.\allowbreak{}meanBlock\_\allowbreak{}one\_\allowbreak{}rate}, \texttt{BellMeanEndpoints.\allowbreak{}meanCost\_\allowbreak{}zero}, \texttt{BellMeanEndpoints.\allowbreak{}meanCost\_\allowbreak{}one}, \texttt{BellMeanEndpoints.\allowbreak{}meanCost\_\allowbreak{}zero\_\allowbreak{}eq\_\allowbreak{}fourierCost}, \texttt{BellMeanEndpoints.\allowbreak{}meanCost\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}fourierCost}, \texttt{BellMeanEndpoints.\allowbreak{}meanCost\_\allowbreak{}eq\_\allowbreak{}fourierCost}, \texttt{BellMeanEndpoints.\allowbreak{}iid\_\allowbreak{}quantumCost\_\allowbreak{}eq\_\allowbreak{}meanCost}. Endpoint means force actual singleton laws; approximations have the proved Fourier-coefficient lower bound and exact asymptotic rate log 2. Combines those endpoints with the interior construction to prove the mean-constrained infimum equals actual normalized-law and CP/TP/PPT tensor-state costs for every 0$\le$p$\le$1. This closes the qualitative cost identity, not its potential-theory evaluation.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-mean-attainment}{\textbf{Attained finite means and the exact operational variational formula.}} \texttt{BellMeanAttainment.\allowbreak{}continuous\_\allowbreak{}countMean}, \texttt{BellMeanAttainment.\allowbreak{}meanFiber\_\allowbreak{}closed}, \texttt{BellMeanAttainment.\allowbreak{}meanFiber\_\allowbreak{}bounded}, \texttt{BellMeanAttainment.\allowbreak{}meanFiber\_\allowbreak{}compact}, \texttt{BellMeanAttainment.\allowbreak{}meanFiber\_\allowbreak{}nonempty}, \texttt{BellMeanAttainment.\allowbreak{}exists\_\allowbreak{}budget\_\allowbreak{}minimizer}, \texttt{BellMeanAttainment.\allowbreak{}exists\_\allowbreak{}rate\_\allowbreak{}minimizer}, \texttt{BellMeanAttainment.\allowbreak{}exists\_\allowbreak{}minimumBudget}, \texttt{BellMeanAttainment.\allowbreak{}minimumBudget\_\allowbreak{}ge\_\allowbreak{}one}, \texttt{BellMeanAttainment.\allowbreak{}minimumBudget\_\allowbreak{}le}, \texttt{BellMeanAttainment.\allowbreak{}minimumRate\_\allowbreak{}le}, \texttt{BellMeanAttainment.\allowbreak{}meanCost\_\allowbreak{}eq\_\allowbreak{}iInf\_\allowbreak{}minimumRate}, \texttt{BellMeanAttainment.\allowbreak{}meanCost\_\allowbreak{}eq\_\allowbreak{}iInf\_\allowbreak{}successor\_\allowbreak{}minimumRate}, \texttt{BellMeanAttainment.\allowbreak{}iid\_\allowbreak{}quantumCost\_\allowbreak{}eq\_\allowbreak{}iInf\_\allowbreak{}finite\_\allowbreak{}minimum}. The exact-mean probability fiber is compact and nonempty for p in [0,1]. Its actual Fourier budget minimum is attained, and the flattened MeanBlock infimum equals the infimum over positive lengths of log(minimumBudget)/length. The final direct theorem equates this expression with the cost of actual tensor-state preparation under actual CP/TP/PPT channels. No minimizing block length, computable convergence rate, explicit analytic curve or strong converse is asserted.
-\par\textbf{Written proof.} Vanishing-error Bell formation cost, half-pair point and strong converse.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-mean-regularity}{\textbf{Regularity and threshold separation of the actual mean cost.}} \texttt{BellMeanRegularity.\allowbreak{}uniformLaw\_\allowbreak{}budget}, \texttt{BellMeanRegularity.\allowbreak{}uniformMix\_\allowbreak{}isLaw}, \texttt{BellMeanRegularity.\allowbreak{}countMean\_\allowbreak{}uniformMix}, \texttt{BellMeanRegularity.\allowbreak{}uniformMix\_\allowbreak{}budget\_\allowbreak{}le}, \texttt{BellMeanRegularity.\allowbreak{}exists\_\allowbreak{}lower\_\allowbreak{}mean\_\allowbreak{}law}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}rate\_\allowbreak{}of\_\allowbreak{}mean\_\allowbreak{}ge}, \texttt{BellMeanRegularity.\allowbreak{}exp\_\allowbreak{}meanCost\_\allowbreak{}lower}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}mono\_\allowbreak{}above\_\allowbreak{}half}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}half}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}block\_\allowbreak{}with\_\allowbreak{}mean\_\allowbreak{}rounding}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}block\_\allowbreak{}with\_\allowbreak{}mean}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}le\_\allowbreak{}log\_\allowbreak{}two}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}ne\_\allowbreak{}top}, \texttt{BellMeanRegularity.\allowbreak{}meanCost\_\allowbreak{}ne\_\allowbreak{}bot}, \texttt{BellMeanRegularity.\allowbreak{}coe\_\allowbreak{}meanCostReal}, \texttt{BellMeanRegularity.\allowbreak{}meanCostReal\_\allowbreak{}nonneg}, \texttt{BellMeanRegularity.\allowbreak{}meanCostReal\_\allowbreak{}half}, \texttt{BellMeanRegularity.\allowbreak{}meanCostReal\_\allowbreak{}correction}, \texttt{BellMeanRegularity.\allowbreak{}exists\_\allowbreak{}lower\_\allowbreak{}mean\_\allowbreak{}threshold}. For normalized nonnegative word laws of positive length, mixing with the uniform sign law lowers any mean above one half to a specified smaller mean still at least one half, without increasing the actual Fourier budget. Derives the exponential budget lower bound from the actual mean-cost infimum, monotonicity above one half, the zero-cost half-mean endpoint, finite real cost bounds and an interior mean-correction estimate with the rounding overhead removed by actual block repetition. For 1/2<p<1 and a real rate strictly below meanCost p, produces a lower mean u in (1/2,p) with that rate still below meanCost u. No potential-theory formula is assumed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-exponential-tilt}{\textbf{Actual Fourier exponential tilting and subprobability count tails.}} \texttt{BellExponentialTilt.\allowbreak{}upperTail\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}ite}, \texttt{BellExponentialTilt.\allowbreak{}fourierBudget\_\allowbreak{}affine\_\allowbreak{}product\_\allowbreak{}le}, \texttt{BellExponentialTilt.\allowbreak{}exp\_\allowbreak{}count\_\allowbreak{}eq\_\allowbreak{}product}, \texttt{BellExponentialTilt.\allowbreak{}exp\_\allowbreak{}bit\_\allowbreak{}affine}, \texttt{BellExponentialTilt.\allowbreak{}tiltedWeight\_\allowbreak{}budget}, \texttt{BellExponentialTilt.\allowbreak{}tiltedWeight\_\allowbreak{}nonneg}, \texttt{BellExponentialTilt.\allowbreak{}tiltNormalizer\_\allowbreak{}nonneg}, \texttt{BellExponentialTilt.\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}tiltNormalizer\_\allowbreak{}eq\_\allowbreak{}zero}, \texttt{BellExponentialTilt.\allowbreak{}tiltedLaw\_\allowbreak{}isLaw}, \texttt{BellExponentialTilt.\allowbreak{}tiltedLaw\_\allowbreak{}budget}, \texttt{BellExponentialTilt.\allowbreak{}exp\_\allowbreak{}weighted\_\allowbreak{}mean\_\allowbreak{}le}, \texttt{BellExponentialTilt.\allowbreak{}tiltedLaw\_\allowbreak{}inverse\_\allowbreak{}exponential}, \texttt{BellExponentialTilt.\allowbreak{}tiltNormalizer\_\allowbreak{}le\_\allowbreak{}exp\_\allowbreak{}mean}, \texttt{BellExponentialTilt.\allowbreak{}upperTail\_\allowbreak{}le\_\allowbreak{}normalizer}, \texttt{BellExponentialTilt.\allowbreak{}tiltNormalizer\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}mean\_\allowbreak{}le}, \texttt{BellExponentialTilt.\allowbreak{}upperTail\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}mean\_\allowbreak{}le}, \texttt{BellExponentialTilt.\allowbreak{}tiltNormalizer\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}mean\_\allowbreak{}ge}, \texttt{BellExponentialTilt.\allowbreak{}upperTail\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}mean\_\allowbreak{}ge}, \texttt{BellExponentialTilt.\allowbreak{}upperTail\_\allowbreak{}le\_\allowbreak{}max}, \texttt{BellExponentialTilt.\allowbreak{}upperTail\_\allowbreak{}le\_\allowbreak{}max\_\allowbreak{}of\_\allowbreak{}budget}. Proves B(q exp(x J)) $\le$ exp(n x) B(q) from actual Walsh character multiplication and the coordinate product, for x$\ge$0. For nonnegative q of mass at most one, constructs the normalized tilted law when its normalizer is positive and handles the zero-normalizer case directly. Finite exponential Jensen and the actual mean-cost lower bound give, for n>0, x>0, u$\ge$1/2, (c:EReal)$\le$meanCost u and every real threshold t, upperTail(q,t) $\le$ max(exp(-n x (t-u)), B(q) exp(-n(c-x(1-t)))). The Fourier-budget-rate corollary is derived from this finite inequality. Missing probability mass is retained; no tail or budget conclusion is supplied as a hypothesis.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-binomial-tail}{\textbf{Exponential lower tails of the actual independent Bell target.}} \texttt{BellBinomialTail.\allowbreak{}binomialAverage\_\allowbreak{}exp}, \texttt{BellBinomialTail.\allowbreak{}productLaw\_\allowbreak{}exp\_\allowbreak{}count}, \texttt{BellBinomialTail.\allowbreak{}lowerTailBase\_\allowbreak{}pos}, \texttt{BellBinomialTail.\allowbreak{}lowerCountMass\_\allowbreak{}chernoff}, \texttt{BellBinomialTail.\allowbreak{}lowerTailBase\_\allowbreak{}deriv\_\allowbreak{}zero}, \texttt{BellBinomialTail.\allowbreak{}exists\_\allowbreak{}lowerTailBase\_\allowbreak{}lt\_\allowbreak{}one}, \texttt{BellBinomialTail.\allowbreak{}exists\_\allowbreak{}exponential\_\allowbreak{}lower\_\allowbreak{}tail}. Computes the plus-count exponential moment of the actual product law as (1-p+p exp(x))\textasciicircum{}n through the finite binomial recursion. For p in [0,1] and any threshold t<p, derives a positive Chernoff parameter from the derivative at zero and a positive exponent gamma with Pr[J<n t]$\le$exp(-gamma n) for every nonnegative integer length. Concentration is proved from the actual law rather than assumed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-count-test}{\textbf{Bell count-test projections and pure-endpoint bounds.}} \texttt{BellConverseEndpoints.\allowbreak{}event\_\allowbreak{}difference\_\allowbreak{}le\_\allowbreak{}error}, \texttt{BellConverseEndpoints.\allowbreak{}pointValue\_\allowbreak{}le\_\allowbreak{}budget\_\allowbreak{}div}, \texttt{BellConverseEndpoints.\allowbreak{}pointLaw\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellConverseEndpoints.\allowbreak{}feasible\_\allowbreak{}pointLaw\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellConverseEndpoints.\allowbreak{}operational\_\allowbreak{}pointLaw\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}nonneg}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}isHermitian}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}idempotent}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}le\_\allowbreak{}one}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}effect}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}acceptance}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}target\_\allowbreak{}acceptance}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}rejection}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}target\_\allowbreak{}rejection}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}tensor\_\allowbreak{}acceptance}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}tensor\_\allowbreak{}rejection}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}one\_\allowbreak{}tail}, \texttt{BellConverseEndpoints.\allowbreak{}lowerCountMass\_\allowbreak{}one}, \texttt{BellConverseEndpoints.\allowbreak{}traceDistance\_\allowbreak{}le\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}states}. The actual sum of Bell projectors with plus-count J$\ge$n t is a Hermitian idempotent effect for every length and real threshold. Its acceptance probability is the upper tail of the actual Born subprobability law; rejection on the product-mixture or grouped tensor target equals the strict lower-count probability. The identities retain mass outside the Bell-sign subspace. At threshold one the test is the all-plus singleton, whose probability is bounded by the actual Fourier budget divided by the word dimension; this gives the finite operational pure-target error bound. Also proves trace distance at most one for arbitrary finite normalized positive states.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-purification-fidelity}{\textbf{Squared purification fidelity and an actual quantum binary-test bound.}} \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}nonneg}, \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}le}, \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}mem}, \texttt{BellFidelity.\allowbreak{}purificationValues\_\allowbreak{}nonempty}, \texttt{BellFidelity.\allowbreak{}purificationValues\_\allowbreak{}bddAbove}, \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}le\_\allowbreak{}squaredFidelity}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}nonneg}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}le\_\allowbreak{}trace\_\allowbreak{}product}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}le\_\allowbreak{}one}, \texttt{BellFidelity.\allowbreak{}effect\_\allowbreak{}probability}, \texttt{BellFidelity.\allowbreak{}purification\_\allowbreak{}binary\_\allowbreak{}test}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}binary\_\allowbreak{}test}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}le\_\allowbreak{}twice\_\allowbreak{}test\_\allowbreak{}error}. Defines squared fidelity as the supremum of squared overlaps of actual purification amplitudes over all finite ancillary dimensions, with reindexing covering every finite ancillary space. Proves nonempty bounded purification values for positive states, nonnegativity and the trace-product upper bound. Matrix Cauchy–Schwarz and positive square-root splitting prove the binary-effect inequality. For normalized positive states rho and sigma and every effect 0$\le$E$\le$1, squaredFidelity(rho,sigma)$\le$2(Tr(E sigma)+Tr((1-E)rho)). No fidelity monotonicity theorem or scalar replacement is assumed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-strong-converse}{\textbf{Operational exponential strong converse in trace distance and squared fidelity.}} \texttt{BellStrongConverse.\allowbreak{}target\_\allowbreak{}count\_\allowbreak{}partition}, \texttt{BellStrongConverse.\allowbreak{}count\_\allowbreak{}test\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellStrongConverse.\allowbreak{}exists\_\allowbreak{}exponential\_\allowbreak{}count\_\allowbreak{}test}, \texttt{BellStrongConverse.\allowbreak{}exists\_\allowbreak{}exponential\_\allowbreak{}scalar\_\allowbreak{}error}, \texttt{BellStrongConverse.\allowbreak{}rank\_\allowbreak{}le\_\allowbreak{}exp\_\allowbreak{}rate}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}interior\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}rank\_\allowbreak{}div\_\allowbreak{}dimension\_\allowbreak{}le\_\allowbreak{}exp}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}pure\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}bound}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}limsup}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}output\_\allowbreak{}state}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}traceDistance\_\allowbreak{}le\_\allowbreak{}one}, \texttt{BellStrongConverse.\allowbreak{}exp\_\allowbreak{}neg\_\allowbreak{}length\_\allowbreak{}tendsto}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}traceDistance\_\allowbreak{}tendsto\_\allowbreak{}one}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}interior\_\allowbreak{}fidelity\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}pure\_\allowbreak{}fidelity\_\allowbreak{}bound}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}fidelity\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}bound}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}fidelity\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}limsup}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}squaredFidelity\_\allowbreak{}tendsto\_\allowbreak{}zero}. For every fixed p in [1/2,1], actual CP/TP/PPT channel sequence preparing the grouped (n+1)-copy Bell target from a rank-M\_n maximally entangled input with M\_n$\ge$1, and literal extended-real limsup log(M\_n)/(n+1) strictly below the actual vanishing-global-error quantumCost, proves a positive gamma and eventual bounds traceDistance$\ge$1-2 exp(-gamma(n+1)) and squaredFidelity$\le$4 exp(-gamma(n+1)). Gives finite uniform-rate versions and convergence to one and zero. Squared fidelity is the supremum of actual finite-purification squared overlaps. The pure endpoint p=1 is proved directly; at p=1/2 the strict subcost premise is impossible because the cost is zero and resource rates are nonnegative. No output approximation or convergence premise and no analytic evaluation of the threshold is assumed; no optimal exponent is asserted.
+\par\textbf{Written proof.} Explicit vanishing-error Bell cost curve and half-pair point.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
 See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/bell-formation.md}{reading record} for internal AI review and its limitations.
@@ -1389,6 +1577,22 @@ L.~Lami, F.~A.~Mele, and B.~Regula,
 F.~A.~Mele, S.~Sen, and L.~Lami,
 ``Cost of entanglement simplified: a single-letter formula (after all),''
 \href{https://arxiv.org/abs/2611.41528}{arXiv:2611.41528} (2026).
+
+\bibitem{KBKBW26}
+T.~V.~Kondra, R.~Brinster, H.~Kampermann, D.~Bru\ss{}, and N.~Wyderka,
+``Very strong irreversibility of quantum entanglement,''
+\href{https://arxiv.org/abs/2607.27195}{arXiv:2607.27195} (2026).
+
+\bibitem{U76}
+A.~Uhlmann,
+``The `transition probability' in the state space of a $*$-algebra,''
+\emph{Rep. Math. Phys.} \textbf{9}, 273--279 (1976).
+\href{https://doi.org/10.1016/0034-4877(76)90060-4}{doi:10.1016/0034-4877(76)90060-4}.
+
+\bibitem{Fang26}
+K.~Fang,
+``Entanglement cost of quantum depolarization,''
+\href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187} (2026).
 \end{thebibliography}
 }
 \end{document}

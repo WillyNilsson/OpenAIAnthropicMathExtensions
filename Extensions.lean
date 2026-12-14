@@ -119,6 +119,12 @@ import Extensions.BellMeanSufficiency
 import Extensions.BellMeanCorrection
 import Extensions.BellMeanEndpoints
 import Extensions.BellMeanAttainment
+import Extensions.BellMeanRegularity
+import Extensions.BellExponentialTilt
+import Extensions.BellBinomialTail
+import Extensions.BellConverseEndpoints
+import Extensions.BellFidelity
+import Extensions.BellStrongConverse
 import Extensions.PPTChannelDual
 import Extensions.PPTDistillationChannel
 import Extensions.PPTTestCompactness
