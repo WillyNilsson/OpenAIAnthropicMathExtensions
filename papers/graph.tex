@@ -2759,7 +2759,9 @@ A word flow aggregates to such a flow. In the reverse direction
 distribute each assigned mass proportionally to the original
 weights between those types. Simultaneous permutations of
 positions make the resulting row sums equal within a type,
-and likewise the column sums. Thus an optimizing rectangle
+and likewise the column sums. This preserves feasibility for
+each proposed success weight, hence the maximum weight.
+Thus an optimizing rectangle
 in \eqref{flow} can be taken to be a union of types on each
 side, by max-flow min-cut on this smaller graph.
 
@@ -2915,6 +2917,37 @@ case cannot give a gain at full dimension by \eqref{ptr}.
 The small corner in a three by three table was suggested
 by Claude Fable 5.2. The exact ratio \eqref{gain} and the
 construction for arbitrary $m$ use just that geometry.
+
+\paragraph{Which patterns give an unbounded ratio?}
+GPT-6.3 Astra suggested a sharp test for any fixed pattern
+of weights $1,q$. Suppose the $q$-cells have no perfect
+matching. Then $p_1$ is between positive constant multiples
+of $1/Z$, where $Z$ is the total weight, by uniform flow
+and the Hall rectangle. At fixed $n$, $p_n/p_1^n$ remains
+bounded as $q\to\infty$ exactly when the original table
+has an all-one rectangle of sizes $a,b$ with
+\[
+                            a^n+b^n>d^n.
+\]
+Indeed such a rectangle powers to a cut certificate.
+Conversely call a word cell rich if some coordinate has
+weight $q$. A perfect matching of rich cells gives
+$p_n Z^n\ge d^n q$. Without such a matching, Hall's
+condition supplies a rich-free rectangle $L\times R$
+with $|L|+|R|>d^n$. Its coordinate projections give
+all-one rectangles of sizes $a_i,b_i$. By the
+arithmetic-geometric mean inequality
+\[
+   |L|+|R|\le\prod_i a_i+\prod_i b_i
+                         \le\frac1n\sum_i(a_i^n+b_i^n).
+\]
+Thus some coordinate gives the required rectangle.
+At the first unbounded ratio every proper partition still
+has bounded ratio to $p_1^n$. A whole row or column of ones
+prevents an unbounded gain at every size. Otherwise both
+sides of each all-one rectangle are at most $d-1$, so the
+corner of side $d-1$ delays the first such gain as far as
+possible among patterns of this kind.
 
 \Needspace{6\baselineskip}
 \subsection{The geometric mean for arbitrary dimension}
@@ -3238,7 +3271,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
 Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the high-rank matching ensemble, a power inequality, a parity correction, a singular value estimate and a three-letter separation with a small corner. Codex derived the arbitrary group threshold, exact ratio, graph entropy identity, operational and inverse results, and Lean proofs. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/graph.md}{reading record}.
-GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, suggested the complementary-dimension argument, the auxiliary matching path, diagonal-qubit feedback extension, jump example and a filtered rank-three test. Astra and Codex both obtained the positive-table transition. Codex proved the arbitrary-support extension, general two-qubit formulas, spin-flip comparison, determinant law and the conjecture.
+GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, suggested the complementary-dimension argument, the auxiliary matching path, diagonal-qubit feedback extension, jump example, filtered rank-three test and two-weight criterion. Astra and Codex both obtained the positive-table transition. Codex proved the arbitrary-support extension, qubit formulas, spin-flip comparison, determinant law and the conjecture.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
