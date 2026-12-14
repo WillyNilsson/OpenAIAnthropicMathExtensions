@@ -602,6 +602,98 @@
         ],
         "plain_summary": "A graph formula determines the greatest average entanglement entropy obtainable by measuring a purification of a diagonal state. Lean connects this optimum to the spectral entropy of actual normalized branch densities on arbitrary finite nonempty terminal alphabets, with Schmidt representation and finite Kraus refinement. It also constructs complete helper and conditional terminal instruments realizing every supplied feasible finite flow with exact Bell success probability, including zero flow and zero entries. The full operational optimum, adaptive converse, fidelity equality and asymptotic interfaces retain written steps. For arbitrary two-qubit states the paper proves a projective Bell-pair extraction formula and a 2021 conjecture; Lean checks the ensemble statements and sharp count of exceptional outcomes, with the physical filter and general LOCC upper bound written separately. Further written results describe gains from dropping a small fraction of target dimensions and arbitrarily large separation between joint and smaller helper groupings."
       }
+    },
+    "repetition": {
+      "issue": 14,
+      "title": "Two tests at a time: positive tensor norms and separable quantum tests",
+      "short": "Two tests at a time",
+      "subtitle": "Positive tensor multiplicativity, memory and Werner-state entropy",
+      "area": "Quantum information",
+      "checks": [],
+      "claims": [
+        "positive-hs-tensor",
+        "real-test-pair-law",
+        "repetition-type-law",
+        "repetition-memory",
+        "werner-separable-entropy",
+        "repetition-sequence-rigidity",
+        "werner-scalar-algebra",
+        "werner-physical-two-copy"
+      ],
+      "internal_review_only": true,
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "parallel repetition",
+          "positive operator tensors",
+          "separability",
+          "Werner states",
+          "Lean 4"
+        ],
+        "plain_summary": "A proposed positive-operator Hilbert--Schmidt tensor theorem gives a universal half-exponent bound and an exact even-copy law for real tests. Consequences include a two-copy statistical rate, dimension-independent CEMI bounds and the separable Werner relative-entropy curve. Finite quantum and sequence components have Lean proofs; the main tensor, memory and asymptotic arguments remain written."
+      },
+      "assets": {
+        "figures/qutrit_werner_comparison.pdf": "research/quantum-publication/figures/qutrit_werner_comparison.pdf"
+      }
+    },
+    "bell-formation": {
+      "issue": 15,
+      "title": "PPT formation of dephased Bell states through a Fourier-norm extremal problem",
+      "short": "PPT formation of dephased Bell states",
+      "subtitle": "Finite quantum completion, asymptotic cost and an exact half-pair point",
+      "area": "Quantum information",
+      "checks": [
+        "bell-formation"
+      ],
+      "claims": [
+        "bell-formation-finite",
+        "bell-formation-asymptotic",
+        "bell-formation-linear-duality",
+        "bell-formation-quantum-channel"
+      ],
+      "internal_review_only": true,
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "PPT entanglement cost",
+          "dephased Bell states",
+          "Fourier norm",
+          "finite certificates",
+          "Lean 4"
+        ],
+        "plain_summary": "The proposed cost is given by an explicit extremal curve, with exactly half an input Bell pair per output at sign coherence 2/pi. The finite optimization allows off-support output states and has exact rational certificates. Lean verifies finite algebra and matrix completion components; the Fourier and potential-theoretic asymptotic proof remains written."
+      },
+      "assets": {
+        "figures/bell_cost_comparison.pdf": "research/quantum-publication/figures/bell_cost_comparison.pdf"
+      }
+    },
+    "ppt-distillation": {
+      "issue": 16,
+      "title": "A matrix envelope for PPT entanglement distillation",
+      "short": "A matrix envelope for PPT distillation",
+      "subtitle": "Computability, fidelity exponents and a probability-boosting theorem",
+      "area": "Quantum information",
+      "checks": [],
+      "claims": [
+        "ppt-matrix-envelope",
+        "ppt-probability-boost",
+        "ppt-distillation-computability"
+      ],
+      "internal_review_only": true,
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "PPT distillation",
+          "computability",
+          "matrix envelope",
+          "strong converse",
+          "complex analysis"
+        ],
+        "plain_summary": "A proposed matrix-envelope characterization supplies effective upper bounds on PPT distillable entanglement. Written analytic approximation and probability-boosting theorems identify the fidelity exponent and yield a stopping algorithm for computable input states. No runtime guarantee or end-to-end Lean proof is claimed."
+      }
     }
   },
   "claims": {
@@ -3199,6 +3291,374 @@
         "Extensions.FlowAchievability.matching_achievable",
         "Extensions.FlowAchievability.zero_achievable",
         "Extensions.FlowAchievability.flow_achievable"
+      ]
+    },
+    "positive-hs-tensor": {
+      "title": "Positive-operator Hilbert--Schmidt tensor multiplicativity",
+      "kind": "partial",
+      "scope": "Arbitrary positive operators on any fixed finite number of finite-dimensional complex laboratories, regrouped by laboratory. The full common-subset Ramsey selection, covariance and Gram contraction proof is written; the final supermultiplicative rigidity implication has a separate Lean component.",
+      "uses": [
+        "repetition-sequence-rigidity"
+      ]
+    },
+    "real-test-pair-law": {
+      "title": "Universal half exponent and exact even-copy law for real effects",
+      "kind": "written",
+      "scope": "For any finite multipartite effect, unmodified repetition against states separable between laboratories allows arbitrary entanglement within each laboratory. The universal exponent is one half. Exact even-copy equality requires an effect real in a product basis and still optimizes over complex local inputs; arbitrary complex effects receive only the conjugate-pair bound.",
+      "uses": [
+        "positive-hs-tensor"
+      ]
+    },
+    "repetition-type-law": {
+      "title": "Constructive two-copy rate and bounded entropy remainder",
+      "kind": "written",
+      "scope": "Fixed finite real measurement, actual attainable pair-law set, exact histogram/parity handling with a bounded number of singleton columns, bounded total relative-entropy remainder and logarithmic exact-type correction. The result is a written asymptotic proof, not a consequence of finite optimizer agreement.",
+      "uses": [
+        "real-test-pair-law"
+      ]
+    },
+    "repetition-memory": {
+      "title": "Global-score memory bound and dimension-independent CEMI consequences",
+      "kind": "written",
+      "scope": "Fixed finite extensions with explicit support restrictions and regularization, rotated recovery, a positive-map resolvent, invariant spectral pinching and the four-factor trace inequality. Written global-score and limiting arguments imply the stated full-trace-norm faithfulness and regularized separable-state relative-entropy comparison. Separable measurement relative entropy is a distinct prior quantity.",
+      "uses": [
+        "real-test-pair-law"
+      ]
+    },
+    "werner-separable-entropy": {
+      "title": "Regularized relative entropy of every Werner state to the separable set",
+      "kind": "partial",
+      "scope": "Werner states in every finite local dimension d at least two, with the separable comparison set and the stated branch-switch and antisymmetric endpoints. Actual two-copy optimization has a finite Lean component; the full regularization, symmetry, convex duality and entropy correspondence remain written. This is distinct from the known PPT comparison-set formula.",
+      "uses": [
+        "repetition-type-law",
+        "werner-physical-two-copy"
+      ]
+    },
+    "bell-formation-finite": {
+      "title": "Finite PPT formation program with physical off-support completion",
+      "kind": "partial",
+      "scope": "Dephased Bell tensor powers, arbitrary target distribution on the signs, subnormalized nonnegative q, Walsh-Fourier l1 budget at most input Schmidt rank, and full global trace-distance error including mass outside equal-word support. The actual coefficient-matrix completion, CPTP completely PPT-preserving sufficiency channel and scalar dual certificate are formalized. Boolean-character/Fourier instantiation, necessity for arbitrary channels, the trace-norm computation and exact finite optimal-error equality remain written.",
+      "uses": [
+        "bell-formation-linear-duality",
+        "bell-formation-quantum-channel"
+      ]
+    },
+    "bell-formation-asymptotic": {
+      "title": "Vanishing-error Bell formation cost, half-pair point and strong converse",
+      "kind": "written",
+      "scope": "Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. Mean-to-product filtering, potential theory and asymptotic limit arguments remain written; exact zero-error PPT cost is a different task.",
+      "uses": [
+        "bell-formation-finite"
+      ]
+    },
+    "ppt-matrix-envelope": {
+      "title": "Complete matrix-envelope characterization of the PPT fidelity exponent",
+      "kind": "written",
+      "scope": "Fixed finite bipartite dimensions and all complex matrices, trace-norm cap, circular submean and positive-corner constraints. Completeness uses the new written inverse approximation, weighted d-bar estimate and Gaussian positivity proof. Pointwise positivity is not treated as operator positivity. No end-to-end Lean theorem is claimed.",
+      "uses": []
+    },
+    "ppt-probability-boost": {
+      "title": "Probability boosting with arbitrarily small rate loss",
+      "kind": "written",
+      "scope": "Actual positive test operators for PPT distillation. Subexponential overlap is converted to overlap tending to one at any fixed positive rate loss, with explicit partial-transpose norm costs, rank-deficient boundary handling and all sufficiently large block lengths. This difficult operational argument remains a proposed written proof.",
+      "uses": []
+    },
+    "ppt-distillation-computability": {
+      "title": "Computability of finite-dimensional PPT distillable entanglement",
+      "kind": "written",
+      "scope": "Known fixed finite dimensions, a density-matrix promise and an algorithm returning certified approximations to its entries. Effective upper iterates are dovetailed with achievable lower certificates until the requested positive accuracy is reached. Termination relies on the written inverse and boost results; no useful runtime, dimension-uniform convergence rate or general LOCC claim is made.",
+      "uses": [
+        "ppt-matrix-envelope",
+        "ppt-probability-boost"
+      ]
+    },
+    "quantum-matrix-foundation": {
+      "title": "Finite complex-matrix and partial-transpose foundations",
+      "kind": "lean",
+      "scope": "Complex finite-matrix trace/order, block Cauchy-Schwarz, tensor/filter identities and partial-transpose estimates. This preserved source also proves its stated PPT privacy-test and measurement bounds. The exact compiled theorem hypotheses govern each result; importing this foundation does not prove a formation or asymptotic operational theorem.",
+      "formal": [
+        "Extensions.Third.Measurement.amp_pair",
+        "Extensions.Third.Measurement.amp_ppt",
+        "Extensions.Third.Measurement.amp_split",
+        "Extensions.Third.Measurement.col_sum",
+        "Extensions.Third.Measurement.corr_joint",
+        "Extensions.Third.Measurement.crossMass_nonneg",
+        "Extensions.Third.Measurement.cross_total",
+        "Extensions.Third.Measurement.cubic",
+        "Extensions.Third.Measurement.from_parabola",
+        "Extensions.Third.Measurement.mass_smaller",
+        "Extensions.Third.Measurement.one_row",
+        "Extensions.Third.Measurement.one_third",
+        "Extensions.Third.Measurement.positive_split",
+        "Extensions.Third.Measurement.post",
+        "Extensions.Third.Measurement.pr_cycle",
+        "Extensions.Third.Measurement.pr_nonneg",
+        "Extensions.Third.Measurement.recover_joint",
+        "Extensions.Third.Measurement.recover_pr",
+        "Extensions.Third.Measurement.row_sum",
+        "Extensions.Third.Measurement.sum_tensor",
+        "Extensions.Third.Measurement.tensor_sum",
+        "Extensions.Third.Measurement.total_corr",
+        "Extensions.Third.Measurement.total_scaled",
+        "Extensions.Third.Measurement.trace_total",
+        "Extensions.Third.Measurement.unnormalized",
+        "Extensions.Third.Measurement.variational",
+        "Extensions.Third.block_cauchy",
+        "Extensions.Third.blocks",
+        "Extensions.Third.congr_le",
+        "Extensions.Third.contraction_adj",
+        "Extensions.Third.cross",
+        "Extensions.Third.cross_rev",
+        "Extensions.Third.diagonal_rev",
+        "Extensions.Third.diagonal_row",
+        "Extensions.Third.mass_cs",
+        "Extensions.Third.mass_cycle",
+        "Extensions.Third.mass_nonneg",
+        "Extensions.Third.operator_trace",
+        "Extensions.Third.positive_block",
+        "Extensions.Third.ppt_blocks",
+        "Extensions.Third.ppt_col",
+        "Extensions.Third.ppt_extract",
+        "Extensions.Third.ppt_pair",
+        "Extensions.Third.ppt_row",
+        "Extensions.Third.ppt_value",
+        "Extensions.Third.privacy",
+        "Extensions.Third.prob_nonneg",
+        "Extensions.Third.prob_total",
+        "Extensions.Third.psd_value",
+        "Extensions.Third.pt_adjoint",
+        "Extensions.Third.pt_filter",
+        "Extensions.Third.pt_twice",
+        "Extensions.Third.pullback",
+        "Extensions.Third.real_mean",
+        "Extensions.Third.rectangular",
+        "Extensions.Third.rejection",
+        "Extensions.Third.rt_pt",
+        "Extensions.Third.rt_sq",
+        "Extensions.Third.scale_budget",
+        "Extensions.Third.slice_bound",
+        "Extensions.Third.slice_weighted",
+        "Extensions.Third.sliced",
+        "Extensions.Third.sliced_trace",
+        "Extensions.Third.split",
+        "Extensions.Third.square_bound",
+        "Extensions.Third.sum_bound",
+        "Extensions.Third.sum_correct",
+        "Extensions.Third.sum_wrong",
+        "Extensions.Third.tensor_le",
+        "Extensions.Third.tr_mono",
+        "Extensions.Third.tr_nonneg",
+        "Extensions.Third.trace_cauchy",
+        "Extensions.Third.trace_move",
+        "Extensions.Third.trace_pt_adj",
+        "Extensions.Third.trace_rect",
+        "Extensions.Third.two_corners",
+        "Extensions.Third.unitary_pairs",
+        "Extensions.Third.weighted",
+        "Extensions.Third.weighted_trace"
+      ]
+    },
+    "bell-formation-linear-duality": {
+      "title": "Finite overlap dual certificate and completion-weight algebra",
+      "kind": "lean",
+      "scope": "Finite real nonnegative primal masses, explicit signed transform, nonnegative dual scalar and the displayed pointwise dual constraints. The theorem proves the overlap/error bound from these premises. Quantum output semantics and the Walsh reduction are separate.",
+      "formal": [
+        "Extensions.FormationCertificate.completion_weight",
+        "Extensions.FormationCertificate.distance_lower_bound",
+        "Extensions.FormationCertificate.min_le_penalty",
+        "Extensions.FormationCertificate.overlap_bound",
+        "Extensions.FormationCertificate.pairing_le",
+        "Extensions.FormationCertificate.pairing_transform"
+      ]
+    },
+    "repetition-sequence-rigidity": {
+      "title": "Supermultiplicative rigidity from a quantified asymptotic upper bound",
+      "kind": "lean",
+      "scope": "A positive supermultiplicative real sequence with a0=1 and a for-every-epsilon eventual logarithmic upper bound is exactly a1 to the nth power. The quantified upper bound is an explicit hypothesis, not a Lean proof of the Ramsey/covariance step.",
+      "formal": [
+        "Extensions.RepetitionBridge.multiples_lower",
+        "Extensions.RepetitionBridge.superadditive_rigidity",
+        "Extensions.RepetitionBridge.supermultiplicative_rigidity"
+      ]
+    },
+    "werner-scalar-algebra": {
+      "title": "Complex trace inequality and two-copy scalar optimization",
+      "kind": "lean",
+      "scope": "Complex finite-matrix trace versus Hilbert-Schmidt norm, affine score optimization under explicitly supplied overlap/contraction constraints, scalar branch attainment and branch-switch algebra. The scalar result alone does not assert physical state realizability.",
+      "formal": [
+        "Extensions.WernerTwoCopy.first_branch",
+        "Extensions.WernerTwoCopy.ratio_switch",
+        "Extensions.WernerTwoCopy.scalar_attained",
+        "Extensions.WernerTwoCopy.scalar_upper",
+        "Extensions.WernerTwoCopy.second_branch",
+        "Extensions.WernerTwoCopy.tilt_switch",
+        "Extensions.WernerTwoCopy.trace_hilbert_schmidt"
+      ]
+    },
+    "werner-physical-two-copy": {
+      "title": "Actual separable-state two-copy Werner optimum and all real tilts",
+      "kind": "lean",
+      "scope": "Arbitrary finite local alphabet of cardinality at least two; all complex normalized local two-column vectors and their separable density-matrix convex hull. The literal regrouped tensor score has attained maximum max(A², A²−2AB/d+B²) for A,B nonnegative. The tilted specialization is proved for every real tilt, including the nonpositive branch. Reshaping, swap contractions, endpoint vectors, positivity and normalization are proved; no scalar contraction or endpoint-realizability hypothesis remains. No all-copy, logarithmic-rate or entropy conclusion is included.",
+      "formal": [
+        "Extensions.WernerQuantum.separable_twoColumn_optimum",
+        "Extensions.WernerQuantum.tilted_optimum"
+      ]
+    },
+    "werner-quantum-support": {
+      "title": "Werner quantum representation, contractions, physical endpoints and convexity",
+      "kind": "lean",
+      "scope": "Finite complex-vector reshaping, literal swap matrices, actual quadratic-form identities, density positivity and normalization, physical product/maximally-entangled endpoint states, convex-hull extension and positive tilted sectors. These are the compiled dependencies of the finite physical optimum.",
+      "formal": [
+        "Extensions.WernerQuantum.reshape_normSq",
+        "Extensions.WernerQuantum.normSq_eq_rt",
+        "Extensions.WernerQuantum.normSq_nonneg",
+        "Extensions.WernerQuantum.normSq_transpose",
+        "Extensions.WernerQuantum.inner_trace",
+        "Extensions.WernerQuantum.overlap_transpose",
+        "Extensions.WernerQuantum.overlap_nonneg",
+        "Extensions.WernerQuantum.overlap_le_one",
+        "Extensions.WernerQuantum.marginalOne_lower",
+        "Extensions.WernerQuantum.marginalTwo_lower",
+        "Extensions.WernerQuantum.swapFirst_trace",
+        "Extensions.WernerQuantum.swapFirst_contraction",
+        "Extensions.WernerQuantum.swapSecond_contraction",
+        "Extensions.WernerQuantum.swapBoth_contraction",
+        "Extensions.WernerQuantum.productVector_normSq",
+        "Extensions.WernerQuantum.expectation_add",
+        "Extensions.WernerQuantum.expectation_sub",
+        "Extensions.WernerQuantum.expectation_real_smul",
+        "Extensions.WernerQuantum.expectation_one",
+        "Extensions.WernerQuantum.permutationMatrix_mulVec",
+        "Extensions.WernerQuantum.expectation_permutation",
+        "Extensions.WernerQuantum.twoColumnScore_expansion",
+        "Extensions.WernerQuantum.score_expansion",
+        "Extensions.WernerQuantum.score_upper",
+        "Extensions.WernerQuantum.productLetter_normalized",
+        "Extensions.WernerQuantum.score_productLetters",
+        "Extensions.WernerQuantum.normSq_real_smul",
+        "Extensions.WernerQuantum.normSq_identity",
+        "Extensions.WernerQuantum.diagonalVector_normSq",
+        "Extensions.WernerQuantum.maximallyEntangled_normalized",
+        "Extensions.WernerQuantum.maximallyEntangled_overlap",
+        "Extensions.WernerQuantum.maximallyEntangled_marginalOne",
+        "Extensions.WernerQuantum.maximallyEntangled_marginalTwo",
+        "Extensions.WernerQuantum.score_maximallyEntangled",
+        "Extensions.WernerQuantum.twoColumn_optimum",
+        "Extensions.WernerQuantum.pureDensity_posSemidef",
+        "Extensions.WernerQuantum.pureDensity_expectation",
+        "Extensions.WernerQuantum.pureDensity_trace",
+        "Extensions.WernerQuantum.separableStates_density",
+        "Extensions.WernerQuantum.separable_score_upper",
+        "Extensions.WernerQuantum.tilted_nonnegative_optimum",
+        "Extensions.WernerQuantum.antisymmetric_twoColumn_optimum",
+        "Extensions.WernerQuantum.symmetricProjector_posSemidef",
+        "Extensions.WernerQuantum.antisymmetricProjector_posSemidef",
+        "Extensions.WernerQuantum.projectors_sum",
+        "Extensions.WernerQuantum.oneColumnScore_tilted",
+        "Extensions.WernerQuantum.tiltedScore_posSemidef",
+        "Extensions.WernerQuantum.tiltedScore_le_one",
+        "Extensions.WernerQuantum.score_identicalLetter",
+        "Extensions.WernerQuantum.tilted_nonpositive_optimum"
+      ]
+    },
+    "bell-formation-quantum-channel": {
+      "title": "Actual completely PPT-preserving formation channel from a coefficient-matrix budget",
+      "kind": "lean",
+      "scope": "Finite real symmetric coefficient matrix with positive semidefinite complexification, constant nonnegative diagonal, uniform absolute row sums, subnormalized mass and entrywise absolute budget at most the positive integer resource dimension. Constructs a complex linear channel, proves trace preservation on every input matrix and complete positivity before and after the actual partial-transpose conjugation on every finite ancillary space, and proves its output on the normalized maximally entangled resource. The output retains the equal-word core and positive diagonal off-support mass; M=1 is handled by a separate constant channel. Boolean-character instantiation, necessity, the trace-distance objective and the finite optimal-error equality remain written.",
+      "formal": [
+        "Extensions.BellPPTChannel.formation_channel",
+        "Extensions.BellPPTChannel.PPTChannel.completely_positive",
+        "Extensions.BellPPTChannel.PPTChannel.transpose_completely_positive",
+        "Extensions.BellPPTChannel.PPTChannel.trace_preserving",
+        "Extensions.BellPPTChannel.PPTChannel.transpose_action"
+      ]
+    },
+    "bell-channel-matrix-support": {
+      "title": "Bell completion, Gershgorin bound, dilution and explicit Choi/Kraus foundations",
+      "kind": "lean",
+      "scope": "Actual finite complex matrices: equal-word embedding, real weighted swap blocks, positivity and trace identities, low-/high-budget completion, partial-transpose domination, input-rank domination, Gershgorin row-sum closure, normalized reject state, explicit maximally entangled projector, Choi/Kraus factorization, ancilla amplification and the constant-channel endpoint. Exact hypotheses appear in each compiled type; these results alone do not prove the full finite error optimization.",
+      "formal": [
+        "Extensions.BellCompletion.core_eq_copy",
+        "Extensions.BellCompletion.core_nonneg",
+        "Extensions.BellCompletion.equalWord_nonneg",
+        "Extensions.BellCompletion.offAbs_nonneg",
+        "Extensions.BellCompletion.swap_adjoint",
+        "Extensions.BellCompletion.swap_mul_self",
+        "Extensions.BellCompletion.one_add_swap_nonneg",
+        "Extensions.BellCompletion.one_sub_swap_nonneg",
+        "Extensions.BellCompletion.diagonal_mul_swap",
+        "Extensions.BellCompletion.swap_mul_diagonal",
+        "Extensions.BellCompletion.diagonal_commute_swap",
+        "Extensions.BellCompletion.diagonal_one_add_swap_nonneg",
+        "Extensions.BellCompletion.diagonal_one_sub_swap_nonneg",
+        "Extensions.BellCompletion.abs_diagonal_add_swap_nonneg",
+        "Extensions.BellCompletion.abs_diagonal_sub_swap_nonneg",
+        "Extensions.BellCompletion.offCoefficient_swap",
+        "Extensions.BellCompletion.offAbs_eq_diagonal",
+        "Extensions.BellCompletion.offAbs_add_offSwap_nonneg",
+        "Extensions.BellCompletion.offAbs_sub_offSwap_nonneg",
+        "Extensions.BellCompletion.pt_diagonal",
+        "Extensions.BellCompletion.pt_add",
+        "Extensions.BellCompletion.pt_sub",
+        "Extensions.BellCompletion.pt_smul",
+        "Extensions.BellCompletion.pt_core",
+        "Extensions.BellCompletion.copyWord_gram",
+        "Extensions.BellCompletion.core_le_scalar",
+        "Extensions.BellCompletion.rt_add",
+        "Extensions.BellCompletion.rt_smul",
+        "Extensions.BellCompletion.rt_equalWord",
+        "Extensions.BellCompletion.rt_core",
+        "Extensions.BellCompletion.rt_offAbs",
+        "Extensions.BellCompletion.completed_nonneg",
+        "Extensions.BellCompletion.majorant_nonneg",
+        "Extensions.BellCompletion.partialTranspose_bounds",
+        "Extensions.BellCompletion.completed_le_scaled_majorant",
+        "Extensions.BellCompletion.completed_equal_entries",
+        "Extensions.BellCompletion.completion_high",
+        "Extensions.BellCompletion.basisProjector_nonneg",
+        "Extensions.BellCompletion.rt_basisProjector",
+        "Extensions.BellCompletion.basisProjector_equal_entries",
+        "Extensions.BellCompletion.completed_one_pt_nonneg",
+        "Extensions.BellCompletion.completion_low",
+        "Extensions.BellCompletion.exists_completion",
+        "Extensions.BellCoefficient.le_scalar_of_abs_rows",
+        "Extensions.BellCoefficient.abs_rows_average",
+        "Extensions.BellCoefficient.completion_of_uniform_rows",
+        "Extensions.BellDilution.white_nonneg",
+        "Extensions.BellDilution.white_trace",
+        "Extensions.BellDilution.pt_one",
+        "Extensions.BellDilution.white_pt",
+        "Extensions.BellDilution.rt_sub",
+        "Extensions.BellDilution.reject_conditions",
+        "Extensions.BellDilution.CompletionCertificate.dilution",
+        "Extensions.BellChannelCore.factor_action",
+        "Extensions.BellChannelCore.tensor_sandwich_entry",
+        "Extensions.BellChannelCore.factor_amplify",
+        "Extensions.BellChannelCore.completely_positive",
+        "Extensions.BellChannelCore.trace_preserving",
+        "Extensions.BellChannelCore.trace_eq_one_of_nonneg",
+        "Extensions.BellChannelInput.bellVector_inner",
+        "Extensions.BellChannelInput.bell_nonneg",
+        "Extensions.BellChannelInput.bell_trace",
+        "Extensions.BellChannelInput.bell_idempotent",
+        "Extensions.BellChannelInput.one_sub_bell_nonneg",
+        "Extensions.BellChannelInput.bell_transpose",
+        "Extensions.BellChannelInput.bell_pt",
+        "Extensions.BellPPTChannel.outputTrace_add",
+        "Extensions.BellPPTChannel.outputTrace_kronecker",
+        "Extensions.BellPPTChannel.fromChoi_add",
+        "Extensions.BellPPTChannel.fromChoi_kronecker",
+        "Extensions.BellPPTChannel.pptChoi_add",
+        "Extensions.BellPPTChannel.pptChoi_kronecker",
+        "Extensions.BellPPTChannel.pptChoi_action",
+        "Extensions.BellPPTChannel.prepareChoi_nonneg",
+        "Extensions.BellPPTChannel.prepareChoi_outputTrace",
+        "Extensions.BellPPTChannel.prepareChoi_on_bell",
+        "Extensions.BellPPTChannel.prepareChoi_ppt",
+        "Extensions.BellPPTChannel.channel_of_completion_gt_one",
+        "Extensions.BellPPTChannel.completion_one_ppt",
+        "Extensions.BellPPTChannel.constantChannel_on_bell",
+        "Extensions.BellPPTChannel.channel_of_completion"
       ]
     }
   }

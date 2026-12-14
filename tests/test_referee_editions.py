@@ -1,7 +1,10 @@
 import datetime as dt
+import hashlib
 import unittest
 import json
+import tempfile
 from copy import deepcopy
+from pathlib import Path
 from unittest import mock
 from tools import editions as e
 from tools import referee as r
@@ -11,6 +14,82 @@ ENV = dict(GITHUB_REPOSITORY=r.REPO, GITHUB_REF='refs/heads/main',
            GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_RUN_ATTEMPT='1',
            GITHUB_ACTOR='WillyNilsson', GITHUB_TRIGGERING_ACTOR='WillyNilsson',
            GITHUB_SHA='a'*40, GITHUB_RUN_ID='115', MATH_KEY='sk-'+'ant-'+'0'*43)
+
+
+class PublicSourceBounds(unittest.TestCase):
+    def test_complete_index_boundary_preserves_hash_and_other_file_limits(self):
+        self.assertEqual(e.MAX_PROOF_INDEX_BYTES, 750_000)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            files = {
+                "research/registry.json": json.dumps({"papers": {"boundary": {
+                    "title": "Boundary", "claims": ["boundary"], "checks": []}}}),
+                "research/expected.json": "{}",
+                "research/upstream.json": "{}",
+                "research/review-context.json": json.dumps({"schema": 1,
+                    "as_of": "2026-12-14", "reading": {"boundary": {"status": "Test source."}},
+                    "research": {"status": {"heading": "Test", "statement": "Fixture only.",
+                        "limits": "No review claim.", "sources": [
+                            {"url": "https://arxiv.org/abs/1112.5271"}]}}}),
+                "notes/boundary.tex": "Boundary source.",
+                "papers/boundary.bib": "@misc{boundary, title = {Boundary}}",
+            }
+            for name, text in files.items():
+                path = root/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            digest = lambda path: hashlib.sha256((root/path).read_bytes()).hexdigest()
+            manifest = {"inputs": {name: digest(name) for name in files
+                                   if name.startswith("research/")},
+                        "papers": {"boundary": {"note_sha256": digest("notes/boundary.tex"),
+                            "modules": {}, "diagnostics": {},
+                            "bibliography_sha256": digest("papers/boundary.bib")}}}
+            index = root/"docs/theorems.md"
+            index.parent.mkdir()
+            marker = b'<a id="claim-boundary"></a>\nLast claim preserved.\n'
+            raw = b"x"*(e.MAX_PROOF_INDEX_BYTES-len(marker)) + marker
+
+            def save_index(content, expected=None):
+                index.write_bytes(content)
+                manifest["inputs"]["docs/theorems.md"] = (
+                    hashlib.sha256(content).hexdigest() if expected is None else expected)
+                (root/"papers/manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+            with mock.patch.object(e, "ROOT", root):
+                save_index(raw)
+                name, request = e.packet_list("boundary")[0]
+                self.assertEqual(name, "boundary")
+                self.assertEqual(json.loads(request["messages"][0]["content"])["claims"],
+                                 ["Last claim preserved."])
+                save_index(raw, "0"*64)
+                with self.assertRaisesRegex(ValueError, "Source release has changed"):
+                    e.packet_list("boundary")
+                save_index(raw+b"x")
+                with self.assertRaisesRegex(ValueError, "File size limit"):
+                    e.packet_list("boundary")
+                save_index(raw)
+                registry = root/"research/registry.json"
+                registry.write_bytes(registry.read_bytes().ljust(500_001, b" "))
+                manifest["inputs"]["research/registry.json"] = digest("research/registry.json")
+                (root/"papers/manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "File size limit"):
+                    e.packet_list("boundary")
+
+    def test_source_paths_still_reject_symlinks_and_escape(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)/"public"
+            root.mkdir()
+            source = root/"source.txt"
+            source.write_text("Public source.", encoding="utf-8")
+            link = root/"link.txt"
+            link.symlink_to(source)
+            outside = Path(directory)/"outside.txt"
+            outside.write_text("Outside source.", encoding="utf-8")
+            with mock.patch.object(e, "ROOT", root):
+                for path in (link, outside, root/".."/"outside.txt"):
+                    with self.subTest(path=path), self.assertRaisesRegex(
+                            ValueError, "Public source file required"):
+                        e.checked_text(path, limit=e.MAX_PROOF_INDEX_BYTES)
 
 
 class Editions(unittest.TestCase):
@@ -86,6 +165,27 @@ class Editions(unittest.TestCase):
         self.refs[e.slot(2)]='0'*40
         with self.assertRaises(ValueError):
             self.open()
+
+    def test_hyphenated_diagnostic_and_path_rejection(self):
+        request = e.packet_list("bell-formation")[0][1]
+        body = json.loads(request["messages"][0]["content"])
+        self.assertIn("bell-formation", body["checked_examples"])
+        book = json.loads((e.ROOT/"research/registry.json").read_text(encoding="utf-8"))
+        read_source = e.checked_text
+
+        def registry_with_diagnostic(path, *args, **kwargs):
+            if path == e.ROOT/"research/registry.json":
+                return json.dumps(book)
+            return read_source(path, *args, **kwargs)
+
+        # Isolate the path validator after the independent release-hash guard.
+        for bad in ("../tree", "/tmp/tree", "tree/other", "tree.py", "tree\n",
+                    "--tree", "", "a"*42, "trée"):
+            book["papers"]["bell-formation"]["checks"] = [bad]
+            with self.subTest(diagnostic=bad), \
+                 mock.patch.object(e, "checked_text", side_effect=registry_with_diagnostic), \
+                 self.assertRaisesRegex(ValueError, "Unexpected diagnostic"):
+                e.packet_list("bell-formation")
 
     def test_receipt_requires_complete_stream(self):
         def event(typ,**data):

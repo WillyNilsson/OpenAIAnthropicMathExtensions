@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "status": "Combined root proof gates passed. Pinned PDF generation, current release hash verification and bibliography checks passed. Final unit/coordination checks and public hosted CI are recorded separately.",
+  "toolchain": "Lean 4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "base_commit": "d46a1f3f0434c0e4d12136185bb63db344d99f40",
+  "counts": {
+    "public_registered_theorems": 964,
+    "baseline_public_theorems": 731,
+    "added_to_root": 233,
+    "reused_existing_components": 95,
+    "new_public_quantum_theorems_this_round": 138,
+    "root_modules": 97,
+    "added_modules": 11
+  },
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "local_resource_observation": {
+    "initial_wrapper_exit": 137,
+    "stage": "ordinary per-module replay with unconstrained thread count",
+    "interpretation": "Process was killed; excessive parallel imported-environment memory was the inferred cause.",
+    "recovery": "Replayed the same ordinary module checks with LEAN_NUM_THREADS=1, then ran the same root axiom audit and fresh imported-environment replay. All three returned exit code 0; proof inputs matched the prepare stamp. The harness now defaults to one verification thread and preserves all gates."
+  },
+  "gates": [
+    {
+      "command": "lake build",
+      "exit_code": 0
+    },
+    {
+      "command": "LEAN_NUM_THREADS=1 lake env leanchecker -v",
+      "exit_code": 0
+    },
+    {
+      "command": "LEAN_NUM_THREADS=1 lake env lean -DwarningAsError=true tools/Audit.lean",
+      "exit_code": 0
+    },
+    {
+      "command": "LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Extensions",
+      "exit_code": 0
+    }
+  ],
+  "boundary": "Counts are source organization, not independent discoveries or percentages of end-to-end coverage. Main tensor, memory, type/entropy, formation analytic, and general PPT computability claims retain the written/partial scopes in the registry. No independent human review."
+}

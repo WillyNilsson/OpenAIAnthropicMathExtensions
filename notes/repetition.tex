@@ -1,0 +1,2424 @@
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Dbin}{D_{\mathrm{bin}}}
+\newcommand{\ER}{E_R}
+\newcommand{\EI}{E_I}
+\newcommand{\Esq}{E_{\mathrm{sq}}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\numberwithin{theorem}{section}
+\begin{abstract}
+Let a positive operator be regarded as a tensor of local Hilbert--Schmidt
+spaces. We establish multiplicativity of its complex injective Hilbert
+norm under tensor products. The proof selects common approximately
+independent-mixture marginals by finite Ramsey theory and combines a
+universal covariance with a Gram contraction; explicit finite errors
+are retained before taking limits. Purification gives a universal
+half-exponent bound for unmodified repetition of tests on states
+separable between laboratories, allowing arbitrary entanglement within
+each laboratory. For real tests, the optimal asymptotic acceptance and
+every even power are determined by two copies. We derive an exact
+two-copy rate function for finite-outcome measurements, including a
+bounded total relative-entropy remainder, and compute the regularized
+relative entropy to the separable set for every Werner state. A separate
+memory argument, using rotated recovery, a positive-map resolvent, and
+spectral pinching, bounds the loss of mutual information by an arbitrary
+global score. It yields dimension-independent trace-norm faithfulness of
+conditional entanglement of mutual information and its comparison with
+regularized relative entropy of entanglement. Specific algebraic and
+sequence components are checked in Lean; the full mathematical
+arguments have not been independently reviewed or fully formalized.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+
+A verifier receives one register from each of several laboratories and
+applies a joint measurement. The laboratories share classical randomness
+but no entanglement. Repeating the test does not force any one laboratory
+to prepare its registers independently: its input may be entangled over
+all repetitions. This distinction prevents ordinary multiplicativity of
+the best acceptance probability. It also makes the asymptotic problem
+different from a classical independent sampling problem.
+
+We study this setting through the complex injective Hilbert norm of
+positive operator tensors. The positivity is global; the operator itself
+may be entangled between laboratories. The local vectors in the norm
+are matrices of Hilbert--Schmidt norm one. The main result,
+Theorem~\ref{tn:main}, is
+\[
+ b(\Omega\otimes\Psi)=b(\Omega)b(\Psi),\qquad
+ b(\Omega)=
+ \max_{\substack{X_i\succeq0\\\|X_i\|_2=1}}
+       \Tr\!\left(\Omega\bigotimes_iX_i\right).
+\]
+Arbitrary complex local matrix tests give the same norm. The positive
+restriction is useful in choosing optimizers, while the unrestricted
+form is essential for bounding the contractions that occur in the proof.
+
+For a positive score $Y$, write
+\[
+ h(Y)=\max_{\sigma\in\Sep}\Tr(\sigma Y),\qquad
+ h_\infty(Y)=\lim_{n\to\infty}h(Y^{\otimes n})^{1/n}.
+\]
+Throughout the paper, tensor powers are regrouped by laboratory.
+Purification gives the chain
+\[
+ h(Y)\le h_\infty(Y)\le
+ g(Y):=h(Y\otimes\overline Y)^{1/2}\le h(Y^2)^{1/2}.
+\]
+The bar denotes entrywise conjugation in a product basis, whereas $Y^2$
+denotes matrix multiplication. If $Y$ is real in a product basis, then
+$h_\infty(Y)=g(Y)$ and
+$h(Y^{\otimes 2n})=h(Y^{\otimes2})^n$. All these optimizations still use
+complex laboratory inputs.
+
+Several consequences follow. If $0\preceq M\preceq I$, $s=h(M)$, and
+$L_n$ counts the successful outcomes in $n$ repetitions, then
+\[
+ h(M^{\otimes n})\le s^{n/2},\qquad
+ \Pr\{L_n\ge nt\}\le
+ \exp\{-\tfrac n2\Dbin(t\Vert s)\}\quad(s<t\le1).
+\]
+The coefficient $1/2$ is optimal uniformly over dimension, even for
+every fixed $0<s<t\le1$. For a real finite measurement, a stronger
+measurement-specific rate is the convex conjugate of a two-copy
+logarithmic moment. Independent pairs, a bounded number of single
+columns, and a shared permutation attain the rate with bounded total
+relative-entropy error.
+
+A second argument concerns a quantum memory. For every extension
+$\theta_{AA'BB'}$ of $\rho_{AB}$ and every $Y>0$ on $AB$, it proves
+\[
+ I(AA':BB')_\theta-I(A':B')_\theta
+ \ge \Tr\rho\log Y-\log h_\infty(Y).
+\]
+This theorem is independent of the positive tensor theorem. The latter
+is used only when reducing its right side to a one-copy or two-copy
+quantity. Together the results imply
+\[
+ \EI(\rho)\ge
+ \frac18\min_{\sigma\in\Sep}\|\rho-\sigma\|_1^2,
+ \qquad
+ \EI(\rho)\ge\frac14\ER^\infty(\rho).
+\]
+The trace norm is the full trace norm, without a factor $1/2$. All
+logarithms and entropies in the paper are natural.
+
+\subsection{Relation to previous work}
+
+Failure of ordinary multiplicativity is already present in the
+Werner--Holevo channel~\cite{WH}. Montanaro's study of weak
+multiplicativity~\cite{Montanaro} identifies a universal half-exponent
+as a possibility and proves related bounds for random channels.
+The present argument establishes the corresponding universal
+separable-input bound for an arbitrary positive accepting effect.
+The independent product-test amplification of Harrow and
+Montanaro~\cite{HM} changes the verification procedure and provides a
+different route to amplification. Here the original measurement is
+repeated. These statements concern a fixed measurement on an initially
+separable submitted state; they impose no claim about arbitrary
+interactive games or laboratories with shared entanglement.
+
+Lancien and Winter~\cite{LW} develop constrained de Finetti reductions
+and dimension-dependent repetition estimates. Their Remark~4.7 asks
+for a dimension-independent trace-norm faithfulness bound for conditional
+entanglement of mutual information, and Remark~4.9 explains its
+consequence for concentration. Our order of argument is the reverse:
+the positive tensor theorem gives repetition, and the memory theorem
+turns the repeated-test bound into faithfulness. The definition and
+operational study of conditional entanglement of mutual information
+are due to Yang, Horodecki, and Wang~\cite{YHW}.
+
+The rotated recovery channels and the four-matrix trace inequality
+used here are due to Sutter, Berta, and Tomamichel~\cite{SBT}.
+Berta and Tomamichel~\cite[Theorem 9]{BT} already connect these tools
+to conditional entanglement of mutual information, bounding it by one
+half of a regularized relative entropy with \emph{separable
+measurements}. That measurement restriction matters: it is separate
+from requiring separable comparison states. Our memory theorem permits
+an arbitrary global positive score, paid for through $h_\infty(Y)$.
+The resolvent and its invariant spectral pinching are the additional
+steps in this argument.
+
+The finite one-copy and two-copy antisymmetric quantities are prior
+results; see Zhu, Chen, and Hayashi~\cite[Proposition 21]{ZCH}.
+Christandl, Schuch, and Winter~\cite{CSW} give the antisymmetric
+extension used below to upper-bound squashed entanglement. Audenaert,
+Eisert, Jan\'e, Plenio, Virmani, and De Moor~\cite{AEJ} compute the
+regularized Werner relative entropy against the \emph{PPT} set.
+Our comparison set is the separable set. The resulting formula agrees
+with the PPT curve on an initial interval and has a strictly larger
+curved branch near the antisymmetric endpoint in dimensions above two.
+
+Dilley, Chang, Larson, and Chitambar~\cite{DCLC25} study one-copy
+and two-copy nonmultiplicativity of the product-state support function
+for orthogonally invariant states and mixtures of singlets. They also
+exhibit violations for a restriction to real product vectors. Our
+positive Hilbert--Schmidt tensor norm is a different optimization, and
+the real-effect repetition statement continues to optimize over complex
+local inputs. Their examples are therefore relevant benchmarks, not a
+prior proof or a counterexample to the theorem stated here.
+
+A recent manuscript of Ximing Wang~\cite{Wang}, dated 7 December 2026,
+addresses exact tensor powers of the qutrit determinant and the
+Werner--Holevo output operator norm, including odd lengths in that
+dimension. Its use of a common reference for many selected local
+marginals informed the investigation leading to the tensor argument
+here. We acknowledge that direct precursor. The theorem below treats
+arbitrary positive operator tensors and arbitrary finite local
+dimensions. Wang's manuscript, like the present one, is a research
+manuscript rather than an independently certified result.
+
+The literature search and internal review underlying this revision
+were conducted on 14 December 2026. They did not identify a prior
+statement of the full positive operator tensor theorem. This does not
+establish priority. The claims and proofs below are presented for
+independent mathematical review, with the formalization boundary
+specified in Section~\ref{sec:verification}.
+
+\subsection{Conventions and proof organization}
+
+All Hilbert spaces are finite dimensional and complex unless a real
+restriction is stated explicitly. For $m$ laboratories,
+$\Sep(H_1:\cdots:H_m)$ is the compact convex set of fully separable
+density operators. Its linear support function is attained on a pure
+product state. A product basis is fixed when conjugation or
+vectorization is used. Vectorization uses ordinary matrix entries;
+a local change of this basis does not affect the norms.
+
+For states $\rho,\sigma$,
+\[
+ D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma)
+\]
+when $\supp\rho\subseteq\supp\sigma$, and is $+\infty$ otherwise.
+We use the continuous endpoint conventions for classical relative
+entropy and write
+\[
+ \Dbin(p\Vert q)=p\log\frac pq+(1-p)\log\frac{1-p}{1-q}.
+\]
+The relative entropy of entanglement is
+$\ER(\rho)=\min_{\sigma\in\Sep}D(\rho\Vert\sigma)$, and
+$\ER^\infty(\rho)=\lim_n\ER(\rho^{\otimes n})/n$; the limit exists
+by subadditivity.
+
+Section~\ref{tn:mainsection} gives the tensor proof, including a finite
+error estimate before any limits. Section~\ref{sec:tests} derives
+operational bounds and sharpness. Section~\ref{sec:memory} proves the
+independent memory theorem and its entropy consequences.
+Section~\ref{sec:statistics} proves the exact rate for real finite
+measurements with a bounded remainder. Section~\ref{sec:werner}
+applies it to symmetric states and computes the entire Werner curve.
+The appendices give a real-input counterexample, the second-order
+testing extension, and the conjugate-pair version for complex
+measurements.
+
+\section{The positive operator tensor theorem}
+\label{tn:mainsection}
+
+All Hilbert spaces in this section are finite dimensional and complex. Fix a
+number $m$ of laboratories and nonzero spaces $H_1,\ldots,H_m$, of dimensions
+$d_1,\ldots,d_m$. Tensor products of several inputs are always regrouped by
+laboratory. Thus the $i$th test matrix for $n$ copies acts on $H_i^{\otimes n}$,
+and may contain arbitrary correlations among those $n$ sites.
+
+For a positive semidefinite operator $\Omega$ on $\bigotimes_i H_i$, define
+\begin{equation}
+ b(\Omega)=\max_{X_i\succeq0,\ \|X_i\|_2=1}
+       \operatorname{Tr}\!\left(\Omega\bigotimes_{i=1}^m X_i\right).
+ \label{tn:defb}
+\end{equation}
+Here $\|X\|_2=(\operatorname{Tr}X^*X)^{1/2}$ is the Hilbert--Schmidt norm.
+The operator $\Omega$ is not required to be separable. The restriction to
+positive test matrices can be removed: $b(\Omega)$ is the complex injective
+Hilbert tensor norm of $\Omega$, regarded as a vector in
+$\bigotimes_i\mathcal L(H_i)$ with its local Hilbert--Schmidt inner products.
+Indeed, for $X=\bigotimes_i X_i$, the polar decomposition and
+Cauchy--Schwarz give
+\begin{equation}
+ |\operatorname{Tr}\Omega X|^2
+ \le \operatorname{Tr}(\Omega|X|)\,
+          \operatorname{Tr}(\Omega|X^*|).
+ \label{tn:polar}
+\end{equation}
+Both absolute values factor over the laboratories, and each local
+Hilbert--Schmidt norm is unchanged. For example, writing $X=U|X|$, apply
+Hilbert--Schmidt Cauchy--Schwarz to
+$|X|^{1/2}\sqrt\Omega$ and $|X|^{1/2}U^*\sqrt\Omega$.
+Compactness guarantees an optimizer in \eqref{tn:defb}. If $\Omega\ne0$,
+the choice $X_i=I/\sqrt{d_i}$ shows that $b(\Omega)>0$.
+
+\begin{theorem}[Multiplicativity for positive operator tensors]
+\label{tn:main}
+If $\Omega$ and $\Psi$ are positive semidefinite operator tensors with the
+same number of laboratories, with local dimensions allowed to differ, then
+\[
+                  b(\Omega\otimes\Psi)=b(\Omega)b(\Psi).
+\]
+In particular $b(\Omega^{\otimes n})=b(\Omega)^n$ for every integer $n\ge1$.
+\end{theorem}
+
+The proof uses finite Ramsey theory only to obtain sufficiently large
+systems at fixed block size. It does not impose permutation symmetry on
+the optimizing matrices. The order of parameters is explicit below:
+first the number of sites tends to infinity at fixed block size and fixed
+number of selected blocks, then the number of blocks tends to infinity,
+and finally the block size tends to infinity. The final statement is an
+exact equality at every finite power.
+
+\subsection{A uniform selection lemma without permutation symmetry}
+
+\begin{lemma}[Common approximately independent-mixture marginals]
+\label{tn:selection}
+Fix $r\ge2$, a finite list of finite-dimensional one-site spaces $K_i$,
+and $\eta>0$. There is an integer $N$ such that, for every $n\ge N$ and
+every list of states $\rho_i$ on $K_i^{\otimes n}$, one can select the same
+ordered set $S$ of $r$ distinct positions for all $i$ such that
+\[
+ \left\|(\rho_i)_S-\int\sigma^{\otimes r}\,d\mu_i(\sigma)\right\|_1
+ \le\eta\qquad\text{for every }i.
+\]
+The probability measures $\mu_i$ may differ. The threshold $N$ is uniform
+over the input states, at the fixed dimensions, $r$, and $\eta$.
+\end{lemma}
+
+\begin{proof}
+Choose for each $K_i$ a finite informationally complete POVM
+$E^{(i)}=(E^{(i)}_a)_{a=1}^{q_i}$. Its measurement map has a linear left
+inverse on Hermitian matrices, which can be written
+$x\mapsto\sum_a x_a F^{(i)}_a$. Put
+$\kappa_i=\max_a\|F^{(i)}_a\|_1$. On $r$ sites the corresponding
+reconstruction map has norm at most $\kappa_i^r$ from classical
+$\ell_1$ to trace norm. Existence of such a POVM is elementary: for a
+traceless Hermitian spanning family with operator norms at most one,
+rescaled effects $I+H_a$ and $I-H_a$ give a finite positive measurement
+spanning all Hermitian matrices. The one-dimensional case is immediate.
+
+Fix an integer $\ell\ge2$ and $\delta>0$. Take finite trace-norm nets of
+the $r$-site and two-site state spaces, using radius $\delta/2$, for every
+$i$. Color each $r$-element subset of positions by the tuple of net
+cells containing its marginals, listed in increasing original order.
+Color two-element subsets in the same way. Two applications of finite
+Ramsey theory give, for all sufficiently large $n$, an ordered subset of
+$r\ell$ positions on which all the $r$-site marginals are pairwise within
+$\delta$, and all the two-site marginals are pairwise within $\delta$,
+simultaneously for all $i$. There are finitely many colors, depending
+only on the fixed parameters, so the resulting threshold is uniform.
+
+For one family suppress $i$, and conceptually measure $E$ at each of
+these $r\ell$ positions. Divide the positions into $r$ successive blocks
+of length $\ell$; let $V_j$ be the empirical probability vector of the
+outcomes in block $j$. For any $j\ne1$, the same-outcome probabilities at
+distinct pairs of sites differ by at most $\delta$. Expanding the square
+and treating repeated positions separately therefore gives
+\begin{equation}
+ \mathbb E\|V_j-V_1\|_2^2\le 2/\ell+4\delta=:e.
+ \label{tn:freqvariance}
+\end{equation}
+Only events in which the two outcomes are equal enter this calculation,
+so increasing-order homogeneity suffices; no symmetry of an ordered
+two-site density is assumed.
+
+Set $W=\mathbb E[V_2\mid V_1]$. This is the measurement probability
+vector of a genuine one-site quantum state: condition the state of the
+second block on the first block's classical frequency, and average its
+one-site conditional marginals. Measurements on disjoint factors commute,
+so this conditional-state description agrees with the joint measurement
+experiment. Jensen's inequality gives
+$\mathbb E\|W-V_1\|_2^2\le e$. The triangle inequality in squared norm
+and \eqref{tn:freqvariance} give
+$\mathbb E\|V_j-W\|_2^2\le4e$ for every $j$.
+Consequently
+\[
+ \mathbb E\|V_j-W\|_1\le2\sqrt{q e}.
+\]
+
+Independently choose one uniform position from each of the $r$ blocks.
+The resulting outcome law is $\mathbb E[V_1\otimes\cdots\otimes V_r]$.
+Telescoping products of probability vectors shows that its $\ell_1$
+distance from $\mathbb E[W^{\otimes r}]$ is at most
+$2r\sqrt{q e}$. The latter law is the measurement of a convex mixture
+of $r$ identical one-site density matrices. Reconstruction yields a
+trace-norm bound $2r\kappa^r\sqrt{q e}$ for the averaged selected
+quantum marginal. Every individual ordered $r$-site marginal in the
+Ramsey subset is within $\delta$ of that average. Thus every such
+marginal is within
+\begin{equation}
+       \delta+2r\kappa^r\sqrt{q}\sqrt{2/\ell+4\delta}
+       \label{tn:selectionerror}
+\end{equation}
+of a mixture of tensor powers. Choose $\ell$ large and then $\delta$
+small to make \eqref{tn:selectionerror} at most $\eta$ for every one of
+the finitely many families, before invoking the finite Ramsey threshold.
+Any common $r$ positions in the resulting subset prove the claim.
+\end{proof}
+
+\subsection{A central covariance with polynomial domination cost}
+
+\begin{lemma}[Universal covariance]
+\label{tn:covariance}
+For $d,k\ge1$, set
+$C_{d,k}=\binom{k+d^2-1}{d^2-1}$. There is a strictly positive real
+symmetric density $D_{d,k}$ on $(\mathbb C^d)^{\otimes k}$ such that,
+for every one-site density $\sigma$,
+\begin{align}
+ \sigma^{\otimes k}&\preceq C_{d,k}D_{d,k},
+ \label{tn:covdom}\\[-2pt]
+ D_{d,k}^{1/2}&\preceq\sqrt{C_{d,k}}
+            \int(\sqrt\sigma)^{\otimes k}\,d\nu_d(\sigma).
+ \label{tn:covsqrt}
+\end{align}
+Here $\nu_d$ is the distribution of the reduced density of a Haar random
+unit vector in $\mathbb C^d\otimes\mathbb C^d$.
+Moreover $D_{d,k}$ commutes with every $\sigma^{\otimes k}$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pi_{\mathrm{sym}}$ be the orthogonal projection onto
+$\operatorname{Sym}^k(\mathbb C^d\otimes\mathbb C^d)$, whose rank is
+$C_{d,k}$. Define $D_{d,k}$ by taking the partial trace of
+$\Pi_{\mathrm{sym}}/C_{d,k}$ over the second member of each of the $k$
+pairs. A unit purification $u$ of $\sigma$ satisfies
+$[u]^{\otimes k}\preceq\Pi_{\mathrm{sym}}$; partial trace proves
+\eqref{tn:covdom}. In particular $D_{d,k}\succeq I/(C_{d,k}d^k)>0$.
+
+The Haar moment identity gives
+$D_{d,k}=\int\sigma^{\otimes k}\,d\nu_d(\sigma)$.
+For explicit conventions, if $U_\pi$ permutes the $k$ physical tensor
+factors, then
+\begin{equation}
+ D_{d,k}=\frac{1}{k!C_{d,k}}
+             \sum_{\pi\in S_k}d^{\#\mathrm{cycles}(\pi)}U_\pi.
+ \label{tn:covpermutation}
+\end{equation}
+This matrix is real and symmetric, because the coefficient of $\pi$
+equals that of $\pi^{-1}$. Every $U_\pi$ commutes with
+$\sigma^{\otimes k}$, giving the asserted commutation.
+
+Simultaneous diagonalization of $D=D_{d,k}$ and
+$A=\sigma^{\otimes k}$ turns $A\preceq C_{d,k}D$ into the scalar
+inequality $\sqrt a\ge a/(\sqrt{C_{d,k}}\sqrt d)$ at each joint
+eigenvalue. Therefore
+\[
+       (\sqrt\sigma)^{\otimes k}
+       \succeq C_{d,k}^{-1/2}\sigma^{\otimes k}D^{-1/2}.
+\]
+Integration, using the displayed Haar average, proves
+\eqref{tn:covsqrt}. The Haar moment identity used here is the usual
+normalized symmetric-projector identity; see, for example,
+Lancien--Winter~\cite[Section 2.1]{LW}.
+\end{proof}
+
+For the remainder of the proof fix $k$, and abbreviate
+$C_i=C_{d_i,k}$, $D_i=D_{d_i,k}$, $J_i=D_i^{-1/2}$,
+$D=\bigotimes_iD_i$, and $J=\bigotimes_iJ_i$.
+If $T$ purifies $\Omega$ on an additional space $R$, without normalizing
+$\operatorname{Tr}\Omega$, and $t=T^{\otimes k}$, then
+\begin{equation}
+ \langle t,(D^{1/2}\otimes I_{R^{\otimes k}})t\rangle
+ =\operatorname{Tr}(\Omega^{\otimes k}D^{1/2})
+ \le b(\Omega)^k\prod_i\sqrt{C_i}.
+ \label{tn:prefactor}
+\end{equation}
+To see this, tensor \eqref{tn:covsqrt} over $i$, take the positive trace
+against $\Omega^{\otimes k}$, and integrate. Each integrated product
+has the form $\bigotimes_i(\sqrt{\sigma_i})^{\otimes k}$, so its trace
+is $[\operatorname{Tr}\Omega\bigotimes_i\sqrt{\sigma_i}]^k$, which is
+at most $b(\Omega)^k$. Each $\sqrt{\sigma_i}$ has Hilbert--Schmidt
+norm one. Allowing complex positive matrices in \eqref{tn:defb} is
+essential at this point, even when $\Omega$ has real entries.
+
+\subsection{A finite estimate from disjoint blocks}
+
+Put $a_n=b(\Omega^{\otimes n})$, with $a_0=1$, and assume
+$\Omega\ne0$. Let $X_i\succeq0$ be optimizers of local
+Hilbert--Schmidt norm one for $a_n$, and write $X=\bigotimes_iX_i$.
+Use the ordinary matrix entries to vectorize $X_i$, giving a unit vector
+on $n$ paired row--column sites of dimension $d_i^2$.
+
+Fix $L\ge2$. Suppose the common selection in
+Lemma~\ref{tn:selection}, with $r=kL$, has trace-norm error at most
+$\eta$ for these vectorized states. Divide its $kL$ positions into
+$L$ disjoint ordered blocks of $k$ positions. For each block $S$ define
+\[
+ V_S z=(X^{1/2}\otimes I_{R^{\otimes n}})
+              (z_S\otimes T^{\otimes(n-k)}_{S^c}),
+\]
+where all tensor factors are placed back in their original positions.
+Every $V_St$ is the same vector, of squared norm $a_n$.
+Writing $\overline V=L^{-1}\sum_SV_S$ and
+$J'=J\otimes I_{R^{\otimes k}}$, Hilbert--Schmidt domination of the
+operator norm yields
+\begin{align}
+ a_n=\|\overline Vt\|^2
+ &\le\langle t,(J')^{-1}t\rangle
+               \operatorname{Tr}(J'\overline V^*\overline V)
+ \nonumber\\
+ &=\langle t,(J')^{-1}t\rangle\,
+       L^{-2}\sum_{S,S'}\operatorname{Tr}(J'V_S^*V_{S'}).
+ \label{tn:gram}
+\end{align}
+Indeed apply $\|Az\|\le\|A\|_2\|z\|$ with
+$A=\overline V(J')^{1/2}$ and $z=(J')^{-1/2}t$.
+
+For distinct blocks $S,S'$, use physical multi-indices $a,b,u$ for
+$S,S',(S\cup S')^c$, respectively, each including every laboratory.
+A direct contraction of the purification indices gives
+\begin{equation}
+ \operatorname{Tr}(J'V_S^*V_{S'})
+ =\sum_{a,b,u,a',b',u'}J_{b'a}
+       (\Omega^{\otimes k})_{a'b}
+       (\Omega^{\otimes(n-2k)})_{u'u}
+       X_{abu,a'b'u'}.
+ \label{tn:cross}
+\end{equation}
+On the common complement the two purifications contract to
+$\Omega^{\otimes(n-2k)}$. On the two selected blocks the identity in
+$J'$ equates their auxiliary indices; the sum is
+$\sum_e t_{a'e}\overline{t_{be}}=(\Omega^{\otimes k})_{a'b}$.
+Thus \eqref{tn:cross} uses $\Omega$, with exactly the displayed index
+order; no partial transpose or entrywise conjugation is substituted.
+
+Contract the row coordinates in $S$ with the column coordinates in $S'$:
+\[
+       Z_{bu,a'u'}=\sum_{a,b'}J_{b'a}X_{abu,a'b'u'}.
+\]
+The matrix $Z$ factors as $\bigotimes_iZ_i$. Its remaining contraction
+is $\operatorname{Tr}(\Omega^{\otimes(n-k)}Z)$, whose absolute value
+is bounded by $a_{n-k}\prod_i\|Z_i\|_2$ using \eqref{tn:polar}.
+The matrices $Z_i$ need not be Hermitian or positive.
+
+The number $\|Z_i\|_2^2$ is the expectation of the rank-one operator
+$[\operatorname{vec}(J_i)]$ in the marginal of
+$[\operatorname{vec}(X_i)]$ on the selected row coordinates of $S$
+and column coordinates of $S'$. Real symmetry of $J_i$ makes the
+vectorization transpose convention immaterial. Because $S$ and $S'$
+are disjoint, this marginal is within trace norm $\eta$ of a mixture of
+\[
+                \sigma_{\rm row}^{\otimes k}
+                           \otimes\sigma_{\rm col}^{\otimes k}.
+\]
+Here the row and column densities come from the corresponding members of
+a single one-site state on the paired coordinate space; no independence
+between those two members within a paired site is assumed. The product
+in the last display arises because they were retained from disjoint
+paired sites.
+By \eqref{tn:covdom} each tensor in this mixture is bounded above by
+$C_i^2D_i\otimes D_i$. Moreover
+\[
+ \langle\operatorname{vec}(J_i),
+       (D_i\otimes D_i)\operatorname{vec}(J_i)\rangle
+       =\operatorname{Tr}(J_iD_iJ_iD_i)=1.
+\]
+The trace-norm error costs at most
+$\eta\|J_i\|_2^2$. Consequently
+\begin{equation}
+ |\operatorname{Tr}(J'V_S^*V_{S'})|
+ \le a_{n-k}\prod_i\sqrt{C_i^2+\eta\|J_i\|_2^2}
+                    \quad(S\ne S').
+ \label{tn:offdiagbound}
+\end{equation}
+
+For $S=S'$, tracing the selected auxiliary register gives
+$(\dim R)^k$. The physical contraction on a local matrix is bounded
+in Hilbert--Schmidt norm by $\|J_i\|_2\|X_i\|_2=\|J_i\|_2$.
+Using \eqref{tn:polar} on the residual factors therefore gives
+\begin{equation}
+ 0\le\operatorname{Tr}(J'V_S^*V_S)
+       \le a_{n-k}(\dim R)^k\prod_i\|J_i\|_2.
+ \label{tn:diagbound}
+\end{equation}
+The first inequality also follows directly since both $J'$ and
+$V_S^*V_S$ are positive.
+
+Combining \eqref{tn:prefactor}, \eqref{tn:gram},
+\eqref{tn:offdiagbound}, and \eqref{tn:diagbound} proves the following
+fully finite bound whenever the common selected marginals have error
+at most $\eta$:
+\begin{equation}
+ \boxed{
+ \frac{a_n}{a_{n-k}}
+ \le b(\Omega)^k\prod_i\sqrt{C_i}\left[
+ \left(1-\frac1L\right)\prod_i\sqrt{C_i^2+\eta\|J_i\|_2^2}
+ +\frac{(\dim R)^k}{L}\prod_i\|J_i\|_2\right].}
+ \label{tn:finitebound}
+\end{equation}
+In particular the approximation is multiplied by $a_{n-k}$ through the
+norms of local contractions. No additive approximation error is compared
+directly with the possibly exponentially small quantity $a_n$.
+
+\subsection{The order of limits and exact finite powers}
+
+Fix $k,L$ first. Lemma~\ref{tn:selection} makes $\eta$ arbitrarily
+small for all sufficiently large $n$, uniformly over the optimizing
+matrices. Applying \eqref{tn:finitebound} and then sending $L$ to
+infinity gives
+\begin{equation}
+ \limsup_{n\to\infty}\frac{a_n}{a_{n-k}}
+       \le b(\Omega)^k\prod_i C_i^{3/2}=:B_k.
+ \label{tn:ratiobound}
+\end{equation}
+For clarity, $\dim R$ and $\|J_i\|_2$ are constants at this stage.
+They may grow quickly with $k$; that growth is harmless because $L$
+has already been sent to infinity before $k$ changes.
+
+For any $q>B_k$ there is $N_k(q)$ such that $a_n\le q a_{n-k}$ for
+every $n\ge N_k(q)$. Iterate this inequality separately in the $k$
+residue classes. The finitely many initial factors disappear after
+division by $n$, giving
+\[
+ \limsup_{n\to\infty}\frac{\log a_n}{n}
+       \le\frac{\log q}{k}.
+\]
+Send $q\downarrow B_k$, then $k\to\infty$. Since $C_i$ is a polynomial
+in $k$ of degree $d_i^2-1$,
+\[
+ \limsup_{n\to\infty}\frac{\log a_n}{n}\le\log b(\Omega).
+\]
+Product tests give $a_{n+\ell}\ge a_n a_\ell$ and
+$a_n\ge a_1^n$. If $a_N>a_1^N$ for some fixed $N$, then
+$a_{jN}\ge a_N^j$ would contradict this asymptotic upper bound.
+Therefore $a_n=b(\Omega)^n$ at every finite $n$.
+
+To pass from identical powers to two different tensors, the following
+elementary inequality is useful for arbitrary complex vector tensors:
+\begin{equation}
+ \epsilon(U\otimes V)^2
+       \le\epsilon(U\otimes\overline U)
+                 \epsilon(V\otimes\overline V).
+ \label{tn:schmidt}
+\end{equation}
+Expand each local unit test across its two factors in a Schmidt
+decomposition $z_i=\sum_j\lambda_{ij}u_{ij}\otimes v_{ij}$,
+where $\lambda_{ij}\ge0$ and $\sum_j\lambda_{ij}^2=1$.
+Weighted Cauchy--Schwarz bounds the squared total amplitude by the product
+of its two weighted squared-amplitude sums. The first is a product test
+on $U\otimes\overline U$ with local vectors
+$\sum_j\lambda_{ij}u_{ij}\otimes\overline{u_{ij}}$, each of norm one;
+the second has the same description for $V$. This proves
+\eqref{tn:schmidt}. Choose local Hermitian orthonormal operator bases
+for $\Omega$ and $\Psi$. Their coefficient tensors in those bases are
+real. Their doubled norms in \eqref{tn:schmidt} are therefore exactly
+$b(\Omega^{\otimes2})=b(\Omega)^2$ and
+$b(\Psi^{\otimes2})=b(\Psi)^2$. The upper multiplicative bound follows,
+and product tests give the reverse. The case of a zero input is immediate.
+This completes the proof of Theorem~\ref{tn:main}.
+
+
+\section{Separable-input repetition and its sharpness}
+\label{sec:tests}
+
+A column contains one register from each of $m$ laboratories. On $n$
+columns the allowed input belongs to
+$\Sep(H_1^{\otimes n}:\cdots:H_m^{\otimes n})$.
+Entanglement within each laboratory is unrestricted. A shared
+classical mixture of such product inputs is also allowed.
+
+For $Y\succeq0$ define $h(Y)$ and $h_\infty(Y)$ as in the
+introduction. Product inputs show
+$h(Y^{\otimes(n+\ell)})\ge h(Y^{\otimes n})h(Y^{\otimes\ell})$.
+The values are at most $\|Y\|_\infty^n$, so the root limit exists and
+equals its supremum. The zero operator causes no exception if its
+regularized value is set to zero.
+
+\subsection{Purification and conjugate pairs}
+
+For a vector tensor $T$ on a product of Hilbert spaces, let
+\[
+ \epsilon(T)=\max_{\|x_i\|=1}
+          |\langle\bigotimes_i x_i,T\rangle|.
+\]
+Let $T$ purify $Y$, without normalizing its trace, and assign the
+purifying register to an additional laboratory. Optimizing over the
+unit vector on that register gives
+\begin{equation}
+ h(Y)=\epsilon(T)^2.
+ \label{op:purification}
+\end{equation}
+The same identity holds for tensor products. Local vectorization
+identifies the operator $[T]=|T\rangle\langle T|$ with
+$T\otimes\overline T$. Consequently
+\[
+ b([T])=\epsilon(T\otimes\overline T),\qquad
+ b([T])^2=h(Y\otimes\overline Y).
+\]
+Using a product of an optimizer and its conjugate gives
+$\epsilon(T)^2\le\epsilon(T\otimes\overline T)$.
+
+\begin{theorem}[Two-copy control]
+\label{op:control}
+For every positive score $Y$ and every $n\ge1$,
+\begin{align}
+ h(Y^{\otimes n})&\le g(Y)^n,
+ &g(Y)&:=h(Y\otimes\overline Y)^{1/2},                 \label{op:finite}\\
+ h(Y)\le h_\infty(Y)&\le g(Y)\le h(Y^2)^{1/2}.          \label{op:chain}
+\end{align}
+For any two positive scores with a common grouping of laboratories,
+\begin{equation}
+                  g(Y\otimes Z)=g(Y)g(Z).
+ \label{op:gproduct}
+\end{equation}
+If $Y$ is real in a product basis, then
+\begin{equation}
+ h_\infty(Y)=g(Y),\qquad
+ h(Y^{\otimes 2n})=h(Y^{\otimes2})^n
+                   \quad(n\ge1).
+ \label{op:realexact}
+\end{equation}
+The local input spaces and all optimizations in these formulas remain
+complex.
+\end{theorem}
+
+\begin{proof}
+Apply the preceding inequality to the grouped tensor $T^{\otimes n}$.
+Theorem~\ref{tn:main} then yields
+\[
+ h(Y^{\otimes n})
+ =\epsilon(T^{\otimes n})^2
+ \le b([T]^{\otimes n})=b([T])^n=g(Y)^n.
+\]
+Purifications of two distinct scores and the full multiplicativity
+in Theorem~\ref{tn:main} give \eqref{op:gproduct}. The two commuting
+operators $Y\otimes I$ and $I\otimes\overline Y$ satisfy
+\[
+ Y\otimes\overline Y
+ \preceq\tfrac12(Y^2\otimes I+I\otimes\overline Y^{\,2}).
+\]
+A marginal of a grouped separable input is separable on either column,
+and $h(\overline Y^{\,2})=h(Y^2)$. Thus
+$h(Y\otimes\overline Y)\le h(Y^2)$, proving the last inequality
+in \eqref{op:chain}.
+
+When $Y$ is real positive, choose a real purification, for example by
+vectorizing its real positive square root. Now $[T]$ vectorizes to
+$T\otimes T$. Hence
+\[
+ h(Y^{\otimes2n})
+ =\epsilon((T\otimes T)^{\otimes n})^2
+ =b([T]^{\otimes n})^2
+ =h(Y^{\otimes2})^n.
+\]
+The root limit proves the remaining equality.
+\end{proof}
+
+The reality assumption concerns a representation of the effect, not
+a restriction on the laboratories. Restricting local test matrices
+to real positive matrices makes the tensor multiplicativity statement
+false; Appendix~\ref{app:real} gives a small counterexample.
+For complex effects \eqref{op:finite} remains valid with the conjugate
+pair, without an asserted equality for the effect alone.
+
+\subsection{A universal half-exponent}
+
+\begin{theorem}[Unmodified repetition]
+\label{op:tail}
+Let $0\preceq M\preceq I$, put $s=h(M)$, and measure $(M,I-M)$
+separately on each of $n$ columns of any grouped separable input.
+If $L_n$ counts the successful outcomes, then
+\begin{equation}
+ h(M^{\otimes n})\le s^{n/2},\qquad
+ \Pr\{L_n\ge nt\}\le
+       \exp\{-\tfrac n2\Dbin(t\Vert s)\}\quad(s<t\le1).
+ \label{op:tailbound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $M^2\preceq M$, \eqref{op:chain} gives $g(M)\le\sqrt s$.
+This proves the all-success bound. For $u>0$ the moment generating
+observable is $Y=I+(e^u-1)M$. Functional calculus on the interval
+$[0,1]$ gives
+\[
+ Y^2\preceq I+(e^{2u}-1)M.
+\]
+Therefore
+\[
+ \mathbb E e^{uL_n}
+ \le h(Y^{\otimes n})
+ \le g(Y)^n
+ \le (1-s+s e^{2u})^{n/2}.
+\]
+Exponential Markov and optimization over $u>0$ give the claimed
+binary relative entropy. If $0<s<t<1$, the maximizing parameter
+satisfies
+$e^{2u}=t(1-s)/(s(1-t))$.
+The case $t=1$ follows by a limit; if $s=0$, positivity and the
+spanning product vectors imply $M=0$, so a success is impossible.
+\end{proof}
+
+The effect may be entangled across laboratories. In particular this
+includes repetition of a fixed QMA(2) accepting measurement on two
+unentangled submitted proofs. It does not require the accepting
+effect to be a separable operator.
+
+\begin{corollary}[Maximum output operator norm]
+\label{op:channel}
+For every finite-dimensional quantum channel $\mathcal N$, let
+$\nu_\infty(\mathcal N)=\max_\rho\|\mathcal N(\rho)\|_\infty$.
+Then
+\[
+             \nu_\infty(\mathcal N^{\otimes n})
+                      \le\nu_\infty(\mathcal N)^{n/2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $V$ be a Stinespring isometry into output $B$ and environment
+$E$, and set $P=VV^*$. Maximizing over a pure input $\psi$, an
+output vector $b$, and an environment vector $e$ gives
+\[
+ \nu_\infty(\mathcal N)
+ =\max_{\psi,b,e}|\langle b\otimes e,V\psi\rangle|^2
+ =\max_{b,e}\langle b\otimes e,P(b\otimes e)\rangle
+ =h_{\Sep(B:E)}(P).
+\]
+The same identity holds for tensor powers. Apply
+Theorem~\ref{op:tail} to the projector $P$.
+\end{proof}
+
+This states the universal half-exponent in the channel language
+used in~\cite{Montanaro}.
+
+There is also a version with different measurements in different
+columns. If $(M_{j,a})_a$ is the finite measurement in column $j$,
+$A_j$ its outcome, and $w_j(a)\ge0$, set
+$Y_j=\sum_a w_j(a)M_{j,a}$. Then
+\begin{equation}
+ \mathbb E\prod_jw_j(A_j)
+ \le\prod_jg(Y_j)
+ \le\prod_j
+       \left[h\!\left(\sum_a w_j(a)^2M_{j,a}\right)\right]^{1/2}.
+ \label{op:nonidentical}
+\end{equation}
+For the first inequality apply $h(W)\le g(W)$ to
+$W=\bigotimes_jY_j$ and use \eqref{op:gproduct}.
+For the second, the measurement isometry
+$V\psi=\sum_a\sqrt{M_{j,a}}\psi\otimes|a\rangle$ and the diagonal
+weight operator $W_j$ give
+\[
+ Y_j^2=(V^*W_jV)^2\preceq V^*W_j^2V
+       =\sum_aw_j(a)^2M_{j,a}.
+\]
+Thus the single-column factor is the largest root mean square score
+over separable inputs.
+
+\subsection{Sharpness uniformly over dimensions}
+
+\begin{proposition}[Sharp coefficient]
+\label{op:sharp}
+No coefficient larger than $1/2$ can replace $1/2$ in
+\eqref{op:tailbound} uniformly over finite dimensions and effects.
+For every fixed $0<s<t\le1$, there is a sequence of real effects
+$M_d$ with $h(M_d)=s$ and separable paired-column strategies whose
+large-deviation exponent approaches $\Dbin(t\Vert s)/2$.
+\end{proposition}
+
+\begin{proof}
+For all-success events, an explicit example already suffices.
+On two $d$-dimensional laboratories take
+$P_-=(I-F)/2$, where $F$ swaps them. A product vector gives
+$\langle P_-\rangle=(1-|\langle x,y\rangle|^2)/2$, so
+$h(P_-)=1/2$. Across two columns, each laboratory prepares
+$d^{-1/2}\sum_{a=1}^d|a,a\rangle$ between its own registers.
+The individual swaps have expectation $1/d$, whereas the product
+of both swaps has expectation one. The joint success probability is
+\[
+                         \frac{d-1}{2d}\longrightarrow\frac12.
+\]
+A universal larger coefficient would already fail at two columns
+as $d$ grows. The two-copy example itself is prior work~\cite{ZCH}.
+
+For arbitrary fixed $s,t$, let $D=d^2$ and let $P_d$ be a random
+real orthogonal projector of rank nearest $sD$. Write its rank
+fraction as $r_d$. For a fixed real unit vector, its squared
+projection length has the distribution
+\[
+ \frac{\sum_{a=1}^{r_dD}G_a^2}{\sum_{a=1}^{D}G_a^2},
+\]
+where the $G_a$ are independent standard real Gaussians.
+The identity
+$\mathbb E e^{\lambda G_a^2}=(1-2\lambda)^{-1/2}$ and Chernoff's
+bound imply, for all sufficiently small $\eta>0$ and all large $d$,
+a tail at most $4e^{-c_sD\eta^2}$ about $r_d$, with $c_s>0$.
+For a fixed complex unit vector $z=x+iy$, the projection form is
+$x^{\mathsf T}P_dx+y^{\mathsf T}P_dy$. After normalizing its nonzero
+real and imaginary parts, it is a convex combination of two real
+forms. The same tail estimate holds with at most twice the
+prefactor.
+
+A complex unit sphere in dimension $d$ has an $\eta$-net of size
+at most $(1+2/\eta)^{2d}$. Use one net for each laboratory.
+If $x,y$ are changed by at most $\eta$ individually, their product
+changes by at most $2\eta$, and the projector expectation changes
+by at most $4\eta$. With $\eta=d^{-1/4}$, the logarithm of the
+product-net size is $O(d\log d)$, whereas the tail exponent is of
+order $d^{3/2}$. The union bound therefore shows that, with
+probability tending to one, every product expectation differs
+from $r_d$ by $o(1)$. In particular projectors exist with
+\[
+                         r_d\longrightarrow s,\qquad
+                         h(P_d)\longrightarrow s.
+\]
+
+Put $q_d=h(P_d)$. If $q_d\ge s$, set $M_d=(s/q_d)P_d$.
+If $q_d<s$, set
+\[
+ M_d=\alpha_d I+(1-\alpha_d)P_d,\qquad
+ \alpha_d=\frac{s-q_d}{1-q_d}.
+\]
+These are real effects with $h(M_d)=s$ and
+$\|M_d-P_d\|_\infty\to0$.
+The same pair of local maximally entangled vectors is, after
+regrouping by column, the normalized maximally entangled vector
+of dimension $D$. For any real effect $M_d$ its probability of
+two successes is
+\[
+                  p_d=\frac{\Tr M_d^2}{D}\longrightarrow s.
+\]
+For the original projector the two binary outcomes are identical
+and their success probability is $r_d$. For the adjusted effect,
+we only need $p_d\to s$; also $p_d\le s$ because joint success
+implies success on the first column and that marginal is separable.
+
+Repeat this input independently on $n/2$ pairs. If at least
+$t n/2$ pairs have two successes, at least $tn$ columns succeed.
+For $p_d<t$, the elementary binomial type estimate has exponent
+$\Dbin(t\Vert p_d)/2$ per column. It also holds at $t=1$ by the
+probability $p_d^{n/2}$. First take the limit along even $n$ and
+then let $d$ tend to infinity. The exponent tends to
+$\Dbin(t\Vert s)/2$, as claimed.
+\end{proof}
+
+This is sharpness of a bound uniform over dimensions. A fixed
+measurement may have a strictly faster rate. Section~\ref{sec:statistics}
+determines that rate from two columns when the measurement is real.
+
+\section{The information a quantum memory cannot hide}
+\label{sec:memory}
+
+For a bipartite state $\rho_{AB}$, conditional entanglement of mutual
+information is~\cite{YHW}
+\begin{equation}
+ \EI(\rho)=\frac12\inf_{\theta_{AA'BB'}:\,\theta_{AB}=\rho}
+ \bigl[I(AA':BB')_\theta-I(A':B')_\theta\bigr],
+ \label{mem:defcemi}
+\end{equation}
+where the infimum includes arbitrary finite primed dimensions.
+Write the difference inside brackets as $\mathcal I_\theta$.
+The theorem in the next subsection does not use
+Theorem~\ref{tn:main} or any of its consequences.
+
+\subsection{An independent score inequality with a finite defect}
+
+\begin{theorem}[Memory score inequality]
+\label{mem:main}
+Let $\theta_{AA'BB'}$ extend $\rho_{AB}$, put $d=\dim(A'B')$,
+and let $Y>0$ on $AB$. For every integer $n\ge1$ and every
+$t>h_\infty(Y)$,
+\begin{equation}
+ \mathcal I_\theta\ge
+ \Tr\rho\log Y-\log t
+ -\frac1n\log\binom{n+d^2-1}{d^2-1}.
+ \label{mem:finite}
+\end{equation}
+In particular
+\begin{equation}
+ \boxed{\mathcal I_\theta\ge
+           \Tr\rho\log Y-\log h_\infty(Y).}
+ \label{mem:score}
+\end{equation}
+The same statements hold for any fixed finite number of laboratories
+if the two mutual informations are replaced by total correlations.
+\end{theorem}
+
+\begin{proof}
+First suppose $\theta>0$. Put
+\[
+ S=\theta_{AA'}\otimes\theta_{BB'},\quad
+ T=\theta_{A'}\otimes\theta_{B'},\quad
+ \tau=\theta_{A'B'}.
+\]
+Then
+$\mathcal I_\theta=D(\theta\Vert S)-D(\tau\Vert T)$.
+Use subscript $n$ for $n$ tensor powers. In expressions involving
+$I\otimes X$, the factors are ordered as fresh output $A^nB^n$
+followed by memory $A'^nB'^n$.
+
+For $u\in\mathbb R$ and $a=(1+iu)/2$, define
+\begin{equation}
+ \mathcal R_{n,u}(X)=S_n^a
+ \bigl[I\otimes(T_n^{-a}XT_n^{-\bar a})\bigr]S_n^{\bar a}.
+ \label{mem:recovery}
+\end{equation}
+The map is completely positive, and
+\[
+ \Tr\mathcal R_{n,u}(X)
+ =\Tr T_n^{-a}XT_n^{-\bar a}T_n=\Tr X,
+\]
+because $\Tr_{A^nB^n}S_n=T_n$ and $a+\bar a=1$.
+It factors into a product of local channels, since both $S_n$ and
+$T_n$ do. The common parameter $u$ can be shared classical randomness.
+Set
+\[
+ \beta_0(u)=\frac{\pi}{2(\cosh(\pi u)+1)},\qquad
+ \mathcal R_n=\int_{\mathbb R}\beta_0(u)\mathcal R_{n,u}\,du.
+\]
+This is a channel implementable by local operations and shared
+randomness. The probability density and rotated channel are those of
+Sutter, Berta, and Tomamichel~\cite[Eqs.~(32) and (53)]{SBT}.
+
+Define the positive linear map on the memory
+\[
+                   \mathcal L_n(Z)=
+                 \mathcal R_n^*(Y^{\otimes n}\otimes Z).
+\]
+Start the memory in $I/d^n$, apply $\mathcal R_n$ repeatedly,
+retain the fresh outputs, and feed only the memory into the
+next application. After $k$ applications the state of all
+outputs and the memory is separable between the laboratories.
+The adjoint identity and positivity give
+\begin{equation}
+ \|\mathcal L_n^k(I)\|_\infty
+ \le\Tr\mathcal L_n^k(I)
+ \le d^n h(Y^{\otimes nk})
+ \le d^n h_\infty(Y)^{nk}.
+ \label{mem:iteration}
+\end{equation}
+At fixed $n$, the operator series
+\begin{equation}
+ Z=\sum_{k=0}^{\infty}t^{-nk}\mathcal L_n^k(I)
+ \label{mem:resolvent}
+\end{equation}
+therefore converges in norm. It satisfies
+\begin{equation}
+        Z\succeq I,\qquad
+        \mathcal L_n(Z)=t^n(Z-I)\preceq t^nZ.
+ \label{mem:superharmonic}
+\end{equation}
+The exponential factor $d^n$ establishes convergence at fixed $n$;
+it does not enter the final entropy defect.
+
+The map $\mathcal R_n$ is covariant under simultaneous
+permutations of the $n$ columns, and $Y^{\otimes n}$ is invariant.
+Hence every term in \eqref{mem:resolvent}, and therefore $Z$,
+commutes with permutations of the $n$ copies of the entire memory.
+Choose a basis of its one-copy matrix space, of dimension $d^2$.
+Tensor words in this basis are permuted into words with the
+same multiplicities. Orbit sums consequently span the invariant
+matrix space, whose dimension is
+\[
+                      N_{n,d}=\binom{n+d^2-1}{d^2-1}.
+\]
+Each distinct spectral projection of $Z$ is a polynomial in $Z$
+and is invariant. The nonzero spectral projections are linearly
+independent, so their number $r_n$ is at most $N_{n,d}$.
+
+Let $\mathcal P_Z$ pinch in these spectral projections and set
+\begin{equation}
+                         X=Z^{-1}\mathcal P_Z(\tau_n).
+ \label{mem:pinchedscore}
+\end{equation}
+The factors commute and are positive definite. Therefore
+\begin{align}
+ \Tr(XZ)&=1,&
+ \log X+\log Z&=\log\mathcal P_Z(\tau_n),                 \label{mem:logidentity}\\
+ D(\tau_n\Vert\mathcal P_Z(\tau_n))&\le\log r_n
+                                      \le\log N_{n,d}.  \label{mem:pinchcost}
+\end{align}
+For the latter bound, use
+$\tau_n\preceq r_n\mathcal P_Z(\tau_n)$ and operator monotonicity
+of the logarithm. Replacing $\mathcal P_Z(\tau_n)$ by $\tau_n$
+in \eqref{mem:pinchedscore} would generally destroy both positivity
+and the logarithm identity, so the pinching is essential.
+
+Put $A=Y^{\otimes n}\otimes Z$ and
+\[
+ H=\log A+\log S_n-I\otimes\log T_n+I\otimes\log X.
+\]
+The multivariate Golden--Thompson inequality
+of~\cite[Corollary 3.3 and Eq.~(54)]{SBT}, with Schatten exponent two and
+half the logarithms of
+\[
+             A,\quad S_n,\quad I\otimes T_n^{-1},
+                    \quad I\otimes X
+\]
+in precisely this order, followed by Jensen's inequality, gives
+\begin{align}
+ \Tr e^H
+ &\le\int_{\mathbb R}\beta_0(u)
+       \|A^aS_n^a(I\otimes T_n^{-a})(I\otimes X^a)\|_2^2\,du \notag\\
+ &=\Tr A\mathcal R_n(X)
+  =\Tr X\mathcal L_n(Z)\le t^n.                           \label{mem:fourfactor}
+\end{align}
+The factor order can be verified directly: after multiplying by
+the adjoint, the two powers of $X$ combine to $X$, and cyclicity
+combines the two powers of $A$ to $A$. The remaining product is
+exactly $A\mathcal R_{n,u}(X)$.
+
+The Gibbs variational inequality at the actual state $\theta_n$
+now gives
+\begin{align}
+ n\log t
+ &\ge\log\Tr e^H
+ \ge\Tr\theta_n(H-\log\theta_n) \notag\\
+ &=n\Tr\rho\log Y-n\mathcal I_\theta
+                -D(\tau_n\Vert\mathcal P_Z(\tau_n)) \notag\\
+ &\ge n\Tr\rho\log Y-n\mathcal I_\theta-\log N_{n,d}.
+ \label{mem:gibbs}
+\end{align}
+This proves \eqref{mem:finite}. At each fixed extension dimension,
+$\log N_{n,d}=O_d(\log n)$. Let $n$ grow first, and then let
+$t$ decrease to $h_\infty(Y)$, to obtain \eqref{mem:score}.
+
+For a singular extension, apply the full-rank result to
+$(1-\varepsilon)\theta+\varepsilon I/\dim(AA'BB')$.
+First keep $n$ and $t$ fixed. Entropy is continuous in the
+fixed extension dimensions and $\log Y$ is bounded, so
+$\varepsilon\downarrow0$ proves the finite bound
+\eqref{mem:finite} for the singular extension itself.
+Only afterward let $n\to\infty$ and
+$t\downarrow h_\infty(Y)$ to prove \eqref{mem:score}. For more laboratories replace
+$S$ and $T$ by the products of all corresponding marginals.
+The maps still factor locally and the difference of the two
+relative entropies is the difference of total correlations.
+Every step then applies without change.
+\end{proof}
+
+The proof fixes the extension before taking the large-$n$ limit.
+It needs no uniform bound on primed dimensions. Berta and
+Tomamichel~\cite{BT} use the same recovery framework to lower-bound
+CEMI by one half of a regularized relative entropy with separable
+measurements. Equation~\eqref{mem:score} uses a global positive
+score and the support function $h_\infty$. Its additional
+ingredients are the positive-map resolvent and the polynomial
+spectral pinching cost.
+
+\subsection{Dimension-independent trace-norm faithfulness}
+
+\begin{corollary}
+\label{mem:faith}
+For every bipartite state, and likewise for the multipartite
+total-correlation definition,
+\begin{equation}
+             \EI(\rho)\ge\frac18
+                   \min_{\sigma\in\Sep}\|\rho-\sigma\|_1^2.
+ \label{mem:faithbound}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Put $\delta=\min_{\sigma\in\Sep}\|\rho-\sigma\|_1$.
+For a trace-zero Hermitian matrix $A$,
+$\max_{0\preceq M\preceq I}\Tr MA=\|A\|_1/2$.
+Compact convex minimax therefore supplies an effect $M$ with
+\[
+ q-s=\delta/2,\qquad q=\Tr\rho M,\quad s=h(M).
+\]
+If $\delta=0$, the conclusion follows from
+Theorem~\ref{mem:main} with $Y=I$.
+Otherwise $q>s$. For $v>0$ take $Y=I+(e^v-1)M$.
+Functional calculus yields
+\[
+ \log Y\succeq vM,\qquad
+ Y^2\preceq I+(e^{2v}-1)M.
+\]
+Theorems~\ref{mem:main} and \ref{op:control} give, for every
+extension,
+\[
+ \mathcal I_\theta
+ \ge vq-\tfrac12\log(1-s+se^{2v}).
+\]
+Optimization in $v$, with endpoint limits when necessary, gives
+\[
+ \mathcal I_\theta\ge\tfrac12\Dbin(q\Vert s)
+       \ge(q-s)^2=\delta^2/4.
+\]
+The last step is binary Pinsker in nats. Taking half the
+infimum over extensions proves the result. The same minimax
+argument and the same tensor bound apply to the multipartite
+separable set.
+\end{proof}
+
+If entropies are expressed in bits, the right side of
+\eqref{mem:faithbound} is divided by $\ln2$. The numerical constant
+here is for the full trace norm.
+
+\subsection{Comparison with unrestricted relative entropy}
+
+The memory theorem also yields a comparison with relative entropy
+to the separable set using unrestricted quantum measurements.
+We spell out the regularized variational step, including its
+finite-dimensional defect.
+
+\begin{lemma}[Regularized score variational formula]
+\label{mem:variational}
+Let $D_0$ be the Hilbert-space dimension of one whole column and set
+\[
+ L_q(\rho)=\sup_{Z>0}
+       \{\Tr\rho^{\otimes q}\log Z-\log h(Z)\}.
+\]
+Then
+\begin{equation}
+ \ER(\rho^{\otimes q})-
+       \log\binom{q+D_0^2-1}{D_0^2-1}
+ \le L_q(\rho)\le\ER(\rho^{\otimes q}).
+ \label{mem:varbounds}
+\end{equation}
+In particular $L_q(\rho)/q\to\ER^\infty(\rho)$.
+\end{lemma}
+
+\begin{proof}
+Averaging a score over simultaneous permutations of the $q$
+columns improves its logarithm term by operator concavity of
+$\log$ and cannot increase $h$. Thus the supremum can be
+restricted to permutation-invariant $Z$. Likewise, averaging a
+separable comparison state preserves separability and cannot
+increase $D(\rho^{\otimes q}\Vert\sigma)$. For invariant $Z$ its
+support maximum is attained by an invariant separable state.
+
+Optimization over the positive scale of $Z$ gives
+\[
+ L_q(\rho)=
+ \sup_{\substack{Z>0\\Z\ {\rm invariant}}}
+ \inf_{\substack{\sigma\in\Sep\\\sigma\ {\rm invariant}}}
+      \{\Tr\rho^{\otimes q}\log Z-\Tr\sigma Z+1\}.
+\]
+The expression is concave in $Z$ and affine in $\sigma$.
+The comparison-state set is compact and convex, so convex
+minimax interchanges the supremum and infimum.
+
+Fix such a $\sigma$, and pinch $\rho^{\otimes q}$ in its spectral
+projections to obtain $\widehat\rho$. Both $\widehat\rho$ and
+$\sigma$ are invariant. The number of spectral projections is at
+most
+$N=\binom{q+D_0^2-1}{D_0^2-1}$, by the invariant-algebra
+dimension argument in Theorem~\ref{mem:main}. If
+$\supp\rho^{\otimes q}\subseteq\supp\sigma$, the commuting
+score $Z=\widehat\rho\,\sigma^{-1}$ on that support, approximated
+by strictly positive scores on zero eigenspaces, gives variational
+value $D(\widehat\rho\Vert\sigma)$. Pinching obeys
+\[
+ D(\rho^{\otimes q}\Vert\sigma)
+  -D(\widehat\rho\Vert\sigma)
+ =D(\rho^{\otimes q}\Vert\widehat\rho)\le\log N.
+\]
+If the support inclusion fails, the variational value and the
+relative entropy are both infinite, by taking a score growing
+on the kernel of $\sigma$. Minimax therefore gives the lower
+bound in \eqref{mem:varbounds}.
+
+Conversely, for every comparison state the Gibbs variational
+principle and ordinary Golden--Thompson give
+\[
+ \Tr\rho^{\otimes q}\log Z-\log\Tr\sigma Z
+       \le D(\rho^{\otimes q}\Vert\sigma).
+\]
+Since $h(Z)\ge\Tr\sigma Z$, taking the supremum in $Z$ and then
+the infimum in $\sigma$ proves the upper bound. Singular
+comparison states follow by positive approximation or the
+support convention. Divide by $q$ and use the polynomial
+bound on $N$ to obtain the limit.
+\end{proof}
+
+\begin{corollary}
+\label{mem:ERcomparison}
+For every state on any fixed finite number of laboratories,
+\begin{equation}
+                         \EI(\rho)\ge\tfrac14\ER^\infty(\rho).
+ \label{mem:ER}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{mem:main} to $q$ independent copies of any
+extension and take $Y=Z^{1/2}$. Theorem~\ref{op:control} gives
+$h_\infty(Z^{1/2})\le h(Z)^{1/2}$. Hence
+\[
+ q\mathcal I_\theta
+ \ge \tfrac12\{\Tr\rho^{\otimes q}\log Z-\log h(Z)\}.
+\]
+After optimizing $Z$, Lemma~\ref{mem:variational} gives the
+finite estimate
+\[
+ q\mathcal I_\theta\ge\tfrac12\left[
+       \ER(\rho^{\otimes q})
+          -\log\binom{q+D_0^2-1}{D_0^2-1}\right].
+\]
+Divide by $q$, let it grow, and take half the infimum over
+extensions. This uses no general additivity assertion for
+$\ER^\infty$.
+\end{proof}
+
+\section{An exact type theorem from two columns}
+\label{sec:statistics}
+
+Let $(M_i)_{i=1}^{b}$ be a finite POVM whose effects are real in
+one common product basis. The laboratory inputs remain complex.
+Let $\mathcal Q_n$ be the compact convex set of its $n$-column
+output distributions on grouped separable inputs. Fix a target
+distribution $r=(r_i)_{i=1}^b$. Remove effects that are identically
+zero; a target assigning positive mass to a removed outcome has
+infinite rate. For the remaining outcomes define
+\begin{equation}
+ Y(v)=\sum_i e^{v_i}M_i,\qquad
+ K(v)=\frac12\log h(Y(v)^{\otimes2}),\qquad
+ J(r)=\sup_{v\in\mathbb R^b}\{r\cdot v-K(v)\}.
+ \label{stat:rate}
+\end{equation}
+The function $K$ is convex: it is the maximum of logarithmic
+moments of two-column laws divided by two.
+
+\begin{theorem}[Two-column rate and bounded remainder]
+\label{stat:main}
+For every fixed measurement and target distribution as above,
+\begin{equation}
+ \inf_{Q\in\mathcal Q_n}D_{\rm cl}(r^{\otimes n}\Vert Q)
+                         =nJ(r)+O_r(1).
+ \label{stat:relative}
+\end{equation}
+The lower bound $nJ(r)$ holds for every $n$. Whenever all $nr_i$
+are integers,
+\begin{equation}
+ \max_{Q\in\mathcal Q_n}Q\{\text{empirical distribution }r\}
+                       =\exp\{-nJ(r)+O_r(\log n)\}.
+ \label{stat:type}
+\end{equation}
+The constants may depend on the fixed measurement and target.
+An attaining comparison on the exponential scale uses independent
+pairs, a bounded number of singleton columns, and a shared
+random permutation.
+\end{theorem}
+
+For a real binary test $M$, let $s=h(M)$ and let $L_n$ count
+successes. A consequence, including irrational thresholds, is
+\begin{equation}
+ \lim_{n\to\infty}-\frac1n\log
+       \max_{Q\in\mathcal Q_n}Q\{L_n\ge nt\}
+ =\sup_{u\ge0}\left\{ut-\frac12\log h
+       ([I+(e^u-1)M]^{\otimes2})\right\}
+ =J((1-t,t))
+ \label{stat:binary}
+\end{equation}
+for $s<t\le1$. This can be strictly larger than the universal
+rate in Theorem~\ref{op:tail}.
+
+\subsection{Moment bounds and a finite variational formula}
+
+By Theorem~\ref{op:control}, every law in $\mathcal Q_n$ obeys
+\begin{equation}
+ \mathbb E_Q\exp\!\left(\sum_{\ell=1}^n v_{A_\ell}\right)
+                 \le e^{nK(v)}.
+ \label{stat:moment}
+\end{equation}
+The optimum has equality at every even $n$.
+The classical relative-entropy variational inequality therefore gives
+\[
+ D_{\rm cl}(r^{\otimes n}\Vert Q)\ge
+                     n(r\cdot v-K(v)).
+\]
+Taking the supremum proves the lower bound in
+\eqref{stat:relative}. On a fixed type the score is constant;
+exponential Markov gives the upper probability bound
+$e^{-nJ(r)}$ in \eqref{stat:type}.
+
+There is also a finite alternative to \eqref{stat:rate}.
+For a pair law $\mu=(\mu_{ij})$, let $m(\mu)$ be the average
+of its two marginals. Then
+\begin{equation}
+ J(r)=\frac12
+       \min_{\substack{\mu:\,m(\mu)=r\\Q\in\mathcal Q_2}}
+                       D_{\rm cl}(\mu\Vert Q).
+ \label{stat:pairvar}
+\end{equation}
+Indeed, extend the right side to $+\infty$ outside the
+probability simplex. It is convex and lower semicontinuous by
+joint convexity, compactness of the constraints, and lower
+semicontinuity of relative entropy. Its convex conjugate at $v$
+is
+\[
+ \frac12\max_{Q\in\mathcal Q_2}
+      \log\sum_{ij}Q_{ij}e^{v_i+v_j}=K(v)
+\]
+by the classical Gibbs variational formula. Finite-dimensional
+biconjugation proves \eqref{stat:pairvar}. The stronger
+bounded-remainder conclusion will use more structure than this
+identity alone.
+
+\subsection{A positive pair optimizer with the correct tilted mean}
+
+Put $S=\{i:r_i>0\}$. In this subsection restrict $Y(v)$ to
+$i\in S$, and denote its two-copy moment by $K_S(v)$.
+Its dual supremum is still $J(r)$: sending the scores of
+outcomes outside $S$ to $-\infty$ proves one direction, and
+$K(v)\ge K_S(v|_S)$ proves the other.
+
+A maximizing finite score $v$ on $S$ exists modulo an additive
+constant. To see this, fix $\max_{i\in S}v_i=0$. Let $u$ be the
+single-column distribution of the maximally mixed product
+state. Every remaining effect is nonzero, so $u_i>0$.
+A product comparison on two columns gives
+\[
+ K_S(v)\ge\log\sum_{i\in S}u_i e^{v_i}
+                     \ge\log\min_{i\in S}u_i.
+\]
+If any coordinate of $v$ goes to $-\infty$ in this normalization,
+$r\cdot v$ goes to $-\infty$. Hence maximizing sequences stay
+in a compact set.
+
+A pure grouped product vector on two columns reshapes into a
+matrix $C=\bigotimes_{\ell=1}^m C_\ell$ with
+$\|C_\ell\|_2=1$. Since $Y$ is real, its moment is
+\[
+ f_Y(C)=\Tr Y C Y C^*.
+\]
+It suffices to optimize over positive $C_\ell$. In fact, for
+$C=UP$, the two positive matrices
+$P^{1/2}YP^{1/2}$ and $P^{1/2}U^*YUP^{1/2}$ give, by
+Hilbert--Schmidt Cauchy--Schwarz,
+\[
+ f_Y(C)\le
+        \sqrt{f_Y(|C|)\,f_Y(|C^*|)}.
+\]
+The two absolute values still factor locally and preserve every
+local Hilbert--Schmidt norm. Their objectives are bounded by
+the same optimum, proving the restriction.
+
+For a positive product $C$, the output probabilities are
+\begin{equation}
+ Q_{ij}=\Tr M_i C M_j C
+       =\left\langle \sqrt C M_i\sqrt C,\,
+                        \sqrt C M_j\sqrt C\right\rangle_{\rm HS}.
+ \label{stat:Gram}
+\end{equation}
+Thus the real matrix $Q$ is symmetric, entrywise nonnegative,
+and positive semidefinite. Its entries sum to
+$\Tr C^2=1$. These properties concern the matrix of joint
+probabilities.
+
+At the maximizing $v$, the vector $r$ is a subgradient of
+$K_S$. It is a convex combination of gradients of active
+positive-product optimizers. For completeness, the one-sided
+directional derivative of the maximum is the largest active
+derivative: choose an optimizer along a sequence of positive
+increments, pass to a convergent subsequence in the compact
+tester set, and differentiate its positive moment. Separation
+of a point from the convex hull of active gradients would then
+contradict the subgradient inequality. A finite convex
+combination suffices in this finite-dimensional space.
+
+All active moments have the same normalizing constant.
+Their convex mixture is a feasible pair law $Q$, remains
+positive semidefinite as a matrix, and has tilted law
+\begin{equation}
+ \mu_{ij}=Q_{ij}\exp\{v_i+v_j-2K_S(v)\}\quad(i,j\in S),
+ \qquad
+ \mu_{ij}=0\quad\text{otherwise},\qquad
+ \mu\mathbf1=r.
+ \label{stat:tilt}
+\end{equation}
+The equality of the two marginals follows from symmetry.
+Congruence by the positive diagonal tilt preserves
+$\mu\succeq0$. Cauchy--Schwarz for this matrix gives
+\begin{equation}
+ r_i^2=(e_i^{\mathsf T}\mu\mathbf1)^2
+ \le\mu_{ii}\,\mathbf1^{\mathsf T}\mu\mathbf1
+ =\mu_{ii}.
+ \label{stat:diagonal}
+\end{equation}
+In particular every target label has a positive diagonal atom.
+These atoms are what will remove lattice obstructions.
+
+\subsection{A local lower bound for all nearby count vectors}
+
+Fix the optimizing score and pair law from the previous subsection.
+For readability write $K=K_S(v)$ and $s_0=|S|$.
+Choose $f=b$ or $b+1$ to make $n-f$ even, and put $N=(n-f)/2$.
+For all sufficiently large $n$, form a comparison from $N$
+independent pairs with law $Q$ and $f$ independent singletons
+with the fixed full-support law $u$. Apply a shared uniformly
+random permutation to all columns. The resulting comparison
+law $Q_n$ belongs to $\mathcal Q_n$.
+
+\begin{lemma}[Count probability estimate]
+\label{stat:counts}
+There are positive constants $c_1,c_2,C_1$, independent of $n$,
+such that every count vector $k$ supported on $S$ with
+$\sum_i k_i=n$ and $\|k-nr\|_2\le c_2n$ satisfies
+\begin{equation}
+ Q_n\{\text{counts }k\}\ge
+ c_1e^{\,2NK-k\cdot v}
+ n^{-(s_0-1)/2}
+ \exp\{-C_1\|k-nr\|_2^2/n\}.
+ \label{stat:countlower}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a fixed $0<\lambda<1$ small enough that
+\[
+ \mu=\lambda\operatorname{diag}(r)+(1-\lambda)\nu
+\]
+for a symmetric probability distribution $\nu$ with marginal
+$r$. This is possible by \eqref{stat:diagonal}: choose
+$\lambda<\min_{i\in S}\mu_{ii}/r_i$ as well as $\lambda<1$.
+Generate the $N$ tilted pairs using this mixture. Let $m$ be
+the number of diagonal draws and $b'$ the outcome count vector
+from the other $N-m$ pairs.
+
+For a sufficiently large fixed $C$, with probability bounded
+below by a positive constant independent of $n$,
+\[
+ |m-\lambda N|\le C\sqrt n,\qquad
+ \|b'-2(N-m)r\|_2\le C\sqrt n.
+\]
+The first assertion is the binomial variance bound. Conditional
+on $m$, each of finitely many label counts in the other pairs
+has variance $O(n)$; Chebyshev and a union bound give the second.
+Increasing $C$ makes their joint probability, for example,
+at least one half for all large $n$.
+
+Condition on these other counts. Choose singleton counts $a$
+on $S$, with sum $f$, such that
+$a_i\equiv k_i-b'_i\pmod2$. Put one singleton at each odd
+residual and add the remaining even amount at a fixed label.
+There are at most $s_0\le b\le f$ odd residuals, and their
+number has the same parity as $f$, so this is possible.
+Every such singleton count vector has probability at least
+$\min_{i\in S}u_i^f>0$ under $u$.
+
+The $m$ diagonal draws are ordinary independent draws from
+$r$. Their required label count vector is
+\[
+                         \ell=(k-b'-a)/2.
+\]
+It sums to $m$ and differs from $mr$ by
+$O(\|k-nr\|_2+\sqrt n)$. The event above has $m$ of order $n$.
+Choose $c_2$ small enough, using $\min_{i\in S}r_i>0$,
+that $\ell/m$ stays in a fixed compact neighborhood of $r$
+inside its face. Stirling's upper and lower factorial bounds
+then give
+\[
+ \Pr\{\text{diagonal counts }\ell\}
+ \ge c\,n^{-(s_0-1)/2}
+          \exp\{-C'\|k-nr\|_2^2/n\}.
+\]
+Here the multinomial exponent is
+$mD_{\rm cl}(\ell/m\Vert r)$, bounded above by a constant
+times $\|\ell-mr\|_2^2/m$ in that neighborhood. The additional
+$O(\sqrt n)$ deviation is absorbed into the constant.
+
+Finally undo the tilt in all $N$ pairs using
+\eqref{stat:tilt}. Their total outcome count is $k-a$, so
+the change of probability is
+\[
+                  e^{\,2NK-(k-a)\cdot v}.
+\]
+The term $a\cdot v$ is uniformly bounded because $f$ is
+bounded. Integrating over the conditioning event proves
+\eqref{stat:countlower}. When $s_0=1$, the diagonal count is
+deterministic and the same proof uses the exponent zero
+for its polynomial factor.
+\end{proof}
+
+\subsection{Completion of the type and relative-entropy proofs}
+
+Mix $Q_n$ with probability $1/2$ of the independent full-support
+law $u^{\otimes n}$, and call the result $\widetilde Q_n$.
+This costs at most $\log2$ in either a log-probability estimate
+or the relative entropy. Both $r^{\otimes n}$ and
+$\widetilde Q_n$ are permutation invariant, so their relative
+entropy is exactly that of their count distributions.
+
+Stirling's estimates give a maximal target count atom at most
+$C n^{-(s_0-1)/2}$. In the region of Lemma~\ref{stat:counts},
+the polynomial factors cancel in the likelihood ratio, giving
+\begin{equation}
+ \log\frac{r^{\otimes n}\{\text{counts }k\}}
+              {\widetilde Q_n\{\text{counts }k\}}
+ \le k\cdot v-2NK+
+                  O(1+\|k-nr\|_2^2/n).
+ \label{stat:likelihood}
+\end{equation}
+Outside that region the full-support mixture bounds the
+log ratio above by $O(n)$. Under the target,
+$\mathbb E\|k-nr\|_2^2=O(n)$, and the probability of leaving
+the fixed linear neighborhood is exponentially small, by a
+finite union of elementary binomial Chernoff bounds. Averaging
+\eqref{stat:likelihood}, using
+$\mathbb E k=nr$ and $n-2N=f=O(1)$, yields
+\[
+ D_{\rm cl}(r^{\otimes n}\Vert\widetilde Q_n)
+             \le n(r\cdot v-K)+O(1)=nJ(r)+O(1).
+\]
+Together with the moment lower bound, this proves
+\eqref{stat:relative}. Taking $k=nr$ in
+\eqref{stat:countlower} proves \eqref{stat:type}. The same
+estimate applies to any nearest lattice count on the target
+face, with the same exponent and a logarithmic loss.
+
+For the binary statement, write its moment as $K_{\rm bin}(u)$.
+It has $K_{\rm bin}(0)=0$ and right derivative $s=h(M)$:
+at $u=0$ all pair inputs are active, and the maximal derivative
+is one half of the sum of the two marginal success
+probabilities, namely $s$. Convexity therefore gives
+$K_{\rm bin}(u)\ge su$ for all $u$. If $u<0$ and $t>s$,
+then $ut-K_{\rm bin}(u)\le u(t-s)<0$, so no negative
+score improves the dual value. The moment upper bound gives
+the upper-tail exponent from scores $u\ge0$.
+For the reverse bound, take the nearest lattice success count
+at or above $nt$ and apply Lemma~\ref{stat:counts} with target
+$(1-t,t)$. This proves \eqref{stat:binary}, also at $t=1$
+by the one-label convention.
+
+Appendix~\ref{app:secondorder} records the second-order
+consequence for testing the classical record. Its proof uses
+the likelihood estimate just obtained, together with the
+ordinary independent central limit theorem.
+
+\section{Symmetric states and the full separable Werner curve}
+\label{sec:werner}
+
+\subsection{Local twirls and exact relative entropies}
+
+Suppose $(P_i)_{i=1}^{b}$ are nonzero real orthogonal projections
+summing to $I$, and a channel implemented by random local
+unitaries with shared randomness has action
+\begin{equation}
+ \Phi(X)=\sum_i\Tr(P_iX)\frac{P_i}{\Tr P_i}.
+ \label{twirl:channel}
+\end{equation}
+For a probability distribution $r$ define
+\[
+                        \rho_r=\sum_i r_i\frac{P_i}{\Tr P_i}.
+\]
+Apply Section~\ref{sec:statistics} to the projective measurement
+$(P_i)$.
+
+\begin{corollary}[Exact regularization in the twirled class]
+\label{twirl:ER}
+For every such state,
+\begin{equation}
+ \boxed{\ER^\infty(\rho_r)=J(r),\qquad
+ nJ(r)\le\ER(\rho_r^{\otimes n})\le nJ(r)+O_r(1).}
+ \label{twirl:rate}
+\end{equation}
+Also $\EI(\rho_r)\ge J(r)/2$. If two states belong to classes
+of the form \eqref{twirl:channel} with a common grouping of
+laboratories, possibly with different twirls and local
+dimensions, their regularized relative entropies of entanglement
+are additive on their tensor product.
+\end{corollary}
+
+\begin{proof}
+Apply $\Phi$ independently to every column of a separable
+comparison state. It preserves grouped separability and fixes
+the target. Data processing shows that this restriction of the
+comparison states leaves the infimum unchanged. Each twirled
+comparison is specified by its law $Q\in\mathcal Q_n$ on the
+orthogonal sector labels; the quantum relative entropy is
+exactly
+$D_{\rm cl}(r^{\otimes n}\Vert Q)$.
+Theorem~\ref{stat:main} proves \eqref{twirl:rate}.
+
+For a finite score $v$,
+$Y(v)=\sum_ie^{v_i}P_i>0$ and
+$\log Y(v)=\sum_iv_iP_i$.
+Theorems~\ref{mem:main} and \ref{op:control} give
+\[
+ \mathcal I_\theta\ge r\cdot v-K(v).
+\]
+Optimizing and taking half the infimum proves the CEMI
+bound, with limits for target probabilities zero.
+
+For two such states, their product twirl has real sectors
+$P_i\otimes Q_j$. Product comparison states give the upper
+additivity bound. For the lower bound choose an additive
+log score $v_i+w_j$ on the pair of labels. Its positive score
+is $Y_1(v)\otimes Y_2(w)$, and
+\eqref{op:gproduct} makes the logarithmic moment exactly
+$K_1(v)+K_2(w)$. The variational formula therefore gives
+the sum of the two rates as a lower bound. Optimizing each
+score proves equality. This conclusion concerns this twirled
+class, not an assertion of additivity for arbitrary states.
+\end{proof}
+
+Twirling also preserves the target acceptance of a hypothesis
+test and cannot increase its worst-case acceptance over
+separable alternatives. Its pullback reduces the test to a
+classical function of the orthogonal labels. Thus the
+second-order result in Appendix~\ref{app:secondorder} applies
+to unrestricted quantum tests for these states. Appendix
+\ref{app:complex} gives a conjugate-pair version of
+\eqref{twirl:rate} without the reality assumption.
+
+\subsection{The two-column Werner optimization}
+
+Let $d\ge2$, let $F$ swap two $d$-dimensional factors, and set
+\[
+ P_\pm=(I\pm F)/2,\qquad
+ W_d(p)=p\frac{P_-}{\Tr P_-}+(1-p)\frac{P_+}{\Tr P_+}.
+\]
+The common $U\otimes U$ twirl is of the form
+\eqref{twirl:channel}, and both sectors are real.
+For $u\ge0$, write
+\[
+ Y(u)=P_++e^uP_-=A I-B F,\qquad
+ A=(1+e^u)/2,\quad B=(e^u-1)/2.
+\]
+
+\begin{lemma}[Exact two-column score]
+\label{werner:two}
+With $c=(d-1)/(2d)$,
+\begin{equation}
+ K_d(u)=\tfrac12\log h(Y(u)^{\otimes2})
+ =\begin{cases}
+ 0,&u\le0,\\[2pt]
+ \displaystyle\max\left\{
+       \log\frac{1+e^u}{2},\
+       \frac12\log(1-c+ce^{2u})\right\},&u\ge0.
+ \end{cases}
+ \label{werner:K}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let the two laboratories prepare normalized vectors
+$x,y\in\mathbb C^d\otimes\mathbb C^d$ on their own pairs
+of columns, and write $\rho_j^x,\rho_j^y$ for their
+one-column reductions. With $r=|\langle x,y\rangle|^2$,
+their expectation is
+\begin{equation}
+ A^2-AB\{\Tr\rho_1^x\rho_1^y+\Tr\rho_2^x\rho_2^y\}
+                                  +B^2r.
+ \label{werner:expansion}
+\end{equation}
+Reshape $x,y$ into matrices $X,Y'$ of Hilbert--Schmidt
+norm one. One marginal overlap is $\|X^*Y'\|_2^2$.
+The trace Cauchy--Schwarz inequality
+\[
+                  |\Tr C|^2\le d\|C\|_2^2
+\]
+therefore bounds it below by
+$|\Tr X^*Y'|^2/d=r/d$. Transposing both matrices
+gives the same bound on the other marginal overlap.
+Since $A,B\ge0$ and $0\le r\le1$, \eqref{werner:expansion}
+is bounded by the affine expression
+\[
+                        A^2+(B^2-2AB/d)r.
+\]
+Its maximum is
+$\max\{A^2,A^2-2AB/d+B^2\}$.
+
+Both endpoints are physical. For $r=0$, take two
+orthogonal product letters, for example $x=|1,1\rangle$,
+$y=|2,2\rangle$. Both marginal overlaps vanish, yielding
+$A^2$ and two independent fair sector outcomes.
+For $r=1$, take
+$x=y=d^{-1/2}\sum_a|a,a\rangle$.
+Both overlaps are $1/d$, yielding
+\[
+                    A^2-2AB/d+B^2=1-c+ce^{2u}.
+\]
+The outcomes in this case are identical, with
+antisymmetric probability $c$. This proves the formula
+for $u\ge0$. If $u\le0$, then $Y(u)\preceq I$.
+Identical product letters at the two laboratories lie
+in the symmetric sector at each column and attain
+the upper bound one, proving $K_d(u)=0$.
+\end{proof}
+
+The finite antisymmetric specialization
+$h(P_-^{\otimes2})=(d-1)/(2d)$ is already established
+in~\cite{ZCH}. Lemma~\ref{werner:two} gives the tilted
+optimization needed for every target frequency, rather
+than only the endpoint.
+
+\subsection{The regularized relative entropy to the separable set}
+
+\begin{theorem}[Werner curve]
+\label{werner:curve}
+For $d>2$, define
+\[
+ c=\frac{d-1}{2d},\quad
+ a=\frac{d+2}{2d},\quad
+ b=\frac{(d-1)(d+2)^2}{2d^3},\quad
+ u_*=\log\frac{d+2}{d-2}.
+\]
+Then the regularized relative entropy to the separable set,
+in nats, is
+\begin{equation}
+ \boxed{
+ \ER^\infty(W_d(p))=
+ \begin{cases}
+ 0,&0\le p\le\frac12,\\[2pt]
+ \Dbin(p\Vert\frac12),&\frac12\le p\le a,\\[2pt]
+ p u_*-\log\frac d{d-2},&a\le p\le b,\\[2pt]
+ \frac12\Dbin(p\Vert c),&b\le p\le1.
+ \end{cases}}
+ \label{werner:curveformula}
+\end{equation}
+For $d=2$, only the first two pieces occur, with the
+second extending to $p=1$. At every fixed $p$,
+$\ER(W_d(p)^{\otimes n})$ differs from $n$ times this
+formula by a bounded amount.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{twirl:ER} identifies the answer as the
+convex conjugate of $K_d$. For $u\ge0$, equality of
+the two branches in \eqref{werner:K} is equivalent to
+\[
+                   B(B-2A/d)=0.
+\]
+When $d>2$, the positive switch is
+$B/A=2/d$, or $e^{u_*}=(d+2)/(d-2)$.
+The first branch dominates for $0<u<u_*$, and the
+second for $u>u_*$. At the switch,
+\[
+ K_d(u_*)=\log\frac d{d-2},\qquad
+ K'_{d,-}(u_*)=a,\quad K'_{d,+}(u_*)=b.
+\]
+For $1/2<p<a$, the first branch has maximizing score
+$u=\log(p/(1-p))$ and conjugate
+$\Dbin(p\Vert1/2)$. For $a\le p\le b$, the maximizing
+score is $u_*$ and gives the common tangent line.
+For $b<p<1$, the second branch has maximizing score
+\[
+                   u=\frac12\log\frac{p(1-c)}{c(1-p)}
+\]
+and conjugate $\Dbin(p\Vert c)/2$. Limits give the
+endpoints and both tangencies.
+
+For $p\le1/2$, the dual value is zero:
+scores $u\le0$ give $pu\le0$, whereas for $u\ge0$,
+$K_d(u)\ge u/2$. This also agrees with separability,
+as twirling a product vector with squared overlap
+$1-2p$ gives $W_d(p)$. In dimension two,
+$B/A<1=2/d$ for every finite positive score, so only
+the first positive branch occurs. The bounded
+finite-$n$ remainder follows from
+Corollary~\ref{twirl:ER}.
+\end{proof}
+
+The comparison with the established PPT-relative result
+in~\cite{AEJ} is explicit. Their formula has the same
+zero and binary-divergence pieces, followed by the
+line $p u_*-\log(d/(d-2))$ from $a$ all the way to
+one. The separable curve follows this line to $b$,
+then rises along a strictly convex branch. This is
+consistent with the inclusion of the separable set
+in the PPT set. For $d=3$, the two transition
+probabilities are $5/6$ and $25/27$; see
+Figure~\ref{fig:werner}.
+The qutrit point $p=25/27$ also appears in Lami's
+PPT-distillation analysis~\cite[Theorem 3 and Section VII]{Lami},
+where half the mutual information meets the regularized
+Rains expression; the operational question and comparison
+set here differ.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=0.92\linewidth]{figures/qutrit_werner_comparison.pdf}
+ \caption{The regularized Werner relative entropy in dimension three.
+ The separable curve in Theorem~\ref{werner:curve} follows the
+ established PPT-relative curve~\cite{AEJ} until $p=25/27$ and
+ then follows half the mutual information. The two finite
+ transition points come from the slopes of the exact
+ two-column moment at its switch.}
+ \label{fig:werner}
+\end{figure}
+
+Indeed the local marginals of $W_d(p)$ are $I/d$, and
+the normalized antisymmetric sector has dimension
+fraction $c=\Tr P_-/d^2$. Therefore
+\[
+ \frac12 I(A:B)_{W_d(p)}
+ =\frac12D\!\left(W_d(p)\middle\Vert\frac{I}{d^2}\right)
+ =\frac12\Dbin(p\Vert c).
+\]
+This explains the last branch directly. The formula
+computes relative entropy to separable states. It
+does not determine the LOCC entanglement cost or
+distillable entanglement of general Werner states.
+
+\subsection{The antisymmetric endpoint and a CEMI separation}
+
+Write $\alpha_d=P_-/\Tr P_-$. At $p=1$ the preceding
+formulas give
+\begin{equation}
+ \ER^\infty(\alpha_d)=\frac12\log\frac{2d}{d-1},\qquad
+ h(P_-^{\otimes2n})=\left(\frac{d-1}{2d}\right)^n.
+ \label{werner:antisym}
+\end{equation}
+The second equality also follows directly from
+Theorem~\ref{op:control} and Lemma~\ref{werner:two}.
+In dimension three, Wang's recent independent manuscript
+\cite{Wang} also addresses odd lengths.
+
+Corollary~\ref{twirl:ER} gives the sharper CEMI bound
+\begin{equation}
+                       \EI(\alpha_d)\ge
+                                \frac14\log\frac{2d}{d-1}.
+ \label{werner:cemi}
+\end{equation}
+Equivalently insert $Y=P_-+\varepsilon I$ in
+Theorem~\ref{mem:main} and take $\varepsilon\downarrow0$.
+More explicitly, expand $(P_-+\varepsilon I)^{\otimes n}$
+and drop identity columns. Every retained marginal of a
+grouped separable state is separable, so
+\[
+ h((P_-+\varepsilon I)^{\otimes n})
+ \le\sum_{j=0}^n\binom nj\varepsilon^{n-j}
+                 h(P_-^{\otimes j})
+ \le(h_\infty(P_-)+\varepsilon)^n.
+\]
+Thus $h_\infty(P_-+\varepsilon I)\le
+h_\infty(P_-)+\varepsilon$, while
+$\Tr\alpha_d\log(P_-+\varepsilon I)=\log(1+\varepsilon)$.
+These two facts justify the limiting use of the projector
+directly in the positive-definite score theorem.
+
+For comparison, when $d$ is even, the antisymmetric
+extension of Christandl, Schuch, and Winter~\cite{CSW}
+gives
+\begin{equation}
+                           \Esq(\alpha_d)\le
+                                       \log\frac{d+2}{d}.
+ \label{werner:squashed}
+\end{equation}
+Here is the entropy calculation. Let $k=d/2+1$ and
+take the normalized projector onto the fully
+antisymmetric subspace on $k$ sites, reserving two
+sites for $A,B$ and the remaining $k-2$ for the
+conditioning system. Every $r$-site marginal is
+maximally mixed on the $r$th exterior power, by
+unitary invariance. Half its conditional mutual
+information is
+\[
+ \frac12\log
+       \frac{\binom d{k-1}^{\,2}}
+            {\binom d{k-2}\binom d{k}}
+ =\frac12\log\frac{k(d-k+2)}
+                         {(k-1)(d-k+1)}
+ =\log\frac{d+2}{d}.
+\]
+This is an admissible extension in the definition
+of squashed entanglement and proves \eqref{werner:squashed}.
+
+At $d=10$ these bounds already separate the measures:
+\[
+ \EI(\alpha_{10})\ge0.19962692405\ldots
+ >0.18232155679\ldots\ge\Esq(\alpha_{10}).
+\]
+The strict inequality is exact, since
+$20/9>(6/5)^4$, equivalently $12500>11664$.
+The trace distance of $\alpha_d$ to the separable set
+is one: the antisymmetric test gives a lower bound
+one, and the separable state $W_d(1/2)$ attains it.
+Thus \eqref{werner:squashed} also shows why the
+dimension-independent full trace-norm bound proved
+for CEMI cannot hold for squashed entanglement.
+
+\section{Verification boundary and remaining questions}
+\label{sec:verification}
+
+The mathematical proofs above are self-contained apart from the
+stated standard results and cited trace inequality. They have
+undergone internal algebraic, numerical, and literature review
+with AI assistance. They have not received independent human
+review. In particular, successful finite computations do not
+certify the uniform Ramsey selection or the order of the
+asymptotic limits.
+
+The companion Lean development checks specific finite components.
+\texttt{Extensions.\allowbreak{}RepetitionBridge} proves that a positive
+supermultiplicative sequence $a$, with $a_0=1$, must satisfy
+$a_n=a_1^n$ if, for every $\varepsilon>0$, all sufficiently large
+$n$ obey
+\[\log a_n\le n(\log a_1+\varepsilon).\]
+This verifies the final rigidity implication after the asymptotic
+upper bound has been supplied; the upper bound remains a hypothesis.
+
+\texttt{Extensions.\allowbreak{}WernerTwoCopy} supplies the finite complex
+trace inequality and scalar branch algebra. The additional
+\texttt{Extensions.\allowbreak{}WernerQuantum} development starts with
+arbitrary normalized complex local two-copy vectors, explicitly
+reshapes them into matrices, and identifies both swap contractions
+and the full-swap overlap. It constructs orthogonal product-letter
+and normalized maximally-entangled local endpoint vectors. The
+separable domain is the real convex hull of all normalized pure
+product density matrices; positivity and trace one are proved.
+The exact attained maximum is proved for the literal regrouped
+operator $(A I-BF)\otimes(A I-BF)$, and for the tilted Werner score
+in Lemma~\ref{werner:two}. No scalar contraction constraint is
+assumed in the final physical theorem.
+
+These modules use Lean 4.33.1 and the
+\href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{pinned Mathlib revision}.
+The root project has a strict compilation, transitive axiom audit
+and fresh kernel replay. Its generated evidence appendix links the
+exact compiled types and hypotheses. Only the standard foundations
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+are permitted. The preserved pre-integration project has a separate
+build and is not included in the root project's theorem count.
+The tensor theorem, memory theorem, constructive type estimate
+and entropy interpretations remain written proofs.
+
+The reproducibility material also contains
+\texttt{tensor\_audit\_checks.py}. Its fixed-seed finite
+checks cover 168 covariance instances and 36 Gram
+contractions, including complex matrices, nonadjacent
+selected sites, and different purifying dimensions.
+The largest observed Gram identity residual was
+$4.50\times10^{-16}$ in double precision.
+Separate memory diagnostics check channel trace
+preservation, noncommuting pinching, and the four-factor
+order. These checks are useful for conventions and finite
+identities; the exact proofs use neither their sample
+sizes nor their numerical tolerances.
+
+Several boundaries of the results remain mathematically
+relevant. General complex effects receive the conjugate-pair
+upper bound in \eqref{op:chain}; equality for an effect
+alone is not established without a reality or equivalent
+symmetry condition. The real-effect theorem determines every
+even length but does not generally determine odd finite
+lengths. The Ramsey proof provides an exact multiplicativity
+result through asymptotic rigidity, without a practical
+finite-size selection threshold. Sharper constructive
+thresholds and a full formalization of the covariance
+and Gram argument would strengthen the verification of
+the main theorem.
+
+\paragraph{Attribution.}
+Willy Nilsson directed the research questions and the
+development of the research kit. ChatGPT/Codex developed
+and revised the mathematics, code, literature review, and
+internal verification presented here. Ximing Wang's
+many-site common-reference idea in~\cite{Wang} informed
+the investigation, as acknowledged in the original notes.
+The division of contributions and the absence of independent
+human review are stated explicitly so that the manuscript
+can be assessed on its proofs and their documented scope.
+
+\appendix
+\section{Why complex local tests are essential}
+\label{app:real}
+
+Theorem~\ref{tn:main} is a complex Hilbert-space statement,
+even when the positive input operator has real entries.
+Here is a counterexample to its direct analogue using
+only real positive local test matrices.
+
+Put $v=(1,i)$ and $T=\operatorname{Re}(v^{\otimes3})$,
+a real three-factor tensor. Let $G_{\mathbb R}(T)$ be
+the maximum of
+$\langle T,(X_1\otimes X_2\otimes X_3)T\rangle$
+over real positive $2$-by-$2$ matrices of
+Hilbert--Schmidt norm one. For each such $X$, put
+\[
+ t=\Tr X,\qquad s=|v^{\mathsf T}Xv|.
+\]
+Direct expansion gives $t^2+s^2=2$. Expanding
+$T=(v^{\otimes3}+\overline v^{\otimes3})/2$ bounds
+its objective by
+\[
+          \frac12\left(\prod_{\ell=1}^3t_\ell+
+                              \prod_{\ell=1}^3s_\ell\right)
+          \le\sqrt2.
+\]
+The last step is the elementary two-coordinate H\"older
+bound and $\sqrt{t_\ell^2+s_\ell^2}=\sqrt2$.
+Equality is attained by $X_\ell=I/\sqrt2$, since
+$\|T\|^2=4$. Thus $G_{\mathbb R}(T)=\sqrt2$.
+
+Now let
+\[
+ J_0=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+                  P=(I-J_0\otimes J_0)/2.
+\]
+The real matrix $P$ is a rank-two orthogonal projection.
+It retains $v\otimes v$ and its conjugate and kills
+$v\otimes\overline v$ and
+$\overline v\otimes v$. On all three grouped legs,
+the retained squared norm of $T\otimes T$ is eight.
+Taking $P/\sqrt2$ as each local test therefore gives
+\[
+ G_{\mathbb R}(T\otimes T)\ge
+          \frac8{(\sqrt2)^3}=2\sqrt2
+          >2=G_{\mathbb R}(T)^2.
+\]
+Over complex spaces $v/\sqrt2$ and $\overline v/\sqrt2$
+are orthogonal, and $T$ is $\sqrt2$ times the sum of
+their two product tensors. Hence this real-field
+calculation is not a counterexample to
+Theorem~\ref{tn:main}.
+
+For completeness, a real vector tensor has the same
+regularized real and complex injective norms, despite
+the preceding finite distinction. At every grouped
+length, splitting each complex unit test into its
+real and imaginary parts gives
+\[
+       \epsilon_{\mathbb R}(T^{\otimes n})
+       \le\epsilon_{\mathbb C}(T^{\otimes n})
+       \le2^{m/2}\epsilon_{\mathbb R}(T^{\otimes n}).
+\]
+There are only $m$ grouped laboratories, independent of
+$n$. Taking $n$th roots eliminates the fixed factor.
+In particular, for real $T$ the vector version of
+Theorem~\ref{op:control} is
+\[
+ \epsilon_\infty(T)=
+       \sqrt{\epsilon_{\mathbb C}(T^{\otimes2})},
+\]
+where the two-copy norm on the right is the complex one.
+
+\section{Second-order testing of the classical record}
+\label{app:secondorder}
+
+This appendix is an extension of the constructive type
+proof. It is not part of the Lean-verified components.
+Let $0<\varepsilon<1$ and define
+\[
+ \beta_n(\varepsilon)=
+ \inf_{\substack{0\le T_n\le1\\
+           \mathbb E_{r^{\otimes n}}T_n\ge1-\varepsilon}}
+              \sup_{Q\in\mathcal Q_n}\mathbb E_Q T_n.
+\]
+Thus $T_n$ is a possibly randomized decision rule on the
+classical output record. Its probability of rejecting
+the target is at most $\varepsilon$.
+
+Choose a maximizing score $v$ on $S=\supp r$ in
+Section~\ref{sec:statistics}, and put
+\[
+                    V_r=\Var_{i\sim r}(v_i).
+\]
+This variance is unambiguous. Indeed, the active mixed
+optimizer $Q$ in \eqref{stat:tilt} has $Q_{ii}>0$
+for every $i\in S$. The function
+\[
+        f_Q(w)=\tfrac12\log\sum_{i,j\in S}
+                                Q_{ij}e^{w_i+w_j}
+\]
+is strictly convex modulo constant shifts: along a
+direction $a$ its second derivative is one half
+the variance of $a_i+a_j$ under a positive tilt,
+and the positive diagonal atoms force that variance
+to be positive whenever the $a_i$ are not all equal.
+It touches $K_S$ at $v$ with gradient $r$.
+If $w$ is another maximizing score, dual optimality
+gives
+$K_S(w)=K_S(v)+r\cdot(w-v)$.
+Since $f_Q\le K_S$, its strict convexity forces
+$w-v$ to be constant. Adding a constant does not
+change $V_r$.
+
+\begin{theorem}[Second-order record exponent]
+\label{stat:second}
+With $\Phi_{\mathrm G}$ the standard normal cumulative
+distribution function,
+\begin{equation}
+ -\log\beta_n(\varepsilon)
+ =nJ(r)+\sqrt{nV_r}\,\Phi_{\mathrm G}^{-1}(\varepsilon)
+                                                   +o(\sqrt n).
+ \label{stat:secondformula}
+\end{equation}
+For a twirled state of Section~\ref{sec:werner}, the
+same formula holds for unrestricted quantum tests
+against the grouped separable set.
+\end{theorem}
+
+\begin{proof}
+First suppose $V_r>0$. Exclude all records outside
+$S^n$ and threshold the total score
+$S_n=\sum_{\ell=1}^n v_{A_\ell}$ at its target lower
+$\varepsilon$ quantile, randomizing at the threshold
+if needed. The independent central limit theorem
+gives threshold
+\[
+ n\,r\cdot v+\sqrt{nV_r}\,
+                \Phi_{\mathrm G}^{-1}(\varepsilon)+o(\sqrt n).
+\]
+The restricted moment bound \eqref{stat:moment} and
+exponential Markov give the lower bound on
+$-\log\beta_n(\varepsilon)$ with the right side of
+\eqref{stat:secondformula}. If $V_r=0$, the score
+is constant on $S$ and the same argument gives the
+first-order term with a zero second-order coefficient.
+
+For the converse use the single comparison law
+$\widetilde Q_n$ constructed in the proof of
+Theorem~\ref{stat:main}. Under the target, its
+log likelihood ratio $L_n$ satisfies, by
+\eqref{stat:likelihood},
+\[
+                         L_n\le S_n-nK_S(v)+O_{\Pr}(1).
+\]
+The bounded-in-probability remainder follows from
+$\|k-nr\|_2^2/n=O_{\Pr}(1)$ and the vanishing
+probability of leaving the central region.
+
+Fix $\delta>0$ and let $\lambda_n$ equal the stated
+expansion in \eqref{stat:secondformula} plus
+$\delta\sqrt n$. The normal limit, or concentration
+when $V_r=0$, implies that
+$\Pr_{r^{\otimes n}}\{L_n\le\lambda_n\}$ exceeds
+$\varepsilon$ by a fixed positive amount for all
+large $n$. Every admissible test must accept a
+fixed positive target mass, say $c>0$, on that event.
+Changing measure there gives
+\[
+ \mathbb E_{\widetilde Q_n}T_n
+       \ge e^{-\lambda_n}
+             \mathbb E_{r^{\otimes n}}
+                  [T_n\mathbf1_{\{L_n\le\lambda_n\}}]
+       \ge c e^{-\lambda_n}.
+\]
+This applies to the worst-case comparison probability.
+Take logarithms, divide the excess by $\sqrt n$,
+and let $\delta\downarrow0$ to prove the converse.
+The assertion for twirled states follows by the
+test twirling argument after
+Corollary~\ref{twirl:ER}.
+\end{proof}
+
+For the interior of the entangled Werner range,
+the optimizing success score is, respectively,
+\[
+ \log\frac p{1-p},\qquad
+ u_*,\qquad
+ \frac12\log\frac{p(1-c)}{c(1-p)}
+\]
+on the three positive pieces of
+\eqref{werner:curveformula}. The variance is
+$p(1-p)u^2$, continuous at both switches.
+At $p=1$ the support has one label and the
+variance is zero.
+
+\section{Complex sectors paired with their conjugates}
+\label{app:complex}
+
+Suppose the projections $P_i$ in
+\eqref{twirl:channel} need not be real. Their
+entrywise conjugates admit the conjugate local twirl.
+Set
+\[
+ Y(v)=\sum_i e^{v_i}P_i,\qquad
+ K_{\rm c}(v)=\tfrac12
+       \log h(Y(v)\otimes\overline{Y(v)}),\qquad
+ J_{\rm c}(r)=\sup_v\{r\cdot v-K_{\rm c}(v)\}.
+\]
+The following is a first-order result only; it does
+not assert a bounded total remainder in this
+complex setting.
+
+\begin{proposition}[Matched conjugate sectors]
+\label{twirl:complex}
+For $\rho_r=\sum_i r_iP_i/\Tr P_i$,
+\begin{equation}
+            \frac12\ER^\infty(\rho_r\otimes\overline{\rho_r})
+                                  =J_{\rm c}(r).
+ \label{twirl:conjugaterate}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Measure $P_i$ on one kind of column and
+$\overline P_i$ on the other. If $T$ purifies $Y$,
+Theorem~\ref{tn:main} gives the exact matched moment
+\[
+ h((Y\otimes\overline Y)^{\otimes n})
+ =b([T]^{\otimes n})^2
+ =h(Y\otimes\overline Y)^n.
+\]
+The same variational argument therefore lower-bounds
+the relative entropy of the target record, with
+$n$ columns of each kind, by $2nJ_{\rm c}(r)$.
+
+For the reverse bound restrict scores to
+$S=\supp r$. The existence of a maximizing finite
+score follows exactly as before. Vectorization of
+$Y\otimes\overline Y$ gives the objective
+$\Tr Y C Y C^*$, even for complex $Y$.
+The polar argument and active-optimizer mixture
+therefore again produce a feasible positive
+semidefinite pair law
+\[
+ Q_{ij}=\Tr P_i C P_j C,\qquad
+ \mu_{ij}=Q_{ij}e^{v_i+v_j-2K_{\rm c}(v)},\qquad
+                       \mu\mathbf1=r.
+\]
+The first outcome belongs to one column kind and
+the second to the conjugate kind.
+
+For $n$ columns of each kind reserve
+$f=\lceil n^{3/4}\rceil$ of each kind for independent
+full-support singleton draws. Use $n-f$ independent
+pairs with law $Q$, and independently permute
+the columns of each kind. Under the tilted paired
+law, both marginal count vectors lie within
+$C\sqrt n$ of $(n-f)r$ with probability at least
+one half, for a sufficiently large fixed $C$.
+
+For prescribed target counts $k^{(1)},k^{(2)}$
+within $n^{2/3}$ of $nr$ on their common support,
+the residual singleton counts are
+$fr+O(n^{2/3})$, coordinatewise nonnegative for
+large $n$. Their two sums are $f$. A fixed
+full-support single-column distribution can fill
+both residual lists with probability at least
+$e^{-O(f)}$. Undoing the pair tilt gives a count
+probability at least
+\[
+ \exp\!\left\{2nK_{\rm c}(v)
+       -(k^{(1)}+k^{(2)})\cdot v-O(f)\right\}.
+\]
+Mix in a full-support independent comparison to
+control all other counts. Separate permutation
+invariance reduces relative entropy to the two
+count vectors. The target probability of leaving
+the $n^{2/3}$ neighborhoods is exponentially small
+in $n^{1/3}$ by the binomial Chernoff bound.
+Averaging the displayed estimate gives
+\[
+ D_{\rm cl}(r^{\otimes n}\otimes r^{\otimes n}\Vert Q_{n,n})
+                             \le2nJ_{\rm c}(r)+o(n).
+\]
+Finally apply the two twirls independently. They
+preserve separability and reduce quantum relative
+entropy to these label laws, just as in
+Corollary~\ref{twirl:ER}. Division by $n$ proves
+\eqref{twirl:conjugaterate}.
+\end{proof}
+
+The conjugate-pair conclusion does not identify
+$\ER^\infty(\rho_r)$ for an arbitrary complex
+twirled state by itself.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{WH}
+R.~F.~Werner and A.~S.~Holevo,
+\emph{Counterexample to an additivity conjecture for output purity
+of quantum channels},
+J. Math. Phys. \textbf{43}, 4353--4357 (2002).
+\href{https://arxiv.org/abs/quant-ph/0203003}
+     {arXiv:quant-ph/0203003}.
+
+\bibitem{Montanaro}
+A.~Montanaro,
+\emph{Weak multiplicativity for random quantum channels},
+Commun. Math. Phys. \textbf{319}, 535--555 (2013).
+\href{https://doi.org/10.1007/s00220-013-1680-7}
+     {doi:10.1007/s00220-013-1680-7}.
+\href{https://arxiv.org/abs/1112.5271}
+     {arXiv:1112.5271}.
+
+\bibitem{HM}
+A.~W.~Harrow and A.~Montanaro,
+\emph{Testing product states, quantum Merlin--Arthur games
+and tensor optimisation},
+J. ACM \textbf{60}, Article 3 (2013).
+\href{https://doi.org/10.1145/2432622.2432625}
+     {doi:10.1145/2432622.2432625}.
+\href{https://arxiv.org/abs/1001.0017}
+     {arXiv:1001.0017}.
+
+\bibitem{LW}
+C.~Lancien and A.~Winter,
+\emph{Flexible constrained de Finetti reductions and applications},
+J. Math. Phys. \textbf{58}, 092203 (2017).
+\href{https://doi.org/10.1063/1.5003633}
+     {doi:10.1063/1.5003633}.
+\href{https://arxiv.org/abs/1605.09013v2}
+     {arXiv:1605.09013v2}.
+
+\bibitem{YHW}
+D.~Yang, M.~Horodecki, and Z.~D.~Wang,
+\emph{An additive and operational entanglement measure:
+conditional entanglement of mutual information},
+Phys. Rev. Lett. \textbf{101}, 140501 (2008).
+\href{https://doi.org/10.1103/PhysRevLett.101.140501}
+     {doi:10.1103/PhysRevLett.101.140501}.
+
+\bibitem{SBT}
+D.~Sutter, M.~Berta, and M.~Tomamichel,
+\emph{Multivariate trace inequalities},
+Commun. Math. Phys. \textbf{352}, 37--58 (2017).
+\href{https://doi.org/10.1007/s00220-016-2778-5}
+     {doi:10.1007/s00220-016-2778-5}.
+\href{https://arxiv.org/abs/1604.03023v3}
+     {arXiv:1604.03023v3}.
+
+\bibitem{BT}
+M.~Berta and M.~Tomamichel,
+\emph{Entanglement monogamy via multivariate trace inequalities},
+Commun. Math. Phys. \textbf{405}, Article 29 (2024).
+\href{https://doi.org/10.1007/s00220-023-04920-5}
+     {doi:10.1007/s00220-023-04920-5}.
+
+\bibitem{ZCH}
+H.~Zhu, L.~Chen, and M.~Hayashi,
+\emph{Additivity and non-additivity of multipartite entanglement
+measures},
+New J. Phys. \textbf{12}, 083002 (2010).
+\href{https://doi.org/10.1088/1367-2630/12/8/083002}
+     {doi:10.1088/1367-2630/12/8/083002}.
+\href{https://arxiv.org/abs/1002.2511v5}
+     {arXiv:1002.2511v5}.
+
+\bibitem{CSW}
+M.~Christandl, N.~Schuch, and A.~Winter,
+\emph{Entanglement of the antisymmetric state},
+Commun. Math. Phys. \textbf{311}, 397--422 (2012).
+\href{https://doi.org/10.1007/s00220-012-1446-7}
+     {doi:10.1007/s00220-012-1446-7}.
+\href{https://arxiv.org/abs/0910.4151v5}
+     {arXiv:0910.4151v5}.
+
+\bibitem{AEJ}
+K.~Audenaert, J.~Eisert, E.~Jan\'e, M.~B.~Plenio,
+S.~Virmani, and B.~De~Moor,
+\emph{The asymptotic relative entropy of entanglement},
+Phys. Rev. Lett. \textbf{87}, 217902 (2001).
+\href{https://doi.org/10.1103/PhysRevLett.87.217902}
+     {doi:10.1103/PhysRevLett.87.217902}.
+\href{https://arxiv.org/abs/quant-ph/0103096}
+     {arXiv:quant-ph/0103096}.
+
+\bibitem{Lami}
+L.~Lami,
+\emph{On PPT entanglement distillation},
+preprint (2026), version 2 dated 3 December 2026.
+\href{https://arxiv.org/abs/2610.12454v2}
+     {arXiv:2610.12454v2}.
+
+
+\bibitem{DCLC25}
+D.~Dilley, J.~Chang, J.~Larson, and E.~Chitambar,
+\emph{Exploring Non-Multiplicativity in the Geometric Measure of Entanglement},
+Phys. Rev. A \textbf{112}, 032425 (2025).
+\href{https://doi.org/10.1103/4ct9-2xhs}{doi:10.1103/4ct9-2xhs};
+\href{https://arxiv.org/abs/2503.23247v3}{arXiv:2503.23247v3}.
+
+\bibitem{Wang}
+X.~Wang,
+\emph{Exact tensor powers of the qutrit determinant and the
+Werner--Holevo output operator norm},
+research manuscript dated 7 December 2026,
+GitHub tag
+\texttt{qutrit-werner-holevo-all-tensor-powers-v1.0.0}.
+Primary source:
+\href{https://github.com/vexpaer/justsomepaper/blob/qutrit-werner-holevo-all-tensor-powers-v1.0.0/papers/qutrit-werner-holevo-all-tensor-powers/paper.tex}{versioned manuscript source}.
+Accessed 14 December 2026. The source declares AI assistance.
+
+\end{thebibliography}
+\endgroup

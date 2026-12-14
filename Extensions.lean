@@ -86,3 +86,14 @@ import Extensions.NonleafSufficiency
 import Extensions.MatchingFlow
 import Extensions.TerminalCorrection
 import Extensions.FlowAchievability
+import Extensions.Third
+import Extensions.FormationCertificate
+import Extensions.RepetitionBridge
+import Extensions.WernerTwoCopy
+import Extensions.WernerQuantum
+import Extensions.BellCompletion
+import Extensions.BellDilution
+import Extensions.BellCoefficient
+import Extensions.BellChannelCore
+import Extensions.BellChannelInput
+import Extensions.BellPPTChannel
