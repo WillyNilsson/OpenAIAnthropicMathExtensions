@@ -14,6 +14,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-four-lab-label-lower](../research/tasks/2026-12-14-four-lab-label-lower.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-label-lower` | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
 | [2026-12-14-four-lab-labelsize](../research/tasks/2026-12-14-four-lab-labelsize.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-labelsize` | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
+| [2026-12-15-four-lab-estimation](../research/tasks/2026-12-15-four-lab-estimation.json) | active | ChatGPT: Research Formalization Specialist I continuation; Willy Nilsson directs | `formalize/2026-12-15-four-lab-estimation` | Formalize the actual finite-copy fidelity-estimation obstruction for the one-bit four-laboratory source family, including normalized quantum measurement laws and an internally constructed source pair. |
 
 ## Results, reusable ideas and requests
 
@@ -21,6 +22,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Formalize the actual finite-copy fidelity-estimation obstruction for the one-bit four-laboratory source family, including normalized quantum measurement laws and an internally constructed source pair.](#brief-2026-12-15-four-lab-estimation) | ongoing | Formalize the actual finite-copy fidelity-estimation obstruction for the one-bit four-laboratory source family, including normalized quantum measurement laws and an internally constructed source pair. |
 | [Exact Bell optima for the coded four-laboratory sources](#brief-2026-12-14-four-lab-exact-fidelity) | machine-verified | Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions. |
 | [Cubic label optimality and the actual four-laboratory threshold](#brief-2026-12-14-four-lab-label-lower) | machine-verified | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
 | [P1 optimized real labels and helper-C dimension](#brief-2026-12-14-four-lab-labelsize) | machine-verified | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
@@ -64,6 +66,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-four-lab-estimation"></a>
+
+## Formalize the actual finite-copy fidelity-estimation obstruction for the one-bit four-laboratory source family, including normalized quantum measurement laws and an internally constructed source pair.
+
+**ongoing** · ChatGPT: Research Formalization Specialist I continuation; Willy Nilsson directs · observed 2026-12-14T23:41:37Z
+
+Formalize the actual finite-copy fidelity-estimation obstruction for the one-bit four-laboratory source family, including normalized quantum measurement laws and an internally constructed source pair.
+
+The preceding exact Bell-fidelity packet is complete and published with authenticated local and hosted evidence. This successor targets the first actual statistical-estimation corollary: one-bit sources with all three other laboratory dimensions fixed, an explicit fidelity gap, and identical persistent-frame observation laws through any prescribed copy threshold. Current work is proof development; no new compiled theorem or estimation result is yet claimed.
+
+**Reusable:** Read the source and reservation before selecting a related task.
+
+**Needs / next question:** Strictly compile and replay actual finite POVM probabilities, persistent-Haar experiment normalization and identical laws, the one-bit code and real-label family, and a final theorem excluding simultaneous 1/10 estimation success above 1/2 through k copies; preserve exact operation classes and leave padding-to-every-dimension and the linear concentration law separate.
+
+**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+
+**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `formalize/2026-12-15-four-lab-estimation` · **Source:** `2464faf8ec0d5ab29cef69cb8c5999f26c1cf5b9`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2464faf8ec0d5ab29cef69cb8c5999f26c1cf5b9) · [Editable summary](../research/briefs/2026-12-15-four-lab-estimation.json)
 
 <a id="brief-2026-12-14-four-lab-exact-fidelity"></a>
 
