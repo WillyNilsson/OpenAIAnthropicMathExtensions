@@ -14,9 +14,9 @@ ENV = dict(GITHUB_REPOSITORY=r.REPO, GITHUB_REF='refs/heads/main',
            GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_RUN_ATTEMPT='1',
            GITHUB_ACTOR='WillyNilsson', GITHUB_TRIGGERING_ACTOR='WillyNilsson',
            GITHUB_SHA='a'*40, GITHUB_RUN_ID='115', MATH_KEY='sk-'+'ant-'+'0'*43)
-# The complete Bell proof packet now exceeds the deliberately fixed review
-# limits. Keep that rejection explicit; never truncate its sources to fit.
-OVERSIZED_COMPLETE_PAPERS = {"bell-formation"}
+# These complete proof packets exceed the deliberately fixed review limits.
+# Keep each rejection explicit; never truncate the manuscripts or proofs to fit.
+OVERSIZED_COMPLETE_PAPERS = {"bell-formation", "repetition"}
 
 
 class PublicSourceBounds(unittest.TestCase):
@@ -322,8 +322,11 @@ class Editions(unittest.TestCase):
             perform.assert_not_called()
 
     def test_oversized_complete_paper_stops_before_reservation_and_transport(self):
+        specs = [*sorted(OVERSIZED_COMPLETE_PAPERS),
+                 *("tree-and-" + name for name in sorted(OVERSIZED_COMPLETE_PAPERS)),
+                 "all"]
         for stage in ("reserve", "review"):
-            for spec in ("bell-formation", "tree-and-bell-formation", "all"):
+            for spec in specs:
                 with self.subTest(stage=stage, papers=spec), \
                      mock.patch.object(e, "open_round") as reserve, \
                      mock.patch.object(e, "perform") as perform, \
@@ -337,19 +340,35 @@ class Editions(unittest.TestCase):
                     network.assert_not_called()
                     output.assert_not_called()
 
+    def complete_packet_for_assertions(self, name):
+        """Inspect rejected material in tests while still invoking the real guard."""
+        if name not in OVERSIZED_COMPLETE_PAPERS:
+            returned_name, request = e.packet_list(name)[0]
+            self.assertEqual(returned_name, name)
+            e.check_packet_bounds(request)
+            return request
+        captured = []
+        original_bounds = e.check_packet_bounds
+
+        def capture_and_check(request):
+            captured.append(request)
+            original_bounds(request)
+
+        with mock.patch.object(e, "check_packet_bounds", side_effect=capture_and_check):
+            with self.assertRaisesRegex(ValueError, "^Packet exceeds public material limit$"):
+                e.packet_list(name)
+        self.assertEqual(len(captured), 1)
+        self.assertGreater(len(captured[0]["messages"][0]["content"].encode("utf-8")),
+                           e.MAX_MATERIAL_BYTES)
+        return captured[0]
+
     def test_complete_sources_preserved_with_explicit_oversized_rejection(self):
         manifest=json.loads((e.ROOT/"papers/manifest.json").read_text(encoding="utf-8"))
         index=(e.ROOT/"docs/theorems.md").read_text(encoding="utf-8")
         self.assertLessEqual(OVERSIZED_COMPLETE_PAPERS, set(manifest["papers"]))
         for name in manifest["papers"]:
             with self.subTest(paper=name):
-                if name in OVERSIZED_COMPLETE_PAPERS:
-                    with self.assertRaisesRegex(ValueError, "^Packet exceeds public material limit$"):
-                        e.packet_list(name)
-                    continue
-                returned_name,request=e.packet_list(name)[0]
-                self.assertEqual(returned_name,name)
-                e.check_packet_bounds(request)
+                request = self.complete_packet_for_assertions(name)
                 body=json.loads(request["messages"][0]["content"])
                 self.assertEqual(body["source"],(e.ROOT/"notes"/(name+".tex")).read_text(encoding="utf-8"))
                 sources=body["portable_lean_sources"]
@@ -415,12 +434,7 @@ class Editions(unittest.TestCase):
     def test_scoped_premises(self):
         manifest=json.loads((e.ROOT/"papers/manifest.json").read_text(encoding="utf-8"))
         for key in manifest["papers"]:
-            if key in OVERSIZED_COMPLETE_PAPERS:
-                with self.subTest(paper=key), self.assertRaisesRegex(
-                        ValueError, "^Packet exceeds public material limit$"):
-                    e.packet_list(key)
-                continue
-            _,req = e.packet_list(key)[0]
+            req = self.complete_packet_for_assertions(key)
             body = json.loads(req["messages"][0]["content"])
             self.assertIn("Do not reject",req["system"])
             self.assertIn("precise unsupported step",req["system"])

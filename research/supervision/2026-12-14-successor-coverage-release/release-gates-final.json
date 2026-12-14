@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "phase": "continuation-after-test-only-repair",
+  "status": "passed",
+  "started_utc": "2026-12-14T21:21:43.576865+00:00",
+  "proof_source_commit": "4af72a472e94e70afb9d5973203793f61e4a8997",
+  "proof_inputs_sha256": "3bc64e431c268861fb62b074e2da10b1ecbc267e7c9b05adbcebe5d57e0f2298",
+  "runner_sha256": "b6f94ae886623935ed8e75f7e265a8d9a458f94f303ab08f58afdfce716a6e11",
+  "prior_failed_receipt": "release-gates-publish.json",
+  "prior_failed_receipt_sha256": "b5d5f048b6bd8d400275bc210b73a01fc10f2d219c8a83708834ca473f7cafd6",
+  "successful_working_edition_publish_preserved": true,
+  "test_file": "tests/test_referee_editions.py",
+  "test_file_sha256": "ad8be43471a201f81ca26a74050b2b23c546ded41a6f2a5a19191a2d424cb983",
+  "unchanged_production_files": {
+    "tools/editions.py": "f71eb7c8be4db9858aacb8d6581e5722411018008f20bb2e4963136a932aeba4",
+    "tools/referee.py": "579ab56b3583805e001570153bc86e02d4b79f8d9dc15848d3b2dda9bafff5d0",
+    "tools/astra.py": "cb62cd368a351a22454a41e72f76202f48c61078a75703c8f958572cdbbc285e"
+  },
+  "proof_or_pdf_rebuild_repeated": false,
+  "stages": [
+    {
+      "name": "unit-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 4.357,
+      "log": "final-unit-tests.log",
+      "sha256": "743b5ea2be9aad25d0e1cecabde4525e8eeda8d4d0dd932ba073e8c0f7ca237b"
+    },
+    {
+      "name": "release-manifest-check",
+      "command": [
+        "python3",
+        "tools/papers.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.226,
+      "log": "final-release-manifest-check.log",
+      "sha256": "4aafafd3751880eb7876b56364cad26e0ac53ef629eefb4272a7954cd51e43ae"
+    },
+    {
+      "name": "coordination-history-check",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "check",
+        "--base",
+        "8474d24477286e241deb3ccacb4e01601ee79474"
+      ],
+      "exit_code": 0,
+      "seconds": 0.27,
+      "log": "final-coordination-history-check.log",
+      "sha256": "88e1931f27aa0f057570b8d05e69fda2cca072fc0101917cd730f8bf642fd233"
+    },
+    {
+      "name": "final-dashboard-check",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "dashboard",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.166,
+      "log": "final-final-dashboard-check.log",
+      "sha256": "5bfe4a5ff52b133a8458d22451d8b4b8af81e1eea344f8bd4d9f0105ffec01df"
+    },
+    {
+      "name": "whitespace-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.037,
+      "log": "final-whitespace-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "finished_utc": "2026-12-14T21:21:48.640301+00:00",
+  "proof_inputs_unchanged": true
+}

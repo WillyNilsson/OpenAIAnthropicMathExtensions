@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-14T21:21:48Z",
+  "reviewed_source_base": "4af72a472e94e70afb9d5973203793f61e4a8997",
+  "decision": "Approved test-only repair; no blocking defect found in the bounded read-only review. Final execution gates belong to the implementation workstream.",
+  "reviewed_files": [
+    {
+      "path": "tools/editions.py",
+      "sha256": "f71eb7c8be4db9858aacb8d6581e5722411018008f20bb2e4963136a932aeba4",
+      "git_blob": "a85e45b503132888f96fa842bbcdfbb3dd4cf45c",
+      "unchanged_from_reviewed_source_base": true
+    },
+    {
+      "path": "tests/test_referee_editions.py",
+      "sha256": "ad8be43471a201f81ca26a74050b2b23c546ded41a6f2a5a19191a2d424cb983",
+      "git_blob": "8bb716d7e87c8cf98da7cedfc3d96d56d6709683",
+      "unchanged_from_reviewed_source_base": false
+    }
+  ],
+  "preserved_limits": {
+    "MAX_MATERIAL_BYTES": 544000,
+    "MAX_REQUEST_BYTES": 600000,
+    "MAX_PROOF_INDEX_BYTES": 1500000,
+    "REVIEW_OUTPUT": 65536,
+    "MAX_COST_micro_USD": 11010048,
+    "BUFFER_micro_USD": 100000,
+    "MAX_HOLD_micro_USD": 11120000,
+    "POOL_micro_USD": 86000000,
+    "HISTORIC_micro_USD": 13000000,
+    "total_review_allocation_micro_USD": 99000000,
+    "MAX_ROUNDS": 35,
+    "MAX_ARTICLES": 11
+  },
+  "production_guard": "packet_list assembles complete material and applies check_packet_bounds before returning. main calls packet_list before reservation or review. perform checks every packet before receipt processing and transport.",
+  "test_change": [
+    "Explicitly classify complete Bell and repetition packets as oversized.",
+    "Assert exact material-limit rejection in reserve and review stages for each oversized singleton, tree-plus-paper mixed batch, and all.",
+    "Assert no reservation, perform, HTTP connection or output calls after rejection.",
+    "Capture the actual assembled request in tests while invoking the saved original bounds guard.",
+    "Require the exact material-limit exception, actual UTF-8 material size above 544000 bytes, and exactly one captured request.",
+    "Inspect rejected packets for full manuscript equality, complete expected Lean-source equality, existing lossless claim-fragment checks and normal scoped-premise assertions."
+  ],
+  "unchanged": [
+    "production tools/editions.py",
+    "size and spending limits",
+    "production source readers",
+    "complete manuscript and proof bytes",
+    "reservation and transport behavior"
+  ],
+  "remaining_limitation": "The complete repetition and Bell editorial requests remain refused by the fixed material cap. Test success does not establish that these full packets can be sent through the editorial channel.",
+  "scope": "Read-only inspection of current test assumptions, production guard/call order and proposed test diff. No independent proof review or new execution result is claimed.",
+  "reviewer_actions": {
+    "source_edits": 0,
+    "test_executions": 0,
+    "compilations": 0,
+    "remote_mutations": 0,
+    "re_review_for_this_receipt": 0
+  },
+  "execution_status": "The implementation workstream owns the final suite. This reviewer did not execute tests and does not certify their eventual outcome.",
+  "provenance_note": "This receipt records the already completed review and fingerprints. Writing it did not re-review or rerun the work."
+}

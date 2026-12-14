@@ -1,0 +1,15 @@
+'Extensions.ObservationFourLabBlindness.jointTwirl_labelled_eq_of_signed_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Extensions.ObservationFourLabBlindness.tagged_haar_blindness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.ObservationFourLabBlindness.tagged_haar_blindness.{u_1, u_2} {E : Type u_1} {H : Type u_2} [Fintype E]
+  [Fintype H] {R k : ℕ} (hR : 1 < R) (W : Bool → Matrix (E × H) (E × H) ℂ) (hpos : ∀ (b : Bool), (W b).PosSemidef)
+  (htrace : ∀ (b : Bool), (W b).trace = 1) (hred : partialTrace (W false) = partialTrace (W true)) :
+  (taggedPlus R k W).PosSemidef ∧
+    (taggedPlus R k W).trace = 1 ∧
+      (taggedMinus R k W).PosSemidef ∧
+        (taggedMinus R k W).trace = 1 ∧
+          partialTrace (taggedPlus R k W) = partialTrace (taggedMinus R k W) ∧
+            ∀ m ≤ k, jointTwirl (taggedPlus R k W) = jointTwirl (taggedMinus R k W)
