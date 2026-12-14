@@ -218,7 +218,7 @@ The [workflow](../.github/workflows/verify.yml) publishes the input hashes, stat
 | [The success exponent with restricted feedback](#claim-star-feedback) | Written proof |
 | [Bell-pair conjecture for two qubits](#claim-pwc) | Lean checked |
 | [Trace distance and root fidelity at the dimension limit](#claim-spin-flip) | Written proof |
-| [The full transition for a unique matching](#claim-rank-curve) | Written proof |
+| [The dimension transition for square tables](#claim-rank-curve) | Written proof |
 | [An operational meaning for G-concurrence of assistance](#claim-volume) | Written proof |
 
 ## Separate upstream checks
@@ -8622,11 +8622,11 @@ Uses [Bell-pair conjecture for two qubits](#claim-pwc), [Exact success and fidel
 
 <a id="claim-rank-curve"></a>
 
-## The full transition for a unique matching
+## The dimension transition for square tables
 
 **Written proof**
 
-A square probability table with a unique perfect matching has an exact variational formula for every exponential size of the omitted subspace at maximum target rate.
+An entropy-constrained variational formula works for all square supports with a merged helper. Entries outside all perfect matchings can be discarded on this exponential scale. The unique-matching formula holds for all groupings.
 
 [Graph entropy and entanglement of assistance](../notes/graph.tex)
 

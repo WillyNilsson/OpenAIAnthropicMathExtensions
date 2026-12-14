@@ -155,6 +155,32 @@ def composition(suite, linked):
     return data
 
 
+def compact_claims(records):
+    """Shorten repeated Markdown in the reviewer copies, preserving every type."""
+    legend = {
+        "§A": "Axioms used — Classical.choice, Quot.sound, propext",
+        "Ex.": "Extensions.",
+    }
+    # Keep fully qualified Lean names unambiguous. Generate an alias for
+    # each proof-source link. Expand in the reverse order to recover Markdown.
+    text = "\n".join(records)
+    for i,link in enumerate(sorted(set(re.findall(r"\(\.\./Extensions/[A-Za-z0-9]+\.lean\)",text)))):
+        legend[f"(§{i})"] = link
+    for alias in legend:
+        require(alias not in text, "Claim alias conflicts with a statement")
+    short=[]
+    for src in records:
+        s=src
+        for alias,full in legend.items():
+            s=s.replace(full,alias)
+        decoded=s
+        for alias,full in reversed(list(legend.items())):
+            decoded=decoded.replace(alias,full)
+        require(decoded==src, "Lossy claim conversion")
+        short.append(s)
+    return short,legend
+
+
 def packet_list(spec):
     manifest = json.loads(checked_text(ROOT/"papers/manifest.json"))
     def get(path):
@@ -196,6 +222,8 @@ def packet_list(spec):
                 "checked_examples":checks,"portable_lean_sources":modules,
                 "build_scope":"Standard portable root compiled with warning-as-error, dependency audit "
                               "and fresh kernel replay. Separate application evidence has its own source commit."}
+        if name in ("graph","assistance"):
+            data["claims"],data["claim_abbreviations"] = compact_claims(evidence)
         if item.get("astra_contribution"):
             data["adopted_astra_contributions"] = item["astra_contribution"]
         if name in ("assistance","graph"):

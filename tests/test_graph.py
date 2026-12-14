@@ -80,3 +80,12 @@ class GraphTests(unittest.TestCase):
             p=Q(2*min(a+b,c+d,a+c,b+d),a+b+c+d)
             self.assertEqual(g.flow_test([[a,b],[c,d]],2),p)
             self.assertEqual(p,Q(2*(min(a,d)+min(b,c)),a+b+c+d))
+
+    def test_type_network(self):
+        for table in ([[1,2],[0,2]],[[2,1],[1,1]],[[1,2,0],[1,3,2],[0,0,1]]):
+            for k in range(1,len(table)+1):
+                n=len(table)
+                edges=[(i,n+j,u) for i,row in enumerate(table) for j,u in enumerate(row) if u]
+                self.assertEqual(g.weighted_flow([1]*n,[1]*n,edges,k,sum(map(sum,table))),
+                                 g.flow_test(table,k))
+        self.assertEqual(g.word_type_comparison([[2,1],[0,1]],2,[4]),(1,1,0))

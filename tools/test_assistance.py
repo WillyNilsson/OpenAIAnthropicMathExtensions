@@ -674,6 +674,38 @@ def alternating_check():
     print("Alternating matrix contracts",len(ensemble)+len(Hs))
 
 
+def filtered_tie_check():
+    """A rank-three, complex tied example from the independent reading."""
+    I=np.eye(2)
+    Y=np.array([[0,-1j],[1j,0]])
+    Z=np.diag([1.,-1.])
+    X=np.array([[0.,1.],[1.,0.]])
+    def root(W):
+        w,V=np.linalg.eigh(W)
+        return (V*np.sqrt(w))@V.conj().T
+    A=root((5*I+3*Z)/4)
+    B=root((5*I+3*Y)/4)
+    P=np.stack([A@M@B.T for M in (X,Y,Z)])/np.sqrt(6)
+    weight=np.linalg.norm(P)**2
+    check(np.isclose(weight,25/16),"filtered mixture norm")
+    P/=np.sqrt(weight)
+    def bloch(R):
+        S=sum(M@M.conj().T for M in R)
+        return np.array([np.trace(W@S).real for W in (X,Y,Z)])
+    check(np.allclose(25*bloch(P),[0,4,15]) and
+          np.allclose(25*bloch(P.transpose(0,2,1)),[0,15,-4]),"Bloch sign")
+    U=qubit_basis(P)
+    V=np.einsum("ab,bij->aij",U,P)
+    s=np.linalg.svd(V,compute_uv=False)**2
+    check(min(s.sum(axis=1))>0 and np.count_nonzero(s[:,0]-s[:,1]>1.e-9)==1,
+          "rank-three projective optimum")
+    check(abs(2*s[:,1].sum()-(1-np.sqrt(241)/25))<1.e-10,"exact Bell yield")
+    w=P.reshape(3,4)
+    c=np.linalg.norm(w@np.kron(Y,Y)@w.T,ord="nuc")
+    check(abs(c-16/25)<1.e-10,"determinant endpoint")
+    print("Filtered rank-three state",2*s[:,1].sum(),c)
+
+
 def main():
     rng = np.random.default_rng(479171)
     counts = [0,0,0]
@@ -683,6 +715,7 @@ def main():
     feedback_check()
     bell_assistance_check()
     alternating_check()
+    filtered_tie_check()
     fidelity_curve()
     pure_helper_control()
     four_site_sector()

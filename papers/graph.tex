@@ -83,7 +83,8 @@ vanishing fraction of the requested dimensions can change
 the exact-success exponent. The two limiting probabilities
 per copy are one minus the trace distance and the root fidelity
 between the state and its spin flip. We give the full transition
-for classical tables with a unique perfect matching.
+for every square table with a joint helper and for arbitrary
+groupings when the support has a unique perfect matching.
 \end{abstract}
 
 \newcommand{\E}{\mathbb E}
@@ -615,9 +616,10 @@ where $\Phi$ is the standard normal distribution function.
 \begin{proof}
 Use $\delta=2^{-m^{1/4}}$ in Theorem~\ref{sandwich}, then the
 law of large numbers or the central limit theorem. If $V=0$
-then all occupied edge values are equal. The supported matchings
-have size $d=2^{C(p)}$ and none can be larger since its values
-sum to at most one. Every copy can give $\Bell_d$ exactly.
+then all occupied edge values are equal. Each matching used with
+positive probability in the attaining decomposition has
+size $d=2^{C(p)}$. No matching can be larger since its
+values sum to at most one. Every copy can give $\Bell_d$ exactly.
 The all-rank assertion for this case follows also from
 Theorem~\ref{high} below.
 \end{proof}
@@ -713,7 +715,8 @@ For the orthogonal purifications and $K\ge\prod_j\nu_j$,
 For $K>\prod_j\nu_j$ we have $P_K=0$.
 \end{theorem}
 \begin{proof}
-Use minimizing prices for each factor. Take the inner product
+At $r=0$ use $F_K\le1$. For $r>0$ use minimizing
+prices for each factor. Take the inner product
 linear on the right and define on the strip $0\le\Re z\le1$
 \[
        f(z)=\langle v,T(\Lambda^{(z-r)/2})\rangle .
@@ -2510,6 +2513,25 @@ has smaller weight at most $p_*/2$. Both bounds are sharp
 at every $p_*$, by the table $(1-p_*,p_*/2,p_*/2,0)$ and
 by a pure pair with smaller weight $p_*/2$, respectively.
 
+\paragraph{A complex example with a three-dimensional helper.}
+For a test proposed by GPT-6.3 Astra take
+$\rho_0=(I_4-|\Phi_2\rangle\langle\Phi_2|)/3$
+and positive filters
+\[
+             A^2=(5I+3\sigma_z)/4,\qquad
+             B^2=(5I+3\sigma_y)/4 .
+\]
+Both determinants equal one. On normalizing
+$(A\otimes B)\rho_0(A\otimes B)$ the divisor is $25/16$.
+Direct multiplication gives marginal vectors
+$(0,4,15)/25$ and $(0,15,-4)/25$ in the usual Pauli order.
+A minimal purification has three dimensions, so an optimal
+basis can have two positive Bell outcomes and one exception.
+The full-size root is $1-\sqrt{241}/25$. The other root is
+$16/25$ by filtering the equal mixture of the three remaining
+Bell states for the lower bound on $c_*$ and using
+$X=A^{-2}$, $Y=B^{-2}$ in \eqref{normal} for the upper bound.
+
 \Needspace{6\baselineskip}
 \subsection{The complete transition for a unique matching}
 
@@ -2586,6 +2608,191 @@ the same two matching entries and moving the leftover
 probability to the other available cell gives the same curve.
 Splitting that probability between the two cells can create
 a second matching, in which case the conclusion need not hold.
+
+\Needspace{6\baselineskip}
+\subsection{One merged helper and arbitrary square support}\label{cores}
+
+We now solve the same transition for every square table
+when one helper holds the whole purification. The extra
+freedom to use different matchings matters. One might also
+expect a few missing dimensions to make entries outside every
+perfect matching useful. In fact those entries can be
+discarded at the exponential scale considered here.
+
+If the support has no perfect matching, success is eventually
+zero throughout this regime. Indeed, take a set of rows with
+strictly fewer neighboring columns. Its uniform frequency is
+strictly larger than the uniform frequency of its neighborhood.
+No pair of words with both frequencies sufficiently close to
+their uniform values can be adjacent. Removing the exceptional
+rows and columns costs exponentially fewer than $K_m$
+dimensions, so \eqref{flow} gives zero.
+
+Otherwise put a perfect matching on the diagonal and form
+$P$ from $p$ by keeping just the entries in at least one
+perfect matching. Leave the resulting weights unnormalized.
+For $U=P$ or $P^{\mathsf T}$ put
+\[
+  J_U(a)=H(a)+\min_{\substack{\gamma_A=a\\ H(\gamma_B)\ge H(a)}}
+                              D(\gamma\|U).
+\]
+Here $a$ is a row law, $\gamma$ is a joint law on the
+support of $U$, and $D(\gamma\|U)=\sum\gamma_{ij}
+\log(\gamma_{ij}/U_{ij})$. The diagonal always gives a
+feasible law. The minimum exists by compactness.
+
+\begin{theorem}\label{alltables}
+Under the dimension and deficit hypotheses of
+Theorem~\ref{transition}, for one merged helper,
+\begin{equation}\label{allcore}
+ \lim_m-\frac1m\log P_{K_m}
+   =\sup_{\substack{U\in\{P,P^{\mathsf T}\}\\ H(a)\ge t}}
+                           J_U(a)-\log d .
+\end{equation}
+At $t=\log d$ the right side is simply the least divergence
+from $p$ among joint laws with both marginals uniform.
+\end{theorem}
+
+\begin{proof}
+Identify matched pairs. An entry belongs to a perfect matching
+exactly when its directed edge lies on a cycle, allowing loops.
+The forward implication follows by decomposing a permutation,
+and the reverse by completing the cycle with loops. The
+strongly connected components therefore give square blocks of
+$P$. Each block has connected bipartite support and admits
+a doubly stochastic matrix positive on its support, by
+averaging the witnessing permutations. Other entries of $p$
+go strictly forward in a topological ordering of the blocks.
+
+\paragraph{The cost of moving forward.}
+For a word let its level be the sum of its block indices
+numbered from zero. Along every edge of the product table
+the level is nondecreasing. Along every edge outside
+$P^{\otimes m}$ it increases by at least one. Scale a
+successful flow of weight $z$ by $K_m/z$ so its vertex
+caps are one and its mass is $K_m=D-s$. The total increase
+of level, with these flow weights, is at most $m(d-1)s$.
+Indeed a full unit at each vertex would give zero difference.
+The missing mass at each side is $s$ and levels lie between
+zero and $m(d-1)$. Delete the forward edges. For $t<\log d$
+the remaining flow has mass at least
+$K'=D-(1+m(d-1))s>0$ for large $m$. Reducing its mass to
+$K'$ and reversing the scaling supplies weight $zK'/K_m$
+at demand $K'$ on $P^{\otimes m}$. This changes neither
+asymptotic parameter. Conversely every flow on the retained
+table is feasible on the original. Thus it suffices to
+analyze the retained table in this case. For any table of
+total weight at most one we use the same flow value as
+in \eqref{flow}, with its actual weights.
+
+\paragraph{A cut for every trial law.}
+For $H(a)>t$, keep a single row type tending to $a$.
+Delete column types of entropy less than the row entropy
+minus a fixed $\delta>0$. Their total cardinality and $s$
+are negligible relative to the retained row class. The
+denominator in \eqref{flow} thus has log $m(H(a)+o(1))$.
+The rectangle has at most polynomially many joint types,
+each of weight at most $2^{-mD(\gamma\|U)}$. Take limits
+and then let $\delta$ decrease to zero, using compactness of
+the minimizing joint types. This proves an exponent at least
+$J_U(a)-\log d$. For $H(a)=t<\log d$ mix $a$ with arbitrarily
+little uniform mass. The minimized expression is lower
+semicontinuous, by compactness and closed feasibility, so the
+same lower bound follows. Either orientation gives a cut.
+
+At $t=\log d$ use the original table and delete all row
+and column classes with entropy below $\log d-\delta$.
+The cost is $o(K_m)$. The same limit gives the minimum
+divergence with both marginals uniform. Such laws put no
+mass on strictly forward entries by the level comparison.
+They are exactly the relevant laws in \eqref{allcore}.
+
+\paragraph{Why no other cut does better.}
+For all $t$ we prove the reverse bound on $P^{\otimes m}$.
+One can optimize the flow directly between types. Give each
+type a cap proportional to its number of words and each
+pair of types the total available weight between them.
+A word flow aggregates to such a flow. In the reverse direction
+distribute each assigned mass proportionally to the original
+weights between those types. Simultaneous permutations of
+positions make the resulting row sums equal within a type,
+and likewise the column sums. Thus an optimizing rectangle
+in \eqref{flow} can be taken to be a union of types on each
+side, by max-flow min-cut on this smaller graph.
+
+Write $L,R$ for the retained rows and columns, and
+$B=|L|+|R|-D>s$ for their surplus before the deficit.
+Take a subsequence realizing the upper limit of the exponent.
+Partition both alphabets by the counts in each connected
+block. A part of size $D'$ on each side contributes
+$|L'|+|R'|-D'$ to $B$. Choose a part of maximum surplus,
+at least $B$ divided by a polynomial in $m$. Pass to a
+subsequence with limiting block frequencies.
+In blocks of limiting frequency zero further partition by the
+exact counts of individual letters, identically on the two
+sides. Again take a part of maximum surplus. This second
+step lets us use just diagonal entries in those blocks. There
+are still only polynomially many parts.
+
+In the resulting part let $L',R'$ be the retained sets,
+transposing if necessary so $|L'|\le|R'|$. Pass to a fixed
+orientation $U$ on a subsequence. Let $a_m$ be the law of
+a largest type class in $L'$, tending along a subsequence to
+$a$. The usual type bounds give
+\[
+  |L'|=2^{m(H(a)+o(1))},\quad H(a)\ge t,\quad
+  D'-|R'|<|L'|,\quad B-s\le\operatorname{poly}(m)|L'|.
+\]
+For the entropy inequality use the positive integer surplus
+and $B>s$ also when $s=0$.
+
+If $a$ is nonuniform within a block of positive limiting
+mass, the minimizing law for $J_U(a)$ can be approximated
+with strictly larger column entropy than $H(a)$. Indeed
+send $a$ through a supported doubly stochastic matrix positive
+on every retained edge. Entropy increases strictly by
+strict concavity, since equality would force all row weights
+equal within every connected block. Mix this channel into
+the optimizer. Round the conditional counts row by row to
+obtain joint types with row marginal $a_m$, using the diagonal
+on the negligible blocks and on any new rows. These types
+converge to the perturbed law. Their column classes lie in
+the same part and are exponentially larger than $|L'|$.
+They must lie in $R'$ because its complement in the part is
+smaller than $|L'|$ and entire types are retained or removed.
+
+Otherwise $a$ is uniform within each positive block and has
+the greatest entropy permitted by the limiting block masses.
+A largest type in $R'$ then also tends to $a$, by
+$|R'|\ge |L'|$ and uniqueness of that maximum. The optimizer
+has both marginals $a$. Mix in a small amount of the
+coupling obtained from a supported doubly stochastic matrix
+positive on every retained edge within each positive block.
+One can now round to the two prescribed type margins.
+On the negligible blocks match the identical letter counts
+diagonally. In each remaining connected bipartite block fix
+a spanning tree. Round the target counts off the tree.
+The tree counts are then uniquely determined integers, by
+successively removing leaves. The total margins agree on
+each block. After division by $m$ the tree counts converge
+to the corresponding strictly positive entries, so they are
+eventually feasible.
+
+In both cases the retained rectangle contains a whole joint
+type tending to the perturbed $\gamma$. Its mass is at least
+$2^{-m(D(\gamma\|U)+o(1))}$ by the multinomial formula.
+Use the upper bound on $B-s$ in \eqref{flow} and then remove
+the perturbation. The exponent is at most $J_U(a)-\log d$.
+This proves \eqref{allcore}.
+\end{proof}
+
+For a unique matching only the diagonal remains and
+\eqref{allcore} reduces to \eqref{curve}. The earlier proof
+also attains it with every helper separate. For general
+supports the conclusion in Theorem~\ref{alltables} concerns
+one merged helper. The positive-table formula also emerged
+in a GPT-6.3 Astra reading. The forward-edge comparison and
+the treatment of vanishing blocks allow arbitrary zeros.
 
 \Needspace{6\baselineskip}
 \subsection{The geometric mean for arbitrary dimension}
@@ -2748,9 +2955,12 @@ Eight rows, 4 & 2.50000000000 & 2.50000000000\\
 \end{center}
 % END CHECKED TABLE graph
 
-For independent checks the program starts with the explicit
-price formulas, replacing each required radical by a rational
-approximation and renormalizing. It also checks the two-qubit
+The first row records the rounded interval for the exact
+input $2/3$. For the other rows the program starts with
+the explicit price formulas, replacing each required radical
+by a rational approximation and renormalizing. In all five
+cases it requires overlap with a second interval obtained
+by the iterative solver. It also checks the two-qubit
 identity for all $255$ nonzero tables with entries from zero
 through three before normalization. The scalable family is
 tested at $q=2,3,4,5,8,16$.
@@ -2796,6 +3006,11 @@ following \eqref{feedbackbound}. It also enumerates 99
 matching type intervals for powers of two triangular tables,
 checking the rectangle weights directly and comparing the
 resulting bounds with the filters at all 873 target dimensions.
+It also compares integer flows on words with the smaller
+transport problem on types in 1,363 instances. In the 424
+cases of positive reduced demand it checks the forward-edge
+estimate. Removing those edges strictly reduces success
+at unchanged demand in 618 of the 1,363 instances.
 
 The optional NumPy program
 \texttt{python tools/test\_assistance.py} checks 3,600
@@ -2811,7 +3026,9 @@ The same program constructs 453 projective measurements
 directly from amplitudes, checks every density entry and
 compares their yields with both marginal spectra. The counts
 with zero, one and two exceptional outcomes are $151,176,126$.
-It checks both spin-flip expressions, the product filter on
+A separate test constructs the filtered rank-three example
+above, including the sign of the imaginary entry.
+The program checks both spin-flip expressions, the product filter on
 well-conditioned inputs, the nine attaining alternating
 contractions and one hundred further complex contractions.
 The proofs of the dimension limits and of the power
@@ -2858,11 +3075,11 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-star-values}{\textbf{The two 1998 entropy values.}} \texttt{StarExamples.\allowbreak{}two\_\allowbreak{}copies}, \texttt{StarExamples.\allowbreak{}all\_\allowbreak{}qubits}, \texttt{StarExamples.\allowbreak{}appendix\_\allowbreak{}optimum}. All diagonal two-qubit distributions and two grouped copies of the uniform three-cell law are covered. The formalized entropy expression from the 1998 Appendix A, Eq. (29), equals the greatest score. The transcription and log convention are described in the paper.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-edge-law}{\textbf{Uniform edge flow separation at every length.}} \texttt{EdgeLaw.\allowbreak{}contrast}. The three degree lists agree. For all positive tensor powers the first table can transmit at least half the input. The other optimum fractions are exactly two to the negative block length and zero. The passage from classical flows to quantum protocols is written.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-pwc}{\textbf{Bell-pair conjecture for two qubits.}} \texttt{Qubit.\allowbreak{}pollock\_\allowbreak{}wang\_\allowbreak{}chitambar}. A square isometry attains twice the lesser of the two least marginal eigenvalues. All finite pure ensembles of the same state obey this bound. The simultaneous minimum number of non-Bell outcomes is also checked. The formal proof uses actual complex matrices and eigenvectors. The operational conversion is a written argument.
-\par\textbf{Written proof.} Graph entropy is the rate with separate helpers. Powers of the Schmidt probabilities and finite fidelity. A single-table strong converse exponent. The success exponent with restricted feedback. Exact success and fidelity with an orthogonal purifier. When a pure terminal pair suffices for every ensemble. Three states indistinguishable by any one laboratory. Unbounded rate gap at identical spectra. The correction for large helper blocks. Trace distance and root fidelity at the dimension limit. The full transition for a unique matching. An operational meaning for G-concurrence of assistance.
+\par\textbf{Written proof.} Graph entropy is the rate with separate helpers. Powers of the Schmidt probabilities and finite fidelity. A single-table strong converse exponent. The success exponent with restricted feedback. Exact success and fidelity with an orthogonal purifier. When a pure terminal pair suffices for every ensemble. Three states indistinguishable by any one laboratory. Unbounded rate gap at identical spectra. The correction for large helper blocks. Trace distance and root fidelity at the dimension limit. The dimension transition for square tables. An operational meaning for G-concurrence of assistance.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
 Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, proposed the high-rank matching ensemble and a power inequality, the parity correction for a finite graph and a singular-value bound near the rank limit. Codex derived the graph entropy identity, rate, normal limits, one-sided feedback theorem, flows, examples, inverse criterion and Lean proofs. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/graph.md}{reading record}.
-GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, suggested the complementary-dimension argument, the high-rank fidelity product, an alternating path in the auxiliary-pair proof, and the extension of restricted feedback to diagonal qubits with a jump at full rank. Codex derived the arbitrary-state bounds, spin-flip interpretation, dimension transition, determinant law, and the conjecture proof.
+GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, suggested the complementary-dimension argument, the auxiliary matching path, diagonal-qubit feedback extension, jump example and a filtered rank-three test. Astra and Codex both obtained the positive-table transition. Codex proved the arbitrary-support extension, general two-qubit formulas, spin-flip comparison, determinant law and the conjecture.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}
@@ -2903,8 +3120,8 @@ arXiv:1906.01648 (2019).
 Phys. Rev. Lett. 83 (1999), 1455--1458.
 \bibitem{pwc} K. Pollock, G. Wang and E. Chitambar,
 \href{https://doi.org/10.1103/PhysRevA.103.032428}{Entanglement of assistance in three-qubit systems},
-Phys. Rev. A 103 (2021), 032428. See
-\href{https://arxiv.org/pdf/2010.11431#page=8}{p.~8 of the preprint}.
+Phys. Rev. A 103 (2021), 032428. The conjecture appears on
+p.~8 of the second preprint version just before Eq.~(38).
 \bibitem{ren} X. R. Ren, S. Y. Yang and K. He,
 \href{https://doi.org/10.12386/A20220078}{Lossless Decoupling of Entanglement of Assistance in Tripartite Quantum Systems},
 Acta Mathematica Sinica, Chinese Series 67 (2024), 151--160.
@@ -2918,7 +3135,7 @@ Phys. Rev. A 72 (2005), 042329.
 \href{https://doi.org/10.1103/PhysRevA.72.042318}{Mixed-state entanglement of assistance and the generalized concurrence},
 Phys. Rev. A 72 (2005), 042318.
 \bibitem{li} Y. Li, Y. Qiao, X. Wang and R. Duan,
-\href{https://arxiv.org/abs/1612.06491}{Tripartite-to-bipartite entanglement transformation by stochastic local operations and classical communication and the structure of matrix spaces},
-arXiv:1612.06491 (2016).
+\href{https://doi.org/10.1007/s00220-017-3077-5}{Tripartite-to-bipartite entanglement transformation by stochastic local operations and classical communication and the structure of matrix spaces},
+Commun. Math. Phys. 358 (2018), 791--814.
 \end{thebibliography}
 \end{document}
