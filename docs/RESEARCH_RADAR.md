@@ -16,6 +16,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Number-field Hexagon submission received](#brief-2026-12-14-hexagon-numberfield-receipt) | review | What has Hexagon received, and which execution and scientific claims are established by the receipt? |
 | [Selective publication preparation and observation-law review](#brief-2026-12-14-selective-venue-preparation) | review | Which exact completed editions should lead the Palomar/Hexagon wave, and which flagship claims survive focused independent review? |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
@@ -56,6 +57,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-hexagon-numberfield-receipt"></a>
+
+## Number-field Hexagon submission received
+
+**review** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T17:08:12Z
+
+What has Hexagon received, and which execution and scientific claims are established by the receipt?
+
+Hexagon received the number-field manuscript as hexagon:2612.02084 on 14 December at 18:04 Stockholm. The source archive expanded to main.tex and its private preview compiled successfully. The final metadata disclosed the prior certXiv article, AI contributions and absence of human mathematical checking. Automated screening was in progress at the last observation; moderator approval and public publication are unconfirmed. The later receipt is the current execution record, while the pre-deposit assessment remains historical. The server-defined package digest is separate from the prepared ZIP digest; individual server file hashes were still pending. No published edition or scientific-status upgrade was added.
+
+**Reusable:** A dated execution receipt preserves the distinction between submission, processing and publication.
+
+**Needs / next question:** Observe processing and moderation against the existing identifier; do not resubmit. Compare individual server file hashes when available and record any confirmed public edition separately.
+
+**Limits:** The receipt does not establish moderation approval, public publication, additional formal proof coverage or independent human review. Server-rendered PDF bytes were not independently inspected.
+
+**Evidence:** Authenticated live receipt and processing status, pinned prepared source manifest, and previously reviewed local manuscript.
+
+**Build scope:** Metadata-only follow-up; no scientific source, proof or manuscript change.
+
+**Observed branch:** `supervisor/2026-12-14-hexagon-numberfield-receipt` · **Source:** `7316618954831c95623c5012b35f15ae8d305622`
+
+[Source 1](https://github.com/WillyNilsson/isometric-unit-lattices-lean/tree/7316618954831c95623c5012b35f15ae8d305622/publication/2026-12-14) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/22) · [Editable summary](../research/briefs/2026-12-14-hexagon-numberfield-receipt.json)
 
 <a id="brief-2026-12-14-selective-venue-preparation"></a>
 
