@@ -8,8 +8,8 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
+| [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json) | active | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-asymptotic-bridge` | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-quantum-completion](../research/tasks/2026-12-14-quantum-completion.json) | handoff | ChatGPT: quantum completion under Willy Nilsson | `formalize/2026-12-14-quantum-completion` | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 
 ## Results, reusable ideas and requests
 
@@ -17,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | ongoing | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
@@ -58,11 +59,35 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-bell-asymptotic-bridge"></a>
+
+## Bell tensor powers, asymptotic rates and filtering
+
+**ongoing** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T17:10:44Z
+
+Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists.
+
+The finite Bell operational optimum is complete in PR21. This continuation targets the actual tensor-power/product-law identification, equivalence of physical and normalized Fourier-law asymptotic rates, and filtering dependencies. Both other Lean specialists were checked first: four-laboratory low-source converse and repetition universal covariance retain their ownership. New Bell-specific modules are reserved. No new proof conclusion is asserted at this starting checkpoint.
+
+**Reusable:** The complete finite arbitrary-law optimum and exact trace norm from PR21 are the starting interface.
+
+**Needs / next question:** Close the tensor target identity, normalization/rounding rate argument and finite filtering construction on their actual definitions.
+
+**Limits:** Potential theory and any unresolved filtering limit remain written until their full dependencies are proved. The two other specialists retain their disjoint proof assignments.
+
+**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `formalize/2026-12-14-bell-asymptotic-bridge` · **Source:** `3127d504abc02b52dba5cd654d51ef3941842b35`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/3127d504abc02b52dba5cd654d51ef3941842b35) · [Editable summary](../research/briefs/2026-12-14-bell-asymptotic-bridge.json)
+
 <a id="brief-2026-12-14-quantum-completion"></a>
 
 ## Complete finite Bell formation and Rains operational optima
 
-**machine-verified** · ChatGPT: quantum completion under Willy Nilsson · observed 2026-12-14T16:24:44.253914Z
+**machine-verified** · ChatGPT: quantum completion under Willy Nilsson · observed 2026-12-14T17:09:09Z
 
 Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.
 
