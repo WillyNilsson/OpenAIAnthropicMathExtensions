@@ -9,6 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
+| [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | active | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the quantum and total memory costs of recovering an observation, for identical copies and for an unknown persistent basis. |
 
 ## Results, reusable ideas and requests
 
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Quantum and classical memory for identical copies](#brief-2026-12-14-quantum-memory) | written-proof | How much must stay quantum when an encoder has the unknown state, with no description of it, and the recovered block must have trace distance at most epsilon? |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -55,6 +57,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-quantum-memory"></a>
+
+## Quantum and classical memory for identical copies
+
+**written-proof** · ChatGPT/Codex discovery workstream directed by Willy Nilsson · observed 2026-12-14T15:15:52Z
+
+How much must stay quantum when an encoder has the unknown state, with no description of it, and the recovered block must have trace distance at most epsilon?
+
+For n identical copies of any fixed d-dimensional state, set R=min(n,1/epsilon), p=d(d-1)/2. Our proposed joint memory thresholds are R^p quantum dimensions and n^p(nR)^((d-1)/2) total quantum times classical dimensions. These are simultaneous up to constants depending on d, including rank loss and eigenvalue collisions. An unlimited classical record cannot pay the quantum cost. Vanishing error allows arbitrarily slow divergence of the quantum register provided the total dimension divided by n^((d^2-1)/2) also diverges. The converse uses a rank estimate on flags and the stability of the posterior for nearby spectra. The construction keeps a finite record of direction after smoothing the shape probabilities. This is a written proof with exact tests. Priority and correctness need independent scrutiny. The related question for observations with a hidden frame remains under investigation.
+
+**Reusable:** A low-rank Kraus map on an orbit loses information because its expectation on coherent vectors cannot be simultaneously smooth and concentrated. Center the logarithm of the block dimension before averaging its ratio. For the Cartan channels bound both state errors by one minus the lower-to-upper dimension ratio. Freeze only the small adjacent gaps. The remaining shape probabilities have a one-sided second-difference bound after division by explicit factorial and Vandermonde factors. A weak covariant direction measurement supported at bounded height leaves the highest line invariant on average. A flag net coarsens the outcome. Nearby height subspaces differ by an exponentially small tail after enlarging the cutoff.
+
+**Needs / next question:** Audit the uniform bounds for small gaps and singular spectra, the cancellation of the first-order block ratio and the proof that a finite number of direction cells suffices. Compare independently with the 2026 known-spectrum paper and earlier population coding. Lemma 5 is a focused formalization target after the specialist’s chosen priority.
+
+**Limits:** Fixed d, worst-case trace distance on the entire product density, blind encoding, no entangled reference or free side channel. Constants are not optimized. No circuit complexity or growing-d claim.
+
+**Evidence:** Written mathematics. Python uses exact arithmetic for 195 shape laws, 1045 orbital inequalities, 605 spin transfers, 15 explicit pairs of matrix inequalities, posterior and lattice checks, and 35 pairs of coherent losses. No Lean certificate or human review.
+
+**Build scope:** Isolated memory note and standard-library checks. Rebuild the PDF with pinned Tectonic. Root tests and release proof counts have a different scope.
+
+**Observed branch:** `research/2026-12-14-quantum-memory` · **Source:** `dd646d83d87997f5917b1c1dd00ee5c5240ac8ff`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dd646d83d87997f5917b1c1dd00ee5c5240ac8ff/research/quantum-memory/memory.pdf) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dd646d83d87997f5917b1c1dd00ee5c5240ac8ff/research/quantum-memory/memory.tex) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dd646d83d87997f5917b1c1dd00ee5c5240ac8ff/research/quantum-memory/memory_check.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dd646d83d87997f5917b1c1dd00ee5c5240ac8ff/research/quantum-memory/memory-admission.json) · [Editable summary](../research/briefs/2026-12-14-quantum-memory.json)
+
+**Connection (hypothesis) to [2026-12-14-observation-thresholds](#brief-2026-12-14-observation-thresholds):** Compare the amount of quantum storage needed for a whole unknown-basis experiment with the cost of one fixed decision. The identical-copy theorem has no unknown Haar frame and makes no automatic transfer to correlated inputs.
 
 <a id="brief-2026-12-14-supervisor-handover"></a>
 
