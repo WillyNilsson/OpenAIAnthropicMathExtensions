@@ -126,8 +126,9 @@ type/entropy, or Werner-relative-entropy results.
 A separate probe optimized 215 random rank-one positive tensors and their
 doubles using alternating positive local HS updates. It found no reported
 violation. These are local numerical optimizations with no global upper
-certificates, so they do not prove the theorem. The probe artifacts in
-`audit-tensor/probe` preserve the experiment independently of this audit.
+certificates, so they do not prove the theorem. The byte-for-byte original
+scripts and results are preserved in [diagnostics/](diagnostics/README.md),
+with a hash manifest and explicit limits on their interpretation.
 
 ## Simpler verified route from eventual ratios to finite-power rigidity
 

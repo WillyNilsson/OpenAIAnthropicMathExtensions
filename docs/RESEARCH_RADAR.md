@@ -17,7 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Positive operator tensor theorem: actual matrix foundations](#brief-2026-12-14-repetition-tensor) | ongoing | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
+| [Positive operator tensor theorem: actual matrix foundations](#brief-2026-12-14-repetition-tensor) | machine-verified | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -62,25 +62,25 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Positive operator tensor theorem: actual matrix foundations
 
-**ongoing** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T16:11:20Z
+**machine-verified** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T16:52:14Z
 
 Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction.
 
-The second specialist is assigned to OAME-014. The existing sequence theorem assumes the asymptotic upper bound. This task works on the actual complex matrices supplying that bound: positive polar reduction, weighted Gram averaging and disjoint-block contractions. No new proof conclusion is asserted at the reservation checkpoint.
+Six actual complex-matrix modules now establish positive/complex local norm equality, weighted Gram averaging, exact purification contractions, inverse-square-root covariance normalization, trace-norm perturbation and finite residual bounds. The 106 new public theorem statements pass a clean combined source build, recursive axiom audit and fresh kernel replay. All 108 proof/configuration inputs match public source commit 74e818eebaff252e0b3a43f116f5782aa0da1e73; a post-run seal checks both source copies, dependency revisions and exact statements. The general tensor theorem and operational repetition law remain incomplete.
 
-**Reusable:** The work has a disjoint scope from the four-laboratory specialist.
+**Reusable:** The actual variational norm bounds arbitrary complex product contractions for any finite collection of possibly unequal laboratories. Exact block insertion and marginal trace identities connect actual purification matrices to the finite Gram and covariance estimates. A reproducible combined-root verifier, recursive axiom audit, source binding and post-run evidence seal are included.
 
-**Needs / next question:** Compile the actual complex-matrix statements with standard axioms only, establish the exact manuscript correspondence, replay the combined root and report selection, covariance and operational obligations explicitly.
+**Needs / next question:** Construct the universal real symmetric covariance, its finite ensemble representation, polynomial domination cost and square-root comparison. Prove the uniform common-subset Ramsey/tomography selection lemma and compose it with actual tensor-power block assembly and ordered limits. Complete the mixed-input tensor deduction and physical purification/separable-support bridge before claiming the operational repetition law.
 
-**Limits:** The general tensor theorem, selection lemma, universal covariance and operational repetition law are not yet formalized.
+**Limits:** Machine verification covers the exact 106 component theorem types, not universal covariance/selection existence, full tensor multiplicativity, operational repetition, novelty or human expert review.
 
-**Evidence:** Current main and branch/PR scopes inspected through GitHub connector; direct shell fetch failed and no success receipt was fabricated.
+**Evidence:** research/repetition-formalization/verification/: original passed receipt, fresh replay log, complete compressed build/audit logs, exact theorem register, source-binding record and passed seal. Both dedicated hosted runs passed at source commit 74e818eebaff252e0b3a43f116f5782aa0da1e73; the existing tooling suite passed 153 tests.
 
-**Build scope:** Pinned root Lean 4.33.1 and mathlib revision; new statements will be compiled and audited in this project.
+**Build scope:** Lean 4.33.1 with the exact locked mathlib/transitive revisions. All 105 local modules freshly built; 4,125 local declarations audited; 1,070 public theorems reported; proof declarations freshly replayed in the Lean kernel. External compiled dependencies reused; no independent kernel or source-cache authentication claim.
 
-**Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `aa8d588612f2f24338605ac7244ff4e3065bc9f3`
+**Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `74e818eebaff252e0b3a43f116f5782aa0da1e73`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/aa8d588612f2f24338605ac7244ff4e3065bc9f3) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/74e818eebaff252e0b3a43f116f5782aa0da1e73) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336617593) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
 
 <a id="brief-2026-12-14-supervisor-handover"></a>
 

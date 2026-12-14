@@ -190,11 +190,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `positive-hs-tensor`, `real-test-pair-law`, `repetition-type-law`, `repetition-memory`, `werner-separable-entropy`
 
-**Missing:** Ramsey extraction, covariance/Gram analytic limit, real-test pair-law implication, the type and entropy limits, recovery/resolvent/pinching memory argument and the all-copy Werner bridge. The actual finite two-copy separable optimum is already proved in werner-physical-two-copy.
+**Missing:** Universal covariance construction with polynomial cost and square-root mixture comparison; uniform Ramsey/tomographic common-subset extraction; arbitrary tensor-power block assembly, ordered analytic limits and mixed-input deduction; real-test pair-law implication; type/entropy limits; recovery/resolvent/pinching memory argument; all-copy Werner bridge. Specialist II has proved actual finite norm, Gram, contraction, covariance-normalization, marginal-error and residual-bound components in PR20. The actual finite two-copy separable optimum is already proved in werner-physical-two-copy.
 
 **Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
 
 **Reservation:** [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json)
+
+**Evidence:** research/repetition-formalization/README.md · research/repetition-formalization/verification/verification.json · research/repetition-formalization/verification/source-binding.json
 
 ## werner-two-copy-physical-optimum
 

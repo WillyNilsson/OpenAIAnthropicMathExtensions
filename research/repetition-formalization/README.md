@@ -41,13 +41,22 @@ From the repository root, after obtaining the locked dependency cache:
 
 ```sh
 python3 research/repetition-formalization/verify.py --output build/repetition-verified
+python3 research/repetition-formalization/seal.py --verification build/repetition-verified
 ```
 
 The verifier copies all local root modules and these modules into a fresh source directory, builds the combined root from source, audits every local declaration including private/generated declarations and recursive axiom dependencies, and runs `leanchecker --fresh` on their combined import. It accepts only `propext`, `Classical.choice` and `Quot.sound` as recursive axioms.
 
-Locked compiled external dependencies are reused; the final replay rechecks their imported constants in the Lean kernel. This is a separate kernel process, not an independently implemented verifier, and external dependency sources are not all recompiled. The new proof files stay outside `Extensions.lean`; `Extensions/RepetitionAudit.lean` imports both the complete inherited root and the new packet. This preserves existing release counts/manuscripts while checking the actual union.
+Locked compiled external dependencies are reused. The fresh replay checks proof declarations in the combined import closure through the Lean kernel, starting from an empty environment. LeanChecker intentionally skips unsafe and partial implementation constants. This is a separate kernel process, not an independently implemented verifier; external dependency sources are not all recompiled, and cached external objects are not authenticated against those source revisions. The new proof files stay outside `Extensions.lean`; `Extensions/RepetitionAudit.lean` imports both the complete inherited root and the new packet. This preserves existing release counts/manuscripts while checking the actual union.
 
-The packet's compiled public theorem types and exact source hashes will be recorded under `verification/` after the replay finishes. The dedicated workflow repeats the same source build/audit/replay. A pending hosted run is not a passed result, and neither a build nor an AI review establishes novelty or external publication readiness.
+The supplemental seal rechecks the original and compiled source copies, all dependency revisions and tracked-source cleanliness, verification log hashes, and exact theorem names, statements and axioms against `claims.json`. It writes a separate `seal.json` without changing the original verification receipt. Source binding to the public commit is recorded separately using the observed GitHub tree and all input blob identifiers.
+
+## Verified checkpoint
+
+The exact proof sources at commit `74e818eebaff252e0b3a43f116f5782aa0da1e73` passed the clean build, recursive axiom audit and fresh kernel replay on 14 December 2026. The post-run seal passed as well. The combined audit inspected 4,125 local declarations and reported 1,070 public theorems, including **106 new theorem statements** in this packet. All 108 proof/configuration inputs match the published source tree. The existing repository suite passed all 153 tests; those tests are tooling checks, separate from the proof checks.
+
+[verification/](verification/README.md) contains the original receipt, source binding, seal, exact compiled theorem statements and complete logs. The fresh replay took 845.793 seconds, after a 222.870-second clean build and an 11.139-second declaration audit. The original source commit also passed both dedicated hosted runs: [pull-request run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336617593) and [branch run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336603354). The workflow now includes the supplemental seal as an additional step; those original hosted runs predate that addition.
+
+These are verification results for the recorded component theorem types. They do not establish the full tensor theorem, novelty, human expert review or external publication readiness. [HANDOFF.md](HANDOFF.md) records the exact continuation state and ownership.
 
 ## Credit
 
