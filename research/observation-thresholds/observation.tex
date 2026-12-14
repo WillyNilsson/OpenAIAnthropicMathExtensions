@@ -114,7 +114,9 @@ the repetition threshold at each fixed path length in one family.
 Reallocating the same number of pointers can save a factor of order
 $D^{1/6}$ at terminal dimension $D$. A bound for classical words shows when
 a shared unknown quantum basis is statistically indistinguishable
-from independently reset bases.
+from independently reset bases. For distinct orthogonal columns
+versus independent vectors, the distance is of order the total
+copies outside the largest group divided by dimension, capped at one.
 \end{abstract}
 
 \section{The operational question}
@@ -192,6 +194,8 @@ Section~\ref{coherent} identifies a regime where even unknown quantum
 bases have the same leading sample threshold as anonymous labels.
 Section~\ref{geometry} treats access to selected local axes.
 Sections~\ref{alphabet}--\ref{pointertest} trade path length for pointers in a Bell decision.
+Section~\ref{reset} treats reuse of one random basis and resolves
+the entire optimized two-record curve.
 
 \subsection{Ranks and successful branches}
 
@@ -7914,6 +7918,595 @@ This gives
 as required.
 \end{proof}
 
+\section{How many observations reveal that a basis was reused?}\label{reset}
+
+A more elementary question emerges from the path model. Suppose
+several laboratories send copies of pure states. Were the different
+states taken from one orthonormal basis or drawn independently?
+We first give the reader the grouping of identical preparations.
+We then hide the labels, allow repetitions and return to the
+direction experiment. The estimates here are uniform in the
+number of copies of a pointer.
+
+\subsection{Groups of known sizes}
+
+Let $s\le D$ and $m_1,\ldots,m_s\ge1$. In the first experiment
+draw one complex Haar basis of dimension $D$ and send $m_i$
+copies of its $i$th vector, in a known group for each $i$. In
+the second, draw independent complex Haar unit vectors and send
+the same numbers of copies. Write $\Delta$ for the trace
+distance between the averaged states, always using half the
+trace norm. Put
+\[
+             n=\sum_i m_i,\qquad d_*=n-\max_i m_i.
+\]
+
+\begin{theorem}[Distinct columns versus independent vectors]\label{columnlaw}
+With absolute constants, for arbitrary group sizes,
+\[
+                 \Delta=\Theta\big(\min(1,d_*/D)\big).
+\]
+In particular, for $t$ copies of each of $s\ge2$ distinct
+columns the answer is of order $\min(1,(s-1)t/D)$.
+If $s=1$ the distance is zero.
+\end{theorem}
+
+For $D=2^a$, Ananth, Gulati, Kaleoglu and Lin
+\cite[Lemma~4.1]{isometry} give an upper bound of order
+$s^2t/D$ for equal group sizes. Their proof changes the columns
+successively. We estimate the whole collection at once. The
+comparison here concerns the specified quantum inputs, without
+coherent queries to an unknown operation. We have not established
+priority over all subsequent work.
+
+\paragraph{Exact representation of the distance.}
+Let $G=\sym_n$, let $H$ permute positions inside each group,
+and write $e=|H|^{-1}\sum_{h\in H}h$ in the complex group algebra.
+Let $\tau$ read off the identity coefficient and put
+$\tau_H=|H|\tau$ on $e\C[G]e$, so $\tau_H(e)=1$.
+For $\pi\in G$ set $|\pi|=n-\#\{\text{cycles of }\pi\}$. Define
+\[
+    Z_D=\sum_{\pi\in G}D^{-|\pi|}\pi,\qquad
+    R_H=\sum_{h\in H}D^{-|h|},\qquad T=eZ_D/R_H .
+\]
+Then
+\begin{equation}\label{cornerlaw}
+         \Delta=\tfrac12\tau_H|T-e|=\tau_H(e-T)_+ .
+\end{equation}
+Indeed, on a physical permutation the two expectations are
+\[
+              \mathbf1_H(\pi),\qquad
+              f(\pi)=R_H^{-1}\sum_{h\in H}D^{-|\pi h|}.
+\]
+The first follows from orthogonality. For the second, the
+independent Haar powers give the normalized projection onto
+the groupwise symmetric subspace, whose permutation average
+is the physical image of $e$. Its trace is $D^n R_H/|H|$.
+These expectations are precisely the pairings with $e,T$
+under $\tau_H$ after compression. The element $Z_D$ is central
+and positive since its coefficients are normalized traces of
+permutations on $(\C^D)^{\otimes n}$, a positive definite
+function. Thus $T$ is positive with $\tau_H(T)=1$.
+Schur--Weyl duality and the contraction lift of
+Section~\ref{stat} bound the physical trace norm by the regular
+one. Conversely the sign in the corner maps to a physical
+contraction attaining the regular pairing. This proves equality
+even if some blocks are absent in the physical representation.
+
+\begin{proof}[Upper bound by counting moved positions]
+The elements $\pi e$ for left cosets $\pi H$ are orthonormal
+for the inner product $|H|\tau(x^*y)$ on $\C[G]e$.
+In this basis the coefficient of $T$ is $f(\pi)$, since $f$
+is invariant under inversion. Suppose $\pi$ sends $r_i$ positions
+of group $i$ outside that group, and put $a=\sum_i r_i$.
+The same number $r_i$ enters from elsewhere. We claim
+\begin{equation}\label{cosetmass}
+              |f(\pi)|^2\le (2/D)^a\prod_i r_i! .
+\end{equation}
+For independent unit vectors $v_i$ the coefficient is the
+expected product of one inner product per moved position, with
+endpoints the two indicated groups. Regard these as $a$ edges
+of a multigraph with degrees $2r_i$. Bound the squared expectation
+by the expectation of the product of squared absolute inner
+products. Integrate the vectors in any order. If a vertex has
+$h_i$ incident edges still present, conditional H\"older costs at most
+\[
+       \E|\langle v,w\rangle|^{2h_i}
+          =\binom{D+h_i-1}{h_i}^{-1}\le h_i!/D^{h_i}
+\]
+for a fixed unit vector $w$, using the symmetric power average.
+Repeated neighbors are allowed. The reverse order yields counts
+$2r_i-h_i$. Take the geometric mean of the two bounds and use
+$\sqrt{h_i!(2r_i-h_i)!}\le\sqrt{(2r_i)!}\le2^{r_i}r_i!$.
+
+There are at most
+$\prod_i\binom{m_i}{r_i}\,a!/\prod_i r_i!$
+cosets with these counts. Select the target positions receiving
+outside letters, then their source groups. This specifies a coset.
+Summing \eqref{cosetmass} over counts at fixed $a$ therefore gives
+at most $(2/D)^a a!\binom na\le(2n/D)^a$. The term $a=0$
+cancels against $e$ and $a=1$ is impossible. For $n\le D/4$
+Cauchy--Schwarz in the corner gives $\Delta=O(n/D)$.
+Larger $n$ are covered by distance at most one.
+
+To remove the largest group, reveal its actual vector in both
+experiments. Its law is identical and the supplied copies can
+be prepared from it. Compare the remaining orthogonal vectors
+first with independent ones in its $(D-1)$-dimensional complement,
+at cost $O(d_* /(D-1))$. Then replace the independent complement
+vectors by ambient ones. For group $i$ the two normalized symmetric
+projections have nested supports and their distance is
+$1-\binom{D+m_i-2}{m_i}/\binom{D+m_i-1}{m_i}
+=m_i/(D+m_i-1)$. Sum over the remaining groups. The case $D=1$
+requires no comparison.
+\end{proof}
+
+\begin{proof}[Matching lower bound]
+First suppose $\max_i m_i\le n/2$ and $n/D$ is sufficiently small.
+Write $A$ for the sum of all transpositions between different
+groups. It commutes with $e$. Each coset moving two positions
+has a unique such transposition representative, and its coefficient
+is exactly $1/D$ by the single overlap expectation. The preceding
+squared estimates on $a\ge3$ give
+\[
+       \|T-e-Ae/D\|_{2,\tau_H}=O((n/D)^{3/2}).
+\]
+The second moment of $Ae$ is
+$N=\sum_{i<j}m_i m_j\ge n^2/4$.
+Its fourth moment is $O(n^4)$. To see this, count ordered products
+of four cross-group transpositions that lie in $H$. In the multigraph
+of these transpositions no nontrivial component is a tree.
+The product of the edges of a tree, each used once and in any
+order, is one cycle on its vertices. Each new edge merges two
+cycles in different forest components. Such a cycle crosses groups
+and cannot belong to $H$. Each component therefore has at least as
+many edges as vertices, so at most four symbols are used.
+Interpolation gives
+$\tau_H|Ae|\ge N^{3/2}/(\tau_H((Ae)^4))^{1/2}\ge c n$.
+The remainder is smaller than the leading term for sufficiently
+small $n/D$. Use \eqref{cornerlaw}.
+
+For arbitrary sizes with $d_*>0$, first discard copies of the
+largest group down to $d_*$ if it is larger. Now the total $n'$
+is between $d_*$ and $2d_*$ and no group exceeds half of it.
+Split whole groups into two collections of sizes at least $n'/4$
+by accumulating until the first reaches $n'/4$. Retain the same
+number of positions from each collection, of order
+$\min(n',D)$ and at most a sufficiently small multiple of $D$.
+Empty groups can be omitted. This gives the preceding case by
+monotonicity. For bounded dimensions left by rounding, one
+transposition already gives distance at least $1/(2D)$.
+\end{proof}
+
+\subsection{The transition when no group has macroscopic size}
+
+\begin{theorem}\label{columnprofile}
+Suppose $n\to\infty$ and $M=\max_i m_i=o(n)$. If $n/D\to c$
+with $0\le c<\infty$, then
+\[
+           \Delta\longrightarrow 2\Phi(c/(2\sqrt2))-1 .
+\]
+When $n/D\to0$, more precisely
+$\Delta\sim n/(2\sqrt\pi D)$. When $n/D\to\infty$ the distance
+tends to one. Here $\Phi$ is the standard normal distribution
+function.
+\end{theorem}
+
+\begin{proof}
+Use the positive state $\varphi(x)=|H|\tau(e x)$ on the whole
+group algebra. It gives the indicator of membership in $H$ on
+group elements. It need not be tracial on the full algebra.
+Introduce the commuting self-adjoint Jucys--Murphy elements
+$J_j=\sum_{i<j}(i,j)$, numbering all $n$ positions.
+The classical factorization \cite{jucys}
+\[
+                      Z_D=\prod_{j=1}^n(1+J_j/D)
+\]
+follows by inserting $j$ in a cycle or leaving it fixed. Commutation
+also follows by writing $J_j$ as the difference of the sums of
+transpositions in the first $j$ and first $j-1$ positions, central
+in the respective nested group algebras. Let $a_j$ count the
+positions before $j$ from its own group. The same factorization
+inside the groups gives $R_H=\prod_j(1+a_j/D)$.
+
+Use the joint spectral law of the $J_j$ under $\varphi$, writing
+$z_j=J_j-a_j$ for the centered variables. Since $Z_D$ is central,
+the law of $T$ in the corner is the law under $\varphi$ of
+\[
+                     \prod_j(1+z_j/(D+a_j)).
+\]
+Compare Gaussian limits for symmetric group characters in
+\cite{sniady}. We prove the estimates for this conditional trace
+needed to take logarithms, including when
+$M$ grows faster than $\sqrt n$.
+
+Write $X_j$ for the sum in $J_j$ restricted to transpositions
+between different groups. Then $z_j e=X_j e$, in group algebra
+notation. Each $z_j$ has mean zero, variance $j-1-a_j$, and distinct
+$z_j$ have zero covariance. Indeed a product of two cross-group
+transpositions belongs to $H$ only when they are identical. Also
+$\sum_j z_j$ has the moments of $A$ under $\varphi$, since
+$A$ commutes with $e$. We claim
+\[
+                     n^{-1}\sum_j z_j\ \Rightarrow\
+                         \mathcal N(0,1/2).
+\]
+For any fixed moment order $k$ use the multigraph argument in
+Theorem~\ref{columnlaw}. At most $k$ symbols are used. Fewer give
+$O_k(n^{k-1})$ words. On $k$ symbols a nonidentity product in $H$
+forces two specified distinct symbols of the abstract pattern into
+the same group, giving at most $O_k(M n^{k-1})=o(n^k)$ words.
+For an identity product on a connected component of $v$ vertices
+there are at least $v-1$ cycle mergers, one for each merger of
+components, and as many splits. With only $k$ edges on $k$ symbols
+every component must therefore have two vertices and two edges.
+For even $k$ the normalized leading count tends to
+$(k-1)!!\,2^{-k/2}$ by pairing positions and choosing disjoint
+cross-group transpositions, since $N\sim n^2/2$. Odd moments
+vanish in the limit. These moments determine the Gaussian law.
+
+Next,
+\[
+                 n^{-2}\sum_j z_j^2\ \longrightarrow\ 1/2
+                     \quad\text{in probability}.
+\]
+Indeed $\sum_j J_j^2$ consists of $\binom n2$ identity terms
+and each oriented three-cycle once. Subtracting $\sum_j a_j^2$
+leaves mean $N$, and the centered sum on $e$ consists precisely
+of the three-cycles outside $H$. Its variance is
+$O(n^3+n^3 M)=o(n^4)$. Two such three-cycles cannot have product
+in $H$ on disjoint supports. Sharing one symbol gives a five-cycle
+so is also impossible. Sharing two gives a nonidentity product on
+four symbols forcing a same-group pair. Sharing three costs
+$O(n^3)$. Finally $\sum_j a_j z_j$ has variance at most $M^2 N$
+by the covariance calculation. Use
+$J_j^2-a_j^2=z_j^2+2a_j z_j$.
+
+For the largest increment, put $Y_j=J_j-X_j$.
+Then $z_j^2e=X_j^2 e+(Y_j-a_j)X_j e$ and
+$\|Y_j-a_j\|_{\op}\le 2a_j$ in the regular representation.
+Consequently
+\[
+                 \varphi(z_j^4)
+          \le 2\varphi(X_j^4)+8a_j^2\varphi(X_j^2).
+\]
+In the fourth power of the star of transpositions centered at
+$j$, four distinct other symbols give a forbidden tree. Three
+distinct other symbols give a nonidentity product, since a
+connected identity on four vertices would need six edges.
+They cost $O(n^2M)$ choices, as two other symbols must be in
+the same group and none is in the group of $j$. At most two
+other symbols cost $O(n^2)$. This proves
+$\sum_j\varphi(z_j^4)=O(n^3 M+M^2n^2)=o(n^4)$, hence
+$\max_j|z_j|/n\to0$ in probability.
+
+For $0<c<\infty$ Taylor expansion on the event where all
+$|z_j|/(D+a_j)\le1/2$ now gives
+\[
+ \log T=\frac{\sum_j z_j}{D}-\frac{\sum_j z_j^2}{2D^2}
+                      +o_{\Pr}(1)
+          \ \Rightarrow\ \mathcal N(-c^2/4,c^2/2).
+\]
+Here the notation refers to the scalar spectral law. The event has
+probability tending to one. The error replacing the denominators in
+the linear term has variance at most $M^2N/D^4$, and in the quadratic
+term $M/D=o(1)$ gives a vanishing relative error. The cubic remainder
+is bounded by a constant times $\max_j|z_j|/D$ times the sum of
+squared normalized increments. There is no need to take logs on
+a possible zero eigenspace. Apply the bounded function
+$x\mapsto(1-\exp x)_+$ and integrate the normal density in
+\eqref{cornerlaw} to obtain the limit.
+
+If $n/D\to0$, the expansion in transpositions in
+Theorem~\ref{columnlaw} has remainder $o(n/D)$ in trace norm
+in the corner. The normalized transposition sum has bounded
+second moments, so its first absolute moment tends to $1/\sqrt\pi$,
+giving the sharper equivalent. If $n/D\to\infty$, take
+$\lfloor cD\rfloor$ copies for any fixed $c>0$, distributing
+counts proportionally among the groups up to unit rounding.
+The resulting largest group is still $o(D)$. Discard the other
+registers and let $c$ tend to infinity.
+\end{proof}
+
+\paragraph{A finite calculation without simulated frames.}
+One can evaluate \eqref{cornerlaw} using only integer partitions.
+For a Young diagram $\lambda$ of $n$ boxes let $f^\lambda$
+be its number of standard tableaux and $K_{\lambda,m}$ the number
+of chains of horizontal strips with sizes $m_i$ that produce
+$\lambda$. With $c(x)$ the column minus row of a box, use
+\[
+  w_\lambda=\frac{f^\lambda K_{\lambda,m}}{n!/\prod_i m_i!},
+  \qquad
+  t_\lambda=
+       \frac{\prod_{x\in\lambda}(D+c(x))}
+            {\prod_i\prod_{j=0}^{m_i-1}(D+j)} .
+\]
+Then $\Delta=\sum_\lambda w_\lambda(1-t_\lambda)_+$.
+Indeed in the regular block of shape $\lambda$ the projection
+$e$ has rank $K_{\lambda,m}$ by Young's rule and reciprocity.
+The normalized corner trace gives weight $w_\lambda$, and
+the content eigenvalues of the Jucys--Murphy elements give
+$t_\lambda$ \cite{sagan,jucys}. This calculation is separate
+from the moment proof above.
+
+For example, at $D=n=32$, sixteen groups of two give distance
+$0.264034$ to six places rounded down, eight groups of four
+give $0.248409$, and sizes $31,1$ give $0.030273$.
+More generally sizes $m,1$ give $m/((m+1)D)$, by the two shapes
+$(m+1)$ and $(m,1)$. The code checks the spectral mass, first
+moment and transposition identities for 1,521 choices with
+multiplicity. It independently sums permutations for 132 of
+these, checking the same second moment of $T$ and
+\eqref{cosetmass} on 40,038 nonidentity cosets.
+
+\subsection{Unannounced repetitions and a growing supply}\label{resetwords}
+
+Return to the classical words of Theorem~\ref{fresh}. Let $p$
+now bound the number of positions \emph{before} repetitions.
+Each record may supply up to $K\ge1$ pointers in total.
+Counts can depend on the sample indices and on the entire list
+of flags, where a flag consists of colors, the finite tag and
+the equality pattern inside a word. We may announce all flags.
+The words are still independent, with any one colored label
+appearing in one word with probability at most $A/D$.
+
+\begin{theorem}[Uniform comparison for repeated pointers]\label{growing}
+Write $B_K=\binom{2K}{K}$. Let $\delta$ be the trace distance
+between using one persistent set of independent Haar bases and
+redrawing the bases independently for each record, with the
+same underlying word experiment. Then
+\begin{equation}\label{growbound}
+       \delta\le C\min\left(1,\frac{k\sqrt{B_K}}D,
+                                  \frac{k^2+kK}{D}\right)
+\end{equation}
+where $C$ depends only on $p,A$ and the sizes of the color and
+tag alphabets. In particular it is independent of the total
+supply $K$.
+\end{theorem}
+
+\begin{proof}
+Condition on all flags, which also fixes the schedules. Take as
+comparison a separate independent Haar vector for each group of
+identical letters inside each word, repeated at the supplied
+positions. Call its density $\sigma$. By
+Theorem~\ref{columnlaw} the fresh experiment is within $O(kK/D)$
+of $\sigma$, summing over records and colors. If no two words
+share a letter, the same comparison at cost $O(kK/D)$ applies
+to the persistent experiment, using all the groups of each color
+together. The unconditional probability of any shared letter is
+$O(k^2/D)$ by a union bound, giving the last estimate.
+
+For the other estimate choose a sufficiently large constant $C_0$,
+write
+\[
+      h=\log\frac{D}{C_0 k},\qquad j=\tfrac12\log B_K,\qquad
+                  \beta=\exp(j-h).
+\]
+We can take $h\ge j+c_0$ for an arbitrarily large fixed $c_0$,
+since the remaining regime follows by enlarging the constant in
+\eqref{growbound}. In particular $kK/D$ is small and $O(\beta)$,
+as $K/\sqrt{B_K}$ is bounded. Use the permutation estimate of
+Theorem~\ref{fresh} with $H$ now permuting \emph{all} copies of
+each identical letter separately within each word. The coset
+estimate \eqref{cosetmass}, with total positions at most $kK$,
+gives $\|F_\sigma-\mathbf1_H\|_{[H]}=O(kK/D)$.
+The argument is unchanged with separate colors, since permutations
+respecting colors are a subset of those counted there.
+
+\paragraph{Discard large groups of intersecting records.}
+Connect words in a history when they share any colored letter.
+Use all the original positions even if some supply no pointers.
+For a flag $f$ of positive probability $P_f$ put
+\[
+ m_f=\max\left(2,1+\left\lceil
+                    (\log(D P_f)-j)/h\right\rceil\right).
+\]
+Discard a history if a component containing a record of flag $f$
+has at least $m_f$ records. For any $\ell\ge2$ the probability
+of a connected subset of $\ell$ containing a record of flag $f$
+is at most
+\[
+                       D P_f (C_0 k/D)^\ell .
+\]
+Indeed root a spanning tree at such a record and insert the
+remaining independent words along its edges. Conditional on the
+parent, an intersection costs at most $pA/D$. Include at most
+$\binom{k}{\ell}$ choices of the subset and $\ell^\ell$ rooted
+trees. The factors besides $DP_f(k/D)^\ell$ fit in $C_0^\ell$
+by $\ell!\ge(\ell/\mathrm e)^\ell$. In a larger component one
+can take a connected subset of the required size containing the
+root. At $\ell=m_f$ this bound is at most $\beta$. The total
+discarded probability is $O(\beta)$ since there are boundedly
+many flags. This also bounds the expected coefficient norm error
+on $H$.
+
+\paragraph{Pay for pairs and larger blocks separately.}
+Off $H$ square the retained coefficients at fixed flags as in
+Theorem~\ref{fresh}, using two independent histories. A permutation
+links records into blocks. The paired letter at a position is
+the pair of physical letters in these histories. Every nonsingleton
+block is connected by shared paired letters. On retained words in
+such a block of size $\ell$ every flag in it has $m_f>\ell$.
+A singleton has normalized permutation count one. For a block of
+two the number of compatible permutations divided by the internal
+group size is at most $B_K$. Merge the shared paired letters
+using Vandermonde and use at most $K$ pointers in either record.
+For a block of $\ell\ge3$ this ratio is at most $\ell^{K\ell}$.
+Indeed at every paired letter the ratio is a multinomial with
+at most $\ell$ groups, and there are at most $K\ell$ pointers
+total. These estimates are uniform in the schedule even when it
+depends on flags in other blocks.
+
+Fix the flags of the $\ell$ records. Use a spanning tree rooted
+at an index of smallest flag probability $P_*$. At an insertion of
+a child of flag $f$, the conditional probability of sharing a paired
+letter with its parent is at most $C_1/(DP_f)^2$. Given the parent,
+each of its at most $p$ paired letters must be matched in both
+independent child words, each with conditional use probability
+at most $A/(DP_f)$. Averaging over the shared flag list therefore
+costs, for this tree and flag specification, at most
+\[
+ \left(\frac{C_1}{D^2}\right)^{\ell-1}
+            \frac{P_*}{\prod_{i\ne{\rm root}}P_{f_i}}
+      \le \left(\frac{C_1}{D^2}\right)^{\ell-1}P_*^{2-\ell}.
+\]
+For a given root the index choices and trees together cost at
+most $(C_2 k)^\ell$. Include the bounded number of flag choices
+per record by enlarging $C_0$ at the start. Drop all other cap
+restrictions and bound each block independently. Its weight,
+including the choice of indices, is at most
+\[
+            a_2=\beta^2,\qquad
+            a_\ell=\max_{P_*}
+                 (DP_*)^{2-\ell}\exp(-\ell h)\ell^{K\ell}
+                                     \quad(\ell\ge3)
+\]
+where the maximum is over allowed smallest flag probabilities,
+or zero if there are none. Conditional on the flag list,
+unrestricted word draws factor over blocks. After the uniform
+permutation bounds the remaining requirements use only the words
+and flags in each block, so averaging over flags also factors.
+
+For an allowed flag and $\ell\ge3$ we have
+$\log(DP_*)>j+(\ell-1)h$. Thus
+\[
+       \log(a_\ell/\beta^2)
+         \le\ell\big[K\log\ell-(\ell-2)h-j\big].
+\]
+The right side is at most $-\ell$ for $c_0$ large enough.
+Indeed $\log\ell/(\ell-1)\le(\log3)/2$ for $\ell\ge3$,
+while $B_K\ge4^K/(2K+1)$ gives
+$j\ge K(\log3)/2-C_3$ for an absolute $C_3$.
+Summing block multisets gives expected squared coefficient norm
+off $H$ at most
+$\exp(\sum_{\ell\ge2}a_\ell)-1=O(\beta^2)$, since at least
+one nonsingleton block is required. Taking a square root and adding
+the previous comparisons proves \eqref{growbound}.
+\end{proof}
+
+\subsection{The complete optimized cost for two records}
+
+\begin{corollary}\label{besttwo}
+For one active length $b$ with $(b+1)/2\le L<b$, the cost optimized
+over placements of $K\ge2$ copies per record satisfies
+\[
+           N_*=\Theta_b\left(\sqrt D+
+                       \frac{D}{\sqrt{\binom{2K}K}}\right)
+\]
+for the \emph{entire} range of supplies. This includes schedules
+using the observed colors and public indices.
+\end{corollary}
+
+\begin{proof}
+The upper bound follows from Theorem~\ref{allocationlaw} since
+$P_K=\max(1,D/B_K)$. For the lower bound first compare each
+direction with its independently reset version. The conditions
+of Theorem~\ref{growing} hold by uniform stationarity and fixed $b$.
+The two reset experiments are within $O_b(k/D)$ of each other.
+Indeed after keeping the initial diagram forward, the flag laws
+agree in the two alternatives by individual missed-column
+exchanges. This includes the internal equality patterns.
+Conditional on these flags, the reset pointers are determined
+in law even when the schedule uses all the colors.
+Thus the distance between the persistent alternatives is at most
+$C_b k\sqrt{B_K}/D$. Combine with the readable lower bound.
+This proof does not discard three-record clusters.
+\end{proof}
+
+\subsection{Three regimes in a one-letter experiment}
+
+\begin{theorem}\label{phases}
+Choose one label independently and uniformly in each record from
+a fixed subset of size $\lfloor D/2\rfloor$ of a single color.
+Supply $K$ copies of its basis vector, without the label.
+To distinguish a persistent Haar basis from independent resets,
+the minimum number of records at error at most $1/3$ under each
+alternative has order
+\begin{equation}\label{phaseformula}
+              \max\left(1,\frac{D}{\sqrt{B_K}},
+                                    \min(\sqrt D,D/K)\right)
+\end{equation}
+as $D$ grows, uniformly in $K\ge1$. No word law satisfying the
+hypotheses of Theorem~\ref{growing} with fixed parameters can do
+better in order.
+\end{theorem}
+
+For $K=1$ the required number is linear. Increasing $K$ decreases
+the first obstruction at rate $B_K^{-1/2}$ until about $\sqrt D$
+records are needed. Around that scale the first repeated label
+becomes likely. With $K$ much larger than $\sqrt D$ one can instead
+use the slight failure of orthogonality between unrelated Haar
+vectors. Even the simplest word law exhibits both mechanisms.
+The statement about other word laws is a lower bound. Some laws
+give no signal at all, as with one uniformly random letter on the
+full alphabet and $K=1$.
+
+\begin{proof}
+The lower bound follows from \eqref{growbound}, since constant
+advantage requires both $k\sqrt{B_K}\gtrsim D$ and
+$k^2+kK\gtrsim D$.
+
+For $1\le K\le K_0=\lceil 2\log D\rceil$ sum the symmetric
+projections on all $2K$ registers of each unordered record pair.
+Measure this one observable. For each pair the expectations under
+the persistent and reset alternatives are respectively
+\[
+    p=\frac1{B_K}+\frac{1-1/B_K}{\lfloor D/2\rfloor},\qquad
+    p'=\frac{\binom{D+2K-1}{2K}}{\binom{D+K-1}{K}^2}
+       =\frac1{B_K}\prod_{j=0}^{K-1}
+                           \left(1+\frac{K}{D+j}\right).
+\]
+The first uses equality versus orthogonality. For the second,
+the fully symmetric subspace is contained in the product of the
+two symmetric powers. In this range the product is at most
+$1+(1+o(1))K^2/D$ uniformly. Since $K^2/B_K\le2/3$
+by the ratio of successive terms, we have
+$p-p'\ge c/D$ for large $D$ and $p,p'=O(1/B_K+1/D)$.
+
+Distinct pair projections have zero covariance under both
+alternatives. For the persistent model fix the basis and the
+shared input label. Contracting out a private record leaves the
+shared vector as an eigenvector, as in Theorem~\ref{overlapcost},
+and the average over the private label has expectation $p$
+independent of the shared label. In the reset model contraction
+against the independently averaged private input acts as a scalar
+on the symmetric power of the shared register by unitary invariance
+and irreducibility. Equivalently take a partial trace of the
+symmetric power average on $2K$ registers. Thus a midpoint
+test succeeds with $O(\sqrt D+D/\sqrt{B_K})$ records by Chebyshev.
+One can keep this order $O(\sqrt D)$ above $K_0$ by discarding
+copies, as $\sqrt{B_{K_0}}\ge\sqrt D$ for large $D$.
+
+It remains to improve the bound at very large $K$. On each record
+pair use $W_{ij}$, the average of all $K^2$ individual swaps
+between these two groups. For pure inputs $v,w$ let
+$x=|\langle v,w\rangle|^2$. The mean is $x$, and the second moment
+is
+\[
+       K^{-2}+2(K-1)K^{-2}x+(1-1/K)^2 x^2 .
+\]
+Indeed two swaps can coincide, share a position, or be disjoint.
+For independent Haar inputs $\E x=1/D$ and $\E x^2=2/(D(D+1))$.
+The operators for distinct pairs have zero covariance under
+independent resets, since contracting the private record in any
+one swap gives $\Id/D$ on the shared record. With a persistent
+basis condition on all sampled labels being different.
+Then each pair has mean zero and second moment $K^{-2}$. Products
+on different pairs have expectation zero even with a common
+register, since a nontrivial cycle crosses orthogonal labels.
+
+Measure $\sum_{i<j} W_{ij}$ and threshold halfway between zero
+and $\binom k2/D$. The two variances under comparison are bounded
+by $C k^2(K^{-2}+(KD)^{-1}+D^{-2})$. Take
+$k=\lceil C_1(1+D/K)\rceil$ with $C_1$ a sufficiently large
+absolute constant. The conditional and reset errors are small.
+For $K\ge C_2\sqrt D$, taking $C_2$ large after $C_1$ makes the
+persistent probability of a repeated label small as well, by the
+union bound. For $K_0<K<C_2\sqrt D$ the earlier $O(\sqrt D)$
+bound is within a fixed factor of \eqref{phaseformula}. This
+completes the proof.
+\end{proof}
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -8057,7 +8650,10 @@ the fixed-budget theorem, optimal allocation coefficient and its
 large-$q$ asymptotic. A further reading by Astra identified
 the need to fix the coordinate convention for the exterior
 histories before disclosing them. The fixed even-parity exchanges
-above implement this alignment.
+above implement this alignment. ChatGPT/Codex developed the
+coset estimate for unequal supplies, the transition law for
+distinct columns and the growing-copy results in
+Section~\ref{reset}.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -8260,6 +8856,22 @@ ECCC TR26-185, revision 1.
 \bibitem{invariants} M. S. Leifer, N. Linden and A. Winter.
 \href{https://arxiv.org/abs/quant-ph/0308008}{\emph{Measuring Polynomial Invariants of Multi-Party Quantum States}}.
 arXiv quant-ph/0308008.
+
+\bibitem{sagan} B. E. Sagan.
+\href{https://link.springer.com/book/10.1007/978-1-4757-6804-6}{\emph{The Symmetric Group}}.
+Second edition, Springer, 2001.
+
+\bibitem{isometry} P. Ananth, A. Gulati, F. Kaleoglu and Y.-T. Lin.
+\href{https://arxiv.org/abs/2311.02901}{\emph{Pseudorandom Isometries}}.
+arXiv 2311.02901.
+
+\bibitem{jucys} P. Zinn-Justin.
+\href{https://arxiv.org/abs/0907.2719}{\emph{Jucys--Murphy elements and Weingarten matrices}}.
+arXiv 0907.2719.
+
+\bibitem{sniady} P. \'Sniady.
+\href{https://arxiv.org/abs/math/0501112}{\emph{Gaussian fluctuations of characters of symmetric groups and of Young diagrams}}.
+arXiv math/0501112.
 
 \bibitem{anonymous} S. Micali and Z. A. Zhu.
 \href{https://dspace.mit.edu/entities/publication/0e07aa7b-f168-461e-9156-c47e523b32a8}{\emph{Reconstructing Markov processes from independent and anonymous experiments}}.

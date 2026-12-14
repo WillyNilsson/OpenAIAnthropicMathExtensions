@@ -1525,6 +1525,125 @@ def rotated_inputs():
     print(f"Rotated copies: {probes} projections, {pair_count} shared-register products, 1/36 and 1/252.")
 
 
+def column_partitions(n, at_most=None):
+    if n == 0:
+        yield ()
+        return
+    for j in range(min(n,at_most or n),0,-1):
+        for rest in column_partitions(n-j,j):
+            yield (j,)+rest
+
+
+@cache
+def strips(shape, m):
+    """Add m boxes with at most one addition per column."""
+    out = []
+    def place(i,left,new):
+        if i > len(shape):
+            if not left:
+                out.append(new)
+            return
+        old = shape[i] if i < len(shape) else 0
+        ceiling = shape[i-1]-old if i else left
+        for a in range(min(left,ceiling)+1):
+            place(i+1,left-a,new+((old+a,) if old+a else ()))
+    place(0,m,())
+    return tuple(out)
+
+
+@cache
+def shapes_for_columns(sizes):
+    if not sizes:
+        return {():1}
+    out = Counter()
+    for shape,mult in shapes_for_columns(sizes[:-1]).items():
+        for target in strips(shape,sizes[-1]):
+            out[target] += mult
+    return out
+
+
+@cache
+def contents_and_hooks(shape):
+    hooks,contents = [],[]
+    for i,w in enumerate(shape):
+        for j in range(w):
+            contents.append(j-i)
+            hooks.append(w-j+sum(v > j for v in shape[i+1:]))
+    f,rem = divmod(factorial(sum(shape)),prod(hooks))
+    check(not rem)
+    return contents, f
+
+
+def spectrum_columns(sizes,d):
+    """Compute the spectral law via horizontal strips and hook lengths."""
+    n = sum(sizes)
+    den = prod(d+j for m in sizes for j in range(m))
+    base = sum(m*(m-1)//2 for m in sizes)
+    base2 = sum(j*j for m in sizes for j in range(m))
+    cross = n*(n-1)//2-base
+    normal = factorial(n)//prod(map(factorial,sizes))
+    mass = mean = quad = dist = ev = sq = second = 0
+    for shape,mult in shapes_for_columns(tuple(sizes)).items():
+        vals,f = contents_and_hooks(shape)
+        check(len(vals)==n and len(shape) <= d)
+        mass += mult*f
+        likelihood = prod(d+j for j in vals)
+        mean += mult*f*likelihood
+        dist += mult*f*max(0,den-likelihood)
+        quad += mult*f*(den-likelihood)**2
+        ev += mult*f*(sum(vals)-base)
+        sq += mult*f*(sum(vals)-base)**2
+        second += mult*f*(sum(v*v for v in vals)-base2)
+    check(mass == normal and mean == mass*den)
+    check(ev == 0 and sq == second == mass*cross)
+    return Q(dist,mass*den), Q(quad,mass*den**2)
+
+
+def column_cosets(sizes,d):
+    """Independent enumeration by permutation, without a shape calculation."""
+    n = sum(sizes)
+    groups = tuple(g for g,m in enumerate(sizes) for _ in range(m))
+    sums = Counter()
+    for perm in permutations(range(n)):
+        assignment = tuple(groups[i] for i in perm)
+        sums[assignment] += d**len(cycles(perm))
+    z = sums.pop(groups)
+    check(z == prod(d+j for m in sizes for j in range(m)))
+    total = 0
+    for a,v in sums.items():
+        movers = Counter(x for x,y in zip(groups,a) if x != y)
+        k = sum(movers.values())
+        check(k >= 2 and (k != 2 or v*d == z))
+        check(v*v*d**k <= z*z*2**k*prod(map(factorial,movers.values())))
+        total += v*v
+    return Q(total,z*z),len(sums)
+
+
+def column_checks():
+    spectra = comparisons = cosets = 0
+    for n in range(1,15):
+        for m in column_partitions(n):
+            for d in (max(2,len(m)), n+2, 5*n):
+                dist,chi = spectrum_columns(m,d)
+                check((dist == 0) == (len(m)==1) and 4*dist**2 <= chi)
+                if len(m)==2 and m[1]==1:
+                    check(dist == Q(m[0],(m[0]+1)*d))
+                if n<=7:
+                    moment,count = column_cosets(m,d)
+                    check(moment == chi, n,d,m,moment,chi)
+                    comparisons += 1
+                    cosets += count
+                spectra += 1
+    print(f"Distinct columns: {spectra} shape laws, {comparisons} permutation comparisons, {cosets} nonidentity cosets.")
+    for m in ((2,)*8,(2,)*12,(2,)*16,(4,)*8,(31,1)):
+        d = sum(m)
+        delta,_ = spectrum_columns(m,d)
+        print(f"Orthogonal test: D={d}, groups={len(m)}, largest={max(m)}, floor of distance times a million = {delta*10**6//1}.")
+    strips.cache_clear()
+    shapes_for_columns.cache_clear()
+    contents_and_hooks.cache_clear()
+
+
 def budget_checks():
     """Compare every split with dynamic programming for Theorem 46."""
     plans = totals = 0
@@ -2233,6 +2352,7 @@ def main():
     bridge_checks()
     fixed_checks()
     rotated_inputs()
+    column_checks()
     resistance_checks()
     skeleton_checks()
     window_checks()
