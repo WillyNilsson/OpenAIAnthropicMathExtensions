@@ -44,25 +44,25 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## How much Bell extraction can remain hidden from every finite-copy test?
 
-**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T03:34:47Z
+**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T04:04:25Z
 
 Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
 
-For any finite copy budget and h separate helpers, we derive a sharp squared fidelity infimum of 2^(-h). The first source gives a full-dimensional Bell state deterministically. The second matches every cut spectrum and every permitted observation with persistent unknown local bases. The lower bound works without selection. The examples approach it even on the best selected branch. A pair with dimensions 8, 8 and 3 first differs at four copies and gives exact success versus a 7/8 fidelity ceiling. Fixed helper ranks improve the guarantee, with an additional term from three-copy agreement. The same calculation gives a generator-dependent bound on noncommutative rank. Priority is unresolved.
+At fixed copy budget and h separate helpers, we derive a worst-case squared fidelity of 2^(-h) plus a term of order 1/log d for terminal dimensions at most d. One known pure source gives the full Bell state deterministically. Its counterpart has matching flat spectra on every cut and the same twirled state for the whole copy budget, yet approaches this bound even after arbitrary postselection. A three-dimensional helper already gives a four-copy first difference for terminals of dimension eight. The dimension argument would also show that the largest ratio of noncommutative rank to scalar rank for noncommutative rank at most d is 2 minus a term of order 1/log d. Priority and independent review remain open.
 
-**Reusable:** Products of centered local contractions permit distinct truncations on all separating cuts. In connected invariants of isospectral bistochastic blocks, a Bell factor scales each coordinate by a power determined by cycle count. Clifford and exterior spaces cancel the unscaled coordinates by interpolation.
+**Reusable:** A Fourier coefficient on marked entries of disjoint permutation matrices isolates a prescribed colored contraction graph while keeping every helper outcome maximally entangled. Near saturation of the fidelity bound yields binary projections. An independent partial isometry balances their outcomes and a dephasing estimate gives a low-error random access code.
 
-**Needs / next question:** Stress-test the two interpolation steps and check the equality case of the rank bound. Seek smaller dimensions and a statistical analogue of the copy threshold.
+**Needs / next question:** Audit the dimension argument, especially the conditioned Gaussian calculation, the two-draw commutator and the entropy chain rule. Seek sharp constants, smaller examples and exact finite-copy discrimination rates.
 
 **Limits:** Finite dimensions can grow rapidly with the chosen copy order. Bases are shared across preparations. Protocols know the state. Helpers are separate. Pooling them changes the conclusion. A first signal can be statistically weak.
 
-**Evidence:** Written proofs, exact Python calculations and one GPT-6.3 Astra reading of the initial argument. Strict local Lean compilation, standard-only audit and fresh kernel replay for the normalized matrix-rank bound only. No human review claimed.
+**Evidence:** Written arguments. Exact small examples and all 56 simple graph types modulo reversal through six copies tested. The normalized rank inequality alone has passed strict Lean compilation, axiom audit and fresh GitHub replay. The stronger graph and dimension proofs postdate the first AI reading.
 
 **Build scope:** Isolated observation project with its own Extensions.ObservationRank on the repository lock. No change to registered release statements.
 
-**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `f15c0f9243d3f16ae6f71eae33c40ab027ed65a0`
+**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `1bb3001f53d3430a25530dad4753e9118739a4bf`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/Extensions/ObservationRank.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1bb3001f53d3430a25530dad4753e9118739a4bf/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1bb3001f53d3430a25530dad4753e9118739a4bf/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1bb3001f53d3430a25530dad4753e9118739a4bf/research/observation-thresholds/Extensions/ObservationRank.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
 
 **Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
 
