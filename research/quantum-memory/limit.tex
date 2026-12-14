@@ -1,0 +1,1861 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex and GPT-6.3 Astra},pdftitle={When does a classical record suffice?}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}When does a classical record suffice?}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lablink}{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\TL}{\operatorname{Tr}}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\sy}{\mathfrak S}
+\newcommand{\rev}{\mathcal R}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\dagger}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\DL}[2]{\tfrac12\|#1-#2\|_1}
+\newcommand{\obs}{\lablink/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/observation.pdf}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}QUANTUM INFORMATION\hfill RESEARCH NOTE\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{13pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright
+When does a classical record suffice?\par}
+\vspace{5pt}
+{\sffamily\large\color{secondary}\raggedright
+A Gaussian limit for an unknown quantum frame\par}
+\vspace{13pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex and GPT-6.3 Astra\hfill\color{secondary}Mathematical work\par}
+\vspace{7pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+One laboratory has an unknown basis, kept fixed over repeated
+preparations. It contains an independent maximally mixed factor
+of dimension $L$. Let $r$ be the first order at which a cyclic
+contraction on this laboratory, leaving all other systems open,
+distinguishes candidate states. At order $L^{2-2/r}$ copies
+we derive an equivalent experiment consisting of classical
+normal variables and displaced thermal oscillators. We construct
+channels in both directions. A classical record suffices exactly
+when all differences of the order-$r$ contractions commute with
+the tensor power of the common side reduction. Otherwise no
+bounded quantum memory suffices, even with unlimited classical
+storage. This alternative already occurs for separable inputs
+with identical spectra and identical proper reductions. The
+same method gives a local test for classical compression of
+ordinary independent copies in fixed dimension.
+\end{abstract}
+
+\section{Decision versus recovery}
+
+Suppose a single binary decision matters. Once the optimal
+measurement has been made, one bit retains its answer.
+Suppose instead the next user of the data may need the
+original quantum observation for a purpose not yet specified.
+Can a classical record reproduce that observation, with
+vanishing trace distance, for each of the candidate sources?
+
+We ask this question at a scale where the best possible error
+of discrimination is neither zero nor chance. Below that scale
+a common substitute can suffice simply because the states
+are close. Above it a finite list of distinct states may
+be recovered by first identifying the source. Neither argument
+settles what happens at the transition.
+
+\paragraph{Model.}
+Let $\rho_i$ range over a compact family of states on fixed
+finite-dimensional $C_0\otimes E$. Each preparation adds
+$\Id_L/L$ independently to $C_0$. On $C=C_0\otimes\C^L$
+draw one Haar unitary $U$ on the whole laboratory, with no
+obligation to preserve either factor. The available experiment is
+\begin{equation}\label{model}
+  B^{\rm phys}_{i,m,L}=
+       \int\big[(U\otimes\Id_E)(\rho_i\otimes\Id_L/L)
+             (U^*\otimes\Id_E)\big]^{\otimes m}\,\dd U ,
+\end{equation}
+where the factors are put in the indicated order. The frame
+at $E$ is calibrated unless stated otherwise. The unknown
+index is $i$. We do not seek to reconstruct the particular
+value of the nuisance variable $U$.
+
+For $\pi\in\sy_j$ let $U_\pi$ move slot $k$ to slot $\pi(k)$.
+Write $\gamma_j=(1\,\dots\, j)$ and
+\[
+  M_j(\rho)=\tr_{C_0^j}
+              [(U_{\gamma_j^{-1}}^{C_0}\otimes\Id)\rho^{\otimes j}].
+\]
+This is an operator on $E^{\otimes j}$. The term \emph{open}
+refers to keeping its matrix indices. Fix an integer $r\ge2$.
+Assume $M_j$ is common to the family for $1\le j<r$.
+Write $\eta=M_1$, $M_i^\circ=M_r(\rho_i)$ and
+$\Theta=\eta^{\otimes r}$. By positivity we may restrict
+to the support of $\eta$, where $\Theta>0$. We consider
+\begin{equation}\label{scale}
+        m,L\longrightarrow\infty,\qquad
+        m/L^{\,2-2/r}\longrightarrow c\in(0,\infty),
+                  \qquad a=\sqrt{c^r/r}.
+\end{equation}
+All dimensions except the added register remain fixed. A
+nonzero order-$r$ difference is not required for every pair.
+
+\paragraph{Equivalence.}
+Two experiments with the same index set are asymptotically
+equivalent if there are channels in both directions whose
+errors tend to zero uniformly in $i$. Error is trace distance
+on the entire output, total variation for classical laws,
+and half the integral of the trace norm difference of
+matrix densities for a classical and quantum output.
+A memory scheme is a channel to a classical record and a
+quantum register, followed by a channel back. We count the
+dimension of the retained quantum register and impose no
+limit on the classical record. There is no shared entanglement
+or additional side channel. The encoder has only the state.
+Neither channel depends on $i$.
+
+\begin{theorem}[Classical recovery or unbounded quantum memory]\label{main}
+At \eqref{scale} the experiment \eqref{model} is asymptotically
+equivalent to the Gaussian experiment specified in
+Section~\ref{dictionary}. In particular:
+\begin{enumerate}
+\item A classical record permits recovery with vanishing
+error if and only if
+\begin{equation}\label{criterion}
+              [M_i^\circ-M_j^\circ,\Theta]=0
+                          \quad\text{for all }i,j .
+\end{equation}
+\item If \eqref{criterion} fails, a prescribed sequence of
+quantum dimensions $D_{m,L}$ permits vanishing error if
+and only if $D_{m,L}\to\infty$. Even with a size chosen
+from the classical outcome, the probability of retaining
+at most $d_0$ quantum dimensions must tend to zero for
+every fixed $d_0$, uniformly over the sources.
+\end{enumerate}
+\end{theorem}
+
+Only the differences need to commute. For example, take
+$C_0$ to hold two independent fair signs $s,t$ and take
+$E$ to be a qubit. Conditional on the signs use
+$\eta+\delta s X$ in one source and
+$\eta+\delta s X+\delta t Z$ in the other, with $X,Z$
+the Pauli matrices, $\eta=\operatorname{diag}(2/3,1/3)$
+and $0<\delta<1/10$. The open second moments are
+\[
+ \tfrac14(\eta^{\otimes2}+\delta^2 X^{\otimes2}),\qquad
+ \tfrac14(\eta^{\otimes2}+\delta^2 X^{\otimes2}+\delta^2 Z^{\otimes2}).
+\]
+Each fails to commute with $\eta^{\otimes2}$ but their
+difference commutes. There is a classical comparison.
+
+\section{Reading the Gaussian experiment from the states}\label{dictionary}
+
+Choose any baseline $\rho_0$ in the family. Let $\mathcal V$
+be the complex space of matrices on $E^{\otimes r}$ invariant
+under cyclic relabeling. Write $\rev$ for conjugation by
+a permutation reversing the chosen cycle. It is an involution
+on this space, independent of the particular reflection. Set
+\[
+ \begin{split}
+     A^\#&=\rev(A^*),\qquad g(A,D)=\tr(\Theta A\rev(D)),\\
+     \langle A,D\rangle&=g(A^\#,D)=\tr(\Theta A^*D),\qquad
+     J(A)=\Theta^{-1} A\Theta,\\
+     T_i&=M_i^\circ\Theta^{-1},\qquad
+            \Delta_i=T_i-T_0,\qquad d_i(A)=a\,g(A,\Delta_i).
+ \end{split}
+\]
+The inner product is conjugate linear in its first argument.
+$M_i^\circ$ is fixed by $\#$, so
+$g(A,T_i)=\tr(A(M_i^\circ)^*)$ and
+$g(T_i,T_j)=\langle T_j,T_i\rangle$. In particular
+$g(T_i,T_i)=\|T_i\|^2$. The form $g$ is bilinear and
+its order will matter.
+
+The map $J$ is positive self-adjoint for this inner product.
+This follows in a $\Theta$ eigenbasis, where $J$ acts on
+matrix units by positive ratios and commutes with the cyclic
+action. The involution $\#$ interchanges the $\lambda$ and
+$1/\lambda$ spaces. Construct independent observations as follows.
+\begin{enumerate}
+\item In the eigenvalue-one space choose a real orthonormal
+basis of $\#$-fixed elements. For each basis element $A$
+observe a real normal variable of mean $d_i(A)$ and variance
+one. Its mean is real since $d_i(A^\#)=\overline{d_i(A)}$.
+\item In each eigenspace with $0<\lambda<1$ choose an
+orthogonal complex basis with each element of squared norm
+$\nu=\lambda/(1-\lambda)$. For each such $A$ receive one
+oscillator in a displaced thermal state with mean $d_i(A)$
+and mean thermal occupation $\nu$. No further observation
+is added for $A^\#$.
+\end{enumerate}
+Independent outputs whose means never change can be discarded
+and prepared again. In particular \eqref{criterion} is
+equivalent to all the oscillator displacements being zero.
+Indeed the $\lambda\ne1$ matrix entries detect precisely
+the off-diagonal blocks between distinct eigenvalues of
+$\Theta$. If the means vanish below one, they also vanish
+above one by the adjoint relation.
+
+For clarity, an oscillator lives on the basis $\ket{k}$
+for integers $k\ge0$. Its lowering operator $b$ satisfies
+$b\ket{k}=\sqrt k\ket{k-1}$, with $b\ket0=0$.
+With displacement $\beta$ the state is the mixture of
+\[
+     \ket z=e^{-|z|^2/2}\sum_{k\ge0}\frac{z^k}{\sqrt{k!}}\ket k,
+     \qquad
+     \frac{\exp(-|z-\beta|^2/\nu)}{\pi\nu}\,\dd^2 z
+\]
+where the displayed density specifies the mixing measure.
+At zero displacement its probabilities in the number basis
+are $(1-\lambda)\lambda^k$. This follows by integration
+in polar coordinates. In particular it is faithful.
+The displacement unitary $D(v)$ may be defined by
+$D(v)\ket z=e^{(v\bar z-\bar v z)/2}\ket{z+v}$.
+The coherent inner products verify this is a unitary,
+and these vectors span densely. Composition adds displacement
+vectors up to a scalar phase.
+
+
+\subsection{Consequences in the two regimes}
+
+When \eqref{criterion} holds, the informative classical
+experiment can be written on the real span of the $\Delta_i$
+as
+\[
+                       a\Delta_i+Z,\qquad Z\sim N(0,I).
+\]
+In fact $\Delta_i^\#=\Delta_i$ and $J(\Delta_i)=\Delta_i$,
+so the coordinates are ordinary inner products.
+For equal priors on two candidates the limiting optimal success is
+\[
+         \Phi_{\rm N}\big(a\,\|(M_1^\circ-M_0^\circ)
+                                \Theta^{-1/2}\|_{\hs}/2\big)
+\]
+by the perpendicular bisector test. Here $\Phi_{\rm N}$ is
+the standard normal distribution function. In the general
+case, optimal binary success is the Helstrom success on the
+stated classical and quantum product. A normal approximation
+to a single real score need not optimize this decision.
+
+\paragraph{A phase example at every order.}
+Let $C_0$ hold a uniform classical label $k=0,\ldots,r-1$.
+Given the label, let $E$ hold the qubit
+\[
+     \begin{pmatrix}
+       p & t e^{\mathrm i(\alpha+2\pi k/r)}\\
+       t e^{-\mathrm i(\alpha+2\pi k/r)} & q
+     \end{pmatrix},\qquad
+ p+q=1,\quad p\ge q>0,\quad 0<t<\sqrt{pq}.
+\]
+Vary only $\alpha$. These states are full rank and separable.
+Both individual density matrices and the global spectrum are
+independent of $\alpha$. The open moment of order $j$ is
+$r^{-j}$ times the sum over labels of the $j$th tensor power
+of the conditional state. Summing roots of unity eliminates
+all phase dependence for $j<r$. At order $r$ the difference
+from $\alpha=0$ is
+\[
+       z\ket{0^r}\bra{1^r}+\bar z\ket{1^r}\bra{0^r},
+       \qquad z=r^{1-r}t^r(e^{\mathrm i r\alpha}-1).
+\]
+If $p=q$, the record is asymptotically classical. If $p>q$
+there is just one informative oscillator, after a basis choice.
+Use $A=\ket{0^r}\bra{1^r}/\sqrt{p^r-q^r}$. Its thermal
+ratio is $(q/p)^r$ and its displacement is
+$a\bar z/\sqrt{p^r-q^r}$. For two phases with $z\ne0$
+relative to each other, even unlimited classical information
+and any fixed number of qubits fail to preserve the experiment.
+If the side phase itself is unknown and uniform, all candidates
+become identical under that additional average.
+
+\subsection{Structure of the proof}
+
+The open moment, signed comparison and disjoint cycle
+calculation originate in the
+\href{\obs}{observation working record}, Sections 22--24.
+That analysis gives a classical experiment when each
+$M_i^\circ$ commutes with $\Theta$. We include the estimates
+we use here to make the noncommuting extension checkable.
+We first obtain ordered Gaussian moments and a one-sided
+polynomial approximation to each density relative to the
+actual baseline. We next construct channels using bounded
+operators which act like individual oscillator matrix units.
+Finally a fixed-algebra argument rules out every fixed
+memory dimension in the nonclassical case.
+
+\section{A comparison that works above the physical dimension}\label{signed}
+
+\subsection{The permutation algebra}
+
+Use $\C[\sy_m]$ with the normalized regular trace $\tau$
+extracting the identity coefficient, and take ordinary trace
+on side matrices. Write $\TL$ for the resulting trace.
+All Schatten norms in this algebra use this trace. The map
+\[
+ \mathcal L(X)=\sum_{\pi\in\sy_m}\pi\otimes
+              \tr_{C^m}\big[(U_{\pi^{-1}}^C\otimes\Id)X\big]
+\]
+is the trace adjoint of the unital representation sending
+$\pi\otimes A$ to $U_\pi^C\otimes A$, hence a channel.
+On $C$-twirled states it has a channel inverse on its image.
+Indeed the twirl is onto the image algebra by Schur--Weyl
+duality. In block coordinates this retains each block's
+probability and normalized matrix, replacing the normalized
+identity on the multiplicity space. Restore that identity
+for the physical representation and send absent blocks to
+a fixed state. This proves norm equality on the twirled
+algebra even for arbitrary complex matrices there. The
+quotient by absent blocks matters when $m>\dim C$.
+
+Put $|\pi|=m-\#\{\text{cycles of }\pi\}$, counting fixed
+points as cycles. For a list $p=(p_1,p_2,\ldots)$ define
+\[
+ W_m(p)=\sum_{\pi}\Big(\prod_{c\text{ cycle of }\pi}
+             p_{\# c}\Big)\pi,\qquad
+ u_j=L^{1-j},\qquad W=W_m(u)=\sum_\pi L^{-|\pi|}\pi.
+\]
+Thus $W$ itself is a density by lifting $\Id_L/L$ on $m$
+copies. Fix a purification $\psi_i$ of the base state on
+$C_0 E F$ and put $R_i=\tr_{C_0}\ket{\psi_i}\bra{\psi_i}$.
+Use the representation $\mathcal D(\pi)=\pi\otimes U_\pi^{EF}$
+and the channels
+\[
+      \mathcal P_i(Z)=\tr_{F^m}
+              [\mathcal D(Z)(\Id\otimes R_i^{\otimes m})].
+\]
+The representation commutes with the weight, so one may
+split its square root on both sides. The regular trace
+keeps only the identity, proving trace preservation.
+In a Schmidt basis moving a permutation through the
+purification transposes it. The lifted observation is
+therefore
+\[
+            B_i:=\mathcal L(B^{\rm phys}_{i,m,L})=\mathcal P_i(W).
+\]
+Its coefficient at $\pi$ is $L^{-|\pi|}$ times the product
+of the open moments on its disjoint cycles. This also follows
+directly by contracting the independent copies.
+
+Set $q_j=u_j$ for $j<r$ and zero otherwise. Then
+$B_{\rm ref}=\mathcal P_i(W_m(q))$ is common to all candidates.
+We use it as an algebraic comparison and do not assume it
+is positive.
+
+\subsection{A uniform analytic estimate}\label{analytic}
+\begin{lemma}\label{complex}
+Write $W(z)=W_m(u+z L^{1-r}e_r)$, modifying only entry
+$r$. At \eqref{scale}, for every fixed radius $A_0$,
+\[
+ \sup_{|z|\le A_0}\|W(z)\|_1=O(1),\qquad
+                 \|W(-1)-W_m(q)\|_1=o(1).
+\]
+\end{lemma}
+\begin{proof}
+We detail how to use a signed list of moments. For either
+list $p$ in the statement, truncate
+\[
+ \exp\left(\sum_{h\ge1}(-1)^{h-1}p_h L^h w^h/h\right)
+          \quad\text{through degree }L,\qquad
+       \text{and write it as}\quad\prod_{j=1}^L(1+L b_j w).
+\]
+Pad with zeros. The logarithm matches $\hat p_h=\sum b_j^h$
+to $p_h$ through $L$. Uniformly $|b_j|\le C/L$. Indeed the
+full series on $|w|=1/2$ is bounded by $e^{C_0 L}$ in
+modulus. On a sufficiently small fixed disk $|w|\le d_0$
+its modulus is at least $e^{-L}$, and the discarded tail
+is at most $e^{C_0 L}(2d_0)^{L+1}/(1-2d_0)$ by Cauchy's
+estimate. Choose $d_0$ so this is strictly smaller.
+
+For a complex diagonal alphabet $A=\operatorname{diag}(b_j)$
+put $X=A-\Id/L$. Compare it to another such alphabet
+with primes, including possibly $\Id/L$ itself. Write
+$\mathcal H_j$ for the twirl on $j$ copies of $\C^L$.
+By the lift and trace Cauchy--Schwarz,
+\begin{align}
+ \|W_m(\hat p)-W_m(\hat p')\|_1^2
+ &\le L^m\|\mathcal H_m(A^{\otimes m}-(A')^{\otimes m})\|_2^2\notag\\
+ &=\sum_{j=1}^m \binom mj L^j
+          \|\mathcal H_j(X^{\otimes j}-(X')^{\otimes j})\|_2^2\notag\\
+ &\le \sum_{j=1}^m (e m)^j
+             \sum_{\lambda\vdash j}|s_\lambda(X)-s_\lambda(X')|^2 .
+                                                        \label{alpha}
+\end{align}
+The terms on different centered slots are orthogonal since
+$X,X'$ are traceless. The Schur--Weyl block multiplier in
+the squared Hilbert--Schmidt norm is
+$f^\lambda/s_\lambda(1^L)=j!/\prod_{(i,k)\in\lambda}(L+k-i)$,
+with $f^\lambda$ the symmetric group degree and $s_\lambda$
+the Schur polynomial. The geometric mean of each column is
+at least $(L!)^{1/L}\ge L/e$. Only occupied blocks enter.
+
+For $X'=0$, Cauchy's symmetric function identity
+\cite{mac} bounds \eqref{alpha} by
+\[
+          \exp\left(\sum_{h\ge r}
+           (em)^h|\tr X^h|^2/h\right)-1=O(1).
+\]
+The lower powers vanish, $|\tr X^h|\le L(C/L)^h$, and
+$L^2(m/L^2)^r=O(1)$. For the two lists at $z=-1$ and
+$q$, the centered powers match through $r$. Character
+orthogonality expresses the inner sum of \eqref{alpha} as
+\[
+ \sum_{\nu\vdash j}
+ \frac{|\prod_{h\in\nu}\tr X^h-\prod_{h\in\nu}\tr (X')^h|^2}
+      {\prod_k k^{m_k(\nu)}m_k(\nu)!},
+\]
+where $m_k$ counts parts of size $k$. Only partitions with
+a part above $r$ contribute. Bound the square by twice the
+sum of squares. In each exponential series the portion of
+the exponent due to such parts is
+$O(L^2(m/L^2)^{r+1})=o(1)$.
+
+It remains to compare $p$ with $\hat p$ above degree $L$.
+For homogeneous symmetric functions define
+$N(f)=\sum_\lambda f^\lambda|[s_\lambda]f|$.
+The Frobenius formula gives
+\[
+  \|W_m(p)\|_1=N([w^m]\exp(\textstyle\sum_{h\ge1}
+                   p_h P_h w^h/h))
+\]
+where $P_h$ is the power sum variable. Indeed the scalar
+of $W_m(p)$ on block $\lambda$ is
+$m!s_\lambda(p)/f^\lambda$ and the block weight is
+$(f^\lambda)^2/m!$. Induction of representations gives
+$N(fg)\le\binom{j+k}{j}N(f)N(g)$ for degrees $j,k$.
+The hook expansion gives $N(P_h)=2^{h-1}$. These identities
+are in the full group algebra. Thus on dividing degree $j$
+by $j!$ before multiplying series and bounding
+$m!/(m-j)!\le m^j$ we obtain
+\[
+ \|W_m(p)-W_m(\hat p)\|_1
+ \le\max_{j\le m}\|W_j(\hat p)\|_1
+ \left(\exp\left(\sum_{h>L}
+         \frac{m^h|p_h-\hat p_h|2^{h-1}}{h\,h!}\right)-1\right).
+\]
+Use the empty density at $j=0$. The maximum is bounded by
+the same argument. The exponent is bounded by
+$C L\sum_{h>L}(C m/L^2)^h=o(1)$ since $h!\ge(h/e)^h$.
+This completes the comparison without discarding any
+formal coefficient in an absent block.
+\end{proof}
+
+
+\section{Ordered moments and the missing cycles}\label{ordered}
+
+For $A\in\mathcal V$ write $A_\gamma$ for its copy on an
+oriented $r$-cycle $\gamma$ with identities elsewhere. Rotation
+invariance removes the choice of starting slot. Define
+\[
+  n_r=(m)_r/r,\quad a_m=\sqrt{n_r}L^{1-r},\quad
+  K(A)=n_r^{-1/2}\sum_\gamma\gamma\otimes A_\gamma,\quad
+  X_i(A)=K(A)-a g(A,T_i)\Id.
+\]
+There are $n_r$ distinct oriented cycles. In particular
+$K(A)^*=K(A^\#)$, and
+$\TL(K(A)B_i)=a_m g(A,T_i)$. A word of centered scores
+has a limiting expectation given by the ordered Wick rule:
+sum over all pairings, with a pair at positions $j<k$
+contributing $g(A_j,A_k)$. Odd moments vanish. No
+interchange of positions is implicit in this prescription.
+
+To see this, expand a word of uncentered scores.
+A connected component of $b$ cycles with $v$ distinct
+symbols and permutation product $\pi$ costs at most
+$O(m^{v-br/2}L^{-|\pi|})$, including choices of symbols.
+Indeed the regular trace selects $\pi^{-1}$ and all side
+factors are bounded. For a word of $d$ transpositions on
+$v$ letters with $l$ graph components, one has
+\begin{equation}\label{merge}
+                          d+|\pi|\ge2(v-l).
+\end{equation}
+Every edge first joining components joins cycles and
+each multiplication either merges or splits. Writing each
+$r$-cycle as a tree of $r-1$ transpositions,
+$|\pi|\ge2(v-br/2)+b-2$ in a connected component.
+For $v<br/2$ use just $|\pi|\ge0$. Since $m/L^2\to0$,
+all $b\ge3$ vanish. A surviving pair requires $v=r$ and
+inverse cycles. Its side trace is precisely
+$\tr(\Theta A_j\rev(A_k))$. A singleton gives the mean.
+Disjoint components factor, and restricting their choices
+to disjoint letters changes the count by a factor
+$1+O(1/m)$ for fixed word length. Subtraction of the
+limiting means proves the assertion. This proof works
+along converging sequences of sources and scores.
+
+\subsection{The insertion identity}\label{insertion}
+
+Write $W_{\bar S}$ for the subgroup sum in $W$ over
+permutations fixing each letter in $S$. Define
+\[
+ J_{h,i}(A)=n_r^{-h/2}
+ \sum_{\gamma_1,\ldots,\gamma_h\ {\rm disjoint}}
+ \left(\prod_{\ell=1}^h(\gamma_\ell\otimes A_{\gamma_\ell})\right)
+                 \mathcal P_i(W_{\bar S}),
+\]
+with ordered cycles and $S$ their union, $J_{0,i}=B_i$.
+The fixed positions in $\mathcal P_i(W_{\bar S})$ have
+weight $\eta^{\otimes hr}$. Marking the cycles whose
+coefficient changes gives
+\begin{equation}\label{mark}
+          [z^h]\mathcal P_i(W(z))=
+                          \frac{a_m^h}{h!}J_{h,i}(T_i).
+\end{equation}
+Let $H_h(x;v)$ be defined by the series of
+$\exp(tx-vt^2/2)=\sum_h H_h(x;v)t^h/h!$, also for
+complex arguments. Write $o_1(1)$ for a term vanishing
+in trace norm.
+
+\begin{lemma}[Ordered insertion]\label{insert}
+For arbitrary complex cyclic $A$ and fixed $h$,
+\begin{equation}\label{replace}
+       J_{h,i}(A)=H_h(X_i(A);g(A,A)) B_i+o_1(1).
+\end{equation}
+In particular
+\begin{equation}\label{modular}
+              X_i(A)B_i=B_i X_i(J(A))+o_1(1).
+\end{equation}
+These limits are uniform on the compact source family
+and bounded sets of $A$.
+\end{lemma}
+
+\begin{proof}
+Before tracing $F$ use the state
+$\Omega=\mathcal D(W)(\Id\otimes R_i^{\otimes m})$.
+For fixed $S$ put its letters last in an order preserving
+natural order inside the two parts. With
+$Y_j=\sum_{l\ {\rm before}\ j}\mathcal D((lj))$, put
+\[
+  U_S=\prod_{j\in S}(1+Y_j/L)-1,\qquad
+                   Q_S=\sum_{l=0}^{H-1}(-U_S)^l ,
+              \quad H>hr(r-1).
+\]
+Here $H$ is a fixed integer. The Jucys--Murphy product
+formula gives
+\[
+ \mathcal D(W_{\bar S})
+      =Q_S\mathcal D(W)+(-U_S)^H\mathcal D(W_{\bar S}).
+\]
+Indeed $\mathcal D(W)=(1+U_S)\mathcal D(W_{\bar S})$
+by adding each new symbol either as a fixed point or
+adjacent to an earlier one. Each $Y_j$ commutes with the
+subgroup on earlier letters. The displayed polynomial
+identity requires no nonsingularity.
+
+Set $\Omega_{\bar S}=\mathcal D(W_{\bar S})
+(\Id\otimes R_i^{\otimes m})$. This is a state. In
+$\TL(U_S^{2H}\Omega_{\bar S})$ every word has $d\ge2H$
+transpositions, all touching $S$. With $w$ new letters
+outside $S$, \eqref{merge} gives $d+|\pi|\ge2w$
+since every component touches $S$. Trace selection gives
+zero or a factor $L^{-|\pi|}$ in addition to $L^{-d}$.
+For fixed $w$ there are $O(m^w)$ words of these bounded
+lengths. Since $d+|\pi|\ge2\max(w,H)$, the sum is
+$O((m/L^2)^H)$. Trace Cauchy--Schwarz bounds the trace
+norm error in the whole normalized insertion by
+\[
+                      O(m^{hr/2}(\sqrt m/L)^H)=o(1).
+\]
+
+Let $P_h$ denote the resulting polynomial multiplier of
+$\Omega$, formed by replacing the last factor in the
+definition of $J_{h,i}(A)$ by $Q_S$. It suffices to
+approximate this multiplier in the norm
+$\|P\|_\Omega^2=\TL(P^*P\Omega)$, since
+$\|P\Omega\|_1\le\|P\|_\Omega$ and partial trace contracts
+trace norm. Expand mixed words in scores, $P_h$ and
+$P_h^*$. Call the original cycles marked. In the graph
+add the transpositions from $Q_S$. Every connected
+component contains a marked cycle. The bound for $b$
+marked cycles and $t$ extra transpositions is now
+\[
+ O(m^{v-br/2}L^{-t-|\pi|}),\qquad
+                       t+|\pi|\ge2(v-br/2)+b-2.
+\]
+Hence a pair still requires inverse cycles on the same
+letters with no extra edges. Its ordered value uses the
+actual adjoint slot, so an adjoint block carries $A^\#$.
+Two cycles from the same insertion block cannot pair.
+Components with three or more marked cycles vanish.
+
+For a singleton only $v=r$, $t+|\pi|=r-1$ can contribute.
+A score on its own still gives its mean. A singleton from
+an insertion block cancels. In surviving terms every extra
+edge must be internal to one isolated marked cycle of its
+own block. Keeping only those edges in $1+U_S$ factors it
+into the products on the isolated letter sets, since the
+induced order on each is unchanged. Up to total degree
+$h(r-1)<H$, $Q_S$ therefore supplies the product of their
+formal inverses in $w=1/L$.
+
+For an isolated marked $\gamma$ and internal word $\beta$,
+the side permutation from that word and the one selected
+by the trace give
+$U_\beta U_{(\gamma\beta)^{-1}}=U_{\gamma^{-1}}$
+next to the marked matrix, independently of $\beta$.
+For an adjoint term the order is instead
+$U_{\beta^{-1}} A_\gamma^* U_{\gamma\beta}$ inside the trace.
+Move $U_{\beta^{-1}}$ past the trace boundary and
+$R_i^{\otimes r}$, yielding $A_\gamma^*U_\gamma$.
+No commutation of $A_\gamma$ with the weight is used.
+The scalar coefficient is the coefficient of degree
+$r-1$ in
+\[
+           \tau(\gamma W_r[w]^{-1}W_r[w]),\qquad
+                    W_r[w]=\sum_{\pi\in\sy_r}w^{|\pi|}\pi ,
+\]
+or its conjugate, hence zero.
+
+The limiting mixed moments are precisely ordered Wick
+moments with no singleton or internal pair in an insertion
+block. This is the Hermite polynomial in \eqref{replace}:
+in the ordered moment generating function, subtraction of
+the mean and the variance term cancels exactly those
+contributions. Apply this computation to the squared
+$\Omega$-norm of the difference from the polynomial.
+The limiting squared norm vanishes. This proves
+\eqref{replace}, also for adjoints. Compactness gives
+uniformity. Finally the disjoint untouched slots give the
+exact identity
+\[
+              J_{1,i}(A)^*=J_{1,i}(\Theta A^\#\Theta^{-1}).
+\]
+Use \eqref{replace} with $h=1$ on both sides and replace
+$A$ by its appropriate adjoint to get \eqref{modular}.
+\end{proof}
+
+
+\section{Relative likelihoods without a commutation assumption}\label{likelihood}
+
+We need control uniform over all bounded measurements, even
+ones not generated by finitely many scores. Define
+\[
+  \mathcal W_i(A)=\exp\big(X_i(A)-g(A,A)/2\big),\qquad
+  \mathcal W_{i,k}(A)=\sum_{h=0}^k
+              H_h(X_i(A);g(A,A))/h! .
+\]
+An untruncated expression denotes a series in the
+\emph{limiting} ordered moment calculation. It never asserts
+integrability of the finite-sample matrix exponential uniformly
+in sample size. In this calculation we write $\omega_i$ for
+expectation and use the Hilbert seminorm
+$\|P\|_{\omega_i}^2=\omega_i(P^*P)$.
+
+The ordered rule gives
+\begin{equation}\label{wick}
+ \omega_i\left(\prod_{\ell=1}^k\mathcal W_i(A_\ell)\right)
+             =\exp\left(\sum_{j<l} g(A_j,A_l)\right).
+\end{equation}
+One may insert adjoints by replacing an argument by its
+$\#$, and polynomial factors by differentiating in extra
+scalar parameters. To justify the series, insert separate
+complex variables multiplying every argument. Majorize all
+pairings by the same pairing sum with absolute covariances.
+Its exponential generating series is an exponential of a
+quadratic polynomial. The additional scalar exponentials
+and any finite differentiations preserve absolute convergence
+on every bounded set. This also applies to the square of
+the seminorm, treating an adjoint as a separate slot until
+evaluation. In particular products of any fixed number of
+these series converge in the limiting Hilbert norm,
+independently of the order of truncations. The product
+rule there is
+\begin{equation}\label{wickmultiply}
+      \mathcal W_i(A)\mathcal W_i(D)
+                    =e^{g(A,D)}\mathcal W_i(A+D).
+\end{equation}
+Indeed, by \eqref{wick}, both expressions have the same
+expectation between any fixed left and right exponential
+words. Apply this also to the adjoint of the difference
+on the left. The squared seminorm of the difference is
+zero. This calculation retains the order $g(A,D)$.
+
+\begin{proposition}[Relative comparison]\label{relative}
+With $B_0$ the actual baseline state,
+\begin{equation}\label{relativeeq}
+ \lim_{k\to\infty}\limsup_{m,L}
+       \sup_i\|B_i-\mathcal W_{0,k}(a\Delta_i)B_0\|_1=0 .
+\end{equation}
+The limit superior here and below is along \eqref{scale}.
+\end{proposition}
+
+\begin{proof}
+Put $G_i=\mathcal W_i(-a T_i)$ with degree-$k$ truncation
+$G_{i,k}$. By \eqref{mark}, Lemma~\ref{complex} on radius
+two, and \eqref{replace},
+\begin{equation}\label{common}
+       \lim_{k\to\infty}\limsup_{m,L}
+            \sup_i\|B_{\rm ref}-G_{i,k}B_i\|_1=0 .
+\end{equation}
+Indeed the analytic remainder at $-1$ after degree $k$
+is $O(2^{-k})$, and each fixed coefficient has the stated
+approximation since $a_m\to a$.
+
+We may compare these products after multiplication on the left
+by a \emph{fixed polynomial} $P$ in the scores. Here is why
+this operation is legitimate despite the unbounded operator
+norm of a score. Let $P_R$ clip the singular values of $P$
+at $R$. For each candidate,
+\[
+ \|(P-P_R)G_{i,k}B_i\|_1
+ \le R^{-1}
+    \left(\TL\big(G_{i,k}^*(P^*P)^2G_{i,k}B_i\big)\right)^{1/2}.
+\]
+This follows from trace Cauchy--Schwarz and
+$(P-P_R)^*(P-P_R)\le R^{-2}(P^*P)^2$.
+First let $m,L$ grow at fixed $k$. The resulting bound is
+$C(P)/R$ uniformly in $k$ by the absolute convergence just
+proved. Compare $P_R G_{i,k} B_i$ and $P_R G_{0,k} B_0$
+through $P_R B_{\rm ref}$. Send $k$ to infinity for fixed
+$R$, then $R$ to infinity. This gives
+\[
+    \lim_{k\to\infty}\limsup_{m,L}
+       \|P G_{i,k}B_i-P G_{0,k}B_0\|_1=0 .
+\]
+The bound holds uniformly also for fixed-degree polynomials
+with coefficients in a compact set.
+
+Now take successively longer polynomial truncations for
+$P$ of $\exp(a K(T_i)-a^2\|T_i\|^2/2)$.
+In the limiting norm at source $i$ its product with $G_i$
+is the identity. At source zero this inverse series is
+$e^{a^2 g(T_i,T_0)}\mathcal W_0(a T_i)$.
+Its product on the right with $G_0$ is
+$\mathcal W_0(a\Delta_i)$ by \eqref{wickmultiply}.
+The scalar cancels even if it is complex.
+
+More explicitly, fix a target accuracy. Choose the output
+truncation in \eqref{relativeeq} large enough in limiting
+squared mean. Choose the degree of $P$ large enough for
+the two limiting products, and only then choose the degree
+$k$ in \eqref{common} and in the polynomial comparison.
+All differences between fixed polynomials times $B_i$ are
+bounded in trace norm by their weighted squared-mean errors
+to the power $1/2$. Apply finite moment convergence, then
+the bounds just obtained. The choices work uniformly by
+compactness of the family and the entire majorants.
+\end{proof}
+
+The reference in \eqref{relativeeq} is positive. Its left
+multiplier need not be Hermitian. Treating the multiplier
+as a classical likelihood before checking this point could
+lose a whole oscillator.
+
+\section{Construction of the two channels}\label{channels}
+
+We give details because a central limit theorem for scores
+does not by itself imply an approximation in both directions
+for arbitrary decisions. In this section abbreviate
+$X(A)=X_0(A)$. We use three properties.
+\begin{enumerate}
+\item All ordered moments of $X$ under $B_i$ converge to
+the Wick rule with mean $d_i$ and ordered covariance $g$,
+also along converging choices of the parameters.
+\item $X(A)B_0-B_0 X(J(A))=o_1(1)$.
+\item The relative comparison \eqref{relativeeq} holds.
+\end{enumerate}
+We have proved these properties in the permutation algebra.
+The rest of the construction uses just these properties and
+the finite-dimensional score dictionary. This observation
+will allow a second application in Section~\ref{ordinary}.
+
+\subsection{The limiting variables}
+
+Represent the limiting $X(A)$ by the real coordinate
+in a classical basis direction, by $b$ in a lowering
+direction and $b^*$ in its $\#$ partner, extending complex
+linearly. To check the ordered moments, first note
+\[
+ g(A^\#,A)=\nu,\qquad
+ g(A,A^\#)=\nu/\lambda=\nu+1
+                  \qquad(J(A)=\lambda A,\quad 0<\lambda<1)
+\]
+for a normalized lowering direction. Indeed $A\Theta=
+\lambda\Theta A$. Cross-mode covariances vanish by
+orthogonality. The eigenvalue-one space is a real Gaussian
+system on its self-adjoint basis. In a coherent state the
+expectations of normally ordered monomials $(b^*)^u b^v$
+are $\bar z^u z^v$. Averaging over the complex Gaussian
+and commuting factors by $bb^*-b^*b=\Id$ gives precisely
+the claimed ordered rule. Denote the states of this
+classical and quantum model by $\Gamma_i$.
+
+The following approximation principle will be used repeatedly.
+For self-adjoint polynomials $N$ in the scores and a fixed
+polynomial suffix $P$, the finite positive measures
+\[
+             I\mapsto\TL(P^*\mathbf1_I(N)P B_i)
+\]
+have convergent moments. We use $N$ equal to a real
+coordinate or to $X(A)^* X(A)$ for a lowering direction.
+In the limit the measures have exponential moments in a
+neighborhood of zero. For real coordinates this follows
+from the normal density. For number operators note that
+a coherent state has Poisson probabilities of mean $|z|^2$.
+Integrating the generating function over the complex Gaussian
+gives an exponential moment for small positive arguments.
+A fixed polynomial on the vector shifts occupation numbers
+by bounded amounts with coefficients of at most polynomial
+growth, which preserves this assertion with a smaller
+exponent. For sums of such vectors use Cauchy--Schwarz.
+These bounds also hold on compact displacement sets.
+
+Consequently the measures are determinate and polynomials
+are dense in their $L^2$, also after weighting by $1+|x|$
+in the spectral variable. For density, the Fourier transform
+of an orthogonal function times the measure is analytic in
+a strip and has all derivatives zero at the origin. Moment
+convergence implies weak convergence here, with every fixed
+polynomial tail controlled by higher moments. We can
+therefore approximate bounded continuous functions of $N$
+on polynomial suffixes by polynomials in the corresponding
+weighted norm. Interval projections are allowed at continuity
+points of the limiting measure. For products of bounded
+operators, start at the right and replace one factor at a
+time. Earlier factors remain bounded. This proves convergence
+of joint bounded products and also their inner products
+with fixed polynomial vectors. The latter follows by one
+more Cauchy--Schwarz bound. We use this principle only
+for the variables described here, not for arbitrary
+high-degree polynomials.
+
+
+\subsection{Bounded representatives for oscillator matrices}\label{representatives}
+
+For a lowering direction put $X=X(A)$ and $Q=(1+X^*X)^{-1}$.
+Set $D=X B_0-\lambda B_0 X$. Property 2 gives $\|D\|_1=o(1)$.
+Because
+\[
+ [X^*X,B_0]=X^*D-D^*X,\qquad
+       [Q,B_0]=-Q(X^*D-D^*X)Q ,
+\]
+both $\|[Q,B_0]\|_1$ and $\|X[Q,B_0]\|_1$ vanish. Here
+$Q$, $XQ$, $QX^*$ and $XQX^*$ all have norm at most one.
+In particular
+\begin{equation}\label{boundedmod}
+       XQ B_0-\lambda B_0 XQ=DQ+X[Q,B_0]=o_1(1).
+\end{equation}
+Any fixed continuous function of $Q$ commutes with $B_0$
+up to $o_1(1)$ by uniform polynomial approximation.
+
+For each integer $k\ge0$ take a continuous tent function
+$p_k$ on $[0,1]$ which is one at $1/(1+k)$ and zero at
+zero and all other $1/(1+l)$. Then $p_k(Q)$ represents
+$\ket k\bra k$ in the limit and, for $k\ge1$,
+\[
+           \frac{k+1}{\sqrt k}\,XQ p_k(Q)
+                   \quad\text{represents}\quad
+                           \ket{k-1}\bra k .
+\]
+These operators have uniformly bounded norm for fixed $k$.
+The convergence of ordered products with their adjoints
+follows from the preceding principle. For $X f(X^*X)$
+use a polynomial approximant $X p(X^*X)$, charging the
+extra weight $x$ in the squared-mean measure of $X^*X$.
+For the adjoint first include $X^*$ in the polynomial
+suffix. Thus these statements do not assume convergence
+of unbounded operators in operator norm.
+
+Let $k$ now denote a multi-index. Use products of these matrices to represent
+$\ket{0}\bra{k}$ on all modes,
+in one fixed order at finite sample size. Use $p_0(Q)$
+in a mode where $k=0$. Write the resulting operators as
+$U_{k}$, and the zero-displacement probabilities
+as
+\[
+       p_{k}=\prod_j(1-\lambda_j)
+                                         \lambda_j^{k_j}.
+\]
+It follows from \eqref{boundedmod} by multiplication of
+bounded factors that
+\begin{equation}\label{modunit}
+      U_{k} B_0
+         =\frac{p_{k}}{p_{0}}
+                            B_0 U_{k}+o_1(1).
+\end{equation}
+With no modes use just the identity and probability one.
+
+Let $\gamma$ denote the standard normal law of the classical
+coordinates. Partition them into finitely many rectangular
+cells $C$ of positive $\gamma$ probability, including tails.
+Take $P_C$ to be a fixed ordered product of the interval
+projections for their scores. Then
+$[P_C,B_0]=o_1(1)$. Indeed for each classical direction
+$J(A)=A$, giving the relation for the real score itself.
+The resolvent identity gives it for resolvents, hence
+for continuous functions vanishing at infinity by uniform
+approximation. Approximate the intervals by such functions
+in Gaussian squared mean, using trace Cauchy--Schwarz on
+both sides of $B_0$ and the absence of atoms on the
+boundaries. Set
+\[
+     V_{C,k}=U_k P_C .
+\]
+These bounded
+operators satisfy \eqref{modunit} with $U_k$ replaced
+by $V_{C,k}$ and have limiting representatives
+$\mathbf1_C\ket0\bra k$.
+
+\subsection{From the original observation to the limit}
+
+Keep the finite set $\mathcal I$ of occupation lists with
+each coordinate at most $K$. Put
+\[
+  S=\sum_C\sum_{k\in\mathcal I} V_{C,k}^*V_{C,k},\qquad
+  \widetilde V_{C,k}=V_{C,k} f(S),\qquad
+               f(t)=1/\max(1,\sqrt t),
+\]
+where the sum is over all cells and retained lists.
+Then $\sum\widetilde V_{C,k}^*\widetilde V_{C,k}\le\Id$.
+For fixed partition and cutoff, $S$ is uniformly bounded,
+so polynomial approximation on a compact interval preserves
+the joint moment limits. In the limit $S$ is the projection
+onto the retained oscillator levels, so $f(S)$ tends in
+this calculation to the identity.
+
+With output cell $C$, produce the subnormalized oscillator
+matrix with entries
+\[
+                  \TL(\widetilde V_{C,k} B_i
+                                    \widetilde V_{C,l}^*).
+\]
+This is a completely positive operation, by stacking
+the operators as rows and tracing out the original space.
+Assign missing trace to a fixed output state. The unfilled
+matrices converge entry by entry to the corresponding
+compressions of $\Gamma_i(C)$, the oscillator state integrated
+over cell $C$. On fixed finite output lists this is trace
+norm convergence. The limit has uniformly small mass above
+large cutoffs by the number expectation bound on compact
+sets. Removing a projection tail of mass $u$ changes the
+state by at most $2\sqrt u$ in trace norm before filling,
+by Cauchy--Schwarz on the two sides. Within each cell
+output a classical point sampled from $\gamma(\,\cdot\,|C)$.
+As the partitions refine, the cell averages of the classical
+Gaussian likelihoods converge in $L^1(\gamma)$ uniformly
+on bounded means, by compactness or uniform continuity on
+large boxes and control of the tails. This constructs the
+first channel.
+
+\subsection{From the limit back to the original observation}\label{reverse}
+
+On receiving classical cell $C$ and a matrix $Y$ on the
+retained lists, use the completely positive map
+\begin{equation}\label{preparation}
+ \mathcal A_C(Y)=
+     \frac{1}{\gamma(C)p_0}
+           \sum_{k,l\in\mathcal I}Y_{kl} V_{C,k}^* B_0 V_{C,l}.
+\end{equation}
+Indeed its Choi matrix is positive by the Gram construction.
+Here $p_0$ denotes the all-zero probability and the unmodified
+$V$'s are used. For each fixed partition and cutoff
+the trace effect converges to the identity in operator
+norm: the traces of $V_{C,k}^*B_0 V_{C,l}$ tend to
+$\gamma(C)p_0\,\mathbf1_{\{k=l\}}$ by the bounded-product
+limit. Divide the map by the maximum of one and the norm
+of this effect, then fill the missing trace with any fixed
+state. These changes cost $o(1)$ on the retained input
+for fixed choices. First project onto the retained subspace
+and replace failure by a fixed preparation. Its probability
+tends uniformly to zero as the cutoff grows.
+
+Using \eqref{modunit} to move $B_0$ to the right in
+\eqref{preparation}, the summed output before those negligible
+adjustments is, up to $o_1(1)$ at fixed cutoff,
+\[
+     L_i^{\rm fin} B_0,\qquad
+     L_i^{\rm fin}=\sum_C\sum_{k,l\in\mathcal I}
+        \frac{\Gamma_i(C)_{kl}}{\gamma(C)p_l}
+                               V_{C,k}^* V_{C,l}.
+\]
+We verify why these particular coefficients suffice.
+In the limiting squared-mean space at the baseline the
+matrix units $\mathbf1_C\ket k\bra l$ are orthogonal with
+squared norms $\gamma(C)p_l$. The space here is the
+completion in
+\[
+          \sum_l p_l\int\sum_k |Y_{kl}(x)|^2\,\dd\gamma(x),
+\]
+where $x$ is the classical point. Finite lists and refining
+step functions are dense. Polynomials in the normal and
+oscillator variables define vectors in this space by the
+moment bounds. By \eqref{wick} the limiting vector
+$\mathcal W_0(a\Delta_i)$ also lies in this space, of squared
+norm $\exp(a^2\|\Delta_i\|^2)$.
+
+Its inner product with $\mathbf1_C\ket k\bra l$ in the first
+slot equals $\Gamma_i(C)_{kl}$. To check this use
+$V_{C,k}^*V_{C,l}$ as the first slot in the finite-sample
+inner product. It is uniformly bounded. At fixed polynomial
+truncation the mixed inner product converges by the
+polynomial-vector approximation above. On sending the
+truncation to infinity, \eqref{relativeeq} identifies the
+answer with the expectation of the adjoint unit under
+$\Gamma_i$, as claimed. Thus the limiting representative
+of $L_i^{\rm fin}$ is exactly the orthogonal projection
+of this vector onto the finite cell and matrix basis.
+
+The projection error goes uniformly to zero: the vectors
+depend continuously on $\Delta_i$ in squared mean by
+\eqref{wick}, and the parameter set is compact.
+To return to finite samples first approximate the vector
+by a fixed Hermite sum, then take large fixed lists and
+fine fixed cells. The squared norm of the difference
+between these two approximations converges by the joint
+moment and bounded-product calculations. Trace
+Cauchy--Schwarz with $B_0$, followed by \eqref{relativeeq},
+now bounds the recovery error. All assertions of uniform
+convergence for fixed lists and cells follow also by taking
+any converging subsequence of source parameters. The
+limits are unchanged along that subsequence, with the
+corresponding limiting means. Let the cutoffs and partitions
+improve sufficiently slowly to obtain a single sequence of
+channels independent of the source index. Composing with
+the physical channels in Section~\ref{signed} proves the
+two-way assertion of Theorem~\ref{main}.
+
+
+\section{Why any fixed quantum dimension can fail}\label{obstruction}
+
+If \eqref{criterion} holds, the quantum factors of the
+equivalent experiment are independent of the index and
+can be discarded and restored. A classical record suffices.
+In every case an arbitrarily slowly diverging quantum
+dimension suffices, by the finite occupation cutoffs just
+used. For necessity, we prove the following statement for
+the limiting experiment itself.
+
+\begin{lemma}[Two displaced states]\label{irreducible}
+Consider the product of a real Gaussian observation of
+nonsingular fixed covariance and a finite list of independent
+thermal oscillators with fixed ratios in $(0,1)$, displaced
+according to an index. The classical component may be
+empty. Suppose two indices give different oscillator
+displacements. Any sequence of channels recovering both
+states with error tending to zero through a classical
+outcome and a quantum register must, for each fixed $d_0$,
+use quantum dimension greater than $d_0$ with probability
+tending to one under either state.
+\end{lemma}
+
+\begin{proof}
+Translate to make the first state centered and whiten the
+classical variables. Write $\gamma$ for their first law and
+$l(x)>0$ for the second density relative to $\gamma$.
+Write $\tau$ for the centered oscillator density with
+probabilities $p_k$ and $\tau_b=D(b)\tau D(b)^*$ with
+a nonzero displacement vector $b$. On the algebra
+$\mathcal M$ of essentially bounded operator-valued
+functions of $x$, the two normal states are
+\[
+  \omega(X)=\int\tr(\tau X(x))\,\dd\gamma,\qquad
+  \varphi(X)=\int l(x)\tr(\tau_b X(x))\,\dd\gamma .
+\]
+They are faithful. We use a sufficiency argument on this
+algebra, related to \cite{petz,kuramochi}. We supply the
+details that allow approximate recovery, including outcome
+dependent memory dimensions.
+
+\paragraph{From approximate to exact preservation.}
+Take any subsequence and let $T_n$ be the unital completely
+positive maps on observables adjoint to the round trips.
+By compactness of the product of ultraweakly compact norm
+balls, pass to a subnet converging pointwise ultraweakly
+to $T$. Positivity at each matrix level and unitality pass
+to the limit. Both states are invariant. The map is normal:
+for a bounded increasing net of positive operators tending
+to $X$, the supremum of their images is at most $T(X)$
+and the two have the same faithful normal expectation.
+
+The fixed space $\mathcal A$ of $T$ is a von Neumann
+algebra. For fixed $X$, the Schwarz inequality
+$T(X^*X)\ge X^*X$ is equality by faithful invariance,
+and likewise for $XX^*$. Applying Schwarz to $X+tY$ and
+varying the complex number $t$ gives the multiplicative
+domain equalities on both sides. Products of fixed elements
+are therefore fixed. Ultraweak closure follows from normality.
+A pointwise ultraweak limit along a subnet of the Ces\`aro
+averages of powers of $T$ gives a projection $P$ onto
+$\mathcal A$. Indeed the fixed property follows by
+telescoping and normality. It is bimodular over $\mathcal A$
+and preserves both states, and is normal by the same
+faithfulness argument.
+
+\paragraph{Two weighted norms determine unitaries in the fixed algebra.}
+On bounded functions consider the two squared norms
+\[
+              q_R(X)=\omega(X^*X),\qquad
+              q_L(X)=\varphi(XX^*).
+\]
+The projection $P$ is orthogonal for each, by bimodularity
+and invariance, and thus in the Hilbert completion for their
+sum. In matrix entries with row basis $D(b)\ket j$ and
+column basis $\ket k$, the weights are $R=p_k$ and
+$L=l(x)p_j$. Finite matrices of bounded measurable
+entries are dense for the sum norm by truncation. The
+bounded operator representing $q_L$ in this completion
+is multiplication by $L/(L+R)$ entry by entry. It commutes
+with $P$ by orthogonality in both forms. Hence $P$ commutes
+with the bounded Borel function of this operator that
+multiplies by $(L/R)^{\mathrm i t}$ for each real $t$.
+The values at the endpoints zero and one are immaterial.
+Apply to the identity, which $P$ fixes. The resulting bounded
+operator-valued function is therefore in $\mathcal A$:
+\begin{equation}\label{cocycle}
+             C_t=l(x)^{\mathrm i t}
+                    \tau_b^{\mathrm i t}\tau^{-\mathrm i t}.
+\end{equation}
+Equality in the sum norm identifies bounded functions
+by faithfulness. Repeating the argument with $\omega$
+in both forms shows that $\mathcal A$ is invariant under
+$\sigma_s(X)=\tau^{\mathrm i s}X\tau^{-\mathrm i s}$.
+
+\paragraph{Isolating an oscillator.}
+Set $w_j=-\log\lambda_j>0$. Conjugation by
+$\tau^{\mathrm i s}$ rotates displacement coordinate $j$
+by $e^{-\mathrm i w_j s}$, as is seen directly on coherent
+vectors. Apart from the classical scalar and a constant
+phase, $C_t$ is the displacement by
+$v_j=b_j(1-e^{-\mathrm i w_j t})$. Choose a small fixed
+$t$ for which $v\ne0$. In
+$\sigma_s(C_t)\sigma_{s+h}(C_t)^*$ the classical factor
+cancels. Put $h=y/n$ and take $n$th powers, removing the
+constant phases. By strong continuity and strong closure
+of the algebra on bounded sets, $\mathcal A$ contains
+the displacement in every direction
+\[
+                   y\big(\mathrm i w_j v_j
+                              e^{-\mathrm i w_j s}\big)_j ,
+                         \qquad y,s\in\mathbb R.
+\]
+It contains the displacements in their full real span by
+multiplication. This span contains the complex line of
+$v$ in each equal-frequency group on which it is nonzero.
+Indeed any real linear functional vanishing on the displayed
+vectors gives a sum of exponentials with distinct signed
+frequencies that vanishes for all $s$. Every coefficient
+must vanish. Rotate the modes within one such group so
+that the line is the first coordinate. This rotation acts
+unitarily on coherent vectors, which have rotation-invariant
+inner products, and leaves the centered thermal state unchanged.
+
+Consequently $\mathcal A$ contains every bounded operator
+on one oscillator tensored with identity elsewhere. To see
+this last implication directly, the vacuum projection is
+the weak integral
+\[
+          \ket0\bra0=
+             \int_{\C}e^{-|z|^2/2}D(z)\,\dd^2 z/\pi
+\]
+on that mode, as follows by taking coherent matrix elements
+and evaluating the complex Gaussian integral. Left and right
+translation give all rank-one operators between coherent
+vectors. Their span is strongly dense in the bounded
+operators by finite-dimensional compression and density
+of the coherent vectors.
+
+\paragraph{A memory test on artificial inputs.}
+Fix $K>d_0$. Supply the other modes and the classical
+variables in the known baseline state and use the first
+$K$ levels of the preserved mode as a quantum input.
+After the round trip, ignore the other systems and project
+back to those levels, filling any failure. On the chosen
+subnet this channel transmits half of a maximally entangled
+vector of rank $K$ with squared fidelity tending to one.
+Indeed there are only $K^2$ matrix-unit tests, and each
+converges on all corresponding input functionals because
+the limiting adjoint fixes the entire mode.
+
+On any branch retaining dimension at most $d_0$, the final
+state with the reference has Schmidt number at most $d_0$.
+This follows by resolving the encoder and decoder into
+Kraus matrices through that dimension. The squared overlap
+with the rank-$K$ maximally entangled vector is at most
+$d_0/K$ by Cauchy--Schwarz on the Schmidt coefficients.
+Classical mixing cannot improve the bound. Thus the
+probability of such branches on the maximally mixed
+$K$-level test tends to zero. On the centered thermal
+input this probability is at most $K$ times that on the
+test, plus the thermal tail $\lambda^K$. Send $K$ to
+infinity after taking the subnet limit. If a sequence of
+probabilities stayed bounded below on some subsequence
+this argument would contradict it. Interchange the two
+states for the other baseline.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Failure of \eqref{criterion} supplies a pair in
+Lemma~\ref{irreducible}. Given a putative recovery of the
+original experiment, first simulate that experiment from
+the Gaussian one, then apply the scheme, then simulate
+the Gaussian output. Neither outer channel enlarges the
+register retained between the two middle operations. The
+errors tend to zero by contraction, and the probabilities
+of the classical size events change by at most the initial
+simulation error. For any member of the family there is
+another one with a different displacement. The conclusion
+for the whole compact family is uniform: otherwise take
+violating indices converging along a subsequence and use
+trace norm continuity of the Gaussian model in its means.
+The displaced thermal states are continuous, for example
+by their coherent mixtures. This proves necessity.
+\end{proof}
+
+The proof concerns recovery of the entire density. It
+does not say that storing the answer to a particular test
+needs a large quantum memory. It also permits any speed
+of divergence at fixed positive finite $c$ because the
+number and temperatures of the limiting modes are fixed.
+
+
+\section{Unknown side frames and a physical application}\label{side}
+
+\subsection{Which frame information can be learned first?}
+
+Suppose there is also an independent persistent unknown
+frame on $E$, drawn from a compact unitary group $G$.
+Write $g\cdot M_j=g^{\otimes j} M_j(g^*)^{\otimes j}$.
+Choose representatives with a common list of open moments
+through $r-1$. Let $H$ stabilize this list in $G$. No
+condition on the order-$r$ moments is imposed.
+
+\begin{corollary}\label{residual}
+At \eqref{scale} the equivalent observation in this case
+is the mixture of the Gaussian experiments in
+Section~\ref{dictionary} for $\rho_i$ rotated by $h$, where
+$h$ is Haar on $H$ and unobserved. Use the same fixed
+baseline in forming the displacement for every $h$.
+\end{corollary}
+
+\begin{proof}
+For preparation apply the two-way result in the reverse
+direction to the compact enlarged family indexed by
+$(i,h)$. Then apply a further independent Haar element
+of $G$ to the side. The two operations need no knowledge
+of $h$.
+
+For measurement, first reserve $o(m)$ copies but more than
+$L^{2-2/(r-1)}$ by a factor tending to infinity. Such a choice
+exists since $r$ is fixed. Estimate the common lower moments
+in the actual side frame. In a batch of size $N\le L^2$,
+measure the Hermitian part of the sum of all ordered
+$j$-cycles on $C$ in inverse orientation, each with a
+fixed side contraction $Q$ on its ordered positions.
+The mean is $(N)_j L^{1-j}\Re\tr(Q\,g\cdot M_j)$ and
+the variance is $O_j(N^j)$. Disjoint tuples have zero
+covariance since their means are independent of the frame
+on $C$. Two overlapping tuples sharing $l$ letters have
+a product of length at least $2(j-l)$ by \eqref{merge},
+so each covariance is bounded by $2 L^{-2(j-l)}$.
+Sum over $O_j(N^{2j-l})$ pairs. Use a fixed matrix basis
+and imaginary multiples on separate batches, with direct
+measurement at order one. This yields consistent estimates
+uniform in the frames.
+
+The map $gH\mapsto(g\cdot M_j)_{j<r}$ is a continuous
+injection from a compact space and has a continuous inverse
+on its image. Use finer finite nets to find a representative
+of the estimated coset. After correction by its inverse the
+remaining rotation approaches $H$ in probability. Multiply
+on the left by an independent Haar element of $H$, so that
+no bias in the residual representative is retained.
+
+Conditional on both frames the batches and remaining
+preparations are independent. The preliminary measurements
+are invariant under the $C$ frame, which therefore remains
+Haar. Apply the fixed-cell, fixed-cutoff forward measurement
+of Section~\ref{channels} to the remainder, extending the
+score matrices by zero off the original side support when
+necessary. Along any sequence of corrected frames tending
+to $h\in H$ the surviving moments in Section~\ref{ordered}
+converge to those for $h$. Indeed only the one-copy side
+state and the order-$r$ open moment enter the singleton
+and pair terms. There is no need to estimate the frame
+to the accuracy needed to rotate an entire tensor power
+in trace norm. The bounded-product argument gives the
+correct Gaussian cell matrices. By compactness, averaging
+and then refining the cutoffs this proves the assertion.
+\end{proof}
+
+Averaging a family of displaced states can remove its
+nonclassicality. The criterion in Theorem~\ref{main} is
+for calibrated $E$. In the residual experiment one must
+analyze the mixtures. For instance, uniform phase rotation
+of a single oscillator gives states diagonal in its
+number basis.
+
+\subsection{Separable examples with both frames unknown}\label{anchors}
+
+One can preserve the entire phase experiment from
+Section~\ref{dictionary} even when the qubit has an unknown
+full unitary frame. Fix $r\ge4$. Give the original polygon
+of $r$ labels total mass $1/2$, and add three more classical
+labels of masses $1/12,2/12,3/12$. For these labels use the
+same three qubit states under all hypotheses:
+\[
+      \eta+t X,\qquad \eta+t Y,\qquad
+                   \eta-t(X+2Y)/3 .
+\]
+Here $X,Y$ are Pauli matrices, $\eta=\operatorname{diag}(p,q)$,
+and $0<t<\sqrt{pq}$. These conditional states are positive
+definite and the side reduction remains $\eta$.
+
+The lower open moments are common. Tracing all but the first
+slot of the order-$j$ moment gives the conditional states
+summed with the $j$th powers of the label masses. After
+removing the common diagonal part the $X,Y$ coefficients
+at orders two and three are respectively
+\[
+           (t/12^2)(-2,-2),\qquad (t/12^3)(-8,-10).
+\]
+These planar projections are linearly independent. The
+two reduced Hermitian matrices have nonparallel Bloch
+vectors, so their common unitary stabilizer consists only
+of scalars. The residual group in Corollary~\ref{residual}
+acts trivially. The order-$r$ difference is the previous
+one multiplied by $2^{-r}$.
+
+Thus for each $r\ge4$ and a fixed pair of phases differing
+at that order we have full-rank separable inputs with the
+same proper reductions and global spectrum, with \emph{both}
+laboratories uncalibrated. At $p=1/2$ an ordinary classical
+observation suffices. For each fixed $1/2<p<1$ one shifted
+thermal mode remains and no bounded quantum register suffices.
+The transition exponent is the same in both cases. This
+comparison varies a fixed bias across experiments. It makes
+no uniform assertion as the bias tends to the boundary
+of the state space.
+
+\subsection{An arbitrarily small local reset}
+
+A consequence for the four-laboratory Bell example in
+\href{\obs}{the observation record} illustrates why the
+commutation test is sensitive to small changes. We state
+the input used from that record. Terminals $A,B$ of
+dimension $d=2^n$ have a Bell phase chosen by a binary
+linear code. There are two helpers, with a classical label
+on the first. The two possible core densities, in the
+notation of its Section 21.1, are
+\[
+ W_T=\frac{1}{d\,16^\ell}
+      \sum_{a,b\in\mathbb F_2^n}
+      \ket{a,a}\bra{b,b}\otimes
+              \bigotimes_{j=1}^\ell
+                      Y_T^{(H^{\mathsf T}(a+b))_j},
+\]
+where $H$ is an $n$ by $\ell$ full row rank binary matrix.
+Here $Y_0=Z\otimes Z\otimes\Id$ and
+$Y_1=Z\otimes Z\otimes F$, with $Z$ acting on each
+helper flag and $F$ swapping their two data qubits.
+Each label $k$ of probability $p_k$ chooses type zero
+or one in the first source, and the opposite in the second.
+Let $s_j$ be the sum of $p_k^j$ with signs according to
+that first assignment, positive for type zero. Use labels
+with $s_j=0$ for $2\le j<r$ and $s_r\ne0$, $r\ge4$.
+Explicit choices and the operational gap are in the
+cited record. Here $C_0$ includes the first helper's label
+and record. The side $E$ consists of $A,B$ and the entire
+second helper in a calibrated frame.
+
+The two types have identical proper reductions. Tracing
+either terminal forces $a=b$, and deleting either helper
+kills each nontrivial term by its flag. They are conjugate
+by a unitary on the two helpers together, since $Y_0,Y_1$
+have the same multiplicities at both signs. The labeled
+sources thus also have equal global spectra and identical
+proper reductions. A cycle contraction fixes the label
+throughout that cycle, so the open moment differences
+at orders $j\ge2$ are exactly $s_j$ times the difference
+of the core moments. The common side state is flat on
+the equal-terminal subspace times the second helper.
+
+Now apply at $A$ alone, in both sources, the channel
+\[
+         X\longmapsto (1-\delta)X+
+                       \delta\,\tr(X)\ket0\bra0 ,
+                           \qquad 0<\delta<1.
+\]
+Every equality of proper reductions survives, and so
+does the joint unitary equivalence on the helpers, which
+commutes with this channel. Open moments on the side
+transform by the tensor power of the channel. To see the
+specific nonzero order-$r$ difference, take the matrix
+entry on the terminals from the constant string
+$(0,0)$ in every position to the string $(u,u)$ at
+the first two positions, $(0,0)$ elsewhere, with
+$u\ne0$. At an active coordinate of $H^{\mathsf T}u$,
+the flag has two occurrences and the data contraction
+of the first helper is $2\Id$ for type zero and a swap
+of the two corresponding data systems at the second
+helper for type one. All inactive factors agree.
+These operators differ, and at least one coordinate is
+active. The channel multiplies this block by
+$(1-\delta)^2$. No other block contributes, since the
+unchanged terminal $B$ fixes the original terminal indices.
+
+The two endpoint strings of this block now have unequal
+eigenvalues in the tensor power of the side reduction.
+At $(0,0)$ the one-slot weight is unchanged, and at
+$(u,u)$ it is multiplied by $1-\delta$. Both are positive.
+Thus \eqref{criterion} holds before the reset and fails
+after it, at precisely the same order $r$. The limiting
+experiment changes from classically recoverable to requiring
+unbounded quantum dimension. In the separate known-source
+conversion task the larger optimal unconditional squared
+Bell fidelity drops by at most $\delta$, by running the
+original protocol on the mixture. The smaller one cannot
+increase, since the reset can be performed locally.
+The result is compatible with data processing. A channel can
+irreversibly turn a classical signal into nonorthogonal
+quantum states even as its discrimination power decreases.
+
+
+\section{Ordinary independent copies}\label{ordinary}
+
+The same channel construction gives a test for arbitrary
+sets of full-rank sources in a fixed dimension. These
+sets may change with sample size, have gaps or meet at
+eigenvalue degeneracies. We now have $n$ copies of $\rho$
+with no hidden frame and no added register.
+
+\begin{theorem}[A local commutator criterion]\label{localcriterion}
+Fix $d$ and $\kappa>0$. Let $\mathcal S_n$ be any nonempty
+sets of density matrices on $\C^d$ with $\rho\ge\kappa\Id$.
+Define
+\[
+ b_n=\sup_{\rho,\sigma\in\mathcal S_n}
+       \sqrt n\,\|[\rho,\sigma]\|_{\hs}
+                     e^{-n\|\rho-\sigma\|_{\hs}^2}.
+\]
+With unlimited classical storage a quantum register of
+dimension $D_n\ge1$ permits recovery of $\rho^{\otimes n}$
+to uniformly vanishing trace distance if and only if
+\[
+                            b_n/D_n\longrightarrow0 .
+\]
+\end{theorem}
+
+The ratio is a convergence criterion, not a formula for the
+error. The exponential selects the scale of pairs within
+order $1/\sqrt n$. The numbers $b_n$ are bounded, since
+$\|[\rho,\sigma]\|_{\hs}\le2\|\rho-\sigma\|_{\hs}$.
+
+\subsection{Local comparison with moving centers}\label{localmodel}
+
+We give the required local normal approximation explicitly.
+Let $\rho_n\to\rho\ge\kappa\Id$ with $\rho_n\ge\kappa\Id$,
+and let $H$ run over a fixed bounded closed ball of traceless
+Hermitian perturbations. Consider
+\[
+         B_{n,H}=(\rho_n+H/\sqrt n)^{\otimes n}.
+\]
+Only large $n$ are at issue. Use the dictionary of
+Section~\ref{dictionary} with the following changes. The
+matrix space is $\{A:\tr(\rho A)=0\}$, $\#$ is ordinary
+adjoint, $\Theta=\rho$, $g(A,D)=\tr(\rho A D)$, and
+$J(A)=\rho^{-1}A\rho$. The mean is $\tr(AH)$ with
+$\Delta_H=H\rho^{-1}$ and $a=1$. The baseline is $H=0$.
+This defines a fixed classical and quantum Gaussian
+experiment even at a degenerate limiting spectrum.
+We verify the three properties of Section~\ref{channels}.
+
+Use the centered score
+\[
+        X_n(A)=\frac{1}{\sqrt n}
+              \sum_{j=1}^n(A-\tr(\rho_n A)\Id)^{(j)}.
+\]
+Ordered moments converge uniformly by grouping equal slot
+indices. A singleton gives the mean, a pair the ordered
+covariance, and groups of three or more give vanishing
+terms. The relation
+$X_n(A) B_{n,0}=B_{n,0} X_n(\rho_n^{-1}A\rho_n)$
+is exact, with the score formula extended to all matrices.
+Replacing the inner argument by $J(A)$ costs $o_1(1)$
+by the second moment and trace Cauchy--Schwarz, using the
+adjoint score on the right.
+
+The relative comparison follows even in weighted squared
+mean. Put
+\[
+       L_{n,H}=(\Id+H\rho_n^{-1}/\sqrt n)^{\otimes n}.
+\]
+Then $L_{n,H}B_{n,0}=B_{n,H}$ and
+\[
+ \TL(L_{n,H}^*L_{n,H} B_{n,0})
+       =\left(1+\tr(H^2\rho_n^{-1})/n\right)^n
+                    \longrightarrow e^{\|\Delta_H\|^2}.
+\]
+Here $\TL$ is the usual trace and the right-hand norm is
+weighted by $\rho$. The inner products with polynomial
+vectors converge to shifted expectations by the same
+ordered moment calculation. In the Gaussian space
+$\mathcal W_0(\Delta_H)$ has these inner products by
+\eqref{wick}: a new pairing of a score with the last
+exponential contributes $g(A,\Delta_H)=\tr(AH)$.
+It has exactly the displayed limiting squared norm.
+Expanding the squared difference from a fixed truncation
+and then sending the truncation degree to infinity proves
+the relative comparison. This verifies all three properties,
+uniformly by compactness, including for varying $H$ in
+the ball. The construction of Section~\ref{channels}
+therefore gives two-way equivalence. The quantum modes
+carry no varying means precisely on perturbations commuting
+with $\rho$.
+
+\subsection{Localizing an arbitrary family}
+
+\begin{proof}[Proof of Theorem~\ref{localcriterion}]
+If the ratio fails to vanish there is a subsequence with
+bounded $D_n$ and pairs $\rho_n,\sigma_n$ for which the
+expression inside the supremum stays positive and bounded
+away from zero. The matrices $H_n=\sqrt n(\sigma_n-\rho_n)$
+stay bounded, since $x e^{-x^2}$ tends to zero at infinity.
+Pass to a further subsequence with $\rho_n\to\rho$ and
+$H_n\to H$. Then $[\rho,H]\ne0$. Section~\ref{localmodel}
+transfers the pair to a Gaussian experiment with a nonzero
+oscillator displacement difference, contradicting
+Lemma~\ref{irreducible}.
+
+For sufficiency we work along arbitrary subsequences. Each
+has a further subsequence with either $D_n\to\infty$ or
+bounded $D_n$ and $b_n\to0$. Fix a large number $R$.
+Reserve $k=\lfloor n/R^{3/2}\rfloor$ copies for tomography
+and round the estimate to a finite $1/\sqrt n$ net with
+centers in $\mathcal S_n$. Measuring a fixed Hermitian
+basis on disjoint groups gives mean squared error $O(1/k)$
+even after rounding, by the triangle inequality and
+nearest-center choice. The true state $\sigma$ is within
+$R/\sqrt n$ of the resulting center $\rho_n$ except with
+probability $O(R^{-1/2})$. Store this center classically.
+Let $m=n-k$ retain the other copies.
+
+For a good center put $H=\sqrt n(\sigma-\rho_n)$,
+$H'=\sqrt{m/n}H$. Their distance is $O(R^{-1/2})$.
+It suffices first to simulate $n$ copies at local parameter
+$H'$ from the remaining $m$ at that same parameter.
+The difference from the desired $n$ at parameter $H$
+is $O(R^{-1/2})$ uniformly. Indeed for two positive
+states $\xi,\zeta$ with $\zeta\ge\kappa\Id/2$,
+\[
+ \|\xi^{\otimes n}-\zeta^{\otimes n}\|_1^2
+       \le(1+\tr((\xi-\zeta)^2\zeta^{-1}))^n-1
+\]
+by trace Cauchy--Schwarz with the product reference.
+Use $\xi-\zeta=(H-H')/\sqrt n$.
+
+The required local simulation has error tending to zero
+uniformly over centers at each fixed $R$. Otherwise take
+a sequence of bad centers and pass to a convergent
+subsequence. Section~\ref{localmodel} applies at both
+$m$ and $n$ with these centers, giving the same limiting
+model. When $D_n\to\infty$, project the fixed number of
+thermal modes to arbitrarily large finite cutoffs, with
+vanishing tail uniformly on the bounded mean set. In
+the other case
+\[
+       \|[\rho_n,H']\|_{\hs}\le e^{R^2} b_n\to0
+\]
+for every admissible local alternative. Thus along the
+chosen subsequence all its limiting perturbations commute
+with the limiting center. The displacements of the
+oscillators tend uniformly to zero by compactness.
+Discarding them and supplying their centered states costs
+$o(1)$, so only a classical record is needed. Either case
+contradicts the assumed local obstruction. The argument
+permits choosing channels separately at each of the
+finitely many centers, always independently of the true
+state within the neighborhood.
+
+The total error has limit superior $O(R^{-1/2})$
+for every large fixed $R$. Let $R$ tend to infinity
+sufficiently slowly. Equivalently, if the infimum error
+stayed positive along any subsequence, apply the preceding
+argument there. This proves sufficiency.
+\end{proof}
+
+\paragraph{A noncommuting family with classical storage.}
+For a fixed set $\mathcal S$ the test with $D_n=1$ is
+equivalent to
+\[
+ \lim_{\delta\downarrow0}\sup_{\substack{\rho,\sigma\in\mathcal S\\
+                  0<\|\rho-\sigma\|_{\hs}\le\delta}}
+       \frac{\|[\rho,\sigma]\|_{\hs}}{\|\rho-\sigma\|_{\hs}}=0 ,
+\]
+where the empty supremum is zero. In one direction split
+at $\delta$ and use exponential decay on the far pairs.
+In the other take $n$ of order the inverse squared distance
+on a violating sequence. For example take the union
+of the two Bloch segments $(\Id+tX)/2$ and $(\Id+tZ)/2$,
+$|t|\le1/2$. On one segment states commute. Across
+segments the commutator is $O(|ts|)$ and the squared
+distance is $(t^2+s^2)/2$. Thus the family can be
+retained classically with vanishing error despite containing
+noncommuting pairs. This family crosses at a degeneracy.
+It is different from models in which the eigenbasis varies
+independently at a nondegenerate spectrum.
+
+\paragraph{A continuous curve with no eigenvalue collision.}
+Even a connected family with simple spectra can have this
+property if the curve is sufficiently irregular. Here is an
+explicit example. For $0\le t\le1$ let $F(t)\in\mathbb R^{13}$
+have first coordinate $t$ and six pairs of coordinates given
+by the real and imaginary parts of
+\[
+        F_l(t)=\sum_{\substack{k\ge0\\k\equiv l\bmod 6}}
+                    2^{-k/2}e^{2\pi\mathrm i 2^k t},
+                               \qquad 0\le l\le5.
+\]
+These functions are continuous by uniform convergence and
+$\|F(t)-F(u)\|\ge c_0\sqrt{|t-u|}$ for an absolute $c_0>0$.
+Indeed for $0<z=|t-u|\le1/2$ choose $k$ so
+$1/4\le2^k z\le1/2$. In its residue class the leading
+difference has modulus at least $\sqrt2\,2^{-k/2}$.
+The earlier terms together cost at most $\pi 2^{-k/2}/7$
+by the derivative bound, and the later terms cost at most
+$2\cdot 2^{-k/2}/7$. The first coordinate handles $z>1/2$.
+
+Perturb the first 13 entries of any fixed strictly decreasing
+positive probability vector of length 14 by a sufficiently
+small fixed multiple of $F(t)$, compensating the sum in the
+last entry. All probabilities and gaps stay uniformly positive.
+Rotate the first two eigenvectors by the real angle $t/4$.
+Every two distinct states fail to commute, because their two
+nondegenerate planar eigenbases differ by an angle strictly
+between zero and $\pi/2$. In a common frame aligned to
+one of them, the off-diagonal entries of the other are
+$O(z)$, so the commutator is $O(z)$. The Hilbert--Schmidt
+distance is at least the Euclidean distance between the
+ordered spectra by the trace rearrangement inequality,
+hence at least a constant times $\sqrt z$.
+The criterion therefore gives classical recovery on the
+entire curve. The encoding of the parameter in the spectrum
+is finer than its encoding in the eigenvectors at local
+statistical scales. There is no independent eigenbasis
+parameter.
+
+
+\section{Comparison with earlier work and scope}\label{scope}
+
+The limiting objects have strong precedents in quantum
+local asymptotic normality, including the work of Gu\c{t}\u{a}
+and Jen\v{c}ov\'a \cite{gj}, Kahn and Gu\c{t}\u{a}
+\cite{kg}, and Yamagata, Fujiwara and Gill \cite{yfg}.
+In particular the appearance of thermal modes alongside
+ordinary normal coordinates is established in the study
+of local product models. The main question here is the
+correlated family \eqref{model}, with one laboratory growing
+and fixed distinct base states. Its likelihood comparison
+is obtained by canceling common cycles at the level of
+the original density matrices. An ordinary product model
+enters only in Section~\ref{ordinary}.
+
+There is an established literature on sufficient quantum
+experiments, on information that can be read without
+disturbing a family and on memory limits
+\cite{petz,kuramochi,accessible,population}.
+The weighted-norm argument for \eqref{cocycle} is a
+direct verification of a sufficiency principle in the
+specific hybrid Gaussian algebra. The obstruction uses
+the ability to transmit a whole oscillator factor on a
+limit subnet. The minimum quantum size for this question
+is stronger than ruling out just a wholly classical
+memory. Relative to the full input class, the
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dd646d83d87997f5917b1c1dd00ee5c5240ac8ff/research/quantum-memory/memory.pdf}{companion finite-error argument}
+studies both register sizes on ordinary products by
+different methods. Its uniform estimates do not follow
+from the weak convergence of any one score.
+
+For classical orbit inference with independent noise and
+independent group actions see \cite{orbit}. For spectrum
+testing and recent moment methods see
+\cite{ow,fow,wang,bst}. When $E$ is trivial our open
+moments reduce to spectral powers and the entire model is
+commuting. A scalar spectrum comparison alone cannot handle
+the examples with identical global spectra here. Classical
+sufficiency relative to specified invariant measurement
+classes is also studied in \cite{lahiry}. Our requirement
+is recovery by a channel of the entire averaged state.
+In particular the output may be used for a later quantum
+operation.
+
+The proofs concern fixed base dimensions, fixed $r$,
+positive finite $c$ and the specified experiment. They do
+not give optimal error constants for an expanding index
+space or an efficient circuit. The limit for ordinary
+local families allows repeated eigenvalues but assumes
+a uniform lower bound on the positive density in the whole
+space. The commutator criterion there does not establish
+a law at a change of rank. None of the comparisons
+establishes priority. The most important issues for
+independent checking are the noncommuting ordered products
+in Proposition~\ref{relative}, the reverse channel
+\eqref{preparation}, and the passage to a full oscillator
+factor in Lemma~\ref{irreducible}.
+
+
+\subsection{Finite checks and contributions}
+
+The script \texttt{limit\_check.py} uses standard-library
+integer and rational arithmetic. It checks ordered pairings
+on 6,141 words of length at most ten for three thermal
+ratios. An independent expectation uses the number basis.
+A balanced path has a polynomial weight in its starting
+occupation $k$. Expand in $\binom{k}{j}$ by finite
+differences and use the exact geometric expectation $\nu^j$.
+The difference between the two opposite second moments
+is one, so replacing these by a symmetric covariance would
+fail.
+
+On a product baseline with a biased side qubit a second
+test uses the two order-two matrices
+$\ket{00}\bra{11}$ and $\ket{11}\bra{00}$.
+It computes 84 leading moments by grouping equal slot
+indices, and compares 252 finite results with independent
+sums over all binary strings and products of transpositions,
+including $m>L$. Further checks test 492 polygon charge
+sums and the nonzero determinant of the two anchor
+directions in Section~\ref{anchors}. Finally 417 matrix
+units in rationally rotated finite thermal bases test the
+normalization and the column index $p_l$ in
+\eqref{preparation}, including the failure of the reversed
+index on every off-diagonal entry. These checks test
+identities at their stated inputs. They do not certify
+the infinite-dimensional channel argument or the limit
+theorems. No full formal proof or independent human review
+is claimed.
+
+Willy Nilsson posed the cross-project observation question
+and directed the research. ChatGPT/Codex developed the
+open moment law and flat-side comparison in the earlier
+record. A GPT-6.3 Astra reading of that public proof and
+a concurrent calculation by ChatGPT/Codex independently
+identified the criterion on \emph{differences} and the
+relation \eqref{modular}. Astra proposed a square-root
+obstruction for classical recovery and the two-sign
+example after Theorem~\ref{main}. The proof here uses
+ChatGPT/Codex's polynomial clipping, reconstruction of
+oscillator matrices, fixed-algebra memory argument, phase
+and reset examples, and local commutator criterion.
+The source-pinned review distinguishes that earlier
+reading from review of these stronger claims.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{mac} I. G. Macdonald.
+\href{https://academic.oup.com/book/52932}{\emph{Symmetric Functions and Hall Polynomials}}.
+Second edition, Oxford University Press, 1995.
+
+\bibitem{gj} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a.
+\href{https://arxiv.org/abs/quant-ph/0606213}{\emph{Local asymptotic normality in quantum statistics}}.
+arXiv quant-ph/0606213.
+
+\bibitem{kg} J. Kahn and M. Gu\c{t}\u{a}.
+\href{https://arxiv.org/abs/0804.3876}{\emph{Local asymptotic normality for finite dimensional quantum systems}}.
+arXiv 0804.3876.
+
+\bibitem{yfg} K. Yamagata, A. Fujiwara and R. D. Gill.
+\href{https://arxiv.org/abs/1210.3749}{\emph{Quantum local asymptotic normality based on a new quantum likelihood ratio}}.
+arXiv 1210.3749.
+
+\bibitem{petz} A. Jen\v{c}ov\'a and D. Petz.
+\href{https://arxiv.org/abs/math-ph/0412093}{\emph{Sufficiency in quantum statistical inference}}.
+arXiv math-ph/0412093.
+
+\bibitem{kuramochi} Y. Kuramochi.
+\href{https://arxiv.org/abs/1701.03394}{\emph{Minimal sufficient statistical experiments on von Neumann algebras}}.
+arXiv 1701.03394.
+
+\bibitem{accessible} Y. Kuramochi.
+\href{https://arxiv.org/abs/1710.01599}{\emph{Accessible information without disturbing partially known quantum states on a von Neumann algebra}}.
+arXiv 1710.01599.
+
+\bibitem{population} Y. Yang, G. Bai, G. Chiribella and M. Hayashi.
+\href{https://arxiv.org/abs/1701.03372}{\emph{Compression for quantum population coding}}.
+arXiv 1701.03372.
+
+\bibitem{orbit} A. S. Bandeira, B. Blum-Smith, J. Kileel,
+A. Perry, J. Niles-Weed and A. S. Wein.
+\href{https://arxiv.org/abs/1712.10163}{\emph{Estimation under group actions: recovering orbits from invariants}}.
+arXiv 1712.10163.
+
+\bibitem{ow} R. O'Donnell and J. Wright.
+\href{https://arxiv.org/abs/1501.05028}{\emph{Quantum spectrum testing}}.
+arXiv 1501.05028.
+
+\bibitem{fow} M. Fanizza, R. O'Donnell and C. Wadhwa.
+\href{https://arxiv.org/abs/2607.29680}{\emph{Spectrum estimation is almost as hard as tomography}}.
+arXiv 2607.29680.
+
+\bibitem{wang} Q. Wang.
+\href{https://arxiv.org/abs/2608.02600}{\emph{A unified complexity framework for quantum property testing}}.
+arXiv 2608.02600.
+
+\bibitem{bst} A. Bakshi, A. V. Singh and X. Tan.
+\href{https://arxiv.org/abs/2609.30171}{\emph{Optimal spectrum estimation}}.
+arXiv 2609.30171.
+
+\bibitem{lahiry} S. Lahiry.
+\href{https://arxiv.org/abs/2609.29348}{\emph{Classical sufficiency in quantum statistical experiments}}.
+arXiv 2609.29348.
+\end{thebibliography}
+\end{document}

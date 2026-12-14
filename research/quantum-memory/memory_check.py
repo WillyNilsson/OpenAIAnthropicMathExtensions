@@ -238,6 +238,9 @@ def check_caps():
     for k in (1,2,4,8,16,32,64):
         for n in (k,2*k,4*k,8*k,10*k):
             sharp,soft = loss(n,k,False),loss(n,k,True)
+            exact = Q((2*n-2*k+1)*comb(n,k)**2,(2*n+1)*comb(2*n,2*k))
+            linear = Q(3*n-2*k+2,(n+2)*(2*k+1))-Q(2*(n-k),(n+2)*(k+1))*exact
+            check(sharp==exact and soft==linear)
             if n==k*8 and k>=4:
                 check(soft < sharp)
             if n == 8*k and k in (8,32,64):
@@ -247,12 +250,126 @@ def check_caps():
     print(f"Spin localization: {cases} exact pairs of coherent-state integral losses.")
 
 
+def test_spin_chain():
+    """Exact finite Markov/spectral checks, including unequal input sizes."""
+    chains = eigen = subblocks = 0
+    for n in range(1,11):
+        for m in range(n,14):
+            N = n+1
+            pi = [Q(comb(n,i),comb(m,i)) for i in range(N)]
+            P = [[Q((m+1)*comb(m,i)*comb(n,j),(n+m+1)*comb(n+m,i+j))
+                  for j in range(N)] for i in range(N)]
+            up = [Q((i+1)*(n-i),m) for i in range(N)]
+            down = [Q(i*(m+1-i),m) for i in range(N)]
+            check(all(sum(row)==1 for row in P))
+            check(all(pi[i]*P[i][j]==pi[j]*P[j][i] for i,j in product(range(N),repeat=2)))
+            check(all(pi[i]*up[i]==pi[i+1]*down[i+1] for i in range(n)))
+            chains += 1
+            for j in range(N):
+                f = [Q(i**j) for i in range(N)]
+                expected = prod(Q(n-h,m+2+h) for h in range(j))
+                rate = Q(j*(m-n+1+j),m)
+                beta = [sum(x*y for x,y in zip(row,f)) for row in P]
+                generator = [up[i]*(f[i]-f[(i+1)%N])+down[i]*(f[i]-f[i-1])
+                             for i in range(N)]
+                for seq,leading in ((beta,expected),(generator,rate)):
+                    for _ in range(j):
+                        seq = [v-u for u,v in zip(seq,seq[1:])]
+                    check(all(x==leading*factorial(j) for x in seq),m,n,j)
+                check(rate/(1+rate) <= 1-expected <= rate)
+                eigen += 1
+            # Weighted Green operator on every killed prefix. Eliminate
+            # each tail by exact rational Schur complements on the path.
+            for k in range(1,N):
+                base = [[sum(1/(up[h]*pi[h]) for h in range(max(i,j),k))
+                         for j in range(k)] for i in range(k)]
+                resistance = 1/pi[n]
+                for i in range(n-1,k-1,-1):
+                    resistance = 1/(pi[i]+1/(1/(pi[i]*up[i])+resistance))
+                for i,j in product(range(k),repeat=2):
+                    value = base[i][j]+resistance
+                    left = base[i-1][j]+resistance if i else value
+                    right = base[i+1][j]+resistance if i+1<k else 0
+                    weight = pi[i]*up[i] if i+1<k else 1/(1/(pi[i]*up[i])+resistance)
+                    check(weight*(value-right)+pi[i]*down[i]*(value-left)==(i==j))
+                subblocks += 1
+    print(f"Spin kernels: {chains} reversible chains, {eigen} eigenvalue pairs, {subblocks} tail eliminations.")
+
+
+def test_optics():
+    """Rational gains, rank-k matrices crossing photon-number sectors.
+
+    B_ij = sqrt(i! j!) C_ij, C an integer matrix of rank at most k.
+    Integrate exactly by angular balance and compare with a rational
+    Rayleigh lower estimate on the leading principal block.
+    """
+    from random import Random
+    rng = Random(107239)
+    tested = mixed = 0
+    for g in (Q(1,4),Q(1,2),Q(1),Q(2),Q(4)):
+        s = g*g
+        for k in range(1,6):
+            H = [[comb(i+j,i)*(g/(1+s))**(i+j)/(1+s)
+                  for j in range(k)] for i in range(k)]
+            v = [Q(1)]*k
+            for _ in range(12):
+                v = [sum(a*b for a,b in zip(row,v)) for row in H]
+            lower = sum(v[i]*H[i][j]*v[j] for i,j in product(range(k),repeat=2))/sum(x*x for x in v)
+            size = 6
+            moments = [[Q(factorial(i+j))*g**i/(1+s)**(i+j+1)
+                        for j in range(size)] for i in range(size)]
+            for rep in range(32):
+                u = [[rng.randrange(-2,3) for _ in range(k)] for _ in range(size)]
+                w = [[rng.randrange(-2,3) for _ in range(size)] for _ in range(k)]
+                C = multiply(u,w)
+                if rep == 0:
+                    C = [[1]*size for _ in range(size)]
+                amps = [(i,j,C[i][j]) for i,j in product(range(size),repeat=2) if C[i][j]]
+                sectors = {}
+                for i,j,amp in amps:
+                    sectors.setdefault(i-j,[]).append((i,j,amp))
+                norm = sum(a*a*factorial(i)*factorial(j) for i,j,a in amps)
+                value = sum(a*b*moments[i][l]*g**h for block in sectors.values()
+                            for i,j,a in block for h,l,b in block)
+                check(0<=value<=lower*norm and norm>0)
+                tested += 1
+                mixed += int(len(sectors)>1)
+            # Direct diagonal seed consistency with the same integral.
+            check(sum(v[i]*v[j]*moments[i][j]*g**j/(factorial(i)*factorial(j))
+                      for i,j in product(range(k),repeat=2)) == lower*sum(x*x for x in v))
+    print(f"Optical rank test: {tested} exact integrals including {mixed} with multiple number differences.")
+
+
+def optical_enclosure(k, steps):
+    """Integer Collatz-Wielandt bounds with independent final quotients."""
+    den = 2**(2*k-1)
+    G = [[comb(i+j,i) << (2*k-2-i-j) for j in range(k)] for i in range(k)]
+    v = [2**128]*k
+    for _ in range(steps):
+        w = [sum(a*b for a,b in zip(v,row)) for row in G]
+        v = [max(1,(a << 128)//max(w)) for a in w]
+    quotient = [Q(sum(a*b for a,b in zip(v,row)),den*v[i]) for i,row in enumerate(G)]
+    return min(quotient),max(quotient)
+
+
+def optical_table():
+    for k in (2,4,8,16,32,64):
+        lo,hi = optical_enclosure(k,10*k)
+        check(0<lo<=hi<1 and hi-lo<Q(1,10**10))
+        a,b = (k*(1-hi)*10**6)//1, (k*(1-lo)*10**6)//1
+        check(a==b)
+        print(f"Optical k={k}: k times optimum loss in millionths rounded down {a}.")
+
+
 def main():
     check_characters()
     check_cartan()
     check_adjoint()
     check_counts()
     check_caps()
+    test_spin_chain()
+    test_optics()
+    optical_table()
 
 
 if __name__ == '__main__':

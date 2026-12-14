@@ -11,7 +11,7 @@
 \definecolor{secondary}{HTML}{445A70}
 \definecolor{rulegray}{HTML}{B5C9CB}
 \hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
- pdfauthor={Willy Nilsson with ChatGPT/Codex},pdftitle={Quantum and classical memory for identical copies}}
+ pdfauthor={Willy Nilsson with ChatGPT/Codex and GPT-6.3 Astra},pdftitle={Quantum and classical memory for identical copies}}
 \setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
@@ -71,10 +71,10 @@
 Quantum and classical memory\\ for identical copies\par}
 \vspace{5pt}
 {\sffamily\large\color{secondary}\raggedright
-Joint bounds at a prescribed recovery error\par}
+Finite-error storage and coherent-state fidelity\par}
 \vspace{13pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
-{\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and computation\par}
+{\sffamily\small ChatGPT/Codex and GPT-6.3 Astra\hfill\color{secondary}Mathematical development and computation\par}
 \vspace{7pt}
 {\color{rulegray}\hrule}
 \begin{abstract}
@@ -91,7 +91,9 @@ converse transmits local count information inside a packing of
 states. For achievability we smooth the distribution of Young
 diagrams, transfer the representation state and localize the
 unknown direction with a finite classical record. The bounds
-are uniform through eigenvalue collisions and at zero eigenvalues.
+include eigenvalue collisions and zero eigenvalues. We also obtain
+an upper bound conjectured by Namiki for coherent states and
+a strict deterministic gap at finite input width.
 \end{abstract}
 
 \section{The memory question}\label{model}
@@ -194,6 +196,19 @@ slowly for the two upper-bound conditions to hold. Apply the
 theorem with error $1/R$.
 \end{proof}
 
+Section~\ref{rank} gives the corresponding exponents when
+the rank is at most $r$. It also characterizes the exact
+hybrid memory for a single prescribed spectrum by an integer
+packing condition, even at nonzero degeneracies.
+
+Section~\ref{coherent} gives exact coherent-state optima
+with free classical storage, including a proposed proof
+of the fidelity bound conjectured in \cite[Eq.~(20)]{namiki}.
+Theorem~\ref{namiki} separates the heralded bound from
+the deterministic supremum at a finite Gaussian prior.
+Theorems~\ref{spinopt} and \ref{spinasymptotic} give the
+spin matrices and a limiting constant involving a Bessel zero.
+
 All dimension bounds below have constants that may depend
 on $d$. We write $\lesssim$ for such an upper bound and
 $\asymp$ for matching upper and lower bounds. No claim is
@@ -280,7 +295,9 @@ $d,\kappa,b,\delta$ such that at the baseline
 \begin{proof}
 Give the baseline and one alternative equal priors, and
 let $I$ be the alternative indicator. Write
-$f(X)=\Pr(I=1\mid X)$. Since $I,X,Y$ form a Markov chain,
+$f(X)=\Pr(I=1\mid X)$. At the output $f(Y)$ means the
+input posterior evaluated on the output string. It need
+not be the posterior given $Y$. Since $I,X,Y$ form a Markov chain,
 $\E f(X)f(Y)=\E I f(Y)$. The output expectations
 of $f^2$ under the mixture and of $I f$ under the joint
 law differ from their input values by at most $\epsilon$.
@@ -601,7 +618,10 @@ a square root. Set $u_\lambda=\log(d_\lambda/n^p)$ on good
 diagrams, and equal to
 $u_*=\log\prod_{i<j}((t_i-t_j)/(j-i))$ otherwise.
 This is bounded and $\E_q(u_\lambda-u_*)^2=O(1/n)$ by the
-dimension formula and the second moment bound. Therefore
+dimension formula and the second moment bound. The input
+marginal has this same second moment, and for the output
+marginal $\E_w(u_\mu-u_*)^2=O(1/n+\epsilon)$ by boundedness
+and total variation. Therefore
 \[
  \E_w(u_\lambda-u_\mu)=O(\epsilon),\qquad
  \E_w(u_\lambda-u_\mu)^2=O(\epsilon+1/n).
@@ -840,6 +860,10 @@ choices per free variable is at most
                      (1+u/\max(1,\lfloor\sqrt{\delta u}\rfloor))
                 \lesssim \sqrt{n/\delta}.
 \]
+Indeed the scales up to $1/\delta$ contribute $O(1/\delta)$
+by geometric summation. Above that value the cost per
+scale is $O(\sqrt{u/\delta})$, giving $O(\sqrt{n/\delta})$
+in all. Since $n\delta\ge1$, the former term also fits.
 There are $d-b$ exact gaps and $b-1$ free variables. Hence
 $O_d(H^s)$ messages suffice.
 
@@ -913,7 +937,17 @@ hence on each message by convexity. The trace distance
 between the resulting block states and the target is bounded
 by the probability error plus the average conditional
 state error. Restore the multiplicity spaces as in
-\eqref{schur}. This proves the proposition.
+\eqref{schur}.
+
+For a singular input, a positive-probability diagram has no
+more rows than the rank. Its bottom row, if zero, can only
+be sent with the smallest scale and lattice spacing one,
+unless the whole shape is already fixed. All gaps between
+zero rows are stored exactly. Thus any representative or
+decoded diagram reached from it has no additional nonzero
+rows. The conditional state used above has a positive
+normalizer, and the same bounds hold by continuity. This
+proves the proposition.
 \end{proof}
 
 
@@ -1063,9 +1097,16 @@ Forget the precise outcome $g$. Only the cell index and
 the state in the subspace for $h$ need to be sent. Its
 dimension is $O_d(K^p)$ by \eqref{height}. The decoder
 just embeds the state back into $V_\lambda$ using the index.
-For each cell the integral of the operations defines a
-finite-dimensional completely positive map, so this is a
-finite-output channel. Combining with \eqref{variance}
+Explicitly, with $\mathcal P_h$ the projection-and-replacement
+channel into this subspace and $C_h$ the cell, the operation
+for one classical letter is
+\[
+           X\longmapsto
+            \int_{C_h}\mathcal P_h(L_g X L_g^*)\,\dd g .
+\]
+Identify its output isometrically with a subspace of
+the memory. Each such map is completely positive, and
+the sum of output traces is the input trace. Combining with \eqref{variance}
 and the coherent mixture proves the assertion.
 \end{proof}
 
@@ -1161,6 +1202,1035 @@ used in \eqref{round} requires reproduction of affine
 functions.
 
 
+\section{Rank restrictions and the zero-error boundary}\label{rank}
+
+\begin{theorem}[Unknown support and bounded rank]\label{boundedrank}
+Suppose only states of rank at most $r$ must be recovered,
+where $1\le r\le d$. Theorem~\ref{main} holds with
+\[
+           p_r=\frac{r(2d-r-1)}2,\qquad s_r=r-1
+\]
+in place of $p,s$. In particular the register dimensions
+are simultaneously of orders $R^{p_r}$ and
+$n^{p_r}(nR)^{s_r/2}$ for quantum and total storage.
+The quantum converse already holds on one rank-$r$
+orbit with distinct positive eigenvalues.
+\end{theorem}
+
+\begin{proof}
+It remains to consider $r<d$. The shape probabilities are
+exactly those for the list of $r$ positive eigenvalues,
+with zero rows padded, by the branching formula. We may
+first take the rank to be exactly $r$. Since the scheme is
+independent of the state, smaller ranks follow by continuity.
+
+\paragraph{Lower bounds.}
+Use a small compact coordinate patch of the rank-$r$ manifold
+with the positive eigenvalues distinct and bounded away
+from zero. There are $s_r$ independent probabilities and
+$2p_r$ direction coordinates from the partial flags
+$U(d)/(U(1)^r\times U(d-r))$. In a sufficiently small patch
+the parametrization is bi-Lipschitz. Indeed the diagonal
+eigenvalue derivatives and the commutators with rotations
+between distinct eigenspaces are linearly independent,
+so projection to a nonsingular set of coordinates gives
+a smooth local inverse. This supplies $\gtrsim n^{p_r+s_r/2}$
+centers. Apply Lemma~\ref{counts} to just the $r$ positive
+letters at each center, assigning any output outside the
+support to a fixed letter. The alternatives remain in that
+support. For $r=1$ there is just one possible count.
+The rest of the packing proof is unchanged.
+
+For the quantum bound choose a fixed strictly ordered
+positive list of length $r$ and then zeros. Good diagrams
+have $r$ large rows with separations of order $n$.
+The Weyl dimension product now has exactly $p_r$ factors
+of order $n$, with the zero tail contributing only constant
+factors. The shape and top-probability estimates are the
+$r$-variable ones from Section~\ref{orbitlower}. The
+other weights involving any zero eigenvalue contribute
+zero, and for $r=1$ take $\theta=0$. Each coherent projector
+is a function on the stated partial flag manifold, of
+dimension $2p_r$. The Nash proof there uses $p_r$ in
+place of $p$, and the dimension-ratio cancellation uses
+$\log(d_\lambda/n^{p_r})$. This proves both lower bounds.
+
+\paragraph{Shape transfer in the ambient space.}
+Apply Section~\ref{shapes} on the first $r$ rows, using
+no shape message if $r=1$. The Cartan transfers still
+act on the ambient $d$-dimensional representations.
+The additional Weyl factors involving a trailing zero
+are proportional to $\lambda_i+j-i$ for $i\le r<j$.
+For any moved free group the bottom has size at least
+$u/2$, its change is $O_d(\sqrt{\delta u})$, and
+$u\ge4/\delta$. Thus each moved row changes by at most
+a relative $O_d(\delta)$. The first group, if moved,
+has bottom at least $H$ and change $O_d(\sqrt{n\delta})$.
+For the common lower diagram, the gap to the zero tail
+is the smaller of the two last-row lengths. Its change
+is zero if that row is fixed, and otherwise is at most
+a relative $O_d(\delta)$ by the preceding estimate.
+All other changed gaps are at least $H/2$ and change by a
+relative $O_d(\delta)$. Summing these gap comparisons gives
+the same relative bound on the Weyl factors to the tail.
+All diagrams involved have at most $r$ rows. The
+Cartan inequalities extend to the rank-$r$ input by
+continuity, with positive normalizers on these blocks.
+
+\paragraph{Direction transfer.}
+Use one-particle heights
+$0,1,\ldots,r-1,r,\ldots,r$ in Section~\ref{localize}.
+In each exterior power of degree at most $r$, the shifted
+cost has the same unique ground vector and is bounded above
+and below by fixed positive multiples of the original
+shifted cost, by comparing their finitely many basis
+entries. The comparison persists on tensor products and
+their invariant subspace. Thus the new partition function
+is between the old ones at constant rescalings of the
+argument, so the doubling bound still holds with a changed
+constant. The old product has only $p_r$ nontrivial factors,
+so the rank bound is $O_d(K^{p_r})$. The new cost is
+well defined on the partial flags. Their covering number
+is $O_d((n/K)^{p_r})$ at the required radius. The
+single-factor perturbation argument applies unchanged
+because the ground eigenvalue is still simple. This proves
+the required upper bounds.
+\end{proof}
+
+\subsection{An exact test on one orbit}
+
+The exact boundary has an additional algebraic structure.
+We record it to clarify which uses of a promise on the
+spectrum are legitimate. Compare the nondisturbance theory of
+Koashi and Imoto \cite{ki}, and the exact compression
+analysis in \cite{yce}.
+
+\begin{proposition}[One orbit and an exact packing rule]\label{exactpacking}
+Fix one density of rank $r$ other than the completely
+mixed state $\Id/d$ and allow all its unitary conjugates.
+At zero error a hybrid memory $(M,D)$ suffices if and
+only if the integers $d_\lambda$ for all partitions of
+$n$ with at most $r$ rows can be assigned to $M$ bins
+of capacity $D$. The result includes repeated nonzero
+eigenvalues and rank-deficient orbits.
+\end{proposition}
+
+\begin{proof}
+Reduce to the algebra
+$\mathcal A=\bigoplus_{\ell(\lambda)\le r}\mathcal B(V_\lambda)$
+by the multiplicity channels in \eqref{schur}. Write
+$\sigma_g$ for the reduced orbit densities and $\tau$ for
+their average. Every such block has positive probability
+and $\tau$ is faithful and block scalar. If $T$ is the
+induced round trip preserving the orbit, then
+\[
+      \Psi(X)=\tau^{-1/2}T(\tau^{1/2}X\tau^{1/2})\tau^{-1/2}
+\]
+is unital, completely positive and preserves $\tr(\tau X)$.
+Its fixed space is a unital algebra by Schwarz equality:
+for fixed $X$, $\Psi(X^*X)\ge X^*X$ is equality by
+faithfulness, as is the corresponding adjoint inequality.
+Applying Schwarz to $X+tY$ gives multiplication by fixed
+elements on either side. Hence $\Psi$ fixes the algebra
+generated by $X_g=\tau^{-1/2}\sigma_g\tau^{-1/2}$.
+
+For $r=d$ the $X_g$ are invertible. Differences of their
+logarithms cancel the block scalars and give the direct
+sum of the derived representations on differences of
+conjugates of $\log\rho$. These differences span the
+traceless Hermitian matrices. Indeed permutations and
+subtraction give diagonal elementary differences from
+any two unequal eigenvalues, then rotations in coordinate
+planes give both off-diagonal directions. Exponentiating
+the corresponding skew-Hermitian generators gives the
+$SU(d)$ action. Its summands at fixed size $n$ are
+irreducible and pairwise inequivalent, since a common
+determinant shift cannot preserve size unless zero. The
+double commutant theorem now gives all of $\mathcal A$.
+
+For $r<d$ take the support projections of the $X_g$ instead.
+These are
+\[
+       P(S)=\bigoplus_\lambda\pi_\lambda(P_S)
+\]
+for all $r$-planes $S$, where $P_S$ is orthogonal projection.
+To see that they also generate all of $\mathcal A$, let $Z$
+commute with every $P(S)$. On the range of a fixed $P(S)$
+it commutes with every $P(S)P(S')P(S)$.
+Choose $S'$ by tilting a single line of $S$ toward a unit
+vector in $S^\perp$. On $S$ the product $P_SP_{S'}P_S$
+is identity except for a freely chosen multiplier in
+$(0,1)$ on that line. By multiplicativity of polynomial
+representations, the restricted operators are the
+representations of precisely these contractions on
+$\bigoplus_\lambda V_\lambda(S)$. Taking logarithms
+gives the derived actions of all rank-one projections
+up to a nonzero scalar. These span the Hermitian matrices
+on $S$. Thus the restriction of $Z$ commutes with $U(S)$,
+and is scalar on each of its pairwise inequivalent blocks.
+For nearby $S,S'$ the projection from $S'$ to $S$ is an
+isomorphism. It induces an isomorphism between the respective
+copies of $V_\lambda$, so the two scalars agree by
+commutation with $P(S)$. Connectivity gives the same
+scalar everywhere, and the translates of each nonzero
+$V_\lambda(S)$ span $V_\lambda$ by irreducibility.
+The commutant is therefore exactly the block scalars.
+This again proves the assertion, including $r=1$.
+
+It follows that $T$ is the identity on the reduced algebra.
+For each block, restrict to a particular classical letter
+of the intermediate register. The resulting operation
+from input to decoded output is a nonnegative multiple of
+the identity channel into that same block. Indeed its
+positive Choi matrix is dominated by the rank-one Choi
+matrix of that channel. For every block choose one letter
+where its multiplier is positive. Within any one letter,
+images of the basis vectors of all blocks assigned there
+must have mutually orthogonal supports: after normalization
+the decoder distinguishes them perfectly, and trace
+distance cannot increase. Thus the assigned dimensions
+sum to at most $D$. Conversely an assignment permits exact
+encoding into orthogonal subspaces in each letter and
+restoration of the discarded multiplicities.
+\end{proof}
+
+\section{Sharp coherent-state benchmarks}\label{coherent}
+
+We now allow as much classical information as needed and
+ask for the exact price of a quantum dimension $k$. We
+treat both symmetric powers of qubits and one oscillator.
+For qubits the answer is a finite matrix for every number
+of input and output copies. For the oscillator we obtain
+the upper bound conjectured by Namiki \cite{namiki},
+Eq.~(20), and a strict distinction between deterministic
+and heralded performance. We give the matrix reduction
+without imposing any photon-number selection rule on a
+Kraus operator.
+
+\subsection{The conjectured matrix}
+
+In the oscillator number basis write
+\[
+  \ket z=e^{-|z|^2/2}\sum_{j=0}^\infty\frac{z^j}{\sqrt{j!}}\ket j,
+  \qquad \dd m(z)=\dd^2 z/\pi .
+\]
+An input $\ket z$ is drawn with probability density
+$\lambda e^{-\lambda|z|^2}$ relative to $m$, $\lambda>0$.
+The target is $\ket{\sqrt\eta\,z}$, $\eta>0$. For a completely
+positive trace-nonincreasing operation $\mathcal N$ set
+\begin{align*}
+ P&=\int \lambda e^{-\lambda|z|^2}
+                      \tr\mathcal N(\ket z\bra z)\,\dd m(z),\\
+ F&=P^{-1}\int \lambda e^{-\lambda|z|^2}
+             \bra{\sqrt\eta\,z}\mathcal N(\ket z\bra z)
+                            \ket{\sqrt\eta\,z}\,\dd m(z).
+\end{align*}
+We require $P>0$. Thus $F$ is the squared-fidelity average
+conditioned on success, with the input distribution updated
+by that event. In the deterministic case $P=1$.
+
+\begin{theorem}[Optical benchmark]\label{namiki}
+Suppose $\mathcal N$ has a Kraus representation by operators
+of rank at most $k$, $1\le k<\infty$. Put $s=\eta/(1+\lambda)$
+in this section and let
+\[
+ G_k(s)_{ij}=\frac1{1+s}\binom{i+j}{i}
+          \left(\frac{\sqrt s}{1+s}\right)^{i+j},
+ \qquad 0\le i,j< k,\qquad
+                     \Lambda_k(s)=\lambda_{\max}(G_k(s)).
+\]
+Then $F\le\Lambda_k(s)$. A single heralded filter attains
+equality. For every $2\le k<\infty$ the supremum over
+deterministic channels is \emph{strictly smaller} for each
+fixed $\eta,\lambda>0$. At $k=1$ the deterministic
+supremum is $\Lambda_1(s)$.
+
+The upper bound and the strict deterministic gap also
+hold when the input-reference output specified in
+Section~\ref{thermalfilter} has Schmidt number at most
+$k$ in the closed-convex-hull sense.
+\end{theorem}
+
+Under Namiki's substitution $\eta=1/N,\ \lambda=\tau/N$,
+the prefactor is $(N+\tau)/(1+N+\tau)$ and the base in
+the power is $\sqrt{N+\tau}/(1+N+\tau)$. These are exactly
+the factors of his Eq.~(20) and the leading $k$ by $k$
+block at photon-number difference zero. The finite filter
+attaining this value and the flat-prior limit construction
+were already given in \cite{namiki}. The questions addressed
+here are the unrestricted rank-$k$ upper bound and
+nonattainment even in the limit of deterministic schemes
+at fixed positive inverse width. A supremum over the
+deterministic schemes need not be the same as the best
+conditional fidelity.
+
+\subsection{A finite matrix inequality}\label{balance}
+
+A direct polar Cauchy--Schwarz bound works at equal gain.
+At unequal gain it loses the dependence on $s$. We need
+to split singular values between the two positive factors
+while keeping both lists ordered.
+
+\begin{lemma}[Ordered factorization]\label{split}
+Let $A$ be a $k$ by $k$ real matrix with strictly positive
+entries. Suppose $A$ and $A^{\mathsf T}$ take every
+nonzero decreasing nonnegative vector to a strictly decreasing
+vector. Here decreasing allows equality in the input.
+For every decreasing nonnegative $b$ there exist decreasing
+nonnegative $c,d$ such that
+\begin{equation}\label{orderedsplit}
+             c_i d_i=b_i^2,\qquad
+             c^{\mathsf T} A d\le\rho(A)\sum_i b_i^2 ,
+\end{equation}
+where $\rho(A)$ is the spectral radius. If for a nonzero
+$b$ the minimum over these splits is equality, $b$ is
+positive throughout, and the minimizing $c,d$ are respectively
+left and right Perron vectors.
+\end{lemma}
+
+\begin{proof}
+Normalize $b_0=c_0=d_0=1$, and minimize the ratio
+$c^{\mathsf T} A d/\sum b_i^2$ for each $b$.
+This normalization costs nothing by homogeneity. The
+minimum exists by compactness. Coordinates beyond the
+positive prefix can be set to zero in both factors without
+increasing the numerator. The minimized ratio attains a
+maximum over $b$. Indeed it is upper semicontinuous:
+to approximate a split on the positive prefix along a
+converging sequence, keep the proportions in which each
+logarithmic drop is divided between the two factors
+(choose either proportion for a zero drop). At the first
+vanishing coordinate split the ratio equally by square
+roots, so both tails tend to zero. This supplies the
+needed upper bound on the limit superior.
+
+Let the positive prefix at a maximum have length $l$.
+Restrict to its principal matrix, still denoted by $A$.
+The hypotheses persist by zero extension. For $l=1$ the
+ratio is $A_{00}$. Otherwise set, for $1\le j<l$,
+\[
+ x_j=\log(b_j^2/b_{j-1}^2)\le0,\qquad
+ u_j=\log(c_j/c_{j-1})\in[x_j,0],\qquad
+ \log(d_j/d_{j-1})=x_j-u_j .
+\]
+Minimization at fixed $x$ has a unique solution in $u$.
+Indeed the numerator is a positive sum of exponentials
+of affine functions, and the two terms from adjacent
+entries at each cut have nonzero slopes in just the one
+variable $u_j$. Its Hessian is positive definite.
+
+Write $\mu$ for the optimized ratio and define the tails
+\[
+ \alpha_j=\sum_{i\ge j}c_i(Ad-\mu d)_i,\qquad
+ \beta_j=\sum_{i\ge j}d_i(A^{\mathsf T}c-\mu c)_i.
+\]
+At $j=0,l$ both vanish. The derivative in $u_j$ is
+$(\alpha_j-\beta_j)/\sum b_i^2$. To differentiate the
+minimum with respect to $x_j$ set $u_j=t_j x_j$,
+$0\le t_j\le1$. For fixed $t$ the derivative is
+\[
+           (t_j\alpha_j+(1-t_j)\beta_j)/\sum b_i^2 .
+\]
+The one-sided directional derivative of the minimum is
+the least directional derivative among the current
+minimizers in $t$. To see this, holding a current minimizer
+fixed gives the upper estimate. For the lower estimate
+take minimizers at nearby points, pass to a convergent
+subsequence, and use the uniform first-order expansion on
+the compact $t$ cube. The subsequential limit minimizes at
+the original point.
+
+At $x_j<0$ the minimizing $t_j$ is unique and the derivative
+must vanish at our maximum. If $0<t_j<1$ both tails
+vanish by stationarity in $u_j$ as well. If $t_j=0$,
+then $\beta_j=0$ and $\alpha_j\le0$ by minimization at
+the upper endpoint in $u_j$. If $t_j=1$, then
+$\alpha_j=0$ and $\beta_j\le0$. In particular both
+tails are nonpositive at every strict cut. At $x_j=0$
+all $t_j$ are minimizing choices, so the derivative
+in the negative direction gives
+$\max(\alpha_j,\beta_j)\ge0$.
+
+There can be no joint ties. On a maximal constant run
+of $b$ both $c,d$ are constant. On the cuts from its left
+boundary to its right boundary each tail is a strictly
+convex sequence: its consecutive differences are
+$-c_i(Ad-\mu d)_i$ or $-d_i(A^{\mathsf T}c-\mu c)_i$,
+strictly increasing within the run. Boundary tails are
+nonpositive. Both tails would be strictly negative at
+an internal cut, contradicting the preceding condition.
+
+Let $v$ be the positive left Perron vector. It is strictly
+decreasing by iterating the transpose on the constant
+vector, normalizing, and applying the hypothesis once
+more to the limit. Summation by parts gives
+\[
+ (\rho(A)-\mu)v^{\mathsf T}d=
+      \sum_{j=1}^{l-1}
+       \left(\frac{v_j}{c_j}-\frac{v_{j-1}}{c_{j-1}}\right)\alpha_j
+        \ \ge0 .
+\]
+Indeed $\alpha_j$ can be nonzero only if $c_j=c_{j-1}$,
+in which case the parenthesis is negative. At equality
+all $\alpha_j=0$, and applying the transposed argument
+gives all $\beta_j=0$. Hence $Ad=\mu d$ and
+$A^{\mathsf T}c=\mu c$. The spectral radius of a proper
+principal prefix of a positive matrix is strictly smaller
+than the full radius, so equality with the full bound
+requires $l=k$. This proves the lemma including its
+equality assertion.
+\end{proof}
+
+
+\subsection{Rearranging two different coherent-state factors}\label{husimi}
+
+For a positive finite-rank operator $C$ let
+$Q_C(z)=\bra z C\ket z$. Write $C^\downarrow$ for the
+diagonal operator with its eigenvalues decreasing in the
+number basis. We need the following consequence of
+De Palma's single-mode majorization theorem \cite[Theorem 5]{depalma}:
+\begin{equation}\label{product}
+   \int Q_C(\sqrt s\,z)Q_D(z)\,\dd m(z)
+        \le \int Q_{C^\downarrow}(\sqrt s\,z)
+                       Q_{D^\downarrow}(z)\,\dd m(z).
+\end{equation}
+Indeed, for the decreasing rearrangement $Q_C^*$ on the
+positive half-line, the cited theorem gives
+\[
+  \int_0^u Q_C^*(x)\,\dd x
+          \le \int_0^u Q_{C^\downarrow}(\sqrt x)\,\dd x .
+\]
+Apply it after trace normalization to smooth convex
+approximations of $(t-a)_+$ vanishing at zero, then
+minimize $a u+\int (Q_C-a)_+\,\dd m$ over $a\ge0$.
+The approximants can be taken below the positive part,
+with slopes in $[0,1]$. The passive function is radial
+decreasing since differentiating its Poisson series
+takes differences of consecutive eigenvalues. The
+submajorization persists after the dilation by $\sqrt s$.
+Apply the rearrangement inequality to the product, then
+the displayed integral comparison first to one factor
+and then to the other against the decreasing weight.
+The latter step follows by writing the weight as a
+positive mixture of initial intervals. This proves
+\eqref{product}. See also \cite{abreufock} for the related
+localization problem.
+
+We need one rigidity consequence. Suppose equality holds
+in \eqref{product}, $C\ne0$, and $D$ has distinct positive
+eigenvalues $d_0>\cdots>d_{k-1}$. In the last rearrangement
+step the weight $Q_{C^\downarrow}(\sqrt{s x})$ has strictly
+negative derivative for $x>0$. Thus the nonnegative
+continuous deficit in the integrated comparison for $D$
+vanishes everywhere. In particular $Q_D$ and
+$Q_{D^\downarrow}$ are equimeasurable.
+
+This implies that $D$ is a displacement of $D^\downarrow$.
+To verify it, $Q_D$ is continuous and tends to zero at
+infinity by finite-rank approximation in the number basis.
+Its maximum is $d_0$, so a coherent vector is its top
+eigenvector. Translate this vector to the vacuum by a
+displacement. The maximum is then unique. Suppose the
+first $j$ number vectors have already been identified
+as the first $j$ eigenvectors. If
+$\bra j D\ket j<d_j$, the difference
+$Q_{D^\downarrow}(z)-Q_D(z)$ has strictly positive leading
+coefficient at order $|z|^{2j}$ at zero, independently of
+angle. This follows by expanding the remaining coherent
+vector starting with its $j$th entry. Hence the passive
+function strictly dominates throughout a punctured
+neighborhood of zero. For levels sufficiently near the
+unique maximum the superlevel sets are contained there,
+and the actual area is strictly smaller. For example on
+each sufficiently small passive level circle the difference
+has a positive minimum. This contradicts equimeasurability.
+Equality of the matrix element identifies the next
+eigenvector by the variational principle. Induct to rank
+$k$. The same conclusion holds for $C$ with simple positive
+eigenvalues, by reversing the order of the replacements.
+
+\begin{proposition}[A rank-constrained coherent integral]\label{integral}
+For every Hilbert--Schmidt operator $B$ of rank at most $k$,
+\begin{equation}\label{ceiling}
+ I_s(B):=\int|\bra{\sqrt s\,z}B\ket z|^2\,\dd m(z)
+                         \le\Lambda_k(s)\|B\|_{\hs}^2.
+\end{equation}
+Let $b$ be the positive unit Perron vector of $G_k(s)$.
+The diagonal operator with entries $b_0,\ldots,b_{k-1}$
+and then zeros attains equality. For any equality case of
+unit Hilbert--Schmidt norm,
+\[
+               B^*B=D(\alpha)\Big(\sum_{j<k} b_j^2
+                      \ket j\bra j\Big) D(\alpha)^*
+\]
+for a displacement $D(\alpha)$, defined on coherent states
+by $D(\alpha)\ket z=e^{(\alpha\bar z-\bar\alpha z)/2}
+\ket{z+\alpha}$.
+\end{proposition}
+
+\begin{proof}
+Write the singular expansion as
+$B=\sum b'_i\ket{u_i}\bra{v_i}$ in decreasing order,
+padding by zeros. For a decreasing factorization
+$(b'_i)^2=c_i d_i$ introduce the two positive operators
+$C,D$ with spectral data $(c_i,u_i)$ and $(d_i,v_i)$.
+By Cauchy--Schwarz the integrand is at most
+$Q_C(\sqrt s\,z)Q_D(z)$. Thus \eqref{product} and the
+gamma integral give
+\[
+       I_s(B)\le c^{\mathsf T}A d,\qquad
+       A_{ij}=\binom{i+j}{i}\,p^i q^{j+1},
+              \quad p=\frac{s}{1+s},\quad q=\frac1{1+s}.
+\]
+In this calculation $p,q$ are local scalar parameters.
+The columns of the infinite matrix are negative binomial
+laws, counting failures before $j+1$ successes of probability
+$q$. Each successive column adds an independent geometric
+variable. Hence $A^{\mathsf T}$ maps every nonzero
+nonnegative decreasing list of length $k$, extended by
+zero, to a strictly decreasing list. Strictness follows
+from positive probabilities of crossing a strict drop,
+including the drop to zero. Interchange $p,q$ and multiply
+by the constant $q/p$ for the other direction. Finally
+\[
+         A=S G_k(s) S^{-1},\qquad S_{ii}=s^{i/2}.
+\]
+Lemma~\ref{split} proves \eqref{ceiling}. For the stated
+diagonal operator direct integration gives the Rayleigh
+quotient of $G_k(s)$ at $b$, so equality is attained.
+
+For any maximizer of unit norm, the minimizing split
+must have equality in Lemma~\ref{split}. Its factors are
+proportional to $S^{-1}b$ and $Sb$, respectively, so
+$b'=b$ and the factors are strictly decreasing on their
+positive support of size $k$. Equality also holds in
+\eqref{product}, so the rigidity just proved identifies
+the right singular basis up to displacement and phases.
+This gives the assertion.
+\end{proof}
+
+This argument permits singular vectors with components
+in arbitrarily many photon-number sectors. In particular
+one need not assume that projecting a vectorized matrix
+onto one number-difference sector preserves its rank.
+That general assertion would fail even for a rank-one
+matrix with many nonzero diagonal entries.
+
+
+\subsection{The thermal input and the deterministic gap}\label{thermalfilter}
+
+\begin{proof}[Proof of Theorem~\ref{namiki}]
+The average input is the faithful thermal state
+\[
+            \tau=\sum_{j\ge0}\frac{\lambda}{(1+\lambda)^{j+1}}
+                                     \ket j\bra j .
+\]
+For a Kraus operator $A$ put $B=A\sqrt\tau$.
+Then $\|B\|_{\hs}^2$ is the branch's average probability.
+The identity
+\[
+   \tau^{-1/2}\ket z
+    =\sqrt{\frac{1+\lambda}{\lambda}}\,
+                        e^{\lambda |z|^2/2}\ket{\sqrt{1+\lambda}\,z}
+\]
+holds on every coherent vector by its series. Changing
+variables in the fidelity integral gives $I_s(B)$ for
+the unnormalized contribution of $A$.
+Sum \eqref{ceiling} over the branches and divide by $P$.
+Conversely take the optimal finite diagonal $B$ of
+Proposition~\ref{integral} and scale $B\tau^{-1/2}$ by
+a positive constant to make a contraction. This is a
+finite-rank filter with positive probability and attains
+the bound.
+
+For the closure formulation, vectorize a Hilbert--Schmidt
+operator as $\ket B=\sum B_{ij}\ket i\ket j$. The
+normalized input-reference output is
+\[
+   \Gamma=P^{-1}(\mathcal N\otimes\mathrm{id})
+                     (\ket{\sqrt\tau}\bra{\sqrt\tau}).
+\]
+Its second marginal for a deterministic channel is $\tau$.
+For general operations its fidelity functional is the
+expectation in $\Gamma$ of the bounded positive operator
+with quadratic form $I_s$. This follows also without a
+rank restriction by the Kraus calculation and vectorization.
+Indeed $I_s(B)\le\int\bra z B^*B\ket z\,\dd m=\|B\|_{\hs}^2$
+by the coherent-state resolution of the identity.
+Schmidt number at most $k$ means trace norm closure of the
+convex hull of unit vectors of Schmidt rank at most $k$
+at the level of their densities. Thus the bound continues
+to hold by continuity.
+
+\paragraph{Compactness at equality.}
+Suppose deterministic channels could approach the bound.
+Approximate their $\Gamma$'s by finite mixtures as above
+with trace errors tending to zero. This supplies probability
+measures on unit-norm matrices $B$ of rank at most $k$
+such that
+\[
+            \E\, I_s(B)\to\Lambda_k(s),
+          \qquad \E\, B^*B\to\tau\quad\text{in trace norm}.
+\]
+The right density is the transpose of the second marginal,
+and $\tau$ is real diagonal. We claim the induced measures
+on the right densities have a subsequential limit with the
+same barycenter and supported on the displaced diagonal
+densities of Proposition~\ref{integral}.
+
+First, the right densities are tight in the trace metric.
+For a given $\delta>0$ take increasing finite number
+projections $P_j$ for which the expected trace of the
+complement is at most $\delta\,2^{-3j}$ uniformly in the
+sequence. Such choices exist by convergence of the
+barycenters in trace norm. Except on a set of probability
+at most $\delta$ all tails are at most $2^{-j}$
+simultaneously. The closed set of densities satisfying
+these tail bounds is compact by finite-dimensional
+approximation, using $\|\rho-P_j\rho P_j\|_1\le
+2\sqrt{\tr((1-P_j)\rho)}$. Apply weak compactness of
+tight probability measures on the complete separable
+trace-metric space of densities. The barycenter identity
+passes to the limit by testing against bounded operators.
+
+Second, if $B_l^*B_l\to R$ in trace norm for a sequence
+of unit Hilbert--Schmidt vectors of rank at most $k$
+and $I_s(B_l)\to\Lambda_k(s)$, take a weak
+Hilbert--Schmidt subsequential limit $B$. Its rank is
+at most $k$ by the matrix minors, and $\|B\|_{\hs}\le1$.
+The integrands converge pointwise. They are dominated by
+$Q_{B_l^*B_l}$, which converge in $L^1(\dd m)$ to $Q_R$
+by the coherent-state measurement bound. Thus the
+integrals converge as well, for example by replacing the
+majorant by $Q_R$ at vanishing $L^1$ cost. Equality in
+\eqref{ceiling} forces $\|B\|_{\hs}=1$, so convergence
+is strong and $B^*B=R$. In particular $R$ has the required
+displaced form. For any right density not of that form
+there is consequently an open neighborhood on which
+the deficit in \eqref{ceiling} on unit vectors is bounded
+below by a positive constant. Its probability tends to
+zero. By weak convergence on open sets and a countable
+base this proves the support claim.
+
+\paragraph{The contradiction.}
+The Husimi density of the diagonal seed is
+\[
+                   e^{-|z|^2}\sum_{j<k}b_j^2|z|^{2j}/j! .
+\]
+A displacement translates this probability density.
+The displacement parameter can be selected measurably:
+it is the mean of the Husimi distribution on this orbit,
+obtained as a limit of truncated moments. Thus the
+barycenter identity says that the centered Gaussian
+$Q_\tau$ is a convolution of the displayed density with
+a probability measure. This is impossible for $k>1$.
+For a short proof, take the real coordinate. The seed
+has moment generating function $e^{u^2/4}$ times a
+polynomial in $u$ of degree $2k-2$ with positive leading
+coefficient, by completing the square. Since the convolution
+is Gaussian, the other real marginal must have finite
+exponential moments of all real orders as well. Both
+moment generating functions extend to entire functions.
+Their product would be a zero-free Gaussian exponential,
+although the nonconstant polynomial has a complex root.
+This rules out even a sequence tending to the bound.
+
+For $k=1$ the heterodyne measurement
+$\ket w\bra w\,\dd m(w)$ followed by preparation of
+$\ket{\sqrt\eta\,w/(1+\lambda)}$ gives
+$(1+\eta/(1+\lambda))^{-1}$ by the conditional Gaussian
+law of $z$ given $w$. Finite rounding of the outcomes
+on expanding disks gives the same supremum if only
+countable Kraus lists are used. Each resulting
+measure-and-prepare map admits a rank-one Kraus
+decomposition by resolving its effects. This finishes
+the proof.
+\end{proof}
+
+\paragraph{A flat prior as a limit.}
+At fixed $\eta$ the deterministic gap need not be uniform
+as $\lambda\downarrow0$. A useful check is the displacement
+instrument of \cite{namiki}. For a finite diagonal seed $B$
+of Hilbert--Schmidt norm one take the Kraus density
+$D(\sqrt\eta\,w) B D(w)^*$ against $\dd m(w)$.
+It gives a channel since
+$\int D(w) B^*B D(w)^*\,\dd m(w)=\Id$.
+For a positive trace-one seed this identity follows by
+testing on coherent vectors, using translation and the
+resolution of the identity. Constant coherent diagonal
+identifies the identity by the power series, or first use
+the displacement orthogonality identity. Its fidelity is
+$I_\eta(B)$ at every input $z$, by changing variables
+$w\mapsto z-w$. The Perron seed at $\eta$ and continuity
+of $\Lambda_k$ give the flat-prior limit $\Lambda_k(\eta)$
+for channels permitting arbitrary classical outcomes.
+This does not turn the nonnormalizable uniform prior into
+a probability distribution.
+
+
+\subsection{The exact spin problem, including unequal copy counts}\label{purespin}
+
+Let $\ket{u,n}=\ket u^{\otimes n}$ for a unit qubit $u$.
+Given this state the task is to output $\ket{u,m}$ through
+a $k$-dimensional register with as much classical storage
+as needed. Both $n$ and $m$ are positive. Take
+$1\le k\le\min(n,m)+1$.
+\begin{theorem}\label{spinopt}
+The optimal worst-case trace distance is $1-\lambda_{\max}(G)$,
+where the $k$ by $k$ matrix is
+\begin{equation}\label{spinmatrix}
+ G_{ij}=\frac{n+1}{n+m+1}
+ \frac{\sqrt{\binom m i\binom n i\binom m j\binom n j}}
+      {\binom{n+m}{i+j}},\qquad 0\le i,j<k.
+\end{equation}
+The top eigenvalue also equals the optimal Haar-average
+squared fidelity. Larger registers give the same answer
+as $k=\min(n,m)+1$. A finite classical alphabet suffices.
+\end{theorem}
+
+\begin{proof}
+It suffices to work on the two symmetric spaces. At output
+one can project onto the symmetric space and replace failure
+by a fixed state there. This fixes all targets. Every
+channel through the stated memory has a decomposition into
+rank-at-most-$k$ Kraus operators. Conversely such a channel
+can be implemented by retaining the Kraus index and the
+state in its image, mapped isometrically into the register.
+
+The spin analogue of \eqref{product} follows from Abreu's
+isospectral majorization theorem \cite{abreuspin}. We give
+the argument needed here. In degree $n$ write
+$Q_C(u)=\bra{u,n} C\ket{u,n}$. Place the eigenvalues
+in decreasing order in the normalized monomial basis.
+For a density, clone from degree $n$ to degree $n+1$
+using Lemma~\ref{cartan}. The channel sends the identity
+to $(n+1)\Id/(n+2)$. Therefore the adjoint of any rank-$j$
+projection is an effect of trace $j-j/(n+2)$. The largest
+$j$ eigenvalues of the output sum to at most the sum of
+the largest $j-1$ input eigenvalues plus
+$(1-j/(n+2))$ times the $j$th, for $1\le j\le n+1$.
+The ordered diagonal input attains all bounds simultaneously.
+Indeed its new diagonal at $i$ is
+$((n+1-i)c_i+i c_{i-1})/(n+2)$, with missing terms zero.
+It remains decreasing. These partial-sum bounds are
+monotone in the input partial sums, so they iterate.
+
+At degree $N$ scale the output by $(N+1)/(n+1)$.
+Its coherent expectations are exactly $Q_C(u)$ by the
+Cartan embedding. For a convex function the integral of
+that function of the expectations is at most the
+normalized trace of the function of this scaled matrix
+by Jensen's inequality. By the iterated comparison we
+can bound the latter by the normalized sum for the
+ordered diagonal input. Its scaled entries at $j$ are
+\[
+        \sum_{i=0}^n c_i
+             \frac{\binom n i\binom{N-n}{j-i}}{\binom N j}.
+\]
+These are hypergeometric averages tending uniformly in
+$j$ to the Bernstein polynomial
+$\sum_i c_i\binom n i x^i(1-x)^{n-i}$ at $x=j/N$:
+sampling $n$ times with and without replacement differs
+only on the collision event, of probability $O(n^2/N)$.
+This polynomial is exactly the passive expectation at
+squared overlap $x$ with the second basis vector.
+The overlap is uniform on $[0,1]$ under Haar measure.
+Riemann sums thus give the claimed majorization for
+continuous convex functions. The passive expectations
+are decreasing functions of this same $x$ for every
+degree. The two-factor rearrangement follows as in
+\eqref{product}, now even when the degrees differ.
+
+For one Kraus operator $B$ between the symmetric spaces,
+apply the weighted Cauchy--Schwarz argument of
+Proposition~\ref{integral}. The quantity
+$(n+1)\int|\bra{u,m}B\ket{u,n}|^2\,\dd u$
+is at most $c^{\mathsf T}A d$ for every ordered split of
+its squared singular values, with
+\[
+          A_{ij}=\frac{n+1}{n+m+1}
+                   \frac{\binom m i\binom n j}{\binom{n+m}{i+j}} .
+\]
+This follows by integrating the product of the two Bernstein
+polynomials. The matrix is diagonally similar to $G$ via
+$S_{ii}=\sqrt{\binom m i/\binom n i}$. For
+$k\le\min(n,m)$, $A$ maps nonzero decreasing nonnegative
+vectors to strictly decreasing ones. Indeed, after a common
+positive factor the $i$th row averages the input Bernstein
+polynomial under the beta density with parameters
+$i+1,m-i+1$. The polynomial is strictly decreasing
+on the interior because its coefficient list ends in
+a drop to zero. The beta variables can be coupled as
+successive order statistics of $m+1$ independent uniform
+draws. The transpose has the same property after switching
+$m,n$ and scaling. Apply Lemma~\ref{split}. Summing the
+resulting bound over Kraus operators gives average squared
+fidelity at most $\lambda_{\max}(G)$ since their squared
+Hilbert--Schmidt norms sum to $n+1$.
+
+At $k=\min(n,m)+1$ the smaller of one and
+$(n+1)/(m+1)$ is an upper bound by trace preservation
+and the dimension argument of Lemma~\ref{cartan}.
+It equals $\rho(A)$ because the column sums of the
+full rectangular matrix are one and the row sums are
+$(n+1)/(m+1)$. If $m\ge n$ the square prefix retains
+all columns, and if $m\le n$ it retains all rows.
+This also covers all larger registers.
+
+Choose the rectangular diagonal seed $B$ with entries the
+unit Perron vector of $G$. Its squared Hilbert--Schmidt
+norm is one, and direct integration in the monomial basis
+gives the Rayleigh quotient $\lambda_{\max}(G)$.
+Scan the seed covariantly, using
+$\sqrt{n+1}\,\pi_m(g) B \pi_n(g)^*$ as a Kraus density
+for Haar rotations. This is trace preserving by Schur
+averaging, with the same fidelity at all inputs. On a
+highest-vector input the output commutes with the diagonal
+torus, so the trace distance is exactly one minus this
+fidelity. The average fidelity bound gives the converse
+by testing the target projector. Finally the integral of
+the finite-dimensional Choi matrices lies in the convex
+hull of their compact orbit. Carath\'eodory's theorem
+gives a finite mixture implementing the identical channel
+with the same rank bound.
+\end{proof}
+
+For fixed $k$ and $m/n\to s>0$ the matrix \eqref{spinmatrix}
+tends entrywise to $G_k(s)$ from Theorem~\ref{namiki}.
+This equality of limiting optima does not identify a
+finite Gaussian prior with the rotation-invariant qubit
+experiment.
+
+
+\subsection{The cost of losing the last few levels}\label{spinlimit}
+
+For $m=n$ denote the optimal loss in Theorem~\ref{spinopt}
+by $e_{n,k}$. Let $j_{0,1}$ be the first positive zero
+of the Bessel function $J_0$.
+
+\begin{theorem}\label{spinasymptotic}
+Suppose $k\to\infty$ with $1\le k\le n$.
+If $k/n\to\alpha<1$, then
+\[
+             k e_{n,k}\longrightarrow\|G_\alpha\|_{\op}^{-1},
+ \qquad G_\alpha(x,y)=\int_{\max(x,y)}^1\frac{\dd t}{t(1-\alpha t)}
+\]
+where the kernel acts on $L^2[0,1]$. At $\alpha=0$ the
+limit is $j_{0,1}^2/4$. The same constant is
+$\lim_{k\to\infty}k(1-\Lambda_k(1))$ in the optical
+problem. If $k/n\to1$ and $l=n+1-k$, then
+\[
+                 n\log(n/l)\,e_{n,k}\longrightarrow1 .
+\]
+In particular leaving out just one level costs order
+$1/(n\log n)$, whereas at $k=n+1$ the loss is zero.
+\end{theorem}
+
+\begin{proof}
+Let $P$ be the full symmetric stochastic matrix in
+\eqref{spinmatrix} with $n=m$. On sites $0,\ldots,n$
+define a path operator $A$ by its form
+\[
+           \langle x,Ax\rangle=\sum_{i=0}^{n-1}
+                   w_i |x_{i+1}-x_i|^2,\qquad
+                   w_i=(i+1)(1-i/n).
+\]
+Both $A$ and $P$ preserve polynomial degrees. Being real
+symmetric, they are diagonal on the orthogonal polynomials
+for uniform mass on these sites. The degree-$j$ eigenvalues
+are
+\[
+         a_j=j(j+1)/n,\qquad
+         p_j=\prod_{h=0}^{j-1}(n-h)/(n+2+h).
+\]
+For the first, apply the difference operator to $i^j$ and
+take its leading coefficient. For the second, given site
+$i$ first draw the beta variable with parameters
+$i+1,n-i+1$, then a binomial count of size $n$.
+This has row law $P_{i,\cdot}$. The conditional factorial
+moment of degree $j$ is
+$(n)_j(i+1)\cdots(i+j)/((n+2)\cdots(n+j+1))$ with
+$(n)_j$ falling. Comparing the leading coefficients gives
+the second formula. Telescoping the product gives
+$1-p_j\le a_j$, while expanding its reciprocal gives
+$1/p_j\ge1+a_j$. Therefore
+\[
+                      A(1+A)^{-1}\le\Id-P\le A .
+\]
+
+Compress the three forms to the first $k$ sites with
+vectors extended by zero. The right comparison has inverse
+\[
+                G_{ij}=\sum_{t=\max(i,j)}^{k-1}1/w_t
+                               \qquad(0\le i,j< k).
+\]
+This follows by writing each value as the sum of its
+successive drops to the zero boundary. The left comparison
+has inverse $\Id+G+b\mathbf1\mathbf1^{\mathsf T}$ with
+$0<b\le1$. Here is a derivation. For $x$ so extended,
+\[
+   \langle x,A(1+A)^{-1}x\rangle
+         =\min_z\big(\langle z,Az\rangle+\|z-x\|^2\big).
+\]
+At fixed $z_k$ the minimum tail contribution from sites
+$k,\ldots,n$, excluding the edge from $k-1$, is
+$|z_k|^2/b$. It is at least $|z_k|^2$ and finite.
+Minimizing over $z_k$ changes the last edge resistance
+from $1/w_{k-1}$ to $1/w_{k-1}+b$. The inverse of the
+new path form on the first $k$ sites therefore gains
+$b\mathbf1\mathbf1^{\mathsf T}$. Minimizing over the
+remaining variables adds the identity to this inverse,
+by the same quadratic minimization formula. We conclude
+\begin{equation}\label{bracket}
+ \frac1{1+\|G\|_{\op}+kb}\le e_{n,k}\le\frac1{\|G\|_{\op}} .
+\end{equation}
+
+For $k/n\to\alpha<1$ we have $b=O_\alpha(k^{-1/2})$.
+Indeed take $h=\lfloor\sqrt k\rfloor$ tail sites. Along
+them the edge weights are at least $c_\alpha k$.
+Bound $|z_k|^2$ by twice the average of their squared
+values plus $2h$ times the sum of squared successive
+differences by Cauchy--Schwarz. This is at most
+$O_\alpha(k^{-1/2})$ times the tail energy.
+Represent $G/k$ by its step kernel $G_{ij}$ on $k$
+equal subintervals. Riemann sums give the kernel $G_\alpha$
+almost everywhere. An integrable square majorant follows
+from $C_\alpha(1+|\log\max(x,y)|)$ for the absolute
+kernel. Thus $\|G\|_{\op}/k\to\|G_\alpha\|_{\op}$
+by Hilbert--Schmidt convergence. Use \eqref{bracket}.
+
+At $\alpha=0$ the reciprocal of the largest eigenvalue
+is the lowest eigenvalue $\mu$ of
+$-(x f')'=\mu f$, $f(1)=0$, $\lim_{x\downarrow0}x f'(x)=0$.
+Indeed differentiate the integral equation, or integrate
+this differential equation twice to recover the kernel.
+The regular solution is $J_0(2\sqrt{\mu x})$ and the
+second solution has a nonzero logarithmic term at zero.
+This gives $\mu=j_{0,1}^2/4$. For each $k$ one may take
+$n(k)$ sufficiently large that $k/n(k)\to0$ and the
+largest eigenvalue of the $k$-block differs from
+$\Lambda_k(1)$ by less than $k^{-2}$. The optical assertion
+follows by this diagonal sequence.
+
+Finally suppose $k/n\to1$ with $k\le n$. The identity
+\[
+         \frac1{w_t}=\frac n{n+1}
+                    \left(\frac1{t+1}+\frac1{n-t}\right)
+\]
+gives $G=\frac n{n+1}\log(n/l)\mathbf1\mathbf1^{\mathsf T}
++E$ with $\|E\|_{\op}=O(n)$.
+Indeed for $u=\max(i,j)$ the error in an entry is at
+most a constant times
+$1+\log(n/(u+1))+\log(n/(n-u))$ by harmonic sum
+comparison. There are $2u+1$ entries for each $u$,
+so the squared Hilbert--Schmidt norm of the error is
+$O(n^2)$ by integrability of the squared logarithms.
+Since $\log(n/l)\to\infty$ and $b\le1$,
+\eqref{bracket} proves the last assertion.
+\end{proof}
+
+
+\subsection{Changing optical gain}\label{gaindep}
+
+At fixed effective gain different from one the approach
+to the optical ceiling is exponentially fast in $k$.
+There is a transition at $|\log s|$ of order $1/k$.
+Write $u=\min(s,1/s)$ and $L_s=\min(1,1/s)$.
+Since $G_k(s)=L_s G_k(u)$, it suffices to study $u\le1$.
+
+\begin{proposition}\label{offcritical}
+For fixed $0<u<1$,
+\[
+                 1-\Lambda_k(s)/L_s\sim u^k .
+\]
+If instead $-k\log u\to b\in[0,\infty)$, then
+\[
+  k(1-\Lambda_k(s)/L_s)\longrightarrow
+        \|\mathcal G_b\|_{\op}^{-1},\qquad
+  \mathcal G_b(x,y)= e^{-b(x+y)/2}
+                          \int_{\max(x,y)}^1\frac{e^{bt}}{t}\,\dd t .
+\]
+\end{proposition}
+
+\begin{proof}
+For fixed $u<1$ use the infinite Markov kernel
+\[
+       P_{ij}=\binom{i+j}{i}\frac{u^j}{(1+u)^{i+j+1}},
+            \quad i,j\ge0,\qquad \pi_i=(1-u)u^i.
+\]
+It is reversible for $\pi$ and is $G_\infty(u)$ after
+unitary identification of $\ell^2(\pi)$ with ordinary
+$\ell^2$. The orthogonal polynomials diagonalize it with
+eigenvalues $u^j$: the negative binomial row at $i$ has
+factorial moment of order $j$ equal to
+$u^j(i+1)\cdots(i+j)$. Polynomials are dense by the
+exponential tail, using the analytic generating function
+of an orthogonal vector times $\pi$. The second largest
+eigenvalue of a finite compression is thus at most $u$
+by the variational principle.
+
+Let $B=\{k,k+1,\ldots\}$. In the stationary chain
+\[
+      \Pr(X_0\in B,X_j\in B)=o(u^k),\qquad j=1,2.
+\]
+Indeed conditional on $B$ we have $X_0=k+O_{\rm prob}(1)$
+by the geometric tail, and the negative binomial mean
+and variance give $X_j/k\to u^j$ in probability by two
+successive applications of Chebyshev's inequality.
+The Rayleigh quotient $\mu$ of the normalized indicator
+of $B^c$ in the compressed kernel is therefore
+$1-u^k+o(u^k)$. Its squared residual is $o(u^k)$ because
+$\|P\mathbf1_B\|_{\ell^2(\pi)}^2=\Pr(X_0\in B,X_2\in B)$.
+For a Hermitian matrix with top eigenvalue $\lambda_1$
+and remaining eigenvalues at most $u<\mu$, the residual
+variance is at least $(\lambda_1-\mu)(\mu-u)$, by taking
+the expectation of $(\lambda_1-X)(X-u)\le0$ on its
+spectrum. This proves the first assertion.
+
+For the transition one can stay in finite dimension.
+Take integers $n\le m$ with $n\ge k^3$ and $n/m$ as
+close to $u$ as needed for each fixed $k$. By
+\eqref{spinmatrix} choose them so that the top eigenvalue
+of the rank-$k$ matrix divided by $(n+1)/(m+1)$ differs
+from $\Lambda_k(u)$ by at most $k^{-2}$ and
+$-k\log(n/m)\to b$. In place of the equal-size kernel
+of Theorem~\ref{spinasymptotic}, the conjugate stochastic
+matrix on $0,\ldots,n$ is
+\[
+ P_{ij}=\frac{m+1}{n+m+1}
+              \frac{\binom m i\binom n j}{\binom{n+m}{i+j}},
+     \qquad \pi_i=\binom n i/\binom m i .
+\]
+It is reversible for these unnormalized weights. Its
+orthogonal-polynomial eigenvalues are
+$\prod_{h<j}(n-h)/(m+2+h)$, $h$ starting at zero.
+Use the reversible path operator with upward rates
+$(i+1)(n-i)/m$ and downward rates $i(m+1-i)/m$.
+By the leading coefficient calculation its eigenvalues
+are $j(m-n+1+j)/m$. The same product estimates give
+$A(1+A)^{-1}\le\Id-P\le A$ in the weighted space.
+
+Pass to ordinary $\ell^2$ by multiplying coordinate $i$
+by $\sqrt{\pi_i}$. The inverse of the right compression
+has entries
+\[
+  G_{ij}=\sqrt{\pi_i\pi_j}\sum_{h=\max(i,j)}^{k-1}
+            \frac{m}{\pi_h(h+1)(n-h)}.
+\]
+The inverse on the left adds the identity and
+$r_* v v^{\mathsf T}$ with $v_i=\sqrt{\pi_i}$. Here
+$r_*$ is the tail resistance in the proof of
+\eqref{bracket} with site weights $\pi_i$ and edge
+conductances $\pi_i(i+1)(n-i)/m$. Uniformly for
+$i\le2k$, $\pi_i=\exp(-b i/k+o(1))$, by taking logs
+of the ratio of falling factorials. Thus $r_*=O(k^{-1/2})$
+by the same tail estimate and $\|v\|^2=O(k)$.
+The step kernels for $G/k$ converge in squared mean to
+$\mathcal G_b$ by the same logarithmic majorant. This
+proves the asserted limit.
+\end{proof}
+
+
 \section{Finite checks, scope and open questions}\label{tests}
 
 The accompanying \texttt{memory\_check.py} uses integers and
@@ -1229,14 +2299,119 @@ compression error. The checks do not implement a general
 decoder, certify the asymptotic statements, or bound
 experimental noise.
 
+\paragraph{A closed-form check on the change of order.}
+For $1\le k\le n$ the sharp and linear losses at rank $k$
+are exactly
+\begin{align*}
+ L_{\rm sharp}
+     &=\frac{2n-2k+1}{2n+1}
+                    \frac{\binom nk^2}{\binom{2n}{2k}},\\
+ L_{\rm linear}
+     &=\frac{3n-2k+2}{(n+2)(2k+1)}
+             -\frac{2(n-k)}{(n+2)(k+1)} L_{\rm sharp}.
+\end{align*}
+Thus for $k\to\infty$ with $k=o(n)$ the sharp loss
+is of order $k^{-1/2}$ by Stirling's formula, whereas
+the linear loss is asymptotic to $3/(2k)$. The program
+checks both identities against each integral in the table
+and the other 32 pairs.
+
+Here is a derivation. For iid $B,B'$ with beta parameters
+$u,v>0$ the two-variable Selberg integral \cite{selberg} gives
+\[
+  \E|B-B'|^{2z}=
+   \frac{\Gamma(u+z)\Gamma(v+z)\Gamma(1+2z)\Gamma(u+v)^2}
+        {\Gamma(u)\Gamma(v)\Gamma(1+z)
+         \Gamma(u+v+z)\Gamma(u+v+2z)}\quad(z\ge0).
+\]
+The sharp Bernstein polynomial is the survival function of
+$B$ with parameters $k,n-k+1$, by differentiating its
+binomial sum. Its integral minus the integral of its square
+is $\E|B-B'|/2$. Multiply by $(n+1)/k$ and substitute
+$z=1/2$ to obtain the first formula.
+
+For the other formula set $F_i=(k-i)_+$, and put
+\[
+ P_{ij}=\frac{n+1}{2n+1}
+                     \frac{\binom n i\binom n j}{\binom{2n}{i+j}} .
+\]
+This is symmetric stochastic, with row mean
+$n(i+1)/(n+2)$ by the beta integral. The loss is
+$F^{\mathsf T}(1-P)F/\sum F_i^2$.
+Writing $F_j=k-j+(j-k)_+$, the affine term gives the
+first fraction in $L_{\rm linear}$ by summing
+$\sum_{i<k}(k-i)(n-2i)/(n+2)$ and dividing by
+$k(k+1)(2k+1)/6$. For $k<n$, the Bernstein polynomials
+of the positive parts $(k-i)_+$ and $(i-k)_+$ are
+$n\E(B-x)_+$ and $n\E(x-B)_+$ at argument $x$ with
+$B$ now of parameters $k,n-k$. This follows by one
+differentiation and the endpoint values. Hence
+\begin{align*}
+ \sum_{i<k,\,j>k}(k-i)(j-k)P_{ij}
+  &=\frac{(n+1)n^2}{12}\E|B-B'|^3\\
+  &=\frac{k(n-k)(2k+1)}{3(n+2)}L_{\rm sharp}.
+\end{align*}
+The first equality integrates the product of those two
+positive parts between $B$ and $B'$, and the second uses
+$z=3/2$ above. For $k=n$ the crossing sum is zero.
+Subtracting the normalized crossing term proves the result.
+
+\paragraph{Sharp spin and optical tests.}
+For \eqref{spinmatrix} the replay checks 85 reversible
+chains, 470 pairs of eigenvalues using factorial moments
+and 385 eliminations of the unused tail of the path.
+For \eqref{ceiling} it uses 800 finite-rank matrices
+$B_{ij}=\sqrt{i!j!}\,C_{ij}$ on six levels with $C$ an
+integer product through at most five columns. Every example
+mixes photon-number differences. A constant $C_{ij}=1$
+is a rank-one example whose diagonal projection has rank
+six. For gains with $\sqrt s\in\{1/4,1/2,1,2,4\}$ the
+coherent integral is rational. Indeed the pair of entries
+$(i,j),(h,l)$ contributes zero unless $i-j=h-l$, in
+which case it contributes
+\[
+           C_{ij}C_{hl}\,
+              \frac{(i+l)!s^{(i+h)/2}}{(1+s)^{i+l+1}} .
+\]
+Compare with a rational Rayleigh lower estimate on
+$\Lambda_k(s)\|B\|_{\hs}^2$. No floating-point tolerance
+is involved.
+
+At effective gain one we also give enclosures for the
+leading blocks. Compute a positive integer test vector
+$u$ by scaled power iteration and use
+$\min_j(Gu)_j/u_j\le\lambda_{\max}(G)
+\le\max_j(Gu)_j/u_j$. The inequalities follow by
+multiplying by the positive left Perron vector and do
+not require a convergence assumption on the iteration.
+The following values of $k(1-\Lambda_k(1))$ are rounded
+down to six decimals. Both sides of the enclosure give
+the same rounding.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$k=2$ & $4$ & $8$ & $16$ & $32$ & $64$\\
+\midrule
+0.690983 & 0.872298 & 1.024937 & 1.143432 & 1.231028 & 1.294062\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $\Lambda_2(1)=(3+\sqrt5)/8$ exactly.
+These checks concern the optimal conditional value and
+the indicated finite matrices. They do not prove the
+strict gap for deterministic channels.
+
 \paragraph{Limits.}
 The constants and the threshold for small error can depend
-on the local dimension. The proof gives no optimal additive
+on the local dimension. The full mixed-state proof gives no optimal additive
 constant in bits, circuit complexity guarantee or uniform
-law for growing dimension. It would be useful to determine
-the best tradeoff constants already for qubits, and how
-the exponents depend on restricting the input to an orbit
-with a specified degeneracy pattern.
+law for growing dimension. The strict deterministic gap
+in Theorem~\ref{namiki} does not give its magnitude or
+the exact deterministic optimum at finite prior width. It would be useful to determine
+the best tradeoff constants already for qubits, and to find
+the finite-error law on a fixed spectrum with a specified
+degeneracy pattern. A fixed spectrum and a rank upper bound
+give different promises.
 
 \paragraph{Research record.}
 Willy Nilsson directed the research. ChatGPT/Codex developed
@@ -1248,8 +2423,19 @@ in Lemma~\ref{cartan}, the cancellation of the first-order
 term in \eqref{averageratio}, the nonnegative lattice cutoff
 in Section~\ref{shapes} and the simultaneous normalization
 and localization in Proposition~\ref{cap}. This note contains
-written proofs. The supporting Lean modules in the adjoining
-observation project do not verify its theorems.
+written proofs. The supporting Lean modules in the separate
+observation project do not verify its theorems. A GPT-6.3
+Astra reading of the first proof proposed the rank extension,
+the exact full-rank orbit argument and the closed-form spin
+identities. ChatGPT/Codex developed the singular-orbit
+argument using pairs of support projections and expanded
+the uniform boundary estimates. ChatGPT/Codex developed
+the ordered splitting argument, the optical bound and
+rigidity analysis and the sharp spin limits. Namiki's
+conjecture and attaining probabilistic filter and the
+majorization results used here have been credited above.
+Neither AI review nor the
+finite replay is a certificate of the general results.
 
 \Needspace{23\baselineskip}
 \begin{thebibliography}{99}
@@ -1290,5 +2476,29 @@ Second edition, Oxford University Press, 1995.
 \bibitem{hciz} C. McSwiggen.
 \href{https://arxiv.org/abs/1712.03995}{\emph{A new proof of Harish-Chandra's integral formula}}.
 arXiv 1712.03995.
+
+\bibitem{ki} M. Koashi and N. Imoto.
+\href{https://doi.org/10.1103/PhysRevA.66.022318}{\emph{Operations that do not disturb partially known quantum states}}.
+Phys. Rev. A 66, 022318 (2002).
+
+\bibitem{selberg} P. J. Forrester and S. O. Warnaar.
+\href{https://arxiv.org/abs/0710.3981}{\emph{The importance of the Selberg integral}}.
+arXiv 0710.3981.
+
+\bibitem{namiki} R. Namiki.
+\href{https://arxiv.org/abs/1511.03321}{\emph{Schmidt-number benchmarks for continuous-variable quantum devices}}.
+Phys. Rev. A 93, 052336 (2016), especially Sections II.D and III.
+
+\bibitem{depalma} G. De Palma.
+\href{https://arxiv.org/abs/1703.02552}{\emph{The Wehrl entropy has Gaussian optimizers}}.
+arXiv 1703.02552, Theorem 5.
+
+\bibitem{abreufock} L. D. Abreu.
+\href{https://arxiv.org/abs/2607.28376}{\emph{The isoperimetric inequality for the Ky Fan norm}}.
+arXiv 2607.28376.
+
+\bibitem{abreuspin} L. D. Abreu.
+\href{https://arxiv.org/abs/2608.12248}{\emph{Isospectral majorization and isoperimetric inequalities for coherent states on the Bloch sphere}}.
+arXiv 2608.12248.
 \end{thebibliography}
 \end{document}
