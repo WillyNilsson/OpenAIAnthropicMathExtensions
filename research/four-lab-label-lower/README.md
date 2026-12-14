@@ -1,32 +1,42 @@
 # Four-laboratory cubic label optimality and exact four-frame thresholds
 
-## Source-checkpoint status
+## Verified result and exact source
 
-This packet completes the source formalization of the matching cubic label
-bound, the physical observation-to-moment bridge in its stated range, and
-the corresponding physical label-count minima. The final source endpoint is
-[ObservationPhysicalLabelOptimality.lean](Extensions/ObservationPhysicalLabelOptimality.lean).
+The matching cubic label bound, actual observation-to-moment bridge in its
+stated range, attained algebraic and physical minima, and the same-source
+quantum threshold are verified. Both the local and separate GitHub executions
+completed the strict rebuild, declaration/type audit, fresh imported-proof
+kernel replay, and direct proof-body audit.
 
-All source endpoints and the combined development audit have passed strict
-Lean compilation. Independent internal source reviews are complete, separate
-from author checking, and identify their inspected versions and exclusions.
-**The clean combined local rebuild, fresh kernel replay, supplemental raw-body
-audit, and separate hosted replay are pending at this source checkpoint.**
-No completed clean-replay result or new proof-source commit is asserted here.
-The source commit and completed evidence will be recorded after the freeze;
-this document does not contain a guessed or self-referential commit hash.
+- **Proof source:** `c832b4ba6f676325a2af6d11d8016a1d9c134c1b`.
+- **Proof tree:** `65355845fde9aea23d91846f62c6bc4ed420f3b8`.
+- **Review:** [PR28](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/28), stacked on PR26.
+- **Full scope and handoff:** [CLAIM_MAP.md](CLAIM_MAP.md), [HANDOFF.md](HANDOFF.md).
+- **Exact theorem register:** [claims.json](claims.json), with all 127 new public theorem records and separate accounting of 997 reused records.
+- **Original evidence:** [source binding](verification/source-binding.json), [hosted binding](verification/hosted-check.json), and [actual printed definitions/signatures](verification/EXPLICIT_STATEMENTS.md).
 
-The actual final import closure is **93 project modules: 23 new modules,
-including the audit, and 70 pinned inherited mathematical modules**, with
-75 distinct direct Mathlib imports. These are closure counts, not a measure
-of completeness of the whole manuscript. See [HANDOFF.md](HANDOFF.md) for
-the remaining verification gates and coordination record.
+| Check | Local | Separate hosted execution |
+| --- | --- | --- |
+| Strict rebuild and declaration/type audit | 93 modules, exit 0; 365.405 s | 93 modules, exit 0; 299.915 s |
+| Fresh imported-proof kernel replay | Exit 0; 1052.660 s | Exit 0; 622.331 s |
+| Direct proof-body audit | Exit 0; 143.111 s | Exit 0; 136.653 s |
 
-Verbatim development logs and receipts are indexed by
-[retained-files.json](verification/development/retained-files.json).
-The [repository checks](verification/repository/checks.json) separately
-record 153 passing tooling tests and passing exact finite-example checks;
-those checks do not replace the new mathematical proof replay.
+The full closure has **93 project modules: 23 new modules, including the audit,
+and 70 pinned inherited mathematical modules**, with 75 direct Mathlib roots.
+Both environments have identical 98 main inputs, three supplemental inputs,
+1,124 theorem records and raw audit summaries. The raw graph has 2,619 distinct
+project roots and 61,845 reachable declarations; its only axioms are
+`propext`, `Classical.choice`, and `Quot.sound`. No reachable declaration is
+unsafe or partial. These counts describe the checked closure and reuse, not
+whole-manuscript completeness.
+
+The hosted checkout was synthetic merge
+`184df755c0efd0c24c3d1812df8ed5972f3ad2a1`, with exactly the proof-source tree.
+The downloaded artifact's digest was checked, and all 101 files were retained
+verbatim. Source reviews identify author independence and exclusions; the
+[completed evidence review](reviews/completed-evidence-independent-review.md)
+assesses the actual receipts and their source binding. The trust boundary and
+remaining scientific scope are explicit below and in the handoff.
 
 ## 1. Uniform cubic bounds for the finite label problem
 
@@ -152,6 +162,8 @@ four-frame threshold, and the new lower size bounds:
 | Low-source protocol | An actual reset protocol with squared full-Bell fidelity exactly `1/d`. |
 | Low-source converse | Every CP, TP, completely PPT-preserving channel across `BD \| A(label,C)` has squared full-Bell fidelity at most `(1+(81/128)^n)/d + d^(-2)`. |
 
+The observation experiment uses unknown local bases held fixed across copies.
+The conversion certificate concerns the separately specified known-source task.
 The channel converse includes the proved finite adaptive local protocol
 grammar and recursive local-integral closure. The displayed fidelity bounds
 give a strict numerical separation for `n ≥ 2`; at `n = 1`, the displayed
@@ -221,11 +233,11 @@ The physical bridge has three distinct parts:
 | `Extensions.ObservationPhysicalLabelOptimality.exists_exact_physical_minimum_count_bounds` | Attained physical exact-threshold minimum with both bounds. |
 | `Extensions.ObservationPhysicalLabelOptimality.exists_fourLab_exact_threshold_with_matching_bounds` | Internally selected quantum pair with the full certificate, exact four-frame threshold and matching size bounds, `n ≥ 1`, `k ≥ 3`. |
 
-## 5. Exact reproduction after the source freeze
+## 5. Exact reproduction of the frozen source
 
-Use a checkout of the exact published proof-source commit. The commit for
-this new packet has not yet been assigned at this checkpoint. Run the
-following from the repository root after that checkout. Do not edit proof,
+Use a checkout of proof-source commit
+`c832b4ba6f676325a2af6d11d8016a1d9c134c1b`. Run the following from the
+repository root after that checkout. Do not edit proof,
 configuration or verification inputs during a run. Output directories must
 be new or empty, and normal Python assertion checking must be enabled.
 

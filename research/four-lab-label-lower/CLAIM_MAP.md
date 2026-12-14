@@ -30,15 +30,18 @@ The receipt also records the full manuscript hashes, which differ between the
 original and later revisions. It establishes identity of the named block, not
 identity of the entire manuscripts or verification of every manuscript claim.
 
-**Checking status at this draft:** the completed Lean endpoints have passed strict
-development compilation with `autoImplicit=false` and `warningAsError=true`.
-The development theorem/axiom audit also passed, recording 1,124 public theorem
-records. Development checking uses the pinned inherited dependencies and compiled
-artifacts. A full clean rebuild, source-bound audit, and independent kernel replay
-of this new packet remain pending. The development result is not described as a
-completed clean replay. Final source commits and completed receipts belong in the
-handoff and retained verification evidence; this claim map is not itself a proof
-receipt.
+**Completed checking status:** proof source
+`c832b4ba6f676325a2af6d11d8016a1d9c134c1b` passed the clean 93-module strict
+rebuild, declaration/type audit, full imported-proof fresh kernel replay, and
+supplemental direct-body axiom audit locally and on the separate GitHub runner.
+All 98 main inputs and three supplemental inputs match the frozen source.
+The theorem JSON bytes and raw audit summaries match between the two runs.
+The original receipts and logs are retained verbatim; see
+[the source binding](verification/source-binding.json),
+[the hosted binding](verification/hosted-check.json), and [HANDOFF.md](HANDOFF.md).
+The earlier development records remain identified as development evidence.
+The reviews are internal AI reviews; separate Lean execution is not an
+independently implemented proof kernel or independent human peer review.
 
 All Lean declaration names below are in the `Extensions` namespace. Paths refer
 to this packet's `Extensions` directory unless an inherited packet is identified.
@@ -301,10 +304,10 @@ the low upper bound at `n=1` alone is too coarse to establish such a gap.
 
 | Claim | Precise range and status of the statements |
 | --- | --- |
-| Uniform algebraic label-count lower bound and both attained moment minima | `k >= 3`, `0 < δ <= 1/4`; completed Lean endpoints, strict development checks passed. |
+| Uniform algebraic label-count lower bound and both attained moment minima | `k >= 3`, `0 < δ <= 1/4`; completed Lean endpoints, clean local and hosted verification passed. |
 | Construction with actual C-only/four-frame threshold and matching same-family dimensions | `n >= 1`, `k >= 3`; completed endpoint retaining the inherited operational certificate. |
 | Actual four-frame blindness implies all moments; physical feasible classes and their attained minima | `k >= 5`, full row rank, nonempty terminal-bit type, positive normalized labels; the minimum bounds also require `0 < δ <= 1/4`. |
-| New full clean replay and source-bound packet verification | Pending at this draft; development compilation is the checking evidence currently claimed here. |
+| Full clean replay and source-bound packet verification | Passed locally and on the separate hosted runner; exact inputs, theorem types, raw axioms and retained file hashes agree. |
 
 The use of five copies in the third-moment reverse bridge is explicit. This
 packet does not claim that blindness through only `k=3` or `k=4` already forces
