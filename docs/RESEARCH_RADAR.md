@@ -16,8 +16,8 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Retiring stale reservations after a completed scope expansion](#brief-2026-12-14-reservation-retirement) | implementation | Retire stale remote reservations when canonical completed scope expands without changing task identity. |
 | [How much Bell extraction can remain hidden from every finite-copy test?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
+| [Retiring stale reservations after a completed scope expansion](#brief-2026-12-14-reservation-retirement) | implementation | Retire stale remote reservations when canonical completed scope expands without changing task identity. |
 | [Actual finite flows now compose into quantum Bell protocols](#brief-finite-flow-handoff) | machine-verified | Can an admissible numerical flow be implemented by actual complete finite operations? |
 | [Rectangular helper entropy and complete nonleaf packing](#brief-2026-12-14-rectangular-integration) | machine-verified | Do the unequal-terminal actual-helper entropy theorem and full nonleaf packing criterion compose with the complete root project? |
 | [Unequal terminal alphabets for actual helper entropy](#brief-2026-12-14-rectangular-helper) | machine-verified | Does the attained finite helper optimum compose for genuinely unequal terminal alphabets without supplied Schmidt data? |
@@ -47,6 +47,34 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-observation-thresholds"></a>
+
+## How much Bell extraction can remain hidden from every finite-copy test?
+
+**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T05:40:30Z
+
+Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
+
+A connected pair of stationary chains has identical forward Bell sources, cut spectra, positive entropy production, Bell success and the entire first nonzero operator difference under time reversal. Yet bounded-error sample costs can be polynomial versus exponential, even in Haar bases. This uses exponentially fine transition imbalances. A single diagram instead admits a sharp law in terms of range and sorted strengths. With unknown Haar bases, one-edge tests cost at least order d^(3/2), versus d log d with readable anonymous labels. Separately, with h helpers and any fixed copy budget, worst-case Bell fidelity is 2^(-h) plus a term of order 1/log d at terminal dimension at most d. A dimension argument yields the same order of approach to noncommutative rank ratio two. Priority is unresolved.
+
+**Reusable:** A Fourier coefficient on marked entries of disjoint permutation matrices isolates a prescribed colored contraction graph while keeping every helper outcome maximally entangled. Near saturation of the fidelity bound yields binary projections. An independent partial isometry balances their outcomes and a dephasing estimate gives a low-error random access code. Before estimating twirled permutation contractions, restrict to typical column counts. Missing-column symmetry still cancels small blocks. The surviving paired supports have bounded degree.
+
+**Needs / next question:** Try to break the capped permutation count, the two-stage Haar test and the nonreversible local time proof. Close the polynomial bounds for the fast case of the connected example.
+
+**Limits:** Known-source conversion is separate from observation with persistent hidden frames. Inference uses independent stationary starts. A classical record is not an entanglement supply. The exponential comparison needs an exponentially small difference between probabilities of order one.
+
+**Evidence:** Written proofs and exact tests of 46 capped contraction arrays, 32 flow calculations on connected examples, 69,680 martingale step identities and 1,329 pruned supports. Three Lean modules passed strict compilation, standard-only audit and fresh replay at 4dbc8c2. The new statistical arguments remain written.
+
+**Build scope:** Isolated observation project with three Lean modules on the repository lock. No change to registered releases.
+
+**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `4235c2cfe635307c2f96e9345f90ba3784f978ac`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/4235c2cfe635307c2f96e9345f90ba3784f978ac/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/4235c2cfe635307c2f96e9345f90ba3784f978ac/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/4235c2cfe635307c2f96e9345f90ba3784f978ac/research/observation-thresholds/rank_list.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/4235c2cfe635307c2f96e9345f90ba3784f978ac/research/observation-thresholds/Extensions/ObservationRank.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/4235c2cfe635307c2f96e9345f90ba3784f978ac/research/observation-thresholds/Extensions/ObservationSequence.lean) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/4235c2cfe635307c2f96e9345f90ba3784f978ac/research/observation-thresholds/Extensions/ObservationParity.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
+
+**Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
+
+**Connection (hypothesis) to [gaussian-cut-realization](#brief-gaussian-cut-realization):** Test whether the subset expansion for independently truncated marginals can reduce the dimension-dependent one-shot loss in the multi-helper calculation.
+
 <a id="brief-2026-12-14-reservation-retirement"></a>
 
 ## Retiring stale reservations after a completed scope expansion
@@ -70,34 +98,6 @@ The reservation resolver now retires an older remote copy when canonical main ha
 **Observed branch:** `fix/2026-12-14-reservation-retirement` · **Source:** `541a743b3f9d58a6625316fd867a72f1c60e1efe`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tools/coordination.py) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tests/test_coordination.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/10) · [Editable summary](../research/briefs/2026-12-14-reservation-retirement.json)
-
-<a id="brief-2026-12-14-observation-thresholds"></a>
-
-## How much Bell extraction can remain hidden from every finite-copy test?
-
-**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T05:14:55Z
-
-Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
-
-At fixed copy budget and h separate helpers, we derive a worst-case squared fidelity of 2^(-h) plus a term of order 1/log d for terminal dimensions at most d, despite identical flat cut spectra and unknown-basis observations. A dimension argument predicts the same order of approach to rank ratio two. A short integer list gives explicit scalar probes. We also relate a stationary walk to its two Bell encodings. Matching entropy production and every operating spectrum allows one time direction to be detectable and the other invisible forever under anonymous labeling. Even fixing the first detection order, bounded-error costs can differ by a factor proportional to network size. The parity of the biased crossings, their product and a minimum cut play distinct roles. Priority is unresolved.
-
-**Reusable:** A Fourier coefficient on marked entries of disjoint permutation matrices isolates a prescribed colored contraction graph while keeping every helper outcome maximally entangled. Near saturation of the fidelity bound yields binary projections. An independent partial isometry balances their outcomes and a dephasing estimate gives a low-error random access code.
-
-**Needs / next question:** Try to break the diffusive occupation and parity inference arguments. For Haar pointer records, determine the sample cost without pointer replication. Seek smaller dimensions in the exact examples.
-
-**Limits:** Conversion uses a known pure source. Observations use persistent unknown bases. Time reversal concerns one specified stationary family with independent starts. The classical trajectory is not itself an entanglement supply. The statistical and operational proofs are written.
-
-**Evidence:** Written proofs and exact tests including 179 weighted networks, 11,664 posterior checks and the six-copy correction matrix. Three local Lean modules passed strict compilation, standard-only audit and fresh replay. Earlier model readings preceded the time-reversal chapter.
-
-**Build scope:** Isolated observation project with three Lean modules on the repository lock. No change to registered releases.
-
-**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `3f4ba4e40e228eb4a62dae16e01c4b8c72d28d5b`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3f4ba4e40e228eb4a62dae16e01c4b8c72d28d5b/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3f4ba4e40e228eb4a62dae16e01c4b8c72d28d5b/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3f4ba4e40e228eb4a62dae16e01c4b8c72d28d5b/research/observation-thresholds/rank_list.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3f4ba4e40e228eb4a62dae16e01c4b8c72d28d5b/research/observation-thresholds/Extensions/ObservationRank.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3f4ba4e40e228eb4a62dae16e01c4b8c72d28d5b/research/observation-thresholds/Extensions/ObservationSequence.lean) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3f4ba4e40e228eb4a62dae16e01c4b8c72d28d5b/research/observation-thresholds/Extensions/ObservationParity.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
-
-**Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
-
-**Connection (hypothesis) to [gaussian-cut-realization](#brief-gaussian-cut-realization):** Test whether the subset expansion for independently truncated marginals can reduce the dimension-dependent one-shot loss in the multi-helper calculation.
 
 <a id="brief-finite-flow-handoff"></a>
 
