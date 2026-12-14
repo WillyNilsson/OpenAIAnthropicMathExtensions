@@ -95,9 +95,13 @@ The lower bound uses random local measurements. For the upper bound we compare
 Clifford matrices with exterior multiplication, then cancel finitely many
 permutation invariants using fourth roots of unity on disjoint permutations.
 The entire helper marginal can be maximally mixed.
-This construction can require enormous local dimensions. We give an eight-level example and a converse relating the necessary helper
-size to the order of observation. A related rank inequality for linear
-matrix spaces is sharp for every odd number of generators.
+At terminal dimension at most $d$ we obtain the sharper infimum
+$2^{-h}+\Theta_{h,k}(1/\log d)$. The proof uses a random access code
+built from the near-equality conditions. It also shows that the largest
+ratio of noncommutative rank to scalar rank at noncommutative rank
+at most $d$ is $2-\Theta(1/\log d)$. A separate generator bound is
+sharp for every odd number of generators. We give an eight-level
+example whose first distinguishing test takes four copies.
 \end{abstract}
 
 \section{The operational question}
@@ -156,8 +160,10 @@ Only the spectra on cuts separating $A$ from $B$ enter the lower bound.
 It holds without the moment condition. The content of the examples is that
 even exact agreement of arbitrarily many, but finitely many, moments cannot
 improve this bound uniformly in dimension. The examples change with $k$.
-We make no claim of efficient size or of an obstruction at every order for
-a single pair.
+Section~\ref{loggap} shows that at every fixed copy budget the terminal
+dimension required to come within $\epsilon$ of the infimum is exponential
+in $1/\epsilon$, up to constants in the exponent. The dependence of those
+constants on the copy budget is far from optimized.
 
 \subsection{Ranks and successful branches}
 
@@ -850,7 +856,7 @@ examples attains its own infimum.
 
 \section{Two eight-level systems and a qutrit}\label{small}
 
-The interpolation construction is large. The following pair uses eight
+The graph construction is large. The following pair uses eight
 levels per terminal and three at the helper. It has maximally mixed
 one-party marginals, and its first difference occurs at four copies.
 One source gives $\Bell_8$ deterministically. The other has $F_*=7/8$.
@@ -1172,6 +1178,268 @@ The second gives it as well since $B_1\le B_2$, $1\le c\le M$, and
 $(c+\sqrt c)^2\le4c^2$. Finally $F(\phi)\ge1/c+\Delta$.
 \end{proof}
 
+\section{The cost in terminal dimension}\label{loggap}
+
+The examples can have enormous terminal dimension. Here we show why
+an exponential dependence on inverse accuracy cannot be avoided, even
+if the helper sizes are unbounded. All logarithms in this section
+are to base two.
+
+\begin{theorem}[Dimension bound]\label{terminal}
+Let $h\ge1$ and $a=2^{-h}$. If every separating cut of a pure source
+has largest squared Schmidt coefficient at most $1/D$, then
+\begin{equation}\label{logfloor}
+              F\ \ge\ a+\frac{a^3}{10^6(\log_2 D+a)} .
+\end{equation}
+In Theorem~\ref{main}, with $h,k$ fixed and terminal dimensions
+bounded above by $d$, the infimum of either fidelity is therefore
+\[
+                        2^{-h}+\Theta_{h,k}(1/\log d)
+                   \qquad(d\to\infty).
+\]
+The upper estimate holds with all the flatness and first-difference
+conditions there. The assertion about first difference concerns $k\ge2$.
+\end{theorem}
+
+The upper estimate follows from the size bound of Section~\ref{construct}
+by taking $\epsilon$ a large enough constant times $1/\log d$, also
+allowing for the $h$th power in the terminal size. We prove the lower
+estimate in steps. The idea is to encode classical bits in a $D$-dimensional
+quantum system. If the fidelity is close to the floor, suitable
+binary projections almost commute on average. A second relation forces
+their successive outcomes to have appreciable entropy. Both assertions
+are needed. A family of identical projections commutes perfectly but
+cannot store a long string.
+
+Use normalized trace $\tau=\tr/D$ and $\|Z\|_2^2=\tau(Z^*Z)$ in the
+rest of this section. Expectations outside $\tau$ include the indicated
+classical choices. All auxiliary matrices below are square of size $D$.
+
+\subsection{From near equality to partial isometries}
+
+Contract with independent standard circular complex Gaussians at all
+helpers, and denote the resulting matrix times $\sqrt{D a}$ by $X$.
+Let $\xi$ denote the vectors at all helpers except the first one,
+and $g$ the first vector. Conditional on $\xi$, $X$ is conjugate-linear
+in $g$. Put $\delta=F-a\ge0$. The moment calculation in
+Section~\ref{lowersec} gives
+\begin{align}
+ \E\tau|X|^2 &=a,\qquad
+ \E\tau|X|^4\le a,\qquad \E(\tau|X|)^2\le a F, \label{defmom}\\
+ \E_\xi\tau\left[(\E_g X^*X)^2\right]&\le a/2. \label{defhalf}
+\end{align}
+Here $\tau|X|^s$ means $\tau((X^*X)^{s/2})$. For \eqref{defhalf} the
+two occurrences of the first vector are averaged independently.
+The purity expansion therefore has only the $2^{h-1}$ choices of swaps
+on the other helpers, each bounded by $D a^2/D=a^2$. The transpose from
+using the right marginal leaves the purity unchanged.
+For the fidelity inequality the Gaussian effects can be implemented
+in expectation using random orthonormal bases. Indeed independent
+Gaussian radii squared average to the corresponding helper dimensions
+and the squared trace norm scales linearly in each squared radius.
+
+Form $V$ by replacing every singular value of $X$ at least $1/2$ by one
+and the rest by zero, retaining the polar directions. This gives
+partial isometries with projections $P=V^*V$ and $Q=VV^*$.
+For $p(t)=t(t-1)^2(t+2)$,
+\[
+ \E\tau p(|X|)\le 2\sqrt{a(a+\delta)}-2a\le\delta .
+\]
+For $e=\Id_{\{t\ge1/2\}}$ and $t\ge0$ the two scalar inequalities
+$(t-e)^2\le p(t)$ and $(t^2-e)^2\le 2p(t)$ follow on the two
+intervals by division or continuity. Hence
+\begin{equation}\label{round}
+ \E\|X-V\|_2^2\le\delta,\qquad
+ \E\|X^*X-P\|_2^2\le2\delta.
+\end{equation}
+In particular the conditional mean projection $T=\E_g P$ satisfies
+\begin{equation}\label{spread}
+ \E_\xi\tau(T-T^2)
+ \ge a-\sqrt{2\delta}-(\sqrt{a/2}+\sqrt{2\delta})^2
+ \ge a/2-5\sqrt\delta .
+\end{equation}
+Use Cauchy--Schwarz on the trace for the first term and the triangle
+inequality for the $L^2$ norm of the conditional mean for the second.
+The last step uses $a\le1/2$ and $\delta\le1$.
+
+\begin{lemma}[Two independent draws at the first helper]\label{pairdef}
+Use the same $\xi$ and let $V_1,V_2$ come from independent $g_1,g_2$.
+Define $P_i=V_i^*V_i$, $Q_i=V_i V_i^*$. Then
+\[
+          \E\|Q_1 V_2-V_2(\Id-P_1)\|_2^2\le C\delta,\qquad C=320.
+\]
+\end{lemma}
+\begin{proof}
+For a uniform phase $\omega$ set
+$Z=(V_1+\omega V_2)/\sqrt2$. Round $(X_1+\omega X_2)/\sqrt2$ to
+a partial isometry $U$ by the same rule as above. Conditional on $\xi$
+the unrounded combination has the original law for each $\omega$.
+Averaging the cross term in the error against the phase, and applying
+\eqref{round} and the triangle inequality, gives
+$\E\|Z-U\|_2^2\le4\delta$.
+Since $\|Z\|_{\op}\le\sqrt2$,
+\[
+ \|ZZ^*Z-Z\|_2
+ \le (3+\sqrt2)\|Z-U\|_2 .
+\]
+Expand the defect as $(Z-U)Z^*Z+U(Z-U)^*Z+(UU^*-\Id)(Z-U)$.
+The constant and linear Fourier coefficients in $\omega$ are
+\[
+ \frac{Q_2V_1-V_1(\Id-P_2)}{2\sqrt2},\qquad
+ \frac{Q_1V_2-V_2(\Id-P_1)}{2\sqrt2}.
+\]
+Parseval and symmetry give a bound of $16(3+\sqrt2)^2\delta\le320\delta$
+for the claimed expectation.
+\end{proof}
+
+\subsection{A disturbance estimate}
+
+For projections $P_1,\ldots,P_t$ put $P_j^1=P_j$, $P_j^0=\Id-P_j$
+(the superscripts here label outcomes). For a binary string $x$
+let $K_x=P_t^{x_t}\cdots P_1^{x_1}$. These are the ordered products for
+a sequence of projective measurements.
+
+\begin{lemma}\label{disturb}
+For any matrix $L$ one has
+\[
+ \sum_x\|[L,K_x]\|_2^2\le4\sum_{j=1}^t\|[L,P_j]\|_2^2.
+\]
+In particular, for a contraction $L$,
+\begin{equation}\label{commread}
+ \sum_x\big|\tau((L^*L-LL^*)K_x K_x^*)\big|
+           \le4\left(\sum_{j=1}^t\|[L,P_j]\|_2^2\right)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The dephasing maps $\mathcal E_j(L)=\sum_{b=0,1}P_j^b L P_j^b$ are
+orthogonal projections on the Hilbert space of matrices. Their
+squared discarded norms are $\|[L,P_j]\|_2^2$ by block decomposition.
+Let $L_0=L$, $L_j=\mathcal E_j(L_{j-1})$. For
+$u=\|L\|_2^2-\Re\,\tau(L^*L_t)$ and $v=\|L\|_2^2-\|L_t\|_2^2$,
+\[
+    v=\sum_j\|L_{j-1}-L_j\|_2^2\le2u,\qquad
+    u\le\sqrt v\left(\sum_j\|L-\mathcal E_j(L)\|_2^2\right)^{1/2}.
+\]
+The last inequality telescopes against $L$ and uses that each discarded
+increment is orthogonal to the range of its projection. Thus $2u$ is
+at most four times the sum of discarded squared norms evaluated at the
+original matrix. This is the projection estimate behind the quantum
+union bound \cite{gao}. Since $\sum_x K_x L K_x^*=L_t$ and both
+$\sum K_x K_x^*$ and $\sum K_x^*K_x$ are identities, the left side in
+the first display is exactly $2u$.
+For \eqref{commread}, cycle the trace to write it as
+$\tau(L^*[L,K_x K_x^*])$. Expand the commutator and use
+Cauchy--Schwarz, $\|L\|_{\op}\le1$ and $\sum_x\|K_x\|_2^2=1$.
+Apply the first bound to $L$ and $L^*$.
+\end{proof}
+
+
+\subsection{Uncertainty of each successive bit}
+
+Choose $\xi$ once. Conditional on it draw as many independent first-helper
+vectors as needed. For any two different draws with indices $i,j$,
+put $L=V_j^*V_i$. For a preceding draw $s$ distinct from both,
+Lemma~\ref{pairdef} gives
+\begin{equation}\label{crosscomm}
+       \E\|[L,P_s]\|_2^2\le4C\delta,\qquad
+       \E\|[P_i,P_s]\|_2^2\le4C\delta .
+\end{equation}
+Indeed move $\Id-P_s$ through $V_i$ and then $V_j^*$, replacing
+it by $Q_s$ at the intermediate position. The two errors have $L^2$
+norm at most $\sqrt{C\delta}$ each. The same calculation works with
+$j=i$ in the second assertion.
+
+The following estimate is the reason to use two draws in $L$.
+Averaging only over $j$, with $\xi,i$ fixed, yields
+\begin{equation}\label{switch}
+     \left(\E_{\xi,i}\big\|\E_j(L^*L-LL^*)-(P_i-T)\big\|_2^2\right)^{1/2}
+                         \le2\sqrt{C\delta}.
+\end{equation}
+In fact $L^*L=V_i^*Q_j V_i$ differs from $P_i(\Id-P_j)$ by at most
+the error of Lemma~\ref{pairdef} in $L^2$. Likewise $LL^*$ can be
+replaced by $P_j(\Id-P_i)$. Average and take the Hermitian part,
+which is contractive in this norm. The difference
+$P_i-T+TP_i-P_i T$ then becomes $P_i-T$.
+
+For a positive integer $N$, start the system in $\Id/D$ and measure
+$P_1,\ldots,P_N$ successively. Condition on the settings, which means
+$\xi$ and these $N$ draws. The probability of a prefix $x$ of length
+$i-1$ is $p_x=\tau(K_xK_x^*)$. Use the empty product for $i=1$.
+For positive probability write
+\[
+ u_x=\tau(P_i K_xK_x^*)/p_x,\qquad
+ v_x=\tau(T K_xK_x^*)/p_x.
+\]
+The former is the conditional probability of a one at step $i$.
+The latter uses the fresh-draw average. Take draw $j$ in
+\eqref{switch} independent of the whole sequence conditional on $\xi$.
+Then
+\begin{equation}\label{bias}
+ \E\sum_x p_x |u_x-v_x|
+ \le 2\sqrt{C\delta}+8\sqrt{C(i-1)\delta}
+ \le180\sqrt{N\delta}.
+\end{equation}
+To bound the cost of the replacement in \eqref{switch}, use
+$\sum_x|\tau(E K_xK_x^*)|\le\tau|E|\le\|E\|_2$ for Hermitian $E$,
+since the positive $K_xK_x^*$ sum to the identity.
+For the remaining term use Jensen, \eqref{commread} and
+\eqref{crosscomm}. All these estimates are averaged over the settings.
+No simultaneous high-probability event for all prefixes is needed.
+
+Denote the outcome bits by $B_1,\ldots,B_N$. The binary entropy
+$H_2(u)\ge4u(1-u)$ on $[0,1]$. For example, expanding
+$1-H_2((1+x)/2)$ in even powers of $x$ gives nonnegative coefficients
+summing to one, so it is at most $x^2$. By the Lipschitz bound one for
+$u(1-u)$, the inequality $v_x^2\le\tau(T^2 K_xK_x^*)/p_x$ and
+\eqref{spread}--\eqref{bias}, at each step
+\[
+        \E\sum_x p_x H_2(u_x)
+               \ge4\E_\xi\tau(T-T^2)-720\sqrt{N\delta}
+               \ge 2a-740\sqrt{N\delta}.
+\]
+Thus the average Shannon entropy of the string given the settings
+is at least $N(2a-740\sqrt{N\delta})$ by the chain rule.
+
+\subsection{Reading any chosen bit}
+
+Keep the terminal $D$-dimensional postmeasurement state. Given the
+settings and an index $i$, measure $P_i$ on that state to predict
+$B_i$. Averaging over the outcomes before step $i$ leaves $\Id/D$,
+and averaging over the later outcomes dephases the state. Thus the
+probability of an error at fixed settings is
+\[
+       e_i=2\left(\tau P_i-
+                 \tau(P_i\,\mathcal E_N\cdots\mathcal E_{i+1}(P_i))\right).
+\]
+The two kinds of wrong answer give the same contribution by trace
+preservation and unitality. Applying Lemma~\ref{disturb} to the later
+projections and using \eqref{crosscomm} gives
+$\E e_i\le16 C N\delta$.
+
+For clarity, the information bound here is the random access argument
+of \cite{nayak} applied conditionally to a possibly correlated string.
+For each fixed setting let $Z$ be the final quantum register. Its mutual
+information with the classical string is at most $\log_2 D$ by the
+entropy formula for a classical-quantum state. By the chain rule and
+strong subadditivity, the conditional entropy of the string given $Z$
+is at most $\sum_i H(B_i\mid Z)$. Data processing for each separate
+readout followed by the binary error inequality bounds this by
+$\sum_i H_2(e_i)$. Readouts of different bits need not be performed
+together. Average these inequalities over the settings. Using
+\[
+ H_2(e)\le2\log_2(\sqrt{1-e}+\sqrt e)\le 3\sqrt e
+\]
+by Jensen for the logarithm and $\log(1+t)\le t$ in natural units, we get
+\begin{equation}\label{dimensionbits}
+    \log_2 D\ge N(2a-740\sqrt{N\delta}-3\sqrt{16 C N\delta})
+                     \ge N(2a-1000\sqrt{N\delta}).
+\end{equation}
+
+Take $N=\lfloor(\log_2 D)/a\rfloor+1$. Then $\log_2 D<Na$, so
+$\delta>a^2/(10^6 N)\ge a^3/[10^6(\log_2 D+a)]$.
+This proves Theorem~\ref{terminal}. The numerical constant serves
+to make the estimate explicit. No optimality is intended for it.
+
 \section{A consequence for matrix rank}\label{algebra}
 
 Consider a nonzero complex matrix space spanned by $m$ matrices
@@ -1297,6 +1565,28 @@ $(m+1)/2$. Thus the supremum for fixed even $m$ is strictly smaller
 than the displayed bound. The best even constant is not determined by
 this argument.
 
+\subsection{How far can the two ranks separate in a given size?}
+
+\begin{corollary}\label{ratio}
+For the same $n,r$ as in Theorem~\ref{ncrk},
+\[
+                   \frac rn \ge\frac12+
+                    \frac{1}{8\cdot10^6(\log_2 n+1/2)} .
+\]
+Among complex matrix spaces of noncommutative rank at most $N$, the
+supremum of $n/r$ is $2-\Theta(1/\log N)$ as $N$ grows.
+\end{corollary}
+\begin{proof}
+Use the same normalized tuple obtained by the nonsingular block
+minor and orbit argument. Its one-helper purification has both
+terminal marginals $\Id/n$. Apply Theorem~\ref{terminal} with $h=1$
+and bound fidelity above by the normalized scalar rank. Taking
+reciprocals gives the upper estimate for the supremum. For the other
+direction take an odd $m$ within two of $\log_2 N$ from below.
+The exterior example has $n=\binom m{(m-1)/2}\le 2^m\le N$ and
+$n/r=2m/(m+1)$.
+\end{proof}
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -1348,8 +1638,9 @@ precursors of the question addressed here. GPT-6.3 Astra read the initial proof,
 identified the balanced-moment qualification, proposed the spherical
 improvement and the cubic residual in Section~\ref{third}, and gave the
 Clifford proof of the blow-up witness. The resolution average and its
-sharper constant in Section~\ref{third} were developed by ChatGPT/Codex. The underlying operating
-model also appears in the project's \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
+sharper constant in Section~\ref{third} were developed by ChatGPT/Codex. The phase construction with flat helper spectra and the dimension
+bound came after that initial review. The underlying operating model
+also appears in the project's \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} manuscripts.
 
 The file \texttt{check.py} contains reproducible exact checks. These include
@@ -1384,6 +1675,10 @@ arXiv 1606.06701.
 \href{https://arxiv.org/abs/quant-ph/9803033}{\emph{Entanglement of Assistance}}.
 arXiv quant-ph/9803033.
 
+\bibitem{gao} J. Gao.
+\href{https://arxiv.org/abs/1410.5688}{\emph{Quantum union bounds for sequential projective measurements}}.
+arXiv 1410.5688.
+
 \bibitem{greg} M. Gregoratti and R. F. Werner.
 \href{https://arxiv.org/abs/quant-ph/0209025}{\emph{Quantum Lost and Found}}.
 arXiv quant-ph/0209025.
@@ -1403,6 +1698,10 @@ arXiv quant-ph/0308008.
 \bibitem{li} Y. Li, Y. Qiao, X. Wang and R. Duan.
 \href{https://arxiv.org/abs/1612.06491}{\emph{Tripartite-to-bipartite Entanglement Transformation by Stochastic Local Operations and Classical Communication and the Structure of Matrix Spaces}}.
 arXiv 1612.06491.
+
+\bibitem{nayak} A. Nayak.
+\href{https://arxiv.org/abs/quant-ph/9904093}{\emph{Optimal lower bounds for quantum automata and random access codes}}.
+arXiv quant-ph/9904093.
 
 \bibitem{neal} M. Neal and B. Russo.
 \href{https://arxiv.org/abs/math/0410337}{\emph{Representation of contractively complemented Hilbertian operator spaces and the Fock space}}.

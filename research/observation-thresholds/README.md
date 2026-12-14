@@ -6,7 +6,7 @@
 
 Two laboratories receive a known pure source and want a maximally entangled vector of their full local dimension. There are $h$ separate helpers. In a different experiment an observer gets $k$ identical preparations with unknown local bases held fixed across the preparations. All collective measurements are allowed.
 
-Fix any finite $k$. One source can deliver the full Bell state with certainty. Another can have the same eigenvalues across **every** cut, agree on **every** such $k$-copy observation, and approach the following worst possible squared fidelities.
+Fix any finite $k$. One source can deliver the full Bell state with certainty. Another can have the same eigenvalues across **every** cut, agree on **every** such $k$-copy observation, and approach the following worst possible squared fidelities. We now make all those spectra flat on their supports, including a completely uniform joint helper marginal.
 
 | Separate helpers | Infimum for the second source |
 | ---: | ---: |
@@ -15,14 +15,23 @@ Fix any finite $k$. One source can deliver the full Bell state with certainty. A
 | 3 | $1/8$ |
 | $h$ | $2^{-h}$ |
 
-The guarantee holds even if every outcome counts. The examples approach it even if the second source can select its most favorable outcome regardless of probability. The examples change with $k$ and may require enormous dimensions. They need a fixed partition into laboratories. Joining helpers can improve the guarantee for the very same state.
+The guarantee holds even if every outcome counts. The examples approach it even if the second source can select its most favorable outcome regardless of probability. The examples change with $k$ and can require enormous dimensions. They need a fixed partition into laboratories. Joining helpers can improve the guarantee for the very same state.
+
+## Why the dimensions matter
+
+For fixed $h$ and $k$, our proposed sharper law for terminal dimensions *at most* $d$ is
+$2^{-h}+\Theta_{h,k}(1/\log d).$
+
+This predicts a real cost to pushing the effect further. To get within $\epsilon$ of the worst possible fidelity, the terminal dimension must grow exponentially in $1/\epsilon$. The constants currently leave a wide range. The lower bound comes from a different question. If the fidelity gets close to that floor, how many classical bits could the same matrices encode in a quantum register while letting us read any single bit later?
+
+The same argument predicts that over complex matrix spaces of noncommutative rank at most $d$, the largest possible ratio of noncommutative rank to ordinary rank is $2-\Theta(1/\log d)$. The exterior examples giving the approach to 2 are due to [Derksen and Makam](https://arxiv.org/abs/1606.06701). The quantitative reverse estimate is among the claims to scrutinize.
 
 ## Where to start checking
 
 - Section 7 is small. Each terminal has dimension 8 and there is a three-dimensional helper. The first three orders agree. The fourth order separates the pair. One gives the exact target every time. The other cannot exceed $7/8$ even with postselection.
-- Sections 4–6 contain the most delicate inference. Bell factors amplify some permutation moments but leave a whole family unchanged. Exterior multiplication and anticommuting matrices control those remaining moments. Two finite interpolations give exact agreement. Check the order in which the large integers are chosen, including clearing denominators.
+- Sections 4–6 contain the most delicate inference. Phase labels on disjoint permutations isolate individual contraction graphs. The Clifford and exterior terms agree to leading order because the maximum number of index labels gives a disjoint basis for a binary cycle space. Check that the signed corrections really do give physical sources of equal dimensions.
 - Section 2 gives the lower bound and a version for small errors without assuming one common truncation of incompatible cuts.
-- Section 3 sharpens the guarantee by using the ranks of the helpers’ marginal states. Section 8 limits how long a gap can stay hidden with fixed ranks and gives an extra guarantee at three copies. Section 9 applies the same argument to the ratio of noncommutative and ordinary matrix rank.
+- Section 3 sharpens the guarantee by using the ranks of the helpers’ marginal states. Section 8 limits how long a gap can stay hidden with fixed ranks and gives an extra guarantee at three copies. Section 9 derives the dimension bound via a quantum random access code. Section 10 applies it to the ratio of noncommutative and ordinary matrix rank.
 
 The work extends the questions in [graph entropy](../../notes/graph.tex) and [separate helpers](../../notes/assistance.tex). The underlying results on stochastic rank, local invariants, operator spaces and matrix blow-ups have their own authors. The references and the division of contributions appear in the proof. Neither an established priority claim nor an independent human review is implied.
 
@@ -31,10 +40,10 @@ The work extends the questions in [graph entropy](../../notes/graph.tex) and [se
 From this directory, in Python 3.11 or later, run
 
 ```sh
-python3 -I -S -B check.py
+python3 -I -S -B check.py --deep
 ```
 
-This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. It evaluates the general construction one invariant at a time. An executable test at fixed order cannot replace the proof for all orders.
+This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). An executable test at fixed order cannot replace the proof for all orders.
 
 The PDF can be rebuilt with Tectonic and its standard TeX bundle from this directory. The supplied PDF is a working document outside the project's registered manuscript set. No article has been submitted from this work.
 
@@ -42,7 +51,7 @@ The PDF can be rebuilt with Tectonic and its standard TeX bundle from this direc
 tectonic --untrusted --keep-logs observation.tex
 ```
 
-Research directed by Willy Nilsson, with mathematical development by ChatGPT/Codex and Claude Fable 5.2. The work is part of the task [on observation thresholds](../tasks/2026-12-14-observation-thresholds.json).
+Research directed by Willy Nilsson, with mathematical development by ChatGPT/Codex and Claude Fable 5.2, and review and refinements by GPT-6.3 Astra. The work is part of the task [on observation thresholds](../tasks/2026-12-14-observation-thresholds.json).
 
 ## What Lean checks
 
