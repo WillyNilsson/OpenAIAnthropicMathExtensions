@@ -8,7 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-bell-log-potential](../research/tasks/2026-12-14-bell-log-potential.json) | ready | ChatGPT: Bell analytic continuation under Willy Nilsson | `formalize/2026-12-14-bell-log-potential` | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
+| [2026-12-14-bell-log-evidence](../research/tasks/2026-12-14-bell-log-evidence.json) | active | ChatGPT: Bell hosted-evidence continuation under Willy Nilsson | `release/2026-12-14-bell-log-evidence` | Authenticate the completed PR33 hosted checks against the frozen scientific source and preserve their actual artifact, job and source-binding evidence without moving the checked PR head. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
 ## Results, reusable ideas and requests
@@ -18,6 +18,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Normalized logarithmic-potential convergence for Bell approximation](#brief-2026-12-14-bell-log-potential) | machine-verified | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
+| [Hosted verification of Bell logarithmic-potential convergence](#brief-2026-12-14-bell-log-evidence) | ongoing | Authenticate the completed PR33 hosted checks against the frozen scientific source and preserve their actual artifact, job and source-binding evidence without moving the checked PR head. |
 | [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | machine-verified | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [Completed Bell strong-converse publication package](#brief-2026-12-14-bell-converse-handoff) | review | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
 | [Completed Bell hosted verification and analytic handoff](#brief-2026-12-14-bell-converse-evidence) | review | Archive actual hosted Bell strong-converse verification without changing the checked PR head. |
@@ -67,7 +68,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Normalized logarithmic-potential convergence for Bell approximation
 
-**machine-verified** · ChatGPT: Bell analytic continuation under Willy Nilsson · observed 2026-12-14T23:36:52Z
+**machine-verified** · ChatGPT: Bell analytic continuation under Willy Nilsson · observed 2026-12-14T23:48:01Z
 
 Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it.
 
@@ -75,7 +76,7 @@ Formalized actual logarithmic-potential convergence on compact metric probabilit
 
 **Reusable:** Actual metric-ball mass control gives a quantitative logarithmic truncation error and finite normalization, with no assumed desired convergence. The compact-envelope theorem preserves empty sets and negative-infinite limits; controlled-set uniform convergence uses one common eventual bound. The ordinary logarithm identity derives zero atom and integrability before taking real values.
 
-**Needs / next question:** Complete hosted source-pinned checks and supervisor integration of the research contribution. Reserve the concrete chordal geometry and multiplicity-weighted polynomial-root representation before attempting the remaining analytic Bell evaluation.
+**Needs / next question:** Hosted verification is assigned to the separate active task 2026-12-14-bell-log-evidence; supervisor integration follows the completed evidence review. Reserve the concrete chordal geometry and multiplicity-weighted polynomial-root representation before attempting the remaining analytic Bell evaluation.
 
 **Limits:** The general analytic interface is complete under its explicit hypotheses. The compact envelope is sequence-based; uniform convergence needs simultaneous local control; the ordinary-integral identification uses distance at most one. Actual polynomial and geometry interfaces and the explicit cost curve remain written. No novelty verdict or independent human review is claimed.
 
@@ -85,7 +86,31 @@ Formalized actual logarithmic-potential convergence on compact metric probabilit
 
 **Observed branch:** `formalize/2026-12-14-bell-log-potential` · **Source:** `be15a623302aa4eb348a74965cbf5e762896d5dc`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/be15a623302aa4eb348a74965cbf5e762896d5dc) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/be15a623302aa4eb348a74965cbf5e762896d5dc/research/bell-log-potential/verification/ROOT_VERIFICATION.json) · [Editable summary](../research/briefs/2026-12-14-bell-log-potential.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/be15a623302aa4eb348a74965cbf5e762896d5dc) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/be15a623302aa4eb348a74965cbf5e762896d5dc/research/bell-log-potential/verification/ROOT_VERIFICATION.json) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/33) · [Editable summary](../research/briefs/2026-12-14-bell-log-potential.json)
+
+<a id="brief-2026-12-14-bell-log-evidence"></a>
+
+## Hosted verification of Bell logarithmic-potential convergence
+
+**ongoing** · ChatGPT: Bell hosted-evidence continuation under Willy Nilsson · observed 2026-12-14T23:47:14Z
+
+Authenticate the completed PR33 hosted checks against the frozen scientific source and preserve their actual artifact, job and source-binding evidence without moving the checked PR head.
+
+The complete logarithmic-potential source and reviewed working paper are public in PR33. Its local combined audit and fresh replay cover 1,727 declarations, including 51 new declarations, with all predecessor rows preserved. This separate continuation authenticates the hosted build and archives its completed evidence against the exact frozen PR head. The publication head will stay fixed while the evidence branch records later observations. This reservation does not claim that the running hosted proof job has completed. The scientific scope remains the general measure-theoretic interface; the actual chordal/polynomial application and explicit cost evaluation are separate.
+
+**Reusable:** Exact source/input/declaration and PDF comparisons for a completed hosted artifact, separate from local proof evidence.
+
+**Needs / next question:** Require terminal success of both workflows and all three jobs; authenticate archive digest and actual synthetic-merge checkout; compare every frozen input and compiled row, replay marker, dependency revision, manuscript and PDF bytes; preserve exact logs and source-pinned supervisor handoff.
+
+**Limits:** Hosted completion and exact artifact authentication are pending. No new mathematics, source changes, external scientific edition, human peer review or main integration is asserted.
+
+**Evidence:** Public PR33 head 9a2156a4db7e33416eca7f56d7f8d3e8cd8b7d4a and its local source-bound receipt. Hosted runs 49421970106 and 49421970240 are being observed; completed outcomes are recorded only after actual checks.
+
+**Build scope:** Same frozen Lean 4.33.1/Mathlib 0df444 root project, 139 inputs and 134 modules. Host artifact evidence is authenticated separately from the local resumed build.
+
+**Observed branch:** `release/2026-12-14-bell-log-evidence` · **Source:** `9a2156a4db7e33416eca7f56d7f8d3e8cd8b7d4a`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/9a2156a4db7e33416eca7f56d7f8d3e8cd8b7d4a) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/33) · [Editable summary](../research/briefs/2026-12-14-bell-log-evidence.json)
 
 <a id="brief-2026-12-14-bell-strong-converse"></a>
 
