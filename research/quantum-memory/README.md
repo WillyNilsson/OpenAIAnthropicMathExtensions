@@ -2,12 +2,26 @@
 
 | Question | Written argument | Replay |
 |---|---|---|
+| How many copies are needed to distinguish two known shallow quantum circuits under hidden local frames? | [Hidden phases in shallow quantum circuits](shallow.pdf) · 21 pages · [TeX](shallow.tex) | [Exact checks](shallow_check.py) · [Scope](shallow-admission.json) |
 | Can learning a hidden phase predict what it costs to store the source? | [Blind compression at the entropy boundary](boundary.pdf) · 48 pages · [TeX](boundary.tex) | [Exact checks](boundary_check.py) · [Scope](boundary-admission.json) |
-| When does a hidden phase become readable, and what must be stored? | [Hidden phases and quantum memory](frames.pdf) · 28 pages · [TeX](frames.tex) | [Exact checks](frames_check.py) · [Scope](frames-admission.json) |
+| When does a hidden phase become readable, and what must be stored? | [Hidden phases and quantum memory](frames.pdf) · 46 pages · [TeX](frames.tex) | [Exact checks](frames_check.py) · [Scope](frames-admission.json) |
 | What does it cost to retain a whole sample at a given accuracy? | [Quantum and classical memory for identical copies](memory.pdf) · 49 pages · [TeX](memory.tex) | [Exact checks](memory_check.py) · [Scope](memory-admission.json) |
 | When can a classical record replace the observation? | [When does a classical record suffice?](limit.pdf) · 39 pages · [TeX](limit.tex) | [Exact checks](limit_check.py) · [Scope](limit-admission.json) |
 
-Willy Nilsson directs this research. ChatGPT/Codex developed the proofs, manuscripts and replay code. GPT-6.3 Astra and Claude Fable 5.2 contributed specific ideas as credited in each note. Astra’s last [phase and boundary reading](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3a8bbff0b78369b7c921101bb18e40f25fb99369) concerned an earlier revision. It prompted a correction to the scope of the block-matrix tests and a clarification of the classical data in the list code. The support test for general joint states, the chain results, the calibrated readout constant, the full Haar limit and the final optical extension have no complete second reading here. All four notes have written proofs and reproducible finite checks. Human peer review, full Lean verification and priority remain open.
+Willy Nilsson directs this research. ChatGPT/Codex developed the proofs, manuscripts and replay code. GPT-6.3 Astra and Claude Fable 5.2 contributed specific ideas as credited in each note. Astra’s last [phase and boundary reading](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3a8bbff0b78369b7c921101bb18e40f25fb99369) concerned an earlier revision. It prompted a correction to the scope of the block-matrix tests and a clarification of the classical data in the list code. The support test for general joint states, the chain results, the calibrated readout constant, the full Haar limit and the final optical extension have no complete second reading here. A later extension treats site and group clocks. The new shallow-circuit study also awaits independent review. All five notes have written proofs and reproducible finite checks. Human peer review, full Lean verification and priority remain open.
+
+## Two states that look the same for many copies
+
+The independent team in Crackpot Lab 005 and 006 asked if a large gap between first detection and reliable decisions could survive bounded preparation depth, fixed noise and substantial entanglement across every cut. [Theorem 1](shallow.pdf#page=2) gives a proposed affirmative answer. Two pure preparations and their circuit descriptions are known. Each qubit is independently rotated by an unknown Haar frame, fixed across all supplied copies. Independent single-site depolarization has a fixed known positive retention.
+
+At constant depth, bounded gate arity and fixed positive separation under **all** choices of frames, some distinguishing experiment always exists by order $\sqrt N$ copies. A reliable decision always takes at most order $N$. The proofs use [local comparisons on circuit cones](shallow.pdf#page=2) and [positive polynomial smoothing](shallow.pdf#page=4). The same comparison gives [tomography bounds](shallow.pdf#page=18) for learning an unknown state in physical noise.
+
+- The [fixed-gate construction on a line](shallow.pdf#page=5) has $6m+3$ qubits per chain. A three-by-three record and adjacent weights force count changes of $3,6,12,\ldots$. The first distinction requires exactly $K=3\cdot2^{m-1}$ copies. The [oriented permutation](shallow.pdf#page=8) has signal magnitude $\lambda^{4K+1}6^{3-2K}$. One chain needs order $K^2$ copies for fixed confidence and its two orbits approach one another. Linking $K^2$ chains gives fixed separation and decision cost of order $N/(\ln N)^2$.
+- The [sparse construction](shallow.pdf#page=12) uses [two binary codes](shallow.pdf#page=15) with different roles. Every possible change of the sign requires both a large count and many rare controls. The number of copies to first see any difference is of order $\sqrt{N/\ln N}$. **The decision cost is linear**, even allowing collective measurements. This matches the upper bound. The wiring need not be geometric. The existence proof uses random codes, and the same small rotation with a size-dependent amplitude is repeated on a linear number of sites.
+
+Both examples use orthogonal conjugate states. Every corresponding subsystem has identical spectrum between signs. Even the full frame-averaged densities are isospectral at every copy number. The largest squared Schmidt coefficient on any nontrivial cut of the pure inputs is bounded away from one. The claims do not require entanglement of the noisy average. The [replay](shallow_check.py) checks, among other items, 66,660 supported words, every cut of the 15-qubit example, 12 direct noisy permutation contractions and an independent small parity system. It does not construct an asymptotically good code by exhaustive search.
+
+A concrete formalization target is [Theorem 5](shallow.pdf#page=6), including the exact oriented signal in the equation labeled `witness` in the source. First test the three record permutations and the doubling constraints. A second target is the [local patch inequality](shallow.pdf#page=3), which is used in both the universal test and the learning result.
 
 ## A phase one can learn without learning the cost of storage
 
@@ -40,6 +54,14 @@ The original ChatGPT research team under Willy Nilsson’s direction in Crackpot
 [Theorem 10](frames.pdf#page=20) gives a limit for **ideal diagonal phases**. The random count sectors converge to marked Poisson observations. At parameter $1/256$ their limiting one-bit root fidelity agrees with the unflagged comparison below. [Corollary 12](frames.pdf#page=23) gives a different storage rate, between 0.0658403389 and 0.0658403390 qubits per sign. The [rate proof](frames.pdf#page=9) allows arbitrary transitions between the sector input and output labels. This rate is not asserted for the noisy Haar experiment.
 
 [Theorem 13](frames.pdf#page=24) transfers the critical experiment and its fixed-list memory consequences to **noiseless qubits with unknown full local Haar frames**. For order $L^3$ linked spatial blocks, the minimum number of copies for any fixed success target between chance and certainty is asymptotic to $L^2/(12\ln L)$. With depolarizing retention $0<\lambda<1$ the leading normalized cost is bounded below by $1/12$ and above by $1/(3\lambda^4)$. A sharp constant at fixed nonzero noise and the many-sign rate for arbitrary lengths with full Haar frames remain open.
+
+### If the frames change during the experiment
+
+[Theorem 14](frames.pdf#page=27) treats simultaneous, unannounced renewals of the local frames. In the absence of physical depolarization we derive the limiting number of useful events from the full run lengths. Depending on the clock lifetime, its intensity is deterministic or has a positive stable distribution.
+
+[Theorem 15](frames.pdf#page=31) compares common and independent site clocks on the same ring family, including fixed nonzero noise. Both first differ at $L/2$ copies. At per-site lifetime $L^{3/2}$ a common reset destroys every polynomial-budget test. Independent resets still allow the optimal order $L^2/\ln L$ arrivals. The converse uses occupied time intervals. The measurement estimates angles on a grid, corrects the integer discrepancies on short faces and averages paths detouring around suspected resets. The proof leaves a logarithmic gap for the minimum independent-site lifetime.
+
+[Theorem 19](frames.pdf#page=39) keeps the number of clocks and their group sizes fixed. Take $\sqrt L$ clocks controlling $\sqrt L$ sites each on even squares. At lifetime $L^{5/4}$, interleaved groups allow reliable inference, while contiguous groups lose every polynomial-budget test. The averaged channels are conjugate by a spatial permutation at every observation duration. The ring input remains in its original placement. The exact replay includes 4,416 individual clock schedules, 8,960 grouped schedules and 2,166 loop corrections on synthetic screens.
 
 ## Other resource tradeoffs at the entropy boundary
 
@@ -130,9 +152,10 @@ python3 -I -S -B memory_check.py
 python3 -I -S -B limit_check.py
 python3 -I -S -B frames_check.py
 python3 -I -S -B boundary_check.py
+python3 -I -S -B shallow_check.py
 ~~~
 
-The first script checks character inequalities by direct branching, 605 spin conversions, 15 pairs of matrix inequalities in dimensions three through five, rounding and posterior identities, and 35 pairs of exact coherent-state losses. The [workflow](../../.github/workflows/quantum-memory.yml) also rebuilds all four PDFs with a pinned compiler, checks their logs and compares the bytes. These tests cover finite instances. They do not measure an experimental device or prove the general coding law.
+The first script checks character inequalities by direct branching, 605 spin conversions, 15 pairs of matrix inequalities in dimensions three through five, rounding and posterior identities, and 35 pairs of exact coherent-state losses. The [workflow](../../.github/workflows/quantum-memory.yml) also rebuilds all five PDFs with a pinned compiler, checks their logs and compares the bytes. These tests cover finite instances. They do not measure an experimental device or prove the general coding law.
 
 ## When can an entire quantum experiment be stored classically?
 

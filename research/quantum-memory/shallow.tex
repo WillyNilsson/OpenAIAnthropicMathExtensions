@@ -1,0 +1,1975 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex},pdftitle={Hidden phases in shallow quantum circuits}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Hidden phases in shallow quantum circuits}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lablink}{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\TL}{\operatorname{Tr}}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\sy}{\mathfrak S}
+\newcommand{\rev}{\mathcal R}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\dagger}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\DL}[2]{\tfrac12\|#1-#2\|_1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\tx}{\mathsf T}
+\newcommand{\llg}{\log_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rF}{\mathsf f}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\opn}{\mathrm{op}}
+\newcommand{\Dtr}{D_{\rm tr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\Torus}{\mathbb T}
+\newcommand{\ph}{\operatorname{ph}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\imag}{\mathrm i}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\suppnum}{\operatorname{supp}}
+\newcommand{\site}[1]{\ket{#1}\bra{#1}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}QUANTUM INFORMATION\hfill RESEARCH NOTE\par}
+\vspace{4pt}
+{\color{rulegray}\hrule height 1.15pt}
+\vspace{13pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright
+Hidden phases in shallow quantum circuits\par}
+\vspace{5pt}
+{\sffamily\large\color{secondary}\raggedright
+How many copies reveal a difference between two known states?\par}
+\vspace{13pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and checks\par}
+\vspace{7pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+Two known pure states are prepared by constant-depth
+circuits. Their local reference frames are unknown
+and stay fixed across copies. If the two frame orbits
+are separated by a constant in trace distance, how
+many copies decide which state was prepared?
+At fixed positive depolarizing retention we obtain
+a linear worst-case decision cost in the number $N$
+of qubits, with a matching family even for collective
+tests. Some distinction is always possible by order
+$\sqrt N$. Our lower family hides it through order
+$\sqrt{N/\ln N}$ up to a constant factor.
+The inputs can be orthogonal, have equal spectra on
+every subsystem and have a uniform entanglement gap
+on every cut. A separate construction on a line uses
+a fixed finite gate set. Before amplification it
+hides the first distinction for exponentially many
+copies but has very close orbits. After amplification
+its decision cost is within two logarithmic factors
+of linear. We also obtain sample bounds for learning
+shallow states with and without a specified geometry.
+\end{abstract}
+
+\section{An observation problem}\label{intro}
+
+In a calibrated basis the examples below can be told
+apart using correlations on a bounded number of qubits.
+When the bases are hidden, many preparations can give
+exactly the same density under both alternatives.
+Even the first measurement showing a nonzero difference
+can be far from a reliable decision.
+
+A construction on an even ring by Willy Nilsson's
+independent research team \cite{lab} prompted the
+question. That example uses small occupation
+probabilities and weak links between rings. Can a
+large copy requirement persist under simultaneous
+constraints on preparation depth, entanglement across
+every cut and separation under all choices of frames?
+We construct two different answers to isolate the
+roles of geometry and precision.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xllr@{}}
+\toprule
+Source on $N$ qubits & First distinction & Fixed confidence & Page\\
+\midrule
+A single chain, close orbits &
+ $K=3\cdot 2^{(N-9)/6}$ & $\Theta(K^2)$ & \pageref{onechain}\\
+Linked chains, fixed gates &
+ $\Theta(\sqrt{N/\ln N})$ & $\Theta(N/\ln^2 N)$ & \pageref{many}\\
+Sparse checks, separated orbits &
+ $\Theta(\sqrt{N/\ln N})$ & $\Theta(N)$ & \pageref{coded}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Access and conventions}
+
+Let $s\in\{+1,-1\}$ be uniform and let
+$\rho_s=\site{\psi_s}$ on $N$ labeled qubits.
+The two preparations and their circuit descriptions
+are known. Each circuit starts on a pure product and
+has at most $D$ layers of disjoint unitary gates of
+arity at most $q$. Product input rotations can be
+counted as an additional layer. Clean auxiliary
+qubits may be returned to a fixed product at the end.
+The depth and arity do not grow with $N$.
+A nearest-neighbor construction uses a line with
+bounded auxiliary space per site. The more general
+model allows arbitrary wiring.
+
+Apply the same single-site depolarization to all
+qubits, independently between sites and preparations,
+\[
+   \mathcal D_\lambda(X)=\lambda X+
+                       (1-\lambda)\tr(X)\Id/2,\qquad 0<\lambda\le1 .
+\]
+The retention $\lambda$ is fixed and known. Write
+$\sigma_s=\mathcal D_\lambda^{\otimes N}(\rho_s)$.
+At each site draw a Haar frame independently.
+Use these same frames on all $k$ preparations. With
+$U$ denoting a product of the local rotations, the
+two states supplied for a decision are
+\begin{equation}\label{experiment}
+            \Omega_{s,k}=\int(U\sigma_s U^*)^{\otimes k}\,\dd U .
+\end{equation}
+The receiver has no outside purification or calibration
+data. It may make any joint measurement. Write
+$\Dtr(\rho,\sigma)=\|\rho-\sigma\|_1/2$ and
+$\rF(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$.
+The optimal success probability is
+$(1+\Dtr(\Omega_{+,k},\Omega_{-,k}))/2$.
+The \emph{first distinction} is the least $k$ for
+which this exceeds $1/2$. For \emph{fixed confidence}
+we take any fixed target strictly between $1/2$ and one.
+Two relevant distances are
+\[
+  \Delta_{\rm in}=\inf_U\Dtr(\rho_+,U\rho_- U^*),\qquad
+  \Delta_\lambda=\inf_U\Dtr(\sigma_+,U\sigma_- U^*).
+\]
+By covariance and contractivity $\Delta_{\rm in}\ge\Delta_\lambda$.
+
+\begin{theorem}[Worst-case decision cost]\label{main}
+At fixed $D,q,\lambda$ and target success, any two
+known circuits with $\Delta_{\rm in}>0$ admit a test using
+$O(N/\Delta_{\rm in}^2)$ copies. The measurements can be
+independent random single-qubit Pauli measurements.
+
+There are fixed depth and arity bounds and a sequence
+of pairs for which $\inf_N\Delta_\lambda>0$ at every
+fixed $0<\lambda\le1$, while the decision cost is
+$\Theta_\lambda(N)$ even for collective tests.
+The first distinction is $\Theta(\sqrt{N/\ln N})$.
+The pairs may simultaneously satisfy:
+\begin{enumerate}
+\item the two pure states are orthogonal,
+\item on every nontrivial cut the largest squared
+Schmidt coefficient is at most $63/64$,
+\item corresponding reduced densities have equal
+spectra on every subset, including after depolarization.
+Even the full states \eqref{experiment} are isospectral
+at \emph{every} $k$.
+\end{enumerate}
+\end{theorem}
+
+The lower bound uses bounded-degree wiring that need
+not be local on a line. It repeats a single-qubit
+rotation with an amplitude tending to zero. The first
+two rows of the table use only fixed gates and
+nearest-neighbor circuit depth bounded independently
+of size. The last two rows have frame orbits separated
+by a fixed positive distance depending on retention.
+The single-chain construction explains why a separation
+assumption is needed. The statements of lower bounds
+are along the indicated sequences of sizes. Constants
+for fixed confidence may depend on the target.
+Classical processing in the general upper bound can
+be expensive.
+
+\paragraph{Relation to other questions.}
+Polynomial invariants under local unitaries and
+their degrees have a long history \cite{grassl,turner}.
+The equality of moments and the reliability of a
+decision are distinct issues. In classical orbit
+recovery \cite{orbit} the action can be resampled
+per observation. The common frame in \eqref{experiment}
+is essential here. The cost of learning a whole
+unknown circuit or state is also a separate question
+\cite{zhao,huang,landau}. Section~\ref{tomography}
+makes that distinction precise for the local data
+used in the upper bound.
+
+\section{How local errors control a global decision}\label{patches}
+
+The following elementary observation is useful because
+a small probability of a wrong bit can correspond to
+a much larger off-diagonal amplitude on a slightly
+larger set of sites.
+
+\begin{lemma}[Local comparison of shallow preparations]\label{conelemma}
+Given the two wiring diagrams, one can specify $N$
+sets $A_i$ of output sites, each of size bounded in
+terms of $D,q$ alone, such that for every pair
+of pure outputs $\rho,\sigma$ of the diagrams,
+including any choice of final single-qubit frames,
+\begin{equation}\label{patch}
+           \Dtr(\rho,\sigma)^2\le
+                        2\sum_{i=1}^N \Dtr(\rho_{A_i},\sigma_{A_i})^2 .
+\end{equation}
+For diagrams with clean auxiliary sites the sum can
+instead run over all active sites, still $O_{D,q}(N)$,
+with $A_i$ restricted to the given output sites.
+\end{lemma}
+
+\begin{proof}
+Write $\rho=U\site{0^N}U^*$ and
+$\sigma=V\site{0^N}V^*$, including the frames in
+the last layer. Apply $U^*$ to compare the vacuum
+with the pure vector $\psi=U^*V\ket{0^N}$. For an
+output site $i$ of $U^*V$, take its backward cone
+of input sites, followed by the forward cone of
+all those input sites. A cone is obtained by adding
+all wires touching a current wire in the next layer
+in the specified direction. Call the resulting set
+$\{i\}\cup B$ and its complement $C$.
+The backward cone of $i$ is disjoint from the union
+of the backward cones of $C$. Thus
+$\psi_{i C}=\psi_i\otimes\psi_C$ in density notation,
+by pulling any product of observables back through
+the circuit and using the product input. This holds
+for the entire joint system $C$.
+
+Let $p$ be the probability of one at site $i$.
+For $0<p<1$ decompose
+\[
+          \psi=\sqrt{1-p}\ket0 v_0+\sqrt p\ket1 v_1 .
+\]
+The two unit vectors $v_0,v_1$ on $BC$ have identical
+reductions on $C$. Hence they are related by a unitary
+on $B$, and $\|\tr_C\ket{v_0}\bra{v_1}\|_1=1$.
+Indeed a unitary relating them achieves this value
+in the trace-norm dual formula. The off-diagonal
+block of $\psi_{i B}$ now has trace norm
+$\sqrt{p(1-p)}$. A Hermitian contraction with the
+corresponding polar unitary and its adjoint in
+the two off-diagonal blocks witnesses that much
+trace distance to the vacuum. A computational-basis
+test also witnesses distance at least $p$.
+Consequently
+\[
+   \Dtr(\psi_{i B},\text{vacuum})^2
+             \ge\max(p^2,p(1-p))\ge p/2 ,
+\]
+including the endpoints.
+
+Take $A_i$ to be the backward cone of $iB$ through
+the last $U^*$ alone. Applying this last local
+reduction cannot increase the distance on $A_i$.
+The two passes through $U^*V$ and one through
+$U^*$ give size at most $q^{5D}$ when single-site
+layers are ignored for support growth. A union bound
+over $i$ on the probability of any nonzero output
+in $\psi$ proves \eqref{patch}, since that probability
+is the squared pure trace distance.
+
+If auxiliary qubits are returned to a fixed product,
+pad both circuits with the same collection of
+auxiliaries. Sum only over sites in the forward cone through
+$U^*$ of the physical outputs. Indeed $U^*$ acts on
+two inputs with identical joint reductions on the
+auxiliaries. At every site outside this forward cone
+the wrong-bit probability after $U^*$ is zero.
+Thus only $O_{D,q}(N)$ summands are needed. Any
+auxiliary in a comparison patch is in the same fixed
+product on the two inputs to $U^*$ and may be dropped.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+Use the same random Pauli data for all patches,
+as in local shadow estimation \cite{shadows}.
+For a Pauli string of weight $r$ the product of
+the measured signs on its support, multiplied by
+$(3/\lambda)^r$ when all requested axes are chosen
+and zero otherwise, estimates its pre-noise expectation
+without bias. The variance is bounded by a constant
+at fixed $r,\lambda$. Pauli expansion and the trace
+norm bound in fixed dimension give matrices
+$\widehat\rho_A$ on every patch with
+\[
+           \E\|\widehat\rho_A-\rho_A\|_1^2\le C_{D,q,\lambda}/k
+\]
+for the actual rotated pure input $\rho$.
+These estimates need not themselves be positive.
+
+For each alternative minimize the sum of squared
+patch trace norm errors over its local frames.
+Choose the smaller minimum. The frames form a
+compact set. If the wrong alternative wins, some
+two differently labeled states have patch-distance
+vector of Euclidean length at most twice the actual
+estimation error in the same norm, by the triangle
+inequality. Lemma~\ref{conelemma} therefore forces
+the total squared error to be at least a constant
+times $\Delta_{\rm in}^2$. Markov's inequality gives failure
+probability at most $C_{D,q,\lambda} N/(k\Delta_{\rm in}^2)$
+uniformly in the true frames. This proves the claimed
+upper bound.
+\end{proof}
+
+\begin{lemma}[Accumulation on bounded patches]\label{reverse}
+Suppose a list of patches has uniformly bounded size
+and every wire belongs to boundedly many patches.
+Let $\delta_i$ be the trace distance on patch $i$
+between two fixed noisy outputs with specified frames.
+For circuits of bounded depth and arity,
+\begin{equation}\label{packing}
+     \rF(\sigma,\sigma')\le\exp\left(-c\sum_i\delta_i^2\right).
+\end{equation}
+The constant can depend on the bounds on the circuits
+and the patches.
+\end{lemma}
+
+\begin{proof}
+Join patches whose backward cones overlap in either
+of the two circuits. The degree is bounded by following
+a cone backward, then forward, and using the bounded
+multiplicity. Color greedily with a constant number
+of colors. Each color has product reductions on its
+patches, also after local noise. Choose a color keeping
+a constant fraction of the sum of squares. Monotonicity
+under partial trace, multiplicativity of root fidelity
+and $\rF\le\sqrt{1-\Dtr^2}$ give \eqref{packing}.
+\end{proof}
+
+This lemma concerns fixed frames. One cannot infer
+from it alone that an observer without the frames
+has a successful test.
+
+\subsection{An earlier guarantee for the first distinction}\label{jackson}
+
+The same local argument gives an upper bound on the
+order of the first distinguishing invariant. We use
+polynomial smoothing of scalar moments, related to
+Chebyshev moment matching \cite{musco}. A high
+\emph{total} polynomial degree does not force the
+same number of copies when the factors involve
+disjoint circuit cones.
+
+\begin{theorem}[A square-root ceiling]\label{firstbound}
+Under the hypotheses of Theorem~\ref{main}, the
+first distinction occurs within
+$O_{D,q}(\sqrt N/\Delta_{\rm in})$ copies.
+The constant is independent of every positive
+retention. More quantitatively, at some
+$k\le C_{D,q}\sqrt N/\Delta_{\rm in}$ the trace
+distance in \eqref{experiment} is at least
+$\exp(-C_{D,q,\lambda}N^{3/2}/\Delta_{\rm in})$.
+\end{theorem}
+
+\begin{proof}
+For each patch in Lemma~\ref{conelemma} list all
+Pauli expectations of the pure state, before
+depolarization but in the actual frame. Together
+they give $x\in[-1,1]^s$, $s\le C N$. By the
+Pauli expansion on bounded-size sets and
+\eqref{patch}, for any two alternatives in any
+frames their lists have Euclidean distance at least
+$c_{D,q}\Delta_{\rm in}$. Each site participates
+in only a bounded number of coordinates of the
+list, by following the bounded number of cone
+passes in reverse. Equivalently, the intersections
+of the corresponding backward cones in either
+circuit have bounded degree.
+
+Take an integer $r\ge2$ and the even trigonometric
+polynomial
+\[
+  J_r(t)=\frac{|\sum_{j=0}^{r-1}e^{\imag jt}|^4}{Z_r},
+             \qquad Z_r=\frac{r(2r^2+1)}3 .
+\]
+It is a probability density with respect to normalized
+arc length, with
+\[
+              \int(1-\cos t)J_r(t)\,\frac{\dd t}{2\pi}=r/Z_r .
+\]
+Indeed the coefficients of the squared modulus of
+the original sum are $a_j=(r-|j|)_+$, so the two
+unnormalized quantities are $\sum_j a_j^2$ and
+$\tfrac12\sum_j(a_j-a_{j-1})^2$.
+
+For a scalar $x_i=\cos\beta$ use the auxiliary
+classical output $\alpha_i$ of conditional density
+\[
+              \tfrac12[J_r(\alpha_i-\beta)+J_r(\alpha_i+\beta)] .
+\]
+At fixed output it is a polynomial in $x_i$ of degree
+at most $2r-2$ by the cosine recurrence. The expected
+squared error of $\cos\alpha_i$ from $x_i$ is at
+most $2r/Z_r\le3/r^2$ by the chord bound.
+Apply independent such smoothings given the full
+list $x$. Its expected total squared error is at
+most $3s/r^2$. Take
+$r=\lceil C'\sqrt N/\Delta_{\rm in}\rceil$ with
+$C'$ sufficiently large. Assign the recovered list
+to its nearer set of possible values under the
+two hypotheses. The separation and Markov's
+inequality give error at most $1/4$ under each.
+Thus the two frame-averaged auxiliary densities
+differ by at least $1/2$ in total variation.
+
+Each product density at fixed output is a polynomial
+of degree at most $2r-2$ \emph{in each coordinate}.
+Color the coordinates so their cones in each color
+are disjoint for both candidates. For a monomial use
+$2r-2$ copies per color, placing successive occurrences
+of any one coordinate in distinct copies of that color.
+Within a copy the expectation of the product of those
+Pauli strings is the product of their expectations,
+conditional on the fixed frame. For noisy inputs divide
+each factor by $\lambda$ to the power of its Pauli
+weight to recover the pure expectation. Therefore every
+averaged monomial is the expectation of a common
+observable on $k\le C r$ copies. If the two averages
+were identical at that $k$, the auxiliary laws would
+be equal. This proves first distinction without a claim
+of a practical sampling protocol for those laws.
+
+For the quantitative assertion, the absolute Fourier
+coefficients of $J_r$ are at most one by positivity
+and normalization. The sum of absolute power-basis
+coefficients of the $j$th Chebyshev polynomial is
+at most $3^j$ by its recurrence. Hence the product
+density has coefficient sum at most $\exp(Csr)$.
+The corrected monomial observables have norm at most
+$\lambda^{-Csr}$, by bounded support. Bound the
+difference at each output by the trace norm times
+these factors and integrate in normalized product
+arc length. The lower bound on total variation gives
+the stated estimate.
+\end{proof}
+
+At fixed separation Theorem~\ref{firstbound} and
+the examples determine the power of $N$ for the
+largest first order up to a factor of order
+$\sqrt{\ln N}$. The first two bounds concern
+different tasks. A nonzero difference in a
+$k$-copy experiment can be far too small for a
+decision at fixed confidence.
+
+\section{A fixed-gate construction on a line}\label{onechain}
+
+Let $m\ge2$ and let $x_0,\ldots,x_{m-1}$ be independent
+bits with probabilities $p_0=1/2$ and $p_j=1/4$
+for $j\ge1$ of being one. Write $P(x)$ for their
+law. These are coherent control bits in a preparation,
+not labels supplied to the observer.
+
+\paragraph{The record.}
+Use nine qubits indexed by the cells of a three by
+three array with indices $0,1,2$. Let $R_h$ be the
+word with ones exactly in row $h$, and $C_h$ the
+word with ones exactly in column $h$. Set
+\[
+           M_0=\tfrac1{\sqrt3}\sum_h\ket{R_h},\qquad
+           M_1=\tfrac1{\sqrt3}\sum_h\ket{C_h}.
+\]
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(418,73)
+  \color{secondary}
+  \multiput(33,16)(13,0){3}{\multiput(0,0)(0,13){3}{\circle{6}}}
+  \multiput(99,16)(13,0){3}{\multiput(0,0)(0,13){3}{\circle{6}}}
+  \multiput(165,16)(13,0){3}{\multiput(0,0)(0,13){3}{\circle{6}}}
+  \multiput(227,16)(13,0){3}{\multiput(0,0)(0,13){3}{\circle{6}}}
+  \multiput(293,16)(13,0){3}{\multiput(0,0)(0,13){3}{\circle{6}}}
+  \multiput(359,16)(13,0){3}{\multiput(0,0)(0,13){3}{\circle{6}}}
+  \color{navy}
+  \put(112,62){\makebox(0,0){\small\sffamily Row record}}
+  \put(306,62){\makebox(0,0){\small\sffamily Column record}}
+  \put(79,29){\makebox(0,0){$+$}}
+  \put(145,29){\makebox(0,0){$+$}}
+  \put(273,29){\makebox(0,0){$+$}}
+  \put(339,29){\makebox(0,0){$+$}}
+  \color{accent}
+  \multiput(33,42)(13,0){3}{\circle*{7}}
+  \multiput(99,29)(13,0){3}{\circle*{7}}
+  \multiput(165,16)(13,0){3}{\circle*{7}}
+  \multiput(227,16)(0,13){3}{\circle*{7}}
+  \multiput(306,16)(0,13){3}{\circle*{7}}
+  \multiput(385,16)(0,13){3}{\circle*{7}}
+  \color{secondary}
+  \put(209,8){\line(0,1){60}}
+\end{picture}\par
+\small\color{secondary}
+Filled sites are ones. Both records are coherent superpositions.
+\end{minipage}
+\end{center}
+
+The two records are orthogonal. Every individual
+cell has the same occupation probability $1/3$ in
+both. Equal aggregate occupations of each cell
+between two lists imply that the difference in the
+number of column records is divisible by three.
+Indeed the differences $r_i,c_j$ of the counts
+of the individual words obey $r_i+c_j=0$ at every
+cell, hence all $c_j$ are the same integer.
+
+\paragraph{The local checks.}
+Let $D_u^{(r)}$ be the normalized uniform superposition
+of all binary words of weight $u$ on $r$ sites.
+For every adjacent pair of control bits use two
+triples, each in $D_{w_j}^{(3)}$ with
+\[
+                  w_j=1+2x_j-x_{j+1},\qquad 0\le j<m-1 .
+\]
+This weight identifies both bits.
+With $\zeta_s=-\imag s$ take the pure state
+\begin{equation}\label{chain}
+  \ket{\Psi_s}=\sum_x\sqrt{P(x)}\,\zeta_s^{x_0}
+       \ket{M_{x_0}}\otimes
+              \bigotimes_{j=0}^{m-2}
+                \ket{D_{w_j}^{(3)}}^{\otimes2}.
+\end{equation}
+It occupies $6m+3$ qubits. Take $B$ such chains with
+the same $s$. To join consecutive chains apply one
+controlled-$Z$ gate between the third qubits of a
+last triple of the left chain and a first triple of
+the right chain. Use different triples for different
+links at the same check if needed. Denote the resulting
+vectors by $\Psi_{s,B}$. This works also at $B=1$.
+
+\begin{theorem}[Exact first distinction on a line]\label{firstline}
+The states $\Psi_{s,B}$ for $s=\pm1$ are orthogonal
+conjugates, preparable on a line by a fixed finite
+gate set at bounded depth. Every nontrivial cut of
+either input has largest squared Schmidt coefficient
+at most $15/16$. For every $B\ge1$ and fixed
+$0<\lambda\le1$ the first distinction in
+\eqref{experiment} is exactly
+\[
+                          K=3\cdot 2^{m-1}.
+\]
+\end{theorem}
+
+\subsection{Preparation, spectra and entanglement}
+
+Prepare the $m$ controls in a product with amplitudes
+$\sqrt{P(x)}$, applying the phase at the first one.
+Produce the record conditioned on that bit and the
+check registers conditioned on the adjacent pairs.
+Even and odd edges can be processed in two layers of
+constant-size unitaries. Erase every control except
+the last by adding modulo two the test $w_j\ge2$
+computed on its first triple. Erase the last one
+using the parity rule $x_{m-1}=1-(w_{m-2}\bmod 2)$.
+These are reversible controlled gates with the data
+as controls. The auxiliary wires now factor as zeros.
+All modules have fixed size. Ordering the controls,
+their adjacent checks and the end record along a
+line, each module acts in a bounded interval. A
+fixed decomposition into two-qubit and one-qubit
+gates, with bounded local swaps and a constant
+number of disjoint layers of modules, suffices.
+The final interchain links have the same property.
+Only a finite repertoire independent of $m,B$ is
+used. No outcome is postselected in the preparation.
+
+Distinct control words have orthogonal images. The
+two alternatives are orthogonal since the first bit
+is fair and their phase ratio is $-1$. They are
+complex conjugates in the computational basis.
+Consequently their reductions on every subset are
+complex conjugates and have identical spectra.
+This continues to hold under any channel commuting
+with conjugation, in particular under depolarization
+and the averaging in \eqref{experiment}. In the
+latter case conjugated frames have the same Haar law.
+Partial transpose on any specified sites also commutes
+with conjugation, so those Hermitian spectra agree
+as well. The same marginal spectra before averaging
+hold even if the two inputs have different fixed local
+frames, since the physical noise is covariant.
+
+There is also a reason for equality on pure cuts
+independent of conjugacy. The sets of positions of
+disagreement between a row word and a column word
+intersect pairwise. For the same row or column use
+the remaining third cell, and for distinct rows
+and columns use the crossed corners. If neither
+side of a cut could separate rows from columns
+by its observed bits, there would be a pair of words
+agreeing on each side, hence two disjoint disagreement
+sets. Thus some side can apply the change of phase
+on the record by a diagonal unitary. Do this for
+every chain. The choice of side may depend on the
+cut, and the operations commute with the links.
+
+We check the entanglement gap. In what follows a
+local computational measurement on part of the system
+bounds the initial largest squared Schmidt coefficient
+above by the average of those in the branches. Indeed
+compare the input with any product across the cut,
+resolve their overlap into branches and use
+Cauchy--Schwarz on the probabilities of the product
+state. The same argument permits local projections
+and the trivial bound one on rejected branches.
+
+\begin{itemize}
+\item If a triple is split, measure all other qubits.
+Its duplicate fixes its weight. The remaining pure
+triple is a Dicke vector up to local phases, as all
+links out of it now contribute only one-site phases.
+With probability at least $1/2$ its weight is one or
+two, since this happens when the neighboring controls
+agree. Its top squared coefficient across the split
+is then $2/3$.
+\item If a record is split, measure all other qubits.
+The first check fixes the record type. Both sides see
+nonconstant patterns among the three equally weighted
+words. Their joint support cannot be Cartesian since
+three is prime. The coefficient matrix therefore has
+a two by two minor of modulus at least $1/3$. By the
+sum of squared minors, the reduced purity is at most
+$1-2/9$, so the largest eigenvalue is at most
+$\sqrt7/3$.
+\item Suppose all triples and records are whole but
+a chain is divided. Two registers across the cut
+share a control bit readable from either register:
+successive checks share a bit, duplicates share both
+and the record shares the first bit. Measuring that
+bit on the two sides gives perfectly agreeing binary
+outcomes with larger probability at most $3/4$.
+The squared classical fidelity with any product law
+is at most that probability by the operator norm of
+the diagonal square-root probability matrix. This
+bounds every squared product overlap.
+\item If only whole chains are separated, choose a
+crossing link and measure all sites except its two
+triples. With probability at least $1/4$ both weights
+are one or two. Conditional on the measurements
+these two triples are the product of their Dicke
+vectors acted on by the crossing controlled-$Z$, up
+to local phases. Each participating bit has occupation
+$1/3$ or $2/3$. Splitting each triple into the two
+components specified by this bit gives a two by two
+coefficient matrix with determinant of modulus $4/9$.
+Its largest squared singular value is
+$(9+\sqrt{17})/18$. The resulting gap is at least
+$(9-\sqrt{17})/72>1/16$.
+\end{itemize}
+This proves the preparation and cut claims.
+
+\subsection{The lower bound on first distinction}\label{nodifference}
+
+It suffices for the converse to average over a
+subgroup of the local frames. The full experiment
+is then obtained by further Haar rotations and noise.
+In each chain independently, average over the phases
+of all individual record cells and over one common
+diagonal phase on the three sites of each triple,
+with phases fixed across copies. The interchain
+gates commute with these operations and can be
+removed when comparing the subgroup averages.
+
+In a pair of surviving computational words of $k$
+copies let $d_j$ be the difference of the aggregate
+counts of ones of control $j$ in one chain. These
+bits are determined from the check weights. Equal
+total occupations on each triple imply
+\[
+                        2d_j-d_{j+1}=0 .
+\]
+The record enforces $3\mid d_0$. The ratio of the two
+hypotheses' phase factors on an entry is
+$(-1)^{\sum d_0}$ over the chains. If this ratio
+differs from one, in some chain $d_0$ is odd.
+Consequently $|d_{m-1}|\ge3\cdot2^{m-1}=K$.
+For $k<K$ the two averages are therefore identical.
+
+\subsection{An oriented permutation at the threshold}\label{chirality}
+
+A product of transpositions alone is a real symmetric
+matrix and cannot separate conjugate inputs by its
+expectation. We give one oriented permutation for
+which the imaginary part has a fixed nonzero sign.
+Work on one chain and use identity on all other sites
+and on the third bit of each triple. Thus the
+permutation commutes with the interchain gates.
+Any permutation of copies performed separately at
+each physical site commutes with the common local
+frames. We first work without noise.
+
+Group the $K$ copies into three lists of $2^{m-1}$.
+Within each list at check $j$, on the second physical
+site of \emph{each} of its two triples transpose
+slots $t$ and $t+2^j$ for $1\le t\le2^j$. On the
+record act only on the first slot of each list,
+indexing those slots by $0,1,2$. On cell $(i,j)$
+permute them by the transposition of $i,j$ (identity
+when $i=j$), with one exception. On $(0,1)$ take
+the cycle $0\to1\to2\to0$. Call these permutations
+$\pi_{ij}$, mapping an input position to its output
+position, and the full operation $P$.
+
+Every nonzero summand in
+$\langle\Psi_{s,1}|^{\otimes K}P|\Psi_{s,1}\rangle^{\otimes K}$
+corresponds to a pair of allowed words related by
+the permutation. The number of column records can
+change by zero or three in either direction by
+the record congruence, since only three slots are
+affected. In a transition from three rows to three
+columns, each row and each column must occur once.
+Writing $a_i$ for the input position of row $i$
+and $b_j$ for the output position of column $j$,
+the conditions are
+\[
+                  \pi_{ij}(a_i)=b_j\quad\text{for all }i,j .
+\]
+They hold at $a_i=i,b_j=j$. The reverse transition
+would require $\pi_{ij}(b_j)=a_i$. The diagonal
+first forces $a_i=b_i$. The unchanged transpositions
+with index 2 force
+$\{a_0,a_2\}=\{0,2\}$ and
+$\{a_1,a_2\}=\{1,2\}$, hence $a_i=i$. But then
+$\pi_{01}(1)=2\ne0$, impossible.
+
+For a concrete forward term set every input control
+to zero. In the output, in each list set control
+$j$ to one precisely in its first $2^j$ slots.
+At check $j$ the input weight is one throughout,
+while the output weight is two in the first $2^j$
+slots, zero in the next $2^j$, then one. In each
+duplicate triple use the words $100,010,100$ in
+those respective input segments. The stated swaps
+give the desired weights, and the first slots on
+the records realize the forward transition above.
+All other record words can be chosen the same in
+input and output. Every needed coefficient is
+nonzero.
+
+All summands with no change in record count are
+real. Those with a change have one common phase
+$\overline{\zeta_s}^{\,3}=-\imag s$ and positive
+magnitudes. Thus $(P-P^*)/(2\imag)$ distinguishes
+the two Haar averages. Covariance and linear invertibility of depolarization
+already imply a nonzero difference at positive
+retention. In fact the very same witness gives the
+exact value
+\begin{equation}\label{witness}
+   \Im\tr(P\,\Omega_{s,K})=-s\,\lambda^{4K+1}\,6^{3-2K}.
+\end{equation}
+
+To prove the value, first use $\lambda=1$.
+The five unchanged off-diagonal transpositions
+together with the diagonal entries also force the
+forward assignment to be the identity, by the
+index-2 argument. Thus the product of the three
+record amplitudes on each side contributes $1/27$.
+In each list the first bit changes from zero to one
+in slot 1 and stays fixed in every other slot.
+Inductively if control $j$ increases on the prefix
+of length $2^j$ and is unchanged elsewhere, the
+weight $w_j$ increases on that prefix by at least
+one. The swap can increase it by at most one.
+Hence the next control also increases there and
+the slots paired to the prefix must lose one unit
+of weight. The next control must therefore increase
+on those paired slots as well, and is unchanged
+elsewhere. This forces exactly the prefixes in
+the forward example.
+
+In one swapped pair of slots the weights change
+from $(1,1+2x)$ to $(2,2x)$ for an unchanged bit
+$x=0,1$. For a single triple the overlap is
+$2/\sqrt{27}$ in both cases, by counting the two
+choices of the unchanged bits at the first slot and
+the one choice at the other. The duplicate gives
+the factor $4/27$ per pair. There are $K-3$ pairs
+over all lists and checks. Unchanged controls sum
+to total probability one. The first control changes
+three times and each later control $j$ changes
+$3\cdot2^j$ times. Consequently the positive
+magnitude is
+\[
+       \frac1{27}\left(\frac12\right)^3
+         \left(\frac{\sqrt3}{4}\right)^{2(K-3)}
+         \left(\frac4{27}\right)^{K-3}=6^{3-2K}.
+\]
+
+For noise use the adjoint channel on the imaginary
+part of $P$. A two-slot swap $S$ becomes
+$\lambda^2 S+(1-\lambda^2)\Id/2$ by its Pauli
+expansion. The three-cycle minus its inverse has
+zero partial trace on deleting any one of the
+three slots, since both traces are the same swap.
+It is therefore multiplied by $\lambda^3$.
+All the other factors are self-adjoint. In this
+expansion only the term retaining every swap can
+contribute. Indeed each retained entry still
+preserves the aggregate occupations at every site.
+Imaginary contributions require a change by three
+records, so on the five off-diagonal record
+transpositions input and output positions are
+distinct by the diagonal constraints. Each such
+swap is indispensable. Every check swap in both
+duplicates is forced by the prefix induction, which
+also rules out omissions. There are $5+2(K-3)$
+transpositions. The multiplier is
+$\lambda^{3+2[5+2(K-3)]}=\lambda^{4K+1}$.
+This proves \eqref{witness} and
+Theorem~\ref{firstline}.
+\hfill$\square$
+
+\section{How many more copies are needed for a reliable decision?}\label{many}
+
+\begin{theorem}[Fixed-gate decision and amplification]\label{amplified}
+For the unamplified chain the optimal number of
+copies at fixed confidence is $\Theta_\lambda(K^2)$
+and the minimum trace distance between the noisy
+frame orbits is $\Theta_\lambda(1/K)$. With
+$B=K^2$ the noisy frame orbits have separation
+bounded away from zero, and the optimal number of
+copies is
+\[
+                \Theta_\lambda(K^2/\ln K)
+                         =\Theta_\lambda(N/\ln^2 N),
+          \qquad N=(6m+3)K^2 .
+\]
+The tests in these upper bounds use independent
+single-site measurements and polynomial classical
+processing. With known frames there is a bounded-site
+test with constant advantage already on one chain.
+\end{theorem}
+
+\paragraph{Lower bound at fixed confidence.}
+In one chain project the $k$-copy words onto those
+with last control count within $K/2$ of its mean,
+using a strict inequality. The discarded mass is
+at most $2\exp(-K^2/(2k))$ by the binomial bound.
+The projected density is identical between signs
+after the subgroup average, by Section~\ref{nodifference}.
+With normalized projection the trace distance to
+the initial pure vector is the square root of the
+discarded probability. If this bound is vacuous
+one may use trace distance one. Taking products
+prior to the common diagonal links and applying
+contractivity gives
+\begin{equation}\label{taillower}
+   \Dtr(\Omega_{+,k},\Omega_{-,k})\le
+                \min\{1,2\sqrt2\, B e^{-K^2/(4k)}\}.
+\end{equation}
+This proves both sample lower bounds.
+
+For one chain, a product of local diagonal rotations
+can bring the two pure states within $O(1/K)$.
+Apply to the first triple at check $j$ a phase
+$\pi/2^{j+1}$ per occupied site. The total phase
+is a constant plus $\pi x_0-\pi x_{m-1}/2^{m-1}$
+by telescoping. The first term depending on a bit
+accounts for the sign change. Only the small final
+term remains. Contraction gives the noisy upper
+bound on orbit separation.
+
+\subsection{Local correlations and one frame-independent angle}\label{read}
+
+Discard the third site of every triple, and in
+particular every site on which a link acts. This
+removes the links from the reduced state exactly,
+so all $B$ reduced chains are independent.
+Write a raising matrix as $\ket1\bra0$ and its
+adjoint as a lowering matrix. For the complex
+coefficients below we take the expectation of the
+\emph{adjoint} of the specified transition. Its phase
+then uses the output amplitude divided in phase by
+the input amplitude.
+
+\begin{itemize}
+\item For $j=0$ use three transitions indexed by
+$h=0,1,2$. Change the record from row $h$ to
+column $h$ by lowering its two row-only sites and
+raising the two column-only sites. Raise the first
+two sites in both triples of check zero.
+\item For $0<j<m-1$ choose $r=1,2$. Lower site $r$
+in both triples of check $j-1$ and raise the first
+two sites in both triples of check $j$.
+\item For $j=m-1$ use either $r=1,2$ and only the
+lowering instruction.
+\end{itemize}
+
+Such a transition between allowed words changes
+exactly bit $x_j$ from zero to one. Indeed the changes
+in all weights are the changes produced by that bit,
+and the weights determine all bits. More explicitly
+an alternative vector of changes would differ by
+multiples of $(1,2,\ldots,2^{m-1})$. At $j>0$
+the unchanged record fixes the first coordinate.
+At $j=0$ the two occupied row-only cells force the
+specified row and the output has the specified
+column. This also fixes the first change.
+
+Each changed triple has transition amplitude
+$1/\sqrt3$. For example raising two fixed sites
+maps weight zero to one particular weight-two
+word, or one particular weight-one word to the
+weight-three word. The lowering operation starts
+at weight one or three and has the same factor.
+The record contributes $1/3$. In the actual axes,
+the complex coefficients after noise are therefore
+\begin{equation}\label{ladder}
+  \mu_{0,h}=\zeta_s\lambda^8/18,\qquad
+  \mu_{j,r}=\sqrt{3}\lambda^6/36\ (0<j<m-1),\qquad
+  \mu_{m-1,r}=\sqrt{3}\lambda^2/12.
+\end{equation}
+Depolarization simply multiplies each traceless
+factor by $\lambda$. The first coefficient already
+gives the claimed calibrated test.
+
+All single-site Bloch vectors point along the
+transported $Z$ axis with a known signed coefficient.
+The record sites have coefficient $\lambda/3$,
+the first check $-\lambda/6$ and later checks
+$\lambda/6$. Indeed a site in a triple has occupation
+$\E w_j/3$, a record cell has occupation $1/3$,
+and the fixed total parity precludes single-site
+coherence. Thus after polar calibration we can
+choose arbitrary right-handed transverse axes.
+Each extra site angle contributes a phase to its
+raising factor and the opposite to its lowering
+factor. Use $\ph(z)=z/|z|$ at nonzero $z$ and
+$\ph(0)=1$. In these arbitrarily gauged coordinates
+the following product of the measured phases is
+unchanged:
+\begin{equation}\label{telescope}
+  H=\prod_{h=0}^2\ph(\mu_{0,h})
+     \prod_{j=1}^{m-1}
+         \left(\ph(\mu_{j,1})\ph(\mu_{j,2})\right)^{3\cdot2^{j-1}}
+                                     =\imag s.
+\end{equation}
+Every off-diagonal record cell is raised and lowered
+once. At check $j$ the total multiplicity raising
+each of the two sites of each duplicate is $3\cdot2^j$,
+the multiplicity lowering it at the next control.
+All frame angles cancel. The sum of the exponents
+over individual coefficients is $2K-3$.
+
+\paragraph{Orbit separation.}
+For two choices of frames and signs compare the
+reduced chains after the stated discard. If their
+trace distance is $\eta$, corresponding polar vectors
+differ by $O_\lambda(\eta)$. Orient each transverse
+pair of the second by minimal rotation from the
+first, when $\eta$ is small enough. The differences
+of the measured coefficients are $O_\lambda(\eta)$
+by the trace norm bound for an observable and a
+telescoping change of at most eight unit-norm factors.
+Their moduli have a positive lower bound at fixed
+$\lambda$. Thus the difference two in
+\eqref{telescope} is at most $C_\lambda K\eta$.
+Enlarging the constant covers larger $\eta$. This
+proves the matching one-chain orbit bound. On $B$
+chains the reduced root fidelity is at most
+$\exp(-c_\lambda B/K^2)$ by multiplicativity.
+Consequently the unreduced noisy orbit separation
+is at least $1-\exp(-c_\lambda B/K^2)$.
+
+\subsection{Reading the angle in fixed noise}
+
+Use the first half of the copies to estimate the
+signed local poles. Normalize the means of the signed
+Pauli vectors after correcting their known signs.
+The expected angular errors are $O_\lambda(k^{-1/2})$
+by the second moment and the fixed lower polarization.
+On the remaining $k_2$ copies estimate all transition
+coefficients using the nominal transverse axes just
+chosen. For each copy replace each one-site Pauli
+in a matrix expansion by three times the signed
+outcome on a matching setting and zero otherwise.
+Products on distinct sites are unbiased, including
+for entangled inputs. Each transition estimate per
+copy is bounded by an absolute constant because
+its support has size at most eight.
+
+Conditional on the calibration the empirical
+coefficient errors about their conditional means
+are $O(k^{-1/2})$ in expectation. Minimal rotation
+to true poles and the unit-phase inequality
+$|\ph(z)-\ph(v)|\le 2|z-v|/|v|$ for $v\ne0$ give
+expected absolute error $O_\lambda(K/\sqrt k)$ for
+the product in \eqref{telescope}, by telescoping.
+This proves the one-chain upper bound.
+
+For $B=K^2$ take $k=\lceil A K^2/\ln K\rceil$.
+The one-chain mean is now small, so a first-order
+bias estimate is needed. With failure probability
+$O(K^{-8})$ on one chain all polar errors are
+$O_\lambda(\sqrt{\ln K/k})$ by bounded concentration
+and a union bound. Under this calibration the
+conditional means differ from the true coefficients
+in minimally aligned bases by $O_\lambda(\ln K/k)$.
+Indeed the first-order change of each transverse
+factor is longitudinal. All transitions have an
+even number of transverse factors and the state
+has definite total parity before noise. Terms with
+exactly one longitudinal replacement vanish. The
+identity of that zero moment is preserved under
+the depolarizing channel.
+
+Write $\mu_a$ for a true coefficient in these aligned
+bases and $l_a$ for its exponent in \eqref{telescope}.
+For a single second-stage preparation let $X_a$ be the
+corresponding complex estimator. Put
+\[
+             V=\sum_a l_a\Im\big[(X_a-\E X_a)/\mu_a\big] .
+\]
+This is a proof variable with conditional mean zero
+and $|V|\le C_\lambda K$. No independence between
+different $X_a$ on the same copy is needed.
+The second-stage averages are simultaneously within
+$O(\sqrt{\ln K/k})$ of their expectations except
+with probability $O(K^{-8})$. Expand
+$\arg(1+x)=\Im x+O(|x|^2)$ there. The empirical
+product differs in expected modulus of the error
+from $\imag s\exp(\imag\overline V)$ by
+$O_\lambda(K\ln K/k+K^{-8})$, with $\overline V$
+the empirical mean. Conditional independence
+between copies gives
+\[
+         \E e^{\imag\overline V}
+             =\exp\left(-\frac{\Var V}{2k_2}
+                          +O_\lambda(K^3/k_2^2+K^4/k_2^3)\right).
+\]
+The remainder in the exponent tends to zero by the
+choice of $k$, using the third absolute moment and
+the Taylor series of the log. Choose $A$ large so
+the main factor is at least $K^{-1/4}$. The error
+$O_\lambda(K\ln K/k)$ is smaller in order. Even
+after averaging over the pilot, the signed imaginary
+mean is at least $K^{-1/4}/2$ for all large $K$.
+Take the sign of the sum of the imaginary parts on
+the independent chains. Concentration gives error
+tending to zero. Since $m$ is of order $\ln K$,
+the claimed powers of $N$ follow. This proves
+Theorem~\ref{amplified}.
+\hfill$\square$
+
+\section{A general construction from sparse integer equations}\label{general}
+
+The chain makes one count difference double at
+every step. To obtain the full linear decision
+cost we need two effects at once. A change of sign
+must require a large count at some site. It must
+also require a change on many sites with small
+occupation probabilities. We first give a way
+to implement integer constraints using a bounded-depth
+circuit.
+
+Let $x=(x_v)$ be independent bits with probabilities
+$0<p_v\le1/2$. Let $A$ be a sparse integer matrix
+with uniformly bounded row and column degrees,
+entries in $\{0,\pm1,\pm2\}$, and
+\begin{equation}\label{weights}
+          1\le w_c(x)=3+\sum_v A_{cv}x_v\le6
+                 \quad\text{for every }x\text{ and row }c .
+\end{equation}
+For a binary vector $h$ supported on fair bits and
+nonzero, use the state
+\begin{equation}\label{generalinput}
+   \sum_x\sqrt{P(x)}\,\zeta_s^{h\cdot x}
+           \bigotimes_v\ket{M_{x_v}}\otimes
+           \bigotimes_c\ket{D^{(18)}_{w_c(x)}} .
+\end{equation}
+Here $h\cdot x$ in the exponent is an ordinary
+integer sum. The two states are orthogonal because
+their relative phase is a nonconstant parity of
+independent fair bits. They are conjugates because
+all other amplitudes are real.
+
+Make the following final encoding on \emph{each}
+qubit in \eqref{generalinput}, with $q_0=1/8$:
+\begin{equation}\label{rails}
+           \ket0\longmapsto
+                \sqrt{q_0}\ket{01}+\sqrt{1-q_0}\ket{10},
+              \qquad \ket1\longmapsto\ket{11}.
+\end{equation}
+Apply controlled-$Z$ gates on the first sites of the
+pairs along a path visiting every pair once. Call
+the two resulting physical inputs $\rho_s$.
+All the bounded-size maps can be implemented with
+bounded-arity gates, or decomposed into a constant
+number of two-qubit and one-qubit gates per map.
+Indeed first prepare the control product and phases.
+Color checks that share a variable with different
+colors, using a bounded number by the degree
+assumptions. Write the Dicke vectors by controlled
+unitaries in these layers. Write the records and
+erase the control bits using the row versus column
+test. Apply the pair maps and the two layers of
+path gates. This gives bounded depth. The control
+bits here are coherent and initially independent.
+The checks constrain \emph{differences between words
+in the observation}, with no conditioning of the
+source on a classical codeword.
+
+\paragraph{Uniform cut bound.}
+Every site of \eqref{generalinput} has probability
+at most $1/3$ of being one by \eqref{weights} and
+the record construction. A cut splitting one encoded
+pair in \eqref{rails} has squared product overlap
+bounded by the largest squared singular value of the
+entrywise square root of that pair's classical
+two-site law. This follows by the computational
+measurement on both sides. If the probability of
+the original zero is $p_0\ge2/3$, the four probabilities
+are $0,p_0q_0,p_0(1-q_0),1-p_0$. The squared determinant
+of the square-root matrix is
+$p_0^2 q_0(1-q_0)\ge7/144$, a lower bound for the
+smaller squared singular value since their sum is one.
+
+If only whole pairs are separated, choose a crossing
+path edge. Locally project its two pairs onto weight
+one, measuring the other pairs in the computational
+basis. Success has probability at least $1/3$ by the
+union bound on original one bits. All successful
+branches on the two pairs are a controlled-$Z$ on
+two encoded zeros up to local phases, because a
+weight-one projection selects the original zero
+and every other neighboring gate has a measured
+endpoint. The squared determinant of their normalized
+two by two coefficient matrix is
+$4q_0^2(1-q_0)^2=49/1024$. The average gap bound
+of Section~\ref{onechain} gives gap at least
+$49/3072>1/64$. Real encoding preserves the exact
+conjugacy and hence all spectral assertions of
+Theorem~\ref{main}.
+
+\subsection{Integer relations and first distinction}\label{torus}
+
+For a vector $y$ of real angles write $|y_v|_{2\pi}$
+for the distance of its $v$th entry to $2\pi\mathbb Z$.
+Define
+\begin{align}
+  k_0&=\min\{\|t\|_\infty:t\in\mathbb Z^{\#\text{bits}},
+                        \ At=0,\ h\cdot t\text{ odd}\},\label{k0}\\
+  E_0&=\inf_\psi\sum_v p_v
+                       |\pi h_v+(A^{\mathsf T}\psi)_v|_{2\pi}^2 .
+                                                       \label{dual}
+\end{align}
+The variable $\psi$ ranges over one angle per row of
+$A$. An empty integer minimum is infinity.
+
+\begin{proposition}[A lattice test and its angular counterpart]\label{integerprop}
+The first distinction for the encoded states lies
+between $3k_0$ and $C k_0$, with no distinction if
+$k_0=\infty$. The noisy frame orbits satisfy
+\begin{equation}\label{dualbound}
+                        \Delta_\lambda\ge1-e^{-c_\lambda E_0}.
+\end{equation}
+The constants may depend on the uniform degree
+bounds and the gate decomposition. The lower bound
+holds also for arbitrarily small positive $p_v$.
+\end{proposition}
+
+\begin{proof}[Lower bound on first distinction]
+Giving both members of an encoded pair the same
+phase on one implements an arbitrary phase on
+the original bit up to an overall phase. The path
+gates commute with these operations. Average
+independently over individual original record cells
+and over common phases within each Dicke register.
+This is available as a subgroup of the physical
+averaging. Just as in Section~\ref{nodifference},
+surviving words have aggregate differences
+$d_v=3t_v$ on every variable, and equal aggregate
+weights in \eqref{weights} give $At=0$. Opposite
+signs require $h\cdot d$ odd. Then $h\cdot t$ is
+odd and $k\ge3\|t\|_\infty$. The full Haar average
+and noise are further channels.
+\end{proof}
+
+\subsection{Local measurements of the angles}\label{generalread}
+
+Trace out all first members of the pairs after
+the path gates. These gates have no effect on the
+remaining state. On each original site the resulting
+channel before depolarization acts by
+\[
+  \site0\mapsto(1-q_0)\site0+q_0\site1,\qquad
+  \site1\mapsto\site1,\qquad
+  \ket0\bra1\mapsto\sqrt{1-q_0}\ket0\bra1 .
+\]
+This identity holds also on entangled inputs by
+linearity. The reduced one-site densities of
+\eqref{generalinput} are diagonal. In the Dicke
+registers this follows from constant weight given
+the controls and orthogonality of their records.
+At a record site, different record words differ
+at more than one position, also between rows and
+columns. The retained Bloch lengths after noise
+are at least $\lambda/6$, with known positive
+orientations in the source axes.
+
+Use the adjoint convention of Section~\ref{read}.
+For each control $v$ take three transitions, changing
+row $j$ to column $j$ in its record for $j=0,1,2$.
+In each incident check $c$ raise its first
+$A_{cv}$ sites if this number is positive, and
+lower its first $-A_{cv}$ sites if it is negative.
+Call the resulting complex coefficients $m_{v,j}$.
+The untouched records force all other bits to
+coincide between the two words. Conditional on the
+other bits, each required Dicke matrix element is
+strictly positive. For example, raising $r$ specified
+sites takes a weight-$u$ vector to a vector with
+overlap
+\[
+                  \frac{\binom{18-r}{u}}
+                            {\sqrt{\binom{18}u\binom{18}{u+r}}}
+\]
+with weight $u+r$, and the reverse gives the
+lowering value. These are bounded below over the
+finitely many possibilities. All the control
+probabilities outside the toggle sum to one.
+The record factor is $1/3$, and noise and
+\eqref{rails} multiply every ladder by
+$\lambda\sqrt{1-q_0}$. In the actual axes the
+coefficients therefore have phase
+$\zeta_s^{h_v}$ and modulus at least
+$c_\lambda\sqrt{p_v}$.
+
+Also use the exchange transition raising site two
+and lowering site one of a check. Its coefficient
+in actual axes is positive and bounded below:
+the noiseless factor at weight $u$ is
+$u(18-u)/(18\cdot17)$. Thus it reads the difference
+of the two transverse site phases. Write $\varphi_{c,j}$
+for the extra phase acquired by a raising transition
+in the chosen gauge. The exchange has phase
+$e^{\imag(\varphi_{c,2}-\varphi_{c,1})}$ in that
+gauge. Correct each double raising by the conjugate
+exchange phase and each double lowering by the
+exchange phase. This replaces both contributions
+by the first site's phase with multiplicity two
+and the appropriate sign. In the product of the
+three corrected coefficients for $v$ the record
+phases cancel. Consequently its argument is
+\begin{equation}\label{measuredangles}
+          y_v=3h_v\arg\zeta_s+(A^{\mathsf T}\psi)_v
+                       \pmod{2\pi},\qquad \psi_c=3\varphi_{c,1}.
+\end{equation}
+The polar vectors and all transition and exchange
+coefficients needed for any $v$ are on a bounded
+patch. These patches have bounded overlap by the
+incidence assumptions.
+
+\begin{proof}[Proof of the orbit bound]
+For two candidates in arbitrary fixed frames,
+let $\delta_v$ be their trace distance on these
+patches. Choose transverse axes for the first candidate
+and carry them by minimal rotation to the second
+candidate's poles, consistently site by site.
+At a site in patch $v$ this costs $O_\lambda(\delta_v)$
+in operator norm, by the lower bound on Bloch
+lengths, with the trivial constant bound when
+$\delta_v$ is large. The measured coefficients
+therefore change by at most $C_\lambda\delta_v$
+in absolute value. By their modulus bounds the
+circular difference of the arguments in
+\eqref{measuredangles} is at most
+$C_\lambda\delta_v/\sqrt{p_v}$. The frame terms
+subtract as $A^{\mathsf T}$ times one common
+difference of check angles, and the sign terms
+subtract as $\pi h$ modulo $2\pi$.
+It follows that $E_0\le C_\lambda\sum_v\delta_v^2$.
+Lemma~\ref{reverse} and
+$\Dtr\ge1-\rF$ give \eqref{dualbound}.
+\end{proof}
+
+\subsection{Parallel evaluation of an invariant}\label{parallel}
+
+\begin{proof}[Conclusion of Proposition~\ref{integerprop}]
+Assume $k_0<\infty$ and fix a minimizing $t$.
+For each variable take the unnormalized product
+of its three coefficients and the indicated
+exchange corrections, using complex conjugates
+in place of divisions by phases. All exchanged
+moduli are positive, so this only adds positive
+real factors. Raise the product to power $|t_v|$,
+conjugating it first for $t_v<0$, and multiply
+over $v$. Its phase is
+\[
+             \exp(3\imag\arg\zeta_s\,h\cdot t)
+                           =(\imag s)^{h\cdot t}
+\]
+by \eqref{measuredangles}. The result is nonzero
+and its imaginary part changes sign.
+
+The transverse frames used to describe this quantity
+are unknown. We show that the same value is a
+polynomial in ordinary laboratory Pauli expectations.
+At each site the numbers of transverse factors of
+the two conjugate kinds agree. For the records this
+is the three-way cancellation. In a check, the
+exchange terms cancel the second-site imbalance
+and the first-site imbalance vanishes by $At=0$.
+With $n$ the local unit pole, a right-handed transverse
+pair $x,y$ and $w=x+\imag y$, each such pair of factors
+can be contracted using
+\[
+             w\overline w^{\mathsf T}
+                    =\Id-n n^{\mathsf T}+\imag[n]_\times ,
+           \qquad [n]_\times v=n\times v .
+\]
+This follows in the standard basis and then by
+rotation. The pole components are one-site Pauli
+means divided by the known positive Bloch length.
+Expanding the ladder operators and using this
+identity gives the desired ordinary polynomial.
+The scalar constants are the same in both hypotheses.
+
+The total degree of the polynomial could be large.
+What matters here is the number of copies needed
+to evaluate its expectation. Each term is a product
+of expectations of bounded-support Pauli strings.
+Each physical site is in at most $C k_0$ factors,
+including the extra pole terms. Indeed the number
+of incident patches and of coefficients per patch
+is bounded, each used at most $k_0$ times. Color
+the factors so any two whose backward cones overlap
+in either circuit have different colors. The degree
+of the conflict graph is $O(k_0)$ by bounded depth,
+bounded arity and the site multiplicity. For a fixed
+choice of frames, expectations of the factors in a
+color multiply exactly on one copy by the product
+input and disjoint cones. Thus every term is the
+expectation of an operator on $C k_0$ copies,
+padding unused colors by identity. Sum the operators
+with their coefficients and take the Hermitian
+imaginary part. This gives a common linear witness
+with distinct expectations after averaging the
+frames. Scaling a bounded Hermitian witness to a
+two-outcome measurement preserves nonzero
+distinction. This argument claims no useful lower
+bound on that first advantage.
+\end{proof}
+
+\section{Forcing a linear number of preparations}\label{coded}
+
+The task is to arrange three conditions. A sign-changing
+integer relation should have a large entry, touch many
+different rare controls and remain hard to remove
+by small continuous changes of basis. Two binary
+linear codes with different lengths will enforce
+these conditions. We include the existence argument.
+
+\subsection{Sparse parity constraints}
+
+Let $m\to\infty$, $n=4^m$, $l=mn$. All arithmetic
+in this subsection is over $\Ftwo$.
+Write $\wt$ for Hamming weight and use Hamming
+distance to a subspace. We need binary codes
+$C_1\subseteq\Ftwo^n$, $C_2\subseteq\Ftwo^l$, a
+vector $h\in\Ftwo^n$ and a matrix $P$ of size
+$n$ by $l$.
+
+\begin{lemma}[Two codes]\label{exist}
+For all sufficiently large $m$ these data can be
+chosen so that:
+\begin{enumerate}
+\item both codes have relative minimum distance at
+least some absolute $\delta_*>0$, with at most
+one check per sixteen coordinates on average,
+check degree at most 48 and column degree at most three,
+\item $\dist(h,C_1^\perp)\ge n/4$,
+\item row $i$ of $P$ is supported on its own group
+of $m$ coordinates in a partition of the $l$ positions,
+and for every $y$ with $\wt(y)\ge n/8$,
+\begin{equation}\label{spread}
+                \dist(P^{\mathsf T} y,C_2^\perp)\ge l/128 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For length $a$ equal to $n$ or $l$, match three
+sockets per bit uniformly at random to 48 per
+check, with $a/16$ checks. Repeated incidences
+cancel modulo two. For a set of $u$ bits to give a
+codeword, each check meets its sockets an even
+number of times. Thus at most $\lfloor3u/2\rfloor$
+checks are touched. For $1\le u\le\delta_*a$ with
+$\delta_*$ small enough, a union bound gives
+\[
+   \binom au\binom{a/16}{\lfloor3u/2\rfloor}
+      \left(\frac{\lfloor3u/2\rfloor}{a/16}\right)^{3u}
+                  \le (C\sqrt{u/a})^u .
+\]
+The ratio bounds the probability for sampling the
+sockets without replacement. The last inequality
+follows from $\binom ab\le(ea/b)^b$. Sum first
+over $u\le\sqrt a$ and then over the rest with
+$C\sqrt{\delta_*}<1/2$. The total tends to zero.
+Fix codes with the required distances.
+
+Each dual has dimension at most one sixteenth of
+its length. The binary entropy function $h_2$ obeys
+$h_2(1/4)+1/16<1$, so balls of radius $n/4$ around
+$C_1^\perp$ do not cover the cube for large $n$.
+Choose $h$ outside them. Choose independent uniform
+bits in the allowed positions of $P$. For a given
+$y$ of weight at least $n/8$, its transposed image
+is uniform on a coordinate set of size $j\ge l/8$
+and zero elsewhere. For each fixed dual vector,
+the probability of distance at most $l/128$ is
+at most $2^{-j(1-h_2(1/16))}$ by the binomial
+volume bound. A union bound over $2^n$ vectors
+and at most $2^{l/16}$ dual vectors succeeds since
+$(1-h_2(1/16))/8>1/16$ and $n/l\to0$.
+This proves the lemma.
+\end{proof}
+
+Use the linear system on variables $u,r$ with
+$n$ and $l$ coordinates
+\begin{equation}\label{binarycode}
+                   u\in C_1,\qquad r\in C_2,\qquad u=Pr .
+\end{equation}
+Express it by a parity matrix $M$ with row size at
+most three by evaluating each long parity as a tree
+of binary additions, using fresh intermediate bits
+$a$. Equations with at most three terms can be used
+directly. The number of additional bits and checks
+is $O(l)$ since total incidence is $O(l)$, and
+column degrees remain bounded. Solutions of $M$
+project exactly onto \eqref{binarycode}. The extensions
+are unique.
+
+\begin{lemma}[Weighted separation]\label{weightcode}
+Extend $h$ by zero on $r,a$. For every binary
+combination of parity rows, the vector
+$e=(h,0,0)+M^{\mathsf T}v$ satisfies
+\[
+      e_a\ne0\quad\text{or}\quad
+      \wt(e_u)\ge n/8\quad\text{or}\quad
+      \wt(e_r)\ge l/128 .
+\]
+In particular some solution has $h\cdot u$ odd,
+and every such solution has $\wt(r)\ge\delta_* l$.
+\end{lemma}
+
+\begin{proof}
+If $e_a=0$, the restricted row combination annihilates
+all solutions of \eqref{binarycode}. By linear duality
+it is a combination of the displayed original
+constraints. Thus
+\[
+         e_u=h+b+y,\qquad e_r=b'+P^{\mathsf T}y,
+                  \qquad b\in C_1^\perp,\quad b'\in C_2^\perp .
+\]
+If $\wt(e_u)<n/8$, then $\wt(y)\ge n/8$ and
+\eqref{spread} applies. Thus the extended $h$ is
+not in the row space of $M$. A vector in the kernel
+detects it by duality. In any detecting solution $u$
+is nonzero, hence $r$ is nonzero by $u=Pr$, and
+the distance of $C_2$ gives the last assertion.
+\end{proof}
+
+\subsection{Integer lifts and the angular cost}
+
+Return to the state construction of Section~\ref{general}.
+Use the columns of $M$ as controls, identifying
+$u_i=x_{i,0}$. Add $m$ controls $x_{i,1},\ldots,x_{i,m}$
+per root and a control $z_c$ for each parity row
+of $M$. Define the following \emph{integer} matrix
+$A$ by its action on a vector $t$ of control indices:
+\begin{align}
+     & 2t_{i,j}-t_{i,j+1} \qquad(0\le j<m),\label{intone}\\
+     & \sum_{v\in S_c}t_v-2t_{z_c}
+                   \qquad(S_c\text{ the support of row }c\text{ of }M).
+                                                        \label{inttwo}
+\end{align}
+The matrix satisfies \eqref{weights} and all
+degrees are bounded. Put probability $1/l$ on
+one for the $l$ rare controls $r$. Put probability
+$1/2$ on one for every other control. The sign
+vector is $h$ on the roots and zero elsewhere.
+The physical size is $N=\Theta(l)$, since $nm=l$.
+Only the initial rotations of the rare bits need
+depend on size among the elementary preparation
+modules. There are $l$ of these rotations.
+
+For a sign-changing integer relation $At=0$,
+reduction modulo two on $u,r,a$ gives a detecting
+solution of $M$. Some root coordinate is odd, so
+the last element of its doubling chain has absolute
+value at least $2^m$. Conversely choose a detecting
+binary solution from Lemma~\ref{weightcode}. Use
+its bits as integers, extend each chain by doubling
+and put $t_{z_c}=\frac12\sum_{v\in S_c}t_v$.
+These are integers because the row sums are even.
+Hence $k_0=2^m$ exactly. Proposition~\ref{integerprop}
+gives first distinction of order
+$2^m=\Theta(\sqrt{N/\ln N})$.
+
+We now check that the integer obstruction does not
+come at the expense of very close frame orbits.
+For any choice of check angles in \eqref{dual}, let
+$e_v$ be a least absolute real representative of
+$\pi h_v+(A^{\mathsf T}\psi)_v$. Let
+$E=\sum p_v e_v^2$. The symbol $\psi_c$ below
+refers only to rows \eqref{inttwo}. The entry
+on $z_c$ is $-2\psi_c$ modulo $2\pi$. Thus there
+are bits $v_c$ for which
+\[
+        \sum_c |\psi_c-\pi v_c|_{2\pi}^2\le C E .
+\]
+For each root form the sum of residual angles on
+its chain with weights $2^j$. The contributions of
+the doubling rows cancel modulo $2\pi$. Hence
+\[
+       \sum_{j=0}^m 2^j e_{i,j}
+          =\pi h_i+\sum_{c:\ i\in S_c}\psi_c
+                                   \pmod{2\pi}.
+\]
+Cauchy--Schwarz and $\sum 4^j\le 2n$ show that
+the sum of squared circular residuals on the right,
+weighted by $1/n$ per root, is at most $C E$.
+For the rare and intermediate bits there is no
+doubling chain. The analogous sums with weights
+$1/l$ and one are also bounded by $C E$. Replacing
+every $\psi_c$ by $\pi v_c$ changes the combined
+bound only by a constant factor, by the circular
+triangle inequality and bounded row and column
+degrees. Consequently for
+$b=(h,0,0)+M^{\mathsf T}v$ over $\Ftwo$,
+\begin{equation}\label{weighteddual}
+      \pi^2\left(\frac{\wt(b_u)}n+
+               \frac{\wt(b_r)}l+\wt(b_a)\right)\le C E .
+\end{equation}
+The left side is bounded below by $\pi^2/128$
+by Lemma~\ref{weightcode}. This proves $E_0\ge c>0$
+and a fixed positive noisy orbit separation at
+each fixed retention by \eqref{dualbound}.
+
+\subsection{Why many copies are necessary}\label{rare}
+
+We finish Theorem~\ref{main}. Use the diagonal
+subgroup from Proposition~\ref{integerprop}. On
+$k$ copies, project to the words with fewer than
+$\delta_* l/3$ ones in total among \emph{all} rare
+controls across all copies. For the subgroup
+comparison the projection can be made on the
+logical state \eqref{generalinput}. Each control is
+readable from its record in the computational basis.
+The pair encoding intertwines the subgroup action
+up to a global phase, as seen above. Thus the
+subgroup-averaged logical state can be mapped to
+the physical observation.
+
+Under the squared amplitudes, the count is
+$\operatorname{Bin}(kl,1/l)$ with mean $k$.
+When $k\le\delta_* l/10$ the discarded mass is
+at most $e^{-c l}$ by binomial concentration. In
+a retained pair of words a sign-changing entry
+would require $d=3t$, $At=0$ and $h\cdot t$ odd.
+The set of rare coordinates with $t_v$ odd would
+have size at least $\delta_* l$. At each such
+coordinate at least one of the two words contains
+a rare one. This contradicts the total count in
+the two retained words. Hence the projected states
+become identical under the subgroup average.
+As in \eqref{taillower}, trace distance of the
+actual observations is exponentially small in
+$l$ in this entire range.
+
+The preceding angular bound and Lemma~\ref{conelemma}
+give the matching $O_\lambda(N)$ upper bound for
+fixed confidence. Orthogonality, spectra and the
+cut gap were verified in Section~\ref{general}.
+This completes the proof.
+\hfill$\square$
+
+\paragraph{What is known to the observer?}
+The data $A,h$ are part of both circuit descriptions.
+The two codes in Lemma~\ref{exist} have been shown
+to exist by counting. One can search finite lists
+and check their distance and spreading properties,
+but no efficient deterministic selection algorithm
+is asserted. With calibrated axes, a single local
+coefficient on a root in the support of $h$ already
+has opposite phases and constant modulus. In fact
+one-copy calibrated noisy distance tends to one.
+There are at least $n/4$ such roots. Their bounded
+patches have bounded overlap, so Lemma~\ref{reverse}
+applies with a positive lower bound on each patch
+distance. Unknown independent frames change this
+decision problem substantially.
+
+\section{Learning a shallow state from noisy preparations}\label{tomography}
+
+For comparison, now the goal is to estimate one
+\emph{unknown} pure input $\rho$ to global trace
+distance at most $\epsilon$ with probability at
+least $2/3$. Copies of $\mathcal D_\lambda^{\otimes N}(\rho)$
+are provided. The target uses the actual preparation
+axes. There is no additional task of guessing an
+external label or separating a source from its
+basis choice. Ordinary fixed rotations can be
+included in $\rho$. Take $0<\epsilon\le1/16$.
+Assume bounded depth and arity throughout. For the
+lower bounds the class includes one layer of product
+preparations, or one layer of arbitrary two-qubit
+preparations as specified.
+
+\begin{theorem}[Known and unknown geometry]\label{learning}
+\begin{enumerate}
+\item On a specified bounded-degree graph with
+bounded-range gates, or with a fixed given wiring
+diagram, $O_\lambda(N/\epsilon^2)$ copies suffice.
+This order is necessary already for arbitrary
+product states. On a line of bounded local width
+the upper bound admits polynomial classical time
+in $N,1/\epsilon$ for fixed circuit parameters.
+\item With unknown unrestricted wiring,
+$O_\lambda(N\ln N/\epsilon^2)$ copies suffice for
+$N\ge2$. At any fixed $0<\lambda<1$ this order
+is necessary, already for states prepared on an
+unknown matching by a single layer of two-qubit
+gates.
+\end{enumerate}
+The upper estimates use single-site Pauli
+measurements. The lower estimates allow joint
+measurements.
+\end{theorem}
+
+\begin{proof}
+With a known geometry all possible cones in
+Lemma~\ref{conelemma} are contained in fixed balls
+of bounded size about the relevant site. For a
+fixed diagram the stated patches can be used
+directly. Minimize the sum of squared patch errors
+of the pre-noise Pauli estimates over the class.
+The same triangle and second-moment bound as in
+the binary comparison gives the first upper bound.
+One may throughout minimize squared Hilbert--Schmidt
+errors, since all patch dimensions are bounded.
+With no prior geometry estimate \emph{all} subsets
+of at most the fixed cone bound. There are polynomially
+many. Bounded concentration and a union bound give
+simultaneous trace norm accuracy
+$c\epsilon/\sqrt N$ using the second stated number
+of copies. Minimize the maximum local discrepancy.
+Apply Lemma~\ref{conelemma} on the patches specific
+to the true and fitted circuits. For $c$ small this
+gives the required global error. No search-time
+bound is needed here.
+
+\paragraph{Processing on a line.}
+Group the positions of a line into cells of fixed
+width. There are boundedly many gate parameters near
+each cell at fixed depth and range. Discretize each
+constant-size unitary in operator norm to mesh
+$c\epsilon/\sqrt N$. Such nets of polynomial size
+can be built, for example by rounding the entries to
+a sufficiently fine grid and projecting nonsingular
+matrices to their polar unitaries. Near a unitary
+the projection increases the rounding error by at
+most a constant factor. The allowed gate shapes in
+a bounded neighborhood are a finite list, including
+the option of identity. The nearest discretized
+circuit changes each reduced state by at most
+$C c\epsilon/\sqrt N$, by telescoping over that
+patch's backward cone. Hence the additional sum
+of squared errors is controlled at order
+$c^2\epsilon^2$. The prior sampling estimate with
+a sufficiently large constant, and $c$ sufficiently
+small, leave room for this error.
+
+For each choice of nearby gates compute the patch
+loss by simulating only its bounded backward cone.
+The sum to be minimized and the local consistency
+conditions for the wiring have fixed interaction
+range along the line. Moving from left to right,
+keep the best partial sum for each choice in the
+last fixed number of cells containing that range.
+When adding a cell include each loss whose rightmost
+cell was just assigned, and minimize over forgotten
+choices. This is exact dynamic programming on the
+net with polynomially many states and transitions.
+The construction uses ordinary unitary circuits on
+the given line. If specified returned auxiliary
+wires are used, one can pad the pure target and
+estimate it with known zeros on these wires, fit
+the full circuit without a return constraint on
+the net and discard the extra outputs at the end.
+Computations of local losses to additive
+$o(\epsilon^2/N)$ suffice. Equivalently one can
+count real arithmetic with the known value of
+$\lambda$.
+
+\paragraph{Product-state lower bound.}
+It suffices to prove this without noise. Use all
+independent sign choices on
+$\sqrt{1-t}\ket0\pm\sqrt t\ket1$, with
+$t=128\epsilon^2/N$. At Hamming distance $j$ the
+squared trace distance is
+$1-(1-2t)^{2j}\ge 1-e^{-4tj}$. If $j\ge N/40$
+this exceeds $4\epsilon^2$ in the stated range.
+On a successful estimate the nearest sign state
+in trace distance therefore differs in fewer than
+$N/40$ bits. The expected number of mistakes under
+uniform signs would be at most $N/3+N/40$.
+But even revealing all other signs, the trace
+distance for one bit from $k$ copies is at most
+$2\sqrt{kt}$. For $k\le1/(400t)$ the expected
+mistake count is at least $0.45N$, a contradiction.
+This proves the order lower bound.
+
+\paragraph{Unknown matching under nonzero noise.}
+Take $N$ even, or use one fewer site. From the
+perfect matchings choose a packing of size
+$\exp(\Omega(N\ln N))$ in which any two differ in
+at least $N/4$ edges of the first matching.
+Indeed the total count is
+$\exp((N/2)\ln N+O(N))$ by the double factorial.
+A ball of radius $N/4$ has at most
+$2^{N/2} N^{N/4+O(1)}$ possibilities by choosing
+the changed pairs and repairing their endpoints.
+Greedy deletion gives the claimed packing.
+
+On every matched pair put
+$\sqrt{1-t}\ket{00}+\sqrt t\ket{11}$, now with
+$t=64\epsilon^2/N$. In the computational basis,
+the event of exactly two ones on an edge present
+only in the first matching has combined probability
+at least $(N/4)t(1-t)^{N/2-1}$ in that state
+and zero in the other, summing over those edges.
+This lower bounds their squared pure trace distance
+by projecting away the absent support. It is
+greater than $4\epsilon^2$. Hence successful
+tomography decodes the packing.
+
+Use as a common reference the noisy all-zero state.
+On one matched pair write $P$ for the noisy pair and
+$Q$ for its reference. At fixed $\lambda<1$, $Q$ is
+faithful with inverse norm bounded independently of
+$N,\epsilon$, and $\|P-Q\|_1\le 2\sqrt t$. Thus the
+quantum relative entropy in nats satisfies
+\[
+  D(P\|Q)\le\ln\tr P^2 Q^{-1}
+       \le\tr (P-Q)^2 Q^{-1}\le C_\lambda t .
+\]
+For the first inequality diagonalize $P,Q$ separately
+and apply scalar Jensen to the log eigenvalue ratio
+with weights $p_i|\langle i,j\rangle|^2$, where
+$p_i$ are the eigenvalues of $P$ and the inner
+products compare the two eigenbases. The second
+follows by expanding the square under the trace.
+Additivity over matched pairs and copies bounds the
+mean relative entropy to the common reference by
+$C_\lambda k\epsilon^2$. After any measurement this
+still upper bounds mutual information with the
+uniform packing label by data processing and the
+classical relative-entropy chain rule. Fano's
+inequality for error at most $1/3$ requires
+$\Omega(N\ln N)$ nats. This proves the second lower
+bound.
+\end{proof}
+
+The logarithm in the second lower bound uses the
+faithfulness supplied by fixed nonzero noise.
+We do not infer it for the noiseless collective
+problem. Binary testing in Theorem~\ref{main} has
+both candidate circuits available and needs only
+one list of patches, even for nongeometric wiring.
+
+\section{Finite checks, precedents and open cases}\label{end}
+
+The program \texttt{shallow\_check.py} uses integers
+and rational numbers in the Python standard library.
+Run \texttt{python3 -I -S -B shallow\_check.py}
+with Python 3.11 or later.
+
+\begin{itemize}
+\item Directly expand 66,660 supported words across
+$m=2,\ldots,5$. Check normalization, orthogonality,
+polarizations and 32 ladder coefficients after
+dividing out the indicated square roots. The
+row-versus-column property is checked on all
+16,383 unordered nontrivial cuts at $m=2$.
+\item Contract the measurement at $6$, $12$ and $24$
+copies. For each size use retentions $1$, $1/2$, $2/3$
+and $4/5$. The calculation applies
+the adjoint local noise to the permutation matrices
+slot by slot. It sums all three-slot row and column
+assignments and propagates the two control words
+through each check using the Dicke overlaps.
+At $K=6$ and $\lambda=1$ the absolute value in
+\eqref{witness} is $1/10{,}077{,}696$.
+\item A small parity system uses four root bits and
+four groups of four bits. Impose even parity on
+each group and on the root string, and take each
+root to be the parity of the first three bits in
+its group. The check enumerates 2,048 admissible
+words, 512 dual combinations and 1,024 detecting
+integer lifts, including the exchange corrections.
+It also tests nine Dicke raising matrix elements
+and the six exchange coefficients. These are small
+examples of the algebra. The large codes in
+Lemma~\ref{exist} are justified by the counting
+proof.
+\item Verify the conditional marginal and
+off-diagonal identities of Lemma~\ref{conelemma}
+on 156 output sites in real circuits and the
+pairwise divergence control for nine noisy matching
+examples. The positive smoothing kernel is tested on
+84 scalar inputs by direct Fourier counts. These
+finite calculations give no independent
+proof of the all-circuit or asymptotic statements.
+\end{itemize}
+
+\paragraph{Scope of the proposed results.}
+We use existing local invariant methods
+\cite{grassl,turner}, local Pauli estimation
+\cite{shadows} and sparse parity-check ideas
+\cite{gallager}. Results on bounded gate complexity
+\cite{zhao} concern general learning. The efficient
+learning results in \cite{huang,landau} and the
+local reconstruction approach in \cite{wild} are
+also relevant comparisons. We do not claim priority
+for the linear dependence on gate count in an
+unrestricted tomography model. The distinctions
+investigated here include two \emph{given}
+preparations with a persistent unknown frame,
+a first exact distinction together with a worst-case
+reliability cost, and the sample price of losing
+the wiring diagram under physical noise.
+
+At least three questions remain. Is linear cost
+attainable with a fixed finite gate set and constant
+separated orbits on a line? What is the greatest
+possible \emph{first} distinguishing order at
+constant separation in bounded depth? Can one
+efficiently select and decode the two sparse codes
+with comparable simultaneous bounds? The examples
+prove a gap across every cut of the pure inputs.
+The gap is not a claim of genuine multipartite
+entanglement of the noisy frame average.
+
+\paragraph{Research record.}
+Willy Nilsson directed and coordinated the research.
+The independent ChatGPT research team under his
+direction in \cite{lab} supplied the motivating
+noisy-ring example, integer-count methods and the
+questions about stronger physical restrictions.
+ChatGPT/Codex developed the shallow circuits, the
+oriented permutation, the two-code construction,
+the light-cone comparison and the proofs and replay
+in this note. The results are proposed written
+arguments with finite checks. Expert review,
+priority and full formal verification remain open.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{lab} ChatGPT and collaborating research agents,
+directed by W. Nilsson.
+\emph{Crackpot Lab 005 and 006}, 14 December 2026.
+Research records on local frames, noise and the
+distinction between first and reliable detection.
+No private files are needed to check this note.
+\bibitem{grassl} M. Grassl, M. R\"otteler and T. Beth.
+\href{https://arxiv.org/abs/quant-ph/9712040}{\emph{Computing local invariants of qubit systems}}.
+arXiv quant-ph/9712040.
+\bibitem{turner} J. Turner.
+\href{https://arxiv.org/abs/1706.00634}{\emph{A new degree bound for local unitary and $n$-qubit SLOCC invariants}}.
+arXiv 1706.00634.
+\bibitem{orbit} A. S. Bandeira et al.
+\href{https://arxiv.org/abs/1712.10163}{\emph{Estimation under group actions: recovering orbits from invariants}}.
+arXiv 1712.10163.
+\bibitem{shadows} H.-Y. Huang, R. Kueng and J. Preskill.
+\href{https://arxiv.org/abs/2002.08953}{\emph{Predicting many properties of a quantum system from very few measurements}}.
+arXiv 2002.08953.
+\bibitem{zhao} H. Zhao, L. Lewis, I. Kannan, Y. Quek,
+H.-Y. Huang and M. C. Caro.
+\href{https://arxiv.org/abs/2310.19882}{\emph{Learning quantum states and unitaries of bounded gate complexity}}.
+PRX Quantum 5, 040306 (2024).
+\bibitem{huang} H.-Y. Huang et al.
+\href{https://arxiv.org/abs/2401.10095}{\emph{Learning shallow quantum circuits}}.
+arXiv 2401.10095.
+\bibitem{landau} Z. Landau and Y. Liu.
+\href{https://arxiv.org/abs/2410.23618}{\emph{Learning quantum states prepared by shallow circuits in polynomial time}}.
+arXiv 2410.23618.
+\bibitem{wild} Z. Liu and D. S. Wild.
+\href{https://arxiv.org/abs/2603.07037}{\emph{Efficiently learning global quantum channels with local tomography}}.
+arXiv 2603.07037.
+\bibitem{gallager} R. G. Gallager.
+\href{https://luca-giuzzi.unibs.it/Research/Coding/Files/Gallager.pdf}{\emph{Low-density parity-check codes}}.
+IRE Trans. Inf. Theory 8, 21--28 (1962).
+\bibitem{musco} C. Musco, C. Musco, L. Rosenblatt and A. V. Singh.
+\href{https://arxiv.org/abs/2408.12385}{\emph{Sharper bounds for Chebyshev moment matching, with applications}}.
+arXiv 2408.12385.
+\end{thebibliography}
+\end{document}

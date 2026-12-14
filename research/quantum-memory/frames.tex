@@ -122,6 +122,11 @@ local Haar frames. For noiseless qubits even full
 unknown site rotations give a sharp Poisson transition.
 In the diagonal model the law of the surviving sectors
 also gives an explicit quantum storage rate.
+At equal single-site frame lifetimes, independent
+resets can preserve a signal that common resets
+erase for every polynomial number of arrivals. A
+further separation uses two placements of the same
+clock groups, with conjugate averaged noise channels.
 \end{abstract}
 
 \section{Three questions}
@@ -148,6 +153,9 @@ Noisy cycle & The variance of an accumulated phase across all edges &
  \pageref{cycle}\\
 Ideal cycle & The random number and strengths of nearly ambiguous sectors &
  \pageref{critical}\\
+Common clock & The sum of evidence from intervals of random length & \pageref{clocklaw}\\
+Independent clocks & Occupied intervals and paths around changes of frame & \pageref{siteclocks}\\
+Equal-size groups & Whether synchronized sites are adjacent on the ring & \pageref{layouts}\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -1705,8 +1713,8 @@ in advance. This proves sufficiency.
 This theorem concerns the lifetime of the frame at the
 source. A larger receiver register cannot undo an average
 that has already removed all dependence on the sign.
-The argument does not cover independent renewal clocks
-at different sites or continuous rotations between arrivals.
+Section~\ref{independent} treats independent site clocks.
+We do not treat continuous rotations between arrivals.
 
 \section{Rare ambiguities in the ideal phase experiment}\label{critical}
 
@@ -2298,6 +2306,1602 @@ uniformity under arbitrarily long tensor products.
 In particular the coded rate \eqref{entropyrate}
 uses the actual diagonal experiment.
 
+\section{How much evidence survives a common random clock?}\label{randomexposure}
+
+Theorem~\ref{renewal} locates the boundary for
+polynomially many arrivals. At that boundary a further
+transition occurs. In one regime a large number of
+weak runs produces a predictable amount of evidence.
+In the other regime the amount remains random even
+in the limit. The receiver can learn this random
+quantity from the observations.
+
+Use the same unannounced common renewals as in
+Section~\ref{renew}. Keep the independent Haar
+rotations at different sites, now with no physical
+noise, and allow the phase $\theta$ of
+Section~\ref{critical}. Keep or omit the original
+links. Take $B\sim b_0 L^3$ for fixed $b_0>0$.
+Put
+\begin{equation}\label{clockpar}
+  \tau=\frac{cL^2}{(\ln L)^2},\qquad
+  \nu=\frac{L}{2\sqrt{\tau}},\qquad
+  \rho=\frac{1}{36c},\qquad p=\min(1,\rho)
+\end{equation}
+for fixed $c>0$. Define
+\[
+  w(x)=\frac{e^{-x}}{4\sqrt{\pi x}},\qquad
+  B w(x_0)=1,\qquad
+  g_L=\begin{cases}
+     B e^{-2\nu}/4,&c<1/36,\\
+     B e^{-2\nu}/8,&c=1/36,\\
+     \Gamma(1-\rho)e^{-\nu^2/x_0},&c>1/36 .
+  \end{cases}
+\]
+Here $\Gamma$ is the gamma function. A run of length
+$k$ has the parameter $B w(L^2/(4k))$ of
+Theorem~\ref{poisson}. We call the sum over runs its
+total exposure. This quantity is computable from
+their lengths alone.
+
+\begin{theorem}[A random intensity from hidden renewals]\label{clocklaw}
+For $T$ arrivals suppose $(T/\tau)g_L\to v\in(0,\infty)$.
+The limiting experiment first gives the observer a
+nonnegative real variable $Z$ with
+\begin{equation}\label{exposure}
+                     \E e^{-sZ}=e^{-v s^p}\quad(s\ge0).
+\end{equation}
+Conditional on $Z$ it gives the marked Poisson experiment
+of Theorem~\ref{poisson} with $\alpha=Z$. The comparison
+is by channels in both directions uniformly over $\theta$,
+with vanishing trace error as $L\to\infty$ followed by
+increase of the mark cutoff. No reset times are supplied.
+For $p=1$ the first variable is the constant $v$.
+For $p<1$ it has a positive stable law.
+
+In particular, for the two signs at equal prior
+probabilities the limiting trace distance is
+$\E\sqrt{1-A^2}$ where $A\in[0,1]$ is specified by
+\begin{equation}\label{clockmoments}
+                  \E A^q=e^{-v I_q^p}\qquad(q>0),
+\end{equation}
+with $I_q$ as in \eqref{momentlimit}. For every fixed
+target success $s_0\in(1/2,1)$ the minimum number of
+arrivals is asymptotic to $v_0\tau/g_L$, where $v_0$
+is the unique parameter giving distance $2s_0-1$.
+\end{theorem}
+
+For example, the orders of this minimum on the two
+sides are
+\[
+   \begin{cases}
+      L^{1/\sqrt c-1}(\ln L)^{-2},& c\le1/36,\\
+      L^{2+1/(12c)}(\ln L)^{-2+1/(72c)},& c>1/36 .
+   \end{cases}
+\]
+At equality the half factor in $g_L$ matters for the
+leading constant. These estimates concern the common
+clock and unit physical retention. Section~\ref{renew}
+still gives the polynomial feasibility criterion
+with fixed nonzero noise.
+
+\subsection{The sum over runs}\label{timesum}
+
+Let $K$ be a full geometric run length, so
+$\Pr(K\ge k)=e^{-(k-1)/\tau}$. For a fixed $s>0$
+we claim
+\begin{equation}\label{laplaceone}
+       \E\{1-\exp[-s B w(L^2/(4K))]\}\sim g_L s^p.
+\end{equation}
+For an exponential time with mean $\tau$ instead,
+change variable to $x=L^2/(4K)$. The integral is
+\begin{equation}\label{integralclock}
+   \int_0^\infty \frac{\nu^2}{x^2}e^{-\nu^2/x}
+                                 (1-e^{-s B w(x)})\,\dd x .
+\end{equation}
+Rounding this exponential time up gives the geometric
+law. In both calculations one can restrict $x$ to
+\begin{equation}\label{runband}
+                     \delta\ln L\le x\le C\ln L
+\end{equation}
+with error smaller than any prescribed inverse power
+of $L$ by taking $\delta$ small and $C$ large. At the
+low end use the exponential survival probability, at
+the high end the monotonicity of $w$ and
+$1-e^{-y}\le y$. On this band rounding changes $x$
+by $O((\ln L)^2/L^2)$ and $w$ by a factor $1+o(1)$.
+By concavity the same relative comparison holds after
+applying $1-e^{-sB w}$. Slight enlargement of the band
+absorbs endpoint rounding. All the quantities $g_L$
+are of inverse polynomial size up to logarithms since
+$x_0=3\ln L-\tfrac12\ln\ln L+O(1)$.
+
+For $c\le1/36$ set $x=\nu+\sqrt\nu\,z$ and write
+$R(y)=(1-e^{-y})/y$. Dividing \eqref{integralclock}
+on the band by $s B e^{-2\nu}/4$ gives the integral
+of
+\[
+     \frac1{\sqrt\pi}(\nu/x)^{5/2}
+                \exp(-\nu z^2/x)\, R(sB w(x))
+\]
+in $z$. The integrand is bounded by an integrable
+Gaussian times a constant, since $x/\nu$ stays
+between positive constants. For $c<1/36$ we have
+$(\nu-x_0)/\sqrt\nu\to+\infty$, so $R\to1$ at every
+fixed $z$. At equality $(\nu-x_0)/\sqrt\nu\to0$
+and $R\to\mathbf1_{\{z>0\}}$ away from zero. This
+proves \eqref{laplaceone} in these two cases. The
+calculation also gives a continuous interpolation
+if $c$ varies with $L$ so
+$(\nu-x_0)/\sqrt\nu\to y$ finite. The factor $1/4$
+is then multiplied by
+$\pi^{-1/2}\int_{-y}^\infty e^{-z^2}\,\dd z$.
+
+For $c>1/36$ write $x=x_0+y$. Divide the integrand
+of \eqref{integralclock} by $e^{-\nu^2/x_0}$.
+Its pointwise limit is
+\[
+                \rho e^{\rho y}(1-e^{-s e^{-y}}).
+\]
+On the band, concavity of $-\nu^2/x$ bounds the
+exponential ratio by $\exp[(\nu/x_0)^2 y]$, and
+$B w(x)=\sqrt{x_0/x}\,e^{-y}$. Since $(\nu/x_0)^2$
+stays in a compact subinterval of $(0,1)$, there
+is an integrable majorant on both half-lines.
+Substitution of $s e^{-y}$ and integration by parts
+give the integral $\Gamma(1-\rho)s^\rho$. This
+proves \eqref{laplaceone}.
+
+For $\lfloor T/\tau\rfloor$ independent full runs
+the Laplace transform of the sum of their exposures
+therefore converges to \eqref{exposure}. This also
+proves existence of the stated law by the continuity
+theorem for Laplace transforms. The count of runs
+in $T$ arrivals is one plus a binomial with parameters
+$T-1$ and $1-e^{-1/\tau}$, so its ratio to $T/\tau$
+converges to one in probability. Couple by the
+successive full geometric lengths. The exposure of
+the last censored run is bounded by that of its
+full run. With high probability the actual exposure
+is between the sums over $\lfloor(1-\epsilon)T/\tau\rfloor$
+and $\lceil(1+\epsilon)T/\tau\rceil$ full runs.
+Sandwich the Laplace transforms and send $\epsilon$
+to zero. This proves weak convergence of the exposure,
+without assuming independence of the count and lengths.
+
+Denote by $Z_L$ the sum restricted to the band
+\eqref{runband}. The number of arrivals is polynomial
+in $L$. Choose $\delta,C$ so that a longer run occurs
+with probability $o(1)$ and the sum of the $B w(x)$
+over all shorter runs is $o(1)$, even counting $T$
+of them. We can also arrange that the total trace
+error of replacing all shorter runs by their states
+at zero phase is $o(1)$. Indeed the proof of
+\eqref{cyclelower} works for any two phases by summing
+\emph{all} nonzero translates with coefficient at
+most two, giving a bound $O(B e^{-x})$ at large $x$.
+This also bounds the full Haar error by contractivity.
+In particular $Z_L$ has the same limit as the
+unrestricted sum.
+
+\subsection{Preserving the rare marks across many runs}\label{retained}
+
+\begin{proof}[Conclusion of Theorem~\ref{clocklaw}]
+First supply the classical clock. It is independent of
+the phase. Work at fixed $H$ and on $Z_L\le M$ for
+a fixed large $M$, losing at most its tail probability.
+Every use of the one-run estimates below is uniform
+on \eqref{runband}. Write $w=w(x)$ for a block in
+a run of length $k$, $x=L^2/(4k)$. In particular
+$w$ is bounded below by an inverse polynomial on the
+band. The number of blocks times the number of runs
+is at most polynomial.
+
+\paragraph{The diagonal experiment given the clock.}
+At any retained block, \eqref{locallaw}--\eqref{localratio}
+give on $|u|\le H$ a qubit mark with probability
+$O_H(w)$. Its subnormalized density and weight in
+total over these grid cells have trace norm error
+$o_H(w)$ from the grid version of \eqref{markstate}
+with intensity $2w\cosh(u/2)\,\dd u$. Indeed all
+relative errors are uniform on the band, and the
+probability of a noncentral count is $O(e^{-4x})=o(w)$.
+The error on a product from omitting weak marks
+outside $[-H,H]$ has limsup at most
+$C\sqrt M e^{-H/4}$, by summing the discarded
+probabilities $O(w e^{-H/2})$ from
+Section~\ref{critical} before taking the square root.
+Other fiber data can be restored by the same
+conditional sampling there. Product Poisson
+approximation costs $O_H(\sum_{\rm runs} B w^2)=o(1)$,
+since $B w\le M$ on each run and the sum of those
+quantities is at most $M$. Grid jitter or rounding
+costs $o_H(1)$ in total. The superposed intensity
+is exactly $2Z_L\cosh(u/2)\,\dd u$ in the continuous
+version. To separate it back into blocks use the
+weights $w/Z_L$ for the individual block occurrences
+and independent assignments, with no assignments at
+zero intensity.
+
+Thus the random intensity with clock supplied can
+simulate the physical model: sample a clock given
+$Z_L$, reconstruct the diagonal run states as just
+described, insert the links and draw fresh full
+rotations within each run. Include the short runs
+as specified in Section~\ref{timesum}. Finally discard
+the clock if required.
+
+\paragraph{Extracting marks without discarding all links.}
+The opposite direction needs extra care.
+Equation \eqref{linkprice} for a whole run need
+not be summable over the number of runs. We instead
+extract local marks and bound the probabilities of
+two marks within a short group of nearby blocks.
+
+For now use the true clock. On each run perform
+the polar calibration and projection of
+Theorem~\ref{haarpoisson} in every used block. Keep
+the first $k'=k-2m_0$ successes, outputting the empty
+symbol if there are too few. Use a fresh diagonal
+average and project the retained strings onto the
+symmetric count vectors before keeping a central
+pair. On failure of either projection return the empty
+symbol. Outside the bounded mark window likewise
+return the empty symbol. All these operations are
+local to a block and may use their own randomness.
+The calibration error bound of \eqref{pertphase}
+is valid also with links, since the polarization
+is unchanged. Choose its failure probability less
+than every required inverse polynomial by increasing
+the constant. We need the following two facts.
+
+\begin{enumerate}
+\item A single block contributes the same subnormalized
+marked qubit law up to $o_H(w)$ in trace norm.
+\item In any two distinct blocks of the same run the
+probability of retaining both marks is $O_H(w^2)$.
+\end{enumerate}
+
+Here is a direct proof. Condition on fixed frames
+and good calibration. On one or two chosen blocks
+the reduced state of each subsequent preparation is
+a mixture of pure states obtained from the unlinked
+input by diagonal phases of size $O(1/B)$ on its
+computational basis amplitudes. To see this, cancel
+gates supported entirely on the traced sites and
+condition on the neighboring computational bits in
+the trace. At most four incident gates remain,
+including any gate between the chosen blocks. The
+mixtures are independent between copies.
+
+In the estimated bases a vacuum or edge output
+amplitude, before normalization of the success branch,
+changes by a relative complex error $O(1/B)$.
+Indeed the absolute sum of the contributions to this
+amplitude is at most a constant times its modulus
+in the unlinked case, by the same diagonal-dominance
+estimate preceding \eqref{pertphase}. In two blocks
+the absolute sums multiply. Thus the bound holds
+also for every pair of accepted strings.
+
+For the first fact, condition on the exterior bits
+and success pattern. Each accepted copy differs in
+its normalized amplitudes from the unlinked accepted
+copy by relative $O(1/B)$. The failure rate remains
+$O(Le^2+1/B)$, so too few successes have probability
+smaller than any inverse polynomial. On the first
+$k'$ successes the relative error for every ordered
+word is $O(k/B)=o(1)$. In its symmetric count
+coefficient the unperturbed terms all have the same
+complex amplitude. Hence the same relative control
+holds after summation. The pointwise errors in each
+retained two-position vector therefore cost only
+$o(1)$ times its subnormalized mass. Apply
+\eqref{goodtransfer} and \eqref{pertphase} to those
+unlinked masses and amplitudes. This proves the
+first fact, including the negligible change of $w$
+and the grid from $k$ to $k'$.
+
+For the second fact we only need an upper bound.
+Dominate the mark projection by the diagonal event
+that the raw ordered successes have a central count
+in the bounded window, without the symmetry restriction.
+Let $J\subseteq\{1,2\}$ be the successful blocks of
+a particular copy. Write $p_J$ for the probability of
+this pattern in the unlinked product with the same
+axes, and $q_i$ for the individual conditional laws
+of the accepted basis outcome. For any specified
+outcomes $x_i$ of successful blocks the actual
+joint probability is at most
+\[
+                  (p_J+C/B)\prod_{i\in J}q_i(x_i).
+\]
+For two successes this follows from the amplitude
+bound. For just one use the marginal upper bound
+minus the sum of the two-success lower bounds, all
+with the same relative precision. For neither use
+the one-copy trace distance bound $O(1/B)$ on these
+two blocks from the incident gates. These are
+absolute errors on pattern weights, so a rare
+failure probability is never used as a divisor.
+Across the $k$ copies the product comparison has
+total normalizing factor at most
+$(1+4C/B)^k=1+o(1)$. In the dominating law, conditional
+on patterns, the first $k'$ successes in the two
+blocks are independent samples from their respective
+$q_i$, even if the successful times differ. Each
+diagonal count event has probability $O_H(w)$ by
+\eqref{goodtransfer}. This proves the second fact
+after averaging, including over any calibration
+failure with probability $o(w^2)$.
+
+\paragraph{A product comparison on groups.}
+Use groups of $\lfloor\sqrt B\rfloor$ consecutive
+blocks separated by two unused blocks, ignoring a
+possible final incomplete group. We may also omit
+$O((\ln L)^2)$ blocks for the clock below. The
+fraction discarded is $o(1)$, costing $o_H(1)$ in
+the bounded total intensity. Different groups are
+independent by the enlarged-support argument of
+Section~\ref{readout}, and different runs are
+independent given the clock.
+
+In one group of $g$ blocks compare the joint output
+with the product of its marginals. Both write a
+classical presence flag at each block and attach
+a qubit only on presence. The trace norm difference
+is $O_H(g^2 w^2)$. Indeed in either law the probability
+of two or more marks is at most the sum of pair
+probabilities. The subnormalized qubit attached to a
+specified singleton differs from its full marked
+marginal by a positive subtraction, of trace at most
+the sum of the pair probabilities involving that
+site. The empty event is controlled by normalization.
+This proves the claim without any assumption of
+separability on multiple marks. The total cost
+over groups and runs is at most
+\[
+   C_H\sum_{\rm runs} B\lfloor\sqrt B\rfloor w^2
+                           \le C_H M^2/\sqrt B .
+\]
+The remaining single-block replacements cost
+$\sum_{\rm runs}B\,o_H(w)=o_H(1)$ at fixed $M$.
+This proves the required forward comparison.
+
+\paragraph{Removing the clock and taking the limit.}
+Reserve $\lceil(\ln L)^2\rceil$ blocks and use the
+monitor in Theorem~\ref{renewal}. It can be measured
+as the arrivals come in while the comparison systems
+are stored. Its probability of any erroneous boundary
+is $o(1)$ even after the union bound over polynomial
+$T$. The channel using the estimated boundaries
+agrees with the true-boundary protocol on correct
+outcomes and costs at most this error in trace distance.
+This reasoning averages over the monitor outcomes,
+without conditioning the remaining measurements on
+the monitor's success.
+
+Finally couple $Z_L$ to $Z$ by the quantiles of
+their laws. Weak convergence permits this coupling
+with $|Z_L-Z|\to0$ in probability. Use the conditional
+coupling kernels in either direction on the classical
+record. At a fixed cutoff $H$ the intensity difference
+in total variation of the mean measures is bounded
+by $C_H|Z_L-Z|$ and the mark states at a matched
+point are identical. Coupling the Poisson processes
+therefore costs $o(1)$ in mean at fixed $H$.
+Tightness lets one first bound the probability of
+$Z_L>M$ by an arbitrarily small number, then increase
+$H$ for that $M$ and take $L$ large.
+
+Conditioning the sign overlap formula of
+Theorem~\ref{poisson} on $Z$ gives
+\eqref{clockmoments}. The distance formula follows
+by the orthogonal classical flags. Its limiting value
+is continuous and strictly increasing from zero to
+one in $v$. Indeed one may take $Z=v^{1/p} Z_1$
+with $Z_1$ finite and strictly positive almost surely
+by \eqref{exposure}. Conditional on $Z_1$, larger
+intensity adds independent points with overlap
+product strictly between zero and one, so the distance
+increases strictly. Continuity and the endpoint
+limits follow from the moments on $[0,1]$.
+Bracketing the target by two fixed values of $v$
+and using monotonicity in arrivals proves the sample
+equivalent.
+\end{proof}
+
+\section{When sites reset independently}\label{independent}
+
+Change only the clock. At each time boundary and
+each physical site, independently over sites and
+time, keep that site's frame with probability
+$e^{-1/\tau}$ and otherwise draw a fresh Haar rotation.
+Initially the frames are independent Haar. The times
+and the frames are hidden. We use the sign source
+of Theorem~\ref{noisy}, fixed $0<\lambda\le1$,
+$B\sim b_0 L^3$ for $b_0>0$, and allow the links.
+Each site has exactly the same marginal frame process
+as with common resets.
+
+\begin{theorem}[Independent site clocks]\label{siteclocks}
+There is an absolute $c_*>0$ with the following
+properties for large even $L$.
+\begin{enumerate}
+\item If $\tau\le c_*L$, every polynomial number
+of arrivals has vanishing trace distance between the
+two hypotheses, even if all reset times are supplied.
+\item If $\tau\ge L(\ln L)^{20}$, order $L^2/\ln L$
+arrivals suffice for error tending to zero. The
+protocol uses predetermined random single-qubit
+Pauli settings and polynomially many classical
+arithmetic operations. This order of arrivals is
+necessary for any fixed advantage over chance.
+\end{enumerate}
+\end{theorem}
+
+For example, at lifetime $L^{3/2}$ simultaneous
+resets rule out every polynomial budget by
+Theorem~\ref{renewal}. Independent resets at that
+same lifetime permit the optimal order for a frame
+that never changes. Thus the dependence structure
+of the clock can decide feasibility. The theorem
+locates the exponent of the required lifetime at
+one. It does not settle the logarithmic gap or a
+best constant.
+
+The proof uses the contrasting roles of paths in a
+graph of occupied intervals and paths in a grid of
+measurements. Related methods include group
+synchronization on grids \cite{sync} and unwrapping
+phases by correcting integer discrepancies around
+faces \cite{unwrap}. Here we seek the phase around
+the entire cylinder. We need neither the individual
+site angles nor a global choice of the unknown bases.
+
+\paragraph{A reversal at first distinction.}
+Both clocks have first distinction exactly $q=L/2$.
+Fewer copies cannot suffice by the persistent lower
+bound. Use the odd-vertex loop of Section~\ref{cycle}
+in chronological order, measuring each of its $q$
+pair factors on a separate arrival. At a given
+vertex the two incident frame matrices cancel if
+the frame is unchanged between its two appearances.
+Otherwise their contraction averages to zero by
+independence and vanishing Haar first moment. Thus
+the difference of the expected loop statistics under
+the two signs is
+\[
+  4(\lambda^2/L)^q
+       \begin{cases}
+           e^{-(q-1)/\tau},&\text{common resets},\\
+           e^{-2(q-1)/\tau},&\text{independent site resets}.
+       \end{cases}
+\]
+For the latter, $q-1$ sites require one stable step
+each and the last requires $q-1$. Thus this first
+witness is actually \emph{weaker} with independent
+clocks at the very lifetime where reliable inference
+is possible only with those clocks. This is a
+comparison of the stated witness, without claiming
+that it maximizes first-order trace distance.
+
+\subsection{The obstruction from occupied intervals}\label{sitelower}
+
+\begin{proof}[Proof of the lower bounds]
+The persistent experiment can simulate any schedule
+by adding relative Haar rotations at the appropriate
+sites and arrivals. Equivalently, on each new interval
+multiply the original site frame by an independent
+Haar rotation. This gives independent frames on the
+successive intervals. Thus Theorem~\ref{noisy} supplies
+the sample lower bound also here.
+
+Reveal all clocks. We may consider just diagonal
+phase averaging on each interval of constant frame.
+The independent Haar rotations and the covariant
+noise are further channels. The link gates commute
+with the phase averages and are common to both signs,
+so they have no effect on the diagonal trace distance.
+
+Within a block, a basis word of $T$ preparations
+is generated by drawing vacuum with probability $1/2$
+or each of the $L$ edges with probability $1/(2L)$
+independently at every arrival, when computing squared
+amplitudes. Independent diagonal averaging separates
+the words into sectors specified by the total numbers
+of excitations at each site in each of its constant
+intervals. Call an interval occupied if its number is
+positive. On these vertices draw an edge between
+neighboring physical sites whenever their two occupied
+intervals overlap in time. Every edge used by any word
+in the sector has both ends joined in this graph.
+
+Suppose each component misses at least one of the
+$L$ site indices. On the remaining arc of physical
+sites assign phases to successive indices whose
+neighbor sums are zero except for $\pi$ on the edge
+whose sign changes, when present. This is possible
+by successive substitution since a site is missing.
+Use this assignment separately in each component and
+give every interval there the phase of its index.
+The sign change on a word is then exactly the product
+of its occupied-site phase factors with the prescribed
+multiplicities. This is constant on the sector, so the
+conditional rays agree. Thus the trace distance in
+one block is bounded above by the probability of a
+component projecting onto all physical sites.
+
+To bound that probability, form a graph with one vertex
+per nonvacuum event $(t,j)$, meaning edge $j$ was
+drawn at time $t$. Join events if any of their endpoint
+intervals coincide or are adjacent in the occupied
+interval graph. A component projecting onto the ring
+must contain events at opposite sides, since every
+occupied interval contains an event. In one step the
+edge index changes by at most two around the ring.
+Thus for all large $L$ the event graph contains an
+induced path of $r=\lfloor L/6\rfloor$ distinct vertices:
+take a prefix of a shortest path between the distant
+events. No two nonconsecutive vertices of this path
+can be joined.
+
+Fix its ordered events, necessarily at distinct
+times. Their probability as draws is $(2L)^{-r}$.
+For two successive times at distance $h$, some
+endpoint interval must extend toward the other time
+by at least $\lfloor h/2\rfloor$ boundaries. This
+follows from intersection of the intervals or equality.
+There are at most four choices of the extending endpoint.
+For a fixed selection of these witnesses, each forced
+no-reset boundary at a site is counted at most four
+times on the induced-path event. Indeed the extending
+events using it have a common interval at that site,
+so they are pairwise joined, hence at most two in an
+induced path. Each can witness at most two steps.
+If the proposed segments violate this condition,
+the induced-path event is impossible. Otherwise
+independence of the site clocks gives the bound
+\[
+             4^{r-1}\prod_{\rm steps}
+                             \exp[-\lfloor h/2\rfloor/(4\tau)] .
+\]
+There are at most $LT$ first choices, at most five
+next spatial indices and at most two directions for
+each $h\ge1$. Since
+$\sum_{h\ge1}2e^{-\lfloor h/2\rfloor/(4\tau)}
+\le C(1+\tau)$, a union bound over all blocks is
+\[
+                       BT\left(\frac{C'(1+\tau)}{L}\right)^{r-1}.
+\]
+It vanishes for every polynomial $T$ if $c_*$ is
+sufficiently small. This proves part one.
+\end{proof}
+
+\subsection{What can be certified from local data?}\label{sitescreen}
+
+For the achievability proof take
+\begin{equation}\label{sitepars}
+  R=\lceil\ln L\rceil,\quad
+  m=\lceil L R^{10}\rceil,\quad
+  T=\lceil A L^2/\ln L\rceil,\qquad h=\lfloor T/m\rfloor
+\end{equation}
+with a sufficiently large fixed $A$. In particular
+$h$ grows faster than every power of $\ln L$.
+Discard incomplete bins of $m$ arrivals. By
+\eqref{linkprice} we can work with independent
+unlinked blocks at $o(1)$ cost for the \emph{whole}
+experiment. The bound holds also after the clock
+mixture by contractivity. All subsequent estimates
+up to the last sign decision concern one block.
+Constants in estimates can be taken independent of
+fixed $A\ge1$ for sufficiently large $L$ depending
+on $A$.
+
+Use independent uniform laboratory Pauli settings
+at all sites and arrivals. Make the cylinder grid
+with columns $i\in\mathbb Z/L\mathbb Z$ for sites and
+rows $1\le t\le h$ for time bins. Call a reset at a
+site a seed in the bin containing the last arrival
+before that reset, including at a boundary to the
+next bin. With probability $1-O(L^{-10})$ the
+following hold:
+\begin{enumerate}
+\item Every square of radius $C_0R^2$ in grid steps
+contains at most $R$ seeds, counted with multiplicity,
+for any sufficiently large fixed constant $C_0$ used
+below.
+\item The total number of seeds is at most $C Lh/R^{10}$.
+\end{enumerate}
+Indeed the per-bin mean at one site is at most
+$m/\tau\le 2/R^{10}$. A square has mean $O(R^{-6})$
+and a binomial tail above $R$ smaller than every
+inverse polynomial. Apply a union bound. The second
+estimate is the binomial upper tail with a fixed
+multiple of the bound on the total mean.
+
+Split each bin into $R+1$ subintervals of nearly
+equal lengths. Reserve the first quarter of each
+for preliminary estimates and all remaining times
+for an independent calculation conditional on the
+frames and clocks. At each site record the empirical
+Bloch vector in each preliminary part and at each
+horizontal edge the empirical real $3$ by $3$ Pauli
+correlation matrix. The individual samples are three
+times the signed direction and the outer product of
+two such samples. Even when frames change within a
+part they estimate the corresponding averages.
+Put
+\begin{equation}\label{screenaccuracy}
+   a=C_\lambda\sqrt{R\ln L/m}=O_\lambda(1/(\sqrt L R^4)),
+       \qquad \delta=R\sqrt L\,a=O_\lambda(R^{-3}).
+\end{equation}
+All preliminary errors are at most $a$ in Euclidean
+or Hilbert--Schmidt norm except with probability
+$O(L^{-10})$, by bounded concentration conditional on
+the actual frames. We choose the constant in $a$
+large enough throughout.
+
+For $2\le t\le h-1$ declare vertex $(i,t)$ usable
+if the following comparison passes. For every site
+and bond in the spatial interval of radius $R+3$
+about $i$, compare the estimates of each given
+quantity over all subintervals of bins $t-1,t,t+1$.
+Require pairwise distances at most $2a$ for that
+quantity. A failure requires a seed in the tested
+region on the event above. Thus each seed accounts
+for at most $C R$ unusable vertices. Usability is
+computed from the preliminary data alone.
+
+At every usable vertex take the unit direction of its
+first local Bloch estimate in that bin as nominal pole,
+and complete it arbitrarily to a right-handed basis.
+Use the complex transverse vector $w=x+\mathrm i y$
+in this basis. In a stable subinterval the true
+polarization is $\lambda(1-2/L)$ in the transmitted
+pole direction. Hence, at that site, every actual
+pole in a subinterval stable there in the tested
+bins is within $O_\lambda(a)$ of the nominal one.
+The seed bound ensures that in any given bin there
+is a subinterval stable simultaneously on a spatial
+interval of radius $4R+20$ about any prescribed site:
+there are $R+1$ choices and at most $R$ resets in
+the box. For the proof only, take one such representative
+subinterval at each usable vertex.
+
+\paragraph{The angles to be estimated.}
+Minimally rotate the nominal basis to the true pole
+at the representative time. Its complex transverse
+vector is the true transported complex vector times
+$e^{\mathrm i g_{i,t}}$ for a site angle $g_{i,t}$.
+Write $\psi_{i,t}=(-1)^i g_{i,t}$. Orient horizontal
+edges to the right and vertical edges toward increasing
+time. The ideal directed angles are
+\begin{align}
+  y^*_{(i,t),(i+1,t)}
+       &=\psi_{i,t}-\psi_{i+1,t}
+                           +\mathbf1_{\{i=0\}}\arg b,\label{flath}\\
+  y^*_{(i,t),(i,t+1)}
+       &=\psi_{i,t}-\psi_{i,t+1} .\label{flatv}
+\end{align}
+Reverse an edge by negating its angle. A contractible
+loop has ideal sum zero, and a loop winding once to the
+right has ideal sum $\arg b$ modulo $2\pi$.
+
+For a usable horizontal edge estimate its unit complex
+coefficient by taking the phase of
+\[
+     \frac{\sqrt L}{2\lambda^2}\,
+          w_{i,t}^{\mathsf T}\widehat T_{i,t}\,w_{i+1,t},
+\]
+using its preliminary pair estimate in the first
+subinterval. Call the resulting unit number $c_{i,t}$
+\emph{before} alternating conjugation. For a usable
+vertical edge take the phase relating its two nominal
+complex vectors after the first is minimally rotated
+to the second pole. More explicitly if this rotation
+is $U$, take the argument of
+$(U w_{i,t})^{\mathsf T}\overline{w_{i,t+1}}/2$,
+multiplied by $(-1)^i$. All unspecified choices on
+singular inputs may be made by a fixed convention.
+
+\begin{lemma}[Accuracy on usable vertices]\label{liftangles}
+On the stated seed and preliminary accuracy events,
+the argument of $c_{i,t}$ multiplied by $(-1)^i$
+and the vertical estimates are within $O_\lambda(\delta)$
+of \eqref{flath} and \eqref{flatv} on the circle.
+A vertical edge with a constant actual frame through
+both bins has error $O_\lambda(a^2)$.
+
+Except on an additional event of probability
+$O(L^{-10})$, at most $C h/R^5$ usable edges of
+either orientation have a change at an endpoint
+in their own bin for a horizontal edge, or in the
+two bins including the joining boundary for a
+vertical edge.
+\end{lemma}
+
+\begin{proof}
+First compare two stable subintervals in the tested
+region of one usable vertex, both stable throughout
+the spatial radius $R+3$. For that comparison one
+may use any fixed nominal transverse basis at each
+of these sites with pole within $O_\lambda(a)$ of
+both true poles. Such bases exist by the preliminary
+comparisons, even for sites whose own vertex is not
+declared usable. At the central site use its actual
+nominal choice. The true two-site correlation tensors
+at the two times differ by at most $4a$ on each
+tested bond. For each of the two stable intervals,
+after the minimal rotation to true poles, the
+normalized complex coefficient on a bond is
+$s_j\exp(\mathrm i(g_j+g_{j+1}))$ in the notation
+for the chosen bases, by the coherence calculation
+of Section~\ref{readout}. Using the original nominal
+vectors instead incurs error $O_\lambda(\sqrt L\,a^2)$
+by parity. Thus the two sums of site angles on each
+bond differ by at most $C_\lambda\sqrt L\,a$ modulo
+$2\pi$.
+
+Among $R+1$ successive sites starting at the central
+one there is a site without any reset between the two
+times, since the total number in the box is at most
+$R$. At this site the two angles in the fixed comparison
+basis agree exactly. Solving for the neighboring
+angles along the short path to the center bounds
+the difference of the two central angles by
+$O_\lambda(R\sqrt L\,a)$. This is an existence
+argument. The receiver need not know the site without
+a reset.
+
+For horizontal neighbors their two representative
+times satisfy the spatial stability requirement for
+both such comparisons. Compute the preliminary
+coefficient first using the true pair at one
+representative time. The preliminary estimate differs
+by $O_\lambda(\sqrt L\,a)$ after normalization.
+The comparison just proved permits using each
+endpoint's own representative time, giving the
+horizontal estimate.
+
+For vertical neighbors let $n,n'$ be their nominal
+poles and $p'$ the true pole at the second representative
+time. All three are within $O_\lambda(a)$ by the
+screen. For the minimal rotations $U(u,v)$ from $u$
+to $v$,
+\[
+ U(n',p')U(n,n')=U(n,p')+O_\lambda(a^2).
+\]
+Indeed the linear term in the rotation matrix is the
+skew matrix of $u\times v$ and the difference of the
+two linear terms on the two sides sums to
+$O_\lambda(a^2)$. This proves the vertical estimate
+if the actual frame is constant. Otherwise compare
+the two actual angles in the first nominal basis by
+the short path estimate, then change to the second
+nominal basis at cost given by the measured vertical
+angle and the $O_\lambda(a^2)$ remainder. This gives
+the stated uniform accuracy.
+
+For the counting assertion consider a usable site
+with a reset during its bin or immediately after it.
+Choose, by the clocks alone, stable subintervals at
+that site in the preceding and the following bins.
+On the preliminary accuracy event the two true poles
+must be within $C_\lambda a$. At least one fresh
+Haar rotation lies between those subintervals.
+Given the clocks and the first direction, the
+probability of such closeness is at most $C_\lambda a^2$
+by the area of a spherical cap. This tests a necessary
+event for an undetected reset, without conditioning
+the Haar variables on passage through the screen.
+
+Group the central bin indices by residue modulo three.
+Within each class the testing intervals at the same
+site are disjoint and ordered. Reveal rotations
+chronologically, with clocks fixed. For every candidate
+the fresh direction on the far side still has the
+same conditional cap bound. At distinct sites the
+rotations are independent. The resulting counts are
+dominated by binomials with at most $Lh$ trials and
+probability $C_\lambda a^2$, by successive conditional
+expectations of the exponential moment. Their means
+are $O_\lambda(h/R^8)$. The upper tail at $h/R^5$
+is smaller than every inverse polynomial. Each such
+site and bin touches only boundedly many counted
+edges. This proves the lemma.
+\end{proof}
+
+\subsection{Detours and consistent real sums}\label{sitepaths}
+
+An individual principal argument is insufficient for
+averaging across time. Two estimated loop sums might
+be close on the circle while differing by almost
+$2\pi$ in the chosen representatives. We now specify
+the geometry used to put the sums into a common
+real coordinate.
+
+\begin{lemma}[A system of loops]\label{gridlemma}
+Using the preliminary screen alone one can select
+$J\asymp h$ loops winding once to the right, with
+edge multiplicities $w_e$ counting all traversals and
+\begin{equation}\label{congestion}
+         \max_e w_e=O(R^2),\qquad
+                  \sum_e w_e^2\le C Lh .
+\end{equation}
+On the good events above every traversed edge is
+usable. Suppose estimates on the retained grid have
+circular errors at most $C_\lambda\delta$ from the
+ideal angles. One can compute real loop sums that
+equal $\arg b$ plus the same integer multiple of
+$2\pi$ for every loop, plus the sums of the actual
+small signed errors along the respective loops.
+\end{lemma}
+
+\begin{proof}
+Start with the individual unusable vertices on rows
+$2,\ldots,h-1$ and merge any two current axis-parallel
+bounding rectangles at grid maximum distance at most
+three, replacing them by their joint bounding rectangle.
+Use a fixed order for resolving choices. A rectangle
+formed from $k$ initial vertices has side lengths
+at most $3(k-1)$ by induction, including on a short
+lift of the periodic spatial coordinate.
+All sizes are $O(R^2)$. Indeed a first merge reaching
+$K R^2$ initial defects involves fewer than $2K R^2$
+of them, so fits in a square of radius $C_0R^2$
+including the causing seeds. Yet each seed accounts
+for at most $C R$ defects and the square contains at
+most $R$ seeds. Choose $K>C$ and then $C_0$ sufficiently
+large. This argument also verifies that all the lifts
+used before a hypothetical first large merge fit into
+less than half the spatial period.
+
+Expand each final rectangle by one grid step in each
+direction. They are disjoint. Replace the lattice faces
+inside each by a single rectangular face, retaining
+its perimeter. Every vertex on the resulting grid
+away from the two ends of the cylinder is usable.
+For every row in the middle half of the cylinder,
+traverse that row once, replacing each crossing of
+a rectangular interior by a detour along its two
+sides and its upper edge. These are closed directed
+walks with winding one. They may share edges.
+All lie away from the top and bottom strips of
+width $O(R^2)$ for large $L$. There are at most
+$C Lh/R^9$ rectangles by the total seed bound.
+Each rectangle affects at most $O(R^2)$ row walks,
+and adds multiplicity at most $O(R^2)$ on each of
+$O(R^2)$ boundary edges. Thus their contribution
+to the squared congestion is at most
+$C R^6 Lh/R^9$ in addition to the ordinary grid
+cost $O(Lh)$. This proves \eqref{congestion}.
+
+Choose arbitrary real representatives of the estimated
+angles, negating them on edge reversal. Around each
+interior face round the sum divided by $2\pi$ to the
+nearest integer. Its perimeter is $O(R^2)$ and
+$R^2\delta=o(1)$, so after subtracting the rounded
+multiple of $2\pi$ the sum is exactly the sum of the
+small signed errors. The ideal real form
+\eqref{flath}--\eqref{flatv} is a gradient plus a
+single seam with zero circulation on each such face.
+
+Choose integer edge corrections canceling all these
+rounded integers. For example, take the dual graph
+with an extra exterior at each end of the cylinder.
+Route each face discrepancy to an exterior along
+a path, adding integers with the appropriate signs
+on the traversed dual edges. Intermediate discrepancies
+cancel. One may use arbitrary edge values in the
+outermost strips with unavailable estimates. Only
+the faces between the middle loops need satisfy the
+rounding estimate. On each of those faces the
+corrected estimates differ from the actual real
+form plus the small errors by a closed integer
+multiple of $2\pi$ on edges. Its circulation is the
+same on any two loops winding once in the middle.
+Indeed their difference is a sum of face boundaries:
+each detour changes an ordinary row by the boundary
+of the strip between it and the detour, and in the
+difference no interior edges of a removed rectangle
+occur. In a unit-square filling the coefficients of
+all cells inside that rectangle must then agree.
+Replace those cells by its single face. This argument
+allows intersecting loops. It proves the last assertion.
+All choices use only the estimates and elementary
+grid operations.
+\end{proof}
+
+If any geometric construction fails on exceptional
+input data, use a fixed output. For instance a merge
+spanning half the circumference, or a middle detour
+meeting an exterior strip, may be rejected directly.
+The preceding proof shows that these fallbacks have
+vanishing probability of the indicated polynomial
+order.
+
+\subsection{High accuracy without knowing the resets}\label{sitehigh}
+
+The preliminary angles justify rounding around short
+faces. They need a further correction before averaging
+around the whole ring. Even a small bias per bond can
+accumulate over all $L$ bonds. We use a connected
+two-site correlation followed by a polynomial estimate
+of the argument with independent factors.
+
+Call a used horizontal edge stable when neither of its
+two sites has a reset inside the bin. This condition
+is only for analysis. Given the preliminary data,
+divide the unused arrivals of a bin into $R$ disjoint
+groups, group $l$ having at least $c_1m/l^2$ pairs
+of distinct preparations for some absolute $c_1>0$.
+Choose these times in advance and use the same pairs
+at all sites. This is possible by summability of
+$1/l^2$ and the preliminary allocation. With the
+notation $z_i$ of Section~\ref{readout}, computed
+with the fixed nominal transverse vectors at the
+current bin, use the paired statistic
+\begin{equation}\label{Usite}
+           U_i=\frac{\sqrt L}{\lambda^2}
+                      (z_i^{(1)}-z_i^{(2)})
+                      (z_{i+1}^{(1)}-z_{i+1}^{(2)}) .
+\end{equation}
+Use $\overline U_{i,l}$ for its average in group $l$.
+For each usable horizontal edge let $c_i=c_{i,t}$
+and set
+\begin{equation}\label{sitepoly}
+    W_{i,l}=\overline{c_i}\,\overline U_{i,l}-1,\qquad
+    D_i=\Im\sum_{r=1}^R\frac{(-1)^{r+1}}r
+                              \prod_{l=1}^r W_{i,l}.
+\end{equation}
+The overline on $c_i$ means complex conjugation.
+Before forming products, project each $W_{i,l}$ onto
+the disk of radius $1/2$. Clip $D_i$ to
+$[-C_\lambda\delta,C_\lambda\delta]$ with a sufficiently
+large fixed constant. Use the horizontal angle
+$(-1)^i(\arg c_i+D_i)$ and the vertical angle from
+Section~\ref{sitescreen}. Every edge now has
+$O_\lambda(\delta)$ error on the good preliminary
+events, even when there were changes of frame.
+
+\begin{lemma}[Conditional estimates within a row]\label{siteest}
+Condition on all clocks, actual frames and preliminary
+data satisfying the good events. On a stable horizontal
+edge the signed real error chosen near zero has mean
+$O_\lambda(a^2)+O(L^{-10})$. For any real weights
+$b_i$ on a subset of stable horizontal edges in one
+row, let $X$ be the weighted sum of their centered
+errors. Then
+\begin{equation}\label{sitemoments}
+ \E X^2\le C_\lambda\frac Lm\sum_i b_i^2,\qquad
+           \|X\|_4\le C_\lambda\frac L{\sqrt m}\max_i|b_i| .
+\end{equation}
+These constants are independent of the number $R$
+of groups.
+\end{lemma}
+
+\begin{proof}
+For stable endpoints the mean of \eqref{Usite} is
+$2\sqrt L/\lambda^2$ times the connected correlation
+$\E z_i z_{i+1}-\E z_i\,\E z_{i+1}$. These means are
+the same at every unused time in the bin since the
+local reduced densities involve only the frames
+on the sites measured in that marginal. In the true
+aligned axes the normalized transverse correlation
+is exactly the unit number
+$g=\exp(\mathrm i(g_{i,t}+g_{i+1,t}))s_i$ from
+\eqref{flath} before alternating conjugation.
+In this paragraph $g$ denotes that complex coefficient.
+
+The projected in-plane vectors change by $O_\lambda(a^2)$
+under minimal rotation to the true axes. All
+transverse correlations on adjacent sites are
+$O_\lambda(1/\sqrt L)$, and mixed transverse and
+longitudinal terms vanish by parity. The longitudinal
+connected correlation is
+\[
+           \lambda^2\big[(1-2/L)-(1-2/L)^2\big]=O(1/L)
+\]
+because the joint probability of excitation on this
+edge before noise is $1/(2L)$. Thus
+$\E U_i=g+O_\lambda(a^2)$, including after the
+$\sqrt L$ normalization. This is where subtraction
+of the product of means is used.
+
+The unprojected $W_{i,l}$ has mean
+$\overline{c_i}g-1+O_\lambda(a^2)=O_\lambda(\delta)$
+and the individual paired variables are bounded by
+$C_\lambda\sqrt L$. For a sufficiently large
+constant the probability of exceeding that constant
+times $\delta$ in a stable group average error is
+at most $C\exp(-c m\delta^2/(R^2 L))$.
+The exponent has order at least $(\ln L)^2$.
+Thus the disk projections perturb their means by
+less than any inverse power, and the final clipping
+is invoked on stable edges with equally small
+probability by the geometric series on the good
+group averages. Independence of groups makes the
+mean before final clipping equal to the sum of
+products of their respective projected means in
+\eqref{sitepoly}. Replacing those means by
+$\overline{c_i}g-1$ costs $O_\lambda(a^2)$ by a
+telescoping product with factors bounded by $1/2$.
+The remaining series is the imaginary part of
+$\ln(\overline{c_i}g)$ up to
+$O((C_\lambda\delta)^{R+1})$, smaller than every
+inverse power. The branch near zero is the required
+angle correction. This proves the mean estimate.
+
+We give moment details because nearby edges share
+outcomes and even distant edges need not be independent.
+For a single pair of preparations, among stable edges,
+the covariance entries of \eqref{Usite} with either
+choice of conjugation are $O_\lambda(L)$ on overlapping
+edges including the diagonal, and $O_\lambda(1)$ on
+disjoint edges. For the latter expand the four factors.
+At exactly transverse settings a four-site term on
+one copy is $O(1/L)$ by the sparse support argument
+of Section~\ref{readout}; terms with two factors on
+each copy are products of $O(1/\sqrt L)$ moments.
+Terms with an odd number of flips on either copy
+vanish. Perturbing axes costs $O_\lambda(a^2)$ before
+normalization, again by parity across the two copies.
+This proves the assertion since $L a^2=O(1)$.
+Subtracting the means adds only bounded terms.
+
+For a fixed complex linear combination with coefficients
+$b_i$, the centered group average over $n_l$ pairs
+therefore has second moment at most
+$C_\lambda L\sum |b_i|^2/n_l$ by the maximum absolute
+row sum. A single centered sum has modulus at most
+$C_\lambda L^{3/2}\max|b_i|$ and second moment at
+most $C_\lambda L^2\max|b_i|^2$. Expanding the
+fourth moment of the average of independent centered
+sums, only one fourfold or two paired indices survive.
+This gives
+\[
+    C_\lambda(\max |b_i|)^4
+              (L^5/n_l^3+L^4/n_l^2)
+      \le C'_\lambda(\max |b_i|)^4 L^4/n_l^2
+\]
+since $n_l\ge c_1m/R^2\ge L$ for large $L$. These
+estimates also hold with disk projection and recentering,
+since it changes at most polynomially bounded quantities
+on an event of superpolynomially small probability.
+Multiplication by $\overline{c_i}$ preserves both
+coefficient bounds.
+
+For a centered product of $r$ projected variables in
+\eqref{sitepoly}, telescope against the product of
+their means, using actual variables before the
+centered factor $l$ and expectations after it.
+Conditional on the earlier groups the coefficient of
+this centered factor at edge $i$ has modulus at most
+$2^{1-r}|b_i|$. Apply the preceding group bounds
+conditionally, then Minkowski in $L^2$ and $L^4$.
+Since $n_l^{-1/2}\le C l/\sqrt m$, the loss is
+bounded by a constant times
+$\sum_{r\ge1}2^{1-r}r^{-1}\sum_{l\le r}l<\infty$.
+Take imaginary parts and account for final clipping
+as before. This proves \eqref{sitemoments}.
+\end{proof}
+
+\subsection{The sign test}\label{sitesign}
+
+\begin{proof}[Conclusion of Theorem~\ref{siteclocks}]
+Use Lemma~\ref{gridlemma} to lift the measured angles.
+For one block take the complex exponential $H$ of
+$\mathrm i$ times the average of the $J$ corrected
+loop sums. On exceptional data for which any step
+cannot be completed use $H=0$. On the good preliminary
+events the result is $b$ times the exponential of
+$\mathrm i$ times the weighted average of all signed
+angle errors. Those errors are for analysis only.
+The integer ambiguity is common to the loops, hence
+disappears on exponentiating.
+
+Condition as in Lemma~\ref{siteest}. There are
+$O(Lh)$ total traversals by \eqref{congestion} and
+Cauchy--Schwarz. Stable vertical edges cost
+$O_\lambda(La^2)=o(1)$ in the average. All changed
+edge traversals together number at most
+$C R^2 h/R^5=O(h/R^3)$ by Lemma~\ref{liftangles}.
+Their total absolute contribution after averaging
+is $O_\lambda(R^{-3})$ even using just the bounded
+angle errors. The means on stable horizontal edges
+contribute $O_\lambda(L a^2)+O(L^{-9})=o(1)$.
+Thus the conditional mean of the real averaged
+error is $o(1)$.
+
+Group the horizontal errors by row, retaining
+multiplicities and dividing by $J$. Their random
+parts are independent across rows under this
+conditioning. In particular selection of the
+detours used no data from the final groups.
+Write $X_t$ for each row's contribution after
+centering, including any changed horizontal edges.
+The sum of the variances and the third absolute
+moments satisfy
+\begin{align*}
+ \sum_t\E X_t^2
+     &\le C_\lambda L^2/(mh)+o(1),\\
+ \sum_t\E |X_t|^3
+     &\le C_\lambda R^6 (L^2/(mh))^{3/2}/\sqrt h+o(1)=o(1).
+\end{align*}
+For stable edges this follows by \eqref{sitemoments},
+the squared congestion bound for the variance and
+the maximum multiplicity for the third moments.
+For changing edges use the deterministic absolute
+bound on their total contribution, also after
+centering, and the inequalities for the square and
+cube of a sum. This keeps those fluctuations in
+the characteristic function instead of requiring
+an absolute error estimate smaller than the final
+bias.
+
+Taylor expansion of the individual characteristic
+functions and independence give
+\[
+       \E H=b\exp\left(-\tfrac12\sum_t\E X_t^2+o(1)\right)
+\]
+under this conditioning, where the remainder may
+be complex. Indeed the largest row variance tends
+to zero and the sum of squared variances is $o(1)$
+by the third moment estimate. Choose $A$ sufficiently
+large in \eqref{sitepars}. Since $L^2/(mh)\sim(\ln L)/A$,
+the signed real mean then exceeds $L^{-1/4}/2$
+for large $L$, also after removing the conditioning
+by the preliminary failure bounds. Use the sign of
+the sum of the real parts over the $B$ independent
+blocks. Boundedness and concentration give vanishing
+error. Restoring the links costs $o(1)$, completing
+the proof.
+\end{proof}
+
+The proof uses real arithmetic, with the same count
+of physical preparations at every site. Screening,
+merging rectangles, rounding face circulations,
+polynomial evaluation and the dual graph operations
+all use polynomially many steps. The power 20 in the
+lifetime bound supplies margins for these estimates,
+including the longest face and the smallest group of
+paired observations. There is no reason from this
+proof to identify it with a sharp logarithmic power.
+
+\section{The placement of synchronized groups}\label{layout}
+
+We now keep even the group sizes of the clocks fixed.
+Let $L=G w$, $L$ even, with $w=L^{\alpha+o(1)}$ for
+a fixed $0<\alpha<1$. In each ring there are $G$
+independent clocks of the same lifetime $\tau$.
+A clock moves $w$ sites at once. The rotations
+drawn when it moves are still independent at those
+sites. Clocks in different rings are independent.
+Use the same noisy physical source as in
+Theorem~\ref{siteclocks}, including the option of links.
+Consider the following two choices of groups.
+\begin{itemize}
+\item In the interleaved layout a group is one
+residue class modulo $G$.
+\item In the contiguous layout a group consists
+of $w$ successive vertices, with the first group
+starting at vertex zero.
+\end{itemize}
+
+\begin{theorem}[Same channel spectra, different persistence]\label{layouts}
+For every observation duration the two averaged
+noise and frame channels are conjugate by a fixed
+permutation of sites applied on every arrival,
+so they have identical spectra as linear maps.
+The signal source is held fixed in the two layouts.
+\begin{enumerate}
+\item With interleaved groups no polynomial
+number of arrivals suffices when $\tau\le c_*L$ for
+an absolute $c_*>0$. For $\tau\ge L(\ln L)^{20}$
+the optimal order $L^2/\ln L$ arrivals suffices
+for error tending to zero.
+\item With contiguous groups a polynomial number
+of arrivals with fixed positive advantage requires
+\[
+                            \tau=\Omega(L w/(\ln L)^2).
+\]
+For $\tau\ge C_{\alpha,\lambda}Lw/(\ln L)^2$ with
+a sufficiently large constant, a polynomial number
+suffices for error tending to zero.
+\end{enumerate}
+The upper bounds need no announced reset times.
+For the contiguous layout the necessary constant
+may depend on the allowed polynomial degree.
+\end{theorem}
+
+For example, take $w=G=\sqrt L$ on a sequence of
+even squares, with $\tau=L^{5/4}$. The first layout
+allows the optimal order of arrivals for the persistent
+experiment. The second loses every polynomial test.
+Conjugacy of the channels does not assert equality
+of their outputs on the unpermuted input.
+
+\subsection{Interleaved groups and the obstruction for a contiguous group}
+
+The conjugacy follows by matching each group of the
+first layout bijectively to one group of the second.
+The independent Haar values within a group and the
+identical depolarizing channels are preserved by that
+permutation.
+
+For the lower bound with interleaved groups, restrict
+the occupied-interval path test to a short arc of
+length of order $G$. A component reaching the whole
+ring produces an event walk with steps of size at
+most two. Lift the walk spatially from its start,
+stopping on first exit from distance $G/4$.
+Use the shortest path between the same endpoints
+in the graph induced by this arc including a
+two-site margin. It has at least $\lfloor G/10\rfloor$
+vertices for large $G$, and is induced also in the
+original graph. All the physical sites involved
+belong to distinct clock classes except for repetitions
+of the very same physical site. The bound of
+Section~\ref{sitelower} applies with this new path
+length, which grows as a positive power of $L$.
+
+For achievability the local boxes in
+Section~\ref{sitescreen} still see independent clocks
+since their width is $O((\ln L)^2)=o(G)$. The total
+seed bound uses $G h$ independent site-class and
+bin combinations with multiplicity $w$. The mean
+upper bound in clock units is $2Gh/R^{10}$, growing
+polynomially, so the same tail estimate applies.
+For the count of missed resets in Lemma~\ref{liftangles}
+one can still condition on \emph{all} clocks: the
+new directions at the different sites are independent
+even within a common group. Every other estimate
+there and in Sections~\ref{sitepaths}--\ref{sitesign}
+uses either these seed bounds or conditional
+independence between different preparations. This
+proves the first part.
+
+For the contiguous lower bound reveal the clocks.
+Keep only the diagonal average on the first group
+of $w$ sites, separately in each of its constant
+runs. Further independent rotations can restore the
+physical model, and the links can be inserted after
+the diagonal average. For a run of $k$ preparations,
+keep the $w+1$ edges incident to these sites as
+distinct letters and combine the remaining letters
+into their normalized superposition. The latter is
+possible since none meets the retained group and
+none carries the sign. Equal charges at the retained
+sites force the differences of the $w+1$ incident
+counts to alternate $j,-j,\ldots$ for an integer
+$j$. The last aggregate count difference is then
+fixed by the total number of draws.
+
+Let $D$ be the alternating sum on these $w+1$
+letters. A translate changes it by $j(w+1)$.
+A single draw has absolute contribution at most
+one and variance at most $(w+1)/(2L)$. For a
+nonzero translate, either the original or translated
+count has $D$ at distance at least $|j|(w+1)/2$
+from its mean. Split the Hellinger sum of the two
+count laws accordingly and apply Cauchy--Schwarz
+and the bounded Bernstein inequality. The sum is
+at most
+\[
+          C\exp\{-c\min(j^2 Lw/k,\ |j|w)\}.
+\]
+As in \eqref{cyclelower}, trace distance is bounded
+by summing over at most $2k$ nonzero translates.
+At any polynomial horizon, except with vanishing
+probability every run used in this comparison across
+all rings has length at most $1+C'\tau\ln L$ by
+the geometric tail. On a subsequence with
+$\tau(\ln L)^2/(Lw)\to0$ the displayed bound is
+smaller than every inverse polynomial, since
+$w$ grows as a positive power. Telescope over all
+runs and rings. This proves necessity.
+
+\subsection{Synchronizing a boundary through time}\label{junction}
+
+We prove the contiguous upper bound. It suffices to
+work at $\tau=C Lw/(\ln L)^2$ for a large fixed
+$C$ to be chosen. At a longer lifetime, add independent
+group resets by applying extra local rotations on
+the receiving side. Use the ratio of the two per-step
+survival probabilities as the extra survival probability.
+Whenever either schedule refreshes, the product frame
+is again Haar independently at each affected site.
+One can implement the extra changes by rotating the
+measurement bases.
+
+Use a single end ring, tracing out the others. Even
+over a very long time horizon the remaining link has
+a simple description. In one preparation it applies
+a mixture of two $Z$ rotations at the designated site
+with angles of order $1/B$, obtained by conditioning
+on the neighboring computational bit. This multiplies
+a one-site off-diagonal entry by a scalar of modulus
+$1-O(1/B^2)$ and some fixed phase. Absorb the phase
+into the corresponding unknown site frames without
+changing their law. The residual dephasing is real
+in the computational basis. Its effect on transverse
+moments is a positive factor bounded away from zero.
+In particular the unrotated ring is real, retains its
+sparse support and parity, and different preparations
+are independent conditional on the frames. This
+reduction uses no approximation growing with the
+number of arrivals.
+
+\paragraph{Observing the clocks.}
+All the group reset boundaries on a polynomial horizon
+can be found with vanishing error. Use independent
+uniform Pauli settings at every site and time. At each
+site on two consecutive arrivals with settings $D,D'$
+and outcomes $a,a'$, form
+$3\mathbf1_{\{D=D'\}}aa'$. Conditional on a stable
+boundary, after averaging the local frame the effects
+for values $\pm3$ on the two qubits before depolarization
+are
+\[
+           \Id/6\ \pm\ \frac{\lambda^2}{18}
+                         \sum_{r=1}^3\sigma_r\otimes\sigma_r .
+\]
+This follows by summing the three equal settings,
+using invariance of the sum under equal rotations.
+At a reset both effects are $\Id/6$ by independence
+of the frames. The remaining effect for zero is
+$2\Id/3$. The operators at one site diagonalize
+on the symmetric and antisymmetric spaces, with
+means $\lambda^2/3$ and $-\lambda^2$ in the stable
+case. The joint effects factor over sites, by the
+independence of their frame values conditional on
+the clocks. Thus the statistics can be generated by
+first resolving these two local spaces and then drawing
+conditionally independent outcomes. At most four
+sites can be antisymmetric: each requires one
+excitation across the two preparations, which have
+at most four in total before depolarization. The
+local projections preserve this count.
+
+In a group of $w$ sites threshold the average at
+$\lambda^2/6$. For large $w$ the stable conditional
+mean exceeds this threshold by a fixed positive
+amount. The error on a particular boundary is
+$O(e^{-c_\lambda w})$ by bounded concentration,
+including the reset case of mean zero. A union bound
+suffices. The same Pauli data can be used in the
+rest of the protocol: compare to the procedure using
+the correct clocks on every data record, without
+conditioning its law on correct clock recovery.
+
+\paragraph{A coarser cylinder.}
+Write
+\[
+    \beta=\alpha/12,\qquad
+    s=\lceil L^{1+4\beta}\rceil,\qquad
+    M=\lceil\tau L^\beta\rceil,\qquad h=G^3 .
+\]
+Use $h$ bins of $M$ arrivals. A spatial vertex of the
+coarse cylinder is a boundary between neighboring
+groups, called a junction. Declare this junction
+usable in bin $t$ if the two clocks on its sides
+across bins $t-1,t,t+1$ have at most $10 L^\beta$
+resets in total, their reset boundaries are pairwise
+at least $s$ apart, and none lies within $s$ of
+a bin boundary, including the ends of the window.
+A simultaneous reset fails the separation test.
+Each failure probability is at most
+\[
+         O(e^{-c L^\beta}+L^\beta s/\tau)
+                                  =L^{-\alpha+5\beta+o(1)}
+\]
+as an upper order, by the binomial tail and union
+bounds for pairs of close resets and resets near
+the ends. This tends to zero as an inverse power.
+
+The failures use only independent clock indicators
+in a bounded neighborhood. The rectangle-merging
+argument of Lemma~\ref{gridlemma} now gives bounded
+rectangle sizes with probability tending to one.
+Indeed a fixed set of $k$ distinct failed vertices
+contains at least $k/C_1$ with disjoint indicator
+sets by bounded degree. A first merge reaching $k$
+initial failures fits in a box of radius $O(k)$.
+For fixed $k$ there are only a constant number
+of choices in each such box. A union bound over
+polynomially many boxes works by choosing $k$
+sufficiently large. The resulting loops have
+bounded multiplicities, $O(G)$ traversals in each
+row combined over all loops and $J\asymp h$ loops.
+Also every individual run has length less than
+$M/4$ with probability tending to one by the
+geometric tail. We work conditionally on such
+clock schedules, with an additional high-probability
+window count specified below.
+
+\paragraph{Transferring a phase along a junction.}
+Use odd arrivals for polar calibration at each site
+on each run. Choose the transverse $x$ direction by
+projecting the less aligned of the laboratory $X,Z$
+axes into the estimated transverse plane and
+normalizing, breaking ties in a fixed order.
+Choose $y$ by the right-hand rule. Use even arrivals
+for empirical complex edge coefficients, with
+alternating conjugation. In the proof define a true
+angle at each site and run as in \eqref{flath} by
+minimal alignment of its estimated axes. The sign
+is on edge zero, internal to the first group.
+Junctions therefore carry only angle differences.
+
+Within the tested bins of a usable junction split
+time at each reset of either clock and at bin
+boundaries. On each resulting segment of length
+at least $s$ we estimate the difference of the
+two current endpoint angles with error at most
+$C_\lambda\sqrt{L\ln L/s}$ except with negligible
+probability, simultaneously over all segments.
+Indeed the polar errors are $O_\lambda(\sqrt{\ln L/s})$,
+and normalized edge estimates have range
+$O_\lambda(\sqrt L)$, with the same parity control
+as in \eqref{means}. The two endpoint runs at any
+time are therefore related by a measured angle.
+Successive segments share at least one endpoint
+run since there is no simultaneous reset.
+Consequently any participating endpoint can be
+related to any other by adding or subtracting
+$O(L^\beta)$ of these measured differences. The
+total error is
+\begin{equation}\label{transfercost}
+            O_\lambda(L^\beta\sqrt{L\ln L/s})
+                           =O_\lambda(L^{-\beta}\sqrt{\ln L}).
+\end{equation}
+Use the endpoint on the left at the start of the
+bin as its reference. In particular \eqref{transfercost}
+gives all required vertical differences of reference
+angles on the coarse cylinder.
+
+\subsection{Combining occasional traversals of a long group}
+
+For a horizontal edge of the coarse cylinder we
+must now cross the $w-1$ internal bonds of its
+group and relate the two junction references.
+Use predetermined disjoint windows of length
+\[
+                        k=\lceil D Lw/\ln L\rceil
+\]
+inside each bin, with $D$ chosen large depending on
+$\alpha,\lambda$ and then $C$ large depending on
+these and $D$. Keep the windows in which that group
+has no reset. There are order $L^\beta/\ln L$ trials
+per group and bin, with independent success events
+of probability $L^{-D/C+o(1)}$. Choose $C$ so that
+$D/C<\beta/8$. The probability that any group
+and bin have fewer than $L^{\beta/2}$ successful
+windows tends to zero by binomial concentration
+and a union bound. This is the additional condition
+on the clock schedule. The interval running across
+a successful window can always be used at each
+of its two usable junctions in the preceding
+transfer calculation.
+
+\paragraph{One partial path.}
+On each successful window take the product of
+the empirical edge phases of \eqref{means} on
+the internal path, using its $m'\sim k/2$ even
+arrivals. In the proof fix the frames and the
+odd-arrival calibration. With high probability
+the polar errors on all participating sites of
+all long runs are at most
+$\theta_0=C_\lambda\sqrt{\ln L/k}$, since these
+sites have at least the window length of data.
+Write $\gamma$ for the ideal sum of the signed
+angles along the path, including the seam if present.
+The conditional mean of this complex product is
+\begin{equation}\label{crossmean}
+       e^{\mathrm i\gamma}\exp[-\Var V/(2m')]
+                        +o(L^{-\beta/4}),
+          \qquad \Var V\le C_\lambda w L ,
+\end{equation}
+where $V$ is the sum of the imaginary centered
+relative observations on just the internal bonds
+as in Section~\ref{readout}.
+
+For precision, in that proof the range per edge is
+still $O_\lambda(\sqrt L)$ and the covariance norm
+is $O_\lambda(L)$ on the path. Dephasing from the
+single incident link modifies the relevant nonzero
+transverse means by a positive factor $1-O(1/B^2)$
+and introduces no phase bias. The total angular
+bias from calibration is $O_\lambda(w\sqrt L\,\theta_0^2)$.
+The cubic remainder is
+$O_\lambda(w(L\ln L/m')^{3/2})$. The mean-square
+quadratic remainder in \eqref{quadraticerror}
+is bounded by
+\[
+                  C_\lambda(w^2 L^2/(m')^3+w L^2/(m')^2)
+\]
+by the same diagonal and two-sample calculation.
+Finally $|V|\le C_\lambda w\sqrt L$ gives characteristic
+function error at most
+$C_\lambda(w^2 L^{3/2}/(m')^2+w^2L^2/(m')^3)$.
+All these absolute errors, taking the square root
+of the mean-square estimate, are
+$o(L^{-\beta/4})$ because $w=L^{\alpha+o(1)}$.
+The concentration failures may be given any required
+inverse polynomial bound. This proves \eqref{crossmean}.
+Choose $D$ so that the real exponential there is
+at least $L^{-\beta/10}$.
+
+\paragraph{One coarse edge.}
+First rotate each window product by the ideal
+transfers at the two junctions. Its leading
+direction is now the phase from the left reference
+to the right reference, including the single seam
+if present. Conditional on the fixed clocks, frames
+and calibration, the window products with these
+ideal rotations are independent across the disjoint
+windows of a given edge. Bounded concentration gives
+absolute error at most $O(L^{-\beta/5})$ for their
+average around its conditional mean, simultaneously
+for all edges with probability tending to one.
+Indeed $L^{\beta/2}L^{-2\beta/5}=L^{\beta/10}$.
+Replacing the ideal rotations by their measured
+ones costs at most \eqref{transfercost} in this
+average on the good event, regardless of statistical
+dependence. Taking its argument now incurs $o(1)$
+circular error uniformly on the retained grid.
+
+\paragraph{Why the small angles may be averaged.}
+Apply the face correction of Lemma~\ref{gridlemma}
+on the coarse grid. Its bounded face sizes require
+only $o(1)$ uniform angle error. The ideal real form
+again has a single seam. We show that the average
+over loops of the actual signed errors tends to
+zero. A bound on the worst individual error alone
+would not justify this step.
+
+Conditional on clock schedules alone, the whole
+unrotated reduced input is real. Put
+$J_0=\diag(1,-1,1)$ on laboratory coordinates.
+Replace every frame rotation $O$ by $J_0 O J_0$
+and reverse every measured $Y$ outcome. This is
+complex conjugation, and preserves the joint law.
+The nominal $x$ direction is carried to $J_0 x$,
+and $y$ to $-J_0 y$. Minimal rotation to the actual
+pole respects the same transformation. Thus all
+complex coefficients, actual reference phases and
+estimated phase products are conjugated. The real
+sign of the seam stays fixed. Choose zero phase on
+a zero complex estimate, and for this analysis set
+an angle error to zero on a singular local choice
+of axes or outside $(-\pi/2,\pi/2)$ in its principal
+representative. These conventions can be made
+conjugation symmetric. Each such bounded local
+error has conditional mean zero. With probability
+tending to one none of the relevant errors needed
+this truncation.
+
+The loop multiplicities and all paths can be chosen
+from the schedules alone. Each row contributes a
+sum of $O(G)$ bounded errors, including any vertical
+steps based there. A local error uses data in a
+bounded number of adjacent bins, since its transfers
+are local in time and all runs have length below
+$M/4$. Conditional on the clocks, rows at more than
+a fixed separation are independent: no underlying
+frame interval or measurement data are shared.
+Hence the variance of the averaged error is
+$O(G^2/h)=o(1)$. This calculation does not condition
+the final error variables on successful empirical
+estimation. The average of the corrected loops
+therefore gives the right sign with probability
+tending to one. The total duration $Mh$ is
+polynomial in $L$, and removing the assumption of
+supplied clocks by the earlier monitor proves
+Theorem~\ref{layouts}.
+\hfill$\square$
+
 \section{Checks, related work and scope}\label{record}
 
 \paragraph{Finite replay.}
@@ -2367,6 +3971,33 @@ sums and the rational perturbation margins are checked
 for every odd $m$ from 9 to 101. The existence proof
 uses contraction and continuity. The script does not
 represent the limiting angles exactly.
+\item For the site-clock obstruction enumerate 4,416
+reset schedules and 1,440,064 ordered words on rings
+of lengths four and six. This tests the finite
+occupation argument alone. Among 2,097 schedules
+with a sign-sensitive diagonal sector, 1,971 have
+a reset somewhere at every boundary. A separate
+test uses 30 censored renewal recursions with rational
+survival weights for the last run.
+\item On a periodic grid with integer angle units,
+the script checks 100,496 face corrections and
+2,166 consistent loop lifts on 78 signed cases,
+including 39 geometric screens with a hole crossing
+the periodic seam. One larger hole invokes the
+fallback. A further 21 cases check the independent
+logarithm factors against reuse of the same sample.
+These tests do not simulate the entire asymptotic
+measurement protocol.
+\item On the small pairs $(L,G)=(6,3),(8,2),(8,4),(10,2)$
+enumerate all 8,960 labeled schedules over both layouts
+at $L/2$ copies. In the diagonal experiment with
+revealed clocks sum twice the smaller of the two
+matching counts in every sector, for each schedule.
+These are unnormalized root-fidelity losses, with
+normalizing divisor $2^{G(L/2-1)}(2L)^{L/2}$ at
+reset probability $1/2$. The pairs of sums in the
+order contiguous, interleaved are
+$(48,156),(104,928),(2304,15952),(1152,10420)$.
 \item For \eqref{entropyrate} at $1/256$ the script
 uses 45,000 terms, rational arctangent and logarithm
 bounds and directed integer rounding. The exponential
@@ -2394,7 +4025,9 @@ uses. We make no priority claim for the use of Fourier
 analysis, multinomial counts or Gram matrices in
 discrimination. Our finite-list test concerns recovery
 in the special class \eqref{sector}. The full-Haar
-upper bound concerns the specified cycle source. General
+upper bounds concern the specified cycle source.
+The clock comparison keeps the placement of that source
+fixed while rearranging groups of sites. General
 nonabelian frame laws do not follow from the torus proof.
 
 \paragraph{Research record.}
@@ -2409,12 +4042,14 @@ the bounded-rank localization, the code rate with moving
 flags, the two matched families, the accumulated-phase
 upper bound, the unannounced reset detector, the calibrated
 measurement, and the Poisson, frame comparison and
-entropy calculations presented here. It
+entropy calculations presented here. It developed the
+random intensity law, occupied-interval bound, detour
+and angular estimates and comparison of clock layouts. It
 also wrote the manuscript and replay. A separate
 GPT-6.3 Astra reading of an earlier draft prompted a
 clarification of the list-code branch data and stronger
 finite controls. That reading predates the calibrated
-constant and full Haar transition. The sources and
+constant, full Haar transition and subsequent clock results. The sources and
 results are supplied for independent scrutiny. Finite
 checks do not establish the general implications and
 no Lean or human certification is claimed.
@@ -2456,5 +4091,12 @@ arXiv 1712.10163.
 \bibitem{zhou} J. Zhou and F. Leditzky.
 \href{https://arxiv.org/abs/2609.40182}{\emph{A mixing time method for estimating the sample complexity of quantum state discrimination}}.
 arXiv 2609.40182.
+
+\bibitem{sync} E. Abbe, L. Massouli\'e, A. Montanari, A. Sly and N. Srivastava.
+\href{https://arxiv.org/abs/1706.08561}{\emph{Group synchronization on grids}}.
+arXiv 1706.08561.
+\bibitem{unwrap} I. Herszterg, M. Poggi and T. Vidal.
+\href{https://arxiv.org/abs/1812.08277}{\emph{Two-dimensional phase unwrapping via balanced spanning forests}}.
+arXiv 1812.08277.
 \end{thebibliography}
 \end{document}
