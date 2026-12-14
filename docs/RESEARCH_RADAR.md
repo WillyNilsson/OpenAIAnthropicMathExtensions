@@ -65,21 +65,21 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## P1 optimized real labels and helper-C dimension
 
-**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T18:28:22Z
+**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T18:59:29Z
 
 Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams.
 
-Reviewed the latest Lean Machine Big Papers v1 and Publication Package Review messages, live PRs and fetched reservations before implementation. Specialist II retains repetition assembly; the Bell continuation retains tensor/filter/mean-cost work. This disjoint task targets the four-laboratory optimized real-label construction and helper-C dimension. The prior rational-family proof remains frozen. The new endpoint must prove real-label existence and its exact moment, mass and polynomial-count conditions internally before claiming the optimized quantum theorem. No new proof conclusion is asserted at reservation.
+The actual real-label existence theorem and complete polynomial-dimension quantum aggregation now pass strict development compilation. For every k>=3 and 0<delta<=1/4, the construction internally proves positive normalized labels, small negative mass, exact signed moments through k, nonzero next moment and at most 131072*k^3/delta^2 labels. With the internally chosen good code, the same actual quantum pair has the observation threshold, high/reset finite protocols, universal low-source PPT bound, dim D=d^8 and dim C<=131072*k^3*d^12. Full clean build, declaration/type audit and fresh replay remain separate gates in progress. The repetition and Bell specialists retain their disjoint workstreams.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** Finite product and square-root telescoping bounds control the literal Lagrange coefficients without exponential estimates. A bounded Picard curve, exact monic interpolation remainder and literal multiplicity expansion give exact normalized finite moment witnesses.
 
-**Needs / next question:** An actual existential real-label and quantum-state theorem must discharge positivity, normalization, exact lower moments, nonzero next moment, small negative mass and polynomial label count internally. Compile, audit raw axiom bodies and independently replay the combined closure; report obstacles and exact remaining operational scope honestly.
+**Needs / next question:** Complete the clean combined build, direct-body axiom audit and independent fresh local/hosted replay; bind exact source commit and evidence before ready status. Supervisor review and integration of the stacked four-laboratory proof packets.
 
-**Limits:** All analytic and label-size acceptance criteria remain obligations. Finite adaptive protocols and the existing universal PPT converse retain their proved scope; arbitrary continuous-policy representation and exact type-one attainment are separate.
+**Limits:** This is the optimized real-label upper construction. The matching label-size lower bound, unrestricted jointly measurable adaptive-policy representation and exact type-one erasure attainment remain separate. First nonzero signal is not a fixed-error discrimination guarantee.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Strict development compilations of all mathematical modules passed, including unconditional label and quantum existence. Clean full-closure verification and raw/fresh checks are running; no successful full replay is claimed at this checkpoint.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** Combined 71-module project closure, including all 15 new audit/analytic/quantum modules and 56 unmodified inherited modules with exact source pins; pinned compiled dependency imports, isolated project outputs.
 
 **Observed branch:** `formalize/2026-12-14-four-lab-labelsize` · **Source:** `08f9402f9e7ddcdc691978c0353fa164b61276c7`
 

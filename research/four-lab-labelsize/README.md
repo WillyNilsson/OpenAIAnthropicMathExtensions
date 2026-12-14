@@ -15,7 +15,7 @@ mean-cost work. No active reservation covers the present label-size target.
 All prior proof and evidence packets remain unchanged. The new files live in
 this isolated task directory and branch.
 
-## Required endpoint
+## Formal endpoint
 
 For every integer k>=3 and real 0<delta<=1/4, construct a finite label set,
 strictly positive normalized real weights and a Boolean assignment with
@@ -27,19 +27,44 @@ It must use the same source matrices for spectra, every proper marginal,
 persistent-frame observation threshold, explicit high/reset protocols, the
 universal PPT low bound and both helper dimensions.
 
-A theorem assuming the missing moment or cardinality certificate does not
-complete this target. The current manuscript route uses a bounded ODE to
-move repeated positive nodes, Lagrange interpolation to preserve moments,
-and a strict nodal remainder for the next moment. Its quantitative estimates
-will be proved or challenged explicitly. Changes to absolute constants must
-be justified and recorded.
+`ObservationRealLabelExistence.exists_fin_real_labels` proves this endpoint
+with the explicit absolute constant 131072. The literal finite weights come
+from a bounded moving-node differential equation, exact Lagrange
+interpolation, and a strictly signed next-moment residual.
+
+`ObservationFourLabPolynomial.exists_fourLab_polynomial_separation` selects
+both the real labels and the good full-rank binary code internally. Its
+only premises are n>=1 and k>=3. The same source pair satisfies the state,
+spectrum, proper-reduction, Haar-threshold, finite-protocol and universal
+PPT-converse claims, with dim(D)=d^8 and dim(C)<=131072*k^3*d^12, d=2^n.
+See [CLAIM_MAP.md](CLAIM_MAP.md) for precise theorem names and scope.
 
 ## Verification and scope
 
-No new proof is claimed at reservation. Before marking ready, strictly rebuild
-the entire used closure with the pinned Lean/Mathlib versions, inspect actual
-theorem types and raw axiom bodies, and perform independent fresh replay.
-Preserve source commits, source hashes and actual logs. The optimized label
+The final mathematical source has passed strict development compilation.
+The full clean closure rebuild, declaration/type audit and fresh kernel
+replay run through `verify.py`; completed, source-bound receipts determine
+the final verification status. The publication of a source snapshot alone
+is not a claim that those subsequent checks passed.
+
+```sh
+python3 research/four-lab-labelsize/verify.py --deps-root /path/to/locked/packages
+python3 research/four-lab-labelsize/verification-extra/run_raw_audit.py \
+  --proof-source-commit EXACT_PROOF_SOURCE_COMMIT
+```
+
+A supplied dependency directory must contain the nine exact locked source
+revisions and their required compiled imports. The verifier checks revisions
+and tracked-source cleanliness and uses an isolated project output path.
+Its replay rechecks imported and local safe proofs with the same Lean
+kernel in a separate process. It is not a second independently implemented
+verifier and does not authenticate every compiled dependency artifact by
+rebuilding all dependencies from source. The direct-body scanner separately
+checks reachable expressions without relying on exported axiom metadata.
+
+[HANDOFF.md](HANDOFF.md) records the exact source commit and actual evidence.
+The matching lower bound and operational representation gaps retain their
+separate scope. The optimized label
 construction does not by itself prove a representation theorem for arbitrary
 continuous adaptive policies, exact type-one erasure attainment, the matching
 label-size lower bound, or other manuscript consequences.
