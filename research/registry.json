@@ -581,7 +581,10 @@
         "group-gain",
         "schmidt-representation",
         "intrinsic-helper-entropy",
-        "rectangular-helper-entropy"
+        "rectangular-helper-entropy",
+        "matching-flow",
+        "terminal-correction",
+        "flow-achievability"
       ],
       "claude_contribution": "suggested the high-rank matching ensemble, a power inequality, a parity correction, a singular value estimate and a three-letter separation with a small corner. Codex derived the arbitrary group threshold, exact ratio, graph entropy identity, operational and inverse results, and Lean proofs.",
       "reviewed_commit": "5abde98e32e6dcce54bac7655496ba2b46a35052",
@@ -597,7 +600,7 @@
           "majorization",
           "quantum information"
         ],
-        "plain_summary": "How much entanglement can a helper create by measuring a purification? A graph formula gives the answer for average entropy on classical tables and proves two numerical predictions from 1998. For arbitrary two-qubit states a projective measurement attains the best Bell-pair probability allowed by either terminal. This proves a conjecture from 2021. Lean checks the ensemble statements and the sharp number of exceptional outcomes. Separate written proofs determine how much success can improve when even a vanishing fraction of the requested dimensions is dropped. At any chosen group size of at least two, a joint helper can outperform every smaller grouping by an arbitrarily large factor on a full-size target. Lean checks the threshold and flow estimates. The probability comparison has a written proof. The finite diagonal-state helper optimum is formalized from an actual purification and the spectral entropy of actual normalized branch densities on a common finite square alphabet. Schmidt representation and finite matrix Kraus refinement are also proved. Adaptive operations, unequal-space score padding and asymptotic interfaces retain their stated limits."
+        "plain_summary": "How much entanglement can a helper create by measuring a purification? A graph formula gives the answer for average entropy on classical tables and proves two numerical predictions from 1998. For arbitrary two-qubit states a projective measurement attains the best Bell-pair probability allowed by either terminal. This proves a conjecture from 2021. Lean checks the ensemble statements and the sharp number of exceptional outcomes. Separate written proofs determine how much success can improve when even a vanishing fraction of the requested dimensions is dropped. At any chosen group size of at least two, a joint helper can outperform every smaller grouping by an arbitrarily large factor on a full-size target. Lean checks the threshold and flow estimates. The probability comparison has a written proof. The finite diagonal-state helper optimum is formalized from an actual purification and the spectral entropy of actual normalized branch densities on arbitrary finite nonempty terminal alphabets. Schmidt representation and finite matrix Kraus refinement are also proved. Lean also constructs complete helper and terminal instruments realizing every supplied feasible finite flow with exact Bell success probability, including zero flow and zero source entries. Deriving an optimal flow from the cut formula, the general adaptive converse, the fidelity equality and asymptotic interfaces retain their stated limits."
       }
     }
   },
@@ -2458,9 +2461,13 @@
     },
     "assist-flow": {
       "title": "Exact success and fidelity with an orthogonal purifier",
-      "kind": "written",
-      "scope": "For a purified joint law the finite optima are a rectangular minimum and a constrained overlap. Full-row success is multiplicative for separate helpers. A type formula applies under full support with uniform rows and a larger column alphabet.",
-      "uses": []
+      "kind": "partial",
+      "scope": "For a purified joint law the stated finite optima are a rectangular minimum and a constrained overlap. Feasible-flow matching decomposition and actual finite helper-first Bell achievability are checked, with exact Born success probability, complete instruments and zero support allowed. Deriving feasible flows from the cuts, the converse for general adaptive operations, the fidelity equality, full-row multiplicativity for separate helpers and the type-asymptotic deductions retain written arguments. A supplied feasible flow is not assumed to be optimal.",
+      "uses": [
+        "matching-flow",
+        "terminal-correction",
+        "flow-achievability"
+      ]
     },
     "equal-marginals": {
       "title": "Three states indistinguishable by any one laboratory",
@@ -3134,6 +3141,64 @@
         "Extensions.RectangularHelper.state_scores_padding",
         "Extensions.RectangularHelper.sum_pad",
         "Extensions.RectangularHelper.graph_entropy_assistance"
+      ]
+    },
+    "matching-flow": {
+      "title": "Fixed-size matching decomposition of finite flows",
+      "kind": "lean",
+      "scope": "Every nonnegative finite rectangular table of integer mass k, with row and column sums at most one, is an exact finite convex mixture of ordered size-k matchings. This includes k=0 and degenerate alphabets when feasible. For positive flow mass z and positive k, row and column bounds z/k give matching weights summing exactly to z, with exact pointwise incidence reconstruction. No rational-entry or positive-support assumption is imposed. This is finite existence, without an efficiency bound, cut-to-flow theorem or physical optimality claim.",
+      "formal": [
+        "Extensions.MatchingFlow.decompose",
+        "Extensions.MatchingFlow.flow_decompose"
+      ]
+    },
+    "terminal-correction": {
+      "title": "Complete local decoding and preservation of Born mass",
+      "kind": "lean",
+      "scope": "For actual finite orthonormal embeddings into the terminal input spaces and a nonempty finite target, construct complete local Kraus instruments whose successful operators decode the embeddings exactly and whose failure operators vanish on their images. Prove full-space completeness, bipartite coefficient action, tensor composition and preservation of total Born mass for finite complete local instruments. This is a concrete local-operation component, not an arbitrary adaptive-LOCC reduction.",
+      "formal": [
+        "Extensions.TerminalCorrection.projection_self_adjoint",
+        "Extensions.TerminalCorrection.projection_idempotent",
+        "Extensions.TerminalCorrection.complement_self_adjoint",
+        "Extensions.TerminalCorrection.complement_effect",
+        "Extensions.TerminalCorrection.complement_action",
+        "Extensions.TerminalCorrection.failure_effects",
+        "Extensions.TerminalCorrection.effects",
+        "Extensions.TerminalCorrection.complete",
+        "Extensions.TerminalCorrection.decode",
+        "Extensions.TerminalCorrection.failure_zero",
+        "Extensions.TerminalCorrection.reset_complete",
+        "Extensions.TerminalCorrection.local_synthesis_action",
+        "Extensions.TerminalCorrection.decode_pair",
+        "Extensions.TerminalCorrection.left_failure",
+        "Extensions.TerminalCorrection.right_failure",
+        "Extensions.TerminalCorrection.tensor_action",
+        "Extensions.TerminalCorrection.tensor_gram",
+        "Extensions.TerminalCorrection.tensor_sum",
+        "Extensions.TerminalCorrection.tensor_one",
+        "Extensions.TerminalCorrection.pair_complete",
+        "Extensions.TerminalCorrection.instrument_mass",
+        "Extensions.TerminalCorrection.pair_mass"
+      ]
+    },
+    "flow-achievability": {
+      "title": "Actual finite Bell extraction from feasible flow",
+      "kind": "lean",
+      "scope": "For any normalized nonnegative finite table p, any actual finite purification with reduced density diag(p), positive target rank k, and table 0 <= x <= p of mass z with every row and column sum at most z/k, construct complete helper and conditional local Kraus instruments on the original helper space with total Born mass one and exact flagged Bell success probability z. The matching decomposition and physical ensemble realization are derived internally. Zero flow, zero entries and zero weights are included. Terminal instruments are selected using the helper outcome; there is no adaptation to the other terminal outcome. Cut-to-flow existence, optimality against general operations, fidelity optimization and asymptotic claims remain separate.",
+      "formal": [
+        "Extensions.FlowAchievability.uniform_mass",
+        "Extensions.FlowAchievability.bell_mass",
+        "Extensions.FlowAchievability.basis_ortho",
+        "Extensions.FlowAchievability.signedBasis_ortho",
+        "Extensions.FlowAchievability.cell_incidence",
+        "Extensions.FlowAchievability.matching_mass",
+        "Extensions.FlowAchievability.ensemble_diagonal",
+        "Extensions.FlowAchievability.protocol_total_mass",
+        "Extensions.FlowAchievability.matching_decode",
+        "Extensions.FlowAchievability.matching_output",
+        "Extensions.FlowAchievability.matching_achievable",
+        "Extensions.FlowAchievability.zero_achievable",
+        "Extensions.FlowAchievability.flow_achievable"
       ]
     }
   }
