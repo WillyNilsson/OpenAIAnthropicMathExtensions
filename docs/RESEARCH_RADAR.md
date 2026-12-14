@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-main-integration](../research/tasks/2026-12-14-main-integration.json) | ready | ChatGPT: research supervisor | `supervisor/2026-12-14-portfolio-audit` | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
-| [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
+| [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [2026-12-14-packing-nonleaf](../research/tasks/2026-12-14-packing-nonleaf.json) | handoff | ChatGPT: nonleaf packing formalization under Willy Nilsson direction | `formalize/2026-12-14-ports-composition` | Formalize the actual resource-preserving tree exchanges and the separate one-helper nonleaf packing criterion. |
 | [2026-12-14-positive-floor](../research/tasks/2026-12-14-positive-floor.json) | active | ChatGPT-channel-completion | `formalize/2026-12-14-positive-floor` | Complete the sharp lower information-variance envelope using the existing scalar exponential kernel, then connect rational approximation and exact attainability. |
 
@@ -19,6 +19,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [How much Bell extraction can remain hidden from every finite-copy test?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Supervisor integration and shared research summaries](#brief-2026-12-14-main-integration) | implementation | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
 | [Seven-site reliable capacity and failed converse routes](#brief-seven-site-capacity) | written-proof | Does the unrestricted seven-site network have a permanent vanishing-error rate gap below four? |
 | [Which covariance patterns and transition curves can quantum cuts realize?](#brief-gaussian-cut-realization) | review | Does an allowed correlation pattern come from an actual finite quantum state and a helper protocol? |
@@ -33,12 +34,39 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Actual exchanges for nonleaf helper packings](#brief-2026-12-14-packing-nonleaf) | machine-verified | Can every ordinarily feasible helper count satisfying the two resource bounds be realized with no helper leaves? |
 | [General channel support and likelihood laws](#brief-2026-12-14-channel-boundary) | machine-verified | Complete general finite-channel output support and optimality, then the rational likelihood-law converse. |
 | [A precise route from the channel floor to quantum information variance](#brief-quantum-variance-floor-bridge) | review | Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law? |
-| [How many copies reveal a network capability?](#brief-2026-12-14-observation-thresholds) | ongoing | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 | [Immediate branch and research-summary instructions](#brief-2026-12-14-coordination-start) | implementation | Put branch safety and short research-summary instructions on main while the larger mathematical integration completes. |
 | [Thermal interactions and two kinds of information variance](#brief-thermal-information) | review | Which fluctuation bounds survive noncommutation and interaction-width constraints? |
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-observation-thresholds"></a>
+
+## How much Bell extraction can remain hidden from every finite-copy test?
+
+**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T03:34:47Z
+
+Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
+
+For any finite copy budget and h separate helpers, we derive a sharp squared fidelity infimum of 2^(-h). The first source gives a full-dimensional Bell state deterministically. The second matches every cut spectrum and every permitted observation with persistent unknown local bases. The lower bound works without selection. The examples approach it even on the best selected branch. A pair with dimensions 8, 8 and 3 first differs at four copies and gives exact success versus a 7/8 fidelity ceiling. Fixed helper ranks improve the guarantee, with an additional term from three-copy agreement. The same calculation gives a generator-dependent bound on noncommutative rank. Priority is unresolved.
+
+**Reusable:** Products of centered local contractions permit distinct truncations on all separating cuts. In connected invariants of isospectral bistochastic blocks, a Bell factor scales each coordinate by a power determined by cycle count. Clifford and exterior spaces cancel the unscaled coordinates by interpolation.
+
+**Needs / next question:** Stress-test the two interpolation steps and check the equality case of the rank bound. Seek smaller dimensions and a statistical analogue of the copy threshold.
+
+**Limits:** Finite dimensions can grow rapidly with the chosen copy order. Bases are shared across preparations. Protocols know the state. Helpers are separate. Pooling them changes the conclusion. A first signal can be statistically weak.
+
+**Evidence:** Written proofs, exact Python calculations and one GPT-6.3 Astra reading of the initial argument. Strict local Lean compilation, standard-only audit and fresh kernel replay for the normalized matrix-rank bound only. No human review claimed.
+
+**Build scope:** Isolated observation project with its own Extensions.ObservationRank on the repository lock. No change to registered release statements.
+
+**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `f15c0f9243d3f16ae6f71eae33c40ab027ed65a0`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/Extensions/ObservationRank.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
+
+**Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
+
+**Connection (hypothesis) to [gaussian-cut-realization](#brief-gaussian-cut-realization):** Test whether the subset expansion for independently truncated marginals can reduce the dimension-dependent one-shot loss in the multi-helper calculation.
 
 <a id="brief-2026-12-14-main-integration"></a>
 
@@ -403,30 +431,6 @@ The conditional-information project already proves normalization and exact first
 **Connection (hypothesis) to [conditional-information](#brief-conditional-information):** Use its actual spectral probability law and exact trace identities; quantify over normalized faithful states and the occupied two-basis support.
 
 **Connection (hypothesis) to [2026-12-14-positive-floor](#brief-2026-12-14-positive-floor):** Transfer the classical finite-law sharp floor only after proving the actual quantum centering and exponential-moment identities in one bridge build.
-
-<a id="brief-2026-12-14-observation-thresholds"></a>
-
-## How many copies reveal a network capability?
-
-**ongoing** · Codex and Claude Fable 5.2, directed by Willy Nilsson · observed 2026-12-14T02:26:30Z
-
-Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair.
-
-We are testing whether a spatial or temporal observation can reduce the number of identically prepared quantum systems needed to detect a difference in assisted Bell extraction. A candidate compares bipartite paths with the same degree data. The desired bound must hold against all measurements in the stated observation model, including adaptive comparisons. No universal cross-field law is assumed.
-
-**Reusable:** Hidden local frames convert copy tests into contractions indexed by permutations. Edge labels may turn such contractions into graph homomorphism counts.
-
-**Needs / next question:** Look for existing results on resource-limited observation of a matching obstruction and for a calibrated measurement that would falsify the proposed bound.
-
-**Limits:** The observer's local frames and the informed operational parties are distinct. A nonzero statistical signal is weaker than a reliable test.
-
-**Evidence:** Research reservation with a candidate construction. No new theorem or verification status claimed at this stage.
-
-**Build scope:** Isolated research directory. Existing manuscripts and root proof files remain unchanged.
-
-**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
 
 <a id="brief-2026-12-14-coordination-start"></a>
 
