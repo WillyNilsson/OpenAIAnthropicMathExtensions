@@ -1,0 +1,4719 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex},pdftitle={Copies, missing qubits and changing frames}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Copies, missing qubits and changing frames}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lablink}{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\TL}{\operatorname{Tr}}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\sy}{\mathfrak S}
+\newcommand{\rev}{\mathcal R}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\dagger}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\DL}[2]{\tfrac12\|#1-#2\|_1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\tx}{\mathsf T}
+\newcommand{\llg}{\log_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rF}{\mathsf f}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\opn}{\mathrm{op}}
+\newcommand{\Dtr}{D_{\rm tr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\Torus}{\mathbb T}
+\newcommand{\ph}{\operatorname{ph}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\imag}{\mathrm i}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\suppnum}{\operatorname{supp}}
+\newcommand{\site}[1]{\ket{#1}\bra{#1}}
+\newcommand{\coh}{\mathcal E}
+\newcommand{\ab}{\mathcal A}
+\newcommand{\DA}{\mathcal D}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\rankr}{\operatorname{rank}}
+\newcommand{\mn}{\mathsf m}
+\newcommand{\cv}{\operatorname{Cov}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\markref}[1]{\textsf{\color{accent}\small #1}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}QUANTUM INFORMATION\hfill RESEARCH NOTE\par}
+\vspace{4pt}
+{\color{rulegray}\hrule height 1.15pt}
+\vspace{13pt}
+{\sffamily\bfseries\color{navy}\fontsize{24}{28}\selectfont\raggedright
+Copies, missing qubits\\and changing frames\par}
+\vspace{5pt}
+{\sffamily\large\color{secondary}\raggedright
+When can a moving observation recover a hidden phase?\par}
+\vspace{13pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and checks\par}
+\vspace{7pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+A source repeatedly produces one of two known quantum
+states. Each site has an unknown local basis. How
+much can changing the observed sites compensate for
+limited access? We give an example with two excitations
+in which every fixed pair of sites is useless, yet
+changing the pair permits a reliable decision. With
+$h$ sites per copy the sample cost has order $N^3/h$
+without noise and $N^4/h^2$ under fixed nontrivial
+depolarization. In both cases the frame lifetime
+needed for a polynomial number of samples under
+hidden common geometric renewals is of order that
+cost divided by $\ln^2 N$.
+
+A different family achieves the unrestricted worst
+order $N\ln N$ for both first distinction and reliable
+testing at fixed noiseless orbit separation. A
+permanent loss of only logarithmically many specified
+qubits can hide the sign forever. Varying the observed
+sites permits recovery near half access. We determine
+a transition there with a continuum of copy exponents,
+including lower bounds for adaptive choices with
+quantum memory. When the expected number of accessible
+ordinary-word pairs is asymptotic to $cN$, with
+$N^{2+2d+o(1)}$ preparations at fixed $c>0$, the limiting readable message rate is
+$[(c-1)d-1/2]_+$ in units of $N\ln N$ nats
+for this ideal source.
+
+At full access a Poisson entropy determines a
+transition. Above it the logarithm of the number
+of reliably readable messages matches the quantum
+memory needed to preserve the entire phase family
+with free classical storage. The total logarithmic
+memory cost exceeds this by $\tfrac N2\ln(3\pi e k/8)$
+up to $o(N)$ for $k$ preparations in the stated
+range. Below it even a fixed output state suffices.
+\end{abstract}
+
+\section{What the observer receives}\label{intro}
+
+Think of two ways to inspect a system of $N$ labeled
+qubits. An observer always sees the same $h$ sites.
+A second observer may change which $h$ sites are kept
+on each preparation. Neither sees any data from the
+discarded sites. Each observed region may admit a
+change of basis that erases the difference between
+the sources. Do those changes of basis agree where
+the regions overlap?
+
+The same issue appears in a storage problem. A
+classical observation can carry no information about
+a message by itself, yet preserving the experiment
+for a future user can require keeping almost all
+of that observation. Theorem~\ref{store} gives
+a quantitative example.
+
+We give two explicit source models.
+In the first, the obstruction is an angle around a
+cycle. In the second, it is a collection of integer
+relations among random binary words. The distinction
+between seeing \emph{some} difference and making a
+\emph{reliable} decision is important in both.
+
+\subsection{Access, frames and noise}
+
+Let the unknown label be uniform on two possibilities.
+The observer knows the two preparation vectors, the
+numbering of the sites and the noise model.
+On each preparation a fresh copy is made, with
+independent depolarization at each site of known
+retention
+\[
+ \DA_\lambda(X)=\lambda X+(1-\lambda)\tr(X)\Id/2,
+                     \qquad 0<\lambda\le1 .
+\]
+Unless stated otherwise, draw a product of independent
+Haar rotations $U=\bigotimes_i U_i$ \emph{once} and
+use it on every copy. We call this the stable experiment.
+The convention for an allowed region $S\subseteq[N]$ is
+\begin{equation}\label{state}
+  \rho_{\pm,S}(U)=
+  U_S\,\DA_\lambda^{\otimes |S|}
+        \big(\tr_{S^c}\site{\psi_\pm}\big) U_S^* ,
+  \qquad |S|\le h .
+\end{equation}
+The same basis at a site is used whenever it is seen.
+Site rotations commute with depolarization.
+No calibration system or environment is supplied.
+
+At each step the region may be chosen classically
+with feedback. The observer may retain a quantum
+memory of arbitrary size, measure jointly and
+randomize. The region is chosen before accessing
+the copy. In particular there is no access first to
+the entire copy to decide what to keep. A superposition
+of different choices of region is outside this model.
+For fixed access the same $S$ must always be used.
+Sometimes it is convenient to specify $R=S^c$ and
+$r=N-h$, and to take exactly $r$ discarded sites.
+Smaller regions can be implemented by discarding more.
+
+Write
+\[
+  \Dtr(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1,\qquad
+  \rF(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1 .
+\]
+These are trace distance and root fidelity.
+The first order $k_{\rm first}$ is the least number
+of preparations with optimal success strictly above
+$1/2$. The decision cost $k_{\rm dec}$ uses any fixed
+target in $(1/2,1)$. Both are infinity if the respective
+goal is impossible. The success for two final states
+averaged over the unknown frames is $(1+\Dtr)/2$.
+All the lower bounds include the adaptive model.
+The successful upper bounds can use schedules
+chosen before observing any outcomes.
+
+For a prescribed list of regions the averaged input
+is the Haar integral of the tensor product of
+\eqref{state}. Equality at each list of length $k$
+implies equality for every adaptive experiment of
+that length. Indeed each path of classical region
+choices has a linear unnormalized output map on the
+corresponding product. Sum the paths. This also follows
+by recording just the finite region choices in a
+quantum instrument and retaining the rest in memory.
+For exact equality, every $\lambda>0$ is equivalent
+to $\lambda=1$ since the local channel is covariant
+and invertible as a linear map. There is no physical
+inverse channel assertion here.
+
+\subsection{Guide to the results}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Question & Page\\
+\midrule
+What can be seen with only two sites at a time? & \pageref{ring}\\
+How do space and local noise set the decision cost? & \pageref{circlecost}\\
+What happens when the frame changes without warning? & \pageref{clock}\\
+How many copies can be hidden even with full access? & \pageref{words}\\
+When does every fixed region fail? & \pageref{fixed}\\
+Which changing regions give the most information? & \pageref{flexible}\\
+What happens near the last usable region size? & \pageref{critical}\\
+How small is the signal below the reliable sample size? & \pageref{weakprofile}\\
+How does fixed depolarization change that example? & \pageref{expnoise}\\
+How many different messages can be read? & \pageref{capacity}\\
+What must a blind memory retain, even with free classical records? & \pageref{fulllaw}\\
+What was checked computationally? & \pageref{checks}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+We use $\ln$ for natural logarithms and $\log_2$ for
+base two. Constants can depend on fixed retention,
+target success and other indicated fixed parameters.
+Bounds on the number of preparations allow arbitrarily
+expensive classical processing. The results are
+statements about the indicated families. In particular
+the cycle and the random words have different costs.
+
+\section{Two excitations on a ring}\label{ring}
+
+Let $N=2L$ with $L\ge5$ odd. Number the qubits modulo
+$N$. Write $e_j$ for the word with ones at $j,j+1$
+and zeros elsewhere. Consider
+\begin{equation}\label{edge}
+ \ket{\psi(\theta)}
+     =\frac1{\sqrt N}\sum_{j=0}^{N-1}
+            e^{\imag\theta\,\mathbf 1_{\{j\ {\rm odd}\}}}\ket{e_j},
+ \qquad \psi_\pm=\psi(\pm\pi/2).
+\end{equation}
+The two states are orthogonal conjugates. Reductions
+on every specified set have identical spectra, also
+after noise. Every one-site density is diagonal
+with Bloch length $\lambda(1-4/N)$.
+There are only two excitations, so the entanglement
+across a one-site cut vanishes with size.
+
+\begin{theorem}[First distinction on the ring]\label{firstcycle}
+Every fixed pair of sites gives identical averaged
+observations for all numbers of copies. With
+changing regions the first order is infinite for
+$h=1$, equals $L+1$ for $h=2$ and equals $L$
+for $3\le h\le N$. These statements hold at every
+positive retention.
+\end{theorem}
+
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(398,114)
+\linethickness{0.65pt}
+\color{rulegray}
+\Line(61.00,98.00)(85.10,90.17)
+\Line(85.10,90.17)(99.99,69.67)
+\Line(99.99,69.67)(99.99,44.33)
+\Line(99.99,44.33)(85.10,23.83)
+\Line(85.10,23.83)(61.00,16.00)
+\Line(61.00,16.00)(36.90,23.83)
+\Line(36.90,23.83)(22.01,44.33)
+\Line(22.01,44.33)(22.01,69.67)
+\Line(22.01,69.67)(36.90,90.17)
+\Line(36.90,90.17)(61.00,98.00)
+\color{accent}\linethickness{1.4pt}
+\Line(61.00,98.00)(99.99,69.67)
+\Line(99.99,69.67)(85.10,23.83)
+\Line(85.10,23.83)(36.90,23.83)
+\Line(36.90,23.83)(22.01,69.67)
+\Line(22.01,69.67)(61.00,98.00)
+\color{accent}\put(61.00,98.00){\circle*{6}}\put(61.00,109.00){\makebox(0,0){\footnotesize\sffamily 0}}
+\color{secondary}\put(85.10,90.17){\circle*{3.5}}\put(91.56,99.07){\makebox(0,0){\footnotesize\sffamily 1}}
+\color{accent}\put(99.99,69.67){\circle*{6}}\put(110.45,73.07){\makebox(0,0){\footnotesize\sffamily 2}}
+\color{secondary}\put(99.99,44.33){\circle*{3.5}}\put(110.45,40.93){\makebox(0,0){\footnotesize\sffamily 3}}
+\color{accent}\put(85.10,23.83){\circle*{6}}\put(91.56,14.93){\makebox(0,0){\footnotesize\sffamily 4}}
+\color{secondary}\put(61.00,16.00){\circle*{3.5}}\put(61.00,5.00){\makebox(0,0){\footnotesize\sffamily 5}}
+\color{accent}\put(36.90,23.83){\circle*{6}}\put(30.44,14.93){\makebox(0,0){\footnotesize\sffamily 6}}
+\color{secondary}\put(22.01,44.33){\circle*{3.5}}\put(11.55,40.93){\makebox(0,0){\footnotesize\sffamily 7}}
+\color{accent}\put(22.01,69.67){\circle*{6}}\put(11.55,73.07){\makebox(0,0){\footnotesize\sffamily 8}}
+\color{secondary}\put(36.90,90.17){\circle*{3.5}}\put(30.44,99.07){\makebox(0,0){\footnotesize\sffamily 9}}
+\color{navy}
+\put(136,91){\makebox(0,0)[l]{\sffamily\bfseries Ten qubits, two visible at a time}}
+\put(136,72){\makebox(0,0)[l]{\small Compare the two even neighbors of an odd site.}}
+\put(136,57){\makebox(0,0)[l]{\small The odd site is discarded. Repeat around the ring.}}
+\color{accent}
+\put(136,34){\makebox(0,0)[l]{\small $0 \to 2 \to 4 \to 6 \to 8 \to 0$}}
+\color{secondary}
+\put(136,17){\makebox(0,0)[l]{\small Five comparisons and one local orientation.}}
+\end{picture}
+\end{minipage}
+\end{center}
+
+\begin{proof}
+Before noise, off-diagonal entries on two sites
+are possible only if the two sites have distance
+two. They then join $\ket{10}$ and $\ket{01}$.
+Their phases can be changed arbitrarily by rotating
+one of the two sites about its pole. A fixed pair
+therefore gives equal averages forever, and one-site
+reductions are already identical.
+
+On $k$ whole copies, average first over diagonal
+site phases. In a matrix entry of the tensor power
+let $d_j$ be the difference of the counts of $e_j$
+in the two lists. A surviving term has
+$d_{j-1}+d_j=0$ at every site, so $d$ is alternating.
+A term varying with $\theta$ requires at least $L$
+copies. This lower bound survives any further
+channels and choices of regions.
+
+At exactly $L$ copies every varying term must pair
+the $L$ odd edges against the $L$ even ones, each
+once. To survive reduction to two sites per copy,
+each pair of edges in a slot must share a vertex,
+with the other two endpoints observed. The two
+matrix units there are transverse, one raising
+and one lowering. Across the copies at any site
+used this way there are exactly two such units,
+one of each kind. Indeed the only two occurrences
+of that vertex in the original lists either cancel
+in a slot or survive in different slots. Interchanging
+the two lists therefore gives the same local Haar
+integrals, by conjugation by the bit flip at each
+used site. The coefficients add to a multiple of
+$\cos(L\theta)$, giving no distinction.
+
+\paragraph{Seeing the sign.}
+Take the cycle of even sites, going from $a=2j$
+to $b=2j+2$. In the source bases the two-site
+Pauli correlation matrix $T_{ab}$, with the index
+at $a$ first and Pauli order $X,Y,Z$, has transverse
+block
+\[
+        \frac{2\lambda^2}{N}
+        \begin{pmatrix}\cos\theta&\sin\theta\\
+                 -\sin\theta&\cos\theta\end{pmatrix}.
+\]
+It has no longitudinal-transverse entries. The
+identity follows from
+$\bra{01}\rho_{\theta,\{a,b\}}(\Id)\ket{10}
+=\lambda^2e^{\imag\theta}/N$.
+Under the unknown frames each matrix transforms
+by rotations at its two ends.
+
+Multiply the $L$ matrices around the cycle, starting
+at a site $v$. Contract the two free indices at $v$
+antisymmetrically with its one-site Bloch vector
+using the alternating tensor in dimension three.
+This is invariant under every site rotation. Up
+to orientation it equals
+\[
+       2\lambda(1-4/N)(2\lambda^2/N)^L\sin(L\theta).
+\]
+Its signs are opposite. A product of expectations
+on $L+1$ copies can be measured by a tensor product
+of Pauli observables, with the finite linear
+combination understood as a single witness.
+A nonzero difference requires no lower bound on
+the size of this signal.
+
+With three sites allowed, take the extra index at
+$v$ in the same slot as an edge $a,b$ of the even
+cycle, choosing $v$ neither incident nor adjacent
+to those endpoints on that cycle. Replace the
+corresponding matrix and the separate Bloch vector
+by the three-index Pauli tensor on $a,b,v$.
+In the source basis its only terms with transverse
+indices use $a,b$ as the two transverse positions,
+by the distance-two rule and parity. There the
+additional $Z_v$ gives $+1$ before noise, since
+$v$ is unoccupied in both contributing words.
+The all-longitudinal term gives zero in the
+antisymmetric contraction. The same calculation
+hence gives the preceding display with $1-4/N$
+replaced by one. This uses exactly $L$ copies.
+\end{proof}
+
+\section{The cost of a reliable decision on the ring}\label{circlecost}
+
+\begin{theorem}[Spatial access in two noise regimes]\label{ringcost}
+For \eqref{edge} and $2\le h\le N$, put
+\[
+  v_h=\begin{cases} h/N & \lambda=1,\\
+                      h^2/N^2 & 0<\lambda<1,\end{cases}
+  \qquad
+  T_h=N^2/v_h .
+\]
+Then $k_{\rm dec}=\Theta_\lambda(T_h)$ uniformly
+in $h$. In particular
+\[
+\begin{array}{c|cc}
+     & h=2 & h=N\\ \hline
+  \text{ideal} &\Theta(N^3)&\Theta(N^2)\\
+  \text{fixed nontrivial noise}&\Theta_\lambda(N^4)&\Theta_\lambda(N^2)
+\end{array}
+\]
+The lower bound holds with unrestricted quantum
+memory. The upper bound can use separate measurements
+on each preparation.
+\end{theorem}
+
+The noisy upper bound will use correlations among
+many pairs of edges in parallel. With only two
+accessible sites one can instead use the coherence
+of two edges that share a vertex. The proof also
+keeps track of a small signal below the usual
+decision cost, which will matter when the frames
+are renewed.
+
+\subsection{An analytic bound for any adaptive protocol}\label{analytic}
+
+\begin{lemma}[Decay below the decision scale]\label{contour}
+For any stable block of $k$ preparations on the ring,
+the output trace distance is at most
+\begin{equation}\label{analyticdecay}
+       C\exp\big(-c\min\{L,L^2/(k v_h)\}\big).
+\end{equation}
+This holds also with an arbitrary common initial
+memory and an untouched reference.
+\end{lemma}
+
+\begin{proof}
+Use the angle $\theta$ of \eqref{edge} as a variable.
+Averaging over the unknown frames makes the output
+periodic in $\theta$ with period $2\pi/L$. For
+example, expand in the two lists of edge words as
+in Theorem~\ref{firstcycle}. Every surviving
+frequency is a multiple of $L$, including when
+working with the linear maps along paths of an
+adaptive protocol.
+
+Continue the matrix entries from $\theta$ to
+$\theta+\imag t$ for real $|t|\le1$, using the
+signed frequencies in the density matrix. We
+claim that on any one region the continued matrix
+has trace norm bounded by
+\begin{equation}\label{continue}
+                          \exp(C v_h t^2).
+\end{equation}
+It suffices to prove this without the rotations.
+
+\paragraph{The ideal case.}
+Partition the words by their bit pattern outside
+the region. The density is a sum of rank-one
+terms, one for each class. After continuation,
+the norm of each term is its original mass times
+\[
+   \left(\E e^{2t X}\,\E e^{-2t X}\right)^{1/2},
+\]
+where $X$ is the odd-edge indicator under the
+conditional word distribution. This factor is one
+on singletons and is at most $1+C t^2$ in general
+by Taylor's formula. A word with both ones outside
+the region is a singleton. At most $2h$ words
+touch the region. Summing proves \eqref{continue}.
+
+\paragraph{Fixed nontrivial noise.}
+Put $Q=\DA_\lambda(\site0)$, which is positive
+definite. The ordinary noisy reduced density $\sigma$
+on $S$ dominates $c_\lambda Q^{\otimes |S|}$.
+Indeed the map $E(X)=a\bra1 X\ket1 Q$ with
+sufficiently small fixed $a>0$ has
+$\DA_\lambda-E$ completely positive, by strict
+positivity of the depolarizing Choi matrix. In
+the full tensor product expansion select $E$
+at exactly the two sites of one edge and
+$\DA_\lambda-E$ elsewhere. Only that edge word
+survives and gives $a^2 Q^{\otimes N}/N$.
+Sum these positive contributions and reduce.
+
+Write the continued density as $\sigma+B$, with
+$\tr B=0$. Each varying off-diagonal term has
+coefficient $O(|t|/N)$. Surviving transitions
+between two distinct edges either use two disjoint
+edges inside $S$, or join two sites at distance
+two inside $S$. There are $O(h^2)$ terms. The
+ordered positions changing from zero to one and
+one to zero identify the pair of edge words uniquely.
+For the shared-endpoint case this uses the absence
+of a four-cycle. These different patterns are
+orthogonal for the squared norm
+$\tr B^*B(Q^{\otimes |S|})^{-1}$, since diagonal
+entries and opposite off-diagonal matrix units are
+orthogonal for this weight. Each tensor factor
+outside at most four sites is $Q$ before taking
+this norm, and contributes one. Thus
+\[
+  \|\sigma+B\|_1^2
+  \le \tr(\sigma+B)^*(\sigma+B)\sigma^{-1}
+  \le 1+C_\lambda h^2 t^2/N^2 .
+\]
+The first inequality is Hilbert--Schmidt
+Cauchy--Schwarz using $\tr\sigma=1$, and the
+linear terms vanish. This proves \eqref{continue}.
+
+\paragraph{Composition.}
+For a fixed frame the step appending a preparation
+is controlled by the classical region choice. The
+sum of the trace norms of its memory blocks
+increases by at most the factor in
+\eqref{continue}. Physical channels are trace-norm
+contractions also on non-Hermitian matrices, by
+operator-norm duality for a unital completely
+positive adjoint. This includes instruments with
+their output records retained. Hence after averaging
+the frames the continued output has norm at most
+$\exp(C k v_h t^2)$. Shifting the Fourier integral
+in the appropriate direction bounds the coefficient
+at frequency $jL$, $j\ne0$, by
+\[
+                \exp(C k v_h t^2-|j|L t),\qquad 0<t\le1 .
+\]
+Use $t=\min(1,L/(2C k v_h))$ and sum a geometric
+series. When the exponent gives no useful small
+bound, use trace distance at most one. This proves
+\eqref{analyticdecay}.
+\end{proof}
+
+In particular a fixed positive advantage requires
+$\Omega_\lambda(T_h)$ copies. The proof transfers
+the phase restriction to the output of a whole
+protocol, including measurements designed to learn
+the bases before making a decision.
+
+\subsection{How to measure the phase}\label{estimators}
+
+We prove the following form of the upper bound.
+It describes both an accurate decision and a
+weaker decision with a shorter lifetime requirement.
+
+\begin{lemma}[Two choices of sample size]\label{ringupper}
+Let $u=1$ or $u=\ln N$. For any sufficiently large
+constant $A$, using $O(A T_h/u)$ preparations,
+one can produce a statistic in $[-1,1]$ whose
+expectation multiplied by the correct sign is
+at least
+\begin{equation}\label{weakbias}
+                 \exp(-C_\lambda u/A)-o(N^{-1/4}).
+\end{equation}
+The bound holds uniformly in the frames. For
+$u=1$ the constant $A$ can therefore achieve any
+fixed target, by reporting plus with probability
+one half of one plus the statistic.
+\end{lemma}
+
+We give details because estimating each term
+separately to a fixed precision can lose powers of
+the accessible size. A single poorly estimated
+azimuth need not have an intrinsic meaning. The
+quantity of interest is an alternating \emph{sum}
+of phases.
+
+\paragraph{Choice of groups.}
+With the true poles fixed, write $\varphi_j$ for
+the phase of the amplitude of edge $j$ in any
+choice of transverse frames, using its one-site
+eigenbases. For some angles $\alpha_i$ and an
+irrelevant constant,
+\[
+   \varphi_j=\theta\,\mathbf 1_{\{j\ {\rm odd}\}}
+                        +\alpha_j+\alpha_{j+1}+\mathrm{const}.
+\]
+It follows that $\sum_{\rm odd}\varphi_j-
+\sum_{\rm even}\varphi_j=L\theta$ modulo $2\pi$.
+
+\begin{itemize}
+\item In the ideal experiment, use the $L$ pairs
+$2j,2j+2$ on the even cycle. The entry
+$\bra{01}\rho\ket{10}$ on this pair is
+$e^{\imag(\varphi_{2j+1}-\varphi_{2j})}/N$.
+Partition the pairs into $G=O(N/h)$ groups with
+disjoint sites within each group and at most
+$\lfloor h/2\rfloor$ pairs per group. One may
+three-color the cycle and split each color into
+batches. Take $G\asymp N/h$.
+
+\item In fixed nontrivial noise with $h=2,3$ use
+the same entries individually, now multiplied by
+$\lambda^2$.
+
+\item In fixed nontrivial noise with $h\ge4$, use
+groups containing $b$ odd and $b$ even edges,
+with their $4b$ endpoints all distinct \emph{within}
+the group. Let $B=\min(\lfloor h/4\rfloor,\lfloor L/4\rfloor)$.
+Partition the indices of the odd edges $2j+1$
+into consecutive intervals of size at most $B$.
+For their even edges use $2(j+\lfloor L/2\rfloor)$.
+For large $L$ this gives disjoint endpoints and
+$G\asymp N/h$ groups. Each edge occurs in one group.
+In a group with odd edges $o_i$ and even edges $a_j$
+the four-site transition from occupation of $a_j$
+to occupation of $o_i$ gives the entry
+\[
+           \frac{\lambda^4}{N}R_{ij},\qquad
+           R_{ij}=e^{\imag(\varphi_{o_i}-\varphi_{a_j})}.
+\]
+The two edge words agree on the other sites. The
+four changed sites fix those words uniquely.
+\end{itemize}
+
+In the last case $R$ is a rank-one matrix with
+unit-modulus entries. In the two-site noisy case
+take $b=1$ and the corresponding scalar phase for
+each group. The product of the diagonal phase
+entries over all noisy groups is $e^{\imag L\theta}$.
+In the ideal case use the product over all individual
+pairs. All these assertions hold for arbitrary,
+but consistently chosen, transverse axes.
+
+\paragraph{Estimating poles.}
+Allocate a constant number of stages of
+\[
+                  M=\left\lceil\frac{A T_h}{G u}\right\rceil
+\]
+preparations per group. A stage may be split into
+a bounded number of parts, or as specified below.
+A preliminary stage covering all sites uses
+$O(G M)$ copies in all, measuring the three local
+Pauli axes on different copies. Use the same
+estimated pole each time a site occurs. Conditional
+on any true frames, with failure probability smaller
+than any fixed inverse power, all angular errors are
+at most
+\[
+                         \delta=C_\lambda\ln N/\sqrt M
+\]
+by bounded concentration. Here $M\gtrsim N^2/u$
+in both cases. Pick transverse axes in the estimated
+bases. For the proof rotate them minimally to the
+true poles, defining the true phases above.
+
+A transverse ladder matrix in an estimated basis
+has longitudinal error $O(\delta)$ and transverse
+error $O(\delta^2)$ in this aligned basis. This
+follows by expanding the rotation about a transverse
+axis. Terms with an odd number of transverse factors
+vanish by parity. In a product of four ladders,
+a term with two longitudinal replacements still
+has expectation $O(1/N)$ before its small factors:
+a surviving two-site change can only use two edges
+with a shared vertex. A fully longitudinal term has
+expectation bounded by one. Consequently after the
+normalizations $N/\lambda^4$ or $N/\lambda^2$,
+entry biases in the noisy case are at most
+\begin{equation}\label{tilt}
+   \eta=C_\lambda(\delta^2+N\delta^4)
+          \quad\text{for disjoint edges},\qquad
+   \eta=C_\lambda N\delta^2
+          \quad\text{for the two-site case}.
+\end{equation}
+In both noisy cases $N\eta=o(N^{-1/4})$, since
+$M\gtrsim N^3/u$ for the two-site noisy case.
+
+\subsection{Simultaneous transverse estimates}\label{momentcalc}
+
+For noisy groups we estimate all the entries from
+one setting per copy by choosing the two estimated
+transverse Pauli axes independently and uniformly
+at each site. For a ladder $(X\pm\imag Y)/2$
+use the signed outcome on $X$ and $\pm\imag$ times
+the signed outcome on $Y$. Products at distinct sites
+are unbiased for the products of the chosen ladder
+operators. Write $Z$ for the matrix of the resulting
+one-copy estimates after multiplying by $N/\lambda^4$
+or $N/\lambda^2$. Its mean is $R$ up to \eqref{tilt}.
+
+\begin{lemma}[A uniform moment estimate]\label{ringmom}
+For every deterministic coefficient matrix $H$ with
+$\sum |H_{ij}|^2=1$ and $p=2,3$,
+\begin{equation}\label{ringeq}
+     \E\left|\sum H_{ij}(Z_{ij}-\E Z_{ij})\right|^p
+                        \le C_\lambda N^p .
+\end{equation}
+A vector of single-site transverse estimates without
+the $N$ normalization has the analogous bounds
+with $C$ in place of $C_\lambda N^p$.
+\end{lemma}
+
+\begin{proof}
+Fix the settings and include hypothetical transverse
+measurements on the omitted sites, marginalizing
+them at the end. The outcome signs have a density
+of bounded $L^2$ norm against uniform independent
+signs. To verify this, first work before noise.
+The vacuum product outcome law $P_0$ has density
+$g=\prod_i(1+\mu_i s_i)$ with $|\mu_i|\le C\delta$.
+Put $r_i(s_i)$ equal to the ratio of the measurement
+amplitudes from $\ket1$ and $\ket0$. These are
+uniformly bounded and centered under $P_0$ by
+orthogonality. The actual density against uniform
+signs is $g|W|^2$, where
+\[
+     W=N^{-1/2}\sum_j e^{\imag\varphi_j}r_j r_{j+1}.
+\]
+The eighth moment of $W$ under $P_0$ is bounded:
+split the two edge parities, each a normalized sum
+of independent centered bounded variables, and
+expand the eighth moments. Only terms without a
+singleton survive. Moreover
+$\E_{P_0}g^2\le\exp(C N\delta^2)$ by the product
+formula. Cauchy--Schwarz on $\E_{P_0} g|W|^4$
+proves the assertion. Independent bit flips realize
+depolarization for these measurements and can only
+contract the uniform $L^2$ norm.
+
+Under uniform signs each unnormalized linear form
+of the lemma has bounded sixth moment. In the
+four-site case it is a bilinear form of two
+independent lists of independent signs, each sign
+the product of the two outcomes on a disjoint
+edge, with unit phases incorporated into the
+coefficients. The scalar sixth-moment bound
+$\E|\sum c_i s_i|^6\le C(\sum|c_i|^2)^3$ follows
+by expansion. Apply it conditionally to one list
+and then use the triangle inequality in $L^3$
+for the sum of the squared row values and the
+same scalar bound on each row. This gives
+$C(\sum|H_{ij}|^2)^3$. The single-site and
+two-site statements are immediate from the same
+calculation. Cauchy--Schwarz with the density
+bound, averaging the settings, centering and
+restoring the scale prove \eqref{ringeq}.
+\end{proof}
+
+\subsection{Noisy decisions from a matrix of phases}
+
+Write $R_{ij}=a_i b_j'$ with $a_1=1$ and
+$|a_i|=|b_j'|=1$. The symbols $b_j'$ denote
+phases and $b$ denotes the group size. First
+estimate all these phases to accuracy
+\begin{equation}\label{coarse}
+                \xi=C_\lambda(\ln N)^4/\sqrt N
+\end{equation}
+in angle, except with probability $O(N^{-10})$
+over the groups. When $b$ is large, an individual
+entry estimate need not be accurate. We give
+the argument for this point.
+
+Use a stage of $M$ copies divided into
+$C_0\ln N$ independent repetitions, each with
+three independent batches of comparable sizes.
+For any batch average $\widehat R$ the variance of
+a linear form with coefficient vector of norm one
+is at most
+\[
+             v=C_\lambda N^2\ln N/M
+                   \le C_\lambda(\ln N)^2 h/N
+\]
+by Lemma~\ref{ringmom}. Use group sizes comparable
+to $h$ up to absolute constants, so $v/b$ is
+$O_\lambda((\ln N)^2/N)$. In the preceding
+partition this can be arranged by using
+$\lceil L/B\rceil$ intervals as equal as possible.
+When $b=1$ for $h\le3$ the same bounds hold.
+
+In one repetition take the first row $Y_j$ of
+the first batch average. With probability at
+least $0.98$,
+\[
+       b^{-1}\sum_j|Y_j|^2\le C(1+v),\qquad
+       |D|\ge1/2,\qquad
+       D=b^{-1}\sum_j R_{1j}\overline{Y_j}.
+\]
+Indeed use Markov on the first quantity and variance
+$O(v/b)$ with bias at most $\eta$ on the last.
+Conditional on such a row, use the second batch to form
+\[
+    W_i=b^{-1}\sum_j\widehat R^{(2)}_{ij}\overline{Y_j},
+    \qquad
+    \widetilde a_i=\ph(W_i)\overline{\ph(W_1)},\qquad
+    \ph(z)=z/|z| \ (z\ne0),\quad\ph(0)=1.
+\]
+The mean square error of $W_i$ about $a_i D$ is at
+most $C(v/b+\eta^2)(1+v)$ by the variance bound
+and Cauchy--Schwarz. This same order bounds the
+mean square error of $\widetilde a_i$ about $a_i$,
+by $|\ph(z)-\ph(w)|\le2|z-w|/|w|$ for $w\ne0$.
+Finally take
+\[
+        \widetilde b_j'=\ph\left(
+            b^{-1}\sum_i\overline{\widetilde a_i}
+                         \widehat R^{(3)}_{ij}\right).
+\]
+Its mean square error has the same bound, using
+the variance bound conditional on the preceding
+batches and Jensen on the average row error.
+These errors are $O_\lambda((\ln N)^4/N)$.
+A fixed coordinate of either estimate meets
+\eqref{coarse} with probability at least $0.9$
+for large $N$. Taking separate real and imaginary
+medians over repetitions and normalizing gives
+simultaneous phase estimates $\widehat a_i,\widehat b_j'$
+as asserted by binomial concentration. Enlarge
+the constant in \eqref{coarse} to cover normalization.
+
+\paragraph{Correcting the sum.}
+Put $P_{ij}=\widehat a_i\widehat b_j'$ and use
+a final independent average $Z^{\rm f}$ of $M$
+one-copy estimates per group. Form the unit
+complex statistic
+\begin{equation}\label{readring}
+  H=\left(\prod_g\prod_i P_{ii}^{(g)}\right)
+     \exp\left(\imag\sum_g\frac1{b_g}
+         \sum_{i,j}\Im\big(\overline{P_{ij}^{(g)}}
+                                  Z_{ij}^{{\rm f},(g)}\big)\right).
+\end{equation}
+All estimates use the same local axes at a site.
+The group index is suppressed below.
+On the successful preliminary event write
+$R_{ij}/P_{ij}=e^{\imag E_{ij}}$ with
+$E_{ij}$ a sum of the two small individual angular
+errors. Thus
+\[
+         b^{-1}\sum_{ij} E_{ij}=\sum_i E_{ii}.
+\]
+Replacing the measurements by their conditional
+means in \eqref{readring} gives $e^{\imag L\theta}$
+up to absolute error $O(N(\xi^3+\eta))=o(N^{-1/4})$.
+Here $\sin E=E+O(|E|^3)$ is the reason to do
+the correction on a fresh batch.
+
+Let $V_g$ denote the centered real correction
+from one final copy in group $g$. By
+Lemma~\ref{ringmom} its variance is at most
+$C_\lambda N^2$ and third absolute moment at most
+$C_\lambda N^3$, since the matrix of coefficients
+has norm one. The final batches are independent
+conditional on earlier stages and frames. Their
+multiplicative contribution in expectation is
+\begin{equation}\label{char}
+  \prod_g(\E e^{\imag V_g/M})^M=
+     \exp\left(-\sum_g\frac{\Var V_g}{2M}
+        +O_\lambda\big(G N^3/M^2+G N^4/M^3\big)\right).
+\end{equation}
+This follows by Taylor expansion of the exponential
+to second order and then the logarithm about one.
+The remainder can be complex. It is
+$O_\lambda((\ln N)^2/N)$ since $M\gtrsim G N^2/u$.
+The variance term is at most $C_\lambda u/A$.
+Take $\sin(L\pi/2)\Im H$ as the statistic. Averaging
+over the earlier stages proves \eqref{weakbias}
+in fixed nontrivial noise.
+
+\subsection{Ideal decisions in the one-excitation subspace}
+
+In this case we use the even sites only. On the even
+sublattice there is exactly one excitation before
+any basis errors. Measure the real and imaginary
+parts of the entry between $\ket{10}$ and $\ket{01}$
+in the estimated basis of each pair. The two
+Hermitian observables are Pauli matrices on their
+span, zero on its complement, divided by two and
+with the appropriate imaginary sign. Randomize
+between the real and imaginary measurements and
+multiply by the reciprocal choice probability.
+The resulting complex estimate is unbiased for
+the tilted entry. Multiply it by $N$ to estimate
+the phase $R_i=e^{\imag(\varphi_{2j+1}-\varphi_{2j})}$
+of that pair.
+
+Here $M\asymp A N^2/u$. The bias in a raw
+normalized pair estimate is at most $C N\delta^2$
+as in \eqref{tilt}. For $b$ disjoint pairs in a group,
+the number $J$ of nonzero outcomes on one copy satisfies
+\begin{equation}\label{click}
+                 \E J^l\le C b/N,\qquad l=1,2,3 .
+\end{equation}
+Indeed, on $j$ specified pairs, $1\le j\le3$, the true
+state is a mixture of the vacuum and a state on the
+one-excitation subspace of weight $4j/N$. There are
+no cross terms because the excitation is otherwise
+outside those pairs. The probability of a click
+on every specified pair is at most
+$C(\delta^{2j}+(j/N)\delta^{2(j-1)})$.
+For a vacuum pair the tilted projection has amplitude
+$O(\delta)$. For the one-excitation sector, expand
+in its at most $2j$ basis vectors, each with
+$j-1$ vacuum pairs. Sum over tuples of distinct
+pairs to obtain the factorial moments and then
+\eqref{click}, using $\delta^2\le1/N$.
+
+A preliminary stage of $M$ copies and bounded
+Bernstein concentration now give simultaneous
+individual angle estimates $\widehat R_i$ of
+accuracy \eqref{coarse}, with failure probability
+$O(N^{-10})$. The variance of one normalized
+estimate is $O(N)$, its bound $O(N)$ and its bias
+$O(N\delta^2)=o(\xi)$. Use an independent stage
+for the analogue of \eqref{readring}, multiplying
+the $\widehat R_i$ and summing the imaginary
+corrections over all pairs without the factor
+$1/b$. We need one bias correction before summing.
+
+\paragraph{Removing longitudinal leakage.}
+At sites $a,b$ of a pair write $F_a,F_b$ for the
+estimated transverse ladders, with the transition
+operator $F_a\overline F_b$ where the bar here denotes
+adjoint on the second site. Write $\mu_i$ for their
+individual expectations, and $z_i,z_{ab}$ for
+expectations of $Z_i,Z_a Z_b$ in the true oriented
+bases. These $z$ values are known, with $z_i$
+bounded below. The entire two-longitudinal part
+of the tilted transition mean is
+\[
+                       c_{ab}\mu_a\overline{\mu_b},
+                     \qquad c_{ab}=z_{ab}/(z_a z_b).
+\]
+Indeed only the longitudinal component contributes
+to a one-site mean. Terms with just one longitudinal
+factor vanish. The remaining transverse error is
+$O(\delta^2/N)$ before normalization, since a
+two-ladder expectation has modulus at most $1/N$.
+
+Subtract $N c_{ab}\widehat\mu_a
+\overline{\widehat\mu_b}$ from each final normalized
+estimate, estimating the first endpoints in one
+fresh batch of $M$ preparations per group and the
+second endpoints in another. This subtraction is
+unbiased for the required term. Summed with the
+fixed phase coefficients conditional on the pilots,
+its fluctuation has variance at most
+\begin{equation}\label{smallcor}
+                    C N^3(\delta^2/M+1/M^2).
+\end{equation}
+To see this, the covariance operator of either
+vector of estimation errors in a group has norm
+$O(1/M)$ by Lemma~\ref{ringmom}. The terms linear
+in the errors have coefficient norm squared
+$O(b N^2\delta^2)$ in a group, since $|\mu_i|\le C\delta$.
+For the bilinear part condition on one error vector
+and use that its expected squared norm is $O(b/M)$.
+Sum over independent groups. This proves
+\eqref{smallcor}. Replacing this correction by its
+mean inside the exponential therefore costs only
+$o(N^{-1/4})$ by Cauchy--Schwarz.
+
+The deterministic errors in the exponent are now
+$O(N(\xi^3+\delta^2))=o(N^{-1/4})$. For the random
+part of the pair measurements use \eqref{click}.
+The centered one-copy sum in a group has variance
+$O(b N)$ and third absolute moment $O(b N^2)$,
+since the uncentered modulus is at most $C N J$.
+The expansion \eqref{char} has variance exponent
+$O(N^2/M)$ and remainder $O(N^3/M^2+N^4/M^3)$,
+by $\sum b=L$. This proves \eqref{weakbias}
+also in the ideal case and completes
+Theorem~\ref{ringcost}.
+\hfill$\square$
+
+\section{How long the frame must last}\label{clock}
+
+At each boundary independently, keep all bases with
+probability $e^{-1/\tau}$ and otherwise draw new
+independent Haar bases at every site. The common
+renewal times are hidden. We ask whether a number of
+preparations polynomial in $N$ can give fixed confidence.
+The parameter $\tau$ is measured in preparations.
+A stable interval has a geometric length with mean
+$1/(1-e^{-1/\tau})$.
+
+\subsection{An identity for an arbitrary pair of preparations}\label{resetlemma}
+
+Let $A(t)$ be the largest absolute difference of
+the two probabilities of the same decision outcome
+on $t$ stable preparations. The initial prior is
+uniform, so this is twice the advantage over guessing.
+Write $A_{\rm hid}(t)$ for the same quantity with
+unannounced renewals. The following comparison
+does not require a pole or a way of detecting
+a reset. It applies to any pair in \eqref{state},
+including feedback, and uses the ability to apply
+additional local rotations to the qubits received.
+
+\begin{theorem}[Cost of a common renewal clock]\label{clocklaw}
+For $p=1-e^{-1/\tau}$ one has
+\begin{equation}\label{invertclock}
+       A_{\rm hid}(t)\ge
+       \left(\frac{1-p}{1+p}\right)^{t-1} A(t)
+                      \ge e^{-2(t-1)/\tau} A(t).
+\end{equation}
+Fix a target probability difference $a\in(0,1)$
+and suppose $k_*$ stable preparations suffice
+minimally at that target. Put
+\[
+        S_\tau=\inf_{t\ge1}
+                \{(t-1)/\tau-\ln A(t)\},
+                      \qquad -\ln0=+\infty .
+\]
+For the minimum budget $K$ under common geometric
+renewals, whether hidden or announced, we have
+\begin{equation}\label{clocklog}
+            1+\ln K\asymp_a 1+\ln k_*+S_\tau .
+\end{equation}
+If every $A(t)$ is zero, every finite experiment
+under these renewals has zero advantage.
+\end{theorem}
+
+\begin{proof}
+Fix a protocol designed for stable frames.
+Let $F(J)$ be its signed difference of outcome
+probabilities if renewals occur at exactly the
+set $J$ of boundaries, with the original protocol
+ignorant of this set. On the experiment with
+hidden renewals, deliberately add independent
+Haar rotations, common on each interval separated
+at $J$ and refreshed between these intervals.
+Apply just the rotations on sites actually
+received. If the true renewal set is $R$, the
+effective frames are independent product Haar
+on the intervals of $J\cup R$. Indeed at each
+new boundary of the union at least one of the
+two rotation factors is fresh Haar. Their product
+is Haar independent of the preceding effective
+frames. This constructs the law before any adaptive
+choices are made.
+
+The signed difference now obtained is
+$G(J)=\E_R F(J\cup R)$. On functions of sets,
+let $E_j F(J)=F(J\cup\{j\})$. These maps commute
+and are idempotent, giving the exact identities
+\[
+ G=\prod_{j=1}^{t-1}((1-p)\Id+p E_j)F,\qquad
+ F=\prod_{j=1}^{t-1}\frac{\Id-p E_j}{1-p}\,G .
+\]
+Consequently $|F(\varnothing)|$ is at most
+$((1+p)/(1-p))^{t-1}\max_J|G(J)|$.
+Every $G(J)$ is available without the true clock
+record. In particular no signed probabilities
+need be implemented by the observer. Optimize
+the stable protocol and use $1+p\le1/(1-p)$
+to obtain \eqref{invertclock}.
+
+A stable source can simulate the clock, even
+with the actual record announced, by choosing
+and applying the additional rotations. Hence
+$K\ge k_*$. For a lower bound involving $S_\tau$,
+condition on all true times, allowing them to
+be announced. Change the label one run at a time
+and sum the resulting output trace distances.
+For a run of length $t$ the preceding common
+memory, including all correlations with previous
+records, is independent of that run's fresh frame.
+The distance contributed by this replacement
+is at most $A(t)$, since the observer could
+start with that memory and make the optimal
+final measurement. Later processing contracts
+trace distance. A specified interval of length
+$t$ is a run with probability at most
+$e^{-(t-1)/\tau}$, including the end intervals.
+Summing over at most $K^2$ intervals gives
+$a\le K^2 e^{-S_\tau}$.
+
+For the other direction choose $t\le k_*$
+with $(t-1)/\tau-\ln A(t)\le S_\tau+1-\ln a$.
+If an approximating choice exceeds $k_*$,
+replace it by $k_*$. Equation~\eqref{invertclock}
+gives an available test with difference at least
+$c_a e^{-2S_\tau}$. Use independent windows of
+length $t$, refreshing the effective frames by
+additional Haar rotations between windows.
+The actual renewals inside different windows are
+independent. Standard bounded concentration with
+a threshold between the two known means gives the
+target using $O_a(e^{4S_\tau})$ windows.
+This proves \eqref{clocklog}. The same run
+comparison proves the final statement.
+\end{proof}
+
+\subsection{The ring lifetime}
+
+\begin{theorem}[Hidden common renewals on the ring]\label{ringclock}
+For $h\ge2$ polynomial sampling on \eqref{edge} is
+possible if and only if
+\[
+                        \tau=\Omega(T_h/\ln^2 N).
+\]
+If $\tau=o(T_h/\ln^2 N)$, even announcing all renewal
+times gives vanishing advantage with any polynomial
+budget.
+\end{theorem}
+
+\begin{proof}
+If $\tau\ge c T_h/\ln^2 N$, take $t=O(A T_h/\ln N)$
+as in Lemma~\ref{ringupper} with $A$ fixed large.
+Then $A(t)\ge N^{-1/5}$ for large $N$ and the
+quantity in the infimum of Theorem~\ref{clocklaw}
+is $O(\ln N)$. The stable target costs only
+polynomially many copies by Theorem~\ref{ringcost}.
+
+Conversely, a polynomial cost implies there is
+a $t$ with $-\ln A(t)=O(\ln N)$ and
+$t-1=O(\tau\ln N)$. Lemma~\ref{contour} forces
+$t=\Omega(T_h/\ln N)$, proving the necessary
+lifetime. If $\tau=o(T_h/\ln^2 N)$, then
+$S_\tau/\ln N\to\infty$ by this argument.
+The bound $K^2 e^{-S_\tau}$ on achievable
+probability differences gives the asserted
+vanishing advantage.
+\end{proof}
+
+This criterion concerns a shared reset of all the
+bases. A site-by-site clock is a different experiment.
+The necessity proof here depends on the absence of a
+single sufficiently informative run. A separate
+analysis of local clocks in a different source
+appears in \cite{frames}.
+
+\section{A second source and a different spatial law}\label{words}
+
+We use the binary support method of the independent
+team in round 002 of \cite{kit}. They showed how
+codeword restrictions can fix all the cut spectra
+while integer relations hide a choice of signs.
+We change the size, weights and phase distribution
+and ask how much of a word must be accessible
+on one preparation. We give first the main results
+in a common notation. Their proofs occupy the rest
+of the note. All decision statements until
+Section~\ref{expnoise} in this second model use
+$\lambda=1$ unless otherwise specified.
+
+Let $m=6\lceil C_*N\ln N/6\rceil$ for a sufficiently
+large fixed $C_*$. The family \eqref{wordstate} below
+has $m+1$ computational words. At full access
+the two pure states have a common positive separation
+under every choice of frames. For any states $\rho,\sigma$
+write
+\[
+          \Delta(\rho,\sigma)=\min_U\Dtr(\rho,U\sigma U^*),
+\]
+where $U$ is a product of site rotations.
+
+\begin{theorem}[Full access and fixed regions]\label{fullwords}
+There are orthogonal conjugate inputs on $N$ qubits
+with $\Delta\ge c>0$ and largest squared Schmidt
+coefficient bounded away from one on every nontrivial
+cut. Corresponding reductions have identical spectra,
+also after depolarization. They can be prepared
+at depth $\Theta(\ln N)$ with bounded arity and
+polynomially many clean auxiliary qubits returned
+to zero. They have the following properties.
+\begin{enumerate}
+\item With full access both first distinction and
+fixed confidence cost $\Theta(N\ln N)$. This is
+the largest order possible for either quantity among
+arbitrary pure inputs with a fixed positive orbit gap.
+\item With a \emph{fixed} missing set of $r$ sites,
+the transition from distinguishability to exact
+equality of all observations is at
+\[
+                   r=\log_2(m^2/N)+O(1).
+\]
+Below this location by a sufficiently large
+constant, every such fixed region permits distinction.
+Above it by a sufficiently large constant, no such
+fixed region permits any distinction at any copy
+number.
+\item At $r\le\log_2 m-C_1$ any fixed region still
+has constant orbit gap and both copy orders
+$\Theta(N\ln N)$. At $r-\log_2 m\to+\infty$
+every such gap tends uniformly to zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Changing the missing set]\label{changing}
+The same family has the following costs with
+variable regions. Put
+\begin{equation}\label{spacelaw}
+ \nu=m^2 2^{-r},\qquad \ell=r\ln(eN/r),\qquad
+ D_r=\min\left(m,\ \nu+\frac{\ell}{\ln(2+\ell/\nu)}\right),
+ \qquad T_r=m^2/D_r ,
+\end{equation}
+using $\ell=0$ at $r=0$. Let
+$w_N=\sqrt{N\ln N/2}$. For any fixed $0<\epsilon<1$,
+whenever $h=N-r\ge N/2-(1-\epsilon)w_N$,
+\begin{equation}\label{wordrates}
+               k_{\rm first}=\Theta(m),\qquad
+               k_{\rm dec}=\Theta(T_r).
+\end{equation}
+Here the constants may depend on $\epsilon$.
+Polynomial sampling with unannounced common renewals
+is possible if and only if $\tau=\Omega(T_r/\ln N)$.
+\end{theorem}
+
+For example, for $0\le r\le(2-\epsilon)\log_2 N$
+the decision cost is $\Theta(\max(m,2^r))$. For
+$r$ a fixed fraction between zero and one half of
+$N$ it is $\Theta(m^2)$. In particular there are
+sizes at which every single fixed region is useless
+but changing the region permits a reliable decision.
+The intermediate term involving $\ell$ takes account
+of atypically informative choices of the missing set.
+
+\begin{theorem}[Critical access near half the sites]\label{criticalmain}
+For this family put
+\[
+                 c_N(h)=\binom m2
+                   \Pr\{\Bin(N,1/2)\le h\}/N .
+\]
+When $c_N(h)\to c$ the following statements hold.
+\begin{enumerate}
+\item For $0\le c<1$, every experiment has zero
+advantage, even with unlimited changing regions.
+\item For $1<c<\infty$ put $b=1/(2(c-1))$. Then
+\begin{equation}\label{powers}
+              k_{\rm first}=N^{1+b+o(1)},\qquad
+              k_{\rm dec}=N^{2+2b+o(1)} .
+\end{equation}
+\item At $c=1$, every fixed polynomial number of
+copies gives identical observations for all
+sufficiently large $N$.
+\end{enumerate}
+The first-order assertions, including exact
+impossibility, persist under every positive retention.
+\end{theorem}
+
+Here $c_N(h)$ is the expected number of accessible
+pairs of ordinary words divided by the number of
+qubits. An accessible pair differs on at most
+$h$ sites. To illustrate \eqref{powers}, the table
+gives limits of $\ln k/\ln N$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Limit $c$ & $5/4$ & $3/2$ & $2$ & $3$\\
+\midrule
+First distinction & $3$ & $2$ & $3/2$ & $5/4$\\
+Fixed confidence & $6$ & $4$ & $3$ & $5/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lower bounds
+permit classical feedback with coherent quantum
+memory. The exponents in \eqref{powers} are sharp
+on a logarithmic scale. No leading constant in
+either sample size is asserted.
+
+Section~\ref{capacity} extends the two-label result
+to many messages encoded in the word phases, with
+a strong converse at the rate in \eqref{rateformula}.
+At full access Theorem~\ref{store} also identifies a
+memory threshold and Corollary~\ref{decisionlocation}
+locates the decision cost to additive $o(N)$.
+The statements will hold with probability tending
+to one over the random construction for each fixed
+accuracy in the estimates of exponents. A deterministic
+sequence common to all the assertions can then be
+chosen by the monotonicity and diagonal argument in
+Section~\ref{selection}.
+
+\section{Binary words and reduced states}\label{construct}
+
+Use $x_0=0$ and choose $m$ independent uniform
+words $x_1,\ldots,x_m$ in $\{0,1\}^N$. Give the
+zero word mass $p_0=1/4$ and the others equal masses
+$p=3/(4m)$. We call the latter the ordinary words.
+Take phases $\theta_0=0,\theta_1,\ldots,\theta_m$
+and the two states
+\begin{equation}\label{wordstate}
+           \ket{\psi_\pm}=
+             \sum_{j=0}^m \sqrt{p_j} e^{\pm\imag\theta_j}\ket{x_j}.
+\end{equation}
+We use them only when the words are distinct.
+
+Write $z_j=e^{2\imag\theta_j}$. Independently
+of the words, partition the ordinary indices
+uniformly into groups of six. Here is the
+phase distribution inside one group. Put
+$\omega=\arccos(-1/3)$. Start at the six angles
+$(\omega,-\omega,\omega,-\omega,\omega,-\omega)$.
+Vary the first four independently and uniformly
+on small intervals about their starting values.
+Solve for the last two, close to the given
+values, so that the sum of all six unit complex
+numbers remains $-2$. This gives smooth functions
+on a fixed small box by the inverse function theorem
+because the last two directions are nonparallel.
+Randomly permute the six unit numbers to give the
+$z_j$. Groups are independent. Thus
+\[
+  \sum_{j=0}^m p_j z_j=0,\qquad
+  \E z_j=-1/3\quad(j>0).
+\]
+The two inputs are orthogonal. Conjugation gives
+the spectral claims, since local depolarization
+commutes with it.
+
+Every ordinary $z_j$ has a bounded angular density.
+For each of the two solved angles a derivative with
+respect to a free angle of the same original value
+equals $-1$ at the center. Shrink the box to keep
+that derivative bounded away from zero and apply
+a one-variable change of variables. Moreover, for
+some fixed $\xi<1$ and every nonzero $v\in\mathbb Z^6$,
+\begin{equation}\label{fouriergap}
+           \left|\E\prod_{j=1}^6 z_j^{v_j}\right|\le\xi
+\end{equation}
+on one group. We include the proof for its later use
+in Section~\ref{fulllaw}.
+
+Before permutation no nonzero real linear combination
+of the six angles is constant on the interior.
+Otherwise the vector of its coefficients would
+belong everywhere to the span of the sine and
+cosine vectors, the two normals to the level set.
+Fix the first two angles at their nonparallel
+initial values. This fixes the two coefficients
+in that span. Varying the third free angle would
+then force a fixed combination of sine and cosine
+to be constant on an interval, so both coefficients
+vanish. This gives a contradiction. For any unit
+direction in coefficient space a partial derivative
+of the corresponding combination is consequently
+nonzero on some interior box. The derivative is
+bounded away from zero there for all directions
+in a neighborhood. Integration by parts in that
+variable bounds the integral on this box by a
+constant times the reciprocal frequency length,
+uniformly on the neighborhood. On its complement
+use the trivial absolute bound. A finite subcover
+of the unit sphere gives a uniform gap from one
+for large frequencies. For the remaining finitely
+many nonzero integer vectors the strict inequality
+follows by continuity and nonconstancy. Permuting
+does not change the uniform bound.
+
+\subsection{Properties used throughout}\label{props}
+
+Except with probability tending to zero, the following
+properties hold simultaneously. For word distances
+use Hamming distance $d_{ij}$.
+\begin{enumerate}
+\item All $d_{ij}=N/2+O(\sqrt{N\ln N})$ for $i\ne j$.
+Every triple of distinct words agrees at
+$N/4+O(\sqrt{N\ln N})$ positions. On the set
+$D_{ij}$ of positions where $x_i,x_j$ differ, any
+third word differs from each of them in at least
+$c_0 N$ positions. Every site has occupation
+$3/8+o(1)$ and a positive pole in the source basis.
+These estimates follow by bounded concentration
+and a union bound, also for tuples containing
+the zero word. The one-site density is diagonal
+since distinct words differ at more than one site.
+On any of a fixed number of specified regions
+of size at least $N/4$, all pair distances are at
+least $c_0 N$ for small enough $c_0>0$.
+\item With $X$ the $N$ by $m$ matrix of ordinary
+words as columns, for some constant $\gamma>0$,
+\begin{equation}\label{noshort}
+          d\in\mathbb Z^m,\quad Xd=0,\quad
+          \|d\|_1\le\gamma m \quad\Longrightarrow\quad d=0 .
+\end{equation}
+\item Uniformly over real site phases $\alpha$,
+\begin{equation}\label{avoid}
+        \left|\sum_{j=1}^m z_j e^{\imag\alpha\cdot x_j}\right|
+                                      \le (1-c_1)m
+\end{equation}
+for a fixed $c_1>0$. This also holds with extra
+independent choices of one angle per class of
+equal restriction to a specified $R$, multiplying
+the sum's terms by the corresponding phases,
+simultaneously for all $R$ with $2^{|R|}\le 2^{-C_1}m$
+for a sufficiently large constant $C_1$.
+\end{enumerate}
+
+\begin{proof}[Proof of the last two properties]
+For a proposed nonzero integer vector of support
+size $s$, the probability of hitting a prescribed
+value in a row of $X$ is at most
+$\min(1/2,C/\sqrt s)$. For the first bound, fix
+all but one active bit. For the other, complement
+the bits with negative coefficients to make
+all coefficients positive up to a constant shift.
+Subsets giving one sum are an antichain, of size
+at most $\binom{s}{\lfloor s/2\rfloor}$ by counting
+maximal chains. There are at most
+\[
+                 \binom ms 2^s\binom{\lfloor\gamma m\rfloor}{s}
+\]
+possible vectors by compositions. For $s\le\sqrt N$
+the count summed over $s$ is $\exp(o(N))$.
+For larger $s$ each probability across all rows is at
+most $\exp(-N\ln N/4+O(N))$ and the total count is
+at most $\exp(O(\gamma\ln(1/\gamma)m))$. Choose
+$\gamma$ sufficiently small after fixing $C_*$.
+This is a low-weight detecting matrix argument,
+related to separating matrices in \cite{grebinski}.
+
+For \eqref{avoid}, condition on the words and the
+group partition. At each fixed set of phases the
+expectation of the sum has modulus at most $m/3$.
+Apply bounded concentration to its real and imaginary
+parts in the independent groups of six. The probability
+of modulus above $2m/3$ is at most $C e^{-c m}$.
+Use a mesh of sufficiently small constant times $1/N$
+per site angle. For each of the optional class
+angles use a sufficiently fine \emph{constant} mesh.
+In the latter case we take $2^{|R|}\le 2^{-C_1}m$
+for a sufficiently large fixed $C_1$. There are at
+most $2^N$ choices of $R$, $(C N)^N$ site mesh points
+and $C^{2^{-C_1}m}$ class mesh points. Taking first
+$C_1$ and then $C_*$ large proves the claim in
+this range, with a constant margin after rounding.
+\end{proof}
+
+\paragraph{Cuts and preparation.}
+If the smaller side of a cut has below $N/5$ sites,
+its reduction is diagonal since no two words agree
+on the entire other side. Its largest eigenvalue is
+at most the largest probability of a bit value at
+one of its sites, thus at most $2/3$ for large $N$.
+For a set of at least $N/5$ sites, a common
+restriction of $b$ specified ordinary words
+has probability at most $2^{-(b-1)N/5}$. A union
+bound over $2^N$ sets and $m^b$ choices shows that
+the maximum multiplicity on all such sets is bounded
+by a constant. For a cut with both sides that large,
+the ordinary part of the coefficient matrix therefore
+has maximum absolute row and column sums $O(m^{-1/2})$.
+Its operator norm is $O(m^{-1/2})$. Adding the zero
+word increases the norm by at most $1/2$. This
+proves a uniform gap for the largest squared Schmidt
+coefficient.
+
+Here are circuit details for the depth assertion.
+Use a balanced binary tree of labels with one
+initial excitation at the root. Split an excitation
+between two children with amplitudes proportional
+to the square roots of their total prescribed
+masses. This can act on its current wire and
+a zero wire, reusing the current wire for one
+child and fixing the two-wire vacuum. After
+$O(\ln m)$ layers the state has one excitation
+among the $m+1$ label wires with the desired
+amplitudes. Apply the specified phases and write
+the word by output parity trees on coherent copies
+of the indicators. Uncompute the temporary work.
+Erase the indicators by testing equality of the
+output with each of the distinct words and XORing
+the tests into them, then undo the tests. Each
+step uses at most logarithmic depth with polynomially
+many returned auxiliary wires. Copy computational
+bits by controlled bit-flip trees and use bounded
+fan-in conjunction and parity trees. This preparation
+allows size-dependent rotations.
+
+Conversely, any region smaller than the minimum
+word distance has the same reduction for both signs.
+If a bounded-arity circuit with product input and
+returned clean auxiliaries prepares one of them,
+pull the single-wire vacuum checks forward by
+the circuit. These checks are supported on at
+most $q^D$ sites at arity $q$ and depth $D$.
+If all supports were smaller than the minimum
+distance, the other state with the same clean
+outputs would pass every check with certainty.
+Their common accepting space is one dimensional.
+This contradiction gives $D=\Omega(\ln N)$.
+
+\subsection{What full access can achieve}
+
+On $k$ whole copies a diagonal frame average forces
+the ordinary count difference $d$ between two words
+of the tensor power to satisfy $Xd=0$. For
+$2k\le\gamma m$, \eqref{noshort} forces equal
+histograms and hence identical averaged states.
+We will use the following upper bound repeatedly.
+
+\begin{lemma}[From separated frame families to a decision]\label{net}
+For a known distribution on regions, let the
+single-copy state with the chosen region retained
+as a classical flag be $\rho_\pm(U)$. Suppose
+\[
+        \sup_{U,V}\rF(\rho_+(U),\rho_-(V))\le1-\alpha.
+\]
+Use independent draws of the regions across copies.
+For any fixed target it suffices to take $k$ with
+$k\alpha\ge C N\ln(2Nk)$. In particular
+$O(N\ln(2+N/\alpha)/\alpha)$ copies suffice.
+\end{lemma}
+
+\begin{proof}
+A mesh of radius $\epsilon/(Nk)$ in operator norm
+at each site has cardinality at most
+$(C Nk/\epsilon)^{C N}$ for the whole product, by
+fixed-dimensional volume comparison. Replacing the
+Haar product by its nearest mesh point with the
+induced probability changes each averaged $k$-copy
+state by at most $\epsilon$ in trace distance.
+This follows by telescoping the rotations and
+contracting through channels. For mixtures one has
+\[
+   \rF\left(\sum_i p_i A_i,\sum_j q_j B_j\right)
+                    \le\sum_{ij}\sqrt{p_i q_j}\,\rF(A_i,B_j).
+\]
+Indeed use the block row matrices of
+$\sqrt{p_i}\sqrt{A_i}$ and $\sqrt{q_j}\sqrt{B_j}$
+as square-root factors. The norm of their adjoint
+product equals the fidelity by polar decomposition,
+and the sum of the block norms bounds it from above.
+Thus the approximating mixtures have root fidelity
+at most the mesh cardinality times $(1-\alpha)^k$,
+by multiplicativity. Since $\Dtr\ge1-\rF$ the
+claim follows by choosing $\epsilon$ small enough.
+\end{proof}
+
+In particular this gives the full-access upper bound
+for any inputs separated by a fixed positive
+$\Delta$, since $\rF\le\sqrt{1-\Dtr^2}$.
+
+\paragraph{Frame comparison on an individual region.}
+Let $\mathcal B_R$ partition the word indices into
+classes with equal bits on $R$. On $S=R^c$ a
+reduction before noise is the sum over classes
+of the outer products of
+\[
+                 \sum_{j\in B}\sqrt{p_j}\,
+                          e^{\pm\imag\theta_j}\ket{x_j^S},
+                          \qquad B\in\mathcal B_R .
+\]
+When comparing two frames take the first as identity
+and the other as $U$. If $|U_{i,01}|$ exceeds a
+small constant at any kept site, the one-site
+marginals already have a constant trace distance.
+In fact their distance is the common Bloch length
+times $|U_{i,01}|$.
+
+Otherwise take this small constant to be at most
+$1/4$. When all pair distances on the kept region
+are at least $c_0 N$, off-diagonal matrix elements
+of the product rotation between distinct words are
+exponentially small. A diagonal element has a common
+modulus at most one times a scalar phase and site
+phases. Put
+\[
+                    y_j=z_j e^{\imag\alpha\cdot x_j}
+\]
+for the corresponding relative phases, with
+appropriate signs of the site angles. Phases of
+the lost sites are common within a class and can be
+included, so the same full list $y_j$ works for
+different $R$ at fixed $U$.
+The block-factor proof of Lemma~\ref{net}, now
+using the class vectors as columns, gives
+\begin{equation}\label{fblocks}
+     \rF\big(\rho_{+,S}(\Id),\rho_{-,S}(U)\big)
+       \le \sum_{B\in\mathcal B_R}
+                   \left|\sum_{j\in B}p_j y_j\right|
+                   +e^{-c_2 N}.
+\end{equation}
+Indeed distinct word overlaps give a matrix
+with trace norm bounded by a polynomial times an
+exponentially small number. This estimate is uniform.
+
+For $2^r\le 2^{-C_1}m$ all distances after omission
+are still linear. The sum of magnitudes is the
+maximum after multiplying the class sums by free
+phases. Apply \eqref{avoid} to the ordinary words
+and add $p_0$. This proves fixed positive separation
+in this range, including full access, and completes
+the corresponding copy estimates by Lemma~\ref{net}.
+
+\section{Permanent omissions}\label{fixed}
+
+For a fixed $R$, let $d(R)=\sum_{B\in\mathcal B_R}(|B|-1)$.
+A forest joining the indices in each class has this
+many edges. For any specified forest on the words,
+the bitwise XOR differences along its edges are
+independent uniform binary vectors. Root the trees,
+taking the zero word as root if present. The root
+values and the edge differences recover all words
+bijectively. In particular
+\begin{equation}\label{forest}
+ \Pr\{\exists R,\ |R|=r,\ d(R)\ge t\}
+       \le \binom Nr\binom{\binom{m+1}2}{t}2^{-rt}.
+\end{equation}
+We only count sets of edges that form forests
+when applying the probability estimate.
+
+\paragraph{Exact loss.}
+Take $r=\lceil\log_2(m^2/N)\rceil+6$.
+With high probability $d(R)<N/4$ simultaneously
+by \eqref{forest}, with $t=\lceil N/4\rceil$.
+For any one $R$, choose a spanning forest based only
+on the omitted bits. The XOR differences on the
+other sites are then independent uniform columns
+over $\Ftwo$. Except with probability at most
+$2^{d(R)-N+r}$ they have full column rank, by
+a union bound over nonempty binary combinations.
+The same is true simultaneously for these $R$
+since $\binom Nr=\exp(O(\ln^2 N))$. Full rank
+over $\Ftwo$ implies full real rank for the
+ordinary signed differences of the words, by an
+odd minor.
+
+Consequently site phases on $S$ can realize all
+prescribed relative phase differences on the
+forest. Each class vector then agrees between
+the two candidates up to one scalar phase.
+The reductions on $S$ are exactly equivalent by
+local rotations. This proves identical averaged
+observations for all copy numbers. Discarding more
+positions preserves the assertion.
+
+\paragraph{Distinction below the threshold.}
+Take $r=\lfloor\log_2(m^2/N)\rfloor-12$.
+After the grouping in Section~\ref{construct} choose
+one ordinary index from each group of six without
+looking at the phases. Divide them into two lists of
+sizes $\lfloor m/12\rfloor,\lceil m/12\rceil$.
+For any $R$ the first list occupies at least $m/30$
+different missing patterns except with probability
+$e^{-\Omega(m)}$. Indeed each new pattern has
+conditional repetition probability at most
+$m/2^r=o(1)$, and one may sum over sets of repeated
+positions. Conditional on such a first list,
+the second gives more than $2N$ hits on those
+patterns except with probability $e^{-\Omega(N)}$
+by binomial concentration. These conclusions
+are simultaneous by the same union bound.
+
+Connect each hit to one representative in the
+first list. Conditional on the words and first
+phases, the relative phases for these edges have
+a joint density on a torus of dimension above
+$2N$. Site phases on $S$ can only give the image
+of a torus of dimension at most $N$, a Haar-null
+set there. The reduced densities therefore cannot
+be exactly equivalent. Indeed all rotations
+identifying them must preserve the nondegenerate
+one-site marginals, and so are diagonal. The kept
+word projections are distinct and every same-class
+matrix entry would impose its required phase.
+Compactness gives a positive orbit gap for each
+instance and Lemma~\ref{net} applies. Larger regions
+can discard sites to use this argument.
+
+\paragraph{Loss of a uniform gap.}
+If $r-\log_2 m\to+\infty$, the number of ordinary
+words in nonsingleton classes is $o(m)$ uniformly
+by \eqref{forest}. For clarity, one can bound it
+by twice $d(R)$ and first take
+$r=\lceil\log_2 m\rceil+u_N$ with $u_N\to\infty$
+arbitrarily slowly. For $t=\epsilon m$ rounded up,
+the negative term in the log of \eqref{forest}
+is then of order at least $\epsilon m u_N$.
+Use monotonicity for still larger losses.
+The total mass of these ordinary words tends to
+zero. Removing them and normalizing the two pure
+inputs costs at most the square root of this
+mass per input in trace distance. The remaining
+reductions are identical, including the zero
+word. This proves vanishing gap and finishes
+Theorem~\ref{fullwords}.
+
+The rotations above are allowed to depend on the
+region. That dependence will be decisive when
+the same physical basis is used across observations
+on different regions.
+
+\section{Feedback and the mass of visible coherences}\label{feedback}
+
+We next prove an information bound for adaptive
+access. It will cover the entire range of
+Theorem~\ref{changing}. For a missing set $R$ put
+\[
+  f(R)=\sum_{\substack{j>0\\
+             j\text{ in a nonsingleton class of }\mathcal B_R}}p_j,
+        \qquad f_*=\max_{|R|=r} f(R).
+\]
+The word $x_0$ can be in a nonsingleton class and
+have much larger mass than its partners. Charging
+that whole class to the observer could give a
+wrong bound.
+
+\begin{lemma}[A Fourier bound with feedback]\label{active}
+For the states in Section~\ref{props} the trace
+distance at the output of any stable protocol is
+at most $e^{-c m}$ whenever $k f_*\le c' m$,
+for sufficiently small $c'>0$. This includes an
+arbitrary common initial memory.
+\end{lemma}
+
+\begin{proof}
+Write the unknown rotations as independent Haar
+rotations $V$ after independent diagonal site
+rotations with phases $\phi_i$. This has the
+required law. Work at fixed $V$ and average over
+$\phi$. Purify the observer's processing and
+record each classically chosen region in a separate
+environment, retaining the observer's records as
+well. At a requested region use the preparation
+vector, before $V_S$,
+\begin{equation}\label{kraus}
+ \sum_{j=0}^m \sqrt{p_j}
+     \exp\big(\imag a_j(R)(\pm\theta_j+\phi\cdot x_j)\big)
+                  \ket{x_j^S}\ket{x_j^R}_{\rm env},
+\end{equation}
+where $a_j(R)$ is one in a nonsingleton class
+and zero otherwise. The missing bits are an
+environment label. Restoring their diagonal phase
+or dropping the phase of a singleton has no effect
+after tracing this environment. Thus this dilation
+gives exactly the requested output. In different
+slots use fresh environment registers.
+
+The final vector, including the environments, is a
+finite Fourier polynomial in $\phi$, with nonnegative
+integer indices $v\in\mathbb Z_{\ge0}^N$. A term
+has $v=\sum_{j>0} n_j x_j$ where $n_j$ counts uses
+of ordinary word $j$ in nonsingleton classes.
+The zero word contributes neither a phase nor
+an index. If $\|v\|_1\le c_3 m N$ then
+$\sum n_j\le 3c_3 m$ since all ordinary weights
+are at least $N/3$. For $6c_3\le\gamma$,
+\eqref{noshort} makes that histogram unique.
+Thus at each of these frequencies the two vector
+coefficients differ by at most a scalar phase.
+After averaging $\phi$, their outer products agree.
+
+To bound the other coefficients $A_v$, replace
+every $\phi_i$ by $\phi_i-\imag t/(2N)$ with
+$t>0$. In \eqref{kraus} the full word states
+are orthogonal even if some kept projections
+coincide. Its squared norm is at most
+$1+f_*(e^t-1)$. The same squared operator norm
+bound holds for the controlled operation that
+appends the preparation in each region branch.
+All intervening isometries are independent of
+$\phi$. Parseval thus gives
+\[
+              \sum_v e^{t\|v\|_1/N}\|A_v\|^2
+                         \le(1+f_*(e^t-1))^k .
+\]
+Take $t=1$ and $c'$ small. The total squared norm
+of the excluded frequencies is exponentially small
+in $m$ for both labels. Trace out all environments
+and average $V$. This proves the claim without
+assuming a predetermined list of regions.
+\end{proof}
+
+\begin{lemma}[Uniform number of collisions]\label{count}
+With probability tending to one,
+$f_*\le C D_r/m$ simultaneously over $0\le r\le N$.
+In particular, at any fixed positive lower bound
+on $r/N$, the number of colliding words in any
+region is bounded by a constant.
+\end{lemma}
+
+\begin{proof}
+By \eqref{forest} the failure probability for a
+given $r,t$ is at most
+$\exp(\ell-t\ln(t/(e\nu)))$. For $r\ge1$ use
+\[
+         t=\left\lceil C
+              \left(\nu+\ell/\ln(2+\ell/\nu)\right)\right\rceil .
+\]
+For a sufficiently large absolute $C$ the exponent
+is at most $-4\ell$. For example, when $\ell/\nu$
+is bounded, use the $\nu$ term. For large
+$\ell/\nu$ one has
+$\ln(t/(e\nu))\ge\frac12\ln(2+\ell/\nu)$.
+The failure probabilities are summable over $r$
+with sum tending to zero. The expression before
+rounding is bounded below by a positive constant
+for $1\le r\le N$, since $\ell\ge r$ and
+$\ln(2+\ell/\nu)\le C'(1+r)$.
+Use at most $2d(R)$ colliding words and the
+trivial mass bound one, also at $r=0$.
+\end{proof}
+
+Together these lemmas give a lower bound of order
+$T_r$ even for a fixed positive advantage, with
+exponentially small trace distance through a
+sufficiently small constant times that order.
+
+\section{Choosing the observed regions}\label{flexible}
+
+In this section we first prove the decision upper
+bound in \eqref{wordrates} for
+$r\le(1/2-\epsilon)N$ with any fixed
+$0<\epsilon<1/2$. We then reach the stated boundary
+and prove the first-order assertion. Supplied
+regions can be chosen independently across
+preparations for the decision upper bounds.
+
+\subsection{How many useful pair comparisons can be obtained?}
+
+For $\alpha$ in \eqref{fblocks}, the unweighted
+sum of $|y_i-y_j|^2$ over all unordered pairs of
+ordinary words is at least $c m^2$ by \eqref{avoid}.
+For a class $B$ of mass $p_B$ we have
+\begin{equation}\label{classdrop}
+       p_B-\left|\sum_{j\in B}p_j y_j\right|
+          \ge \frac1{2p_B}
+                    \sum_{i<j\in B} p_i p_j|y_i-y_j|^2 .
+\end{equation}
+This follows by taking the difference of the
+squares and dividing by at most $2p_B$.
+We construct distributions on $R$ such that
+the average of the right side summed over classes
+is at least $c D_r/m$, uniformly over the angles.
+For the smaller $r$ in this section all pair
+distances on $S$ are at least $c_\epsilon N$,
+so \eqref{fblocks} applies for small off-diagonal
+rotations. Mix any proposed distribution equally
+with uniform $R$. If there is a site with a large
+off-diagonal rotation, it is retained with probability
+at least $h/(2N)$, and its marginal gives constant
+fidelity loss. Root fidelity with the common region
+flag is the average of the conditional root
+fidelities. Lemma~\ref{net} thus gives
+$O(m^2/D_r)$ preparations, since $D_r\ge c>0$
+and $m\asymp N\ln N$.
+
+\paragraph{Ordinary collisions.}
+Fix a sufficiently large $C_0$ and sufficiently
+small $c_4>0$. First suppose $r\le C_0\ln N$
+and $\nu\ge c_4\ell$. Here
+$D_r\asymp\min(m,\nu)$. Use uniform $R$.
+By Section~\ref{props} the probability a specified
+ordinary pair agrees on $R$ is $(1+o(1))2^{-r}$,
+uniformly. The corresponding probability for a
+specified triple is $(1+o(1))4^{-r}$, also when the
+third word is zero. This follows by sampling $r$
+positions without replacement in the corresponding
+sets of agreements. Conditional on the pair agreement,
+the expected mass of its class is at most
+$C(1/m+2^{-r})$. Hence in \eqref{classdrop} the
+expected factor of pair agreement divided by class
+mass is at least
+$c\,2^{-r}/(1/m+2^{-r})$ by Jensen. Summing over
+the ordinary pairs proves the required bound.
+
+\paragraph{Atypical collisions.}
+Suppose $r\le C_0\ln N$ but $\nu<c_4\ell$.
+In this range $r\asymp\ln N$. Set
+\[
+    t=\left\lceil\frac{c_5\ell}{\ln(2+\ell/\nu)}\right\rceil,
+                    \qquad M=2^r .
+\]
+Choose $c_5$ small and $c_4$ still smaller, as
+specified below. We have $t\asymp D_r$,
+$t=O(\ln^2 N)$ and $\nu=O(\ln^2 N)$.
+We will use those missing sets giving exactly $t$
+disjoint ordinary pairs as classes of size two,
+all other words including zero forming singletons.
+We need the pairs to be sufficiently spread out.
+Mere existence of a single such region would
+give no assurance about its phase differences.
+
+For an ordinary pair $e$ let $Z_e$ be the fraction
+of all $r$-sets giving this event and including $e$
+as one of its pairs. These fractions are random
+over the choice of words. Write $(m)_j$ for the
+falling factorial. By counting matchings and
+distinct assignments of the $M-1$ nonzero patterns,
+\begin{align}
+  p_*=\E Z_e
+      &=\frac{t}{\binom m2}
+        \frac{(m)_{2t}}{2^t t!}M^{-t}
+               \prod_{i=1}^{m-t}(1-i/M) \notag\\
+      &=(1+o(1))\frac{t}{\binom m2}
+                 \frac{(\nu/2)^t}{t!}e^{-\nu/2}.
+                                                        \label{pairprob}
+\end{align}
+The errors are uniform since $m^3/M^2$,
+$tm/M$ and $t^2/m$ tend to zero.
+For any prescribed small constant $\eta>0$ we
+can ensure $p_*\ge e^{-\eta\ell}$ for large $N$.
+Indeed $-\ln p_*$ is bounded above by
+$\nu/2+t\ln(2t/\nu)+O(\ln N)$. Use
+$\ln(2+\ell/\nu)=O(\ln N)$ to absorb rounding,
+take $c_5$ sufficiently small and then take
+$c_4$ sufficiently small.
+
+\begin{lemma}[A distribution over rare regions]\label{rareselect}
+Simultaneously in this range, with probability
+tending to one the indicated regions exist. Under
+the uniform distribution on them, the inclusion
+probabilities $q_e$ of their pairs satisfy
+\[
+                     \sum_e |q_e-t/\tbinom m2|=o(t).
+\]
+\end{lemma}
+
+\begin{proof}
+For the second moment take two independent missing
+sets and let $a$ be their intersection size.
+At $a=0$ the two events are independent. For
+$1\le a\le a_0=\lfloor\min(r/8,(\log_2 m)/4)\rfloor$
+put $B=2^a$. Reveal the common $a$ bits.
+Except with probability $e^{-\Omega(\sqrt m)}$,
+the $B$ prefix counts $n_j$ of ordinary words
+all equal $(m/B)(1+O(m^{-1/8}))$, by binomial
+concentration. Conditional on the prefixes the
+two remaining experiments are independent.
+
+For the specified pair to occur its prefixes must
+agree, of probability $1/B$. On typical prefixes
+with this agreement, there are at most
+$(\sum_j\binom{n_j}2)^{t-1}/(t-1)!$ ways to select
+the remaining equal-prefix pairs. For each disjoint
+selection the $t$ required suffix agreements have
+probability $(B/M)^t$. If $t_j$ pairs belong to
+prefix $j$, the further conditional probability of
+no additional equality is
+\[
+       \prod_j\prod_{l=0}^{n_j-t_j-1}
+         \left(1-(l+\mathbf 1_{\{j=0\}})B/M\right)
+                    \le e^{-\nu/2+o(1)} .
+\]
+An impossible assignment gives probability zero.
+For the bound use $\sum_j(n_j-t_j)^2\ge(m-t)^2/B$,
+$Bm/M=o(1)$ and $tm/M=o(1)$. Also
+$\sum_j\binom{n_j}2\le(m^2/(2B))(1+O(m^{-1/8}))$.
+These estimates and \eqref{pairprob} bound the
+conditional probability for one suffix by
+$(1+o(1))B p_*$. Thus the joint probability is at
+most $(1+o(1))B p_*^2+e^{-\Omega(\sqrt m)}$.
+
+For larger $a$ use the trivial bound $p_*$ on
+the joint probability. The chance of intersection
+above $a_0$ is at most $e^{-\eta_0\ell}$ for a fixed
+$\eta_0>0$ depending on $C_0$: for each $j$
+the chance of at least $j$ shared positions is at
+most $\binom rj(r/N)^j$ and $a_0\gtrsim r$.
+Choose $\eta<\eta_0/2$ in \eqref{pairprob}.
+Finally the same intersection bound gives
+$\sum_{a=1}^{a_0}2^a\Pr\{|R\cap R'|=a\}=O(r^2/N)$.
+Consequently
+\[
+                     \Var Z_e/p_*^2=O(\ln^2 N/N).
+\]
+Cauchy--Schwarz and Markov imply
+$\sum_e |Z_e-p_*|=o(\binom m2 p_*)$ with high
+probability even after union over $O(\ln N)$
+choices of $r$. Since the fraction of desired
+regions is $\sum_e Z_e/t$, it is positive.
+Dividing by it proves the assertion.
+\end{proof}
+
+Each isolated ordinary pair contributes
+$p |y_i-y_j|^2/4$ on the right of \eqref{classdrop}.
+Since these squared differences are bounded by four,
+Lemma~\ref{rareselect} and \eqref{avoid} give
+expected loss at least $c t/m$, as needed.
+
+\paragraph{Many omitted sites.}
+For $C_0\ln N\le r\le (1/2-\epsilon)N$ one has
+$D_r\asymp\ln(eN/r)$. Select uniformly a matching
+of
+\[
+              t=\max\{1,\lfloor\log_2(N/(4r))\rfloor\}
+\]
+ordinary pairs. Choose $R$ uniformly from the
+positions at which all selected pairs agree,
+taking $r$ of those positions. Flag a failure if
+there are too few positions or another collision,
+and use any default region on failure.
+
+For a random word matrix the number of eligible
+positions is binomial with mean $N 2^{-t}$,
+at least $4r$ for $t\ge2$ and $N/2$ for $t=1$.
+Too few positions has probability at most
+$e^{-c r}$ in the first case and $e^{-c_\epsilon N}$
+in the second. Conditional on eligibility and
+the chosen positions, the common bits of the
+pairs and the bits of the other ordinary words
+there are still independent and fair, by the
+XOR representation. Extra collisions therefore
+have probability $O(m^2 2^{-r})$. Take $C_0$
+large. By Markov and a union bound, with high
+probability over the matrix the fraction of
+failures under these choices is $o(1)$ for every
+$r$ in this range. The expected sum of squared
+differences over the original matching is at
+least $c t$ uniformly in the angles. Removing
+failures loses at most $o(t)$. This proves the
+claimed average loss.
+
+\subsection{Many disjoint comparisons near half access}\label{match}
+
+We explain a second way to make informative
+comparisons. It reaches $h$ slightly \emph{below}
+$N/2$ and will also give the first order throughout
+Theorem~\ref{changing}.
+
+Fix $\epsilon$ as in that theorem and let
+$h_0=\lceil N/2-(1-\epsilon)w_N\rceil$.
+Make a graph on the ordinary words, joining two
+if their distance is at most
+$h_1=\lfloor N/2-(1-\epsilon/2)w_N\rfloor$.
+The probability of this event on a specified pair
+is $N^{-(1-\epsilon/2)^2+o(1)}$, for instance by
+Stirling's formula and summing the last
+$\lfloor\sqrt{N/\ln N}\rfloor$ terms for a lower
+bound, with the usual binomial tail bound for
+the upper. Given any one word, its degree is
+binomial with the same parameter. The common mean
+$\mu$ grows as a positive power, so all degrees
+are between $\mu/2$ and $2\mu$ with high probability.
+Greedy matching then supplies at least $m/16$ pairs.
+
+Choose this matching using just the words.
+Only $o(m)$ of its edges have endpoints in the
+same group of six with high probability, since
+the expected count is bounded. Delete those edges
+and greedily retain a submatching $\mathcal M$
+of size at least $c_6 m$ with all its endpoints
+in different groups. The independent random phase
+ratios $z_i\overline{z_j}$ on it have mean $1/9$.
+By bounded concentration and the same site-angle
+net as in \eqref{avoid}, increasing the fixed $C_*$
+if necessary, we have
+\begin{equation}\label{matchphase}
+           \inf_\alpha\frac1{|\mathcal M|}
+                     \sum_{ij\in\mathcal M}|y_i-y_j|^2
+                         \ge c_7>0 .
+\end{equation}
+The size fraction $c_6$ can be taken absolute.
+There is no need to take a union bound over
+all possible matchings.
+
+Fix a common set $B$ of $\lceil 6\log_2 m\rceil$
+sites. All word restrictions there are distinct
+with high probability by a union bound.
+For each matched pair $i,j$ take
+$S_{ij}=D_{ij}\cup B$. These regions fit into
+$h_0$ since $h_0-h_1\gg\ln N$.
+The two basis words $x_i^{S_{ij}},x_j^{S_{ij}}$
+agree outside the region and are different on all
+of $D_{ij}$. They are each at linear distance
+from all third words on this region. Write $P_{ij}$
+for the rank-one projector onto
+\[
+           2^{-1/2}\big(
+                   e^{\imag\theta_i}\ket{x_i^{S_{ij}}}+
+                   e^{\imag\theta_j}\ket{x_j^{S_{ij}}}\big).
+\]
+In the first source at identity its probability
+is $2p$. For the other source at a relative
+rotation $U$ with all off-diagonal moduli at most
+$1/4$, its probability is at most
+\begin{equation}\label{pairdrop}
+           2p\left(1-\tfrac14|y_i-y_j|^2\right)+e^{-cN}.
+\end{equation}
+Indeed third words have exponentially small matrix
+elements to either endpoint, and the two direct
+diagonal amplitudes have equal moduli at most one.
+The missing bits are equal for this pair.
+In particular averaging this test over the matching
+gives a fidelity loss of order at least $1/m$.
+For detail, for two binary probabilities $s,t$
+the loss is at least
+$(\sqrt s-\sqrt t)^2/2\ge(s-t)^2/(4(s+t))$ when
+$s+t>0$. Use \eqref{matchphase} and Jensen.
+To cover a large off-diagonal rotation mix equally
+with uniform regions of size $h_0$ as above.
+Lemma~\ref{net} gives $O(m^2)$ preparations.
+For example this covers the remaining range
+$N/3\le r\le N-h_0$, where $D_r\asymp1$.
+Together with the previous estimates and
+Lemma~\ref{active} it proves the decision order.
+
+\subsection{An earlier, very weak signal}\label{early}
+
+We can do better when any nonzero advantage suffices.
+We construct a positive test on a single preparation,
+with an overall scale factor to be applied at the end.
+The statistic is conditional on the basis.
+Average $P_{ij}/(2p)$ over the matching, giving
+$F$. View each term as extended by identity on
+the missing sites when taking operator norms.
+The norm of $F$ is bounded by an absolute constant
+$C_2$. In fact each $P_{ij}$ is dominated by the
+sum of the two projections to its endpoint words
+on the common $B$. Those core projections across
+the matching are orthogonal. Thus the norm is
+at most $1/(2p|\mathcal M|)$. Its mean is one
+at identity for plus, and at most $1-c$ for minus
+when all off-diagonal moduli are at most $1/4$,
+by \eqref{pairdrop}.
+
+For large off-diagonal rotations use three fixed
+regions partitioning $[N]$ as equally as possible.
+They fit into $h_0$ and all pair distances are
+linear on each of them. On such a region measure
+the vacuum projection divided by $p_0$. Let $G$
+be their average. Its mean is one at identity.
+Under arbitrary rotations its mean is at most
+$1+e^{-cN}$, and for some off-diagonal modulus
+above $1/4$ the mean is at most $1-c'$.
+To check this, at a product bra the absolute
+amplitudes of any two different basis words
+on the region have product at most $2^{-cN}$,
+since each disagreement costs at most $1/2$.
+All but at most one amplitude are exponentially
+small. The largest term can have weight at most
+$p_0$. On a region containing the offending site,
+its squared amplitude for the zero word is at
+most $1-1/16$, and any other word has weight $p$.
+This proves the claim, including when several
+words are in the same class.
+
+Take $H=\xi F+(1-\xi)G$ for a sufficiently small
+fixed $\xi>0$. Its conditional plus mean at identity
+is one and all its minus means are at most $1-c_8$.
+The positive terms can be implemented by choosing
+the corresponding regions at random and measuring
+their effects after a common positive rescaling.
+The same rescaling applies to both means and all
+basis choices.
+
+The unscaled plus mean is at least $1-c_8/2$
+when every rotation is within $c_9/N$ of identity
+in operator norm, by the uniform bound on $\|H\|$
+and telescoping. This set has product Haar mass
+at least $\exp(-C N\ln N)$, for instance by the
+three-dimensional ball bound on the unit quaternions.
+The probability of success of the single-copy
+effect on \emph{every} trial in $k$ repetitions
+therefore compares, apart from the common scaling,
+as
+\[
+       e^{-C N\ln N}(1-c_8/2)^k
+                     \quad\text{against at most}\quad(1-c_8)^k .
+\]
+For $k$ a sufficiently large multiple of $N\ln N$
+this distinguishes. The advantage can be extremely
+small. This proves the claimed first order together
+with \eqref{noshort}.
+
+\paragraph{The renewal law.}
+For a polynomial budget Theorem~\ref{clocklaw}
+requires some $t$ with $t-1=O(\tau\ln N)$ and
+$-\ln A(t)=O(\ln N)$. Lemmas~\ref{active}
+and \ref{count} require $t\ge c T_r$ even for
+this weaker condition. Conversely, if
+$\tau=\Omega(T_r/\ln N)$ the fixed-confidence
+budget $O(T_r)$ just proved gives $S_\tau=O(\ln N)$,
+sufficient for polynomial sampling. This finishes
+Theorem~\ref{changing}. The two different logarithms
+in the clock criteria result from different
+stable-block estimates, \eqref{analyticdecay} and
+Lemma~\ref{active}.
+
+\section{The critical region size}\label{critical}
+
+We turn to $c_N(h)\to c$ for $0<c<\infty$.
+Call a pair of words \emph{accessible} if its
+Hamming distance is at most $h$. This is precisely
+when one allowed region can retain the corresponding
+off-diagonal term. Let $\mathcal G$ be the graph of
+all accessible pairs, including the zero word.
+Write $p_h=\Pr\{\Bin(N,1/2)\le h\}$. In the present
+range $p_h\asymp N/m^2$ and $h=N/2-(1+o(1))w_N$.
+We will give a more precise tail estimate in
+Section~\ref{expnoise}.
+
+\subsection{Random differences on accessible edges}\label{forestrank}
+
+With probability tending to one the following hold.
+\begin{enumerate}
+\item The graph has $(c+o(1))N$ edges. All but
+$o(N)$ are isolated edges with two ordinary
+endpoints, meaning that neither endpoint belongs to
+any other edge. Indeed the edge indicators are
+pairwise independent by the forest argument. The
+expected number of incident edge pairs is
+$O(m^3p_h^2)=o(N)$ and the expected degree of the
+zero word is $m p_h=o(1)$.
+\item All components have at most $C\ln N$ vertices.
+A component with at least $j$ vertices contains
+a tree of size $j$. For $j=\lceil C\ln N\rceil$ a
+union bound gives probability at most
+$\binom{m+1}j j^{j-2}p_h^{j-1}=o(1)$ by the
+labeled tree count and $m p_h=O(1/\ln N)$.
+\item We can select $t=(c+o(1))N$ isolated ordinary
+edges with all endpoints in different phase groups.
+Choose isolated edges using the words. The expected
+number of pairs of their endpoints sharing a
+group is $O(N^2/m)=o(N)$ over the partition.
+Delete edges touching any such repetition.
+\end{enumerate}
+
+Orient each graph edge by a fixed convention and
+put $a_e=x_i-x_j$ for edge $e=ij$. For a forest
+$F$ let $A_F$ have the $a_e$ as columns.
+Signs of columns have no effect on the rank or
+length claims below.
+
+\begin{lemma}[Independence below dimension]\label{ranklemma}
+For every fixed $\delta>0$, with high probability
+every forest in $\mathcal G$ with at most
+$(1-\delta)N$ edges has linearly independent
+real difference columns.
+\end{lemma}
+
+\begin{proof}
+First, simultaneous independence holds for
+all subsets of at most $N/3$ ordinary word
+vectors even without the short-distance condition.
+In a minimal dependence on $s$ columns one can
+choose $s-1$ rows determining the dependence up
+to a scalar, and all coefficients are nonzero.
+The union bound over these columns and rows is
+\[
+  \sum_{1\le s\le N/3}\binom ms\binom N{s-1}
+         \min(1/2,C/\sqrt s)^{N-s+1}=o(1).
+\]
+Use the antichain estimate of Section~\ref{props}
+on the remaining independent rows. For $s\le\sqrt N$
+the count is $\exp(o(N))$. For the rest its
+logarithm is $O(N\ln\ln N)$ uniformly, whereas
+the probability has log at most $-c'N\ln N$.
+
+A dependence on the edges of a forest with at most
+$N/6$ edges would give a nonzero dependence on at
+most $N/3$ ordinary vertices. Indeed the signed
+incidence map on a forest is injective, also
+after removing the zero vertex row since each
+component sum is zero. It remains to rule out
+a minimal edge dependence of size
+$N/6<s\le(1-\delta)N$. By the graph estimates we
+need only consider forests with all but $o(N)$
+of their edges isolated and away from the zero
+vertex. Here and below one may take a deterministic
+upper bound tending to zero for that exceptional
+fraction, for instance $(\ln N)^{-1/3}$ up to a
+constant by Markov.
+
+Fix such a forest of $s$ edges and condition on
+all its edges being accessible. This event has
+probability $p_h^s$. Further reveal all their
+XOR supports and the actual nonisolated columns
+and columns touching the zero vertex. Conditional
+on these, the entries on the supports of the
+remaining columns are independent uniform signs.
+This follows by independence of disjoint pairs
+of ordinary words, with no conditioning on other
+edges of the ambient graph. The restriction
+to exceptional fractions concerns the chosen
+forest alone.
+
+Except with conditional probability $e^{-\Omega(N^2)}$,
+fewer than $\delta N/2$ rows have fewer than
+$c'N$ of these sign entries, for some small
+constant $c'>0$. Indeed before conditioning each
+row's number is binomial on at least $N/7$ fair
+bits, independently between rows. Apply a binomial
+tail bound and sum over sets of $\lceil\delta N/2\rceil$
+rows. Dividing by $p_h^s=e^{-O(N\ln N)}$ preserves
+this estimate. Now sum over choices of $s-1$
+basis rows. After revealing their signs the proposed
+nonzero coefficients are fixed up to scale, or
+these rows do not certify a minimal dependence.
+At least $\delta N/2$ remaining rows have the
+stated number of independent signs. Each equation
+has probability at most $C'/\sqrt N$ by the
+antichain bound, independently on those rows.
+This gives a conditional bound $e^{-\Omega(N\ln N)}$
+including the choices of rows. Finally
+\[
+           \binom{\binom{m+1}2}{s}p_h^s\le e^{O(N)}
+                              \qquad(s>N/6).
+\]
+Summing over the candidate forests and $s$ proves
+the lemma.
+\end{proof}
+
+If $c<1$, take a spanning forest of $\mathcal G$.
+With high probability the preceding independence
+holds. Solve the site-phase equations over the reals
+to match all the relative phases on that forest.
+Within each connected component the resulting
+word phases agree up to a common scalar. Every
+accessible term is within a component. Thus a
+\emph{single} product rotation matches the two
+states on all accessible regions simultaneously.
+A common change of the unknown Haar frames proves
+equality of every adaptive experiment. The conclusion
+for $c=0$ follows by decreasing access from a
+fixed density below one.
+
+\subsection{The integer obstruction above dimension}\label{integercritical}
+
+Independence over the reals no longer holds for
+more than $N$ columns. In that case the sizes of
+the integer relations matter. We prove the estimate
+that gives the first exponent in \eqref{powers}. We keep the
+count of longer relations as well because it
+limits the number of messages that can be read.
+
+\begin{lemma}[Short integer relations are absent]\label{shortcritical}
+Let $c_N(h)\to c\ge1$ be finite. For any fixed
+$d>0$ put
+\[
+    L_F(d)=\#\{z\in\mathbb Z^{|F|}: A_F z=0,\
+                                      \|z\|_1\le N^{1+d}\}.
+\]
+With probability tending to one every forest $F$
+of accessible edges has $L_F(d)=1$ if
+$(c-1)d<1/2$. In general, uniformly over forests,
+\begin{equation}\label{listcount}
+      \frac{\ln L_F(d)}{N\ln N}
+                 \le [(c-1)d-1/2]_++o(1),
+                      \qquad [x]_+=\max(x,0).
+\end{equation}
+The latter statement holds in probability, meaning
+that any fixed positive slack suffices.
+\end{lemma}
+
+\begin{proof}
+We use the optimal discrete inverse Littlewood--Offord
+theorem of Nguyen and Vu
+\cite[Theorems 2.1, 2.4 and Example 2.2]{nv}.
+Here is the input in the needed form. For $q$
+integer coefficients, let $\rho$ be the largest
+atom of their sum against independent lazy signs
+with probabilities $1/8,3/4,1/8$ at $-1,0,1$.
+If $\rho\ge q^{-B}$ for fixed $B$, then for each
+fixed $\delta>0$ all but $\delta q$ coefficients
+belong to a proper symmetric generalized arithmetic
+progression of bounded rank $j=O_{B,\delta}(1)$
+and size at most $C_{B,\delta}\rho^{-1}q^{-j/2}$.
+Such a progression is the image of an integer box
+centered at zero under a linear form, injective
+on the box.
+
+It suffices to consider the forest supporting a
+nonzero relation, so all coefficients there are
+nonzero. As above, its size $s$ is between $N/6$
+and $(c+o(1))N$. All but $o(N)$ edges form a matching
+of isolated ordinary pairs. Call the number of these
+$q$. Condition first on accessibility of this
+fixed forest and on the other columns. Their
+coefficients can be enumerated in
+$\exp(o(N\ln N))$ possibilities since there are
+$o(N)$ of them. The required right side for the
+sum on the $q$ independent pairs is now fixed.
+
+\paragraph{Tilting the supports.}
+For each of those pairs the original signed difference
+has independent entries nonzero with probability
+$1/2$, of uniform sign there. It is conditioned
+to have weight at most $h$. Compare with entries
+nonzero independently with probability $p'=h/N$
+and the same sign law. On the allowed weights the
+likelihood ratio of the conditioned law to this
+product is at most
+\begin{equation}\label{tiltcritical}
+       \frac{\exp[-N D(p'\|1/2)]}{p_h}
+                         =O(\sqrt{\ln N}),
+\end{equation}
+where $D$ is binary relative entropy in nats.
+Indeed the ratio before conditioning increases up
+to weight $h$ on this range, and substitution there
+gives the numerator. The estimate follows from
+the elementary binomial tail calculation in
+Section~\ref{expnoise}. The product loss is
+$\exp(o(N\ln N))$.
+
+Under this tilted product law all rows of these
+columns are independent. For a fixed coefficient
+vector on them the probability of hitting any
+given integer in a row is at most $\rho$ from
+the inverse theorem above. Indeed
+$1/4\le p'\le1/2$ eventually. Fourier inversion
+bounds that probability by the integral of the
+product of the nonnegative factors
+$1-p'+p'\cos(2\pi z_j x)$ on $0\le x\le1$.
+Decreasing $p'$ to $1/4$ only enlarges the factors
+and gives the zero atom of the lazy sum. Also
+$\rho\le C/\sqrt N$, by conditioning on which
+lazy signs are active and using the antichain
+bound.
+
+\paragraph{Counting coefficients.}
+By compositions the number of candidate vectors
+on the matching is at most
+\[
+              2^q\binom{\lfloor N^{1+d}\rfloor}{q}
+                            \le N^{q(d+o(1))}.
+\]
+Thus $\rho<N^{-B}$ for sufficiently large fixed $B$
+makes a negligible contribution after multiplying
+by $\rho^N$. In the remaining range sort vectors
+according to $\rho=N^{-\alpha+o(1)}$, for example
+using dyadic intervals, with
+$1/2-o(1)\le\alpha\le B+o(1)$. The inverse theorem
+applies after increasing its fixed parameter by
+one, since $q\asymp N$. Its progression has rank
+at least one because all coefficients are nonzero.
+Its size is at most $N^{\alpha-1/2+o(1)}$.
+
+To count possible values inside the progression,
+there is no need to assume a bound on its generators.
+The box dimensions are polynomially bounded
+and the rank is bounded. Pick a maximal independent
+collection of the box vectors actually used by
+the covered coefficients, and give their integer
+values under the generating linear form. The number
+of descriptions is polynomial, since the rank
+is bounded and the values have modulus at most
+$N^{1+d}$. This fixes the form on their span,
+which contains every used box vector. Each covered
+position now has at most the box cardinality of
+options. Allow arbitrary choices of exceptional
+positions and their values. The resulting count
+is at most
+\[
+              N^{q(\alpha-1/2+(1+d)\delta+o(1))}.
+\]
+Combining both counts with the factor $\rho^N$,
+the log of the bound divided by $N\ln N$ is at most
+\[
+       c\min(d,\alpha-1/2)-\alpha+O_{c,d}(\delta)+o(1).
+\]
+The maximum of the first two terms over
+$\alpha\ge1/2$ is $(c-1)d-1/2$.
+The tilt, exceptional columns and dyadic groups
+contribute $o(N\ln N)$ to the logarithm.
+Finally the weighted count of forests is at most
+$e^{O(N)}$ as in Lemma~\ref{ranklemma}.
+This bounds the expected number of nonzero relations
+counted at their supporting forests in the indicated
+size and isolation ranges. By the preliminary events
+these are all possible supports with high probability.
+Every nonzero relation on any larger forest is
+obtained by extending one of these by zeros.
+In the strictly negative case choose $\delta$ small
+enough to get an expectation tending to zero.
+Otherwise choose $\delta$ sufficiently small for
+the desired slack and apply Markov's inequality,
+adding the zero vector to the count.
+This proves both assertions.
+\end{proof}
+
+\paragraph{The relation count is sharp.}
+For a spanning forest $F$ with $t=(c+o(1))N$ edges,
+\eqref{listcount} holds with equality up to $o(1)$.
+Only a positive right side needs a lower bound.
+Take independent uniform integers $Y_i$ in
+$[0,M)$ with $M=\lfloor N^{1+d}/t\rfloor$.
+Using entropy in nats, add independent uniform
+noise on $[0,1)$ to each integer coordinate of
+$A_FY$. The resulting scalar differential entropy
+equals the original discrete entropy, and the
+variance is at most $C t M^2$. The Gaussian
+entropy bound and subadditivity give
+\[
+  H(Y\mid A_FY)\ge t\ln M-N\ln(C M\sqrt t)
+         =\big((c-1)d-1/2+o(1)\big)N\ln N .
+\]
+Some fiber has at least the exponential of this
+size. Subtract one member from the others.
+The differences lie in the stated relation ball.
+This argument uses bounded entries of $A_F$ and
+no randomness beyond the number of columns.
+
+\subsection{Why reliability costs another power}\label{fouriercritical}
+
+Choose a spanning forest $F$ of the accessible
+graph. An integer histogram difference $w$ on the
+vertices, summing to zero on every component, is
+the signed incidence of an integer vector $z$
+on $F$. Root each component and use the sum on
+each descending subtree as the signed flow on
+the edge above it. This gives
+\begin{equation}\label{flow}
+       \sum_j w_j x_j=A_F z,\qquad
+       \|z\|_1\le C\ln N\,\|w\|_1 ,
+\end{equation}
+using the component size bound. The sign of
+each edge is chosen consistently with $A_F$.
+
+A nonzero matrix entry surviving a partial trace
+on a slot uses two words in the same class and
+hence the same component. After diagonal averaging,
+the sum over all slots gives $w$ as in
+\eqref{flow} with $\sum w_jx_j=0$ and
+$\|w\|_1\le2k$. A phase difference requires $w\ne0$.
+Lemma~\ref{shortcritical} thus proves the first-order
+lower bound $N^{1+b-o(1)}$ for $c>1$, and the
+assertion at $c=1$ by taking any fixed $d$.
+This step also applies along each adaptive path.
+
+For the reliable lower bound it is essential to
+control amplitudes, including cross terms between
+possible histograms. We prove that for $c>1$,
+every sufficiently small fixed $\epsilon>0$ and
+\begin{equation}\label{klower}
+                         k\le N^{2+2b-\epsilon}
+\end{equation}
+even adaptive advantage tends to zero faster than
+any inverse power. The proof gives a useful
+obstruction when only a few coherences can be
+seen at once.
+
+\paragraph{Independent phase variables.}
+As in Lemma~\ref{active} separate the Haar frame
+into $V$ and site phases $\phi$. Before substituting
+their physical values, use independent real angles
+$\omega_j$ on the word labels including zero.
+For an omitted class $B$ put
+$\overline\omega_B=p_B^{-1}\sum_{l\in B}p_l\omega_l$.
+Replace the phase of each amplitude in the
+preparation dilation by
+\[
+                        e^{\imag(\omega_j-\overline\omega_B)},
+                                     \qquad j\in B.
+\]
+At $\omega_j=\pm\theta_j+\phi\cdot x_j$ these
+are valid purifications, since the removed phase
+is common to a class. A singleton has no phase.
+Keep as orthogonal records the path of classical
+region choices and the sequence of discarded bit
+patterns. These records are traced out at the end.
+The observer has no control of them.
+
+With a path of records $a$ fixed, its unnormalized
+output vector has a finite expansion
+\begin{equation}\label{freqlist}
+                     \Psi_a(\omega)=
+                         \sum_v C_{a,v}e^{\imag v\cdot\omega}.
+\end{equation}
+The vectors $v$ lie on a translate of the integer
+lattice specific to $a$. Indeed each is a histogram
+of chosen words minus the fixed sum of the
+class probability vectors on that path. The
+centering need not be integral. Frequencies on
+the same path differ by integer vectors, so Parseval
+applies on the usual cube of angles. Only labels
+touching an accessible edge can have nonzero
+frequency. Their number is $O(N)$ in this range.
+There are at most $(k+1)^{O(N)}$ possible frequencies
+per path, since the uncentered counts lie between
+zero and $k$.
+
+\paragraph{A uniform truncation.}
+For a sign vector $l$ on the active labels substitute
+$\omega-\imag t l/2$ with $0<t\le1$ in the
+amplitudes, setting other shifts zero.
+For one allowed region the squared norm is
+\[
+           \sum_B\sum_{j\in B} p_j
+                       e^{t(l_j-\overline l_B)}
+                  \le \exp(C t^2/m).
+\]
+Here the weighted linear term is exactly zero in
+each class. The total weighted variance is $O(1/m)$
+because only $O(1)$ ordinary words are in nonsingleton
+classes by Lemma~\ref{count} for $r\asymp N$.
+In a class containing zero, use the value $l_0$
+as trial center to see this bound even with the
+heavy word. All centered values are bounded by two.
+
+The controlled norm estimate and Parseval summed
+over the orthogonal paths now give
+\[
+               \sum_{a,v}\|C_{a,v}\|^2 e^{t l\cdot v}
+                            \le e^{C k t^2/m}.
+\]
+Taking a union over $2^{O(N)}$ sign choices and
+optimizing $t$ yields
+\begin{equation}\label{utail}
+        \sum_{a,v:\ \|v\|_1>H}\|C_{a,v}\|^2
+              \le \exp\big(O(N)-c'\min(H,H^2m/k)\big).
+\end{equation}
+There is a useful variant due to Claude Fable.
+For any $0<t\le1$ the squared error of the
+truncated vector, uniformly in the real angles,
+is at most
+\begin{equation}\label{weightedtrunc}
+           (C/t)^{C N}\exp(-tH/2+C k t^2/m).
+\end{equation}
+Indeed on each path apply weighted Cauchy--Schwarz
+to the sum of omitted coefficient norms, using
+weights $e^{t\|v\|_1}$. On the translated lattice
+the sum of the reciprocal weights outside the ball
+is at most $e^{-tH/2}(2+4/t)^{O(N)}$ by geometric
+series in each coordinate. The weighted squared
+norms summed over paths are controlled by the
+preceding exponential bound summed over sign
+vectors. This avoids counting every possible
+histogram and works equally with a general bound
+on the centered variance in place of $O(1/m)$.
+
+Set $H=N^{1+b-\epsilon/4}$, with $\epsilon<2b$.
+Under \eqref{klower} both arguments of the minimum
+exceed $N\ln N$ by a factor tending to infinity.
+By Cauchy--Schwarz separately for each path,
+the squared vector error in deleting these terms
+at \emph{any} real phase list is at most
+$(k+1)^{O(N)}$ times \eqref{utail}. This tends
+to zero faster than every inverse polynomial.
+In particular we can now specialize to physical
+angles without assuming that they were independent.
+
+For two kept frequencies of the same path,
+$w=v-v'$ has integer entries, sum zero in each
+component and norm at most $2H$. Average the
+resulting outer product over $\phi$. If it survives
+then $\sum_j w_jx_j=0$. By \eqref{flow} and
+Lemma~\ref{shortcritical}, using for instance
+$d=b-\epsilon/8$, this implies $w=0$.
+Thus the two truncated averaged outputs are
+identical after discarding the records. The
+uniform vector error bound controls trace norm
+by expanding the difference of the outer products.
+Averaging $V$ finishes the proof. Neither the
+number of classical paths nor the dimension of
+an initial common reference enters the estimate.
+
+\subsection{Attaining the first order}\label{firstcritical}
+
+Take the $t=(c+o(1))N$ disjoint edges selected at
+the start of Section~\ref{forestrank}. Write
+$A$ for the matrix of their signed differences
+and $\beta_e=2(\theta_i-\theta_j)$ on edge $ij$.
+Given the words and group assignment, these
+angles are independent with uniformly bounded
+densities modulo $2\pi$. Set $b=1/(2(c-1))$.
+
+\paragraph{Producing a short relation.}
+For fixed $\eta>0$ let $M=\lceil N^{b+\eta}\rceil$.
+Take $t$ independent uniform integers in
+$\{0,\ldots,M-1\}$, denoted by the vector $Y$.
+Each coordinate of $A Y$ has variance at most
+$t M^2$. Its entropy in nats is at most
+$\ln(C M\sqrt t)$ by adding a uniform variable
+on $[0,1)$ and using the Gaussian maximum-entropy
+bound. Hence
+\[
+                  H(A Y)\le N\ln(C M\sqrt t)
+                       <t\ln M=H(Y)
+\]
+for large $N$, precisely because $(c-1)(b+\eta)>1/2$.
+Two preimages collide. Subtract them to obtain a
+nonzero integer $z$ with $Az=0$ and $\|z\|_\infty<M$.
+Choose it independently of the phases.
+Multiplying a bounded-density angle by any nonzero
+integer modulo $2\pi$ preserves its density bound.
+Conditioning on the other angles therefore gives
+\begin{equation}\label{nonzero}
+           |1-e^{\imag z\cdot\beta}|\ge N^{-1}
+\end{equation}
+with probability tending to one.
+
+\paragraph{Removing transverse basis assumptions.}
+With known poles the relation directly gives a
+witness on $J=\|z\|_1$ copies. It is not legitimate
+to supply those poles for free. We give an exact
+comparison with only a logarithmic overhead, at
+the price of allowing very small signals.
+
+For each edge $e=ij$ measure the matrix entry
+between its two words on $D_{ij}$ alone, using
+$|z_e|$ copies and conjugating for a negative
+coefficient. The orientation takes the $i$ amplitude
+times the conjugate of the $j$ amplitude. These
+regions fit into $h$. In addition, partition the
+sites into three fixed regions of size as equal
+as possible. On each use
+$K=\lceil C(J+N)\ln N\rceil$ extra copies and
+the vacuum projection. All three reductions are
+diagonal and identical under both signs, since
+their sizes are below the minimum distance.
+Let $P(U)$ be the product of the three conditional
+vacuum probabilities. The desired expectation is
+the Haar integral of $P(U)^K$ times the product of
+the $J$ complex entries. A complex expectation
+difference gives a measurement by taking a real
+or imaginary part and rescaling a Hermitian
+operator on the prescribed copies.
+
+Choose a sufficiently small fixed $\delta_0>0$.
+In the region $\max_i|U_{i,01}|\le\delta_0$,
+each entry at $D_{ij}$ equals its unrotated
+value $p e^{\pm\imag(\theta_i-\theta_j)}$ times
+the two corresponding diagonal rotation amplitudes
+(one conjugated), with relative error at most
+$e^{-c' N}$. Indeed each endpoint differs from
+every other word at $c_0 N$ or more positions
+in $D_{ij}$. A wrong-word contribution is bounded
+by a polynomial times $\delta_0^{c_0 N}$, whereas
+the product of the direct diagonal moduli is at
+least $(1-\delta_0^2)^N$. Take $\delta_0$ small.
+A two by two unitary has equal diagonal moduli.
+Thus the diagonal phases cancel exactly by $Az=0$,
+and the common positive modulus factor is
+$\prod_l |U_{l,00}|^{2\sum_e |z_e||a_e(l)|}$. As $J$
+is polynomial, the relative error in the whole
+product is still exponentially small.
+
+On a product ball with every rotation at distance
+at most $1/(N(K+J))$ from identity, the direct
+modulus factor is bounded below by a constant and
+$P(U)^K\ge c' p_0^{3K}$ by the zero word alone.
+The ball has Haar mass $\exp(-O(N\ln(N(K+J))))$
+or greater. Thus the integral of the common
+positive factor including $p^J$ in the small-rotation
+region is at least
+\[
+              c' p_0^{3K}p^J \exp(-O(N\ln(N(K+J)))) .
+\]
+On the complement, the product-bra estimate from
+Section~\ref{early} gives
+$P(U)\le(1-c'')p_0^3$ for a fixed $c''>0$.
+All the complex entries are bounded by one.
+Taking $C$ sufficiently large depending on
+$c,\eta$ makes this complementary contribution
+negligible even compared with $N^{-1}$ times
+the preceding lower bound. By \eqref{nonzero}
+the two integrals differ. Hence the first order
+is at most $O((J+N)\ln N)$, giving the upper
+exponent $1+b$ as $\eta$ decreases to zero.
+
+\subsection{Attaining the reliable exponent}\label{reliablecritical}
+
+Keep the same $t$ pairs. Use distances between
+angles taken modulo $2\pi$. For each fixed $\eta>0$,
+with high probability
+\begin{equation}\label{anglesep}
+     \inf_\alpha\|\beta-A^{\mathsf T}\alpha\|_{\infty,2\pi}
+                       >v,\qquad v=N^{-b-\eta}.
+\end{equation}
+For a proof use a site-angle grid of mesh at most
+$v/(C\sqrt{N\ln N})$. Each set of angles has
+a representative in the grid giving error at
+most $v$ in every one of the $t$ linear forms.
+To see existence, round each angle independently
+to an adjacent grid point without bias, taking
+lifts on the line. Hoeffding and a union bound
+give positive probability of meeting all the
+bounds. A grid point has probability at most
+$(C' v)^t$ of being within $2v$ in all the forms,
+by independence and bounded density. The grid
+has at most $(C''\sqrt{N\ln N}/v)^N$ points.
+The log of the resulting probability bound divided
+by $N\ln N$ tends to at most
+$1/2-(c-1)(b+\eta)<0$.
+
+For fixed small $\epsilon>0$ use
+$k=\lceil N^{2+2b+\epsilon}\rceil$ copies. As
+$h\ge N/3$ for large $N$ we can estimate the
+one-site poles on a fixed number of batches of
+a fixed fraction of the copies. Use four batches
+of regions if needed for rounding. The largest
+angle error is $O(\sqrt{\ln N/k})$ with high
+probability by the lower bound on the Bloch
+lengths. Use any consistent transverse bases and
+compare with their minimal rotations to true poles.
+
+Divide the remaining copies among the $t$ pairs.
+On $D_{ij}$ measure the real and imaginary parts
+of the matrix entry as in Section~\ref{firstcritical},
+using the estimated bases. In ideal axes its
+modulus is $p$. In the estimated bases the
+additional absolute error is
+$O(p N\sqrt{\ln N/k})$ plus an exponentially small
+term, by the same direct diagonal term and
+wrong-word estimate. The two-dimensional word
+subspace has probability $O(p)$ also in the
+estimated bases, by the same distance property.
+Thus the real and imaginary measurement variances
+are $O(p)$, measuring Pauli matrices within that
+subspace and outputting zero outside. Bernstein
+concentration simultaneously on the pairs gives
+angular error at most
+\[
+       O\left(N\sqrt{\ln N/k}+
+                     \sqrt{m t\ln N/k}+m t\ln N/k\right)
+                           =o(N^{-b-\epsilon/8})
+\]
+with probability tending to one.
+The true phase vectors under the two hypotheses
+belong to translates of the site-phase image
+differing by $\beta$. Fit to the nearer of these
+two compact sets in maximum circular distance.
+By \eqref{anglesep} the choice is correct with
+probability tending to one. This proves the
+upper bound in \eqref{powers}.
+
+At this critical size there is also a lifetime
+consequence on the exponent scale. For any fixed
+$\epsilon>0$, a common clock with
+$\tau\le N^{2+2b-\epsilon}$ defeats every polynomial
+schedule, by the superpolynomial bound following
+\eqref{klower} and the run argument of
+Theorem~\ref{ringclock}. At
+$\tau\ge N^{2+2b+\epsilon}$ the stable construction
+using the smaller exponent slack $\epsilon/2$
+has no renewal with probability tending to one.
+This argument alone does not determine the
+logarithmic factors in that lifetime.
+
+\subsection{How weak is the first signal?}\label{weakprofile}
+
+The polynomial exponents leave a large interval
+where the decision is possible but unreliable.
+Claude Fable suggested a shift between symmetric
+weight vectors to study this interval. A difficulty
+is that errors from estimating the local bases
+can be much larger than the advantage being
+measured. We use a rare outcome and a property
+of the \emph{phase} of that shift for mixed inputs.
+
+\begin{theorem}[Size of the intermediate signal]\label{profile}
+Take $c_N(h)\to c>1$ finite, $b=1/(2(c-1))$,
+and $k=N^{\kappa+o(1)}$ with
+$1+b<\kappa<2+2b$. In the ideal experiment,
+\begin{equation}\label{profileeq}
+ A(k)=\exp\big(-N^{s(\kappa)+o(1)}\big),\qquad
+ s(\kappa)=\min(1+b,\,3+2b-\kappa).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the upper bound on the signal, take
+$H=N^{1+b-\eta}$ with fixed arbitrarily small
+$\eta>0$. Apply \eqref{flow},
+Lemma~\ref{shortcritical} and the truncation
+in \eqref{utail}, or \eqref{weightedtrunc}.
+The exponent in the tail has magnitude at least
+$N^{s(\kappa)-2\eta+o(1)}$. This dominates all
+$O(N\ln N)$ costs if $\eta$ is small enough.
+Taking the square root in the trace comparison
+does not change its power of $N$. This proves
+one direction.
+
+For $\kappa\le2+b$ choose $\eta$ small enough
+to fit the copy budget in Section~\ref{firstcritical}.
+The witness there gives advantage at least
+$\exp(-O(N^{1+b+\eta}\ln N))$. Its matrix
+units and projections have norm at most one.
+Taking a real or imaginary part and converting
+to an effect costs at most a constant factor.
+
+Suppose $\kappa>2+b$. Choose a relation $z$ on
+the disjoint accessible pairs as in
+Section~\ref{firstcritical}, so that
+$\|z\|_\infty\le N^{b+\eta}$ and \eqref{nonzero}
+holds, with $\eta>0$ small. Allocate
+$q=\lfloor k/(2t)\rfloor$ copies to each of the
+$t$ edges. On its region $D_{ij}$ project to
+the two selected basis words. Keep the first
+$l=\lfloor p q\rfloor$ successes and output
+zero if there are fewer. Here
+$l=N^{\kappa-2+o(1)}\gg\|z\|_\infty$.
+Given the frame, the kept qubits on success
+have the tensor power of the normalized projected
+two by two density.
+
+On these $l$ qubits use the shift of signed size
+$z_e$ between Dicke vectors. For nonnegative
+size $u$ this is
+\[
+           \sum_{j=0}^{l-u}\ket{D_{j+u}}\bra{D_j},
+\]
+where $D_j$ is the normalized uniform vector
+of words of weight $j$. For a negative size
+take the adjoint, orienting the two basis labels
+so the phase convention agrees with $z_e$ in
+Section~\ref{firstcritical}. Use identity at
+zero. This is a contraction. For a two by two
+positive matrix the expectation of the shift
+on its tensor power has phase $u$ times the
+phase of the appropriate off-diagonal entry
+whenever the expectation is nonzero. Every
+term of the matrix-element expansion has this
+phase, since the excess of one type of transition
+over its reverse is $u$. Its remaining factor
+is nonnegative. This statement includes mixed
+states. It also holds after weighting by the
+probability of obtaining enough successes.
+
+At the ideal equatorial pure state the magnitude
+is
+\[
+     \sum_{j=0}^{l-u}
+       \sqrt{2^{-l}\binom lj\,2^{-l}\binom l{j+u}}
+                       \ge \exp(-C(\ln l+u^2/l))
+\]
+for $u=o(l)$. Use just the term nearest
+$j=(l-u)/2$ and Stirling's bound. Now put
+\[
+            B=C_3\left(N\ln k+\sum_e z_e^2/l\right)
+\]
+rounded up, and include $B$ repetitions of each
+of the three vacuum tests of Section~\ref{firstcritical}.
+The total fits $k$ since
+$\sum_e z_e^2/l\le N^{3+2b+2\eta-\kappa+o(1)}$
+and $B=o(k)$ for small enough $\eta$.
+
+On the entire good rotation region of that
+section, the product of the shift expectations
+on successful projections has argument within
+$e^{-\Omega(N)}$ of its desired argument for
+each label, uniformly. In fact the relative
+entry errors are exponentially small, and only
+the sum of polynomially many phase multiples
+is needed. Positive changes in magnitude do
+not affect this estimate. Products of zero
+magnitude can be ignored. On the smaller ball
+of local radius $(Nk)^{-2}$, the success probability
+per projection is $(2+o(1))p$ and each of the four
+absolute matrix entries of the normalized projected
+density is at least $(1-o(1/k))/2$ by the direct
+word calculation. Thus the product magnitude
+there is at least
+$\exp(-C(N\ln k+\sum_e z_e^2/l))$.
+Indeed the binomial failure probabilities on
+the $t$ groups sum to $o(1)$ and the relative
+loss on the tensor entries is $1-o(1)$.
+The ball itself costs at most $O(N\ln k)$
+in negative log mass, and the vacuum probability
+product there is at least a constant times $p_0^{3B}$.
+
+The two target unit phases differ by at least
+$N^{-1}$ by \eqref{nonzero}. Project their
+complex difference onto the direction of their
+difference as unit vectors. Each of the two
+rays contributes at least $1/(2N)$ times its
+modulus to this projection, before the exponentially
+small angular perturbation. Thus contributions
+elsewhere in the good region cannot cancel the
+ones from the small ball. The complement costs
+at most $2p_0^{3B}e^{-c' B}$ by the vacuum tests.
+Choose $C_3$ sufficiently large. Taking the
+indicated Hermitian part of the tensor contraction
+gives a distinguishing advantage at least
+$\exp(-O(B))$. Let $\eta$ decrease to zero.
+This proves \eqref{profileeq}.
+\end{proof}
+
+\begin{corollary}[Joint law for access, lifetime and samples]\label{clockprofile}
+At the same critical access, let
+$\tau=N^{\rho+o(1)}$ with $\rho<2+2b$.
+For any fixed target the required number $K$
+of preparations with common geometric renewals,
+hidden or announced, satisfies
+\[
+     \ln K=N^{f(\rho)+o(1)},\qquad
+     f(\rho)=
+        \begin{cases}
+           1+b-\rho & \rho\le0,\\
+           1+b & 0\le\rho\le1,\\
+           (3+2b-\rho)/2 & 1\le\rho\le1+2b,\\
+           2+2b-\rho & 1+2b\le\rho<2+2b .
+        \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{clocklaw}. At an interior
+window exponent $\kappa$ the cost in its infimum
+has exponent $\max(\kappa-\rho,s(\kappa))$.
+At the stable target one can instead use exponent
+$2+2b-\rho$. Below first distinction the cost
+is infinite. These options give the stated minimum:
+near the first order the best exponent is
+$\max(1+b-\rho,1+b)$, and the two sloping terms
+in the interior meet at
+$\kappa=(3+2b+\rho)/2$ when $1\le\rho\le1+2b$.
+Otherwise the relevant endpoint gives the indicated
+bound. To justify minimization over moving window
+lengths, restrict to $t\le k_*$ up to an additive
+constant in the cost. Pass to a subsequence on
+which $\ln t/\ln N$ converges. At the lower
+endpoint use monotonicity of $A$ and the estimates
+at any slightly larger exponent. At the upper
+endpoint the lifetime cost alone gives the required
+bound. This proves the converse as well.
+\end{proof}
+
+\section{Fixed local noise on the binary family}\label{expnoise}
+
+Noise is particularly severe for these words.
+Even with full access, coherence between distinct
+words involves a linear number of sites. The shortest
+distances alone will not determine the leading
+correction to the exponential decision cost.
+
+Let $0<\lambda<1$ be fixed and put
+\[
+   q_\lambda=\frac{1+\lambda}{2\lambda^2},\qquad
+   s_N=\ln N+\tfrac32\ln\ln N+
+             2\ln\frac{m}{N\ln N}-\ln(4\sqrt\pi),\qquad
+   H_N=N/2-\sqrt{N s_N/2}.
+\]
+\begin{theorem}[A common location for the spatial and noise thresholds]\label{sharpnoise}
+For the stated family, the least $h$ permitting any
+distinction with changing regions satisfies
+\[
+                   h_{\min}=H_N+o(\sqrt{N/\ln N}).
+\]
+For stable sampling in fixed nontrivial noise and
+any access with $\liminf_N c_N(h)>1$, including
+full access,
+\begin{equation}\label{noiseprice}
+              \ln k_{\rm dec}=
+                    \big(H_N+o(\sqrt{N/\ln N})\big)\ln q_\lambda .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first determine the needed binomial quantiles.
+For a fixed $c>0$ let $h_c$ be the first integer
+with $c_N(h_c)\ge c$. For
+$x=N/2-h>0$ and $s=2x^2/N\sim\ln N$,
+\begin{equation}\label{bintail}
+       p_h=(1+o(1))\frac{e^{-s}}{2\sqrt{\pi s}} .
+\end{equation}
+Indeed Stirling gives the mass at $h$ as
+$(1+o(1))\sqrt{2/(\pi N)}e^{-s}$ since
+$N D(h/N\|1/2)=s+O(x^4/N^3)$.
+Ratios going down the tail are at most
+$h/(N-h+1)=1-(4+o(1))x/N$.
+Over any fixed multiple of $N/(4x)$ steps they
+are uniformly $1-(4+o(1))x/N$. Sum first that
+many terms and then let the multiple tend to
+infinity to get the tail factor $(1+o(1))N/(4x)$.
+This also verifies \eqref{tiltcritical}.
+By monotonicity and \eqref{bintail},
+\begin{equation}\label{location}
+             c_N(h_c)\longrightarrow c,\qquad
+             h_c=N/2-\sqrt{\tfrac N2(s_N-\ln c+o(1))}.
+\end{equation}
+For instance substituting $s_N-\ln c\pm\eta$
+brackets the quantile for every fixed $\eta>0$,
+and adjacent values of $s$ differ by $o(1)$.
+Apply Theorem~\ref{criticalmain} at fixed
+$c_-<1<c_+$ and then take both to one to get
+the first assertion.
+
+\paragraph{Lower bound even with full access.}
+Align by a single set of diagonal phases all
+word pairs with distance at most $h_{c_-}$ as in
+Lemma~\ref{ranklemma}. This is allowed in comparing
+the hypotheses since Haar measure absorbs this
+change. Put $a=(1+\lambda)/2$ and let $Q$ be the
+noisy diagonal reference
+\[
+                 Q=\sum_i p_i\,\DA_\lambda^{\otimes N}
+                                      (\site{x_i}).
+\]
+The two aligned noisy states $\sigma_\pm$ are
+uniformly bounded below by $Q/2$ for large $N$.
+To verify this let
+$B_{ij}=\DA_\lambda^{\otimes N}(\ket{x_i}\bra{x_j})$
+and $Q_i=\DA_\lambda^{\otimes N}(\site{x_i})$.
+On the $d=d_{ij}$ changed sites the matrix
+$B_{ij}$ has the specified matrix unit with
+factor $\lambda^d$. On every other site it has
+the same diagonal factor as $Q_i,Q_j$. Thus
+\begin{align}
+  \|Q^{-1/2} B_{ij} Q^{-1/2}\|_{\op}
+       &\le (p_i p_j)^{-1/2}(\lambda/a)^d,\notag\\
+  \tr B_{ij}^* B_{ij} Q^{-1}
+       &\le p_j^{-1}(\lambda^2/a)^d .\label{normnoise}
+\end{align}
+In the first inequality compare the row denominator
+with $p_i Q_i$ and the column denominator with
+$p_j Q_j$, using that $B_{ij}$ matches individual
+basis words one-to-one on its support. In the
+second sum over the common diagonal factors.
+The first bound summed with the amplitudes over
+all distinct pairs is $o(1)$ since $\lambda<a$
+and the minimum distance is linear. This proves
+the lower operator bound.
+
+By construction $\sigma_+-\sigma_-$ contains only
+terms above $h_{c_-}$. By \eqref{normnoise} and
+the Hilbert--Schmidt triangle inequality,
+\[
+  D(\sigma_+\|\sigma_-)
+    \le \tr(\sigma_+-\sigma_-)^2\sigma_-^{-1}
+    \le \poly(N)\,q_\lambda^{-h_{c_-}} .
+\]
+Here $D$ is quantum relative entropy in nats.
+For the first inequality diagonalize the states
+separately and apply scalar Jensen to the log
+eigenvalue ratio weighted by the first eigenvalue
+times the squared eigenbasis overlap. This gives
+$D(P\|Q')\le\ln\tr P^2(Q')^{-1}$. Use
+$\ln t\le t-1$ and expand. Additivity and Pinsker
+now give $k_{\rm dec}\ge q_\lambda^{h_{c_-}}/\poly(N)$.
+One may even supply the common remaining rotation
+in this aligned description. Any adaptive choice
+of smaller regions is a processing of whole copies.
+
+\paragraph{A matching upper estimate.}
+Take fixed $c_+>1$ below the indicated lower limit,
+using the disjoint pairs at $h_{c_+}$.
+By \eqref{anglesep} some pair has a phase discrepancy
+at least inverse polynomial for every choice
+of diagonal rotations. Use a uniform mixture
+of the regions $D_{ij}$ of these pairs, mixed
+equally with a uniform individual-site observation.
+If some relative rotation has an off-diagonal
+entry of modulus above $N^{-3}$, the one-site
+test already gives inverse polynomial average
+fidelity loss. Otherwise the direct diagonal
+moduli in the pair entry lie between
+$1-O(N^{-5})$ and one. For a unit phase $e^{\imag\beta}$
+and $r'\ge1/2$, the equality
+\[
+             |1-r'e^{\imag\beta}|^2
+                 =(1-r')^2+r'|1-e^{\imag\beta}|^2
+\]
+shows that a small modulus change cannot obscure
+even a much smaller angular discrepancy.
+The other word contributions are superpolynomially
+small relative to $p$, as in Section~\ref{firstcritical}.
+
+On $D_{ij}$ the two selected words differ at every
+site. Depolarization therefore multiplies this
+specific off-diagonal entry by exactly $\lambda^d$,
+also after arbitrary prior rotations, by covariance.
+Each observed diagonal probability on $D_{ij}$
+is at most $a^d$ for any input, by applying the
+adjoint channel to a basis projector.
+For the discrepant pair some real or imaginary
+two-word measurement has mean difference at least
+$\lambda^d/\poly(N)$ and second moment at most
+$2a^d$ under either sign. Cauchy--Schwarz on the
+difference of the square roots of the outcome laws
+then gives root-fidelity loss at least
+$q_\lambda^{-d}/\poly(N)$. This witness can
+depend on the pair of frames since it bounds
+fidelity, not the actual final test. Thus uniformly
+the flagged experiment has loss at least
+$q_\lambda^{-h_{c_+}}/\poly(N)$.
+Lemma~\ref{net} applies even at exponential cost
+and gives $k_{\rm dec}\le q_\lambda^{h_{c_+}}\poly(N)$.
+Use \eqref{location}, then take $c_\pm$ to one.
+The polynomial factors contribute only $O(\ln N)$
+to the log. This proves \eqref{noiseprice}.
+\end{proof}
+
+\subsection{Choosing one common sequence}\label{selection}
+
+The concentration arguments have probability
+tending to one for any fixed constants in the
+stated ranges. They were simultaneous over the
+regions at the indicated sizes. In the broad
+range the estimates of $D_r$ are uniform, and
+the added near-half matching uses one region
+budget $h_0$, covering all larger budgets by
+discarding. Their constants for any fixed
+$\epsilon$ can be chosen independently of $N$.
+To obtain a deterministic sequence, first impose
+the requirements at a countable dense set of
+positive $c$ using $h_c$, at positive rational
+accuracy parameters and at rational fixed slacks
+in the ranges. Include the uniform large-$N$
+bounds on word distances, group constants and
+the full-access data. For each successive finite
+list the probability of satisfying all the
+requirements eventually exceeds one half.
+At increasing size thresholds impose these longer
+finite lists and choose a successful instance
+at each size. The noise argument uses the same
+deterministic properties for each fixed $\lambda$.
+Monotonicity in $h$ and continuity of the exponent
+on $c>1$ give \eqref{powers} along arbitrary
+sequences with the specified limits. At $c=1$
+bracket from above with constants arbitrarily close
+to one, giving lower exponents arbitrarily large.
+The same reasoning applies to \eqref{location}
+and to the capacity theorem below. Include its
+support condition and the count estimate
+\eqref{listcount} at positive rational $d$.
+Increasing access or sample budgets can only
+improve decoding, so bounds at those fixed
+slacks give the general limits.
+This completes the common-sequence claims.
+
+\section{How many messages can be read?}\label{capacity}
+
+The exponent for two alternatives has a more
+general interpretation. We now hold the words and
+their probabilities fixed and allow the ordinary
+word phases to carry a message. The zero word
+still has phase zero. There is no restriction
+to a pair of conjugates, and neither orthogonality
+nor the six-element grouping is required. Each
+preparation carries the \emph{same} message.
+The observer knows the code. We give an exact
+asymptotic rate with a strong converse.
+
+\begin{theorem}[Readable information at critical access]\label{maincapacity}
+Use the word matrix and probabilities of
+Section~\ref{construct}, with the same stable
+Haar frames, ideal preparations and classically
+chosen regions. Suppose $c_N(h)\to c$ with
+$0<c<\infty$ and
+$k=N^{2+2d+o(1)}$ for fixed $d\ge0$. Define
+\begin{equation}\label{rateformula}
+                    \mathcal R(c,d)=[(c-1)d-1/2]_+ .
+\end{equation}
+Measure the size of a code of $M$ messages by
+$\ln M/(N\ln N)$.
+\begin{enumerate}
+\item Every fixed positive rate below $\mathcal R$
+is attainable with maximal error tending to zero.
+\item At rates bounded strictly above $\mathcal R$,
+the average success on uniform messages tends
+to zero, for every code and adaptive protocol.
+\end{enumerate}
+All the messages simultaneously have equal spectra
+on every specified bipartition before noise. All
+their complete observations are identical through
+$\gamma m/2$ copies, even with full access. If any
+one region with $r\ge\lceil\log_2(m^2/N)\rceil+6$
+is used permanently, all messages give identical
+observations there at every copy order.
+\end{theorem}
+
+This is an information rate per $N\ln N$ nats
+of scale for many repetitions of a single encoded
+state. It is not a rate per use of the depolarizing
+channel. For example $c=2$ and $k=N^{4+o(1)}$
+give $\mathcal R=1/2$. Every rate strictly below
+that value is possible with a suitable family.
+The number of possible messages can thus be
+exponential in $N\ln N$ even under the shared
+spectral restrictions.
+
+\begin{proof}
+Start with the common spectra and exact blindness.
+With high probability the binary support separates
+every pair of pairs \cite{kab}. In detail, for any
+two distinct unordered pairs of words there is
+a site where both pairs differ. The two XOR
+differences are independent uniform binary vectors
+by the forest count. The probability of no such
+site is $(3/4)^N$, and there are only $O(m^4)$
+choices. Distinct words handle the repeated pair.
+On any cut at least one side therefore identifies
+every word. Otherwise a pair agreeing on one side
+and a pair agreeing on the other have disjoint
+sets of differences. Tracing out the identifying
+side gives a diagonal density depending only on
+the word probabilities. Purity gives the opposite
+spectrum as well. This support argument comes
+from the independent construction \cite{kit}.
+It is not a claim about all higher spectra after
+noise for arbitrary phase codes.
+
+The low-copy assertion follows directly from
+\eqref{noshort} without any condition on the phases.
+The full-rank forest on any one of the specified
+fixed regions in Section~\ref{fixed} also fits
+arbitrary relative phases. Its conclusion therefore
+applies simultaneously to the entire code.
+
+\paragraph{Strong converse.}
+For $c<1$ use the same common rotation matching
+all accessible edges as in Lemma~\ref{ranklemma},
+for any pair of phase lists. Assume $c\ge1$.
+Fix a small $\eta>0$. Apply the uniform truncation
+of Section~\ref{fouriercritical} with
+$H=N^{1+d+\eta}$. Both $H$ and $H^2m/k$ dominate
+$N\ln N$ by a power. Thus deleting the large
+frequencies gives trace-norm error $o(1)$ uniformly
+in the message, even if the code was chosen after
+the words. The coefficient vectors $C_{a,v}$ in
+\eqref{freqlist} depend on the protocol and $V$,
+but the message enters only through the angles.
+
+Within one recorded path, group the retained
+frequencies by the physical sum $\sum_j v_j x_j$.
+Distinct such sums give zero cross terms after
+averaging the site phases, since their differences
+are integral. Every group has at most
+$L_F(d+2\eta)$ terms for one spanning forest $F$.
+Indeed subtract a fixed member of the group
+and use \eqref{flow}. Distinct differences give
+distinct edge flows, each of norm at most
+$2C H\ln N\le N^{1+d+2\eta}$ and with $A_Fz=0$.
+
+For arbitrary unit scalar phases $u_v$ the
+contribution of one group obeys the operator
+inequality
+\begin{equation}\label{domination}
+  \left(\sum_v u_v C_{a,v}\right)
+  \left(\sum_v u_v C_{a,v}\right)^*
+        \ \le\ L_F(d+2\eta)
+                 \sum_v C_{a,v} C_{a,v}^* .
+\end{equation}
+Test against any vector and use Cauchy--Schwarz.
+Sum over groups and records, trace out unused
+systems and average $V$. The operator multiplying
+$L_F(d+2\eta)$ on the right is independent of
+the message and has trace at most one by Parseval.
+The truncated outputs for \emph{all} messages
+are bounded above by this same multiple of one
+operator. For a decoding measurement whose effects
+sum to identity, averaging over $M$ messages gives
+\[
+             P_{\rm success}\le L_F(d+2\eta)/M+o(1).
+\]
+The error term is uniform, with no factor $M$.
+Apply \eqref{listcount} and take $\eta$ small
+compared with the rate slack. This proves the
+strong converse.
+
+\paragraph{Codes below the rate.}
+Suppose $\mathcal R>0$. Use the $t=(c+o(1))N$
+disjoint ordinary pairs of Section~\ref{forestrank}
+and let $A$ be their signed difference matrix.
+Assign independent uniform angles on the ordinary
+words for each proposed message independently.
+Its $t$ pair angles are independent uniform, since
+the pairs are disjoint. They can be measured up
+to a common translation by $\operatorname{im}A^{\mathsf T}$
+as in Section~\ref{reliablecritical}.
+
+Put $v=N^{-d+\eta}$ for fixed small $0<\eta<d$.
+The rounding argument of \eqref{anglesep} bounds
+the probability that any specified pair of
+messages is within $4v$ in maximum circular distance
+after a site translation by
+\[
+      (C\sqrt{N\ln N}/v)^N (C'v)^t
+         \le \exp\left(
+            \big(1/2-(c-1)(d-\eta)+o(1)\big)N\ln N\right).
+\]
+For a target rate $R<\mathcal R$ take $\eta$ small
+and start with $\lceil 2\exp(RN\ln N)\rceil$ messages.
+By a union bound for each message the expected
+fraction having any close competitor tends to
+zero. Choose a realization and discard that fraction.
+This use of expurgation avoids losing a factor of
+two in the rate.
+
+The measurements of Section~\ref{reliablecritical}
+give simultaneous pair angle estimates with error
+$N^{-d+o(1)}=o(v)$, with failure probability $o(1)$
+uniformly in all messages. The estimates use the
+same shot schedule and need no knowledge of the
+actual message. Nearest translated list decoding
+is correct on the good event. This proves the
+maximal-error assertion.
+\end{proof}
+
+\paragraph{A memory implication at partial access.}
+If the entire output of a successful protocol must
+pass through a single register of dimension $D$
+before decoding, uniform-message success is at most
+$D/M$. Indeed a density is bounded above by the
+identity, so summing the decoder effects bounds
+the sum of successes by $D$. This counts any
+retained classical labels by direct-sum dimension
+and assumes no outside side information.
+For the codes just constructed, vanishing-error
+retention of the message therefore costs
+$\ln M+o(N\ln N)$ log dimension, achieved at
+that order by decoding and storing the label.
+Retention of the whole phase experiment under a
+recovery channel is a stronger requirement.
+At partial access this argument only gives a lower
+bound on total dimension. Section~\ref{fulllaw}
+addresses both resources in the full experiment.
+
+The binary exponent in \eqref{powers} marks the
+onset of a positive rate in \eqref{rateformula}.
+The two statements need different arguments at
+zero rate. The exponential rate bound alone
+would not rule out sending one bit below the
+transition.
+
+\section{Reading a message and preserving the experiment}\label{fulllaw}
+
+We return to full access. There is a second transition
+that also determines how much memory is needed to
+preserve the observations. The location involves a
+Poisson entropy and a cost for the unknown site phases.
+
+For a fixed list of words as before, put
+\[
+  \ket{\psi(\vartheta)}
+       =\sum_{j=0}^m\sqrt{p_j} e^{\imag\vartheta_j}\ket{x_j},
+                         \qquad \vartheta_0=0.
+\]
+Use any ordinary phases, and write $\Omega_\vartheta$
+for $k$ copies averaged over one common product of
+Haar rotations. In this section access is full and
+$\lambda=1$. The two main tasks are as follows.
+\begin{itemize}
+\item Choose a code of $M$ phase lists and identify
+the one used from $\Omega_\vartheta$.
+\item Without the phase list, encode $\Omega_\vartheta$
+into a classical register of $L_{\rm cl}$ values
+and a quantum register of dimension $D$. Decode to
+a state close to $\Omega_\vartheta$, uniformly in
+the entire continuum of phase lists. There is no
+other side information or prior entanglement at
+the decoder. The error is trace distance.
+\end{itemize}
+The memory task requires recovery of the averaged
+states. It does not require restoring an inaccessible
+purification or the individual realization of the
+unknown rotations. The register costs in nats are
+$\ln D$ and $\ln L_{\rm cl}$. A memory using a
+direct sum with unequal quantum dimensions obeys
+the analogous bounds with largest block dimension
+and total dimension.
+
+Suppose $k/m$ stays in a fixed compact subinterval
+of $(0,\infty)$. Define
+\begin{equation}\label{entropies}
+ \begin{split}
+ \mu&=3k/(4m),\qquad \mathcal H(a)=
+                       H\big(\mathrm{Poisson}(3a/4)\big),\\
+ H_m&=m\mathcal H(k/m),\qquad
+ B_N=H_m-J_N,\qquad
+ J_N=\frac N2\ln\left(\frac{3\pi e k}{8}\right).
+ \end{split}
+\end{equation}
+All entropies here are in nats.
+In particular $J_N/m\to1/(2C_*)$.
+
+\begin{theorem}[Readable information and blind storage]\label{store}
+The binary word supports can be chosen as in the
+preceding results with the following simultaneous
+properties. Let $\delta>0$ be fixed.
+\begin{enumerate}
+\item If $B_N\le-\delta N$, every phase list gives
+the same output up to uniformly vanishing trace
+distance. A fixed state suffices for recovery.
+\item If $B_N\ge\delta N$, the two orthogonal
+conjugates of \eqref{wordstate} can be distinguished
+with error tending to zero. For general phase
+codes the optimal log message size is
+$B_N+o(N)$. Here $\ln M\le B_N-\epsilon N$
+is achievable with vanishing maximal error for
+any fixed $\epsilon>0$, whereas
+$\ln M\ge B_N+\epsilon N$ forces average success
+on uniform messages to tend to zero.
+\item In the same positive range the two storage
+requirements, up to $o(N)$ additive terms, are
+\begin{equation}\label{memoryregion}
+             \ln D\ge B_N,\qquad
+             \ln(D L_{\rm cl})\ge H_m .
+\end{equation}
+Violating either inequality by $\epsilon N$ for
+fixed $\epsilon>0$ forces trace error tending to
+one even on average under uniform independent
+phases. One can attain $\ln D=B_N+o(N)$ and
+$\ln L_{\rm cl}=J_N+o(N)$ with vanishing uniform
+error. Any part of the classical register can
+instead be stored in quantum dimension.
+\end{enumerate}
+\end{theorem}
+
+In words, above the transition the amount that
+can be read in a suitable code equals the mandatory
+quantum part of the memory for the whole family,
+to the stated precision in natural log units.
+There is an additional total memory requirement
+of $J_N$. It comes from information that carries
+no message by itself. Below the transition even
+this extra requirement disappears. We leave
+the fine window $|B_N|=o(N)$ open for total
+memory. The proof gives the upper bounds
+$\ln D\le[B_N]_++o(N)$ and
+$\ln L_{\rm cl}\le J_N+o(N)$ there.
+
+\begin{corollary}[Location for any fixed confidence]\label{decisionlocation}
+Let $a_*>0$ solve $\mathcal H(a_*)=1/(2C_*)$.
+For the conjugate pair with full access,
+\begin{equation}\label{secondorder}
+     k_{\rm dec}=a_* m+
+         \frac{N}{2\mathcal H'(a_*)}
+           \left(\ln\ln N+\ln(3\pi e C_* a_*/8)\right)
+                +o(N).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The Poisson entropy $h(t)$ is smooth for $t>0$
+by the exponential tails on compact parameter
+intervals. Its derivative is
+$\E\ln((Y+1)/t)>0$ for $Y$ Poisson of mean $t$.
+Differentiate $t-t\ln t+\E\ln(Y!)$ for the
+formula. Positivity follows by Jensen from
+$\E[t/(Y+1)]=1-e^{-t}$. The entropy tends to
+zero at zero and grows unboundedly by the
+vanishing maximum atom as $t$ increases.
+The solution is unique. Substitute the displayed
+sample size without its remainder into \eqref{entropies}.
+The linear Taylor term cancels the correction
+in $J_N$, with remaining quadratic error
+$O(N(\ln\ln N)^2/\ln N)=o(N)$. Add or subtract
+any fixed positive multiple of $N$. Theorem~\ref{store}
+places these two budgets on opposite sides for
+large $N$. Monotonicity proves \eqref{secondorder}.
+\end{proof}
+
+We prove the theorem in four steps. First we show
+that the extra unknown rotations beyond site
+phases can be removed at the same sample size.
+Then we bound the number of likely count vectors
+compatible with the physical occupations. A
+bound on several such count vectors at a time
+will exclude ambiguous changes of occupations.
+Finally an operator rank argument proves the two
+memory converses.
+
+\subsection{Recovering the phase experiment without spending a pilot}\label{schur}
+
+For the next lemma use any list of $m+1$ binary
+words at mutual distances at least $\beta N$
+with $\beta>0$ fixed. A sequence $W$ of $k$ words
+is a computational basis vector of the $k$ copies.
+At site $i$ let $a_i(W)$ be its number of ones
+across copies.
+
+\begin{lemma}[Coherent recovery after local averaging]\label{schurrec}
+Suppose $k\to\infty$ and $\ln(k(m+1))=o(N)$.
+Fix $0<\beta'<1/4$. On the span of sequences with
+\[
+        \beta' k\le a_i(W)\le(1/2-\beta')k
+                              \quad\text{for all }i ,
+\]
+the experiment that averages over site phases and
+the experiment that averages over full local Haar
+rotations simulate each other by common channels
+with error $e^{-\Omega(N)}$ in trace distance.
+This includes inputs with a reference. The direction
+from phases to rotations is exact.
+\end{lemma}
+
+\begin{proof}
+The full average absorbs a preceding diagonal
+average. We construct a decoder of the latter
+from the former. Use the usual spin decomposition
+on the $k$ qubits at each site \cite{yang,chen}.
+For a binary string $z$ of weight $a$ across the
+copies, write $s=k/2-a$. Its projection to spin
+$j$ in $V_j\otimes M_j$ has the form
+$\ket{j,s}\otimes v_j(z)$ with a one-dimensional
+weight line on the spin factor. It is zero for
+$j<|s|$. The squared norm is
+\begin{equation}\label{spinp}
+     p_j(a)=
+      \frac{\binom{k}{k/2-j}-\binom{k}{k/2-j-1}}{\binom k a}
+                            \qquad (j\ge |s|).
+\end{equation}
+Indeed permutations are transitive on strings of
+weight $a$, and subtraction of consecutive weight
+dimensions gives the spin multiplicity. We use
+zero for an out-of-range binomial coefficient.
+
+For the indicated range of $a$, writing $l=j-s$,
+there are constants $0<q<1$, $C<\infty$ with
+\begin{equation}\label{spintail}
+                     e^{-C(l+1)}\le p_j(a)\le C q^l .
+\end{equation}
+The ratio $\binom k{a-l}/\binom k a$ is at
+most $(a/(k-a+1))^l$ and the subtraction in
+\eqref{spinp} leaves a fixed positive fraction.
+For the lower bound use the consecutive ratios
+when $l\le a/2$ and $\binom k a\le2^k$ otherwise.
+
+There is also a small off-diagonal estimate. For
+two length-$k$ strings of distance $d$, Schur
+orthogonality of matrix coefficients gives
+\[
+  \sum_j\frac{|\langle v_j(z),v_j(z')\rangle|^2}{2j+1}
+        =\int|\bra z U^{\otimes k}\ket{z'}|^2\,\dd U
+        =\frac{1}{(k+1)\binom k d}.
+\]
+The last integral is $\int_0^1 x^d(1-x)^{k-d}\dd x$
+because the squared off-diagonal modulus of a
+Haar qubit rotation is uniform. In particular
+the absolute inner product at each spin is at
+most $\binom{k}{d}^{-1/2}$, where the exponent
+acts on the binomial coefficient.
+
+For a spin tuple $\mathbf{j}$ and occupation tuple
+$u=(a_i)$ define the accepted condition
+\[
+    j_i\ge s_i=k/2-a_i,\qquad
+                 \sum_i(j_i-s_i)\le C_0 N .
+\]
+For every fixed allowed $u$, the product weights
+$P_{\mathbf{j}}(u)=\prod_i p_{j_i}(a_i)$ on this set
+have sum at least $1-e^{-cN}$ by \eqref{spintail}
+and the exponential moment bound with $C_0$ large.
+Each accepted product is at least $e^{-C_1N}$.
+
+At each $\mathbf{j}$ consider \emph{all} allowed and
+accepted sequences $W$, including different $u$.
+Form the matrix with columns
+\[
+             P_{\mathbf{j}}(u)^{-1/2}
+                        \bigotimes_i v_{j_i}(z_i(W)),
+\]
+where $z_i(W)$ is the site's string. Its Gram
+matrix differs from identity in operator norm
+by $e^{-\Omega(N\ln k)}$. Indeed if $W,W'$ differ
+in $t$ word slots, their site distances satisfy
+$\sum d_i\ge\beta Nt$ and
+$d_i\le\min(t,(1-2\beta')k)$. Using
+$\binom k d\ge(k/d)^d$ for positive $d$, an
+off-diagonal inner product is at most
+\[
+          e^{C_1 N}\prod_i\binom{k}{d_i}^{-1/2}
+        \le \exp\big(C_1N-c Nt(1+\ln(k/t))\big).
+\]
+There are at most $(k(m+1))^t$ such sequences.
+The bound summed over $t\ge1$ has the claimed
+order: absorb this count using the logarithm
+hypothesis and use $t(1+\ln(k/t))\ge\ln k$
+as well as the bound by $t$ from below. The
+absolute row-sum bound proves the Gram estimate.
+
+The polar part of the normalized column matrix
+is thus an isometry differing from it by
+$e^{-\Omega(N\ln k)}$ in operator norm, by scalar
+calculus on the Gram matrix. Measure $\mathbf{j}$ after
+the full average and discard the maximally mixed
+spin factors. Apply the inverse of this isometry
+on its range in the multiplicity spaces, completing
+to a channel arbitrarily elsewhere. This decoder
+is specified by $\mathbf{j}$ and the words alone.
+
+To see why it works, first dephase into the
+occupation sectors $u$, as the full average already
+permits. On one such sector the spin vectors are
+common at fixed $\mathbf{j}$ and so is the scalar
+$\sqrt{P_{\mathbf{j}}(u)}$. For each accepted $\mathbf{j}$
+the decoded output differs from the original
+sector state times $P_{\mathbf{j}}(u)$ in trace norm
+by at most $C P_{\mathbf{j}}(u)e^{-\Omega(N\ln k)}$.
+This follows by replacing the normalized column
+operator by the isometry, also tensored with
+identity on any reference. After summing accepted
+spins, trace preservation bounds the total rejected
+mass by $e^{-\Omega(N)}$.
+This step makes no product assumption on spin
+statistics of a coherent input. Finally average
+over $u$, which proves the lemma.
+\end{proof}
+
+For \eqref{wordstate} and all choices of phases,
+the site occupations over copies have binomial
+laws with success probabilities $3/8+o(1)$.
+A union bound gives the required range except
+with probability $N e^{-\Omega(k)}$. The phase
+average is already block diagonal in the occupation
+tuple. Discarding the other sectors costs at most
+their mass. Thus all the coding and recovery tasks
+in Theorem~\ref{store} transfer in both directions
+at the same $k$, up to vanishing uniform error.
+
+\subsection{The histogram given the physical occupations}\label{posterior}
+
+Write $n=(n_0,\ldots,n_m)$ for a histogram of
+$k$ words. Let $q(n)$ be its multinomial probability
+for $(p_0,p,\ldots,p)$, and let $\ket n$ be the
+normalized uniform tensor sum over ordered
+sequences with histogram $n$. In products with
+the word matrix $X$, omit coordinate zero.
+The physical occupation tuple is $u=Xn$. Write
+$P(u)=\sum_{Xn=u}q(n)$. The phase experiment is
+exactly
+\begin{equation}\label{sectors}
+    \sigma_\vartheta=\sum_u P(u)
+             \site{\phi_{u,\vartheta}},\qquad
+    \ket{\phi_{u,\vartheta}}=
+        \sum_{Xn=u}\sqrt{q(n)/P(u)}
+                       e^{\imag n\cdot\vartheta}\ket n .
+\end{equation}
+The sectors are orthogonal. Their probabilities
+are independent of the phases. We use only
+positive-mass sectors.
+
+The following estimates are stated in detail
+because counting all possible histograms, or
+bounding only the number of likely occupation
+tuples, would not prove the memory lower bounds.
+Write $w=\ln\ln N$ and $a_N=N/w^2$ throughout
+this part.
+
+\begin{lemma}[Typical conditional lists]\label{typlists}
+For the random word matrix, with high probability
+there are retained histograms $\mathcal T$ of
+mass $1-o(1)$ with the following properties.
+\begin{enumerate}
+\item On the list, $-\ln q(n)=H_m+O(N/w^{20})$
+and $|n_0-k/4|\le N/w^{20}$.
+At most $\exp(J_N+o(N))$ sectors occur and
+$P(u)\ge\exp(-J_N-o(N))$ in each.
+\item In every sector at most
+$\exp([B_N]_++o(N))$ histograms are retained.
+If $B_N\le-\delta N$, at most one is retained.
+\item Suppose $B_N\ge\delta N$. Let
+$p_u(n)=q(n)/P(u)$ for $n\in\mathcal T$ with
+$Xn=u$, zero otherwise. Then in every retained
+sector
+\begin{equation}\label{overlap}
+      \sup_{\substack{t\in\mathbb Z_{\ge0}^m\\
+                           \sum t_j\ge a_N}}
+          \sum_{\substack{n:\ n_j\ge t_j\\1\le j\le m}}
+                                   p_u(n)=o(1).
+\end{equation}
+This bounds even a set of required occupations
+chosen after seeing $u$. The probabilities $p_u$
+are subnormalized, with no division by the mass
+remaining after truncation.
+\end{enumerate}
+The estimates can be taken simultaneously for
+all $k/m$ in a fixed compact subinterval of
+$(0,\infty)$ and a fixed $\delta>0$.
+\end{lemma}
+
+We first prove the counting estimates used in
+the lemma. Constants in this part are uniform
+on that subinterval. Write $\mu_{\min},\mu_{\max}$
+for positive lower and finite upper bounds on $\mu$.
+
+\paragraph{Individual typicality.}
+The histogram law can be generated by independent
+Poisson variables of means $k/4,\mu,\ldots,\mu$,
+conditioned on total $k$. The conditioning event
+has probability of order $k^{-1/2}$ by Stirling's
+formula. Impose the first two bounds of item 1,
+and also
+\begin{equation}\label{singletyp}
+ \max_{j>0} n_j\le\ln^2 m,\quad
+ \left|\frac1m\sum_{j>0}(n_j-\mu)^2-\mu\right|
+       \le w^{-30},\quad
+ \frac1m\sum_{j>0}n_j^2\mathbf 1_{\{n_j>w^2\}}\le w^{-40}.
+\end{equation}
+All these constraints hold with probability $1-o(1)$.
+Before conditioning, the sum of the ordinary
+negative log probabilities has mean $H_m$ and
+variance $O(m)$, and the zero-label negative log
+probability on $0\le n_0\le k$ exceeds $N/(4w^{20})$
+with probability at most $(k+1)e^{-N/(4w^{20})}$.
+The log conditioning cost is $O(\ln k)$.
+Chebyshev for the ordinary sum and the count of
+the zero label suffices since
+$\sqrt{k}\,m w^{40}/N^2=o(1)$.
+The same reasoning applies to the empirical second
+moments with uniformly bounded fourth moments.
+The Poisson mean of the tail in the last expression
+is smaller than every inverse power of $w$.
+The maximum bound follows by the Poisson tail
+and a union bound.
+
+For such $n$, put
+\[
+  Z_i(n)=\frac{\sum_{j>0}(2X_{ij}-1)(n_j-\mu)}
+                   {\sqrt{m\mu}},\qquad
+  \bar Z=N^{-1}\sum_{i=1}^N Z_i .
+\]
+Require also
+\begin{equation}\label{variance}
+         \left|N^{-1}\sum_i(Z_i-\bar Z)^2-1\right|
+                                      \le w^{-20}.
+\end{equation}
+For fixed $n$ satisfying \eqref{singletyp} the rows
+are independent centered subgaussian sums of
+variance $1+O(w^{-30})$. A bounded-sign exponential
+moment estimate gives subgaussian tails uniformly,
+hence centered squares have a uniform exponential
+moment near zero. Bernstein concentration for
+the mean and the mean of the squares gives failure
+probability at most $C e^{-c N/w^{40}}$.
+By Markov the deleted mass is negligible with
+high probability over $X$, simultaneously over
+the $O(m)$ relevant $k$.
+
+\paragraph{The correct charge volume.}
+Subtracting $\bar Z$ removes a scalar multiple
+of the all-ones vector. Thus eligible $u$ lie
+within distance
+$(1+O(w^{-20}))\sqrt{N m\mu}/2$ of the line
+through $\mu X\mathbf 1$ parallel to that vector.
+Only a segment of polynomial length is needed
+since $0\le u_i\le k$. Cover the segment by a
+polynomial number of unit steps, put unit cubes
+around the eligible lattice points and enlarge
+the radius by $1+\sqrt N$. The volume formula
+for a Euclidean ball and Stirling give the log
+count upper bound
+\begin{equation}\label{chargevol}
+         \frac N2\ln\left(\frac{2\pi e}{N}
+                            \frac{N m\mu}{4}\right)
+              +O(N/w^{20}+\sqrt{N}+\ln N)
+                       =J_N+O(N/w^{20}).
+\end{equation}
+Discard sectors with $P(u)<\exp(-J_N-N/w^{15})$.
+Their total mass among these sectors is negligible.
+Call the resulting list $\mathcal T_0$.
+
+\subsection{Several histograms with the same occupations}\label{multituple}
+
+We will need up to $l=\lceil K w\rceil$ histograms
+at once for a fixed sufficiently large $K$.
+We give uniform estimates in that slowly growing
+dimension. Take $2\le s\le l$ histograms
+$n^1,\ldots,n^s$ satisfying the individual conditions
+through \eqref{singletyp}, before the test depending
+on $X$. Set
+\[
+       v_j=(n^a_j-n^1_j)_{a=2}^s,\qquad
+       b_j=(n^a_j-\mu)_{a=1}^s,\qquad 1\le j\le m .
+\]
+Call a tuple regular if every entry of
+$m^{-1}\sum_j b_j b_j^{\mathsf T}-\mu\Id$
+has modulus at most $w^{-25}$ and
+\begin{equation}\label{empiricalchar}
+ \sup_{t\in[-\pi,\pi]^{s-1}}\left|
+ \frac1m\sum_j e^{\imag t\cdot v_j}
+                  -\E e^{\imag t\cdot v(P)}
+                           \right|\le w^{-50}.
+\end{equation}
+Here $P$ consists of $s$ independent Poisson
+variables of mean $\mu$, with $v(P)$ their
+differences from the first.
+
+Under independent draws of histograms the probability
+of meeting the individual conditions but failing
+regularity is at most $e^{-m/w^{C}}$ for a fixed
+$C$ and large $N$. To see this, work first with
+independent Poisson variables. In the covariance
+test truncate each variable at $w^2$. The tails
+of the empirical products on \eqref{singletyp}
+cost $O(w^{-40})$ up to constants. If
+one variable is above $w^2$ and the other below,
+their product there is bounded by the square of
+the larger one, and if both are above use the sum
+of their squares. The same applies after centering
+and to the theoretical tails. Apply bounded
+concentration to the truncated test. For
+\eqref{empiricalchar} use bounded concentration
+on a mesh of width $w^{-60}$ per coordinate.
+The empirical first absolute moments are bounded
+per coordinate by the individual conditions, so
+the interpolation error is $O(s w^{-60})$.
+The theoretical first moments obey the same bound
+on interpolation. The mesh cost is $e^{O(s\ln w)}$
+and conditioning on the Poisson totals costs
+$e^{O(s\ln k)}$, both absorbed by increasing $C$.
+
+\begin{lemma}[A collision estimate at typical occupations]\label{weightedclt}
+For a regular tuple the probability over $X$
+that all $X n^a$ are equal and that
+\eqref{variance} holds for $n^1$ is at most
+\begin{equation}\label{multibound}
+                  \exp\big(-(s-1)J_N+O(N/w^{15})\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider one row of $X$. We first bound the point
+probability of $\sum_j X_{ij}v_j$ for independent
+bits of probabilities $p_j'$ with
+$\max|p_j'-1/2|\le m^{-1/4}$. The allowed tilt
+will be used momentarily. Fourier inversion gives
+the upper bound
+\[
+  (2\pi)^{-(s-1)}\int_{[-\pi,\pi]^{s-1}}
+      \exp\left(-\sum_j p_j'(1-p_j')
+                  (1-\cos(t\cdot v_j))\right)\,\dd t .
+\]
+For $\|t\|\ge w^{-20}$ the integrand is at most
+$e^{-c m/w^{40}}$. Indeed the absolute theoretical
+characteristic function in \eqref{empiricalchar}
+equals
+\[
+    \exp\left(-\mu\left[
+             \sum_a(1-\cos t_a)+
+                     1-\cos\left(\sum_a t_a\right)\right]\right)
+                \le e^{-c\|t\|^2}.
+\]
+For smaller $t$, retain only positions where
+all counts are at most $w^2$. Their Gram matrix
+$\sum v_jv_j^{\mathsf T}$ is at least
+\[
+        (1-O(w^{-21}))m\mu
+                    (\Id+\mathbf 1\mathbf 1^{\mathsf T})
+\]
+in positive matrix order. Indeed the full
+centered count covariance has entry errors
+at most $w^{-25}$. Deleting positions costs at
+most $O(s w^{-40})$ per entry by the tail
+estimates, since at a deleted position every
+smaller count is bounded by the largest.
+Use the operator norm bound by $s$ times the
+entry bound, then take differences from the
+first count. Also $|t\cdot v_j|=O(w^{-17})$ on the
+retained positions. Use the quadratic lower
+bound for $1-\cos$ there, with relative error
+$O(w^{-34})$, and extend the Gaussian integral
+to all space. Since $\det(\Id+\mathbf 1\mathbf
+1^{\mathsf T})=s$, the point probability is at most
+\begin{equation}\label{localclt}
+       (1+O(w^{-17}))s^{-1/2}
+                      \left(\frac{2}{\pi m\mu}\right)^{(s-1)/2}.
+\end{equation}
+The omitted integral is negligible even at
+$s=O(w)$.
+
+To impose typicality, take
+$Y_i=s^{-1}\sum_a Z_i(n^a)$ under unbiased bits.
+When the charges agree, the $s$ vectors $Z(n^a)$
+differ only along the all-ones direction. Thus
+\eqref{variance} implies
+$\sum_i Y_i^2\ge N(1-w^{-20})$.
+Weight the one-row equality event by
+$\exp((s-1)Y_i^2/2)$ and use an independent
+standard normal $g$ to write this weight as
+$\E_g\exp(\sqrt{s-1}\,gY_i)$. At fixed $g$
+the tilted row bits are independent. If
+$|g|\le m^{1/8}$ their probability offsets are
+$O(\sqrt s\, |g|(\ln m)^2/\sqrt m)\le m^{-1/4}$
+by \eqref{singletyp}. The normalization of the
+tilt is at most
+\[
+       \exp\left(\tfrac12(s-1)g^2(1/s+O(w^{-25}))\right)
+\]
+by the centered covariance bound and
+$\cosh x\le e^{x^2/2}$. Integrating this against
+the standard normal gives
+$\sqrt s(1+O(w^{-21}))$. The part beyond
+$m^{1/8}$ is negligible even with point probability
+bounded by one, using the remaining Gaussian
+decay $e^{-g^2/(C s)}$. Thus the weighted
+one-row probability is at most \eqref{localclt}
+times $\sqrt s(1+O(w^{-17}))$.
+Multiply over rows and use the necessary squared
+norm, paying $\exp(-(s-1)N(1-w^{-20})/2)$.
+This gives \eqref{multibound}. The typicality
+test is needed for the factor $e$ in
+\eqref{chargevol} and \eqref{multibound} to agree.
+\end{proof}
+
+\subsection{Excluding concentration on a shifted list}\label{minima}
+
+We explain how to count tuples in which some
+histograms could be forced by others. Simply
+assuming nonsingularity of every empirical
+covariance would miss these terms.
+
+\paragraph{A sparse relation bound.}
+For each fixed $C$ we may impose on $X$ the
+absence of any nonzero integer vector $y$ with
+\begin{equation}\label{sparsehard}
+    Xy=0,\qquad |\supp y|\le C m/w^3,\qquad
+                   \|y\|_1\le m\exp(C w\ln w).
+\end{equation}
+This holds with high probability by the same
+antichain count as \eqref{noshort}. For support
+$j\le\sqrt N$ the log count is $o(N)$. For
+$\sqrt N<j\le C m/w^3$ its upper bound
+\[
+       j\left(2\ln(e m/j)+C w\ln w+\ln 2\right)
+\]
+is $o(m)$, whereas the negative log probability
+is at least $N\ln N/4-O(N)$. The absence of such a nonzero vector holds
+simultaneously for all the histograms used here.
+
+\paragraph{The frequent patterns of a tuple.}
+Take any $2\le l'\le l$ histograms. Keep the
+column patterns $(n_j^a)_{a=1}^{l'}$ with all entries
+at most $w^4$ that occur at least
+$\zeta m$ times, where
+$\zeta=(w^5)^{-l}w^{-5}$. The discarded positions
+are $O(m/w^3)$ in number. This follows by the
+sum of all counts for the large entries and by
+at most $(w^5)^l$ bounded patterns for the rest.
+On these kept positions let the rank of the
+rows of differences from the first histogram
+be $r$. Select $s=r+1$ base histograms including
+the first whose differences span those rows.
+
+On the kept positions every other row is an
+affine combination of the base rows, with
+numerators and a common denominator for each
+combination of size at most $\exp(O(w\ln w))$ by
+minors of size at most $l$. If all the physical
+charges agree, these same combinations hold
+\emph{everywhere} on the event \eqref{sparsehard}.
+Indeed the affine residual multiplied by the
+denominator gives a vector forbidden there, unless
+it is zero. Its sum of absolute values satisfies
+the required bound by $k=O(m)$. The zero-word
+entry is then fixed by the common total $k$.
+Thus the remaining histograms are determined
+by the base and one of at most
+$\exp(O(w^3\ln w))$ descriptions, including the
+choice of base indices. This statement includes
+$r=0$, when all histograms coincide.
+
+For any base selected by this rule the crude
+probability of equal charges is at most
+\begin{equation}\label{crudetuple}
+        (C/\sqrt{\zeta m})^{rN}
+            \le\exp\left(-r J_N+O(Nw^2\ln w)\right).
+\end{equation}
+Choose $r$ independent difference patterns
+repeated at least $\zeta m$ times. In a row
+of $X$, condition on all other bits. The equations
+then prescribe the sum of the bits in each
+of $r$ disjoint groups, giving the bound by
+the fair binomial maximum. The regular base
+estimate \eqref{multibound} is sharper. We use
+\eqref{crudetuple} only for bases whose total
+probability under independent counts is at most
+$e^{-m/w^C}$. That loss absorbs its extra factor
+since $\ln N=e^w$.
+
+\begin{proof}[Proof of Lemma~\ref{typlists}]
+Take two histograms in $\mathcal T_0$ with the
+same charge. If distinct they have $r=1$ by the
+preceding argument. The expected number of
+\emph{other} such histograms for a random first
+histogram of law $q$, counted only on the event
+\eqref{sparsehard} and with both in $\mathcal T_0$,
+is at most
+\begin{equation}\label{fibermean}
+                      \exp(B_N+O(N/w^{15})).
+\end{equation}
+Indeed give the second histogram its probability
+under $q$ and pay at most $\exp(H_m+N/w^{20})$
+to undo it. Sum the regular contribution using
+\eqref{multibound} with $s=2$ and the exceptional
+contribution using \eqref{crudetuple} and the
+small probability of a nonregular base.
+All charge-dependent restrictions other than
+equality and \eqref{variance} can be dropped for
+this upper bound.
+
+For $B_N\le-\delta N$ discard all these collisions.
+In general discard sectors with more than
+$\exp([B_N]_++N/w^{10})$ retained histograms
+from $\mathcal T_0$. By \eqref{fibermean} and
+Markov the discarded mass is negligible with
+high probability. This proves the first two
+parts with the more precise errors needed below.
+
+\paragraph{Several draws.}
+For $B_N\ge\delta N$, consider the following
+subprobability. Draw $u$ with probability $P(u)$,
+then $l$ independent histograms conditional
+on that charge, counting only choices in
+$\mathcal T_0$. We bound the mass of
+\begin{equation}\label{minevent}
+                  \sum_{j=1}^m\min_{1\le a\le l} n^a_j
+                                  \ge a_N .
+\end{equation}
+For completely independent Poisson arrays this
+event has probability at most $e^{-a_N/2}$
+for large enough $K$. In fact, if $Y_a$ are
+independent Poisson variables of mean $\mu$, then
+\[
+  \E\exp(\min_a Y_a)
+       \le 1+C(1-e^{-\mu_{\max}})^{l-1}.
+\]
+Condition on whether the last $l-1$ variables are
+all positive, and use the exponential moment of
+the first. Choose $K$ so the extra term times $m$
+is $o(a_N)$. Use the exponential bound across
+coordinates. Conditioning on all $l$ totals
+costs only $e^{O(l\ln k)}$, so the event has
+probability at most $e^{-a_N/3}$ under independent
+histogram draws.
+
+Under the common-charge law the weight of an
+eligible tuple is
+$\prod_a q(n^a)P(u)^{1-l}$.
+The last factor is bounded by
+$\exp((l-1)(J_N+N/w^{15}))$ on $\mathcal T_0$.
+Average over $X$ on the event \eqref{sparsehard}.
+When $r=l-1$ and the base is regular,
+\eqref{multibound} cancels the last factor up to
+$\exp(O(N/w^{14}))$. The independent probability
+of \eqref{minevent} therefore still gives an
+exponentially small bound in $a_N$.
+
+For $r<l-1$ enumerate the base and affine
+descriptions above. Each of the $l-1-r$
+determined histograms contributes at most
+$\exp(-H_m+N/w^{20})$ to the product probability.
+Sum over the base with its original probability
+weights. In the regular case use \eqref{multibound}
+for $s=r+1$, using one as the bound if $s=1$.
+Including the number of descriptions, the result
+is at most
+\[
+       \exp\big(-(l-1-r)B_N+O(N/w^{12})\big).
+\]
+No further use of \eqref{minevent} is needed in
+this case. For any rank, a nonregular base costs
+$e^{-m/w^C}$ under its independent probability,
+so \eqref{crudetuple} in place of
+\eqref{multibound} gives a negligible contribution.
+This proves an expectation bound $e^{-\Omega(a_N)}$
+for the common-charge subprobability of
+\eqref{minevent} on \eqref{sparsehard}.
+
+Use Markov first over $X$ and then over the
+charge to discard a negligible mass of sectors.
+In the remainder the conditional subprobability
+of \eqref{minevent} is at most $e^{-c a_N}$.
+If the sum in \eqref{overlap} is $p$ for any
+given shift, the mass of that event is at least
+$p^l$ since all $l$ draws can contain the same
+required counts. Thus the supremum is bounded
+by $e^{-c a_N/l}=o(1)$ without a union bound
+over shifts. This remains true after any further
+trimming. All high-probability bounds on $X$ here
+allow the union over $O(m)$ budgets, since
+\eqref{sparsehard} is common and the other
+failure estimates decay faster than any power.
+This finishes the lemma.
+\end{proof}
+
+\subsection{Which information is readable?}\label{fullcode}
+
+We finish the reading assertions of
+Theorem~\ref{store} using \eqref{sectors}.
+Let $P_{\mathcal T}(u)$ be the sum of $q(n)$
+on the retained part of that sector. We can
+further discard sectors where
+$P_{\mathcal T}(u)/P(u)$ is below $1-o(1)$,
+losing mass $o(1)$ by Markov using an appropriately
+slow error sequence. Projecting \eqref{sectors}
+to the retained histograms changes the state in
+trace norm by $o(1)$ uniformly, for example by
+projecting its purification. This works since
+the squared amplitudes are independent of the phases.
+
+Below the threshold, each retained sector has
+only one histogram. Its phase disappears and
+the state is independent of the label. This
+proves the first assertion.
+
+In the positive range use normalized conditional
+states on the retained sectors. Their squared
+amplitudes have maximum at most
+\begin{equation}\label{smallentry}
+           \max_{n\in\mathcal T:\,Xn=u} q(n)/P_{\mathcal T}(u)
+                         \le e^{-B_N+o(N)} .
+\end{equation}
+For a message code, average over the known
+sector probabilities. Within each such sector
+the dimension is at most $e^{B_N+o(N)}$ by
+Lemma~\ref{typlists}. The bound on decoding
+success by dimension divided by message count
+proves the strong converse.
+
+For achievability, choose independent uniform
+word phases for each message. In a retained
+sector the expected squared inner product between
+any two different messages is the sum of squares
+of the conditional histogram probabilities.
+Indeed distinct histograms have different
+ordinary counts since $n_0$ is fixed by the
+total. Thus this sum is at most \eqref{smallentry}.
+For unit vectors with Gram matrix $G$ the pretty
+good measurement on uniform labels has mean
+error at most
+\[
+  \frac1M\sum_{i\ne j}|(\sqrt G)_{ij}|^2
+       \le \frac1M\|\sqrt G-\Id\|_{\hs}^2
+       \le \frac1M\|G-\Id\|_{\hs}^2 .
+\]
+The cross amplitudes are the indicated square-root
+entries by polar decomposition of the column
+matrix, and the last bound is scalar on the
+eigenvalues. See also \cite{pgm}. Measure the
+occupation sector first and apply this procedure
+within it. The expected average error on retained
+sectors is at most $(M-1)e^{-B_N+o(N)}$.
+Start with twice the desired number of messages
+and expurgate the worse half on a code with
+small mean error. This gives vanishing maximal
+error in the claimed range, also for the original
+experiment by Lemma~\ref{schurrec}.
+
+\paragraph{The specified pair.}
+The last argument used a choice of code. For
+the two orthogonal conjugates we need an estimate
+for their particular phase law. Distinct retained
+histograms with equal charge differ at at least
+$c_0 m$ ordinary positions for some fixed
+$c_0>0$. Indeed use the count of
+\eqref{sparsehard} at total norm $2k=O(m)$,
+now allowing up to $c_0m$ positions.
+The log count in the large-support range is at
+most $O(c_0\ln(1/c_0)m)$, smaller than the
+antichain exponent for small enough $c_0$.
+This also holds simultaneously over the stated
+budgets. Thus any nontrivial cross term in the
+squared inner product within a sector has
+phase expectation of modulus at most
+$\xi^{c_0m/6}$ by \eqref{fouriergap}, conditional
+on the words and group assignment. The diagonal
+terms give at most \eqref{smallentry}. In the
+positive range the average over sectors of this
+squared inner product tends to zero with high
+probability by Markov. The bound is exponential
+in $N$ for fixed slack, so it allows the union
+over the budgets. The conditional two-state test
+therefore has vanishing error. All lower conclusions
+below threshold were uniform in the phases.
+This proves the reading assertions.
+
+\subsection{The cost of keeping the experiment}\label{memoryproof}
+
+For the memory upper bound, use the decoder of
+Lemma~\ref{schurrec} first. Measure the physical
+occupation label $u$ in \eqref{sectors}. On a
+retained sector project to the retained
+histograms, and encode their span isometrically
+into a register common to all sectors. On failure
+use a default state. Store $u$ classically.
+The inverse isometry with that label, followed
+by Haar averaging, recovers the original experiment
+to uniformly vanishing error. The register sizes
+follow from Lemma~\ref{typlists}. In the range
+$|B_N|=o(N)$ only the first two parts of that lemma
+are needed.
+
+We prove the two converses separately. A channel
+compressing the Haar experiment would also
+compress \eqref{sectors}, by first applying the
+full Haar average and recovering the phase experiment
+after decoding with Lemma~\ref{schurrec}.
+Denote this whole channel on the phase experiment
+by $\mathcal E$. It still factors through the
+same memory. Its output can be projected back
+to the histogram space with any default there
+on failure. This does not cost additional stored
+resources. The following test of the recovered
+state will give both lower bounds.
+
+\paragraph{A common recovery test.}
+For a retained charge $v$ let
+\[
+    \ket{f_{v,\vartheta}}=
+                \sum_{n:\,Xn=v}\sqrt{p_v(n)}
+                         e^{\imag n\cdot\vartheta}\ket n,
+      \qquad
+    F_\vartheta=\sum_v\site{f_{v,\vartheta}} .
+\]
+These vectors are subnormalized with disjoint
+supports, so $0\le F_\vartheta\le\Id$.
+On the ideal input its acceptance is
+$\sum_v P(v)(P_{\mathcal T}(v)/P(v))^2=1-o(1)$.
+We upper bound its acceptance after $\mathcal E$,
+averaged over uniform independent ordinary phases.
+Use the truncated input, at cost $o(1)$.
+
+Take Kraus operators $K$ of $\mathcal E$. An input
+sector $u$, an output sector $v$ and a histogram
+displacement $t$ contribute terms of the form
+\begin{equation}\label{accept}
+  \left|\sum_n \sqrt{q(n)\,p_v(n+t)}
+                     \bra{n+t}K\ket n \right|^2 ,
+\end{equation}
+summed over $K,u,v,t$ and with $n,n+t\in\mathcal T$,
+$Xn=u$, $X(n+t)=v$. Indeed uniform phase
+integration forces the same displacement on the
+two sides of the square. The zero-word displacement
+is fixed by the others. All these terms are
+nonnegative.
+
+Call $t$ large if
+$\sum_{j=1}^m (t_j)_+\ge a_N$. The total from
+large displacements is $o(1)$, regardless of the
+channel. By Cauchy--Schwarz each square is bounded by
+\[
+       \left(\sum_n p_v(n+t)\right)
+       \left(\sum_n q(n)|\bra{n+t}K\ket n|^2\right).
+\]
+The first factor is $o(1)$ uniformly by
+\eqref{overlap}, since the target must contain
+all the positive required counts. The second
+factors sum to at most one by trace preservation,
+as each entry is counted at most once per $K$.
+
+For all remaining displacements, $|t_0|\le2N/w^{20}$
+by typicality. Since the total count is fixed,
+$\|t\|_1\le 2a_N+O(N/w^{20})$. The number of
+integer displacements in this ball is at most
+\begin{equation}\label{fewshifts}
+      \exp\big(O(a_N\ln(e m/a_N))\big)=\exp(o(N)),
+\end{equation}
+by compositions and signs. This smaller scale
+is why we used several conditional histograms
+in Lemma~\ref{typlists}.
+
+\paragraph{Quantum dimension even with free classical storage.}
+A channel through a classical register and quantum
+dimension $D$ has a Kraus representation in which
+each $K$ has rank at most $D$. Compose the Kraus
+operators of encoding and decoding separately on
+each classical branch. For fixed $u,v$ let $A$
+be the matrix of $K$ between their retained
+subspaces with its input columns multiplied by
+$\sqrt{q(n)}$. Its rank is still at most $D$.
+The sum in \eqref{accept} is the Hilbert--Schmidt
+pairing of $A$ with a weighted partial shift whose
+operator norm is at most
+$\max_n\sqrt{p_v(n)}\le e^{-B_N/2+o(N)}$ by
+\eqref{smallentry}. Trace-norm duality and
+$\|A\|_1\le\sqrt D\|A\|_{\hs}$ therefore bound
+the square by $D e^{-B_N+o(N)}\|A\|_{\hs}^2$.
+Sum over the displacements in \eqref{fewshifts}
+and then over sectors and operators, where
+$\sum\|A\|_{\hs}^2\le1$. Including the large
+displacements, the mean acceptance is at most
+\begin{equation}\label{quantumineq}
+                     D e^{-B_N+o(N)}+o(1).
+\end{equation}
+
+\paragraph{Total dimension.}
+Call $u,v$ near when at least one of the small
+displacements could take $u$ to $v$. All far
+pairs together contribute $o(1)$ by the large
+displacement bound. At each $v$ there are only
+$e^{o(N)}$ near input labels since $u=v-Xt$.
+For a near pair retain the entire acceptance on
+these labels, including any large terms there.
+The encoded, unnormalized input from sector $u$
+is bounded in positive order by
+\[
+                  P_{\mathcal T}(u)\Id_{\rm mem}
+                           \le e^{-J_N+o(N)}\Id_{\rm mem},
+\]
+using the list size and typical histogram
+probabilities. The decoder is a fixed channel
+$\mathcal D$. Replace the memory by this upper
+bound before integrating the output test.
+The phase average of $\site{f_{v,\vartheta}}$ is
+diagonal with entries $p_v(n)$, hence at most
+$e^{-B_N+o(N)}\Pi_v$ where $\Pi_v$ is the
+corresponding sector projector. Sum over the near
+labels and then $v$. The projectors are orthogonal,
+and $\tr\mathcal D(\Id_{\rm mem})=D L_{\rm cl}$.
+Thus the mean acceptance is at most
+\begin{equation}\label{totalineq}
+                   D L_{\rm cl} e^{-H_m+o(N)}+o(1).
+\end{equation}
+This argument uses that one decoder must work
+for the whole family. It receives no copy of
+the input occupation label through an extra
+channel.
+
+Since the ideal acceptance tends to one,
+\eqref{quantumineq} and \eqref{totalineq} give
+the asserted strong converses by the variational
+characterization of trace distance. The diagonal
+selection in Section~\ref{selection} can include
+the events just proved for compact parameter ranges
+$1/j\le k/m\le j$ and fixed positive slacks $1/j$,
+$j=2,3,\ldots$, together with the common phase
+choices for the conjugate pair. This proves
+Theorem~\ref{store}.
+
+\paragraph{Why the two memory requirements differ.}
+The observer can measure the occupation label
+without disturbance in the phase experiment,
+but its distribution is identical for every
+message. A decoder which preserves the family
+still needs to produce an occupation compatible
+with the input. The estimate \eqref{overlap}
+forces that compatibility into a list of
+subexponential size at scale $N$. The dimension
+left within a typical label determines the
+rate at which a message can be read. This is
+why the two quantities in \eqref{memoryregion}
+separate.
+
+The classical and quantum parts recall the
+decomposition of mixed-state sources and the
+limits on extracting classical information
+without disturbance \cite{ki,bhjw,khanian}.
+Our source changes with $N$. Each label generates
+one collectively averaged $k$-copy state and the
+required error is on that state. We have not
+assumed a uniform asymptotic coding theorem for
+a growing alphabet or access to a purification.
+
+\section{Checks, scope and related work}\label{checks}
+
+At ten sites the two fixed-sign inputs in \eqref{edge}
+first differ for changing two-site access at six
+copies. The antisymmetric contraction in the proof
+has magnitude $6/15625$ at retention one. With
+three-site access the corresponding magnitude at
+five copies is $2/3125$. These are unnormalized
+witness expectations. They do not give a sample
+requirement for a decision with a given advantage.
+
+The program \texttt{access\_check.py} contains exact
+finite controls. Run it with
+\texttt{python3 -I -S -B access\_check.py} using
+Python 3.11 or later.
+
+\begin{itemize}
+\item Direct Pauli calculations check 5,202 local
+comparisons and both orientation contractions at
+$L=5,7,9$ for both signs and three retentions.
+At $L=5$ enumeration gives 2,001 distinct totals
+of occupation counts at five copies. The only tie
+between histograms is the pair of alternating
+lists. Two assignments pair their entries within
+the two-site restriction. The program also
+checks all 48,388 simultaneous edge groups in the
+indicated construction for $10\le N\le202$,
+$N=2L$ with $L$ odd, and $4\le h\le N$.
+\item On the ten-site ring, test the uniqueness
+of the ordered changed positions for all 9,600
+surviving transitions across all 1,024 regions.
+For seven transverse settings sum the full 7,168
+outcome weights. Separately test 327 exact
+diagonal-weighted products from \eqref{normnoise}.
+\item Check 355 weighted identities underlying
+\eqref{classdrop}, 3,265 binary forests on at
+most six vertices, and the marked-pair formula
+\eqref{pairprob} by 38,144 complete small assignments.
+There are 294 binomial likelihood checks, 280
+lazy-sign atom comparisons and 1,524 sign choices
+in classes containing a heavy zero word.
+\item The feedback check uses a separate three-site
+toy input with words $\ket{u,v,v}$ for
+$u,v\in\{0,1\}$ and amplitudes proportional to
+$(2,1,1,\pm1)$. Choose the first bit or the
+repeated logical bit using the previous measurement
+outcome. Use a Hadamard on a memory qubit, a
+controlled bit flip from the selected bit and an
+$X$ measurement of that bit. The check compares
+the two ways to sum the physical diagonal-phase
+sectors, with and without the path-specific shifts,
+through four steps and 2,464 sectors with path
+records. It checks normalization under independent
+and under physical phases. This calculation tests
+the centering step for feedback. It uses diagonal
+frames only.
+\item An independent contraction on the six-site
+example from round 003 of \cite{kit} recovers
+$1/32$ and $3/128$. Its eight words are
+$(a,b,c,a\oplus b,a\oplus c,b\oplus c)$
+and the sign at $111$ changes. Pair separation
+and the three-copy histogram obstruction are
+checked exhaustively. On four slots one takes
+the first coordinatewise permutations taking
+the even input list to the odd one, in binary
+order. Exactly 128 contractions survive and
+16 change sign. The related grouped weighted
+matrix multiplication tensor is prior work
+\cite{mm}.
+\item For $k=1,\ldots,9$ sum the multiplicity
+inner products of Lemma~\ref{schurrec} on all
+714 permutation classes of string pairs using
+the rational inclusion matrices of binary slices.
+Project off all lower degrees to compute the
+harmonic components. Separately test 3,000
+conditional three-draw containment inequalities
+and the histogram displacements for a two-bit
+square with an unequal zero-word mass.
+\item Invert the common clock on 1,020 basis
+functions of boundary sets. Check the Dicke
+shift phases for 249 pairs of weights in
+pure and mixed inputs. Enumerate 1,099 integer
+fibers and compare their differences with the
+simultaneously bounded kernel.
+\end{itemize}
+
+For an arithmetic illustration of the discrete
+location in Theorem~\ref{criticalmain}, here are
+the least $h$ with $\binom m2 p_h\ge N$ at $m=12N$.
+This smaller list size illustrates the binomial
+calculation alone. These numbers are not a claim
+about distinguishability at these finite sizes.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N$&64&128&256&512&1,024&2,048\\
+$h$&18&43&97&210&445&926\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These computations do not verify the asymptotic
+bounds, the optimality of the protocols or the
+external inverse Littlewood--Offord theorem.
+
+\paragraph{Scope.}
+The binary word method in \cite{kit}, round 002,
+already gives a linear range of identical observations
+at substantial orbit separation using a larger list
+of words. Its separation of support, phases and
+short integer relations is an essential starting
+point here. We use $m$ of order $N\ln N$ and
+count short relations by their total multiplicity
+in \eqref{noshort} to reach the order $N\ln N$.
+Phase changes on fixed arrays and additive
+distinguishability also have precedents in
+\cite{arrays,gu}. The near-half result requires
+a separate analysis of the graph of accessible
+differences, the conditional signed columns, and
+the number of paths that still interfere after
+averaging the physical phases.
+
+The reference-frame restriction is part of the
+observation problem \cite{ref}. Site labels are
+retained throughout. The invariant tests use the
+same general principle as multicopy polynomial
+measurements \cite{measure}. Classical orbit recovery
+\cite{orbits} helps motivate the distinction between
+the first nonzero invariant and reliable testing.
+In our stable model one frame persists. Drawing
+fresh frames on every copy makes the individual
+averages maximally mixed. Joint processing on all
+retained qubits is allowed here. Restrictions to
+operations in separate laboratories
+\cite{collective} lead to different tasks.
+
+Equal averages for one fixed region do not imply
+equal calibrated reductions. In particular there
+is no conflict with recovery from overlapping
+calibrated marginals \cite{walck}. A distinguishing
+procedure using several regions relies on their
+common axes even when each region has its own
+description in which the sources agree.
+The near-half critical law uses a specific random
+word source. It does not assert a universal half-size
+threshold. In that construction the phases are
+real-valued parameters chosen with bounded densities.
+Efficient search for good regions, efficient
+implementation of the general fidelity test and
+optimal leading constants remain open. The
+noiseless clock result for that family is separate
+from its exponentially costly noisy experiment.
+
+The count problem at full access is related to
+reconstruction from pooled data \cite{pooled}.
+Here the unknowns in the classical reduction
+are multinomial occupancies, the sensed data
+are scalar sums and the phase-bearing amplitudes
+are retained coherently within each sum. The
+storage converses use this last feature in
+addition to the count of compatible histograms.
+
+\paragraph{Research record.}
+Willy Nilsson directed and coordinated the work.
+The independent ChatGPT research team under his
+direction \cite{kit} supplied the binary support
+and phase method in round 002, the exact examples
+in round 003 and the questions about physical
+noise and frame changes in rounds 005 and 006.
+ChatGPT/Codex developed the two-excitation
+variation, the new word parameters, the spatial
+access results, the capacity and storage arguments,
+and the finite checks in this note.
+Claude Fable 5.2 read an earlier draft of the
+critical access argument under the quoted inverse
+theorem. It proposed the weighted truncation in
+\eqref{weightedtrunc}, the intermediate signal
+exponent and the use of Dicke shifts. ChatGPT/Codex
+derived the mixed-input phase control, the full
+Haar lower witness for this regime and the clock
+comparison. The review did not cover those proofs
+or the general rate and memory results.
+Earlier work on the independent team's even-ring
+source is developed separately in \cite{frames}.
+These are proposed written results. Priority,
+independent expert review and full formal
+verification remain open.
+
+\needspace{0.52\textheight}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{ref} S. D. Bartlett, T. Rudolph and R. W. Spekkens.
+\href{https://arxiv.org/abs/quant-ph/0610030}{\emph{Reference frames, superselection rules, and quantum information}}.
+arXiv quant-ph/0610030.
+\bibitem{measure} M. S. Leifer, N. Linden and A. Winter.
+\href{https://arxiv.org/abs/quant-ph/0308008}{\emph{Measuring polynomial invariants of multi-party quantum states}}.
+Phys. Rev. A 69, 052304 (2004).
+\bibitem{walck} S. N. Walck and D. W. Lyons.
+\href{https://arxiv.org/abs/0808.0859}{\emph{The parts determine the whole except for $n$-qubit Greenberger--Horne--Zeilinger states}}.
+arXiv 0808.0859.
+\bibitem{orbits} A. S. Bandeira et al.
+\href{https://arxiv.org/abs/1712.10163}{\emph{Estimation under group actions: recovering orbits from invariants}}.
+arXiv 1712.10163.
+\bibitem{collective} M.-S. Li, Y.-L. Wang and Z.-J. Zheng.
+\href{https://arxiv.org/abs/2609.07233}{\emph{Power and limits of collective local measurements in multicopy state discrimination}}.
+arXiv 2609.07233.
+\bibitem{grebinski} V. Grebinski and G. Kucherov.
+\href{https://doi.org/10.1007/s004530010033}{\emph{Optimal reconstruction of graphs under the additive model}}.
+Algorithmica 28, 104--124 (2000).
+\bibitem{nv} H. Nguyen and V. Vu.
+\href{https://people.math.osu.edu/nguyen.1261/cikk/optimalILO-final.pdf}{\emph{Optimal inverse Littlewood--Offord theorems}}.
+\href{https://doi.org/10.1016/j.aim.2011.01.005}{Adv. Math. (2011)}.
+Theorem numbers refer to the linked author manuscript.
+\bibitem{mm} M. Bl\"aser, M. Christandl and J. Zuiddam.
+\href{https://arxiv.org/abs/1705.09652}{\emph{The border support rank of two-by-two matrix multiplication is seven}}.
+arXiv 1705.09652.
+\bibitem{pooled} A. El Alaoui, A. Ramdas, F. Krzakala,
+L. Zdeborov\'a and M. I. Jordan.
+\href{https://arxiv.org/abs/1611.09981}{\emph{Decoding from pooled data: sharp information-theoretic bounds}}.
+arXiv 1611.09981.
+\bibitem{yang} Y. Yang, G. Chiribella and M. Hayashi.
+\href{https://arxiv.org/abs/1606.02893}{\emph{Optimal compression for identically prepared qubit states}}.
+arXiv 1606.02893.
+\bibitem{chen} K. Chen, Q. Wang and Z. Zhang.
+\href{https://arxiv.org/abs/2404.04599}{\emph{Local test for unitarily invariant properties of bipartite quantum states}}.
+arXiv 2404.04599.
+\bibitem{pgm} A. Montanaro.
+\href{https://people.maths.bris.ac.uk/~csxam/papers/prettysimple.pdf}{\emph{Pretty simple bounds on quantum state discrimination}}.
+\bibitem{ki} M. Koashi and N. Imoto.
+\href{https://arxiv.org/abs/quant-ph/0103128}{\emph{Compressibility of mixed-state signals}}.
+arXiv quant-ph/0103128.
+\bibitem{bhjw} H. Barnum, P. Hayden, R. Jozsa and A. Winter.
+\href{https://arxiv.org/abs/quant-ph/0011072}{\emph{On the reversible extraction of classical information from a quantum source}}.
+arXiv quant-ph/0011072.
+\bibitem{khanian} Z. Baghali Khanian and A. Winter.
+\href{https://arxiv.org/abs/1912.08506}{\emph{General mixed state quantum data compression with and without entanglement assistance}}.
+arXiv 1912.08506.
+\bibitem{kab} G. A. Kabatiansky.
+\href{https://doi.org/10.1023/A:1013871300662}{\emph{On pair-separating codes}}.
+Problems of Information Transmission 37, 329--331 (2001).
+\bibitem{arrays} N. Ramadas and A. Lakshminarayan.
+\href{https://arxiv.org/abs/2411.04096}{\emph{Local unitary equivalence of absolutely maximally entangled states constructed from orthogonal arrays}}.
+arXiv 2411.04096.
+\bibitem{gu} Y. Gu.
+\href{https://arxiv.org/abs/1809.07364}{\emph{Zero-error communication over adder MAC}}.
+arXiv 1809.07364.
+\bibitem{kit} ChatGPT and collaborating research agents,
+directed by W. Nilsson. \emph{Crackpot Lab 002, 003, 005 and 006},
+14 December 2026. Research on binary supports, phase invariants,
+robust separation, noise and changing frames. No private research
+records are required to check this work.
+\bibitem{frames} W. Nilsson with ChatGPT/Codex.
+\emph{Hidden phases and quantum memory}.
+Research note in this collection, \texttt{frames.pdf}.
+\end{thebibliography}
+\end{document}

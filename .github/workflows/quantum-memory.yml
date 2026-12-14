@@ -32,6 +32,7 @@ jobs:
       - run: python3 -I -S -B research/quantum-memory/frames_check.py
       - run: python3 -I -S -B research/quantum-memory/boundary_check.py
       - run: python3 -I -S -B research/quantum-memory/shallow_check.py
+      - run: python3 -I -S -B research/quantum-memory/access_check.py
   manuscript:
     name: Rebuild all memory notes
     runs-on: ubuntu-24.04
@@ -54,7 +55,7 @@ jobs:
           echo "8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  $tmp/tectonic.tar.gz" | sha256sum --check
           tar -xzf "$tmp/tectonic.tar.gz" -C "$tmp" tectonic
           git rev-parse HEAD > "$out/revision.txt"
-          for paper in memory limit frames boundary shallow; do
+          for paper in memory limit frames boundary shallow access; do
             "$tmp/tectonic" --untrusted --keep-logs --outdir "$out" "$src/$paper.tex"
             test -s "$out/$paper.pdf"
             grep -F "Output written on $paper.xdv" "$out/$paper.log"

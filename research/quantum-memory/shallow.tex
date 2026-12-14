@@ -48,6 +48,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
 
+\newcommand{\Bin}{\operatorname{Bin}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\E}{\mathbb E}
@@ -116,10 +117,12 @@ are separated by a constant in trace distance, how
 many copies decide which state was prepared?
 At fixed positive depolarizing retention we obtain
 a linear worst-case decision cost in the number $N$
-of qubits, with a matching family even for collective
-tests. Some distinction is always possible by order
-$\sqrt N$. Our lower family hides it through order
-$\sqrt{N/\ln N}$ up to a constant factor.
+of qubits. Two layers of fixed arity suffice,
+while a single disjoint layer has a strict power
+saving at each fixed arity. The largest copy number needed for a first nonzero
+difference has order $\sqrt{N/\ln N}$. We obtain it
+using a lattice estimate and a graph of rotations
+with bounded use of overlapping paths.
 The inputs can be orthogonal, have equal spectra on
 every subsystem and have a uniform entanglement gap
 on every cut. A separate construction on a line uses
@@ -127,8 +130,10 @@ a fixed finite gate set. Before amplification it
 hides the first distinction for exponentially many
 copies but has very close orbits. After amplification
 its decision cost is within two logarithmic factors
-of linear. We also obtain sample bounds for learning
-shallow states with and without a specified geometry.
+of linear. With fixed gates, arbitrary wiring and
+nonzero one-site polarization, the sharp decision
+cost is $\Theta(N/\ln N)$. We also relate finite
+phase choices to a lattice covering radius.
 \end{abstract}
 
 \section{An observation problem}\label{intro}
@@ -147,8 +152,8 @@ probabilities and weak links between rings. Can a
 large copy requirement persist under simultaneous
 constraints on preparation depth, entanglement across
 every cut and separation under all choices of frames?
-We construct two different answers to isolate the
-roles of geometry and precision.
+We separate the roles of geometry, gate precision
+and the number of disjoint preparation layers.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}Xllr@{}}
@@ -159,7 +164,9 @@ A single chain, close orbits &
  $K=3\cdot 2^{(N-9)/6}$ & $\Theta(K^2)$ & \pageref{onechain}\\
 Linked chains, fixed gates &
  $\Theta(\sqrt{N/\ln N})$ & $\Theta(N/\ln^2 N)$ & \pageref{many}\\
-Sparse checks, separated orbits &
+Sparse checks, fixed gates &
+ $\Theta(\sqrt{N/\ln N})$ & $\Theta(N/\ln N)$ & \pageref{fixedreliable}\\
+Sparse checks, varying amplitude &
  $\Theta(\sqrt{N/\ln N})$ & $\Theta(N)$ & \pageref{coded}\\
 \bottomrule
 \end{tabularx}
@@ -217,7 +224,7 @@ known circuits with $\Delta_{\rm in}>0$ admit a test using
 $O(N/\Delta_{\rm in}^2)$ copies. The measurements can be
 independent random single-qubit Pauli measurements.
 
-There are fixed depth and arity bounds and a sequence
+There are two-layer circuits of bounded arity and a sequence
 of pairs for which $\inf_N\Delta_\lambda>0$ at every
 fixed $0<\lambda\le1$, while the decision cost is
 $\Theta_\lambda(N)$ even for collective tests.
@@ -234,12 +241,18 @@ at \emph{every} $k$.
 \end{enumerate}
 \end{theorem}
 
-The lower bound uses bounded-degree wiring that need
+The decision lower bound with two layers is justified
+in Proposition~\ref{two}. Theorem~\ref{single}
+gives the one-layer bounds.
+The linear lower bound uses bounded-degree wiring that need
 not be local on a line. It repeats a single-qubit
-rotation with an amplitude tending to zero. The first
-two rows of the table use only fixed gates and
+rotation with an amplitude tending to zero.
+Corollary~\ref{smallgap} gives the sharp dependence on
+shrinking separation. The first two rows of the table use only fixed gates and
 nearest-neighbor circuit depth bounded independently
-of size. The last two rows have frame orbits separated
+of size. The first-distinction bound in Theorem~\ref{completefirst}
+applies without any one-site polarization hypothesis.
+The last three rows have frame orbits separated
 by a fixed positive distance depending on retention.
 The single-chain construction explains why a separation
 assumption is needed. The statements of lower bounds
@@ -387,7 +400,12 @@ For circuits of bounded depth and arity,
 \begin{equation}\label{packing}
      \rF(\sigma,\sigma')\le\exp\left(-c\sum_i\delta_i^2\right).
 \end{equation}
-The constant can depend on the bounds on the circuits
+We also have
+\begin{equation}\label{packingtv}
+        \Dtr(\sigma,\sigma')\ge
+             c'\min\left(1,\sqrt{\sum_i\delta_i^2}\right).
+\end{equation}
+The constants can depend on the bounds on the circuits
 and the patches.
 \end{lemma}
 
@@ -401,6 +419,30 @@ patches, also after local noise. Choose a color keeping
 a constant fraction of the sum of squares. Monotonicity
 under partial trace, multiplicativity of root fidelity
 and $\rF\le\sqrt{1-\Dtr^2}$ give \eqref{packing}.
+
+For \eqref{packingtv} apply a trace-optimal binary
+test separately to each patch in that color. This
+gives products of Bernoulli laws with parameters
+$p_i,q_i$ and $d_i=p_i-q_i=\delta_i\ge0$. Write
+$r^2=\sum_i d_i^2$ on the color. If $r>1$,
+\eqref{packing} already gives a constant. For
+$0<r\le1$ consider the statistic
+\[
+  \sum_i d_i\big(Y_i-(p_i+q_i)/2\big)
+           \quad\text{clipped to }[-4r,4r].
+\]
+Interpolate probabilities by $q_i+t d_i$ for
+$0\le t\le1$. Differentiating the expected clipped
+statistic yields the sum over $i$ of $d_i$ times
+the expected increment on setting $Y_i$ to one
+instead of zero. The increment is nonnegative.
+Before clipping the sum excluding $i$ has mean
+of absolute value at most $r^2/2$ and variance
+at most $r^2/4$. Thus with probability at least
+$1/2$ it lies within $2r$ of zero and the increment
+equals $d_i$. Integration gives a difference of
+at least $r^2/2$ in expectation, hence variation
+distance at least $r/16$. This proves \eqref{packingtv}.
 \end{proof}
 
 This lemma concerns fixed frames. One cannot infer
@@ -1223,9 +1265,10 @@ $A$. An empty integer minimum is infinity.
 \begin{proposition}[A lattice test and its angular counterpart]\label{integerprop}
 The first distinction for the encoded states lies
 between $3k_0$ and $C k_0$, with no distinction if
-$k_0=\infty$. The noisy frame orbits satisfy
+$k_0=\infty$. The input and noisy frame orbits satisfy
 \begin{equation}\label{dualbound}
-                        \Delta_\lambda\ge1-e^{-c_\lambda E_0}.
+                        c_\lambda\min(1,\sqrt{E_0})\le\Delta_\lambda\le
+           \Delta_{\rm in}\le\min(1,\sqrt{E_0}).
 \end{equation}
 The constants may depend on the uniform degree
 bounds and the gate decomposition. The lower bound
@@ -1343,8 +1386,25 @@ subtract as $A^{\mathsf T}$ times one common
 difference of check angles, and the sign terms
 subtract as $\pi h$ modulo $2\pi$.
 It follows that $E_0\le C_\lambda\sum_v\delta_v^2$.
-Lemma~\ref{reverse} and
-$\Dtr\ge1-\rF$ give \eqref{dualbound}.
+Use \eqref{packingtv} for the first inequality.
+
+In the other direction choose actual local rotations
+applying a phase $\psi_c$ per original occupied site
+of each Dicke register. This uses equal rotations on
+both rails and commutes with the path gates. The phase
+difference between terms indexed by $x$ is, up to a
+constant, the sum of $x_v$ times
+$\beta_v=\pi h_v+(A^{\mathsf T}\psi)_v$. Orthogonality
+of the terms and independence of the controls give
+squared overlap
+\[
+   \prod_v |1-p_v+p_v e^{\imag\beta_v}|^2
+      =\prod_v[1-4p_v(1-p_v)\sin^2(\beta_v/2)]
+      \ge 1-\sum_v p_v|\beta_v|_{2\pi}^2 .
+\]
+Minimize the last cost over $\psi$ to get the upper
+bound. Here $\psi$ ranges freely. It need not be
+inferred from a physical observation.
 \end{proof}
 
 \subsection{Parallel evaluation of an invariant}\label{parallel}
@@ -1420,40 +1480,34 @@ bound on that first advantage.
 The task is to arrange three conditions. A sign-changing
 integer relation should have a large entry, touch many
 different rare controls and remain hard to remove
-by small continuous changes of basis. Two binary
-linear codes with different lengths will enforce
-these conditions. We include the existence argument.
+by small continuous changes of basis. One sparse
+binary linear code and a map from long strings to
+shorter ones will enforce these conditions.
+We include the existence argument.
 
 \subsection{Sparse parity constraints}
 
-Let $m\to\infty$, $n=4^m$, $l=mn$. All arithmetic
-in this subsection is over $\Ftwo$.
-Write $\wt$ for Hamming weight and use Hamming
-distance to a subspace. We need binary codes
-$C_1\subseteq\Ftwo^n$, $C_2\subseteq\Ftwo^l$, a
-vector $h\in\Ftwo^n$ and a matrix $P$ of size
-$n$ by $l$.
+Let $m\to\infty$, $n=4^m$, $l=mn$. Work over
+$\Ftwo$ in this subsection. Write $\wt$ for Hamming
+weight and use Hamming distance to a subspace.
 
-\begin{lemma}[Two codes]\label{exist}
-For all sufficiently large $m$ these data can be
-chosen so that:
-\begin{enumerate}
-\item both codes have relative minimum distance at
-least some absolute $\delta_*>0$, with at most
-one check per sixteen coordinates on average,
-check degree at most 48 and column degree at most three,
-\item $\dist(h,C_1^\perp)\ge n/4$,
-\item row $i$ of $P$ is supported on its own group
-of $m$ coordinates in a partition of the $l$ positions,
-and for every $y$ with $\wt(y)\ge n/8$,
+\begin{lemma}[One code and a linear map]\label{exist}
+For all sufficiently large $m$ there is a binary
+code $C\subseteq\Ftwo^l$ of relative minimum
+distance at least an absolute $\delta_*>0$ with
+at most $l/16$ checks, row size at most 48 and
+column degree at most three. There is also a
+matrix $P$ of size $n$ by $l$, with row $i$
+supported on its own group of $m$ coordinates
+in a partition of the $l$ positions, such that
+for every $y$ with $\wt(y)\ge n/8$,
 \begin{equation}\label{spread}
-                \dist(P^{\mathsf T} y,C_2^\perp)\ge l/128 .
+                \dist(P^{\mathsf T} y,C^\perp)\ge l/128 .
 \end{equation}
-\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For length $a$ equal to $n$ or $l$, match three
+For length $a$ divisible by 16, match three
 sockets per bit uniformly at random to 48 per
 check, with $a/16$ checks. Repeated incidences
 cancel modulo two. For a set of $u$ bits to give a
@@ -1464,36 +1518,33 @@ $\delta_*$ small enough, a union bound gives
 \[
    \binom au\binom{a/16}{\lfloor3u/2\rfloor}
       \left(\frac{\lfloor3u/2\rfloor}{a/16}\right)^{3u}
-                  \le (C\sqrt{u/a})^u .
+                  \le (C_0\sqrt{u/a})^u .
 \]
 The ratio bounds the probability for sampling the
 sockets without replacement. The last inequality
 follows from $\binom ab\le(ea/b)^b$. Sum first
 over $u\le\sqrt a$ and then over the rest with
-$C\sqrt{\delta_*}<1/2$. The total tends to zero.
-Fix codes with the required distances.
+$C_0\sqrt{\delta_*}<1/2$. The total tends to zero.
+Use $a=l$ to fix the code.
 
-Each dual has dimension at most one sixteenth of
-its length. The binary entropy function $h_2$ obeys
-$h_2(1/4)+1/16<1$, so balls of radius $n/4$ around
-$C_1^\perp$ do not cover the cube for large $n$.
-Choose $h$ outside them. Choose independent uniform
-bits in the allowed positions of $P$. For a given
-$y$ of weight at least $n/8$, its transposed image
-is uniform on a coordinate set of size $j\ge l/8$
-and zero elsewhere. For each fixed dual vector,
-the probability of distance at most $l/128$ is
+Choose independent uniform bits in the allowed
+positions of $P$. For a given $y$ of weight at
+least $n/8$, its transposed image is uniform on
+a coordinate set of size $j\ge l/8$ and zero
+elsewhere. For each fixed dual vector, the
+probability of distance at most $l/128$ is
 at most $2^{-j(1-h_2(1/16))}$ by the binomial
-volume bound. A union bound over $2^n$ vectors
-and at most $2^{l/16}$ dual vectors succeeds since
+volume bound, where $h_2$ is the binary entropy.
+A union bound over $2^n$ vectors and at most
+$2^{l/16}$ dual vectors succeeds since
 $(1-h_2(1/16))/8>1/16$ and $n/l\to0$.
-This proves the lemma.
 \end{proof}
 
+Put $h=(1,\ldots,1)$ on the $n$ root positions.
 Use the linear system on variables $u,r$ with
 $n$ and $l$ coordinates
 \begin{equation}\label{binarycode}
-                   u\in C_1,\qquad r\in C_2,\qquad u=Pr .
+                   r\in C,\qquad u=Pr .
 \end{equation}
 Express it by a parity matrix $M$ with row size at
 most three by evaluating each long parity as a tree
@@ -1524,15 +1575,15 @@ all solutions of \eqref{binarycode}. By linear duality
 it is a combination of the displayed original
 constraints. Thus
 \[
-         e_u=h+b+y,\qquad e_r=b'+P^{\mathsf T}y,
-                  \qquad b\in C_1^\perp,\quad b'\in C_2^\perp .
+         e_u=h+y,\qquad e_r=b+P^{\mathsf T}y,
+                  \qquad b\in C^\perp .
 \]
-If $\wt(e_u)<n/8$, then $\wt(y)\ge n/8$ and
+If $\wt(e_u)<n/8$, then $\wt(y)>7n/8$ and
 \eqref{spread} applies. Thus the extended $h$ is
 not in the row space of $M$. A vector in the kernel
 detects it by duality. In any detecting solution $u$
 is nonzero, hence $r$ is nonzero by $u=Pr$, and
-the distance of $C_2$ gives the last assertion.
+the distance of $C$ gives the last assertion.
 \end{proof}
 
 \subsection{Integer lifts and the angular cost}
@@ -1572,45 +1623,82 @@ Hence $k_0=2^m$ exactly. Proposition~\ref{integerprop}
 gives first distinction of order
 $2^m=\Theta(\sqrt{N/\ln N})$.
 
-We now check that the integer obstruction does not
-come at the expense of very close frame orbits.
-For any choice of check angles in \eqref{dual}, let
-$e_v$ be a least absolute real representative of
-$\pi h_v+(A^{\mathsf T}\psi)_v$. Let
-$E=\sum p_v e_v^2$. The symbol $\psi_c$ below
-refers only to rows \eqref{inttwo}. The entry
-on $z_c$ is $-2\psi_c$ modulo $2\pi$. Thus there
-are bits $v_c$ for which
+We next compute the angular cost to within constants
+by a weighted Hamming distance. This also covers
+other choices of the code, chain lengths and
+probabilities.
+
+\begin{lemma}[Binary formula for the continuous cost]\label{roundcost}
+Take any parity matrix $M$ with row size at most
+three and column degree at most $d$. In
+\eqref{intone} allow a separate chain length
+$m_i\ge0$ at each fair root, with all chain bits
+fair. Keep $z_c$ fair in \eqref{inttwo}.
+Write $w$ for all original columns of $M$ other
+than the roots, with any probabilities $p_w$
+in $(0,1/2]$. For $b=h+M^{\mathsf T}v$ over
+$\Ftwo$ put
 \[
-        \sum_c |\psi_c-\pi v_c|_{2\pi}^2\le C E .
+  \omega_i=\frac1{2\sum_{j=0}^{m_i}4^j},\qquad
+  B(v)=\sum_i\omega_i b_{u_i}+\sum_w p_w b_w,\qquad
+  B_*=\min_v B(v).
 \]
-For each root form the sum of residual angles on
-its chain with weights $2^j$. The contributions of
-the doubling rows cancel modulo $2\pi$. Hence
-\[
-       \sum_{j=0}^m 2^j e_{i,j}
-          =\pi h_i+\sum_{c:\ i\in S_c}\psi_c
-                                   \pmod{2\pi}.
-\]
-Cauchy--Schwarz and $\sum 4^j\le 2n$ show that
-the sum of squared circular residuals on the right,
-weighted by $1/n$ per root, is at most $C E$.
-For the rare and intermediate bits there is no
-doubling chain. The analogous sums with weights
-$1/l$ and one are also bounded by $C E$. Replacing
-every $\psi_c$ by $\pi v_c$ changes the combined
-bound only by a constant factor, by the circular
-triangle inequality and bounded row and column
-degrees. Consequently for
-$b=(h,0,0)+M^{\mathsf T}v$ over $\Ftwo$,
+Here $h$ is extended by zero as needed. Then
 \begin{equation}\label{weighteddual}
-      \pi^2\left(\frac{\wt(b_u)}n+
-               \frac{\wt(b_r)}l+\wt(b_a)\right)\le C E .
+          \frac{\pi^2}{1+3d/4} B_*
+                 \le E_0 \le \pi^2 B_* .
 \end{equation}
-The left side is bounded below by $\pi^2/128$
-by Lemma~\ref{weightcode}. This proves $E_0\ge c>0$
-and a fixed positive noisy orbit separation at
-each fixed retention by \eqref{dualbound}.
+\end{lemma}
+
+\begin{proof}
+For any trial angles let $e$ denote the least
+absolute representatives of
+$\pi h+A^{\mathsf T}\psi$ modulo $2\pi$.
+Let $E_z$ be the contribution to $\sum p_v e_v^2$
+from the $z_c$ bits, $E'$ the rest. Write $\phi_c$
+for the angles of the parity rows \eqref{inttwo}.
+Round them to the nearest multiple $\pi v_c$
+modulo $2\pi$, with signed errors $\alpha_c$.
+Since $e_{z_c}=-2\phi_c$ modulo $2\pi$,
+$\sum_c\alpha_c^2=E_z/2$.
+
+At root $i$ the weighted sum
+$\sum_{j=0}^{m_i}2^j e_{i,j}$ equals
+$\pi h_i+\sum_{c:\ i\in S_c}\phi_c$ modulo $2\pi$.
+The doubling rows cancel. By Cauchy--Schwarz,
+the square of this sum times $\omega_i$ is at
+most the chain contribution to $E'$. The other
+columns have just their single errors with weights
+$p_w$. Hence the vector of circular errors before
+rounding, with the weights of $B$, has norm at
+most $\sqrt{E'}$. Rounding adds at most
+$\sqrt{3d E_z/4}$ in this norm. Indeed each
+column sums at most $d$ errors, each $\alpha_c$
+appears at most three times and every weight is
+at most $1/2$. The circular triangle inequality gives
+\[
+        \pi\sqrt{B(v)}\le \sqrt{E'}+\sqrt{3d E_z/4}
+                       \le \sqrt{(1+3d/4)(E'+E_z)} .
+\]
+
+Conversely set $\phi_c=\pi v_c$. On chain $i$
+choose $e_{i,j}$ proportional to $2^j$ with
+weighted sum $\sum_j2^j e_{i,j}=\pi b_{u_i}$.
+These errors are feasible modulo $2\pi$.
+Solve the doubling angles backwards from the last
+bit, with the root equation satisfied by the
+weighted sum identity. The chain cost is exactly
+$\pi^2\omega_i b_{u_i}$. The other original positions
+cost $\pi^2 p_w b_w$ each and the $z_c$ cost zero.
+Minimizing gives the other inequality.
+\end{proof}
+
+In the present construction $\omega_i\ge 3/(8n)$.
+Lemma~\ref{weightcode} gives
+$B_*\ge\min(1/2,3/64,1/128)=1/128$.
+Thus $E_0\ge c>0$ and the noisy orbit separation
+is positive uniformly in size at each fixed retention
+by \eqref{dualbound}.
 
 \subsection{Why many copies are necessary}\label{rare}
 
@@ -1639,9 +1727,22 @@ coordinate at least one of the two words contains
 a rare one. This contradicts the total count in
 the two retained words. Hence the projected states
 become identical under the subgroup average.
-As in \eqref{taillower}, trace distance of the
-actual observations is exponentially small in
-$l$ in this entire range.
+To control the cross terms, normalize each projected
+pure vector before averaging. If the discarded mass
+is $\epsilon$, its distance to its original vector
+in pure trace distance is $\sqrt\epsilon$.
+The triangle inequality and contractivity give
+\begin{equation}\label{gentlerare}
+       \Dtr(\Omega_{+,k},\Omega_{-,k})\le2\sqrt\epsilon .
+\end{equation}
+This is exponentially small in $l$ throughout
+the stated range. More generally, suppose that a
+sign change requires $\sum_{v\in S}|t_v|\ge b$
+on a set of controls $S$. Exactly the same argument
+uses as $\epsilon$ the probability of at least
+$3b/2$ ones across $S$ in all copies, since a
+surviving pair would need at least $3b$ between
+its two words.
 
 The preceding angular bound and Lemma~\ref{conelemma}
 give the matching $O_\lambda(N)$ upper bound for
@@ -1652,19 +1753,2575 @@ This completes the proof.
 
 \paragraph{What is known to the observer?}
 The data $A,h$ are part of both circuit descriptions.
-The two codes in Lemma~\ref{exist} have been shown
-to exist by counting. One can search finite lists
+The code and map in Lemma~\ref{exist} exist by counting. One can search finite lists
 and check their distance and spreading properties,
 but no efficient deterministic selection algorithm
 is asserted. With calibrated axes, a single local
 coefficient on a root in the support of $h$ already
 has opposite phases and constant modulus. In fact
 one-copy calibrated noisy distance tends to one.
-There are at least $n/4$ such roots. Their bounded
+All $n$ roots have that property. Their bounded
 patches have bounded overlap, so Lemma~\ref{reverse}
 applies with a positive lower bound on each patch
 distance. Unknown independent frames change this
 decision problem substantially.
+
+\subsection{The complete dependence on orbit separation}\label{distance}
+
+The construction is also sharp for the decision
+problem when the minimum separation shrinks.
+Here and below constants of comparison are independent
+of the separation.
+
+\begin{corollary}[Changing the separation]\label{smallgap}
+At any sufficiently large size $N$ and any
+$0<\eta\le1$, one can choose bounded-depth pairs
+with $\Delta_\lambda\asymp_\lambda\eta$ and
+$\Delta_{\rm in}\asymp\eta$, for which fixed
+confidence requires $\Theta_\lambda(N/\eta^2)$
+copies. The conclusions on cuts, orthogonality
+and spectra in Theorem~\ref{main} still hold.
+One can retain first distinction of order
+$\sqrt{N/\ln N}$ throughout.
+\end{corollary}
+
+\begin{proof}
+Use the same construction at $n=4^m$, $l=mn$
+but set the rare probabilities to $\eta^2/l$.
+The integer relations and their first order are
+unchanged. The upper and lower orbit bounds in
+\eqref{dualbound} hold uniformly. The new angular
+cost is at least $\eta^2$ times the previous cost,
+hence is at least $c\eta^2$ by \eqref{weighteddual}.
+
+For an upper bound on the angular cost note that
+$(h,P^{\mathsf T}h,0)$ lies in the binary row
+space of $M$ by $u=Pr$. Choose check angles equal
+to $\pi$ times its binary row coefficients on
+\eqref{inttwo}, zero on \eqref{intone}. Then all
+residuals outside the rare positions vanish modulo
+$2\pi$, including the even coefficients on the
+extra controls $z_c$. The cost is at most
+$\pi^2\eta^2$. This proves both separation estimates.
+The count in Section~\ref{rare} now has mean
+$k\eta^2$, so the lower bound holds up to
+$k=\delta_*l/(10\eta^2)$. The upper bound is
+Theorem~\ref{main}.
+
+For arbitrary large $N$ the construction at size
+parameter $m$ uses at most $C m4^m$ sites for a
+fixed $C$. Choose the largest $m$ with this
+upper bound at most $N$. Then $m4^m\asymp N$.
+For any surplus sites append single qubits in
+$\ket+=\big(\ket0+\ket1\big)/\sqrt2$ as a
+continuation of the controlled-$Z$ path.
+This adds only bounded depth. The first-rail trace
+still removes all these extra gates and the diagonal
+subgroup argument is unchanged with identity on the
+extra sites. For a whole-pair cut that separates
+path units, projection is needed only at its endpoints
+that are encoded pairs. Each new single-site endpoint
+has occupation $1/2$, so the same determinant and
+success lower bounds remain valid. The conjugacy
+and all spectral properties also persist.
+\end{proof}
+
+There is an alternative choice if a large first
+order at small separation is the objective. Keep a
+sufficiently large multiple $n$ of 16, use a variable
+chain length parameter $m\ge \lceil\frac12\llg n\rceil$
+and $l=mn$, and put $\eta=\sqrt n/2^m$. Take sequences
+with $n\to\infty$. The spreading proof only needs
+$n/l\to0$, and the root weights in
+Lemma~\ref{roundcost} have order $4^{-m}=\eta^2/n$. The cost on rare
+controls is $\eta^2/l$. Thus the lower cost is again
+$c\eta^2$, with the same upper bound. In particular
+one can realize
+\[
+  \Delta_\lambda\asymp_\lambda\eta,\qquad
+  k_{\rm first}\asymp 2^m
+     \asymp\frac1\eta\sqrt{\frac{N}{\ln(N/\eta^2)}},
+  \qquad
+  k_{\rm target}\asymp_\lambda N/\eta^2 .
+\]
+This last display concerns the indicated sequences.
+The fixed-gate case does not use this variation.
+
+\section{Sharp first order when every site has a pole}\label{polar}
+
+For the preceding examples the square-root bound
+of Theorem~\ref{firstbound} can be sharpened by
+a factor of order $\sqrt{\ln N}$. The improvement
+applies to a whole class of shallow states. We
+assume each one-qubit reduced density of each
+candidate is different from $\Id/2$. We impose
+no uniform lower bound on the lengths of the Bloch
+vectors. This section concerns exact equality of
+the averaged observations. The resulting invariant
+need not be well conditioned.
+
+\begin{theorem}[Polarized sites]\label{sharpfirst}
+Under these assumptions and the circuit hypotheses
+of Theorem~\ref{main}, the first distinguishing
+order at any positive retention and
+$\Delta_{\rm in}>0$ is at most
+\[
+   \frac{C_{D,q}}{\Delta_{\rm in}}
+        \left(1+\sqrt{\frac{N}{\ln(2+N/\Delta_{\rm in}^2)}}\right).
+\]
+In particular at fixed positive separation the largest
+possible first order is $\Theta(\sqrt{N/\ln N})$.
+The same lower examples can simultaneously require
+order $N$ copies for fixed confidence. Even the
+fixed-gate construction on a line attains the stated
+first order at fixed separation.
+\end{theorem}
+
+The improvement uses a quantitative statement about
+an integer matrix. The row norm constraint will come
+from bounded multiplicity of the local patches.
+
+\subsection{Approximate alignment from invisible characters}
+
+Use turns, so that one full angle is one. Let $A$
+be any integer matrix with $n$ columns and row norms
+at most $B\ge1$. Use Euclidean distances unless
+indicated otherwise. For large $n$ and an integer
+$k\ge n^{1/4}$, suppose $\beta\in\rr^n$ satisfies
+\begin{equation}\label{hypothesis}
+      z\in\mathbb Z^n,\quad A z=0,\quad\|z\|_\infty\le k
+                   \quad\Longrightarrow\quad z\cdot\beta\in\mathbb Z .
+\end{equation}
+
+\begin{lemma}[A determinant bound for phase alignment]\label{reversealignment}
+With $b$ the volume of any independent row basis
+chosen from $A$, using $b=1$ in rank zero,
+\[
+   \dist\big(\beta,\operatorname{im}A^{\mathsf T}+\mathbb Z^n\big)
+           \le\frac{C}{k}
+                \left(1+\sqrt{\frac{\ln b}{\ln k}}\right),
+                \qquad \ln b\le n\ln B .
+\]
+The constant $C$ is absolute for all sufficiently
+large $n$.
+\end{lemma}
+
+\begin{proof}
+\emph{Two noise vectors with an exact relation.}
+On $[-1/2,1/2)$ take the density proportional to
+\[
+           \left|\sum_{j=0}^{l-1}e^{2\pi\imag j x}\right|^{32},
+                         \qquad l=1+\lfloor k/16\rfloor .
+\]
+It is even with frequencies at most $16(l-1)\le k$
+in modulus. The unnormalized sum inside the power
+is bounded by $\min(l,1/(2|x|))$ and has modulus
+at least $c l$ on $|x|\le c'/l$ by the geometric
+series. Thus the normalizing integral is of order
+$l^{31}$ and a draw $X_i$ has
+\[
+       \E X_i^2\le C/k^2,\qquad
+       \Pr(|X_i|>a/k)\le C a^{-31}\quad(a\ge1).
+\]
+Use the independent product of these densities
+on the torus. Convolving Haar probability on the
+image of $A^{\mathsf T}$ modulo one with this product
+gives exactly the same law as convolving the coset
+shifted by $\beta$. Indeed only the frequencies
+$Az=0$ survive subgroup averaging, and their
+remaining Fourier coefficients agree by
+\eqref{hypothesis}. Couple the two outputs to
+be identical, using the respective conditional
+laws of the inputs and noises. The two noise
+vectors $X,Y$, each marginally an independent
+product, then satisfy
+\begin{equation}\label{couple}
+              X-Y\in\beta+\operatorname{im}A^{\mathsf T}
+                                      +\mathbb Z^n .
+\end{equation}
+There is no independence assumption between $X$ and
+$Y$.
+
+\emph{Separating a small-dimensional part.}
+Put $L=\ker_{\rr} A$, let $P_L$ denote orthogonal
+projection, and let $\Gamma=P_L\mathbb Z^n$. This
+is a lattice on $L$, since $P_L$ is rational.
+Every sublattice of $\Gamma$ has covolume at least
+$1/b$ in its span. Indeed adjoin integer lifts
+of an independent basis to the chosen independent
+rows of $A$. The resulting volume is $b$ times
+the projected volume and is at least one by the
+integer minors. Hadamard gives $b\le B^n$.
+
+Set $D_0=k^{1/4}$. Among subspaces $V$ spanned
+by lattice vectors choose one minimizing
+\[
+                         D_0^{\dim V}\det(\Gamma\cap V).
+\]
+The zero subspace has value one and each fixed-rank
+minimum exists by discreteness of the exterior
+power lattice. Thus
+$r=\dim V\le4\ln b/\ln k$. Put $W=L\cap V^\perp$
+and $\Lambda=P_W\Gamma$. This is a lattice in
+$W$ since $V$ is a lattice subspace. Every
+sublattice of $D_0\Lambda$ has determinant at
+least one in its span. In fact adjoining lifts
+of a basis of a rank-$j$ sublattice of $\Lambda$
+to a basis of $\Gamma\cap V$ gives volume
+$\det(\Gamma\cap V)$ times that sublattice's
+volume. Saturating inside $\Gamma$ can only
+decrease the volume. Minimality of $V$ implies
+the latter factor before saturation is at least
+$D_0^{-j}$.
+
+\emph{The other directions.}
+We use the reverse Minkowski theorem of Regev
+and Stephens-Davidowitz \cite[Theorem 1.2]{reversemin},
+in its Gaussian form. For any lattice of rank at
+most $n$ with every sublattice determinant at
+least one, the sum of $\exp(-\pi T^2\|v\|^2)$
+on its points is at most $3/2$ at
+$T=C_0\ln(n+2)$ for a sufficiently large absolute
+constant. A translate has no larger sum by Poisson
+summation, since the Gaussian has positive Fourier
+transform. Applying this theorem on $W$ yields
+\begin{equation}\label{gaugesum}
+    \sum_{w\in P_W\beta+\Lambda}e^{-\pi T^2 D_0^2\|w\|^2}\le 3/2.
+\end{equation}
+In dimension zero this needs no theorem.
+
+Condition the marginal law of $X$ on every coordinate
+having modulus at most $n^{1/16}/k$. This costs
+probability $O(n^{-15/16})$ by the tail estimate.
+The coordinates remain independent and centered.
+For a fixed nonzero $w$ Hoeffding gives
+\[
+   \Pr\big\{|\langle w,X\rangle|\ge\|w\|^2/2
+                \ \big|\ \text{coordinate bounds}\big\}
+              \le2\exp(-c k^2 n^{-1/8}\|w\|^2).
+\]
+Among the points of the translate in \eqref{gaugesum}
+at most one has norm less than $1/(2D_0)$ by the
+rank-one determinant bound. Sum the last probability
+over all other points. Since
+$k^2 n^{-1/8}/D_0^2\ge n^{1/4}$, half the exponent
+eventually covers $\pi T^2D_0^2\|w\|^2$, and the
+other half gives a uniform factor $e^{-c' n^{1/4}}$.
+By \eqref{gaugesum} the total is $o(1)$.
+For the single possible exception of length
+exceeding $C_1/k$, the original second moment
+bound and independence give probability at most
+$C/C_1^2$ by Chebyshev. Apply the same marginal
+estimates to $Y$.
+
+Finally $\E\|P_V X\|^2\le C r/k^2$, and likewise
+for $Y$. By taking constants large and a union
+bound there is a joint outcome for which both
+$V$ projections have norm at most $C_2\sqrt r/k$
+and neither vector has the large scalar product
+above at any translated point of length exceeding
+$C_1/k$. But $w=P_W(X-Y)$ is one of these translated
+points by \eqref{couple}. Its scalar product with
+$X-Y$ is $\|w\|^2$, so it must have length at most
+$C_1/k$. Combining the projections and
+\eqref{couple} proves the lemma.
+\end{proof}
+
+\paragraph{The logarithm is sharp for the alignment lemma.}
+Take $r$ disjoint chains of length $m$ with integer
+constraints $2z_j-z_{j+1}=0$ at every step. Put
+$\beta=1/2$ at the first coordinate in each chain
+and zero elsewhere. The kernel in one chain is
+generated by the primitive vector
+$v=(1,2,\ldots,2^{m-1})$. Thus \eqref{hypothesis}
+holds up to $k=2^{m-1}-1$. The distance in the lemma
+is exactly $\sqrt r/(2\|v\|_2)$, since the dot product
+of $v$ with an integer lift can realize every integer.
+The squared row volume on one chain is
+$\sum_{j=0}^{m-1}4^j$ by the maximal minors. Hence
+$\ln b=r\ln\|v\|_2$ and the upper bound has the
+correct order, for instance with $r=4^m$.
+This is the same doubling relation as in
+Section~\ref{onechain}.
+
+\subsection{Applying the lattice estimate to qubit frames}
+
+\begin{proof}[Proof of Theorem~\ref{sharpfirst}]
+Since depolarization is covariant and linearly
+invertible, equality at a given copy order can be
+tested before the noise. If any two corresponding
+Bloch lengths differ, a two-copy local swap
+distinguishes the purities. Otherwise the lengths
+are known common positive numbers. Diagonalize each
+one-qubit marginal in decreasing eigenvalue order.
+Its axis is now fixed and the two basis vectors
+are specified up to phases. The remaining physically
+relevant freedom is one relative phase per site.
+
+List all matrix entries of the reduced states on
+the patches of Lemma~\ref{conelemma} in these local
+bases. Their absolute values agree under any change
+of transverse axes. If the two lists of moduli differ
+there is a bounded-copy distinction. Indeed the
+squared modulus of each entry is a product of an
+entry and its conjugate on a bounded patch. At a
+site the two diagonal matrix units are
+$(\Id\pm n\cdot\vec\sigma)/2$ with $n$ its unit
+pole, and the two off-diagonal ones are conjugate
+ladder factors using $x\pm\imag y$.
+Pair the transverse factors and expand the pole
+components as in Section~\ref{parallel}. This gives
+a polynomial in laboratory Pauli expectations of
+bounded degree and hence a bounded-copy invariant.
+
+Omit the common zeros and write $\beta$ for the
+phase differences of the remaining entries in
+turns. Independent relative basis phases change
+this list by $A^{\mathsf T}\theta$ modulo one.
+Every column of $A$ has entries in $\{0,1,-1\}$
+given by the difference of two basis words on one
+patch. Its row norms are uniformly bounded, since
+a site belongs to a bounded number of bounded-size
+patches. We may pad with zero columns and angles
+to take the list length $n$ between $N$ and $C N$.
+
+If \eqref{hypothesis} fails, take the indicated
+product of entries or their conjugates with exponents
+$|z_j|$. Its modulus is the same positive number
+for both candidates and its phase differs. The
+condition $Az=0$ pairs the transverse factors
+separately at each site. Apply the same expansion
+as above. In each monomial the multiplicity at a
+site is $O(k)$ including the inserted pole expectations,
+so the coloring proof in Section~\ref{parallel}
+realizes the invariant on $O(k)$ copies. The real
+or imaginary part distinguishes. Small pole lengths
+can enlarge the coefficients but do not change this
+degree argument.
+
+Consequently equality through order $C'k$ implies
+\eqref{hypothesis} for sufficiently large $C'$.
+Apply Lemma~\ref{reversealignment}. Align the local
+bases by a single set of relative phases realizing
+the indicated distance. Since each modulus is at
+most one, the sum of squared Hilbert--Schmidt errors
+on these patches is at most $(2\pi)^2$ times the
+squared distance in that lemma. By the fixed patch
+dimensions and \eqref{patch},
+\[
+           \Delta_{\rm in}
+              \le \frac Ck\left(1+\sqrt{N/\ln k}\right).
+\]
+Choose $k$ at a sufficiently large constant times
+the bound of the theorem, rounding up. It is at least
+$n^{1/4}$ for large $N$ and
+$\ln k$ is at least a constant times
+$\ln(2+N/\Delta_{\rm in}^2)$. This contradicts the
+displayed inequality. Bounded $N$ is covered by
+Theorem~\ref{firstbound} after enlarging constants.
+
+Finally, every site in the fixed-gate chain has
+nonzero longitudinal polarization even on linked
+sites, by the diagonal gate and the occupation
+probabilities. The first member of each pair in
+\eqref{rails} has occupation at least $7/8$, and
+the second at most $5/12$. The path gates preserve
+these probabilities. If padding is desired for
+Corollary~\ref{smallgap}, use single-site occupation
+$1/4$ in place of $1/2$ on the additional path
+sites. Its variance still exceeds $q_0(1-q_0)$,
+so the cut proof is unchanged. This establishes
+the matching lower order.
+\end{proof}
+
+This argument uses two ingredients with different
+domains. The reverse Minkowski input is about an
+ordinary Euclidean lattice. The reduction of phase
+monomials to a bounded number of simultaneous
+local factors uses the preparation circuit. Without
+the nonzero poles the same diagonalization need not
+supply site axes. The square-root bound of
+Theorem~\ref{firstbound} does apply in that case.
+
+\paragraph{Other sources of a local axis.}
+The proof still works if each site has a nonzero
+real vector obtained by a known bounded-degree
+polynomial of local Pauli data on a bounded patch,
+transforming by that site's rotation alone. The
+additional patches must have bounded multiplicity.
+Indeed different vector lengths are detected by the
+squared-norm polynomial. For common positive lengths,
+normalize by the known constants. All coordinate
+phases then transform as before and the bounded
+coloring cost changes by only a constant factor.
+For example one may take the Bloch vector of the
+unnormalized one-site reduction of the square of a
+nearby patch density. No such nonvanishing condition
+is assumed in Theorem~\ref{firstbound}.
+
+\subsection{When a bounded number of copies suffices}
+
+Some single-qubit marginals can even be maximally
+mixed in the following case. Assume each site has
+a real symmetric three by three matrix $S_i$ of
+simple spectrum, obtained by a bounded-degree
+polynomial of local Pauli data on bounded patches
+of bounded multiplicity. Require it to transform
+by $S_i\mapsto O_i S_i O_i^{\mathsf T}$ under
+the rotation of that site. For example, take
+$S_i=T_{ij}T_{ij}^{\mathsf T}$ from a two-site
+Pauli correlation matrix when its singular values
+are all distinct.
+
+\begin{corollary}[Three local axes]\label{threeaxes}
+With these hypotheses and bounded depth and arity,
+the first distinguishing order of any two different
+local-unitary orbits is bounded by a constant depending
+only on the local bounds. The constant does not
+require a quantitative gap between eigenvalues.
+\end{corollary}
+
+\begin{proof}
+The ordered eigenvalues agree, or traces of powers
+through the third already give a local polynomial
+distinction. In a right-handed eigenframe with
+this order, only sign changes of an even number
+of axes are still possible. List all real Pauli
+components on the patches in Lemma~\ref{conelemma}.
+If their squares differ, one has a bounded-degree
+invariant: the two occurrences of any eigenvector
+give its spectral projection, polynomial in $S_i$
+using the known distinct eigenvalues. Omit common
+zeros. Otherwise matching the signs is a binary
+linear system in two bits per site. The third sign
+is their sum modulo two. If it is solvable, one
+can match all patch entries, hence the whole state
+by \eqref{patch}.
+
+If it is inconsistent, sum a subset of the equations
+to obtain a contradiction. The product of the
+corresponding Pauli components has opposite signs
+and is invariant under the remaining frame changes.
+At each site the multiplicities of its three axes
+have equal parity. Pair equal axes by spectral
+projections. In the case of odd multiplicities the
+one remaining copy of each axis is their oriented
+tensor product. It equals the contraction of the
+three ordered projections against the alternating
+three-index tensor because the frame is right-handed.
+Hence the invariant is polynomial in the raw
+laboratory data with bounded site multiplicity.
+Coloring as in Section~\ref{parallel} realizes it
+in boundedly many copies. This proves the assertion.
+\end{proof}
+
+The eigenvalue condition supplies more information
+than a single preferred direction. The result concerns
+exact first distinction. When the three axes become
+poorly determined, it need not give a decision with
+any fixed advantage in that many copies.
+
+\section{Unknown choices of frame and direction}\label{signed}
+
+The preceding proof leaves a natural question.
+Does the logarithmic improvement really require a
+preferred direction at each site? We will remove
+that assumption in Section~\ref{universal}. We
+first treat an angular comparison with additional
+finite choices, including the possibility of
+reversing axes. The number of simultaneous choices
+can be exponential in the system size.
+
+\subsection{A comparison with permutations}\label{permutation}
+
+Consider two lists of $n$ complex numbers of modulus
+at most a fixed constant. Each list has a torus
+action multiplying coordinate $j$ by
+$e^{2\pi\imag A_j\cdot\theta}$, with integer column
+$A_j$ and bounded row norms for $A$. There is also
+a common finite group $F$ of coordinate permutations.
+Suppose the coordinates are divided into packets
+of bounded size which $F$ preserves individually,
+and
+\begin{equation}\label{signaction}
+       A_{f j}=\epsilon(f) A_j\quad(f\in F)
+\end{equation}
+where $\epsilon$ is a homomorphism to a group of
+diagonal sign matrices. In particular $F$ normalizes
+the torus action. Several identical copies of
+coordinates or their negatives can be included if
+needed. We may pad the lists with fixed trivial
+coordinates. All bounds below can depend on the
+uniform size and norm bounds.
+
+\begin{lemma}[Finite choices and angular alignment]\label{finitealignment}
+Let $k\ge n^{1/4}$, for large $n$. Suppose the two
+lists have identical averages over $F$ of every
+torus-invariant monomial in entries and conjugates
+of degree at most $Ck$ in \emph{each} coordinate,
+counting both kinds of factors together. For a
+sufficient fixed $C$, there are choices of permutations
+and torus angles for which the Euclidean discrepancy
+of the lists is at most
+\begin{equation}\label{finalscale}
+                 \frac{C'}{k}\left(1+\sqrt{n/\ln k}\right).
+\end{equation}
+The zero-weight coordinates can be matched exactly.
+\end{lemma}
+
+\begin{proof}
+\emph{Local selection.}
+Take independent uniform choices in $F$ for the
+two lists. Condition each on the following local
+pattern of the unpermuted first list. Prescribe
+all moduli, all zero-weight values, and all products
+$x_i\overline{x_j}$ for coordinates within one
+packet with the same weight $A_i=A_j$. These
+quantities are torus invariant. Their values at any
+one position or pair of positions over the two
+permutation orbits form a list of bounded size.
+Thus each desired equality can be selected by a
+polynomial of bounded degree, for instance by
+interpolating in squared distance to the desired
+value. Multiplying the selectors costs bounded
+degree per coordinate, since the packets are bounded.
+The event has positive probability on the first
+list, hence on the second by the assumed equality.
+Take a representative of the second that meets the
+pattern. By \eqref{signaction}, equality of patterns
+is preserved by applying a common permutation to
+both arrays. The choices after conditioning are
+therefore uniform on the same pattern stabilizer
+$H\le F$, after this initial change of representative.
+
+Remove the common zeros and normalize the remaining
+coordinates by their now fixed positive moduli.
+Write $\gamma_1,\gamma_2$ for the phase lists in
+turns. Within each packet group the coordinates
+into classes $B$ of equal weight, discarding empty
+classes. Each surviving orientation has fixed
+relative phases inside each such class. With $M$
+a common bounded multiple of the class sizes,
+define the following phase on each class:
+\[
+                       \Theta_B=\frac{M}{|B|}
+                                    \sum_{j\in B}\gamma_j
+                                      \pmod1 .
+\]
+This is well defined since the multiplier is an
+integer. The permutation action on the class indices
+factors through the elementary abelian group
+$G=\epsilon(H)$ by \eqref{signaction}, irrespective
+of any noncommutativity within $H$. For any two
+surviving choices the difference of the corresponding
+$\Theta_B$ is $M$ times the phase difference at
+\emph{any} coordinate of $B$.
+
+\paragraph{Simultaneous choices with bounded degree.}
+Let $P_g$ be the permutation representation of
+$G$ on class coordinates. For each sign character
+$\chi$ of $G$ put
+\[
+             P_\chi=\frac1{|G|}\sum_{g\in G}\chi(g)P_g .
+\]
+These orthogonal projections sum to identity and
+$P_\chi P_g=\chi(g)P_\chi$. On a class orbit of size
+$b$ a projection is zero unless $\chi$ is trivial
+on the stabilizer there. Otherwise its entries
+are $\pm1/b$, by summing over cosets. Thus at most
+$b$ projections are nonzero on that orbit and
+their absolute row sums are at most one. A bounded
+common multiple $M'$ of the orbit sizes clears all
+denominators.
+
+For $z\in\ker_{\mathbb Z}A$ of supremum norm at
+most $k$, form $z'_B=\sum_{j\in B}z_j$. This
+is balanced against the class weights $A_B$
+and has supremum norm $O(k)$. Each $P_\chi z'$
+is still balanced since $A_B$ transforms by signs.
+The test
+\[
+           \exp\big(2\pi\imag\, M'\langle P_\chi z',\Theta\rangle\big)
+\]
+is an integral torus-invariant character on the
+original nonzero coordinates, with multiplicity
+$O(k)$ per coordinate. Negative powers mean
+conjugates of normalized entries. Its values under
+$H$ are a complex number and its conjugate, so its
+real part is constant and agrees between the two
+lists.
+
+For each $\chi$ having a nonreal value in the first
+list for any of the indicated $z$, choose one such
+test. Require its value to equal that at the identity
+of the first list. This selector is affine in the
+imaginary part since the two possible imaginary
+parts are known and opposite. Multiply these
+selectors for all chosen characters. Any one
+coordinate is in the supports of only a bounded
+number of chosen tests, by the class orbit bound
+above. The product thus costs only $O(k)$ in each
+coordinate. This event contains the identity in
+the first list and has the same positive probability
+in the second.
+
+For a selected $\chi$ the sign of its action is
+now fixed separately on each side. All the other
+tests for that $\chi$ are constant on the surviving
+choices. For unselected characters they were real
+and constant already. Inserting one more test into
+the product of selectors proves that these constants
+agree between lists. Therefore for \emph{every}
+surviving pair of orientations, $MM'\beta$ satisfies
+\eqref{hypothesis} for their normalized phase difference
+$\beta$. Indeed multiply the projected tests over
+all $\chi$, and use the interpretation of the class
+differences. The original, unscaled characters at $z$
+have equal \emph{conditional expectations} as well,
+by inserting just those monomials with the same
+selectors. Throughout, removing zeros can equivalently
+be done by keeping trivial zero-frequency coordinates.
+The selected tests need only be torus invariant,
+since the averages over the original $F$ implement
+the required expectations.
+
+\paragraph{A single lattice for all remaining choices.}
+Apply the smoothing of Lemma~\ref{reversealignment}
+to the conditional mixtures over the surviving
+orientations with uniform torus angles. Equality of
+the unscaled conditional character expectations gives
+identical smoothed densities. The coupled noises
+$X,Y$ have the product marginals of \eqref{couple}
+with a \emph{random} surviving difference $\beta$.
+The spaces $V,W$ and lattice $\Lambda$ of that lemma
+depend only on $A,k$.
+
+For every fixed allowed $\beta$, the part of the proof
+on $W$ there gives
+$\dist(P_W(MM'\beta),\Lambda)\le C_1/k$.
+This is a deterministic statement, with the same
+constant for every orientation pair. Thus in
+the new coupling $P_W(X-Y)$ is within $C_1/(MM'k)$
+of one point $w$ in the single lattice $\Lambda/(MM')$.
+If $w\ne0$, its length is at least $1/(MM'D_0)$,
+where $D_0=k^{1/4}$. It follows that
+$|\langle w,X\rangle|$ or $|\langle w,Y\rangle|$
+is at least $\|w\|^2/3$ for all large $k$.
+The same marginal truncation and Gaussian sum
+estimate exclude this simultaneously for all
+nonzero points of $\Lambda/(MM')$ with probability
+tending to one. Indeed scaling by the fixed $MM'$
+only changes the constants. With positive probability
+the two projections on $V$ are also bounded by
+$C_2\sqrt{\dim V}/k$. This gives \eqref{finalscale}
+by the same phase alignment, restoring the fixed
+bounded moduli. The zero-weight values remain exactly
+equal by the local selection. No union bound over
+permutations was needed.
+\end{proof}
+
+\subsection{The case of a line at every site}\label{lines}
+
+For a direct application suppose each site provides
+a rank-one real orthogonal projector $n_i n_i^{\mathsf T}$
+transforming by its rotation, obtainable from
+bounded local data by polynomials of bounded degree
+and multiplicity. For instance one simple eigenvalue
+of a real covariance matrix in
+Corollary~\ref{threeaxes} suffices. Choose signs of
+the axes arbitrarily and use the matrix-entry lists
+of Theorem~\ref{sharpfirst}. Interchanging the two
+basis vectors at a site is represented by a rotation
+through $\pi$ about a transverse axis. It permutes
+the matrix entries of each patch and reverses the
+corresponding row of the weight matrix. Thus each
+patch is one packet as in Lemma~\ref{finitealignment}.
+
+To test a balanced monomial, first pair transverse
+factors at each site as in Section~\ref{parallel}.
+Upon averaging the possible axis flips, odd powers
+of an axis vector disappear independently at each
+site. Pair the remaining occurrences into the available
+projectors. The resulting invariant is polynomial
+in laboratory Pauli expectations, with degree per
+site bounded by a constant times the maximum
+coordinate multiplicity. Coloring again implements
+it using that order of copies. Lemma~\ref{finitealignment}
+gives the bound of Theorem~\ref{sharpfirst} in this
+case. The difficulty in removing this last assumption
+is that some sites may have no local axis at all.
+
+\section{Removing all local axis assumptions}\label{universal}
+
+We will prove the following strengthening.
+The number of indistinguishable copies can be
+bounded sharply even if all the individual qubits
+are maximally mixed.
+
+\begin{theorem}[First distinction in bounded depth]\label{completefirst}
+For any pair as in Theorem~\ref{main} with
+$\Delta_{\rm in}>0$ and any $\lambda>0$, the first
+distinction is at most
+\begin{equation}\label{absoluteorder}
+   \frac{C_{D,q}}{\Delta_{\rm in}}
+        \left(1+\sqrt{\frac{N}{\ln(2+N/\Delta_{\rm in}^2)}}\right).
+\end{equation}
+At fixed positive separation, the largest first
+order is therefore $\Theta(\sqrt{N/\ln N})$.
+This holds for the general bounded-depth problem
+without preferred axes, and the lower order is
+already realized by the fixed-gate line examples
+along their stated sizes.
+\end{theorem}
+
+Here is the obstruction to using the earlier proof
+directly. A local tensor can allow a simultaneous
+rotation at two sites, with neither site having an
+axis. A long network of such relations can transport
+a reference frame. Reusing the same long path to
+orient every site separately could consume too many
+copies at the shared edges. We use a half-integral
+packing theorem for walks \cite{iwata} to limit the
+number of times any edge has to supply such a choice.
+We give details of both the graph reduction and how
+to read its invariants from actual copies.
+
+\subsection{Polynomial bookkeeping}\label{localalgebra}
+
+Use the real arrays of Pauli coefficients on the
+patches of Lemma~\ref{conelemma}, before noise.
+The scalar index at a site is fixed and its three
+Pauli indices transform by $\mathrm{SO}(3)$. We may
+use complex linear combinations. The arrays have
+bounded size, bounded norm and bounded site
+multiplicity. Their number is $O(N)$. Say a polynomial
+has degree at most $r$ per patch if in each monomial
+it uses at most $r$ coefficient factors from any one
+patch. This permits total degree of order $Nr$.
+
+A globally rotation-invariant polynomial of degree
+$r$ per patch with different values on the two
+candidates gives a distinction on $O(r)$ copies.
+Indeed color the factors of each monomial by the
+backward-cone rule of Section~\ref{parallel}, using
+bounded multiplicity of the patches. Sum all
+monomials and average the frames. Invertibility
+and covariance again allow the argument before
+depolarization. It suffices that the invariant
+has the specified interpretation on the two orbits
+under test. All polynomials used in comparing a
+pair can depend on their two known descriptions,
+but the same test must be used under both signs.
+The constants in degree bounds will be uniform.
+
+We record two elementary facts for a compact group
+$K$ acting orthogonally on fixed finite-dimensional
+spaces $V,E$.
+\begin{enumerate}
+\item Distinct orbits on $V$ are separated by an
+invariant polynomial of bounded degree.
+\item At a fixed $v\in V$ every vector $b\in E$
+fixed by $\operatorname{Stab}_K(v)$ is the value
+of an equivariant polynomial at $v$, of degree
+bounded in terms of the representations alone.
+\end{enumerate}
+
+For completeness, orbit separation follows by
+polynomial approximation of a separating function
+on the two compact orbits and averaging over $K$.
+For the second assertion the map $gv\mapsto gb$ on
+one orbit is continuous and well defined. Approximate
+it and average equivariantly. The set of attainable
+values of equivariant polynomials at $v$ is a linear
+subspace of $E$, so approximation gives membership.
+Uniform degree bounds follow from the Hilbert basis
+theorem. In detail the ideal in a polynomial ring
+generated by positive-degree homogeneous invariants
+is generated by a finite list of them. Write any
+homogeneous invariant of positive degree as their
+combination, take homogeneous coefficients and
+average those coefficients. Induction on degree
+proves finite generation of the invariant algebra.
+Apply this also to $V\oplus E$, using bihomogeneous
+generators. Elements linear in $E$ are generated
+as a module over the invariants on $V$ by the
+generators linear in $E$. They correspond to the
+equivariant polynomials in the second assertion.
+At $v$ the invariant coefficients are just constants.
+These arguments also apply to any bounded list of
+fixed representations used below.
+
+We may therefore suppose the two versions of each
+separate patch belong to the same orbit. Otherwise
+the first fact already gives bounded-copy distinction.
+Fix the first version as the reference for that patch.
+Local polynomial choices specified at the reference
+then make the same equivariant construction on both
+versions. No coherence of the separate orbit
+identifications across different patches is assumed.
+
+\subsection{What rotations can a patch hide?}\label{stabilizer}
+
+Fix a patch and let $H$ be its stabilizer in the
+product of the rotation groups of its sites. Each
+site projection of $H$ is a compact subgroup of
+$\mathrm{SO}(3)$. If it is proper and infinite it
+preserves a line. Indeed by the closed subgroup
+theorem its Lie algebra has dimension one: a
+two-plane is not closed under the cross product.
+Its identity component consists of rotations about
+one axis, whose line the full projection normalizes.
+The projector onto this line is available by the
+second polynomial fact.
+
+If a site projection is finite, its order is bounded
+in terms of patch size alone. For any one element of
+$H$, diagonalize its local rotations using their
+individual axes. Over the complex numbers the patch
+representation has torus weights in
+$\{-1,0,1\}^a$ for a patch of $a$ sites. The angles
+in turns of this element give integer pairings
+against all weights with nonzero coefficients.
+Every real vector perpendicular to these weights
+generates a one-parameter subgroup fixing the patch.
+Its coordinate at the finite site must vanish.
+Thus the corresponding coordinate unit vector is
+in the real span of the weights. Cramer's rule on
+a nonsingular minor shows that the rotation at that
+site has bounded order. Distinct members of its
+finite projection are therefore separated by a
+fixed positive distance, by applying this to their
+quotient. Compactness bounds the number of members.
+
+A finite site projection $F_i$ supplies an orthonormal
+frame up to that finite group. At the reference use
+the standard frame. At a patch obtained by $g$ use
+the set $g_i F_i$ of possible frames. This does
+not depend on the choice of $g$. Any moment of
+bounded order of the uniform frame in this set is
+an equivariant polynomial on the orbit, by the
+second fact above. Higher moments through order $r$
+can be expressed at degree $O(r)$ in the patch
+data. To see it, take the powers of any linear
+functional of a frame matrix. Over a list of size
+$f=|F_i|$, Newton's identities express the sum of
+powers of order $j$ in the first $f$ power sums
+with weighted degree $j$, the weight of the $l$th
+sum being $l$. Polarization then gives every
+monomial moment. Only the bounded orders $1,\ldots,f$
+require the equivariant polynomial fact. Choices
+at different sites can be averaged independently,
+even when supplied by overlapping patches.
+
+\paragraph{Full site projections.}
+The projections equal to $\mathrm{SO}(3)$ lead to
+a different kind of data. They split into clusters
+on each of which $H$ contains a full diagonal
+rotation group in suitable coordinates, acting
+trivially at the other sites. Moreover the restriction
+of every element of $H$ to that cluster belongs
+to the same diagonal group.
+
+Here are the details. The compact Lie algebra of
+$H$ is a sum of its center and simple ideals.
+For this use an invariant inner product and split
+off minimal ideals by their orthogonal complements.
+Complementary ideals commute, and abelian summands
+are central. At a full projection the image of
+the Lie algebra is all of $\mathfrak{so}(3)$,
+so exactly one simple summand maps onto it.
+The other summands have zero image there. Each
+nonzero projection of this simple summand is an
+isomorphism onto $\mathfrak{so}(3)$ by dimension
+and simplicity. The isomorphisms are rotations in
+cross-product coordinates, since a cross-product
+automorphism preserves both the inner product and
+the orientation. Exponentiating gives the asserted
+independent diagonal groups. Conjugation by any
+element of $H$ preserves each of these ideals,
+since their sets of nonzero projections are disjoint.
+The normalizer of the diagonal rotation group in
+a product of rotation groups is the diagonal itself:
+the relative rotations would have to be central,
+and the center is trivial. This proves the assertion.
+
+On a tree connecting each cluster we therefore have
+transport matrices $T_{ij}\in\mathrm{SO}(3)$ from
+site $j$ to site $i$ transforming as
+\begin{equation}\label{transport}
+                  T_{ij}\longmapsto g_i T_{ij}g_j^{-1},
+                         \qquad T_{ji}=T_{ij}^{-1}.
+\end{equation}
+At the reference they are the maps identifying the
+two copies of the simple summand. Those maps are fixed
+under the full stabilizer, hence can be constructed
+equivariantly with bounded degree. Align the Pauli
+indices in each cluster at its root by these tree
+products, acting as identity on scalar indices.
+The resulting array is invariant under rotation of
+that root since the original patch has the diagonal
+symmetry. Its remaining transforming indices are
+therefore \emph{only} at sites with proper projections
+in the patch. Keep this residual array together with
+the tree transports. This includes singleton full
+clusters, which require no edge.
+
+The original array is recovered by the inverse tree
+rotations. In particular its error in Euclidean norm
+is bounded by a constant times the sum of residual
+array and transport errors when expressed in any
+chosen local bases. This bound is uniform even near
+additional symmetries: it just telescopes products
+of bounded numbers of orthogonal matrices applied
+to bounded arrays. We need no bound on the
+coefficients of the polynomials extracting the data.
+
+Take the union of the transport edges from all
+patches to form a graph of bounded degree. A site
+with some finite projection is marked with a finite
+frame from one such patch. Among the others mark
+each site with a proper projection by the line
+from one such patch. A site can supply different
+lines in different patches. We select only one
+as its basis constraint. All the other patch
+tensors at that site are retained as residual
+coordinates or transports. No agreement between
+those possible native lines is required.
+The remaining sites have no mark. All residual arrays use only marked sites
+as rotating indices. A line or finite frame here
+is a mathematical way to express a test. Neither
+is supplied to the observer.
+
+\subsection{Limiting the number of shared transports}\label{conflict}
+
+Call the graph with matrices \eqref{transport} the
+transport graph. Transport along a walk means
+multiplication in traversal order, with the first
+matrix applied first. A walk can have repeated
+vertices. We count all occurrences when bounding
+degree. Parallel edges, if any, can be subdivided
+once by separate new vertices with one identity
+and one original matrix on the two halves. Permit
+an arbitrary extra basis at the inserted vertex.
+This leaves the original product unchanged. An
+invariant of the enlarged description can be
+evaluated at the identity choice of each inserted
+basis. When comparing approximations, the errors
+on the two halves add to bound the original error.
+Thus we may work on a simple graph.
+
+Here is the external path-packing input we use.
+For a graph with finite label sets, bijections
+on edges in the two inverse directions and a
+partial assignment at some terminals, a walk
+between terminals is conflicting if the transported
+starting label differs from the prescribed final one.
+Allow the endpoints to coincide. It suffices to
+consider walks with no internal terminal, by splitting
+at terminals. By Iwata, Yamaguchi and Yoshida
+\cite[Section 2.2 and Theorem 2]{iwata} there are
+nonnegative half-integral vertex weights $x_v$
+and half-integral packing weights $y_P$ on these
+conflicting walks such that
+\begin{align}
+  &\sum_v m_v(P)x_v\ge1\quad\text{for every conflicting walk},
+       &&\sum_P m_v(P)y_P\le1\quad\text{at each vertex},\notag\\
+  &\sum_v x_v=\sum_P y_P .\label{halfpairs}
+\end{align}
+Here $m_v(P)$ counts occurrences, including the
+endpoints. We apply the cited theorem only to
+permutation constraints, taking its size parameter
+large enough since unit vertex weights give a cover.
+In the cited formulation weights apply to the
+entire vertex set, terminals included. The definition
+of a conflicting walk does not require distinct
+endpoints. In particular transporting a line around
+a loop at a terminal can give a conflict. The
+occurrence convention is important even when
+both endpoints are the same vertex.
+
+\begin{lemma}[Separating line transport from finite choices]\label{cutgraph}
+One can split the vertices into two parts with these
+properties.
+\begin{enumerate}
+\item Every component on the line side has at least
+one marked line. Transport along every walk between
+its marked lines carries the first to the second.
+\item All original residual arrays use only marked
+vertices. On the other side the marks are finite
+frame choices. Every edge between the two sides
+has a marked line at its line endpoint and a finite
+frame choice at the other endpoint.
+\item Each new mark is obtained by a bounded number
+of transports from earlier marks. These walks can
+be chosen with bounded total multiplicity at each
+vertex and edge at each of a bounded number of
+stages. The construction works on both candidates
+with the same graph decisions, unless a bounded-copy
+test already distinguishes them.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Delete the finite-frame vertices temporarily.
+Use the remaining marked lines as terminals,
+transporting real lines by the edge rotations.
+We explain why \eqref{halfpairs} can be used despite
+the continuous space of lines.
+
+Let $a$ be the number of vertices here. Collect
+the finite set of lines obtained at all vertices
+by walks of length at most $2a+2$ starting from
+marked lines. Use a common finite set including
+all these lines. For each undirected edge restrict
+the true rotation to all pairs of lines in this
+set which it maps to each other in the prescribed
+direction. This gives a partial bijection and can
+be completed to a permutation, using the inverse
+on reversal. Hence propagation on the relevant
+walks of length at most $2a+2$ is exact.
+Every walk of positive half-integral packing weight
+visits a vertex at most twice by \eqref{halfpairs},
+so it is a true conflict. And after deleting the
+vertices with positive cover weight there is no
+remaining true conflict: a spanning tree propagated
+from a terminal would exhibit one at another
+terminal or a non-tree edge, using at most two
+tree paths and one extra edge. Such a short conflict
+would also occur for the finite permutations.
+
+Use the packing and cover on the first candidate.
+For any walk with bounded visits per edge, whether
+it transports a specified line to another is
+determined by the trace of the product of the
+transported and target line projectors. These
+are globally invariant tests of bounded degree per
+patch. Thus in the absence of a bounded-copy
+distinction, each positive packing walk conflicts
+on the second candidate too. The same covering
+vertices eliminate all conflicts there, since a
+remaining one would have a witness using the
+two tree paths just described, of bounded multiplicity.
+
+The equal sums in \eqref{halfpairs} imply that every
+positive cover vertex is visited by a positive packing
+walk and every such walk has cover weight exactly one.
+Indeed summing $m_v(P)x_v y_P$ over both indices
+bounds the common objective from both directions.
+By half-integrality a packed walk visits at most
+two positive cover positions. For each covered vertex
+choose a visit on such a walk, and transport the
+two terminal lines from its two ends to that visit.
+They are distinct lines since the walk conflicts.
+They give a finite choice of orthonormal frame:
+take the first axis on the first line and the second
+along the projection of the second line perpendicular
+to it. Take the oriented cross product for the third.
+Independent choices of the first two signs give
+four frames. The normalization is common to the
+candidates by the trace test above. The resulting
+axis projectors are polynomial in the two transported
+projectors with those known constants. For example
+the second is
+\[
+           \frac{(\Id-P_1)P_2(\Id-P_1)}
+                         {1-\tr P_1P_2}.
+\]
+Moments of the four frames have degree linear in
+their order by pairing signs and using the cross
+product. This promotes all covered vertices to
+finite-frame vertices, replacing their line marks
+if applicable. The walks for this stage have bounded
+total multiplicity: each vertex occurs at most twice
+over positive packing walks counting each walk once,
+and each walk supplies at most two promotions.
+
+Restore all vertices. In the full graph take a
+minimum unit-capacity \emph{edge} cut separating
+the finite-frame vertices from the remaining
+line terminals, with an infinite-capacity source
+and sink attached to the two respective sets.
+Integral max flow gives edge-disjoint paths between
+the sets, one per cut edge. Each such path crosses
+the cut exactly once, since their number equals
+the cut size. Transport the finite frame from one
+end to its cut endpoint, and the line from the
+other end to its cut endpoint, along the two halves.
+Keep existing marks when already present. The
+line is consistent with every old line in that
+component by the absence of conflicts there.
+All paths have bounded total vertex multiplicity
+by bounded degree. Components on the line side
+without any marked line or cut incidence can be
+put on the finite side. This proves the lemma,
+including when either terminal set is empty.
+\end{proof}
+
+All transported choices are made from covariant sets
+of frames. For example, propagating a finite set along
+a path gives a finite set at its end, whose moments
+are transported moments. If one set was used to
+construct another, one can still take independent
+uniform choices in the two resulting sets. Independence
+here is an auxiliary average over the basis choices
+of a polynomial test. It imposes no independence
+on the given reduced states.
+
+\subsection{Data on the two sides}\label{transportlists}
+
+Cut edges are henceforth ordinary residual data
+on their two marked endpoints. Choose independent
+frames from the finite sets at the marked finite
+vertices. We next describe the lists to be compared
+by Lemma~\ref{finitealignment}. The scalar entries
+in each bounded-size array form a packet, enlarged
+as specified below.
+
+\paragraph{Components with finite marks.}
+Take a spanning tree of the component. At a root,
+take the transport around each walk from the root
+by tree edges to a non-tree edge, across it and
+back by tree edges. Call these rotations the loop
+matrices. Matching them in the same root frame is
+sufficient to match all edge matrices by propagating
+the frame through the tree. Choose at most nine of
+the loop matrices spanning their linear space as
+real matrices. The same indices span on the second
+candidate with the same linear-combination coefficients:
+the Frobenius inner products of any two loop matrices
+are invariant tests with bounded multiplicity, hence
+agree unless a bounded-copy distinction is available.
+
+If there are no marks at all, the at most nine
+chosen matrices can be matched exactly by a rotation
+at the root, or their two lists have a bounded-degree
+invariant distinguishing them by Section~\ref{localalgebra}.
+The tree then matches the rest. In this case there
+are no other rotating data on the component.
+If there is a mark, choose a marked root. Include
+the entries of the selected loop matrices in its
+chosen frame in the comparison list. Also record
+the transport matrices between successive marked
+vertices in order of first visit on a depth-first
+tree tour, using their selected endpoint frames.
+Use the intervening tree walks, so each tree edge
+is traversed at most twice in total for these
+connections. The at most nine loops also have
+bounded total congestion. All these coordinates
+have torus weight zero. Exact equality of them
+in two choices of frames guarantees exact alignment
+of the whole component respecting \emph{all} the
+chosen marked frames: propagate from the root,
+use the successive transports at the marks,
+then use the loop matrices on the other edges.
+
+\paragraph{Components with lines.}
+Choose a marked root and a spanning tree in each
+component. Orient its root line and transport this
+unit vector down the tree, obtaining unit vectors
+$n_i$ at all its vertices. This orients every
+marked line by Lemma~\ref{cutgraph}. Every edge
+maps the line at its tail to the line at its head.
+Write $T_{ij}n_j=\sigma_{ij} n_i$ with
+$\sigma_{ij}=\pm1$. These signs are common to
+the candidates: use the root projector contracted
+against the tree walk going through the specified
+edge and back. Tree edges have sign one.
+
+At every vertex of this part choose an arbitrary
+right-handed transverse basis. Write
+$w_i^+=(x_i+\imag y_i)/\sqrt2$ and $w_i^-=\overline{w_i^+}$,
+an orthonormal pair in the complexified transverse
+space. In one orientation of an edge record the
+unit coefficient $r_{ij}$ defined by
+\[
+           T_{ij} w_j^+ = r_{ij} w_i^{\sigma_{ij}} .
+\]
+The transport of $w_j^-$ is its conjugate equation.
+Together with the known sign this coefficient
+specifies the whole edge in the chosen bases.
+An azimuth change $w_i^+\mapsto e^{\imag\theta_i}w_i^+$
+multiplies $r_{ij}$ by
+$e^{\imag(\theta_j-\sigma_{ij}\theta_i)}$.
+
+\paragraph{Residual coordinates.}
+Record all residual arrays on marked sites and
+all cut transports in their marked frames, using
+the basis $n_i,w_i^+,w_i^-$ for real vector indices
+at line sites and the chosen Cartesian basis at
+finite sites. Use the scalar index unchanged.
+The resulting coordinates have torus weights
+with entries $0,1,-1$. Count also the line-side
+edge coefficients just described. All row norms
+are bounded, since each vertex participates in
+boundedly many of these coordinates.
+
+The finite basis choices form a product of the
+bounded finite frame groups and one sign per
+line component. To reverse that sign keep $x_i$
+and reverse $y_i,n_i$ on its vertices. It exchanges
+$w_i^+,w_i^-$ and conjugates the line-side edge
+coefficients. In each packet include all versions
+obtained by changing just its incident finite frames
+by right multiplication. This is a bounded list,
+and a change of finite basis now permutes it.
+For sign changes include negatives or conjugates
+of entries as needed, retaining the formal indices
+even for coinciding values. Equivalently include
+the entire local list of versions under all incident
+finite and sign operations. Changes of basis act
+on this indexed list by translation of its indices,
+so no freeness assumption on the actual values is
+needed. The allowed sign reversals may act on many
+packets simultaneously. They induce precisely the
+sign action \eqref{signaction} on the weights.
+The packets remain bounded and there are $O(N)$
+coordinates. One common rescaling by a fixed
+constant suffices for the modulus bounds.
+
+\subsection{Evaluating the balanced tests without supplied frames}\label{routetest}
+
+Before testing phase products we need a common
+description of the two arrays. The preliminary
+tests are individual comparisons of patch orbits,
+traces of two line projectors after transport,
+normalizations at promoted vertices, preservation
+of lines under tree paths and loops, signs of
+loop actions on an oriented root line, and inner
+products and simultaneous conjugacy of the selected
+loop matrices. Each test has bounded multiplicity
+per original patch. They need not all be multiplied
+together. Their agreement suffices for the same
+weights and discrete comparison rules on the two
+candidates.
+
+\begin{lemma}[Multiplicity of the transported tests]\label{load}
+Given a torus-invariant monomial of degree at
+most $k\ge1$ at each indexed coordinate, averaging
+over the finite choices yields a polynomial of
+degree $O(k)$ per original patch on the two orbits.
+It can therefore be tested on $O(k)$ copies.
+\end{lemma}
+
+\begin{proof}
+We cannot simply expand the tree path from the
+root separately for every occurrence of an
+unmarked vertex.
+
+\paragraph{Routing transverse coefficients.}
+Use conjugate factors as the transport of $w^-$
+instead of $w^+$, so a traversal carries a specified
+input helicity $\epsilon\in\{+1,-1\}$ to output
+helicity $\epsilon'=\sigma_{ij}\epsilon$ with a
+scalar of modulus one. Its azimuth charges at its
+two ends are $\epsilon,-\epsilon'$. When reversing
+the direction of traversal we can keep \emph{the
+same scalar} by using input and output helicities
+$-\epsilon',-\epsilon$. This follows by inverting
+the conjugate equation for the rotation matrix.
+
+At each unmarked vertex on the line side there
+are no residual entries. Pair positive and negative
+charges there, possible by torus balance. Following
+these pairs decomposes the occurrences of transport
+factors into paths ending at marked vertices and
+closed walks. Choose the traversal direction on each
+path consistently. The opposite paired charges
+ensure that output and next input helicities agree.
+The product of the coefficients along a path is
+therefore the single matrix element
+\[
+                    (w_i^{\epsilon'})^* T_P w_j^\epsilon
+\]
+of its composed real transport $T_P$ from $j$ to $i$.
+No transverse basis is required at intermediate
+vertices. The total edge multiplicity of these
+paths and the closed walks together is $O(k)$
+per edge.
+
+For a closed walk of paired occurrences the final
+helicity agrees with the initial one. Its rotation
+fixes the oriented line at its base and its
+coefficient is the eigenvalue on the specified
+transverse vector. Reverse the traversal if needed
+so this is the $+$ vector, using the preceding
+reversal rule. All these scalar products on one
+component can be computed by a \emph{single} extra
+tour from its marked root. Follow a depth-first
+tour of the spanning tree, inserting each closed
+walk once at its base. The intervening tree
+transports preserve helicity and their scalar
+phases cancel in opposite traversals. Consequently
+the $+$ to $+$ root matrix element of the tour
+is the product of all the closed-walk coefficients.
+This step adds at most two uses of each tree edge.
+
+\paragraph{Removing the basis choices.}
+At a marked line site, after the routing, the
+individual factors of $w_i^+$ and $w_i^-$ are
+balanced by the original torus invariance. Pair
+them using the transverse projector and the cross
+product as in Section~\ref{parallel}, with the
+factor $1/2$ for the normalized vectors. The
+remaining directions are the transported $n_i$
+at the marks. Expand, pair equal-site occurrences
+using their projectors, and average the common
+orientation sign of each component. Terms with
+an odd total number of remaining vectors in any
+component vanish. For the other terms, pair the
+remaining odd sites of each tree by edge-disjoint
+tree paths. Such a pairing follows by passing up
+at most one unpaired site from each subtree and
+pairing at the parent. For two paired endpoints
+the tensor product of their vectors equals
+\[
+                  n_i n_j^{\mathsf T}
+                    =P_i T_{i\leftarrow j} P_j,
+          \qquad P_i=n_i n_i^{\mathsf T},
+\]
+using tree transport. This costs at most one
+additional use per tree edge. The site projectors
+here are needed only at marks.
+
+Finally average independently over the finite
+frame choices at their marked vertices. Every
+entry of every duplicated version is multilinear
+in a bounded number of frame matrices with fixed
+right factors. The linear degree estimate for
+moments in Section~\ref{localalgebra} thus costs
+$O(k)$ in each marked frame's defining data. At
+transported marks, substituting their path
+definitions still uses any original edge or mark
+only $O(k)$ times, by the bounded multiplicities
+of Lemma~\ref{cutgraph}. This argument applies
+term by term in the coordinate expansion and
+through the bounded number of stages of that lemma.
+
+All remaining expressions are polynomials in the
+original patch entries of degree $O(k)$ per patch:
+each original patch supplied boundedly many
+transports and local data, and each occurs only
+$O(k)$ times in any term. The result is invariant
+on both orbits, with common coefficients by the
+earlier orbit comparisons and known normalizations.
+The coloring rule therefore establishes the
+multiplicity assertion.
+\end{proof}
+
+\begin{lemma}[Reconstruction from a comparison]\label{reconstruct}
+Suppose two choices of frames and orientations
+match all zero-weight entries exactly and have
+total squared discrepancy $E$ in the remaining
+coordinates. Then there are simultaneous site
+rotations giving total squared error at most $C E$
+in the original patches. The constant depends only
+on the local size and multiplicity bounds.
+\end{lemma}
+
+\begin{proof}
+The finite-side transports match exactly by tree
+propagation and the selected loop matrices. On the
+line side identify the chosen oriented and azimuthal
+frames site by site. Each edge has its common
+sign and squared matrix error twice the squared
+coefficient error, by the two conjugate transverse
+directions. The cut edges and the residual arrays
+are included directly. Thus the assertion follows
+by the bounded local reconstruction in
+Section~\ref{stabilizer}. Every rotation is proper
+and has a qubit unitary lift. Coefficients in
+the equivariant polynomials, normalizations of
+near-parallel lines and interpolation denominators
+may be arbitrarily large. These enter only
+the exact identities in the comparison. The
+reconstruction uses bounded arrays and unit
+rotations, so it has no such loss.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{completefirst}]
+Suppose the first $C k$ copies give identical
+averages, with $k\ge n^{1/4}$ and a sufficiently
+large constant. All bounded-copy preliminary
+comparisons then agree. The preceding calculation
+provides the hypotheses of
+Lemma~\ref{finitealignment}. Apply it to the
+constructed list, padding to $N\le n\le C'N$.
+We obtain two choices of frames and orientations
+with discrepancy at most \eqref{finalscale} and
+exact equality of the zero-weight coordinates.
+
+Lemma~\ref{reconstruct} bounds the sum of squared
+errors on the original patches by a constant times
+the square of \eqref{finalscale}.
+Apply Lemma~\ref{conelemma}
+and choose $k$ as in the final estimate of
+Theorem~\ref{sharpfirst}. This proves
+\eqref{absoluteorder}. The fixed-gate and sparse
+constructions supply the matching first order at
+fixed separation.
+\end{proof}
+
+\paragraph{Only vertices with a remaining azimuth count.}
+Let $a$ be the number of vertices in the line-side
+components, including the inserted vertices there.
+There are $O(a)$ coordinates with nonzero weight.
+The zero-weight pattern can be selected exactly
+at bounded order, regardless of its size, by the
+local interpolation in Lemma~\ref{finitealignment}.
+Condition on it and use that lemma with its
+stabilizer on the remaining coordinates. Thus the
+same proof replaces $N$ in the estimate of
+\eqref{absoluteorder} by $a$ for large $a$. If
+$a=0$, matching the zero-weight data gives full
+equivalence already, so bounded order suffices
+without a gap assumption. This refinement concerns
+the transport decomposition of the given pair.
+
+\subsection{The cost of resolving finite phase choices}\label{torsion}
+
+Claude Fable asked whether bounded generators of
+the integer kernel still suffice for a bounded first
+order after the finite choices in
+Lemma~\ref{finitealignment}. The answer is negative.
+There is a different geometric quantity controlling
+the worst ambiguity. In this subsection the order
+of a test means its maximum degree at any one
+indexed coordinate, as in that lemma. The lower
+bound is for the phase comparison model itself.
+Taking those lower bounds back to a physical
+measurement would need a separate realization
+argument.
+
+Let $\Lambda_0=\ker_{\mathbb Z}A$ in its real span
+$W_0$. Use the supremum norm in the original
+coordinates. Define
+\[
+  \rho_\infty=\sup_{u\in W_0}\inf_{z\in\Lambda_0}
+                         \|u-z\|_\infty,\qquad
+  R_2=\max_{v\in\Lambda_0}\min_{w\in\Lambda_0}
+                         \|v-2w\|_\infty .
+\]
+The first is the covering radius in this norm.
+The second is the worst cost of representing a
+parity class. Both are zero for the zero lattice.
+
+\begin{lemma}[Parity and covering]\label{parityradius}
+We have $R_2/2\le\rho_\infty\le R_2$.
+The vectors of norm at most $R_2$ generate
+$\Lambda_0$. For every integer $a\ge1$ each class
+modulo $a\Lambda_0$ has a representative of norm
+at most $a R_2$.
+\end{lemma}
+
+\begin{proof}
+Test $v/2$ for the first inequality. To approximate
+$v/2^j$ by a lattice point, write $v=v_0+2w$
+with $\|v_0\|_\infty\le R_2$, then repeat on $w$.
+The total error is at most
+$R_2\sum_{l=1}^j 2^{-l}$. Such dyadic points are
+dense in $W_0$. This proves the other inequality,
+and applying the radius to $v/a$ gives the last
+assertion. Finally, if $\|v\|_\infty>R_2$,
+then $\|w\|_\infty<\|v\|_\infty$ in the same
+decomposition. Induction on the integer norm
+proves generation.
+\end{proof}
+
+\begin{theorem}[Exact separation under finite choices]\label{covercost}
+In the list model of Lemma~\ref{finitealignment},
+two inequivalent lists can be distinguished at
+order $O(1+\rho_\infty)$, with the lattice taken
+on the common nonzero support after the local
+pattern selection. If no such match exists, bounded
+order already suffices. The constant depends only
+on the packet size bound.
+
+Conversely, for any $A$ with $\Lambda_0\ne0$ there
+is a pair of unit-modulus lists, using two entries
+of each weight $A_j$ and only swaps within each
+pair, with first distinguishing order exactly
+$\lceil R_2/2\rceil$ for $R_2$ of the original
+matrix. Thus allowing even these finite sign
+choices makes the worst order comparable to
+$1+\rho_\infty$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound use the local and simultaneous
+selections of Lemma~\ref{finitealignment} with
+$k=\max(1,a R_2)$, where $a=MM'$ is the bounded
+denominator there. One can use common multiples
+over all allowed sizes, fixed before selection.
+Those two selection steps have no lower bound
+on $k$ other than one. The scaled phase differences
+$a\beta$ for any surviving cross pair annihilate
+the entire integer kernel in turns, by
+Lemma~\ref{parityradius} and the projected character
+tests. The same holds for any two choices on
+one side by subtraction through the other.
+
+Fix a surviving first phase list $\gamma_0$.
+For phases $\gamma$ of any remaining choice on
+either side the character
+$z\mapsto e^{2\pi\imag\langle z,\gamma-\gamma_0\rangle}$
+therefore factors through $\Lambda_0/a\Lambda_0$.
+Average this character over that finite quotient,
+using the bounded representatives of
+Lemma~\ref{parityradius}. This gives the indicator
+that the character is trivial. Its conditional
+expectations agree by the unscaled tests, and are
+positive on the first side. Thus some second
+orientation matches $\gamma_0$ on all the
+kernel characters. It agrees after a site-phase
+choice by integer Smith normal form. All zero
+weights already agree by selection. This proves
+the upper bound by contraposition.
+
+For the converse let $w$ represent a worst parity
+class and write $\bar w$ for its ordinary binary
+reduction. The kernel is saturated, so $\bar w$
+is nonzero and equality of binary reductions
+inside the kernel means equality modulo
+$2\Lambda_0$. Take pairs of entries $(x_j,-x_j)$.
+Act by swaps specified by vectors in
+$\bar w^\perp\subseteq\Ftwo^n$. Compare all $x_j=1$
+with the list in which just one $x_j$ with
+$\bar w_j=1$ is negated. A monomial with total
+frequency $z_j$ across each pair is torus
+invariant when $Az=0$. Its average survives the
+swaps exactly if $z\bmod 2$ is zero or $\bar w$.
+Only the latter can distinguish the lists. It
+requires $\|z\|_\infty\ge R_2$, and each coordinate
+frequency can be split as evenly as possible
+between the two copies using conjugation for
+negative powers. This gives both inequalities
+for the exact order. The covering radius of the
+doubled matrix is comparable to the original up
+to a factor and an additive constant. Indeed
+summing the two coordinates costs a factor two,
+and a rounded sum can be split by rounding the
+first entry to the nearest integer and using the
+required remainder for the second.
+\end{proof}
+
+If $A$ is totally unimodular, $R_2\le1$.
+For $v\in\Lambda_0$ the box
+$\lfloor v/2\rfloor\le x\le\lceil v/2\rceil$
+intersects $Ax=0$ at $v/2$. It has an integral
+feasible vertex because adjoining the coordinate
+bound rows preserves total unimodularity, and
+Cramer's rule applies to the active equations.
+A short generating set alone does not give this
+rounding property.
+
+\begin{proposition}[Unit generators with large finite ambiguity]\label{walsh}
+There are bounded-degree weight systems with
+integer kernel generated by vectors of supremum
+norm one, and uniformly separated phase lists
+with first distinguishing order
+$\Theta(\sqrt{n/\ln n})$ when finite sign choices
+are allowed. The finite group is abelian and
+can be generated by swaps each involving only
+a bounded number of pairs.
+\end{proposition}
+
+\begin{proof}
+Put $m=2^l$. Use $l+1$ layers of $m$ coordinates
+with the equations
+\[
+              u_i=H_i u_{i-1},\qquad 1\le i\le l .
+\]
+Here $H_i$ applies the matrix
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+on disjoint pairs of binary addresses differing
+in bit $i$. Use the matrix of all these equations
+as $A$. The kernel consists of $E u$ where $u$
+is the vector at layer zero and $E$ stacks the
+successive prefix products including identity.
+Every entry is $0,1,-1$ by the use of distinct
+bits. Moreover
+\[
+               E^{\mathsf T}E=(2m-1)\Id,\qquad
+               E^{\mathsf T}\mathbb Z^{(l+1)m}=\mathbb Z^m .
+\]
+The columns of $E$ are the asserted generators.
+
+Duplicate just the layer-zero coordinates with
+identical weights. The kernel still has unit
+generators by using either the original lifted
+columns or differences of duplicates. Choose a
+sparse code $C$ of length $m$ with positive
+relative distance and a vector $h$ at distance
+at least $m/4$ from its dual, by the argument
+of Theorem~\ref{finitedecision}. On layer zero
+use the pairs $(x_j,-x_j)$ and allow swaps by
+$C^\perp$. Its generators have bounded support.
+Take all other entries one, and compare the
+all-positive $x$ with $x_j=(-1)^{h_j}$.
+
+For a surviving distinguishing monomial the
+layer-zero aggregate $u$ must satisfy
+$u\bmod2\in C$ and $h\cdot u$ odd. Thus at least
+$\delta_*m$ entries are odd. The last layer
+has squared Euclidean norm $m\|u\|^2$, hence
+maximum absolute value at least $\sqrt{\delta_*m}$.
+This proves the lower order since there are
+$n=(l+2)m$ entries.
+
+After any relative swap $c\in C^\perp$ ignore
+the second copies. The phase difference is
+$(h+c)/2$ on the roots and zero elsewhere, in
+turns modulo one. Its squared distance to
+$\operatorname{im}A^{\mathsf T}+\mathbb Z^{(l+1)m}$
+is exactly
+\[
+                    \frac{\wt(h+c)}{4(2m-1)}
+\]
+by projection onto the columns of $E$ and the
+two identities above. Here addition in the
+weight is binary. Unit-circle chord distance is
+comparable to circular distance, so the two
+orbits have a fixed positive Euclidean gap.
+Lemma~\ref{finitealignment} gives the matching
+upper order. This example keeps the short
+continuous generators while adding only finite
+ambiguity.
+\end{proof}
+
+\subsection{An absolute ceiling even for arbitrarily close orbits}\label{nogap}
+
+The preceding proof has another consequence.
+The first order need never be larger than exponential
+in $N$ in bounded depth, whatever the orbit separation.
+This concerns separation for this class of states,
+rather than generation of the full invariant ring.
+
+\begin{corollary}[No lower bound on the gap]\label{exponential}
+If the two pure inputs in the bounded-depth model
+are inequivalent, their first distinguishing order
+is at most $\exp(C_{D,q}N)$. This order in the
+exponent is attained already on a line.
+\end{corollary}
+
+\begin{proof}
+Use the reduction of Theorem~\ref{completefirst}
+and the exact criterion in Theorem~\ref{covercost}. The integer kernel
+on the selected support has generators of supremum norm
+at most $\exp(C N)$. Indeed choose independent rows
+and a nonsingular minor on pivot columns, with
+absolute determinant $d$, taking $d=1$ in rank zero.
+For each remaining column take the kernel vector
+with this free coordinate $d$ and the others zero.
+The pivot entries are signed minors by Cramer's
+rule. Their sizes and $d$ are at most $B^n$ by
+the row norm bound. Subtract integer combinations
+to put all free coordinates of any integer kernel
+vector into $[0,d)$. Its remaining pivot entries
+are bounded by $n B^n$ by the same formulas. This gives representatives modulo twice
+the kernel with norm at most $2nB^n$: keep
+the remainder and reduce the coefficients of
+the free-coordinate vectors modulo two.
+Theorem~\ref{covercost} now gives exact agreement
+of the reduced lists with at most $\exp(CN)$
+copies if no test at those orders distinguishes.
+The reconstruction of Theorem~\ref{completefirst}
+and Lemma~\ref{conelemma} then give equal orbits.
+This proves the upper bound by contraposition.
+The single chain of Section~\ref{onechain}
+gives the lower order.
+\end{proof}
+
+\section{Decision cost for fixed gates with polarized sites}\label{fixedreliable}
+
+The linear lower bound uses a preparation amplitude
+that varies with system size. In the polarized
+case a fixed finite set of gates has a different
+sharp order. Here we include the initial one-site
+input choices in the finite set. Arbitrary
+unknown final site frames are still allowed.
+The wiring need not have finite range.
+
+\begin{theorem}[Fixed gates]\label{finitedecision}
+For a fixed finite gate and input alphabet, bounded
+depth and arity, and nonzero Bloch vectors at all
+physical sites of both inputs, a fixed target is
+attainable with
+\begin{equation}\label{finitecost}
+    O_\lambda\left(
+       \frac1{\Delta_{\rm in}^2}
+       \left(1+\frac{N}{\ln(2+N/\Delta_{\rm in}^2)}\right)
+                    \right)
+\end{equation}
+copies using single-qubit Pauli measurements.
+There are fixed finite alphabets and pairs with
+a fixed positive noisy orbit gap that require
+$\Theta_\lambda(N/\ln N)$ copies even for joint
+measurements. They also attain the worst first
+order at constant separation, and satisfy all
+three structural conclusions of Theorem~\ref{main}.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Work with the patches of Lemma~\ref{conelemma}.
+Up to site relabeling, each unrotated patch has
+only finitely many possible densities, since it
+uses a bounded number of input wires and gates.
+Thus the positive pole lengths are bounded below.
+The moduli of all matrix entries in the oriented
+pole bases also belong to a finite set. A difference
+in any corresponding pole length or modulus can
+be detected at fixed confidence with a bounded
+number of preparations: the two descriptions tell
+us which bounded patch to estimate, and distinct
+values are separated by a fixed constant. Local
+tomography with inversion of the fixed noise
+suffices. Assume henceforth that all these
+quantities agree.
+
+Use the same phase lists, padding and weight
+matrix $A$ as in Section~\ref{polar}, omitting
+common zeros. Each nonzero modulus is bounded
+below by a positive constant. Use $k$ random
+Pauli snapshots of the whole system and estimate
+each patch's complex entries in pole bases
+obtained from the one-site Pauli estimates.
+Use one common pole and one transverse convention
+per site, with an arbitrary choice on a failed
+estimate. No knowledge of the actual basis is used
+in computing the estimated list.
+
+Conditional on fixed true rotations, the estimated
+phase list in turns is of the form
+\begin{equation}\label{phaseerror}
+          \gamma+A^{\mathsf T}\theta+X\pmod1 ,
+\end{equation}
+where $\gamma$ is the known phase list of the true
+preparation, $\theta$ can depend on the data, and
+$X$ has the following uniform bounds for every
+real $u$:
+\begin{align}
+  \|\E X\|&\le C\sqrt n/k,\qquad
+  \Pr\big\{|\langle u,X-\E X\rangle|>t\big\}
+                \le C\exp(-c k t^2/\|u\|^2)\quad(u\ne0).\label{subg}
+\end{align}
+Here $N\le n\le C N$ counts coordinates.
+To justify the assertion, fix true transverse
+axes for analysis. On successful pole estimates
+compare in transverse axes carried from these
+by minimal rotations to the estimated poles.
+Any further basis changes give exactly the
+$A^{\mathsf T}\theta$ term. In that smooth chart
+a phase error near zero is a function of finitely
+many empirical Pauli means, with bounded first
+and second derivatives by the two lower bounds
+on lengths and moduli. Take least absolute turns.
+Bad estimates on a given coordinate's data have
+probability $O(e^{-c k})$. On them extend the
+choice of transported bases by any common
+sitewise rule and use a bounded error, preserving
+\eqref{phaseerror}. For zero estimated entries
+choose a phase in the actual measurement convention
+and account for the difference in the error.
+Each coordinate error therefore has bias $O(1/k)$
+by Taylor's formula and a tail bounded by
+$C e^{-c k t^2}$ by bounded concentration.
+
+Color coordinates by disjoint backward cones of
+all data they use, with boundedly many colors.
+Conditional on the frames the errors in each
+color are independent. The scalar tail gives a
+centered moment generating function bounded by
+$\exp(C s^2/k)$ at real $s$: one can symmetrize
+with an independent copy, integrate the tail
+for the even moments and sum the exponential
+series. Multiply within colors and use H\"older
+across colors. This proves \eqref{subg} and also
+gives covariance operator norm $O(1/k)$.
+
+Suppose the two snapshot laws under Haar frames
+have overlapping mass at least some fixed $a>0$.
+Couple the data to be equal with at least this
+probability, retaining the corresponding conditional
+laws of the true rotations. By \eqref{phaseerror}
+on equality the two errors $X,Y$ satisfy
+\[
+           X-Y\in \beta+\operatorname{im}A^{\mathsf T}
+                                       +\mathbb Z^n ,
+\]
+where $\beta$ is the fixed difference between the
+two original lists, in the appropriate order.
+We can use separate marginal estimates for $X,Y$,
+without conditioning them on equality.
+
+Apply the lattice construction of
+Lemma~\ref{reversealignment} with scale
+$K=\lfloor\sqrt k\rfloor\ge n^{1/4}$, taking $k$
+a large multiple of \eqref{finitecost}.
+It gives $\dim V\le C n/\ln k$, and the lattice
+on $W$ satisfies \eqref{gaugesum} with
+$D_0=K^{1/4}$. The square root of the expected
+squared $V$-projection of either error is at most
+\[
+         C\left(\sqrt{\dim V/k}+\sqrt n/k\right)
+\]
+by the preceding moment estimates conditional on
+frames. On $W$ use the same translated lattice
+as in \eqref{gaugesum}. For any of its points $w$
+with $\|w\|\ge1/(2D_0)$ the conditional bias
+contributes at most $\|w\|^2/4$ to the tested
+scalar product, since $\sqrt n/k=o(1/D_0)$
+at this sample size. Thus \eqref{subg} bounds
+the chance $|\langle w,X\rangle|\ge\|w\|^2/2$
+by $C e^{-c k\|w\|^2}$. The reverse Minkowski
+sum excludes all these events simultaneously
+with failure probability $o(1)$ as before.
+The one possible shorter point can only pass
+this test with probability below $a/10$ if
+its norm exceeds $C_a(k^{-1/2}+\sqrt n/k)$,
+by the same scalar estimate. Apply these
+bounds also to $Y$.
+
+With positive probability equality of the data
+therefore holds and both projections are controlled,
+using Markov with constants depending on $a$
+for the $V$ estimates. As in the alignment lemma
+this implies
+\[
+      \Delta_{\rm in}\le
+          C_a\left(\sqrt{\frac{1+n/\ln k}{k}}+\frac{\sqrt n}{k}\right)
+\]
+by the phase comparison and \eqref{patch}.
+But $\ln k\gtrsim\ln(2+N/\Delta_{\rm in}^2)$
+and the right side is strictly smaller than
+$\Delta_{\rm in}$ for a sufficiently large
+multiple in \eqref{finitecost}. Thus overlap
+is below $a$. The optimal classical likelihood
+test on the snapshots then has error at most $a/2$.
+This proves the upper bound.
+\end{proof}
+
+\begin{proof}[Matching example for Theorem~\ref{finitedecision}]
+Take $n=4^m$ and the sparse code $C$ of length
+$n$ supplied by the socket argument of
+Lemma~\ref{exist}. Choose $h$ on these $n$ roots
+at distance at least $n/4$ from $C^\perp$.
+Such an $h$ exists since
+$h_2(1/4)+1/16<1$, by the binary ball count.
+The only original constraint is $u\in C$.
+Split long checks into triples as before and use
+\eqref{intone} and \eqref{inttwo}, with a chain
+of length $m$ on each root. All controls are fair,
+including the intermediate and parity controls.
+The size is $N=\Theta(nm)$. All operations can
+be chosen from a fixed finite list, since each
+check, incident pattern, preparation probability
+and phase comes from a finite list. The one-site
+poles are nonzero by the pair encoding.
+
+If any auxiliary parity coordinate of
+$h+M^{\mathsf T}v$ is nonzero it costs $1/2$
+in Lemma~\ref{roundcost}. Otherwise the root
+entries of the row combination belong to $C^\perp$,
+and at least $n/4$ root errors cost at least
+$3/(8n)$ each. This gives a fixed angular gap.
+As before $k_0=2^m$, so the first order is
+$\Theta(\sqrt{N/\ln N})$.
+
+An integer relation changing the sign must now
+use at least $\delta_* n$ odd roots by the
+distance of $C$. At each such root the count
+difference at the far end of the chain is at
+least $3\cdot 2^m$ in modulus. In a word of
+$k$ preparations call a root exceptional if that
+end count differs from $k/2$ by at least
+$3\cdot 2^m/2$. For $k\le c n$ the binomial
+tail is at most $2\exp(-9 n/(2k))$, below
+$\delta_*/4$ for suitable $c$. The end counts
+are independent between roots under the squared
+amplitudes. Except with probability $e^{-\Omega(n)}$
+there are fewer than $\delta_* n/2$ exceptional
+roots. Two retained words cannot supply the
+required differences since at each odd root
+one of them must be exceptional. The projection
+argument \eqref{gentlerare} now gives exponentially
+small trace distance for this whole range of $k$.
+Thus $\Omega(n)=\Omega(N/\ln N)$ copies are
+necessary. Pad along the path as in
+Corollary~\ref{smallgap}, using fixed occupation
+$1/4$, to cover intermediate sizes if desired.
+\end{proof}
+
+The same proof describes how the dependence on the
+gap can be attained. Take $n$ sufficiently large
+and divisible by $16$, and $4^m\ge n$. Put
+$\eta^2=n/4^m$. Root weights in the binary
+formula are now of order $4^{-m}$. The lower
+bound just given and the trial $v=0$ imply
+$E_0\asymp\eta^2$. The end-count estimate uses
+$4^m$ in place of $n$ in the exponent and gives
+a decision lower bound of order $4^m$. Along
+these sequences with $n\to\infty$ and $N\asymp nm$
+the first and reliable orders are respectively
+$2^m$ and $4^m$, even with a fixed alphabet.
+
+\section{How many preparation layers are necessary?}\label{layers}
+
+We count a layer as disjoint unitary gates of a
+fixed maximum arity on a product input. The arity
+constant matters. We show that two layers suffice
+to realize both sharp decision examples and that
+one layer has a strict power saving at each fixed
+arity.
+
+\subsection{Two layers, including the cut gap}\label{twolayers}
+
+\begin{proposition}[Disjoint layers]\label{two}
+The sharp lower constructions in
+Theorems~\ref{main} and \ref{finitedecision}
+can use two layers of bounded-arity gates, with
+no postselection or discarded preparation outputs.
+The assertions include the cut and spectral
+conditions. The connections need not be local on
+a line.
+\end{proposition}
+
+\begin{proof}
+Use one module per check and one record module
+per control. The first layer prepares a coherent
+repetition for each control,
+\[
+       \sqrt{1-p_v}\ket{0\cdots0}+
+             \zeta_s^{h_v}\sqrt{p_v}\ket{1\cdots1},
+\]
+on one wire for its record and one wire for
+each incident check. They are disjoint, of bounded
+length. Order the modules along a path. On separate
+wires the same first layer prepares a connector
+$\sqrt{3/4}\ket{00}+\sqrt{1/4}\ket{11}$
+between each two successive modules, with one
+half in each module.
+
+In the second layer each check acts on its own
+incoming copies of the participating basis bits.
+Write the specified Dicke register and also a
+separate nine-qubit row or column record for
+\emph{each} incoming bit. Distinct basis lists
+have orthogonal record outputs, so this is an
+isometry with extra zero input wires. The separate
+record modules just write their one record.
+Inside the same gate apply \eqref{rails} to
+each of these output qubits, then controlled-$Z$
+along the first rails in the module, joining
+the endpoints by local controlled-$Z$ to the
+adjacent connector halves when present. Each
+specified isometry, including the connector
+wires it acts upon, extends to one unitary on
+the module. There are at most four input bits
+per check, so a check module uses at most
+$2(18+4\cdot9)+2=110$ qubits. This is a fixed
+arity bound. Every input copy is absorbed into
+the indicated outputs. All connectors and rails
+remain in the state.
+
+To check the proof with these extra records,
+impose the diagonal subgroup on the original
+records and registers as before, acting trivially
+on the new records and connectors. For a toggle
+at $v$ change row $j$ to column $j$ on \emph{all}
+its records in the same coefficient. The additional
+ladder and record factors are positive and bounded
+below by fixed constants depending on the degree
+and retention. The three-way cancellation holds
+in each record. Tracing the first rails and the
+connectors in the measurement calculation removes
+all the diagonal gates. This proves the same
+angular lower bound and upper bound on the first
+order. The overlap upper bound on the separation
+is unchanged by duplicating orthogonal records.
+The projections used in the decision lower bounds
+still read the same independent controls. All
+sites have nonzero polarization, also on the
+connectors, and the states are conjugate.
+
+If a cut separates the halves of a connector,
+the two computational measurements give a
+perfectly matched bit with probabilities $3/4,1/4$.
+Their square-root matrix bounds the squared
+product overlap by $3/4$. A separated rail pair
+has the earlier bound. For intact units regard
+a connector as one two-level system on
+$\ket{00},\ket{11}$. The path now consists of
+rail pairs and these inserted units. Choose a
+crossing edge and measure all other units as in
+Section~\ref{general}. Project the chosen endpoints
+that are rail pairs to weight one. Conditional
+on success their initial states for the crossing
+gate are the encoded zero or the intact connector,
+up to phases. The connector's bit variance $3/16$
+is greater than $q_0(1-q_0)$, so neither the
+success lower bound nor the determinant bound
+decreases. The cut gap follows.
+
+For padding use extra one-site units of occupation
+$1/4$ continuing the path, with an additional
+connector at each module boundary. For every
+three additional qubits one can add a module
+with one such site and the new connector.
+At most two remaining sites can be put in the
+last module by increasing its arity by two.
+These conventions keep a fixed finite alphabet
+for the fair-control version.
+\end{proof}
+
+\subsection{Single blocks and small orbit differences}\label{blockalgebra}
+
+We prepare for the one-layer bound with a
+fixed-dimensional statistical lemma. The issue
+is that some blocks can have nearly vanishing
+polarization or extra symmetries. A uniform power
+estimate must include such blocks. We use a
+polynomial centered at the resolution of the
+observation.
+
+On $s$ qubits let $x$ denote the real vector of
+Pauli expectations, with its Euclidean norm.
+Write $\mathcal O_y$ for the orbit of $y$ under
+the site rotations. Our algebraic argument uses
+two basic facts on complex constructible sets:
+the image of a regular map on a constructible
+set is constructible, and a constructible subset
+of complex affine space has the same Euclidean
+and Zariski closures
+\cite[Theorem 9.7 and Aside 9.8]{milne}.
+The Euclidean norm on complex vectors is the
+Hermitian norm.
+
+\begin{lemma}[A scaled separating polynomial]\label{polysep}
+If $\delta=\dist(x,\mathcal O_y)>0$ there
+is a complex polynomial $P$ of degree at most
+$d_s=(3s+1)(2s+1)^{3s}+1$ such that
+\[
+  P(x)=1,\qquad P|_{\mathcal O_y}=0,\qquad
+  |P(x+u)|\le (1+C_s\|u\|/\delta)^{d_s}
+                           \quad(u\text{ complex}).
+\]
+The bound on degree is deliberately coarse.
+\end{lemma}
+
+\begin{proof}
+We first allow complex rotations.
+Parametrize a dense set of real rotations at each
+site by the Cayley transform of a skew three by
+three matrix. It has common denominator and
+numerators of degree at most two, by the formula
+for rotation in terms of the axis vector times
+the tangent of half the angle. Allow the $3s$
+parameters to be complex where the denominators
+are nonzero. The resulting rational map for the
+Pauli vector has a common denominator and numerators
+of degree at most $2s$. Let $Y$ be the Zariski
+closure of its image. It contains $\mathcal O_y$.
+
+We have $\dist(x,Y)\ge\delta/\sqrt2$. For a
+complex orthogonal rotation $g$ of determinant
+one, the polar decomposition is
+$g=O\exp(\imag A)$ with $O$ a real rotation and
+$A$ real skew. Indeed for $H=(g^*g)^{1/2}$ one
+has $\overline H=H^{-1}$ by $g^{\mathsf T}g=\Id$
+and uniqueness of the positive square root.
+Thus the Hermitian logarithm of $H$ is purely
+imaginary and skew, and $gH^{-1}$ is both unitary
+and orthogonal with determinant one. In the
+induced real orthogonal representation on Pauli
+indices the product action has the same form
+$O'\exp(\imag A')$, by exponentiating its real
+skew infinitesimal rotations. For real $y$,
+\[
+   \|(\cos A'-\Id)y\|\le\|\sin A'\,y\|.
+\]
+This follows on two-dimensional skew blocks from
+$\cosh t-1\le|\sinh t|$. Thus the displacement
+of the real part from $O'y$ is bounded by the
+norm of the imaginary part. Its distance to
+real $x$ gives
+$\|x-O'y\|\le\sqrt2\,\|x-O'\exp(\imag A')y\|$
+by the triangle inequality and Cauchy--Schwarz.
+Pass to the closure by the two constructibility
+facts above.
+
+\paragraph{A projection that keeps a uniform gap.}
+Translate $x$ to the origin and put $r$ equal to
+the maximum complex differential rank of the
+rational parametrization. The image of a suitable
+affine slice of $r$ parameters is dense in the
+same algebraic set. In fact at a point of maximum
+rank vary $r$ parameter directions preserving that
+rank. The constant rank theorem shows that the
+slice image contains a relative neighborhood in
+the local image. Every polynomial vanishing on
+the slice then vanishes on the whole parametrization
+by the rational identity principle. This argument
+includes a point when $r=0$.
+
+Let $B=2s$ and $l=(r+1)(B+1)^r+1\le d_s$.
+In ambient complex dimension $d>r+1$ there is
+a nonzero homogeneous polynomial of degree $l$
+vanishing on the image. Indeed the count
+$\binom{l+d-1}{d-1}$ of coefficients exceeds
+$\binom{Bl+r}{r}$, the dimension bound after
+substitution of the slice and clearing denominators.
+For the inequality use $d-1\ge r+1$, $l\ge r$
+and $l>(r+1)(B+1)^r$. This polynomial vanishes
+also on the closure.
+
+Normalize it to supremum one on the unit sphere.
+At a unit vector where its modulus is at least
+$1/2$, the complex line it spans makes a uniformly
+positive angle with all directions of nonzero image
+points. Indeed the modulus is unchanged by a unit
+scalar factor, and derivatives on the unit ball
+are uniformly bounded by norm equivalence in the
+fixed polynomial space. Choose such a direction
+also outside the $r$-dimensional tangent image
+at the selected regular parameter, possible since
+one can use the open set with modulus above $1/2$.
+Orthogonal projection along that line preserves
+rank $r$ at this parameter and decreases the norm
+of each image point by at most a fixed factor.
+The same lower norm bound passes to the new closure
+by constructibility. Repeat to dimension $r+1$.
+This procedure starts in dimension at least $r+1$,
+since the squared coordinate sum of a rotated vector
+is fixed, or the orbit is a point. The final closure
+has distance at least $c_s\delta$ from zero.
+
+\paragraph{The last equation.}
+In $r+1$ coordinates a polynomial of degree at
+most $l$ vanishes by the same count using all
+monomials through degree $l$. The ideal of the
+image is generated by a single irreducible
+polynomial $F$ of degree at most $l$. To see this,
+choose $r$ coordinates with independent differentials
+on the slice. They are algebraically independent
+by the inverse function theorem. Over their field
+of rational functions the last coordinate has a
+minimal polynomial. Clear denominators and take
+its primitive part. By Gauss's lemma it divides
+every polynomial relation, proving the assertion.
+Thus $F(0)\ne0$ since its zero set is the closure.
+
+Pull $F/F(0)$ back through the projections and
+translation. On any complex unit line through $x$
+the resulting one-variable polynomial is one
+at zero and has no root of modulus below
+$c_s\delta$, by the norm bound on the projections.
+Factor it into at most $d_s$ normalized linear
+factors. This gives the required estimate.
+\end{proof}
+
+\begin{lemma}[A bounded-patch decision]\label{power}
+For any two $s$-site states, let $\delta$ be the
+Euclidean separation of their Pauli orbits.
+For $k$ at least a constant depending on $s$,
+single-qubit Pauli measurements on $k$ noisy copies
+in persistent bases give classical outcome laws
+$P_1,P_2$ with
+\[
+         1-\sum_y\sqrt{P_1(y)P_2(y)}
+         \ \ge\ c_{s,\lambda}
+                 \min(1,\sqrt k\,\delta)^{4d_s}.
+\]
+\end{lemma}
+
+\begin{proof}
+The zero case is immediate. Write $x$ for the
+actual rotated pre-noise Pauli vector. Use half
+the copies to get an unbiased local estimate
+$\widehat x$ as in Section~\ref{patches}.
+All fixed moments of
+$u=\sqrt k(x-\widehat x)$ are uniformly bounded
+by bounded concentration. Put $D=d_s$.
+
+Conditional on the estimate, consider the space
+of polynomials of degree at most $D$ in $v$ that
+vanish on
+$\sqrt k(\mathcal O_2-\widehat x)$, with $\mathcal O_2$
+the second pre-noise orbit. Choose an orthonormal
+basis $p_j$ in the usual monomial coefficient
+norm and put $H(v)=\sum_j|p_j(v)|^2$ for real $v$.
+This depends only on the pilot and known candidate
+and has uniformly bounded coefficients. Under the
+second hypothesis $H(u)=0$.
+
+Under the first, $\|u\|\le C$ with probability at
+least $1/2$ for a fixed sufficiently large $C$.
+On that event apply Lemma~\ref{polysep} centered
+at the actual $x$. The polynomial
+$P(\widehat x+v/\sqrt k)$ belongs to the space
+above and has value one at $u$. Its coefficient
+norm is at most
+$C'\min(1,\sqrt k\,\delta)^{-D}$ by the bound on
+the complex unit ball and fixed-dimensional norm
+equivalence. Expand it in the chosen orthonormal
+basis and use Cauchy--Schwarz. This gives
+$H(u)\ge c\min(1,\sqrt k\,\delta)^{2D}$.
+The pilot-based polynomial $H$ does not require
+knowing the actual $x$.
+
+On the remaining preparations estimate $H(u)$
+without bias by expanding in real monomials.
+For a monomial of degree $l\le2D$, multiply
+the corresponding coordinates of $l$ separate
+scaled sample means centered at $\widehat x$,
+using disjoint batches of comparable size. Reuse
+the same $2D$ batches across different monomials.
+Conditional on the pilot and frames each factor
+has mean the corresponding coordinate of $u$.
+All the required unconditional moments are bounded
+since the scaled pilot and batch errors have
+bounded moments. Thus the real statistic has
+uniformly bounded second moment under both laws
+and expectation difference at least
+$c\min(1,\sqrt k\,\delta)^{2D}$. Applying
+Cauchy--Schwarz after writing $P_1-P_2$ as the
+product of the sum and difference of their
+square roots proves the lemma.
+\end{proof}
+
+\subsection{One layer has a strict power saving}\label{onelayer}
+
+\begin{theorem}[One disjoint layer]\label{single}
+If each of the two known circuits consists of
+one layer of disjoint gates of arity at most $q$
+on a product input, then for $\Delta_{\rm in}>0$
+the first order is $O_q(1)$ and fixed confidence
+costs at most
+\[
+           O_{q,\lambda}\big(
+                  N^{1-1/(2d_q)}/\Delta_{\rm in}^2\big).
+\]
+The two partitions into blocks may differ.
+
+There is no uniform positive saving in the exponent
+over all fixed arities. For every fixed $\epsilon>0$
+there is a fixed arity and a family of one-layer
+pairs at fixed positive noisy orbit gap that need
+$\Omega_\lambda(N^{1-\epsilon})$ copies. These
+one-layer examples have product cuts.
+\end{theorem}
+
+\begin{proof}
+The candidates are products of pure states on
+partitions $\mathcal A,\mathcal B$ into blocks
+of at most $q$ sites, counting singletons.
+On each block of either partition compare the two
+pre-noise marginal orbits, with Pauli-vector gap
+$\delta_i$. A block from $\mathcal A$ is pure
+under the first hypothesis and a product over
+the nonempty intersections $A\cap B$ under the
+second. The converse holds for $\mathcal B$.
+
+We have
+\begin{equation}\label{blockcompare}
+               \Delta_{\rm in}^2\le C_q\sum_i\delta_i^2 .
+\end{equation}
+For each intersection cell choose one leading
+eigenvector of the second state's marginal, and
+let $\xi$ be their pure product. Orient the first
+state independently on each $A$ to achieve its
+best local comparison with the second. Its pure
+block is then within $C_q\delta_A$ in trace
+distance of the second marginal. For a density
+at distance $e$ from a pure state its largest
+eigenvalue is at least $1-e$ by the test on that
+pure state. It is within $e$ of any leading
+eigenprojector of rank one. On $A$ the chosen
+product $\xi_A$ is such a projector, so the first
+block is within $2C_q\delta_A$ of $\xi_A$.
+
+On each $B$ the second pure block is within
+$C_q\delta_B$ of some product over the intersection
+cells, using the best orientation for this local
+comparison alone. By contractivity on each cell and
+telescoping it is within $(q+1)C_q\delta_B$ of
+the product of \emph{its own} cell marginals.
+Thus it is within $2(q+1)C_q\delta_B$ of
+$\xi_B$ by the same eigenvalue argument. Combine
+the two bounds using
+$1-\prod_j(1-e_j^2)\le\sum_j e_j^2$ for the
+squared pure trace distances of products and then
+the triangle inequality through $\xi$.
+This proves \eqref{blockcompare}, including
+degenerate leading eigenvalues.
+
+Hence some block has positive gap. Lemma~\ref{power}
+already gives a first distinction at bounded order,
+taking retention one and then using invertibility.
+For fixed confidence color the blocks by overlap
+of backward cones in either circuit. Choose a color
+retaining at least a constant times $\Delta_{\rm in}^2$
+in the sum of squared gaps. In that color the local
+experiments are independent, including their
+Haar rotations. If some $\sqrt k\,\delta_i$
+exceeds a sufficiently large constant, ordinary
+tomography on that block suffices at the desired
+target, comparing with the two orbits.
+Otherwise the product root affinity of the
+classical measurements from Lemma~\ref{power}
+is at most
+\[
+   \exp\left(-c\sum_i(k\delta_i^2)^{2d_q}\right)
+   \le \exp\left(-c'\frac{(k\Delta_{\rm in}^2)^{2d_q}}
+                                  {N^{2d_q-1}}\right).
+\]
+The first constant absorbs the threshold just used,
+and the second inequality is Jensen using at
+most $2N$ blocks. A large enough constant in
+the sample size proves the upper bound.
+
+\paragraph{No arity-independent power saving.}
+Fix a large integer $m\ge2$ and take $B$ identical
+blocks, each a fixed-size copy of the encoded
+construction of Section~\ref{general} on $m$
+controls with equations $2t_j-t_{j+1}=0$
+for $0\le j<m-1$. Use $h$ on the first bit and
+probability $1/B$ on the last bit, all other
+bits fair. Each entire block can be prepared
+by a single gate of arity depending only on $m$.
+A gate's amplitudes here may vary with $B$.
+
+Within a block the angular errors of \eqref{dual}
+have sum weighted by $2^j$ equal to $\pi$ modulo
+$2\pi$. Thus $E_0\ge \pi^2/(\sum_j4^j/p_j)
+\ge c_m/B$ by Cauchy--Schwarz. By
+Proposition~\ref{integerprop} and multiplication
+of fidelity across the blocks the full noisy
+orbits have a fixed positive gap at each fixed
+$\lambda$. But to see the sign, the diagonal
+subgroup requires at least one block with absolute
+last count difference at least
+$K=3\cdot2^{m-1}$. On $k$ preparations discard
+words with at least $K$ occurrences of the last
+bit in any single block. Their mass is at most
+\[
+           B\Pr\{\Bin(k,1/B)\ge K\}
+                      \le B\left(\frac{e k}{K B}\right)^K ,
+\]
+where $\Bin$ denotes a binomial variable.
+The retained parts have identical averages, so
+\eqref{gentlerare} bounds trace distance by twice
+the square root of this probability bound.
+A fixed advantage requires
+$\Omega_m(B^{1-1/K})$ copies. Since $N=\Theta_m(B)$,
+choose $m$ with $1/K\le\epsilon$.
+\end{proof}
+
+A one-layer circuit with a fixed finite gate and
+input alphabet is simpler still. If the orbits
+differ then \eqref{blockcompare} gives a block
+whose positive gap comes from a finite set.
+Bounded samples suffice even for fixed confidence.
+Thus both the available amplitudes and the number
+of overlapping preparation layers affect the
+worst order.
+
+\subsection{The sharp one-layer result for pairs}\label{q2}
+
+For arity two the power can be determined exactly.
+This case uses the Schmidt spectrum, as in the
+bipartite reductions of \cite{chen} and quantum
+spectrum testing \cite{odonnell}.
+
+\begin{theorem}[One layer of two-qubit gates]\label{pairlaw}
+For an inequivalent pair of such preparations the
+first order is exactly two. With fixed retention,
+fixed confidence takes $O_\lambda(\sqrt N/\Delta_{\rm in}^2)$
+copies, and for every $0<\eta\le1$ there are
+examples with $\Delta_\lambda\asymp_\lambda
+\Delta_{\rm in}\asymp\eta$ requiring
+$\Omega(\sqrt N/\eta^2)$ copies.
+\end{theorem}
+
+\begin{proof}
+For each edge of the union of the two matchings
+record the Schmidt angle in $[0,\pi/4]$ of each
+candidate on it, using angle zero for an absent
+edge. A present pair is equivalent to
+$\cos\theta\ket{00}+\sin\theta\ket{11}$. Write
+$d_e$ for the absolute difference of the two
+angles. Then $\Delta_{\rm in}^2\le C\sum_e d_e^2$.
+Match common pairs in Schmidt bases, and on the
+other sites compare each candidate to a product of
+its best single-site factors. These product states
+can be aligned. Use the triangle inequality and
+the squared pure product estimate from
+Theorem~\ref{single}. If an entangled edge is
+absent from the other matching, its reduction
+under the other candidate either is mixed because
+at least one endpoint is entangled elsewhere,
+or is a product of pure one-site states.
+In the first case compare edge purities. In
+the second compare one-site purities. A difference
+on common pairs is detected by one-site purities
+as well. Swaps measure these on two copies before
+noise and we can invert the noise for exact tests.
+One copy is always maximally mixed after averaging.
+
+For fixed confidence use the Bloch vectors $x,y$
+and the Pauli correlation matrix $T$ of the edge.
+For a pure pair the lengths of $x$ and of
+$T-xy^{\mathsf T}$ in Euclidean coordinates are
+\[
+          \cos 2\theta,\qquad
+          \sin 2\theta\sqrt{2+\sin^2 2\theta}.
+\]
+Indeed in Schmidt bases $T$ has diagonal entries
+$\sin2\theta,-\sin2\theta,1$.
+For any product reduction the second length is
+zero even if its factors are mixed. Thus for
+each edge at least one of the vectors has lengths
+$r,r'$ differing by at least $c d_e$: use the
+second for absent edges, and on common edges use
+the chord length on the unit quarter-circle.
+
+Estimate that vector without bias by bounded
+Pauli measurements, inverting noise and using
+separate copies for the two means in the product.
+Take the inner product of two independent
+sample-average estimates. Its mean is $r^2$ and
+variance at most $C_\lambda(r^2/k+1/k^2)$ by
+expansion, also conditional on the actual frames.
+With $P,Q$ the two outcome laws, subtract the
+midpoint of the two means before applying
+Cauchy--Schwarz to their difference. We obtain
+\[
+   1-\sum_y\sqrt{P(y)Q(y)}
+        \ge c_\lambda\min\left(1,
+          \frac{(r^2-r'^2)^2}{(r^2+r'^2)/k+1/k^2}\right)
+        \ge c'_\lambda\min(1,k^2 d_e^4).
+\]
+For the last inequality use $r+r'\ge |r-r'|$,
+splitting at $(r+r')^2=1/k$. If any
+$\sqrt k\,d_e$ is large, local vector estimation
+already succeeds with the required confidence.
+Otherwise use independent colors and Jensen as in
+Theorem~\ref{single} to obtain the stated order.
+
+\paragraph{Lower bound at a maximally entangled pair.}
+Take $B=\lfloor N/2\rfloor$ independent pairs of
+angle $\pi/4$ under the first label and
+$\pi/4-\eta/(4\sqrt B)$ under the second. The
+input distance upper bound follows by the product
+calculation. The one-site Bloch length change after
+noise is $\lambda\sin(\eta/(2\sqrt B))$, so
+Lemma~\ref{reverse} gives the required lower bound
+on $\Delta_\lambda$.
+
+We may prove the copy lower bound before noise.
+The experiment on a pair with independent Haar
+frames on its two sides can be simulated from the
+Haar-averaged copies of one of its one-site marginal
+states. We recall why \cite{chen}. Decompose
+the $k$ copies on each side under the unitary
+and permutation actions by Schur--Weyl duality.
+The joint pure tensor lies in the invariant
+space of simultaneous permutations. The two
+permutation labels therefore agree, and the two
+permutation representations occupy the unique
+invariant line for that label, by self-duality
+and Schur's lemma. Averaging the two unitary
+actions removes cross terms and leaves their
+representation spaces maximally mixed independently.
+Thus measuring the label on one marginal and
+preparing the fixed conditional joint state
+simulates the full average.
+
+For one marginal compare the maximally mixed
+reference on $k$ copies with $\tau$, the averaged
+copies of a qubit of Bloch length
+$r=\sin(\eta/(2\sqrt B))$. Taking two independent
+uniform directions gives
+\[
+          2^k\tr\tau^2
+             =\tfrac12\int_{-1}^1(1+r^2 z)^k\,\dd z
+             \le e^{k^2r^4/2},
+\]
+since their dot product is uniform on $[-1,1]$,
+and by the bounded exponential moment estimate.
+This quantity multiplies across pairs and is one
+plus the squared Hilbert--Schmidt distance weighted
+by the inverse scalar reference. Cauchy--Schwarz
+bounds joint trace distance by
+$\tfrac12\sqrt{\exp(C k^2\eta^4/B)-1}$, also after
+the simulations. A fixed advantage needs the
+claimed number of copies.
+\end{proof}
+
+\subsection{Without a circuit restriction}\label{unrestricted}
+
+For comparison the preceding polynomial separation
+argument also quantifies the first order on
+arbitrarily close orbits without any preparation
+assumption.
+
+\begin{proposition}[Unrestricted first order without a gap]\label{antihad}
+Over arbitrary inequivalent pure states of $N$
+qubits with no uniform separation requirement, the
+largest first order is $\exp(\Theta(N\ln N))$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{polysep} with $s=N$ to the
+entire Pauli vector. The Haar average of the
+squared modulus of its polynomial vanishes on
+one orbit and is positive on the other by
+continuity. Each term has degree at most $2d_N$
+in single-copy expectations, hence a witness
+uses at most that many copies. This is
+$\exp(O(N\ln N))$.
+
+For the converse use the theorem of Alon and
+V\~u \cite{alon}: some invertible $a$ by $a$
+zero-one matrix $B$ has an inverse entry of
+absolute value $a^{(1/2+o(1))a}$. Take
+$a=\lfloor N/2\rfloor$ and let $e_j$ select
+that column of $B^{-1}$. Use as binary words
+the zero vector, the columns of $B$ and $e_j$.
+They are distinct for large $a$, since otherwise
+the inverse column would have norm one.
+Repeat each coordinate twice and append a
+zero bit if needed. Use a coherent superposition
+with positive amplitudes and total mass above
+$1/2$ on the zero word. Change only the phase
+of $e_j$, by an irrational multiple of $2\pi$,
+to form the other candidate.
+
+All one-site densities are diagonal with nonzero
+poles and identical for the two states, since
+distinct words have distance at least two.
+Any equivalence must therefore use diagonal
+rotations. The zero word fixes the global phase.
+Let $\theta$ be the sum of the two site phases
+per repeated coordinate, in turns. Fixing the
+phases of the $B$ columns requires
+$B^{\mathsf T}\theta\in\mathbb Z^a$, hence
+$\theta$ is rational and cannot effect the desired
+phase on $e_j$. Yet a sign-sensitive entry after
+averaging diagonal rotations requires count
+differences $v,t$ with $Bv+t e_j=0$ and $t\ne0$.
+Its largest count difference is at least the
+indicated inverse entry in absolute value.
+This proves the lower order.
+\end{proof}
+
+The absence of a gap assumption is essential.
+For arbitrary states at fixed input separation
+without noise, the much smaller worst order
+$\Theta(N\ln N)$ for both first distinction and
+reliable decision is treated in the companion
+\cite{access}. The inverse-matrix example and
+Corollary~\ref{exponential} concern exact
+detection on possibly very close orbits.
 
 \section{Learning a shallow state from noisy preparations}\label{tomography}
 
@@ -1876,18 +4533,59 @@ words, 512 dual combinations and 1,024 detecting
 integer lifts, including the exchange corrections.
 It also tests nine Dicke raising matrix elements
 and the six exchange coefficients. These are small
-examples of the algebra. The large codes in
-Lemma~\ref{exist} are justified by the counting
+examples of the algebra. The large code in
+Lemma~\ref{exist} is justified by the counting
 proof.
 \item Verify the conditional marginal and
 off-diagonal identities of Lemma~\ref{conelemma}
 on 156 output sites in real circuits and the
 pairwise divergence control for nine noisy matching
 examples. The positive smoothing kernel is tested on
-84 scalar inputs by direct Fourier counts. These
+84 scalar inputs by direct Fourier counts, and the
+linear trace-distance estimate is checked on 56
+products of Bernoulli laws. The arithmetic comparison
+uses 350 maximal minors, 25 primitive kernel projections
+and 119 volume comparisons after adjoining integer
+vectors.
+\item Test the finite orientation argument on 52 nonzero
+sign projections and 240 permutations with a finite
+choice of three entries. Check the transport of complex
+transverse vectors on 1,554 rational rotation walks
+and 777 combinations of closed walks.
+\item After testing 96 explicit conflicting paths or
+cycles, exhaust all signed simple graphs on four
+vertices with nonempty terminal sets, using two possible
+transported lines. For each of 10,935 cases independently
+minimize the half-integral cover and maximize the
+half-integral packing. Check the occurrence counts,
+8,838 promotions and consistency on the remaining
+components. In 693 cases the chosen optimum uses
+more than one distinct packed pattern.
+\item Repeat the small code test without the
+root parity constraint, with 4,096 words, 2,048
+odd-root lifts and 256 dual combinations.
+Minimize the continuous angular cost exactly
+on every quadratic piece in 144 one-row examples,
+checking both sides of \eqref{weighteddual}.
+For the Walsh construction compute 1,364 transfer
+Gram entries and 272 finite sign averages. In
+sizes $4,16,64,256$ explicit quadratic signs on
+the binary addresses give lifts of the all-odd
+pattern of heights $2,4,8,16$ respectively.
+The final-layer energy bound certifies that
+these heights are minimal for that pattern.
+\item Check 9,330 patterns of repeated records,
+the connector and rail cut calculations and
+144 instances of centering a polynomial test on
+a pilot. In the one-layer pairing problem compare
+100 finite spin sums with the direct integral
+of the squared likelihood ratio.
+\end{itemize}
+The reverse Minkowski theorem, the half-integral
+walk theorem and the inverse-entry estimate of
+Alon and V\~u are external mathematical inputs. These
 finite calculations give no independent
 proof of the all-circuit or asymptotic statements.
-\end{itemize}
 
 \paragraph{Scope of the proposed results.}
 We use existing local invariant methods
@@ -1906,12 +4604,12 @@ a first exact distinction together with a worst-case
 reliability cost, and the sample price of losing
 the wiring diagram under physical noise.
 
-At least three questions remain. Is linear cost
-attainable with a fixed finite gate set and constant
-separated orbits on a line? What is the greatest
-possible \emph{first} distinguishing order at
-constant separation in bounded depth? Can one
-efficiently select and decode the two sparse codes
+Several questions remain. What is the worst cost
+for fixed gates without the nonzero pole assumption?
+Can one attain the polarized fixed-alphabet upper
+order on a line? How large an advantage is guaranteed at a
+fixed multiple of the first distinguishing order? Can one
+efficiently select and decode the sparse code and map
 with comparable simultaneous bounds? The examples
 prove a gap across every cut of the pure inputs.
 The gap is not a claim of genuine multipartite
@@ -1924,13 +4622,23 @@ direction in \cite{lab} supplied the motivating
 noisy-ring example, integer-count methods and the
 questions about stronger physical restrictions.
 ChatGPT/Codex developed the shallow circuits, the
-oriented permutation, the two-code construction,
-the light-cone comparison and the proofs and replay
-in this note. The results are proposed written
+oriented permutation, the sparse-code construction,
+the light-cone comparison, the lattice and transport
+arguments and the proofs and replay in this note.
+Claude Fable 5.2 challenged the circuit construction
+and a summary of the lattice estimate, observed
+that a second code could be dropped and proposed
+the weighted binary formula in
+Lemma~\ref{roundcost}. A partial later response
+on the rotation argument prompted the separate
+multiplicity and reconstruction lemmas, the
+azimuth count and the question answered in
+Section~\ref{torsion}. The external walk theorem
+was checked against the paper by ChatGPT/Codex.
+Neither model reading covers the full final note. The results are proposed written
 arguments with finite checks. Expert review,
 priority and full formal verification remain open.
 
-\clearpage
 \begin{thebibliography}{99}
 \small\raggedright
 \setlength{\itemsep}{2pt}
@@ -1971,5 +4679,27 @@ IRE Trans. Inf. Theory 8, 21--28 (1962).
 \bibitem{musco} C. Musco, C. Musco, L. Rosenblatt and A. V. Singh.
 \href{https://arxiv.org/abs/2408.12385}{\emph{Sharper bounds for Chebyshev moment matching, with applications}}.
 arXiv 2408.12385.
+\bibitem{reversemin} O. Regev and N. Stephens-Davidowitz.
+\href{https://arxiv.org/abs/1611.05979}{\emph{A reverse Minkowski theorem}}.
+\href{https://annals.math.princeton.edu/2024/199-1/p01}{Ann. Math. 199, 1--49 (2024)}.
+Theorem number as in the arXiv version.
+\bibitem{iwata} Y. Iwata, Y. Yamaguchi and Y. Yoshida.
+\href{https://arxiv.org/abs/1704.02700}{\emph{0/1/all CSPs, half-integral $A$-path packing, and linear-time FPT algorithms}}.
+arXiv 1704.02700, Section 2.2 and Theorem 2.
+\bibitem{chen} K. Chen, Q. Wang and Z. Zhang.
+\href{https://arxiv.org/abs/2404.04599}{\emph{Local test for unitarily invariant properties of bipartite quantum states}}.
+arXiv 2404.04599.
+\bibitem{odonnell} R. O'Donnell and J. Wright.
+\href{https://arxiv.org/abs/1501.05028}{\emph{Quantum spectrum testing}}.
+arXiv 1501.05028.
+\bibitem{milne} J. S. Milne.
+\href{https://www.jmilne.org/math/CourseNotes/AG.pdf}{\emph{Algebraic Geometry}}, Chapter 9.
+Course notes on constructible sets and images.
+\bibitem{alon} N. Alon and V. H. V\~u.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{\emph{Anti-Hadamard matrices, coin weighing, threshold gates and indecomposable hypergraphs}}.
+J. Combin. Theory Ser. A 79, 133--160 (1997).
+\bibitem{access} W. Nilsson with ChatGPT/Codex.
+\emph{Copies, missing qubits and changing frames}.
+Research note in this collection, \texttt{access.pdf}.
 \end{thebibliography}
 \end{document}
