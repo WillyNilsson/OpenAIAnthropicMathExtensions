@@ -1,0 +1,149 @@
+{
+  "checked_utc": "2026-12-14T04:14:22.727385Z",
+  "strict_compile_exit": 0,
+  "audit_exit": 0,
+  "scope": "Actual Inventory nonleaf sufficiency, exact criterion and manuscript interval endpoint. All imported project declarations including private/generated declarations recursively audited. No combined fresh replay claimed.",
+  "source_sha256": "daf6718fa21e9d0dd0aa58dd567d8e024479a4f259ac0dcd6c264fd22ce82fbf",
+  "statements": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafSufficiency",
+      "name": "Extensions.NonleafSufficiency.sufficient",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K : Finset J} {p : \u2115},\n  I.Realized K p \u2192\n    2 * p \u2264 (Extensions.NonleafPacking.helperResources I).card \u2192\n      (\u2200 t \u2208 I.T,\n          p \u2264\n            (Extensions.NonleafPacking.helperResources I).card -\n              (Extensions.NonleafPacking.forcedResources I t).card) \u2192\n        Extensions.NonleafPacking.ProperRealized I K p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafSufficiency",
+      "name": "Extensions.NonleafSufficiency.eliminate_leaf_with_high_degree",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    \u2200 {j k : J},\n      j \u2208 H \u2192\n        k \u2208 H \u2192\n          Extensions.NonleafPacking.helperDegree I Z j = 1 \u2192\n            3 \u2264 Extensions.NonleafPacking.helperDegree I Z k \u2192\n              \u2203 Q,\n                Extensions.NonleafPacking.Selection I K H Q \u2227\n                  Finset.image Prod.fst Q = Finset.image Prod.fst Z \u2227\n                    Extensions.NonleafPacking.totalHelperDegree I H Q =\n                        Extensions.NonleafPacking.totalHelperDegree I H Z \u2227\n                      (Extensions.NonleafPacking.helperLeaves I H Q).card + 1 =\n                        (Extensions.NonleafPacking.helperLeaves I H Z).card"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafSufficiency",
+      "name": "Extensions.NonleafSufficiency.insert_unused_spoke",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    H \u2286 K \u2192\n      \u2200 {j : J},\n        j \u2208 H \u2192\n          \u2200 {e : E},\n            e \u2208 Extensions.NonleafPacking.helperResources I \u2192\n              e \u2209 Finset.image Prod.fst Z \u2192\n                \u2200 {t : V},\n                  t \u2208 I.support e \u2192\n                    \u00acExtensions.NonleafSufficiency.spokeTo I Z j t \u2192\n                      \u2203 Q,\n                        Extensions.NonleafPacking.Selection I K H Q \u2227\n                          Extensions.NonleafPacking.totalHelperDegree I H Q =\n                            Extensions.NonleafPacking.totalHelperDegree I H Z + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafSufficiency",
+      "name": "Extensions.NonleafSufficiency.proper_iff",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K : Finset J} {p : \u2115},\n  Extensions.NonleafPacking.ProperRealized I K p \u2194\n    I.Realized K p \u2227\n      2 * p \u2264 (Extensions.NonleafPacking.helperResources I).card \u2227\n        \u2200 t \u2208 I.T,\n          p \u2264\n            (Extensions.NonleafPacking.helperResources I).card -\n              (Extensions.NonleafPacking.forcedResources I t).card"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafSufficiency",
+      "name": "Extensions.NonleafSufficiency.nonleaf_interval",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K : Finset J},\n  I.Ordinary K.card \u2192\n    \u2203 P,\n      Extensions.Partition.Best (I.score K.card) P I.T \u2227\n        \u2203 t \u2208 I.T,\n          (\u2200 u \u2208 I.T,\n              (Extensions.NonleafPacking.forcedResources I u).card \u2264\n                (Extensions.NonleafPacking.forcedResources I t).card) \u2227\n            \u2203\n              L \u2264\n                min (I.maxUse K.card P)\n                  (min ((Extensions.NonleafPacking.helperResources I).card / 2)\n                    ((Extensions.NonleafPacking.helperResources I).card -\n                      (Extensions.NonleafPacking.forcedResources I t).card)),\n              (\u2200 (p : \u2115), I.Realized K p \u2194 L \u2264 p \u2227 p \u2264 I.maxUse K.card P) \u2227\n                \u2200 (p : \u2115),\n                  Extensions.NonleafPacking.ProperRealized I K p \u2194\n                    L \u2264 p \u2227\n                      p \u2264\n                        min (I.maxUse K.card P)\n                          (min ((Extensions.NonleafPacking.helperResources I).card / 2)\n                            ((Extensions.NonleafPacking.helperResources I).card -\n                              (Extensions.NonleafPacking.forcedResources I t).card))"
+    }
+  ],
+  "imported_public_count": 106,
+  "new_public_count": 5,
+  "audit_program": "import Lean\nimport Extensions.NonleafSufficiency\n\n/-! Inspect the environment loaded from the compiled project. Run separately\nfrom the proofs. No status is inferred by searching the log for proof names. -/\n\nopen Lean Elab Command\n\nrun_cmd do\n  let env \u2190 getEnv\n  let mut count := 0\n  for mod in env.header.moduleNames, data in env.header.moduleData do\n    if !(`Extensions).isPrefixOf mod then continue\n    for name in data.constNames do\n      let some info := env.find? name | throwError \"Cannot inspect {name}\"\n      if let .axiomInfo _ := info then throwError \"Local axiom {name}\"\n      let axs \u2190 collectAxioms name\n      for ax in axs do\n        unless [`propext, `Classical.choice, `Quot.sound].contains ax do\n          throwError \"Disallowed dependency {ax} in {name}\"\n      unless info.isTheorem do continue\n      -- All projections and generated simplification lemmas were audited\n      -- above. They do not count as authored theorem statements.\n      if env.isProjectionFn name || name.isInternal || isPrivateName name then continue\n      if isReservedName env name then continue\n      -- A Prop-valued inductive can export a recursor as a theorem.\n      -- Its dependencies have already passed the same audit above.\n      if let .str parent \"brecOn\" := name then\n        if let some (.inductInfo _) := env.find? parent then continue\n      if let .str parent \"congr_simp\" := name then\n        if env.contains parent then continue\n      -- Lean generates constructor injectivity and size lemmas for data\n      -- structures. Keep the dependency audit, omit only those derived rows.\n      if let .str parent suffix := name then\n        if suffix \u2208 [\"inj\", \"injEq\", \"sizeOf_spec\"] then\n          if let some (.ctorInfo _) := env.find? parent then continue\n      let typ \u2190 liftTermElabM do\n        let fmt \u2190 Meta.ppExpr info.type\n        return fmt.pretty 100\n      let row := Json.mkObj [\n        (\"module\", toJson mod.toString),\n        (\"name\", toJson name.toString),\n        (\"statement\", toJson typ),\n        (\"axioms\", toJson ((axs.map Name.toString).qsort (\u00b7 < \u00b7)))]\n      IO.println (\"AUDIT \" ++ row.compress)\n      count := count + 1\n  if count == 0 then throwError \"No public theorem found\"\n  IO.println s!\"TOTAL {count}\"\n",
+  "schema": 1,
+  "base_commit": "a6014acdbc0edc22ef93d6293f35abd6c4e23632",
+  "source_commit": "2ac2945777c55d8d9cae77f4815e9af16627f3c2",
+  "publication_status": "local checked source; supervised publication and combined fresh replay pending",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "autoImplicit": false,
+  "warningAsError": true,
+  "threads": 1,
+  "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "audit_log_sha256": "1b95d6290347937ae43a284ae234628367d2bc921ee55a6b7ab10a4de5484c79",
+  "dependency_source_sha256": {
+    "Extensions/Certificate.lean": "96de0b8a08345ad1ee386f3dc19e03f378705d2e23c0126d3db9239a25daac23",
+    "Extensions/Components.lean": "ddcc41a40dc7148cfa7ceb77321a62af6869f206502f82d1e163a5b531f763b7",
+    "Extensions/NonleafPacking.lean": "6f7fef27fef9a6c82e290bfb49c02ebaf2c580612a848e9832efd7ffd196f304",
+    "Extensions/NonleafSufficiency.lean": "daf6718fa21e9d0dd0aa58dd567d8e024479a4f259ac0dcd6c264fd22ce82fbf",
+    "Extensions/NonleafTransfers.lean": "6054a9161ca462f3bec04a04ec6dac2abb956837dc914a2bc0e647aad7024b40",
+    "Extensions/Packing.lean": "d27215715fba912d69eb1879e2d37a0054c16914596672cd099d4ece6e5e1189",
+    "Extensions/Partition.lean": "de5bcfcfc194f380de148191da3eae2b680f1174e56cdb9a38d6aa061f20f0a8",
+    "Extensions/Representatives.lean": "0b84e5c893fa7c3b2d97ba9d08f8369151bc363eab3ac0b36ef691227fcf4537",
+    "Extensions/RootFlow.lean": "3fea7ee5ec5af3a398f877b253815621aadf8ee86c3047a694878711ff484d7a",
+    "Extensions/TreeCounts.lean": "d400022c167233db2e287059a291a86ed7da7500d231b0693a82945f9d2c9b6a",
+    "Extensions/TreeExchange.lean": "c541cc64309f7ccacec84ce06bb116302b2850a3a30750bc15887a5039fcca43",
+    "Extensions/TreeOrientation.lean": "8714ef51415f3d72e7d85d8719d1005f5243bf34a5249277fc5c19555b89a26d"
+  },
+  "commands": [
+    "LEAN_NUM_THREADS=1 lean -DautoImplicit=false -DwarningAsError=true -o .lake/build/lib/lean/Extensions/NonleafSufficiency.olean -i .lake/build/lib/lean/Extensions/NonleafSufficiency.ilean Extensions/NonleafSufficiency.lean",
+    "LEAN_NUM_THREADS=1 lean -DautoImplicit=false -DwarningAsError=true build/NonleafSufficiencyAudit.lean"
+  ],
+  "environment": "LEAN_PATH contains this isolated copied build cache followed by the unchanged pinned package build directories. The dependency cache is read-only. Audit imports the newly emitted object.",
+  "ai_source_review": {
+    "reviewer": "OpenAI ChatGPT channel workstream",
+    "scope": "Actual forced-resource replacement, neighbor preservation, maximality, forced/nonforced count contradiction, exact criterion and nonleaf interval; singleton terminals and zero demand.",
+    "finding": "No conceptual or theorem-domain defect found; source review, distinct from compiled evidence.",
+    "independent_human_review": false
+  },
+  "previous_checkpoint": {
+    "checked_utc": "2026-12-14T04:00:47Z",
+    "strict_compile_exit": 0,
+    "audit_exit": 0,
+    "scope": "Bounded helper-containing transfer and exact degree/leaf-cardinality change, not full nonleaf sufficiency. All imported project declarations including private/generated declarations recursively audited.",
+    "source_sha256": "c6bd2e63c2fc4a36de3afb50de21ae1d73b07c0c7f02088b00c5f5768e8a5053",
+    "statements": [
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Extensions.NonleafSufficiency",
+        "name": "Extensions.NonleafSufficiency.eliminate_leaf_with_high_degree",
+        "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    \u2200 {j k : J},\n      j \u2208 H \u2192\n        k \u2208 H \u2192\n          Extensions.NonleafPacking.helperDegree I Z j = 1 \u2192\n            3 \u2264 Extensions.NonleafPacking.helperDegree I Z k \u2192\n              \u2203 Q,\n                Extensions.NonleafPacking.Selection I K H Q \u2227\n                  Finset.image Prod.fst Q = Finset.image Prod.fst Z \u2227\n                    Extensions.NonleafPacking.totalHelperDegree I H Q =\n                        Extensions.NonleafPacking.totalHelperDegree I H Z \u2227\n                      (Extensions.NonleafPacking.helperLeaves I H Q).card + 1 =\n                        (Extensions.NonleafPacking.helperLeaves I H Z).card"
+      }
+    ],
+    "imported_public_count": 102,
+    "new_public_count": 1,
+    "schema": 1,
+    "base_commit": "a6014acdbc0edc22ef93d6293f35abd6c4e23632",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "autoImplicit": false,
+    "warningAsError": true,
+    "threads": 1,
+    "audit_program": "import Lean\nimport Extensions.NonleafSufficiency\n\n/-! Inspect the environment loaded from the compiled project. Run separately\nfrom the proofs. No status is inferred by searching the log for proof names. -/\n\nopen Lean Elab Command\n\nrun_cmd do\n  let env \u2190 getEnv\n  let mut count := 0\n  for mod in env.header.moduleNames, data in env.header.moduleData do\n    if !(`Extensions).isPrefixOf mod then continue\n    for name in data.constNames do\n      let some info := env.find? name | throwError \"Cannot inspect {name}\"\n      if let .axiomInfo _ := info then throwError \"Local axiom {name}\"\n      let axs \u2190 collectAxioms name\n      for ax in axs do\n        unless [`propext, `Classical.choice, `Quot.sound].contains ax do\n          throwError \"Disallowed dependency {ax} in {name}\"\n      unless info.isTheorem do continue\n      -- All projections and generated simplification lemmas were audited\n      -- above. They do not count as authored theorem statements.\n      if env.isProjectionFn name || name.isInternal || isPrivateName name then continue\n      if isReservedName env name then continue\n      -- A Prop-valued inductive can export a recursor as a theorem.\n      -- Its dependencies have already passed the same audit above.\n      if let .str parent \"brecOn\" := name then\n        if let some (.inductInfo _) := env.find? parent then continue\n      if let .str parent \"congr_simp\" := name then\n        if env.contains parent then continue\n      -- Lean generates constructor injectivity and size lemmas for data\n      -- structures. Keep the dependency audit, omit only those derived rows.\n      if let .str parent suffix := name then\n        if suffix \u2208 [\"inj\", \"injEq\", \"sizeOf_spec\"] then\n          if let some (.ctorInfo _) := env.find? parent then continue\n      let typ \u2190 liftTermElabM do\n        let fmt \u2190 Meta.ppExpr info.type\n        return fmt.pretty 100\n      let row := Json.mkObj [\n        (\"module\", toJson mod.toString),\n        (\"name\", toJson name.toString),\n        (\"statement\", toJson typ),\n        (\"axioms\", toJson ((axs.map Name.toString).qsort (\u00b7 < \u00b7)))]\n      IO.println (\"AUDIT \" ++ row.compress)\n      count := count + 1\n  if count == 0 then throwError \"No public theorem found\"\n  IO.println s!\"TOTAL {count}\"\n",
+    "remaining": [
+      "Unused helper resources must be forced to the leaf neighbor.",
+      "Every slot must use a forced spoke to that neighbor; flexible replacement must contradict maximality.",
+      "Final nonleaf sufficiency composition and combined fresh replay."
+    ],
+    "source_commit": "d202ebb62fd687e450888406f1d4fb6a686b6400",
+    "publication_status": "local checkpoint; not independently published by this workstream"
+  },
+  "remaining": [
+    "Parent-owned registration and combined fresh replay of the five new statements.",
+    "Physical GHZ/key realization, operational converses and asymptotic claims are outside this finite Inventory theorem."
+  ],
+  "coordination": {
+    "metadata_and_history": "passed with current-main validator",
+    "full_gate": "not passed: conservative lexical comment match only",
+    "match": {
+      "path": "Extensions/NonleafSufficiency.lean",
+      "line": 462,
+      "token": "admit",
+      "context": "English docstring verb, not a proof placeholder or axiom"
+    },
+    "integration_action": "Parent replaces this docstring word with allow, records the textual delta and both source hashes, then strictly compiles/audits/replays the resulting integration source."
+  }
+}

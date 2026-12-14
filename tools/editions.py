@@ -38,7 +38,7 @@ MAX_COST = r.WINDOW*r.INPUT_PRICE + REVIEW_OUTPUT*r.OUTPUT_PRICE
 # default JSON serialization used by the transport, including Unicode escaping.
 # Keep substantial headroom below the separately reserved input window; the
 # model, token limits, actual-usage checks, receipts and financial caps stay fixed.
-MAX_MATERIAL_BYTES = 512_000
+MAX_MATERIAL_BYTES = 544_000
 MAX_REQUEST_BYTES = 600_000
 # Each known request is rounded up to whole cents with a further ten-cent margin.
 BUFFER = 100_000

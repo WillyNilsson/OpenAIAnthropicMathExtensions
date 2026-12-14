@@ -77,8 +77,8 @@ Bell-pair conjecture of Pollock, Wang and Chitambar. One
 projective measurement attains twice the smaller of the two
 least marginal eigenvalues. At most two positive outcomes
 are not already maximally entangled. Lean checks the ensemble
-optimization and the sharp count. For a classical table on a common
-finite square alphabet, the formal graph optimum now uses complete
+optimization and the sharp count. For a classical table on arbitrary
+finite nonempty terminal alphabets, the formal graph optimum now uses complete
 helper instruments on any finite purification and the spectral entropy
 of actual branch densities, without supplied Schmidt data. Finite
 matrix Kraus refinement is also checked. For many copies, losing a
@@ -499,12 +499,26 @@ purification of the diagonal state on a common square terminal alphabet.
 The score domain explicitly uses finite complete helper realizations
 of pure output branches.
 
-Unequal terminal alphabet padding of that final score domain,
-outcome-dependent output padding, adaptive LOCC reduction, comparison
+The module \texttt{RectangularHelper} now extends the final optimum to
+arbitrary finite nonempty terminal alphabets $A,B$. It embeds both in
+$A\oplus B$ using actual local isometries and proves intrinsic
+reduced-density entropy invariance, including added zero eigenvalues.
+The complete helper score sets agree in both directions. On restriction,
+zero mean density outside the rectangle confines every positive-weight
+branch to the original alphabet; zero-weight vectors are replaced by
+normalized product vectors without changing the score. A complete
+instrument is constructed on the original purification and helper space.
+The stable-set graph costs on the original rectangular occupied support
+are also equal to their padded counterparts. Consequently
+\texttt{RectangularHelper.\allowbreak graph\_entropy\_assistance}
+gives the attained finite physical optimum without supplied Schmidt data
+or an equal-dimension assumption. The formal entropies use natural logs.
+
+The equality of score sets need not preserve a particular instrument
+or its number of outcomes; null completion outcomes are allowed.
+Outcome-dependent output padding, adaptive LOCC reduction, comparison
 of mixed coarse-outcome scores and asymptotic results remain outside
 these formal statements.
-Padding cannot add nonzero outcomes on a zero row or column because
-the mean squared coefficients there vanish.
 
 \Needspace{6\baselineskip}
 \section{Separate helpers and the cost of a Bell target}\label{ops}
@@ -3318,6 +3332,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-group-core}{\textbf{The block threshold for strictly positive tables.}} \texttt{Grouping.\allowbreak{}choose\_\allowbreak{}sizes}. For each prescribed size greater than one there are integer dimensions with the required power inequalities. For every tensor power a rectangle bounds all uniform flows before the threshold. An explicit feasible flow after it has row weight linear in the large entry. The table units are unnormalized.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-schmidt-representation}{\textbf{Schmidt representation from actual finite coefficient matrices.}} \texttt{SchmidtRepresentation.\allowbreak{}ensemble}. For every finite square complex coefficient matrix, construct two orthonormal local bases and the nonnegative square roots of the actual Gram eigenvalues, including zero singular values and the zero matrix, with exact coefficient reconstruction. Derive normalized Schmidt data for every normalized vector and a common full Schmidt index for finite ensembles. No supplied Schmidt decomposition is assumed. The common finite terminal alphabet is explicit; unequal-alphabet padding, adaptive LOCC and asymptotic rates remain separate interfaces. The separately registered intrinsic entropy bridge composes this representation with actual density spectra. This formalizes standard finite-dimensional linear algebra; no novelty is claimed.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-intrinsic-helper-entropy}{\textbf{Actual reduced-density entropy and attained finite helper optimum.}} \texttt{SchmidtEntropy.\allowbreak{}graph\_\allowbreak{}entropy\_\allowbreak{}assistance}. The actual left reduced density of any finite bipartite coefficient vector is identified with the partial trace, proved positive, and proved to have trace equal to the vector squared norm. Spectral entropy is defined from the actual characteristic-polynomial root multiset and proved equal to the real Hermitian eigenvalue formula. For arbitrary finite local spaces and a finite Schmidt index, entropy of the actual reduced density equals Shannon entropy of the squared Schmidt coefficients, including zeros and unequal dimensions. For a common nonempty finite local alphabet D, any finite purification of a normalized diagonal density has an attained finite helper score optimum defined using normalized actual branch vectors and their intrinsic reduced-density entropy; it equals the least stable-set graph-entropy cost, equal to the row/column price optimum by the existing bridge. No supplied Schmidt decomposition or entropy representation is a premise of this final score theorem. The final stateScores theorem still uses D x D; unequal-alphabet padding of the final score domain is not proved here. The allowed instruments are explicit finite complete helper realizations of normalized pure output vectors with null completion outcomes. No arbitrary adaptive LOCC reduction, finite adaptive-LOCC flow/fidelity optimum, mixed coarse-outcome objective comparison, or asymptotic operational theorem is established. This uses the standard spectral definition of von Neumann entropy; it does not assert an unproved equality with an unrelated library API.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-rectangular-helper-entropy}{\textbf{Intrinsic finite helper optimum on unequal terminal alphabets.}} \texttt{RectangularHelper.\allowbreak{}graph\_\allowbreak{}entropy\_\allowbreak{}assistance}. For arbitrary nonempty finite terminal alphabets A and B, any nonnegative normalized diagonal table p on A x B, and any actual finite purification on helper H, the greatest finite intrinsic entropy score from normalized pure branches realized by complete helper instruments equals the least stable-set graph-entropy cost on the original rectangular occupied support. Actual local isometries into A plus B preserve reduced-density entropy; score and graph-cost sets are equal before and after padding. Positive-weight branches have no amplitudes outside the rectangle, and zero-weight vectors are normalized by a harmless product-state replacement. The original helper space and purification are retained, but instrument identity and outcome count are not asserted to be preserved; RealizesFrom allows additional null completion outcomes. No adaptive LOCC, mixed-outcome objective, success/fidelity flow or asymptotic conclusion is claimed.
 \par\textbf{Partially formalized.} Operational Bell assistance for arbitrary two-qubit purifications. An arbitrarily large relative gain at any chosen group size.
 \par\textbf{Written proof.} Graph entropy is the rate with separate helpers. Powers of the Schmidt probabilities and finite fidelity. A single-table strong converse exponent. The success exponent with restricted feedback. Exact success and fidelity with an orthogonal purifier. When a pure terminal pair suffices for every ensemble. Three states indistinguishable by any one laboratory. Unbounded rate gap at identical spectra. The correction for large helper blocks. Trace distance and root fidelity at the dimension limit. The dimension transition for square tables. An operational meaning for G-concurrence of assistance.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.

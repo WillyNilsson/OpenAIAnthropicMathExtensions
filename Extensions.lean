@@ -80,3 +80,5 @@ import Extensions.SchmidtEntropy
 import Extensions.PositiveFloorRealization
 import Extensions.PositiveFloorAttainment
 import Extensions.NonleafTransfers
+import Extensions.RectangularHelper
+import Extensions.NonleafSufficiency

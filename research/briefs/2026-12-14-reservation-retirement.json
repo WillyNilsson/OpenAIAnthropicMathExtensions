@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "2026-12-14-reservation-retirement",
+  "task": "2026-12-14-reservation-retirement",
+  "title": "Retiring stale reservations after a completed scope expansion",
+  "owner": "ChatGPT: integration review under Willy Nilsson direction",
+  "question": "Retire stale remote reservations when canonical completed scope expands without changing task identity.",
+  "result_kind": "implementation",
+  "summary": "The reservation resolver now retires an older remote copy when canonical main has one terminal record with unchanged id, owner, branch, base and paper identity, a timestamp at least as recent, and effective scopes covering every original scope. Coverage is directional and respects path segments and implicit own-summary paths. Extra completed scope is allowed; narrowing, disjoint paths, changed identities, newer work, ambiguous canonical copies and malformed comparison inputs stay visible. All 61 coordination tests pass. Replaying the actual preflight retires all three stale positive-floor copies after its documented seven-to-nine-path expansion, without changing historical task paths. The supervisor integrated the patch and all 146 combined tests passed. PR10 records the final release gates and main integration.",
+  "reusable": [
+    "Directional containment permits legitimate scope expansion while preserving all older reserved work and the implicit own-summary path."
+  ],
+  "needs": [
+    "Check fetched main and current handoffs before taking over a task; the reservation system remains advisory."
+  ],
+  "limits": "Advisory reservation retirement only, not full remote-schema validation or a distributed lock. No mathematical source or proof claim changes; the final hosted release gate remains separate.",
+  "evidence": "Source checkpoint e043869fb4ddc76a511dc09595117d6cfae58bf9. The 61-test coordination suite exited 0, and the exact supplied preflight reproduced active 3/retired 0 before versus active 0/retired 3 after. The parent independently reviewed the bounded source diff. Source hashes: {\"tests/test_coordination.py\": \"b65dd9a25247670dcf1e2d73dd0ff22492a0d20628e3e7561eb1bcf83982fbd6\", \"tools/coordination.py\": \"ca9269c3a90bfbe76d126cbc04cbcfdeb71367ca0638385d9e058f8c2f4e1483\"}. The exact integrated implementation is publicly pinned at 541a743b3f9d58a6625316fd867a72f1c60e1efe.",
+  "build_scope": "Python coordination tooling: 61 focused tests and 146 integrated tests passed. The unchanged 88 Lean proof inputs retain their recorded combined verification; no new mathematical result is inferred.",
+  "branch": "fix/2026-12-14-reservation-retirement",
+  "source_commit": "541a743b3f9d58a6625316fd867a72f1c60e1efe",
+  "updated_utc": "2026-12-14T05:21:25Z",
+  "sources": [
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tools/coordination.py",
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tests/test_coordination.py",
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/10"
+  ],
+  "connections": []
+}
