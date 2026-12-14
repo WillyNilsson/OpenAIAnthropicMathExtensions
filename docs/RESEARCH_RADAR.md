@@ -8,7 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json) | ready | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-asymptotic-bridge` | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
+| [2026-12-14-bell-strong-converse](../research/tasks/2026-12-14-bell-strong-converse.json) | active | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-strong-converse` | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
 ## Results, reusable ideas and requests
@@ -17,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | ongoing | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | machine-verified | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
@@ -59,11 +60,35 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-bell-strong-converse"></a>
+
+## Bell exponential strong converse from the operational cost
+
+**ongoing** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T19:53:57Z
+
+Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve.
+
+The two other Lean workstreams were checked before this reservation: four-laboratory label construction/lower bounds and repetition covariance/tensor theory remain separate. This task will investigate a direct exponential-tilting proof of the formation strong converse from the verified mean-constrained finite infimum. The prospective route uses uniform-law mixing, interior continuity, a two-case count-tail bound and the actual quantum measurement reduction. It could remove potential theory from the strong-converse dependency chain. No new formal theorem or completed proof is asserted at this starting checkpoint. The remaining explicit analytic curve and positive-polynomial approximation are separate obligations.
+
+**Reusable:** Read the source and reservation before selecting a related task.
+
+**Needs / next question:** Derive and compile a finite exponential output test bound and its actual CP/TP/PPT global-trace-distance strong converse below the operational cost, including endpoint cases. Audit theorem types and axioms, replay the combined root cleanly, review manuscript correspondence and literature, and publish source-pinned evidence preserving the two Lean specialists and the unproved analytic curve.
+
+**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+
+**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `formalize/2026-12-14-bell-strong-converse` · **Source:** `5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f) · [Editable summary](../research/briefs/2026-12-14-bell-strong-converse.json)
+
 <a id="brief-2026-12-14-bell-asymptotic-bridge"></a>
 
 ## Bell tensor powers, asymptotic rates and filtering
 
-**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T18:30:05.050626Z
+**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T19:52:00Z
 
 Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists.
 

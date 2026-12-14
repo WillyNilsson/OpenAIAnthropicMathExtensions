@@ -29,7 +29,8 @@ A central claim can remain written while many supporting declarations compile. A
 
 | Task | Owner | State | Scope |
 |---|---|---|---|
-| [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json) | ChatGPT: Bell continuation under Willy Nilsson | ready | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
+| [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json) | ChatGPT: Bell continuation under Willy Nilsson | completed | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
+| [2026-12-14-bell-strong-converse](../research/tasks/2026-12-14-bell-strong-converse.json) | ChatGPT: Bell continuation under Willy Nilsson | active | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [2026-12-14-bell-transition](../research/tasks/2026-12-14-bell-transition.json) | Codex, quantum networks and cut fluctuations, directed by Willy Nilsson | completed | Hand off the completed Bell and transition manuscript changes from before the coordination merge without altering the supervisor's branch. |
 | [2026-12-14-channel-boundary](../research/tasks/2026-12-14-channel-boundary.json) | ChatGPT-channel-completion | completed | Complete general finite-channel output support and optimality, then the rational likelihood-law converse. |
 | [2026-12-14-channel-zero](../research/tasks/2026-12-14-channel-zero.json) | ChatGPT: channel formalization | completed | Prove actual channel capacity attainment, optimal-output uniqueness and the zero-capacity endpoint. |
