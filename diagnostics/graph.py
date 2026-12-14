@@ -656,10 +656,30 @@ def rank_boundary():
     return dict(targets=checks,types=blocks,full=str(p),near=str(c))
 
 
+def delayed_gains():
+    """Unnormalized capacities use rational q >= 2, clearing its denominator."""
+    trials=[Fraction(j,4) for j in range(8,72)]+[Fraction(j) for j in (20,100,1000,10**6)]
+    for q in trials:
+        u,v=q.numerator,q.denominator
+        table=[[v if i<2 and j<2 else u for j in range(3)] for i in range(3)]
+        one=flow_test(table,3)
+        w=list(product(range(3),repeat=2))
+        edges=[(i,9+j,table[a][c]*table[b][d])
+               for i,(a,b) in enumerate(w) for j,(c,d) in enumerate(w)]
+        two=weighted_flow([1]*9,[1]*9,edges,9,(4*v+5*u)**2)
+        check(one==12/(5*q+4) and two==48*(q+1)/(5*q+4)**2,"corner flows")
+        check(two/one**2==(q+1)/3,"fixed-size unbounded ratio")
+    # Integer test of the size threshold, independent of logarithm evaluation.
+    for m in range(2,102):
+        d=next(d for d in range(2,4*m) if 2*(d-1)**(m-1)>d**(m-1))
+        check(2*(d-1)**m<=d**m,"threshold witness")
+    return {"rational_flows":len(trials),"sizes":100}
+
+
 def run():
     return dict(capacities=entropy_checks(),scaling=scaling_test(),flows=flow_suite(),
                 replacement=auxiliary_example(),feedback=feedback_threshold(),boundary=rank_boundary(),
-                merged=merged_tables(),
+                merged=merged_tables(),delayed=delayed_gains(),
                 diagonal_qubits=rational_qubits(),pattern_gaps=spectrum_gap_checks())
 
 

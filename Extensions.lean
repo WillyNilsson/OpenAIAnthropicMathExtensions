@@ -26,6 +26,7 @@ import Extensions.Fields
 import Extensions.Filter
 import Extensions.Frame
 import Extensions.Gap
+import Extensions.Grouping
 import Extensions.HelperBasis
 import Extensions.HelperPair
 import Extensions.HelperSpectrum
@@ -70,3 +71,8 @@ import Extensions.InstrumentRefinement
 import Extensions.PurificationTransport
 import Extensions.ChannelBoundary
 import Extensions.ChannelPolytope
+import Extensions.SchmidtRepresentation
+import Extensions.PositiveFloor
+import Extensions.TreeExchange
+import Extensions.NonleafPacking
+import Extensions.SchmidtEntropy

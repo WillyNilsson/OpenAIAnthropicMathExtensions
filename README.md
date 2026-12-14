@@ -1,5 +1,7 @@
 # OpenAI Anthropic Math Extensions
 
+**Research workstreams:** read [AGENTS.md](AGENTS.md) before editing and consult the [shared research overview](docs/RESEARCH_RADAR.md). Publish current work and completion summaries through isolated branches and PRs.
+
 [![Research checks](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml/badge.svg)](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml) · [Theorem registry](docs/theorems.md) · [Numerical results](research/expected.json) · [Release manifest](papers/manifest.json) · [Reading list](docs/reading.md) · [Reviewer inputs](docs/referee.md)
 
 Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
@@ -14,7 +16,7 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 | Start work without colliding with another thread | [Agent instructions](AGENTS.md), [contribution checklist](CONTRIBUTING.md) and [task reservations](research/tasks) |
 | Check what Lean actually proves | [Compiled theorem types and axiom scope](docs/theorems.md) |
 | Identify a previously submitted edition | [Immutable publication ledger](research/publications.json) and [release checklist](docs/RELEASE_CHECKLIST.md) |
-| Inspect criticisms and current corrections | [Current supervisor integration](supervision/2026-12-14/omega/INTEGRATION.md), [initial survey](supervision/2026-12-14/OVERVIEW.md) and [editorial changes](supervision/2026-12-14/omega/EDITORIAL_REVIEW.md) |
+| Inspect criticisms and current corrections | [Current supervisor integration](supervision/2026-12-14/main-integration/INTEGRATION.md), [initial survey](supervision/2026-12-14/OVERVIEW.md) and [earlier editorial changes](supervision/2026-12-14/omega/EDITORIAL_REVIEW.md) |
 
 The manuscripts below are working research editions. A newer working proof or PDF does not retroactively change the source submitted to a venue. Claim groups labelled `lean`, `partial`, `written` and `conditional` remain separate, and their counts are not percentages of a paper's mathematical completeness.
 
@@ -38,6 +40,12 @@ Before a new task, run `python3 tools/coordination.py preflight --fetch`. Before
 
 The [separate Lean project](research/entropy-fluctuation-rigidity/formal) includes its required quantum data-processing and strong-subadditivity proof sources. The [completed verification run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49184969795) rebuilt 110 project and vendored modules, recursively audited 1,197 declarations and completed a fresh kernel replay. The [claim registry](research/entropy-fluctuation-rigidity/formal/CLAIMS.json) identifies 61 principal declarations in 19 groups; the [verification record](research/entropy-fluctuation-rigidity/VERIFICATION.md) specifies their hypotheses and remaining manuscript-only scope.
 
+### At any chosen group size, the relative gain can be arbitrarily large
+
+For a three-by-three table, give weight 1 to the upper-left two-by-two corner and q to the other five cells, then normalize. With two copies and a full-size Bell target, one joint helper improves the success probability by exactly **(q + 1)/3** over separate helpers for every q ≥ 2. At q = 299 the factor is 100. Both probabilities are small. The example is a relative gain in exact success.
+
+For every m ≥ 2 there is a strictly positive table where merging all m copies can beat every proper grouping by an arbitrarily large factor. [Lean checks the threshold dimensions, cut bound and feasible flows](Extensions/Grouping.lean). [The derivation in Section 8](papers/graph.pdf) uses the written full-rank conversion theorem. It also shows why the gain can disappear when the requested rank falls slightly.
+
 ### What a purifying helper can do
 
 [**Graph entropy and entanglement of assistance**](papers/graph.pdf) gives a formula for the largest average entanglement obtainable from a classical joint distribution held in a pure quantum state with a helper. Regard each occupied cell as an edge between its row and column. Distribute a total budget of one among the rows and columns. A cell of combined price `x` costs `−log₂(x)` bits. The smallest mean cost is the entropy of the graph connecting **disjoint** edges.
@@ -45,7 +53,7 @@ The [separate Lean project](research/entropy-fluctuation-rigidity/formal) includ
 Two numerical predictions in [DiVincenzo et al. (1998), Eq. 20 and Appendix A](https://arxiv.org/pdf/quant-ph/9803033#page=6) follow from the formula. For their uniform three-cell example the one-copy answer is **2/3 of a bit**. The two-copy optimum with one helper is **1.5506102952… bits**. The proof gives the upper bound as well as an optimal ensemble. The [Lean theorem](docs/theorems.md#claim-star-values) checks the symbolic entropy in [their Eq. 29](https://arxiv.org/pdf/quant-ph/9803033#page=10) against the optimum. The transcription was checked by reading the original. We make no priority claim.
 
 - [Formal graph entropy equality](Extensions/StarGraph.lean) and [the price formula](Extensions/StarFactor.lean) for a probability table on any finite nonempty square, with [the domain of finite complex ensembles](Extensions/StarMeasure.lean) and [the two earlier examples](Extensions/StarExamples.lean). The formal expressions use natural logarithms. Divide by the natural logarithm of two for bits.
-- [Concrete helper instruments](Extensions/HelperMeasurement.lean) realize these finite ensembles on the canonical purification, including zero-support outcomes, Born probabilities and the density update with an arbitrary finite ancillary register. The physical score equals the graph entropy for supplied Schmidt data. General Schmidt existence, arbitrary-purification equivalence, higher-rank refinement and asymptotic protocols remain separate obligations; see the [scope correspondence](docs/formalization/HelperMeasurement.md).
+- [Concrete helper instruments](Extensions/HelperMeasurement.lean), [arbitrary-purification transport](Extensions/PurificationTransport.lean) and [matrix Kraus refinement](Extensions/InstrumentRefinement.lean) include zero-support outcomes, actual branch vectors, Born probabilities and exact density updates. [Schmidt representation](Extensions/SchmidtRepresentation.lean) and the [intrinsic entropy bridge](Extensions/SchmidtEntropy.lean) now connect the attained finite helper optimum to actual branch densities, without supplied Schmidt data, on a common finite square terminal alphabet. Unequal-space score padding, adaptive LOCC, mixed-outcome objective comparisons and asymptotic protocols retain separate obligations; see the [scope correspondence](docs/formalization/SchmidtEntropy.md).
 - [Price bounds](diagnostics/graph.py) for numerical work. For a table of nonnegative weights, `solve(table)` returns rational lower and upper bounds in bits. The interval stays valid without assuming convergence of the optimizer.
 - The operational proofs show how the answer changes as each helper gains access to a larger block. One separate helper per copy gives the same rate as the single-copy formula even with adaptive LOCC. Grouping all copies at one helper gives the minimum terminal entropy.
 
@@ -67,7 +75,7 @@ The last theoretical section of [Reliability of entanglement distillation with m
 
 The proposed characterization in weak closure is that Q is nondecreasing and convex, with **Q(λt) ≤ λQ(t)** for all λ ≥ 1. For example, max(0, t + 1) is approximable and max(0, t − 1) is excluded. We take the limit in block length separately for each network before allowing the network to change. The theorem describes the curve at continuity points. Atoms need additional analysis.
 
-The construction realizes any positive definite covariance on a chain of m minimizing cuts with m − 1 helpers. Even for a single helper, however, some rank-one boundary data can only be approximated. The [Lean module](Extensions/Quantile.lean) checks the scalar shape criterion, pointwise closure and an arithmetic uniqueness step. The Gaussian and physical arguments are written proofs. The [finite diagnostics](diagnostics/assistance.py) exhaust all 73 nonempty closed cut families on three helpers.
+The construction realizes any positive definite covariance on a chain of m minimizing cuts with m − 1 helpers. For a finite source, one straight stretch of the normal quantile on the positive side forces the whole law to be attainable with a single helper. Even for a single helper, however, some rank-one boundary data can only be approximated. The [Lean module](Extensions/Quantile.lean) checks the scalar shape criterion, pointwise closure and an arithmetic uniqueness step. The Gaussian and physical arguments are written proofs. The [finite diagnostics](diagnostics/assistance.py) exhaust all 73 nonempty closed cut families on three helpers.
 
 ### General pure states
 

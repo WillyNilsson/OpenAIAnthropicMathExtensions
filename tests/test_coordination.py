@@ -449,6 +449,93 @@ class CoordinationTests(unittest.TestCase):
             paper=["example"], claim=["main"], path=["Extensions/New.lean"],
             acceptance=["Compile and audit the exact intended statement."])
 
+    def test_own_summary_is_an_implicit_reserved_path(self):
+        self.policy.update(briefs_required=True, legacy_brief_tasks=[])
+        self.write("research/coordination.json", self.policy)
+        first = self.task(); first["brief"] = first["id"]
+        second = self.task("2026-12-14-second", "research/briefs/2026-12-14-example.json")
+        second["brief"] = second["id"]
+        for task in (first, second):
+            self.write("research/tasks/" + task["id"] + ".json", task)
+            self.write("research/briefs/" + task["id"] + ".json", self.brief(task["id"]))
+        self.assert_rejected("Active path collision")
+        self.assertEqual(c.read_json(self.root / "research/tasks/2026-12-14-example.json"), first)
+        self.assertEqual(first["paths"], ["Extensions/NewProof.lean"])
+
+    def test_new_reservation_respects_existing_implicit_summary_scope(self):
+        args = self.prepare_brief_creation()
+        existing = self.task(); existing["brief"] = existing["id"]
+        self.write("research/tasks/2026-12-14-example.json", existing)
+        self.write("research/briefs/2026-12-14-example.json", self.brief())
+        args.path = ["research/briefs/2026-12-14-example.json"]
+        with self.assertRaisesRegex(ValueError, "Active local scope overlaps"):
+            c.new_task(args, self.root)
+        self.assertFalse((self.root / "research/tasks/2026-12-14-new.json").exists())
+        self.assertFalse((self.root / "research/briefs/2026-12-14-new.json").exists())
+        self.assertEqual(c.read_json(self.root / "research/briefs/2026-12-14-example.json"), self.brief())
+
+    def test_prospective_summary_is_checked_against_local_reservations(self):
+        args = self.prepare_brief_creation()
+        existing = self.task(path="research/briefs"); existing["brief"] = existing["id"]
+        self.write("research/tasks/2026-12-14-example.json", existing)
+        self.write("research/briefs/2026-12-14-example.json", self.brief())
+        with self.assertRaisesRegex(ValueError, "Active local scope overlaps"):
+            c.new_task(args, self.root)
+        self.assertFalse((self.root / "research/tasks/2026-12-14-new.json").exists())
+        self.assertFalse((self.root / "research/briefs/2026-12-14-new.json").exists())
+
+    def test_summary_scopes_are_checked_for_remote_and_prospective_tasks(self):
+        args = self.prepare_brief_creation()
+        receipt_path = self.root / ".git/research-preflight.json"
+        observed = c.read_json(receipt_path)
+        for prospective in (False, True):
+            with self.subTest(prospective=prospective):
+                remote = self.task(path="research/briefs" if prospective else "Extensions/Remote.lean")
+                remote["brief"] = remote["id"]
+                observed["remote_reservations"] = [{"ref": "origin/formalize/2026-12-14-example",
+                                                    "task": remote}]
+                self.write(".git/research-preflight.json", observed)
+                args.path = ["Extensions/New.lean"] if prospective else ["research/briefs/2026-12-14-example.json"]
+                with self.assertRaisesRegex(ValueError, "Remote scope overlaps"):
+                    c.new_task(args, self.root)
+                self.assertFalse((self.root / "research/tasks/2026-12-14-new.json").exists())
+                self.assertFalse((self.root / "research/briefs/2026-12-14-new.json").exists())
+
+    def test_partial_initial_task_write_cleans_its_owned_record(self):
+        args = self.prepare_brief_creation()
+        task_path = self.root / "research/tasks/2026-12-14-new.json"
+        original_open = Path.open
+        class FailingWriter:
+            def __init__(self, handle): self.handle = handle
+            def __enter__(self): self.handle.__enter__(); return self
+            def write(self, text):
+                self.handle.write("{"); self.handle.flush()
+                raise OSError("Simulated interrupted initial task write")
+            def __exit__(self, *exc): return self.handle.__exit__(*exc)
+        def intercepted(path, *a, **kw):
+            handle = original_open(path, *a, **kw)
+            return FailingWriter(handle) if path == task_path and a[0] == "x" else handle
+        with mock.patch.object(Path, "open", intercepted):
+            with self.assertRaisesRegex(OSError, "interrupted initial task write"):
+                c.new_task(args, self.root)
+        self.assertFalse(task_path.exists())
+        self.assertFalse((self.root / "research/briefs/2026-12-14-new.json").exists())
+
+    def test_concurrent_initial_task_is_preserved_when_exclusive_open_fails(self):
+        args = self.prepare_brief_creation()
+        task_path = self.root / "research/tasks/2026-12-14-new.json"
+        original_open = Path.open
+        def intercepted(path, *a, **kw):
+            if path == task_path and a[0] == "x":
+                with original_open(path, "w", encoding="utf-8") as handle:
+                    handle.write("Preserve the other writer's task record.")
+            return original_open(path, *a, **kw)
+        with mock.patch.object(Path, "open", intercepted):
+            with self.assertRaises(FileExistsError):
+                c.new_task(args, self.root)
+        self.assertEqual(task_path.read_text(), "Preserve the other writer's task record.")
+        self.assertFalse((self.root / "research/briefs/2026-12-14-new.json").exists())
+
     def test_failed_brief_write_cleans_only_its_owned_partial_file(self):
         args = self.prepare_brief_creation()
         brief_path = self.root / "research/briefs/2026-12-14-new.json"

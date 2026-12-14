@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-14T02:19:54Z",
+  "base_commit": "cec1c046dedc46282c6683ab47b5e2929bfcbe64",
+  "scope": "The analytic sharp floor, its complete finite equality law and actual stochastic-channel moment bridge. Rational-grid infimum and arithmetic attainment remain open. This is not a combined supervisor replay.",
+  "strict_compilation": {
+    "warningAsError": true,
+    "threads": 1,
+    "exit_code": 0,
+    "modules": [
+      "Extensions/PositiveFloor.lean"
+    ],
+    "object_emitted": true
+  },
+  "source_sha256": {
+    "Extensions/PositiveFloor.lean": "6af384cf1856c1d67bb06836eded2fc783597d6d891c4b4529c4b757a7f05fff"
+  },
+  "compiled_axiom_audit": {
+    "exit_code": 0,
+    "public_theorems": 3,
+    "all_private_declarations_checked": true,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_sha256": "a0fa9a713c88c97ebaa7cca62c7e6291a6bb168a96a5ee7e4b84c5a9bb76bbcf"
+  },
+  "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.channel_floor",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ)\n  (L : ℝ),\n  Extensions.Laws.Prob p →\n    (∀ (x : X), Extensions.Laws.Prob (W x)) →\n      Extensions.Laws.information p W = Extensions.Laws.capacity W →\n        0 < Extensions.Laws.capacity W →\n          (∀ (x : X), 0 < p x → ∀ (y : Y), 0 < W x y) →\n            (∀ (x : X) (y : Y),\n                0 < p x →\n                  Extensions.Laws.capacity W - Real.log (W x y / Extensions.Laws.out p W y) ≤ L) →\n              Extensions.Laws.capacity W < L ∧\n                ∃! v,\n                  0 < v ∧\n                    Extensions.PositiveFloor.envelope L v = Real.exp (Extensions.Laws.capacity W) ∧\n                      L * v ≤\n                          ∑ z,\n                            Extensions.PositiveFloor.jointMass p W z *\n                              Extensions.PositiveFloor.negativeInformation p W z ^ 2 ∧\n                        (Real.exp (Extensions.Laws.capacity W) - 1) * L ^ 2 / (Real.exp L - 1 - L) <\n                            L * v ∧\n                          (∑ z,\n                                  Extensions.PositiveFloor.jointMass p W z *\n                                    Extensions.PositiveFloor.negativeInformation p W z ^ 2 =\n                                L * v ↔\n                              ∀ (z : X × Y),\n                                0 < Extensions.PositiveFloor.jointMass p W z →\n                                  Extensions.PositiveFloor.negativeInformation p W z = -v ∨\n                                    Extensions.PositiveFloor.negativeInformation p W z = L) ∧\n                            (∑ z,\n                                  Extensions.PositiveFloor.jointMass p W z *\n                                    Extensions.PositiveFloor.negativeInformation p W z ^ 2 =\n                                L * v ↔\n                              ∀ (g : ℝ → ℝ),\n                                ∑ z,\n                                    Extensions.PositiveFloor.jointMass p W z *\n                                      g (Extensions.PositiveFloor.negativeInformation p W z) =\n                                  (v * g L + L * g (-v)) / (L + v))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.moment_envelope",
+      "statement": "∀ {I : Type u_1} [inst : Fintype I] (w Y : I → ℝ) (L t : ℝ),\n  Extensions.Laws.Prob w →\n    0 < L →\n      0 ≤ t →\n        ∑ i, w i * Y i = 0 →\n          ∑ i, w i * Y i ^ 2 = L * t →\n            (∀ (i : I), 0 < w i → Y i ≤ L) →\n              ∑ i, w i * Real.exp (Y i) ≤ Extensions.PositiveFloor.envelope L t ∧\n                (∑ i, w i * Real.exp (Y i) = Extensions.PositiveFloor.envelope L t ↔\n                  ∀ (i : I), 0 < w i → Y i = -t ∨ Y i = L)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.sharp_floor",
+      "statement": "∀ {I : Type u_1} [inst : Fintype I] (w Y : I → ℝ) (L B : ℝ),\n  Extensions.Laws.Prob w →\n    ∑ i, w i * Y i = 0 →\n      ∑ i, w i * Real.exp (Y i) = B →\n        1 < B →\n          (∀ (i : I), 0 < w i → Y i ≤ L) →\n            Real.log B < L ∧\n              ∃! v,\n                0 < v ∧\n                  Extensions.PositiveFloor.envelope L v = B ∧\n                    L * v ≤ ∑ i, w i * Y i ^ 2 ∧\n                      (B - 1) * L ^ 2 / (Real.exp L - 1 - L) < L * v ∧\n                        (∑ i, w i * Y i ^ 2 = L * v ↔ ∀ (i : I), 0 < w i → Y i = -v ∨ Y i = L) ∧\n                          (∑ i, w i * Y i ^ 2 = L * v ↔\n                            ∀ (g : ℝ → ℝ), ∑ i, w i * g (Y i) = (v * g L + L * g (-v)) / (L + v))"
+    }
+  ],
+  "combined_fresh_replay": {
+    "status": "pending",
+    "note": "The supervisor must replay this new module with the current source union before publication-status upgrade."
+  },
+  "remaining": [
+    "Rational-grid approximation realizing the sharp infimum in the specified rational channel class.",
+    "Necessary and sufficient arithmetic conditions for exact rational-channel attainment."
+  ],
+  "review": {
+    "kind": "AI source review",
+    "reviewer": "ChatGPT integration_and_queue_review agent",
+    "scope": "Monotonicity identity, explicit IVT bracket, actual-channel moment transfer and written rational-grid plan; no independent human review claimed."
+  }
+}

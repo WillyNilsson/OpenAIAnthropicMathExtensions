@@ -27,11 +27,12 @@ jobs:
       - name: Check current research records and immutable history
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_BRANCH: ${{ github.head_ref || (github.ref_type == 'branch' && github.ref_name) || '' }}
         run: |
           if [[ -n "$BASE_SHA" && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]; then
-            python3 tools/coordination.py check --base "$BASE_SHA"
+            python3 tools/coordination.py check --base "$BASE_SHA" --branch "$HEAD_BRANCH"
           else
-            python3 tools/coordination.py check
+            python3 tools/coordination.py check --branch "$HEAD_BRANCH"
           fi
       - name: Check generated portfolio and formalization queue
         run: python3 tools/coordination.py dashboard --check

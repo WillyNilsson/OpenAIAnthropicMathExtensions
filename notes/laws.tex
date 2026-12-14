@@ -17,8 +17,10 @@ attainment, uniqueness of the output and the complete optimality
 certificate for general finite channels, including zero transition
 entries and unused output columns. The rational likelihood-law
 hypothesis retains an explicitly rational optimal output.
-A sharp bound quantifies the cost of excluding tiny likelihood
-ratios. We also give a conditional decision procedure for polynomial
+Inverting a classical moment bound quantifies the cost of excluding tiny
+likelihood ratios. Lean proves its analytic bound and exact equality law for the
+actual channel distribution; rational approximation and arithmetic
+attainment retain separate written proofs. We also give a conditional decision procedure for polynomial
 relations between the extremal variances of rational channels.
 \end{abstract}
 
@@ -298,6 +300,11 @@ In this subsection let $X=\ln(R/B)$ and $V_e=\mathbb E X^2$ at
 an optimal input, so $V_e=(\ln 2)^2 V$. If every row in the
 support is positive, $\mathbb E e^{-X}=B$ and $\mathbb E X=0$.
 A lower bound on $X$ therefore constrains how small $V_e$ can be.
+The scalar envelope and its two-point equality law are classical:
+they are Bennett's moment bound, explicitly stated in
+Seneta and Weber \cite[Corollary~1(i), Eq.~(5), p.~415]{senetaweber}.
+The proposition applies its inverse to channel information and combines
+it with rational likelihood-law realization and arithmetic attainment.
 
 \begin{proposition}[Sharp lower envelope]\label{sharp}
 Assume $B>1$ and $-X\le L$ almost surely, with all support rows
@@ -323,12 +330,20 @@ The function $F_L$ increases strictly from one to $e^L$ as $v$
 runs from zero to infinity. Its derivative has the sign of
 $e^{L+v}-1-L-v$.
 
-We give the exponential moment argument explicitly, in the spirit
-of Hoeffding's bounds \cite{hoeffding}. Let $Y=-X$ and
-$t=V_e/L>0$. The quadratic agreeing with $e^y$ at $L$ and tangent
-at $-t$ is an upper bound on $(-\infty,L]$, with equality only at
-the interpolation nodes. Indeed the remainder has the sign of
-$(y-L)(y+t)^2$ by the Hermite interpolation remainder formula.
+We give a proof of the classical exponential moment bound adapted to
+the formalization. Let $Y=-X$ and
+$t=V_e/L>0$. Put $g(x)=\int_0^1(1-s)e^{sx}\,ds$. This is strictly
+increasing and satisfies $e^x=1+x+x^2g(x)$, including at zero.
+The quadratic
+\[
+ Q(y)=e^{-t}\bigl(1+(y+t)+g(L+t)(y+t)^2\bigr)
+\]
+has the exact gap
+\[
+ Q(y)-e^y=e^{-t}\bigl(g(L+t)-g(y+t)\bigr)(y+t)^2.
+\]
+It therefore bounds $e^y$ on $(-\infty,L]$, with equality exactly
+at $y=-t$ or $y=L$.
 The expectation of the quadratic is determined by the first two
 moments. Evaluate it at the mean-zero law on $\{L,-t\}$, which
 has the same variance. This yields $B\le F_L(t)$ and the equality
@@ -357,12 +372,20 @@ The variances therefore tend to $Lv$.
 
 At exact equality, both values of $R$ are rational in the specified
 class. The law also has rational masses. Indeed every optimal input
-is a mixture of rational vertices and every vertex used in this
-mixture must have the same two-point law, since its support is
+is a mixture of a finite rational generating family and every
+contributing generator must have the same two-point law, since its support is
 contained in the two points and the mean is fixed. This forces
 $v/L$ rational. Conversely the three arithmetic conditions make the
 law realizable by Theorem~\ref{laws}.
 \end{proof}
+
+The three declarations in \texttt{PositiveFloor} prove the analytic
+moment envelope, unique root, strict comparison and complete equality
+law against every real test function. The actual-channel theorem
+derives output positivity, centering and the exponential moment from
+the joint channel law, allowing zero prior rows. Positivity is required
+on every active row. The rational-grid approximation and arithmetic
+characterization of exact attainment remain written arguments.
 
 For instance, take $B=5/4$ and $L=\ln2$. Then $v=\ln2$ and the
 second row type of the five-output witness, used alone with its
@@ -566,9 +589,11 @@ transcendence hypothesis. The three declarations in
 construction, exact likelihood-law mixtures against every real test
 function, and the converse realization, including strict positivity.
 They do not require arbitrary optimal inputs to be rational and do
-not identify the chosen generators as vertices. The sharp variance
-floor, dimension construction and arithmetic applications retain
-their separate written arguments.
+not identify the chosen generators as vertices. \texttt{PositiveFloor}
+proves the sharp analytic variance floor for actual channels and its
+full equality law. The rational approximation and arithmetic attainment
+parts of that proposition, the dimension construction and the later
+arithmetic applications retain their separate written arguments.
 
 The diagnostic reconstructs both small channel matrices and checks
 26 mixtures of their input laws. Independently of \eqref{balance},
@@ -602,10 +627,10 @@ guarantee for the common-denominator construction.
 \href{https://doi.org/10.1109/TIT.2010.2043769}{Channel coding rate
 in the finite blocklength regime}, IEEE Trans. Inform. Theory 56
 (2010), 2307--2359.
-\bibitem{hoeffding} W. Hoeffding,
-\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability
-inequalities for sums of bounded random variables},
-J. Amer. Statist. Assoc. 58 (1963), 13--30.
+\bibitem{senetaweber} E. Seneta and N. C. Weber,
+\href{https://doi.org/10.1017/S144678870001884X}{Attainable bounds
+for expectations}, J. Austral. Math. Soc. Ser. A 33 (1982), 411--420.
+Corollary~1(i) states the moment bound and attributes it to Bennett (1962).
 \bibitem{liang} X.-B. Liang,
 \href{https://doi.org/10.1109/TIT.2007.915703}{An algebraic, analytic,
 and algorithmic investigation on the capacity and capacity-achieving

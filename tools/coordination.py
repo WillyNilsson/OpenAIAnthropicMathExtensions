@@ -96,6 +96,17 @@ def overlaps(left, right):
     return a == b or a.startswith(b + "/") or b.startswith(a + "/")
 
 
+def reservation_scopes(item):
+    """Include a task's own summary without rewriting its historical paths."""
+    scopes = [valid_path(path) for path in item.get("paths", [])]
+    brief = item.get("brief")
+    if brief is not None:
+        require(isinstance(brief, str) and (SLUG.fullmatch(brief) or TASK_ID.fullmatch(brief)),
+                f"Invalid task brief identity: {brief!r}")
+        scopes.append("research/briefs/" + brief + ".json")
+    return list(dict.fromkeys(scopes))
+
+
 def nonempty(value, label):
     require(isinstance(value, str) and len(value.strip()) >= 12, f"Explain {label}")
 
@@ -167,6 +178,7 @@ def validate_tasks(root, registry, policy):
         require(paths and len(paths) == len(set(paths)), f"Task needs unique path scopes: {key}")
         for name in paths:
             valid_path(name)
+        reservation_scopes(item)
         acceptance = item.get("acceptance", [])
         require(acceptance and all(isinstance(x, str) and len(x.strip()) >= 12 for x in acceptance),
                 f"Task needs concrete acceptance criteria: {key}")
@@ -186,7 +198,8 @@ def validate_tasks(root, registry, policy):
         for b in tasks[i + 1:]:
             if b["status"] not in OPEN_STATES:
                 continue
-            shared = sorted({p for p in a["paths"] for q in b["paths"] if overlaps(p, q)})
+            shared = sorted({p for p in reservation_scopes(a) for q in reservation_scopes(b)
+                             if overlaps(p, q)})
             require(not shared, f"Active path collision: {a['id']} / {b['id']}: {shared}")
     return tasks
 
@@ -534,8 +547,7 @@ def preflight(root=ROOT, fetch=False):
                 require(task.get("status") in TASK_STATES, "Invalid remote task status")
                 utc(task["updated_utc"])
                 require(task.get("paths"), "Remote task has no path scope")
-                for scope in task["paths"]:
-                    valid_path(scope)
+                reservation_scopes(task)
                 reservations.append({"ref": ref, "commit": commit, "task": task})
             except (ValueError, KeyError) as error:
                 reservations.append({"ref": ref, "commit": commit, "invalid_record": path, "error": str(error)})
@@ -565,14 +577,18 @@ def new_task(args, root=ROOT):
     age = (datetime.now(timezone.utc) - utc(observed["captured_utc"])).total_seconds()
     require(observed.get("fetched") and 0 <= age <= 900 and observed.get("head") == git(root, "rev-parse", "HEAD").stdout.strip(),
             "Preflight is stale or the local base changed; run preflight --fetch again")
+    prospective = {"paths": args.path}
+    if policy.get("briefs_required"):
+        prospective["brief"] = args.id
+    scopes = reservation_scopes(prospective)
     for item in validate_tasks(root, registry, policy):
         if item["status"] in OPEN_STATES:
-            require(not any(overlaps(a, b) for a in args.path for b in item["paths"]),
+            require(not any(overlaps(a, b) for a in scopes for b in reservation_scopes(item)),
                     f"Active local scope overlaps {item['id']}; arrange a handoff first")
     for row in observed["remote_reservations"]:
         require("invalid_record" not in row, "A remote task record is invalid; inspect the preflight report")
         item = row["task"]
-        require(not any(overlaps(a, b) for a in args.path for b in item.get("paths", [])),
+        require(not any(overlaps(a, b) for a in scopes for b in reservation_scopes(item)),
                 f"Remote scope overlaps {item.get('id')} on {row['ref']}; inspect its handoff before reserving")
     now = timestamp()
     item = {"schema": 1, "id": args.id, "branch": args.branch, "base_commit": observed["head"],
@@ -594,10 +610,12 @@ def new_task(args, root=ROOT):
                  "branch": args.branch, "source_commit": observed["head"], "updated_utc": now,
                  "sources": [policy["repository"] + "/tree/" + observed["head"]], "connections": []}
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("x", encoding="utf-8") as handle:
-        handle.write(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+    task_written = False
     brief_written = False
     try:
+        with path.open("x", encoding="utf-8") as handle:
+            task_written = True
+            handle.write(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
         if brief_path:
             brief_path.parent.mkdir(parents=True, exist_ok=True)
             with brief_path.open("x", encoding="utf-8") as handle:
@@ -606,7 +624,8 @@ def new_task(args, root=ROOT):
         current_tasks = validate_tasks(root, registry, policy)
         validate_briefs(root, current_tasks, policy)
     except Exception:
-        path.unlink()
+        if task_written:
+            path.unlink()
         if brief_written:
             brief_path.unlink()
         raise

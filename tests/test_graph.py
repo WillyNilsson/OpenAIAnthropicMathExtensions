@@ -89,3 +89,17 @@ class GraphTests(unittest.TestCase):
                 self.assertEqual(g.weighted_flow([1]*n,[1]*n,edges,k,sum(map(sum,table))),
                                  g.flow_test(table,k))
         self.assertEqual(g.word_type_comparison([[2,1],[0,1]],2,[4]),(1,1,0))
+
+    def test_delayed_gain(self):
+        self.assertEqual(g.delayed_gains(),{"rational_flows":68,"sizes":100})
+
+    def test_hundredfold_example(self):
+        from itertools import product
+        p=[[1,1,299],[1,1,299],[299,299,299]]
+        w=list(product(range(3),repeat=2))
+        edges=[(i,9+j,p[a][c]*p[b][d])
+               for i,(a,b) in enumerate(w) for j,(c,d) in enumerate(w)]
+        one=g.flow_test(p,3)
+        two=g.weighted_flow([1]*9,[1]*9,edges,9,1499**2)
+        self.assertEqual(one,Q(12,1499))
+        self.assertEqual(two,100*one**2)

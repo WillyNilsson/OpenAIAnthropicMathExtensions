@@ -77,7 +77,9 @@ shortfall must be convex and satisfy $Q(\lambda t)\le
 \lambda Q(t)$ for $\lambda\ge1$. These restrictions suffice.
 Every nonsingular Gaussian covariance can be realized on a
 chain of minimizing cuts. At rank one, arithmetic obstructions
-already occur with a single helper.
+already occur with a single helper. Any finite-source law
+whose normal quantile is affine on an open interval of
+positive arguments can itself be attained with one helper.
 
 One sequence of simultaneous helper measurements attains the
 limiting Schmidt profile. We treat nonuniform targets, the
@@ -3318,8 +3320,9 @@ Every real positive definite $(k+1)$ by $(k+1)$ matrix occurs
 as the Gram matrix of the base and increments in
 \eqref{framevar}, with exactly the prescribed minimizing cuts.
 The closure of these Gram matrices is the full positive
-semidefinite cone. The common minimum entropy and local
-dimensions are free.
+semidefinite cone. The construction chooses the common minimum
+entropy and local dimensions. These cannot in general be
+prescribed along with the covariance.
 \end{theorem}
 \begin{proof}
 First enforce the desired family with independent maximally
@@ -3694,6 +3697,74 @@ is attained by a maximally entangled pair.
 \end{proof}
 
 \Needspace{6\baselineskip}
+\subsection{When more helpers cannot change the curve}
+
+The arithmetic restriction is visible in the transition law
+itself. GPT-6.3 Astra suggested using the intersection of
+Gaussian half-spaces to detect it. In fact a straight stretch
+in only part of the curve suffices.
+
+\begin{theorem}\label{rigidcurve}
+For a fixed finite source the following are equivalent.
+\begin{enumerate}
+\item $Q(0)=0$.
+\item $Q$ is affine on some nonempty open subinterval of
+      $(0,\infty)$.
+\item $Q(t)=\max(at,bt)$ for some $a\ge b\ge0$.
+\end{enumerate}
+Every such transition law is realized with just one helper.
+For $a>b>0$ the attainable pairs are exactly the ordered
+positive slopes furnished by \eqref{tilt}. They form a
+countable dense subset of this wedge.
+\end{theorem}
+\begin{proof}
+Exclude first the identically zero maximum, for which all
+claims are immediate. Write $W=\max_i v_i\cdot g$.
+If $Q(0)=0$, then $\Pr(W\le0)\ge1/2$. Each nonzero form
+is nonpositive with probability $1/2$, so all their negative
+half-spaces coincide up to null sets. The nonzero coefficient
+vectors are positive multiples of one vector. Taking the
+greatest and least lengths, including any zero, proves
+the third statement, which implies the first two.
+
+Conversely for $x>0$ the distribution function is real
+analytic. In dimension $d$ it is
+\[
+  F(x)=\frac{x^d}{(2\pi)^{d/2}}\int_{A_1}
+                        e^{-x^2\|z\|^2/2}\,dz .
+\]
+This extends holomorphically to a neighborhood of each
+positive $x$ by a Gaussian majorant where $\Re(x^2)>0$.
+It is strictly increasing there, since the nonzero
+continuous homogeneous maximum takes every positive value
+and the Gaussian gives positive mass to open sets.
+Thus the second condition implies $F(x)=\Phi((x-c)/a)$
+on an open interval and hence on the entire positive axis,
+with $a>0$. By \eqref{tailslopes} we have $a=u$.
+In fact $Q(t)-ut\to0$ as $t\to+\infty$, since for every
+$\delta>0$ the union bound uses only finitely many tails
+and $1-\Phi(t+\delta)\le e^{-t\delta}(1-\Phi(t))$.
+Therefore $c=0$ and $F(0)=1/2$. Since $Q(t)\ge ut$,
+this gives $Q(0)=0$.
+
+For $a>b>0$ all the original fluctuation vectors are
+positively proportional, by their Gram matrix. The two
+extreme cuts might cross. Instead use the bottom minimizing
+cut $I$. For each extreme $X$, the operators on $I$ and
+$X^c$ commute. Their centered actions on the input are
+positively proportional, since a complementary observable
+has the same action there. Thus the distinct positive
+eigenvalue groups on $I$ correspond bijectively to those on
+each $X^c$, preserving their probability masses. Using the
+common bottom labels, the two extreme spectra now supply
+the two lists and weights of Proposition~\ref{twoarith}.
+This uses no joint measurement on the crossing cuts.
+The constructed one-helper law has the same two slopes,
+so it has the same maximum in distribution. The common and
+zero slopes use the special cases of that proposition.
+\end{proof}
+
+\Needspace{6\baselineskip}
 \section{Checks and limitations}
 
 The program also exhausts the 73 nonempty subfamilies of
@@ -3849,7 +3920,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
 Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
-GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and nonbinary rounding example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, recovery curve and formal proofs.
+GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame, covariance identity, two-W exponent, opposite fluctuations, flagged examples, compression test, nonbinary rounding and one-helper reduction for a centered median. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, boundary laws, shape criterion and formal proofs.
 This research note makes no claim of peer review or priority.
 \par\endgroup
 \Needspace{12\baselineskip}

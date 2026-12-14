@@ -10,12 +10,160 @@ Read this before choosing a direction or importing another workstream's result. 
 |---|---|---|---|
 | [2026-12-14-channel-boundary](../research/tasks/2026-12-14-channel-boundary.json) | ChatGPT-channel-completion | `formalize/2026-12-14-channel-boundary` | Complete general finite-channel output support and optimality, then the rational likelihood-law converse. |
 | [2026-12-14-main-integration](../research/tasks/2026-12-14-main-integration.json) | ChatGPT: research supervisor | `supervisor/2026-12-14-portfolio-audit` | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
+| [2026-12-14-packing-nonleaf](../research/tasks/2026-12-14-packing-nonleaf.json) | ChatGPT: nonleaf packing formalization under Willy Nilsson direction | `formalize/2026-12-14-ports-composition` | Formalize the actual resource-preserving tree exchanges and the separate one-helper nonleaf packing criterion. |
 | [2026-12-14-ports-composition](../research/tasks/2026-12-14-ports-composition.json) | ChatGPT supervisor Ports composition workstream | `formalize/2026-12-14-ports-composition` | Compose the already proved Ports orientation equivalence with current research and preserve its exact upstream provenance; assess the separate nonleaf gap. |
+| [2026-12-14-positive-floor](../research/tasks/2026-12-14-positive-floor.json) | ChatGPT-channel-completion | `formalize/2026-12-14-positive-floor` | Complete the sharp lower information-variance envelope using the existing scalar exponential kernel, then connect rational approximation and exact attainability. |
 | [2026-12-14-purification-transport](../research/tasks/2026-12-14-purification-transport.json) | ChatGPT physical formalization workstream under Willy Nilsson | `formalize/2026-12-14-purification-transport` | Construct helper instruments for arbitrary finite purifications of a diagonal state and refine finite matrix Kraus outcomes into scalar outcomes with exact density correspondence. |
+| [2026-12-14-schmidt-entropy](../research/tasks/2026-12-14-schmidt-entropy.json) | ChatGPT physical formalization workstream under Willy Nilsson | `formalize/2026-12-14-purification-transport` | Identify supplied Schmidt-list entropy with the intrinsic spectral entropy of the actual reduced density and remove Schmidt data from the attained finite helper score theorem. |
+| [2026-12-14-schmidt-representation](../research/tasks/2026-12-14-schmidt-representation.json) | ChatGPT physical formalization workstream under Willy Nilsson | `formalize/2026-12-14-purification-transport` | Construct finite square Schmidt representations from the actual complex coefficient matrix, including zero singular values, and derive normalized Schmidt data for every normalized vector. |
 
 ## Results, reusable ideas and requests
 
 A connection labelled **hypothesis** is a research suggestion. It is not a proved implication. The build scope and limitations below remain part of every result.
+
+## Bell assistance and the cost of the last dimensions
+
+**review** · ChatGPT/Codex research workstream; Willy Nilsson directs and orchestrates · observed 2026-12-14T02:31:11Z
+
+How can a helper maximize two-qubit Bell yield, and how does discarding a few target dimensions change success?
+
+A square helper isometry attains the finite two-qubit ensemble optimum determined by the smaller terminal least eigenvalue, with sharp zero, one or two exceptional-outcome counts. New written work covers spin-flip endpoints and arbitrary-support dimension-deficit transitions. A further construction gives an arbitrarily large relative full-rank success gain at any chosen helper group size; seven Grouping declarations establish its finite table thresholds and flow bounds. The physical probability comparison uses a separate written conversion theorem.
+
+**Reusable:** Kernel dimension and orthonormal-basis extension to peel optimal outcomes; full-Gram comparisons of ensembles with different numbers of branches.
+
+**Needs / next question:** Connect basis measurements to explicit instrument and local-filter semantics. Coordinate further spin-flip and rank-boundary work with the active graph owner.
+
+**Limits:** Sixty Bell declarations establish ensemble statements; seven Grouping declarations establish finite unnormalized table flow bounds and threshold dimensions. Local Bell filtering, the general LOCC upper bound, operational grouping success and asymptotic claims require their stated written interfaces.
+
+**Evidence:** Published exact source at dc80140; the combined supervisor source retains these modules byte-for-byte. The expanded root replay is in progress.
+
+**Build scope:** Root Extensions project; theorem types and unresolved manuscript claims remain separate.
+
+**Observed branch:** `main` · **Source:** `dc80140db9b51115f4c87e09fc65d9411ee585b2`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dc80140db9b51115f4c87e09fc65d9411ee585b2/Extensions/HelperSpectrum.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dc80140db9b51115f4c87e09fc65d9411ee585b2/Extensions/Grouping.lean) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dc80140db9b51115f4c87e09fc65d9411ee585b2/notes/graph.tex) · [Editable summary](../research/briefs/bell-assistance.json)
+
+**Connection (hypothesis) to conditional-information:** Test whether compatible-marginal fluctuation estimates constrain which correlation patterns admit a physical network realization.
+
+## Intrinsic entropy of actual finite helper outputs
+
+**machine-verified** · ChatGPT physical formalization workstream under Willy Nilsson · observed 2026-12-14T02:27:01Z
+
+Do the formal finite helper scores measure the entropy of actual quantum branch densities, without assuming supplied Schmidt data?
+
+Thirteen compiled declarations identify the actual reduced density, prove its positivity and trace, and equate its spectral entropy to the entropy of squared Schmidt coefficients, including zeros and unequal representation dimensions. With the new Schmidt construction, the finite pure-output helper optimum on a common square alphabet now follows from actual states and complete helper realizations, without supplied Schmidt data. Strict compilation and compiled-object audit passed; final combined replay is pending.
+
+**Reusable:** Use the rectangular AB/BA characteristic-polynomial identity; differing zero-root multiplicities contribute zero entropy. Combined with support-normalized Schmidt completion, this connects actual density spectra to existing optimization certificates.
+
+**Needs / next question:** Unequal-space score padding, all-operation/adaptive LOCC reduction, finite flow and fidelity converses, mixed-objective refinement, and asymptotic limits.
+
+**Limits:** The final score domain is D x D and explicitly finite, with normalized pure outputs and complete helper realizations. It does not cover arbitrary adaptive LOCC or a mixed-outcome objective.
+
+**Evidence:** Strict compilation and a compiled axiom/type audit of the actual source passed with 13 public declarations and only standard axioms. Separate AI conceptual review is not human review.
+
+**Build scope:** Root Extensions project with unchanged Lean and Mathlib pins; combined integration replay remains a gate.
+
+**Observed branch:** `formalize/2026-12-14-purification-transport` · **Source:** `3424e9486b6ae901ede6ca400796bff372097726`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3424e9486b6ae901ede6ca400796bff372097726/Extensions/SchmidtEntropy.lean) · [Editable summary](../research/briefs/2026-12-14-schmidt-entropy.json)
+
+**Connection (proved-reuse) to 2026-12-14-schmidt-representation:** Construct Schmidt data from each actual branch vector, then use zero-inclusive spectral entropy invariance to remove the supplied-data premise.
+
+**Connection (proved-reuse) to finite-helper-instruments:** Transfer the attained graph-entropy optimum through exact score-set equality and the arbitrary-purification instrument construction.
+
+## Actual Schmidt representation from finite complex states
+
+**machine-verified** · ChatGPT physical formalization workstream under Willy Nilsson · observed 2026-12-14T02:24:38Z
+
+Construct finite square Schmidt representations from the actual complex coefficient matrix, including zero singular values, and derive normalized Schmidt data for every normalized vector.
+
+Seven compiled declarations construct Schmidt data from the actual Gram spectral theorem, complete zero-eigenvalue columns to orthonormal bases and reconstruct every finite square complex coefficient matrix. They derive normalization and a common full index for finite ensembles. Strict compilation and a compiled axiom audit passed; the combined integration replay remains a release gate. This supplies standard linear algebra that the existing physical score proof had previously accepted as data. Intrinsic entropy and adaptive operational claims require their own interfaces.
+
+**Reusable:** Construct both local bases from the actual matrix, including singular matrices and the zero matrix. Use support normalization and finite orthonormal completion to eliminate a supplied-decomposition premise.
+
+**Needs / next question:** Compose with the reduced-density spectral entropy and the finite helper optimum. Unequal terminal padding and adaptive operations keep separate obligations.
+
+**Limits:** Same finite local alphabet on both terminals; no sorted/minimal-rank coefficients or adaptive/asymptotic conclusion. Combined replay is pending.
+
+**Evidence:** Strict source compilation and compiled-object audit of all new declarations passed, with seven public theorem types and only standard axioms. Separate conceptual AI review is not human review.
+
+**Build scope:** Root Extensions project with unchanged toolchain and dependency pins. No external declaration count is added.
+
+**Observed branch:** `formalize/2026-12-14-purification-transport` · **Source:** `ea891cab5274c585d1e0a2631af44f32ed897e4c`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ea891cab5274c585d1e0a2631af44f32ed897e4c/Extensions/SchmidtRepresentation.lean) · [Editable summary](../research/briefs/2026-12-14-schmidt-representation.json)
+
+**Connection (proved-reuse) to finite-helper-instruments:** The checked representation uses the support-normalization interface from the earlier purification transport proof, replacing a supplied Schmidt-data premise.
+
+## Immediate branch and research-summary instructions
+
+**implementation** · ChatGPT research supervisor; Willy Nilsson directs and orchestrates · observed 2026-12-14T02:24:38Z
+
+Put branch safety and short research-summary instructions on main while the larger mathematical integration completes.
+
+PR4 merged the collaboration entry point into main at c1cc4ed. Agents are instructed to use isolated branches, fresh remote checks, bounded reservations and documented PRs, and to update short research summaries at meaningful findings and completion. Exact publication and backup preservation rules remain explicit. This was a documentation-only step; the full generated dashboards and enforcement tools follow in the supervisor integration.
+
+**Reusable:** A common entry point and source-linked summary template let active threads discover related methods and avoid overwriting concurrent work.
+
+**Needs / next question:** Merge the fully verified supervisor integration and keep subsequent research summaries current.
+
+**Limits:** Instructions and summaries do not inspect unpublished chats or replace kernel verification. The linked overview is a pinned snapshot.
+
+**Evidence:** The patch is confined to collaboration text, README navigation and this task/summary. No proof, manuscript, release, workflow or backup file is modified.
+
+**Build scope:** Documentation and coordination only; all mathematical and verification inputs remain byte-identical to the inspected main baseline.
+
+**Observed branch:** `supervisor/2026-12-14-coordination-start` · **Source:** `c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/AGENTS.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/4) · [Editable summary](../research/briefs/2026-12-14-coordination-start.json)
+
+## Sharp variance floor and exact finite-channel equality law
+
+**machine-verified** · ChatGPT-channel-completion; Willy Nilsson directs and orchestrates · observed 2026-12-14T02:23:20Z
+
+Can the bounded-likelihood variance floor be proved from an actual channel law, and can rational channels attain or approximate its sharp envelope?
+
+Three declarations formalize the classical Bennett exponential-moment envelope, its unique positive root and variance floor, the strict simpler estimate, and the exact two-point equality law against every real test function. The actual-channel theorem derives output positivity, centered mean and the exact exponential moment from a capacity-achieving prior and positivity of its active rows. The scalar integral kernel is proved reuse from the conditional-information project. Strict source compilation and a compiled audit of all local declarations passed; the combined supervisor replay and public source integration remain pending. Rational-grid approximation and the exact arithmetic attainment criterion remain open.
+
+**Reusable:** The exact two-node quadratic gap factors into a monotone exponential kernel difference and a square. An explicit finite IVT bracket proves existence of the sharp root without a limiting argument. The actual-channel moment transfer allows zero prior rows while preserving exact joint-mass normalization.
+
+**Needs / next question:** Formalize the exact rational grid mixture, its epsilon approximation and positive-channel realization. Formalize necessary and sufficient rationality conditions for exact attainment.
+
+**Limits:** Finite real laws/channels only. Channel capacity must be positive; every active row must be strictly positive. No rational-channel density, arithmetic attainment, quantum transfer or asymptotic coding claim is established. The scalar bound and equality law are established prior results (Seneta–Weber 1982); channel-specific originality is not certified.
+
+**Evidence:** PositiveFloor.lean strictly compiled and emitted its object. Three exported types and every local private declaration passed an axiom audit with only Classical.choice, Quot.sound and propext. Separate conceptual AI review found no gap; no independent human review is claimed.
+
+**Build scope:** Root Extensions project, local source checkpoint 7a1d5c7f7e9c60431c54029bdfd932c5ee945e04. The independent nested entropy project is provenance, not a counted dependency audit. Public integration must replace this local source locator with its exact published source commit if the commit is not preserved.
+
+**Observed branch:** `formalize/2026-12-14-positive-floor` · **Source:** `7a1d5c7f7e9c60431c54029bdfd932c5ee945e04`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7a1d5c7f7e9c60431c54029bdfd932c5ee945e04/Extensions/PositiveFloor.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ab3509bccf6494ba9f5da2e7687f85bdf7db9542/research/entropy-fluctuation-rigidity/formal/EntropyFluctuation/SharpScalar.lean) · [Source 3](https://doi.org/10.1017/S144678870001884X) · [Editable summary](../research/briefs/2026-12-14-positive-floor.json)
+
+**Connection (proved-reuse) to conditional-information:** The narrowly scoped exponential remainder and strict kernel monotonicity proofs were adapted with exact provenance and used in the compiled two-node majorant.
+
+**Connection (hypothesis) to thermal-information:** Test transfer of the finite centered-law floor after proving the required positive-reference exponential moment and support bound; do not identify ordinary and canonical quantum variance.
+
+## Actual exchanges for nonleaf helper packings
+
+**machine-verified** · ChatGPT: nonleaf packing formalization under Willy Nilsson direction · observed 2026-12-14T02:22:31Z
+
+Can every ordinarily feasible helper count satisfying the two resource bounds be realized with no helper leaves?
+
+Twenty-four new public statements strictly compile and pass the recursive standard-only axiom audit. They prove simultaneous exchange of actual labelled trees, resource-union and disjointness preservation, protected-edge exchange, and leaf attachment/pruning. The actual Inventory interface proves both necessary resource bounds. Actual helper-leaf pruning establishes that the least feasible helper count has no leaves; a finite maximal-degree/minimal-leaf selection is also constructed. The full nonleaf converse remains open: its upper-endpoint argument still needs legal slot relabeling and allowed endpoint redirection composed with the checked exchanges.
+
+**Reusable:** Actual simultaneous tree exchange derived from component-count modularity. Leaf attachment/pruning, protected-subset exchange, and actual Inventory resource-count necessities.
+
+**Needs / next question:** Integrate exact source, register every exported theorem, and run combined fresh replay. Compose legal slot/resource transfers and the nonleaf contradiction for a maximal-degree, minimal-leaf selection.
+
+**Limits:** These are checked components, including the actual necessary conditions and unchanged lower endpoint. The full nonleaf converse and upper endpoint, combined fresh replay, physical GHZ realization and asymptotic rates remain open.
+
+**Evidence:** Strict source compilation and complete imported-project recursive axiom audit passed at 2026-12-14T02:20:33Z:95 imported public statements, exactly24 new authored public statements, standard axioms only. Source hashes and precise theorem types are recorded in the handoff and local build receipt. AI conceptual reviews are separate from machine verification.
+
+**Build scope:** Root Extensions project with unchanged Lean and Mathlib pins; independent project audits remain separate.
+
+**Observed branch:** `formalize/2026-12-14-ports-composition` · **Source:** `40b816dae8276ec45c88d65755437db63fbd4cd9`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/40b816dae8276ec45c88d65755437db63fbd4cd9/Extensions/TreeOrientation.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/80367c69836992b2e616154f4778ac56b7e4b88c/notes/ports.tex) · [Editable summary](../research/briefs/2026-12-14-packing-nonleaf.json)
 
 ## Supervisor integration and shared research summaries
 
@@ -23,21 +171,21 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2.
 
-The integrated source preserves the concurrent Bell, Gaussian transition and conditional-information work. It now includes 6 compiled general-channel/polytope declarations, 25 physical instrument declarations and 29 recovered Ports declarations, for 596 registered exports. Final combined audit/replay, manuscript regeneration and hosted checks are in progress. The shared-summary controls passed 49 focused tests.
+The source preserves concurrent Bell, grouping, Gaussian-transition and conditional-information work. Completed isolated packages add general-channel and rational-polytope arguments, arbitrary-purification transport, matrix refinement, Schmidt representation, the analytic variance floor and actual tree-exchange components. Previously public Ports orientation proofs are recovered with exact provenance. The 596-declaration checkpoint already passed combined fresh replay; the expanded source is now being checked. PR4 has put immediate branch and summary instructions on main. The complete generated overview and enforcement follow through PR2.
 
 **Reusable:** Read the reservation and source before starting an overlapping proof or integration.
 
-**Needs / next question:** Preserve every nested entropy-project file and its workflow exactly; preserve the 60 concurrent Bell declarations and all 41 supervisor declarations. Rebuild and audit the 527-declaration integrated root project, regenerate manuscripts, pass hosted CI, and merge using the exact reviewed head. Provide concise source-linked research summaries and require new task handoffs to update them.
+**Needs / next question:** Complete the final combined proof replay, regenerate every manuscript and pass the hosted integration gates. Preserve exact submitted editions, all concurrent nested-project files, and the backup system. Publish concise reusable findings and precise remaining proof obligations through the shared overview.
 
 **Limits:** The task remains open until its actual statements, evidence and handoff meet the recorded acceptance criteria.
 
-**Evidence:** Fetched source baseline and active task reservation; final evidence will be added when completed.
+**Evidence:** The archived source-matched 596-export audit and fresh replay passed. Additional compiled components require the final combined replay. Coordination tooling is under focused regression review.
 
 **Build scope:** Root Extensions project; theorem types and unresolved manuscript claims remain separate.
 
-**Observed branch:** `supervisor/2026-12-14-portfolio-audit` · **Source:** `80367c69836992b2e616154f4778ac56b7e4b88c`
+**Observed branch:** `supervisor/2026-12-14-portfolio-audit` · **Source:** `f3f8cf89ef31518e7fd1097fd69a02aa77ffb97a`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/80367c69836992b2e616154f4778ac56b7e4b88c) · [Editable summary](../research/briefs/2026-12-14-main-integration.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f3f8cf89ef31518e7fd1097fd69a02aa77ffb97a) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/4) · [Editable summary](../research/briefs/2026-12-14-main-integration.json)
 
 ## Arbitrary purifications and measurement refinement
 
@@ -298,29 +446,5 @@ Actual finite-channel capacity is attained; all optimal inputs induce the same o
 **Observed branch:** `supervisor/2026-12-14-portfolio-audit` · **Source:** `80367c69836992b2e616154f4778ac56b7e4b88c`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/80367c69836992b2e616154f4778ac56b7e4b88c/Extensions/CapacityZero.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/80367c69836992b2e616154f4778ac56b7e4b88c/Extensions/ChannelOptimality.lean) · [Editable summary](../research/briefs/channel-foundations.json)
-
-## Bell assistance and the cost of the last dimensions
-
-**review** · ChatGPT/Codex research workstream; Willy Nilsson directs and orchestrates · observed 2026-12-14T01:31:43Z
-
-How can a helper maximize two-qubit Bell yield, and how does discarding a few target dimensions change success?
-
-A square helper isometry attains the finite two-qubit ensemble optimum determined by the smaller terminal least eigenvalue. The proof also gives sharp zero, one or two exceptional-outcome counts. New written results examine spin-flip endpoints and dimension-deficit transitions; these keep their separate written status. The current written transition covers every square support with a merged helper, retaining an all-groupings result for unique matchings.
-
-**Reusable:** Kernel dimension and orthonormal-basis extension to peel optimal outcomes; full-Gram comparisons of ensembles with different numbers of branches.
-
-**Needs / next question:** Connect basis measurements to explicit instrument and local-filter semantics. Coordinate further spin-flip and rank-boundary work with the active graph owner.
-
-**Limits:** The 60 registered declarations establish the ensemble statements. Local Bell filtering, the general LOCC upper bound, and the new operational/asymptotic claims are not automatically discharged.
-
-**Evidence:** Published source contains 60 registered Bell declarations. The supervisor is rechecking the combined root project before merging.
-
-**Build scope:** Root Extensions project; theorem types and unresolved manuscript claims remain separate.
-
-**Observed branch:** `main` · **Source:** `ae3f2bec0058d613507b7b8a8237f6e8cbe3aab6`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ae3f2bec0058d613507b7b8a8237f6e8cbe3aab6/Extensions/HelperSpectrum.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ae3f2bec0058d613507b7b8a8237f6e8cbe3aab6/Extensions/HelperBasis.lean) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ae3f2bec0058d613507b7b8a8237f6e8cbe3aab6/notes/graph.tex) · [Editable summary](../research/briefs/bell-assistance.json)
-
-**Connection (hypothesis) to conditional-information:** Test whether compatible-marginal fluctuation estimates constrain which correlation patterns admit a physical network realization.
 
 At a meaningful checkpoint and before a handoff, update the short summary: result, evidence, reusable construction, failed approaches and next question. Keep the full proof and logs in their source files. Regenerate this page with `python3 tools/coordination.py dashboard --write`.
