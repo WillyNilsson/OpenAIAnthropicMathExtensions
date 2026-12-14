@@ -77,8 +77,11 @@ Bell-pair conjecture of Pollock, Wang and Chitambar. One
 projective measurement attains twice the smaller of the two
 least marginal eigenvalues. At most two positive outcomes
 are not already maximally entangled. Lean checks the ensemble
-optimization and the sharp count, as well as the graph identity
-in finite Schmidt coordinates. For many copies, losing a
+optimization and the sharp count. For a classical table on a common
+finite square alphabet, the formal graph optimum now uses complete
+helper instruments on any finite purification and the spectral entropy
+of actual branch densities, without supplied Schmidt data. Finite
+matrix Kraus refinement is also checked. For many copies, losing a
 vanishing fraction of the requested dimensions can change
 the exact-success exponent. The two limiting probabilities
 per copy are one minus the trace distance and the root fidelity
@@ -452,12 +455,56 @@ checks that the transcribed expression with the original
 amplitudes and weights is the greatest score, after changing
 both sides to natural logs. The transcription and the
 interpretation of the authors' amplitude list were checked
-against the preprint by reading it. The usual finite-dimensional Schmidt
-representation, padding unequal alphabets, the operational
-measurement interpretation and the asymptotic results are
-outside these formal statements. Padding cannot add nonzero
-outcomes on a zero row or column because the mean squared
-coefficients there vanish.
+against the preprint by reading it.
+
+\texttt{HelperMeasurement} now constructs the helper instrument
+on the canonical purification. Its scalar-output Kraus operators
+are complete on the full helper space, including zero-support
+coordinates; additional completion outcomes have zero probability.
+The actual branch vectors and Born probabilities equal those of
+the supplied ensemble. For every finite ancillary register, the
+explicit density update preserves positivity and total trace.
+The theorem
+\texttt{HelperMeasurement.\allowbreak graph\_entropy\_assistance}
+then identifies the attained physical score, still with supplied
+finite Schmidt data, with the same stable-set graph entropy.
+
+The module \texttt{PurificationTransport} removes the canonical
+purification restriction. From an actual finite coefficient array
+with diagonal reduced density, it normalizes supported rows,
+transports the instrument and completes the orthogonal complement.
+The added branches are zero on that input; the prescribed vectors,
+Born probabilities and supplied-Schmidt score set are unchanged.
+The helper and terminal dimensions may differ.
+
+\texttt{InstrumentRefinement} further decomposes finite rectangular
+matrix Kraus outcomes into scalar output-basis rows. For every finite
+ancilla and arbitrary input density, forgetting the refinement
+recovers the original coarse terminal density exactly. This identity
+does not supply convexity or monotonicity of an unspecified mixed-state
+score. A common finite Kraus output space is used.
+
+The module \texttt{SchmidtRepresentation} now constructs the local
+orthonormal bases and Schmidt coefficients from every actual square
+complex coefficient matrix, including zero singular values. The module
+\texttt{SchmidtEntropy} identifies the actual reduced density and proves
+its positivity and trace, then identifies its spectral entropy with
+the entropy of the squared Schmidt coefficients. This identity allows
+unequal local and Schmidt dimensions and includes zero coefficients.
+The attained finite helper optimum
+\texttt{SchmidtEntropy.\allowbreak graph\_entropy\_assistance}
+therefore uses normalized actual branch vectors and their intrinsic
+reduced-density entropy, without supplied Schmidt data, for any finite
+purification of the diagonal state on a common square terminal alphabet.
+The score domain explicitly uses finite complete helper realizations
+of pure output branches.
+
+Unequal terminal alphabet padding of that final score domain,
+outcome-dependent output padding, adaptive LOCC reduction, comparison
+of mixed coarse-outcome scores and asymptotic results remain outside
+these formal statements.
+Padding cannot add nonzero outcomes on a zero row or column because
+the mean squared coefficients there vanish.
 
 \Needspace{6\baselineskip}
 \section{Separate helpers and the cost of a Bell target}\label{ops}
@@ -3232,8 +3279,13 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-star-values}{\textbf{The two 1998 entropy values.}} \texttt{StarExamples.\allowbreak{}two\_\allowbreak{}copies}, \texttt{StarExamples.\allowbreak{}all\_\allowbreak{}qubits}, \texttt{StarExamples.\allowbreak{}appendix\_\allowbreak{}optimum}. All diagonal two-qubit distributions and two grouped copies of the uniform three-cell law are covered. The formalized entropy expression from the 1998 Appendix A, Eq. (29), equals the greatest score. The transcription and log convention are described in the paper.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-edge-law}{\textbf{Uniform edge flow separation at every length.}} \texttt{EdgeLaw.\allowbreak{}contrast}. The three degree lists agree. For all positive tensor powers the first table can transmit at least half the input. The other optimum fractions are exactly two to the negative block length and zero. The passage from classical flows to quantum protocols is written.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-pwc}{\textbf{Bell-pair conjecture for two qubits.}} \texttt{Qubit.\allowbreak{}pollock\_\allowbreak{}wang\_\allowbreak{}chitambar}. A square isometry attains twice the lesser of the two least marginal eigenvalues. All finite pure ensembles of the same state obey this bound. The simultaneous minimum number of non-Bell outcomes is also checked. The formal proof uses actual complex matrices and eigenvectors. The operational conversion is a written argument.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-helper-measurement}{\textbf{Concrete helper measurement and finite physical assistance.}} \texttt{HelperMeasurement.\allowbreak{}graph\_\allowbreak{}entropy\_\allowbreak{}assistance}. For finite nonnegative normalized diagonal inputs and finite normalized complex pure ensembles matching the diagonal density at every entry, an explicit scalar-output Kraus family on the canonical purification realizes the prescribed subnormalized branches and Born weights. Null outcomes complete the full helper identity on zero-support coordinates. The actual density update is positive for every finite ancilla and preserves total trace. For supplied complex Schmidt data on a common finite nonempty alphabet, the physical score set equals StarMeasure.scores and its greatest value equals the least graph-price cost and the stable-set graph entropy on the occupied cells, with both extrema attained. This module treats the canonical purification; arbitrary-purification transport and finite matrix-outcome refinement are registered separately. General Schmidt existence, unequal terminal-alphabet padding, adaptive LOCC and asymptotic rates are not claimed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-purification-transport}{\textbf{Actual helper instruments for arbitrary finite purifications.}} \texttt{PurificationTransport.\allowbreak{}graph\_\allowbreak{}entropy\_\allowbreak{}assistance}. For an arbitrary finite coefficient-array purification whose actual reduced density is the supplied nonnegative diagonal state, construct complete scalar Kraus operators realizing every finite ensemble identity. The helper and terminal dimensions may differ; zero source probabilities and zero ensemble weights are allowed. Prove exact branch vectors, Born weights, the converse identity and equality of supplied-Schmidt physical scores with the graph-entropy optimum. No generic Schmidt existence, unequal terminal padding, adaptive LOCC reduction or asymptotic rate is inferred.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-instrument-refinement}{\textbf{Finite matrix Kraus refinement and exact coarse density.}} \texttt{InstrumentRefinement.\allowbreak{}coarse\_\allowbreak{}trace}. A finite family of rectangular complex Kraus matrices with a common finite output space is refined into scalar output-basis rows. Completeness holds on the full input space; for every finite ancilla and arbitrary input density, forgetting the refinement recovers the original coarse terminal density exactly. Positive normalized inputs yield positive refined states with total trace one. Outcome-dependent output padding, convexity or monotonicity of an unspecified entanglement score, and arbitrary adaptive LOCC trees are not asserted.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-group-core}{\textbf{The block threshold for strictly positive tables.}} \texttt{Grouping.\allowbreak{}choose\_\allowbreak{}sizes}. For each prescribed size greater than one there are integer dimensions with the required power inequalities. For every tensor power a rectangle bounds all uniform flows before the threshold. An explicit feasible flow after it has row weight linear in the large entry. The table units are unnormalized.
-\par\textbf{Partially formalized.} An arbitrarily large relative gain at any chosen group size.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-schmidt-representation}{\textbf{Schmidt representation from actual finite coefficient matrices.}} \texttt{SchmidtRepresentation.\allowbreak{}ensemble}. For every finite square complex coefficient matrix, construct two orthonormal local bases and the nonnegative square roots of the actual Gram eigenvalues, including zero singular values and the zero matrix, with exact coefficient reconstruction. Derive normalized Schmidt data for every normalized vector and a common full Schmidt index for finite ensembles. No supplied Schmidt decomposition is assumed. The common finite terminal alphabet is explicit; unequal-alphabet padding, adaptive LOCC and asymptotic rates remain separate interfaces. The separately registered intrinsic entropy bridge composes this representation with actual density spectra. This formalizes standard finite-dimensional linear algebra; no novelty is claimed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-intrinsic-helper-entropy}{\textbf{Actual reduced-density entropy and attained finite helper optimum.}} \texttt{SchmidtEntropy.\allowbreak{}graph\_\allowbreak{}entropy\_\allowbreak{}assistance}. The actual left reduced density of any finite bipartite coefficient vector is identified with the partial trace, proved positive, and proved to have trace equal to the vector squared norm. Spectral entropy is defined from the actual characteristic-polynomial root multiset and proved equal to the real Hermitian eigenvalue formula. For arbitrary finite local spaces and a finite Schmidt index, entropy of the actual reduced density equals Shannon entropy of the squared Schmidt coefficients, including zeros and unequal dimensions. For a common nonempty finite local alphabet D, any finite purification of a normalized diagonal density has an attained finite helper score optimum defined using normalized actual branch vectors and their intrinsic reduced-density entropy; it equals the least stable-set graph-entropy cost, equal to the row/column price optimum by the existing bridge. No supplied Schmidt decomposition or entropy representation is a premise of this final score theorem. The final stateScores theorem still uses D x D; unequal-alphabet padding of the final score domain is not proved here. The allowed instruments are explicit finite complete helper realizations of normalized pure output vectors with null completion outcomes. No arbitrary adaptive LOCC reduction, finite adaptive-LOCC flow/fidelity optimum, mixed coarse-outcome objective comparison, or asymptotic operational theorem is established. This uses the standard spectral definition of von Neumann entropy; it does not assert an unproved equality with an unrelated library API.
+\par\textbf{Partially formalized.} Operational Bell assistance for arbitrary two-qubit purifications. An arbitrarily large relative gain at any chosen group size.
 \par\textbf{Written proof.} Graph entropy is the rate with separate helpers. Powers of the Schmidt probabilities and finite fidelity. A single-table strong converse exponent. The success exponent with restricted feedback. Exact success and fidelity with an orthogonal purifier. When a pure terminal pair suffices for every ensemble. Three states indistinguishable by any one laboratory. Unbounded rate gap at identical spectra. The correction for large helper blocks. Trace distance and root fidelity at the dimension limit. The dimension transition for square tables. An operational meaning for G-concurrence of assistance.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.

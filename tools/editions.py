@@ -32,6 +32,14 @@ MAX_ROUNDS = 35
 MAX_ARTICLES = 11
 REVIEW_OUTPUT = 65_536
 MAX_COST = r.WINDOW*r.INPUT_PRICE + REVIEW_OUTPUT*r.OUTPUT_PRICE
+# Public-source packing bounds, not tokenizer counts or spending allowances.
+# The full manuscripts, Lean sources and audited types now need more than the
+# former 370,000-byte material limit. Bound both UTF-8 material and the complete
+# default JSON serialization used by the transport, including Unicode escaping.
+# Keep substantial headroom below the separately reserved input window; the
+# model, token limits, actual-usage checks, receipts and financial caps stay fixed.
+MAX_MATERIAL_BYTES = 512_000
+MAX_REQUEST_BYTES = 600_000
 # Each known request is rounded up to whole cents with a further ten-cent margin.
 BUFFER = 100_000
 MAX_HOLD = ((MAX_COST+9999)//10000)*10000 + BUFFER
@@ -201,6 +209,24 @@ def compact_claims(records):
     return short,legend
 
 
+def check_size_limits(payload, material):
+    """Check packing before a reservation or transport; this does not count tokens."""
+    require(isinstance(material,str) and len(material.encode("utf-8"))<=MAX_MATERIAL_BYTES,
+            "Packet exceeds public material limit")
+    # This is the exact Fable wire serialization and a conservative bound for
+    # Astra's more compact UTF-8 serialization. Do not change receipt encodings.
+    require(len(json.dumps(payload).encode("utf-8"))<=MAX_REQUEST_BYTES,
+            "Serialized request exceeds public packing limit")
+
+
+def check_packet_bounds(payload):
+    messages = payload.get("messages",[])
+    require(isinstance(messages,list) and len(messages)==1 and
+            isinstance(messages[0],dict) and messages[0].get("role")=="user",
+            "Expected one public review message")
+    check_size_limits(payload,messages[0].get("content"))
+
+
 def packet_list(spec):
     manifest = json.loads(checked_text(ROOT/"papers/manifest.json"))
     def get(path):
@@ -267,12 +293,12 @@ def packet_list(spec):
         if suite:
             data["upstream_ledger"] = composition(suite,linked)
         blob = json.dumps(data,ensure_ascii=False,sort_keys=True)
-        require(len(blob.encode())<=370_000, "Packet exceeds public material limit")
         require(not any(s in blob for s in ("sk-ant-","ghp_","github_pat_","PRIVATE KEY")),
                 "Potential credential in a public source")
         request = {"model":r.MODEL, "max_tokens":REVIEW_OUTPUT, "service_tier":"standard_only",
                    "output_config":{"effort":"high"}, "stream":True, "system":SYSTEM,
                    "messages":[{"role":"user","content":blob}]}
+        check_packet_bounds(request)
         requests.append((name,request))
     return requests
 
@@ -451,8 +477,12 @@ def stream_message(host,path,headers,payload):
 
 def perform(env, packets, save, now, transport=stream_message):
     """Reviewed material is fixed BEFORE the first call. Output is never executed."""
-    n,spent = parse_receipt(env,now())
     require(1<=len(packets)<=MAX_ARTICLES, "Invalid number of manuscripts")
+    # Validate the entire batch before any call, including caller-mutated packets.
+    # An oversized later article must not spend an earlier article's reservation.
+    for _,payload in packets:
+        check_packet_bounds(payload)
+    n,spent = parse_receipt(env,now())
     total = 0
     made = 0
     for name,payload in packets:

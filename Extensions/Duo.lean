@@ -1,5 +1,6 @@
 import Extensions.Twin
 import Extensions.Components
+import Extensions.TwoHelpers
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Fintype.Prod
@@ -702,6 +703,510 @@ theorem tree_packing (k : ℕ) :
     exact ⟨_,(size i j l n).trans sz,(I.prune _).mp p⟩
   rintro ⟨m,rfl,p⟩
   exact I.ordinary_of_pack ((I.prune m).mpr p)
+
+
+/-! Concrete component counts for the four optional-vertex types. -/
+
+/-- One representative slot of each type, used only to describe its clique graph. -/
+def universalProfile : Kind → ℕ := fun _ => 1
+
+/-- All allowed, resource-indexed pairs in one slot of each of the four types. -/
+def candidateFamily := I.choices universalProfile
+
+/-- The clique graph for a type, with the original indexed pair candidates. -/
+def typeGraph (t : Kind) := I.view ⟨t,0⟩
+
+/-- All candidates whose resource lies in the selected subinventory. -/
+def subinventoryPairs (F : Finset E) :=
+  options Prod.fst I.candidateFamily F
+
+/-- The actual number of clique components, including isolated vertices. -/
+def componentNumber (F : Finset E) (t : Kind) : ℕ :=
+  (I.typeGraph t).count (I.subinventoryPairs F)
+
+private lemma universal_slot (t : Kind) : (⟨t,0⟩ : Slot) ∈ slots universalProfile := by
+  simp [slots,universalProfile]
+
+private def rightColor (F : Finset E) (t : Kind) : Finset V :=
+  if t.1=true ∧ I.link F=true then {I.U} else {I.W}
+
+private def blockColor (F : Finset E) (t : Kind) (B : Finset V) : Finset V := by
+  classical
+  exact if t.1=true ∧ I.touch F B I.U then {I.U}
+  else if t.2=true ∧ I.touch F B I.W then I.rightColor F t else B
+
+private def componentColor (F : Finset E) (t : Kind) (x : V) : Finset V :=
+  if x ∈ I.T then I.blockColor F t (I.core.block (I.drawn F) x)
+  else if x=I.U then {I.U} else if x=I.W then I.rightColor F t else ∅
+
+omit [DecidableEq E] in
+private lemma terminal_block {B : Finset V} (hb : B ∈ I.terminal F) (hx : x ∈ B) :
+    I.core.block (I.drawn F) x = B := by
+  obtain ⟨u,_,rfl⟩ := mem_image.mp hb
+  exact (I.core.eq_block (I.core.mem_block.mp hx).2).symm
+
+omit [DecidableEq E] in
+private lemma terminal_inside {B : Finset V} (hb : B ∈ I.terminal F) : B ⊆ I.T := by
+  have hp : parts (I.terminal F) I.T := I.core.classes_parts (I.drawn F)
+  exact hp.2 ▸ inside hb
+
+omit [DecidableEq E] in
+private lemma color_terminal {B : Finset V} (hb : B ∈ I.terminal F) (hx : x ∈ B)
+    (t : Kind) : I.componentColor F t x = I.blockColor F t B := by
+  have tx : x ∈ I.T := I.terminal_inside hb hx
+  simp only [componentColor,if_pos tx,I.terminal_block hb hx]
+
+omit [DecidableEq E] in
+private lemma color_left (F : Finset E) (t : Kind) :
+    I.componentColor F t I.U = {I.U} := by
+  simp [componentColor,I.left]
+
+omit [DecidableEq E] in
+private lemma color_right (F : Finset E) (t : Kind) :
+    I.componentColor F t I.W = I.rightColor F t := by
+  simp [componentColor,I.right,I.ne.symm]
+
+omit [DecidableEq E] in
+private lemma has_left {t : Kind} (h : I.U ∈ I.terminals t) : t.1=true := by
+  rcases (I.adds _ _ _).mp h with h|⟨h,_⟩|⟨_,h⟩
+  · exact (I.left h).elim
+  · exact h
+  exact (I.ne h).elim
+
+omit [DecidableEq E] in
+private lemma has_right {t : Kind} (h : I.W ∈ I.terminals t) : t.2=true := by
+  rcases (I.adds _ _ _).mp h with h|⟨_,h⟩|⟨h,_⟩
+  · exact (I.right h).elim
+  · exact (I.ne h.symm).elim
+  exact h
+
+omit [DecidableEq E] in
+private lemma touch_link {B : Finset V} (hb : B ∈ I.terminal F)
+    (hu : I.touch F B I.U) (hw : I.touch F B I.W) : I.link F=true := by
+  classical
+  unfold link
+  exact decide_eq_true (.inr ⟨B,hb,hu,hw⟩)
+
+omit [DecidableEq E] in
+private lemma blockColor_left {B : Finset V} {t : Kind}
+    (hu : t.1=true) (hit : I.touch F B I.U) :
+    I.blockColor F t B = {I.U} := by
+  simp [blockColor,hu,hit]
+
+omit [DecidableEq E] in
+private lemma blockColor_right {B : Finset V} {t : Kind} (hb : B ∈ I.terminal F)
+    (hw : t.2=true) (hit : I.touch F B I.W) :
+    I.blockColor F t B = I.rightColor F t := by
+  by_cases hu : t.1=true
+  · by_cases old : I.touch F B I.U
+    · have join := I.touch_link hb old hit
+      simp [blockColor,rightColor,hu,old,join]
+    simp [blockColor,hu,hw,old,hit]
+  simp [blockColor,hu,hw,hit]
+
+private lemma support_block (hs : F ⊆ I.S) (he : e ∈ F)
+    (ne : (I.support e).Nonempty) :
+    ∃ B ∈ I.terminal F, I.support e ⊆ B := by
+  have h := I.contained hs he
+  rcases mem_union.mp h with h|h
+  · obtain ⟨B,hB,heB⟩ := mem_biUnion.mp h
+    exact ⟨B,hB,(mem_filter.mp heB).2.2.1⟩
+  split_ifs at h with hl
+  · exact (ne.ne_empty (mem_filter.mp h).2).elim
+  simp at h
+
+private lemma color_resource (hs : F ⊆ I.S) (he : e ∈ F)
+    {t : Kind} (px : x ∈ I.ports e) (py : y ∈ I.ports e)
+    (sx : x ∈ I.terminals t) (sy : y ∈ I.terminals t) :
+    I.componentColor F t x = I.componentColor F t y := by
+  classical
+  rcases (I.support e).eq_empty_or_nonempty with emp|ne
+  · have join : I.link F=true := by
+      unfold link
+      exact decide_eq_true (.inl ⟨e,he,emp⟩)
+    have val : ∀ z ∈ I.ports e, z ∈ I.terminals t →
+        I.componentColor F t z = (if t.1=true then {I.U} else {I.W}) := by
+      intro z hz sz
+      rcases (I.adds _ _ _).mp hz with hz|⟨_,rfl⟩|⟨_,rfl⟩
+      · simp [emp] at hz
+      · simp [I.color_left,I.has_left sz]
+      rw [I.color_right]
+      simp [rightColor,join]
+    exact (val x px sx).trans (val y py sy).symm
+  obtain ⟨B,hB,fit⟩ := I.support_block hs he ne
+  have val : ∀ z ∈ I.ports e, z ∈ I.terminals t →
+      I.componentColor F t z = I.blockColor F t B := by
+    intro z hz sz
+    rcases (I.adds _ _ _).mp hz with hz|⟨use,rfl⟩|⟨use,rfl⟩
+    · exact I.color_terminal hB (fit hz) t
+    · rw [I.color_left,I.blockColor_left (I.has_left sz)]
+      exact ⟨e,he,(I.adds _ _ _).mpr (.inr (.inl ⟨use,rfl⟩)),ne,fit⟩
+    rw [I.color_right,I.blockColor_right hB (I.has_right sz)]
+    exact ⟨e,he,(I.adds _ _ _).mpr (.inr (.inr ⟨use,rfl⟩)),ne,fit⟩
+  exact (val x px sx).trans (val y py sy).symm
+
+private lemma color_constant (hs : F ⊆ I.S) (t : Kind) :
+    (I.typeGraph t).Constant (I.subinventoryPairs F) (I.componentColor F t) := by
+  rintro ⟨e,j,x,y⟩ h act
+  obtain ⟨h,he⟩ := mem_filter.mp h
+  obtain ⟨_,_,px,py,_,_⟩ := mem_filter.mp h
+  exact I.color_resource hs he px py act.2.1 act.2.2
+
+omit [DecidableEq E] in
+private lemma color_count_lower (F : Finset E) (t : Kind) :
+    I.upper F t ≤ ((I.typeGraph t).nodes.image (I.componentColor F t)).card := by
+  classical
+  let M := (I.terminal F).filter fun B => ¬shares t (I.tags F B)
+  let A : Finset (Finset V) := if t.1=true then {{I.U}} else ∅
+  let B : Finset (Finset V) := if t.2=true then {I.rightColor F t} else ∅
+  have no_left : {I.U} ∉ M := by
+    intro h
+    have hm := (mem_filter.mp h).1
+    have : I.U ∈ I.T := I.terminal_inside hm (mem_singleton_self _)
+    exact I.left this
+  have no_right : {I.W} ∉ M := by
+    intro h
+    have hm := (mem_filter.mp h).1
+    have : I.W ∈ I.T := I.terminal_inside hm (mem_singleton_self _)
+    exact I.right this
+  have dis : Disjoint M (A ∪ B) := by
+    apply disjoint_left.mpr
+    intro C hc hm
+    rcases mem_union.mp hm with ha|hb
+    · by_cases use : t.1=true
+      · have eq : C={I.U} := by simpa [A,use] using ha
+        exact no_left (eq ▸ hc)
+      simp [A,use] at ha
+    by_cases use : t.2=true
+    · have eq : C=I.rightColor F t := by simpa [B,use] using hb
+      by_cases join : t.1=true ∧ I.link F=true
+      · have eq' : C={I.U} := by simpa [rightColor,join] using eq
+        exact no_left (eq' ▸ hc)
+      have eq' : C={I.W} := by simpa [rightColor,join] using eq
+      exact no_right (eq' ▸ hc)
+    simp [B,use] at hb
+  have bound : (A ∪ B).card = width t (I.link F) := by
+    rcases t with ⟨u,v⟩
+    cases u <;> cases v <;> by_cases join : I.link F=true <;>
+      simp [A,B,rightColor,width,join,I.ne]
+  have sub : M ∪ (A ∪ B) ⊆ (I.typeGraph t).nodes.image (I.componentColor F t) := by
+    intro C hc
+    rcases mem_union.mp hc with hm|hh
+    · obtain ⟨hB,avoid⟩ := mem_filter.mp hm
+      obtain ⟨x,hx⟩ := (I.core.classes_parts (I.drawn F)).1.live C hB
+      have tx : x ∈ I.T := I.terminal_inside hB hx
+      have avoid' : ¬(t.1=true ∧ I.touch F C I.U) ∧
+          ¬(t.2=true ∧ I.touch F C I.W) := by
+        simpa [shares,tags,not_or] using avoid
+      refine mem_image.mpr ⟨x,I.scope _ tx,?_⟩
+      rw [I.color_terminal hB hx]
+      simp [blockColor,avoid'.1,avoid'.2]
+    rcases mem_union.mp hh with hl|hr
+    · simp only [A] at hl
+      split_ifs at hl with use
+      · have eq := mem_singleton.mp hl
+        subst C
+        exact mem_image.mpr ⟨I.U,(I.adds _ _ _).mpr (.inr (.inl ⟨use,rfl⟩)),I.color_left F t⟩
+      simp at hl
+    simp only [B] at hr
+    split_ifs at hr with use
+    · have eq := mem_singleton.mp hr
+      subst C
+      exact mem_image.mpr ⟨I.W,(I.adds _ _ _).mpr (.inr (.inr ⟨use,rfl⟩)),I.color_right F t⟩
+    simp at hr
+  have le := card_le_card sub
+  rw [card_union_of_disjoint dis,bound] at le
+  exact le
+
+/-- The concrete clique count equals the untouched terminal components plus the
+one or two helper components. Pure helper-pair resources are included by link. -/
+theorem component_count_formula (F : Finset E) (hs : F ⊆ I.S) (t : Kind) :
+    I.componentNumber F t = I.upper F t := by
+  apply le_antisymm
+  · exact I.component_cap hs (universal_slot t)
+  exact (I.color_count_lower F t).trans ((I.typeGraph t).colors_le (I.color_constant hs t))
+
+
+private def secondBefore (F : Finset E) : ℕ := by
+  classical
+  exact ((I.terminal F).filter fun B => I.touch F B I.W).card
+
+private def secondAfter (F : Finset E) : ℕ := by
+  classical
+  exact ((I.terminal F).filter fun B => ¬I.touch F B I.U ∧ I.touch F B I.W).card +
+    if I.link F=true then 1 else 0
+
+omit [DecidableEq E] in
+private lemma second_step (F : Finset E) : I.secondAfter F ≤ I.secondBefore F + 1 := by
+  classical
+  have sub : ((I.terminal F).filter fun B => ¬I.touch F B I.U ∧ I.touch F B I.W) ⊆
+      ((I.terminal F).filter fun B => I.touch F B I.W) := by
+    intro B h
+    exact mem_filter.mpr ⟨(mem_filter.mp h).1,(mem_filter.mp h).2.2⟩
+  have card := card_le_card sub
+  unfold secondAfter secondBefore
+  split_ifs <;> omega
+
+omit [DecidableEq E] in
+private lemma second_persists (F : Finset E) :
+    0 < I.secondBefore F → 0 < I.secondAfter F := by
+  classical
+  intro pos
+  by_cases join : I.link F=true
+  · simp [secondAfter,join]
+  have eq : ((I.terminal F).filter fun B => ¬I.touch F B I.U ∧ I.touch F B I.W) =
+      ((I.terminal F).filter fun B => I.touch F B I.W) := by
+    ext B
+    simp only [mem_filter]
+    constructor
+    · exact fun h => ⟨h.1,h.2.2⟩
+    intro h
+    exact ⟨h.1,(fun hit => join (I.touch_link h.1 hit h.2)),h.2⟩
+  simpa [secondAfter,secondBefore,join,eq] using pos
+
+/-- A row built from the concrete terminal clique partition and its two helpers.
+Both increment conditions are proved from the actual touches, including a pure pair. -/
+def componentRow (F : Finset E) : TwoHelpers.Row where
+  K := (I.upper F (false,false):ℤ)-1
+  t := (I.upper F (true,false):ℤ)-I.upper F (false,false)
+  before := I.secondBefore F
+  after := I.secondAfter F
+  step := I.second_step F
+  persists := I.second_persists F
+  budget := (I.S \ F).card
+
+/-- The finite row family indexed by genuine resource subinventories. -/
+def componentRows : {F : Finset E // F ⊆ I.S} → TwoHelpers.Row :=
+  fun F => I.componentRow F.1
+
+omit [DecidableEq E] in
+private lemma upper_zero (F : Finset E) :
+    I.upper F (false,false) = (I.terminal F).card := by
+  simp [upper,shares,width]
+
+open Classical in
+omit [DecidableEq E] in
+private lemma upper_left (F : Finset E) :
+    I.upper F (true,false) =
+      ((I.terminal F).filter fun B => ¬I.touch F B I.U).card+1 := by
+  classical
+  simp [upper,shares,width,tags]
+
+open Classical in
+omit [DecidableEq E] in
+private lemma upper_right (F : Finset E) :
+    I.upper F (false,true) =
+      ((I.terminal F).filter fun B => ¬I.touch F B I.W).card+1 := by
+  classical
+  simp [upper,shares,width,tags]
+
+open Classical in
+omit [DecidableEq E] in
+private lemma upper_both (F : Finset E) :
+    I.upper F (true,true) =
+      ((I.terminal F).filter fun B => ¬I.touch F B I.U ∧ ¬I.touch F B I.W).card+
+        if I.link F=true then 1 else 2 := by
+  classical
+  simp [upper,shares,width,tags,not_or]
+
+private lemma row_a (F : Finset E) :
+    (I.componentRow F).a =
+      (I.upper F (false,true):ℤ)-I.upper F (false,false) := by
+  classical
+  have eq := card_filter_add_card_filter_not (s:=I.terminal F) (fun B => I.touch F B I.W)
+  unfold TwoHelpers.Row.a componentRow secondBefore
+  rw [I.upper_right,I.upper_zero]
+  push_cast
+  omega
+
+private lemma row_b (F : Finset E) :
+    (I.componentRow F).b =
+      (I.upper F (true,true):ℤ)-I.upper F (true,false) := by
+  classical
+  have eq := card_filter_add_card_filter_not (s:=(I.terminal F).filter fun B => ¬I.touch F B I.U)
+    (fun B => I.touch F B I.W)
+  simp only [filter_filter] at eq
+  unfold TwoHelpers.Row.b componentRow secondAfter
+  rw [I.upper_both,I.upper_left]
+  by_cases join : I.link F=true
+  · simp only [if_pos join]
+    push_cast
+    omega
+  · simp only [if_neg join]
+    push_cast
+    omega
+
+/-- Every coefficient of the concrete rounding row is the corresponding actual
+clique-component increment. Its structural inequalities need no extra premise. -/
+theorem component_row_coefficients (F : Finset E) (hs : F ⊆ I.S) :
+    (I.componentRow F).K = (I.componentNumber F (false,false):ℤ)-1 ∧
+    (I.componentRow F).t =
+      (I.componentNumber F (true,false):ℤ)-I.componentNumber F (false,false) ∧
+    (I.componentRow F).a =
+      (I.componentNumber F (false,true):ℤ)-I.componentNumber F (false,false) ∧
+    (I.componentRow F).b =
+      (I.componentNumber F (true,true):ℤ)-I.componentNumber F (true,false) := by
+  simp only [I.component_count_formula F hs]
+  exact ⟨rfl,rfl,I.row_a F,I.row_b F⟩
+
+
+/-- Expand a concrete row into the four type masses and actual component deficits. -/
+theorem component_row_test (F : Finset E) (hs : F ⊆ I.S) (k p q v : ℝ) :
+    (I.componentRow F).test k p q v ↔
+      (k-p-v)*((I.componentNumber F (false,false):ℝ)-1) +
+      (p-q+v)*((I.componentNumber F (true,false):ℝ)-1) +
+      v*((I.componentNumber F (false,true):ℝ)-1) +
+      (q-v)*((I.componentNumber F (true,true):ℝ)-1) ≤ (I.S\F).card := by
+  simp only [I.component_count_formula F hs]
+  unfold TwoHelpers.Row.test
+  rw [I.row_a,I.row_b]
+  simp only [componentRow]
+  push_cast
+  constructor <;> intro h <;> nlinarith only [h]
+
+/-- A concrete packing with specified demand and the two separate appearance counts. -/
+def ProfilePacking (k p q : ℕ) : Prop :=
+  ∃ i j l n : ℕ, i+j+l+n=k ∧ j+n=p ∧ l+n=q ∧ I.Trees (amounts i j l n)
+
+/-- Integral concrete component rows produce actual resource-disjoint trees. -/
+theorem packing_of_component_point (k p q v : ℕ)
+    (h : TwoHelpers.Point I.componentRows k p q v) : I.ProfilePacking k p q := by
+  obtain ⟨_,_,_,vk,vq,qv,rows⟩ := h
+  have pv : p+v ≤ k := by exact_mod_cast (show (p:ℝ)+v ≤ k by linarith)
+  have vq' : v ≤ q := by exact_mod_cast vq
+  have qv' : q ≤ p+v := by exact_mod_cast (show (q:ℝ) ≤ p+v by linarith)
+  let i := k-(p+v)
+  let j := p+v-q
+  let n := q-v
+  have tot : i+j+v+n=k := by dsimp [i,j,n]; omega
+  have first : j+n=p := by dsimp [j,n]; omega
+  have second : v+n=q := by dsimp [n]; omega
+  have ci : (i:ℝ)=(k:ℝ)-p-v := by
+    dsimp [i]
+    rw [Nat.cast_sub pv]
+    push_cast
+    ring
+  have cj : (j:ℝ)=(p:ℝ)-q+v := by
+    dsimp [j]
+    rw [Nat.cast_sub qv']
+    push_cast
+    ring
+  have cn : (n:ℝ)=(q:ℝ)-v := by
+    dsimp [n]
+    rw [Nat.cast_sub vq']
+  have pack : I.pack (amounts i j v n) := by
+    apply (I.tested _).mpr
+    intro F hs
+    have row := (I.component_row_test F hs k p q v).mp (rows ⟨F,hs⟩)
+    simp only [I.component_count_formula F hs,← ci,← cj,← cn] at row
+    have bound :
+        (total (slots (amounts i j v n)) I.view (I.layer (amounts i j v n) F):ℝ) ≤
+          ∑ z ∈ slots (amounts i j v n), (I.upper F z.1:ℝ) := by
+      unfold total
+      rw [Nat.cast_sum]
+      apply sum_le_sum
+      intro z hz
+      exact_mod_cast I.component_cap hs hz
+    rw [all_slots i j v n (fun t => (I.upper F t:ℝ))] at bound
+    have sum : (i:ℝ)+j+v+n=k := by exact_mod_cast tot
+    have goal :
+        (total (slots (amounts i j v n)) I.view (I.layer (amounts i j v n) F):ℝ) ≤
+          (slots (amounts i j v n)).card+(I.S\F).card := by
+      rw [size,tot]
+      nlinarith only [bound,row,sum]
+    exact_mod_cast goal
+  exact ⟨i,j,v,n,tot,first,second,(I.prune _).mp pack⟩
+
+/-- Rounding now applies to actual clique components and returns actual trees.
+The row structural conditions are discharged by the stock, not supplied by the caller. -/
+theorem concrete_integer_projection (k p q : ℕ)
+    (h : ∃ v : ℝ, TwoHelpers.Point I.componentRows k p q v) :
+    I.ProfilePacking k p q := by
+  obtain ⟨v,h⟩ := h
+  have r := TwoHelpers.round (k:=(k:ℤ)) (p:=(p:ℤ))
+    (show TwoHelpers.Point I.componentRows (k:ℤ) (p:ℤ) q v by simpa using h)
+  simp only [Int.cast_natCast,Int.ceil_natCast] at r
+  have pos : 0 ≤ ⌈v⌉ := Int.ceil_nonneg h.2.2.1
+  have cast : ((⌈v⌉.toNat:ℕ):ℝ)=(⌈v⌉:ℝ) := by
+    exact_mod_cast Int.toNat_of_nonneg pos
+  exact I.packing_of_component_point k p q ⌈v⌉.toNat (by simpa only [cast] using r)
+
+
+/-- Component counts depend on the helper type, not the slot label or profile. -/
+theorem slot_component_count (m : Kind → ℕ) (F : Finset E) (hs : F ⊆ I.S)
+    (j : Slot) (hj : j ∈ slots m) :
+    (I.view j).count (I.layer m F) = I.componentNumber F j.1 := by
+  rw [I.component_count_formula F hs]
+  apply le_antisymm (I.component_cap hs hj)
+  have constant : (I.view j).Constant (I.layer m F) (I.componentColor F j.1) := by
+    rintro ⟨e,z,x,y⟩ h act
+    obtain ⟨h,he⟩ := mem_filter.mp h
+    obtain ⟨_,_,px,py,_,_⟩ := mem_filter.mp h
+    exact I.color_resource hs he px py act.2.1 act.2.2
+  exact (I.color_count_lower F j.1).trans ((I.view j).colors_le constant)
+
+/-- Every actual profile packing satisfies its concrete component rows. -/
+theorem packing_component_point (k p q : ℕ) (h : I.ProfilePacking k p q) :
+    ∃ v : ℕ, TwoHelpers.Point I.componentRows k p q v := by
+  obtain ⟨i,j,l,n,hk,hp,hq,trees⟩ := h
+  subst k p q
+  have ci : 0 ≤ (i:ℝ) := Nat.cast_nonneg _
+  have cj : 0 ≤ (j:ℝ) := Nat.cast_nonneg _
+  have cl : 0 ≤ (l:ℝ) := Nat.cast_nonneg _
+  have cn : 0 ≤ (n:ℝ) := Nat.cast_nonneg _
+  refine ⟨l,?_,?_,cl,?_,?_,?_,?_⟩
+  · push_cast
+    linarith
+  · push_cast
+    linarith
+  · push_cast
+    linarith
+  · push_cast
+    linarith
+  · push_cast
+    linarith
+  intro F
+  apply (I.component_row_test F.1 F.2 _ _ _ _).mpr
+  have tests := (I.tested _).mp ((I.prune _).mpr trees)
+  have raw : (total (slots (amounts i j l n)) I.view (I.layer (amounts i j l n) F.1):ℝ) ≤
+      (slots (amounts i j l n)).card+(I.S\F.1).card := by exact_mod_cast tests F.1 F.2
+  have counts :
+      (total (slots (amounts i j l n)) I.view (I.layer (amounts i j l n) F.1):ℝ) =
+        ∑ z ∈ slots (amounts i j l n), (I.componentNumber F.1 z.1:ℝ) := by
+    unfold total
+    rw [Nat.cast_sum]
+    apply sum_congr rfl
+    intro z hz
+    rw [I.slot_component_count _ _ F.2 z hz]
+  rw [all_slots i j l n (fun t => (I.componentNumber F.1 t:ℝ))] at counts
+  rw [size] at raw
+  push_cast at raw ⊢
+  nlinarith only [raw,counts]
+
+/-- The actual two-helper profile region is exactly the integer points of the
+concrete component relaxation. The inventory supplies all row conditions. -/
+theorem concrete_component_projection (k p q : ℕ) :
+    I.ProfilePacking k p q ↔ ∃ v : ℝ, TwoHelpers.Point I.componentRows k p q v := by
+  constructor
+  · intro h
+    obtain ⟨v,hv⟩ := I.packing_component_point k p q h
+    exact ⟨v,hv⟩
+  exact I.concrete_integer_projection k p q
+
+/-- With one count fixed, rounding the other count still gives actual trees. -/
+theorem concrete_one_count_projection (k p : ℕ)
+    (h : ∃ q v : ℝ, TwoHelpers.Point I.componentRows k p q v) :
+    ∃ q : ℕ, I.ProfilePacking k p q := by
+  obtain ⟨q,v,h⟩ := h
+  have r := TwoHelpers.round (k:=(k:ℤ)) (p:=(p:ℤ))
+    (show TwoHelpers.Point I.componentRows (k:ℤ) (p:ℤ) q v by simpa using h)
+  simp only [Int.cast_natCast] at r
+  have vp : 0 ≤ ⌈v⌉ := Int.ceil_nonneg h.2.2.1
+  have qp : 0 ≤ ⌈q⌉ := Int.ceil_nonneg (le_trans h.2.2.1 h.2.2.2.2.1)
+  have cv : ((⌈v⌉.toNat:ℕ):ℝ)=(⌈v⌉:ℝ) := by exact_mod_cast Int.toNat_of_nonneg vp
+  have cq : ((⌈q⌉.toNat:ℕ):ℝ)=(⌈q⌉:ℝ) := by exact_mod_cast Int.toNat_of_nonneg qp
+  exact ⟨⌈q⌉.toNat,I.packing_of_component_point k p ⌈q⌉.toNat ⌈v⌉.toNat
+    (by simpa only [cv,cq] using r)⟩
 
 end Stock
 end

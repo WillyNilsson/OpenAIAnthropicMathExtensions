@@ -26,7 +26,21 @@ class PairedReviewTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             astra.prepare("advantage","main")
         with self.assertRaises(ValueError):
-            astra.request("a"*370001)
+            astra.request("a"*(editions.MAX_MATERIAL_BYTES+1))
+
+    def test_shared_material_boundary(self):
+        common="a"*editions.MAX_MATERIAL_BYTES
+        request=astra.request(common)
+        self.assertEqual(request["input"],common)
+        self.assertLessEqual(len(astra.encode(request).encode()),editions.MAX_REQUEST_BYTES)
+        with self.assertRaisesRegex(ValueError,"public material limit"):
+            astra.request("é"*(editions.MAX_MATERIAL_BYTES//2+1))
+
+    def test_unicode_serialization_bound(self):
+        common="é"*(editions.MAX_MATERIAL_BYTES//2)
+        self.assertEqual(len(common.encode()),editions.MAX_MATERIAL_BYTES)
+        with self.assertRaisesRegex(ValueError,"Serialized request"):
+            astra.request(common)
 
     def test_receipt_must_match(self):
         shared = {"topic":"advantage","commit":"0"*40,"text":"model output"}

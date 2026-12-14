@@ -259,6 +259,47 @@ def index(data):
     return "\n".join(md) + "\n"
 
 
+def paper_maps(data):
+    """Export each paper's actual claim closure from the validated fresh build.
+
+    A component's compiled theorem remains a component; its parents retain
+    written/partial/conditional status. This does not decide prose equivalence.
+    """
+    book, result = data["registry"], {}
+    for key, paper in book["papers"].items():
+        closure = set()
+        def visit(claim):
+            if claim in closure:
+                return
+            closure.add(claim)
+            for dependency in book["claims"][claim].get("uses", []):
+                visit(dependency)
+        for claim in paper["claims"]:
+            visit(claim)
+        claims = []
+        for claim in sorted(closure):
+            item = book["claims"][claim]
+            declarations = []
+            for name in item.get("formal", []):
+                checked = data["audit"][name]
+                require(checked["name"] == name and name.startswith("Extensions.") and
+                        checked["statement"].strip(), "Paper map requires exact compiled declarations")
+                declarations.append(dict(checked))
+            claims.append({"id": claim, "direct_paper_claim": claim in paper["claims"],
+                           "kind": item["kind"], "title": item["title"], "scope": item["scope"],
+                           "uses": item.get("uses", []), "compiled_declarations": declarations})
+        result[key] = {
+            "schema": 1, "paper_key": key, "title": paper["title"],
+            "source_base_commit": data["base_commit"],
+            "source_commit_qualification": "Exact checkout HEAD; the proof-input and manuscript hashes identify the checked bytes even in an uncommitted local working tree. CI checks a committed checkout.",
+            "manuscript_source": f"notes/{key}.tex", "manuscript_source_sha256": data["sources"][key],
+            "proof_inputs": data["lean"]["inputs"], "toolchain": data["toolchain"],
+            "dependency_revisions": data["revisions"], "claims": claims,
+            "separate_upstream_builds": data["linked"],
+            "qualification": "Produced after the compiled declaration audit and fresh combined replay. Exact printed theorem hypotheses remain in force. Separate upstream records do not automatically discharge them. Written, partial and conditional parent claims are not upgraded. Semantic manuscript correspondence and independent human review are not established by this export."}
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -274,8 +315,12 @@ def main():
         DOC.write_text(doc, encoding="utf-8", newline="\n")
     require(DOC.read_text(encoding="utf-8") == doc, "Theorem registry is stale")
     writej(OUT/"evidence.json", data)
+    maps = OUT / "claim-maps"
+    maps.mkdir(exist_ok=True)
+    for key, mapping in paper_maps(data).items():
+        writej(maps / (key + ".json"), mapping)
     print(f'Checked {len(data["audit"])} Lean declarations, {len(data["registry"]["claims"])} claims '
-          f'and {len(data["sources"])} manuscripts.')
+          f'and {len(data["sources"])} manuscripts; exported paper-specific claim maps.')
 
 
 if __name__ == "__main__":

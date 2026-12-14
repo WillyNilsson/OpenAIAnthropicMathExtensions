@@ -13,3 +13,9 @@ The reading recommended light revision. An offline reconstruction from the sourc
 * The reviewer asked whether rational entries and rational exponentiated capacity can coexist with an irrational optimal output. This led to the [separate construction](../notes/fields.tex). The proof and generalization are due to the subsequent Codex work.
 
 The request SHA-256 was `a054481d50971c84d683b9bced58c9fb3fb58cdf81a07e5407819ea8c4adabd4`. The GitHub archive for the round was artifact 16678888635, with SHA-256 `f5f8964a770f990aa90a99a5556fe1580cef2347e17c1d9592d38faa3bb39afd`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Supervisor literature correction, 2026-12-14
+
+The scalar sharp envelope and its two-point equality law are established prior results. E. Seneta and N. C. Weber, [Attainable bounds for expectations](https://doi.org/10.1017/S144678870001884X), J. Austral. Math. Soc. Ser. A 33 (1982), 411–420, Corollary 1(i), equation (5), p. 415, state the exact bound and attribute it to Bennett (1962). The publisher's paper was read by the channel workstream and independently by the supervisor. Substituting upper endpoint L, variance V and exponential parameter 1 gives `(V exp(L) + L² exp(-V/L))/(V + L²)`, exactly `F_L(V/L)` in this manuscript.
+
+This corrects the earlier characterization above of the sharp scalar argument as our development. Its independent derivation and Lean formalization do not establish mathematical originality. The manuscript now identifies the classical source, distinguishes the actual-channel formal correspondence, and leaves rational-grid sharpness and arithmetic attainment as separate written obligations. Whether the latter channel-specific results are original still needs broader literature comparison; this correction makes no priority claim for them. The exact proof source is unchanged by the attribution correction.
