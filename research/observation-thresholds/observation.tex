@@ -101,22 +101,19 @@ built from the near-equality conditions. It also shows that the largest
 ratio of noncommutative rank to scalar rank at noncommutative rank
 at most $d$ is $2-\Theta(1/\log d)$. A separate generator bound is
 sharp for every odd number of generators. We give an eight-level
-example whose first distinguishing test takes four copies. For the
-three-laboratory model with maximally mixed one-party marginals, any
-fixed testing advantage costs at least linearly many copies in the terminal
-dimension. In a separate stationary process we relate the probability
-of Bell extraction to entropy production and determine the sample cost
-of recognizing the direction of time from anonymously labeled paths. At equal entropy
-production and identical cut spectra we exhibit a finite detection
-threshold in one process and complete invisibility in the other.
-In a connected example even an identical forward source and identical
-first signal allow polynomial versus exponential statistical costs.
-For paths of maximum observed length $L$ with $r$ copies of the
-vertex pointer per position, the leading threshold in $r(L+1)$ for
-matching the readable-label sample order is $\log d/\log\log d$.
-For weak crossings, changing their spacing can make one quantum test
-nearly perfect and the other asymptotically blind at the same sample
-count, while readable labels succeed in both.
+example whose first distinguishing test takes four copies.
+For two path forests, matching the readable
+sample order with $L$ edges and $r$ pointers per position has leading
+threshold $r(L+1)=\log d/\log\log d$. In stationary chains even an
+identical forward source and identical first signal allow polynomial
+versus exponential costs of detecting the direction of time. Moving
+weak crossings can change a quantum decision from near perfect to
+near chance. We also give chains using just three positive transition
+probabilities. The direction determines Bell success. In a five-step
+example we compute how many repetitions replace access to one more
+position. A general estimate for bounded classical words shows when
+a shared unknown quantum basis is statistically indistinguishable
+from independently reset bases.
 \end{abstract}
 
 \section{The operational question}
@@ -192,8 +189,8 @@ reliable decisions and access to a longer record. For the stationary
 example and its test of time reversal see Section~\ref{time}.
 Section~\ref{coherent} identifies a regime where even unknown quantum
 bases have the same leading sample threshold as anonymous labels.
-Section~\ref{geometry} resolves a difference inside the transition
-window and quantifies the effect of supplying selected local axes.
+Section~\ref{geometry} treats access to selected local axes.
+Sections~\ref{alphabet}--\ref{pointertest} trade path length for pointers in a Bell decision.
 
 \subsection{Ranks and successful branches}
 
@@ -6032,6 +6029,1005 @@ experiment. In particular supplying a complete named basis permits a
 one-edge test. The equality across placements of the first operator
 differences before Theorem~\ref{spacing} was stated without references.
 
+\section{How path length changes the cost of detecting a Bell probability}\label{alphabet}
+
+The exponential gap in Section~\ref{bridge} uses an increasingly small
+imbalance between two common transitions. Here every nonzero transition
+is exactly $1/8$, $3/8$ or $1/2$. We also require the direction of time
+to have an operational consequence. It determines which of two
+separated Bell probabilities a known source offers.
+
+Consider again the stationary records of Section~\ref{time}. Each
+independent record contains $L$ steps, including any holds. It gives
+the color and a vertex pointer at each time. Names are scrambled once
+within each color and persist across records. For the sample costs in
+this section the names are readable. The observer knows which chain is
+at issue and has error at most $1/3$ in each direction. We also consider
+independent conditional edges, each drawn after conditioning a stationary
+step on $A$ to $B$ as in Section~\ref{commonlaw}. The observer in this
+second experiment receives only the endpoints with their persistent names.
+
+\begin{theorem}[Several detection costs at one forward source]\label{fixedlaw}
+Fix any nonempty finite set $J$ of odd integers at least five.
+For arbitrarily large $D$ there are $2^{|J|}$ irreducible aperiodic
+chains on the same $2D$ vertices, indexed by binary strings
+$\theta=(\theta_b)_{b\in J}$. The stationary law is uniform. Their
+transition probabilities belong to $\{0,1/8,3/8,1/2\}$.
+All have exactly the same forward conditional pure source. All the
+forward and reverse sources agree on every cut spectrum, and
+\[
+        \Sigma=\frac{\log3}{10},\qquad
+        P_+=\frac5{12},\qquad P_-=\frac5{36}
+\]
+in every chain, with $P$ the optimal exact full Bell success.
+
+\begin{enumerate}
+\item In each chain the two directions first differ at total length
+three. For two strings let $b$ be their first unequal index in increasing
+order. Their anonymous trajectory laws, compared forward to forward or
+reverse to reverse, agree for every collection of lengths totaling less
+than $b$ and differ at $b$. The reverse conditional sources first
+differ on $b$ copies. These exact statements hold also with persistent
+Haar bases, including an independent unknown helper basis on the pure
+sources.
+\item Write $N_\theta(L)$ for the minimum number of readable records
+to decide the direction. For the zero string,
+\[
+                     N_0(L)=\Theta(1+D/\sqrt L).
+\]
+Otherwise put $b=\min\{j:\theta_j=1\}$ and $q=\lceil b/L\rceil$. Then
+\begin{equation}\label{alphabetcost}
+                     N_\theta(L)=\Theta_J(D^{\,1-1/q}) .
+\end{equation}
+These orders hold for every $L\ge1$. The costs on readable conditional
+edges obey the same orders as at $L=1$.
+\end{enumerate}
+\end{theorem}
+
+For example, choose $J=\{5\}$. The complete data laws agree between
+the two chains through four steps, including the first clue at three.
+The entries in the table are orders in $D$.
+\[
+\begin{array}{c|ccccc}
+ \text{Steps per record} &1&2&3\text{ or }4&5&L\ge D^2\\
+ \hline
+ \theta_5=1 & D^{4/5}&D^{2/3}&D^{1/2}&1&1\\
+ \theta_5=0 & D&D&D&D&1
+\end{array}
+\]
+The two-sided test is equivalently a decision between the displayed
+Bell probabilities, or their estimation to absolute error less than
+$5/36$. This refers to the Bell task on the specified conditional
+encoding. Classical records do not supply a Bell pair.
+
+The counting argument is related to estimation of connected motifs
+under vertex or neighborhood sampling \cite{klusowski}. Parity on
+many disjoint cycles also occurs in the streaming problem of
+\cite{stream}. Here we count paths by joining independent stationary
+records. The resource is the number of records at a given length.
+There is no streaming memory restriction.
+
+\subsection{Construction with fixed probabilities}
+
+Use the diagrams of Theorem~\ref{parity}, with every inner strength
+$1/2$. Call a biased column marked. In a diagram of odd length $a$,
+layer zero has color $A$ and layer $a$ has color $B$. Each outer vertex
+has a hold of probability $1/2$. Join successive diagrams into a chain
+by replacing the adjacent outer holds with a symmetric bridge of
+probability $1/2$. We may also append a pair, one $A$ joined to one
+$B$ with probability $1/2$ each way, initially with both outer holds.
+All bridges go between different colors.
+
+Start with a diagram of length three. Its only inner column is marked.
+At its layer zero vertex $o$, replace the hold by four symmetric
+links of probability $1/8$ each to four new vertices of color $B$.
+Each new $B$ is joined to its own new $A$ with probability $1/2$
+each way. The holds there are $3/8$ at $B$ and $1/2$ at $A$.
+Thus $o$ is the only vertex with five distinct neighbors of the
+other color. The linear chain continues from layer three.
+
+Take $M$ a positive multiple of all the $2^{(b-3)/2}$ for $b\in J$.
+For each $b$ append $2M+1$ diagrams of length $b$, alternating
+unmarked diagrams and variable diagrams, starting and ending
+unmarked. The $M$ variable diagrams may have marks at the
+$h=(b-1)/2$ odd inner columns only. Take each of the $2^{h-1}$
+subsets of parity $\theta_b$ equally often, in any fixed order.
+The unmarked diagrams on either side keep a small connected
+observation from reaching a neighboring variable diagram.
+In either parity class each eligible position is marked exactly
+half the time, since $h\ge2$.
+
+We specify the remaining diagrams to make all three displayed
+constants independent even of the list $J$. After each such group
+append $s_b$ reversible pieces on three vertices per color and $u_b$ diagrams
+of length five marked at columns one and three, where
+\[
+       s_b=(b-5)(2M+1)/2,\qquad
+       u_b=s_b+2M+1-Mh/2 .
+\]
+Both numbers are nonnegative integers. In a reversible piece put
+the entrance first among the rows and the exit first among the
+columns. Use the same weights in both directions. Its cross-color
+matrix in units of $1/8$ is
+\[
+                \begin{pmatrix}0&1&3\\4&3&1\\0&4&0\end{pmatrix}.
+\]
+The two first vertices supply the bridge slots as before and the
+two last vertices each have a hold of probability $1/2$. They are
+not neighbors, a feature used in Section~\ref{pointertest}. At the
+end append four more doubly marked diagrams of length five and
+eighteen ordinary pairs.
+
+\begin{proof}[Stationarity and operation]
+The whole kernel is doubly stochastic, connected in both directions
+and has holds. Write $E$ for the sum of capacities $2K_{xy}$ over
+$A$ to $B$, and $H$ for the number of marks. Each side has $D$
+vertices. The initial length-three part with its four attached pairs
+contributes $(D,2D-E,H)=(7,5,1)$. Each appended diagram of length $a$
+with $j$ marks contributes $(a,1,j)$ including its incoming bridge.
+The reversible piece contributes $(3,1,0)$ and an appended
+ordinary pair contributes $(1,0,0)$. Thus the initial
+part and final fixed additions together give $(45,9,9)$.
+In each group the definition of $s_b$ makes its first contribution
+five times its second, and $u_b$ makes its third equal its second.
+Consequently $H=2D-E=D/5$. Each marked column is crossed with
+probability $1/D$ and contributes conditional mean log ratio
+$(\log 3)/2$. This gives the stated entropy rate.
+
+The forward conditional table is independent of every mark.
+Reversal preserves all row sums, column sums and the entry multiset,
+so the cut spectra agree. No bridge or added link to a pair can be
+used in a perfect matching, by balance of the colors across its cut.
+Thus the largest feasible common matching flow is the minimum over
+the pieces. Flows can be restricted to the same value and combined
+by independent choices of their normalized matchings. The converse
+uses a separating cut in a limiting piece as in Theorem~\ref{parity}.
+In the initial piece the compulsory straight edge has capacity $3/4$
+forward and $1/4$ backward. The reversible pieces admit $3/4$
+by the matching $(3,1,2)$ in row order. Lengths at least five have $C=(a-2)/4\ge3/4$
+in that theorem. Ordinary pairs admit one. Multiplying the minimum
+by $D/E=5/9$ proves the two probabilities.
+\end{proof}
+
+
+\subsection{What can be seen at each order?}
+
+\begin{proof}[Equality through the prescribed orders]
+For a comparison with the reverse of the same chain, an even
+set of marks can be absorbed by exchanging tracks within the diagram.
+For odd parity, the same is true on all histories missing any one of
+its columns, using that column to correct parity. The exchanges fix the
+two outer vertices and hence all bridges. Charge a hold on the unused
+track of layer one or the penultimate layer to the adjacent outer
+column. No other hold requires a charge. Choose the first missed
+column when necessary. These choices survive the exchanges. This
+proves equality below three.
+
+We next compare different strings in the same time direction. The
+raw one-step data can contain both directions across a column.
+Merely switching separately in the diagrams would miss this issue.
+For given record lengths fix all colors and impose any desired
+equalities of vertices among the recorded positions. The probability
+is a sum of products of transition entries, with one factor
+$1/(2D)$ per record. Identification gives a directed multigraph
+whose edges are steps, allowing loops. Its connected components
+after forgetting edge directions factor because there are no
+inequality constraints. Inclusion and exclusion then recover exact
+equality patterns. Such patterns determine the entire distribution
+after a common uniform relabeling.
+
+Consider a connected component of fewer than $b$ steps, where $b$
+is the first index at which the strings differ. For each changed
+length $a\ge b$, a connected image touching an eligible crossing of a
+variable diagram cannot reach another variable diagram or cross
+either of the two neighboring unmarked diagrams. All such neighborhoods
+have identical coordinates outside the marks in the chosen diagram.
+In particular, one can sum the contribution of the component over
+the $M$ choices of that diagram. Images touching no changed eligible
+crossing have unchanged weights.
+
+For one choice of $a$, fix the layer and diagram of each position
+in such a local image, leaving tracks to be summed. The sums over
+possible mark subsets in the two strings are the uniform sums over
+opposite parities. At least one eligible crossing is used in at most
+one direction. Indeed using each of the $h=(a-1)/2$ in both directions
+would require $2h$ steps on these crossings and at least $h-1$ more
+to connect them, hence at least $a$ steps. Toggle the mark at an
+eligible crossing used in at most one direction. If no observed entry
+there depends on it, this is already a weight-preserving bijection.
+Otherwise exchange the tracks cumulatively with changes at that
+crossing and at a missed column of the same diagram. A missed column
+exists since there are fewer than $a$ steps. The track exchange
+compensates the mark toggle on every use of the chosen crossing.
+The rule preserves all equalities, colors and other observed weights.
+For fixed layer assignments the charged holds are fixed as well.
+This proves equality of the two component sums. It works for either
+direction and therefore for every equality pattern. A common Haar
+average after the random relabeling preserves equality.
+
+For conditional edges the proof is shorter. When fewer than $b$
+edges have been used, every changed diagram has a missed column.
+Implement the change of its reverse table by track exchanges,
+correcting at the first missed column when necessary. The forward
+tables already agree. The reduction of Section~\ref{positive}
+transfers equality to the pure sources.
+\end{proof}
+
+\begin{proof}[A witness at equality]
+Concatenate the records in order, gating on the colors for a walk
+starting at $A$, and test equality at the joins. The disjoint
+swaps of Theorem~\ref{firstpath} have this same expectation. For
+independent conditional edges arrange them in alternating traversal
+order. First compare the two directions of one chain at total length
+three. Only a walk across the initial diagram can contribute to
+the difference. In a comparison of strings at total length $b$,
+sum the joined walks according to the layers they visit. For a fixed layer walk that
+touches a changed eligible crossing, sum over its possible diagram
+positions as in the component argument. The only possible failures
+of that argument at length $b$ are full coverage or, when $b=5$,
+using both eligible crossings in both directions and the middle
+column once. The latter layer walk lies entirely in inner layers. It has no
+track constraint at either end. Its weight summed over the track
+sequence is independent of every mark by the unit row sums of the
+crossing matrices. This joined walk test permits repeated vertices.
+
+At full coverage the walk is monotone. Its start color forces the
+traversal from layer zero to the other end. With the factors of $1/2$
+for choosing the direction removed, its summed weight is the even
+switch probability $(1+\prod_i v_i)/2$ of Theorem~\ref{parity}.
+In a raw forward walk all eligible columns are entered from $B$,
+so the product is $(-1)^{\theta_b}2^{-(b-2)}$ on a variable diagram.
+In a raw reversed walk it is $2^{-(b-2)}$ for a traversal starting
+at $A$. To compare reversed chains instead start at $B$ and traverse
+from right to left, or just reverse each full experimental record
+and the order of the records. For reverse conditional edges traversed
+alternately the product is $(-1)^{\theta_b}2^{-(b-2)}$. Thus the $M$
+traversals give equal nonzero differences with the same sign.
+At length three in the initial diagram the corresponding products
+are $1/2$ and $-1/2$ in some order. This proves sharpness.
+\end{proof}
+
+
+\subsection{The cost of finding the marked end}
+
+\begin{proof}[The zero string and a test available in every chain]
+Let $S$ consist of the six vertices in the initial diagram. In the
+zero string all other diagrams have even parity. A fixed relabeling
+therefore aligns the two kernels everywhere except within $S$.
+A stationary record of length $L$ reaches $S$ with probability at
+most $C\min(1,\sqrt L/D)$. We give the argument, since counting
+the $L$ stationary marginals would lose a square root here.
+
+It suffices to take $1\le L\le D^2$. Put $r=\lceil\sqrt L\rceil$.
+Give $S$ and its four attached pairs value one. Starting just
+after $S$, decrease a function $g$ by $1/r$ per successive layer,
+including a step per bridge, stopping at zero. Give all six vertices
+of each reversible piece one value. The layers have bounded size
+and both tracks have the same value. Thus
+$Kg=K^{\mathsf T}g$ even at the asymmetric crossings. Write
+$g_i=g(X_i)$ and $(Kg)_i=(Kg)(X_i)$. For every $t\le L$,
+\[
+ \sum_{i<t}\big(g_{i+1}-(Kg)_i\big)
+ -\sum_{i<t}\big(g_i-(K^{\mathsf T}g)_{i+1}\big)
+       =((\Id+K)g)(X_t)-((\Id+K)g)(X_0).
+\]
+The two sums are a forward martingale and a difference of two
+values of a reverse martingale. Over the whole record each terminal
+second moment is at most
+$L\,\E(g_1-g_0)^2=O(L/(Dr))$, by conditional variance, stationarity,
+the support of the changes and their size. The squared maximal
+inequality bounds the expected squared maximum of the right side by
+the same order. Initially $(\Id+K)g$ is nonzero with probability
+$O(r/D)$ and at any hit it is at least one. This proves the claimed
+bound. Coupling until the first hit gives the lower bound on $N_0$.
+For independent conditional edges the probability of using $S$ is
+$O(1/D)$, giving the corresponding lower bound.
+
+To attain the bound, use only observed $A$ to $B$ edges. In the
+true support find the unique vertex $o$ with five neighbors.
+Its one neighbor $y$ of weight $1/2$ in $K$ is track zero of layer
+one. Among the two other $A$ neighbors of $y$ the vertex $x$ with
+three $B$ neighbors is track zero of layer two. The other has two.
+Now $K_{xy}$ is $3/8$ forward and $1/8$ backward. Thus it suffices
+to learn the stars of a constant number of specified vertices to
+constant accuracy. The recognition uses only observed names.
+No other vertex can acquire five neighbors by undersampling.
+In the conditional experiment the weights are $2K_{xy}/E$. A
+constant times $D$ draws suffices by the elementary count variances
+for these finitely many edges, with no need for complete support
+recovery.
+
+For paths we verify the local time assertion needed to use the same
+test. For any vertex $x$, expected departures from it in one record
+from any start are at most $C(\sqrt L+L/D)$. Indeed put
+$\lambda=\exp(-1/L)$ and $v=(\Id-\lambda K)^{-1}\delta_x$. Then
+\[
+ v(x)=(1-\lambda)\sum_z v(z)^2+
+         \frac\lambda2\sum_{z,w}K_{zw}(v(z)-v(w))^2
+\]
+by double stochasticity. Choose $r=\min(D,\lceil\sqrt L\rceil)$
+vertices at graph distance at most $r$ from $x$, possible by
+connectivity. Compare $v(x)$ with each value along a simple path
+and use Cauchy--Schwarz, then average the resulting square bounds.
+Every positive transition is at least $1/8$, so
+\[
+ v(x)^2\le\frac2r\sum_z v(z)^2+
+              16r\sum_{z,w}K_{zw}(v(z)-v(w))^2
+          \le C(L/r+r)v(x).
+\]
+Starting from $x$, the expected visits through time $L-1$ are at
+most $\mathrm e\,v(x)$ by the geometric series. Stop at the first
+hit for an arbitrary start.
+
+From stationarity the mean count per record is $L/(2D)$.
+Ordering the two times in the second moment and using the Markov
+property shows that its second moment is at most twice this mean
+times the last uniform expected visit bound. For $k$ independent
+records the relative variance of the total is thus
+$O((1+D/\sqrt L)/k)$. Take $k$ a sufficiently large multiple of
+$1+D/\sqrt L$. With probability at least $11/12$ each required
+vertex has as many departures as any prescribed fixed constant.
+Preassign independent destination stacks, and use the first fixed
+number at each candidate vertex with enough departures. By a union
+bound the stacks at the required vertices recover their edges and
+the indicated probabilities to within $1/16$, except with probability
+at most $1/12$. This argument does not condition stack accuracy on
+the sample counts. It proves the upper bound in every chain.
+\end{proof}
+
+
+\subsection{How many records are needed to span one diagram?}
+
+\begin{proof}[Lower bound for a nonzero string]
+Take $b$ the first active length and first suppose $L\le b$.
+On any history that misses a column in each odd diagram, the
+independent track exchanges give equality of the two laws on that
+event. For an active diagram of length $a$ the probability a single
+record touches it is at most $C a/D$, since its initial vertex must
+be within $L\le a$ steps and the number of such vertices is $O(a)$.
+It takes at least $q_a=\lceil a/L\rceil$ such records to cover it.
+Independence and the union bound give
+\[
+  \mathsf D\le C kL/D+
+  \sum_{a:\theta_a=1}M\binom{k}{q_a}(C a/D)^{q_a}
+  \le C kL/D+\sum_{a:\theta_a=1}M(C' kL/D)^{q_a}.
+\]
+The first term covers the initial piece. The same proof works for
+conditional edges with $L=1$. Here $D=\Theta_J(M)$, so taking $k$
+sufficiently small compared with $D M^{-1/q}$ makes the distance
+less than $1/3$. For $L>b$ the required lower bound is just one.
+\end{proof}
+
+\begin{proof}[A test using simple paths]
+For a moment compare forward data with a modified reversal in
+which the initial length-three diagram has been kept forward.
+This changes the law of $k$ records by distance at most
+$C k L/D$, or $C k/D$ for conditional edges. It suffices to
+use prefixes of length $\ell=\min(L,b)$, so in the former bound
+we can replace $L$ by $\ell$.
+
+Write $b=(q-1)\ell+j$ with $1\le j\le\ell$. Use two independent
+Poisson batches of mean $t$ records each. In the first retain
+length $\ell$ and in the second length $j$. For an ordered
+\emph{simple} path of $b$ edges from color $A$, slice it into
+$q-1$ words of length $\ell$ and one final word of length $j$,
+including both endpoints of each word. Multiply the observed
+counts of its first words in the first batch and of its final word
+in the second. Sum these products over all such paths. The
+statistic uses only equality of names and colors. The support
+need not be known since a path with an unobserved piece gives
+zero. In the conditional version take $\ell=1$ and put each
+word in $A$ to $B$ order when looking up its count.
+For $q=1$ only the second batch is needed.
+
+Distinct word counts within a batch are independent Poisson
+variables before the final relabeling. Since the statistic is
+invariant, we can work in the original names. Every product uses
+distinct variables by simplicity. Its mean is the path weight
+with one factor $t/(2D)$ per word and one transition probability
+per step. The difference of the means of the sums has absolute value
+\begin{equation}\label{simplegap}
+   M\,2^{-(b-2)} 2^{-b}\left(\frac{t}{2D}\right)^q
+       \quad\text{or}\quad
+   M\,2^{-(b-2)}\left(\frac tE\right)^b
+        \ \text{for conditional edges}.
+\end{equation}
+Indeed, after fixing the layers of the path, a missed column in
+each odd diagram allows the track exchange, which preserves
+simplicity. Only the $M$ full traversals of length $b$ remain,
+all monotone, with the same sign as each other. In this calculation
+we compare the two directions of one chain with the initial piece
+held fixed, so the cancellation needs no averaging over mark sets.
+
+Here is a variance bound uniform in $b$. Assume $t/D\le1$.
+There are at most $2D\cdot5^b$ paths, since holds cannot occur.
+Only two paths sharing a word in the same batch can contribute
+a covariance. For each path at most $(b+1)^2 5^b$ other paths
+even share a vertex, by fixing both positions at such a vertex
+and growing the remaining path in both directions. Each count has
+mean at most $t/D$ and second moment at most $2t/D$.
+Any product pair uses at least $q$ distinct variables. Hence the
+variance of the sum is at most $D C_1^b(t/D)^q$, with an absolute
+$C_1$. For the conditional version take $q=b$.
+Dividing by the squared gap in \eqref{simplegap} gives at most
+\[
+                   \frac{D}{M^2} C_2^b(D/t)^q.
+\]
+Use the midpoint of the two known means as threshold. For fixed
+$J$ take $t=C_J D M^{-1/q}$. Chebyshev gives error at most $1/12$
+for a sufficiently large $C_J$. The total batch size exceeds
+$\lceil48t\rceil$ with probability at most $1/24$ by Markov.
+Cap the experiment there and use the coupling to the true reverse
+law. Its extra error is $O_J(M^{-1/q})$. This proves
+\eqref{alphabetcost} as $M$ grows. The marker test suffices at
+bounded $M$.
+\end{proof}
+
+\paragraph{Recovering an unknown string.}
+Suppose instead that the source is known to be reversed and its string
+is unknown. On independent readable conditional edges the cost of
+identifying the entire string to worst case error $1/3$ is
+$\Theta_J(D^{1-1/\max J})$. For the lower bound change only the
+last bit. Its $M$ diagrams must include a fully sampled one to
+prevent the missed-column exchanges. For the upper bound read the
+bits in increasing order. For bit $b$ take the simple path sum at
+length $b$. With earlier bits fixed its mean does not depend on later
+bits, by the same exchanges, and its gap is the conditional expression
+in \eqref{simplegap}. Use separate batches with errors at most
+$1/(3|J|)$ and sum their costs. In forward conditional data every
+string has the same law at every sample count.
+
+\paragraph{Allowing the exact agreement order to grow.}
+For a singleton $J=\{b\}$, $D/M=O(b)$ with an absolute constant.
+For every \emph{fixed} $L$ the nonzero string has cost
+$\Theta_L(D M^{-1/\lceil b/L\rceil})$ uniformly in $b$.
+For $b\ge L$ the lower bound follows directly from the displayed
+union bound. For the upper bound take $t=A^L D M^{-1/q}$, so
+$A^{Lq}\ge A^b$. The relative variance is at most
+$C b(C_2/A)^b$ and can be made uniformly small. Use this test
+when $t/D$ is below a sufficiently small constant depending on $L$
+so the coupling error is small. Otherwise the marker test costs
+$O(D)=O_L(D M^{-1/q})$. For $b<L$ there are only finitely many
+remaining lengths. The argument includes conditional edges at $L=1$.
+
+For instance take $M=2^{b^2}$ along odd $b$. Even the full laws
+through $b-1$ steps then leave a factor of order $2^b$ undecided
+in the one-step sample cost. The number of states also grows.
+This is a fixed-probability separation, with no exponential claim
+in the number of states. These detection costs refer to readable
+anonymous records. The next section asks how much of the
+information can actually be read in unknown quantum bases.
+
+\section{How many quantum pointers replace readable names?}\label{pointertest}
+
+At lengths three and four in the five-step example, readable names
+reduce the cost from order $D$ to order $\sqrt D$. We now ask whether
+one can still do this with quantum pointers in persistent unknown
+bases. The answer changes at a logarithmic number of pointers per
+position. We begin with a bound that does not require walks or even
+a graph.
+
+\subsection{When a persistent basis looks freshly drawn}
+
+A classical word specifies at most $p$ letters. Each letter gives
+a color and one of $D$ labels of that color. A record returns the
+ordered colors and the corresponding tensor product of basis vectors,
+one per letter. It may also contain a classical tag in a fixed finite
+set. The numbers of colors and tags are fixed. Words, including tags,
+are drawn independently with the same arbitrary law. For each color
+apply an independent Haar unitary to its pointers, fixed across the
+records. Let $\rho_U$ denote the density of one record given these
+unitaries. All measurements are allowed.
+
+\begin{theorem}[Persistent and independent bases]\label{fresh}
+Suppose every particular colored label occurs at least once in a
+random word with probability at most $A/D$. Then
+\[
+  \frac12\left\|\E_U\rho_U^{\otimes k}
+                   -(\E_U\rho_U)^{\otimes k}\right\|_1
+             \ \le\ C\min(1,k/D)
+\]
+where $C$ depends only on $p,A$ and the sizes of the color and tag
+sets. The estimate still holds if each word announces its own internal
+equality pattern. No bound on how many different words contain a
+letter is assumed. The order is sharp in general even with one
+letter and one color, for $k\ge2$.
+\end{theorem}
+
+Compare the single-register mixedness problem in
+\cite{odonnell}. Here several registers in each record may have
+arbitrary classical dependence, including repetitions, rare tags
+and repeated use of the same basis. The theorem compares two
+sampling procedures for any such word law. Its constant need not
+be uniform for a growing number of pointers or tags.
+
+\begin{proof}[Reduction to permutations]
+Reveal the internal equality pattern. A flag $f$ now gives this
+pattern, the color positions and the tag. Write $P_f$ for its
+probability. Ignore zero flags. Given the flag list, put $n\le pk$
+and let $G$ permute the $n$ pointer positions within colors.
+Write $H$ for the subgroup permuting identical letters separately
+inside each word. Its groups of positions have size at most $p$.
+
+For any averaged input let $F(\sigma)$ be its expectation of the
+permutation $\sigma$. For the persistent model this is the probability
+that all cycles have constant physical labels. We also use this
+description after discarding histories to obtain a subnormalized
+state. All states are supported on the projection averaging over $H$.
+By the lift in Section~\ref{stat}, for any two such invariant inputs
+their trace norm difference is at most
+\[
+             \|F-F'\|_{[H]}=
+         \left(\frac1{|H|}\sum_{\sigma\in G}
+                          |F(\sigma)-F'(\sigma)|^2\right)^{1/2}.
+\]
+Indeed compress the lifted optimal contraction by that subgroup
+projection, of normalized regular trace $1/|H|$. We compare both
+sets of coefficients to the indicator $\mathbf1_H$, used only as
+an array of numbers.
+
+First take the normalized density on the range of the subgroup
+projection. This is the product of normalized symmetric projections
+over the groups of identical letters. Its array is
+\[
+       F_{\rm sym}(\sigma)=
+        \frac{\sum_{\pi\in H} D^{-|\sigma\pi|}}
+             {\sum_{\pi\in H} D^{-|\pi|}},
+       \qquad |\tau|=n-\#\{\text{cycles of }\tau\}.
+\]
+For a coset $\sigma H$ let $a$ be the number of positions sent
+outside their groups. This is constant on the coset. The untouched
+groups cancel in the ratio. At most $a$ groups are affected and
+$|\sigma\pi|\ge a/2$, so the ratio is at most $(p!)^aD^{-a/2}$.
+There are at most $n^a$ such cosets, since one can choose a
+representative fixing every target reached from its own group by
+reordering within source groups. The value at $a=0$ is one and
+$a=1$ is impossible. Summing the geometric series gives
+$\|F_{\rm sym}-\mathbf1_H\|_{[H]}=O(k/D)$ for $k\le cD$ with a
+sufficiently small fixed $c$. For one word its actual averaged array
+is exactly $\mathbf1_H$, so the corresponding single-word trace
+norm error from using the normalized projection is $O(1/D)$.
+A tensor telescoping sum gives error $O(k/D)$ for the experiment
+with freshly drawn bases.
+\end{proof}
+
+\begin{proof}[An occupancy bound that allows rare flags]
+It remains to compare the persistent experiment with the same
+product of normalized projections. All constants in this proof
+may depend on the fixed parameters. Take $k\le cD$ and reduce $c$
+as needed. A vertex here means a colored label. Write $\mu_f(v)$
+for the probability of flag $f$ and use of vertex $v$ in a single
+word. Thus $\mu_f(v)\le A/D$ and $\sum_v\mu_f(v)\le pP_f$.
+Put
+\[
+          B_f=\left\lceil 1+\log_2(1+DP_f)\right\rceil .
+\]
+Discard histories in which some vertex is used in more than $B_f$
+words of flag $f$, for some $f$. By a union bound the cost in
+probability for one flag is at most
+\[
+       \binom{k}{B_f+1}\sum_v\mu_f(v)^{B_f+1}
+          \le k p P_f (k A/D)^{B_f} \le C k/D .
+\]
+There are only a fixed number of flags. On $H$ the retained array
+differs from $\mathbf1_H$ by the conditional discarded mass,
+so the expected norm cost there is $O(k/D)$ as well.
+
+Off $H$ we bound the expected \emph{squared} coefficient norm of
+the retained array. Conditional on the common flags take two
+independent histories. Upon averaging the flags each paired word
+$e=(x,y)$ of the same flag $f$ has weight
+\[
+                    w_e=\Pr(x)\Pr(y)/P_f .
+\]
+Here probabilities are for entire ordered words including the tag.
+The sum of these weights is one. Pair the letters at corresponding
+positions. Call two paired words adjacent if they have a common
+paired letter, including adjacency to themselves for nonempty words.
+For a paired letter $z=(v,v')$ write $m_f(z)$ for the total weight
+of paired words of flag $f$ containing $z$. We have
+\[
+ m_f(z)\le\frac{\mu_f(v)\mu_f(v')}{P_f}
+       \le \frac{C}{D(1+DP_f)},\qquad
+ \sum_z m_f(z)^2\le
+       \frac{(\sum_v\mu_f(v)^2)^2}{P_f^2}\le\frac{C}{D^2}.
+\]
+The first bound uses both $\mu_f\le A/D$ and $\mu_f\le P_f$.
+Consequently
+\begin{equation}\label{pairgrowth}
+ \sum_{e\sim e'}w_e w_{e'}\le C/D^2,\qquad
+ \sup_e\sum_{e'\sim e} w_{e'} B_{f(e')}^p\le C/D .
+\end{equation}
+For the first sum use $\sum_z(\sum_fm_f(z))^2$. For the second,
+a given word has at most $p$ positions, and
+$(1+\log(1+x))^p/(1+x)$ is bounded. This is why a single cap
+of order $\log D$ for all flags would be wasteful.
+
+A compatible permutation partitions the records into connected
+blocks by links between records. Divide its count by $|H|$, which
+factors over records. A singleton then costs exactly one after
+summing unrestricted paired words. In a block with $\ell\ge2$
+records the adjacency graph is connected. Sum over spanning trees
+on the $\ell$ labeled records. Start at any specified edge of each
+tree and add the other records in parent-before-child order.
+
+For a fixed assignment the number of compatible permutations
+within the block is at most $\prod_z n_z!$, where $n_z$ counts
+positions with paired letter $z$. We can drop the divisor from
+this block. Write $n_{zf}$ for the counts by flag and $a_{zf}$
+for the portion from the first two records. If $F_0$ is the
+number of possible flags, then
+\[
+  n_z!\le F_0^{n_z}\prod_f n_{zf}!,\qquad
+  n_{zf}!\le a_{zf}!(pB_f)^{n_{zf}-a_{zf}}.
+\]
+The cap in just the first history suffices for the second
+inequality, and $\sum_{zf}a_{zf}\le2p$. Thus the cost of the
+permutations is bounded by $C^\ell$ times one factor $B_f^p$
+per record after the first two. We can now drop the caps in
+the summation. By \eqref{pairgrowth} the first edge costs
+$C/D^2$, each later record costs $C/D$, and there are at most
+$\ell^{\ell-1}\le\ell!\,\mathrm e^\ell$ trees by encoding
+parents with a fixed root. The total block cost is at most
+$\ell!(C/D)^\ell$.
+
+Off $H$ at least one such nonsingleton block is required. Sum
+over the disjoint blocks, charging at most $k^\ell/\ell!$ for
+choosing each block and dividing by the factorial of the number
+at each size. The expected squared norm off $H$ is bounded by
+\[
+            \exp\left(\sum_{\ell=2}^k(C k/D)^\ell\right)-1
+                         =O((k/D)^2).
+\]
+Cauchy--Schwarz, restoration of the discarded mass and the first
+comparison prove the claim. For larger $k$ use distance at most one.
+\end{proof}
+
+\begin{proof}[Sharpness]
+Take even $D$ and one label uniform on a fixed half of the alphabet.
+With persistent bases the conditional state is uniform on a random
+subspace of rank $D/2$, while the fresh state is maximally mixed.
+For $2\le k\le cD$ all permutation representations needed in the
+regular calculation are present, since tensors with $k$ distinct
+symbols contain a regular orbit. The trace norm difference therefore
+equals the normalized regular trace norm of
+\[
+       \sum_{\pi\in\sym_k}
+           ((2/D)^{|\pi|}-(1/D)^{|\pi|})\,\pi .
+\]
+Indeed pairing by regular trace gives the difference of the
+expectations of each permutation, and the sign of this element
+is an available test contraction. The length-one term is the sum
+of all transpositions divided by $D$. The unscaled sum has second
+moment $\binom k2$ and fourth moment $O(k^4)$, since in a product
+of four transpositions equal to the identity every used symbol
+appears at least twice. Interpolation gives first absolute moment
+$\Omega(k)$. The rest has regular Hilbert--Schmidt norm $O((k/D)^2)$
+by counting at most $k^{2j}$ permutations of length $j$ via
+transposition factorizations. Choose $c$ small and use monotonicity
+under adding records for $k>cD$. This proves the claimed order.
+\end{proof}
+
+\subsection{A decision from colors alone}
+
+In the chains of Theorem~\ref{fixedlaw}, let $N_\theta^{\rm H}(L,r)$
+be the direction cost when each position supplies $r$ identical
+pointers in the persistent Haar bases, in addition to the readable
+colors. No copying operation is assumed. The known chain, independence
+and error convention are unchanged.
+
+\begin{corollary}\label{coloronly}
+For every $L\ge3$ and every $r\ge1$,
+$N_0^{\rm H}(L,r)=\Theta(1+D/\sqrt L)$.
+For fixed $J$ and a nonzero string of first active length $b$,
+\[
+ N_\theta^{\rm H}(L,r)=
+ \begin{cases}
+    \Theta_{J,r}(D),&3\le L<b\text{ and }r\text{ fixed},\\
+    \Theta_J(1),&L\ge b,\ r\ge1 .
+ \end{cases}
+\]
+The upper bounds use only the colors.
+\end{corollary}
+
+\begin{proof}
+At any three consecutive steps score $+1$ for colors $A,A,B,B$,
+$-1$ for $B,B,A,A$ and zero otherwise. This finds two adjacent
+vertices with holds. The only possible edges are the one between
+the two track-one vertices in the initial diagram and the four
+attached pairs. The latter contributions cancel in expectation.
+The former contributes
+$(1/2)(3/8-1/8)(1/2)/(2D)=1/(32D)$ forward and its negative
+backward. In a length-$L$ record sum the $L-2$ scores. Its
+second moment is at most $C(L/D)(\sqrt L+L/D)$ by the local time
+bound in Section~\ref{alphabet}, applied at the constantly many
+possible starting vertices. The mean is $\pm(L-2)/(32D)$.
+Chebyshev over independent records proves the first upper bound
+in every chain. The lower bound for the zero string already holds
+for readable names, from which the quantum inputs can be prepared.
+
+For $L\ge b$ in the nonzero case use just the first $b$ steps.
+Compare the probability of alternating colors starting at $A$.
+The sum over walks which cover one active diagram of length $b$
+has absolute difference $M\,2^{-(b-2)}2^{-b}/(2D)$ between the
+directions. The remaining difference is at most $O_b(1/D)$ by
+aligning every diagram with a missed column and charging visits
+to the initial piece. This gives constant advantage for fixed $J$
+as $D$ grows.
+
+For $L<b$, each single-record law after averaging differs between
+directions by at most $O_b(1/D)$, by the same switches and the
+initial piece. Each vertex occurs in one record with probability
+at most $(L+1)/(2D)$ by stationarity. Use Theorem~\ref{fresh} in
+each direction with $p=r(L+1)$, and telescope the two products
+of single-record averages. Thus $k$ records have distance at most
+$C_{J,r} k/D$, as claimed.
+\end{proof}
+
+\subsection{A sharp repetition threshold for joining two records}
+
+Take one variable length $J=\{b\}$, $\theta_b=1$ and
+$(b+1)/2\le L\le b-1$. Readable names take order $\sqrt D$.
+Write $g=2L-b+1$, $B_r=\binom{2r}{r}$, $T_r=\binom{3r}{r}$ and
+\[
+ R_{b,L}(r)=
+ \begin{cases}
+          B_r^g,& L\le b-2,\\
+          B_r^{g-2}T_r^2,& L=b-1.
+ \end{cases}
+\]
+In this setting abbreviate $N=N_\theta^{\rm H}(L,r)$.
+
+\begin{theorem}[What a shared part of the path buys]\label{overlapcost}
+For every integer $r\ge1$, with $R=R_{b,L}(r)$,
+\[
+ c_b\max\left(\sqrt D,\min(D^{2/3},D/\sqrt R)\right)
+       \le N \le C_b(\sqrt D+D/\sqrt R).
+\]
+In particular $N=\Theta(\sqrt D)$ along a sequence with fixed
+$b,L$ if and only if $R=\Omega(D)$. The constants in this last
+equivalence may depend on the implied lower bound for $R/D$.
+For $R\ge D^{2/3}$ the estimates agree to constant factors.
+\end{theorem}
+
+For $b=5$ the two thresholds, to within a bounded additive term in
+the required number of pointers per position, are
+\[
+\begin{array}{c|c|c}
+ L & R & \text{threshold for the readable order}\\ \hline
+ 3 & \binom{2r}{r}^2
+       & (\log D+\log\log D)/\log16\\[2pt]
+ 4 & ((3r)!/(r!)^3)^2
+       & (\log D+2\log\log D)/\log729 .
+\end{array}
+\]
+This follows from Stirling's formula and the exact condition on $R$.
+Supplies above the displayed value minus any fixed constant suffice.
+If the deficit tends to infinity the ratio to the readable cost
+diverges. At length five the colors alone suffice in constant order.
+The different denominators have a physical origin in the model.
+At length four a hold returns the same pointer at an end twice.
+
+\begin{proof}[A measurement attaining the upper bound]
+Compare with the modified reversal of Section~\ref{alphabet}, keeping
+the initial part forward. Split $2n$ records into two independent
+lists of size $n$. We specify a projection $P_{ij}$ for each pair
+from the two lists, setting it to zero if a color gate fails.
+
+For $L\le b-2$ require colors for the two consecutive segments
+$[0,L]$ and $[b-L,b]$ of an alternating path starting at $A$.
+The intervals refer to positions in a proposed joining, without any
+knowledge of physical layers. The shared segment has $g$ positions.
+At each such position project all $2r$ pointers from the two
+occurrences onto their completely symmetric subspace, and take
+the product. For $L=b-1$ instead take the two proposed walks
+\[
+ (1,1,2,\ldots,b-1),\qquad (1,2,\ldots,b-1,b-1).
+\]
+Require their colors with odd positions of color $B$, and the
+indicated holds. Consecutive equal colors force a hold. Compare
+positions $1$ through $b-1$ as before, now including all $3r$
+pointers at the two duplicated ends.
+
+With fixed words and bases the passing probability is one for
+complete agreement on these shared positions. At a mismatch it
+acquires a factor $1/B_r$ or $1/T_r$ at that position, by
+symmetrizing two orthogonal labels with the indicated multiplicities.
+In particular the value with no matching position is $1/R$.
+Use the Hermitian observable
+\[
+                 Z=\sum_{i,j} (P_{ij}-G_{ij}\Id/R)
+\]
+where $G_{ij}$ is one if the colors pass the gate and zero otherwise.
+It is the spectral measurement of the sum that is used. It does
+not require a simultaneous measurement of its summands.
+
+For complete agreement the absolute difference in probabilities
+between the forward and modified reverse laws of one pair is
+\begin{equation}\label{jointprob}
+                  \frac{M}{(2D)^2}\,2^{-2L}\,2^{-(b-2)}.
+\end{equation}
+Indeed, for the first choice of segments agreement makes one walk of
+length $b$, with transition weights counted twice on its overlap.
+For the second it makes one walk of length $b-2$ with two end holds.
+The missed-column switch leaves only full traversals of a variable
+diagram. The latter walk must go from track one at layer one to
+track one at layer $b-1$, as its end holds occupy the two outer
+columns. The color gate fixes its orientation since $b$ is odd.
+At a doubled inner step the two entries of the track matrix are
+squared separately. Their difference is unchanged because
+$p^2-q^2=p-q$ when $p+q=1$. The sum eigenvalue is independent of
+the mark. Thus each traversal gives the same signed difference as
+before in track units. The factors of $1/2$ and stationary starts
+give \eqref{jointprob}.
+
+Conditional on either word the probability of any match is at most
+$g/(2D)$ by stationarity. Thus partial agreements change the centered
+mean by at most $O_b(1/(D B_r))$. Complete agreements are multiplied
+by $1-1/R$. For $r$ at least a sufficiently large constant depending
+on $b$, the gap in means of $Z$ is at least $c_b n^2/D$.
+
+Each summand has second moment $O_b(1/R+1/D)$. Disjoint pairs
+have zero covariance. For pairs sharing a record, fix all word
+labels. Contracting a comparison with the other word on both sides
+leaves the shared input vector as an eigenvector with eigenvalue the
+passing probability. Indeed a permutation in a symmetric projector
+preserves the label counts, and after the other word is restored,
+only the original repeated label is left at each compared position.
+Consequently the expectation of the product is the product of those
+conditional expectations, also after centering. Given the shared
+word the remaining two words are independent and each conditional
+centered expectation has average absolute value $O_b(1/D)$ because
+there must be a match. Thus
+\[
+            \operatorname{Var} Z\le C_b
+                   \left(n^2(1/R+1/D)+n^3/D^2\right).
+\]
+These calculations hold at fixed bases with the same means and
+hence after the common average. Taking $n$ a large enough multiple
+of $\sqrt D+D/\sqrt R$ gives small error by Chebyshev and a midpoint
+test. The coupling cost is $O_b(n/D)$, made small by taking $r$
+above a further fixed constant and $D$ large. For bounded $r$
+use Corollary~\ref{coloronly}.
+\end{proof}
+
+\begin{proof}[Converse, exposing uninformative pairs]
+The readable lower bound gives $\Omega_b(\sqrt D)$ immediately.
+Take $k\le c_b\min(D^{2/3},D/\sqrt R)$. We can again keep the
+initial piece forward at cost $O_b(k/D)$. For the comparison with
+this modified reversal we give extra information to the reader.
+
+Keep track of physical layers for the proof, with one location for
+both tracks of a layer. In the pieces without track exchanges use
+single vertices as locations. The graph of intersections of records
+has an edge when two use a common location. A given record has
+probability at most $C_b/D$ to meet any fixed other one, by uniform
+stationarity and bounded length. Thus the probability of a component
+of size at least three is at most $C_b k^3/D^2$, by conditioning on
+the middle record of a two-edge path. Discard these histories.
+
+Call an intersecting pair spanning if together the two records
+charge every column of some variable diagram. As before a hold on
+the unused track adjacent to an outer vertex charges the outer
+column. Expose all intersecting pairs that are not spanning. Reveal
+their indices and trajectories in aligned coordinates. For such a
+pair the two alternatives can be aligned exactly. Exchange tracks
+in each variable diagram using its first column missed by the pair,
+with the choice determined by the locations. Apply the same rule
+to both trajectories of the pair. Every remaining single record
+separately also misses a column in every variable diagram.
+All locations and within-record equalities are preserved by these
+operations, even though track names can change. The discarded
+event, the exposed pairs, and the internal flags of all other
+records have the same probabilities in both models. This follows
+by using the pair alignment on exposed records and individual
+alignments on the others, even if an unexposed pair spans.
+
+Conditional on these data we can give the reader the physical frame
+vectors for all locations of the exposed pairs, including both
+tracks where present, in the aligned coordinates. Their joint law
+is identical by Haar invariance, since pairs are disjoint in
+locations. The remaining records avoid all these locations.
+Their frames are Haar in the orthogonal complements and may be
+compared there. Equivalently first draw the exposed frames, prepare
+the exposed records and then draw independent Haar completions
+within the colors. Only $O_b(k)$ dimensions are removed.
+
+To justify uniform conditional bounds, use flags of colors and
+within-record vertex equalities, before the $r$ repetitions.
+There are a bounded number depending only on $b$. Each has
+probability either $O_b(1/D)$ or at least a positive constant
+depending on $b$. Indeed the length is bounded, all positive
+weights are at least $1/8$, and away from boundedly many end and
+transition regions the support consists of fixed local patterns
+repeated a number of times proportional to $M$. The choice of
+marks changes no support. The same holds for the reversible
+pieces if present. Discard the rare flags at cost $O_b(k/D)$.
+All removals to this point use common event laws.
+
+For any $s$ prescribed disjoint pairs among the remaining indices,
+the conditional probability that each pair intersects is at most
+$(C_b/D)^s$. Here one must account for the conditioning on the
+other pairs. First take independent records given their own flags.
+For these records a specified location is visited with probability
+at most $C_b/D$. Given the exposed pairs, allowed assignments to
+the remaining records avoid the exposed locations, have intersection
+components of size at most two and every intersecting pair spans.
+These restrictions are hereditary under deletion. Fix all except
+the $2s$ records in question to any feasible values. Their normalizing
+probability for completing a feasible assignment is at least
+$(1-C_b k/D)^{2s}$, by inserting them successively so they avoid
+all previous locations. Before imposing feasibility, the $s$
+intersections cost at most $(C_b/D)^s$ by independence. This proves
+the conditional bound, with an enlarged constant, since $k=o(D)$.
+\end{proof}
+
+\begin{proof}[How much a spanning pair contributes]
+Consider two words in a remaining intersecting pair. For a common
+physical label $v$ let $a_v,c_v$ count its occurrences in the two
+words before repetitions. The compatible permutation count on this
+pair divided by the internal group sizes is
+\begin{equation}\label{overlapcount}
+             \prod_v\binom{r(a_v+c_v)}{ra_v}\le C_b R .
+\end{equation}
+We justify the bound even for records with backtracking or holds.
+One record charges the left outer column, the other the right.
+Neither can charge both. Number layers from zero to $b$ in the
+spanned diagram. The largest layer reached by the left record is
+$u\le L$ and the smallest reached by the right record is
+$v_0\ge b-L$. Common locations can only occur in the interval
+$[v_0,u]$, of length $m=u-v_0+1$ in vertices. The sum of both
+records' occurrences there is at most
+\[
+           2m+(L-u)+(L-b+v_0)+e = g+m+e .
+\]
+For example, the left record uses at least $u$ steps to charge
+its outer column and reach $u$. Its minimal traverse visits each
+layer of the interval once, with one possible extra occurrence
+if the outer column is charged by a hold at layer one inside the
+interval. All other visits cost extra steps. The other end gives
+the same estimate. Thus $e=0$ for $L\le b-2$ and $e\le2$ otherwise.
+This argument also covers an excursion outside the diagram, by
+using the segment between the outer charge and the farthest layer
+in either temporal order.
+
+If $m=g$, both extremal traversals have used all their steps.
+There is one occurrence per layer in each record except for a
+possible duplication at either end for $L=b-1$, giving at most
+$R$. When $m<g$ use $\binom{n}{j}\le2^n$. For $L\le b-2$ this
+gives at most $2^{(2g-1)r}=O_b(B_r^g)$. For $L=b-1$ it gives
+at most $2^{(2g+1)r}=O_b(B_r^{g-2}T_r^2)$ since
+$2\cdot4^g<4^{g-2}(27/4)^2$. Both comparisons follow by Stirling.
+
+Apply the regular bound in the proof of Theorem~\ref{fresh} to
+the two conditional experiments in the remaining spaces. Permutations
+within the internal groups cancel exactly. Every compatible
+permutation outside those groups links a nonempty matching of
+records. For a fixed matching of size $s$ the maximum of any one
+coefficient is at most $(C_b/D)^s$, by the conditional intersection
+bound. The sum of these coefficients divided by the internal group
+size is at most $(C_b/D)^s(C_b R)^s$ in each model, by first fixing
+the history and applying \eqref{overlapcount} to every linked pair.
+Other records give only their internal permutations. Bound the sum
+of squares by the maximum times the sum, using twice the two separate
+squares for a difference. Counting at most $k^{2s}/s!$ matchings
+gives squared trace norm at most
+\[
+                     4\big(\exp(C_b k^2 R/D^2)-1\big).
+\]
+Average the conditional comparisons. The discarded probabilities
+and the coupling cost are at most $C_b(k^3/D^2+k/D)$. Taking the
+initial constant small enough gives distance less than $1/3$,
+completing the lower bound.
+\end{proof}
+
+The proof separates a visible equality of two names from a comparison
+of two unknown quantum directions. It does not determine the entire
+curve between bounded $r$ and the range $R\ge D^{2/3}$. Configurations
+of three or more intersecting records can no longer be discarded
+at larger sample counts. The first signal alone would not have
+predicted either repetition threshold.
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -6140,7 +7136,11 @@ factor in the slow-side majority estimate. ChatGPT/Codex replaced
 the earlier small-signal normal approximation by the spin comparison
 and the conditional two-group test to allow the wider range in
 Theorem~\ref{spacing}, then derived the partial-reference law
-in Corollary~\ref{axiscount}.
+in Corollary~\ref{axiscount}. ChatGPT/Codex developed the family
+with fixed transition probabilities and the observation laws
+in Sections~\ref{alphabet} and~\ref{pointertest}, including the
+comparison with independently redrawn bases and the two-record
+repetition threshold.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -6163,6 +7163,15 @@ walk. For Section~\ref{geometry} the checks compare 65 coefficients
 of $\pi V(c)$ with a separate noncentral chi-square expansion.
 The spin checks compare the measurement probabilities and preparation
 eigenvalues against direct binomial spectra through twenty qubits.
+For Section~\ref{alphabet} the checks construct 12 chains, test
+48 feasible or infeasible flow demands and 28 simple path comparisons,
+and compare 2,854 colored equality patterns with connected prefixes
+through four steps for the smallest pair.
+For Section~\ref{pointertest} the checks cover 11,729 permutations
+with flag patterns, 14,690 pairs of layer walks after grouping by
+counts, 54 extremal comparisons for the pointer multiplicities and
+18 weighted tests of the two overlapping records. The general
+claims of both sections remain written arguments.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves
@@ -6300,6 +7309,14 @@ ECCC TR26-185, revision 1.
 \bibitem{invariants} M. S. Leifer, N. Linden and A. Winter.
 \href{https://arxiv.org/abs/quant-ph/0308008}{\emph{Measuring Polynomial Invariants of Multi-Party Quantum States}}.
 arXiv quant-ph/0308008.
+
+\bibitem{klusowski} J. M. Klusowski and Y. Wu.
+\href{https://proceedings.mlr.press/v75/klusowski18a.html}{\emph{Counting motifs with graph sampling}}.
+Proceedings of Machine Learning Research 75 (2018), 1966--2011.
+
+\bibitem{stream} A. Chiplunkar, J. Kallaugher, M. Kapralov and E. Price.
+\href{https://arxiv.org/abs/2110.10091}{\emph{Factorial lower bounds for (almost) random order streams}}.
+arXiv 2110.10091.
 
 \bibitem{li} Y. Li, Y. Qiao, X. Wang and R. Duan.
 \href{https://arxiv.org/abs/1612.06491}{\emph{Tripartite-to-bipartite Entanglement Transformation by Stochastic Local Operations and Classical Communication and the Structure of Matrix Spaces}}.

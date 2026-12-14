@@ -1182,6 +1182,297 @@ def bridge_checks():
         check(forward[0]==forward[1] and spectra.count(spectra[0])==4)
     print(f"Connected examples: {flows} flow tests, {switches} switches, {joins} joined orders.")
 
+def fixed_alphabet(lengths, m, active):
+    """Integer stationary kernel (units of 1/8), with a common marked end."""
+    ops = [(3, (1,))]
+    check(set(active) <= set(lengths) and len(lengths) == len(set(lengths)))
+    for b in lengths:
+        slots = range(1, b-1, 2)
+        h = len(slots)
+        check(b >= 5 and b % 2 == 1 and m % (2**(h-1)) == 0)
+        choices = [c for i in range(h+1) if i % 2 == (b in active)
+                   for c in combinations(slots, i)]
+        check(len(choices) * 2 == 2**h)
+        ops.append((b, ()))
+        for j in range(m):
+            ops.extend(((b, choices[j % len(choices)]), (b, ())))
+        s = (b-5)*(2*m+1)//2
+        q = s+2*m+1-m*h//2
+        check(q >= 0)
+        ops.extend([(3, ())]*s + [(5, (1, 3))]*q)
+    ops.extend([(5, (1, 3))]*4 + [(1, ())]*18)
+    k = {}
+    def both(x, y, w):
+        check((x,y) not in k and (y,x) not in k)
+        k[x,y] = k[y,x] = w
+    for j, (d, marks) in enumerate(ops):
+        if d == 1:
+            both((j,0,0), (j,1,0), 4)
+            for x in ((j,0,0), (j,1,0)):
+                both(x, x, 4)
+        elif d == 3 and not marks:
+            left = [(j,0,0), (j,2,0), (j,2,1)]
+            right = [(j,3,0), (j,1,0), (j,1,1)]
+            for x,row in zip(left, ((0,1,3), (4,3,1), (0,4,0))):
+                for y,w in zip(right,row):
+                    if w:
+                        both(x,y,w)
+            for x in (left[0],right[0],left[2],right[2]):
+                both(x,x,4)
+        else:
+            _, tbl = layered_chain(d, {i:3 for i in range(1,d-1)}, set(marks), 4)
+            k.update({((j,)+x, (j,)+y): w for (x,y),(w,_) in tbl.items()})
+        if j:
+            x, y = (j-1,ops[j-1][0],0), (j,0,0)
+            check(k.pop((x,x)) == k.pop((y,y)) == 4)
+            both(x, y, 4)
+    root = (0,0,0)
+    check(k.pop((root,root)) == 4)
+    for i in range(-4, 0):
+        x, y = (i,0,0), (i,1,0)
+        both(root,y,1)
+        both(x,y,4)
+        both(x,x,4)
+        both(y,y,3)
+    return k
+
+
+def simple_weight(k, n, conditional):
+    """Weighted simple paths beginning at A. All vertex labels are summed."""
+    adj = {}
+    for (x,y), w in k.items():
+        if x != y:
+            adj.setdefault(x, []).append((y, k[y,x] if conditional and x[1]%2 else w))
+    def follow(x, rest, seen):
+        if not rest:
+            return 1
+        return sum(w*follow(y,rest-1,seen | {y}) for y,w in adj[x] if y not in seen)
+    return sum(follow(x,n,{x}) for x in adj if x[1]%2 == 0)
+
+
+def connected_patterns(k, n):
+    """Exact colored equality patterns, with connected prefixes in occurrence order.
+
+    Every connected pattern has such an edge ordering. Disconnected
+    homomorphism sums factor. Keep loops, repeated edges and both directions.
+    """
+    adj = {}
+    for x,y in k:
+        for v in {x,y}:
+            adj.setdefault(v, set()).add((x,y))
+    hist = Counter()
+    def visit(positions, key, w, border):
+        hist[key] += w
+        if len(key) == n:
+            return
+        for x,y in border:
+            labels = positions
+            more = border
+            for z in (x,y):
+                if z not in labels:
+                    labels = labels | {z:len(labels)}
+                    more = more | adj[z]
+            visit(labels, key+((x[1]%2,labels[x],y[1]%2,labels[y]),), w*k[x,y], more)
+    for (x,y), w in k.items():
+        labels = {x:0}
+        labels.setdefault(y,1)
+        visit(labels, ((x[1]%2,0,y[1]%2,labels[y]),), w, adj[x] | adj[y])
+    return hist
+
+
+def overlap_shapes(b, length):
+    """Enumerate layer walks, ignoring track names. Clamp exterior trips to an end."""
+    def walk(w, visited):
+        if len(w) == length+1:
+            if visited & 1:
+                yield visited, tuple(w.count(j) for j in range(b+1))
+            return
+        i = w[-1]
+        for j in range(max(0,i-1),min(b,i+1)+1):
+            if i == j and i not in (0,1,b-1,b):
+                continue
+            if i == j:
+                add = 1 if i == 1 else 1 << (b-1) if i == b-1 else 0
+            else:
+                add = 1 << min(i,j)
+            yield from walk(w+(j,),visited | add)
+    left = {v for i in range(b+1) for v in walk((i,),0)}
+    right = [(int(format(cols, '0'+str(b)+'b')[::-1],2), a[::-1]) for cols,a in left]
+    for c,a in left:
+        for d,e in right:
+            if (c | d) == (1 << b)-1:
+                yield tuple(sorted((u,v) for u,v in zip(a,e) if u*v))
+
+
+def overlap_checks():
+    count = tests = 0
+    for b in (5,7,9):
+        for length in range((b+1)//2,b):
+            g = 2*length-b+1
+            cases = list(overlap_shapes(b,length))
+            count += len(cases)
+            for r in (1,2,3,7,16,50):
+                B,T = comb(2*r,r), comb(3*r,r)
+                R = B**g if length < b-1 else B**(g-2)*T*T
+                best = max(prod(comb(r*(u+v), r*u) for u,v in pairs) for pairs in set(cases))
+                check(best == R, b,length,r,best,R)
+                tests += 1
+    return count, tests
+
+
+def gated_mass(t, b, length):
+    """Sum over two overlapping words directly. Do not prescribe any physical diagram."""
+    end = length == b-1
+    powers = ([2]*(b-2) if end else
+              [1]*(b-length)+[2]*(2*length-b)+[1]*(b-length))
+    h = lambda x: t.get((x,x),0) if end else 1
+    a = {x:h(x) for x,y in t if x[1]%2 == int(end)}
+    for power in powers:
+        z = Counter()
+        for (x,y),w in t.items():
+            if x != y and x in a:
+                z[y] += a[x]*(w**power)
+        a = z
+    return sum(h(x)*w for x,w in a.items())
+
+
+def persistent_checks():
+    """Check normalized permutation sums for bounded words with a rare flag."""
+    # One color. A squared contraction asks for both histories to be
+    # constant on every cycle.
+    laws = [{(x,):1 for x in range(3)},
+            {(0,0):3,(1,1):1,(1,0):2,(2,1):1,(1,2):2},
+            {(0,0):1,(0,1):4,(1,0):3,(1,1):2,(1,2):4,(2,0):1,(2,2):1}]
+    checks = 0
+    for law in laws:
+        groups = {}
+        for w,z in law.items():
+            f = tuple(w.index(i) for i in w)
+            groups.setdefault(f,{})[w] = z
+        p = len(next(iter(law)))
+        for k in (1,2,3):
+            n = p*k
+            perms = [(s,cycles(s)) for s in permutations(range(n))]
+            for flags in product(groups,repeat=k):
+                pieces = [groups[f] for f in flags]
+                hist = [(sum(ws,()),prod(law[w] for w in ws)) for ws in product(*pieces)]
+                total = sum(v for _,v in hist)
+                zz = sum(wt*zt*prod(factorial(i) for i in Counter(zip(w,z)).values())
+                         for w,wt in hist for z,zt in hist)
+                direct = sum(sum(wt for w,wt in hist if all(w[i] == w[j] for i,j in enumerate(s)))**2
+                             for s,_ in perms)
+                check(zz == direct)
+                keys = tuple((j,x) for j,f in enumerate(flags) for x in f)
+                sub = [v for v,_ in perms if all(keys[i] == keys[j] for i,j in enumerate(v))]
+                check(direct >= total**2*len(sub))
+                den = sum(3**len(cycles(v)) for v in sub)
+                values = {}
+                for s,_ in perms:
+                    moved = sum(keys[i] != keys[j] for i,j in enumerate(s))
+                    num = sum(3**len(cycles(compose(s,v))) for v in sub)
+                    check(num**2 * 3**moved <= den**2 * factorial(p)**(2*moved))
+                    if moved == 0:
+                        check(num == den)
+                    values[moved] = values.get(moved,0)+1
+                check(all(z <= len(sub)*n**r for r,z in values.items()))
+                checks += len(perms)
+    return checks
+
+
+def fixed_checks():
+    cases = flows = joined = patterns = gates = 0
+    for lengths,m in (((5,),2), ((5,),4), ((7,),4), ((5,7),4), ((9,),8)):
+        common = spectra = reference = None
+        for bits in product(range(2),repeat=len(lengths)):
+            active = [b for b,i in zip(lengths,bits) if i]
+            k = fixed_alphabet(lengths,m,active)
+            rev = {(y,x):w for (x,y),w in k.items()}
+            vs = {x for x,y in k}
+            d = len(vs)//2
+            check(2*d == len(vs) and d%5 == 0 and set(k.values()) == {1,3,4})
+            check(set(rev) == set(k))
+            e = 9*d//5
+            out = []
+            for t, mult in ((k,3),(rev,1)):
+                rows = Counter()
+                adj = {}
+                ratios = Counter()
+                for (x,y),w in t.items():
+                    rows[x] += w
+                    adj.setdefault(x,set()).add(y)
+                    ratios[Q(w,t[y,x])] += w
+                check(set(rows.values()) == {8} and set(rows) == vs)
+                reached = {(0,0,0)}
+                todo = list(reached)
+                for x in todo:
+                    new = adj[x]-reached
+                    reached.update(new)
+                    todo.extend(new)
+                check(reached == vs)
+                check(ratios == {Q(1):64*d//5,Q(3):12*d//5,Q(1,3):4*d//5})
+                p = {(x,y):w for (x,y),w in t.items() if not x[1]%2 and y[1]%2}
+                check(sum(p.values()) == 4*e)
+                a, z = Counter(), Counter()
+                for (x,y),w in p.items():
+                    a[x] += w
+                    z[y] += w
+                sig = (sorted(p.values()),sorted(a.values()),sorted(z.values()))
+                if spectra is None:
+                    spectra = sig
+                check(sig == spectra)
+                if mult == 3:
+                    if common is None:
+                        common = p
+                    check(p == common)
+                # Reconstruct the end from the positive support only.
+                u, = [x for x in a if len(adj[x]-{x}) == 5]
+                y, = [v for v in adj[u] if t[u,v] == 4]
+                x, = [v for v in adj[y]-{u} if len(adj[v]-{v}) == 3]
+                check(t[x,y] == mult)
+                # Find the maximum common capacity without using the block decomposition.
+                for demand in (mult, mult+1):
+                    f = fractional_match({key:Q(w,demand) for key,w in p.items()})
+                    check((f == d) == (demand == mult))
+                    flows += 1
+                # Holds at both ends of a move, with a sign for its orientation.
+                score = sum((-1)**(x[1]%2)*w*t.get((x,x),0)*t.get((y,y),0)
+                            for (x,y),w in t.items() if x != y)
+                check(score == (mult-2)*32)
+                out.append([[simple_weight(t,i,c) for i in (3,*lengths)] for c in (0,1)])
+            if reference is None:
+                reference = out
+            for c in (0,1):
+                sign = 2*c-1
+                check(out[0][c][0]-out[1][c][0] == sign*4**3//2)
+                for j,b in enumerate(lengths,1):
+                    if any(i < b for i in active):
+                        continue
+                    delta = out[0][c][j]-out[1][c][j]
+                    base = reference[0][c][j]-reference[1][c][j]
+                    check(delta-base == sign*(b in active)*m*4**b//2**(b-2))
+                    joined += 1
+            if active:
+                b = min(active)
+                # Compare to reversal with the common marked end held forward.
+                fake = {e:(k[e] if e[0][0] == e[1][0] == 0 else rev[e]) for e in k}
+                for length in range((b+1)//2,b):
+                    check(gated_mass(fake,b,length)-gated_mass(k,b,length)
+                          == m*4**(2*length)//2**(b-2),b,length)
+                    gates += 1
+            cases += 1
+            if lengths == (5,) and m == 2:
+                pat = connected_patterns(k,4)
+                if not bits[0]:
+                    original = pat
+                else:
+                    check(pat == original)
+                    patterns = len(pat)
+    pairs, levels = overlap_checks()
+    reg = persistent_checks()
+    print(f"Persistent bases: {reg} permutation tests, {pairs} layer pairs, {levels} maxima, {gates} gates.")
+    print(f"Fixed transitions: {cases} chains, {flows} flow bounds, {joined} path gaps, {patterns} colored patterns.")
+
+
 def resistance_checks():
     """Solve the grounded energy equations and check the increment identity pointwise."""
     points=graphs=0
@@ -1643,6 +1934,7 @@ def main():
     spectral_checks()
     capped_checks()
     bridge_checks()
+    fixed_checks()
     resistance_checks()
     skeleton_checks()
     window_checks()
