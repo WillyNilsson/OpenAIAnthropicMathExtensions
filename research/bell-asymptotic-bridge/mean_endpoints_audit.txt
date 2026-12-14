@@ -1,0 +1,98 @@
+Extensions.BellMeanEndpoints.pointLaw_isLaw {n : ℕ} (a : Extensions.BellWalsh.Word n) :
+  Extensions.BellAsymptotic.IsLaw (Extensions.BellMeanEndpoints.pointLaw a)
+'Extensions.BellMeanEndpoints.pointLaw_isLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.transform_pointLaw {n : ℕ} (a u : Extensions.BellWalsh.Word n) :
+  Extensions.BellWalsh.transform (Extensions.BellMeanEndpoints.pointLaw a) u = Extensions.BellWalsh.character a u
+'Extensions.BellMeanEndpoints.transform_pointLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.budget_pointLaw {n : ℕ} (a : Extensions.BellWalsh.Word n) :
+  Extensions.BellWalsh.fourierBudget (Extensions.BellMeanEndpoints.pointLaw a) = 2 ^ n
+'Extensions.BellMeanEndpoints.budget_pointLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.plusCount_eq_zero_iff {n : ℕ} (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.plusCount s = 0 ↔ s = Extensions.BellMeanEndpoints.oneWord n
+'Extensions.BellMeanEndpoints.plusCount_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.plusCount_eq_size_iff {n : ℕ} (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.plusCount s = n ↔ s = Extensions.BellWalsh.zeroWord n
+'Extensions.BellMeanEndpoints.plusCount_eq_size_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.law_eq_pointLaw_of_support {n : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ)
+  (a : Extensions.BellWalsh.Word n) (mμ : ∑ s, μ s = 1) (hsupp : ∀ (s : Extensions.BellWalsh.Word n), s ≠ a → μ s = 0) :
+  μ = Extensions.BellMeanEndpoints.pointLaw a
+'Extensions.BellMeanEndpoints.law_eq_pointLaw_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_zero {n : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ)
+  (hμ : Extensions.BellAsymptotic.IsLaw μ) (hmean : ∑ s, μ s * ↑(Extensions.BellFourierFilter.plusCount s) = 0) :
+  μ = Extensions.BellMeanEndpoints.pointLaw (Extensions.BellMeanEndpoints.oneWord n)
+'Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_size {n : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ)
+  (hμ : Extensions.BellAsymptotic.IsLaw μ) (hmean : ∑ s, μ s * ↑(Extensions.BellFourierFilter.plusCount s) = ↑n) :
+  μ = Extensions.BellMeanEndpoints.pointLaw (Extensions.BellWalsh.zeroWord n)
+'Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.productLaw_zero (n : ℕ) :
+  Extensions.BellTensorPower.productLaw 0 n =
+    Extensions.BellMeanEndpoints.pointLaw (Extensions.BellMeanEndpoints.oneWord n)
+'Extensions.BellMeanEndpoints.productLaw_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.productLaw_one (n : ℕ) :
+  Extensions.BellTensorPower.productLaw 1 n = Extensions.BellMeanEndpoints.pointLaw (Extensions.BellWalsh.zeroWord n)
+'Extensions.BellMeanEndpoints.productLaw_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.transform_difference_le {n : ℕ} (μ ν : Extensions.BellWalsh.Word n → ℝ)
+  (u : Extensions.BellWalsh.Word n) :
+  |Extensions.BellWalsh.transform μ u - Extensions.BellWalsh.transform ν u| ≤
+    2 * Extensions.BellAsymptotic.totalVariation μ ν
+'Extensions.BellMeanEndpoints.transform_difference_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.transform_abs_lower_of_pointLaw {n : ℕ} (a : Extensions.BellWalsh.Word n)
+  (μ : Extensions.BellWalsh.Word n → ℝ) (u : Extensions.BellWalsh.Word n) :
+  1 - 2 * Extensions.BellAsymptotic.totalVariation (Extensions.BellMeanEndpoints.pointLaw a) μ ≤
+    |Extensions.BellWalsh.transform μ u|
+'Extensions.BellMeanEndpoints.transform_abs_lower_of_pointLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellMeanEndpoints.budget_lower_of_pointLaw {n : ℕ} (a : Extensions.BellWalsh.Word n)
+  (μ : Extensions.BellWalsh.Word n → ℝ) :
+  2 ^ n * (1 - 2 * Extensions.BellAsymptotic.totalVariation (Extensions.BellMeanEndpoints.pointLaw a) μ) ≤
+    Extensions.BellWalsh.fourierBudget μ
+'Extensions.BellMeanEndpoints.budget_lower_of_pointLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.upperRate_pow_two :
+  (Extensions.BellAsymptotic.upperRate fun n => 2 ^ (n + 1)) = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.upperRate_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.pointLaw_approximation_rate (a : (n : ℕ) → Extensions.BellWalsh.Word (n + 1))
+  (S : Extensions.BellAsymptotic.FourierApproximation fun n => Extensions.BellMeanEndpoints.pointLaw (a n)) :
+  S.rate = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.pointLaw_approximation_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.pointLaw_fourierCost (a : (n : ℕ) → Extensions.BellWalsh.Word (n + 1)) :
+  (Extensions.BellAsymptotic.fourierCost fun n => Extensions.BellMeanEndpoints.pointLaw (a n)) = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.pointLaw_fourierCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.fourierCost_zero :
+  (Extensions.BellAsymptotic.fourierCost fun n => Extensions.BellTensorPower.productLaw 0 (n + 1)) = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.fourierCost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.fourierCost_one :
+  (Extensions.BellAsymptotic.fourierCost fun n => Extensions.BellTensorPower.productLaw 1 (n + 1)) = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.fourierCost_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanBlock_zero_law (S : Extensions.BellMeanCorrection.MeanBlock 0) :
+  S.law = Extensions.BellMeanEndpoints.pointLaw (Extensions.BellMeanEndpoints.oneWord S.size)
+'Extensions.BellMeanEndpoints.meanBlock_zero_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanBlock_one_law (S : Extensions.BellMeanCorrection.MeanBlock 1) :
+  S.law = Extensions.BellMeanEndpoints.pointLaw (Extensions.BellWalsh.zeroWord S.size)
+'Extensions.BellMeanEndpoints.meanBlock_one_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanBlock_zero_rate (S : Extensions.BellMeanCorrection.MeanBlock 0) :
+  S.rate = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.meanBlock_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanBlock_one_rate (S : Extensions.BellMeanCorrection.MeanBlock 1) : S.rate = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.meanBlock_one_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanCost_zero : Extensions.BellMeanCorrection.meanCost 0 = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.meanCost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanCost_one : Extensions.BellMeanCorrection.meanCost 1 = ↑(Real.log 2)
+'Extensions.BellMeanEndpoints.meanCost_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanCost_zero_eq_fourierCost :
+  Extensions.BellMeanCorrection.meanCost 0 =
+    Extensions.BellAsymptotic.fourierCost fun n => Extensions.BellTensorPower.productLaw 0 (n + 1)
+'Extensions.BellMeanEndpoints.meanCost_zero_eq_fourierCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanCost_one_eq_fourierCost :
+  Extensions.BellMeanCorrection.meanCost 1 =
+    Extensions.BellAsymptotic.fourierCost fun n => Extensions.BellTensorPower.productLaw 1 (n + 1)
+'Extensions.BellMeanEndpoints.meanCost_one_eq_fourierCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.meanCost_eq_fourierCost {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  Extensions.BellMeanCorrection.meanCost p =
+    Extensions.BellAsymptotic.fourierCost fun n => Extensions.BellTensorPower.productLaw p (n + 1)
+'Extensions.BellMeanEndpoints.meanCost_eq_fourierCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanEndpoints.iid_quantumCost_eq_meanCost {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  (Extensions.BellAsymptotic.quantumCost fun n => Extensions.BellTensorPower.groupedTensor p (n + 1)) =
+    Extensions.BellMeanCorrection.meanCost p
+'Extensions.BellMeanEndpoints.iid_quantumCost_eq_meanCost' depends on axioms: [propext, Classical.choice, Quot.sound]

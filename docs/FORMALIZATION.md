@@ -8,7 +8,8 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 |---|---|---|---|
 | P1 · `bell-finite-operational-completion` | completed | The actual finite Bell trace-distance minimum over all allowed channels, attained and reduced exactly to count variables. | This finite theorem does not prove the manuscript’s asymptotic analytic claims or establish novelty. |
 | P1 · `bell-finite-ppt-construction` | completed | An actual complex-linear trace-preserving channel, completely positive before and after the specified input/output partial transposes, from the explicit finite coefficient hypotheses. | This historical completed task proves the coefficient-to-channel construction. Fourier instantiation, arbitrary-channel necessity, exact error optimum and count reduction are closed by the later quantum-completion task. All asymptotic claims remain separate written interfaces. |
-| P1 · `bell-formation-analytic-closure` | available | Formalize the analytic filtering, positive-polynomial extremal approximation and asymptotic Bell formation cost, using the now-complete finite operational theorem. | Candidate vanishing-error result. Exact zero-error formulas and noisy-Bell distillation are not presented as new. The asymptotic curve and half-pair identity remain proposed written results requiring specialist review. |
+| P1 · `bell-formation-analytic-closure` | available | Formalize the remaining positive-polynomial extremal approximation, potential-theory curve and exponential strong converse, using the complete operational and mean-constrained cost bridges. | Candidate vanishing-error result. Exact zero-error formulas and noisy-Bell distillation are not presented as new. The asymptotic curve and half-pair identity remain proposed written results requiring specialist review. |
+| P1 · `bell-mean-operational-completion` | completed | The actual tensor-state preparation cost equals the infimum of normalized logarithms of attained exact-mean finite Fourier minima, for every p in [0,1]. | This theorem identifies costs; it does not evaluate the proposed explicit analytic curve, claim novelty certification, or provide an optimal block length. |
 | P1 · `bell-operational-realization` | handoff | Connect the finite Bell ensemble optimum to actual helper instruments, local filters and the general LOCC terminal upper bound. | The existing60-declaration ensemble theorem does not prove every physical conversion step. |
 | P1 · `channel-capacity-endpoint` | completed | Capacity attainment, uniqueness of the actual optimal output and the zero-capacity endpoint. | The general positive-capacity number-field prescription remains a separate written construction. |
 | P1 · `cut-covariance-realization` | handoff | Construct actual finite quantum states realizing every stated positive definite cut covariance, with exactly the prescribed minimizing-cut lattice. | The scalar Quantile module does not prove this construction. Exact rank-one restrictions and the positive semidefinite closure must remain distinct. |
@@ -72,9 +73,27 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `bell-formation-asymptotic`
 
-**Missing:** Mean-to-product filtering (including the smaller-overhead schedule), potential theory, the positive-polynomial approximation interface, limiting arguments and the strong converse. The arbitrary-channel finite trace-distance optimum, attainment and exact count/Krawtchouk reduction are now formalized.
+**Missing:** Potential theory, positive-polynomial approximation, complex branch/boundary control, the analytic evaluation and strong-converse estimates. The two sharper length-dependent filtering schedules remain written quantitative refinements. Actual tensor identification, asymptotic Fourier-rate equivalence, the generic finite filtering channel and the complete qualitative mean-cost identity including endpoints and finite minimum attainment are now formalized.
 
 **Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
+
+**Depends on:** bell-mean-operational-completion
+
+## bell-mean-operational-completion
+
+**Claims:** `bell-asymptotic-fourier`, `bell-mean-cost`, `bell-mean-attainment`
+
+**Intended result claims:** `bell-asymptotic-fourier`, `bell-mean-cost`, `bell-mean-attainment`
+
+**Missing:** No remaining obligation within this exact qualitative cost identity. The potential-theory evaluation, strong converse and two sharper schedules remain separately written.
+
+**Acceptance:** Compile actual laws, tensor states, channels, error criteria, all-length limits, endpoint laws and minimum attainment; inspect theorem types and replay the combined root from fresh imported environments.
+
+**Depends on:** bell-finite-operational-completion
+
+**Reservation:** [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json)
+
+**Evidence:** research/bell-asymptotic-bridge/verification/ROOT_VERIFICATION.json · research/bell-asymptotic-bridge/HANDOFF.md · docs/theorems.md
 
 ## bell-operational-realization
 
@@ -575,7 +594,7 @@ This is the complete current non-Lean claim list, including conditional results.
 
 ### PPT formation of dephased Bell states through a Fourier-norm extremal problem
 
-- `bell-formation-asymptotic` (written): Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. Mean-to-product filtering, potential theory and asymptotic limit arguments remain written; exact zero-error PPT cost is a different task. The new fixed-block filtering schedule adds O(sqrt(N)(log N)^3) logarithmic Fourier budget with O(1/log N) total-variation error; its constants and threshold are not uniform over changing optimizing blocks.
+- `bell-formation-asymptotic` (written): Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The proposed explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. The actual tensor identity, asymptotic Fourier formulation and full qualitative mean-constrained cost identity are formalized separately. Potential theory, positive-polynomial approximation, analytic curve evaluation, exponential strong converse, and the two sharper quantitative filtering schedules remain written. Exact zero-error PPT cost is a different task; no uniform block-size convergence bound is asserted.
 
 ### A matrix envelope for PPT entanglement distillation
 

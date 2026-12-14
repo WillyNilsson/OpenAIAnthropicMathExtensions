@@ -38,10 +38,14 @@ $(\ln2)/2$, or half a Bell pair per output. The proof includes an
 exponential strong converse. An explicit filtering lemma turns a
 finite sign law with the correct mean into a sequence approaching the
 product law, with a sublinear additional logarithmic Fourier budget.
-The exact finite operational formula is formalized in Lean, including
-arbitrary allowed channels, off-support completion, minimum attainment
-and the count-variable reduction. The asymptotic analytic argument
-remains a written proof.
+Lean formalizes the exact finite operational formula, the actual
+i.i.d.\ tensor target, the equivalence of operational and normalized-law
+asymptotic rates, and the identity between this cost and the
+mean-constrained finite-block infimum, including both endpoint laws
+and attainment of every finite-block minimum.
+The potential-theoretic evaluation, the exponential strong converse
+and the two sharper quantitative filtering schedules remain written
+proofs.
 \end{abstract}
 
 \section{Operational setting and results}
@@ -394,17 +398,24 @@ at most
 \]
 for all sufficiently large $N$. Without clipping the total count is
 $T+J-j_0$, where the filtered $J$ is independent of $T$.
-For a unimodal integer law the total variation from its shift by one
-equals its largest atom. A shift by $d$ thus costs at most $|d|$
-times the largest atom. Consequently the distance of the resulting
+Writing $b_N(t)=\PP\{T=t\}$, with zero values outside $0,\ldots,N$,
+the exact discrete derivative is
+\[
+ b_N(t-1)-b_N(t)
+ =\frac{t-(N+1)p}{(N+1)p(1-p)}\,b_{N+1}(t).
+\]
+Summing its absolute value and applying Cauchy--Schwarz with the
+variance of $\bin(N+1,p)$ bounds the variation from a shift by one by
+$1/(2\sqrt{(N+1)p(1-p)})$. A shift by $d$ costs at most $|d|$
+times this bound. Consequently the distance of the resulting
 count from $\bin(N,p)$ is bounded by
 \[
  \frac{4Np(1-p)}{l^2\min(p,1-p)^2}
-  +\frac{2N+2}{N^2}+N^{3/8}\max_j\PP\{T=j\}
+  +\frac{2N+2}{N^2}
+  +\frac{N^{3/8}}{2\sqrt{(N+1)p(1-p)}}
  =O_p(N^{-1/8}).
 \]
-The last equality uses the elementary binomial maximal-atom estimate
-$\max_j\PP\{T=j\}=O_p(N^{-1/2})$. A final uniform permutation makes
+A final uniform permutation makes
 the full laws exchangeable; their total variation equals the variation
 of their counts. Fourier budgets multiply on independent blocks,
 the reserve costs at most $2^l$, and permutation averaging cannot
@@ -435,6 +446,60 @@ also specifies the order of limits: first fix a block and increase
 $N$, then choose blocks with rates approaching the infimum. A
 diagonal sequence works at all lengths, not merely a subsequence.
 \end{remark}
+
+\begin{proposition}[A fixed-accuracy construction]
+\label{prop:formal-mean}
+Fix a normalized law $\nu$ on $m\ge1$ signs with mean count $mp$,
+where $0<p<1$, and an integer $a\ge2$. Put $p_*=\min(p,1-p)$ and
+\[
+ q=\lfloor N/a\rfloor+1,\qquad
+ k=\lfloor(N-q)/m\rfloor,\qquad l=N-km.
+\]
+At every sufficiently large integer $N$, a normalized sign law
+$\nu_N$ satisfies
+\[
+ \operatorname{TV}(\nu_N,P_p^{\otimes N})
+ \le
+ \frac{4a^2p(1-p)}{p_*^2N}
+ +2a^8\left(\frac1N+\frac1{N^2}\right)
+ +\frac1{2\sqrt{p(1-p)}\,N^{1/4}},
+\]
+and
+\[
+ \frac1N\ln B(\nu_N)
+ \le \frac1m\ln B(\nu)
+ +\frac{\ln2+2\pi}{a}
+ +\frac{(m+1)\ln2+2\pi+\ln(2(N+1))}{N}.
+\]
+The threshold may depend on $a,m,p$. Both statements and their
+all-length asymptotic consequences are formalized in Lean.
+\end{proposition}
+\begin{proof}
+Repeat the block $k$ times. Its count variance is at most $km^2/4$.
+For all sufficiently large $N$, Chebyshev's inequality selects a
+count $j_0$ within $p_*N/(4a)$ of $kmp$ with mass at least
+$1/(2(N+1))$. Use the filter in \eqref{eq:filter} with power eight
+instead of sixteen and window $W=N^{1/4}$. The exact rounding bounds
+give $N/a\le q\le N/a+1$ and $q\le l<q+m$.
+The clipping safety margin is $p_*N/(2a)$, so the binomial variance
+gives the first error term. The normalized filter tail is at most
+$2a^8(1/N+1/N^2)$, and the adjacent-shift bound proved above gives
+the third term. The filter budget is at most
+$2(N+1)e^{2\pi q}$ times the repeated-block budget. The reserve
+contributes at most $2^l$, and coordinate averaging cannot increase
+the budget. These estimates give the displayed rate bound.
+
+First let $N$ tend to infinity with $a$ and the block fixed. Then
+let $a$ tend to infinity. This proves that the asymptotic cost is at
+most $\ln B(\nu)/m$ for every feasible block, without a subsequence
+restriction or a supplied convergence hypothesis. The independent
+mean-correction reserve proves the reverse inequality. The Lean
+proof uses one extra reserve sign even at zero defect; its additional
+rate vanishes. Endpoint laws and the compactness that attains the
+fixed-size minima are also formalized. Thus this construction proves
+the cost identity in Theorem~\ref{thm:mean}, independently of the
+specific polynomial-error schedule stated there.
+\end{proof}
 
 \begin{corollary}[A smaller-overhead filtering schedule]
 \label{cor:sqrt-filter}
@@ -1030,14 +1095,32 @@ uses a separate constant channel and is included in the theorem.
 
 Permutation averaging, the $n+1$ plus-count reduction and the explicit
 Krawtchouk coefficients in \eqref{eq:krawtchouk} are also formalized.
+The actual tensor product is defined independently from its matrix
+entries and is proved equal to the product-law mixture after the
+explicit Alice/Bob coordinate regrouping. The asymptotic rate
+definitions use the extended-real limsup of the normalized natural
+logarithm. Normalization of measured laws and integer rounding of
+the resource rank are proved to have vanishing overhead, closing
+Corollary~\ref{cor:fourier}.
+
+The cost identity in Theorem~\ref{thm:mean} is now formalized on
+$0\le p\le1$. The proof constructs the filter, independent clipped
+reserve, coordinate average and actual CP/TP/PPT preparation map,
+then supplies every rounding and limit step in
+Proposition~\ref{prop:formal-mean}. It also proves the converse
+mean correction, the deterministic endpoint costs and attainment
+of each finite mean-constrained minimum. One exported statement
+equates the operational tensor-state cost directly with
+$\inf_{m\ge1}m^{-1}\ln\min_{\EE J=mp}B(\nu)$.
+The specific $O_p(N^{-1/8})$ schedule in Theorem~\ref{thm:mean} and
+the smaller-overhead schedule in Corollary~\ref{cor:sqrt-filter}
+remain written quantitative refinements; their generic finite
+filter, budget and error inequalities are formalized.
+
 The generated evidence appendix gives the exact compiled statements.
 The finite rational checker supplies separate evidence for its
-displayed examples. These results establish the finite operational
-optimization; the filtering estimates and the analytic limiting
-argument remain written proofs.
-The formal target uses the computational-basis Bell-sign projectors
-defined above; identifying the usual i.i.d. tensor-power target with
-its product-law mixture remains a written specialization.
+displayed examples. These results do not formalize the remaining
+potential-theoretic evaluation or exponential strong converse.
 
 The proof depends on the classical maximum principle and
 boundary point lemma, elementary potential theory, and

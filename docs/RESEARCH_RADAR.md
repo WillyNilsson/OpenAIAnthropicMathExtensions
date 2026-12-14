@@ -8,7 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json) | active | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-asymptotic-bridge` | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
+| [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json) | ready | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-asymptotic-bridge` | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
 ## Results, reusable ideas and requests
@@ -17,7 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | ongoing | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
+| [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | machine-verified | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
@@ -63,21 +63,21 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Bell tensor powers, asymptotic rates and filtering
 
-**ongoing** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T17:10:44Z
+**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T18:26:03.379889Z
 
 Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists.
 
-The finite Bell operational optimum is complete in PR21. This continuation targets the actual tensor-power/product-law identification, equivalence of physical and normalized Fourier-law asymptotic rates, and filtering dependencies. Both other Lean specialists were checked first: four-laboratory low-source converse and repetition universal covariance retain their ownership. New Bell-specific modules are reserved. No new proof conclusion is asserted at this starting checkpoint.
+The actual i.i.d. Bell preparation cost equals the infimum of normalized logarithms of attained finite Fourier minima under an exact mean constraint. The proof covers every positive target length, all p in [0,1], actual CP/TP/PPT channels, normalization, error convergence, integer rounding and deterministic endpoints. A fixed-accuracy filter/reserve schedule closes the forward direction; an independent mean-correction reserve closes the converse. Potential theory, the explicit half-pair curve, strong converse and two sharper quantitative schedules remain written. Both other Lean specialists were checked first and their source ownership is preserved. The clean combined build, ordinary replay, compiled type/axiom audit and fresh imported-environment replay passed for 1,578 registered public theorems, including 381 additions. All 154 unit tests and local manuscript/release gates passed. The source-pinned public handoff follows; hosted PR CI is separate.
 
-**Reusable:** The complete finite arbitrary-law optimum and exact trace norm from PR21 are the starting interface.
+**Reusable:** An actual finite filtered-law and quantum-channel construction with explicit clipping, tail, shift and Fourier-budget bounds. An all-length mean-to-product cost reduction with exact endpoint and finite-minimum semantics.
 
-**Needs / next question:** Close the tensor target identity, normalization/rounding rate argument and finite filtering construction on their actual definitions.
+**Needs / next question:** Supervisor integration of the source-pinned stacked PR and assessment of the remaining potential-theory and positive-polynomial interface before any new external edition.
 
-**Limits:** Potential theory and any unresolved filtering limit remain written until their full dependencies are proved. The two other specialists retain their disjoint proof assignments.
+**Limits:** The explicit analytic curve, half-pair point, exponential strong converse and sharper quantitative schedules remain written. This is internal AI review, without an independent human or priority verdict.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Clean strict root build, ordinary replay, actual compiled theorem types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests, manuscript compilation, visual PDF inspection and release hashes. Exact local receipt: research/bell-asymptotic-bridge/verification/ROOT_VERIFICATION.json. The source field is the integration baseline until the following publication binding commit.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** The unchanged pinned root Lean 4.33.1/Mathlib project; no theorem counts or proof status imported from the other specialists.
 
 **Observed branch:** `formalize/2026-12-14-bell-asymptotic-bridge` · **Source:** `3127d504abc02b52dba5cd654d51ef3941842b35`
 

@@ -14,11 +14,14 @@ ENV = dict(GITHUB_REPOSITORY=r.REPO, GITHUB_REF='refs/heads/main',
            GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_RUN_ATTEMPT='1',
            GITHUB_ACTOR='WillyNilsson', GITHUB_TRIGGERING_ACTOR='WillyNilsson',
            GITHUB_SHA='a'*40, GITHUB_RUN_ID='115', MATH_KEY='sk-'+'ant-'+'0'*43)
+# The complete Bell proof packet now exceeds the deliberately fixed review
+# limits. Keep that rejection explicit; never truncate its sources to fit.
+OVERSIZED_COMPLETE_PAPERS = {"bell-formation"}
 
 
 class PublicSourceBounds(unittest.TestCase):
     def test_complete_index_boundary_preserves_hash_and_other_file_limits(self):
-        self.assertEqual(e.MAX_PROOF_INDEX_BYTES, 750_000)
+        self.assertEqual(e.MAX_PROOF_INDEX_BYTES, 1_500_000)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             files = {
@@ -48,6 +51,7 @@ class PublicSourceBounds(unittest.TestCase):
             index.parent.mkdir()
             marker = b'<a id="claim-boundary"></a>\nLast claim preserved.\n'
             raw = b"x"*(e.MAX_PROOF_INDEX_BYTES-len(marker)) + marker
+            self.assertGreater(len(raw), 750_000)
 
             def save_index(content, expected=None):
                 index.write_bytes(content)
@@ -90,6 +94,58 @@ class PublicSourceBounds(unittest.TestCase):
                     with self.subTest(path=path), self.assertRaisesRegex(
                             ValueError, "Public source file required"):
                         e.checked_text(path, limit=e.MAX_PROOF_INDEX_BYTES)
+
+    def test_hyphenated_diagnostic_and_path_rejection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            book = {"papers": {"boundary": {
+                "title": "Boundary", "claims": ["boundary"], "checks": ["finite-check"]}}}
+            files = {
+                "research/registry.json": json.dumps(book),
+                "research/expected.json": json.dumps({"finite-check": {"exact": True}}),
+                "research/upstream.json": "{}",
+                "research/review-context.json": json.dumps({"schema": 1,
+                    "as_of": "2026-12-14", "reading": {"boundary": {"status": "Test source."}},
+                    "research": {"status": {"heading": "Test", "statement": "Fixture only.",
+                        "limits": "No review claim.", "sources": [
+                            {"url": "https://arxiv.org/abs/1112.5271"}]}}}),
+                "docs/theorems.md": '<a id="claim-boundary"></a>\nBoundary claim.\n',
+                "notes/boundary.tex": "Boundary source.",
+                "papers/boundary.bib": "@misc{boundary, title = {Boundary}}",
+                "diagnostics/finite-check.py": "def check():\n    return {'exact': True}\n",
+            }
+            for name, text in files.items():
+                path = root/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            digest = lambda path: hashlib.sha256((root/path).read_bytes()).hexdigest()
+            manifest = {"inputs": {name: digest(name) for name in files
+                                   if name.startswith(("research/", "docs/"))},
+                        "papers": {"boundary": {"note_sha256": digest("notes/boundary.tex"),
+                            "modules": {}, "diagnostics": {
+                                "finite-check": digest("diagnostics/finite-check.py")},
+                            "bibliography_sha256": digest("papers/boundary.bib")}}}
+
+            def save_manifest():
+                (root/"papers/manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+            save_manifest()
+            with mock.patch.object(e, "ROOT", root):
+                request = e.packet_list("boundary")[0][1]
+                body = json.loads(request["messages"][0]["content"])
+                self.assertEqual(body["checked_examples"]["finite-check"], {
+                    "observed": {"exact": True}, "source": files["diagnostics/finite-check.py"]})
+                # Each changed registry remains hash-pinned; the diagnostic
+                # validator, rather than a stale-release hash, must reject it.
+                for bad in ("../tree", "/tmp/tree", "tree/other", "tree.py", "tree\n",
+                            "--tree", "", "a"*42, "trée"):
+                    book["papers"]["boundary"]["checks"] = [bad]
+                    (root/"research/registry.json").write_text(json.dumps(book), encoding="utf-8")
+                    manifest["inputs"]["research/registry.json"] = digest("research/registry.json")
+                    save_manifest()
+                    with self.subTest(diagnostic=bad), self.assertRaisesRegex(
+                            ValueError, "^Unexpected diagnostic$"):
+                        e.packet_list("boundary")
 
 
 class Editions(unittest.TestCase):
@@ -165,27 +221,6 @@ class Editions(unittest.TestCase):
         self.refs[e.slot(2)]='0'*40
         with self.assertRaises(ValueError):
             self.open()
-
-    def test_hyphenated_diagnostic_and_path_rejection(self):
-        request = e.packet_list("bell-formation")[0][1]
-        body = json.loads(request["messages"][0]["content"])
-        self.assertIn("bell-formation", body["checked_examples"])
-        book = json.loads((e.ROOT/"research/registry.json").read_text(encoding="utf-8"))
-        read_source = e.checked_text
-
-        def registry_with_diagnostic(path, *args, **kwargs):
-            if path == e.ROOT/"research/registry.json":
-                return json.dumps(book)
-            return read_source(path, *args, **kwargs)
-
-        # Isolate the path validator after the independent release-hash guard.
-        for bad in ("../tree", "/tmp/tree", "tree/other", "tree.py", "tree\n",
-                    "--tree", "", "a"*42, "trée"):
-            book["papers"]["bell-formation"]["checks"] = [bad]
-            with self.subTest(diagnostic=bad), \
-                 mock.patch.object(e, "checked_text", side_effect=registry_with_diagnostic), \
-                 self.assertRaisesRegex(ValueError, "Unexpected diagnostic"):
-                e.packet_list("bell-formation")
 
     def test_receipt_requires_complete_stream(self):
         def event(typ,**data):
@@ -286,13 +321,34 @@ class Editions(unittest.TestCase):
             reserve.assert_not_called()
             perform.assert_not_called()
 
-    def test_complete_sources_fit_bounded_packets(self):
+    def test_oversized_complete_paper_stops_before_reservation_and_transport(self):
+        for stage in ("reserve", "review"):
+            for spec in ("bell-formation", "tree-and-bell-formation", "all"):
+                with self.subTest(stage=stage, papers=spec), \
+                     mock.patch.object(e, "open_round") as reserve, \
+                     mock.patch.object(e, "perform") as perform, \
+                     mock.patch.object(e.http.client, "HTTPSConnection") as network, \
+                     mock.patch.object(e, "output") as output, \
+                     mock.patch("sys.argv", ["editions", "--stage", stage, "--papers", spec]):
+                    with self.assertRaisesRegex(ValueError, "^Packet exceeds public material limit$"):
+                        e.main()
+                    reserve.assert_not_called()
+                    perform.assert_not_called()
+                    network.assert_not_called()
+                    output.assert_not_called()
+
+    def test_complete_sources_preserved_with_explicit_oversized_rejection(self):
         manifest=json.loads((e.ROOT/"papers/manifest.json").read_text(encoding="utf-8"))
         index=(e.ROOT/"docs/theorems.md").read_text(encoding="utf-8")
-        packets=dict(e.packet_list("all"))
-        self.assertEqual(set(packets),set(manifest["papers"]))
-        for name,request in packets.items():
+        self.assertLessEqual(OVERSIZED_COMPLETE_PAPERS, set(manifest["papers"]))
+        for name in manifest["papers"]:
             with self.subTest(paper=name):
+                if name in OVERSIZED_COMPLETE_PAPERS:
+                    with self.assertRaisesRegex(ValueError, "^Packet exceeds public material limit$"):
+                        e.packet_list(name)
+                    continue
+                returned_name,request=e.packet_list(name)[0]
+                self.assertEqual(returned_name,name)
                 e.check_packet_bounds(request)
                 body=json.loads(request["messages"][0]["content"])
                 self.assertEqual(body["source"],(e.ROOT/"notes"/(name+".tex")).read_text(encoding="utf-8"))
@@ -307,6 +363,8 @@ class Editions(unittest.TestCase):
                     for alias,full in reversed(list(body.get("claim_abbreviations",{}).items())):
                         fragment=fragment.replace(alias,full)
                     self.assertIn(fragment,index)
+        with self.assertRaisesRegex(ValueError, "^Packet exceeds public material limit$"):
+            e.packet_list("all")
 
     def test_numpy_excerpts(self):
         src=(e.ROOT/"tools/test_assistance.py").read_text(encoding="utf-8")
@@ -355,8 +413,14 @@ class Editions(unittest.TestCase):
                 e.compact_claims([records[0]+" "+collision],extra_aliases=True)
 
     def test_scoped_premises(self):
-        packets = dict(e.packet_list("all"))
-        for key,req in packets.items():
+        manifest=json.loads((e.ROOT/"papers/manifest.json").read_text(encoding="utf-8"))
+        for key in manifest["papers"]:
+            if key in OVERSIZED_COMPLETE_PAPERS:
+                with self.subTest(paper=key), self.assertRaisesRegex(
+                        ValueError, "^Packet exceeds public material limit$"):
+                    e.packet_list(key)
+                continue
+            _,req = e.packet_list(key)[0]
             body = json.loads(req["messages"][0]["content"])
             self.assertIn("Do not reject",req["system"])
             self.assertIn("precise unsupported step",req["system"])
