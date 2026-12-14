@@ -1,10 +1,41 @@
-# How much of a sample must stay quantum?
+# What must a quantum memory preserve?
+
+| Question | Written argument | Replay |
+|---|---|---|
+| When does a hidden phase become readable, and what must be stored? | [Hidden phases and quantum memory](frames.pdf) · 24 pages · [TeX](frames.tex) | [Exact checks](frames_check.py) · [Scope](frames-admission.json) |
+| What happens when the message rate falls just below the entropy? | [Blind compression at the entropy boundary](boundary.pdf) · 21 pages · [TeX](boundary.tex) | [Exact checks](boundary_check.py) · [Scope](boundary-admission.json) |
+| What does it cost to retain a whole sample at a given accuracy? | [Quantum and classical memory for identical copies](memory.pdf) · 41 pages · [TeX](memory.tex) | [Exact checks](memory_check.py) · [Scope](memory-admission.json) |
+| When can a classical record replace the observation? | [When does a classical record suffice?](limit.pdf) · 39 pages · [TeX](limit.tex) | [Exact checks](limit_check.py) · [Scope](limit-admission.json) |
+
+These are written arguments with reproducible finite checks. The research is directed by Willy Nilsson. GPT-6.3 Astra and Claude Fable 5.2 contributed to specific earlier results as identified in the papers. AI readings, including the latest reading of the optical and finite-register sections of the [prior revision](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/4d98a47a8492990beff3746230465c6a8e09c3c2), have limited scope. No human peer review, general Lean verification or claim of established priority is implied.
+
+## Hidden phases and quantum memory
+
+A group of possible states may have a common classical sector label, with a different pure state left inside the sector. [Theorem 1](frames.pdf#page=2) gives the exact quantum size by connecting alternatives with nonzero overlap within each sector and taking the largest dimension of any connected span. The converse allows the recovery channel to redistribute sector probabilities. [Theorem 2](frames.pdf#page=5) gives a quantitative criterion on $K+1$ alternatives for arbitrary diagonal phase families of bounded relation rank. The observation can retain a genuine quantum component even after averaging an unknown frame.
+
+[Theorem 5](frames.pdf#page=11) gives two families with matching pure-state cut spectra across all the specified parties, calibrated Gram matrices, two-copy pairwise root fidelities and many ordered product traces. Both first differ internally after two preparations with fixed diagonal frames. Exact recovery in each costs half a qubit per coordinate up to rounding. At vanishing error one admits sublinear quantum storage, while the other needs **0.0196 qubits per coordinate**. This is a distinction between the two whole families. Their averaged density matrices have not been asserted equal.
+
+### Reading a noisy ring
+
+The original ChatGPT research team under Willy Nilsson’s direction in Crackpot Lab 005 and 006 supplied the cycle model, the first nonzero invariant, the count-fiber analysis, sample lower bounds, calibration and renewal arguments. Their model is restated with permission. The [full noisy experiment](frames.pdf#page=13) has $L$ qubits per ring and order $L^3$ linked spatial blocks at fixed depolarizing retention. The first difference occurs at $L/2$ copies. [Theorem 7](frames.pdf#page=14) matches the collective sample lower bound of order $L^2/\log L$ with single-qubit measurements. [Theorem 8](frames.pdf#page=17) matches the necessary persistence scale $L^2/(\log L)^2$ for polynomially many arrivals even when common frame resets are hidden. The proof does not cover clocks that reset separately at different sites.
+
+[Theorem 9](frames.pdf#page=18) studies **ideal diagonal phases** instead. The random count sectors converge to marked Poisson observations. At parameter $1/256$ their limiting one-bit root fidelity agrees with the unflagged comparison below. [Corollary 11](frames.pdf#page=21) gives a different storage rate, between 0.0658403389 and 0.0658403390 qubits per sign. The [rate proof](frames.pdf#page=9) allows arbitrary transitions between the sector input and output labels. This rate is not asserted for the noisy Haar experiment.
+
+## Blind compression at the entropy boundary
+
+The sender receives signals drawn independently from a known ensemble. A referee keeps the labels. The performance measure is joint squared fidelity on the full block. This differs from the unknown identical-input experiment.
+
+- [Theorems 1–3](boundary.pdf#page=3) give three boundary scales for a classical register with an inaccessible, potentially quantum reference. A supported substitution gives width $\sqrt n\log n$. When all support changes leak information, nonuniform probabilities give a $\sqrt n$ scale. Uniform probabilities can give discrete steps on the $\log n$ scale. The statement specifies excluded endpoints.
+- [Lemma 4](boundary.pdf#page=4) is a finite matrix bound behind the shared randomness comparison. A simple list argument would miss a factor of two. At error probability $1/4$ in the binary source model, the example on [page 1](boundary.pdf#page=1) has limiting squared fidelity $e^{-4/3}$ without shared randomness and $e^{-1/3}$ with enough shared randomness at the same message size.
+- [Theorem 7](boundary.pdf#page=12) bounds the decay for general mixed ensembles as the rate approaches the boundary, a question singled out in [Kuroiwa, Section VI](https://arxiv.org/pdf/2609.38328#page=22). It uses that paper’s Lemma 5. [Theorem 9](boundary.pdf#page=17) gives sharp curves for six noncommuting states in two resource models using [qubit hypercontractivity](https://arxiv.org/abs/1210.8412). It does not settle all intermediate entanglement budgets.
+
+## The earlier finite-error and limit studies
 
 [Read the 41-page proof](memory.pdf) · [Theorem 1 and Corollary 2](memory.pdf#page=2) · [TeX](memory.tex) · [Exact checks](memory_check.py) · [Literature and scope](memory-admission.json)
 
 This is a research candidate with a written proof. Its novelty and mathematical correctness need independent scrutiny. It has no Lean certificate or human review. Willy Nilsson directed the work. ChatGPT/Codex developed the mathematics, wrote the notes and implemented the checks. GPT-6.3 Astra suggested the bounded-rank extension, the exact full-rank orbit argument and spin integral identities while reviewing the first version.
 
-## The sharpest separation
+## A separation between sublists and entire families
 
 [Theorem 16 in the second note](limit.pdf#page=34) asks whether small groups of quantum states tell us how much memory the whole set needs. In every sequence of dimensions $d_n$ tending to infinity, even arbitrarily slowly, set $t=\min(d_n-1,n)$. We give a family of $2^{\lfloor t/2\rfloor}$ pure states. A sample is $n$ copies of **one** member. The family has two properties.
 
@@ -75,9 +106,11 @@ From this directory use Python 3.11 or later with no third-party packages.
 ~~~sh
 python3 -I -S -B memory_check.py
 python3 -I -S -B limit_check.py
+python3 -I -S -B frames_check.py
+python3 -I -S -B boundary_check.py
 ~~~
 
-The script checks character inequalities by direct branching, 605 spin conversions, 15 pairs of matrix inequalities in dimensions three through five, rounding and posterior identities, and 35 pairs of exact coherent-state losses. The [workflow](../../.github/workflows/quantum-memory.yml) also rebuilds both PDFs with a pinned compiler, checks their logs and compares the bytes. These tests cover finite instances. They do not measure an experimental device or prove the general coding law.
+The first script checks character inequalities by direct branching, 605 spin conversions, 15 pairs of matrix inequalities in dimensions three through five, rounding and posterior identities, and 35 pairs of exact coherent-state losses. The [workflow](../../.github/workflows/quantum-memory.yml) also rebuilds all four PDFs with a pinned compiler, checks their logs and compares the bytes. These tests cover finite instances. They do not measure an experimental device or prove the general coding law.
 
 ## When can an entire quantum experiment be stored classically?
 
