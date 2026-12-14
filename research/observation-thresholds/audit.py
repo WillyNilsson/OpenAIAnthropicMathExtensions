@@ -4,6 +4,10 @@ import sys
 from pathlib import Path
 
 TARGETS = {
+    "ObservationLift": {"conv_ip", "conv_rep", "adj_rep", "lift_control",
+                        "trace_control", "diag_calculus", "regular_norm",
+                        "coefficient_bound", "second_moment", "average_norm",
+                        "hidden_assignment"},
     "ObservationMatching": {"selection_count", "relabel_selection", "equal_hits",
                             "total_hits", "inclusion", "energy_formula", "ratio_le_pow",
                             "hidden_matching"},

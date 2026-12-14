@@ -7461,6 +7461,51 @@ cover, but no track labels. We claim the lower bound
                          N\ge c'_b(D^{q-1}P_0)^{1/q}.
 \end{equation}
 
+\paragraph{A finite matrix bound for the selected terms.}\label{masklemma}
+We give a self-contained version of the norm step, also formalized
+in \texttt{ObservationLift.lean}. Let $U$ be any finite-dimensional
+unitary representation of a finite group $G$. On the coefficient
+space with counting measure write $\pi(a)=\sum_g a_g U_g$.
+Let $H$ be a nonempty subgroup and $E=|H|^{-1}\sum_{h\in H}U_h$.
+For a Hermitian $X$ in the range of $\pi$, with $EX=X$, we have
+\begin{equation}\label{finitegroup}
+              \|X\|_1^2\le |H|^{-1}
+                    \sum_{g\in G}|\tr(U_g X)|^2 .
+\end{equation}
+This holds even if some irreducible representations are absent.
+Indeed take the sign $Y$ of $X$, using sign $+1$ at zero.
+It is unitary and equals $\pi(a)$ for some $a$ by polynomial
+interpolation on the finite spectrum. Put $e=\mathbf1_H/|H|$,
+and let $p$ be its projection orthogonal to $\ker\pi$.
+Then $\pi(p)=E$ and $\|p\|_2^2\le1/|H|$. Write $L_a$ for left
+convolution, so $\pi(L_a p)=YE$ and
+$\pi(L_a^*L_a p-p)=(Y^*Y-\Id)E=0$. Consequently
+\[
+           \|L_a p\|_2^2=\langle p,L_a^*L_a p\rangle
+                      =\|p\|_2^2.
+\]
+Use the coefficients $L_a p$ in $\tr(YEX)=\|X\|_1$ and apply
+Cauchy--Schwarz. This proves \eqref{finitegroup} without bounding
+the size of an arbitrary lift $a$.
+
+Suppose $\tr(U_g X)=F_g-F'_g$, with each array of the following
+form, on possibly different finite history spaces,
+\[
+      F_g=\sum_i p_i m_i\,\mathbf1\{g\in S_i\},
+     \qquad p_i\ge0,\quad\sum_i p_i\le1,\quad 0\le m_i\le1 .
+\]
+Each history has a target value. Assume that for each $g$,
+all histories with $m_i>0$ and $g\in S_i$ have the same target.
+Under the original weights $p_i$ each target has mass at most
+$\eta$. Also assume $|S_i|\le C|H|$ when $m_i>0$. Then
+$F_g\le\eta$ and $\sum_g F_g\le C|H|$. The same bounds on the
+other array and \eqref{finitegroup} give
+\begin{equation}\label{maskbound}
+                          \|X\|_1^2\le4C\eta.
+\end{equation}
+Crucially $m_i$ may depend on the target. Normalizing the selected
+histories back to mass one would lose the bound on $F_g$.
+
 \begin{proof}[Changing one diagram at a time]
 As before, the readable lower bound lets us assume that
 $k\ge c_b D^{1-1/q}$. We need only consider
@@ -7486,7 +7531,17 @@ averaged quantum states by changing the covering diagrams from
 forward to reverse one at a time, in a fixed order. The intermediate
 laws are used only in the comparison. They keep the same index
 assignment and shape law. Each triangle inequality term may use
-its own extra disclosure.
+its own extra disclosure. Indeed take intermediate states
+$\rho_0,\ldots,\rho_s$ and classical extensions of each adjacent
+pair, with superscript $j$ for the information disclosed in
+comparison $j$. Forgetting that information gives
+\[
+  \|\rho_0-\rho_s\|_1\le\sum_{j=1}^s\|\rho_{j-1}-\rho_j\|_1
+    \le\sum_{j=1}^s
+       \|\widehat\rho_{j-1}^{(j)}-\widehat\rho_j^{(j)}\|_1 .
+\]
+Combining the different disclosures could reveal the very
+assignment needed to hide a join. We never supply them jointly.
 
 Fix the target diagram of one such comparison. Split the signed
 difference as a sum over possible sets $I$ selected by the rule
@@ -7517,8 +7572,10 @@ the triangle inequality.
 Disclose all records outside the target and these collections.
 In each collection give the groups of sample indices with the
 ordered shapes of the part and its \emph{internal equality pattern}
-among physical labels. Keep the track coordinates and assignment
-to diagram indices hidden. The true part is uniform among its
+among physical labels. Order candidates by their sample indices,
+independently of their diagram assignments. Keep the track
+coordinates and assignment to diagram indices hidden.
+The true part is uniform among its
 $l_j$ candidates independently for each $j$, before the indicator
 is applied. Indeed the index assignment is uniform, and the law
 of each internal equality pattern depends only on the type and
@@ -7543,16 +7600,30 @@ imposed by the permutation. Thus such contributions cancel.
 Only permutations linking across \emph{every} selected interface
 can distinguish.
 
+For precision, let $\mathcal A$ denote this disclosure, $Y$ the
+hidden assignment and $m_I(Y)$ its cut selection indicator. The
+surviving coefficient in each alternative is
+\[
+   \E\big[m_I(Y)\,\mathbf1\{\sigma\text{ is compatible and links
+                 every selected interface}\}\mid\mathcal A\big].
+\]
+The expectation uses the uniform assignment before selection.
 Every surviving permutation identifies the true candidate in
-each collection, since every part is incident to a link. Its
-coefficient from surviving assignments in either law is thus
-at most $1/\prod_j l_j$. This uses the unrestricted uniform
-assignment and an indicator bounded by one. For each fixed
-assignment retained by the indicator, the number of compatible
-permutations divided by the internal group size is bounded by
-$\prod_{i\in I} C_i\le C_b D^t/P_0$. Indeed a common physical
-label cannot cross two different interfaces. The regular bound
-and maximum times sum give a squared trace norm at most
+each collection, since every part is incident to a link. Thus
+the target tuple has mass at most $\eta=1/\prod_j l_j$.
+For any retained history the number of compatible permutations
+divided by the internal group size is at most
+$C=\prod_{i\in I} C_i\le C_b D^t/P_0$. Indeed a common physical
+label cannot cross two different interfaces.
+
+Take $G$ to permute pointer positions within colors and $H$ to
+be the internal subgroup above. The difference $X$ of the two
+selected, averaged states conditional on $\mathcal A$ is Hermitian
+and belongs to the permutation span by Schur--Weyl duality.
+The records are fixed by the internal permutations, so $EX=X$.
+The preceding cancellation writes its permutation traces as the
+difference of exactly these two surviving arrays. Hence
+\eqref{maskbound} gives a squared trace norm at most
 \[
              \frac{C_b D^t}{P_0\prod_j l_j}
                          \le \frac{C'_b}{P_0\mu}.
@@ -7645,40 +7716,33 @@ Consequently the readable order is attained if and only if
 $W_K=\Omega(D)$. This also holds for conditional edges with $L=1$.
 \end{theorem}
 
-\begin{proof}
-For the upper bound pick a minimizing vector for $P_K$. Use $q$
-batches with the corresponding schedules. Choose positive lengths
-$\ell_i\le L$ summing to $b$. Record $i$ uses its prefix of length
-$\ell_i$ and puts $K-x_i$ pointers at its start and $x_i$ at
-its end. Ignore the remaining positions. Consecutive prefixes
-share just one vertex in the proposed traversal. Compare the
-supplied pointers there by the symmetric projection minus
-$\Id/G_i$. The trace calculation uses both multiplicities, each
-positive, so the exact agreement factor is at least $1/2$ at
-each join. The mean gap and covariance argument of
-Theorem~\ref{multijoin} apply with these $G_i$. There are no
-doubled edges. For $q=2$ the same argument just uses one join.
-In conditional samples, the two positions of even-numbered
-edges are read in reverse order. The subset estimate in
-Theorem~\ref{packetlaw} gives the stated upper bound.
+The bound optimizes placement. For instance, giving all pointers
+at $A$ in the conditional experiment hides direction forever since
+the $A$ marginals agree.
 
-For the converse use the general comparison \eqref{hybridcost}.
-In any minimal cover, a record can share layers only with its
-immediate neighbors. The layers shared to its left and right are
-disjoint. Allocate each supplied pointer on these layers to that
-side, putting all remaining pointers on arbitrary available sides.
-Use the whole budget, filling any slack. This gives right counts
-$x_i$ with the two required endpoint values. Vandermonde's identity
-bounds the interface compatibility by $G_i(x)$ because merging labels into
-one comparison can only increase the count. The allocation can
-use layer walks alone and the known schedules. If an interior
-side has zero pointers, some join has bound one, sufficient alone
-for \eqref{deficit}. Otherwise the product of the deficits is at
-least $P_K$ by minimization. Take the joins with $G_i<D$.
-This proves the claim with $P_0=\min(P_K,D^{1/(q+1)})$.
-For the final equivalence $P_K$ stays bounded exactly when all
-the joins can simultaneously be given strength at least a
-positive constant times $D$.
+\begin{proof}
+Use a minimizer for $P_K$ and $q$ batches. Take positive prefix
+lengths $\ell_i\le L$ summing to $b$. In batch $i$ put $K-x_i$
+pointers at the start and $x_i$ at time $\ell_i$. For conditional
+edges reverse the order at even indices. Consecutive prefixes meet
+at one position, without doubled edges. Compare there by the symmetric
+projection minus $\Id/G_i$. Both sides of every comparison have
+positive supply, giving agreement factor $1-1/G_i\ge1/2$.
+The mean and covariance proof of Theorem~\ref{multijoin} applies,
+including a single join for $q=2$. Use the subset estimate in
+Theorem~\ref{packetlaw}.
+
+For the converse, in a minimal cover each record shares layers only
+with its immediate neighbors, on disjoint sides. Allocate the pointers
+there to those sides and distribute unused pointers arbitrarily among
+available sides to fill the budget. The resulting right counts $x_i$
+have the required endpoint values. Merging all shared labels at a join
+by Vandermonde bounds its compatibility by $G_i(x)$. This uses only
+shapes and schedules. A zero interior side gives a join of bound one,
+sufficient for \eqref{deficit}. Otherwise take all joins with $G_i<D$.
+Their deficit product is at least $P_K$. Apply \eqref{hybridcost}
+with $P_0=\min(P_K,D^{1/(q+1)})$. Finally $P_K$ stays bounded exactly
+when one can make every $G_i$ at least a constant times $D$.
 \end{proof}
 
 \paragraph{Equal budgets, different sample counts.}\label{allocateexample}
@@ -8012,7 +8076,10 @@ of the weakest join, 7,670 partial matchings and 18 weighted gates.
 The allocation tests compare 10,316 placements and 160 optima.
 For two short families of shapes they compare an expansion over
 87,904 pairs of histories with the surviving terms under six
-index-dependent masks. The general claims of both sections
+index-dependent masks. A separate computation in three rotated
+qubit bases evaluates 96 projection probabilities and 144 ordered
+products sharing a register, including the $1/36$ and $1/252$
+probabilities in the figure. The general claims of both sections
 remain written arguments.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
@@ -8072,7 +8139,18 @@ $(m)_s/((l)_s(h)_s)$. It sums the squares of these probabilities
 with weights $R^s/s!$ over all ordered lists and all $0\le s\le m$,
 proving the bound $\exp(Rm^2/(lh))$ of Section~\ref{several}.
 The construction of the pools, the conditional uniformity of
-their hidden matchings and the passage to trace norm are written.
+their hidden matchings and their use in the several-record
+experiment are written.
+
+\texttt{ObservationLift.lean} proves \eqref{finitegroup} and
+\eqref{maskbound} for actual finite complex matrices. The sign
+is constructed inside the representation span by finite spectral
+interpolation. The trace norm of a Hermitian difference is the
+sum of the absolute eigenvalues. The proof assumes the stated
+representation, support, coefficient and target conditions.
+The identification of the Haar commutant with the permutation
+span, the conditional assignment law, and the geometric facts
+that imply those conditions remain written.
 
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction

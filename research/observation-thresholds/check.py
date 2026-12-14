@@ -1436,6 +1436,66 @@ def multi_word(t, b, length):
     return sum(a.values())
 
 
+def rotated_inputs():
+    """Evaluate the example by projection on actual rotated qubit amplitudes."""
+    from collections import defaultdict
+    from math import lcm
+    # Physical two-dimensional real inputs. No orbit probability formula is used
+    # in the averaging or in contractions of products of two projections.
+    def tensor(inp):
+        out=[1]
+        for v in inp:
+            out=[x*y for y in v for x in out]
+        return out
+
+    def apply(v, mask):
+        sums=defaultdict(int)
+        counts=defaultdict(int)
+        ids=[(u&~mask,(u&mask).bit_count()) for u in range(len(v))]
+        for key,value in zip(ids,v):
+            sums[key]+=value
+            counts[key]+=1
+        common=1
+        for n in set(counts.values()):
+            common=lcm(common,n)
+        scale={key:value*(common//counts[key]) for key,value in sums.items()}
+        return [scale[key] for key in ids],common
+
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b))
+
+    probes=pair_count=0
+    raw={}
+    for A,B in [((3,4),(-4,3)),((5,-12),(12,5)),((8,15),(15,-8))]:
+        check(dot(A,B)==0 and dot(A,A)==dot(B,B))
+        for x,y in [(2,2),(5,5),(2,4),(1,1),(3,3),(4,4),(4,8),(2,1)]:
+            for i,j in product((0,1),repeat=2):
+                z=tensor([(A,B)[i]]*x+[(A,B)[j]]*y)
+                n=dot(z,z)
+                h,scale=apply(z,(1<<(x+y))-1)
+                check(dot(z,h)*scale==dot(h,h))
+                mass=Q(dot(h,h),n*scale**2)
+                check(mass==(Q(1) if i==j else Q(1,comb(x+y,x))))
+                if i!=j:
+                    raw[x,y]=mass
+                probes+=1
+        for x,y,z in [(1,1,1),(2,1,3),(2,2,2),(2,4,3),(3,1,4),(5,5,5)]:
+            for i,j,k in product((0,1),repeat=3):
+                word=tensor([(A,B)[i]]*x+[(A,B)[j]]*y+[(A,B)[k]]*z)
+                n=dot(word,word)
+                mask1=(1<<(x+y))-1
+                mask2=(1<<x)-1|(((1<<z)-1)<<(x+y))
+                proj1,d1=apply(word,mask1)
+                proj2,d2=apply(word,mask2)
+                # Directly apply the noncommuting projectors to the same register.
+                both,ds=apply(proj1,mask2)
+                check(dot(proj1,proj2)*ds==dot(word,both)*d2)
+                check(dot(word,both)*n*d2==dot(word,proj1)*dot(word,proj2)*ds)
+                pair_count+=1
+    check(raw[2,2]**2==Q(1,36) and raw[5,5]==Q(1,252))
+    print(f"Rotated copies: {probes} projections, {pair_count} shared-register products, 1/36 and 1/252.")
+
+
 def budget_checks():
     """Compare every split with dynamic programming for Theorem 46."""
     plans = totals = 0
@@ -2138,6 +2198,7 @@ def main():
     capped_checks()
     bridge_checks()
     fixed_checks()
+    rotated_inputs()
     resistance_checks()
     skeleton_checks()
     window_checks()
