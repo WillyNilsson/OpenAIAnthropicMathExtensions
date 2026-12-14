@@ -111,6 +111,8 @@ production and identical cut spectra we exhibit a finite detection
 threshold in one process and complete invisibility in the other.
 In a connected example even an identical forward source and identical
 first signal allow polynomial versus exponential statistical costs.
+For paths we also find how many extra pointers per visit can
+replace greater path length at the readable-label sample order.
 \end{abstract}
 
 \section{The operational question}
@@ -184,6 +186,8 @@ Section~\ref{algebra} gives the matrix-space consequences.
 Sections~\ref{stat} and~\ref{paths} distinguish first signals,
 reliable decisions and access to a longer record. For the stationary
 example and its test of time reversal see Section~\ref{time}.
+Section~\ref{coherent} identifies a regime where even unknown quantum
+bases have the same leading sample threshold as anonymous labels.
 
 \subsection{Ranks and successful branches}
 
@@ -2290,6 +2294,17 @@ using the probability $1/M^2$ of three equal labels and the third
 moment of the conditional density. Chebyshev at the midpoint gives
 a test at $O(D/\sqrt M)$ copies, matching \eqref{knownC}.
 
+The same order is attainable for further helper dimensions up to
+$D^2$. For $D=qr$, $M=q^2$ and $q\ge2$ compare
+$\Bell_q^{A_1C_1}\otimes\Bell_q^{B_1C_2}\otimes\Bell_r^{A_0B_0}$
+with the vector interchanging $C_1,C_2$. Both are flat on each
+laboratory and deterministic by a Bell measurement within the
+single helper. When that frame is known measure the sum of swaps
+on $AC_1$. Its two marginal purities are $1/r$ and $1/(Dq)$.
+The marginals are flat on their supports, so the covariance of
+two swaps sharing one slot vanishes. The variance is at most
+$\binom t2$ and $O(r)=O(D/\sqrt M)$ copies suffice.
+
 Second, put $R=\min(D,M)$ in the three-party full Haar model.
 For $2\le k<t\le R/3$ with initial agreement through $k$,
 \begin{equation}\label{bipolar}
@@ -2739,7 +2754,7 @@ nonuniform path marginals open.
 For the original two forests, with one cell and $L=1$, the optimal
 Haar-averaged trace distance at the first differing order satisfies
 \begin{equation}\label{firstnorm}
-     \log(2\mathsf D_d)=\tfrac12\log(d!)-d\log(2d-2)+o(d).
+     \log(2\mathsf D_d)=\tfrac12\log(d!)-d\log(2d-2)+O(\sqrt d).
 \end{equation}
 By contrast, in readable labels the probability of observing a perfect
 matching among $d$ samples on the successful side is $d!/(2d-2)^d$,
@@ -2782,25 +2797,33 @@ There is no helper register in this application.
 
 For completeness bound $\tau(Y^4)$ by $b^4 N_d^2$, dropping the
 path constraint independently in the two coordinates. Here $N_d$
-counts quadruples of involutions in $\sym_d$ with product identity,
-including the identity as an involution. If $R(g)$ counts factorizations
-of $g$ into two involutions, then $N_d=\sum_g R(g)^2$. Equivalently
-$R(g)$ counts the involutions reversing $g$. If $g$ has $m_i$ cycles
-of size $i$,
+counts quadruples of involutions in $\sym_d$ with product identity
+and at most two fixed points per involution, as in the two coordinates
+of a path. If $R(g)$ counts factorizations $g=ab$ into two such
+involutions then $N_d=\sum_g R(g)^2$. The involution $a$ reverses
+$g$. It can exchange two cycles of equal size or preserve a cycle
+by acting as a reflection. On a preserved cycle the two reflections
+$a,b$ have two fixed points in total. For odd length each has one,
+and for even length one has two while the other has none, as the
+reflection axes differ by one step in their intercepts. This includes
+lengths one and two. Thus at most two cycles are singly preserved.
+
+If $g$ has $m_i$ cycles of size $i$, we obtain
 \[
- R(g)=\prod_i\sum_{j=0}^{\lfloor m_i/2\rfloor}
-       \frac{m_i!\,i^{m_i-j}}{2^j j!(m_i-2j)!}.
+ R(g)\le\sum_{\substack{0\le 2j_i\le m_i\\
+                         \sum_i(m_i-2j_i)\le2}}
+          \prod_i \frac{m_i!\,i^{m_i-j_i}}{2^{j_i} j_i!(m_i-2j_i)!}.
 \]
-An involution pairs $j$ pairs of equal cycles and acts by a reversal
-on every remaining cycle. Each pair or singleton allows $i$ choices.
-Divide the $i$th sum by $\sqrt{i^{m_i}m_i!}$. It is at most
-$\exp(\sqrt{i m_i})$, since
-$\sqrt{r!}/(2^j j!)\le r^{(r-2j)/2}$ for $r=m_i>0$.
-There are at most $\sqrt{2d}$ occupied lengths. By Cauchy--Schwarz,
-the sum of the exponents is $O(d^{3/4})$. For each cycle type there
-are $d!/\prod_i i^{m_i}m_i!$ permutations and the number of types
-is at most $(d+1)^{2\sqrt{2d}+2}$ by listing lengths and counts.
-Hence $N_d\le d!\exp(o(d))$.
+Indeed each pair or singleton allows $i$ choices. Divide by
+$\sqrt{z_g}$ where $z_g=\prod_i i^{m_i}m_i!$. Each factor in the
+normalized product is at most $(i m_i)^{(m_i-2j_i)/2}$ for $m_i>0$,
+using $\sqrt{(2j)!}\le 2^j j!$. The product is at most $d$ and
+there are at most $(d+1)^2$ choices for the unpaired lengths.
+There are $d!/z_g$ permutations of each type and at most
+$\exp(O(\sqrt d))$ types. For the latter bound, use the partition
+generating product at $x=e^{-1/\sqrt d}$: its log is
+$\sum_{j\ge1}1/(j(e^{j/\sqrt d}-1))\le\sqrt d\sum_{j\ge1}j^{-2}$,
+and $x^{-d}=e^{\sqrt d}$. Hence $N_d\le d!\exp(O(\sqrt d))$.
 
 The inequality
 $(\tau Y^2)^{3/2}/(\tau Y^4)^{1/2}\le\tau|Y|\le(\tau Y^2)^{1/2}$
@@ -2828,11 +2851,24 @@ Haar bases. Each of the two outer columns has one edge of weight
 $1/E$. Each inner column has a two-by-two bistochastic matrix of
 weights divided by $E=2d-2$. In the second diagram one may exchange
 the two attachment choices at either end and exchange the two weights
-in any set of inner columns. If $t\le c d^{3/2}$, the trace distance
-of the two averaged experiments on $t$ samples is at most
-$\exp(-c'\sqrt d)$ for all sufficiently large $d$, for absolute
-$c,c'>0$. This also holds for the corresponding pure sources with
-one unknown helper basis.
+in any set of inner columns. For $t\le c d^{3/2}$, the trace distance
+on $t$ samples satisfies
+\[
+           \mathsf D_t\le\exp\big(-\tfrac16 d\log d+O(d)\big)
+\]
+for an absolute $c>0$. This also holds for the corresponding pure
+sources with one unknown helper basis.
+
+More generally, let a sample of one edge supply $r\ge1$ identical
+pointers \emph{per endpoint}, all in the same persistent bases. If
+$s=d^{1/(2r)}\ge\log d$ and $t\le c d s$, then
+\begin{equation}\label{pointerdistance}
+        \log\mathsf D_t\le
+             -\frac{2r-1}{2r+1}\,d\log s +O(d)
+\end{equation}
+with absolute constants, allowing $r$ to depend on $d$.
+The extra pointers are supplied by the source. They are not obtained
+by cloning an unknown state.
 \end{theorem}
 
 Taking either endpoint convention for the forests is allowed. No
@@ -2842,94 +2878,307 @@ the permutation contractions. A naive untruncated sum of squares can
 be dominated by events on which many samples equal a single edge.
 
 \begin{proof}
-Put $m=\lceil\sqrt d\rceil$. Use the subnormalized mixture of histories
-with at most $m$ samples in each column. Since each column has
-probability at most $1/(d-1)$, the mass dropped under each hypothesis
-is at most
+We prove the repeated-pointer estimate. The case $r=1$ gives the
+first assertion by Section~\ref{positive}. Write $p=2r$ for the
+number of pointers per sample. For a small absolute $\kappa>0$
+to be chosen set $m=\lfloor\kappa s\rfloor$, which is at least two
+for all sufficiently large $d$. Limit the counts $n_i$ of samples
+in the individual columns by retaining histories with
 \[
- d\left(\frac{\mathrm e t}{m(d-1)}\right)^m
-       \le \exp(-c_0\sqrt d)
+   \Phi=\sum_i n_i\log^+(n_i/m)\le J,\qquad
+   J=\frac{p-1}{p+1}\,d\log m .
 \]
-for a sufficiently small fixed $c$, by a binomial tail bound.
-This truncation takes place on the diagonal terminal mixture after
-the one-helper reduction. It need not be a measurement by the observer.
-The loss in trace distance is at most the dropped mass.
+Zero counts contribute zero, and $\log^+x=\max(0,\log x)$.
+This rule is applied to the diagonal mixture before the basis average.
+It need not be a measurement by the observer.
 
-Write $F_j(\sigma,\tau)$ for the contraction of the retained mixture
-in hypothesis $j=0,1$ against a pair of permutations of $t$ slots.
-It sums the weights of retained histories for which the first endpoint
-is constant along every cycle of $\sigma$ and the second along every
-cycle of $\tau$. The contraction is unchanged by averaging the bases.
-As in Section~\ref{cells}, four times squared trace distance for the
-retained mixtures is at most
-$\sum_{\sigma,\tau}|F_0-F_1|^2$.
+\paragraph{Discarded mass.}
+Poissonize the number of draws to have mean $t$. Column counts become
+independent Poisson variables of means at most $t/(d-1)$. Choose $c$
+so each such mean $\lambda$ has $\mathrm e\lambda/m\le1/2$.
+For a Poisson variable $N$ of mean $\lambda$,
+\[
+  \E\exp(N\log^+(N/m))\le1+\sum_{j>m}(\mathrm e\lambda/m)^j
+                            \le1+2^{-m}
+\]
+by $j!\ge(j/\mathrm e)^j$. Multiply over columns, apply Markov and
+condition the total back to $t$, costing $O(\sqrt{t+1})$ by Stirling.
+Thus at most $\exp(-J+O(d))$ mass is discarded. This bounds the
+additive error in trace distance.
 
-Call the common orbits of the two permutations blocks. If each block
-has size below $d$, the two contractions are equal, \emph{even after
-truncation}. Indeed first fix the column at every slot. On each block
-at least one column was missed. Interchange tracks on successive
-layers to implement the requested weight exchanges, toggling the
-exchange at that missing column if necessary so the total number is
-even. Equivalently assign track flips cumulatively, starting and
-ending at zero on the two outer layers. This gives a weight-preserving
-bijection of the endpoint choices on that block. Different blocks can
-use different interchanges, since the cycle constraints never link
-them. The column counts used in truncation stay the same.
+\paragraph{Canceling small blocks.}
+Use the two permutations of the $rt$ terminal positions of each color.
+Their contraction $F_j(\sigma,\tau)$ on the retained mixture of
+hypothesis $j=0,1$ sums weights of histories for which every permutation
+cycle carries a constant vertex label. For the subnormalized distance
+$D_{\rm keep}$ we have
+\[
+   4D_{\rm keep}^2\le
+       (r!)^{-2t}\sum_{\sigma,\tau}|F_0-F_1|^2 .
+\]
+Indeed lift the optimal terminal contraction to the two regular
+representations as in Section~\ref{cells}. Compress by the average
+over independent permutations of the $r$ identical pointers within
+each endpoint occurrence. This fixes the physical inputs and reduces
+the normalized regular trace of the supporting projection to
+$(r!)^{-2t}$. Apply Cauchy--Schwarz as in \eqref{regular}.
 
-For a permutation pair on $\ell$ slots with one common orbit, denote
-the corresponding capped contraction by $F_j^{[\ell]}$. We claim
+Form blocks of \emph{samples}, connecting two when a permutation
+sends a position of one to a position of the other, then taking
+connected components. Fix the column at every sample. If every
+block misses at least one column, the contributions to $F_0$ and
+$F_1$ from that column assignment are equal. Implement the requested
+weight exchanges on each block by cumulative track changes, toggling
+the exchange at a missed column if needed to make the pattern even.
+Blocks may use different permutations of the vertices since no cycle
+links them. Every column count is preserved. Cancel these assignments
+\emph{before} squaring, leaving only histories for which some block
+uses all $d$ columns.
+
+\paragraph{Counting paired histories.}
+Bound the squared difference by twice the sum of the two remaining
+squares. To square one sum take two histories. Pair their respective
+first endpoints and likewise the second endpoints. Each slot now gives
+one edge on the graph of paired vertices, with $d^2$ vertices of
+each color, bounded degree $\Delta\le16$, and edge weights at most
+$d^{-2}$. The distinct edges used in a block are connected, since a
+permutation link always keeps one endpoint fixed.
+
+For a prescribed block of $\ell\ge2$ samples there are at most
+$d^2 C_1^\ell$ connected supports with positive edge multiplicities
+$a_e$ totaling $\ell$. Indeed a connected set of $b$ edges can be
+traversed in $2b$ steps by doubling those edges, with at most
+$2d^2$ choices for the start and at most $\Delta$ at each step.
+Then choose a composition of $\ell$ in a fixed order of the edges.
+Write $n_v=\sum_{e\ni v}a_e$ within the block. The number of orderings
+of these slots is $\ell!/\prod_e a_e!$. Each ordering has at most
+$\prod_v(r n_v)!$ compatible permutation pairs, dropping the
+connectedness requirement. Including the compression factor, their
+total count is bounded by
 \begin{equation}\label{capcount}
-    \sum_{\text{one orbit}}(F_j^{[\ell]})^2
-       \ \le\ d^2\ell!
-          \left(\frac{C\min(\ell,m)}{d^2}\right)^\ell ,
-          \qquad \ell\ge2 ,
+    \frac{\ell!}{\prod_e a_e!}\prod_v\frac{(r n_v)!}{(r!)^{n_v}}
+        \ \le\ \ell!\, C_2^{p\ell}\prod_e(a_e!)^{p-1}.
 \end{equation}
-with an absolute $C$. To square a contraction take two histories.
-Pair their respective first endpoints and likewise the second endpoints.
-Each slot now gives one edge in the bipartite graph on $d^2$ vertices
-of each color whose two coordinates are both allowed transitions.
-This graph has bounded degree $\Delta\le16$, and each paired edge
-has weight at most $d^{-2}$. The distinct edges used must be connected:
-following a permutation or its inverse always keeps one endpoint fixed.
+Indeed $(rn)!/(r!)^n\le(\mathrm e n)^{rn}\le
+\mathrm e^{2rn}(n!)^r$ and the multinomial bound gives
+$n_v!\le\Delta^{n_v}\prod_{e\ni v}a_e!$. A singleton block costs
+at most one after compression and summing its two sampled edges.
 
-There are at most $d^2 C_1^\ell$ connected supports with positive
-edge multiplicities $r_e$ totaling $\ell$. Indeed a connected set
-of $a$ edges can be traversed in $2a$ steps by doubling those edges,
-with at most $2d^2$ choices for the start and at most $\Delta$ at
-each step. Then choose a composition of $\ell$ in a fixed order
-of the edges. Each $r_e\le\min(\ell,m)$ by the column cap.
-Write $n_v=\sum_{e\ni v}r_e$. There are $\ell!/\prod_e r_e!$
-orderings of the slots. The number of compatible permutation pairs
-for such an ordering is at most $\prod_v n_v!$, dropping the orbit
-condition. By the multinomial bound
-$n_v!\le\Delta^{n_v}\prod_{e\ni v}r_e!$, the product of these two
-counts is at most
+Use $\prod_e a_e!\le\ell^\ell$ for $\ell<m$. On the other blocks use
 \[
-      \ell!\,\Delta^{2\ell}\prod_e r_e!
-           \le\ell!\,\big(\Delta^2\min(\ell,m)\big)^\ell .
+        a!\le m^{a-1}\exp(a\log^+(a/m))\qquad (a\ge1),
 \]
-This proves \eqref{capcount}.
-
-For several blocks, relaxing the common cap to a separate cap per
-block can only increase the nonnegative contractions, which then
-factor. Use this relaxation only \emph{after} canceling the pairs
-with no large block. Singleton blocks cost one. The count of disjoint
-blocks used in Section~\ref{cells}, now with \eqref{capcount}, gives
-the bound on squared distance
+which follows from $a!\le a^{a-1}$. On one block there are at least
+$d$ distinct paired edges because its first history covers every
+column. This gives a saving of $m^{-d}$. The total of
+$a_e\log^+(a_e/m)$ over all edges of all blocks is at most $\Phi$
+in the first history, since each paired edge determines a first
+column and its count there is at most that column's total. Thus we
+can bound the product of the factorial factors in \eqref{capcount}
+over the nonsingleton blocks by
 \[
-       \exp\left(\sum_{\ell=2}^t a_\ell\right)
-                    \sum_{\ell=d}^t a_\ell,\qquad
-       a_\ell=d^2\left(\frac{Ct\min(\ell,m)}{d^2}\right)^\ell .
+        e^{(p-1)J}m^{-(p-1)d}
+                 \prod_B \min(|B|,m)^{(p-1)|B|}.
 \]
-Here we used $|F_0-F_1|^2\le2(F_0^2+F_1^2)$ and marked a block of
-size at least $d$. The factor $t^\ell/\ell!$ per block covers label
-choices, with a factorial divisor for repeated block sizes.
+The cost of the excess is paid only once across the blocks.
 
-Consecutive ratios of the $a_\ell$ are at most
-$\mathrm e Ctm/d^2\le 2\mathrm e Cc$. For $c$ small the sum is at most
-$2a_2\le8C^2 c^2 d$ and the tail from $d$ is at most
-$2d^2(2Cc)^d$. Decreasing $c$ once more makes the squared distance
-exponentially small in $d$. Restoring the dropped mass proves the result.
+\paragraph{Summation.}
+Now drop the restrictions on assignments and sum the resulting bounds.
+For each block size $\ell\ge2$ the label count costs at most
+$t^\ell/\ell!$ per block, divided by the factorial of the number of
+blocks of that size. The preceding estimates and the paired edge
+weights give
+\[
+ D_{\rm keep}^2\le e^{(p-1)(J-d\log m)}
+       \exp\left(\sum_{\ell=2}^t a_\ell\right),\qquad
+ a_\ell=d^2\left(\frac{C^p t\min(\ell,m)^{p-1}}{d^2}\right)^\ell
+\]
+for an absolute $C\ge1$. Consecutive ratios are at most
+$C^p \mathrm e^{p-1}t m^{p-1}/d^2\le Cc(C\mathrm e\kappa)^{p-1}$
+since $s^p=d$. Choose $\kappa$ and then $c$ small enough to make
+this at most $1/2$. Also $a_2\le c^2(2C)^{2p}d^{2/p}=O(d)$
+uniformly: for $p=2$ this is immediate, and for $p\ge4$ use
+$p\le\log d/\log\log d$. The choice of $J$ gives
+$(p-1)(J-d\log m)=-2J$. Restoring the dropped mass and using
+$\log m=\log s+O(1)$ proves \eqref{pointerdistance}.
+\end{proof}
+
+
+\subsection{How far can access along a path replace repeated pointers?}\label{exchange}
+
+In the two-forest experiment, suppose every visited position supplies
+$r\ge1$ copies of its vertex pointer, with orthogonal pointers for distinct
+vertices of a color. The unknown
+bases persist across all records. For comparison, the binary clustering
+problem in \cite{sentis} asks about sorting two unknown state types.
+Here the alphabet grows and the goal is a global graph property. Let
+\[
+  p=r(L+1),\qquad A_d=\frac{\log d}{\log\log d},
+                    \qquad K_{d,L}=\frac dL\log(2+d/L).
+\]
+Here $p$ counts the maximum number of pointers in a record. Early
+termination is allowed as before. We take $d$ sufficiently large.
+
+\begin{theorem}[Trading access for repetition]\label{exchangeThm}
+There are absolute constants $c,C>0$ with the following properties
+for $1\le L\le d$.
+\begin{enumerate}
+\item The first difference is at exactly $kL\ge d$, for every $r$.
+\item When $p\ge C A_d$, the required number of records at error
+$1/3$ is $\Theta(K_{d,L})$, the same order as for readable labels.
+\item When $p\le c A_d$, even $k\le d^{1+1/(2p)}$ records give
+trace distance $o(1)$ uniformly, so no constant multiple of $K_{d,L}$
+suffices.
+\end{enumerate}
+\end{theorem}
+
+Thus either a path of order $\log d/\log\log d$ with a single
+pointer per position, or that order of repetitions at the endpoints
+of a single edge, suffices to attain the readable-label sample order.
+The threshold in the product is sharp up to absolute factors. This
+does not determine the entire sample curve below it. The comparison
+is to the readable-label cost at the \emph{same} path length.
+
+\begin{proof}[Achievability]
+The untouched-column bijection still preserves all pointers. Discarding
+extra pointers gives the same positive witness, and the readable-label
+lower bound continues to apply. For $L\ge C_0\log(2d)$ use the
+pairwise window test of Theorem~\ref{pathcost}. For smaller $L$ take
+$k=\lceil C_1 K_{d,L}\rceil$, so $k L/d$ is between positive constant
+multiples of $\log d$. The constant $C_1$ is fixed sufficiently large.
+
+Use windows of length $a=\lfloor L/2\rfloor$ edges for $L\ge2$,
+and use individual vertices ($a=0$) when $L=1$. Include both
+orientations when $a>0$. By the coverage estimate of
+Theorem~\ref{pathcost}, each ordered window is available with
+probability at least $c_1 L/d$ per trial and at most $C_2 L/d$,
+by counting the possible starting edges. For $a=0$ every vertex
+is incident to one or two edges. Each window occurs at most once
+per trial in its specified orientation. Also every interval of
+$a+1$ edges has probability at least $c_2 L/d$ of being recorded:
+for $L\ge2$ use the same two-direction count with $u=a+1$,
+$p_{\rm path}\ge d-2$ and $L-u+1\ge L/2$.
+Hence by binomial concentration and a union bound the following hold
+with probability $1-o(1)$. Every ordered window occurs between
+$s=\lceil\log d\rceil$ and $C_3\log d$ times, and every interval
+needed to witness two consecutive windows is covered. For $L=1$
+the latter asks only for every edge.
+
+Test all subsets of $s$ color-compatible windows from distinct
+trials for equality. Each test is one yes/no projection: at each
+of the $a+1$ positions symmetrize the $rs$ pointers there, then
+take the product of those projections. Identical windows always pass.
+Condition on a good classical history as above. If at a position the
+$s$ occurrences use $h$ distinct vertices with counts
+$n_1,\ldots,n_h$, the passing probability there is
+\[
+   \frac{\prod_i(r n_i)!}{(rs)!}
+        \le \left(\frac{\prod_i n_i!}{s!}\right)^r
+        \le (\mathrm e/s)^{r(h-1)} .
+\]
+For the first inequality concatenate $r$ independent words of
+the given counts. For the second, the factorial product is maximized
+at $(s-h+1,1,\ldots,1)$, and the geometric mean of the largest
+$h-1$ factors in $s!$ is at least $s/\mathrm e$.
+
+If the set contains $j\ge2$ different ordered windows, then
+$\sum_{\rm positions}(h-1)\ge(a+1)(j-1)/4$. For $a=0$ this is
+immediate. For $a>0$ at most two different ordered windows can
+pass through a given vertex at a fixed position, one for each
+orientation on its path. This gives the bound for $j\ge3$.
+For $j=2$ two different windows can agree at at most one position.
+Thus on the original conditional product vector the total false
+acceptance per test is at most $(\mathrm e/s)^{p(j-1)/8}$, since
+$a+1\ge(L+1)/2$.
+
+There are at most $4d$ different ordered windows and at most
+$(4d)^j 2^{C_3 j\log d}$ tested subsets using $j$ of them. For
+$p\ge C A_d$, choosing $C$ large makes the sum of all initial
+errors $o(1)$ by a geometric series in $j$. Lemma~\ref{disturb}
+therefore permits using the same registers for the entire sequence
+of tests with total error $o(1)$. Every ordered window has at least
+$s$ occurrences, so accepted sets identify all its occurrences.
+Forget orientation, pairing each window with its own reverse when
+$a>0$. Reconstruct the two lengths from adjacency as in
+Theorem~\ref{pathcost}. This is a sample bound, and the number of
+comparisons can be very large.
+\end{proof}
+
+\begin{proof}[Converse]
+Take $c=1/100$ and $p\le c A_d$. Put
+$m=\lceil d^{1/(2p)}\log d\rceil$. Use a hard cap of $m$ records
+per starting column. It fails with probability $o(1)$ by the binomial
+tail because each mean is at most $2d^{1/(2p)}$. Also discard histories
+with more than $h_0=\lfloor d/(10L)\rfloor$ records ending before
+length $L$. The probability of a short record is $O(L/d)$, so by
+Markov the discarded mass is $O(k L^2/d^2)=o(1)$ uniformly.
+
+Fix the classical flags specifying each start color and recorded
+length. For full-length records, factor out their joint per-record
+probability of that start color and length, common to both hypotheses
+by Theorem~\ref{firstpath}. Each factor is bounded below by a
+positive constant since $L=o(d)$ and each starting color has
+probability $1/2$. For short records leave the probabilities
+unnormalized. Thus each allowed directed record still has weight at
+most $C_4/d$ and its total weight at each slot is at most one.
+
+Repeat the compressed regular-representation estimate of
+Theorem~\ref{power}, using one permutation per color on \emph{all}
+its pointer positions. The supporting projection averages permutations
+of the $r$ pointers at each recorded position separately, including
+on shorter records. In a block with $\ell$ records, at most $\ell L$
+columns are queried, counting failed continuations. If $\ell L<d$,
+the switch of Theorem~\ref{firstpath} within the block preserves
+its flags, its starting columns and its permutation constraints.
+Thus a contributing pair of permutations has a block of size at
+least $\lceil d/L\rceil$. A singleton block costs at most one after
+compression since a path never repeats a vertex.
+
+Here are details on the growth with $L$. Pair the two histories
+slot by slot. A paired record is a list of vertex pairs at corresponding
+positions. There are at most $(4d)^2$ possible lists since each is
+specified by two directed starts. A fixed vertex in either path
+forest is in at most $2(L+1)$ directed records, so a given vertex
+pair occurs in at most $4(L+1)^2$ paired lists. Consequently one
+list meets at most $4(L+1)^3$ others. A connected set of lists of
+size at most $\ell$, with positive multiplicities summing to $\ell$,
+has at most $d^2(C_5(L+1)^6)^\ell$ possibilities, by traversing
+a doubled spanning tree and choosing a composition.
+
+If a list has multiplicity $b_e$, it contributes to at most $L+1$
+distinct incidences. At each vertex pair use the multinomial estimate
+of \eqref{capcount}, with degree at most $4(L+1)^2$. After the ordering
+divisor $\prod_e b_e!$ this leaves at most $\prod_e(b_e!)^{p-1}$,
+besides the degree and exponential factors. Since $b_e\le\min(m,\ell)$,
+the same labeled-block summation gives the squared-distance bound
+\[
+ \exp\left(\sum_{\ell=2}^k a_\ell\right)
+       \sum_{\ell\ge\lceil d/L\rceil}^k a_\ell,\qquad
+ a_\ell=d^2\left(
+  \frac{(C_6(L+1)^5)^p k \min(\ell,m)^{p-1}}{d^2}
+                   \right)^\ell .
+\]
+The exponent five absorbs $2p+6$ powers of $L+1$ since $p\ge2$.
+The bound is on the block of fixed flags after removing the common
+full-length factors. Restrictions on the total number of short records
+and on column counts have already been used before relaxing the sums.
+
+Consecutive ratios are bounded by
+\[
+       (C_7(L+1)^5)^p(\log d)^{p-1}d^{-1/2}
+                  \le d^{-2/5}
+\]
+for sufficiently large $d$, and
+$a_2\le(C_8(L+1)^5)^{2p}d^{1/p}\le d^{2/3}$.
+Here $L+1\le p\le(\log d)/(100\log\log d)$. Thus the distance per
+flag pattern, without the factored weights, is at most
+$\exp(-(1/5-o(1))d\log d/L)$, since $\lceil d/L\rceil$ is large.
+The full-length factors sum to at most one over their possible color
+assignments. The remaining flags cost at most
+$\sum_{h\le h_0}\binom kh (2L)^h\le
+\exp((1/8+o(1))d\log d/L)$ by $k\le d^{5/4}$, even using
+$\binom kh\le k^h$. Summing trace norms over the classical flags
+and restoring the discarded mass proves the assertion.
 \end{proof}
 
 \section{When the hidden distinction is the direction of time}\label{time}
@@ -3368,7 +3617,7 @@ $A$-to-$B$ samples. The single-helper reduction gives the trace distance
 on the pure sources. At unit strengths the two diagrams reduce to the
 path forests. Hence for odd $d$ and positive strengths
 \[
-  \log(2\mathsf D_d)=\log W+\tfrac12\log(d!)-d\log(2d-2)+o(d)
+  \log(2\mathsf D_d)=\log W+\tfrac12\log(d!)-d\log(2d-2)+O(\sqrt d)
 \]
 by \eqref{firstnorm}. The dependence on $W$ is exact. There is also
 an equality of differences on the averaged pure states themselves.
@@ -3804,7 +4053,7 @@ $\epsilon=(1/2)(2/3)^q$.
 \text{Conditional edges with anonymous labels}
           & \Theta(d\log d) & \Theta(d/\epsilon^2)\\
 \text{Pure copies in full Haar bases}
-          & \Omega(d^{3/2}),\ O(d^3\log d) & \Theta(d/\epsilon^2)\\
+          & \Omega(d^{3/2}),\ O(d^2) & \Theta(d/\epsilon^2)\\
 \bottomrule
 \end{array}
 \]
@@ -3869,7 +4118,14 @@ unit-strength joined walk is still nonzero in the difference.
 For the conditional samples use the same swap joining on $d$ edges,
 ordering each edge by the indicated traversal direction. The only
 uncanceled traversal starting at $A$ goes from layer zero to layer $d$,
-with difference $W/(E')^d$ in edge weights. This proves sharpness.
+with difference $W/(E')^d$ in edge weights. This proves sharpness. More precisely, for the conditional pure sources
+the surviving contractions at order $d$ reduce to those in
+Section~\ref{signal}, multiplied by $W(E/E')^d$. Thus
+\[
+  \log(2\mathsf D_d)=\log W+\tfrac12\log(d!)-d\log(4d-3)
+                       +O(\sqrt d).
+\]
+The ambient dimensions do not affect the regular trace calculation.
 \end{proof}
 
 \begin{proof}[Classical costs and the slow lower bound]
@@ -3908,14 +4164,21 @@ of the active side has a perfect matching only forward.
 
 \begin{proof}[Quantum cost for X]
 The proof of Theorem~\ref{power} applies with absolute changes of
-constants. Cap the counts on all the
+constants. Use the same excess bound on the counts on all the
 columns and the bridge. Each slot has a single
-column or bridge index, preserved by a switch. Every block smaller
-than $d$ misses an active column. In the counting argument the product
+column or bridge index, preserved by a switch. In the surviving assignments one
+block covers all $d$ columns of the active side. In the counting argument the product
 graph has $4d^2$ vertices of each color, still bounded degree and
 paired edge weights at most $d^{-2}$. This proves the lower bound.
 
-For an upper bound consider any pair of conditional tables $P,Q$
+For the upper bound apply Corollary~\ref{orbitupper} below.
+Set the inactive weak strength to zero for the comparison of the
+nominal tables. They have a fixed finite capacity alphabet, are
+inequivalent by the bridge and favored-graph test on the active
+side, and meet the support bounds of that corollary. Restoring
+$\epsilon$ is an $o(1)$ perturbation in capacity units.
+
+For a separate precision bound consider any pair of conditional tables $P,Q$
 with entries at most $p_{\max}$, and write $\delta$ for their minimum
 Euclidean distance under independent row and column permutations.
 The minimum Hilbert--Schmidt distance of the diagonal terminal
@@ -3949,9 +4212,8 @@ support edges as labels.
 
 Project onto eigenvalues of $\rho_t$ at least $1/(6R)$. The false
 negative probability is at most $1/6$ and the false positive probability
-at most $6R\tr(\rho_t\sigma_t)$. This proves the stated upper bound
-by taking $t$ a sufficiently large multiple of $d^3\log d$.
-This argument gives a general polynomial upper bound whenever the
+at most $6R\tr(\rho_t\sigma_t)$. This argument, which by itself gives only
+$O(d^3\log d)$ in X, gives a general polynomial upper bound whenever the
 dimensions are polynomial and the distance between the tables modulo
 permutations is at least inverse polynomial. See also the broader
 setting of hypothesis testing with symmetry \cite{hiai}.
@@ -4022,6 +4284,624 @@ effect in this one-step problem: either the two permutation classes
 coincide or the table distance is at least the mesh. The bridge
 example isolates the cost of resolving a track convention, even when
 the calibrated arrow is strong.
+
+
+\section{Reading weak crossings without a basis}\label{coherent}
+
+In the preceding model the initial signal survives two very different
+observation mechanisms. For detection at fixed error, Theorem~\ref{power}
+prevents the readable-label order from holding in general in Haar
+bases. We next give a regime where even the leading constant \emph{does}
+survive. Here a sample is one pure preparation with one helper in a
+persistent unknown basis. By Section~\ref{positive}, the same optimal
+binary test is available using just the two terminal registers.
+No efficient implementation is claimed.
+
+\subsection{Estimating product amplitudes}\label{inject}
+
+For a vector in three laboratories define
+$\|x\|_{\rm inj}=\sup_{a,b,c}|\langle a\otimes b\otimes c,x\rangle|$,
+using unit vectors in each space. Write $H$ for the full dimension
+and $D_1,D_2,D_3$ for the factors. We use a standard covariant pure-state
+measurement \cite{harrow}. The following version is also useful for
+low-dimensional conditional registers.
+
+\begin{lemma}\label{estimate}
+From $t$ identical pure vectors $x$, one may output a vector with
+the following distribution up to global phase:
+\[
+         Y=\sqrt{G/t}\,x+t^{-1/2}(\Id-xx^*)g ,
+\]
+where $g$ has independent standard complex normal coordinates
+($\E|g_i|^2=1$) and $G$ is independent gamma of shape $t+1$ and
+rate one. With probability at least $0.99$,
+\[
+    \min_{|\zeta|=1}\|Y-\zeta x\|_{\rm inj}
+         \le C\sqrt{(D_1+D_2+D_3)/t}.
+\]
+\end{lemma}
+\begin{proof}
+Use on the symmetric subspace the effects
+$\binom{H+t-1}t (vv^*)^{\otimes t}\,\dd v$ with uniform spherical
+measure. These integrate to the identity by the symmetric power
+moment formula, equivalently by irreducibility and trace.
+The outcome density is proportional to $|\langle v,x\rangle|^{2t}$.
+Multiply $v$ by $\sqrt{T/t}$ with $T$ an independent gamma of shape
+$H+t$ and rate one. In coordinates starting with $x$, the unscaled
+squared radii before the division by $t$ now have the independent
+exponential density tilted by the $t$th power of the first radius
+squared. This gives the stated distribution since the other coordinates
+are circularly symmetric. The overall phase is immaterial.
+
+For a fixed triple the squared modulus of its contraction with
+$(\Id-xx^*)g$ has tail at most $e^{-s}$ at $s$. Take $1/6$-nets
+of the three unit spheres, with product cardinality at most
+$13^{2(D_1+D_2+D_3)}$ by the volume packing bound. Replacing the
+three vectors successively changes the value by at most half the
+injective norm. The union bound and $|\sqrt G-\sqrt t|=O(1)$ with
+high constant probability give the claim.
+\end{proof}
+
+\paragraph{Rounding two local bases.}
+Consider the edge purifications with capacities $P,Q$ and a common
+normalization $E$, so the probabilities are $P_{ij}/E,Q_{ab}/E$.
+Assume capacities in $[0,1]$, row and column sums at most two,
+no empty row or column and nonzero entries at least $1/4$. Suppose
+two vectors in the respective local orbits are within
+$\eta/\sqrt E$ in injective norm. Put the first in its canonical
+bases and write $u_a,v_b$ for the second terminal bases in these
+coordinates.
+
+The scaled terminal densities differ by an operator $D$ whose matrix
+elements between \emph{any two product unit vectors} are bounded by
+$2\eta$. In fact contract each scaled pure vector ($\sqrt E$ times
+the original) with a terminal product bra. Both remaining helper
+vectors have norm at most one by the maximum capacity and their
+difference has norm at most $\eta$. Compare the two inner products
+by subtraction in each factor. In particular
+\begin{equation}\label{compare-entry}
+        |(u_a)_i(v_b)_j|\,|P_{ij}-Q_{ab}|\le 2\eta,
+\end{equation}
+by the matrix element between $e_i\otimes e_j$ and $u_a\otimes v_b$.
+
+For each $a$ choose a $b$ with $Q_{ab}\ge1/4$. Compress $D$ at
+$v_b$ on the second terminal. The operator norm is at most $2\eta$,
+so
+\[
+  \|(\operatorname{diag}(p_i)-Q_{ab}\Id)u_a\|\le2\eta,\qquad
+                  p_i=\sum_j P_{ij}|(v_b)_j|^2 .
+\]
+The $p_i$ sum to at most two, hence $u_a$ has squared mass
+$O(\eta^2)$ outside at most sixteen coordinates with $p_i\ge1/8$.
+The same is true of $v_b$ for every $b$ by exchanging the terminals.
+
+Call a coordinate heavy when its modulus is at least $1/32$.
+The heavy set of each vector carries more than $9/10$ of its squared
+mass at small enough $\eta$. Equation~\eqref{compare-entry} forces
+matching support bits at every pair of heavy coordinates. If both
+tables use a common finite alphabet of gap $g>0$, then for sufficiently
+small $\eta$ depending only on $g$ it forces equality of the entries.
+Use either support bits or these exact entries as the chosen comparison.
+If a coordinate is heavy in two $u$ vectors, their corresponding
+rows of $Q$ agree in the comparison by taking one heavy coordinate
+of each $v_b$. Thus different row classes have disjoint heavy sets.
+Every class has size at most eight by the column mass bound.
+By orthogonality the union of heavy sets for a class of size $j$
+contains at least $j$ coordinates since it receives mass above
+$9j/10>j-1$. We can therefore assign distinct heavy coordinates
+to all the rows, and likewise to the columns. This yields permutations
+identifying the two tables in the chosen comparison.
+
+Moreover each $u_a$ has squared mass $1-O(\eta^2)$ on the corresponding
+row class in $P$ (with constants depending on $g$ for a finite
+alphabet). Indeed for each coordinate of a different class use a
+distinguishing column in $P$, which is assigned to some $b$ as a heavy
+coordinate. Equation~\eqref{compare-entry} bounds the offending
+amplitude by $O(\eta)$. We need only sum this over the sixteen candidates
+above, since the total outside them already has the desired bound.
+The analogous assertion holds on the other terminal.
+
+\begin{corollary}\label{orbitupper}
+Two inequivalent such tables from a common fixed finite alphabet
+with $E=O(d)$, local dimensions $O(d)$ and $O(d)$ helper labels are
+distinguishable in full Haar bases with $O(d^2)$ pure samples.
+Here equivalence means equality up to independent row and column
+permutations. The same holds if the tables are $o(1)$ perturbations
+of the capacities in maximum entry norm on a fixed support, with
+unchanged normalization and the same bounds on nonzero entries.
+\end{corollary}
+\begin{proof}
+The orbit separation just proved is $\Omega(1/\sqrt E)$.
+A capacity perturbation of size $o(1)$ changes the injective norm
+by $o(1/\sqrt E)$ at most, since after contracting the terminals
+the squared error is bounded by the maximum squared amplitude error,
+using orthogonal labels. Fit the estimate of Lemma~\ref{estimate}
+to the nearer compact orbit, including phase. The triangle inequality
+proves the result.
+\end{proof}
+
+
+\subsection{The cost in weak and heterogeneous diagrams}\label{coherentlaw}
+
+Return to a single diagram, $d$ odd, with odd bias parity and
+$0<u_i\le1/2$ at \emph{every} inner column. Some may be symmetric.
+Use the sorted-strength parameter $H$ of Theorem~\ref{manythm}.
+
+\begin{theorem}\label{haarlaw}
+For the two conditional pure sources in unknown local Haar bases,
+the number $t$ of samples at error at most $1/3$ satisfies
+\[
+           \Omega(d^{3/2}+dH)\ \le\ t\ \le\ O(d^2+dH).
+\]
+In particular the order is $\Theta(dH)$ for $H\ge d$.
+
+If $u_i=\lambda$ at all inner columns and
+$d\lambda^2/\log d\to0$, then for each fixed $0<\delta<1$ the
+trace distance tends to zero at
+$t\le(1-\delta)\,2d\log d/\lambda^2$ and to one at
+$t\ge(1+\delta)\,2d\log d/\lambda^2$.
+\end{theorem}
+
+The stronger assertion gives the same leading constant as for
+readable labels. The threshold is for the single-step conditional
+experiment. No claim about its limiting profile on the smaller
+critical window is made here.
+
+\begin{proof}[Lower bounds]
+The power bound is Theorem~\ref{power}. The anonymous conditional
+edge lower bound also holds by the helper reduction. In the randomized
+track convention the sign proof of Theorem~\ref{manythm} works with
+one crossing per independent sample and inner probability $1/(d-1)$.
+Only the odds for $A$-to-$B$ samples are needed. This gives
+$\Omega(dH)$. With common strength, reversal negates an odd number
+of signs and thus changes their product. The stack lower bound
+\eqref{stack} with $d-2$ stacks applies unchanged: the signs are
+independent uniform under the prior regardless of which odd set
+reverses. This proves that the trace distance tends to zero below the threshold.
+\end{proof}
+
+We describe the upper bound in detail. It uses three independent
+sets of copies. First identify each two-dimensional layer roughly.
+Then sharpen the estimates, controlling how much each individual
+unwanted vertex can enter a given layer. Finally measure two-qubit
+correlations. Merely having a small total subspace error would not
+justify reading an arbitrarily weak sign.
+
+\paragraph{Rough identification.}
+Fit a covariant estimate from Lemma~\ref{estimate} to either possible
+orbit, allowing all bases. Take the nearest of the two, regardless
+of which hypothesis it suggests. At $O(d^2)$ samples the support
+comparison following \eqref{compare-entry} identifies the layers
+to any sufficiently small fixed error with high constant probability.
+Indeed the fully mixed support has two degree-one outer vertices of
+opposite colors. From layer zero the ordinary graph distances identify
+every layer except that the unmatched vertex of layer one has
+distance three. It is distinguished from layer three by its degree
+two and its neighbors. More directly, pruning both leaves gives
+the twin pairs at the two ends of the core as in
+Theorem~\ref{cutoff}. The outer attachments distinguish both tracks
+at layers $1,d-1$. The row and column support classes are the remaining
+two-dimensional layers and those singletons. The mass estimate bounds
+the difference of corresponding projections in operator norm by
+$O(\eta)$, since each rank is at most two. The constants can be fixed
+uniformly. In the sharp-limit proof spend $\omega(d^2)$ copies here,
+still negligible relative to $d\log d/\lambda^2$, making failure
+probability $o(1)$ by the same net estimate.
+
+\paragraph{A sharper layer measurement.}
+Use a parameter $n\ge C d$. The following claim is useful; the rates
+are stated with their dependence on $n$. We take $d\ge7$, since
+bounded dimensions can instead use the finite-dimensional tests
+described at the end of the proof.
+
+\begin{lemma}\label{refine}
+Using $O(d n)$ further pure samples, one can construct a terminal
+measurement on each side with one outcome per inner layer and a
+failure outcome. The inner outcomes have effects $\gamma\widehat P_i$,
+with $\widehat P_i$ a rank-two projection,
+$\gamma=1-O(\sqrt{d/n})$, common to the layers. With probability
+$1-o(1)$ conditional on good rough identification, simultaneously
+\begin{enumerate}
+\item $\|\widehat P_i-P_i\|_{\op}\le C_1\sqrt{d/n}$, where $P_i$
+is the true layer projector,
+\item $\|\widehat P_i e_v\|^2\le C_1\log d/n$ for every true vertex
+$e_v$ outside that layer.
+\end{enumerate}
+The two end layers also come with estimated ordered track axes to
+error $O(\sqrt{d/n})$, up to phases. The outcome operation can preserve
+the qubit in the projected subspace.
+\end{lemma}
+
+\begin{proof}
+\textit{Conditioning on neighboring layers.}
+All the following postselections are part of the testing procedure
+on fresh samples. To learn a layer of one terminal, project the other
+terminal onto a rough neighboring subspace $R$ of bounded rank.
+Keep its register in the projected subspace and retain the other
+terminal and helper. The resulting \emph{pure} vector has a flattening
+$X$ from a space of dimension $O(d)$ into the terminal being learned,
+and $XX^*$ is diagonal in its true vertex basis. Indeed the helper
+has an orthogonal label per edge. Its diagonal before normalization,
+in capacity units, is
+\[
+                    \sum_b P_{ab}\langle e_b,R e_b\rangle
+\]
+where $P_{ab}$ now denotes the capacity with the learned side first.
+If $R$ equals a union of true layers, this sums the incident capacities
+into that union. A small fixed error in $R$ changes every entry by
+a small constant, and also the total by a small constant since the
+opposite marginal in capacity units has operator norm at most two
+and the projector difference has bounded rank. Success therefore
+has probability $\Theta(1/d)$.
+
+For $2\le i\le d-2$ use the union of the two neighboring layers.
+Both target vertices have incident sum two, and every other vertex
+has sum at most one. After normalization the leading two eigenvalues
+are separated from the rest by an absolute gap. At layer one use the
+outer layer zero alone to identify track zero. For track one take the
+normalized conditional density from layer two and subtract the
+normalized densities from layers zero and four. With exact neighboring
+layers its diagonal value on track one is $1/4$. On track zero it
+is $1/4-1$, on layer three it is zero, and all other entries are
+nonpositive. The opposite end is the reflection of this calculation.
+Each leading eigenspace remains exactly the same coordinate subspace
+with a constant gap for small rough errors because the densities
+remain diagonal.
+
+These requests use $O(dn)$ samples in total. Color the requests
+for each terminal into a bounded number of groups so the conditioning
+subspaces in each group are disjoint unions of distinct rough layers.
+This is possible since every layer is used in boundedly many requests,
+each of bounded size. Use orthogonal rough layers from the single
+initial fit. Within each group project simultaneously, keeping the
+outcome label. Use separate groups for the two terminals, for the
+boundedly many exceptional requests and for any repeated requests.
+A large constant times $dn$ samples per group provides $n$ successes
+for each request except with probability $O(d e^{-c n})$. Conditional
+on outcome labels the resulting samples are independent products of
+the corresponding pure states. Equivalently use independent infinite
+stacks per request and charge insufficient counts separately.
+
+\paragraph{Spectral perturbations.}
+On the first $n$ copies of each conditional vector apply
+Lemma~\ref{estimate}, viewing the output as a rectangular matrix $Y$.
+Compute $YY^*$ and form the indicated sums or differences, taking their
+leading projectors of the specified ranks. For a single request
+\[
+   Y=\sqrt{G/n}\,X+n^{-1/2}\big(Z-\langle X,Z\rangle_{\hs}X\big)
+\]
+up to phase, with $Z$ an independent standard complex Gaussian matrix.
+The gamma variable $G$ is a sum of $n+1$ squared complex normal
+moduli. For all requests simultaneously, $\|Y-X\|_{\op}\le
+C_2\sqrt{d/n}$ in these phases except with probability $O(d e^{-c d})$.
+This follows by a constant net on the two spheres, the scalar normal
+tail and the gamma tail (apply the exponential moment
+$(1-z)^{-(n+1)}$ for $z<1$). The covariance perturbations have the
+same order by multiplication. For a large enough absolute lower
+constant in $n\ge C d$ the leading projectors differ from their
+targets by $O(\sqrt{d/n})$.
+
+Here and below the projector map is Lipschitz on this good neighborhood
+with a uniform constant. For example take a fixed contour around the
+leading spectral cluster at a constant distance from both parts of
+the unperturbed spectrum, with length bounded since the matrices
+have bounded norm. The eigenvalue variational principle keeps the
+contour separated after perturbation. Apply the resolvent identity
+in the spectral projection integral. This also proves the preceding
+perturbation assertion.
+
+
+\paragraph{Leakage into a chosen direction.}
+For the analysis fix the true basis. Index target spaces $P$ by
+the inner layers, separating each end layer into two rank-one
+targets temporarily. For each computed projection $Q$, align its
+columns to the true target by the isometry
+\[
+           V_P=QP(PQP|_{\operatorname{ran}P})^{-1/2}
+                   :\operatorname{ran}P\longrightarrow\operatorname{ran}Q.
+\]
+Write $F_P=(\Id-P)V_P$. On the good Gaussian event for this target
+the map from the real standard normal inputs to $F_P$ is Lipschitz
+with constant $C_3/\sqrt n$ in Hilbert--Schmidt norm. Indeed the
+display for $Y$ uses a norm and an orthogonal projection, both
+Lipschitz, with the factor $1/\sqrt n$. The operator norms of the
+$Y$'s are bounded there. Use the projector estimate just proved and
+the convergent power series for inverse square root near the identity,
+and convert to Hilbert--Schmidt norm using the bounded target rank.
+The event can be taken to be the operator perturbation conditions
+on the individual $Y$'s in the preceding paragraph.
+
+The real part of any unit linear functional of $F_P$ is then
+subgaussian at scale $C_4/\sqrt n$, defining $F_P=0$ on a failed
+event for this analysis. Here are details of the centering and tail
+claim. Reflect the terminal by $D=2P-\Id$. For each of the boundedly
+many matrices $X$ in this target, its rows are orthogonal. Thus a
+right unitary reflection $B$ exists with $DXB=X$, negating the
+corresponding row directions and fixing unused dimensions. Reflect
+each $Z$ by $Z\mapsto DZB$, leaving the gamma inputs fixed. This is
+a Gaussian-preserving involution, preserves the good event, and
+negates $F_P$. Extend the real functional from the event to the
+entire Gaussian space with its same Lipschitz constant $a$, by
+taking the infimum of its value plus $a$ times distance. Subtract
+the reflected extension and divide by two to make it odd.
+
+For completeness a real $a$-Lipschitz function $f$ of a standard
+normal $G_1$ satisfies
+$\E e^{t(f-\E f)}\le\exp(\pi^2 t^2 a^2/8)$.
+For a smooth function compare to an independent $G_2$ by Jensen,
+then integrate the derivative along
+$G_1\sin v+G_2\cos v$ for $0\le v\le\pi/2$. Apply Jensen to the
+uniform average of derivatives, with multiplier $\pi/2$.
+The velocity is an independent standard normal at every point, so
+the exponential moment bound follows. Smooth approximation by
+convolution gives the Lipschitz case. The odd extension is centered.
+Replacing its values by zero off the good event only decreases the
+exponential moment, by symmetry and the even function $\cosh$.
+This proves the claim without conditioning on a successful fit.
+
+Taking entries in the fixed true bases and a union bound gives
+$O(\sqrt{\log d/n})$ for all entries of the off-target matrices.
+We also need a bound on the matrix $F$ obtained by concatenating
+the $F_P$ horizontally. Conditional on the rough fit they are
+independent in the stack construction. For unit $u,v$ write
+$u^*Fv=\sum_P u^*F_P v_P$, where $v_P$ are the subvectors.
+The real and imaginary parts have the same subgaussian estimate
+since $\sum_P\|v_P\|^2=1$. Constant nets in dimension $O(d)$ and
+the union bound give $\|F\|_{\op}=O(\sqrt{d/n})$ except with probability
+$e^{-\Omega(d)}$. The on-target blocks $PV_P$ differ from the
+identity by $O(d/n)$ since $V_P$ is isometric and
+$PV_P=(PQP)^{1/2}$ on the target. Thus the concatenated isometries
+differ from the original inclusion by $O(\sqrt{d/n})$ in operator norm.
+
+For either end pair combine the two estimated lines and take an
+orthonormal frame of their span by polar normalization, which
+multiplies their columns by a matrix $\Id+O(\sqrt{d/n})$. The
+estimates on entries outside that layer are unchanged in order.
+The actual lines can have arbitrary phases and the two corresponding
+axes are unaffected by them. We conclude that the sum of all the
+computed layer projections on one terminal has norm at most
+$1+C_5\sqrt{d/n}$, by squaring the norm of the concatenation.
+Take $\gamma=(1+C_5\sqrt{d/n})^{-1}$ and complete by a failure
+effect, using operations $\sqrt\gamma\,\widehat P_i$ on the retained
+outcomes. The algorithm can check the positive remainder before use
+and abort if it fails. The off-target entry estimates on each of the
+two columns prove the second assertion of the lemma. The isometries
+used to prove these estimates need not be known to the observer.
+\end{proof}
+
+\subsection{Transferring the signs to measured qubits}\label{qubits}
+
+On the remaining samples discard the helper and apply the two layer
+measurements. Keep a sample on a specified inner column when the two
+indicated adjacent layers were obtained. Fix any estimated orthonormal
+qubit bases within the layers, respecting the estimated track order
+at the two ends. Order each pair by increasing layer. Let
+$\theta_i=+1$ forward, and in reverse put $\theta_i=-1$ on exactly
+the biased columns. In the true bases, conditional on that column
+the two-qubit density has form
+\[
+             \tfrac14(\Id\otimes\Id+
+                    \theta_i u_i A_i\otimes A_{i+1}),
+\]
+where $A_i$ is the difference of the two track projections.
+Set $\rho=\sqrt{d/n}$ and $\nu=(\log d)/n$. On the good event
+the probability of retaining column $i$ is
+$(1+O(\rho))/(d-1)$ uniformly, for sufficiently small $\rho$.
+To see this, each true endpoint in its own layer is accepted there
+with probability $\gamma(1-O(\rho^2))$. For the contribution from
+all other columns let $a_v,b_w$ be the two squared projection lengths.
+If $v$ is outside its designated layer then $a_v\le C\nu$ and
+\[
+       \sum_{v\ {\rm outside},\,w} P_{vw}a_v b_w
+                 \le 2C\nu \sum_w b_w=4C\nu
+\]
+in capacity units by the column sums. Use the same estimate with
+the sides exchanged. Thus conditional contamination has mass $O(\nu)$,
+even when the total angular error is much larger.
+
+Use the three Pauli matrices $\sigma_j$ on each qubit. In a retained
+sample let $a,b$ be the two vectors of marginal Pauli expectations
+and $M$ the real $3$-by-$3$ matrix of product expectations. There
+exist unit real vectors $x_i$, one per layer, such that the centered
+matrix satisfies
+\begin{equation}\label{paulicentered}
+       M-ab^{\mathsf T}
+          =\theta_i u_i x_i x_{i+1}^{\mathsf T}
+                              +O(u_i\rho^2+\nu)
+\end{equation}
+in Frobenius norm. The end vectors differ from the specified positive
+third-axis direction by $O(\rho)$. Also $a,b=O(\rho^2+\nu)$.
+Indeed use the polar isometry of the projection of each true layer
+into its estimated layer. Transporting $A_i$ by this isometry gives
+the trace-zero Hermitian involution $x_i\cdot\sigma$. The remaining
+positive factor differs from identity by $O(\rho^2)$. At strength
+zero, applying the two filters and normalizing still gives a product
+state, with zero centered matrix. For signed strength $s\in[-1/2,1/2]$
+the entries of the centered matrix are smooth functions of $s$ and
+the two positive factors on this fixed-dimensional neighborhood,
+with denominator bounded away from zero. The derivative in $s$
+changes by $O(\rho^2)$ relative to the identity filters by the mean
+value theorem. Integrate from zero to $\theta_i u_i$ and include
+the $O(\nu)$ contamination. The marginal bound follows in the same
+way since the unfiltered marginals are uniform. In particular
+centering avoids an additive error from filtering a product state.
+
+\paragraph{A stability observation.}
+Given estimated matrices $B_i$ approximating
+$\theta_i x_i x_{i+1}^{\mathsf T}$ with errors $e_i$ in Frobenius
+norm, initialize a unit vector $v_1$ on the first axis and propagate
+$v_{i+1}=B_i^{\mathsf T} v_i/\|B_i^{\mathsf T} v_i\|$. If a denominator
+vanishes choose an arbitrary answer. Orient the true axes by
+$y_i=x_i\prod_{j<i}\theta_j$. If the current inner product with
+$y_i$ is positive with squared sine $s_i$, and $e_i^2<1-s_i$,
+the next inner product with $y_{i+1}$ is positive and
+\[
+                  s_{i+1}\le e_i^2/(1-s_i)\le s_i+e_i^2 .
+\]
+This follows by the tangent angle of a ball of radius $e_i$ around
+a vector of length $\sqrt{1-s_i}$. The second inequality uses
+$e_i^2\le1-s_i$.
+
+Fix $0<\beta<1$. If $s_1\le\beta/2$ with positive initial inner
+product and the sum of $e_i^2$ on every consecutive interval of at
+most $K=\lceil4/\beta^2\rceil$ columns is at most $1-\beta$, all
+inner products stay positive with $s_i\le1-\beta/2$.
+For the first $K$ steps sum the inequalities. Thereafter use induction:
+among the $K$ steps ending at the proposed step one has
+$e_j^2\le1/K$, hence $s_{j+1}\le2/(K\beta)\le\beta/2$ by the
+inductive hypothesis at $j$. Reapply the sum bound after that
+step, which also verifies the strict inequality needed at each use.
+The final sign against the estimated end axis is therefore
+$\prod_i\theta_i$ if the end error is small enough in terms of
+$\beta$. This avoids accumulating angular errors over the full path.
+
+
+\begin{proof}[Order upper bound in Theorem~\ref{haarlaw}]
+Take $n=C(d+H)$ rounded up. Then $\rho$ and $\nu/u_{(1)}$ can be
+made arbitrarily small: $H\ge(\log2)/u_{(1)}^2$ and
+$(\log d)/(u_{(1)}(d+H))=O((\log d)/\sqrt d)$.
+Use another $C' d H$ samples. Except with small probability every
+column gives at least $c C'H$ retained samples by the binomial tail
+and $H\gtrsim\log d$. Conditional on a column, estimate all fifteen
+nonidentity Pauli expectations by splitting its samples among them.
+Hoeffding bounds the probability of missing a small fixed multiple
+of $u_i$ in any of these estimates by $30\exp(-c' C'H u_i^2)$
+after adjusting the constant. Summing over the sorted strengths gives
+arbitrarily small total error. Use independent stacks as before to
+separate counts from sample accuracy. Form the empirical centered
+matrix and divide by $u_i$. Equation~\eqref{paulicentered} gives uniformly
+small errors, so the stability observation at $\beta=1/2$ proves
+the order upper bound. The two directions have opposite parity.
+
+For the bounded exceptional dimensions there are only finitely many permutations.
+The two favored graphs have different matching status, so under every
+pair of row and column permutations at least one entry is on opposite
+sides of the favored threshold. Thus the distance between the tables modulo permutations is at
+least a dimension-dependent positive constant times $u_{(1)}$.
+The squared-modulus argument in the proof of Theorem~\ref{bridgelaw}
+then gives the same Hilbert--Schmidt separation of the terminal
+orbits. Ordinary tomography to that accuracy takes $O(u_{(1)}^{-2})$
+copies in bounded dimensions and suffices by nearest-orbit fitting.
+\end{proof}
+
+\subsection{Recovering the sharp constant}\label{gauss}
+
+To attain the leading constant one must avoid a fixed loss for splitting
+the samples among observables. We give an explicit block measurement
+near the maximally mixed two-qubit state. The block size can be fixed
+once an accuracy margin is chosen.
+
+\begin{lemma}\label{paulimeasure}
+For any $\epsilon>0$ there is an integer $b$ and a measurement on
+$b$ identical two-qubit states with a real vector output $Y$ of
+dimension fifteen. Its expectation is the vector $m$ of the fifteen
+Pauli expectations. In a neighborhood of the maximally mixed state,
+uniformly for real unit $v$ and sufficiently small $|z|$,
+\[
+     \log\E\exp(z v^{\mathsf T}(Y-m))
+                \le (1+\epsilon)z^2/(2b).
+\]
+\end{lemma}
+
+\begin{proof}
+List the fifteen nonidentity Pauli products $T_a$, including those
+with an identity on one qubit. On the block use
+$S_a=b^{-1/2}\sum_{j=1}^b T_a^{(j)}$.
+In order $a=1,\ldots,15$ make a Gaussian measurement of $S_a$
+with real outcome $x$ and measurement operator
+\[
+  M_a(x)=(2\pi h^2)^{-1/4}
+            \exp(-(x\Id-S_a)^2/(4h^2)).
+\]
+Integration of the squared operator, with weights $1,x,x^2$,
+gives $\Id,S_a,S_a^2+h^2\Id$ by the scalar Gaussian moments.
+The unconditioned channel $\mathcal E_a$ is self-adjoint in trace
+pairing. In the eigenbasis of $S_a$ it damps an entry of eigenvalue
+difference $z$ by $e^{-z^2/(8h^2)}$. Thus it is conjugation by
+$\exp(\mathrm i g S_a)$ averaged over $g$ of normal variance
+$1/(4h^2)$.
+
+As this conjugation factors over sites, $\mathcal E_a(S_c)=S_c$
+if $T_a,T_c$ commute, and otherwise
+$\mathcal E_a(S_c)=e^{-1/(2b h^2)}S_c$. In the second case the two
+Paulis anticommute, so the one-site coefficient is the average of
+$\cos(2g/\sqrt b)$ and the sine term vanishes. Let $q_c$ be the
+product of these factors from measurements preceding $c$. Return
+$Y_c=x_c/(\sqrt b\,q_c)$, which is exactly unbiased.
+
+At the maximally mixed input the channel leaves the density fixed.
+Write $\tau$ for normalized trace on the block. The variance of $x_c$
+is $1+h^2$ since $\tau(S_c^2)=1$. For $a<c$, the cross moment is
+$\tau(S_a\mathcal E_{a+1}\cdots\mathcal E_{c-1}(S_c))=0$
+by Pauli orthogonality. Here weighting the first outcome by $x_a$
+in the instrument applied to the identity produces $S_a$.
+Choose $h$ small and then $b$ large to make
+$(1+h^2)/q_c^2\le1+\epsilon/3$ for all $c$. By continuity the
+covariance bound persists with $1+2\epsilon/3$ in a neighborhood
+of the uniform input. The output has uniform exponential moments
+of every fixed order at this fixed $b,h$: conditional on previous
+outcomes each next coordinate is a scaled mixture of normals of
+bounded means and common variance. Taylor expansion with uniformly
+bounded third remainder gives the claim.
+\end{proof}
+
+\begin{proof}[Sharp upper bound in Theorem~\ref{haarlaw}]
+It suffices by monotonicity to consider $t$ just above the proposed
+threshold with a fixed relative excess $\delta>0$. Now
+$\lambda\to0$ and $d+\log d/\lambda=o(\log d/\lambda^2)$.
+Choose $n$ strictly between these scales, so both relevant ratios
+tend to zero. The initial fit and refinement then cost $o(t)$ copies
+with $\rho=o(1)$ and $\nu=o(\lambda)$.
+After the layer measurements on the remaining copies each column has
+at least
+\[
+          M=\left\lfloor(1+\delta/2)\,2\log d/\lambda^2\right\rfloor
+\]
+retained samples with probability $1-o(1)$ simultaneously. Use the
+first $b\lfloor M/b\rfloor$ samples per column, with independent
+stacks conditional on the fitted frames. The retained two-qubit states
+converge uniformly to the maximally mixed state by the projection
+bounds. Apply Lemma~\ref{paulimeasure} independently in blocks and
+average within each column.
+
+Choose $\beta>0$ small and set $K=\lceil4/\beta^2\rceil$ as above.
+Consider a fixed interval of at most $K$ consecutive columns and
+concatenate the errors of all the fifteen-coordinate averages on it.
+For any unit direction the upper tail at level $a\lambda$, with
+fixed $0<a<1$, is at most
+\[
+          \exp\left(-\frac{b\lfloor M/b\rfloor a^2\lambda^2}
+                               {2(1+\epsilon)}\right).
+\]
+Indeed multiply the bounds in Lemma~\ref{paulimeasure} over the
+independent blocks, using the squared subvectors of the chosen unit
+direction. The optimizing parameter per unaveraged block is at most
+$b a\lambda/(1+\epsilon)$, which tends to zero. A fixed sufficiently
+fine net on the sphere of dimension at most $15K$ now bounds the
+Euclidean norm. More explicitly take $\beta,\epsilon$ small enough
+that $(1+\delta/2)(1-3\beta)/(1+\epsilon)>1$ and choose the net so
+a norm greater than $\lambda\sqrt{1-2\beta}$ gives a projection above
+$\lambda\sqrt{1-3\beta}$. Union over the net and $O(Kd)$ intervals
+then has probability $o(1)$ of any such error.
+
+The true one-qubit means are $o(1)$, so subtracting the empirical
+products of means instead of their exact products adds $o(\lambda)$
+to the error per column. By \eqref{paulicentered}, the centered matrices
+divided by $\lambda$ thus have squared errors summing to at most
+$1-\beta$ on every such interval, since $K$ is fixed.
+The end axis errors tend to zero. The stability observation proves
+that the product sign is correct with probability $1-o(1)$ under
+either hypothesis. This completes the proof.
+\end{proof}
+
+These scales have an operational consequence. With one pointer per
+endpoint, a weak enough common bias makes the difficulty of reading
+the signs dominate the cost of the missing bases. With
+$\lambda=d^{-1/10}$ the lower bound in Theorem~\ref{power} instead
+forces a larger sample order than the readable-label threshold.
+This change does not move the exact first signal. The optimal Haar
+cost between the two displayed general bounds when $H\ll d$ remains
+open.
 
 \section{Scope, competing explanations and checks}
 
@@ -4101,7 +4981,14 @@ martingale argument. Astra proposed the first-signal identity
 \eqref{firstfactor} and an exponential separation at fixed entropy
 production. ChatGPT/Codex developed the connected example with
 identical forward sources, the shared first differences and the
-quantum tests of Section~\ref{bridge}.
+initial quantum tests of Section~\ref{bridge}.
+Astra subsequently proposed the logarithmic excess estimate, the
+restricted-involution count, the larger calibrated helper example
+and the product-amplitude argument improving the upper bound to
+$O(d^2)$. ChatGPT/Codex developed the repeated-pointer bounds, the
+access tradeoff of Section~\ref{exchange}, the conditional layer
+refinement, the qubit measurement and the sharp weak-signal result
+of Theorem~\ref{haarlaw}.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -4113,7 +5000,9 @@ path switches, the three-edge regular matrix and the small-value witness.
 They also compare capped contractions with paired occupancies, solve
 the energy equations on small nonreversible examples, recover pruned
 supports, and check the connected example by an independent residual
-flow calculation and signed counts of joined walks.
+flow calculation and signed counts of joined walks. The later tests
+cover ordered windows, multinomial comparisons, conditional layer gaps,
+Pauli signs and a finite recurrence for propagation errors.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves
@@ -4126,6 +5015,13 @@ their sum and difference, the posterior product, the even-route weight
 and the optimal cost among all singleton choices with the entrance
 capacity bound. The graph-to-cut reduction and the laws of the
 stationary trajectories are written.
+In \texttt{ObservationAlignment.lean}, the squared entries of actual
+local unitaries give a distribution on pairs of permutations. The
+same distribution represents measured diagonals and squared
+Hilbert--Schmidt mismatch. Lean proves the corresponding separation
+and quadratic score bound for tables with a supplied gap and
+symmetry-preserving response. The identification of those hypotheses
+and the statistical protocols remain written.
 
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction
@@ -4176,6 +5072,10 @@ arXiv quant-ph/0209025.
 \href{https://arxiv.org/abs/math/0611160}{\emph{On the best constants in noncommutative Khintchine-type inequalities}}.
 arXiv math/0611160.
 
+\bibitem{harrow} A. W. Harrow.
+\href{https://arxiv.org/abs/1308.6595}{\emph{The Church of the Symmetric Subspace}}.
+arXiv 1308.6595.
+
 \bibitem{hiai} F. Hiai, M. Mosonyi and M. Hayashi.
 \href{https://arxiv.org/abs/0904.0704}{\emph{Quantum hypothesis testing with group symmetry}}.
 J. Math. Phys. 50 (2009), 103304.
@@ -4215,6 +5115,10 @@ arXiv 1609.01652.
 \bibitem{odonnell} R. O'Donnell and J. Wright.
 \href{https://arxiv.org/abs/1501.05028}{\emph{Quantum Spectrum Testing}}.
 arXiv 1501.05028.
+
+\bibitem{sentis} G. Sent\'is, A. Monr\`as, R. Mu\~noz-Tapia, J. Calsamiglia and E. Bagan.
+\href{https://arxiv.org/abs/1903.01391}{\emph{Unsupervised classification of quantum data}}.
+arXiv 1903.01391.
 
 \bibitem{sidon} S. Hu, S. Li, T. Zhang, T. Feng and G. Ge.
 \href{https://arxiv.org/abs/1304.7044}{\emph{New pseudo-planar binomials in characteristic two and related schemes}}.

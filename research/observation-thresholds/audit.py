@@ -4,6 +4,9 @@ import sys
 from pathlib import Path
 
 TARGETS = {
+    "ObservationAlignment": {"row_conj", "mass_bistochastic", "transport", "hs_right",
+                             "hs_intertwine", "local_transport", "rotated_diagonal",
+                             "calibration", "permutation_lower", "quadratic_score"},
     "ObservationParity": {"parity_unit", "parity_one_or_neg", "sum_mass",
                           "difference_mass", "blind_iff", "relative_bias",
                           "route_weight", "route_direction", "cost_split",

@@ -1198,6 +1198,129 @@ def skeleton_checks():
                 total+=1
     print("Skeleton recovery on odd marked sets with at least three marks:",total)
 
+def window_checks():
+    """Group comparisons on windows, with early terminations and reversed traversal."""
+    tested=windows=ports=0
+    for d in range(3,18):
+        for side in range(2):
+            for limit in range(1,d+1):
+                a=limit//2
+                tests=records(d,side,limit)
+                cnt=Counter()
+                pairs=Counter()
+                incidence=Counter()
+                for path,charges in tests:
+                    incidence.update(path)
+                    words=[path[i:i+1+a] for i in range(len(path)-a)]
+                    if a:
+                        words += [w[::-1] for w in words]
+                    check(len(set(words))==len(words),d,limit,path)
+                    cnt.update(words)
+                    pairs.update(min(path[i:i+2+a],path[i:i+2+a][::-1])
+                                 for i in range(len(path)-a-1))
+                    check(1<=len(charges)<=limit and len(set(charges))==len(charges))
+                    ports+=1
+                check(max(incidence.values())<=2*(limit+1))
+                if d>=limit+3:
+                    expected=(2 if a else 1)*sum(p-a+1 for p in (d,d-2))
+                    check(len(cnt)==expected and len(pairs)==sum(p-a for p in (d,d-2)))
+                    check(2*min(cnt.values())>=limit and 2*min(pairs.values())>=limit)
+                for u,v in combinations(cnt,2):
+                    check(sum(x==y for x,y in zip(u,v))<=1)
+                    windows+=1
+                for pos in range(a+1):
+                    check(max(Counter(w[pos] for w in cnt).values())<=2)
+    for s in range(2,10):
+        for pattern0 in partitions(s):
+            freqs=tuple(sorted(Counter(pattern0).values()))
+            h=len(freqs)
+            multi=factorial(s)//prod(factorial(k) for k in freqs)
+            check(multi>=falling(s,h-1))
+            for r in range(1,5):
+                x=factorial(r*s)//prod(factorial(r*k) for k in freqs)
+                check(x>=multi**r)
+                tested+=1
+    print(f"Window comparisons: {ports} records, {windows} pairs, {tested} multinomial tests.")
+
+
+def conditional_layers():
+    """Check all nominal spectral gaps used by the layer measurement on both terminals."""
+    cases=0
+    for d in range(7,22,2):
+        vs,t=layered_chain(d,{j:5+j%2 for j in range(1,d-1)},
+                           set(range(1,d-1)),8)
+        for flipped in (False,True):
+            K={(y,x) if flipped else (x,y):Q(v,8) for (x,y),(v,_) in t.items()}
+            for i in range(1,d):
+                same=[x for x in vs if x[0]%2==i%2]
+                def rho(layers):
+                    near=[w for w in vs if w[0] in layers]
+                    mat={x:sum((K.get((x,w) if i%2==0 else (w,x),Q(0))
+                                for w in near),Q(0)) for x in same}
+                    total=sum(mat.values())
+                    check(1<=total<=8)
+                    return {x:v/total for x,v in mat.items()}
+                if i in (1,d-1):
+                    outer=0 if i==1 else d
+                    step=1 if i==1 else -1
+                    A,B,C=(rho({outer+j*step}) for j in (0,2,4))
+                    check(A[i,0]==1)
+                    D={x:B[x]-A[x]-C[x] for x in same}
+                    check(D[i,1]==Q(1,4) and max(v for x,v in D.items() if x!=(i,1))<=0)
+                    cases+=2
+                else:
+                    D=rho({i-1,i+1})
+                    lo=min(D[i,0],D[i,1])
+                    hi=max(v for x,v in D.items() if x[0]!=i)
+                    check(lo-hi>=Q(1,8))
+                    cases+=1
+    print("Conditional spectra with both end tracks and directions:",cases)
+
+
+def block_observations():
+    """Exact Pauli signs and a finite version of the short-interval stability induction."""
+    # Operators are signed permutations with phases in Z/4.
+    def multiply(a,b):
+        return tuple((a[x][0],(a[x][1]+k)%4) for x,k in b)
+    def neg(a):
+        return tuple((x,(z+2)%4) for x,z in a)
+    def tensor(a,b):
+        return tuple((2*i+j,(u+v)%4) for i,u in a for j,v in b)
+    local=[((0,0),(1,0)),((1,0),(0,0)),((1,1),(0,3)),((0,0),(1,2))]
+    pair=[tensor(a,b) for a,b in product(local,repeat=2)]
+    anti=0
+    for i,x in enumerate(pair[1:],1):
+        for j,y in enumerate(pair[1:],1):
+            xy=multiply(x,y)
+            yx=multiply(y,x)
+            check(xy==yx or xy==neg(yx))
+            anti+=int(xy!=yx)
+            diag=Counter(a for pos,(p,a) in enumerate(xy) if p==pos)
+            check(diag[0]-diag[2]==4*(i==j) and diag[1]==diag[3])
+    check(anti==120)
+    # Squared sines and Frobenius errors are rational here.
+    local_steps=0
+    for a in range(64):
+        for b in range(64-a):
+            v=Q(a,64)
+            e=Q(b,64)
+            check(e/(1-v)<=v+e)
+            local_steps+=1
+    # Maximal next state with budget 3/4 in every sliding block of length 3.
+    frontier={(0,0):Q(0)}
+    for _ in range(50):
+        nxt=Counter()
+        for (x,y),s in frontier.items():
+            for z in range(13-x-y):
+                cost=Q(z,16)
+                check(s+cost<1)
+                val=cost/(1-s)
+                check(val<=Q(3,4))
+                nxt[y,z]=max(nxt[y,z],val)
+                local_steps+=1
+        frontier=nxt
+    print(f"Qubit calibration: 225 Pauli products, {local_steps} stability steps.")
+
 
 def verify_interpolation(k):
     nodes = tuple(range(3, 4*k + 2, 2))
@@ -1272,6 +1395,9 @@ def main():
     bridge_checks()
     resistance_checks()
     skeleton_checks()
+    window_checks()
+    conditional_layers()
+    block_observations()
     import sys
     check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
     flat_corrections(5)

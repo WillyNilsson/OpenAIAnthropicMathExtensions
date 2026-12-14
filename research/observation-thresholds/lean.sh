@@ -7,7 +7,7 @@ mkdir -p "$out/lean/Extensions"
 export LEAN_PATH="$PWD/$out/lean:${LEAN_PATH:-}"
 lean --version | tee "$out/toolchain.txt"
 git rev-parse HEAD >> "$out/toolchain.txt"
-for mod in ObservationRank ObservationSequence ObservationParity; do
+for mod in ObservationRank ObservationSequence ObservationParity ObservationAlignment; do
   src="$here/Extensions/$mod.lean"
   audit="$out/$mod.log"
   replay="$out/$mod-kernel.log"
