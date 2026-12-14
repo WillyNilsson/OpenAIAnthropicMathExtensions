@@ -505,13 +505,14 @@ def dashboards(registry, catalog, plan, tasks, briefs=()):
 def resolve_reservations(rows):
     """A matching completed record on canonical main retires old branch copies.
 
-    Divergent identities are kept for manual inspection. This is not a lock or
-    an inference that a remote mathematical task was correctly completed.
+    Completed scope may expand, but must cover every original effective scope.
+    Narrowed scopes and divergent or ambiguous identities stay visible. This is
+    not a lock or a judgment that the mathematical task was correctly completed.
     """
-    terminal = {row["task"]["id"]: row["task"] for row in rows
-                if row.get("ref") == "origin/main" and "task" in row
-                and row["task"].get("status") in {"completed", "cancelled"}}
-    identity = ("id", "owner", "base_commit", "papers", "paths")
+    canonical = [row["task"] for row in rows
+                 if row.get("ref") == "origin/main" and "invalid_record" not in row
+                 and isinstance(row.get("task"), dict)]
+    identity = ("id", "owner", "branch", "base_commit")
     active, retired = [], []
     for row in rows:
         if "invalid_record" in row:
@@ -520,12 +521,25 @@ def resolve_reservations(rows):
         task = row["task"]
         if task.get("status") not in OPEN_STATES:
             continue
-        done = terminal.get(task.get("id"))
-        if (done and all(done.get(key) == task.get(key) for key in identity)
-                and utc(done["updated_utc"]) >= utc(task["updated_utc"])):
-            retired.append({"ref": row["ref"], "id": task["id"], "reason": "Matching terminal reservation on origin/main"})
-        else:
-            active.append(row)
+        matches = [item for item in canonical if item.get("id") == task.get("id")]
+        done = matches[0] if len(matches) == 1 else None
+        try:
+            if (done and done.get("status") in {"completed", "cancelled"}
+                    and all(isinstance(task.get(key), str) and task[key].strip()
+                            and done.get(key) == task[key] for key in identity)
+                    and isinstance(task.get("papers"), list) and done.get("papers") == task["papers"]
+                    and isinstance(task.get("paths"), list) and isinstance(done.get("paths"), list)
+                    and utc(done["updated_utc"]) >= utc(task["updated_utc"])):
+                original_scopes = reservation_scopes(task)
+                completed_scopes = reservation_scopes(done)
+                if original_scopes and all(
+                        any(path == scope or path.startswith(scope + "/") for scope in completed_scopes)
+                        for path in original_scopes):
+                    retired.append({"ref": row["ref"], "id": task["id"], "reason": "Matching terminal reservation on origin/main"})
+                    continue
+        except (ValueError, KeyError, TypeError):
+            pass  # Malformed comparison data cannot silently release a reservation.
+        active.append(row)
     return active, retired
 
 

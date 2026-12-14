@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "2026-12-14-reservation-retirement",
+  "branch": "fix/2026-12-14-reservation-retirement",
+  "base_commit": "1fbb807028ec668facd5f2f6befbeefc89526e4f",
+  "owner": "ChatGPT: integration review under Willy Nilsson direction",
+  "status": "completed",
+  "purpose": "Retire stale remote reservations when canonical completed scope expands without changing task identity.",
+  "papers": [],
+  "claims": [],
+  "paths": [
+    "tools/coordination.py",
+    "tests/test_coordination.py"
+  ],
+  "acceptance": [
+    "A completed canonical main reservation retires an older copy only when id, owner, branch, base and paper identities agree, every original effective scope is covered, and the terminal timestamp is not older.",
+    "Regression tests preserve narrower, disjoint, changed-identity, newer and implicit-summary reservations; reproduce retirement of the three recorded positive-floor copies without changing their historical paths."
+  ],
+  "created_utc": "2026-12-14T05:14:28Z",
+  "updated_utc": "2026-12-14T05:21:25Z",
+  "depends_on": [],
+  "brief": "2026-12-14-reservation-retirement",
+  "handoff": "research/briefs/2026-12-14-reservation-retirement.json",
+  "evidence": [
+    "61 coordination tests passed with exit 0; six added test methods cover conservative scope retirement.",
+    "The exact three positive-floor rows from /tmp/root694-final-preflight.json change from active 3/retired 0 to active 0/retired 3 against actual main 35a2eb7 completed scope 9; old scopes 7 and historical identities are unchanged.",
+    "Checked local source checkpoint e043869fb4ddc76a511dc09595117d6cfae58bf9; no Lean source, release artifact, remote ref or root worktree was modified.",
+    "supervision/2026-12-14/rectangular-integration/COORDINATION_SCOPE_FIX.json: integrated 146-test suite and release hash checks passed; final PR10 hosted gates remain separate."
+  ],
+  "checked_source_commit": "e043869fb4ddc76a511dc09595117d6cfae58bf9",
+  "source_sha256": {
+    "tools/coordination.py": "ca9269c3a90bfbe76d126cbc04cbcfdeb71367ca0638385d9e058f8c2f4e1483",
+    "tests/test_coordination.py": "b65dd9a25247670dcf1e2d73dd0ff22492a0d20628e3e7561eb1bcf83982fbd6"
+  }
+}

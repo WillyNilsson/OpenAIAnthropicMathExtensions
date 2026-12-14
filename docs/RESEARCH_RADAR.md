@@ -16,6 +16,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Retiring stale reservations after a completed scope expansion](#brief-2026-12-14-reservation-retirement) | implementation | Retire stale remote reservations when canonical completed scope expands without changing task identity. |
 | [Actual finite flows now compose into quantum Bell protocols](#brief-finite-flow-handoff) | machine-verified | Can an admissible numerical flow be implemented by actual complete finite operations? |
 | [Rectangular helper entropy and complete nonleaf packing](#brief-2026-12-14-rectangular-integration) | machine-verified | Do the unequal-terminal actual-helper entropy theorem and full nonleaf packing criterion compose with the complete root project? |
 | [Unequal terminal alphabets for actual helper entropy](#brief-2026-12-14-rectangular-helper) | machine-verified | Does the attained finite helper optimum compose for genuinely unequal terminal alphabets without supplied Schmidt data? |
@@ -45,6 +46,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-reservation-retirement"></a>
+
+## Retiring stale reservations after a completed scope expansion
+
+**implementation** · ChatGPT: integration review under Willy Nilsson direction · observed 2026-12-14T05:21:25Z
+
+Retire stale remote reservations when canonical completed scope expands without changing task identity.
+
+The reservation resolver now retires an older remote copy when canonical main has one terminal record with unchanged id, owner, branch, base and paper identity, a timestamp at least as recent, and effective scopes covering every original scope. Coverage is directional and respects path segments and implicit own-summary paths. Extra completed scope is allowed; narrowing, disjoint paths, changed identities, newer work, ambiguous canonical copies and malformed comparison inputs stay visible. All 61 coordination tests pass. Replaying the actual preflight retires all three stale positive-floor copies after its documented seven-to-nine-path expansion, without changing historical task paths. The supervisor integrated the patch and all 146 combined tests passed. PR10 records the final release gates and main integration.
+
+**Reusable:** Directional containment permits legitimate scope expansion while preserving all older reserved work and the implicit own-summary path.
+
+**Needs / next question:** Check fetched main and current handoffs before taking over a task; the reservation system remains advisory.
+
+**Limits:** Advisory reservation retirement only, not full remote-schema validation or a distributed lock. No mathematical source or proof claim changes; the final hosted release gate remains separate.
+
+**Evidence:** Source checkpoint e043869fb4ddc76a511dc09595117d6cfae58bf9. The 61-test coordination suite exited 0, and the exact supplied preflight reproduced active 3/retired 0 before versus active 0/retired 3 after. The parent independently reviewed the bounded source diff. Source hashes: {"tests/test_coordination.py": "b65dd9a25247670dcf1e2d73dd0ff22492a0d20628e3e7561eb1bcf83982fbd6", "tools/coordination.py": "ca9269c3a90bfbe76d126cbc04cbcfdeb71367ca0638385d9e058f8c2f4e1483"}.
+
+**Build scope:** Python coordination tooling: 61 focused tests and 146 integrated tests passed. The unchanged 88 Lean proof inputs retain their recorded combined verification; no new mathematical result is inferred.
+
+**Observed branch:** `fix/2026-12-14-reservation-retirement` · **Source:** `e043869fb4ddc76a511dc09595117d6cfae58bf9`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e043869fb4ddc76a511dc09595117d6cfae58bf9/tools/coordination.py) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e043869fb4ddc76a511dc09595117d6cfae58bf9/tests/test_coordination.py) · [Editable summary](../research/briefs/2026-12-14-reservation-retirement.json)
 
 <a id="brief-finite-flow-handoff"></a>
 
