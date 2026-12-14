@@ -8,6 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
+| [2026-12-14-four-lab-state-bridge](../research/tasks/2026-12-14-four-lab-state-bridge.json) | active | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-state-bridge` | Implement issue12 P1 actual-matrix label cancellation for the four-laboratory theorem, preserving the persistent whole-helper frame and open remaining-system operator. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | ongoing | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
 | [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
 | [Backup freshness restored; recurring trigger under observation](#brief-backup-health) | implementation | Does the recovery system preserve current source history and execute its three-hour schedule? |
@@ -52,6 +54,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-four-lab-state-bridge"></a>
+
+## P1 four-laboratory actual-state bridge
+
+**ongoing** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T13:54:58Z
+
+Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame?
+
+Picked up issue12 at the discovery source 0ea48977eb5831fd03b8fa08d5ce628e680fb21a. The specialist is deriving actual open-system permutation contractions from the labelled matrix entries, including singleton cycles and repeated labels across cycles. The Haar-projection and tensor-power commutant interface remains an explicit separate proof obligation. No new proof is verified at this reservation.
+
+**Reusable:** The existing exact rational tag distribution and blind_assignments proof are imported unchanged.
+
+**Needs / next question:** Complete the actual matrix contraction theorem, then discharge permutation-commutant completeness and the Haar projection.
+
+**Limits:** The first contraction endpoint does not by itself prove Haar equality, the first nonzero invariant or the operational Bell-fidelity gap.
+
+**Evidence:** Source and theorem-type audit only at reservation; actual compilation and fresh replay will be recorded per completed milestone.
+
+**Build scope:** Separate four-lab-formalization extension of the isolated observation project, preserving the root Lean and Mathlib pins.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-state-bridge` · **Source:** `0ea48977eb5831fd03b8fa08d5ce628e680fb21a`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0ea48977eb5831fd03b8fa08d5ce628e680fb21a) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Editable summary](../research/briefs/2026-12-14-four-lab-state-bridge.json)
 
 <a id="brief-2026-12-14-observation-thresholds"></a>
 
