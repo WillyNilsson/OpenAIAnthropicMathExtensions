@@ -508,8 +508,8 @@
         "cut-inverse",
         "shape"
       ],
-      "astra_contribution": "proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and nonbinary rounding example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, recovery curve and formal proofs.",
-      "astra_reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
+      "astra_contribution": "proposed the sign frame, covariance identity, two-W exponent, opposite fluctuations, flagged examples, compression test, nonbinary rounding and one-helper reduction for a centered median. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, boundary laws, shape criterion and formal proofs.",
+      "astra_reviewed_commit": "ab3509bccf6494ba9f5da2e7687f85bdf7db9542",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -520,7 +520,7 @@
           "entanglement distillation",
           "second-order asymptotics"
         ],
-        "plain_summary": "Two parties want Bell pairs from a known pure state shared with helpers. With two independent W states the success probability at the entropy point tends to about 8 percent even though every individual cut allows 50 percent. We also ask which transition curves one can build. We characterize their weak closure, give a physical construction of every nonsingular covariance on a chain of cuts, and find an arithmetic obstruction at rank one. The finite matrix bounds and the scalar shape criterion are checked in Lean. The Gaussian limits and quantum constructions have written proofs."
+        "plain_summary": "Two parties want Bell pairs from a known pure state shared with helpers. With two independent W states the success probability at the entropy point tends to about 8 percent even though every individual cut allows 50 percent. We also ask which transition curves one can build. We characterize their weak closure, give a physical construction of every nonsingular covariance on a chain of cuts, and find an arithmetic obstruction at rank one. The finite matrix bounds and the scalar shape criterion are checked in Lean. The Gaussian limits and quantum constructions have written proofs. If the normal quantile is straight on any open interval of positive inputs, the transition law of a finite source can already be realized by a single helper."
       },
       "reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
       "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control."
@@ -553,10 +553,12 @@
         "pwc",
         "spin-flip",
         "rank-curve",
-        "volume"
+        "volume",
+        "group-core",
+        "group-gain"
       ],
-      "claude_contribution": "proposed the high-rank matching ensemble and a power inequality, the parity correction for a finite graph and a singular-value bound near the rank limit. Codex derived the graph entropy identity, rate, normal limits, one-sided feedback theorem, flows, examples, inverse criterion and Lean proofs.",
-      "reviewed_commit": "7749116fb2681a678a2aa9b94f3b15c6093e0049",
+      "claude_contribution": "suggested the high-rank matching ensemble, a power inequality, a parity correction, a singular value estimate and a three-letter separation with a small corner. Codex derived the arbitrary group threshold, exact ratio, graph entropy identity, operational and inverse results, and Lean proofs.",
+      "reviewed_commit": "5abde98e32e6dcce54bac7655496ba2b46a35052",
       "astra_contribution": "suggested the complementary-dimension argument, the auxiliary matching path, diagonal-qubit feedback extension, jump example and a filtered rank-three test. Astra and Codex both obtained the positive-table transition. Codex proved the arbitrary-support extension, general two-qubit formulas, spin-flip comparison, determinant law and the conjecture.",
       "astra_reviewed_commit": "a8fa5d0ae27715b22969de9f587af16d7bd43462",
       "submission": {
@@ -569,7 +571,7 @@
           "majorization",
           "quantum information"
         ],
-        "plain_summary": "How much entanglement can a helper create by measuring a purification? A graph formula gives the answer for average entropy on classical tables and proves two numerical predictions from 1998. For arbitrary two-qubit states a projective measurement attains the best Bell-pair probability allowed by either terminal. This proves a conjecture from 2021. Lean checks the ensemble statements and the sharp number of exceptional outcomes. Separate written proofs determine how much success can improve when even a vanishing fraction of the requested dimensions is dropped."
+        "plain_summary": "How much entanglement can a helper create by measuring a purification? A graph formula gives the answer for average entropy on classical tables and proves two numerical predictions from 1998. For arbitrary two-qubit states a projective measurement attains the best Bell-pair probability allowed by either terminal. This proves a conjecture from 2021. Lean checks the ensemble statements and the sharp number of exceptional outcomes. Separate written proofs determine how much success can improve when even a vanishing fraction of the requested dimensions is dropped. At any chosen group size of at least two, a joint helper can outperform every smaller grouping by an arbitrarily large factor on a full-size target. Lean checks the threshold and flow estimates. The probability comparison has a written proof."
       }
     }
   },
@@ -2710,10 +2712,11 @@
     "volume": {
       "title": "An operational meaning for G-concurrence of assistance",
       "kind": "written",
-      "scope": "For a general square bipartite state with one helper per copy, G-concurrence of assistance determines the success root when the target and its missing dimension both have full exponential size. A two-copy alternating example gives a strict change on grouping.",
+      "scope": "With one helper per copy, G-concurrence of assistance determines the success root when both the demand and its deficit have full exponential size. A two-copy alternating example gives a strict change on grouping. For diagonal tables the root agrees for every grouping.",
       "uses": [
         "star-feedback",
-        "spin-flip"
+        "spin-flip",
+        "rank-curve"
       ]
     },
     "quantile": {
@@ -2743,11 +2746,34 @@
     "shape": {
       "title": "Which Gaussian transition laws are possible",
       "kind": "written",
-      "scope": "A law occurs in the weak closure precisely when its normal quantile is nondecreasing, convex and subhomogeneous for factors at least one. We also bound the number of helpers needed to approximate a constant and give the sharp infimum when all cuts are active. Fixed-source asymptotics precede variation of the source.",
+      "scope": "A law is in the weak closure precisely when its normal quantile is nondecreasing, convex and subhomogeneous for factors at least one. Finite-source laws with a straight interval on the positive side can be realized with one helper. Fixed-source asymptotics precede variation of the source. Helper-count bounds are also proved.",
       "uses": [
         "assist-window",
         "cut-inverse",
         "quantile"
+      ]
+    },
+    "group-core": {
+      "title": "The block threshold for strictly positive tables",
+      "kind": "lean",
+      "scope": "For each prescribed size greater than one there are integer dimensions with the required power inequalities. For every tensor power a rectangle bounds all uniform flows before the threshold. An explicit feasible flow after it has row weight linear in the large entry. The table units are unnormalized.",
+      "formal": [
+        "Extensions.Grouping.rectangle",
+        "Extensions.Grouping.avoid",
+        "Extensions.Grouping.block_size",
+        "Extensions.Grouping.outside",
+        "Extensions.Grouping.before",
+        "Extensions.Grouping.after_threshold",
+        "Extensions.Grouping.choose_sizes"
+      ]
+    },
+    "group-gain": {
+      "title": "An arbitrarily large relative gain at any chosen group size",
+      "kind": "partial",
+      "scope": "The flow estimates and choice of dimensions are formal. Combining them with full-size multiplicativity for separate groups gives the unbounded probability ratio. The exact two-copy formula for the three-letter table is a written proof.",
+      "uses": [
+        "group-core",
+        "assist-flow"
       ]
     }
   }

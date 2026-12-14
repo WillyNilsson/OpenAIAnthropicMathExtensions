@@ -22,6 +22,9 @@ per copy are one minus the trace distance and the root fidelity
 between the state and its spin flip. We give the full transition
 for every square table with a joint helper and for arbitrary
 groupings when the support has a unique perfect matching.
+For any prescribed group size at least two, merging that
+many helpers can give an arbitrarily large relative gain
+over every proper partition at full dimension.
 \end{abstract}
 
 \newcommand{\E}{\mathbb E}
@@ -2194,7 +2197,8 @@ and $c_*=1/2$. Requiring every dimension costs an entire
 extra bit per copy in the success exponent, compared with
 dropping even a vanishing fraction $1/m$ of the dimensions.
 Dropping just one dimension does not save that bit.
-All three demands have the same limiting rate.
+The full demand, one less, and the demand reduced by the
+fraction $1/m$ all have limiting rate one.
 
 \subsection{The Bell-pair conjecture}
 
@@ -2246,8 +2250,8 @@ maximally entangled is
      2 & |R|\ne |S|.
      \end{cases}
 \]
-A projective measurement attaining $p_*$ also attains this
-minimum, for every purification.
+For every purification there exists a projective measurement
+attaining both this minimum and $p_*$.
 \end{proposition}
 \begin{proof}
 Every Bell outcome contributes two zero vectors. A single
@@ -2337,7 +2341,8 @@ The distance argument gives
         P_{K_m}\le\frac{K_m L}{L-s_m}\lambda^{m-k}(1-\lambda)^k.
 \]
 Let $q\downarrow0$ after taking roots. The full-dimension
-lower bound suffices.
+lower bound suffices by deterministic target reduction
+from $2^m$ to $K_m$ via majorization.
 
 Next we verify the following variational form of the known
 root-fidelity expression for concurrence of assistance
@@ -2386,8 +2391,13 @@ $Z_1$, $\log\E 2^{-tZ_1}=O(t^2)$ at zero, so a small fixed
 $t>0$ gives this estimate by Markov's inequality.
 
 Let $r$ be the sum of the two excluded dimensions. The
-removed vector has Schmidt rank at most $r$ after arbitrary
-helper contractions, even joint ones. On the retained
+removed vector splits into a part on the excluded rows and
+a part on the excluded columns. After any helper contraction,
+even a joint one, the ranks of the parts are at most the two
+excluded dimensions. Terminal maps preserve these upper bounds.
+Thus in each refined successful branch the removed part has
+rank at most $r$, and the retained part must have squared norm
+at least the branch weight times $1-r/K_m$, as in \eqref{flow}. On the retained
 subspaces $(X\otimes Y)^{\otimes m}\ge 2^{-2\delta m} I$.
 For $\log K_m=m+o(m)$ we get
 \begin{equation}\label{typicalfilter}
@@ -2409,7 +2419,8 @@ threshold. This succeeds with probability at least
 $K_m 2^{-\delta m}(c_*/2)^m$, proving \eqref{croot}.
 \end{proof}
 
-The two endpoints give the range
+These endpoints satisfy the Fuchs--van de Graaf bounds
+\cite{fvdg} for the state and its spin flip,
 \[
                     p_*\le c_*\le\sqrt{p_*(2-p_*)}.
 \]
@@ -2419,6 +2430,38 @@ For the other direction the common list attaining $c_*$
 has smaller weight at most $p_*/2$. Both bounds are sharp
 at every $p_*$, by the table $(1-p_*,p_*/2,p_*/2,0)$ and
 by a pure pair with smaller weight $p_*/2$, respectively.
+
+\paragraph{Exactly when is there no jump?}
+For $0<p_*<1$, equality $p_*=c_*$ holds precisely when in
+suitable local bases
+\[
+  \rho=(1-p_*)\ket{00}\langle00|+
+   \begin{pmatrix}p_*/2&z\\\bar z&p_*/2\end{pmatrix}_{01,10},
+                             \qquad |z|\le p_*/2 .
+\]
+In particular every full-rank state with a biased marginal
+has a strict jump.
+
+Indeed for any two states write $X,Y$ for their positive
+square roots and diagonalize $X-Y$ with eigenvalues $t_i$.
+Then
+\[
+ \|X^2-Y^2\|_1\ge\sum_i|t_i|(X_{ii}+Y_{ii})
+       \ge\sum_i t_i^2=2-2\Tr XY\ge 2-2\|XY\|_1 .
+\]
+The first bound uses $X^2-Y^2=(X-Y)X+Y(X-Y)$ on that
+diagonal. Equality throughout requires $XY$ positive, by
+equality of trace and trace norm in a singular value
+decomposition. Thus the states commute. On their common
+eigenbasis each pair of weights is equal or has a zero,
+and these conditions suffice.
+
+For $\rho,\widetilde\rho$ with positive overlap the difference
+must then have a kernel. The formula for its eigenvalues
+forces $|R|=|S|=1-p_*$. Align the local vectors with the
+positive third axis. The difference is diagonal with entries
+$(1-p_*,0,0,p_*-1)$. Commutation and the weight condition
+give the displayed form, whose converse follows by flipping.
 
 \paragraph{A complex example with a three-dimensional helper.}
 For a test proposed by GPT-6.3 Astra take
@@ -2566,7 +2609,7 @@ and the reverse by completing the cycle with loops. The
 strongly connected components therefore give square blocks of
 $P$. Each block has connected bipartite support and admits
 a doubly stochastic matrix positive on its support, by
-averaging the witnessing permutations. Other entries of $p$
+averaging the witnessing permutations including the identity. Other entries of $p$
 go strictly forward in a topological ordering of the blocks.
 
 \paragraph{The cost of moving forward.}
@@ -2637,7 +2680,10 @@ In blocks of limiting frequency zero further partition by the
 exact counts of individual letters, identically on the two
 sides. Again take a part of maximum surplus. This second
 step lets us use just diagonal entries in those blocks. There
-are still only polynomially many parts.
+are still only polynomially many parts. The surpluses add
+because both sides have equal part sizes. The corresponding
+subrectangles need not cover the original rectangle. We use
+only that its mass dominates the mass of each subrectangle.
 
 In the resulting part let $L',R'$ be the retained sets,
 transposing if necessary so $|L'|\le|R'|$. Pass to a fixed
@@ -2658,8 +2704,9 @@ send $a$ through a supported doubly stochastic matrix positive
 on every retained edge. Entropy increases strictly by
 strict concavity, since equality would force all row weights
 equal within every connected block. Mix this channel into
-the optimizer. Round the conditional counts row by row to
-obtain joint types with row marginal $a_m$, using the diagonal
+the optimizer. Round the conditional counts row by row on
+occupied cells only, placing remainders there, to obtain
+joint types with row marginal $a_m$, using the diagonal
 on the negligible blocks and on any new rows. These types
 converge to the perturbed law. Their column classes lie in
 the same part and are exponentially larger than $|L'|$.
@@ -2698,6 +2745,80 @@ supports the conclusion in Theorem~\ref{alltables} concerns
 one merged helper. The positive-table formula also emerged
 in a GPT-6.3 Astra reading. The forward-edge comparison and
 the treatment of vanishing blocks allow arbitrary zeros.
+
+\subsection{An arbitrarily large gain at any chosen group size}\label{grouping}
+
+For a fixed table write $p_n$ for success at full dimension
+$d^n$ when one helper holds $n$ copies. By
+Corollary~\ref{fullproduct} the optimum for separate groups
+of sizes $n_1,\ldots,n_j$ is exactly $\prod_i p_{n_i}$,
+even with joint terminal processing and classical feedback.
+
+\begin{theorem}\label{anyjump}
+Fix $m\ge2$ and $B>0$. There is a strictly positive square
+table for which one helper holding $m$ copies gives more
+than $B$ times the success probability of every proper
+partition of those copies. The dimension can be fixed as
+$B$ varies. For $m=2$, dimension three suffices and is
+smallest possible.
+\end{theorem}
+\begin{proof}
+Choose integers $0<r<d$ with
+$2^{-1/(m-1)}<r/d<2^{-1/m}$. Use unnormalized weight one
+on the first $r$ rows intersected with the first $r$ columns,
+and weight $q\ge1$ everywhere else. Put
+$Z=r^2+q(d^2-r^2)$. In $n$ copies write $D=d^n$, $s=r^n$.
+The product weights before division by $Z^n$ are one
+on an $s$ by $s$ corner and at least $q$ elsewhere.
+
+If $n<m$, then $2s>D$. The corner alone gives the upper
+bound below by \eqref{flow}. Uniform flow gives the lower.
+\[
+      D^2/Z^n\le p_n\le \frac{D s^2}{(2s-D)Z^n}.
+\]
+At $n=m$ we have $2s<D$. Send zero in the corner, $q$ on
+the two incident off-diagonal rectangles and
+$q(D-2s)/(D-s)$ everywhere else, in unnormalized units.
+Every row and column carries $(D-s)q$. Consequently
+\[
+                        p_m\ge D(D-s)q/Z^m .
+\]
+There are only finitely many proper partitions and each
+gives at most a constant times $Z^{-m}$, with constant
+independent of $q$. This proves the unbounded ratio.
+It is a relative gain. In the example the probabilities can
+both tend to zero. The choice of dimensions, rectangle
+inequality and explicit avoiding flow for all powers are
+checked in \texttt{Grouping.lean}.
+
+For two copies take $d=3,r=2$ and $q\ge2$. The exact values are
+\begin{equation}\label{gain}
+  p_1=\frac{12}{5q+4},\qquad p_2=\frac{48(q+1)}{(5q+4)^2},
+  \qquad \frac{p_2}{p_1^2}=\frac{q+1}{3}.
+\end{equation}
+For $p_1$ send one on the corner, two on its incident
+rectangles and zero in the last cell, attaining the cut bound.
+In two copies the four words with no third letter form
+group $A$, the four with one third letter form $B'$, and
+the single remaining word forms $C'$. Keeping rows $A$
+and columns $A\cup B'$ gives surplus three and retained
+weight $16(1+q)$. For equality take the symmetric flow
+whose per-cell values in these groups are
+\[
+ \begin{pmatrix}
+ 1 & q & 4(q+1)/3\\
+ q & (q+4)/3 & 0\\
+ 4(q+1)/3 & 0 & 0
+ \end{pmatrix}.
+\]
+Every row sum is $16(q+1)/3$, and feasibility follows
+from $(q+4)/3\le q$ and $4(q+1)/3\le q^2$. The two-qubit
+case cannot give a gain at full dimension by \eqref{ptr}.
+\end{proof}
+
+The small corner in a three by three table was suggested
+by Claude Fable 5.2. The exact ratio \eqref{gain} and the
+construction for arbitrary $m$ use just that geometry.
 
 \subsection{The geometric mean for arbitrary dimension}
 
@@ -2782,6 +2903,39 @@ are therefore at least
 $2^{-\delta m}\prod_j(g_\infty(h_j)/d)$ for all large $m$.
 Select and equalize. Summing gives
 $P_{K_m}\ge(K_m/D)2^{-\delta m}\mathcal G^m$.
+\end{proof}
+
+\begin{corollary}\label{diagvolume}
+For a diagonal state on $d$ by $d$ systems let $\Delta$
+be the least divergence from $p$ among joint laws with both
+marginals uniform, with value infinity if none exist.
+Then $\mathcal G(\rho)=2^{-\Delta}$. Every grouping therefore
+has this same success root when both the demand and the
+omitted dimension have log $m\log d+o(m)$.
+\end{corollary}
+\begin{proof}
+The separating and merging bounds in Theorems~\ref{volume}
+and \ref{alltables} give $\mathcal G(\rho)\le2^{-\Delta}$
+and settle the infinite case. Let $\gamma$ be a minimizer.
+It is positive throughout the retained support of $P$.
+Otherwise mixing in a feasible law positive there has
+one-sided derivative $-\infty$ in divergence. Varying along
+all arrays on that support with zero row and column sums
+shows that $\log(P_{ij}/\gamma_{ij})$ is a row term plus
+a column term, since the orthogonal complement of a kernel
+is the range of the transpose. Write
+$P_{ij}=\gamma_{ij}x_i y_j$ there. Thus
+$(\prod_i x_i y_i)^{1/d}=2^{-\Delta}$.
+
+Decompose $d\gamma$ into permutation matrices with
+coefficients $\theta_\sigma$. For each permutation take
+the unnormalized pure matrix with squared entries
+$\theta_\sigma x_i y_{\sigma(i)}/d$ on its matching,
+averaging independent signs there. Add singleton outcomes
+for the discarded entries of $p$. This realizes the desired
+density matrix. The permutation contributes
+$\theta_\sigma2^{-\Delta}$ to the determinant objective,
+proving equality.
 \end{proof}
 
 \paragraph{Grouping two helpers can change the answer from zero.}
@@ -2911,7 +3065,9 @@ It also compares integer flows on words with the smaller
 transport problem on types in 1,363 instances. In the 424
 cases of positive reduced demand it checks the forward-edge
 estimate. Removing those edges strictly reduces success
-at unchanged demand in 618 of the 1,363 instances.
+at unchanged demand in 618 of the 1,363 instances. The
+three-letter ratio in \eqref{gain} is compared with exact
+one- and two-copy flows at 68 rational values of $q$.
 
 The optional NumPy program
 \texttt{python tools/test\_assistance.py} checks 3,600
@@ -3018,4 +3174,7 @@ Phys. Rev. A 72 (2005), 042318.
 \bibitem{li} Y. Li, Y. Qiao, X. Wang and R. Duan,
 \href{https://doi.org/10.1007/s00220-017-3077-5}{Tripartite-to-bipartite entanglement transformation by stochastic local operations and classical communication and the structure of matrix spaces},
 Commun. Math. Phys. 358 (2018), 791--814.
+\bibitem{fvdg} C. A. Fuchs and J. van de Graaf,
+\href{https://doi.org/10.1109/18.761271}{Cryptographic Distinguishability Measures for Quantum-Mechanical States},
+IEEE Trans. Inf. Theory 45 (1999), 1216--1227.
 \end{thebibliography}

@@ -22,6 +22,12 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 
 The [separate Lean project](research/entropy-fluctuation-rigidity/formal) includes its required quantum data-processing and strong-subadditivity proof sources. The [completed verification run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49184969795) rebuilt 110 project and vendored modules, recursively audited 1,197 declarations and completed a fresh kernel replay. The [claim registry](research/entropy-fluctuation-rigidity/formal/CLAIMS.json) identifies 61 principal declarations in 19 groups; the [verification record](research/entropy-fluctuation-rigidity/VERIFICATION.md) specifies their hypotheses and remaining manuscript-only scope.
 
+### At any chosen group size, the relative gain can be arbitrarily large
+
+For a three-by-three table, give weight 1 to the upper-left two-by-two corner and q to the other five cells, then normalize. With two copies and a full-size Bell target, one joint helper improves the success probability by exactly **(q + 1)/3** over separate helpers for every q ≥ 2. At q = 299 the factor is 100. Both probabilities are small. The example is a relative gain in exact success.
+
+For every m ≥ 2 there is a strictly positive table where merging all m copies can beat every proper grouping by an arbitrarily large factor. [Lean checks the threshold dimensions, cut bound and feasible flows](Extensions/Grouping.lean). [The derivation in Section 8](papers/graph.pdf) uses the written full-rank conversion theorem. It also shows why the gain can disappear when the requested rank falls slightly.
+
 ### What a purifying helper can do
 
 [**Graph entropy and entanglement of assistance**](papers/graph.pdf) gives a formula for the largest average entanglement obtainable from a classical joint distribution held in a pure quantum state with a helper. Regard each occupied cell as an edge between its row and column. Distribute a total budget of one among the rows and columns. A cell of combined price `x` costs `−log₂(x)` bits. The smallest mean cost is the entropy of the graph connecting **disjoint** edges.
@@ -50,7 +56,7 @@ The last theoretical section of [Reliability of entanglement distillation with m
 
 The proposed characterization in weak closure is that Q is nondecreasing and convex, with **Q(λt) ≤ λQ(t)** for all λ ≥ 1. For example, max(0, t + 1) is approximable and max(0, t − 1) is excluded. We take the limit in block length separately for each network before allowing the network to change. The theorem describes the curve at continuity points. Atoms need additional analysis.
 
-The construction realizes any positive definite covariance on a chain of m minimizing cuts with m − 1 helpers. Even for a single helper, however, some rank-one boundary data can only be approximated. The [Lean module](Extensions/Quantile.lean) checks the scalar shape criterion, pointwise closure and an arithmetic uniqueness step. The Gaussian and physical arguments are written proofs. The [finite diagnostics](diagnostics/assistance.py) exhaust all 73 nonempty closed cut families on three helpers.
+The construction realizes any positive definite covariance on a chain of m minimizing cuts with m − 1 helpers. For a finite source, one straight stretch of the normal quantile on the positive side forces the whole law to be attainable with a single helper. Even for a single helper, however, some rank-one boundary data can only be approximated. The [Lean module](Extensions/Quantile.lean) checks the scalar shape criterion, pointwise closure and an arithmetic uniqueness step. The Gaussian and physical arguments are written proofs. The [finite diagnostics](diagnostics/assistance.py) exhaust all 73 nonempty closed cut families on three helpers.
 
 ### General pure states
 

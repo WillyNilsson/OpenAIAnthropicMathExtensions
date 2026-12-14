@@ -155,6 +155,26 @@ def composition(suite, linked):
     return data
 
 
+def numpy_checks(src, topic):
+    """Include the optional functions for this paper and every local dependency."""
+    import ast
+    tree=ast.parse(src)
+    defs={d.name:d for d in tree.body if isinstance(d,ast.FunctionDef)}
+    graph={"feedback_check","bell_assistance_check","qubit_basis","alternating_check","filtered_tie_check"}
+    require(graph<defs.keys() and "main" in defs and "check" in defs,"Review optional checks")
+    needed=graph.copy() if topic=="graph" else set(defs)-graph-{"main"}
+    pending=list(needed)
+    while pending:
+        for obj in ast.walk(defs[pending.pop()]):
+            if isinstance(obj,ast.Name) and obj.id in defs and obj.id not in needed:
+                needed.add(obj.id)
+                pending.append(obj.id)
+    blocks=[ast.get_source_segment(src,d) for d in tree.body
+            if isinstance(d,(ast.Import,ast.ImportFrom))
+            or isinstance(d,ast.FunctionDef) and d.name in needed]
+    return "# Per-paper excerpt of tools/test_assistance.py, excluding its CLI.\n"+"\n\n".join(blocks)
+
+
 def compact_claims(records):
     """Shorten repeated Markdown in the reviewer copies, preserving every type."""
     legend = {
@@ -227,7 +247,7 @@ def packet_list(spec):
         if item.get("astra_contribution"):
             data["adopted_astra_contributions"] = item["astra_contribution"]
         if name in ("assistance","graph"):
-            data["optional_numpy_source"] = get("tools/test_assistance.py")
+            data["optional_numpy_source"] = numpy_checks(get("tools/test_assistance.py"), name)
         data["research_context"] = review_context(context_data,name)
         data["bibliography"] = checked_text(ROOT/"papers"/(name+".bib"),
                                              record["bibliography_sha256"],32_000)
@@ -236,9 +256,9 @@ def packet_list(spec):
                                  record["reading_record_sha256"],35_000)
             # Bound historical context without truncating the proof or its evidence.
             starts = [m.start() for m in re.finditer(r"(?m)^## Publication reading of ",prior)]
-            if name=="graph" and "### Full reading of the first graph entropy release" in prior:
+            if name=="graph" and "### Grouping and full-support examples" in prior:
                 # The complete proof, formal sources, claims and tests have priority.
-                start=prior.index("### Full reading of the first graph entropy release")
+                start=prior.index("### Grouping and full-support examples")
                 prior = "Earlier decisions omitted. Full history in reviews/graph.md.\n"+prior[start:]
             elif len(starts)>2:
                 prior = "Latest two editorial decisions only. Earlier records omitted.\n"+prior[starts[-2]:]

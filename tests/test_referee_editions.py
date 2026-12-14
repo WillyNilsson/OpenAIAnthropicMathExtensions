@@ -124,6 +124,19 @@ class Editions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 e.perform(env,[("tree",unsafe)],self.fail,lambda:NOW,self.fail)
 
+    def test_numpy_excerpts(self):
+        src=(e.ROOT/"tools/test_assistance.py").read_text(encoding="utf-8")
+        graph=e.numpy_checks(src,"graph")
+        other=e.numpy_checks(src,"assistance")
+        for text in (graph,other):
+            self.assertIn("def check(",text)
+            self.assertIn("import numpy as np",text)
+            self.assertNotIn("def main(",text)
+        self.assertIn("def filtered_tie_check(",graph)
+        self.assertIn("def qubit_basis(",graph)
+        self.assertIn("def rank_envelope(",other)
+        self.assertNotIn("def rank_envelope(",graph)
+
     def test_lossless_proof_index(self):
         for topic in ("graph","assistance"):
             record=json.loads(e.packet_list(topic)[0][1]["messages"][0]["content"])

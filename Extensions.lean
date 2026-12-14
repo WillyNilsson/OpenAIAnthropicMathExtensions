@@ -24,6 +24,7 @@ import Extensions.Fields
 import Extensions.Filter
 import Extensions.Frame
 import Extensions.Gap
+import Extensions.Grouping
 import Extensions.HelperBasis
 import Extensions.HelperPair
 import Extensions.HelperSpectrum
