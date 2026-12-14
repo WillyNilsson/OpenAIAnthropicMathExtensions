@@ -194,7 +194,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
 
-**Reservation:** [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json)
+**Reservation:** [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json)
 
 **Evidence:** research/repetition-formalization/README.md · research/repetition-formalization/round2/verification/verification.json · research/repetition-formalization/round2/verification/seal.json · research/repetition-formalization/round2/verification/source-binding.json · research/repetition-formalization/round2/REGISTRY_INTEGRATION.json
 
