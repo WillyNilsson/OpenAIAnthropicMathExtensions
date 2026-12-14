@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-14T02:53:37Z",
+  "base_commit": "b378af888c5568bb35b0e391e7a61f542c7ef9d1",
+  "scope": "Exact rational adjacent-grid laws and their actual positive-channel realization from explicit bracketing inequalities. Fine-grid selection, epsilon sharpness and arithmetic attainment remain open.",
+  "strict_compilation": {
+    "warningAsError": true,
+    "threads": 1,
+    "exit_code": 0,
+    "modules": [
+      "Extensions/PositiveFloorRealization.lean"
+    ],
+    "object_emitted": true
+  },
+  "source_sha256": {
+    "Extensions/PositiveFloorRealization.lean": "9e15357c8bd4f49f46108eba40b20ad1e7ba8378b4203e3114001235fc1b1756"
+  },
+  "compiled_axiom_audit": {
+    "exit_code": 0,
+    "public_theorems": 2,
+    "all_private_declarations_checked": true,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_sha256": "4d61a7bc13cf03a844d49d0f4ec058f3fc4bb70fd6ffc73326dc6c7aee278947"
+  },
+  "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorRealization",
+      "name": "Extensions.PositiveFloorRealization.grid_law",
+      "statement": "∀ (B r : ℚ) (k m : ℕ),\n  1 < B →\n    1 < r →\n      0 < k →\n        Extensions.PositiveFloorRealization.gridMoment k m r ≤ B →\n          B ≤ Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n            Extensions.PositiveFloorRealization.gridMoment k m r <\n                Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n              ∃ ℓ,\n                ℓ.mean = Real.log ↑B ∧\n                  ∑ i, ℓ.p i / ℓ.r i = 1 ∧\n                    ↑k * ↑m * Real.log ↑r ^ 2 ≤ Extensions.Prescribe.variance ℓ (Real.log ↑B) ∧\n                      Extensions.Prescribe.variance ℓ (Real.log ↑B) ≤\n                          ↑k * (↑m + 1) * Real.log ↑r ^ 2 ∧\n                        ∀ (i : Bool × Bool), Real.log ↑B - Real.log ↑(ℓ.r i) ≤ ↑k * Real.log ↑r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorRealization",
+      "name": "Extensions.PositiveFloorRealization.grid_channel",
+      "statement": "∀ (B r : ℚ) (k m : ℕ),\n  1 < B →\n    1 < r →\n      0 < k →\n        Extensions.PositiveFloorRealization.gridMoment k m r ≤ B →\n          B ≤ Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n            Extensions.PositiveFloorRealization.gridMoment k m r <\n                Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n              ∃ n,\n                ∃ (_ : NeZero n),\n                  ∃ w p,\n                    (∀ (x : Unit × Fin n), Extensions.Laws.Prob (Extensions.Laws.Law.channel w x)) ∧\n                      (∀ (x : Unit × Fin n) (y : Fin n), 0 < Extensions.Laws.Law.channel w x y) ∧\n                        Extensions.Laws.Prob p ∧\n                          Extensions.Laws.capacity (Extensions.Laws.Law.channel w) = Real.log ↑B ∧\n                            Extensions.Laws.information p (Extensions.Laws.Law.channel w) =\n                                Extensions.Laws.capacity (Extensions.Laws.Law.channel w) ∧\n                              Extensions.Laws.out p (Extensions.Laws.Law.channel w) =\n                                  Extensions.Laws.Law.uniform n ∧\n                                ↑k * ↑m * Real.log ↑r ^ 2 ≤\n                                    Extensions.Prescribe.joint p (Extensions.Laws.Law.channel w) ∧\n                                  Extensions.Prescribe.joint p (Extensions.Laws.Law.channel w) ≤\n                                      ↑k * (↑m + 1) * Real.log ↑r ^ 2 ∧\n                                    ∀ (x : Unit × Fin n) (y : Fin n),\n                                      0 < p x →\n                                        Real.log ↑B -\n                                            Real.log\n                                              (Extensions.Laws.Law.channel w x y /\n                                                Extensions.Laws.out p\n                                                  (Extensions.Laws.Law.channel w) y) ≤\n                                          ↑k * Real.log ↑r"
+    }
+  ],
+  "combined_fresh_replay": {
+    "status": "pending",
+    "note": "This is a follow-on package, excluded from the supervisor frozen650 replay."
+  },
+  "remaining": [
+    "Select arbitrarily fine logarithmic rational grids and prove epsilon approximation to the sharp root value.",
+    "Prove necessity and sufficiency of the exact arithmetic attainment criterion."
+  ],
+  "review": {
+    "kind": "AI source review",
+    "reviewer": "ChatGPT integration_and_queue_review agent",
+    "scope": "Exact moments, rational interpolation, variance bounds, endpoint cases, positivity and indicator-test support transfer. No independent human review claimed."
+  }
+}

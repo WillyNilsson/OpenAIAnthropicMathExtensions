@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-14T03:24:45Z",
+  "base_commit": "4e85b6f990614a2e21f4d9a7e29b807be3db45ab",
+  "scope": "Separate rational-sharpness continuation outside frozen root650. The new epsilon theorem constructs actual positive rational channels approaching the sharp floor. Exact arithmetic attainment remains separate. Earlier evidence snapshots are retained unchanged.",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_compilation": {
+    "warningAsError": true,
+    "threads": 1,
+    "exit_code": 0,
+    "command": "LEAN_NUM_THREADS=1 timeout 90s lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Extensions/PositiveFloorRealization.olean Extensions/PositiveFloorRealization.lean",
+    "objects_emitted": true,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "analytic_api_note": "PositiveFloor.lean is unchanged from the strictly compiled and audited API checkpoint 4e85b6f; its exact object and source hashes are recorded below."
+  },
+  "source_sha256": {
+    "Extensions/PositiveFloor.lean": "5762a2ca527f647a055486774f8dee4aefb723784a5eea6d88840052e23deea8",
+    "Extensions/PositiveFloorRealization.lean": "fefa803f67f2e1e0c62603a5e6c104b4fea7eac1ed53127441970434fc367766"
+  },
+  "object_sha256": {
+    "Extensions/PositiveFloor.olean": "4512721c4a24d39c8871168504d83b66f595b78df7b41e972379ec1b5a00e3ae",
+    "Extensions/PositiveFloorRealization.olean": "94e0f5474899148ae97e1f8480091160ee08e633af298836e88b92d741d9f6bc"
+  },
+  "compiled_axiom_audit": {
+    "exit_code": 0,
+    "public_theorems": 9,
+    "all_private_declarations_checked": true,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_sha256": "ade2a46c80f85561e8045dc8c2450d304514eee164f69e8529937c4f76e6b5bf",
+    "script_sha256": "fb295d001472494efb67a49cc208110694f49601f66e6062d57757758fe9238d"
+  },
+  "new_theorem": "Extensions.PositiveFloorRealization.sharp_rational_approximation",
+  "root_composition": "For rational B>1 and L>log(B), positivity of log(B) gives L>0 and log(B)<L gives B<exp(L). PositiveFloor.root_exists_unique therefore supplies the unique v>0 satisfying envelope L v=B. Applying sharp_rational_approximation with this v for every epsilon>0 gives an actual strictly positive rational channel with rational uniform optimal output and variance in [L*v,L*v+epsilon). Combined with channel_floor, this identifies L*v as the rational-channel variance infimum under the same cutoff. This prose composes two checked APIs; it is not an additional exported theorem.",
+  "remaining": [
+    "Exact arithmetic criterion for attainment with arbitrary real optimizing priors and explicitly rational optimal output.",
+    "Combined fresh replay, registry/manuscript integration and publication of this separate continuation.",
+    "Positive-capacity field prescription and asymptotic claims are distinct targets."
+  ],
+  "conceptual_review": "Root independently read the rational grid selection, root bracketing and actual-channel support/variance transfer and found no conceptual gap. This is AI source review, separate from the compiled audit; no independent human expert review is recorded.",
+  "credit": {
+    "mathematical_and_technical_work": "ChatGPT",
+    "research_direction_and_orchestration": "Willy Nilsson"
+  },
+  "combined_fresh_replay": {
+    "status": "pending",
+    "note": "Frozen root650 at a5f301f7207c103d8a4a829f4367bae795c90aec remains unchanged."
+  },
+  "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.envelope_strictMono",
+      "statement": "∀ {L : ℝ}, 0 < L → StrictMonoOn (Extensions.PositiveFloor.envelope L) (Set.Ici 0)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.channel_floor",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ)\n  (L : ℝ),\n  Extensions.Laws.Prob p →\n    (∀ (x : X), Extensions.Laws.Prob (W x)) →\n      Extensions.Laws.information p W = Extensions.Laws.capacity W →\n        0 < Extensions.Laws.capacity W →\n          (∀ (x : X), 0 < p x → ∀ (y : Y), 0 < W x y) →\n            (∀ (x : X) (y : Y),\n                0 < p x →\n                  Extensions.Laws.capacity W - Real.log (W x y / Extensions.Laws.out p W y) ≤ L) →\n              Extensions.Laws.capacity W < L ∧\n                ∃! v,\n                  0 < v ∧\n                    Extensions.PositiveFloor.envelope L v = Real.exp (Extensions.Laws.capacity W) ∧\n                      L * v ≤\n                          ∑ z,\n                            Extensions.PositiveFloor.jointMass p W z *\n                              Extensions.PositiveFloor.negativeInformation p W z ^ 2 ∧\n                        (Real.exp (Extensions.Laws.capacity W) - 1) * L ^ 2 / (Real.exp L - 1 - L) <\n                            L * v ∧\n                          (∑ z,\n                                  Extensions.PositiveFloor.jointMass p W z *\n                                    Extensions.PositiveFloor.negativeInformation p W z ^ 2 =\n                                L * v ↔\n                              ∀ (z : X × Y),\n                                0 < Extensions.PositiveFloor.jointMass p W z →\n                                  Extensions.PositiveFloor.negativeInformation p W z = -v ∨\n                                    Extensions.PositiveFloor.negativeInformation p W z = L) ∧\n                            (∑ z,\n                                  Extensions.PositiveFloor.jointMass p W z *\n                                    Extensions.PositiveFloor.negativeInformation p W z ^ 2 =\n                                L * v ↔\n                              ∀ (g : ℝ → ℝ),\n                                ∑ z,\n                                    Extensions.PositiveFloor.jointMass p W z *\n                                      g (Extensions.PositiveFloor.negativeInformation p W z) =\n                                  (v * g L + L * g (-v)) / (L + v))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.moment_envelope",
+      "statement": "∀ {I : Type u_1} [inst : Fintype I] (w Y : I → ℝ) (L t : ℝ),\n  Extensions.Laws.Prob w →\n    0 < L →\n      0 ≤ t →\n        ∑ i, w i * Y i = 0 →\n          ∑ i, w i * Y i ^ 2 = L * t →\n            (∀ (i : I), 0 < w i → Y i ≤ L) →\n              ∑ i, w i * Real.exp (Y i) ≤ Extensions.PositiveFloor.envelope L t ∧\n                (∑ i, w i * Real.exp (Y i) = Extensions.PositiveFloor.envelope L t ↔\n                  ∀ (i : I), 0 < w i → Y i = -t ∨ Y i = L)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.root_exists_unique",
+      "statement": "∀ (L B : ℝ),\n  0 < L → 1 < B → B < Real.exp L → ∃! v, 0 < v ∧ Extensions.PositiveFloor.envelope L v = B"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloor",
+      "name": "Extensions.PositiveFloor.sharp_floor",
+      "statement": "∀ {I : Type u_1} [inst : Fintype I] (w Y : I → ℝ) (L B : ℝ),\n  Extensions.Laws.Prob w →\n    ∑ i, w i * Y i = 0 →\n      ∑ i, w i * Real.exp (Y i) = B →\n        1 < B →\n          (∀ (i : I), 0 < w i → Y i ≤ L) →\n            Real.log B < L ∧\n              ∃! v,\n                0 < v ∧\n                  Extensions.PositiveFloor.envelope L v = B ∧\n                    L * v ≤ ∑ i, w i * Y i ^ 2 ∧\n                      (B - 1) * L ^ 2 / (Real.exp L - 1 - L) < L * v ∧\n                        (∑ i, w i * Y i ^ 2 = L * v ↔ ∀ (i : I), 0 < w i → Y i = -v ∨ Y i = L) ∧\n                          (∑ i, w i * Y i ^ 2 = L * v ↔\n                            ∀ (g : ℝ → ℝ), ∑ i, w i * g (Y i) = (v * g L + L * g (-v)) / (L + v))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorRealization",
+      "name": "Extensions.PositiveFloorRealization.sharp_rational_approximation",
+      "statement": "∀ (B : ℚ) (L v ε : ℝ),\n  1 < B →\n    Real.log ↑B < L →\n      0 < v →\n        Extensions.PositiveFloor.envelope L v = ↑B →\n          0 < ε →\n            ∃ n,\n              ∃ (_ : NeZero n),\n                ∃ w p,\n                  (∀ (x : Unit × Fin n), Extensions.Laws.Prob (Extensions.Laws.Law.channel w x)) ∧\n                    (∀ (x : Unit × Fin n) (y : Fin n), 0 < Extensions.Laws.Law.channel w x y) ∧\n                      Extensions.Laws.Prob p ∧\n                        Extensions.Laws.capacity (Extensions.Laws.Law.channel w) = Real.log ↑B ∧\n                          Extensions.Laws.information p (Extensions.Laws.Law.channel w) =\n                              Extensions.Laws.capacity (Extensions.Laws.Law.channel w) ∧\n                            Extensions.Laws.out p (Extensions.Laws.Law.channel w) =\n                                Extensions.Laws.Law.uniform n ∧\n                              L * v ≤ Extensions.Prescribe.joint p (Extensions.Laws.Law.channel w) ∧\n                                Extensions.Prescribe.joint p (Extensions.Laws.Law.channel w) <\n                                    L * v + ε ∧\n                                  ∀ (x : Unit × Fin n) (y : Fin n),\n                                    0 < p x →\n                                      Real.log ↑B -\n                                          Real.log\n                                            (Extensions.Laws.Law.channel w x y /\n                                              Extensions.Laws.out p (Extensions.Laws.Law.channel w)\n                                                y) ≤\n                                        L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorRealization",
+      "name": "Extensions.PositiveFloorRealization.grid_law",
+      "statement": "∀ (B r : ℚ) (k m : ℕ),\n  1 < B →\n    1 < r →\n      0 < k →\n        Extensions.PositiveFloorRealization.gridMoment k m r ≤ B →\n          B ≤ Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n            Extensions.PositiveFloorRealization.gridMoment k m r <\n                Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n              ∃ ℓ,\n                ℓ.mean = Real.log ↑B ∧\n                  ∑ i, ℓ.p i / ℓ.r i = 1 ∧\n                    ↑k * ↑m * Real.log ↑r ^ 2 ≤ Extensions.Prescribe.variance ℓ (Real.log ↑B) ∧\n                      Extensions.Prescribe.variance ℓ (Real.log ↑B) ≤\n                          ↑k * (↑m + 1) * Real.log ↑r ^ 2 ∧\n                        ∀ (i : Bool × Bool), Real.log ↑B - Real.log ↑(ℓ.r i) ≤ ↑k * Real.log ↑r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorRealization",
+      "name": "Extensions.PositiveFloorRealization.realize_full_law",
+      "statement": "∀ {I : Type} [inst : Fintype I] (ℓ : Extensions.Laws.Law I) (C : ℝ),\n  ℓ.mean = C →\n    ∑ i, ℓ.p i / ℓ.r i = 1 →\n      ∃ n,\n        ∃ (_ : NeZero n),\n          ∃ w p,\n            (∀ (x : Unit × Fin n), Extensions.Laws.Prob (Extensions.Laws.Law.channel w x)) ∧\n              (∀ (x : Unit × Fin n) (y : Fin n), 0 < Extensions.Laws.Law.channel w x y) ∧\n                Extensions.Laws.Prob p ∧\n                  Extensions.Laws.capacity (Extensions.Laws.Law.channel w) = C ∧\n                    Extensions.Laws.information p (Extensions.Laws.Law.channel w) = C ∧\n                      Extensions.Laws.out p (Extensions.Laws.Law.channel w) =\n                          Extensions.Laws.Law.uniform n ∧\n                        ∀ (g : ℝ → ℝ),\n                          Extensions.ChannelPolytope.statistic (Extensions.Laws.Law.channel w) p g =\n                            ∑ i, ↑(ℓ.p i) * g ↑(ℓ.r i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorRealization",
+      "name": "Extensions.PositiveFloorRealization.grid_channel",
+      "statement": "∀ (B r : ℚ) (k m : ℕ),\n  1 < B →\n    1 < r →\n      0 < k →\n        Extensions.PositiveFloorRealization.gridMoment k m r ≤ B →\n          B ≤ Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n            Extensions.PositiveFloorRealization.gridMoment k m r <\n                Extensions.PositiveFloorRealization.gridMoment k (m + 1) r →\n              ∃ n,\n                ∃ (_ : NeZero n),\n                  ∃ w p,\n                    (∀ (x : Unit × Fin n), Extensions.Laws.Prob (Extensions.Laws.Law.channel w x)) ∧\n                      (∀ (x : Unit × Fin n) (y : Fin n), 0 < Extensions.Laws.Law.channel w x y) ∧\n                        Extensions.Laws.Prob p ∧\n                          Extensions.Laws.capacity (Extensions.Laws.Law.channel w) = Real.log ↑B ∧\n                            Extensions.Laws.information p (Extensions.Laws.Law.channel w) =\n                                Extensions.Laws.capacity (Extensions.Laws.Law.channel w) ∧\n                              Extensions.Laws.out p (Extensions.Laws.Law.channel w) =\n                                  Extensions.Laws.Law.uniform n ∧\n                                ↑k * ↑m * Real.log ↑r ^ 2 ≤\n                                    Extensions.Prescribe.joint p (Extensions.Laws.Law.channel w) ∧\n                                  Extensions.Prescribe.joint p (Extensions.Laws.Law.channel w) ≤\n                                      ↑k * (↑m + 1) * Real.log ↑r ^ 2 ∧\n                                    ∀ (x : Unit × Fin n) (y : Fin n),\n                                      0 < p x →\n                                        Real.log ↑B -\n                                            Real.log\n                                              (Extensions.Laws.Law.channel w x y /\n                                                Extensions.Laws.out p\n                                                  (Extensions.Laws.Law.channel w) y) ≤\n                                          ↑k * Real.log ↑r"
+    }
+  ]
+}

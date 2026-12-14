@@ -26,7 +26,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P2 · `simultaneous-window-asymptotics` | available | Simultaneous windows and integrated spatial prices with the correct remainder. | The one-cut estimate or shared-loss scalar lemma does not establish a simultaneous quantum protocol. |
 | P2 · `tree-operational-limits` | available | Physical one-shot tree reduction and second/third-order costs. | Finite prefix or comparison inequalities leave the operational and limiting bridges open. |
 | P2 · `variance-extrema` | available | Sharp finite-dimension asymptotic variance bounds and matching constructions. | Classical capacity, Holevo capacity and unrestricted joint laws remain different theorem domains. |
-| P2 · `variance-realizability` | active | Rational-channel converse and sharp bounded-likelihood variance floor. | Scalar bounded-likelihood inequalities have prior literature; realizability is a separate obligation. |
+| P2 · `variance-realizability` | completed | Rational-channel converse and sharp bounded-likelihood variance floor. | Finite rational channels with explicitly rational optimal output; for the floor, rational B>1, L>log B, real optimal priors and varying finite alphabet sizes. The scalar bound is classical. Positive-capacity field prescription, irrational optimal outputs, asymptotic coding and originality assessment remain separate. |
 | P3 · `array-arithmetic-coverage` | available | Arbitrary-array sharpness and density consequences. | Check the two existing upstream builds before duplicating their completed dependencies. |
 | P3 · `conditional-logarithm-classification` | available | General algebraic Z-channel classification with explicit transcendence assumptions. | Keep the exact assumptions visible until the local classification is proved and both upstream inputs are discharged by pinned application builds. Independent upstream machine reports are separate evidence. |
 | P3 · `packing-nonleaf-extension` | handoff | Packing counts with excluded helper leaves. | The existing PR1 already contains important completed packing work; use its handoff. |
@@ -271,13 +271,15 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `all-polytopes`, `positive-floor`
 
-**Missing:** The exact rational likelihood-law classification and sharp analytic variance floor for actual channels now pass the combined replay. Rational-grid sharpness and necessary/sufficient arithmetic equality conditions remain the open part of positive-floor.
+**Missing:** The full rational likelihood-law converse, actual-channel sharp floor, rational epsilon sharpness and exact arithmetic attainment criterion passed the combined 666-declaration strict compile, audit and fresh replay. No remaining obligation within this specified target.
 
 **Acceptance:** Use actual marginals and capacity-optimal priors; state rational attainment versus infimum separately.
 
 **Depends on:** channel-capacity-endpoint
 
 **Reservation:** [2026-12-14-positive-floor](../research/tasks/2026-12-14-positive-floor.json)
+
+**Evidence:** supervision/2026-12-14/formalization-continuation/FORMALIZATION_EVIDENCE.json · docs/theorems.md · docs/formalization/PositiveFloorRealization.md · docs/formalization/PositiveFloorAttainment.md
 
 ## array-arithmetic-coverage
 
@@ -387,7 +389,6 @@ This is the complete current non-Lean claim list, including conditional results.
 
 ### Prescribing information variance at channel capacity
 
-- `positive-floor` (written): Inverting the two-point exponential moment bound gives the sharp infimum at rational exponentiated capacity among positive rational channels with rational optimal output, together with the arithmetic condition for attainment.
 - `width` (partial): The explicit bin construction and the two-sided order estimate are written. The converse uses the formal bound in terms of the smaller alphabet.
 - `comparison-laws` (conditional): The Gram representation and algebraicity of the optimal output for rational matrices are written. Uniqueness and the proposed decision procedure use the two external logarithm statements specified in the text.
 
