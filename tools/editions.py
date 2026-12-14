@@ -240,8 +240,10 @@ def packet_list(spec):
     for name in selected(spec,book["papers"]):
         item = book["papers"][name]
         record = manifest["papers"][name]
-        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],
-                            176_000 if name=="assistance" else 144_000)
+        # The graph source includes the finite helper and Schmidt proofs.
+        # The total request, input, output and spending limits are unchanged.
+        source_limit = {"assistance": 176_000, "graph": 148_000}.get(name, 144_000)
+        body = checked_text(ROOT/"notes"/(name+".tex"),record["note_sha256"],source_limit)
         modules = {}
         for file,digest in record["modules"].items():
             require(re.fullmatch(r"Extensions/[A-Za-z0-9]+\.lean",file), "Invalid formal source path")

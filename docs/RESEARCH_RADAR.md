@@ -45,7 +45,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Bell conversion and the shape of the Gaussian transition
 
-**written-proof** · Codex, quantum networks and cut fluctuations, directed by Willy Nilsson · observed 2026-12-14T03:49:41Z
+**written-proof** · Codex, quantum networks and cut fluctuations, directed by Willy Nilsson · observed 2026-12-14T03:55:49Z
 
 Which exact success probabilities and transition laws follow from collective access to a purification?
 
@@ -57,7 +57,7 @@ For arbitrary two-qubit purifications the ensemble optimum is twice the smaller 
 
 **Limits:** The quantum protocols, general two-weight criterion, Gaussian realization and the transition limits have written proofs. The general two-way high-rate success exponent is open. No human peer review is claimed.
 
-**Evidence:** The initial release had 502 declarations. Integrating main added the supervisor's proof sources. The combined 650-declaration audit and fresh local kernel replay passed, all 13 numerical records matched, and the 42-page and 50-page PDFs were checked. A hosted run and any journal decision are separate.
+**Evidence:** Combined with the supervisor's 650-declaration proof inventory. Fresh local replay, 13 numerical controls and the 42-page and 50-page PDF checks passed. The combined graph source exceeded the per-file reviewer bound. Adjusting that file reader alone restored all 15 reviewer tests. No publication is implied.
 
 **Build scope:** Root Extensions project. The separate entropy-fluctuation verification is unchanged.
 
