@@ -1,12 +1,12 @@
 # What can observers infer about Bell extraction?
 
-**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and small exact tests. Its novelty and the full proof await independent review.
+**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and exact tests. Lean checks the normalized matrix-rank bound separately. Its novelty and the full proof await independent review.
 
 ## The claim to test
 
 Two laboratories receive a known pure source and want a maximally entangled vector of their full local dimension. There are $h$ separate helpers. In a different experiment an observer gets $k$ identical preparations with unknown local bases held fixed across the preparations. All collective measurements are allowed.
 
-Fix any finite $k$. One source can work with certainty. Another can have the same eigenvalues across **every** cut, agree on **every** such $k$-copy observation, and approach the following worst possible squared fidelities.
+Fix any finite $k$. One source can deliver the full Bell state with certainty. Another can have the same eigenvalues across **every** cut, agree on **every** such $k$-copy observation, and approach the following worst possible squared fidelities.
 
 | Separate helpers | Infimum for the second source |
 | ---: | ---: |
@@ -22,7 +22,7 @@ The guarantee holds even if every outcome counts. The examples approach it even 
 - Section 7 is small. Each terminal has dimension 8 and there is a three-dimensional helper. The first three orders agree. The fourth order separates the pair. One gives the exact target every time. The other cannot exceed $7/8$ even with postselection.
 - Sections 4–6 contain the most delicate inference. Bell factors amplify some permutation moments but leave a whole family unchanged. Exterior multiplication and anticommuting matrices control those remaining moments. Two finite interpolations give exact agreement. Check the order in which the large integers are chosen, including clearing denominators.
 - Section 2 gives the lower bound and a version for small errors without assuming one common truncation of incompatible cuts.
-- Section 3 sharpens the single-helper guarantee using the rank of the helper marginal. Section 8 limits how long a gap can stay hidden with fixed helper ranks. Section 9 applies the same argument to the ratio of noncommutative and ordinary matrix rank.
+- Section 3 sharpens the guarantee by using the ranks of the helpers’ marginal states. Section 8 limits how long a gap can stay hidden with fixed ranks and gives an extra guarantee at three copies. Section 9 applies the same argument to the ratio of noncommutative and ordinary matrix rank.
 
 The work extends the questions in [graph entropy](../../notes/graph.tex) and [separate helpers](../../notes/assistance.tex). The underlying results on stochastic rank, local invariants, operator spaces and matrix blow-ups have their own authors. The references and the division of contributions appear in the proof. Neither an established priority claim nor an independent human review is implied.
 
@@ -34,7 +34,7 @@ From this directory, in Python 3.11 or later, run
 python3 -I -S -B check.py
 ```
 
-This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. It does not construct the full general pair in memory. An executable test at fixed order cannot replace the proof for all orders.
+This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. It evaluates the general construction one invariant at a time. An executable test at fixed order cannot replace the proof for all orders.
 
 The PDF can be rebuilt with Tectonic and its standard TeX bundle from this directory. The supplied PDF is a working document outside the project's registered manuscript set. No article has been submitted from this work.
 
@@ -43,3 +43,19 @@ tectonic --untrusted --keep-logs observation.tex
 ```
 
 Research directed by Willy Nilsson, with mathematical development by ChatGPT/Codex and Claude Fable 5.2. The work is part of the task [on observation thresholds](../tasks/2026-12-14-observation-thresholds.json).
+
+## What Lean checks
+
+[ObservationRank.lean](Extensions/ObservationRank.lean) treats an arbitrary finite tuple of square complex matrices, with both matrix sums of squares equal to the identity. If every scalar linear combination has rank at most $r$ in dimension $n$ and the tuple has $m$ generators, it proves
+
+$$n(m+1)\le 2mr.$$
+
+The proof uses the actual Hermitian spectrum and a finite fourth-moment calculation on fourth roots of unity and the individual generators. It takes no moment inequality as an assumption. The generic division algebra step, scaling to a normalized tuple, the quantum protocol, the interpolation argument and the main sharp infimum remain written proofs.
+
+The [separate check](../../.github/workflows/observation-thresholds.yml) uses the repository's locked toolchain. From the repository root with its mathlib cache available, run
+
+```sh
+lake env bash research/observation-thresholds/lean.sh
+```
+
+This compiles with warnings treated as errors, checks the two axiom reports and runs a fresh kernel replay. The module stays isolated from the registered release audit.

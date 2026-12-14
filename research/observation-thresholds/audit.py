@@ -1,0 +1,30 @@
+"""Verify the explicit Lean audit results on the named research theorems."""
+import re
+import sys
+from pathlib import Path
+
+TARGETS = {
+    "ObservationRank": {"rank_trace_bound", "balanced_rank"},
+}
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def audit(module, text):
+    required = {f"Extensions.{module}.{x}" for x in TARGETS[module]}
+    seen = set()
+    for name, items in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", text):
+        axioms = set(x.strip() for x in items.split(",") if x.strip())
+        if not axioms <= ALLOWED or name in seen:
+            raise ValueError(f"{name} has unexpected dependencies or was duplicated")
+        seen.add(name)
+    for name in re.findall(r"'([^']+)' does not depend on any axioms", text):
+        if name in seen:
+            raise ValueError(f"Duplicated result for {name}")
+        seen.add(name)
+    if required != seen:
+        raise ValueError(f"Unexpected or missing audit result {required ^ seen}")
+    return sorted(seen)
+
+
+if __name__ == "__main__":
+    print("Axiom audit passed for", *audit(sys.argv[1], Path(sys.argv[2]).read_text(encoding="utf-8")))

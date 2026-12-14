@@ -207,13 +207,15 @@ the first source has $F\ge 2^{-h}(1-3^h\delta)_+^3$.
 \end{theorem}
 
 \begin{proof}
-Use independent circular complex vectors $g_i$ on the helpers, with second
-and fourth moments of standard complex Gaussians. The effects $g_i g_i^*$
+Use independent complex vectors $g_i$ on the helpers with the balanced
+second and fourth moments of standard circular complex Gaussians. The effects $g_i g_i^*$
 weighted by their probabilities sum to the identity. Finite support suffices.
 For each coordinate take zero with probability $1/2$ and otherwise $\sqrt2$
 times a uniform fourth root of unity, independently. The second moment is one,
 the fourth absolute moment two and the second nonconjugated moment zero.
-Thus the two conjugate pairings give exactly the required fourth moments.
+Thus the two conjugate pairings give the required fourth moments with two
+conjugated and two unconjugated entries. No equality of unbalanced
+fourth moments is required.
 
 Contract the helpers with $\bra{g_i}$, treating probabilities as the reference
 measure. Let $W$ be the unnormalized positive matrix on $A$ after tracing $B$.
@@ -299,78 +301,96 @@ tolerance allows $K$ proportional to $1/a$ at fixed $h$ if the excesses
 are sufficiently small. A deterministic exact output does not follow
 from this estimate.
 
-\section{One helper of specified rank}\label{tilt}
+\section{A sharper guarantee at fixed helper dimensions}\label{tilt}
 
-A state $\rho$ on two $d$-dimensional spaces is called bistochastic here if
-both marginals equal $\Id/d$. Equivalently it is the normalized Choi state
-of a unital trace-preserving channel. Call it mixed unitary if it is a
-convex combination of maximally entangled projectors. For a purification,
-an ensemble decomposition is obtained by a helper measurement \cite{hjw}.
-Thus a mixed-unitary state permits a deterministic conversion with terminal
-unitaries. This is the environment-assisted correction setting of
-\cite{greg}. The next bound applies to all bistochastic states.
+Write $m_i$ for the rank of the marginal of helper $i$. Restrict the
+local Hilbert spaces to those supports. A refinement suggested by GPT-6.3
+Astra gives a short proof of a stronger result with ordinary local bases.
 
-\begin{theorem}\label{finer}
+\begin{theorem}\label{sphere}
+For arbitrary pure sources in this model,
+\[
+               F\ge\frac{\prod_i(1+1/m_i)}
+                              {D\sum_S\tr\rho_S^2}.
+\]
+In particular, when all separating cuts have largest weight at most
+$1/D$, we have
+\begin{equation}\label{floor}
+      F\ge \lambda,\qquad
+      \lambda=\prod_{i=1}^h\frac{m_i+1}{2m_i}.
+\end{equation}
+One orthonormal measurement basis per helper followed by conditioned
+terminal unitaries suffices.
+\end{theorem}
+
+\begin{proof}
+Choose the helper bases independently with Haar measure. When averaging
+over both the bases and their outcomes counted uniformly, the corresponding
+basis vectors $v_i$ are independent uniform unit vectors. Put
+$g_i=\sqrt{m_i}\,v_i$. As in Section~\ref{lowersec}, the squared norm
+of the contraction supplies the actual outcome probability relative to
+the uniform weights. For the uncentered second moment one has
+\[
+           \E[(g_i g_i^*)^{\otimes2}]
+               =\frac{m_i}{m_i+1}(\Id+\mathrm{Swap}) .
+\]
+This follows by invariance on the symmetric subspace and taking traces.
+In the expression for $\E\tr(W^2)$ expand the product of these sums.
+The term with swaps on $S$ also swaps $A$ by the trace. It gives the
+purity of $\rho_S$. Hence
+\[
+          \E\tr(W^2)=\left(\prod_i\frac{m_i}{m_i+1}\right)
+                             \sum_S\tr(\rho_S^2).
+\]
+Since $\E\tr W=1$, the same H\"older and Jensen inequalities as before
+give the result in expectation. Choose one set of bases attaining at
+least the average. The last claim follows from $\tr(\rho_S^2)\le1/D$.
+\end{proof}
+
+A state $\rho$ on two $d$-dimensional spaces is called bistochastic here
+if both marginals equal $\Id/d$. Equivalently it is the normalized Choi
+state of a unital trace-preserving channel. Call it mixed unitary if it
+is a convex combination of maximally entangled projectors. For a
+purification, an ensemble decomposition is obtained by a helper
+measurement \cite{hjw}. Thus a mixed-unitary state permits a deterministic
+conversion with terminal unitaries. This is the environment-assisted
+correction setting of \cite{greg}.
+
+\begin{corollary}\label{finer}
 If $\rho$ is bistochastic of rank $m$ and the single helper purifies it, then
 \[
            F\ \ge\ \frac{m+1}{2m}.
 \]
-A measurement by the helper and terminal unitaries suffice. The bound is
-attained even against postselection for every odd $m$ in suitable dimensions.
-\end{theorem}
-
+The bound is attained even against postselection for every odd $m$ in
+suitable dimensions. For any list of odd helper ranks, products of those
+examples attain \eqref{floor} when no moment matching is imposed.
+\end{corollary}
 \begin{proof}
-Write $\rho=\sum_i\ket{\vv{A_i}}\bra{\vv{A_i}}$ with the $m$ matrices
-orthogonal and $p_i=\|A_i\|_{\hs}^2>0$. Thus
-$\sum_i A_i^* A_i=\sum_i A_i A_i^*=\Id/d$.
-Choose $c>0$ and $r_i>0$ with
-\[
- r_i(1+r_i)=c p_i,\qquad \sum_i r_i=1 .
-\]
-The sum of the positive roots increases continuously from zero to infinity.
-In particular $c=1+\sum r_i^2$. Put $B_i=\sqrt{c/(1+r_i)}\,A_i$, so
-$\|B_i\|_{\hs}^2=r_i$. For a standard circular complex Gaussian $g$ in
-$\C^m$ set $B=\sum g_i B_i$, $w=\tr BB^*$. Orthogonality gives
-$w=\sum_i r_i |g_i|^2$. Use the unit vectors $\vv{B}/\sqrt w$
-with probability density $w^2/c$ relative to the Gaussian. This is an
-ensemble of $\rho$ because
-\[
- \E w\ket{\vv B}\bra{\vv B}
- =\sum_i(1+r_i)\ket{\vv{B_i}}\bra{\vv{B_i}}=c\rho .
-\]
-The mean marginal purity in this ensemble is
-\[
- \frac{\E\tr\big[(BB^*)^2\big]}{c}
- = \frac{\tr[(\sum_i B_i B_i^*)^2]+\tr[(\sum_i B_i^*B_i)^2]}{c}.
-\]
-To bound the first term put $E_i=d A_i A_i^*$. These positive operators
-sum to $\Id$. The inequality
-$(\sum_i a_i E_i)^2\le\sum_i a_i^2 E_i$ for real $a_i$ follows by
-compressing a diagonal operator by the isometry $v\mapsto(E_i^{1/2}v)_i$.
-Consequently
-\[
- \tr\left[\left(\sum_i B_i B_i^*\right)^2\right]
- \le \frac{c^2}{d}\sum_i\frac{p_i}{(1+r_i)^2}
- =\frac c d\sum_i\frac{r_i}{1+r_i}\le\frac c d\,\frac m{m+1}.
-\]
-The same proof applies to the other term. The expected purity is therefore
-at most $2m/[d(m+1)]$. A normalized branch with marginal purity $u$ has
-aligned fidelity at least $1/(du)$ by the H\"older inequality used above.
-Jensen gives the result. A finite ensemble with the same density matrix and
-mean purity exists by the convex hull theorem applied to pure projectors
-with their purity coordinate, a compact set. The examples below prove
-attainment.
+The two relevant purities are $1/d$, by purity of the source and the
+two marginals. See Section~\ref{exterior} for the examples. Their
+products have multiplicative $F_*$ by the product-contraction formula
+and all separating cuts flat, with largest weight $1/D$.
 \end{proof}
 
 \subsection{What equality requires}\label{rigid}
 
 Suppose the optimal unconditional fidelity equals the bound.
-Equality in the strict concavity of $r/(1+r)$ forces $p_i=r_i=1/m$.
-Jensen forces constant marginal purity and equality in H\"older forces
-equal nonzero singular values. Thus, writing $q=d(m+1)/(2m)$, every
+Write
+$\rho=\sum_i\ket{\vv{A_i}}\bra{\vv{A_i}}$
+with $m$ Hilbert--Schmidt orthogonal matrices of squared norms $p_i>0$.
+Equality in the spherical proof forces equality in Jensen, so
+$\tr\sqrt W$ is constant over directions almost surely. Equality in
+H\"older forces every positive eigenvalue of $W$ across all directions
+to have the same value $2m/[d(m+1)]$ almost surely. Indeed the
+nonnegative functions $\sqrt{x}$ and $x^2$ in H\"older must be
+proportional on the product of the sphere and the eigenvalue index.
+The ratio of the first two trace moments fixes the common positive
+eigenvalue. Consequently the rank is constant and $\tr W=1$
+almost surely. By continuity this trace is constant on the sphere and
+$p_i=1/m$. Thus, writing $q=d(m+1)/(2m)$, every
 nonzero matrix in the span has rank $q$ and flat nonzero squared
 Schmidt spectrum after normalization. These identities hold first
-almost everywhere for the Gaussian with the indicated density. They
+almost everywhere for the spherical distribution. They
 extend by continuity on the unit sphere, since the nonzero orthogonal
 slices are linearly independent. In particular $q$ is integral. With
 $V_i=\sqrt{m q}\,A_i$ and $V(z)=\sum z_i V_i$ this is
@@ -567,8 +587,15 @@ pairings visits the ket labels in cycles of $\tau^{-1}\sigma$ or its
 inverse. When there is one cycle, $d^{j-1} I_{\sigma,\tau}$ is a sum
 over $i_1,\ldots,i_j\in[m]$ of \emph{normalized} traces of alternating
 words of length $2j$ in $K$ and $K^*$. Each slot label occurs once in
-a ket and once in a bra. This description also follows by expanding the
-two permutation matrices entry by entry.
+a ket and once in a bra. Explicitly the full contraction is
+\[
+ I_{\sigma,\tau}=d^{-j}\sum_{i_1,\ldots,i_j}
+  \prod_{R\in\mathrm{cycles}(\sigma^{-1}\tau)}
+     \tr\left(\prod_{a\in R}^{\mathrm{cyclic}}
+                 K_{i_a}K^*_{i_{\tau(a)}}\right).
+\]
+Indeed the column index of ket slot $a$ leads to bra slot $\tau(a)$,
+whose row index leads to ket slot $\sigma^{-1}\tau(a)$.
 
 Partition the $j$ slots by equality of generator indices. A partition
 with $q$ blocks has $(m)_q=m(m-1)\cdots(m-q+1)$ assignments. In the
@@ -960,6 +987,103 @@ $\frac12\exp(t\sqrt a/2)$ on this ball. The Haar average agrees for
 the same reason as before. This gives \eqref{avdetect}.
 \end{proof}
 
+
+\subsection{How agreement at three copies changes the guarantee}\label{third}
+
+The unrestricted bound \eqref{floor} has a quantitative improvement for
+\emph{every fixed list of helper ranks} once three copies agree. The
+cubic residual and its use to transfer information between the sources
+were suggested by GPT-6.3 Astra. Below we average that residual against
+the full resolution of Lemma~\ref{resolve} to improve the dimension factor.
+
+\begin{theorem}\label{thirdthm}
+Under the hypotheses of Theorem~\ref{main} with $k\ge3$, put
+$c=1/\lambda$, $M=\prod_i m_i$ and
+$B_2=\prod_i\binom{m_i+2}{2}$. Then
+\[
+           F(\phi)\ge \lambda+
+                     \frac{(1-\lambda)^2}{4 B_2(M+c)}.
+\]
+For a single helper the additive term has order $m^{-3}$ as $m$ grows.
+\end{theorem}
+
+\begin{proof}
+Use independent Haar unit vectors at the helpers, with product $v$.
+Let $Y=\sqrt{DM}\,B(v)$, $H=YY^*$, $\tau=\tr/D$,
+$w=\tau(H)$ and $z=\tau(\sqrt H)$. These weights use a different
+normalization from \eqref{lip}. For both sources,
+\[
+   0\le H\le M\Id,\qquad \E w=1,\qquad \E\tau(H^2)\le c
+\]
+by Theorem~\ref{sphere}. On $\phi$ write $\Delta=\E z^2-1/c\ge0$.
+This average fidelity is achievable or bettered by a fixed choice of
+bases. Also $\E z\ge 1/\sqrt c$ by H\"older. For
+$p(t)=t(t-\sqrt c)^2(t+2\sqrt c)=t^4-3ct^2+2c^{3/2}t$ we have
+\[
+ \E\tau p(\sqrt H)\le c^2\Delta,\qquad
+ \E(z-1/\sqrt c)^2\le\Delta .
+\]
+For the first inequality use
+$\E z\le\sqrt{1/c+\Delta}\le1/\sqrt c+\sqrt c\,\Delta/2$.
+Since $(t^2-\sqrt c\,t)^2\le p(t)$, the triangle inequality in
+$L^2$ gives $\|w-1\|_2\le(c+\sqrt c)\sqrt\Delta$.
+Moreover $t^2(t^2-c)^2\le(M+c)p(t)$ for $0\le t\le\sqrt M$.
+Therefore the matrix $R=(H-c\Id)Y$ satisfies
+\[
+             \E\tau(RR^*)\le(M+c)c^2\Delta .
+\]
+The two quantities $\E(w-1)^2$ and $\E\tau(RR^*)$ are expectations
+of invariant polynomials using at most three copies of the projector.
+They agree for $\phi$ and $\psi$, so these same estimates hold on
+$\psi$.
+
+We detail the change of distribution. On $\psi$ let $\mu$ give
+$v_\nu$ probability $a_\nu/M$ in the resolution of
+Lemma~\ref{resolve}. Thus $\E_\mu vv^*=\Id/M$.
+For any scalar or Hilbert-space-valued polynomial $f$ homogeneous of
+bidegree $(b,1)$ or $(1,b)$ in \emph{each} helper vector, with
+$b\in\{1,2\}$,
+\begin{equation}\label{designcompare}
+   \E_\mu\|f(v)\|^2\le B_b\,\E\|f(v)\|^2,\qquad
+       B_b=\prod_i \binom{m_i+b}{b}.
+\end{equation}
+To verify this represent $f$ as a linear map on the product of the
+feature vectors $u^{\otimes b}\otimes\bar u$, or their conjugates.
+The second moment matrix under $\mu$ is bounded by $\Id/M$: retain
+one copy per site and bound the remaining unit-vector projectors by
+identities, choosing the retained copies consistently. Under Haar
+measure at a site of dimension $m$, the feature second moment on
+$\operatorname{Sym}^b\C^m\otimes\overline{\C^m}$ is bounded below by
+\[
+           \frac{b!}{m(m+1)\cdots(m+b)}\,\Id .
+\]
+Indeed the Haar moment of order $b+1$ is the sum of permutations divided
+by the rising factorial, by unitary invariance on the symmetric subspace.
+Transpose the final factor. The $b!$ permutations fixing it act as
+identities on this compression. Every other permutation is the swap of
+that factor with one of the first $b$, times permutations on the first
+$b$ on the left and right. Those permutations disappear under symmetric
+compression and the partially transposed swap is positive, being a
+multiple of a Bell projector. Multiplication over sites and contraction
+with the coefficient map prove \eqref{designcompare}.
+
+The polynomial $w-1$ uses $b=1$ after multiplying the constant by the
+squared norms. Similarly $R$ uses $b=2$, homogenizing its linear term.
+On the resolving vectors $H=w\Id$, including the zero outcomes, and
+$\E_\mu w=1$. Thus
+\begin{align*}
+ c-1
+    &=\E_\mu [w(c-w)]+\E_\mu(w-1)^2\\
+    &\le \sqrt{\E_\mu w(w-c)^2}+\E_\mu(w-1)^2\\
+    &\le c\sqrt{B_2(M+c)\Delta}
+               +B_1(c+\sqrt c)^2\Delta .
+\end{align*}
+For $c=1$ the result holds already. Otherwise at least one summand is
+at least $(c-1)/2$. The first case gives the displayed bound directly.
+The second gives it as well since $B_1\le B_2$, $1\le c\le M$, and
+$(c+\sqrt c)^2\le4c^2$. Finally $F(\phi)\ge1/c+\Delta$.
+\end{proof}
+
 \section{A consequence for matrix rank}\label{algebra}
 
 Consider a nonzero complex matrix space spanned by $m$ matrices
@@ -1021,7 +1145,19 @@ Equality forces $m'=m$ and the structure in Section~\ref{rigid}.
 In particular the $K_i$ are orthogonal with the same norm since the
 nonzero spectrum of the state is flat and there are exactly $m$
 vectors. The exterior tuple for odd $m$ has full noncommutative rank
-\cite[Section 4]{derksen} and the stated scalar rank, proving sharpness.
+\cite[Section 4]{derksen} and the stated scalar rank. For completeness
+here is a direct witness suggested by GPT-6.3 Astra. Substitute the
+Clifford $\Gamma_i$ for the variables. On the auxiliary space over a
+subset $S$ change basis by the increasing product $\Gamma_S$.
+On an edge inserting $i$, moving $\Gamma_i$ through the earlier
+generators contributes precisely the wedge sign, canceling the sign
+of the matrix entry. Thus the blow-up is equivalent to the unsigned
+inclusion matrix of the middle two levels tensored with an identity.
+For the unsigned raising map $U$ on all subsets, $U^*U-UU^*$ acts on
+level $l$ by $(m-2l)\Id$. Entries exchanging two elements cancel, and
+the diagonal counts additions minus deletions. At $l=(m-1)/2$ this
+is the identity, so the middle raising map is injective and square.
+This proves sharpness.
 \end{proof}
 
 The numerical rank bound has a shorter proof once the limiting tuple is
@@ -1117,15 +1253,24 @@ collaborated on the motivating problem of path networks, emphasizing
 the distinction between exact equality and reliable discrimination,
 the irrelevance of the helper frame in the single-helper test, and
 a repeated-block obstruction at fixed error. These were important
-precursors of the question addressed here. The underlying operating
+precursors of the question addressed here. GPT-6.3 Astra read the initial proof,
+identified the balanced-moment qualification, proposed the spherical
+improvement and the cubic residual in Section~\ref{third}, and gave the
+Clifford proof of the blow-up witness. The resolution average and its
+sharper constant in Section~\ref{third} were developed by ChatGPT/Codex. The underlying operating
 model also appears in the project's \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} manuscripts.
 
 The file \texttt{check.py} contains reproducible exact checks. These include
 direct small density contractions, checks of the Clifford and exterior
 relations, interpolation on every connected permutation pair through
-five copies having $c=1$, and the explicit $8,8,3$ pair. The algebraic
-proofs for arbitrary dimensions are written arguments. A computational
+five copies having $c=1$, and the explicit $8,8,3$ pair. Lean 4 checks the generator bound for arbitrary complex square
+matrix tuples with the two normalization identities. The file
+\texttt{Extensions/ObservationRank.lean} proves the singular-spectrum
+bound and replaces the Gaussian moments by a finite phase calculation.
+The passage to a maximal noncommutative square subtuple, its scaling,
+the full fidelity analysis and the indistinguishability construction
+are written arguments. A computational
 check of small instances, verification of individual lemmas, or review
 by a second model does not certify the full proof. No independent human
 review is claimed.
