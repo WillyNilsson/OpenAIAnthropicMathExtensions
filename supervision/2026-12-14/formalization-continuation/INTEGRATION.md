@@ -1,5 +1,12 @@
 # Rational realization and resource-transfer continuation
 
+## Published proof source
+
+[b93176a77a76f0a52ed78c1bb05bb43e1f081ba7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7)
+reproduces the entire tested local source tree. The archived logs retain their
+original local source identifiers; the receipt proves equality of the exact
+proof inputs. Hosted checks remain the separate merge gate.
+
 ## Result and scope
 
 The root proof union passes strict compilation, recursive compiled type/axiom

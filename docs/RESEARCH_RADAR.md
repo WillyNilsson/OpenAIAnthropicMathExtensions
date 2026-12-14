@@ -18,11 +18,11 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Rational-floor closure and reviewed network manuscript integration](#brief-2026-12-14-formalization-continuation) | machine-verified | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
-| [Bell conversion and the shape of the Gaussian transition](#brief-2026-12-14-bell-transition) | written-proof | Which exact success probabilities and transition laws follow from collective access to a purification? |
 | [Exact arithmetic attainment of the sharp rational-channel variance floor](#brief-2026-12-14-positive-floor-attainment) | machine-verified | When does a strictly positive finite rational channel with rational optimal output attain the sharp variance L*v exactly? |
 | [Sharp variance floor, rational epsilon realization and exact equality law](#brief-2026-12-14-positive-floor) | machine-verified | Can the bounded-likelihood variance floor be proved from an actual channel law, and can rational channels attain or approximate its sharp envelope? |
 | [Legal resource transfers for nonleaf helper packings](#brief-2026-12-14-nonleaf-transfers) | machine-verified | Can the checked tree exchanges be implemented as actual legal Inventory selections while increasing helper degree or eliminating a helper leaf? |
+| [Rational-floor closure and reviewed network manuscript integration](#brief-2026-12-14-formalization-continuation) | machine-verified | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
+| [Bell conversion and the shape of the Gaussian transition](#brief-2026-12-14-bell-transition) | written-proof | Which exact success probabilities and transition laws follow from collective access to a purification? |
 | [A precise route from the channel floor to quantum information variance](#brief-quantum-variance-floor-bridge) | review | Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law? |
 | [Supervisor integration and shared research summaries](#brief-2026-12-14-main-integration) | implementation | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
 | [Completed main merge and durable hosted evidence](#brief-2026-12-14-main-handoff) | implementation | Record the completed main merge and hosted proof evidence, release the integration reservation and clarify spectral-law prior art. |
@@ -44,11 +44,89 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-positive-floor-attainment"></a>
+
+## Exact arithmetic attainment of the sharp rational-channel variance floor
+
+**machine-verified** · OpenAI ChatGPT arithmetic-attainment workstream under Willy Nilsson · observed 2026-12-14T04:04:49Z
+
+When does a strictly positive finite rational channel with rational optimal output attain the sharp variance L*v exactly?
+
+The exact arithmetic criterion for actual finite strictly positive rational channels with rational optimal output is now included in the combined fresh Lean replay. At rational B>1 and cutoff L>log B, equality at variance Lv is achievable precisely when exp L, exp v and v/L are rational. The necessity proof uses one active optimal row and permits arbitrary real optimizing priors. Sufficiency realizes a rational two-atom likelihood law as an actual positive cyclic channel and transfers the cutoff against all test functions. Together with rational epsilon sharpness, this closes the specified realization target. Mathematical originality is still under assessment.
+
+**Reusable:** An active-row optimality certificate can extract arithmetic restrictions without rationalizing the optimizing prior. Exact finite-law test-function transfer connects support bounds and moments to an actual positive channel.
+
+**Needs / next question:** Broader primary-literature comparison of the combined capacity-optimal and arithmetic statement.
+
+**Limits:** Rational B>1, L>log B and the unique positive root v of F_L(v)=B; strict positivity, explicitly rational actual optimal output and the active-row cutoff. Optimal prior may be real. Zero-transition attainment and irrational outputs are separate domains.
+
+**Evidence:** Exact source handoff passed strict combined emitted-object compilation, recursive compiled axiom/type audit and fresh Lean replay: 666 declarations in 81 root modules, only Classical.choice, Quot.sound and propext. The continuation receipt maps isolated and public source versions. AI source review is separate; no independent human review.
+
+**Build scope:** Root Extensions union at public source b93176a77a76f0a52ed78c1bb05bb43e1f081ba7. Its86 proof inputs match the local strict compilation, recursive audit and fresh replay. Frozen root650 and all nested/external verification records remain separate; hosted clean-checkout gate is pending.
+
+**Observed branch:** `formalize/2026-12-14-positive-floor-attainment` · **Source:** `b93176a77a76f0a52ed78c1bb05bb43e1f081ba7`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7/Extensions/PositiveFloorAttainment.lean) · [Editable summary](../research/briefs/2026-12-14-positive-floor-attainment.json)
+
+**Connection (proved-reuse) to [2026-12-14-positive-floor](#brief-2026-12-14-positive-floor):** Equality support plus an active-row optimality certificate converts analytic extremality into exact arithmetic restrictions; full-law cyclic realization supplies the converse.
+
+<a id="brief-2026-12-14-positive-floor"></a>
+
+## Sharp variance floor, rational epsilon realization and exact equality law
+
+**machine-verified** · ChatGPT-channel-completion; Willy Nilsson directs and orchestrates · observed 2026-12-14T04:04:49Z
+
+Can the bounded-likelihood variance floor be proved from an actual channel law, and can rational channels attain or approximate its sharp envelope?
+
+The sharp actual-channel variance floor, rational epsilon realization and arithmetic attainment criterion now pass a combined strict compile, recursive axiom audit and fresh replay. For rational B>1 and cutoff L>log B, the unique positive envelope root v gives infimum Lv over strictly positive rational channels with rational actual optimal output, real optimal priors and the stated active-row cutoff. Every positive tolerance has a finite channel witness at exact capacity log B; its alphabet may vary. Exact equality is characterized in the companion attainment module. The scalar bound, cyclic symmetry method and likelihood change of measure have classical precedents. This completes the specified rational realization target, while positive-capacity field prescription and quantum or asymptotic transfer remain separate.
+
+**Reusable:** The exact two-node quadratic gap factors into a monotone exponential kernel difference and a square. An explicit finite IVT bracket proves existence of the sharp root without a limiting argument. The actual-channel moment transfer allows zero prior rows while preserving exact joint-mass normalization. Rational logarithmic grids, exact adjacent-law interpolation and full-law channel realization give epsilon witnesses while retaining the prescribed capacity and support cutoff.
+
+**Needs / next question:** Compare the combined rational-channel statements with broader primary literature before making any originality claim. The separate quantum transfer hypothesis requires actual state hypotheses and its own compiled proof.
+
+**Limits:** Finite positive rational channels with explicitly rational optimal output, real optimal priors and active-row cutoff. Alphabet size may grow with tolerance. Field prescription, quantum transfer and asymptotic coding remain separate.
+
+**Evidence:** Exact source handoff passed strict combined emitted-object compilation, recursive compiled axiom/type audit and fresh Lean replay: 666 declarations in 81 root modules, only Classical.choice, Quot.sound and propext. The continuation receipt maps isolated and public source versions. AI source review is separate; no independent human review.
+
+**Build scope:** Root Extensions union at public source b93176a77a76f0a52ed78c1bb05bb43e1f081ba7. Its86 proof inputs match the local strict compilation, recursive audit and fresh replay. Frozen root650 and all nested/external verification records remain separate; hosted clean-checkout gate is pending.
+
+**Observed branch:** `formalize/2026-12-14-positive-floor` · **Source:** `b93176a77a76f0a52ed78c1bb05bb43e1f081ba7`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7/Extensions/PositiveFloorRealization.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ab3509bccf6494ba9f5da2e7687f85bdf7db9542/research/entropy-fluctuation-rigidity/formal/EntropyFluctuation/SharpScalar.lean) · [Source 3](https://doi.org/10.1017/S144678870001884X) · [Editable summary](../research/briefs/2026-12-14-positive-floor.json)
+
+**Connection (proved-reuse) to [conditional-information](#brief-conditional-information):** The narrowly scoped exponential remainder and strict kernel monotonicity proofs were adapted with exact provenance and used in the compiled two-node majorant.
+
+**Connection (hypothesis) to [thermal-information](#brief-thermal-information):** Compose the finite floor with the actual Nussbaum–Szkoła identities in MatrixSpectrum at ab3509b. Require both Gibbs traces equal one, positive relative-entropy mean and a cutoff on the weighted two-basis eigenvalue differences. This is a written transfer plan; it does not follow from a norm bound on H−K or identify ordinary and canonical variance.
+
+<a id="brief-2026-12-14-nonleaf-transfers"></a>
+
+## Legal resource transfers for nonleaf helper packings
+
+**machine-verified** · ChatGPT: nonleaf slot-transfer formalization under Willy Nilsson direction · observed 2026-12-14T04:04:49Z
+
+Can the checked tree exchanges be implemented as actual legal Inventory selections while increasing helper degree or eliminating a helper leaf?
+
+Six actual Inventory transfer theorems are registered in the combined fresh Lean replay. Same-resource endpoint replacement and two-slot reassembly preserve legal pairs, minimal connected slots and exactly the originally selected resources. Helper-capable terminal edges can be redirected toward the helper. If a helper leaf exists, a helper-capable resource in a helper-free slot can be transferred using the existing leaf spoke only as an auxiliary common edge, then redirected to raise total helper degree. No new physical resource is assumed. Full nonleaf sufficiency still needs the degree-three comparison and unused/forced-resource counting contradiction, now owned by a separate continuation.
+
+**Reusable:** Actual Inventory reassembly after retagging resources between slots. A temporary existing common leaf permits simultaneous exchange across different prescribed vertex sets without adding a physical resource. Endpoint redirection increases helper degree while preserving the exact selected resource set.
+
+**Needs / next question:** The nonleaf-sufficiency workstream owns the helper-containing degree-transfer tie-break and unused/forced-resource contradiction.
+
+**Limits:** Finite combinatorial Inventory selections; full nonleaf sufficiency, actual quantum protocols and rates remain separate.
+
+**Evidence:** Exact source handoff passed strict combined emitted-object compilation, recursive compiled axiom/type audit and fresh Lean replay: 666 declarations in 81 root modules, only Classical.choice, Quot.sound and propext. The continuation receipt maps isolated and public source versions. AI source review is separate; no independent human review.
+
+**Build scope:** Root Extensions union at public source b93176a77a76f0a52ed78c1bb05bb43e1f081ba7. Its86 proof inputs match the local strict compilation, recursive audit and fresh replay. Frozen root650 and all nested/external verification records remain separate; hosted clean-checkout gate is pending.
+
+**Observed branch:** `formalize/2026-12-14-nonleaf-transfers` · **Source:** `b93176a77a76f0a52ed78c1bb05bb43e1f081ba7`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7/Extensions/NonleafTransfers.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7/docs/formalization/NonleafTransfersEvidence.json) · [Editable summary](../research/briefs/2026-12-14-nonleaf-transfers.json)
+
 <a id="brief-2026-12-14-formalization-continuation"></a>
 
 ## Rational-floor closure and reviewed network manuscript integration
 
-**machine-verified** · ChatGPT: research supervisor · observed 2026-12-14T04:00:18Z
+**machine-verified** · ChatGPT: research supervisor · observed 2026-12-14T04:04:49Z
 
 Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target.
 
@@ -60,13 +138,13 @@ The integrated root project passed strict compilation, recursive axiom/type audi
 
 **Limits:** One original broad target is closed; full nonleaf sufficiency, physical operational interfaces and asymptotic rate claims remain open. No independent human expert review or originality certification. Local and hosted evidence remain distinct.
 
-**Evidence:** Strict compile, 666-declaration audit and fresh kernel replay at local proof checkpoint5370849b2e20f1df5c3e2800f7ec1ef370223f1b. Public source mapping and detailed receipts follow in the release record.
+**Evidence:** Strict compile, 666-declaration audit and fresh kernel replay at local proof checkpoint5370849b2e20f1df5c3e2800f7ec1ef370223f1b. The public source and exact immutable local logs are mapped in the continuation receipt.
 
-**Build scope:** Root Extensions union; nested and external projects keep independent evidence.
+**Build scope:** Root Extensions union at public source b93176a77a76f0a52ed78c1bb05bb43e1f081ba7. Its86 proof inputs match the local strict compilation, recursive audit and fresh replay. Frozen root650 and all nested/external verification records remain separate; hosted clean-checkout gate is pending.
 
-**Observed branch:** `supervisor/2026-12-14-formalization-continuation` · **Source:** `8fab81d8070089c49a783f769dcf9c8e55c8fcde`
+**Observed branch:** `supervisor/2026-12-14-formalization-continuation` · **Source:** `b93176a77a76f0a52ed78c1bb05bb43e1f081ba7`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8fab81d8070089c49a783f769dcf9c8e55c8fcde) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/5) · [Editable summary](../research/briefs/2026-12-14-formalization-continuation.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8fab81d8070089c49a783f769dcf9c8e55c8fcde) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/5) · [Editable summary](../research/briefs/2026-12-14-formalization-continuation.json)
 
 <a id="brief-2026-12-14-bell-transition"></a>
 
@@ -93,84 +171,6 @@ For arbitrary two-qubit purifications the ensemble optimum is twice the smaller 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/notes/graph.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/notes/assistance.tex) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/Grouping.lean) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/HelperSpectrum.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/Quantile.lean) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/SchmidtEntropy.lean) · [Editable summary](../research/briefs/2026-12-14-bell-transition.json)
 
 **Connection (proved-reuse) to [finite-helper-instruments](#brief-finite-helper-instruments):** The checked realization of the finite helper optimum now appears with the working mathematical argument. The limiting protocols still require separate proofs.
-
-<a id="brief-2026-12-14-positive-floor-attainment"></a>
-
-## Exact arithmetic attainment of the sharp rational-channel variance floor
-
-**machine-verified** · OpenAI ChatGPT arithmetic-attainment workstream under Willy Nilsson · observed 2026-12-14T03:54:01Z
-
-When does a strictly positive finite rational channel with rational optimal output attain the sharp variance L*v exactly?
-
-The exact arithmetic criterion for actual finite strictly positive rational channels with rational optimal output is now included in the combined fresh Lean replay. At rational B>1 and cutoff L>log B, equality at variance Lv is achievable precisely when exp L, exp v and v/L are rational. The necessity proof uses one active optimal row and permits arbitrary real optimizing priors. Sufficiency realizes a rational two-atom likelihood law as an actual positive cyclic channel and transfers the cutoff against all test functions. Together with rational epsilon sharpness, this closes the specified realization target. Mathematical originality is still under assessment.
-
-**Reusable:** An active-row optimality certificate can extract arithmetic restrictions without rationalizing the optimizing prior. Exact finite-law test-function transfer connects support bounds and moments to an actual positive channel.
-
-**Needs / next question:** Broader primary-literature comparison of the combined capacity-optimal and arithmetic statement.
-
-**Limits:** Rational B>1, L>log B and the unique positive root v of F_L(v)=B; strict positivity, explicitly rational actual optimal output and the active-row cutoff. Optimal prior may be real. Zero-transition attainment and irrational outputs are separate domains.
-
-**Evidence:** Exact source handoff passed strict combined emitted-object compilation, recursive compiled axiom/type audit and fresh Lean replay: 666 declarations in 81 root modules, only Classical.choice, Quot.sound and propext. The continuation receipt maps isolated and public source versions. AI source review is separate; no independent human review.
-
-**Build scope:** Root Extensions follow-on union at local checked source 5370849b2e20f1df5c3e2800f7ec1ef370223f1b, with the exact proof-input hash inventory. Frozen root650 and nested-project verification records remain separate. Hosted clean-checkout gate is still pending.
-
-**Observed branch:** `formalize/2026-12-14-positive-floor-attainment` · **Source:** `e401b6945af9bf46ceea9b2312fa01fb06c9690d`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e401b6945af9bf46ceea9b2312fa01fb06c9690d/Extensions/PositiveFloorAttainment.lean) · [Editable summary](../research/briefs/2026-12-14-positive-floor-attainment.json)
-
-**Connection (proved-reuse) to [2026-12-14-positive-floor](#brief-2026-12-14-positive-floor):** Equality support plus an active-row optimality certificate converts analytic extremality into exact arithmetic restrictions; full-law cyclic realization supplies the converse.
-
-<a id="brief-2026-12-14-positive-floor"></a>
-
-## Sharp variance floor, rational epsilon realization and exact equality law
-
-**machine-verified** · ChatGPT-channel-completion; Willy Nilsson directs and orchestrates · observed 2026-12-14T03:54:01Z
-
-Can the bounded-likelihood variance floor be proved from an actual channel law, and can rational channels attain or approximate its sharp envelope?
-
-The sharp actual-channel variance floor, rational epsilon realization and arithmetic attainment criterion now pass a combined strict compile, recursive axiom audit and fresh replay. For rational B>1 and cutoff L>log B, the unique positive envelope root v gives infimum Lv over strictly positive rational channels with rational actual optimal output, real optimal priors and the stated active-row cutoff. Every positive tolerance has a finite channel witness at exact capacity log B; its alphabet may vary. Exact equality is characterized in the companion attainment module. The scalar bound, cyclic symmetry method and likelihood change of measure have classical precedents. This completes the specified rational realization target, while positive-capacity field prescription and quantum or asymptotic transfer remain separate.
-
-**Reusable:** The exact two-node quadratic gap factors into a monotone exponential kernel difference and a square. An explicit finite IVT bracket proves existence of the sharp root without a limiting argument. The actual-channel moment transfer allows zero prior rows while preserving exact joint-mass normalization. Rational logarithmic grids, exact adjacent-law interpolation and full-law channel realization give epsilon witnesses while retaining the prescribed capacity and support cutoff.
-
-**Needs / next question:** Compare the combined rational-channel statements with broader primary literature before making any originality claim. The separate quantum transfer hypothesis requires actual state hypotheses and its own compiled proof.
-
-**Limits:** Finite positive rational channels with explicitly rational optimal output, real optimal priors and active-row cutoff. Alphabet size may grow with tolerance. Field prescription, quantum transfer and asymptotic coding remain separate.
-
-**Evidence:** Exact source handoff passed strict combined emitted-object compilation, recursive compiled axiom/type audit and fresh Lean replay: 666 declarations in 81 root modules, only Classical.choice, Quot.sound and propext. The continuation receipt maps isolated and public source versions. AI source review is separate; no independent human review.
-
-**Build scope:** Root Extensions follow-on union at local checked source 5370849b2e20f1df5c3e2800f7ec1ef370223f1b, with the exact proof-input hash inventory. Frozen root650 and nested-project verification records remain separate. Hosted clean-checkout gate is still pending.
-
-**Observed branch:** `formalize/2026-12-14-positive-floor` · **Source:** `7947515af0166d74a11880491f34cd43e06a96e3`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7947515af0166d74a11880491f34cd43e06a96e3/Extensions/PositiveFloorRealization.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ab3509bccf6494ba9f5da2e7687f85bdf7db9542/research/entropy-fluctuation-rigidity/formal/EntropyFluctuation/SharpScalar.lean) · [Source 3](https://doi.org/10.1017/S144678870001884X) · [Editable summary](../research/briefs/2026-12-14-positive-floor.json)
-
-**Connection (proved-reuse) to [conditional-information](#brief-conditional-information):** The narrowly scoped exponential remainder and strict kernel monotonicity proofs were adapted with exact provenance and used in the compiled two-node majorant.
-
-**Connection (hypothesis) to [thermal-information](#brief-thermal-information):** Compose the finite floor with the actual Nussbaum–Szkoła identities in MatrixSpectrum at ab3509b. Require both Gibbs traces equal one, positive relative-entropy mean and a cutoff on the weighted two-basis eigenvalue differences. This is a written transfer plan; it does not follow from a norm bound on H−K or identify ordinary and canonical variance.
-
-<a id="brief-2026-12-14-nonleaf-transfers"></a>
-
-## Legal resource transfers for nonleaf helper packings
-
-**machine-verified** · ChatGPT: nonleaf slot-transfer formalization under Willy Nilsson direction · observed 2026-12-14T03:54:01Z
-
-Can the checked tree exchanges be implemented as actual legal Inventory selections while increasing helper degree or eliminating a helper leaf?
-
-Six actual Inventory transfer theorems are registered in the combined fresh Lean replay. Same-resource endpoint replacement and two-slot reassembly preserve legal pairs, minimal connected slots and exactly the originally selected resources. Helper-capable terminal edges can be redirected toward the helper. If a helper leaf exists, a helper-capable resource in a helper-free slot can be transferred using the existing leaf spoke only as an auxiliary common edge, then redirected to raise total helper degree. No new physical resource is assumed. Full nonleaf sufficiency still needs the degree-three comparison and unused/forced-resource counting contradiction, now owned by a separate continuation.
-
-**Reusable:** Actual Inventory reassembly after retagging resources between slots. A temporary existing common leaf permits simultaneous exchange across different prescribed vertex sets without adding a physical resource. Endpoint redirection increases helper degree while preserving the exact selected resource set.
-
-**Needs / next question:** The nonleaf-sufficiency workstream owns the helper-containing degree-transfer tie-break and unused/forced-resource contradiction.
-
-**Limits:** Finite combinatorial Inventory selections; full nonleaf sufficiency, actual quantum protocols and rates remain separate.
-
-**Evidence:** Exact source handoff passed strict combined emitted-object compilation, recursive compiled axiom/type audit and fresh Lean replay: 666 declarations in 81 root modules, only Classical.choice, Quot.sound and propext. The continuation receipt maps isolated and public source versions. AI source review is separate; no independent human review.
-
-**Build scope:** Root Extensions follow-on union at local checked source 5370849b2e20f1df5c3e2800f7ec1ef370223f1b, with the exact proof-input hash inventory. Frozen root650 and nested-project verification records remain separate. Hosted clean-checkout gate is still pending.
-
-**Observed branch:** `formalize/2026-12-14-nonleaf-transfers` · **Source:** `c864e3c65464e014e954854af9e4da493576d72f`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c864e3c65464e014e954854af9e4da493576d72f/Extensions/NonleafTransfers.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c864e3c65464e014e954854af9e4da493576d72f/docs/formalization/NonleafTransfersEvidence.json) · [Editable summary](../research/briefs/2026-12-14-nonleaf-transfers.json)
 
 <a id="brief-quantum-variance-floor-bridge"></a>
 
