@@ -129,3 +129,13 @@ import Extensions.PPTChannelDual
 import Extensions.PPTDistillationChannel
 import Extensions.PPTTestCompactness
 import Extensions.PPTDistillationFinite
+
+import Extensions.LogPotentialKernel
+
+import Extensions.LogPotentialTail
+
+import Extensions.LogPotentialWeak
+
+import Extensions.LogPotentialEnvelope
+
+import Extensions.LogPotentialIntegral

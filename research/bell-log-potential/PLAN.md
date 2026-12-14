@@ -37,3 +37,9 @@ The previous written derivation, counterexamples and pinned API map are in `rese
 ## Coordination
 
 The fetched starting observation on 14 December 2026 records main `493a241e5d2d24e37fd56651ad62690c168dc2e3`, four-laboratory exact-fidelity head `b328bc1fcddda4a0af1f345a7981463701c19e74`, and repetition-entropy head `dd0c61b3f8f4fe95c4e1636100033103d5c2a390`. Their current public briefs were read; neither reserves this analytic scope. Their proof paths and independent verification counts remain separate. The supervisor retains main integration and external scientific-edition decisions.
+
+## Implemented scope at the proof freeze
+
+The implementation adds two further modules within the same interface: `LogPotentialEnvelope` proves compact upper-envelope and uniform controlled-set limits, and `LogPotentialIntegral` derives atomlessness, actual logarithmic integrability and the integral identity at a controlled point. The general cutoff, tail, moving-point and uniform statements work without the initial diameter restriction; the ordinary logarithm integral identity is proved under distance at most one. The nonnegative constant case `C=0` is included. Final theorem status and actual gate outcomes are recorded in `verification/ROOT_VERIFICATION.json` and the source pin, rather than inferred from this implementation note.
+
+A second fetched observation at `2026-12-14T23:04:29Z` found main and repetition-entropy unchanged. The four-laboratory specialist advanced to `4e405bbbfcf61368220246660906c034b6d247d0`, freezing exact-fidelity sources after targeted checks. Its brief still records separate full-verification obligations. The new commits and brief were read, and no overlap with the logarithmic-potential source paths was found. The observation is preserved in `preflight-before-publication.json`.

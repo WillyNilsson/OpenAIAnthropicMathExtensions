@@ -670,7 +670,12 @@
         "bell-binomial-tail",
         "bell-count-test",
         "bell-purification-fidelity",
-        "bell-strong-converse"
+        "bell-strong-converse",
+        "bell-log-potential-kernel",
+        "bell-log-potential-tail",
+        "bell-log-potential-weak",
+        "bell-log-potential-envelope",
+        "bell-log-potential-integral"
       ],
       "internal_review_only": true,
       "submission": {
@@ -683,7 +688,7 @@
           "finite certificates",
           "Lean 4"
         ],
-        "plain_summary": "The proposed explicit extremal curve gives half an input Bell pair per output at sign coherence 2/pi. Lean proves the exact finite operational optimum, the actual tensor target, asymptotic Fourier-rate equivalence and the full mean-constrained cost identity, including endpoints and attained finite minima. The operational exponential strong converse is formalized for p in [1/2,1]: below the actual cost, global trace distance tends to one and squared purification fidelity tends to zero exponentially. The potential-theory evaluation and two sharper quantitative filtering schedules remain written."
+        "plain_summary": "The proposed explicit extremal curve gives half an input Bell pair per output at sign coherence 2/pi. Lean proves the exact finite operational optimum, the actual tensor target, asymptotic Fourier-rate equivalence and the full mean-constrained cost identity, including endpoints and attained finite minima. The operational exponential strong converse is formalized for p in [1/2,1]: below the actual cost, global trace distance tends to one and squared purification fidelity tends to zero exponentially. The potential-theory evaluation and two sharper quantitative filtering schedules remain written. The general logarithmic-potential convergence interface is now formalized, including exact tail control, finite-anchor normalization, compact envelopes, uniform convergence and actual logarithmic integrability. Its chordal and polynomial instantiation remains separate."
       },
       "assets": {
         "figures/bell_cost_comparison.pdf": "research/quantum-publication/figures/bell_cost_comparison.pdf"
@@ -3368,13 +3373,18 @@
     "bell-formation-asymptotic": {
       "title": "Explicit vanishing-error Bell cost curve and half-pair point",
       "kind": "written",
-      "scope": "Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The proposed explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. The actual tensor identity, asymptotic Fourier formulation, full qualitative mean-constrained cost identity and exponential strong converse at the actual operational cost are formalized separately. Potential theory, positive-polynomial approximation, analytic curve evaluation and the two sharper quantitative filtering schedules remain written. Exact zero-error PPT cost is a different task; no uniform block-size convergence bound or optimal strong-converse exponent is asserted.",
+      "scope": "Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The proposed explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. The actual tensor identity, asymptotic Fourier formulation, full qualitative mean-constrained cost identity and exponential strong converse at the actual operational cost are formalized separately. The general compact-metric logarithmic-potential convergence interface, its exact local-mass tail bound, finite anchor, actual logarithmic integral identity and compact/uniform consequences are formalized. Chordal geometry, empirical polynomial-root identities, the external approximation and sector theorems, obstacle/Riesz construction, analytic curve evaluation and the two sharper quantitative filtering schedules remain written. Exact zero-error PPT cost is a different task; no uniform block-size convergence bound or optimal strong-converse exponent is asserted.",
       "uses": [
         "bell-formation-finite",
         "bell-asymptotic-fourier",
         "bell-mean-cost",
         "bell-mean-attainment",
-        "bell-strong-converse"
+        "bell-strong-converse",
+        "bell-log-potential-kernel",
+        "bell-log-potential-tail",
+        "bell-log-potential-weak",
+        "bell-log-potential-envelope",
+        "bell-log-potential-integral"
       ]
     },
     "ppt-matrix-envelope": {
@@ -4636,6 +4646,92 @@
         "Extensions.BellStrongConverse.operational_fidelity_strong_converse_limsup",
         "Extensions.BellStrongConverse.operational_strong_converse",
         "Extensions.BellStrongConverse.operational_squaredFidelity_tendsto_zero"
+      ]
+    },
+    "bell-log-potential-kernel": {
+      "title": "Actual cutoff logarithmic kernels and uniform weak integral convergence",
+      "kind": "lean",
+      "scope": "Defines the actual logarithm of the maximum of metric distance and an exponential cutoff, its Bochner integral against a probability measure and the extended-real natural-cutoff infimum. Proves joint continuity, cutoff bounds, antitonicity, actual integrability, convergence with weakly moving probability measures and moving spatial points, and uniform spatial convergence for each cutoff on a compact metric Borel space. The convergence results need no diameter bound; only the nonpositive special bounds use distance at most one.",
+      "formal": [
+        "Extensions.LogPotentialKernel.tendsto_integral_bcf",
+        "Extensions.LogPotentialKernel.kernelBCF_apply",
+        "Extensions.LogPotentialKernel.continuous_truncatedMap",
+        "Extensions.LogPotentialKernel.truncated_antitone",
+        "Extensions.LogPotentialKernel.continuous_truncated",
+        "Extensions.LogPotentialKernel.truncated_nonpos",
+        "Extensions.LogPotentialKernel.potential_le_zero",
+        "Extensions.LogPotentialKernel.logKernel_antitone",
+        "Extensions.LogPotentialKernel.kernelMap_apply",
+        "Extensions.LogPotentialKernel.potential_le_truncated_nat",
+        "Extensions.LogPotentialKernel.neg_le_truncated",
+        "Extensions.LogPotentialKernel.truncated_zero",
+        "Extensions.LogPotentialKernel.logKernel_self",
+        "Extensions.LogPotentialKernel.tendsto_truncated",
+        "Extensions.LogPotentialKernel.logKernel_continuous",
+        "Extensions.LogPotentialKernel.continuous_truncated_point",
+        "Extensions.LogPotentialKernel.integrable_logKernel",
+        "Extensions.LogPotentialKernel.logKernel_nonpos",
+        "Extensions.LogPotentialKernel.tendstoUniformly_truncated",
+        "Extensions.LogPotentialKernel.continuous_kernelBCF",
+        "Extensions.LogPotentialKernel.neg_le_logKernel",
+        "Extensions.LogPotentialKernel.logKernel_zero"
+      ]
+    },
+    "bell-log-potential-tail": {
+      "title": "Exact logarithmic tail control and finite normalization from local mass bounds",
+      "kind": "lean",
+      "scope": "The hypothesis bounds actual metric-ball mass by C times t to alpha for 0<t<r0. Open-set Portmanteau transfers it through weak limits. For C>=0, alpha>0, real M<=N and exp(-M)<r0, layer cake proves the nonnegative cutoff-integral difference is at most (C/alpha) exp(-alpha*M). Derives a finite lower bound on the full natural infimum, excludes both infinite endpoints before taking toReal, and proves the same quantitative approximation bound to the finite potential. No integrability or convergence conclusion is supplied as a hypothesis.",
+      "formal": [
+        "Extensions.LogPotentialTail.SmallBall.of_tendsto",
+        "Extensions.LogPotentialTail.SmallBall.potential_eq_coe_toReal",
+        "Extensions.LogPotentialTail.SmallBall.truncated_sub_toReal",
+        "Extensions.LogPotentialTail.SmallBall.truncated_lower_potential",
+        "Extensions.LogPotentialTail.SmallBall.exists_finite_potential",
+        "Extensions.LogPotentialTail.logKernel_sub_superlevel_subset_ball",
+        "Extensions.LogPotentialTail.SmallBall.truncated_sub_le"
+      ]
+    },
+    "bell-log-potential-weak": {
+      "title": "Normalized moving-point logarithmic-potential convergence including singular limits",
+      "kind": "lean",
+      "scope": "On a compact metric Borel space, actual probability weak convergence and moving spatial points imply the raw extended-real upper inequality. Eventual local small-ball bounds at one fixed anchor, with C>=0, alpha>0 and r0>0, imply finite-anchor convergence in both EReal and real values. The actual normalized potential is the difference of the two potentials. Its moving-point limsup is bounded by the limiting normalized value, with no small-ball premise at the numerator. A negative-infinite limiting numerator gives actual convergence to negative infinity. Final theorems discharge the intermediate truncation-error premise from the proved local-mass estimate, for every nontrivial index filter.",
+      "formal": [
+        "Extensions.LogPotentialWeak.tendsto_normalizedPotential_bot",
+        "Extensions.LogPotentialWeak.eventually_exp_neg_nat_lt",
+        "Extensions.LogPotentialWeak.limsup_normalizedPotential_le",
+        "Extensions.LogPotentialWeak.tendsto_truncated_nat",
+        "Extensions.LogPotentialWeak.limsup_potential_le",
+        "Extensions.LogPotentialWeak.tendsto_potential_of_uniform_truncation_error",
+        "Extensions.LogPotentialWeak.tendsto_potential_anchor",
+        "Extensions.LogPotentialWeak.tendsto_potential_anchor_toReal",
+        "Extensions.LogPotentialWeak.tendsto_ereal_add_real",
+        "Extensions.LogPotentialWeak.tendsto_truncation_error"
+      ]
+    },
+    "bell-log-potential-envelope": {
+      "title": "Compact upper envelopes and uniform normalized potential limits",
+      "kind": "lean",
+      "scope": "For a sequence of actual probabilities with eventual local mass control at the normalization anchor, the supremum of normalized potentials over every compact set obeys the proved limsup upper bound. The extended-real proof covers an empty set and a negative-infinite limiting envelope. Uniform local mass constants over any controlled subset of the compact ambient space give uniform real-potential convergence on that subset; adding the normalization anchor to the controlled set gives uniform convergence of the actual finite normalized potentials. Finiteness is proved before real subtraction. No diameter bound is needed.",
+      "formal": [
+        "Extensions.LogPotentialEnvelope.limsup_sup_normalizedPotential_le",
+        "Extensions.LogPotentialEnvelope.normalizedPotential_toReal",
+        "Extensions.LogPotentialEnvelope.tendstoUniformlyOn_normalizedPotential_toReal",
+        "Extensions.LogPotentialEnvelope.tendstoUniformlyOn_potential_toReal",
+        "Extensions.LogPotentialEnvelope.compact_limsup_sup_le"
+      ]
+    },
+    "bell-log-potential-integral": {
+      "title": "Atomlessness, logarithmic integrability and the actual integral identity",
+      "kind": "lean",
+      "scope": "SmallBall with positive exponent and radius proves zero singleton mass at its center, then almost-everywhere convergence of cutoff logarithms to Real.log of the actual distance. For a compact metric Borel space with distance bounded by one and C>=0, Fatou and the established finite cutoff bound derive Bochner integrability. Antitone integral convergence identifies the cutoff-defined EReal potential with the actual ordinary logarithm integral. The totalized real logarithm at zero is used only on a proved null singleton. No desired integrability or identity is assumed.",
+      "formal": [
+        "Extensions.LogPotentialIntegral.SmallBall.tendsto_truncated_integral",
+        "Extensions.LogPotentialIntegral.SmallBall.integrable_log_dist",
+        "Extensions.LogPotentialIntegral.tendsto_logKernel_nat_of_ne",
+        "Extensions.LogPotentialIntegral.SmallBall.measure_singleton_eq_zero",
+        "Extensions.LogPotentialIntegral.SmallBall.ae_ne_anchor",
+        "Extensions.LogPotentialIntegral.SmallBall.potential_eq_integral_log_dist",
+        "Extensions.LogPotentialIntegral.SmallBall.ae_tendsto_logKernel"
       ]
     }
   }

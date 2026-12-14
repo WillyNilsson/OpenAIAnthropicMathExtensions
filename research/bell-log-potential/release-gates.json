@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "gates": [
+    {
+      "label": "evidence_update",
+      "command": [
+        "python3",
+        "tools/evidence.py",
+        "--update"
+      ],
+      "started_utc": "2026-12-14T23:28:08.185879Z",
+      "finished_utc": "2026-12-14T23:28:08.337416Z",
+      "exit_code": 0,
+      "log": "verification/gate-01-evidence_update.txt.gz",
+      "log_sha256": "0d682d0dafc46ec3223868448f8a405cb12764e2f4720f4e43c5dc7270178f77",
+      "decoded_sha256": "11e4965b60d0c7b4bbb7e47b33fad51dcc3c90d76fbdf04677f9aa6dd888665e",
+      "decoded_bytes": 99,
+      "compression": "gzip"
+    },
+    {
+      "label": "dashboard_write",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "dashboard",
+        "--write"
+      ],
+      "started_utc": "2026-12-14T23:28:08.338377Z",
+      "finished_utc": "2026-12-14T23:28:08.580810Z",
+      "exit_code": 0,
+      "log": "verification/gate-02-dashboard_write.txt.gz",
+      "log_sha256": "2cff41f057086cc001e607c5aa7962ea04a06ce56555a36a40cf2a0727b5d4e4",
+      "decoded_sha256": "5ca6850a5d9c1d1126bc4c70fcf001bbe98392d8b796d223b04394507b31e0b4",
+      "decoded_bytes": 20,
+      "compression": "gzip"
+    },
+    {
+      "label": "dashboard_check",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "dashboard",
+        "--check"
+      ],
+      "started_utc": "2026-12-14T23:28:08.581249Z",
+      "finished_utc": "2026-12-14T23:28:08.753239Z",
+      "exit_code": 0,
+      "log": "verification/gate-03-dashboard_check.txt.gz",
+      "log_sha256": "2cfbbedfb8b2b12bfd3df236cd698bb231a4cc56f98aad1edee59b95154ae2c9",
+      "decoded_sha256": "5bfe4a5ff52b133a8458d22451d8b4b8af81e1eea344f8bd4d9f0105ffec01df",
+      "decoded_bytes": 48,
+      "compression": "gzip"
+    },
+    {
+      "label": "coordination",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "check",
+        "--base",
+        "f58a1092ea73ea26cd52dec13f4262abf61ef4fc",
+        "--branch",
+        "formalize/2026-12-14-bell-log-potential"
+      ],
+      "started_utc": "2026-12-14T23:28:08.753678Z",
+      "finished_utc": "2026-12-14T23:28:09.013586Z",
+      "exit_code": 0,
+      "log": "verification/gate-04-coordination.txt.gz",
+      "log_sha256": "122af4a1d425831ce4a64f63342f1a78460bcd767ca0db0ccccf5d671229ecb1",
+      "decoded_sha256": "9e21df12e88bfda4e5b60e24125467dff602c49662c9efdbf93a551500757002",
+      "decoded_bytes": 173,
+      "compression": "gzip"
+    },
+    {
+      "label": "assemble",
+      "command": [
+        "python3",
+        "tools/papers.py"
+      ],
+      "started_utc": "2026-12-14T23:28:09.015583Z",
+      "finished_utc": "2026-12-14T23:28:09.287416Z",
+      "exit_code": 0,
+      "log": "verification/gate-05-assemble.txt.gz",
+      "log_sha256": "45c6237258b1e7ebf30dc259c5b99e63c7bdae6c12eeb19a47588928fffc55a4",
+      "decoded_sha256": "a272d1cdd1fe74566b37cefebf1f341d7ca2af4ac533f796b569830b9d1f6204",
+      "decoded_bytes": 513,
+      "compression": "gzip"
+    },
+    {
+      "label": "pdf_build",
+      "command": [
+        "bash",
+        "tools/pdf-ci.sh"
+      ],
+      "started_utc": "2026-12-14T23:28:09.288022Z",
+      "finished_utc": "2026-12-14T23:28:46.208948Z",
+      "exit_code": 0,
+      "log": "verification/gate-06-pdf_build.txt.gz",
+      "log_sha256": "1b75f106beb76c878904b307efe0f5d171d7a95d11c91c021c04fe6115787f31",
+      "decoded_sha256": "6424fe1a245c83fc30c6e669bd2914281b3cce4fad81e00f7f4a7c937dbe3d58",
+      "decoded_bytes": 8249,
+      "compression": "gzip"
+    },
+    {
+      "label": "publish_working_pdfs",
+      "command": [
+        "python3",
+        "tools/papers.py",
+        "--publish"
+      ],
+      "started_utc": "2026-12-14T23:30:08.155254Z",
+      "finished_utc": "2026-12-14T23:30:08.376564Z",
+      "exit_code": 0,
+      "log": "verification/gate-07-publish_working_pdfs.txt.gz",
+      "log_sha256": "504b97fa45e90fdd694a646594f4f4bd758dc705da5abcfeccbe78543563b55f",
+      "decoded_sha256": "5791cbdb54b03f106407c3691493c34ac0019015218e2080ee6299678cbc2819",
+      "decoded_bytes": 535,
+      "compression": "gzip"
+    },
+    {
+      "label": "unit_tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_utc": "2026-12-14T23:30:08.377012Z",
+      "finished_utc": "2026-12-14T23:30:12.674363Z",
+      "exit_code": 0,
+      "log": "verification/gate-08-unit_tests.txt.gz",
+      "log_sha256": "c0bd3ea0727671a0bc85d41a3bcc7bd85bd2c13601b875ff53d5735a16afc4a1",
+      "decoded_sha256": "ec915e783606313caf27d7e9f603a10f1b14a095323c0cb68ecb91deeed7446d",
+      "decoded_bytes": 18226,
+      "compression": "gzip"
+    },
+    {
+      "label": "references",
+      "command": [
+        "python3",
+        "tools/references.py"
+      ],
+      "started_utc": "2026-12-14T23:30:12.674866Z",
+      "finished_utc": "2026-12-14T23:30:12.765699Z",
+      "exit_code": 0,
+      "log": "verification/gate-09-references.txt.gz",
+      "log_sha256": "d9b9ab13da33b695b5559292aa1cbbb65754b506df1076eb18d8132aaae0d396",
+      "decoded_sha256": "4739ef3be41744ff862d1da6f57a6eb2c75d99fcc88ad8b7d925c43c64a514f2",
+      "decoded_bytes": 355,
+      "compression": "gzip"
+    },
+    {
+      "label": "release_check",
+      "command": [
+        "python3",
+        "tools/papers.py",
+        "--check"
+      ],
+      "started_utc": "2026-12-14T23:30:12.766342Z",
+      "finished_utc": "2026-12-14T23:30:13.014966Z",
+      "exit_code": 0,
+      "log": "verification/gate-10-release_check.txt.gz",
+      "log_sha256": "504b97fa45e90fdd694a646594f4f4bd758dc705da5abcfeccbe78543563b55f",
+      "decoded_sha256": "5791cbdb54b03f106407c3691493c34ac0019015218e2080ee6299678cbc2819",
+      "decoded_bytes": 535,
+      "compression": "gzip"
+    },
+    {
+      "label": "evidence_check",
+      "command": [
+        "python3",
+        "tools/evidence.py"
+      ],
+      "started_utc": "2026-12-14T23:30:13.015623Z",
+      "finished_utc": "2026-12-14T23:30:13.215257Z",
+      "exit_code": 0,
+      "log": "verification/gate-11-evidence_check.txt.gz",
+      "log_sha256": "0d682d0dafc46ec3223868448f8a405cb12764e2f4720f4e43c5dc7270178f77",
+      "decoded_sha256": "11e4965b60d0c7b4bbb7e47b33fad51dcc3c90d76fbdf04677f9aa6dd888665e",
+      "decoded_bytes": 99,
+      "compression": "gzip"
+    },
+    {
+      "label": "final_dashboard_check",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "dashboard",
+        "--check"
+      ],
+      "started_utc": "2026-12-14T23:30:13.215932Z",
+      "finished_utc": "2026-12-14T23:30:13.460654Z",
+      "exit_code": 0,
+      "log": "verification/gate-12-final_dashboard_check.txt.gz",
+      "log_sha256": "2cfbbedfb8b2b12bfd3df236cd698bb231a4cc56f98aad1edee59b95154ae2c9",
+      "decoded_sha256": "5bfe4a5ff52b133a8458d22451d8b4b8af81e1eea344f8bd4d9f0105ffec01df",
+      "decoded_bytes": 48,
+      "compression": "gzip"
+    },
+    {
+      "label": "final_coordination",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "check",
+        "--base",
+        "f58a1092ea73ea26cd52dec13f4262abf61ef4fc",
+        "--branch",
+        "formalize/2026-12-14-bell-log-potential"
+      ],
+      "started_utc": "2026-12-14T23:30:13.461191Z",
+      "finished_utc": "2026-12-14T23:30:13.602533Z",
+      "exit_code": 0,
+      "log": "verification/gate-13-final_coordination.txt.gz",
+      "log_sha256": "122af4a1d425831ce4a64f63342f1a78460bcd767ca0db0ccccf5d671229ecb1",
+      "decoded_sha256": "9e21df12e88bfda4e5b60e24125467dff602c49662c9efdbf93a551500757002",
+      "decoded_bytes": 173,
+      "compression": "gzip"
+    }
+  ]
+}

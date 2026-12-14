@@ -9,6 +9,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P1 · `bell-finite-operational-completion` | completed | The actual finite Bell trace-distance minimum over all allowed channels, attained and reduced exactly to count variables. | This finite theorem does not prove the manuscript’s asymptotic analytic claims or establish novelty. |
 | P1 · `bell-finite-ppt-construction` | completed | An actual complex-linear trace-preserving channel, completely positive before and after the specified input/output partial transposes, from the explicit finite coefficient hypotheses. | This historical completed task proves the coefficient-to-channel construction. Fourier instantiation, arbitrary-channel necessity, exact error optimum and count reduction are closed by the later quantum-completion task. All asymptotic claims remain separate written interfaces. |
 | P1 · `bell-formation-analytic-closure` | available | Formalize the remaining positive-polynomial extremal approximation and potential-theory evaluation of the explicit Bell cost curve, using the complete operational and mean-constrained cost bridges. | Candidate vanishing-error result. Exact zero-error formulas and noisy-Bell distillation are not presented as new. The asymptotic curve and half-pair identity remain proposed written results requiring specialist review. |
+| P1 · `bell-log-potential-completion` | completed | Derive actual normalized logarithmic-potential convergence from quantitative local mass control, including singular moving points, compact suprema, uniform controlled sets and the ordinary logarithm integral identity. | This is a formalized analytic interface, with no new novelty claim. General weak and uniform results need no diameter bound; the ordinary-log-integral identification uses distance at most one. It does not formalize polynomial zero measures, chordal coordinates, the external approximation/sector theorems or the explicit Bell cost curve. |
 | P1 · `bell-mean-operational-completion` | completed | The actual tensor-state preparation cost equals the infimum of normalized logarithms of attained exact-mean finite Fourier minima, for every p in [0,1]. | This theorem identifies costs; it does not evaluate the proposed explicit analytic curve, claim novelty certification, or provide an optimal block length. |
 | P1 · `bell-operational-realization` | handoff | Connect the finite Bell ensemble optimum to actual helper instruments, local filters and the general LOCC terminal upper bound. | The existing60-declaration ensemble theorem does not prove every physical conversion step. |
 | P1 · `bell-strong-converse-completion` | completed | For every p in [1/2,1], prove an exponential strong converse for actual CP/TP/PPT Bell preparation when the true extended-real limsup resource rate is below the actual operational cost, simultaneously in global trace distance and squared purification fidelity. | The threshold is the actual vanishing-global-error operational cost, already identified with the finite mean-cost infimum. This result does not evaluate the proposed analytic curve or half-pair point, optimize the exponential constant, certify novelty, or claim independent human review. |
@@ -74,11 +75,25 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `bell-formation-asymptotic`
 
-**Missing:** Potential theory, positive-polynomial approximation, complex branch/boundary control and the analytic curve evaluation. The two sharper length-dependent filtering schedules remain written quantitative refinements. Actual tensor identification, asymptotic Fourier-rate equivalence, the generic finite filtering channel and the complete qualitative mean-cost identity including endpoints and finite minimum attainment are formalized. The operational exponential strong converse in trace distance and squared purification fidelity is now proved separately at the actual cost, independently of this analytic evaluation; its clean combined verification passed and is recorded in bell-strong-converse-completion.
+**Missing:** The general normalized logarithmic-potential convergence interface is now formalized and tracked in bell-log-potential-completion. Remaining actual interfaces are chordal coordinates and compactification, empirical polynomial-root factorization, the sector bound and positive-polynomial approximation existence, obstacle/Riesz mass and boundary analysis, and explicit curve/half-pair evaluation. The two sharper length-dependent filtering schedules retain written scope. The prior operational cost and strong converse remain separately completed.
 
 **Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
 
 **Depends on:** bell-mean-operational-completion
+
+## bell-log-potential-completion
+
+**Claims:** `bell-log-potential-kernel`, `bell-log-potential-tail`, `bell-log-potential-weak`, `bell-log-potential-envelope`, `bell-log-potential-integral`
+
+**Intended result claims:** `bell-log-potential-kernel`, `bell-log-potential-tail`, `bell-log-potential-weak`, `bell-log-potential-envelope`, `bell-log-potential-integral`
+
+**Missing:** No remaining obligation within the precisely stated compact-metric probability-measure theorem. Its actual chordal/polynomial instantiation and the explicit cost evaluation remain in bell-formation-analytic-closure.
+
+**Acceptance:** Compile actual definitions and all local-mass, tail, finite-anchor and singular-limit statements; audit types and standard axioms; replay the combined imported project; cross-review the source and match the manuscript scope.
+
+**Reservation:** [2026-12-14-bell-log-potential](../research/tasks/2026-12-14-bell-log-potential.json)
+
+**Evidence:** research/bell-log-potential/proof-freeze.json · research/bell-log-potential/verification/ROOT_VERIFICATION.json · research/bell-log-potential/HANDOFF.md · docs/theorems.md
 
 ## bell-mean-operational-completion
 
@@ -611,7 +626,7 @@ This is the complete current non-Lean claim list, including conditional results.
 
 ### PPT formation of dephased Bell states through a Fourier-norm extremal problem
 
-- `bell-formation-asymptotic` (written): Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The proposed explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. The actual tensor identity, asymptotic Fourier formulation, full qualitative mean-constrained cost identity and exponential strong converse at the actual operational cost are formalized separately. Potential theory, positive-polynomial approximation, analytic curve evaluation and the two sharper quantitative filtering schedules remain written. Exact zero-error PPT cost is a different task; no uniform block-size convergence bound or optimal strong-converse exponent is asserted.
+- `bell-formation-asymptotic` (written): Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The proposed explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. The actual tensor identity, asymptotic Fourier formulation, full qualitative mean-constrained cost identity and exponential strong converse at the actual operational cost are formalized separately. The general compact-metric logarithmic-potential convergence interface, its exact local-mass tail bound, finite anchor, actual logarithmic integral identity and compact/uniform consequences are formalized. Chordal geometry, empirical polynomial-root identities, the external approximation and sector theorems, obstacle/Riesz construction, analytic curve evaluation and the two sharper quantitative filtering schedules remain written. Exact zero-error PPT cost is a different task; no uniform block-size convergence bound or optimal strong-converse exponent is asserted.
 
 ### A matrix envelope for PPT entanglement distillation
 
