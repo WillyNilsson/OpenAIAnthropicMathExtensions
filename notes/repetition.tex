@@ -30,10 +30,11 @@ memory argument, using rotated recovery, a positive-map resolvent, and
 spectral pinching, bounds the loss of mutual information by an arbitrary
 global score. It yields dimension-independent trace-norm faithfulness of
 conditional entanglement of mutual information and its comparison with
-regularized relative entropy of entanglement. Specific algebraic and
-sequence components, together with actual finite complex-matrix
-foundations, are checked in Lean; the full mathematical
-arguments have not been independently reviewed or fully formalized.
+regularized relative entropy of entanglement. The positive operator tensor theorem and the two-copy control,
+real even-copy and half-exponent repetition laws are formalized
+in Lean. The constructive type law, memory arguments and
+all-copy separable entropy interpretation remain written
+proofs, and the work has not received independent human review.
 \end{abstract}
 \tableofcontents
 \section{Introduction}
@@ -1935,14 +1936,39 @@ review. In particular, successful finite computations do not
 certify the uniform Ramsey selection or the order of the
 asymptotic limits.
 
-The companion Lean development checks specific finite components.
-\texttt{Extensions.\allowbreak{}RepetitionBridge} proves that a positive
-supermultiplicative sequence $a$, with $a_0=1$, must satisfy
-$a_n=a_1^n$ if, for every $\varepsilon>0$, all sufficiently large
-$n$ obey
-\[\log a_n\le n(\log a_1+\varepsilon).\]
-This verifies the final rigidity implication after the asymptotic
-upper bound has been supplied; the upper bound remains a hypothesis.
+The companion Lean development proves the positive operator tensor
+theorem, Theorem~\ref{tn:main}, for actual finite complex matrix
+tensors. \texttt{Extensions.\allowbreak{}RepetitionTensorTheorem}
+proves multiplicativity both for the positive local
+Hilbert--Schmidt norm and for arbitrary complex local matrix
+tests, with unequal local dimensions permitted. Its exact
+tensor-power theorem includes the zero operator and zero-copy
+cases. The development constructs the uniform common-subset
+mixture, universal covariance and square-root comparison,
+arbitrary-coordinate Gram estimate, and ordered limiting
+argument. The final theorem assumes neither permutation
+symmetry nor a supplied asymptotic upper bound. The earlier
+\texttt{Extensions.\allowbreak{}RepetitionBridge} result remains
+a separately scoped conditional sequence lemma; it no longer
+describes the boundary of the tensor formalization.
+
+The operational development proves the two-copy control
+identities and inequalities in Theorem~\ref{op:control}, and
+the half-exponent all-success and finite binary upper-tail
+bounds in Theorem~\ref{op:tail}. These statements use the
+literal grouped-copy operators, normalized complex product
+inputs, their finite classical mixtures, and the Born
+distribution of the separate binary measurements. They allow
+arbitrary entanglement among the copies within each laboratory.
+\texttt{Extensions.\allowbreak{}RepetitionComplexRate} proves
+existence of the full root limit for arbitrary positive complex
+scores. The exact even-copy law and equality of that limit
+with the two-copy control value retain the product-basis
+reality hypothesis; local inputs remain complex. The finite
+tail theorem includes the complete-success endpoint, with
+zero single-copy support handled by a separate exact theorem.
+The formal variational definitions use suprema; optimizer
+attainment is not a separate result of this packet.
 
 \texttt{Extensions.\allowbreak{}WernerTwoCopy} supplies the finite complex
 trace inequality and scalar branch algebra. The additional
@@ -1958,40 +1984,34 @@ operator $(A I-BF)\otimes(A I-BF)$, and for the tilted Werner score
 in Lemma~\ref{werner:two}. No scalar contraction constraint is
 assumed in the final physical theorem.
 
-The additional finite matrix development proves the complex polar
-trace inequality, equality of the actual positive and unrestricted
-complex local norms, weighted Hilbert--Schmidt Gram estimates, and
-the concrete purification insertion and contraction identities.
-It also proves inverse-square-root whitening for supplied real
-symmetric positive-definite trace-one covariances, actual marginal
-trace-norm perturbation estimates, and their finite residual
-composition for any fixed number of possibly unequal laboratories.
-These are the statements in
-\texttt{Extensions.\allowbreak{}RepetitionPolar},
-\texttt{RepetitionGram}, \texttt{RepetitionContraction},
-\texttt{RepetitionCovariance}, \texttt{RepetitionMarginal}, and
-\texttt{RepetitionFinite}.
-
-The composed off-diagonal bound assumes the explicit covariance
-domination and selected-marginal approximation hypotheses. It
-propagates the approximation error through each local contraction
-before multiplication by the remaining-score norm. It does not
-construct the universal covariance, its polynomial cost and
-square-root comparison, or a common selected subset uniformly over
-all input states. The arbitrary tensor-block assembly and the
-asymptotic upper bound used by the rigidity implication therefore
-remain separate written steps.
+The six earlier finite matrix modules remain as separately registered
+foundation components. The final tensor theorem now supplies the
+universal covariance, uniform subset selection, arbitrary-block Gram
+assembly and limiting argument that their conditional interfaces require.
+The historical foundation receipts retain their narrower scope.
 
 These modules use Lean 4.33.1 and the
 \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{pinned Mathlib revision}.
-The root project has a strict compilation, transitive axiom audit
-and fresh kernel replay. Its generated evidence appendix links the
-exact compiled types and hypotheses. Only the standard foundations
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
-are permitted. The preserved pre-integration project has a separate
-build and is not included in the root project's theorem count.
-The tensor theorem, memory theorem, constructive type estimate
-and entropy interpretations remain written proofs.
+The historical round-two evidence records a strict clean build
+of the combined local source closure, the complete imported
+module inventory, the actual compiled theorem types and
+recursive axiom dependencies, and a fresh Lean-kernel replay.
+Only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} are permitted. An unchanged-source seal
+and immutable source binding identify the checked proof and
+configuration files. Pinned compiled external dependencies
+are reused rather than rebuilt from source; the fresh replay
+uses Lean's kernel, not an independently implemented checker.
+The canonical root integration has its own source-bound verification
+record. The historical foundation evidence and the preserved
+pre-integration evidence remain separate, and reused
+Observation modules retain their source attribution. The
+constructive finite-outcome type and histogram law, its
+entropy remainder, the memory and CEMI arguments, and the
+all-copy separable Werner entropy interpretation remain
+outside this formalized packet. A finite binary upper-tail
+bound does not establish those asymptotic claims. Internal
+AI review does not constitute independent human review.
 
 The reproducibility material also contains
 \texttt{tensor\_audit\_checks.py}. Its fixed-seed finite
@@ -2015,9 +2035,9 @@ even length but does not generally determine odd finite
 lengths. The Ramsey proof provides an exact multiplicativity
 result through asymptotic rigidity, without a practical
 finite-size selection threshold. Sharper constructive
-thresholds, a formal construction of the universal covariance,
-uniform common-subset selection, and their tensor-power assembly
-would strengthen the verification of the main theorem.
+thresholds would improve the quantitative content of the
+selection argument; the formal proof establishes the required
+uniform existence without providing a practical threshold.
 
 \paragraph{Attribution.}
 Willy Nilsson directed the research questions and the

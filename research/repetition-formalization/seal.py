@@ -73,6 +73,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verification", type=Path, required=True)
     parser.add_argument("--deps-root", type=Path, default=ROOT / ".lake/packages")
+    parser.add_argument("--claims", type=Path, help="Exact exported theorem register; defaults to the receipt generation’s register")
     args = parser.parse_args()
     verification, deps = args.verification.resolve(), args.deps_root.resolve()
     output = verification / "seal.json"
@@ -80,8 +81,8 @@ def main() -> None:
     receipt_path = verification / "verification.json"
     receipt_digest = sha(receipt_path)
     receipt = read_json(receipt_path)
-    require(receipt["schema"] == "repetition-foundations-verification-v1",
-            "Unrecognized verification receipt schema")
+    require(receipt["schema"] == "repetition-canonical-verification-v3",
+            "Canonical layout requires a v3 receipt; reproduce historical receipts at their pinned source commits")
     require(receipt["result"] == "passed", "Verification has not completed successfully")
     require(bool(receipt.get("finished_utc")), "Missing verification finish time")
     require((verification / "SUCCESS.txt").is_file(), "Missing success marker")
@@ -113,23 +114,36 @@ def main() -> None:
             "Active Lean version differs from the verification receipt")
     inputs = receipt["inputs"]
     names = [entry["path"] for entry in inputs]
+    snapshot_names = [entry.get("snapshot_path", entry["path"]) for entry in inputs]
     require(bool(names) and len(names) == len(set(names)), "Invalid input inventory")
+    require(len(snapshot_names) == len(set(snapshot_names)), "Duplicate compiled module path")
     input_checks = []
-    for base in (ROOT, source):
-        expected = {"Extensions.lean", "tools/RepetitionAudit.lean", "lean-toolchain",
-                    "lakefile.toml", "lake-manifest.json"}
-        expected.update(path.relative_to(base).as_posix()
-                        for path in (base / "Extensions").rglob("*.lean"))
-        require(set(names) == expected, f"Input inventory differs from source tree: {base}")
+    require(not list((HERE / "Extensions").rglob("*.lean")),
+            "Scoped repetition sources duplicate the canonical root")
+    expected_checkout = {"Extensions.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                         "tools/RepetitionAudit.lean"}
+    expected_checkout.update(path.relative_to(ROOT).as_posix()
+                             for path in (ROOT / "Extensions").rglob("*.lean"))
+    require(set(names) == expected_checkout, "Input inventory differs from checkout source trees")
+    expected_snapshot = {"Extensions.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                         "tools/RepetitionAudit.lean"}
+    expected_snapshot.update(path.relative_to(source).as_posix()
+                             for path in (source / "Extensions").rglob("*.lean"))
+    require(set(snapshot_names) == expected_snapshot, "Input inventory differs from compiled source tree")
     for entry in inputs:
         relative = relative_path(entry["path"])
-        checkout, snapshot = ROOT / relative, source / relative
+        snapshot_relative = relative_path(entry.get("snapshot_path", entry["path"]))
+        canonical_snapshot = relative
+        require(snapshot_relative == canonical_snapshot,
+                f"Incorrect source-to-snapshot module mapping: {relative}")
+        checkout, snapshot = ROOT / relative, source / snapshot_relative
         require(sha(checkout) == entry["sha256"], f"Changed checkout input: {relative}")
         require(sha(snapshot) == entry["sha256"], f"Changed compiled snapshot input: {relative}")
         require(capture(["git", "hash-object", str(checkout)], ROOT) == entry["git_blob"],
                 f"Git blob mismatch: {relative}")
         watched[checkout] = watched[snapshot] = entry["sha256"]
-        input_checks.append({"path": entry["path"], "sha256": entry["sha256"],
+        input_checks.append({"path": entry["path"], "snapshot_path": snapshot_relative.as_posix(),
+                             "sha256": entry["sha256"],
                              "checkout_matches": True, "compiled_snapshot_matches": True})
     verifier = HERE / "verify.py"
     require(sha(verifier) == receipt["verifier_sha256"], "Verification script changed during run")
@@ -155,11 +169,35 @@ def main() -> None:
         dependency_checks.append({"name": name, "expected": revision, "actual": actual,
                                   "tracked_sources_clean": True})
 
-    claims_path, theorem_path = HERE / "claims.json", verification / "theorems.json"
+    claims_path = args.claims.resolve() if args.claims else HERE / "integration/claims.json"
+    theorem_path = verification / "theorems.json"
+    if receipt["schema"] == "repetition-canonical-verification-v3":
+        require(receipt.get("local_module_coverage_complete") is True, "Missing complete import coverage")
+        expected_modules = {name[:-5].replace("/", ".") for name in snapshot_names
+                            if name.endswith(".lean") and
+                            (name == "Extensions.lean" or name.startswith("Extensions/"))}
+        require(set(receipt["imported_local_modules"]) == expected_modules,
+                "Imported modules do not cover the recorded local source inventory")
     claims_digest, theorem_digest = sha(claims_path), sha(theorem_path)
     require(theorem_digest == receipt["theorems_sha256"], "Compiled theorem register changed")
     claimed = theorem_map(read_json(claims_path)["theorems"], "claims.json")
     compiled = theorem_map(read_json(theorem_path), "theorems.json")
+    if receipt["schema"] == "repetition-canonical-verification-v3":
+        audit_lines = (verification / "axioms.txt").read_text().splitlines()
+        audit_modules = [line[7:] for line in audit_lines if line.startswith("MODULE ")]
+        require(len(audit_modules) == len(set(audit_modules)) and
+                set(audit_modules) == expected_modules,
+                "Hashed audit log does not report the complete imported-module inventory")
+        audit_rows = [json.loads(line[6:]) for line in audit_lines if line.startswith("AUDIT ")]
+        audit_map = theorem_map(audit_rows, "axioms.txt")
+        new_modules = {name for name in expected_modules
+                       if name.startswith("Extensions.Repetition") and
+                       name != "Extensions.RepetitionBridge"}
+        audit_selected = {name: row for name, row in audit_map.items() if row["module"] in new_modules}
+        require(audit_selected == compiled,
+                "Theorem register differs from actual AUDIT rows in the hashed log")
+        require(len(audit_rows) == receipt["combined_exported_theorems"],
+                "Incorrect combined audit theorem count")
     require(claimed == compiled,
             "Claim register differs from compiled theorem names, modules, statements or axioms")
     require(len(compiled) == receipt["new_exported_theorems"], "Incorrect theorem count")
@@ -168,13 +206,13 @@ def main() -> None:
         require(sha(path) == digest, f"Input or evidence changed while sealing: {path}")
 
     seal = {
-        "schema": "repetition-foundations-seal-v1", "result": "passed",
+        "schema": "repetition-canonical-seal-v3", "result": "passed",
         "checked_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "checkout_head_at_seal": capture(["git", "rev-parse", "HEAD"], ROOT),
         "verification_receipt_sha256": receipt_digest,
         "verification_script_sha256": receipt["verifier_sha256"],
         "seal_script_sha256": watched[Path(__file__).resolve()],
-        "claims_sha256": claims_digest, "compiled_theorems_sha256": theorem_digest,
+        "claims_path": str(claims_path.relative_to(ROOT)), "claims_sha256": claims_digest, "compiled_theorems_sha256": theorem_digest,
         "matched_theorems": len(compiled), "inputs": input_checks,
         "dependencies_rechecked": dependency_checks, "logs": logs,
         "success_marker_sha256": watched[verification / "SUCCESS.txt"],
