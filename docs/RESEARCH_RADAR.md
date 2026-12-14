@@ -8,6 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
+| [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | active | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the manuscript coded four-laboratory density matrices, identify their preparation, prove common reductions and global unitary equivalence, and instantiate the verified persistent-frame blindness theorem. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [P1 coded four-laboratory states and physical instantiation](#brief-2026-12-14-four-lab-coded-cores) | ongoing | Do the actual coded states realize the prepared four-party sources, with common proper reductions and spectra, and satisfy the checked whole-helper observation theorem? |
 | [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | machine-verified | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
 | [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -54,6 +56,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-four-lab-coded-cores"></a>
+
+## P1 coded four-laboratory states and physical instantiation
+
+**ongoing** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T15:33:00Z
+
+Do the actual coded states realize the prepared four-party sources, with common proper reductions and spectra, and satisfy the checked whole-helper observation theorem?
+
+Continue issue12 from the checked rational-label Haar bridge. Construct the exact flag/data operators and binary-code matrices, prove physicality and preparation equivalence, establish common reductions and global unitary equivalence, then instantiate lower-order blindness on those same states. The preliminary source review identifies that full row rank is unnecessary for physicality and common reductions; it is retained for later strict-witness claims. This is a new bounded construction task, with no new verification claimed at reservation.
+
+**Reusable:** Controlled-unitary Gram construction for actual normalized density matrices.
+
+**Needs / next question:** Complete the coded state and preparation interfaces, then the opposing-cycle witness and operational Bell bounds.
+
+**Limits:** The full four-laboratory theorem, strict first difference, LOCC fidelity gap and polynomial helper dimensions remain unverified.
+
+**Evidence:** Reservation based on proof head 9a05fe5 and discovery ac6d56b. Prior dedicated GitHub replay 49316695913 completed successfully; that certificate does not cover new source.
+
+**Build scope:** Extend the pinned four-lab project and perform a fresh combined source build, declaration audit and kernel replay.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-coded-cores` · **Source:** `0ee7082056707fe16f47831f2064ef2012bc1a0f`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/14) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/9a05fe5d2aebacde74d58639fd4998adf2876784/research/four-lab-formalization) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0ee7082056707fe16f47831f2064ef2012bc1a0f) · [Editable summary](../research/briefs/2026-12-14-four-lab-coded-cores.json)
 
 <a id="brief-2026-12-14-four-lab-state-bridge"></a>
 
