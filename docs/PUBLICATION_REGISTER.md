@@ -94,6 +94,10 @@ At scientific baseline `7bc27e742e62c45e8a0203ad800958cc683464c0`, the ledger co
 | [medici-document-734](https://github.com/dbourdeau/cyphersolver/pull/1239) | The earlier PR1234 was integrated through merged PR1239. The reported exact mechanical replay and grade-B partial reading have separate scopes; the cited maintainer account comment is labelled Claude Code-generated. | Preserve upstream acceptance and remaining reading/identity uncertainties in the repository index. Do not equate this with a new manuscript publication or independent human expert review. |
 | [backup-scheduled-recurrence](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/11) | A source-bound backup and restore were recorded, but the latest inspected runs were push events. That does not establish a scheduled trigger. | Use the existing backup verification follow-up and inspect actual event=schedule runs. Preserve the archive workflow and avoid a duplicate watcher. |
 
+## Coordination rollout
+
+The canonical policy is on main. All 20 public standalone research repositories now have the supervisor policy pointer, including the historical-cipher fork omitted from the first rollout. The recovery repository retains its existing archive workflow. [Exact merge and preservation receipts](../research/supervision/2026-12-14-takeover/rollout.json) record the completed updates. Scientific summaries and edition sources above retain their original pinned revisions.
+
 ## Register a new result or decision
 
 Add a source-pinned repository entry and a candidate handoff at the current visibility. Include scientific significance, main claim, assumptions, manuscript and proof paths, exact verification scope, closest literature, overlap, prior or pending submissions, owner and next action. Update the short research summary after meaningful findings and at the end of a work session. Keep the work itself in its original repository.
