@@ -1,0 +1,1187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex and Claude Fable 5.2},pdftitle={What cut spectra and finite copies miss}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}What cut spectra and finite copies miss}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Working research record\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Bell}{\Phi}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\vv}[1]{\operatorname{vec}(#1)}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\LU}{\mathrm{LU}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\iso}{\simeq}
+\newcommand{\lablink}{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}QUANTUM INFORMATION\hfill WORKING RESEARCH RECORD\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{12pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright
+What cut spectra and finite copies miss\par}
+\vspace{4pt}
+{\sffamily\large\color{secondary}\raggedright
+A sharp limit on hidden Bell extraction with separate helpers\par}
+\vspace{10pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex and Claude Fable 5.2\hfill\color{secondary}Mathematical work\par}
+\vspace{6pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+Two laboratories want a maximally entangled vector of their full local dimension.
+Each of $h$ other laboratories may help by local operations and classical communication.
+Suppose one pure source permits the conversion with certainty.
+How poorly can a second source perform if all its cut spectra agree with the first
+and no measurement on $k$ copies in unknown local bases can tell them apart?
+For every fixed $h$ and finite $k$ the infimum of the second source's optimal
+squared fidelity is $2^{-h}$. This holds both for an unconditional output and
+when one may keep an arbitrarily rare branch.
+The lower bound uses random local measurements. For the upper bound we compare
+Clifford matrices with exterior multiplication, then cancel finitely many
+permutation invariants by adding blocks of small total dimension fraction.
+This construction can require enormous local dimensions. We give an eight-level example and a converse relating the necessary helper
+size to the order of observation. A related rank inequality for linear
+matrix spaces is sharp for every odd number of generators.
+\end{abstract}
+
+\section{The operational question}
+
+Write $\Bell_D=D^{-1/2}\sum_{a=1}^D\ket{a}\ket{a}$. The terminals $A,B$
+each have dimension $D$. Helpers $C_1,\ldots,C_h$ are separate laboratories of
+arbitrary finite dimensions. Their joint input is a unit vector $\psi$.
+In the conversion problem everyone knows the input, including its bases.
+Finite-round local operations and classical communication (LOCC) are allowed,
+with local ancillas and no additional shared entanglement. Use squared fidelity
+$\langle\Bell_D|\rho|\Bell_D\rangle$ throughout.
+Write $P$ for the supremal probability of an exact heralded output,
+$F$ for the supremal unconditional fidelity, and $F_*$ for supremal fidelity
+conditional on any event of positive probability. Thus $P\le F\le F_*$.
+
+In a separate observation problem an experimenter has $k$ independent
+preparations of one candidate. A tuple $U$ of independent Haar local unitaries
+is sampled once and used for all preparations. The available state is
+\[
+ T_k(\psi)=\int (U\ket\psi\bra\psi U^*)^{\otimes k}\,\dd U .
+\]
+An observer can perform \emph{any} collective quantum measurement. Equality of
+$T_k$ means identical outcome laws in this model, and implies equality at
+every smaller order by discarding copies. It also excludes any test with
+a uniform advantage over all choices of unknown local bases, by averaging.
+A calibrated test of two known vectors is a different experiment.
+
+\begin{theorem}[Sharp hidden loss]\label{main}
+Fix $h\ge1$ and $k\ge1$. Consider pairs of pure sources $(\psi,\phi)$ on
+the same laboratories satisfying
+\begin{enumerate}
+\item $P(\psi)=1$,
+\item identical reduced density spectra on every subset of laboratories,
+\item $T_k(\psi)=T_k(\phi)$.
+\end{enumerate}
+Over all finite local dimensions, both $\inf F(\phi)$ and $\inf F_*(\phi)$
+are $2^{-h}$. For any $\epsilon>0$ the examples can have a deterministic
+conversion of $\psi$ and $F_*(\phi)\le 2^{-h}+\epsilon$.
+For $k\ge3$ we can also require the first different observation to be
+exactly at $k+1$.
+\end{theorem}
+
+For instance, take two helpers and any fixed copy budget. One known source
+gives the exact Bell vector every time. For the other source, even the best
+selected outcome can have fidelity at most $1/4+\epsilon$.
+The two tests of success are deliberately asymmetric. The lower bound works
+without selection and the examples withstand selection. In particular these
+states are far apart even after arbitrary local rotations. Applying the known
+deterministic protocol to a rotated copy of $\phi$ gives a trace-distance
+lower bound $1-2^{-h}-\epsilon$ by the final Bell test.
+
+Only the spectra on cuts separating $A$ from $B$ enter the lower bound.
+It holds without the moment condition. The content of the examples is that
+even exact agreement of arbitrarily many, but finitely many, moments cannot
+improve this bound uniformly in dimension. The examples change with $k$.
+We make no claim of efficient size or of an obstruction at every order for
+a single pair.
+
+\subsection{Ranks and successful branches}
+
+Use $\vv{M}=\sum M_{ij}\ket{i}\ket{j}$. Contracting all helpers with local
+bras gives such a vector. Denote the largest attainable matrix rank by $R$.
+For one helper these vectors form $\supp \rho_{AB}$. This is the matrix
+space criterion for stochastic conversion \cite{li}. More generally,
+\begin{equation}\label{posterior}
+                         F_* = R/D .
+\end{equation}
+Indeed, refine a success event to product Kraus operators and refine all
+discarded systems in local bases. Each resulting terminal vector is obtained
+by a product of helper bras and two terminal linear maps. Its Schmidt rank
+is at most $R$, hence its squared overlap with $\Bell_D$ is at most $R/D$
+by Cauchy--Schwarz. This also bounds the mixture. Conversely choose bras
+attaining $R$, normalized to measurement effects. On that positive-probability
+outcome a local diagonal filter equalizes the $R$ positive Schmidt coefficients
+with positive probability. Embed the resulting $\Bell_R$ into the first
+$R$ coordinates. This proves \eqref{posterior} even against separable operations
+for the upper bound.
+
+If $P=1$, every separating cut $X=A C_S$, $S\subseteq[h]$, has
+$\|\rho_X\|_{\op}\le 1/D$. Across that cut the sum of all but the largest
+squared Schmidt coefficient cannot increase on average under LOCC.
+This follows directly by convexity of the largest eigenvalue applied on the
+unmeasured side at each step. An exact Bell output has that tail at least
+$1-1/D$, including any residual entangled systems. Take probabilities
+tending to one. The same inequalities pass to a source with identical spectra.
+
+\section{How much fidelity the cuts guarantee}\label{lowersec}
+
+For a pure source on the specified laboratories write $\rho_S$ for its
+marginal on $A C_S$. Here $S=\varnothing$ means $A$. Put
+\[
+ b_S(a)=\tr(\rho_S-a\Id)_+,\qquad
+ b(a)=\sum_{S\subseteq[h]}2^{|S|} b_S(a).
+\]
+This excess mass counts only the part above the threshold.
+
+\begin{theorem}[A finite guarantee]\label{smooth}
+With local helper measurements and conditioned terminal unitaries one has
+\[
+ F\ge \frac{1}{D\sum_S\tr\rho_S^2},
+ \qquad
+ F\ge \frac{(1-b(a))_+^3}{D\sum_S\tr\min(\rho_S,a\Id)^2}
+       \ge \frac{(1-b(a))_+^3}{2^h D a}
+       \qquad (a>0).
+\]
+If a second source with the same separating spectra has $P\ge1-\delta$,
+the first source has $F\ge 2^{-h}(1-3^h\delta)_+^3$.
+\end{theorem}
+
+\begin{proof}
+Use independent circular complex vectors $g_i$ on the helpers, with second
+and fourth moments of standard complex Gaussians. The effects $g_i g_i^*$
+weighted by their probabilities sum to the identity. Finite support suffices.
+For each coordinate take zero with probability $1/2$ and otherwise $\sqrt2$
+times a uniform fourth root of unity, independently. The second moment is one,
+the fourth absolute moment two and the second nonconjugated moment zero.
+Thus the two conjugate pairings give exactly the required fourth moments.
+
+Contract the helpers with $\bra{g_i}$, treating probabilities as the reference
+measure. Let $W$ be the unnormalized positive matrix on $A$ after tracing $B$.
+Its mean trace is one. The contribution to unconditional fidelity, averaged
+against the reference measure, is $(\tr\sqrt W)^2/D$ after aligning the
+Schmidt bases. Indeed the outcome probability includes $\tr W$, which cancels
+the normalization of the overlap.
+
+For any Hermitian $H$ on $A C_S$ let
+\[
+ Z_S(H)=\tr_{C_S}\left[\left(\Id_A\otimes
+              \bigotimes_{i\in S}(g_i g_i^*-\Id)\right)H\right].
+\]
+The output is Hermitian. Expand the contractions around their means. Independence
+and centering, followed by the two Gaussian pairings at each position, give
+\begin{equation}\label{centered}
+ W=\sum_S Z_S(\rho_S),\quad
+ \E\tr[Z_S(H) Z_T(J)]=0\quad(S\ne T),\quad
+ \E\tr Z_S(H)^2=\tr H^2 .
+\end{equation}
+For the last identity the covariance of the centered entries $ij,kl$ is
+$\delta_{il}\delta_{jk}$. This swaps each pair of helper indices. The trace
+swaps the terminal indices. For the middle identity average a coordinate
+appearing on only one side. These statements include the empty set.
+
+For each cut separately take $H_S=\min(\rho_S,a\Id)$ by spectral calculus.
+Put $L=\sum_S Z_S(H_S)$. Equation~\eqref{centered} yields
+$\E\tr L^2=\sum_S\tr H_S^2$. Also
+\[
+ \E\|W-L\|_1\le\sum_S 2^{|S|}\tr(\rho_S-H_S)=b(a).
+\]
+To see this, expand the centered tensor product on the positive residual.
+Each of the $2^{|S|}$ unsigned terms is positive with that same expected trace.
+No common truncation of the state has been assumed. This use of centering is
+related to the subset expansion for decoupling in \cite{colomer}.
+
+In an eigenbasis of $W$, with eigenvalues $w_j$, set
+$x_j=\min(w_j,\max(0,L_{jj}))$. Then
+\[
+ \E\sum_j x_j\ge1-b(a),\qquad \E\sum_j x_j^2\le\E\tr L^2 .
+\]
+The first inequality uses the trace norm bound on the absolute diagonal.
+H\"older on outcomes and indices gives
+\[
+ \E\sum_j x_j\le
+ \left(\E\sum_j\sqrt{x_j}\right)^{2/3}
+ \left(\E\sum_j x_j^2\right)^{1/3}.
+\]
+Now use $\sqrt{x_j}\le\sqrt{w_j}$ and Jensen on the square.
+Taking $a\ge1$ recovers the first assertion. In general
+$\tr H_S^2\le a\tr H_S\le a$.
+
+For the last assertion, on every separating cut, every tail beyond the
+largest $r$ Schmidt weights is at least $(1-\delta)(1-r/D)$ for $0\le r<D$.
+This follows as in the largest-weight argument, using convexity of the sum
+of the top $r$ eigenvalues. Taking $r$ to be the number of weights exceeding
+$1/D$ proves $b_S(1/D)\le\delta$. Sum with the displayed weights.
+\end{proof}
+
+In particular the lower half of Theorem~\ref{main} follows. For an exact
+deterministic source the purity on any separating cut is at most $1/D$.
+For any finite family of helpers the bare constant can actually be improved
+strictly at fixed dimensions. Equality in the first H\"older and Jensen
+argument with finite Gaussian moments would require a constant positive
+$\tr\sqrt W$ almost surely. The stated finite distribution has a zero vector
+with positive probability at any helper. This explains the infimum.
+
+\subsection{An exact-success consequence for smaller targets}
+
+Write $P_K$ for the best exact success probability at dimension $K\le D$.
+The same measurement gives
+\begin{equation}\label{smalltarget}
+               1-P_K\le\sqrt{(K-1)\sum_S\tr H_S^2}+b(a)
+                        \le\sqrt{(K-1)2^h a}+b(a).
+\end{equation}
+For each outcome let $w=\tr W$ and $u_r$ be the sum of its largest $r$
+weights. The pure-state tail formula \cite{vidal} gives an unnormalized
+failure weight $\max_{0\le r<K}(u_r-rw/K)/(1-r/K)\le u_{K-1}$.
+For a projection $Q$ realizing this last sum we have
+$\tr Q W\le\sqrt{K-1}\|L\|_{\hs}+\|W-L\|_1$.
+Average and use \eqref{centered}. In particular a fixed positive error
+tolerance allows $K$ proportional to $1/a$ at fixed $h$ if the excesses
+are sufficiently small. A deterministic exact output does not follow
+from this estimate.
+
+\section{One helper of specified rank}\label{tilt}
+
+A state $\rho$ on two $d$-dimensional spaces is called bistochastic here if
+both marginals equal $\Id/d$. Equivalently it is the normalized Choi state
+of a unital trace-preserving channel. Call it mixed unitary if it is a
+convex combination of maximally entangled projectors. For a purification,
+an ensemble decomposition is obtained by a helper measurement \cite{hjw}.
+Thus a mixed-unitary state permits a deterministic conversion with terminal
+unitaries. This is the environment-assisted correction setting of
+\cite{greg}. The next bound applies to all bistochastic states.
+
+\begin{theorem}\label{finer}
+If $\rho$ is bistochastic of rank $m$ and the single helper purifies it, then
+\[
+           F\ \ge\ \frac{m+1}{2m}.
+\]
+A measurement by the helper and terminal unitaries suffice. The bound is
+attained even against postselection for every odd $m$ in suitable dimensions.
+\end{theorem}
+
+\begin{proof}
+Write $\rho=\sum_i\ket{\vv{A_i}}\bra{\vv{A_i}}$ with the $m$ matrices
+orthogonal and $p_i=\|A_i\|_{\hs}^2>0$. Thus
+$\sum_i A_i^* A_i=\sum_i A_i A_i^*=\Id/d$.
+Choose $c>0$ and $r_i>0$ with
+\[
+ r_i(1+r_i)=c p_i,\qquad \sum_i r_i=1 .
+\]
+The sum of the positive roots increases continuously from zero to infinity.
+In particular $c=1+\sum r_i^2$. Put $B_i=\sqrt{c/(1+r_i)}\,A_i$, so
+$\|B_i\|_{\hs}^2=r_i$. For a standard circular complex Gaussian $g$ in
+$\C^m$ set $B=\sum g_i B_i$, $w=\tr BB^*$. Orthogonality gives
+$w=\sum_i r_i |g_i|^2$. Use the unit vectors $\vv{B}/\sqrt w$
+with probability density $w^2/c$ relative to the Gaussian. This is an
+ensemble of $\rho$ because
+\[
+ \E w\ket{\vv B}\bra{\vv B}
+ =\sum_i(1+r_i)\ket{\vv{B_i}}\bra{\vv{B_i}}=c\rho .
+\]
+The mean marginal purity in this ensemble is
+\[
+ \frac{\E\tr\big[(BB^*)^2\big]}{c}
+ = \frac{\tr[(\sum_i B_i B_i^*)^2]+\tr[(\sum_i B_i^*B_i)^2]}{c}.
+\]
+To bound the first term put $E_i=d A_i A_i^*$. These positive operators
+sum to $\Id$. The inequality
+$(\sum_i a_i E_i)^2\le\sum_i a_i^2 E_i$ for real $a_i$ follows by
+compressing a diagonal operator by the isometry $v\mapsto(E_i^{1/2}v)_i$.
+Consequently
+\[
+ \tr\left[\left(\sum_i B_i B_i^*\right)^2\right]
+ \le \frac{c^2}{d}\sum_i\frac{p_i}{(1+r_i)^2}
+ =\frac c d\sum_i\frac{r_i}{1+r_i}\le\frac c d\,\frac m{m+1}.
+\]
+The same proof applies to the other term. The expected purity is therefore
+at most $2m/[d(m+1)]$. A normalized branch with marginal purity $u$ has
+aligned fidelity at least $1/(du)$ by the H\"older inequality used above.
+Jensen gives the result. A finite ensemble with the same density matrix and
+mean purity exists by the convex hull theorem applied to pure projectors
+with their purity coordinate, a compact set. The examples below prove
+attainment.
+\end{proof}
+
+\subsection{What equality requires}\label{rigid}
+
+Suppose the optimal unconditional fidelity equals the bound.
+Equality in the strict concavity of $r/(1+r)$ forces $p_i=r_i=1/m$.
+Jensen forces constant marginal purity and equality in H\"older forces
+equal nonzero singular values. Thus, writing $q=d(m+1)/(2m)$, every
+nonzero matrix in the span has rank $q$ and flat nonzero squared
+Schmidt spectrum after normalization. These identities hold first
+almost everywhere for the Gaussian with the indicated density. They
+extend by continuity on the unit sphere, since the nonzero orthogonal
+slices are linearly independent. In particular $q$ is integral. With
+$V_i=\sqrt{m q}\,A_i$ and $V(z)=\sum z_i V_i$ this is
+\begin{equation}\label{cubic}
+      V(z)V(z)^*V(z)=\|z\|^2 V(z),\qquad
+      \sum_i V_i^* V_i=\sum_i V_i V_i^*=\tfrac{m+1}2\Id.
+\end{equation}
+Conversely these relations for the stated normalized orthogonal family
+give equality even with selection by \eqref{posterior}.
+This identifies an obstruction visible at low degree when the helper rank
+is fixed. For example, integrating the squared norm of the cubic defect
+in \eqref{cubic} on a unit sphere is a degree-three moment of the
+pure-state projector, with dimensions fixed. It is invariant under
+local unitaries and vanishes exactly when the identity holds in every
+direction. This argument uses a minimal purification of rank $m$,
+or restriction to its support.
+
+Here is an elementary dimension restriction. Put
+$P_i=V_i^*V_i$ and $Q_i=V_i V_i^*$, which are projections.
+Reading the coefficient of $|z_i|^2 z_j$ for $i\ne j$ gives
+$Q_i V_j+V_j P_i=V_j$. Thus $P_j(\Id-P_i)=V_j^*Q_i V_j$ is
+Hermitian, so all $P_i$ commute. Likewise all $Q_i$ commute. The sums
+in \eqref{cubic} show that $m$ must be odd. Set $s=(m+1)/2$.
+Joint eigenspaces on either side are labeled by the size-$s$ subsets
+of $[m]$ on which the eigenvalues are one. For each $i\in S$, $V_i$
+is a unitary between the right space at $S$ and the left space at
+$([m]\setminus S)\cup\{i\}$. This follows from the same relations and
+their adjoints. Moving to the left and back can replace any one element
+of $S$ by any absent element. Hence all the spaces have the same
+dimension and $\binom{m}{s}$ divides $d$.
+The connection with operator spaces generated by creation operators
+is consistent with \cite{neal}. We give a direct identification next.
+
+Index the left spaces instead by the complementary $(s-1)$-sets.
+The edges are now $S\longrightarrow S\setminus\{i\}$. Multiply each edge
+unitary by the sign for deleting $i$ from the increasing wedge basis.
+Use the adjoint to travel backwards. A two-edge move between neighboring
+$s$-sets transports a vector between their spaces. Every triangle of such
+sets has trivial transport. If they share an $(s-1)$-set this follows by
+cancellation. Otherwise the three sets lie in a common $(s+1)$-set.
+The two routes between opposite vertices of the resulting six-cycle
+have unsigned products $V_i V_j^* V_k$ and $V_k V_j^* V_i$ on the
+given subspace, where $i,j,k$ are distinct. These are negatives by the
+coefficient of $z_i\bar z_j z_k$ in \eqref{cubic}. The two products
+of wedge signs are also negatives, since deleting $i,k$ around the
+insertion of $j$ in opposite orders reverses the sign.
+
+To see that triangles suffice, fix a base $s$-set $S_0$ and use distance
+$|S\setminus S_0|$. Each vertex away from the base has a connected
+set of neighbors one level closer. They replace an outside element by
+a missing base element and one choice can be changed at a time. Two
+adjacent vertices at the same positive distance have a common neighbor
+one level closer. If the exchanged elements are outside the base, replace
+either by the same missing base element. If both are inside, add the
+missing one and remove the same outside element. Thus in a closed walk
+one first pushes edges at maximum distance down through triangles,
+then bypasses each remaining maximum by a path in its closer neighbors.
+Induction contracts the walk. Transport from $S_0$ therefore supplies
+consistent bases on the right, and thence on the left through any
+incident edge. In these bases the $V_i$ are signed deletions tensored
+with an identity. Taking adjoints gives exterior multiplication.
+The complementary wedge basis also turns signed deletions into creations
+up to a fixed sign per generator. Thus equality determines the example
+up to local unitaries and a maximally entangled ancillary factor.
+
+\section{How to cancel a finite list of observations}\label{transport}
+
+We first work with one helper. For $1\le j\le k$ and permutations
+$\sigma,\tau\in\sym_j$ put
+\[
+ I_{\sigma,\tau}(\rho)=\tr[(P_\sigma^A\otimes P_\tau^B)\rho^{\otimes j}],
+ \qquad P_\sigma\ket{x_1,\ldots,x_j}=
+             \ket{x_{\sigma^{-1}(1)},\ldots,x_{\sigma^{-1}(j)}} .
+\]
+By Schur--Weyl duality the local permutation operators span the commutant of
+the local unitary actions on tensor powers. Pairing with them determines the
+twirled state, since the averaging map is the Hilbert--Schmidt orthogonal
+projection onto that commutant \cite{invariants,chen}. For a pure source
+with helper permutation $\pi$, multiply by the simultaneous permutation
+$\pi^{-1}$ on the right, which fixes the tensor power of the vector. The
+resulting moment is $I_{\sigma\pi^{-1},\tau\pi^{-1}}(\rho_{AB})$.
+A pair $(\sigma,\tau)$ is connected if the two permutations act transitively
+together. Disconnected moments factor over the common orbits. It suffices
+to compare connected ones.
+
+Use ordered pairs $X,Y$ of isospectral bistochastic states in a common local
+dimension $d$. For connected positions form the vector
+\[
+      v_{\sigma,\tau}(X,Y)=d^{j-1}(I_{\sigma,\tau}(X)-I_{\sigma,\tau}(Y)),
+       \qquad c(\sigma,\tau)=\#\mathrm{cycles}(\sigma\tau^{-1}).
+\]
+The following operations will be used exactly, at finite dimensions.
+
+\paragraph{Joining blocks.}
+For blocks of terminal size $d_i$ set $D=\sum d_i$. The state on
+$(\bigoplus_i A_i)\otimes(\bigoplus_i B_i)$ is
+$\bigoplus_i(d_i/D)X_i$ on the matching blocks and zero elsewhere.
+It is bistochastic. Its partner using $Y_i$ has the same spectrum.
+Use a purification with mutually orthogonal helper blocks, so every cut
+has identical spectrum for the pair. For a connected moment all copies
+must occupy the same block, by equality of block indices along the
+permutation wires. Thus the new $v$ is
+\begin{equation}\label{add}
+                         \sum_i(d_i/D)\,v(X_i,Y_i).
+\end{equation}
+Positive rational relative dimension weights are realizable exactly.
+Clear denominators and choose a common multiplier divisible by every
+$d_i$, then take the requisite numbers of copies as direct summands.
+A negative coefficient is implemented by swapping a pair, and consumes
+its absolute weight in the denominator of \eqref{add}.
+
+If each $X_i$ is mixed unitary then so is the joined state. Sample the
+block unitaries independently, multiply each by an independent random
+sign, and take their direct sum. The signs kill off-diagonal coherences.
+On the other side the maximal matrix rank in the support is the sum
+of the block maxima. This follows by choosing each diagonal block
+independently. Hence $F_*$ is the dimension-weighted average of its block
+values.
+
+\paragraph{Tensoring by a known Bell vector.}
+Denote the pair tensored with $\ket{\Bell_x}\bra{\Bell_x}$ by
+$(X,Y)[x]$ for an integer $x\ge1$. The normalized maximal rank and
+mixed-unitary property, when present, are preserved. The extra factor
+in $I_{\sigma,\tau}$ is $x^{c-j}$ by tracing a permutation. As a result
+\begin{equation}\label{scaling}
+                v_{\sigma,\tau}((X,Y)[x])=x^{c-1}v_{\sigma,\tau}(X,Y).
+\end{equation}
+A small fraction of a large auxiliary block can therefore change
+coordinates with $c>1$ substantially. The $c=1$ coordinates do not change.
+They are the main difficulty.
+
+\paragraph{Pairs that can be used in either order.}
+In dimension $d\ge2$ write $X(t)=tX+(1-t)\Id/d^2$, likewise for $Y$.
+Both states are mixed unitary for $0\le t\le1/(d^2-1)$ by Watrous's
+mixing theorem \cite{watrous}. Their spectra agree. Each coordinate of
+$v(X(t),Y(t))$ is a polynomial of degree at most $k$ in $t$ with zero
+constant term. Interpolation at zero and $k$ distinct positive rational
+points within that interval recovers $v(X,Y)$ at $t=1$ as a finite
+rational linear combination of vectors of pairs with \emph{both} states
+mixed unitary. Let $B_k(d)$ denote the sum of absolute coefficients for
+a fixed such choice. Only finiteness matters. Thus we can use multiples
+of $v(X,Y)$ of either sign at a dimension cost bounded by the absolute
+multiple times $B_k(d)$. This assertion concerns the numerator of
+\eqref{add}, prior to normalization.
+
+\section{The coordinates unaffected by Bell factors}\label{exterior}
+
+An ensemble of matrices $K_i$ with $\sum_i K_iK_i^*=\sum_i K_i^*K_i=\Id$
+defines
+\[
+                  X=\frac{1}{d}\sum_i\ket{\vv{K_i}}\bra{\vv{K_i}} .
+\]
+For each odd $m=2l+1\ge3$ consider two choices.
+
+\begin{itemize}
+\item On the full exterior algebra of $\C^m$ take
+$K_i=\Gamma_i/\sqrt m$, where $\Gamma_i=a_i^*+a_i$, $a_i^*$ is exterior
+multiplication by the $i$th basis vector and $a_i$ its adjoint.
+The $\Gamma_i$ are self-adjoint unitaries and anticommute for distinct
+indices. Hence $X_m$ is mixed unitary.
+\item Between $\bigwedge^l\C^m$ and $\bigwedge^{l+1}\C^m$ take
+$K_i=\sqrt{2/(m+1)}\,a_i^*$. Call the result $Y_m$.
+Each sum of squares is the identity by counting the $(m+1)/2$ available
+insertions or deletions. The matrix space is the exterior multiplication
+example of Derksen and Makam \cite{derksen}. Every nonzero linear
+combination has rank $\binom{m-1}{l}$ and equal positive singular values.
+Indeed a unitary change of basis moves any nonzero inserting vector to
+a multiple of the first basis vector.
+\end{itemize}
+
+In both cases the $m$ matrices are Hilbert--Schmidt orthogonal of squared
+norm $d/m$, by their action on subsets. Thus both states have $m$ nonzero
+eigenvalues $1/m$. The second gives
+\[
+                 F_*=\binom{m-1}{l}/\binom m l=\frac{m+1}{2m}
+\]
+and proves the sharpness assertion of Theorem~\ref{finer}. For the pair
+make the terminal sizes equal by tensoring each side with a Bell factor
+of the other side's dimension. From now on $X_m,Y_m$ include this
+adjustment and $d_m=2^m\binom m l$. Use $v(m)=v(X_m,Y_m)$.
+
+\begin{lemma}\label{onecycle}
+For $c=1$ and fixed $k$, every coordinate of $v(m)$ is a rational
+function of $m$ with denominator dividing $m^k(m+1)^k$ over the rationals
+and numerator after clearing that denominator of degree at most $2k-1$.
+In particular these coordinates tend to zero simultaneously.
+\end{lemma}
+
+\begin{proof}
+The Bell factors can be omitted for $c=1$. Expanding the contractions
+before that adjustment, each ket matrix is paired on its $A$ index and
+on its $B$ index with bra matrices. Alternately following these two
+pairings visits the ket labels in cycles of $\tau^{-1}\sigma$ or its
+inverse. When there is one cycle, $d^{j-1} I_{\sigma,\tau}$ is a sum
+over $i_1,\ldots,i_j\in[m]$ of \emph{normalized} traces of alternating
+words of length $2j$ in $K$ and $K^*$. Each slot label occurs once in
+a ket and once in a bra. This description also follows by expanding the
+two permutation matrices entry by entry.
+
+Partition the $j$ slots by equality of generator indices. A partition
+with $q$ blocks has $(m)_q=m(m-1)\cdots(m-q+1)$ assignments. In the
+Clifford case anticommute distinct labels to group equal ones.
+Each even power is the identity. The resulting contribution is
+$\pm(m)_q/m^j$ with sign depending only on the word and partition.
+
+For exterior multiplication, use the same interchanges of \emph{distinct}
+indices on the full exterior algebra. Only the original successive
+alternating products need to preserve the two indicated levels.
+For each index the resulting word has equally many creations and
+annihilations. It vanishes if two like operations become consecutive.
+Otherwise it tests occupation or vacancy of that index. If the word
+requires $a$ occupied and $q-a$ vacant indices on the trace level of size
+$u\in\{l,l+1\}$, its normalized trace apart from the coefficients and
+sign is $(u)_a(m-u)_{q-a}/(m)_q$. Multiplying by the number of assignments
+gives
+\[
+        \pm\left(\frac{2}{m+1}\right)^j (u)_a (m-u)_{q-a}.
+\]
+The expression is zero for $q>m$ by falling factorials. When $q=j$,
+the two signs agree and both contributions have limit that same sign.
+Indeed each index then appears exactly once in each direction and the
+occupation factor has leading coefficient $2^{-j}$. All terms with
+$q<j$ tend to zero. This proves cancellation of the top degree and
+the stated denominator and degree bounds.
+\end{proof}
+
+\section{Exact agreement and the sharp constant}\label{construct}
+
+\begin{proof}[Construction for Theorem~\ref{main} with one helper]
+We describe a finite recipe. The free positive parameter $\eta$ controls
+the total relative size of the added blocks. For the main pair give
+$v(m)$ coefficient one. We will add signed corrections of total absolute
+dimension weight below $\eta$, using only pairs with two mixed-unitary
+sides. These weights are relative to the main dimension. All choices of
+integers can be made before any denominators are cleared.
+
+\paragraph{First cancel $c=1$.}
+Let $J$ keep just the $c=1$ coordinates and set all others to zero.
+Use the distinct odd nodes $m_i=2i+1$, $1\le i\le 2k$, and let $L_i$
+be their Lagrange basis polynomials. By Lemma~\ref{onecycle},
+\begin{equation}\label{single}
+ Jv(m)=\sum_{i=1}^{2k}\beta_i(m) Jv(m_i),\qquad
+ \beta_i(m)=\frac{[m_i(m_i+1)]^k}{[m(m+1)]^k} L_i(m).
+\end{equation}
+All coefficients are rational and $O_k(1/m)$. Each $Jv(m_i)$ is itself
+obtainable at fixed finite cost. Interpolate \eqref{scaling} at
+$x=1,\ldots,k$ to evaluate the polynomial at $x=0$. This means a
+linear combination of genuine Bell factors of positive integer sizes.
+Use the two-sided mixed-unitary interpolation of Section~\ref{transport}
+\emph{before} tensoring by Bell factors. Its cost is then bounded by
+$B_k(d_{m_i})$ times the sum of absolute Lagrange coefficients at zero.
+Choose odd $m$ so large that these corrections with the negatives of
+\eqref{single} cost less than $\eta/2$ and $1/(2m)<\eta$.
+
+\paragraph{Now cancel $c>1$.}
+Keep this $m$ fixed. For the vector polynomial $f(x)$ in
+\eqref{scaling} on the main pair, the remainder to cancel is
+$f(1)-f(0)$. Write $\lambda_i$ for the Lagrange basis on $1,\ldots,k$.
+For any positive integer $N$ we have exactly
+\begin{equation}\label{higher}
+          f(1)-f(0)=\sum_{i=1}^k
+              [\lambda_i(1/N)-\lambda_i(0)] f(Ni).
+\end{equation}
+Each bracket is rational and tends to zero as $N$ grows. Again apply
+the two-sided interpolation to the base pair first. The cost of the
+negative of \eqref{higher} is bounded by $B_k(d_m)$ times the sum
+of the absolute brackets. Choose $N$ large enough to put this below
+$\eta/2$. The size $Ni$ appears in the coordinate multiplier, while
+the coefficient in \eqref{add} already measures total dimension.
+Arbitrarily small dimension fractions of very large blocks are possible
+because the main block may be repeated arbitrarily often.
+
+\paragraph{Realize the weights.}
+Clear denominators as in Section~\ref{transport}. The total numerator
+of \eqref{add} is zero. This proves equality of all connected moments
+through $k$, hence of all the required twirls. The spectra match on
+every cut. Purify both joined states on a common helper. Every block
+on the first side is mixed unitary, so the first conversion is
+deterministic. On the second side all auxiliary blocks together occupy
+a dimension fraction below $\eta$. Therefore
+\[
+           F_*\le (m+1)/(2m)+\eta < 1/2+2\eta .
+\]
+This construction uses finite dimensions, not passage to a limiting
+state. Only the fidelity estimate uses the freedom to let $\eta$ shrink.
+\end{proof}
+
+\subsection{Separate helpers and the cost of joining them}\label{helpers}
+
+Use $h$ tensor factors of the one-helper pair. Combine all $A$ registers
+into one terminal and likewise all $B$ registers. Keep one helper for
+each factor. The spectrum of every marginal is a product of the
+corresponding spectra. Moment equality already holds under the smaller
+group of separate rotations within each terminal, hence also for the
+full local unitary groups by further averaging. Equivalently, on each
+terminal permutation use the same permutation in all factors.
+
+The first side retains deterministic conversion. On the second side each
+product of helper bras gives a tensor product of matrices, so maximum
+rank is multiplicative by the rank formula for Kronecker products.
+Equation~\eqref{posterior} gives $F_*\le(1/2+2\eta)^h$. Choose $\eta$
+small enough for the asserted $\epsilon$. This completes the infimum
+claim for every $h$.
+
+There is an operational check on the independence assumption. If all $h$
+helpers pool their systems, the two full-terminal marginals are still
+maximally mixed. Theorem~\ref{finer} then guarantees unconditional fidelity
+strictly above $1/2$ on the second side. For $h\ge2$ and sufficiently
+small $\eta$, this exceeds even the best postselected fidelity with
+separate helpers. Thus changing the laboratories changes the prediction
+for the same physical state. Applying Theorem~\ref{smooth} with any
+$g$ groups gives at least $2^{-g}$ whenever the first source works
+deterministically. We have not assumed that every grouping of these
+examples attains its own infimum.
+
+\subsection{Placing the first signal at a specified copy}\label{firstsignal}
+
+For $k\ge3$, add a further packet of arbitrarily small rational dimension
+weight. The following two classical tables have total mass one, uniform
+row and column marginals and the same multiset of entries. Start both
+at the $4\times4$ table with all entries $1/16$. For each of the column
+pairs $(1,2),(3,4)$ add the checkerboard
+\[
+                \frac1{32}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\]
+on a pair of rows. In $X$ use rows $(1,2)$ for both changes. In $Y$
+use $(1,2)$ and then $(3,4)$. Regard the tables as diagonal bipartite
+states. Both are mixed unitary by the doubly stochastic matrix theorem,
+using a random permutation and independent signs on its entries.
+
+For $c=j$ we have $\sigma=\tau$, so the invariant is a product of spectral
+moments and its difference vanishes. All other differences scale as
+$x^{c-1}$ of degree at most $j-2$. Use the $k$ amplifications
+$x=1,\ldots,k$ with signed dimension weights proportional to
+$(-1)^{k-x}\binom{k-1}{x-1}$. These finite differences kill every such
+polynomial for $j\le k$. At $j=k+1$ take $\tau$ to have two cycles
+of sizes $2$ and $k-1$, and $\sigma$ on the row side to join them by
+one transposition.
+Then $c=k$. For a table $p$, its invariant is
+\[
+            \sum_a \left(\sum_b p_{ab}^2\right)
+                    \left(\sum_b p_{ab}^{k-1}\right).
+\]
+In each affected row, one checkerboard increases each power sum
+of order $s\ge2$ by
+$e_s=(3/32)^s+(1/32)^s-2(2/32)^s>0$.
+The counts of changes per row are $(2,2,0,0)$ and $(1,1,1,1)$, so
+the invariant difference is $4 e_2 e_{k-1}>0$. The finite difference
+on $x^{k-1}$ is $(k-1)!$. Thus at most one relative packet weight
+can cancel the original difference at this coordinate. Avoid that
+one choice and make the new fraction as small as needed. The joined
+construction still has all the required spectra and the same limiting
+fidelity bound.
+
+For $h$ factors the displayed invariant is raised to the $h$th power
+using identity permutations on the helpers. To avoid a sign ambiguity,
+both original values can be taken strictly positive. In fact for the
+row-joined choice each is the trace of the product of the two positive
+partial traces of $\rho^2$ and $\rho^{k-1}$ over the column space.
+These partial traces have the same support. This proves the final
+assertion of Theorem~\ref{main}.
+
+\section{Two eight-level systems and a qutrit}\label{small}
+
+The interpolation construction is large. The following pair uses eight
+levels per terminal and three at the helper. It has maximally mixed
+one-party marginals, and its first difference occurs at four copies.
+One source gives $\Bell_8$ deterministically. The other has $F_*=7/8$.
+
+Use the conventional real Pauli matrices $X,Z$ and
+$J=\operatorname{diag}(1,-1,1,-1)$. Write a source as
+$\sum_{i=0}^2\ket{\vv{K_i}}\ket i/\sqrt8$.
+For the first source take
+\[
+  \sqrt3\,(K_0,K_1,K_2)=(\Id,U,V),\qquad
+  U=Z\otimes\Id_4,\qquad
+  V=\sqrt{27/32}\, X\otimes\Id_4+\sqrt{5/32}\,Z\otimes J .
+\]
+These are orthogonal unitaries after the indicated rescaling.
+The two terms defining $V$ anticommute. For the other source take
+\[
+      K_i=(a_{i+1}^*/\sqrt2)\ \oplus\ (S^i/\sqrt3),
+\]
+where the creation maps go from level one to level two of $\C^3$
+and $S$ shifts five coordinates cyclically. The same three helper labels
+serve both summands. The two sums of squares are identities. The three
+matrices have equal squared norm $8/3$ and are orthogonal, in each
+construction. Thus the helper spectrum is also flat. In the second
+construction the maximal rank is $2+5=7$, already attained by $K_0$.
+
+\paragraph{The first three copies.}
+For a pair of permutations of at most three letters, disjoint common
+orbits factor. At order three the cases with an identity or with
+equal permutations reduce to spectral moments. Two different transpositions
+give $\tr[\rho(\rho_A\otimes\rho_B)]$. One transposition and one
+three-cycle give $\tr[\rho^2(\rho_A\otimes\Id)]$ or the corresponding
+quantity with $B$. All agree. The two opposite three-cycles give
+$\tr[(\rho^{\mathsf T_B})^3]$, the third moment after partial transpose.
+For a dimension $d$ and three orthogonal scaled unitary slices
+$(\Id,U,V)/\sqrt3$, its value multiplied by $d^2$ is
+\[
+                   \frac{21+6\Re\,\tr(UV^*U^*V)/d}{27}.
+\]
+Of the 27 triples of labels, 21 have a repeated label. Their words
+reduce to the identity before scaling. The other six give the
+commutator trace or its conjugate by cyclicity. Here the normalized
+commutator trace is $-11/16$, giving $5/8$. The second example has
+one trace cycle for this invariant. Its first summand gives zero
+and its commuting summand gives one, so the normalized trace average
+is again $5/8$. For the zero, one can either use the antisymmetric
+projector divided by three, up to a change of basis, or evaluate the
+three creation matrices directly.
+
+\paragraph{Four copies.}
+The opposite four-cycles give the following exact values in the same order,
+without rescaling.
+\[
+           \tr[(\rho^{\mathsf T_B})^4]=
+                \frac{851}{221184} \quad\text{and}\quad
+                \frac{2003}{663552}.
+\]
+Here is a finite sum for verifying the numbers. For $s=(1234)$,
+$t=s^{-1}$ and $i\in\{0,1,2\}^4$, multiply
+$\tr(\prod_{a\in R}K_{i_a}K^*_{i_{t(a)}})$ over the two cycles $R$
+of $s^{-1}t$, summing over $i$ and dividing by $8^4$.
+An independent calculation in \texttt{check.py} builds the two
+$64$-square matrices with quadratic integer arithmetic and takes their
+partial transpose powers. It uses no numerical tolerances.
+
+\subsection{The same three-copy effect with very small helper rank relative to the terminals}
+
+There is an alternative family for odd $m\ge3$. Use a common helper label
+for all blocks on a given side. The first side uses identical Clifford
+blocks throughout. On the second side use a dimension fraction
+$\theta=(m+2)/m^2$ of commuting clock blocks $(S^i/\sqrt m)_{i=0}^{m-1}$,
+where $S$ is the shift on $m$ coordinates, and the rest exterior blocks.
+Choose a common terminal dimension clearing these divisibilities.
+Marginals are uniform including the rank-$m$ helper. The scaled third
+partial transpose moments for Clifford, exterior and clock are respectively
+\[
+       1-2(m)_3/m^3,\qquad (3-m)/(m+1),\qquad 1.
+\]
+For the first, the sign is negative exactly on triples of distinct labels.
+For the second, put $s=(m+1)/2$. The alternating word has index order
+$i,j,k,i,j,k$. Terms with exactly two equal labels vanish, the terms
+with all equal labels contribute $s/s^3$, and distinct labels
+contribute $-s(s-1)(m-s)/s^3$ by the occupation count of
+Lemma~\ref{onecycle}. These values give the stated $\theta$ by linear
+interpolation in normalized trace. The other moments through three copies
+agree as above. The upper bound
+$F_*\le (1-\theta)(m+1)/(2m)+\theta$ tends to $1/2$.
+
+\section{How many helper dimensions can hide a gap?}\label{resources}
+
+The preceding construction uses a growing helper. Here we prove that this
+growth is essential and give a quantitative converse. These are bounds
+on the \emph{order of the first signal}. They imply no dimension-free
+bound on the number of copies for a fixed decision error.
+
+\begin{lemma}[Resolution by perfect contractions]\label{resolve}
+If $P=1$, the product helper space has a resolution of the identity
+$\sum_\nu a_\nu v_\nu v_\nu^*=\Id$ with positive $a_\nu$ and unit
+product vectors $v_\nu$, each contracting the source to a scalar multiple
+of a maximally entangled vector, possibly zero. With one helper this
+condition is equivalent to deterministic conversion.
+\end{lemma}
+\begin{proof}
+Even if the supremum is only approached, a sequence of channels with
+unconditional fidelity tending to one has a subsequential limit among
+separable trace-preserving channels. Their normalized Choi matrices
+lie in a compact convex hull of pure product projectors for the
+input-output laboratory groups. Trace preservation is closed.
+Get a finite product Kraus decomposition of the limit with operators
+$L_\nu\otimes R_\nu\otimes\bra{v_\nu}$, absorbing norms into the
+terminal operators. The helper bras are products. Normalized partial
+trace of completeness on the two terminals gives the resolution with
+$a_\nu=\|L_\nu\|_{\hs}^2\|R_\nu\|_{\hs}^2/D^2$, omitting zero weights.
+
+Let $M_\nu$ be the contracted terminal matrix. Every output branch
+is proportional to $\Bell_D$, with unnormalized probability $p_\nu$.
+Taking determinants and using arithmetic-geometric mean on squared
+singular values gives
+\[
+ p_\nu=D|\det(L_\nu M_\nu R_\nu^{\mathsf T})|^{2/D}
+               \le a_\nu D|\det M_\nu|^{2/D}
+               \le a_\nu\|M_\nu\|_{\hs}^2 .
+\]
+The two ends sum to one. Hence equality holds termwise. One helper
+can implement the resulting measurement directly and announce the
+outcome. For several helpers a product resolution need not be
+implementable by LOCC. We only need necessity in that case.
+\end{proof}
+
+We may take each helper on the support of its marginal of rank $m_i$.
+If physical dimensions are larger, equality of moments on the supports
+still follows from the same permutation contractions. Let $M=\prod_i m_i$,
+$S=\sum_i m_i$. In the following statement $\log$ is natural.
+
+\begin{theorem}[Size versus observation order]\label{order}
+Assume the hypotheses of Theorem~\ref{main}. Fix $0<\gamma<1$.
+If $F_*(\phi)\le1-\gamma$, then
+\begin{equation}\label{rankdetect}
+ \lfloor k/2\rfloor \le
+ \frac{M}{\sqrt\gamma}
+ \left(\log4 + 2 S\log(1+16hM/\sqrt\gamma)\right).
+\end{equation}
+For a single helper of marginal rank $m$, even $F(\phi)\le1-\gamma$
+implies
+\begin{equation}\label{avdetect}
+ \lfloor k/2\rfloor \le
+ \frac{2\sqrt m}{\gamma}
+     \left(\log4+2m^2\log(1+8\sqrt m/\gamma)\right).
+\end{equation}
+Neither bound involves the terminal dimension.
+\end{theorem}
+
+\begin{proof}
+For either source and a unit helper vector $v$, let $B(v)$ be the matrix
+after contraction, $W(v)=B(v)B(v)^*$, $w(v)=\tr W(v)$ and
+\[
+     q(v)=D\tr(W(v)^2)-w(v)^2
+         =D\|W(v)-w(v)\Id/D\|_{\hs}^2 .
+\]
+Both terminal marginals equal $\Id/D$, so $D W(v)\le\Id$ and
+$0\le q(v)\le w(v)\le1$. The map $B$ has Hilbert--Schmidt norm as a
+map from the conjugate helper space equal to one. In particular
+$\|B(v)-B(u)\|_{\hs}\le\|v-u\|$. By expanding the product difference
+and projecting to traceless matrices,
+\begin{equation}\label{lip}
+ |\sqrt{q(v)}-\sqrt{q(u)}|\le 2\|B(v)-B(u)\|_{\hs},
+ \qquad |w(v)-w(u)|\le 2\|v-u\|.
+\end{equation}
+When $w>0$ the best unitary alignment has conditional fidelity at least
+$w^2/(q+w^2)$ by H\"older.
+
+Take $v$ a product of independent uniform unit vectors. Consider
+$Z=q(v)-\gamma w(v)^2$. On $\phi$ the assumed bound on $F_*$ gives
+$0\le Z\le1$. On $\psi$ the resolution in Lemma~\ref{resolve} has
+$\sum a_\nu=M$ and $\sum a_\nu w(v_\nu)=1$. Thus some product $u$
+has $w(u)\ge1/M$ and $q(u)=0$. Within distance $\sqrt\gamma/(8M)$
+of it, \eqref{lip} gives $Z\le-\gamma/(2M^2)$.
+This neighborhood has probability at least
+\[
+                  b=(1+16hM/\sqrt\gamma)^{-2S}.
+\]
+Indeed require the radius divided by $h$ at each factor and telescope
+the tensor difference. In a homogeneous subset of the unit ball of a
+real normed space of dimension $n$, invariant balls of radius $r$
+have probability at least $(1+2/r)^{-n}$. A maximal $r$-separated
+set covers and the disjoint ambient balls of radius $r/2$ give the
+cardinality bound by volume. Apply this to complex unit spheres.
+
+The expectations of polynomials in $Z$ through degree $t=\lfloor k/2\rfloor$
+agree. Each power of degree $a$ uses at most $2a$ copies of the projector,
+with the integrand invariant under terminal rotations and averaged over
+helper rotations. In particular use the Chebyshev polynomial
+$T^{\rm Ch}_t(1-2Z)$. On $\phi$ its absolute value is at most one.
+On $\psi$ it is always at least $-1$, and on the neighborhood at least
+$\frac12\exp(t\sqrt\gamma/M)$. Here
+$\cosh x\le1+x^2$ for $0\le x\le1$ and
+$T^{\rm Ch}_t(\cosh x)=\cosh(tx)$. Comparison proves
+\eqref{rankdetect}.
+
+For the other assertion use just one helper. Fix the resolution for
+$\psi$ and draw a single Haar $U\in U(m)$. Put
+\[
+                 Q(U)=\sum_\nu a_\nu q(Uv_\nu).
+\]
+Again $0\le Q\le1$. On $\phi$, this rotated measurement followed by
+unitaries loses at most
+\[
+   \sum_\nu a_\nu\frac{w q}{q+w^2}
+       \le \sum_\nu a_\nu\sqrt{q}\le\sqrt{mQ(U)},
+\]
+where $q,w$ are evaluated at $Uv_\nu$ and a zero outcome contributes
+zero. Thus $Q\ge a=\gamma^2/m$ if $F(\phi)\le1-\gamma$.
+On $\psi$, by \eqref{lip} and the resolution,
+\[
+ Q(U)\le4\sum_\nu a_\nu\|B((U-\Id)v_\nu)\|_{\hs}^2
+       \le4\|U-\Id\|_{\op}^2.
+\]
+Use the operator norm ball of radius $\sqrt a/4$ at the identity, of
+probability at least $(1+8/\sqrt a)^{-2m^2}$ by the same covering
+argument. The polynomial $T^{\rm Ch}_t(1+a-2Q)$ is bounded by one in
+absolute value on $\phi$, at least $-1$ everywhere on $\psi$ and at least
+$\frac12\exp(t\sqrt a/2)$ on this ball. The Haar average agrees for
+the same reason as before. This gives \eqref{avdetect}.
+\end{proof}
+
+\section{A consequence for matrix rank}\label{algebra}
+
+Consider a nonzero complex matrix space spanned by $m$ matrices
+$A_1,\ldots,A_m$ of the same rectangular size. Write $r$ for the
+largest rank of a scalar linear combination and $n$ for its
+noncommutative rank, in the equivalent blow-up formulation
+\[
+             n=\sup_{b\ge1}\frac1b\max_{T_i\in\C^{b\times b}}
+                               \rank\left(\sum_i A_i\otimes T_i\right).
+\]
+The familiar strict bound $n<2r$ and the exterior examples are discussed
+by Derksen and Makam \cite{derksen}. Keeping the number of generators in
+the fidelity calculation leads to a quantitative comparison.
+
+\begin{theorem}\label{ncrk}
+We have
+\[
+                 \frac nr\le\frac{2m}{m+1}.
+\]
+For every odd $m$ equality is possible. Equality requires $m$ odd and
+$n$ divisible by $\binom{m}{(m+1)/2}$. Some $n$-square subtuple of each
+equality example has an orbit closure under invertible
+left and right changes of bases containing the signed deletion tuple of Section~\ref{rigid} tensored with
+an identity, up to normalization.
+\end{theorem}
+\begin{proof}
+We detail the reduction to the bistochastic case. By the generic division
+algebra argument in \cite[Section 2.3]{derksen}, for each $b$ the generic
+$b$-block rank divided by $b$ is an integer. In fact, view the generic
+matrix as a matrix over the division ring generated by $b$-square generic
+matrices inside matrices over the rational function field. Rank $a$
+over that division ring gives ordinary rank $ab$ by invertible row and
+column operations. Moreover an invertible $a$-square submatrix over the
+division ring exists by elimination. It selects whole block rows and
+columns. The ordinary determinant of that block minor is then a nonzero
+polynomial, so it admits a complex specialization. Generic rank equals
+maximum rank. Since the normalized ranks are bounded integers, for some
+$b$ we obtain an $n$-square subtuple $H_i$ and fixed $T_i$ with
+$\det(\sum H_i\otimes T_i)\ne0$.
+
+Minimize $\sum_i\|P H_i Q\|_{\hs}^2$ in the closure of the orbit with
+$\det P=\det Q=1$. A bounded minimizing sequence of tuples has a
+convergent subsequence. The determinant witness is constant on the
+orbit and hence remains nonzero, so the minimum is positive. Write
+$L_i$ for the limiting tuple. Varying on the left and right by
+$\exp(tZ)$ for any trace-zero Hermitian $Z$ gives by differentiation
+\[
+       \sum_i L_iL_i^*=\sum_i L_i^*L_i=\alpha\Id,\qquad \alpha>0 .
+\]
+Set $K_i=L_i/\sqrt\alpha$. The largest scalar rank is still at most
+$r$ by closedness of the vanishing minors for each combination.
+The bistochastic state $\sum\ket{\vv{K_i}}\bra{\vv{K_i}}/n$ has rank
+$m'\le m$. Theorem~\ref{finer} and \eqref{posterior} give
+\[
+                 r/n\ge F_*\ge F\ge (m'+1)/(2m')
+                                  \ge (m+1)/(2m).
+\]
+Equality forces $m'=m$ and the structure in Section~\ref{rigid}.
+In particular the $K_i$ are orthogonal with the same norm since the
+nonzero spectrum of the state is flat and there are exactly $m$
+vectors. The exterior tuple for odd $m$ has full noncommutative rank
+\cite[Section 4]{derksen} and the stated scalar rank, proving sharpness.
+\end{proof}
+
+The numerical rank bound has a shorter proof once the limiting tuple is
+known. With $G=\sum g_i K_i$ for independent standard complex Gaussians,
+write $J_{ij}=\tr(K_i^*K_j)/n$. Then $\tr J=1$ and
+\[
+ n^2(1+1/m)\le n^2(1+\tr J^2)=\E[(\tr GG^*)^2]
+                \le r\,\E\tr[(GG^*)^2]=2rn .
+\]
+The two pairings give the displayed expectations. This proof also
+distinguishes the elementary inequality from the stronger guaranteed
+\emph{unconditional} fidelity of Theorem~\ref{finer}.
+
+\subsection{There is a uniform gap for each fixed even number of generators}
+
+Here is a compactness argument for rank, with no numerical estimate on
+the extra gap. Fix even $m$ and suppose a sequence approaches
+$n/r=2m/(m+1)$. Use the above normalized tuples and write $\tau$ for
+normalized trace in each dimension. For $G=\sum g_i K_i$ let
+$c(g)=2\|g\|^2/(m+1)$. Equality in the limit forces $J\to\Id/m$ and
+\[
+              \E\{\tau[(G^*G)^2]-(n/r)(\tau[G^*G])^2\}\to0 .
+\]
+For the positive eigenvalues $x$ of $G^*G$, the sum of
+$(x-(n/r)\tau[G^*G])^2$ divided by $n$ is bounded above by the integrand,
+as there are at most $r$ of them. The integrand is homogeneous of
+bidegree $(2,2)$, so its spherical average tends to zero as well.
+On the unit sphere $\|G\|_{\op}\le1$ by the row sum of squares and
+$(n/r)\tau[G^*G]-c(g)$ tends uniformly to zero. Consequently
+\[
+             \E_{\mathrm{sphere}}\|GG^*G-c(g)G\|_{2,\tau}^2\to0,
+      \qquad \|H\|_{2,\tau}^2=\tau(H^*H).
+\]
+Indeed each positive eigenvalue multiplies its squared deviation by
+at most one. For the fixed finite list of monomials of bidegree $(2,1)$
+the spherical Gram matrix is positive definite, by homogeneity and
+linear independence on $\C^m$. Thus each coefficient tends to zero
+in this norm.
+
+Form the algebra of bounded matrix sequences in the given dimensions
+modulo those tending to zero in normalized Hilbert--Schmidt norm. This is
+a two-sided $*$-ideal by the operator norm bound, and the identity survives.
+The classes of $\sqrt{(m+1)/2}\,K_i$ obey \eqref{cubic} there. The algebraic
+proof in Section~\ref{rigid} makes the $P_i$ commuting projections summing
+to $(m+1)\Id/2$. Expanding the identity as the sum of products choosing
+$P_i$ or $\Id-P_i$ at each index gives a contradiction. Each product
+is killed by the difference between an integer and the noninteger
+$(m+1)/2$. Thus the supremum for fixed even $m$ is strictly smaller
+than the displayed bound. The best even constant is not determined by
+this argument.
+
+\section{Scope, competing explanations and checks}
+
+Entanglement of assistance and its asymptotic versions have a substantial
+literature \cite{div,smolin}. Here the number of copies in the question
+is a resource for \emph{observation}. The conversion itself uses one
+known source. A party with the local bases, a measured classical label
+for the hidden blocks or an extra reference system has a different
+statistical experiment. For fixed dimensions polynomial invariants
+eventually separate distinct compact orbits. Our order of quantifiers
+is essential.
+
+Several ingredients have independent precedents. The single-helper
+rank criterion \cite{li}, the measurement of permutation invariants
+\cite{invariants}, the redundancy of an uncalibrated purification
+\cite{chen}, and the mixed-unitary neighborhood \cite{watrous} are
+established. Exterior creation matrices are classical examples in
+both operator spaces and algebraic complexity
+\cite{haag,neal,derksen}. In particular the factor $1/\sqrt2$ in
+a trace-norm inequality already has a close analogue in sharp
+noncommutative Khintchine inequalities \cite{haag}.
+The comparison we seek to have checked is the joint conclusion with
+arbitrary prescribed finite observation order, deterministic conversion
+on one side and an upper bound against postselection on the other.
+Priority for these deductions and for the generator-dependent rank
+bounds has not been established.
+
+There are several ways the interpretation could fail if extended.
+The number of helpers counts laboratories that can coordinate classically
+but cannot combine their quantum systems. Pooling can invalidate the
+small-fidelity example in Section~\ref{helpers}. The hidden gap in the
+small example concerns a specified pure-state protocol. It does not
+imply an energy cost, a general complexity separation for quantum
+computation, or a physical law governing all incomplete observations.
+No use is made of a conjecture about particle paths, an unknown spectrum
+of tensor functionals or a proposed universal law of irreversibility.
+
+\paragraph{Research and verification record.}
+Willy Nilsson posed the cross-project question and directed the work.
+ChatGPT/Codex developed the finite-order construction, the fidelity and
+rank arguments, and the calculations in this record. Claude Fable 5.2
+collaborated on the motivating problem of path networks, emphasizing
+the distinction between exact equality and reliable discrimination,
+the irrelevance of the helper frame in the single-helper test, and
+a repeated-block obstruction at fixed error. These were important
+precursors of the question addressed here. The underlying operating
+model also appears in the project's \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
+and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} manuscripts.
+
+The file \texttt{check.py} contains reproducible exact checks. These include
+direct small density contractions, checks of the Clifford and exterior
+relations, interpolation on every connected permutation pair through
+five copies having $c=1$, and the explicit $8,8,3$ pair. The algebraic
+proofs for arbitrary dimensions are written arguments. A computational
+check of small instances, verification of individual lemmas, or review
+by a second model does not certify the full proof. No independent human
+review is claimed.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{chen} K. Chen, Q. Wang and Z. Zhang.
+\href{https://arxiv.org/abs/2404.04599}{\emph{Local Test for Unitarily Invariant Properties of Bipartite Quantum States}}.
+arXiv 2404.04599.
+
+\bibitem{colomer} P. Colomer and A. Winter.
+\href{https://arxiv.org/abs/2304.12114}{\emph{Decoupling by local random unitaries without simultaneous smoothing, and applications to multi-user quantum information tasks}}.
+arXiv 2304.12114.
+
+\bibitem{derksen} H. Derksen and V. Makam.
+\href{https://arxiv.org/abs/1606.06701}{\emph{On non-commutative rank and tensor rank}}.
+arXiv 1606.06701.
+
+\bibitem{div} D. P. DiVincenzo, C. A. Fuchs, H. Mabuchi, J. A. Smolin, A. Thapliyal and A. Uhlmann.
+\href{https://arxiv.org/abs/quant-ph/9803033}{\emph{Entanglement of Assistance}}.
+arXiv quant-ph/9803033.
+
+\bibitem{greg} M. Gregoratti and R. F. Werner.
+\href{https://arxiv.org/abs/quant-ph/0209025}{\emph{Quantum Lost and Found}}.
+arXiv quant-ph/0209025.
+
+\bibitem{haag} U. Haagerup and M. Musat.
+\href{https://arxiv.org/abs/math/0611160}{\emph{On the best constants in noncommutative Khintchine-type inequalities}}.
+arXiv math/0611160.
+
+\bibitem{hjw} L. P. Hughston, R. Jozsa and W. K. Wootters.
+\href{https://doi.org/10.1016/0375-9601(93)90880-9}{\emph{A complete classification of quantum ensembles having a given density matrix}}.
+Phys. Lett. A 183 (1993), 14--18.
+
+\bibitem{invariants} M. S. Leifer, N. Linden and A. Winter.
+\href{https://arxiv.org/abs/quant-ph/0308008}{\emph{Measuring Polynomial Invariants of Multi-Party Quantum States}}.
+arXiv quant-ph/0308008.
+
+\bibitem{li} Y. Li, Y. Qiao, X. Wang and R. Duan.
+\href{https://arxiv.org/abs/1612.06491}{\emph{Tripartite-to-bipartite Entanglement Transformation by Stochastic Local Operations and Classical Communication and the Structure of Matrix Spaces}}.
+arXiv 1612.06491.
+
+\bibitem{neal} M. Neal and B. Russo.
+\href{https://arxiv.org/abs/math/0410337}{\emph{Representation of contractively complemented Hilbertian operator spaces and the Fock space}}.
+arXiv math/0410337.
+
+\bibitem{smolin} J. A. Smolin, F. Verstraete and A. Winter.
+\href{https://arxiv.org/abs/quant-ph/0505038}{\emph{Entanglement of assistance and multipartite state distillation}}.
+arXiv quant-ph/0505038.
+
+\bibitem{vidal} G. Vidal.
+\href{https://arxiv.org/abs/quant-ph/9902033}{\emph{Entanglement of pure states for a single copy}}.
+arXiv quant-ph/9902033.
+
+\bibitem{watrous} J. Watrous.
+\href{https://arxiv.org/abs/0807.2668}{\emph{Mixing doubly stochastic quantum channels with the completely depolarizing channel}}.
+arXiv 0807.2668.
+\end{thebibliography}
+\end{document}

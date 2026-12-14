@@ -1,0 +1,473 @@
+"""Exact finite tests for observation.tex. Python 3.11+ standard library.
+
+Run from any directory with python -I -S -B check.py. None of these tests
+substitutes for the general proofs. All comparisons use integers/Fractions.
+"""
+from collections import Counter
+from fractions import Fraction as Q
+from functools import cache
+from itertools import permutations, product, combinations
+from math import comb, factorial, prod
+
+
+def check(value, *context):
+    if not value:
+        raise AssertionError(context)
+
+
+def inverse(p):
+    return tuple(p.index(i) for i in range(len(p)))
+
+
+def compose(a, b):
+    return tuple(a[i] for i in b)
+
+
+def cycles(p):
+    unseen, parts = set(range(len(p))), []
+    while unseen:
+        u, part = min(unseen), []
+        while u in unseen:
+            unseen.remove(u)
+            part.append(u)
+            u = p[u]
+        parts.append(tuple(part))
+    return tuple(parts)
+
+
+def connected(s, t):
+    reached = {0}
+    while True:
+        new = reached | {s[i] for i in reached} | {t[i] for i in reached}
+        if new == reached:
+            return len(new) == len(s)
+        reached = new
+
+
+def partitions(j):
+    """Restricted growth strings, one for each equality pattern of labels."""
+    if j == 1:
+        yield (0,)
+        return
+    for v in partitions(j - 1):
+        for i in range(max(v) + 2):
+            yield v + (i,)
+
+
+def falling(n, a):
+    return prod(range(n - a + 1, n + 1))
+
+
+def interp(nodes, x):
+    nodes = tuple(nodes)
+    return tuple(prod(Q(x - y, t - y) for y in nodes if y != t) for t in nodes)
+
+
+def frame(m, wedge):
+    """The actual signed matrices as tuples of sparse column maps."""
+    levels = ((m - 1) // 2, (m + 1) // 2)
+    cols, rows = (tuple(x for x in range(1 << m)
+                        if not wedge or x.bit_count() == lv) for lv in levels)
+    rid = {x: j for j, x in enumerate(rows)}
+    mats = []
+    for i in range(m):
+        bit = 1 << i
+        entries = {}
+        for a, v in enumerate(cols):
+            if wedge and v & bit:
+                continue
+            entries[a] = (rid[v ^ bit], (-1) ** (v & (bit - 1)).bit_count())
+        mats.append(entries)
+    check(len(cols) == len(rows))
+    return len(cols), mats
+
+
+def adjoint(a):
+    return {i: (j, t) for j, (i, t) in a.items()}
+
+
+def multiply(a, b):
+    return {j: (a[i][0], t * a[i][1]) for j, (i, t) in b.items() if i in a}
+
+
+def flatten(a):
+    return Counter({(i, j): t for j, (i, t) in a.items()})
+
+
+def verify_matrices(m):
+    for wedge in (False, True):
+        d, mats = frame(m, wedge)
+        rank = comb(m - 1, (m - 1) // 2) if wedge else d
+        count = (m + 1) // 2 if wedge else m
+        check(all(len(x) == rank == len(adjoint(x)) for x in mats))
+        for left in (mats, list(map(adjoint, mats))):
+            degree = Counter(j for x in left for j in x)
+            check(degree == {j: count for j in range(d)}, m, wedge)
+        for a, b in combinations(mats, 2):
+            check(not set(flatten(a)).intersection(flatten(b)))
+        if not wedge:
+            for a, b in combinations(mats, 2):
+                check(flatten(multiply(a, b)) ==
+                      Counter({k: -v for k, v in flatten(multiply(b, a)).items()}))
+            continue
+        # The complete coefficient equations for V(z)V(z)*V(z) = ||z||^2 V(z).
+        for i, j, l in product(range(m), repeat=3):
+            a, b, c = mats[i], adjoint(mats[j]), mats[l]
+            pt = flatten(multiply(multiply(a, b), c))
+            pt.update(flatten(multiply(multiply(c, b), a)))
+            expected = Counter()
+            if i == j:
+                expected.update(flatten(c))
+            if l == j:
+                expected.update(flatten(a))
+            check(pt == expected, m, i, j, l)
+
+
+@cache
+def word_data(s, t):
+    """Group each equality partition by its cycle traces.
+
+    For a trace starting on the output space, a creation followed by
+    annihilation tests that mode for occupation. A nonzero Clifford trace
+    requires even multiplicity of each index. A nonzero wedge trace
+    additionally requires strict alternation after grouping equal labels.
+    """
+    rings = cycles(compose(inverse(s), t))
+    rows = Counter()
+    for assignment in partitions(len(s)):
+        sign = 1
+        conditions = []
+        wedge_ok = True
+        cliff_ok = True
+        for ring in rings:
+            labels = tuple(b for a in ring
+                           for b in (assignment[a], assignment[t[a]]))
+            sign *= (-1) ** sum(a > b for j, a in enumerate(labels)
+                                for b in labels[j + 1:])
+            occupied = vacant = 0
+            for b in set(labels):
+                sides = [i % 2 for i, z in enumerate(labels) if z == b]
+                if len(sides) % 2:
+                    cliff_ok = False
+                if any(a == b1 for a, b1 in zip(sides, sides[1:])):
+                    wedge_ok = False
+                if sides[0] == 0:
+                    occupied += 1
+                else:
+                    vacant += 1
+            conditions.append((occupied, vacant))
+        if cliff_ok:
+            rows[(max(assignment) + 1, tuple(sorted(conditions)) if wedge_ok else None)] += sign
+    return tuple((q, c, n) for (q, c), n in rows.items() if n)
+
+
+@cache
+def scaled_traces(data, j, m):
+    """I divided by d^(c-j). Independent of Bell padding."""
+    x = y = Q(0)
+    for q, conditions, n in data:
+        if q > m:
+            continue
+        w = n * falling(m, q)
+        x += w
+        if conditions is not None:
+            y += w * prod(Q(falling((m + 1) // 2, r) * falling((m - 1) // 2, s),
+                            falling(m, r + s)) for r, s in conditions)
+    return x / m**j, y * Q(2, m + 1)**j
+
+
+def moment(s, t, m):
+    c = len(cycles(compose(inverse(s), t)))
+    x, y = scaled_traces(word_data(s, t), len(s), m)
+    return c, x, y
+
+
+def direct_moments(m, j, wedge):
+    """Independent expansion directly in the entries of the density matrix."""
+    d, mats = frame(m, wedge)
+    entries = Counter()
+    for a in mats:
+        pairs = tuple(flatten(a).items())
+        for ((i, b), u), ((l, f), v) in product(pairs, repeat=2):
+            entries[i, b, l, f] += u * v
+    norm = sum(w for (i, b, l, f), w in entries.items() if i == l and b == f)
+    ps = tuple(permutations(range(j)))
+    pm = {p: inverse(p) for p in ps}
+    states = tuple(product(range(d), repeat=j))
+    reindexed = {p: tuple(tuple(a[h] for h in pm[p]) for a in states) for p in ps}
+    count = 0
+    for s, t in product(ps, repeat=2):
+        c, x, y = moment(s, t, m)
+        expected = (y if wedge else x) * Q(d)**(c - j)
+        total = 0
+        for a, e in zip(states, reindexed[s]):
+            for b, f in zip(states, reindexed[t]):
+                z = 1
+                for ind in zip(a, b, e, f):
+                    z *= entries.get(ind, 0)
+                    if z == 0:
+                        break
+                total += z
+        check(Q(total, norm**j) == expected, s, t, wedge, expected, total, norm)
+        count += 1
+    return count
+
+
+def shared_helper_moment(s, t, m):
+    """I*d^(j-c) for a shared helper. Clifford vs wedge plus clock blocks."""
+    d, w = frame(m, True)
+    e, x = frame(m, False)
+    weight = Q(m+2, m*m)
+    check(0 < weight < 1)
+    rings = cycles(compose(inverse(s), t))
+    qx = qy = 0
+    @cache
+    def traces(word):
+        result = []
+        for mats, dim, a in [(x, e, Q(1, m)), (w, d, Q(2, m+1))]:
+            acc = {i: (i, 1) for i in range(dim)}
+            for i, z in enumerate(word):
+                acc = multiply(acc, adjoint(mats[z]) if i % 2 else mats[z])
+            result.append(Q(sum(v for i, (j, v) in acc.items() if i == j), dim)
+                          * a**(len(word)//2))
+        clock = int((sum(word[::2])-sum(word[1::2])) % m == 0) * Q(1, m)**(len(word)//2)
+        return result[0], (1-weight)*result[1]+weight*clock
+    for assignment in product(range(m), repeat=len(s)):
+        px = py = 1
+        for ring in rings:
+            word = tuple(b for a in ring for b in (assignment[a], assignment[t[a]]))
+            ax, ay = traces(word)
+            px *= ax
+            py *= ay
+        qx += px
+        qy += py
+    return qx, qy
+
+
+def verify_small():
+    for m in (3, 5):
+        cases = 0
+        for j in (1, 2, 3):
+            for s, t in product(permutations(range(j)), repeat=2):
+                x, y = shared_helper_moment(s, t, m)
+                check(x == y, m, s, t, x, y)
+                cases += 1
+        s = (1, 2, 3, 0)
+        x, y = shared_helper_moment(s, inverse(s), m)
+        print(f"Shared helper m={m}, {cases} equalities. Fourth test: {x} vs {y}.")
+        check(x != y, m)
+
+
+def small_terminal_pair():
+    """Unital 8 x 8 x 3 example, only rational normalized word traces."""
+    _, ext = frame(3, True)
+
+    @cache
+    def trace(word):
+        reduced = []
+        for i in word:
+            if i == 0:
+                continue
+            if reduced and i == reduced[-1]:
+                reduced.pop()
+            else:
+                reduced.append(i)
+        if len(reduced) % 4:
+            g = Q(0)
+        else:
+            c = Q(-11, 16)
+            g, b = Q(1), c
+            for _ in range(len(reduced)//4):
+                g, b = b, 2*c*b-g
+        acc = {i: (i, 1) for i in range(3)}
+        for i, z in enumerate(word):
+            acc = multiply(acc, adjoint(ext[z]) if i % 2 else ext[z])
+        w = sum(v for i, (j, v) in acc.items() if i == j)
+        clock = int((sum(word[::2])-sum(word[1::2])) % 5 == 0)
+        r = len(word)//2
+        return g / 3**r, Q(w, 8*2**r)+Q(5*clock, 8*3**r)
+
+    def test(s, t):
+        rings = cycles(compose(inverse(s), t))
+        x = y = Q(0)
+        for indices in product(range(3), repeat=len(s)):
+            a = b = Q(1)
+            for ring in rings:
+                px, py = trace(tuple(z for i in ring for z in (indices[i], indices[t[i]])))
+                a *= px
+                b *= py
+            x += a
+            y += b
+        return x, y
+
+    for j in (1, 2, 3):
+        for s, t in product(permutations(range(j)), repeat=2):
+            x, y = test(s, t)
+            check(x == y, s, t, x, y)
+    check(test((1, 2, 0), (2, 0, 1)) == (Q(5, 8), Q(5, 8)))
+    x, y = test((1, 2, 3, 0), (3, 0, 1, 2))
+    print(f"D=8, m=3. 41 equalities. Scaled fourth test: {x} vs {y}, raw {x/64} vs {y/64}.")
+    check(x != y, x, y)
+
+
+def direct_eight():
+    """Build the two real 64 x 64 densities and trace partial-transpose powers.
+
+    Each coefficient of a slice has the form s*sqrt(a/r). Use a common
+    denominator for the density and exact quadratic integers for its entries.
+    This computation never constructs permutation cycles or reduces words.
+    """
+    from math import isqrt
+    _, ext = frame(3, True)
+    good = [{(a, a): (1, 32) for a in range(8)},
+            {(a, a): ((-1)**(a//4), 32) for a in range(8)},
+            {(a ^ 4, a): (1, 27) for a in range(8)}]
+    good[2].update({(a, a): ((-1)**(a//4 + a % 2), 5) for a in range(8)})
+    bad = []
+    for z, mapping in enumerate(ext):
+        block = {(i, j): (s, 3) for j, (i, s) in mapping.items()}
+        block.update({(3+(a+z) % 5, 3+a): (1, 2) for a in range(5)})
+        bad.append(block)
+    for slices, denom, rad, fourth in [(good, 96, 15, Q(851, 221184)),
+                                       (bad, 6, 6, Q(2003, 663552))]:
+        rho = {}
+        h = {}
+
+        def add(key, pair, matrix):
+            a, b = matrix.get(key, (0, 0))
+            matrix[key] = (pair[0]+a, pair[1]+b)
+
+        def mul(x, y):
+            return (x[0]*y[0]+rad*x[1]*y[1], x[0]*y[1]+x[1]*y[0])
+
+        for z, w in enumerate(slices):
+            for (i, j), (a, u) in w.items():
+                for (p, q), (b, v) in w.items():
+                    r = isqrt(u*v)
+                    if r*r == u*v:
+                        val = (a*b*r, 0)
+                    else:
+                        r = isqrt(u*v//rad)
+                        check(rad*r*r == u*v)
+                        val = (0, a*b*r)
+                    add((i, j, p, q), val, rho)
+                for t, w2 in enumerate(slices):
+                    b, v = w2.get((i, j), (0, u))
+                    r = isqrt(u*v)
+                    if r*r == u*v:
+                        add((z, t), (a*b*r, 0), h)
+                    else:
+                        check(u*v == 160)
+                        add((z, t), (0, 4*a*b), h)  # helper Gram uses sqrt(10)
+        for i, j in product(range(3), repeat=2):
+            check(h[i, j] == (int(i == j)*8*denom//3, 0))
+        left, right, pt = {}, {}, {}
+        scale = 8*denom
+        for (i, j, p, q), v in rho.items():
+            if j == q:
+                add((i, p), v, left)
+            if i == p:
+                add((j, q), v, right)
+            add((8*i+q, 8*p+j), v, pt)
+        for mat in (left, right):
+            for i, j in product(range(8), repeat=2):
+                check(mat.get((i, j), (0, 0)) == (int(i == j)*denom, 0))
+        byrow = [[] for _ in range(64)]
+        for (a, b), z in pt.items():
+            byrow[a].append((b, z))
+        square = {}
+        for (a, c), z in pt.items():
+            for b, v in byrow[c]:
+                add((a, b), mul(z, v), square)
+        for w, order, expected in [(pt, 3, Q(5, 512)), (square, 4, fourth)]:
+            result = {}
+            for (i, j), z in square.items():
+                add(0, mul(z, w.get((j, i), (0, 0))), result)
+            r, t = result[0]
+            check(t == 0 and Q(r, scale**order) == expected, order, t, Q(r, scale**order))
+    print("Both explicit 64 x 64 matrices passed exact marginal and partial transpose tests.")
+
+
+def verify_interpolation(k):
+    nodes = tuple(range(3, 4*k + 2, 2))
+    m = 4*k + 5
+    beta = tuple(c * Q(t*(t+1), m*(m+1))**k
+                 for t, c in zip(nodes, interp(nodes, m)))
+    bell = tuple(range(1, k + 1))
+    at_zero = interp(bell, 0)
+    N = 457
+    diff = tuple(a-b for a, b in zip(interp(bell, Q(1, N)), at_zero))
+    # Depolarizing interpolation is checked on a basis of all polynomials.
+    for d in (3, 7, 24):
+        points = (Q(0),) + tuple(Q(i, k*(d*d-1)) for i in bell)
+        weights = interp(points, 1)
+        for a in range(k + 1):
+            check(sum(w * t**a for w, t in zip(weights, points)) == 1)
+    for a in range(k):
+        check(sum(w * t**a for w, t in zip(at_zero, bell)) == int(a == 0))
+        check(sum(w * (t*N)**a for w, t in zip(diff, bell)) == int(a > 0))
+        check(sum((-1)**(k-t)*comb(k-1, t-1)*t**a for t in bell) ==
+              (factorial(a) if a == k-1 else 0))
+    one = total = 0
+    for j in range(1, k + 1):
+        ps = tuple(permutations(range(j)))
+        for s, t in product(ps, repeat=2):
+            if not connected(s, t):
+                continue
+            total += 1
+            c, x, y = moment(s, t, m)
+            if c != 1:
+                continue
+            one += 1
+            projected = Q(0)
+            for i, weight in zip(nodes, beta):
+                _, a, b = moment(s, t, i)
+                projected += weight * (a - b)
+            check(x - y == projected, j, s, t, x, y, projected)
+    return total, one
+
+
+def verify_signal(k):
+    tables = []
+    for rows in [(0, 0), (0, 2)]:
+        table = [[Q(2, 32)]*4 for _ in range(4)]
+        for col, row in enumerate(rows):
+            for i, j in product(range(2), repeat=2):
+                table[row+i][2*col+j] += Q((-1)**(i+j), 32)
+        check(all(sum(q) == Q(1, 4) for q in table))
+        check(all(sum(q) == Q(1, 4) for q in zip(*table)))
+        tables.append(table)
+    check(sorted(sum(tables[0], [])) == sorted(sum(tables[1], [])))
+
+    def test(table):
+        return sum(sum(x*x for x in r)*sum(x**(k-1) for x in r) for r in table)
+
+    def e(s):
+        return Q(3**s + 1 - 2*2**s, 32**s)
+
+    check(test(tables[0]) - test(tables[1]) == 4*e(2)*e(k-1) > 0)
+
+
+def main():
+    direct_eight()
+    small_terminal_pair()
+    verify_small()
+    for m in (3, 5, 7, 9):
+        verify_matrices(m)
+    print("Signed matrices, Clifford and exterior coefficient identities passed for m = 3, 5, 7, 9.")
+    count = sum(direct_moments(3, j, wedge) for j in (1, 2, 3) for wedge in (False, True))
+    print("Independent direct density contractions:", count)
+    for k in (3, 4, 5):
+        total, one = verify_interpolation(k)
+        print(f"k = {k}, connected permutation pairs = {total}, single cycle = {one}.")
+    for k in range(3, 19):
+        verify_signal(k)
+    print("First-signal table, all k from 3 to 18.")
+    for m in (3, 5, 7, 9, 11, 21):
+        c, x, y = moment((1, 2, 0), (2, 0, 1), m)
+        check(c == 1)
+        print(f"Third cyclic moment m={m}, Clifford {x}, exterior {y}, fraction {(x-y)/(1-y)}.")
+
+
+if __name__ == "__main__":
+    main()
