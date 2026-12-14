@@ -16,6 +16,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
 | [Backup freshness restored; recurring trigger under observation](#brief-backup-health) | implementation | Does the recovery system preserve current source history and execute its three-hour schedule? |
 | [Actual finite flows now compose into quantum Bell protocols](#brief-finite-flow-handoff) | machine-verified | Can an admissible numerical flow be implemented by actual complete finite operations? |
@@ -52,6 +53,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-formalization-intake"></a>
+
+## Formalization portfolio intake and four-laboratory P1
+
+**review** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T14:02:01Z
+
+Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first?
+
+The source-backed portfolio intake is complete. Following Willy Nilsson's explicit priority and issue12, the four-laboratory theorem is first. A disjoint formalization branch and PR14 reserve the actual labelled-matrix contraction and whole-helper Haar bridge. Small-information fluctuations, exact finite Bell optima, the restricted seven-site capacity, signed entropy rigidity and the quantum interaction bound follow. Several older channel and construction gaps are already closed and should not be duplicated. Current source inspection, historical CI, open research and proposed implementation are kept separate. This intake itself verifies no new theorem.
+
+**Reusable:** Exact source-pinned cross-repository queue and concrete theorem contracts for the four-laboratory, small-information and Bell targets. Existing conditional-information state-level proofs can be imported with source pins and new receiving-project replay.
+
+**Needs / next question:** Complete issue12 actual-state bridge in PR14; preserve whole-helper persistent frames and the open remaining-system operator.
+
+**Limits:** The initial survey does not exhaustively replay all historical branches. A contraction theorem alone does not close Haar equality or the full Bell-separation theorem. Private details remain in their original repositories.
+
+**Evidence:** Source and theorem-type review, retrieved CI evidence and coordination checks. No new Lean theorem or independent kernel replay is claimed by this intake.
+
+**Build scope:** Cross-repository source intake; each nested Lean project retains its own pins and verification boundary.
+
+**Observed branch:** `formalize/2026-12-14-portfolio-intake` · **Source:** `d46a1f3f0434c0e4d12136185bb63db344d99f40`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/d46a1f3f0434c0e4d12136185bb63db344d99f40) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/14) · [Source 4](https://github.com/WillyNilsson/information-fluctuations/tree/e7b9969e354db92949c715f19adc7b0c5994b96b) · [Editable summary](../research/briefs/2026-12-14-formalization-intake.json)
 
 <a id="brief-2026-12-14-flow-integration"></a>
 
