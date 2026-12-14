@@ -13,6 +13,26 @@ Its `RationalFourLabCertificate` specifies the same source matrices in every
 property. The exact compiled declaration inventory and verification receipt,
 rather than this prose or a theorem count, determine the checked edition.
 
+## Verification and handoff
+
+The proof source `76aeb0c4f84e9919bf46b914b50e2b95efa45afe` passed a clean 57-stage combined rebuild,
+all-project declaration audit, and fresh local kernel replay (884.618 seconds).
+A separate [GitHub runner](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49351288170)
+also passed, including its 503.839-second fresh replay, on the exact same Git tree.
+The downloaded hosted artifact and all its raw evidence are preserved.
+
+A supplemental direct-body audit traversed 58,313 declarations from all 1,899
+project roots and found exactly `propext`, `Classical.choice`, and `Quot.sound`.
+It does not rely on imported precomputed axiom metadata. No unsafe or partial
+declarations were reachable from these project roots.
+
+See [HANDOFF.md](HANDOFF.md) for exact evidence and remaining obligations,
+[CLAIM_MAP.md](CLAIM_MAP.md) for the manuscript-to-declaration map, and
+[verification/source-binding.json](verification/source-binding.json) for the
+61 checked inputs bound to the published source. The full theorem inventory
+is [verification/theorems.json](verification/theorems.json). The additional
+auditor and its trust boundary are in [verification-extra](verification-extra/README.md).
+
 ## Coordination and reuse
 
 The user explicitly requested a review of **Lean Machine Big Papers v1**

@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the exact coded four-laboratory sources, complete their geometry and observation-threshold proof, and verify an explicit high-source Bell decoder on the same matrices. |
-| [2026-12-14-four-lab-converse](../research/tasks/2026-12-14-four-lab-converse.json) | active | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-converse` | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
+| [2026-12-14-four-lab-converse](../research/tasks/2026-12-14-four-lab-converse.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-converse` | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
@@ -18,7 +18,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | ongoing | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
+| [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | machine-verified | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
 | [P1 actual four-laboratory observation threshold and Bell decoder](#brief-2026-12-14-four-lab-coded-cores) | machine-verified | Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol? |
 | [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | machine-verified | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
 | [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
@@ -63,25 +63,27 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## P1 four-laboratory coded-source Bell converse
 
-**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T17:05:03Z
+**machine-verified** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T18:06:09Z
 
 Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible.
 
-Reviewed Lean Machine Big Papers v1 and live PR20: Specialist II retains repetition, universal covariance and common-subset selection. This disjoint task continues Specialist I’s actual four-laboratory coded-state work. PR21 supplies a verified finite Rains channel/test bridge and PSD trace pairing; the new work will reuse those exact sources and prove the coded partial-transpose cover, its code-weight trace and the resulting low-source bound. No new proof conclusion is asserted at reservation.
+An actual existential rational-family theorem now joins the same coded density matrices, common spectra and every proper reduction, exact persistent-Haar observation threshold, internally selected full-rank code, high/reset finite local protocols, universal low-source PPT Bell bound, and dim D=d^8. The previously missing converse is proved on the actual labelled states. All used PR20/PR21 foundations were reused unchanged and recompiled together. Clean strict builds, declaration audits and fresh kernel replays passed locally and on a separate GitHub runner. An additional direct-body audit confirms the standard-only axiom set without imported axiom metadata. The optimized dim C=O(k^3 d^12), exact type-one erasure attainment and abstract measurable-policy representation remain open. Specialist II retains repetition/covariance/selection ownership.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** Actual partial-transpose positive covers and exact code-weight trace extend a finite Rains channel/test bound to unequal input dimensions and the physical C-label register. Finite averaging selects an actual full-rank code; explicit finite adaptive local instruments and integrable Choi maps connect concrete protocols to the larger PPT converse class. A separately reviewed direct-ConstantInfo axiom scanner checks raw types/bodies, mutual and recursor dependencies, avoiding precomputed imported axiom metadata.
 
-**Needs / next question:** Strictly compile, audit and freshly replay the actual coded-state converse, with explicit channel class, source-pinned PR21 reuse, exact source hashes and honest remaining Theorem67 gaps. Preserve Specialist II repetition ownership and supervisor integration responsibility.
+**Needs / next question:** Supervisor review and integration of stacked PR24, PR19 and PR14 with their exact source evidence and preserved parallel work. Next scientific endpoint: real-label moment cancellation with a polynomial label-count upper bound, then compose dim C=O(k^3 d^12) using the existing quantum interfaces.
 
-**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+**Limits:** Full Theorem67 remains incomplete: optimized helper-C size, abstract continuous-instrument/joint-policy representation and exact type-one erasure attainment are separate. Nonzero first signal does not give a fixed-error discrimination guarantee. AI review and same-kernel replay are not independent human review.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Proof source 76aeb0c4f84e9919bf46b914b50e2b95efa45afe, tree e5cc68ad3fb4fc11d5518b79101dac927a323963. 57 strict stages; 1899 inspected project declarations, 875 exported theorem records; local fresh replay exit0 in884.618s. Separate hosted run49351288170 passed on the same Git tree, fresh replay503.839s. Supplemental raw-body audit reached58313 declarations from1899 roots, standard-only axioms and no reachable unsafe/partial declarations, exit0 in142.569s. Full logs, source binding and type inventory are preserved in research/four-lab-converse/verification.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** Combined transitive closure of 57 local/inherited/vendored Lean modules, 61 source/pin/verifier inputs and the nine locked dependency revisions; external compiled dependency caches reused, not fully rebuilt from source.
 
-**Observed branch:** `formalize/2026-12-14-four-lab-converse` · **Source:** `4310383dbd33a9ddf228bd6396debe6e27d4cad2`
+**Observed branch:** `formalize/2026-12-14-four-lab-converse` · **Source:** `76aeb0c4f84e9919bf46b914b50e2b95efa45afe`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/4310383dbd33a9ddf228bd6396debe6e27d4cad2) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/21) · [Editable summary](../research/briefs/2026-12-14-four-lab-converse.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/24) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/76aeb0c4f84e9919bf46b914b50e2b95efa45afe/research/four-lab-converse) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49351288170) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/21) · [Editable summary](../research/briefs/2026-12-14-four-lab-converse.json)
+
+**Connection (proved-reuse) to [2026-12-14-four-lab-coded-cores](#brief-2026-12-14-four-lab-coded-cores):** The exact actual-state preparation, geometry, observation threshold and high decoder are recompiled and joined to the concrete PPT cover, good-code existence and finite-protocol membership in a single certificate for the same rational-labelled sources. The optimized C dimension remains outside the certificate.
 
 <a id="brief-2026-12-14-four-lab-coded-cores"></a>
 
