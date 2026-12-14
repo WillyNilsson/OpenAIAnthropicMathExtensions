@@ -61,6 +61,10 @@ channel across the `BD | A(label,C)` cut has low-source overlap at most
 (1 + (81/128)^n)/d + d^-2.
 ```
 
+The stated fidelity inequalities hold for n >= 1. They guarantee a strict
+numerical gap for n >= 2; at n = 1 the displayed upper bound alone is too
+coarse for that conclusion.
+
 The natural-number dimensions are `dim(D) = d^8` and
 `dim(C) <= 131072*k^3*d^12`. The quantum dimensions and the fidelity
 statements use the same labels, code and source pair.

@@ -10,7 +10,7 @@ Read this before choosing a direction or importing another workstream's result. 
 |---|---|---|---|---|
 | [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the exact coded four-laboratory sources, complete their geometry and observation-threshold proof, and verify an explicit high-source Bell decoder on the same matrices. |
 | [2026-12-14-four-lab-converse](../research/tasks/2026-12-14-four-lab-converse.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-converse` | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
-| [2026-12-14-four-lab-labelsize](../research/tasks/2026-12-14-four-lab-labelsize.json) | active | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-labelsize` | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
+| [2026-12-14-four-lab-labelsize](../research/tasks/2026-12-14-four-lab-labelsize.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-labelsize` | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
@@ -19,7 +19,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [P1 optimized real labels and helper-C dimension](#brief-2026-12-14-four-lab-labelsize) | ongoing | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
+| [P1 optimized real labels and helper-C dimension](#brief-2026-12-14-four-lab-labelsize) | machine-verified | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | machine-verified | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
 | [P1 actual four-laboratory observation threshold and Bell decoder](#brief-2026-12-14-four-lab-coded-cores) | machine-verified | Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol? |
 | [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | machine-verified | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
@@ -65,25 +65,27 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## P1 optimized real labels and helper-C dimension
 
-**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T18:59:29Z
+**machine-verified** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T19:30:41Z
 
 Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams.
 
-The actual real-label existence theorem and complete polynomial-dimension quantum aggregation now pass strict development compilation. For every k>=3 and 0<delta<=1/4, the construction internally proves positive normalized labels, small negative mass, exact signed moments through k, nonzero next moment and at most 131072*k^3/delta^2 labels. With the internally chosen good code, the same actual quantum pair has the observation threshold, high/reset finite protocols, universal low-source PPT bound, dim D=d^8 and dim C<=131072*k^3*d^12. Full clean build, declaration/type audit and fresh replay remain separate gates in progress. The repetition and Bell specialists retain their disjoint workstreams.
+The missing exact real-label upper construction and polynomial helper-C dimension are now machine-verified. The final existence theorem has only n>=1 and k>=3 as premises and internally selects the code and all label conditions. The same actual quantum pair has common spectra and every proper marginal, the exact persistent-Haar threshold, high/reset finite protocols, the universal low-source PPT bound, dim D=d^8 and dim C<=131072*k^3*d^12. Clean combined builds, actual type/axiom audits, fresh kernel replays and direct-body audits passed locally and on a separate GitHub runner. All recorded inputs and theorem inventories match. Other specialists retain repetition and Bell ownership. The matching label lower bound and unrestricted continuous-policy representation remain separate.
 
 **Reusable:** Finite product and square-root telescoping bounds control the literal Lagrange coefficients without exponential estimates. A bounded Picard curve, exact monic interpolation remainder and literal multiplicity expansion give exact normalized finite moment witnesses.
 
-**Needs / next question:** Complete the clean combined build, direct-body axiom audit and independent fresh local/hosted replay; bind exact source commit and evidence before ready status. Supervisor review and integration of the stacked four-laboratory proof packets.
+**Needs / next question:** Supervisor review and integration of PR26 stacked on PR24, preserving the earlier proof/evidence boundaries. Suggested next bounded target: the complete uniform label-count lower bound, with its actual Chebyshev-polynomial witness constructed internally.
 
-**Limits:** This is the optimized real-label upper construction. The matching label-size lower bound, unrestricted jointly measurable adaptive-policy representation and exact type-one erasure attainment remain separate. First nonzero signal is not a fixed-error discrimination guarantee.
+**Limits:** The optimized real-label upper construction is proved. The matching label-size lower bound, unrestricted jointly measurable adaptive-policy representation and exact type-one erasure attainment remain separate. First nonzero signal is not a fixed-error discrimination guarantee; the stated fidelity intervals guarantee a strict gap from n>=2. AI review and same-kernel replay are not independent human review.
 
-**Evidence:** Strict development compilations of all mathematical modules passed, including unconditional label and quantum existence. Clean full-closure verification and raw/fresh checks are running; no successful full replay is claimed at this checkpoint.
+**Evidence:** Proof source e215e5e7b592105079254634c57e9bf46d420b02, tree 3c2e17985727a9b439cad62596484ad2f5a73d3e. All 71 strict stages passed; 997 exported theorem records, 2299 inspection records and 2297 distinct raw roots. Local fresh replay exited 0 in 803.442s; hosted run 49368162224 replay exited 0 in 620.477s on the identical tree. Both raw-body audits reached 61264 declarations with only the three standard axioms and no unsafe/partial dependencies. All 75 input hashes and theorem-file bytes match; complete evidence is retained in research/four-lab-labelsize/verification.
 
 **Build scope:** Combined 71-module project closure, including all 15 new audit/analytic/quantum modules and 56 unmodified inherited modules with exact source pins; pinned compiled dependency imports, isolated project outputs.
 
-**Observed branch:** `formalize/2026-12-14-four-lab-labelsize` · **Source:** `08f9402f9e7ddcdc691978c0353fa164b61276c7`
+**Observed branch:** `formalize/2026-12-14-four-lab-labelsize` · **Source:** `e215e5e7b592105079254634c57e9bf46d420b02`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/08f9402f9e7ddcdc691978c0353fa164b61276c7) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/24) · [Editable summary](../research/briefs/2026-12-14-four-lab-labelsize.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/26) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/e215e5e7b592105079254634c57e9bf46d420b02/research/four-lab-labelsize) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49368162224) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/24) · [Editable summary](../research/briefs/2026-12-14-four-lab-labelsize.json)
+
+**Connection (proved-reuse) to [2026-12-14-four-lab-converse](#brief-2026-12-14-four-lab-converse):** The actual state, Haar, protocol and PPT-converse foundations are reused unchanged. Exact real-label existence discharges the previous helper-C dimension gap for the same constructed source pair.
 
 <a id="brief-2026-12-14-four-lab-converse"></a>
 
