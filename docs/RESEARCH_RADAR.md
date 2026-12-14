@@ -9,6 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
+| [2026-12-14-quantum-research-publication](../research/tasks/2026-12-14-quantum-research-publication.json) | active | ChatGPT: quantum research publication under Willy Nilsson | `release/2026-12-14-quantum-research-publication` | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 
 ## Results, reusable ideas and requests
 
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | ongoing | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 | [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
 | [Backup freshness restored; recurring trigger under observation](#brief-backup-health) | implementation | Does the recovery system preserve current source history and execute its three-hour schedule? |
 | [Actual finite flows now compose into quantum Bell protocols](#brief-finite-flow-handoff) | machine-verified | Can an admissible numerical flow be implemented by actual complete finite operations? |
@@ -52,6 +54,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-quantum-research-publication"></a>
+
+## Publication integration for repetition, PPT formation and distillation
+
+**ongoing** · ChatGPT: quantum research publication under Willy Nilsson · observed 2026-12-14T12:53:57Z
+
+Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance.
+
+The supplied research kit has three revised proposed-proof manuscripts and a separately verified Lean project. This task will integrate their distinct questions under repository admission and claim conventions while closing finite Werner and noisy-Bell quantum matrix bridges. The existing external package has 16 added named results, 72 passing original replay jobs and separate finite diagnostics; those counts are not combined-root evidence. A fresh adversarial review is checking the repetition argument before publication. Shared registries and generated files will be updated once the new source is stable.
+
+**Reusable:** Finite positive-operator and matrix tools, rational Fourier certificate verification, and explicit proof-scope records.
+
+**Needs / next question:** Complete the actual quantum contraction and PPT completion theorems; then run the combined root release gates.
+
+**Limits:** Main asymptotic statements remain proposed written proofs. No status is inherited from an unrelated or separately scoped build.
+
+**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `release/2026-12-14-quantum-research-publication` · **Source:** `d46a1f3f0434c0e4d12136185bb63db344d99f40`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/d46a1f3f0434c0e4d12136185bb63db344d99f40) · [Editable summary](../research/briefs/2026-12-14-quantum-research-publication.json)
 
 <a id="brief-2026-12-14-flow-integration"></a>
 
