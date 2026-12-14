@@ -9,6 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the exact coded four-laboratory sources, complete their geometry and observation-threshold proof, and verify an explicit high-source Bell decoder on the same matrices. |
+| [2026-12-14-four-lab-converse](../research/tasks/2026-12-14-four-lab-converse.json) | active | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-converse` | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
@@ -17,6 +18,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | ongoing | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
 | [P1 actual four-laboratory observation threshold and Bell decoder](#brief-2026-12-14-four-lab-coded-cores) | machine-verified | Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol? |
 | [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | machine-verified | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
 | [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
@@ -56,6 +58,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-four-lab-converse"></a>
+
+## P1 four-laboratory coded-source Bell converse
+
+**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T17:05:03Z
+
+Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible.
+
+Reviewed Lean Machine Big Papers v1 and live PR20: Specialist II retains repetition, universal covariance and common-subset selection. This disjoint task continues Specialist I’s actual four-laboratory coded-state work. PR21 supplies a verified finite Rains channel/test bridge and PSD trace pairing; the new work will reuse those exact sources and prove the coded partial-transpose cover, its code-weight trace and the resulting low-source bound. No new proof conclusion is asserted at reservation.
+
+**Reusable:** Read the source and reservation before selecting a related task.
+
+**Needs / next question:** Strictly compile, audit and freshly replay the actual coded-state converse, with explicit channel class, source-pinned PR21 reuse, exact source hashes and honest remaining Theorem67 gaps. Preserve Specialist II repetition ownership and supervisor integration responsibility.
+
+**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+
+**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-converse` · **Source:** `4310383dbd33a9ddf228bd6396debe6e27d4cad2`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/4310383dbd33a9ddf228bd6396debe6e27d4cad2) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/21) · [Editable summary](../research/briefs/2026-12-14-four-lab-converse.json)
 
 <a id="brief-2026-12-14-four-lab-coded-cores"></a>
 
