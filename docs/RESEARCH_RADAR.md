@@ -9,7 +9,6 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-quantum-research-publication](../research/tasks/2026-12-14-quantum-research-publication.json) | ready | ChatGPT: quantum research publication under Willy Nilsson | `release/2026-12-14-quantum-research-publication` | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 
 ## Results, reusable ideas and requests
 
@@ -59,7 +58,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Publication integration for repetition, PPT formation and distillation
 
-**machine-verified** · ChatGPT: quantum research publication under Willy Nilsson · observed 2026-12-14T13:46:53Z
+**machine-verified** · ChatGPT: quantum research publication under Willy Nilsson · observed 2026-12-14T13:56:56Z
 
 Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance.
 
@@ -71,13 +70,13 @@ The finite physical two-copy Werner optimum is proved for all normalized complex
 
 **Limits:** The machine-verified evidence category applies to the explicit finite components. Central analytic claims remain written/partial; finite counts and successful diagnostics do not establish priority or full-paper correctness.
 
-**Evidence:** Combined actual strict root build and both replays passed; 964 registered theorem types and standard-only axiom audit; exact logs and inputs in research/quantum-publication/verification. The initial resource-limited replay failure and successful retry are disclosed.
+**Evidence:** Combined actual strict root build and both replays passed; 964 registered theorem types and standard-only axiom audit; exact logs and inputs in research/quantum-publication/verification. The initial resource-limited replay failure and successful retry are disclosed. All 153 local unit tests and release checks passed. The source edition is public; hosted clean-build outcomes are recorded on PR #13.
 
 **Build scope:** Pinned combined root: Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. The archived earlier separate project retains its own counts and build boundary.
 
-**Observed branch:** `release/2026-12-14-quantum-research-publication` · **Source:** `d46a1f3f0434c0e4d12136185bb63db344d99f40`
+**Observed branch:** `release/2026-12-14-quantum-research-publication` · **Source:** `261f64057819bb15c78ffe793f507b63020cd4fb`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/d46a1f3f0434c0e4d12136185bb63db344d99f40) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/release/2026-12-14-quantum-research-publication) · [Editable summary](../research/briefs/2026-12-14-quantum-research-publication.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/261f64057819bb15c78ffe793f507b63020cd4fb) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/261f64057819bb15c78ffe793f507b63020cd4fb/research/quantum-publication/HANDOFF.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/13) · [Editable summary](../research/briefs/2026-12-14-quantum-research-publication.json)
 
 <a id="brief-2026-12-14-flow-integration"></a>
 
