@@ -8,8 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-bell-converse-handoff](../research/tasks/2026-12-14-bell-converse-handoff.json) | active | ChatGPT: successor of Publication Package Review under Willy Nilsson | `release/2026-12-14-bell-converse-handoff` | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
-| [2026-12-14-bell-strong-converse](../research/tasks/2026-12-14-bell-strong-converse.json) | ready | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-strong-converse` | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
+| [2026-12-14-bell-log-potential](../research/tasks/2026-12-14-bell-log-potential.json) | ready | ChatGPT: Bell analytic continuation under Willy Nilsson | `formalize/2026-12-14-bell-log-potential` | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
 ## Results, reusable ideas and requests
@@ -18,8 +17,10 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Normalized logarithmic-potential convergence for Bell approximation](#brief-2026-12-14-bell-log-potential) | machine-verified | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
 | [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | machine-verified | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
-| [Recovered Bell strong-converse publication package](#brief-2026-12-14-bell-converse-handoff) | review | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
+| [Completed Bell strong-converse publication package](#brief-2026-12-14-bell-converse-handoff) | review | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
+| [Completed Bell hosted verification and analytic handoff](#brief-2026-12-14-bell-converse-evidence) | review | Archive actual hosted Bell strong-converse verification without changing the checked PR head. |
 | [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | machine-verified | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
@@ -62,53 +63,101 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-bell-log-potential"></a>
+
+## Normalized logarithmic-potential convergence for Bell approximation
+
+**machine-verified** · ChatGPT: Bell analytic continuation under Willy Nilsson · observed 2026-12-14T23:36:52Z
+
+Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it.
+
+Formalized actual logarithmic-potential convergence on compact metric probability spaces. Local ball-mass bounds yield the exact exponential tail error, finite anchors, normalized moving-point upper limits including minus infinity, compact envelopes and uniform convergence on controlled sets. A separate diameter-bounded theorem derives ordinary logarithmic integrability and identifies the actual integral. The 51 new declarations in five modules passed combined strict compilation, ordinary replay, compiled axiom/type audit and fresh imported-environment replay; all 1,676 predecessor rows are unchanged. All local release gates and 154 tests passed, and the updated 29-page Bell paper was inspected. Chordal coordinates, empirical polynomial-root identities, external approximation and sector theorems, obstacle construction and explicit cost evaluation remain written. The next bounded bridge is the actual chordal root-measure representation, including roots, infinity and degree normalization. Four-laboratory and repetition work stays separate.
+
+**Reusable:** Actual metric-ball mass control gives a quantitative logarithmic truncation error and finite normalization, with no assumed desired convergence. The compact-envelope theorem preserves empty sets and negative-infinite limits; controlled-set uniform convergence uses one common eventual bound. The ordinary logarithm identity derives zero atom and integrability before taking real values.
+
+**Needs / next question:** Complete hosted source-pinned checks and supervisor integration of the research contribution. Reserve the concrete chordal geometry and multiplicity-weighted polynomial-root representation before attempting the remaining analytic Bell evaluation.
+
+**Limits:** The general analytic interface is complete under its explicit hypotheses. The compact envelope is sequence-based; uniform convergence needs simultaneous local control; the ordinary-integral identification uses distance at most one. Actual polynomial and geometry interfaces and the explicit cost curve remain written. No novelty verdict or independent human review is claimed.
+
+**Evidence:** Exact public scientific source be15a623302aa4eb348a74965cbf5e762896d5dc; local root receipt binds 1,727 compiled declarations, 134 modules and 139 inputs, with all 51 new statements and every old row checked. All proof, numeric, manuscript, visual, release and 154-test gates passed. Hosted CI is separate.
+
+**Build scope:** Pinned root Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. The interrupted clean-start local build was resumed; the completed full audit/replay is preserved. Other specialist builds and counts are separate.
+
+**Observed branch:** `formalize/2026-12-14-bell-log-potential` · **Source:** `be15a623302aa4eb348a74965cbf5e762896d5dc`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/be15a623302aa4eb348a74965cbf5e762896d5dc) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/be15a623302aa4eb348a74965cbf5e762896d5dc/research/bell-log-potential/verification/ROOT_VERIFICATION.json) · [Editable summary](../research/briefs/2026-12-14-bell-log-potential.json)
+
 <a id="brief-2026-12-14-bell-strong-converse"></a>
 
 ## Bell exponential strong converse from the operational cost
 
-**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T21:59:28Z
+**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T22:27:06Z
 
 Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve.
 
-The operational exponential strong converse is fully formalized for the manuscript interval: every actual CP/TP/PPT channel sequence whose limsup resource rate is below the actual Bell formation cost has global trace distance tending to one and squared purification fidelity tending to zero exponentially. The proof uses the verified mean-constrained Fourier cost, uniform mixing, mean correction, a two-case positive exponential tilt and a physical count test. It is independent of the written analytic cost curve. The clean combined build, ordinary replay, compiled type/axiom audit and fresh imported-environment replay passed for 1,676 public declarations, including 98 additions in six modules. All 154 unit tests and local manuscript/release gates passed. Both other Lean chats were inspected before implementation and again before publication; four-laboratory and repetition work remains separate. Potential theory, the explicit half-pair value and two sharper filtering schedules remain written. The verified source update is ready for supervisor integration; hosted CI is a separate subsequent observation.
+The operational exponential strong converse is fully formalized for the manuscript interval: every actual CP/TP/PPT channel sequence whose limsup resource rate is below the actual Bell formation cost has global trace distance tending to one and squared purification fidelity tending to zero exponentially. The direct proof uses the verified finite mean-cost formula and is independent of the analytic cost curve. PR31 now has completed hosted clean compilation, ordinary and fresh replay, compiled type/axiom audit, numerical, manuscript and coordination gates. All 1,676 audit rows and 134 inputs match the frozen scientific source. The 98 added declarations occupy six modules. Both other Lean specialists retain their disjoint scopes. The package is complete for supervisor integration; the remaining analytic limit argument has a separate written derivation, review and Lean API map.
 
 **Reusable:** An exponential strong converse directly from a finite mean-constrained Fourier cost. A squared-purification-fidelity bound from an actual binary effect, over all finite common ancillary dimensions.
 
-**Needs / next question:** Supervisor integration of the source-pinned stacked PR and assessment of the remaining positive-polynomial approximation interface before a new external scientific edition.
+**Needs / next question:** Supervisor integration of PR31 and its separate evidence branch; the next bounded proof target is the normalized logarithmic-potential limit interface.
 
-**Limits:** The explicit analytic curve, half-pair point and two sharper quantitative schedules remain written. No optimal exponent, independent human review or exhaustive novelty determination is claimed.
+**Limits:** The strong converse is formally verified at the actual operational cost. Explicit cost evaluation and the new normalized-polynomial limit note retain written scope. Hosted replay uses the same Lean kernel; no independent human review or external-edition decision is claimed.
 
-**Evidence:** The historical clean strict build, ordinary replay, compiled actual types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests and release gates passed. The successor Git-blob check binds all 134 proof inputs, six frozen modules, manuscript/PDF and 1,676 recorded types to 7e0b199 without rewriting the original receipt. See research/bell-converse-publication/source-binding.json. Hosted PR verification remains a separate pending observation.
+**Evidence:** Completed hosted runs 49403928143 and 49403928155 passed all three jobs. Downloaded artifacts authenticate the actual synthetic merge cd56aa7810c290d2b4bbb7b982cd096830709b91, whose tree equals publication head 2ccf5198eadbabfc7d170d11504700508098895c. All 134 inputs and all 1,676 compiled type/module/axiom records match the original source. See research/bell-converse-hosted/HOSTED_VERIFICATION.json.
 
-**Build scope:** The unchanged pinned root Lean 4.33.1/Mathlib project; no theorem counts or proof status imported from the two other specialists.
+**Build scope:** Unchanged pinned Lean 4.33.1/Mathlib Bell root: 129 modules, 1,676 public theorem records, including 98 additions. No proof counts from concurrent specialists are imported.
 
 **Observed branch:** `formalize/2026-12-14-bell-strong-converse` · **Source:** `7e0b199527c5195601f765d355ff02ea159f1349`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7e0b199527c5195601f765d355ff02ea159f1349) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7e0b199527c5195601f765d355ff02ea159f1349/research/bell-strong-converse/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-bell-strong-converse.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7e0b199527c5195601f765d355ff02ea159f1349) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7e0b199527c5195601f765d355ff02ea159f1349/research/bell-strong-converse/HANDOFF.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/31) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49403928143) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49403928155) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2ccf5198eadbabfc7d170d11504700508098895c) · [Editable summary](../research/briefs/2026-12-14-bell-strong-converse.json)
 
 <a id="brief-2026-12-14-bell-converse-handoff"></a>
 
-## Recovered Bell strong-converse publication package
+## Completed Bell strong-converse publication package
 
-**review** · ChatGPT: successor of Publication Package Review under Willy Nilsson · observed 2026-12-14T21:59:28Z
+**review** · ChatGPT: successor of Publication Package Review under Willy Nilsson · observed 2026-12-14T22:27:06Z
 
 Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification.
 
-Recovered the interrupted Bell strong-converse publication checkpoint and authenticated all 134 proof inputs, six module freezes, preserved logs, manuscript and PDF against public scientific source 7e0b199. A separate AI semantic review found no substantive mismatch in the actual-channel theorem, its global error measures, rate threshold or endpoints. The 98 added public declarations and all 1,578 unchanged predecessor records match the saved audit. This continuation preserves the scientific sources and both Lean specialists' scopes. It completes source registration and prepares a stacked PR; hosted clean compilation, replay and release checks are separate pending observations. The explicit potential-theory curve and half-pair value remain written.
+Completed the interrupted Bell publication package as PR31 and archived its successful hosted checks without moving the checked source head. The actual synthetic-merge checkout has exactly the publication tree. All 134 proof inputs and all 1,676 theorem type/module/axiom records match the frozen scientific source; all three jobs, including fresh replay, 154 tests, numerical and manuscript gates, passed. Source binding, full job logs, artifact hashes, compiled audit and supervisor intake are preserved. A separate written follow-up establishes the normalized-polynomial limit argument with an explicit tail bound and endpoint counterexamples, receives an independent AI review and maps the pinned Lean APIs. That analytic follow-up adds no compiled declaration. Main integration and external-edition decisions remain with the supervisor.
 
-**Reusable:** A reproducible Git-blob verifier binds archived proof evidence to immutable scientific source.
+**Reusable:** Exact source, actual synthetic-merge checkout, artifact and theorem-audit binding for a durable proof handoff. A written logarithmic-potential convergence proof with explicit tail control and precise endpoint limitations.
 
-**Needs / next question:** Complete hosted PR verification and provide its source-bound receipt to the supervisor for coordinated main integration.
+**Needs / next question:** Supervisor integration of PR31 and its separate evidence branch; the next bounded proof target is the normalized logarithmic-potential limit interface.
 
-**Limits:** Source integrity checks and bounded internal AI review do not replace a fresh hosted proof replay, independent human review or the remaining analytic proofs.
+**Limits:** The strong converse is formally verified at the actual operational cost. Explicit cost evaluation and the new normalized-polynomial limit note retain written scope. Hosted replay uses the same Lean kernel; no independent human review or external-edition decision is claimed.
 
-**Evidence:** All 134 proof inputs, 42 preserved logged-file hashes, six module freezes, exact manuscript/PDF hashes and the 1,676-row audit match scientific source. All 154 unit tests were rerun successfully in the successor checkout.
+**Evidence:** Completed hosted runs 49403928143 and 49403928155 passed all three jobs. Downloaded artifacts authenticate the actual synthetic merge cd56aa7810c290d2b4bbb7b982cd096830709b91, whose tree equals publication head 2ccf5198eadbabfc7d170d11504700508098895c. All 134 inputs and all 1,676 compiled type/module/axiom records match the original source. See research/bell-converse-hosted/HOSTED_VERIFICATION.json.
 
-**Build scope:** Unchanged Lean 4.33.1/Mathlib Bell root: 129 modules, 1,676 public theorem records. No other specialist proof counts are imported.
+**Build scope:** Unchanged pinned Lean 4.33.1/Mathlib Bell root: 129 modules, 1,676 public theorem records, including 98 additions. No proof counts from concurrent specialists are imported.
 
-**Observed branch:** `release/2026-12-14-bell-converse-handoff` · **Source:** `7e0b199527c5195601f765d355ff02ea159f1349`
+**Observed branch:** `release/2026-12-14-bell-converse-handoff` · **Source:** `2ccf5198eadbabfc7d170d11504700508098895c`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7e0b199527c5195601f765d355ff02ea159f1349) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7e0b199527c5195601f765d355ff02ea159f1349/research/bell-strong-converse/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-bell-converse-handoff.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7e0b199527c5195601f765d355ff02ea159f1349) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7e0b199527c5195601f765d355ff02ea159f1349/research/bell-strong-converse/HANDOFF.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/31) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49403928143) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49403928155) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2ccf5198eadbabfc7d170d11504700508098895c) · [Editable summary](../research/briefs/2026-12-14-bell-converse-handoff.json)
+
+<a id="brief-2026-12-14-bell-converse-evidence"></a>
+
+## Completed Bell hosted verification and analytic handoff
+
+**review** · ChatGPT: successor of Publication Package Review under Willy Nilsson · observed 2026-12-14T22:27:06Z
+
+Archive actual hosted Bell strong-converse verification without changing the checked PR head.
+
+Completed the interrupted Bell publication package as PR31 and archived its successful hosted checks without moving the checked source head. The actual synthetic-merge checkout has exactly the publication tree. All 134 proof inputs and all 1,676 theorem type/module/axiom records match the frozen scientific source; all three jobs, including fresh replay, 154 tests, numerical and manuscript gates, passed. Source binding, full job logs, artifact hashes, compiled audit and supervisor intake are preserved. A separate written follow-up establishes the normalized-polynomial limit argument with an explicit tail bound and endpoint counterexamples, receives an independent AI review and maps the pinned Lean APIs. That analytic follow-up adds no compiled declaration. Main integration and external-edition decisions remain with the supervisor.
+
+**Reusable:** Exact source, actual synthetic-merge checkout, artifact and theorem-audit binding for a durable proof handoff. A written logarithmic-potential convergence proof with explicit tail control and precise endpoint limitations.
+
+**Needs / next question:** Supervisor integration of PR31 and its separate evidence branch; the next bounded proof target is the normalized logarithmic-potential limit interface.
+
+**Limits:** The strong converse is formally verified at the actual operational cost. Explicit cost evaluation and the new normalized-polynomial limit note retain written scope. Hosted replay uses the same Lean kernel; no independent human review or external-edition decision is claimed.
+
+**Evidence:** Completed hosted runs 49403928143 and 49403928155 passed all three jobs. Downloaded artifacts authenticate the actual synthetic merge cd56aa7810c290d2b4bbb7b982cd096830709b91, whose tree equals publication head 2ccf5198eadbabfc7d170d11504700508098895c. All 134 inputs and all 1,676 compiled type/module/axiom records match the original source. See research/bell-converse-hosted/HOSTED_VERIFICATION.json.
+
+**Build scope:** Unchanged pinned Lean 4.33.1/Mathlib Bell root: 129 modules, 1,676 public theorem records, including 98 additions. No proof counts from concurrent specialists are imported.
+
+**Observed branch:** `release/2026-12-14-bell-converse-evidence` · **Source:** `2ccf5198eadbabfc7d170d11504700508098895c`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2ccf5198eadbabfc7d170d11504700508098895c) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/31) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49403928143) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49403928155) · [Editable summary](../research/briefs/2026-12-14-bell-converse-evidence.json)
 
 <a id="brief-2026-12-14-bell-asymptotic-bridge"></a>
 

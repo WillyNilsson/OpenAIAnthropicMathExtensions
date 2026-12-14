@@ -109,6 +109,10 @@ and attainment of every finite-block minimum.
 It also proves the exponential strong converse directly at the
 operational cost, for both global trace distance and squared
 purification fidelity, without using the potential-theoretic formula.
+The general logarithmic-potential limit used in polynomial approximation
+is also formalized: local mass control gives a quantitative truncation
+bound, integrability at the normalizer, convergence of that normalizer,
+and the normalized moving-point and compact-envelope upper bounds.
 The explicit analytic evaluation and the two sharper quantitative
 filtering schedules remain written proofs.
 \end{abstract}
@@ -883,6 +887,92 @@ The preceding properties verify its hypotheses for $\mu$.
 Choose the resulting polynomials $G_m$, with degrees $m\to\infty$
 along a sequence, normalized by $G_m(1)=1$.
 
+\begin{lemma}[Quantitative logarithmic-potential convergence]
+\label{lem:log-potential-limit}
+Let $X$ be a compact metric space with $d\le1$, equipped with its
+Borel sigma-algebra. For a probability measure $\nu$, define
+\[
+ A_M(\nu,x)=\int_X\ln\max\{d(x,z),e^{-M}\}\dd\nu(z),
+ \qquad
+ U_\nu(x)=\inf_{m\in\mathbb N} A_m(\nu,x)\in[-\infty,0].
+\]
+Suppose probability measures $\mu_j$ converge weakly to $\mu$.
+Fix $a\in X$, $C\ge0$, $\alpha>0$ and $t_0>0$, and assume
+\begin{equation}
+ \mu_j(B(a,t))\le Ct^\alpha
+ \quad\text{for all $j$ and $0<t<t_0$}.
+ \label{eq:local-log-mass}
+\end{equation}
+The same estimate holds for $\mu$. For every measure $\nu$ in
+this family, the anchor potential is finite and equals the ordinary
+integral $\int_X\ln d(a,z)\dd\nu(z)$. Whenever $e^{-M}<t_0$,
+\begin{equation}
+ 0\le A_M(\nu,a)-U_\nu(a)
+ \le \frac C\alpha e^{-\alpha M}.
+ \label{eq:log-truncation-tail}
+\end{equation}
+In particular $U_{\mu_j}(a)\to U_\mu(a)$. For every $x_j\to x$,
+\begin{equation}
+ \limsup_j\bigl(U_{\mu_j}(x_j)-U_{\mu_j}(a)\bigr)
+ \le U_\mu(x)-U_\mu(a),
+ \label{eq:abstract-normalized-limit}
+\end{equation}
+including the case $U_\mu(x)=-\infty$. For every compact $K\subseteq X$,
+\begin{equation}
+ \limsup_j\sup_{x\in K}\bigl(U_{\mu_j}(x)-U_{\mu_j}(a)\bigr)
+ \le \sup_{x\in K}\bigl(U_\mu(x)-U_\mu(a)\bigr).
+ \label{eq:abstract-compact-envelope}
+\end{equation}
+If the constants in \eqref{eq:local-log-mass} work uniformly at
+every point of a set $K\cup\{a\}$, then the finite real normalized
+potentials converge uniformly on $K$.
+\end{lemma}
+\begin{proof}
+Open-set Portmanteau transfers \eqref{eq:local-log-mass} to $\mu$.
+For $M\le N$, apply layer cake to the nonnegative difference of
+the two finite continuous kernels. Its positive superlevel sets obey
+\[
+ \{z:t<k_M(a,z)-k_N(a,z)\}
+ \subseteq B(a,e^{-(M+t)}),\qquad t>0.
+\]
+Thus the difference of the integrals is at most
+$\int_0^\infty Ce^{-\alpha(M+t)}\dd t
+=(C/\alpha)e^{-\alpha M}$. This supplies a finite lower bound
+for all natural cutoffs. Taking their infimum proves
+\eqref{eq:log-truncation-tail} and anchor finiteness.
+
+Shrinking balls show that $\nu\{a\}=0$. Away from $a$, the
+cutoff kernel eventually equals $\ln d(a,z)$. Fatou applied to
+the cutoff norms proves integrability of this logarithm; antitone
+integral convergence identifies its integral with $U_\nu(a)$.
+The value assigned to the real logarithm at zero therefore lies
+on a proved null set.
+
+Every fixed cutoff is a continuous bounded test function. Weak
+convergence and joint continuity give convergence of its integrals
+when both the measure and evaluation point move. Uniform tail
+control proves convergence at the anchor. Bounding each numerator
+by a fixed cutoff, taking the limsup, and then taking the infimum
+of the cutoffs proves \eqref{eq:abstract-normalized-limit}.
+The argument remains valid at minus infinity. Compactness gives
+\eqref{eq:abstract-compact-envelope} by extracting a convergent
+subsequence of points above any proposed violating threshold.
+Finally, compactness of $X$ gives uniform convergence for each
+fixed cutoff. Combining it with the two uniform errors in
+\eqref{eq:log-truncation-tail} gives the last assertion.
+\end{proof}
+
+The five logarithmic-potential modules formalize this lemma on
+actual probability measures and actual integrals. Continuity and
+convergence of the cutoff integrals, together with the tail,
+moving-point and uniform-convergence results, do not require
+$d\le1$. That assumption supplies the displayed nonpositive range
+and is used in the ordinary-integral identification.
+Applying the lemma below still requires the
+chordal-coordinate identities, actual polynomial factorization
+and the sector estimate from the cited positive-polynomial theory.
+Those application interfaces remain written.
+
 \begin{lemma}[Control after normalization]
 \label{lem:polynomial-control}
 Let $U_m=m^{-1}\ln|G_m|$. Then $U_m(r)\to U(r)$ for each
@@ -921,7 +1011,8 @@ the positive real axis. Obrechkoff's inequality, recorded as
 Integration over logarithmic scales makes the discarded
 logarithmic tail $O_r(\delta(1+|\ln\delta|))$, uniformly in $m$.
 This proves convergence of the normalization term and of
-$U_m(r)$.
+$U_m(r)$. Equivalently, the local chordal-ball estimate is the
+$\alpha=1$ instance of Lemma~\ref{lem:log-potential-limit}.
 
 For moving $w_m$, truncate the numerator logarithm below by a
 finite negative constant. The truncated integrand is continuous
@@ -1375,6 +1466,21 @@ test inequality are proved. The exported statement
 uses the actual operational cost as its threshold, without any
 potential-theory premise or output-convergence assumption.
 
+Lemma~\ref{lem:log-potential-limit} is formalized through five
+modules: the actual continuous cutoff kernel, the exact local-mass
+tail bound, normalized moving-point upper bounds, compact-envelope and
+uniform convergence, and the ordinary logarithmic-integral identity.
+The anchor and moving-point statements allow an arbitrary nontrivial
+index filter and eventual local mass bounds. The compact-envelope
+theorem is stated for sequences; uniform convergence requires one
+eventual mass bound holding simultaneously at every point of
+$K\cup\{a\}$. No local bound is
+imposed at a moving numerator, which may have limiting value
+minus infinity. Integrability and finite anchor values are derived
+before the real-valued normalization is used. This closes the
+general measure-theoretic convergence interface, while its
+chordal and empirical-polynomial instantiation remains separate.
+
 The generated evidence appendix gives the exact compiled statements.
 The finite rational checker supplies separate evidence for its
 displayed examples. These results do not formalize the remaining
@@ -1473,6 +1579,11 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-count-test}{\textbf{Bell count-test projections and pure-endpoint bounds.}} \texttt{BellConverseEndpoints.\allowbreak{}event\_\allowbreak{}difference\_\allowbreak{}le\_\allowbreak{}error}, \texttt{BellConverseEndpoints.\allowbreak{}pointValue\_\allowbreak{}le\_\allowbreak{}budget\_\allowbreak{}div}, \texttt{BellConverseEndpoints.\allowbreak{}pointLaw\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellConverseEndpoints.\allowbreak{}feasible\_\allowbreak{}pointLaw\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellConverseEndpoints.\allowbreak{}operational\_\allowbreak{}pointLaw\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}nonneg}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}isHermitian}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}idempotent}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}le\_\allowbreak{}one}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}effect}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}acceptance}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}target\_\allowbreak{}acceptance}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}rejection}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}target\_\allowbreak{}rejection}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}tensor\_\allowbreak{}acceptance}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}tensor\_\allowbreak{}rejection}, \texttt{BellConverseEndpoints.\allowbreak{}countTest\_\allowbreak{}one\_\allowbreak{}tail}, \texttt{BellConverseEndpoints.\allowbreak{}lowerCountMass\_\allowbreak{}one}, \texttt{BellConverseEndpoints.\allowbreak{}traceDistance\_\allowbreak{}le\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}states}. The actual sum of Bell projectors with plus-count J$\ge$n t is a Hermitian idempotent effect for every length and real threshold. Its acceptance probability is the upper tail of the actual Born subprobability law; rejection on the product-mixture or grouped tensor target equals the strict lower-count probability. The identities retain mass outside the Bell-sign subspace. At threshold one the test is the all-plus singleton, whose probability is bounded by the actual Fourier budget divided by the word dimension; this gives the finite operational pure-target error bound. Also proves trace distance at most one for arbitrary finite normalized positive states.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-purification-fidelity}{\textbf{Squared purification fidelity and an actual quantum binary-test bound.}} \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}nonneg}, \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}le}, \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}mem}, \texttt{BellFidelity.\allowbreak{}purificationValues\_\allowbreak{}nonempty}, \texttt{BellFidelity.\allowbreak{}purificationValues\_\allowbreak{}bddAbove}, \texttt{BellFidelity.\allowbreak{}purificationOverlap\_\allowbreak{}le\_\allowbreak{}squaredFidelity}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}nonneg}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}le\_\allowbreak{}trace\_\allowbreak{}product}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}le\_\allowbreak{}one}, \texttt{BellFidelity.\allowbreak{}effect\_\allowbreak{}probability}, \texttt{BellFidelity.\allowbreak{}purification\_\allowbreak{}binary\_\allowbreak{}test}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}binary\_\allowbreak{}test}, \texttt{BellFidelity.\allowbreak{}squaredFidelity\_\allowbreak{}le\_\allowbreak{}twice\_\allowbreak{}test\_\allowbreak{}error}. Defines squared fidelity as the supremum of squared overlaps of actual purification amplitudes over all finite ancillary dimensions, with reindexing covering every finite ancillary space. Proves nonempty bounded purification values for positive states, nonnegativity and the trace-product upper bound. Matrix Cauchy–Schwarz and positive square-root splitting prove the binary-effect inequality. For normalized positive states rho and sigma and every effect 0$\le$E$\le$1, squaredFidelity(rho,sigma)$\le$2(Tr(E sigma)+Tr((1-E)rho)). No fidelity monotonicity theorem or scalar replacement is assumed.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-strong-converse}{\textbf{Operational exponential strong converse in trace distance and squared fidelity.}} \texttt{BellStrongConverse.\allowbreak{}target\_\allowbreak{}count\_\allowbreak{}partition}, \texttt{BellStrongConverse.\allowbreak{}count\_\allowbreak{}test\_\allowbreak{}error\_\allowbreak{}lower}, \texttt{BellStrongConverse.\allowbreak{}exists\_\allowbreak{}exponential\_\allowbreak{}count\_\allowbreak{}test}, \texttt{BellStrongConverse.\allowbreak{}exists\_\allowbreak{}exponential\_\allowbreak{}scalar\_\allowbreak{}error}, \texttt{BellStrongConverse.\allowbreak{}rank\_\allowbreak{}le\_\allowbreak{}exp\_\allowbreak{}rate}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}interior\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}rank\_\allowbreak{}div\_\allowbreak{}dimension\_\allowbreak{}le\_\allowbreak{}exp}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}pure\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}bound}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}limsup}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}output\_\allowbreak{}state}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}traceDistance\_\allowbreak{}le\_\allowbreak{}one}, \texttt{BellStrongConverse.\allowbreak{}exp\_\allowbreak{}neg\_\allowbreak{}length\_\allowbreak{}tendsto}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}traceDistance\_\allowbreak{}tendsto\_\allowbreak{}one}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}interior\_\allowbreak{}fidelity\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}pure\_\allowbreak{}fidelity\_\allowbreak{}bound}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}fidelity\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}bound}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}fidelity\_\allowbreak{}strong\_\allowbreak{}converse\_\allowbreak{}limsup}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}strong\_\allowbreak{}converse}, \texttt{BellStrongConverse.\allowbreak{}operational\_\allowbreak{}squaredFidelity\_\allowbreak{}tendsto\_\allowbreak{}zero}. For every fixed p in [1/2,1], actual CP/TP/PPT channel sequence preparing the grouped (n+1)-copy Bell target from a rank-M\_n maximally entangled input with M\_n$\ge$1, and literal extended-real limsup log(M\_n)/(n+1) strictly below the actual vanishing-global-error quantumCost, proves a positive gamma and eventual bounds traceDistance$\ge$1-2 exp(-gamma(n+1)) and squaredFidelity$\le$4 exp(-gamma(n+1)). Gives finite uniform-rate versions and convergence to one and zero. Squared fidelity is the supremum of actual finite-purification squared overlaps. The pure endpoint p=1 is proved directly; at p=1/2 the strict subcost premise is impossible because the cost is zero and resource rates are nonnegative. No output approximation or convergence premise and no analytic evaluation of the threshold is assumed; no optimal exponent is asserted.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-log-potential-kernel}{\textbf{Actual cutoff logarithmic kernels and uniform weak integral convergence.}} \texttt{LogPotentialKernel.\allowbreak{}tendsto\_\allowbreak{}integral\_\allowbreak{}bcf}, \texttt{LogPotentialKernel.\allowbreak{}kernelBCF\_\allowbreak{}apply}, \texttt{LogPotentialKernel.\allowbreak{}continuous\_\allowbreak{}truncatedMap}, \texttt{LogPotentialKernel.\allowbreak{}truncated\_\allowbreak{}antitone}, \texttt{LogPotentialKernel.\allowbreak{}continuous\_\allowbreak{}truncated}, \texttt{LogPotentialKernel.\allowbreak{}truncated\_\allowbreak{}nonpos}, \texttt{LogPotentialKernel.\allowbreak{}potential\_\allowbreak{}le\_\allowbreak{}zero}, \texttt{LogPotentialKernel.\allowbreak{}logKernel\_\allowbreak{}antitone}, \texttt{LogPotentialKernel.\allowbreak{}kernelMap\_\allowbreak{}apply}, \texttt{LogPotentialKernel.\allowbreak{}potential\_\allowbreak{}le\_\allowbreak{}truncated\_\allowbreak{}nat}, \texttt{LogPotentialKernel.\allowbreak{}neg\_\allowbreak{}le\_\allowbreak{}truncated}, \texttt{LogPotentialKernel.\allowbreak{}truncated\_\allowbreak{}zero}, \texttt{LogPotentialKernel.\allowbreak{}logKernel\_\allowbreak{}self}, \texttt{LogPotentialKernel.\allowbreak{}tendsto\_\allowbreak{}truncated}, \texttt{LogPotentialKernel.\allowbreak{}logKernel\_\allowbreak{}continuous}, \texttt{LogPotentialKernel.\allowbreak{}continuous\_\allowbreak{}truncated\_\allowbreak{}point}, \texttt{LogPotentialKernel.\allowbreak{}integrable\_\allowbreak{}logKernel}, \texttt{LogPotentialKernel.\allowbreak{}logKernel\_\allowbreak{}nonpos}, \texttt{LogPotentialKernel.\allowbreak{}tendstoUniformly\_\allowbreak{}truncated}, \texttt{LogPotentialKernel.\allowbreak{}continuous\_\allowbreak{}kernelBCF}, \texttt{LogPotentialKernel.\allowbreak{}neg\_\allowbreak{}le\_\allowbreak{}logKernel}, \texttt{LogPotentialKernel.\allowbreak{}logKernel\_\allowbreak{}zero}. Defines the actual logarithm of the maximum of metric distance and an exponential cutoff, its Bochner integral against a probability measure and the extended-real natural-cutoff infimum. Proves joint continuity, cutoff bounds, antitonicity, actual integrability, convergence with weakly moving probability measures and moving spatial points, and uniform spatial convergence for each cutoff on a compact metric Borel space. The convergence results need no diameter bound; only the nonpositive special bounds use distance at most one.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-log-potential-tail}{\textbf{Exact logarithmic tail control and finite normalization from local mass bounds.}} \texttt{LogPotentialTail.\allowbreak{}SmallBall.\allowbreak{}of\_\allowbreak{}tendsto}, \texttt{LogPotentialTail.\allowbreak{}SmallBall.\allowbreak{}potential\_\allowbreak{}eq\_\allowbreak{}coe\_\allowbreak{}toReal}, \texttt{LogPotentialTail.\allowbreak{}SmallBall.\allowbreak{}truncated\_\allowbreak{}sub\_\allowbreak{}toReal}, \texttt{LogPotentialTail.\allowbreak{}SmallBall.\allowbreak{}truncated\_\allowbreak{}lower\_\allowbreak{}potential}, \texttt{LogPotentialTail.\allowbreak{}SmallBall.\allowbreak{}exists\_\allowbreak{}finite\_\allowbreak{}potential}, \texttt{LogPotentialTail.\allowbreak{}logKernel\_\allowbreak{}sub\_\allowbreak{}superlevel\_\allowbreak{}subset\_\allowbreak{}ball}, \texttt{LogPotentialTail.\allowbreak{}SmallBall.\allowbreak{}truncated\_\allowbreak{}sub\_\allowbreak{}le}. The hypothesis bounds actual metric-ball mass by C times t to alpha for 0<t<r0. Open-set Portmanteau transfers it through weak limits. For C>=0, alpha>0, real M<=N and exp(-M)<r0, layer cake proves the nonnegative cutoff-integral difference is at most (C/alpha) exp(-alpha*M). Derives a finite lower bound on the full natural infimum, excludes both infinite endpoints before taking toReal, and proves the same quantitative approximation bound to the finite potential. No integrability or convergence conclusion is supplied as a hypothesis.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-log-potential-weak}{\textbf{Normalized moving-point logarithmic-potential convergence including singular limits.}} \texttt{LogPotentialWeak.\allowbreak{}tendsto\_\allowbreak{}normalizedPotential\_\allowbreak{}bot}, \texttt{LogPotentialWeak.\allowbreak{}eventually\_\allowbreak{}exp\_\allowbreak{}neg\_\allowbreak{}nat\_\allowbreak{}lt}, \texttt{LogPotentialWeak.\allowbreak{}limsup\_\allowbreak{}normalizedPotential\_\allowbreak{}le}, \texttt{LogPotentialWeak.\allowbreak{}tendsto\_\allowbreak{}truncated\_\allowbreak{}nat}, \texttt{LogPotentialWeak.\allowbreak{}limsup\_\allowbreak{}potential\_\allowbreak{}le}, \texttt{LogPotentialWeak.\allowbreak{}tendsto\_\allowbreak{}potential\_\allowbreak{}of\_\allowbreak{}uniform\_\allowbreak{}truncation\_\allowbreak{}error}, \texttt{LogPotentialWeak.\allowbreak{}tendsto\_\allowbreak{}potential\_\allowbreak{}anchor}, \texttt{LogPotentialWeak.\allowbreak{}tendsto\_\allowbreak{}potential\_\allowbreak{}anchor\_\allowbreak{}toReal}, \texttt{LogPotentialWeak.\allowbreak{}tendsto\_\allowbreak{}ereal\_\allowbreak{}add\_\allowbreak{}real}, \texttt{LogPotentialWeak.\allowbreak{}tendsto\_\allowbreak{}truncation\_\allowbreak{}error}. On a compact metric Borel space, actual probability weak convergence and moving spatial points imply the raw extended-real upper inequality. Eventual local small-ball bounds at one fixed anchor, with C>=0, alpha>0 and r0>0, imply finite-anchor convergence in both EReal and real values. The actual normalized potential is the difference of the two potentials. Its moving-point limsup is bounded by the limiting normalized value, with no small-ball premise at the numerator. A negative-infinite limiting numerator gives actual convergence to negative infinity. Final theorems discharge the intermediate truncation-error premise from the proved local-mass estimate, for every nontrivial index filter.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-log-potential-envelope}{\textbf{Compact upper envelopes and uniform normalized potential limits.}} \texttt{LogPotentialEnvelope.\allowbreak{}limsup\_\allowbreak{}sup\_\allowbreak{}normalizedPotential\_\allowbreak{}le}, \texttt{LogPotentialEnvelope.\allowbreak{}normalizedPotential\_\allowbreak{}toReal}, \texttt{LogPotentialEnvelope.\allowbreak{}tendstoUniformlyOn\_\allowbreak{}normalizedPotential\_\allowbreak{}toReal}, \texttt{LogPotentialEnvelope.\allowbreak{}tendstoUniformlyOn\_\allowbreak{}potential\_\allowbreak{}toReal}, \texttt{LogPotentialEnvelope.\allowbreak{}compact\_\allowbreak{}limsup\_\allowbreak{}sup\_\allowbreak{}le}. For a sequence of actual probabilities with eventual local mass control at the normalization anchor, the supremum of normalized potentials over every compact set obeys the proved limsup upper bound. The extended-real proof covers an empty set and a negative-infinite limiting envelope. Uniform local mass constants over any controlled subset of the compact ambient space give uniform real-potential convergence on that subset; adding the normalization anchor to the controlled set gives uniform convergence of the actual finite normalized potentials. Finiteness is proved before real subtraction. No diameter bound is needed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-log-potential-integral}{\textbf{Atomlessness, logarithmic integrability and the actual integral identity.}} \texttt{LogPotentialIntegral.\allowbreak{}SmallBall.\allowbreak{}tendsto\_\allowbreak{}truncated\_\allowbreak{}integral}, \texttt{LogPotentialIntegral.\allowbreak{}SmallBall.\allowbreak{}integrable\_\allowbreak{}log\_\allowbreak{}dist}, \texttt{LogPotentialIntegral.\allowbreak{}tendsto\_\allowbreak{}logKernel\_\allowbreak{}nat\_\allowbreak{}of\_\allowbreak{}ne}, \texttt{LogPotentialIntegral.\allowbreak{}SmallBall.\allowbreak{}measure\_\allowbreak{}singleton\_\allowbreak{}eq\_\allowbreak{}zero}, \texttt{LogPotentialIntegral.\allowbreak{}SmallBall.\allowbreak{}ae\_\allowbreak{}ne\_\allowbreak{}anchor}, \texttt{LogPotentialIntegral.\allowbreak{}SmallBall.\allowbreak{}potential\_\allowbreak{}eq\_\allowbreak{}integral\_\allowbreak{}log\_\allowbreak{}dist}, \texttt{LogPotentialIntegral.\allowbreak{}SmallBall.\allowbreak{}ae\_\allowbreak{}tendsto\_\allowbreak{}logKernel}. SmallBall with positive exponent and radius proves zero singleton mass at its center, then almost-everywhere convergence of cutoff logarithms to Real.log of the actual distance. For a compact metric Borel space with distance bounded by one and C>=0, Fatou and the established finite cutoff bound derive Bochner integrability. Antitone integral convergence identifies the cutoff-defined EReal potential with the actual ordinary logarithm integral. The totalized real logarithm at zero is used only on a proved null singleton. No desired integrability or identity is assumed.
 \par\textbf{Written proof.} Explicit vanishing-error Bell cost curve and half-pair point.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.

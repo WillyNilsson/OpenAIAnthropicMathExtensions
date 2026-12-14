@@ -46,6 +46,10 @@ and attainment of every finite-block minimum.
 It also proves the exponential strong converse directly at the
 operational cost, for both global trace distance and squared
 purification fidelity, without using the potential-theoretic formula.
+The general logarithmic-potential limit used in polynomial approximation
+is also formalized: local mass control gives a quantitative truncation
+bound, integrability at the normalizer, convergence of that normalizer,
+and the normalized moving-point and compact-envelope upper bounds.
 The explicit analytic evaluation and the two sharper quantitative
 filtering schedules remain written proofs.
 \end{abstract}
@@ -812,6 +816,92 @@ The preceding properties verify its hypotheses for $\mu$.
 Choose the resulting polynomials $G_m$, with degrees $m\to\infty$
 along a sequence, normalized by $G_m(1)=1$.
 
+\begin{lemma}[Quantitative logarithmic-potential convergence]
+\label{lem:log-potential-limit}
+Let $X$ be a compact metric space with $d\le1$, equipped with its
+Borel sigma-algebra. For a probability measure $\nu$, define
+\[
+ A_M(\nu,x)=\int_X\ln\max\{d(x,z),e^{-M}\}\dd\nu(z),
+ \qquad
+ U_\nu(x)=\inf_{m\in\mathbb N} A_m(\nu,x)\in[-\infty,0].
+\]
+Suppose probability measures $\mu_j$ converge weakly to $\mu$.
+Fix $a\in X$, $C\ge0$, $\alpha>0$ and $t_0>0$, and assume
+\begin{equation}
+ \mu_j(B(a,t))\le Ct^\alpha
+ \quad\text{for all $j$ and $0<t<t_0$}.
+ \label{eq:local-log-mass}
+\end{equation}
+The same estimate holds for $\mu$. For every measure $\nu$ in
+this family, the anchor potential is finite and equals the ordinary
+integral $\int_X\ln d(a,z)\dd\nu(z)$. Whenever $e^{-M}<t_0$,
+\begin{equation}
+ 0\le A_M(\nu,a)-U_\nu(a)
+ \le \frac C\alpha e^{-\alpha M}.
+ \label{eq:log-truncation-tail}
+\end{equation}
+In particular $U_{\mu_j}(a)\to U_\mu(a)$. For every $x_j\to x$,
+\begin{equation}
+ \limsup_j\bigl(U_{\mu_j}(x_j)-U_{\mu_j}(a)\bigr)
+ \le U_\mu(x)-U_\mu(a),
+ \label{eq:abstract-normalized-limit}
+\end{equation}
+including the case $U_\mu(x)=-\infty$. For every compact $K\subseteq X$,
+\begin{equation}
+ \limsup_j\sup_{x\in K}\bigl(U_{\mu_j}(x)-U_{\mu_j}(a)\bigr)
+ \le \sup_{x\in K}\bigl(U_\mu(x)-U_\mu(a)\bigr).
+ \label{eq:abstract-compact-envelope}
+\end{equation}
+If the constants in \eqref{eq:local-log-mass} work uniformly at
+every point of a set $K\cup\{a\}$, then the finite real normalized
+potentials converge uniformly on $K$.
+\end{lemma}
+\begin{proof}
+Open-set Portmanteau transfers \eqref{eq:local-log-mass} to $\mu$.
+For $M\le N$, apply layer cake to the nonnegative difference of
+the two finite continuous kernels. Its positive superlevel sets obey
+\[
+ \{z:t<k_M(a,z)-k_N(a,z)\}
+ \subseteq B(a,e^{-(M+t)}),\qquad t>0.
+\]
+Thus the difference of the integrals is at most
+$\int_0^\infty Ce^{-\alpha(M+t)}\dd t
+=(C/\alpha)e^{-\alpha M}$. This supplies a finite lower bound
+for all natural cutoffs. Taking their infimum proves
+\eqref{eq:log-truncation-tail} and anchor finiteness.
+
+Shrinking balls show that $\nu\{a\}=0$. Away from $a$, the
+cutoff kernel eventually equals $\ln d(a,z)$. Fatou applied to
+the cutoff norms proves integrability of this logarithm; antitone
+integral convergence identifies its integral with $U_\nu(a)$.
+The value assigned to the real logarithm at zero therefore lies
+on a proved null set.
+
+Every fixed cutoff is a continuous bounded test function. Weak
+convergence and joint continuity give convergence of its integrals
+when both the measure and evaluation point move. Uniform tail
+control proves convergence at the anchor. Bounding each numerator
+by a fixed cutoff, taking the limsup, and then taking the infimum
+of the cutoffs proves \eqref{eq:abstract-normalized-limit}.
+The argument remains valid at minus infinity. Compactness gives
+\eqref{eq:abstract-compact-envelope} by extracting a convergent
+subsequence of points above any proposed violating threshold.
+Finally, compactness of $X$ gives uniform convergence for each
+fixed cutoff. Combining it with the two uniform errors in
+\eqref{eq:log-truncation-tail} gives the last assertion.
+\end{proof}
+
+The five logarithmic-potential modules formalize this lemma on
+actual probability measures and actual integrals. Continuity and
+convergence of the cutoff integrals, together with the tail,
+moving-point and uniform-convergence results, do not require
+$d\le1$. That assumption supplies the displayed nonpositive range
+and is used in the ordinary-integral identification.
+Applying the lemma below still requires the
+chordal-coordinate identities, actual polynomial factorization
+and the sector estimate from the cited positive-polynomial theory.
+Those application interfaces remain written.
+
 \begin{lemma}[Control after normalization]
 \label{lem:polynomial-control}
 Let $U_m=m^{-1}\ln|G_m|$. Then $U_m(r)\to U(r)$ for each
@@ -850,7 +940,8 @@ the positive real axis. Obrechkoff's inequality, recorded as
 Integration over logarithmic scales makes the discarded
 logarithmic tail $O_r(\delta(1+|\ln\delta|))$, uniformly in $m$.
 This proves convergence of the normalization term and of
-$U_m(r)$.
+$U_m(r)$. Equivalently, the local chordal-ball estimate is the
+$\alpha=1$ instance of Lemma~\ref{lem:log-potential-limit}.
 
 For moving $w_m$, truncate the numerator logarithm below by a
 finite negative constant. The truncated integrand is continuous
@@ -1298,6 +1389,21 @@ test inequality are proved. The exported statement
 \texttt{Extensions.BellStrongConverse.operational\_strong\_converse}
 uses the actual operational cost as its threshold, without any
 potential-theory premise or output-convergence assumption.
+
+Lemma~\ref{lem:log-potential-limit} is formalized through five
+modules: the actual continuous cutoff kernel, the exact local-mass
+tail bound, normalized moving-point upper bounds, compact-envelope and
+uniform convergence, and the ordinary logarithmic-integral identity.
+The anchor and moving-point statements allow an arbitrary nontrivial
+index filter and eventual local mass bounds. The compact-envelope
+theorem is stated for sequences; uniform convergence requires one
+eventual mass bound holding simultaneously at every point of
+$K\cup\{a\}$. No local bound is
+imposed at a moving numerator, which may have limiting value
+minus infinity. Integrability and finite anchor values are derived
+before the real-valued normalization is used. This closes the
+general measure-theoretic convergence interface, while its
+chordal and empirical-polynomial instantiation remains separate.
 
 The generated evidence appendix gives the exact compiled statements.
 The finite rational checker supplies separate evidence for its
