@@ -183,15 +183,21 @@ def numpy_checks(src, topic):
     return "# Per-paper excerpt of tools/test_assistance.py, excluding its CLI.\n"+"\n\n".join(blocks)
 
 
-def compact_claims(records):
-    """Shorten repeated Markdown in the reviewer copies, preserving every type."""
+def compact_claims(records, *, extra_aliases=False):
+    """Shorten repeated proof-index text, preserving every original byte."""
+    text = "\n".join(records)
     legend = {
         "§A": "Axioms used — Classical.choice, Quot.sound, propext",
-        "Ex.": "Extensions.",
     }
-    # Keep fully qualified Lean names unambiguous. Generate an alias for
-    # each proof-source link. Expand in the reverse order to recover Markdown.
-    text = "\n".join(records)
+    # Replace full namespace prefixes before the remaining generic prefix.
+    # Legend values are original text, not chained aliases, so expansion also
+    # works after sort_keys JSON serialization has reordered the dictionary.
+    if extra_aliases:
+        legend["DEq"] = "DecidableEq"
+        for i,namespace in enumerate(sorted(set(re.findall(r"Extensions\.[A-Za-z0-9]+\.",text)))):
+            legend[f"N{i}."] = namespace
+    legend["Ex."] = "Extensions."
+    # Keep proof-source links and fully qualified Lean names recoverable.
     for i,link in enumerate(sorted(set(re.findall(r"\(\.\./Extensions/[A-Za-z0-9]+\.lean\)",text)))):
         legend[f"(§{i})"] = link
     for alias in legend:
@@ -271,7 +277,7 @@ def packet_list(spec):
                 "build_scope":"Standard portable root compiled with warning-as-error, dependency audit "
                               "and fresh kernel replay. Separate application evidence has its own source commit."}
         if name in ("graph","assistance"):
-            data["claims"],data["claim_abbreviations"] = compact_claims(evidence)
+            data["claims"],data["claim_abbreviations"] = compact_claims(evidence,extra_aliases=name=="graph")
         if item.get("astra_contribution"):
             data["adopted_astra_contributions"] = item["astra_contribution"]
         if name in ("assistance","graph"):

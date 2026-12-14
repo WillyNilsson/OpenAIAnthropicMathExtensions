@@ -1,0 +1,11 @@
+# Regulator verification update
+
+The submitted v2 source is unchanged. certXiv now displays TCB-0 and reports successful ordinary kernel replays for the previously queued job. [REGULATOR_VERIFICATION.json](REGULATOR_VERIFICATION.json) preserves that new observation, with the exact [venue report](report.json), article API response and retrieval hashes. The earlier portfolio observation and publication ledger are unchanged.
+
+The venue report excludes `Proof/Regulators.lean` from credited coverage, giving an uncompiled-or-ambiguous-module explanation. [REGULATOR_SCOPE_FOLLOWUP.json](REGULATOR_SCOPE_FOLLOWUP.json) establishes that this is a required foundational module and that a distinct upstream module shares its basename. It maps all 15 venue claim labels to their qualified `RegulatorRelations.Result` declarations. The logged venue checker command has ordinary replay targets and no `--fresh` option.
+
+Before treating the exclusion as new missing work, the supervisor inspected earlier public evidence. [REGULATOR_PRIOR_REPLAY.json](REGULATOR_PRIOR_REPLAY.json) records an existing explicit successful ordinary replay of `Regulators` and a successful reduced fresh replay of `PadicOnlyTarget`, which includes the foundation transitively. Every source in that 300-module closure matches the earlier and submitted revisions; the [complete comparison](regulator-prior-source-binding.json) is preserved. These are author-produced execution receipts independently checked for source correspondence here, separate from the newer venue report. No Lean execution was repeated in this review.
+
+The earlier follow-up's suggestion to repeat the bounded module check is superseded by this recovered evidence. No new missing project proof or module replay was established. The larger combined fresh-all traversal remains a distinct documented boundary: the submitted integration receipt explicitly records it as unperformed. Written tensor/Artin applications, precise hypotheses, manuscript correspondence and originality also remain separate from the venue tier. No new independent human expert review was found.
+
+Technical inspection and AI review: ChatGPT. Research direction and orchestration: Willy Nilsson. This separate repository's theorem and module counts are not added to the Extensions inventory.

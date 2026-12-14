@@ -1281,8 +1281,8 @@ the subdistribution $x$. To implement it, a helper bra for each
 assigned unnormalized terminal vector has on $(i,j)$ its
 coefficient divided by $\sqrt{p_{ij}}$, taken as zero at zeros.
 The resulting effects sum to the diagonal with entries
-$x_{ij}/p_{ij}\le1$ on the support. Complete by a failure
-outcome. Sign correction and relabeling give $\Bell_K$ exactly.
+$x_{ij}/p_{ij}\le1$ on the support. Complete by finitely many
+failure outcomes. Sign correction and relabeling give $\Bell_K$ exactly.
 This proves \eqref{flow} even against adaptive LOCC.
 
 For fidelity take the common vector $v$ from \eqref{common}.
@@ -1304,6 +1304,20 @@ contraction having $\psi(\tilde q)$ as a unit eigenvector with
 eigenvalue one. This proves equality, including when $K$
 exceeds a local dimension. The feasible set is compact.
 \end{proof}
+
+The Lean theorem \texttt{FlowAchievability.flow\_achievable}
+formalizes the construction from a supplied feasible flow.
+For arbitrary finite terminal alphabets and any finite purification
+of the normalized diagonal table, it takes $0\le x\le p$, total
+flow $z$, and row and column capacities $z/K$, and constructs
+complete helper and terminal instruments with exact flagged Bell
+success probability $z$. The matching decomposition, sign averaging,
+residual ensemble, arbitrary-purification realization and terminal
+correction are composed in this statement, including zero flow and
+zero source entries. The terminal instruments are selected using
+the helper outcome. Deriving a feasible flow from the cut inequalities,
+the converse for general adaptive operations and the fidelity equality
+remain written parts of Theorem~\ref{pairlaw}.
 
 For a table supported on a matching, the second optimization
 reduces to the
