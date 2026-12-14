@@ -13,7 +13,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P1 · `graph-operational-rates` | available | Adaptive separate-helper converse and the resulting reliable-rate separation. | The finite ensemble equality and classical flow contrast do not close this first-order operational result. |
 | P1 · `helper-measurement` | completed | Concrete helper measurement realizing the finite ensemble optimum. | Does not itself formalize general Schmidt representation, arbitrary adaptive LOCC or asymptotic rates. |
 | P1 · `network-capacity-converses` | handoff | Connect the network component proofs to their claimed operational capacities. | Do not reinterpret an exact or stabilizer obstruction as an unrestricted vanishing-error rate gap. |
-| P1 · `orthogonal-purifier-optima` | available | Exact finite LOCC success and squared fidelity for an orthogonally purified probability table. | Flow inequalities alone do not establish the operational optimum. |
+| P1 · `orthogonal-purifier-optima` | available | Exact finite LOCC success and squared fidelity for an orthogonally purified probability table. | The checked construction realizes any supplied feasible flow. It does not identify the optimum or discharge the adaptive converse, fidelity equality or asymptotic limits. |
 | P1 · `positive-channel-optimality` | completed | The optimal-row divergence certificate for actual strictly positive finite channels. | This strictly positive subclass does not establish the general zero-transition/reachable-output boundary or the entire likelihood-polytope converse. |
 | P2 · `arithmetic-rank-completion` | available | Sharp denominator thresholds and limiting rank approximation sets. | An exact finite minor bound is not a proof of the whole equidistribution limit. |
 | P2 · `channel-field-prescription` | available | General positive rational-channel capacity and number-field prescription. | The existing nine-input example and zero-capacity endpoint do not prove the general construction. |
@@ -121,11 +121,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `assist-flow`
 
-**Missing:** Rank converse, feasible-flow/matching construction, physical measurement and fidelity converse/monotonicity.
+**Missing:** Feasible-flow matching decomposition and actual finite helper-first Bell achievability with exact Born probability are formalized. Remaining: derive feasible flows from rectangular cut conditions; prove the finite cut converse and its extension/refinement to the allowed adaptive operation class; establish both fidelity bounds, attainment and the required monotonicity/padding interfaces.
 
 **Acceptance:** A theorem quantifying over the actual allowed operations and returning both finite optimization equalities, with degenerate support checked.
 
 **Depends on:** helper-measurement
+
+**Evidence:** docs/formalization/FlowAchievability.md · docs/formalization/MatchingFlow.md
 
 ## positive-channel-optimality
 
@@ -459,7 +461,7 @@ This is the complete current non-Lean claim list, including conditional results.
 - `star-moments` (written): A matching mixture attains each optimal average power functional. At or above the product of matching sizes the squared fidelity is explicit for independent helpers.
 - `star-strong` (written): The fidelity exponent is a distributional minimum or a scalar maximum. Exact success shares that exponent in an initial range. A coherent measurement extends that range in the three-cell example.
 - `star-feedback` (written): For two qubits with arbitrary purifications the high-rate formula holds when one fixed terminal stays silent until the helpers finish. It covers every rate below one for diagonal inputs. A possible advantage of two-way feedback above the coherent transition remains open.
-- `assist-flow` (written): For a purified joint law the finite optima are a rectangular minimum and a constrained overlap. Full-row success is multiplicative for separate helpers. A type formula applies under full support with uniform rows and a larger column alphabet.
+- `assist-flow` (partial): For a purified joint law the stated finite optima are a rectangular minimum and a constrained overlap. Feasible-flow matching decomposition and actual finite helper-first Bell achievability are checked, with exact Born success probability, complete instruments and zero support allowed. Deriving feasible flows from the cuts, the converse for general adaptive operations, the fidelity equality, full-row multiplicativity for separate helpers and the type-asymptotic deductions retain written arguments. A supplied feasible flow is not assumed to be optimal.
 - `star-major` (written): The optimal mean Schmidt tails come from vertex covers. The entropy of their common candidate list characterizes universal pure replacement. A matching criterion decides the same question even with any additional bipartite pure pair.
 - `equal-marginals` (written): With identical local density matrices, at the common full row dimension one exact success probability tends to a half, one is two to the negative block length and one is zero. The squared fidelity limits are a half, four ninths and a quarter. Both conclusions admit elementary proofs from the two finite formulas.
 - `star-unbounded` (written): At growing alphabet sizes the gap in bits per copy is unbounded even though all bipartition spectra agree. An explicit Schmidt list works for every fixed assignment of copies to separate helpers.

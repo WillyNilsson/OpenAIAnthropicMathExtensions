@@ -233,6 +233,27 @@ class Editions(unittest.TestCase):
         with self.assertRaises(ValueError):
             e.compact_claims(["Conflicting Ex. abbreviation"])
 
+    def test_claim_aliases_survive_sorted_json_and_reject_collisions(self):
+        records=[f"Extensions.Module{i}.theorem [DecidableEq α]\n"
+                 f"(../Extensions/Module{i}.lean)" for i in range(12)]
+        records.append("Extensions.rootConstant\n"
+                       "Axioms used — Classical.choice, Quot.sound, propext")
+        claims,legend=e.compact_claims(records,extra_aliases=True)
+        self.assertIn("N10.",legend)
+        self.assertEqual(legend["DEq"],"DecidableEq")
+        packed=json.loads(json.dumps({"claims":claims,"legend":legend},sort_keys=True))
+        entries=list(packed["legend"].items())
+        for order in (entries,list(reversed(entries))):
+            recovered=[]
+            for fragment in packed["claims"]:
+                for alias,full in order:
+                    fragment=fragment.replace(alias,full)
+                recovered.append(fragment)
+            self.assertEqual(recovered,records)
+        for collision in ("N0.","DEq"):
+            with self.subTest(alias=collision), self.assertRaisesRegex(ValueError,"Claim alias conflicts"):
+                e.compact_claims([records[0]+" "+collision],extra_aliases=True)
+
     def test_scoped_premises(self):
         packets = dict(e.packet_list("all"))
         for key,req in packets.items():

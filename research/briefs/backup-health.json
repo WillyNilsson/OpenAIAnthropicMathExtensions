@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "backup-health",
+  "title": "Backup freshness restored; recurring trigger under observation",
+  "owner": "ChatGPT research supervisor under Willy Nilsson",
+  "question": "Does the recovery system preserve current source history and execute its three-hour schedule?",
+  "result_kind": "implementation",
+  "summary": "A previously successful backup job was rerun to remove the immediate archive gap. Its new uploaded bundle was independently downloaded, checked against all three GitHub asset digests, restored into a fresh bare repository and compared exactly across 24 branches and 45 tags, including main e73b97ba. Backup PR1 preserves every archive command and earlier snapshot, changes the cron phase while retaining a three-hour interval, and adds summaries for new and unchanged snapshots. The updated push-triggered run passed and correctly reported archive reuse. The original scheduling cause remains unknown; recurrence requires a successful event=schedule and is still pending at this observation.",
+  "reusable": [
+    "Keep the last successful source check separate from the last newly created snapshot.",
+    "Download and restore uploaded bytes independently; compare every captured reference, not only main."
+  ],
+  "needs": [
+    "Observe a successful automatic scheduled run, then record its actual event, time and captured source refs."
+  ],
+  "limits": "GitHub schedules can be delayed. Push and rerun success do not establish recurring execution; unchanged-archive reuse checks asset names but performs no new restore. This observation does not establish an offsite copy.",
+  "evidence": "Independent downloaded-asset restore passed; local syntax, summary and preservation checks passed; separate AI patch review approved; backup PR1 merged and push run49275037714 succeeded. No mathematical claim or independent human review is inferred. The first repaired nominal opportunity elapsed without a visible schedule event at 2026-12-14 11:59:22 UTC.",
+  "build_scope": "Recovery workflow only; no research sources or proof builds are executed by the backup job.",
+  "branch": "supervisor/2026-12-14-backup-recovery",
+  "source_commit": "582d1302fe1179b4e2fd8e4182ef10768246bd19",
+  "updated_utc": "2026-12-14T11:59:22Z",
+  "sources": [
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions-Backup/tree/582d1302fe1179b4e2fd8e4182ef10768246bd19",
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions-Backup/pull/1",
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions-Backup/actions/runs/49275037714"
+  ],
+  "connections": []
+}

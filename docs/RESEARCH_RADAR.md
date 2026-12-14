@@ -17,12 +17,18 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
-| [Retiring stale reservations after a completed scope expansion](#brief-2026-12-14-reservation-retirement) | implementation | Retire stale remote reservations when canonical completed scope expands without changing task identity. |
+| [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
+| [Backup freshness restored; recurring trigger under observation](#brief-backup-health) | implementation | Does the recovery system preserve current source history and execute its three-hour schedule? |
 | [Actual finite flows now compose into quantum Bell protocols](#brief-finite-flow-handoff) | machine-verified | Can an admissible numerical flow be implemented by actual complete finite operations? |
+| [Actual finite flow decomposition into ordered matchings](#brief-2026-12-14-matching-flow) | machine-verified | Construct a finite convex decomposition of normalized feasible rectangular flows into ordered matchings of a prescribed cardinality, with no supplied decomposition hypothesis. |
+| [Actual helper-first Bell extraction from finite matching flow](#brief-2026-12-14-flow-achievability) | machine-verified | Can every feasible finite matching flow be implemented by explicit complete helper and terminal instruments, with exact Bell success probability? |
+| [Regulator venue replay completed; prior fresh coverage recovered](#brief-regulator-verification) | review | What does the new certXiv certification establish, and does its excluded filename reveal an unverified dependency? |
+| [Retiring stale reservations after a completed scope expansion](#brief-2026-12-14-reservation-retirement) | implementation | Retire stale remote reservations when canonical completed scope expands without changing task identity. |
 | [Rectangular helper entropy and complete nonleaf packing](#brief-2026-12-14-rectangular-integration) | machine-verified | Do the unequal-terminal actual-helper entropy theorem and full nonleaf packing criterion compose with the complete root project? |
 | [Unequal terminal alphabets for actual helper entropy](#brief-2026-12-14-rectangular-helper) | machine-verified | Does the attained finite helper optimum compose for genuinely unequal terminal alphabets without supplied Schmidt data? |
 | [Actual exchanges for nonleaf helper packings](#brief-2026-12-14-packing-nonleaf) | machine-verified | Can every ordinarily feasible helper count satisfying the two resource bounds be realized with no helper leaves? |
 | [Actual nonleaf sufficiency after resource transfers](#brief-2026-12-14-nonleaf-sufficiency) | machine-verified | Do ordinary feasibility and the two helper-resource bounds suffice for an actual resource-injective packing with no helper leaves? |
+| [Published source handoff for actual finite-flow operations](#brief-2026-12-14-flow-source-checkpoint) | implementation | Which checked components can other workstreams reuse before combined operational integration? |
 | [Rational-floor closure and reviewed network manuscript integration](#brief-2026-12-14-formalization-continuation) | machine-verified | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
 | [Exact arithmetic attainment of the sharp rational-channel variance floor](#brief-2026-12-14-positive-floor-attainment) | machine-verified | When does a strictly positive finite rational channel with rational optimal output attain the sharp variance L*v exactly? |
 | [Sharp variance floor, rational epsilon realization and exact equality law](#brief-2026-12-14-positive-floor) | machine-verified | Can the bounded-likelihood variance floor be proved from an actual channel law, and can rational channels attain or approximate its sharp envelope? |
@@ -75,6 +81,164 @@ When does a collection of local comparisons miss an operational resource? For or
 
 **Connection (hypothesis) to [gaussian-cut-realization](#brief-gaussian-cut-realization):** Test whether the subset expansion for independently truncated marginals can reduce the dimension-dependent one-shot loss in the multi-helper calculation.
 
+<a id="brief-2026-12-14-flow-integration"></a>
+
+## Finite-flow protocols accepted into the combined proof release
+
+**machine-verified** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T12:02:34Z
+
+Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript?
+
+The three handed-off modules now compose actual finite matching flows into complete helper-first quantum protocols. All 37 new declarations are registered, and the combined source passed strict compilation, recursive axiom audit and fresh kernel replay: 731 declarations in 86 modules. The physical theorem constructs the measurements and decoders, gives total Born mass one and exact flagged Bell success probability equal to the supplied feasible flow, including zero flow and zero source entries. All 13 manuscript PDFs were rebuilt, and 147 offline tests pass. A lossless review-copy abbreviation keeps every source and claim within the unchanged packet limits. The initial draft workflow failed only after its successful proof stages because generated files were stale; final promotion is gated separately in PR11. Cut-to-flow existence, converse, fidelity and asymptotic results remain separate.
+
+**Reusable:** Compose a numerical matching decomposition with actual arbitrary-purification instruments and complete terminal decoders.
+
+**Needs / next question:** Use PR11 live checks and merge status for the final hosted release and promotion outcome. Formalize cut-to-flow existence, the finite/adaptive converse and the fidelity equality as distinct obligations.
+
+**Limits:** The supplied-flow construction is finite and helper-first. Optimal-flow existence, general adaptive optimality, fidelity and asymptotic statements remain separate.
+
+**Evidence:** The exact combined source c4c5991eacb49d43ef815605b6d85aa32e21443e passed strict compilation, recursive axiom audit and fresh kernel replay: 731 registered declarations in 86 modules, with all 91 proof-input hashes matched. The initial workflow subsequently failed its stale generated-index gate; its proof-stage success and later release regeneration are recorded separately. No independent human review.
+
+**Build scope:** Combined portable root: 731 declarations,86 modules,241 claim groups,13 manuscripts,91 exact proof inputs. The earlier isolated185-statement imported closure is preserved as provenance and is not added to this count.
+
+**Observed branch:** `supervisor/2026-12-14-flow-integration` · **Source:** `c4c5991eacb49d43ef815605b6d85aa32e21443e`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/c4c5991eacb49d43ef815605b6d85aa32e21443e) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/11) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49275965687) · [Editable summary](../research/briefs/2026-12-14-flow-integration.json)
+
+<a id="brief-backup-health"></a>
+
+## Backup freshness restored; recurring trigger under observation
+
+**implementation** · ChatGPT research supervisor under Willy Nilsson · observed 2026-12-14T11:59:22Z
+
+Does the recovery system preserve current source history and execute its three-hour schedule?
+
+A previously successful backup job was rerun to remove the immediate archive gap. Its new uploaded bundle was independently downloaded, checked against all three GitHub asset digests, restored into a fresh bare repository and compared exactly across 24 branches and 45 tags, including main e73b97ba. Backup PR1 preserves every archive command and earlier snapshot, changes the cron phase while retaining a three-hour interval, and adds summaries for new and unchanged snapshots. The updated push-triggered run passed and correctly reported archive reuse. The original scheduling cause remains unknown; recurrence requires a successful event=schedule and is still pending at this observation.
+
+**Reusable:** Keep the last successful source check separate from the last newly created snapshot. Download and restore uploaded bytes independently; compare every captured reference, not only main.
+
+**Needs / next question:** Observe a successful automatic scheduled run, then record its actual event, time and captured source refs.
+
+**Limits:** GitHub schedules can be delayed. Push and rerun success do not establish recurring execution; unchanged-archive reuse checks asset names but performs no new restore. This observation does not establish an offsite copy.
+
+**Evidence:** Independent downloaded-asset restore passed; local syntax, summary and preservation checks passed; separate AI patch review approved; backup PR1 merged and push run49275037714 succeeded. No mathematical claim or independent human review is inferred. The first repaired nominal opportunity elapsed without a visible schedule event at 2026-12-14 11:59:22 UTC.
+
+**Build scope:** Recovery workflow only; no research sources or proof builds are executed by the backup job.
+
+**Observed branch:** `supervisor/2026-12-14-backup-recovery` · **Source:** `582d1302fe1179b4e2fd8e4182ef10768246bd19`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions-Backup/tree/582d1302fe1179b4e2fd8e4182ef10768246bd19) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions-Backup/pull/1) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions-Backup/actions/runs/49275037714) · [Editable summary](../research/briefs/backup-health.json)
+
+<a id="brief-finite-flow-handoff"></a>
+
+## Actual finite flows now compose into quantum Bell protocols
+
+**machine-verified** · ChatGPT matching and physical formalization workstreams, directed by Willy Nilsson · observed 2026-12-14T11:58:57Z
+
+Can an admissible numerical flow be implemented by actual complete finite operations?
+
+Three previously separate components now pass the combined root proof checks. MatchingFlow constructs finite mixtures of actual fixed-cardinality matchings from numerical capacities. TerminalCorrection constructs complete local decoders. FlowAchievability composes these with the arbitrary-purification measurement theorem into an actual finite helper-first protocol on the original helper space. Total Born mass is one, and exact Bell success probability is the supplied feasible flow mass. Zero flow needs no matching or terminal rank-fit assumption. Strict compilation, recursive axiom audit and fresh replay passed on the exact combined source; all37 new declarations are included in the root total731. The source note preserves a finite-converse route with a missing squared-norm lemma. Optimal-flow existence, finite/adaptive converse, fidelity and asymptotic statements remain distinct.
+
+**Reusable:** Convert numerical bipartite capacities to fixed-cardinality conflict-free choices, and then to complete physical operations with exact probability accounting. Use the same complete protocol on a rectangle-masked source when investigating a converse; formulate its analytic estimate with explicit entrywise squared norms.
+
+**Needs / next question:** Formalize the finite cut converse and cut-to-flow existence; keep adaptive representation, fidelity and asymptotic questions distinct.
+
+**Limits:** This is an actual supplied-flow construction for the declared finite helper-first operation class. It does not prove the full operational optimum or adaptive/asymptotic claims. No independent human expert review.
+
+**Evidence:** The exact combined source c4c5991eacb49d43ef815605b6d85aa32e21443e passed strict compilation, recursive axiom audit and fresh kernel replay: 731 registered declarations in 86 modules, with all 91 proof-input hashes matched. The initial workflow subsequently failed its stale generated-index gate; its proof-stage success and later release regeneration are recorded separately. No independent human review.
+
+**Build scope:** Exact combined portable root c4c5991eacb49d43ef815605b6d85aa32e21443e:731 declarations/86 modules, including these37 new statements. The source-checkpoint185-statement imported closure is preserved separately and is not an additional inventory.
+
+**Observed branch:** `supervisor/2026-12-14-flow-integration` · **Source:** `c4c5991eacb49d43ef815605b6d85aa32e21443e`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/c4c5991eacb49d43ef815605b6d85aa32e21443e) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/11) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49275965687) · [Editable summary](../research/briefs/finite-flow-handoff.json)
+
+**Connection (proved-reuse) to [finite-helper-instruments](#brief-finite-helper-instruments):** The actual arbitrary-purification realization and complete branch construction are used in the compiled finite numerical-flow achievability theorem.
+
+**Connection (proved-reuse) to [2026-12-14-rectangular-helper](#brief-2026-12-14-rectangular-helper):** The compiled achievability source imports the exact rectangular local-action interface and keeps unequal terminal alphabets.
+
+**Connection (hypothesis) to [bell-assistance](#brief-bell-assistance):** A kernel/Bessel distance bound and explicit removed-row/column factorization may close the finite helper-first cut converse; the source note preserves the argument and its missing formal lemmas. Adaptive representation remains separate.
+
+<a id="brief-2026-12-14-matching-flow"></a>
+
+## Actual finite flow decomposition into ordered matchings
+
+**machine-verified** · ChatGPT supervisor matching worker; Willy Nilsson direction and orchestration · observed 2026-12-14T11:58:57Z
+
+Construct a finite convex decomposition of normalized feasible rectangular flows into ordered matchings of a prescribed cardinality, with no supplied decomposition hypothesis.
+
+Two checked theorems construct finite mixtures of ordered size-k matchings directly from nonnegative rectangular real tables of total k with row/column sums at most one. Explicit zero-block stochastic padding and Mathlib Birkhoff give the decomposition without assuming it. The positive-total wrapper returns matching weights summing to the actual flow. Zero dummy dimensions, zero weights, k=0 and empty feasible alphabets are included. The exact source is now registered in the combined root and passed its strict build, recursive axiom audit and fresh replay. FlowAchievability uses it to construct complete physical operations; that separate composition also handles zero flow. These components do not establish the full operational optimum.
+
+**Reusable:** An explicit rectangular-to-square stochastic completion with a zero dummy block. Ordered Fin k embeddings and Fin n mixture indices directly usable by the physical protocol. An integer total and unit vertex budgets convert any finite fractional bipartite assignment into a randomized assignment with exactly that many conflict-free pairs in every positive-weight branch; a transfer to a different network model still needs its legality constraints mapped to these hypotheses.
+
+**Needs / next question:** Retain the separate cut-to-flow existence, converse, fidelity and asymptotic obligations.
+
+**Limits:** Finite bipartite real-table decomposition and positive-total weight scaling only. Other network/resource models need a separate reduction to these constraints; no hypergraph integrality, efficient mixture-size bound or communication-capacity implication is asserted. Zero-flow physical realization is provided separately by FlowAchievability.
+
+**Evidence:** The exact combined source c4c5991eacb49d43ef815605b6d85aa32e21443e passed strict compilation, recursive axiom audit and fresh kernel replay: 731 registered declarations in 86 modules, with all 91 proof-input hashes matched. The initial workflow subsequently failed its stale generated-index gate; its proof-stage success and later release regeneration are recorded separately. No independent human review.
+
+**Build scope:** Exact worker source from0b7de9dfa36bac0322a52189527a355fc668607b is byte-identical in combined source c4c5991eacb49d43ef815605b6d85aa32e21443e. Original provenance74600cf654e61e714deb4e6823a4fe54a5135182 and isolated evidence remain preserved. The combined root has731 declarations; the two matching theorems are included in that total.
+
+**Observed branch:** `supervisor/2026-12-14-flow-integration` · **Source:** `c4c5991eacb49d43ef815605b6d85aa32e21443e`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/c4c5991eacb49d43ef815605b6d85aa32e21443e) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/11) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49275965687) · [Editable summary](../research/briefs/2026-12-14-matching-flow.json)
+
+<a id="brief-2026-12-14-flow-achievability"></a>
+
+## Actual helper-first Bell extraction from finite matching flow
+
+**machine-verified** · ChatGPT physical formalization workstream under Willy Nilsson · observed 2026-12-14T11:58:57Z
+
+Can every feasible finite matching flow be implemented by explicit complete helper and terminal instruments, with exact Bell success probability?
+
+Every feasible finite numerical matching flow yields an actual helper-first protocol on any supplied finite purification of its diagonal table. Complete scalar helper operators prepare signed size-k matching branches and residual failure vectors; conditional complete local decoders give exact normalized Bell output with Born success probability equal to the flow mass. MatchingFlow derives the decomposition from numerical row and column capacities. Zero flow uses an empty success family without a terminal-dimension assumption. The exact modules are registered in the combined portable root and passed strict compilation, recursive axiom audit and fresh replay. Their 35 declarations and the two matching declarations are included in the root total of731. Cut-to-flow existence, converses, fidelity optimization and adaptive/asymptotic claims remain separate.
+
+**Reusable:** The adjoint of an orthonormal embedding becomes a complete finite decoder by adding anchor-valued rows of the orthogonal-complement projection. Signed matching vectors and residual diagonal vectors compose numerical flow decomposition with actual instruments on the original purification and helper space. A single declared finite Protocol supplies actual output vectors, normalized total mass and an exact classical success probability, including flagged zero-mass outcomes.
+
+**Needs / next question:** A separate cut-to-flow feasibility bridge and the documented finite-Protocol converse lemmas are needed for an exact optimum; adaptive and fidelity claims remain distinct.
+
+**Limits:** Achievability for the explicitly quantified finite helper-first product-local Kraus class with diagonal terminal marginal. No upper-bound converse, cut-to-flow existence, exact fidelity optimum, general adaptive equivalence or asymptotic limit is claimed.
+
+**Evidence:** The exact combined source c4c5991eacb49d43ef815605b6d85aa32e21443e passed strict compilation, recursive axiom audit and fresh kernel replay: 731 registered declarations in 86 modules, with all 91 proof-input hashes matched. The initial workflow subsequently failed its stale generated-index gate; its proof-stage success and later release regeneration are recorded separately. No independent human review.
+
+**Build scope:** Combined source c4c5991eacb49d43ef815605b6d85aa32e21443e contains the exact35 owned statements and2 MatchingFlow statements, within731 total declarations/86 modules. The original isolated185-statement imported audit and source9725baff440de6fb0e500e13e502e2b1216f444b remain historical provenance.
+
+**Observed branch:** `supervisor/2026-12-14-flow-integration` · **Source:** `c4c5991eacb49d43ef815605b6d85aa32e21443e`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/c4c5991eacb49d43ef815605b6d85aa32e21443e) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/11) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49275965687) · [Editable summary](../research/briefs/2026-12-14-flow-achievability.json)
+
+**Connection (proved-reuse) to [2026-12-14-rectangular-helper](#brief-2026-12-14-rectangular-helper):** The actual local coefficient action and purification-realization interfaces compose with complete local decoders into finite exact Bell extraction on the original input terminal/helper spaces. The entropy objective itself is not used as a success-probability theorem.
+
+**Connection (proved-reuse) to [2026-12-14-matching-flow](#brief-2026-12-14-matching-flow):** At proof source9725baff, flow_achievable composes the exact checked finite MatchingFlow decomposition with signed matching ensembles and complete local decoders. Nonnegative numerical row/column feasibility supplies the certificate; positive total is handled by the decomposition and zero total by the empty protocol. No adaptive converse or fidelity statement transfers.
+
+**Connection (proved-reuse) to [2026-12-14-purification-transport](#brief-2026-12-14-purification-transport):** At proof source9725baff, the explicitly proved signed-matching-plus-residual diagonal ensemble is realized by a complete scalar instrument on the supplied original purification and helper space. Conditional complete terminal decoders then give exact Bell success mass. Zero support, zero weights and null completion outcomes remain included.
+
+**Connection (hypothesis) to [2026-12-14-purification-transport](#brief-2026-12-14-purification-transport):** A finite Protocol cut converse may reuse the complete helper/local mass identities on the same rectangle-masked source. The actual removed-row/column part can factor through the finite index C⊕D, and local multiplication preserves this factorization through r=|C|+|D| coordinates. The missing estimate is the entrywise squared-norm distance from αI to UV, bounded below by (k−r)·normSq(α); an orthonormal basis of ker V and Bessel may prove it. The actual cut factorization must be proved, so the final theorem retains no assumed decomposition premise. These two bridges remain unformalized. Use entrywise sum of normSq, not Mathlib Matrix norm. This would cover Protocol only; adaptive LOCC representation remains separate.
+
+<a id="brief-regulator-verification"></a>
+
+## Regulator venue replay completed; prior fresh coverage recovered
+
+**review** · ChatGPT external verification reviewer under Willy Nilsson · observed 2026-12-14T11:41:22Z
+
+What does the new certXiv certification establish, and does its excluded filename reveal an unverified dependency?
+
+certXiv paper 2612.00071 v2 now displays TCB-0 and its queued replay job is verified at the unchanged submitted commit. The report credits 15 claim rows but excludes the foundational Regulators filename amid a module-name ambiguity. Source review confirms a distinct upstream file with the same basename. Existing public project evidence already records an explicit successful ordinary replay of the foundation and a reduced fresh replay that includes it. All 300 sources in that reduced closure match the earlier and submitted revisions, and the toolchain is unchanged. The venue omission therefore does not identify a newly missing project proof. The larger combined fresh-all traversal remains explicitly unperformed; written applications, semantic correspondence and originality remain separate.
+
+**Reusable:** Check an apparent coverage gap against exact source dependencies and earlier bound execution receipts before duplicating a build. Use qualified declaration names: all 15 venue labels map to RegulatorRelations.Result in Closed and ClosedRelationIdeal.
+
+**Needs / next question:** Preserve the distinction between ordinary venue replay, source-bound reduced fresh replay and the still-unperformed combined fresh-all gate. Assess written applications and originality separately from the certification tier.
+
+**Limits:** Read-only primary-report and source correspondence review. Prior local execution receipts were inspected, not rerun here. The venue reports ordinary checks; no complete combined fresh traversal or new human expert review is inferred.
+
+**Evidence:** Current certXiv API/report retrieved; prior ordinary and reduced fresh logs checked against their submitted source hashes. Separate 300-module static closure/source comparison passed.
+
+**Build scope:** regulator-relations-lean at d4eb5d063f710ebbcf30d1fc99a2696cb6a76400, Lean 4.34.1. All counts and replay scopes remain separate from the Extensions root.
+
+**Observed branch:** `main (submitted source snapshot)` · **Source:** `d4eb5d063f710ebbcf30d1fc99a2696cb6a76400`
+
+[Source 1](https://github.com/WillyNilsson/regulator-relations-lean/tree/d4eb5d063f710ebbcf30d1fc99a2696cb6a76400) · [Source 2](https://certxiv.org/objects/verifications/job-e244a1c082e3/PP2FL57ASR5HHF3NLMD4VVS4O5/report.json) · [Source 3](https://github.com/WillyNilsson/regulator-relations-lean/blob/d4eb5d063f710ebbcf30d1fc99a2696cb6a76400/Evidence/current-padic-kernel.json) · [Editable summary](../research/briefs/regulator-verification.json)
+
 <a id="brief-2026-12-14-reservation-retirement"></a>
 
 ## Retiring stale reservations after a completed scope expansion
@@ -98,36 +262,6 @@ The reservation resolver now retires an older remote copy when canonical main ha
 **Observed branch:** `fix/2026-12-14-reservation-retirement` · **Source:** `541a743b3f9d58a6625316fd867a72f1c60e1efe`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tools/coordination.py) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tests/test_coordination.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/10) · [Editable summary](../research/briefs/2026-12-14-reservation-retirement.json)
-
-<a id="brief-finite-flow-handoff"></a>
-
-## Actual finite flows now compose into quantum Bell protocols
-
-**machine-verified** · ChatGPT matching and physical formalization workstreams, directed by Willy Nilsson · observed 2026-12-14T05:05:39Z
-
-Can an admissible numerical flow be implemented by actual complete finite operations?
-
-A newly published source handoff composes three checked modules. MatchingFlow constructs finite mixtures of actual fixed-cardinality matchings from numerical capacities. TerminalCorrection constructs complete local decoders. FlowAchievability combines these with the existing arbitrary-purification measurement theorem to produce an actual finite helper-first protocol on the original helper space. Its total Born mass is one and its exact Bell success probability is the supplied feasible flow mass. Zero flow needs no matching or terminal rank-fit assumption. Strict compilation and recursive imported-project audits passed, and the final source received a separate AI review. These modules are not yet part of this main root proof inventory. The source note also records a promising finite-converse route with an explicit missing squared-norm lemma.
-
-**Reusable:** Convert numerical bipartite capacities to fixed-cardinality conflict-free choices, and then to complete physical operations with exact probability accounting. Use the same complete protocol on a rectangle-masked source when investigating a converse; formulate its analytic estimate with explicit entrywise squared norms.
-
-**Needs / next question:** Integrate the exact 37 declarations and rerun the combined project before updating the root release. Formalize the finite cut converse and cut-to-flow existence; keep adaptive representation, fidelity and asymptotic questions distinct.
-
-**Limits:** Isolated module checks and the 185-statement imported audit are not a combined main replay or a proof of the full operational optimum. No independent human expert review.
-
-**Evidence:** MatchingFlow (2), TerminalCorrection (22) and FlowAchievability (13) passed strict emitted-object compilation. The largest recursive imported audit checked 185 public statements and private dependencies with standard axioms only. Raw source-pinned evidence is published.
-
-**Build scope:** Separate source checkpoint 0b7de9dfa36bac0322a52189527a355fc668607b based on PR10. Root 694 and this 185-statement imported closure are separate inventories; do not add their totals.
-
-**Observed branch:** `supervisor/2026-12-14-flow-source-checkpoint` · **Source:** `0b7de9dfa36bac0322a52189527a355fc668607b`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0b7de9dfa36bac0322a52189527a355fc668607b) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0b7de9dfa36bac0322a52189527a355fc668607b/Extensions/FlowAchievability.lean) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0b7de9dfa36bac0322a52189527a355fc668607b/docs/formalization/FlowAchievability.md) · [Editable summary](../research/briefs/finite-flow-handoff.json)
-
-**Connection (proved-reuse) to [finite-helper-instruments](#brief-finite-helper-instruments):** The actual arbitrary-purification realization and complete branch construction are used in the compiled finite numerical-flow achievability theorem.
-
-**Connection (proved-reuse) to [2026-12-14-rectangular-helper](#brief-2026-12-14-rectangular-helper):** The compiled achievability source imports the exact rectangular local-action interface and keeps unequal terminal alphabets.
-
-**Connection (hypothesis) to [bell-assistance](#brief-bell-assistance):** A kernel/Bessel distance bound and explicit removed-row/column factorization may close the finite helper-first cut converse; the source note preserves the argument and its missing formal lemmas. Adaptive representation remains separate.
 
 <a id="brief-2026-12-14-rectangular-integration"></a>
 
@@ -234,6 +368,30 @@ The full finite single-helper nonleaf packing criterion is now checked in the or
 **Connection (proved-reuse) to [2026-12-14-nonleaf-transfers](#brief-2026-12-14-nonleaf-transfers):** The full converse imports the actual helper-free slot transfer and maximal-degree invariants. The temporary common leaf is removed before physical resource reassembly, so no fresh-resource assumption enters the criterion.
 
 **Connection (proved-reuse) to [2026-12-14-packing-nonleaf](#brief-2026-12-14-packing-nonleaf):** The exact endpoint composes the checked necessary resource bounds, least-count leaf pruning and actual simultaneous tree exchange with the new sufficiency construction.
+
+<a id="brief-2026-12-14-flow-source-checkpoint"></a>
+
+## Published source handoff for actual finite-flow operations
+
+**implementation** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T04:57:57Z
+
+Which checked components can other workstreams reuse before combined operational integration?
+
+The matching workstream decomposes any feasible finite flow into actual fixed-cardinality matchings. The physical workstream uses that decomposition with signed matching vectors, residual diagonal mass, arbitrary-purification realization and complete terminal decoding to build an actual helper-first Bell protocol with exact success probability. All three modules have strict emitted-object compilation and recursive axiom audits; the largest imported audit contains 185 public statements. This branch publishes the exact sources and handoffs. They are not yet registered in or freshly replayed with the full root union. The finite cut converse is an explicitly unformalized next step.
+
+**Reusable:** Turn numerical bipartite capacities into conflict-free mixtures, then into actual complete operations with exact Born probabilities.
+
+**Needs / next question:** Register the exact 37 declarations and run a new combined build/audit/fresh replay before treating this as a root release. Prove the explicit entrywise squared-norm distance lemma and actual cut factorization for the finite converse.
+
+**Limits:** Isolated imported audits are separate from a combined fresh replay. Cut-to-flow existence, adaptive operations, fidelity and asymptotic objectives remain open.
+
+**Evidence:** Exact owner source hashes, strict compilation/audit receipts and refreshed AI source review. No independent human expert review.
+
+**Build scope:** Matching2; Terminal22; Flow13. The largest imported closure audit is185; this is not a root theorem count.
+
+**Observed branch:** `supervisor/2026-12-14-flow-source-checkpoint` · **Source:** `0b7de9dfa36bac0322a52189527a355fc668607b`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0b7de9dfa36bac0322a52189527a355fc668607b) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0b7de9dfa36bac0322a52189527a355fc668607b/supervision/2026-12-14/flow-source-checkpoint/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-flow-source-checkpoint.json)
 
 <a id="brief-2026-12-14-formalization-continuation"></a>
 
