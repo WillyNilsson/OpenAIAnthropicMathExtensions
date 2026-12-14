@@ -5635,7 +5635,12 @@ are $(r-w)(1+O(r))$. Since
 $N((s-r)^2+2s(r-w))=O(\log d)$, the exponents now both equal
 $-|y-\sqrt N v|^2/2+o(1)$, including the radial rounding.
 All remaining prefactors relative to the normal density tend to one
-uniformly. This proves \eqref{relativecontrol}.
+uniformly. This proves \eqref{relativecontrol}. The small additive
+allowance in that estimate matters. At $v=0$ and even $N$ the
+density on the innermost shell is $B_0/(4\pi/(3N^{3/2}))$, whose
+ratio to the normal density at the origin tends to \emph{six} by
+Stirling. A uniform relative density statement down to radius zero
+would be false.
 \end{proof}
 
 
@@ -5654,6 +5659,9 @@ As before randomize the effective signs of the inner columns by
 independent track swaps, fixing the attachments. This preserves
 the twirled input under each hypothesis. Under the equal prior the
 signs are independent uniform, and the direction is their product.
+It is the combined prior that has this independence. With a fixed
+direction there is a parity constraint. In particular, the convention
+revealed below never identifies the original track-zero names.
 For the paired quantum experiment additionally apply independent
 Haar rotations inside the two-dimensional layers shared by the two
 weak columns of each pair. The subsequent full Haar average absorbs
@@ -5920,7 +5928,8 @@ vanishes while $q(1-V(c))$ diverges, proving the separation.
 \subsection{How many local bases must be revealed?}\label{referenceslaw}
 
 The two extreme placements give a quantitative tradeoff for partial
-reference information. For each of the $q$ blocks independently of
+reference information. The result below allows mixtures of exactly
+these blocks. No weak run longer than two is allowed. For each of the $q$ blocks independently of
 the test data, choose in advance either the separated or the paired
 placement displayed above. These choices are known to the observer.
 For a specified subset of the paired blocks one may also give an exact
@@ -5939,7 +5948,9 @@ distance in the quantum experiment with these references is
               U(c)^{2(q-h)}V(c)^h+o(1).
 \end{equation}
 The corresponding anonymous readable distance without additional
-references stays $U(c)^{2q}+o(1)$.
+references stays $U(c)^{2q}+o(1)$. Even with the specified
+unordered references, the first different conditional edge states
+occur at exactly $d$ samples.
 Define $c_h=2\log(2q+h\log q)-\log\log q$.
 For any sequence $0\le h\le q$ and fixed $w$, at $c=c_h+2w$
 the quantum distance tends to $\exp(-e^{-w}/\sqrt\pi)$.
@@ -5952,6 +5963,15 @@ if and only if one leaves $o(q/\sqrt{\log q})$ shared axes undisclosed.
 \end{corollary}
 
 \begin{proof}
+First consider the exact threshold. Every track swap preserves
+the unordered pair of rays at each disclosed layer. In the
+untouched-column bijection the frame can be composed with this
+permutation without changing any disclosed projections. Thus the
+joint classical and quantum observation laws still agree below
+$d$ samples. At $d$ one may simply ignore the references. This
+argument applies to the pure sources by the same conditional helper
+reduction.
+
 The placements create no further adjacencies between the blocks
 because column $4j+1$ is always strong. For the upper bound on distance use
 the same informed experiment, performing the unknown shared-axis
@@ -5994,9 +6014,10 @@ count has a positive or infinite limit if it fails to tend to zero.
 
 This tradeoff concerns identified local axes in persistent frames.
 Its assumptions do not provide a universal conversion between
-information and physical distance. Supplying references can change the first possible
-signal as well. The first-operator agreement stated before
-Theorem~\ref{spacing} was for the experiment without them.
+information and physical distance. Giving ordered track identities would be a different
+experiment. In particular supplying a complete named basis permits a
+one-edge test. The equality across placements of the first operator
+differences before Theorem~\ref{spacing} was stated without references.
 
 \section{Scope, competing explanations and checks}
 
@@ -6140,6 +6161,10 @@ union bound on an amplitude matrix and the factor-two error bound
 for every grouping of a single pretty good measurement on a finite
 ensemble with positive definite total on its chosen space. Restriction
 to the support and the combinatorial risk transfer remain written.
+The module also proves the finite-dimensional binary Helstrom optimum
+and the exact optimal joint success for the parity of two independent
+fair bits encoded in arbitrary complex density matrices. This is the
+two-factor quantum distance product used in Section~\ref{geometry}.
 In \texttt{ObservationParity.lean} the two
 parity masses are finite sums over Boolean assignments. Lean checks
 their sum and difference, the posterior product, the even-route weight
@@ -6159,6 +6184,20 @@ matrix steps with the true signs absorbed into the reference axes.
 Its input budget uses the squared entrywise residual from each
 specified rank-one map on every short consecutive interval.
 The probabilistic argument supplying these hypotheses is written.
+
+In \texttt{ObservationSpin.lean} the normalization and the individual
+occupation entries for the spin measurement and reverse preparation
+are real integrals. For positive eigenvalues $a,b$ and nonnegative
+integers $l,k$, Lean proves
+\[
+ \frac{(l+k+1)\binom{l+k}l}{ab}
+ \int_0^1\frac{t^l(1-t)^k}{(t/a+(1-t)/b)^{l+k+2}}\dd t
+       =a^l b^k.
+\]
+Here $t$ is the squared first coordinate of the coherent qubit ray
+in the eigenbasis. The spin decomposition, elimination of the
+off-diagonal terms by azimuthal integration, asymptotic comparisons
+and the passage to the observation experiment remain written.
 
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction

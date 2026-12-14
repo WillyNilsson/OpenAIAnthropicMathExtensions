@@ -4,6 +4,9 @@ import sys
 from pathlib import Path
 
 TARGETS = {
+    "ObservationSpin": {"beta_step", "beta_factorial", "beta_normalized",
+                        "tilted_derivative", "preparation_entry", "measurement_mass",
+                        "preparation_matches"},
     "ObservationAlignment": {"row_conj", "mass_bistochastic", "transport", "hs_right",
                              "hs_intertwine", "local_transport", "rotated_diagonal",
                              "calibration", "permutation_lower", "quadratic_score",
@@ -16,7 +19,8 @@ TARGETS = {
     "ObservationSequence": {"disturbance", "branches_apply", "sum_identity",
                             "sum_commutators", "reread_error", "switch_bound",
                             "ordered_union", "history_measurement", "grouped_measurement",
-                            "simultaneous_history"},
+                            "simultaneous_history", "abs_tensor", "tensor_parity",
+                            "binary_optimum", "half_state", "best_joint_parity"},
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

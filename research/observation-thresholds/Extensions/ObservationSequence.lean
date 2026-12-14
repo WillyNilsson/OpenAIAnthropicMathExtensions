@@ -633,6 +633,171 @@ theorem simultaneous_history (A : ι → Mat n)
   rw [Finset.sum_add_distrib,← Finset.mul_sum,trm] at he'
   unfold payoff
   linarith only [he']
+
+/-! Optimal binary decision and parity on actual complex matrices.
+    Distances use half the trace norm, and effects can be joint. -/
+open scoped Kronecker
+variable {m : Type} [Fintype m] [DecidableEq m]
+
+def distance (A B : Mat n) : ℝ := (CFC.abs (A-B)).trace.re / 2
+
+def effect (E : Mat n) : Prop := E.PosSemidef ∧ (1-E).PosSemidef
+
+theorem abs_tensor (A : Mat n) (B : Mat m) :
+    CFC.abs (A ⊗ₖ B) = CFC.abs A ⊗ₖ CFC.abs B := by
+  have hp := ((CFC.abs_nonneg A).posSemidef.kronecker
+    (CFC.abs_nonneg B).posSemidef).nonneg
+  apply (CFC.sqrt_eq_iff _ _ (star_mul_self_nonneg (A ⊗ₖ B)) hp).mpr
+  rw [← Matrix.mul_kronecker_mul,CFC.abs_mul_abs,CFC.abs_mul_abs,
+    star_eq_conjTranspose,star_eq_conjTranspose,star_eq_conjTranspose,
+    Matrix.conjTranspose_kronecker,Matrix.mul_kronecker_mul]
+
+def halfMix (A B : Mat n) : Mat n := (1/2 : ℝ) • (A+B)
+
+/-- Trace distance between the two mixtures for even and odd parity. -/
+theorem tensor_parity (A B : Mat n) (C D : Mat m) :
+    distance (halfMix (A ⊗ₖ C) (B ⊗ₖ D)) (halfMix (A ⊗ₖ D) (B ⊗ₖ C)) =
+        distance A B * distance C D := by
+  have he : (A ⊗ₖ C) + (B ⊗ₖ D) - ((A ⊗ₖ D) + (B ⊗ₖ C)) =
+      (A-B) ⊗ₖ (C-D) := by
+    ext ⟨i,j⟩ ⟨k,l⟩
+    simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.kronecker_apply]
+    ring
+  have hzero := (Complex.nonneg_iff.mp
+    (CFC.abs_nonneg (A-B)).posSemidef.trace_nonneg).2
+  rw [distance,halfMix,halfMix,← smul_sub,he,CFC.abs_smul,abs_tensor,
+    Matrix.trace_smul,Matrix.trace_kronecker,Complex.smul_re, smul_eq_mul,
+    Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 1/2),
+    Complex.mul_re,← hzero,distance,distance]
+  ring
+
+private lemma one_side (X E : Mat n) (hx : X.IsHermitian) (hz : X.trace = 0)
+    (he : effect E) : (X * E).trace.re ≤ (CFC.abs X).trace.re / 2 := by
+  have h1 : (CFC.abs X - X).PosSemidef := by
+    rw [CFC.abs_sub_self X hx.isSelfAdjoint,two_smul]
+    exact (CFC.negPart_nonneg X).posSemidef.add (CFC.negPart_nonneg X).posSemidef
+  have h2 : (CFC.abs X + X).PosSemidef := by
+    rw [CFC.abs_add_self X hx.isSelfAdjoint,two_smul]
+    exact (CFC.posPart_nonneg X).posSemidef.add (CFC.posPart_nonneg X).posSemidef
+  have ha := trace_pos_mul _ _ h1 he.1
+  have hb := trace_pos_mul _ _ h2 he.2
+  simp only [mul_sub,sub_mul,add_mul,mul_one,trace_add,trace_sub,
+    Complex.add_re,Complex.sub_re,hz,Complex.zero_re] at ha hb
+  linarith
+
+private lemma spectral_test (X : Mat n) (hx : X.IsHermitian) :
+    ∃ E : Mat n, effect E ∧ X*E+X*E = CFC.abs X + X := by
+  let U := Unitary.conjStarAlgAut ℂ _ hx.eigenvectorUnitary
+  let L : Mat n := diagonal (RCLike.ofReal ∘ hx.eigenvalues)
+  let D : Mat n := diagonal (fun i => if 0 ≤ hx.eigenvalues i then 1 else 0)
+  have he : X = U L := hx.spectral_theorem
+  have hd : D * D = D := by
+    unfold D
+    rw [Matrix.diagonal_mul_diagonal]
+    congr 1
+    ext i
+    split <;> simp
+  have hD : D.PosSemidef := by
+    unfold D
+    rw [Matrix.posSemidef_diagonal_iff]
+    intro i
+    split <;> simp
+  have hm : star (U D) = U D := by rw [← map_star, hD.isHermitian.isSelfAdjoint.star_eq]
+  have hi : U D * U D = U D := by rw [← map_mul,hd]
+  have hp : (U D).PosSemidef := by
+    have h := Matrix.posSemidef_conjTranspose_mul_self (U D)
+    rw [← star_eq_conjTranspose,hm,hi] at h
+    exact h
+  have hq : (1-U D).PosSemidef := by
+    have h := Matrix.posSemidef_conjTranspose_mul_self (1-U D)
+    rw [← star_eq_conjTranspose,star_sub,star_one,hm,sub_mul,one_mul,mul_sub,mul_one,hi,
+      sub_self,sub_zero] at h
+    exact h
+  refine ⟨U D,⟨hp,hq⟩,?_⟩
+  let W : Mat n := diagonal (RCLike.ofReal ∘ (‖·‖ : ℝ → ℝ) ∘ hx.eigenvalues)
+  have hab : CFC.abs X = U W := by
+    rw [CFC.abs_eq_cfc_norm X hx.isSelfAdjoint,hx.cfc_eq]
+    rfl
+  rw [hab,he,← map_mul,← map_add,← map_add]
+  apply congrArg U
+  unfold L D W
+  rw [Matrix.diagonal_mul_diagonal]
+  ext i j
+  by_cases hij : i = j
+  · subst j
+    simp only [Matrix.add_apply,Matrix.diagonal_apply_eq, Function.comp_apply,
+      RCLike.ofReal_eq_complex_ofReal,Real.norm_eq_abs]
+    split
+    next h => rw [abs_of_nonneg h]; ring
+    next h => rw [abs_of_neg (not_le.mp h),Complex.ofReal_neg]; ring
+  · simp [Matrix.diagonal_apply_ne _ hij]
+
+/-- Binary Helstrom variational formula on a finite-dimensional system.
+    For equal-trace positive inputs it suffices to optimize one effect. -/
+theorem binary_optimum (A B : Mat n) (ha : A.PosSemidef) (hb : B.PosSemidef)
+    (ht : A.trace=B.trace) :
+    IsGreatest {p : ℝ | ∃ E : Mat n, effect E ∧ p = ((A-B)*E).trace.re}
+      (distance A B) := by
+  have h : (A-B).IsHermitian := ha.isHermitian.sub hb.isHermitian
+  have z : (A-B).trace=0 := by rw [trace_sub,ht,sub_self]
+  constructor
+  · obtain ⟨E,hE,he⟩ := spectral_test _ h
+    refine ⟨E,hE,?_⟩
+    have h' := congrArg (fun M : Mat n => M.trace.re) he
+    simp only [trace_add,Complex.add_re,z,Complex.zero_re] at h'
+    unfold distance
+    linarith
+  · rintro p ⟨E,hE,rfl⟩
+    exact one_side _ E h z hE
+
+/-- Mixtures with equal priors of tensor-product states are normalized. -/
+theorem half_state (A B : Mat n) (ha : A.PosSemidef) (hb : B.PosSemidef)
+    (ht : A.trace=1) (hu : B.trace=1) :
+    (halfMix A B).PosSemidef ∧ (halfMix A B).trace = 1 := by
+  constructor
+  · have hs : (0 : ℝ) ≤ 1 / 2 := by norm_num
+    exact (smul_nonneg hs (ha.add hb).nonneg).posSemidef
+  · rw [halfMix,trace_smul,trace_add,ht,hu,Complex.real_smul]
+    norm_num
+
+/-- An operational consequence of tensor_parity. Among all joint binary
+    effects the best success at equal priors for the parity of two independent
+    fair hidden bits equals (1 + distance A B * distance C D)/2. -/
+theorem best_joint_parity (A B : Mat n) (C D : Mat m)
+    (ha : A.PosSemidef) (hb : B.PosSemidef) (hc : C.PosSemidef) (hd : D.PosSemidef)
+    (ta : A.trace = 1) (tb : B.trace = 1) (tc : C.trace = 1) (td : D.trace = 1) :
+    let X := halfMix (A ⊗ₖ C) (B ⊗ₖ D)
+    let Y := halfMix (A ⊗ₖ D) (B ⊗ₖ C)
+    IsGreatest {p : ℝ | ∃ E : Mat (n × m), effect E ∧
+       p = ((X*E).trace.re + (Y*(1-E)).trace.re) / 2}
+      ((1+distance A B * distance C D)/2) := by
+  intro X Y
+  obtain ⟨hx,tx⟩ : X.PosSemidef ∧ X.trace = 1 :=
+    half_state _ _ (ha.kronecker hc) (hb.kronecker hd)
+      (by rw [trace_kronecker,ta,tc,one_mul]) (by rw [trace_kronecker,tb,td,one_mul])
+  obtain ⟨hy,ty⟩ : Y.PosSemidef ∧ Y.trace = 1 :=
+    half_state _ _ (ha.kronecker hd) (hb.kronecker hc)
+      (by rw [trace_kronecker,ta,td,one_mul]) (by rw [trace_kronecker,tb,tc,one_mul])
+  obtain ⟨⟨E,hE,he⟩,hmax⟩ := binary_optimum X Y hx hy (tx.trans ty.symm)
+  have heq : distance X Y = distance A B * distance C D := tensor_parity _ _ _ _
+  rw [← heq]
+  have pay (F : Mat (n × m)) : (X*F).trace.re + (Y*(1-F)).trace.re =
+      1+((X-Y)*F).trace.re := by
+    rw [mul_sub,mul_one,sub_mul,trace_sub,trace_sub,ty,Complex.sub_re,
+      Complex.sub_re,Complex.one_re]
+    ring
+  constructor
+  · exact ⟨E,hE,by rw [pay E,he]⟩
+  · rintro p ⟨F,hF,rfl⟩
+    have hu : ((X-Y)*F).trace.re ≤ distance X Y := hmax ⟨F,hF,rfl⟩
+    rw [pay F]
+    linarith
+
+#print axioms Extensions.ObservationSequence.abs_tensor
+#print axioms Extensions.ObservationSequence.tensor_parity
+#print axioms Extensions.ObservationSequence.binary_optimum
+#print axioms Extensions.ObservationSequence.half_state
+#print axioms Extensions.ObservationSequence.best_joint_parity
 #print axioms Extensions.ObservationSequence.history_measurement
 #print axioms Extensions.ObservationSequence.grouped_measurement
 #print axioms Extensions.ObservationSequence.simultaneous_history

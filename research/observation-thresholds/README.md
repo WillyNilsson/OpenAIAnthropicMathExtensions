@@ -1,12 +1,16 @@
 # What can observers infer about Bell extraction?
 
-**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and exact tests. Lean checks specific steps on matrix rank, measurement disturbance, parity and basis calibration. Its novelty and the full proof await independent review.
+**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main results have written arguments and exact tests. Lean checks specific steps on rank, measurements, parity, basis calibration and spin. Novelty and the full proof await independent review.
+
+For a concrete entry point, imagine being shown two consecutive states of a stationary process, with their names scrambled once and kept that way. You know the process and have to decide whether the samples were played forward or backward. [Page 61](observation.pdf#page=61) gives two examples where the first possible clue appears at the same time. Turning that clue into a reliable answer can take more than 107 million times as many samples in one as in the other.
+
+The quantum question uses those same transitions. Their probabilities specify the squared amplitudes of a state held by two recipients and a helper. How much can the recipients do with the state when they know it, and how much of that capability can an observer infer without knowing the local bases?
 
 ## When can more access replace more repetitions?
 
 In [Section 12.7](observation.pdf#page=41), one recording can follow a path for at most $L$ steps. At each position it carries $r$ copies of the pointer for that vertex. Pointers for different vertices of the same color are orthogonal. Their bases are unknown but stay fixed throughout the experiment.
 
-For the two path forests, a first signal requires exactly $kL\ge d$, regardless of $r$. Reliable detection at the **same order of sample count as readable labels** has the following leading threshold. Put $p=r(L+1)$ and compare it with
+Each forest has $d$ vertices of each color. With $k$ independent records a first signal requires exactly $kL\ge d$, regardless of $r$. Reliable detection at the **same order of sample count as readable labels** has the following leading threshold. Put $p=r(L+1)$ and compare it with
 
 $A_d=\frac{\log d}{\log\log d}.$
 
@@ -20,11 +24,11 @@ $\Omega\left(\frac dL\left[\log(2+d/L)+d^{1/p}\right]\right).$
 
 ## When the positions of weak crossings matter
 
-[Theorem 37 on page 73](observation.pdf#page=73) tests the limit of the preceding threshold prediction. Take the same list of transition strengths and either separate the weak crossings or put them in adjacent pairs. For both arrangements, the entropy production rate, all cut spectra and the full signed difference at the first possible order agree. The two forward tables can differ.
+[Theorem 37 on page 74](observation.pdf#page=74) tests the limit of the preceding threshold prediction. Take the same list of transition strengths and either separate the weak crossings or put them in adjacent pairs. For both arrangements, the entropy production rate, all cut spectra and the full signed difference at the first possible order agree. The two forward tables can differ.
 
 At a specific common sample count, both readable-label tests become almost perfect. The unknown-basis quantum test becomes almost perfect when the weak crossings are separated, and approaches random guessing when they are paired. Adjacent weak crossings share an intermediate qubit with an undetermined axis. The result applies for weak strengths $\lambda$ satisfying $d\lambda^2(\log d)^2\to0$. For example, at $\lambda=1/d$ the comparison takes order $d^3\log d$ samples. Its proof places the available quantum information between an explicit measurement and a classical experiment from which the quantum state can be prepared. It is an asymptotic separation inside a narrow transition window. It does not claim that moving any two transitions has this effect.
 
-[Corollary 39](observation.pdf#page=80) lets an observer learn selected local axes. An axis means the two vertex projections of the intermediate qubit, without naming either track. With $q$ weak pairs, let $h$ count the paired positions whose intervening axes remain unresolved. At the common budget of Theorem 37, if $h\sqrt{\log q}/q$ tends to $x$ then the best trace distance tends to $\exp(-x/\sqrt{\pi})$. A distance of zero means chance performance. A distance of one means a perfect decision. This gives a precise exchange between the number of copies and access to particular reference frames, under the assumptions on the diagram and weak signals.
+[Corollary 39](observation.pdf#page=80) lets an observer learn selected local axes. An axis means the two vertex projections of the intermediate qubit, without naming either track. With $q$ weak pairs, let $h$ count the paired positions whose intervening axes remain unresolved. At the common budget of Theorem 37, if $h\sqrt{\log q}/q$ tends to $x$ then the best trace distance tends to $\exp(-x/\sqrt{\pi})$. A distance of zero means chance performance. A distance of one means a perfect decision. This gives a precise exchange between copies and access to particular reference frames. These unordered references preserve the exact first signal. The law assumes the specified blocks with no run of more than two consecutive weak crossings.
 
 ## The same first signal can cost exponentially more to use
 
@@ -112,10 +116,10 @@ python3 -I -S -B check.py --deep
 
 This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). The later checks cover 46 capped contraction arrays, 2,446 small-block equalities, 69,680 martingale step identities, 1,329 pruned supports and four connected examples up to 108 vertices. An independent residual network checks the Bell capacities. The reconstruction checks cover 2,518 interval swaps, 264 reserved-register layouts, 75,884 interval coverage tests and 38,400 mixtures. The window and calibration checks also include 192,712 ordered window pairs, 105,764 multinomial estimates, 240 conditional spectra and all 225 ordered products of nonidentity two-qubit Pauli matrices. The spacing example checks 65 exact coefficients of the Gaussian formula against a noncentral chi-square expansion and verifies 508 strength and nominal support configurations. The spin-law checks compare 480 block masses and 3,780 preparation eigenvalues with exact spectra. An executable test at fixed order cannot replace the proof for all orders.
 
-The PDF can be rebuilt with Tectonic and its standard TeX bundle from this directory. The dedicated workflow also compiles the TeX source using a checksum-pinned Tectonic release, inspects the final log and records both the working and rebuilt PDF hashes. Cross-platform PDF byte identity is not assumed. The supplied PDF is a working document outside the project's registered manuscript set. No article has been submitted from this work.
+The PDF can be rebuilt with Tectonic and its standard TeX bundle from this directory. The dedicated workflow also compiles the TeX source using a checksum-pinned Tectonic release, inspects the final log and requires the rebuilt PDF to match the committed bytes. The local Windows and hosted Ubuntu rebuilds matched at the same epoch. The supplied PDF is a working document outside the project's registered manuscript set. No article has been submitted from this work.
 
 ```sh
-tectonic --untrusted --keep-logs observation.tex
+SOURCE_DATE_EPOCH=1797206400 tectonic --untrusted --keep-logs observation.tex
 ```
 
 Research directed by Willy Nilsson, with mathematical development by ChatGPT/Codex and Claude Fable 5.2, and review and refinements by GPT-6.3 Astra. The work is part of the task [on observation thresholds](../tasks/2026-12-14-observation-thresholds.json).
@@ -128,11 +132,13 @@ $$n(m+1)\le 2mr.$$
 
 The proof uses the actual Hermitian spectrum and a finite fourth-moment calculation on fourth roots of unity and the individual generators. It takes no moment inequality as an assumption. The generic division algebra step, scaling to a normalized tuple, the quantum protocol, the interpolation argument and the main sharp infimum remain written proofs.
 
-[ObservationSequence.lean](Extensions/ObservationSequence.lean) treats an arbitrary list of binary measurements by orthogonal projections on complex matrices. The results include an exact sum over ordered outcomes, a reread-error bound, and the commutator estimate for a product of two partial isometries. The new part proves an ordered projection union bound and, for finite ensembles on their joint support, constructs one physical measurement whose error for each grouping of the hidden histories is at most twice that of any measurement for that grouping alone. The simultaneous guarantee is on the separate error probabilities. It lets us use the same measurement for all possible anchor questions in Section 12.8. The passage from that estimate to the recovery of the whole graph is written. The random matrix argument and entropy encoding remain written proofs.
+[ObservationSequence.lean](Extensions/ObservationSequence.lean) treats an arbitrary list of binary measurements by orthogonal projections on complex matrices. The results include an exact sum over ordered outcomes, a reread-error bound, and the commutator estimate for a product of two partial isometries. It also proves an ordered projection union bound and, for finite ensembles on their joint support, constructs one physical measurement whose error for each grouping of the hidden histories is at most twice that of any measurement for that grouping alone. The simultaneous guarantee is on the separate error probabilities. It lets us use the same measurement for all possible anchor questions in Section 12.8. The passage from that estimate to the recovery of the whole graph is written. The module derives the finite-dimensional binary Helstrom optimum and the optimal success probability for the parity of two independent fair hidden bits, allowing any joint binary measurement on actual complex density matrices. This is the quantum parity step of Section 15. The reduction from observations in an unknown frame to the independent sign experiments remains written. The random matrix argument and entropy encoding remain written proofs.
 
 [ObservationParity.lean](Extensions/ObservationParity.lean) treats the finite sums over signs, the formula for the posterior bias, the even-route weight, and the exact minimum over singleton cuts. The graph correspondence, trajectory estimates and quantum protocol remain written arguments.
 
 [ObservationAlignment.lean](Extensions/ObservationAlignment.lean) starts with two actual local unitaries. It shows that one distribution on pairs of permutations represents both the measured diagonals and the squared Hilbert–Schmidt distances. It proves separation and a quadratic bound on the error in a score given hypotheses on the nominal table. It also proves that a bound on the squared errors on every short interval suffices for a normalized real matrix chain to retain its orientation at arbitrary length. The construction of the statistical tests and the application to the specific connected chain remain written arguments.
+
+[ObservationSpin.lean](Extensions/ObservationSpin.lean) checks the real integrals behind the spin comparison at arbitrary positive qubit eigenvalues and every symmetric-power occupation. It proves equality of the measurement mass and the sum of prepared occupations. The representation theory, azimuthal average and relative normal approximation are written steps.
 
 The [separate check](../../.github/workflows/observation-thresholds.yml) uses the repository's locked toolchain. From the repository root with its mathlib cache available, run
 
@@ -140,4 +146,4 @@ The [separate check](../../.github/workflows/observation-thresholds.yml) uses th
 lake env bash research/observation-thresholds/lean.sh
 ```
 
-This compiles with warnings treated as errors, checks all 37 named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.
+This compiles with warnings treated as errors, checks all 49 named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.
