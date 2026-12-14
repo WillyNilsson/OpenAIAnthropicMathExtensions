@@ -10,6 +10,7 @@ Read this before choosing a direction or importing another workstream's result. 
 |---|---|---|---|---|
 | [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the exact coded four-laboratory sources, complete their geometry and observation-threshold proof, and verify an explicit high-source Bell decoder on the same matrices. |
 | [2026-12-14-four-lab-converse](../research/tasks/2026-12-14-four-lab-converse.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-converse` | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
+| [2026-12-14-four-lab-label-lower](../research/tasks/2026-12-14-four-lab-label-lower.json) | active | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-label-lower` | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
 | [2026-12-14-four-lab-labelsize](../research/tasks/2026-12-14-four-lab-labelsize.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-labelsize` | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
@@ -19,6 +20,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [P1 matching cubic label-count lower bound](#brief-2026-12-14-four-lab-label-lower) | ongoing | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
 | [P1 optimized real labels and helper-C dimension](#brief-2026-12-14-four-lab-labelsize) | machine-verified | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | machine-verified | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
 | [P1 actual four-laboratory observation threshold and Bell decoder](#brief-2026-12-14-four-lab-coded-cores) | machine-verified | Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol? |
@@ -60,6 +62,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-four-lab-label-lower"></a>
+
+## P1 matching cubic label-count lower bound
+
+**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T19:48:15Z
+
+Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work.
+
+The exact real-label upper construction is complete in PR26. This disjoint continuation targets the matching uniform lower bound by constructing the actual Chebyshev cutoff polynomial, deriving the finite moment comparison and joining both bounds for the same label problem. Other-chat handoffs and current fetched reservations were reviewed: Specialist II retains repetition, and the Bell continuation retains filtering and asymptotic cost. The reverse bridge from physical four-frame blindness to all required moments is being audited separately; no new result is claimed at reservation.
+
+**Reusable:** Read the source and reservation before selecting a related task.
+
+**Needs / next question:** For every positive normalized finite label family with negative mass at most delta and signed moments two through k equal to zero, prove a uniform absolute-constant lower bound of order k^3/delta^2 with no polynomial-witness premise. Combine with the exact upper construction, compile and audit all statements, replay the combined closure, and distinguish algebraic optimality from any unproved reverse observation bridge.
+
+**Limits:** All new proof and checking obligations remain open. Algebraic label optimality must not be presented as unrestricted quantum dimension optimality or as a completed converse from actual four-frame blindness.
+
+**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-label-lower` · **Source:** `e0c9fee2894bab389770d179f208c4fb07064a35`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/e0c9fee2894bab389770d179f208c4fb07064a35) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/26) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/25) · [Editable summary](../research/briefs/2026-12-14-four-lab-label-lower.json)
 
 <a id="brief-2026-12-14-four-lab-labelsize"></a>
 
