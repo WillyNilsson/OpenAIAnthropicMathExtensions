@@ -76,7 +76,49 @@ REUSED_MODULES = {
     'Extensions.ObservationTensorBlocks',
     'Extensions.ObservationTensorHaar',
 }
-NEW_MODULES = FOUNDATION_MODULES | ROUND2_MODULES
+ROUND3_MODULES = {
+    'Extensions.RepetitionAttainment',
+    'Extensions.RepetitionCountBounds',
+    'Extensions.RepetitionCountConditional',
+    'Extensions.RepetitionCountDiagonal',
+    'Extensions.RepetitionCountEnvironment',
+    'Extensions.RepetitionCountLatent',
+    'Extensions.RepetitionCountLaw',
+    'Extensions.RepetitionCountLocal',
+    'Extensions.RepetitionCountMultinomial',
+    'Extensions.RepetitionCountParity',
+    'Extensions.RepetitionCountPushforward',
+    'Extensions.RepetitionCountRestriction',
+    'Extensions.RepetitionCountStirling',
+    'Extensions.RepetitionCountTilt',
+    'Extensions.RepetitionCountUniform',
+    'Extensions.RepetitionEntropyRemainder',
+    'Extensions.RepetitionIidMoments',
+    'Extensions.RepetitionPOVM',
+    'Extensions.RepetitionPOVMClosure',
+    'Extensions.RepetitionPOVMCompare',
+    'Extensions.RepetitionPOVMEntropy',
+    'Extensions.RepetitionPOVMFaithful',
+    'Extensions.RepetitionPOVMOptima',
+    'Extensions.RepetitionPOVMPair',
+    'Extensions.RepetitionPOVMProducts',
+    'Extensions.RepetitionPOVMRestriction',
+    'Extensions.RepetitionPOVMState',
+    'Extensions.RepetitionPairDuality',
+    'Extensions.RepetitionPairFace',
+    'Extensions.RepetitionPairFamily',
+    'Extensions.RepetitionPairOptimizer',
+    'Extensions.RepetitionPositivePair',
+    'Extensions.RepetitionRelativeEntropy',
+    'Extensions.RepetitionTypeLaw',
+    'Extensions.RepetitionTypeRemainder',
+    'Extensions.RepetitionTypeSites',
+    'Extensions.RepetitionWernerBridge',
+    'Extensions.RepetitionWernerRate',
+    'Extensions.RepetitionWernerSharpness',
+    'Extensions.RepetitionWernerValues',
+}
+NEW_MODULES = FOUNDATION_MODULES | ROUND2_MODULES | ROUND3_MODULES
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -142,6 +184,11 @@ def main() -> None:
             assert not capture(["git", "status", "--porcelain", "--untracked-files=no"], path), package["name"]
             receipt["dependencies"].append({"name": package["name"], "expected": package["rev"],
                                              "actual": actual, "tracked_sources_clean": True})
+        scoped_modules = {"Extensions." + path.relative_to(SCOPED_SOURCE).with_suffix("").as_posix().replace("/", ".")
+                          for path in SCOPED_SOURCE.rglob("*.lean")}
+        expected_scoped = NEW_MODULES | REUSED_MODULES | {"Extensions.RepetitionAudit"}
+        assert scoped_modules == expected_scoped, {"missing_scoped": sorted(expected_scoped - scoped_modules),
+                                                   "unregistered_scoped": sorted(scoped_modules - expected_scoped)}
         originals = {}
         inputs = [ROOT / "Extensions.lean", *sorted((ROOT / "Extensions").rglob("*.lean")),
                   *sorted(SCOPED_SOURCE.rglob("*.lean")),
@@ -214,12 +261,14 @@ def main() -> None:
         receipt["local_module_coverage_complete"] = True
         receipt["source_module_groups"] = {
             "foundation": sorted(FOUNDATION_MODULES),
-            "round2": sorted(ROUND2_MODULES), "reused": sorted(REUSED_MODULES)}
+            "round2": sorted(ROUND2_MODULES), "round3": sorted(ROUND3_MODULES),
+            "reused": sorted(REUSED_MODULES)}
         new_rows = [row for row in rows if row["module"] in NEW_MODULES]
         assert {row["module"] for row in new_rows} == NEW_MODULES
         save(out / "theorems.json", new_rows)
         receipt["combined_exported_theorems"] = len(rows)
         receipt["new_exported_theorems"] = len(new_rows)
+        receipt["round3_exported_theorems"] = sum(row["module"] in ROUND3_MODULES for row in rows)
         receipt["round2_exported_theorems"] = sum(row["module"] in ROUND2_MODULES for row in rows)
         receipt["foundation_exported_theorems"] = sum(row["module"] in FOUNDATION_MODULES for row in rows)
         receipt["reused_exported_theorems"] = sum(row["module"] in REUSED_MODULES for row in rows)
