@@ -9,6 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
+| [2026-12-14-supervisor-handover](../research/tasks/2026-12-14-supervisor-handover.json) | ready | ChatGPT: successor research supervisor under Willy Nilsson | `supervisor/2026-12-14-supervisor-handover` | Complete the prior supervisor publication-governance and portfolio-index handoff, preserving research ownership and source evidence. |
 
 ## Results, reusable ideas and requests
 
@@ -16,6 +17,8 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
+| [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 | [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
 | [Backup freshness restored; recurring trigger under observation](#brief-backup-health) | implementation | Does the recovery system preserve current source history and execute its three-hour schedule? |
@@ -53,6 +56,54 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-supervisor-handover"></a>
+
+## Successor supervision, publication authority and cross-repository recovery
+
+**implementation** · ChatGPT: successor research supervisor under Willy Nilsson · observed 2026-12-14T14:31:15Z
+
+Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources?
+
+Recovered the prior supervisor handoff and reconciled main after the three-paper quantum source release. Added canonical publication authority, methodology, a 22-repository public index and a current candidate/follow-up register. Preserved the specialist intake and its user-selected four-laboratory priority; the ten source additions remain byte-identical while dashboards are regenerated. Independently checked 19 inherited policy PRs for preservation of all existing scientific files. Private records remain in their restricted workspace. This change establishes coordination and handoff records; it grants no new external-publication approval and proves no new scientific claim.
+
+**Reusable:** A source-pinned public index and separate candidate, edition and follow-up records. Policy continuity across supervisor conversations and explicit ownership for discovery and formalization.
+
+**Needs / next question:** Integrate the reviewed governance branch, then complete source-preserving standalone policy PRs and private hub integration. Continue scientific and publication assessment from each current source without duplicating existing submissions or active proof work.
+
+**Limits:** Repository metadata, existing receipts and handoff inspection do not independently verify every historical branch, theorem, novelty claim or live venue status. Restricted metadata is excluded from public records.
+
+**Evidence:** Dated independent policy-preservation, current status and specialist-intake source-identity records under research/supervision/2026-12-14-takeover. Combined coordination validation is recorded separately.
+
+**Build scope:** Documentation and coordination only; all mathematical sources, submitted editions, proof scripts, toolchains and existing verification receipts are preserved from the integrated scientific base. No new Lean replay is asserted.
+
+**Observed branch:** `supervisor/2026-12-14-supervisor-handover` · **Source:** `7bc27e742e62c45e8a0203ad800958cc683464c0`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7bc27e742e62c45e8a0203ad800958cc683464c0) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/693cbf8b5d2ab9a36c37f1a54264e019a988a78d) · [Editable summary](../research/briefs/2026-12-14-supervisor-handover.json)
+
+<a id="brief-2026-12-14-formalization-intake"></a>
+
+## Formalization portfolio intake and four-laboratory P1
+
+**review** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T14:02:01Z
+
+Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first?
+
+The source-backed portfolio intake is complete. Following Willy Nilsson's explicit priority and issue12, the four-laboratory theorem is first. A disjoint formalization branch and PR14 reserve the actual labelled-matrix contraction and whole-helper Haar bridge. Small-information fluctuations, exact finite Bell optima, the restricted seven-site capacity, signed entropy rigidity and the quantum interaction bound follow. Several older channel and construction gaps are already closed and should not be duplicated. Current source inspection, historical CI, open research and proposed implementation are kept separate. This intake itself verifies no new theorem.
+
+**Reusable:** Exact source-pinned cross-repository queue and concrete theorem contracts for the four-laboratory, small-information and Bell targets. Existing conditional-information state-level proofs can be imported with source pins and new receiving-project replay.
+
+**Needs / next question:** Complete issue12 actual-state bridge in PR14; preserve whole-helper persistent frames and the open remaining-system operator.
+
+**Limits:** The initial survey does not exhaustively replay all historical branches. A contraction theorem alone does not close Haar equality or the full Bell-separation theorem. Private details remain in their original repositories.
+
+**Evidence:** Source and theorem-type review, retrieved CI evidence and coordination checks. No new Lean theorem or independent kernel replay is claimed by this intake.
+
+**Build scope:** Cross-repository source intake; each nested Lean project retains its own pins and verification boundary.
+
+**Observed branch:** `formalize/2026-12-14-portfolio-intake` · **Source:** `d46a1f3f0434c0e4d12136185bb63db344d99f40`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/d46a1f3f0434c0e4d12136185bb63db344d99f40) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/14) · [Source 4](https://github.com/WillyNilsson/information-fluctuations/tree/e7b9969e354db92949c715f19adc7b0c5994b96b) · [Editable summary](../research/briefs/2026-12-14-formalization-intake.json)
 
 <a id="brief-2026-12-14-quantum-research-publication"></a>
 

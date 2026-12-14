@@ -2,6 +2,12 @@
 
 This repository contains active research and previously published results. Read this file before changing it. Willy Nilsson directs and orchestrates the research; credit the AI systems that perform the mathematical and technical work. Follow the user's existing authorization. These instructions do not create an additional permission requirement for authorized, reversible work.
 
+## Permanent publication responsibility
+
+The designated research supervisor, including the successor appointed by Willy when a conversation changes, decides which scientific results are submitted externally, where, and when they are ready. Read the [publication policy](docs/PUBLICATION_POLICY.md), [research methodology](docs/RESEARCH_METHODOLOGY.md), [publication register](docs/PUBLICATION_REGISTER.md), and [current supervisor handoff](docs/SUPERVISOR_HANDOFF.md). Palomar and Hexagon are the preferred venues; the supervisor checks the current requirements and records the choice for each exact edition.
+
+Researchers continue independent discovery, experiments, proofs, manuscript preparation and ordinary source contributions. The formalization specialist owns the assigned proof work and reports its actual coverage. Register new research repositories and significant results, including work outside this repository, with the supervisor. Public records belong in `research/repositories.json` and `research/publication-intake.json`; restricted source names, manuscripts and evidence stay in the authorized private catalogue. Include exact source versions, significance, verification, limitations, prior submissions and a short end-of-session handoff. Registration and a passing build do not approve an external submission. Existing user authorization and repository permissions remain in force.
+
 ## Start here
 
 1. Read [the shared research overview](docs/RESEARCH_RADAR.md), [the portfolio](docs/PORTFOLIO.md), [the formalization queue](docs/FORMALIZATION.md), and the relevant entries in `research/registry.json`. Read the current manuscript and recent `reviews/<paper>.md`; a saved chat summary may describe an older version.

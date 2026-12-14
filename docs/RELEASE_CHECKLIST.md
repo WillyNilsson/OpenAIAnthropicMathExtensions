@@ -2,8 +2,11 @@
 
 Use one exact source commit for a reviewable release. Keep the current research branch distinct from the version previously submitted to a venue.
 
+Follow the [publication policy](PUBLICATION_POLICY.md). The designated supervisor records the external publication decision for the edition and venue. Ordinary source contributions continue under the contribution rules and are recorded separately from external submission or acceptance.
+
 | Check | Evidence to record |
 |---|---|
+| Publication decision | Dated supervisor decision for the exact source/manuscript edition, chosen venue, rationale, evidence scope and any conditions. |
 | Identity | Stable paper ID, title, version, paper key, source repository and full commit. |
 | Manuscript | Hashes of the submitted PDF and source, and the regenerated scope appendix. |
 | Claim correspondence | Main claims, exact Lean types, remaining written steps and conditional assumptions. |
