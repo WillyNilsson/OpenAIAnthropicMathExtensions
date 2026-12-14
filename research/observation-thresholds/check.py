@@ -2840,6 +2840,272 @@ def certificate_test():
     print(f"Fidelity: high at least {c['high_fidelity_lower_trillionths']}/10^12, low at most {c['low_fidelity_upper_trillionths']}/10^12. All-ones code {c['assisted_code_fidelity']}.")
 
 
+def normalizer_test():
+    """Large example without Newton centers, then link the two root boxes."""
+    import json
+    from pathlib import Path
+    c = json.loads(Path(__file__).with_name('label-certificate.json').read_text(encoding='utf-8'))
+    nodes = [(2*i-1)**2 for i in range(1,32)]
+    weights = c['multiplicities']
+    check(len(weights) == len(nodes))
+    for i,w in enumerate(weights,1):
+        check((w-1)**2*i**7 < 32**6 <= w*w*i**7)
+    check(sum(Q(1,a) for a in nodes)*Q(16,15) < Q(4,3))
+    total, squares = (sum(w*a**j for a,w in zip(nodes,weights)) for j in (1,2))
+    check((total,squares) == (180830,111942326))
+    nominal = 2**35 + 2*total
+    check(nominal == 34360100028 and nominal-Q(256,3) > 34360099942)
+    scale = 34360099942
+    m = 2**21
+    x = Q(21,5)*m*m*Q(2*squares,scale**2)*Q(2*m*nodes[-1],scale)**31
+    check(2*m*nodes[-1] < scale and x < Q(83109,10**15))
+    check(x/(2*(1-x)) < Q(41555,10**15))
+    f = Q(16961553,4294967296)
+    b = Q(total,scale)
+    check(1-b*(1-f) >= Q(999994757993,10**12))
+    check(f+b*(1-f) <= Q(3954411309,10**12))
+    check(len(c['majority_centers']) == 31)
+    for i,(a,z) in enumerate(zip(nodes,c['majority_centers']),1):
+        check((16*(abs(z-a*2**318)+c['radius']))**2 <= i*2**636)
+    print("Normalizer: 31 intervals linked, distance and both fidelities also bounded without centers.")
+
+
+def regular_specialization(powers, maximum):
+    """Schur values by Newton recurrences and a rational Jacobi-Trudi determinant."""
+    h = [Q(1)]
+    for i in range(1,maximum+1):
+        h.append(sum(h[i-j]*powers[j] for j in range(1,i+1))/i)
+    out = {():Q(1)}
+    for m in range(1,maximum+1):
+        for shape in column_partitions(m):
+            d = len(shape)
+            rows = [[h[l-i+j] if l-i+j >= 0 else Q(0)
+                     for j in range(d)] for i,l in enumerate(shape)]
+            det = Q(1)
+            for i in range(d):
+                k = next((k for k in range(i,d) if rows[k][i]),None)
+                if k is None:
+                    det = Q(0)
+                    break
+                if k != i:
+                    rows[k],rows[i] = rows[i],rows[k]
+                    det = -det
+                pivot = rows[i][i]
+                det *= pivot
+                for k in range(i+1,d):
+                    factor = rows[k][i]/pivot
+                    if factor:
+                        for j in range(i+1,d):
+                            rows[k][j] -= factor*rows[i][j]
+            out[shape] = det
+    return out
+
+
+def central_power_checks():
+    """Keep terms with more than L rows in the signed comparison."""
+    maximum = 10
+    matched = missing = signed = comparisons = 0
+    for L in range(2,7):
+        u = [Q(L,L**j) for j in range(maximum+1)]
+        uniform = regular_specialization(u,maximum)
+        for r in range(2,L+1):
+            # Real power sums specify the complex roots without solving for them.
+            q = [x if j < r else Q(0) for j,x in enumerate(u)]
+            e = [Q(1)]
+            for j in range(1,L+1):
+                e.append(sum((-1)**(h-1)*q[h]*e[j-h] for h in range(1,j+1))/j)
+            p = q[:L+1]
+            for j in range(L+1,maximum+1):
+                p.append(sum((-1)**(h-1)*p[j-h]*e[h] for h in range(1,L+1)))
+            x = [sum(comb(j,h)*p[h]*Q(-1,L)**(j-h) for h in range(j+1))
+                 for j in range(maximum+1)]
+            check(all(x[j] == 0 for j in range(1,r)) and x[r] == -u[r])
+            actual, formal, shifted = [regular_specialization(pw,maximum) for pw in (p,q,x)]
+            norm = [Q(1)]
+            costs = [Q(0)]
+            for m in range(1,maximum+1):
+                total = tail = signed_mass = actual_mass = distance = chi = shifted_norm = Q(0)
+                cauchy = Q(0)
+                for shape in column_partitions(m):
+                    contents,f = contents_and_hooks(shape)
+                    reference = Q(f*prod(L+k for k in contents),factorial(m)*L**m)
+                    check(uniform[shape] == reference)
+                    total += f*abs(actual[shape])
+                    actual_mass += f*actual[shape]
+                    signed_mass += f*formal[shape]
+                    tail += f*abs(formal[shape]-actual[shape])
+                    signed += int(formal[shape] < 0)
+                    distance += f*abs(reference-actual[shape])
+                    multiplicities = Counter(shape)
+                    centralizer = prod(k**z*factorial(z) for k,z in multiplicities.items())
+                    cauchy += prod(x[h]**2 for h in shape)/centralizer
+                    if len(shape) > L:
+                        check(reference == actual[shape] == shifted[shape] == 0)
+                        missing += int(formal[shape] != 0)
+                    else:
+                        chi += f*(actual[shape]-reference)**2/reference
+                        shifted_norm += f*shifted[shape]**2/reference
+                        matched += 1
+                check(actual_mass == signed_mass == 1)
+                check(distance**2 <= chi)
+                check(cauchy == sum(shifted[t]**2 for t in column_partitions(m)))
+                norm.append(total)
+                costs.append(shifted_norm)
+                check(chi == sum(comb(m,j)*costs[j] for j in range(1,m+1)))
+                # Tilted alphabets agree through L, but a signed formal law can
+                # put mass on physically absent blocks. Check the exact tail cost.
+                correction = Q(0)
+                for j in range(L+1,m+1):
+                    for parts in column_partitions(j):
+                        mult = Counter(parts)
+                        z = prod(h**v*factorial(v) for h,v in mult.items())
+                        correction += Q(factorial(m),factorial(m-j)*z)*prod(
+                            abs(q[h]-p[h])*Q(2**(h-1),factorial(h)) for h in parts)
+                check(tail <= max(norm)*correction)
+                comparisons += 1
+    check(signed > 0 and missing > 0)
+    print(f"Complex alphabet: {comparisons} exact laws, {matched} occupied blocks, {missing} signed nonzero blocks beyond dimension, {signed} negative coefficients.")
+
+
+def open_cycle_checks():
+    """Contract the one-bit matrices through transfer matrices on two helper slots."""
+    def entries(swapped):
+        # Unnormalized W. Equal strings at the two terminals use a logical bit.
+        blocks = {}
+        for a,b,f,g,x,y in product(range(2),repeat=6):
+            active = a^b
+            v,w = (y,x) if active and swapped else (x,y)
+            pair = ((a,g,y),(b,g,w))
+            blocks.setdefault(pair,[]).append((2*f+x,2*f+v,(-1)**((f+g)*active)))
+        return blocks
+    blocks = [entries(t) for t in (0,1)]
+    def transfer(s,t):
+        out = [[0]*16 for _ in range(16)]
+        for label in blocks[s].keys() & blocks[t].keys():
+            for a,b,x in blocks[s][label]:
+                for c,d,y in blocks[t][label]:
+                    out[4*a+c][4*b+d] += x*y
+        return out
+    def multiply(left,right):
+        return [[sum(x*y for x,y in zip(row,col)) for col in zip(*right)] for row in left]
+    def norm_series(mat):
+        out = {}
+        power = mat
+        for j in range(1,13):
+            out[j] = Q(8**j*sum(power[k][k] for k in range(16)),32**(2*j))
+            power = multiply(power,mat)
+        return out
+    grams = {(s,t):norm_series(transfer(s,t)) for s,t in product(range(2),repeat=2)}
+    check(grams[0,1] == grams[1,0])
+    def distance(j):
+        return grams[0,0][j]+grams[1,1][j]-2*grams[0,1][j]
+    for j in range(1,13):
+        check(distance(j) == Q(4,16**j)*sum(
+            comb(j,w)*(5-Q(8,2**w)) for w in range(2,j+1,2)))
+    check((distance(2),distance(4)) == (Q(3,64),Q(45,32768)))
+    # A separate computation of the second moment after dropping the label.
+    for j in range(10):
+        bias = Q(j,20)
+        options = []
+        for t in (bias,1-bias):
+            mixtures = [Q(1)-t,t]
+            matrix = [[0]*16 for _ in range(16)]
+            for a,b in product(range(2),repeat=2):
+                block = transfer(a,b)
+                for k,l in product(range(16),repeat=2):
+                    matrix[k][l] += mixtures[a]*mixtures[b]*block[k][l]
+            options.append(sum(matrix[k][l]*matrix[l][k]
+                               for k,l in product(range(16),repeat=2)))
+        check(options[0] > options[1])
+    check(grams[0,0][2] > grams[1,1][2])
+    labels = [(Q(1,60),1)]*32 + [(Q(4,60),1)] + [(Q(2,60),-1)]*12
+    moment = lambda n:sum(sign*p**n for p,sign in labels)
+    check([moment(h) for h in range(1,5)] == [Q(1,5),0,0,Q(1,135000)])
+    mean = moment(1)
+    # Differentiate both copies of the report law by direct summation.
+    factors = []
+    for a,b in product((-1,1),repeat=2):
+        factors.append(sum(p**2*sign*(sign-mean)*(a+b) for p,sign in labels))
+    d2 = sum(v*v for v in factors)*distance(2)/4
+    d4 = moment(4)**2*distance(4)
+    check(d2 == Q(1,15000))
+    check(200**2*d2/2 == Q(4,3) and 3000**4*d4/4 == Q(3125,2048))
+    # Rational enclosure for Phi(sqrt(x)/2). Use the integrated exp(-s^2/2)
+    # series and square to remove the square root. 333/106 < pi < 355/113.
+    for x,lower in [(Q(3125,2048),73155),(Q(4,3)+Q(3125,2048),80105)]:
+        integral = lambda n:sum((-x/8)**k / (factorial(k)*(2*k+1)) for k in range(n))
+        check((Q(lower,10**5)-Q(1,2))**2 < x*integral(12)**2/(8*Q(355,113)))
+        check(x*integral(13)**2/(8*Q(333,106)) < (Q(lower+10,10**5)-Q(1,2))**2)
+    print("Bell crossover: 48 matrix powers, 10 mixed-label order tests, 45 labels, Gaussian limits 0.7316 and 0.8011.")
+
+
+def insertion_moment_tests():
+    """Exact overlap patterns, with no asymptotic pruning in the recurrence.
+
+    With m ~ L^(2-2/r), sum over ordered letters and normalize by m^(r/2).
+    Test the limits of Tr(score^p times the h-fold insertion) on the scalar
+    reference directly, without using the Jucys-Murphy inverse expansion.
+    """
+    def representative(parts):
+        total = 0
+        out = []
+        for j in parts:
+            out.extend(range(total+1,total+j))
+            out.append(total)
+            total += j
+        return tuple(out)
+    def fall(x,k):
+        return comb(x,k)*factorial(k)
+    cases = patterns = finite = 0
+    for r,maximum in [(2,8),(3,6),(4,4),(5,3)]:
+        normal = [1,1]
+        for j in range(2,maximum+1):
+            normal.append(normal[-1]+(j-1)*r*normal[-2])
+        counts = Counter({():1})
+        for p in range(1,maximum+1):
+            future = Counter()
+            for parts,count in counts.items():
+                tau = representative(parts)
+                v = len(tau)
+                for k in range(min(r,v)+1):
+                    extended = tau+tuple(range(v,v+r-k))
+                    for pos in combinations(range(r),k):
+                        fresh = iter(range(v,v+r-k))
+                        base = [None if j in pos else next(fresh) for j in range(r)]
+                        for old in permutations(range(v),k):
+                            labels = base.copy()
+                            for j,x in zip(pos,old):
+                                labels[j] = x
+                            # Compose with this cycle. Previously unseen letters
+                            # are numbered in order of first appearance.
+                            result = list(extended)
+                            for a,b in zip(labels,labels[1:]+labels[:1]):
+                                result[a] = extended[b]
+                            name = tuple(sorted(map(len,cycles(result)),reverse=True))
+                            future[name] += count
+            counts = future
+            patterns += sum(counts.values())
+            for m in (r*p,r*p+7):
+                check(sum(cnt*fall(m,sum(parts)) for parts,cnt in counts.items())
+                      == fall(m,r)**p)
+                finite += 1
+            for h in range(p+1):
+                leading = 0
+                for parts,cnt in counts.items():
+                    v = sum(parts)
+                    length = v-len(parts)
+                    # In the regular trace each inserted cycle must be the
+                    # inverse of a full r-cycle already in the product.
+                    mult = fall(parts.count(r),h)*r**h
+                    exponent = 2*(r-1)*v-r*(r-1)*p-r*length
+                    check(exponent <= 0)
+                    if exponent == 0:
+                        leading += cnt*mult
+                check(leading == r**h*fall(p,h)*normal[p-h],r,p,h,leading)
+                cases += 1
+    print(f"Gaussian insertion: {cases} exact leading moments on {patterns} patterns, {finite} finite checks.")
+
+
 def budget_checks():
     """Compare every split with dynamic programming for Theorem 46."""
     plans = totals = 0
@@ -3565,6 +3831,10 @@ def main():
     fingerprint_tests()
     extra_record_checks()
     certificate_test()
+    normalizer_test()
+    central_power_checks()
+    open_cycle_checks()
+    insertion_moment_tests()
     resistance_checks()
     skeleton_checks()
     window_checks()

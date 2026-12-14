@@ -1,5 +1,9 @@
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 from tools import submission as sub
+from tools import papers
 from tools.evidence import ROOT, readj, sha
 
 
@@ -22,6 +26,25 @@ class SubmissionFiles(unittest.TestCase):
                              bool(entry.get("claude_contribution")))
             self.assertTrue({"terms_accepted","parent_email","birth_month","birth_year",
                              "private_review","api_key"}.isdisjoint(data))
+            self.assertEqual(papers.copy_assets(entry, ROOT/"papers", False),
+                             record.get("assets", {}))
+
+    def test_published_figure_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root/"research/figure.pdf"
+            source.parent.mkdir()
+            source.write_bytes(b"first scientific figure")
+            target = root/"papers"
+            item = {"assets": {"figures/test.pdf": "research/figure.pdf"}}
+            with patch.object(papers, "ROOT", root):
+                record = papers.copy_assets(item, target)
+                self.assertEqual(record["figures/test.pdf"]["sha256"], sha(source))
+                (target/"figures/test.pdf").write_bytes(b"different scientific figure")
+                with self.assertRaisesRegex(ValueError, "Stale manuscript asset"):
+                    papers.copy_assets(item, target, False)
+                with self.assertRaisesRegex(ValueError, "Unexpected manuscript asset"):
+                    papers.copy_assets({"assets": {"../outside.pdf": "research/figure.pdf"}}, target)
 
     def test_mismatched_citations(self):
         article = (ROOT/"papers/ports.tex").read_text(encoding="utf-8")

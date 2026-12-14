@@ -10,6 +10,9 @@ if [[ ! -x "$HOME/.elan/bin/lake" ]]; then
   "$installer/elan-init" -y --default-toolchain none
 fi
 export PATH="$HOME/.elan/bin:$PATH"
+# Each ordinary checker task loads an imported environment. Bound the default
+# concurrency so a larger module set remains reproducible on memory-limited hosts.
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 lean --version | tee build/toolchain.txt
 python3 tools/evidence.py --prepare
 git rev-parse HEAD >> build/toolchain.txt

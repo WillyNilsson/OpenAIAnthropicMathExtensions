@@ -119,7 +119,9 @@ the cyclic shift costs a stretched exponential. Finally,
 \hyperref[allorders]{two mixed sources} can agree on every proper
 reduction, their global spectrum and all observations through
 any prescribed order, yet have optimal Bell fidelities approaching
-one and zero. The required local dimensions grow polynomially.
+one and zero. With one growing uncalibrated laboratory we
+\hyperref[copylaw]{derive the reliable copy exponent} from
+the first unequal operator and give a Gaussian limit.
 \end{abstract}
 
 \section{The operational question}
@@ -10131,9 +10133,10 @@ cycle list gives the same simple terms in 2,192 small graph and
 phase settings, including 1,164 blind settings. In 564 settings
 the squared coefficient sum contains additional terms. The code
 also uses rational matrices to check the second moments and
-inverse comparison in 24 calls, including phase-equivalent
-settings. There are 12 distinct matrix pairs and 14 calls
-in which the alternatives do not commute. For the graph argument
+inverse comparison in 24 calls. Rephasing vertices in earlier
+settings accounts for repeated calls. There are 12 distinct
+matrix pairs. In 14 calls the alternatives do not commute.
+For the graph argument
 it directly contracts all 21,824 lists of real Pauli outcomes
 on rings of lengths three through seven with qubit ends. It
 also enumerates 4,082 subspace choices in the assisted edge test.
@@ -10776,7 +10779,11 @@ average square of the assigned conditional means is at most
 $v$. Replacing negative rewards by zero can only increase
 the value. For a lower bound include a zero center, which
 makes that replacement exact. Thus mass at $X=0$ causes
-no problem.
+no problem. This zero is a trial center used to assign a
+symbol. Recomputing the conditional mean of that symbol can
+give a nonzero value. In a binary readout with both symbols
+occupied, an actual zero conditional mean would force the
+other conditional mean to be zero as well.
 
 After division by $v$ a nonzero center $a_j$ contributes
 through the kernel $k(\log|a_j|-U)$ under $R$, on its own
@@ -12059,6 +12066,1499 @@ fourth-order differences. The existence argument, interpretation
 of the matrix contractions, and sample bound remain written
 steps. The program checks the stated finite arithmetic.
 
+\paragraph{A bound without the high-precision centers.}
+One can obtain the headline inequalities directly from
+\eqref{movelabels}. Divide the integer units above by $2^{318}$.
+The starting nodes are $A_i=(2i-1)^2$, the new weight grows
+to $T=2^{-28}$ and the moving nodes $Y_i(s)$ obey the same
+equations, with $|Y_i-A_i|\le\sqrt i/16$. For the total mass
+$\mathcal D(s)=Ns+\sum_i L_i(A_i+Y_i(s))$ one has
+\[
+  \mathcal D'(s)=N\left(1-s\sum_i\ell_i(s;Y)/Y_i\right)
+                    =N\prod_i(1-s/Y_i).
+\]
+With the nodes frozen, the polynomial in parentheses has
+value one at zero and vanishes at all 31 nodes. Since
+$\sum_i1/Y_i\le(16/15)\sum_{i=1}^{31}1/A_i<4/3$, integration
+shows that the deficit from $NT+2\sum L_i A_i$ is between
+zero and $(4/3)NT^2/2=256/3$. The last node decreases
+because its cardinal polynomial has positive sign below
+all nodes. With $\mathcal D=\mathcal D(T)$ this gives
+\[
+ 34360099942<\mathcal D\le34360100028,\qquad
+ b_*=\frac{180830}{\mathcal D},\quad
+ p_*=\frac{3721}{\mathcal D},\quad
+ P_2^*=\frac{223884652}{\mathcal D^2}.
+\]
+The two integer sums used here are
+$\sum L_i A_i=180830$ and $\sum L_i A_i^2=111942326$.
+Using the lower bound on $\mathcal D$ in the preceding
+estimates suffices even without the centers. For instance
+with $c<21/20$ the exponent in \eqref{countbound} is less
+than $83109/10^{15}$.
+
+The two specifications agree. In these units the small
+certified box is inside the 31 larger disjoint intervals
+just used, as checked by squaring the endpoint bounds.
+Two solutions in the larger intervals would have difference
+annihilated by the matrix of columns obtained by integrating
+$(j L_i y^{j-1})_{j=2}^{32}$ along the straight segment of
+each individual coordinate, using uniform parameter on
+$[0,1]$. Its determinant is strictly positive by multilinearity.
+Every integrand is a Vandermonde determinant on ordered
+positive nodes times positive factors. Thus there is at most
+one such solution.
+
+\section{When does the first difference predict the cost of a decision?}\label{dilution}
+
+Start with any two fixed states on $C_0 E$. Add an independent,
+maximally mixed $L$-level register to $C_0$ on each preparation.
+Tell the observer the candidate states, but hide the basis of
+the \emph{whole} laboratory $C=C_0\otimes\C^L$ by one Haar
+unitary, reused on all preparations. All joint measurements on
+all systems are allowed. The extra register contains no information
+about which source was used. If the observer knows where it is,
+it can be discarded. What if the observer does not know?
+
+\begin{theorem}[Reliable observation with one growing laboratory]\label{copylaw}
+Let $r\ge2$ be the first order at which the two $C_0$-averaged
+experiments differ, before adding the register. Keep $E$ calibrated.
+The first difference after adding it is still at $r$. For any
+fixed error strictly between zero and one half, the required
+number of preparations with equal priors is
+\[
+                        \Theta\big(L^{\,2-2/r}\big).
+\]
+The lower bound holds with an absolute constant at error $1/3$
+simultaneously for all pairs, $2\le r\le L$, and arbitrary finite
+base dimensions. In fact at $m\le c L^{2-2/r}$ preparations
+the trace distance is at most
+\[
+                   C\,\frac{(C m)^{r/2}}{L^{r-1}}
+\]
+for absolute $c>0$ small enough and $C<\infty$.
+The upper constant may depend on the pair, $r$ and the error.
+\end{theorem}
+
+For example, the first differences at two, three, four and
+33 give exponents $1,4/3,3/2,64/33$, respectively. For
+$E$ trivial the criterion is just the first unequal power sum
+of two spectra. In the application to Bell extraction the two
+\emph{entire spectra agree}. The information is in the operators
+on $E$ left by the contractions. In Section~\ref{gaussianlaw}
+we give conditions under which one can compute the exact
+limiting testing error and simulate the observation in both
+directions by a classical normal observation.
+
+\subsection{The operators and the role of calibration}\label{openmoments}
+
+Let $U_\pi$ move the entry in position $i$ to position $\pi(i)$.
+For a state $\rho$ on $C_0 E$ and the cycle $\gamma=(1\,\dots\,j)$
+write
+\[
+ M_j(\rho)=\tr_{C_0^j}
+  \left[(U_{\gamma^{-1}}^{C_0}\otimes\Id)\rho^{\otimes j}\right],
+ \qquad \eta=M_1(\rho).
+\]
+We call these open moments because the $E$ registers are left
+open. For any oriented cycle on distinct slots, use the same
+operator with the slots relabeled. Cyclic relabelings preserve
+it and reversal takes the adjoint. A general permutation leaves
+a tensor product of its cycle operators. With the new register
+the factor for a $j$-cycle is $L^{1-j}M_j$. By Schur--Weyl
+duality the contractions determine the average on $C$.
+Thus $r$ in Theorem~\ref{copylaw} is precisely the first
+$j$ with unequal $M_j$. If the reductions $\eta$ differ,
+a bounded number of copies suffices. If there is no difference
+at any order the two averaged experiments always agree.
+
+Suppose also that $E$ has a persistent unknown frame drawn
+independently from a compact unitary group $G$. It might, for
+example, consist of independent unitaries at several laboratories.
+Write $g\cdot M_j=g^{\otimes j} M_j (g^*)^{\otimes j}$.
+\begin{corollary}[Alignment]\label{alignmentcost}
+For the reliable copy count use the first order $r$ at which
+there is \emph{no single} $g\in G$ aligning both lists of
+moments through $r$. The same exponent holds if this order is
+finite, including exponent zero for $r=1$. If there is no such
+order the experiments agree forever. The first difference
+between fully averaged density matrices can occur later than $r$.
+\end{corollary}
+
+\begin{proof}[The upper bound and the alignment rule]
+For an order $j$ measure the sum, over ordered distinct
+$j$-tuples of positions, of the Hermitian parts of
+$U_{\gamma^{-1}}^C\otimes Q$ on those positions. Here $Q$
+is any contraction on $E^{\otimes j}$ and the tuple orders
+the cycle and the side operator. The mean is
+\[
+               (m)_j L^{1-j}\Re\tr(Q M_j)
+\]
+with $(m)_j=m(m-1)\cdots(m-j+1)$. Conditional on a side
+frame use the corresponding rotated moment. These measurements
+do not depend on the frame at $C$.
+
+For $m\le L^2$ the variance is at most $C_j m^j$.
+Disjoint tuples have zero covariance, even after the $C$
+average, by conditioning on the frame. Two tuples sharing
+$h\ge1$ slots use $2j-h$ positions. The two cycles, in either
+orientation, give a word of $2j-2$ transpositions with connected
+union. For any word of $d$ transpositions on $v$ vertices with
+$b$ components and product $\pi$,
+\begin{equation}\label{wordmerge}
+    d+|\pi|\ge2(v-b),\qquad |\pi|=v-\#\{\text{cycles of }\pi\}.
+\end{equation}
+Indeed, every edge first joining components merges two cycles,
+and each multiplication either joins or splits. Thus the product
+has length at least $2(j-h)$. The maximally mixed register
+alone bounds its contribution by $L^{-2(j-h)}$ in absolute
+value. All other factors are contractions in a state. The
+product of the two means obeys the same bound. Summing
+$O_j(m^{2j-h})$ terms for each $h$ proves the variance claim.
+
+Use a finite basis of side matrices and their imaginary
+multiples on independent batches. At a sufficiently large
+constant times $L^{2-2/r}$, Chebyshev's inequality gives fixed
+arbitrarily small error and fixed arbitrarily good accuracy
+for all moments through $r$. For $j=1$ measure $E$ directly.
+The bounds are uniform in the side frame. The two compact orbits
+of moment lists are separated by a positive distance, so choose
+the nearer one. In the opposite direction align the lists through
+$r-1$ and then reveal the common side frame. The lower bound
+of Theorem~\ref{copylaw} applies even with that help. If every
+finite prefix can be aligned, compactness gives simultaneous
+alignment by the nested intersection property.
+\end{proof}
+
+\subsection{A common comparison on permutations}\label{permutationreference}
+
+We prove the lower bound without a path connecting the inputs.
+This is important when level sets of matrix moments have
+unknown geometry. Use the group algebra $\C[\sym_m]$ in the
+regular representation with trace $\tau$ extracting the identity
+coefficient. On side matrices use the ordinary trace. All
+trace norms below use these traces, or their tensor product.
+Given a matrix $X$ on $C^m E^m$, put
+\[
+ {\cal L}(X)=\sum_{\pi\in\sym_m}\pi\otimes
+              \tr_{C^m}[(U_{\pi^{-1}}^C\otimes\Id)X].
+\]
+This is the trace adjoint of the unital representation
+$\pi\otimes Y\mapsto U_\pi^C\otimes Y$, hence a channel.
+Its trace norm on $X$ is the trace norm of the $C$-twirl of
+$X$. Indeed that twirl lies in the image algebra by Schur--Weyl
+duality, and every contraction there lifts to a contraction by
+setting missing simple blocks to zero. This also proves the
+assertion for non-Hermitian matrices by trace duality.
+The inverse on twirled states is a channel on the occupied
+blocks. Explicitly one keeps the matrix in each block with its
+probability and restores the maximally mixed multiplicity
+space. One can send any missing blocks to a fixed state.
+In particular the argument still works at $m>\dim C$.
+
+For scalars $p=(p_1,p_2,\dots)$ let
+\[
+ W_m(p)=\sum_{\pi\in\sym_m}
+                \prod_{c\text{ cycle of }\pi} p_{|c|}\ \pi,
+ \qquad u_j=L^{1-j}.
+\]
+Here $|c|$ in a cycle subscript denotes the number of its
+positions. Elsewhere $|\pi|$ means the transposition length in
+\eqref{wordmerge}. Thus $W_m(u)=\sum_\pi L^{-|\pi|}\pi$.
+For any purification $\psi$ of $\rho$ on $C_0 E F$ set
+$R=\tr_{C_0}\ket\psi\bra\psi$ and define
+\[
+ D(\pi)=\pi\otimes U_\pi^{EF},\qquad
+ {\cal P}_\rho(Z)=\tr_{F^m}
+              [D(Z)(\Id\otimes R^{\otimes m})].
+\]
+This is a channel. The representation $D$ commutes with the
+positive weight, so one can split its square root on both sides.
+Trace preservation follows by extracting the identity coefficient.
+By a Schmidt expansion, moving a copy permutation through the
+purification transposes it. Thus the lift of the diluted experiment
+is exactly
+\begin{equation}\label{permutationlift}
+                          B_\rho={\cal P}_\rho(W_m(u)).
+\end{equation}
+In particular the coefficient of $\pi$ is $L^{-|\pi|}$
+times the open moment product. Also $W_m(u)$ itself is a
+density, by taking a maximally mixed state in the lift.
+
+Set $q_j=u_j$ for $j<r$ and $q_j=0$ otherwise. Both channels
+give the same output on $W_m(q)$ because only short cycles
+remain. This common comparison has trace one, but we have
+no reason yet to call it positive. Trace norm contraction
+and the triangle inequality give
+\begin{equation}\label{universalcomparison}
+ \tfrac12\|B_{\rho_0}-B_{\rho_1}\|_1
+             \le \|W_m(u)-W_m(q)\|_1 .
+\end{equation}
+A direct squared-norm comparison with the identity would
+also charge the many short cycles on which the states agree.
+We instead realize the short powers by complex eigenvalues.
+They are an algebraic device only.
+
+\subsection{Matching by a complex diagonal matrix}\label{complexmatch}
+
+The estimates must work even when $m$ exceeds $L$ by a growing
+factor. We use the ordinary Frobenius characteristic,
+Schur--Weyl and hook formulas \cite{sagan,symmetricfunctions}.
+Write $f^\lambda$ for the degree of the symmetric group
+representation, $s_\lambda$ for a Schur function and $p[h]$
+for the power sum variable of degree $h$. In $s_\lambda(p)$
+the power sums are set equal to the supplied numbers $p_h$.
+
+\paragraph{Step 1. Matching the first $L$ powers.}
+Truncate the following series after degree $L$ and factor
+the resulting polynomial over $\C$.
+\[
+  \exp\left(L\sum_{1\le h<r}
+                \frac{(-1)^{h-1}z^h}{h}\right)
+  \quad\longmapsto\quad
+                      \prod_{i=1}^L (1+L a_i z).
+\]
+Pad with zeros if necessary. Formal logarithms give
+$p_h=\sum_i a_i^h=q_h$ for $1\le h\le L$. All
+$|a_i|\le16/L$. Indeed the full exponential has modulus at
+least $\exp(-L/15)$ on $|z|\le1/16$, whereas the discarded
+tail there is at most $2^L(1/8)^{L+1}/(1-1/8)$ by Cauchy's
+estimate at radius $1/2$. This is strictly smaller. Put
+$A=\operatorname{diag}(a_i)$ and $X=A-\Id/L$. Then
+\[
+  \tr X^h=0\quad(1\le h<r),\qquad
+  |\tr X^h|\le L(17/L)^h .
+\]
+
+\paragraph{Step 2. Comparing finite alphabets.}
+Write $\mathcal H_j$ for the Haar twirl on $j$ copies of
+$\C^L$. For two trace-one diagonal matrices $A,A'$ with
+power sums $p,p'$ and centered versions $X,X'$, the lift
+and Cauchy--Schwarz give
+\begin{align}
+ \|W_m(p)-W_m(p')\|_1^2
+ &\le L^m\|{\cal H}_m(A^{\otimes m}-(A')^{\otimes m})\|_2^2
+                                                        \notag\\
+ &=\sum_{j=1}^m \binom{m}{j} L^j
+          \|{\cal H}_j(X^{\otimes j}-(X')^{\otimes j})\|_2^2
+                                                        \notag\\
+ &\le \sum_{j=1}^m (e m)^j
+             \sum_{\lambda\vdash j}|s_\lambda(X)-s_\lambda(X')|^2 .
+                                                        \label{alphaestimate}
+\end{align}
+Here the subscript $2$ means Hilbert--Schmidt norm. For the
+middle equality expand over the centered slots. Terms on distinct
+subsets are orthogonal since the centered factors are traceless
+even after rotation. In each Schur--Weyl block the twirl of
+the tensor power is scalar, with scalar
+$s_\lambda(X)/s_\lambda(1^L)$. The multiplier on the squared
+Schur difference is therefore
+\[
+ \frac{f^\lambda}{s_\lambda(1^L)}
+       =\frac{j!}{\prod_{(i,k)\in\lambda}(L+k-i)}
+       \le j!(e/L)^j
+       \qquad(\text{at most }L\text{ rows}).
+\]
+Each column has geometric mean at least
+$(L!)^{1/L}\ge L/e$. Missing blocks need no inverse.
+
+Take $A'=\Id/L$. By the Cauchy identity the last line of
+\eqref{alphaestimate} is bounded by
+\begin{equation}\label{expcompare}
+ \exp\left(\sum_{h\ge r}\frac{(e m)^h|\tr X^h|^2}{h}\right)-1
+ \ \le\ \exp\left(\frac{L^2 b^r}{r(1-b)}\right)-1,
+       \qquad b=\frac{289 e m}{L^2}<1 .
+\end{equation}
+All series inequalities here can first be read coefficientwise
+with nonnegative terms.
+
+\paragraph{Step 3. Powers above the matrix size.}
+For a homogeneous symmetric function $f$ of degree $n$ set
+$N(f)=\sum_{\lambda\vdash n} f^\lambda |[s_\lambda] f|$.
+For products of degrees $j,k$, induction of representations
+and nonnegative multiplicities give
+\[
+             N(fg)\le\binom{j+k}{j}N(f)N(g).
+\]
+Also $N(p[h])=2^{h-1}$, since exactly the hooks occur with
+coefficients of modulus one and dimensions $\binom{h-1}{i}$.
+Indeed their characters are the exterior powers of the
+standard representation. The alternating sum of these
+characters is the determinant of one minus that representation,
+equal to $h$ on $h$-cycles and zero otherwise.
+
+The degree $m$ term $F_{p,m}$ of
+\[
+ F_p=\exp\left(\sum_{h\ge1}p_h p[h]/h\right)
+                    =\sum_\lambda s_\lambda(p) s_\lambda
+\]
+satisfies $N(F_{p,m})=\|W_m(p)\|_1$. Indeed the central
+element acts on $\lambda$ by $m!s_\lambda(p)/f^\lambda$
+and the regular trace weights the block by $(f^\lambda)^2/m!$.
+From $F_q=F_p\exp(\sum_{h>L}(q_h-p_h)p[h]/h)$ we obtain
+\begin{align}
+ \|W_m(q)-W_m(p)\|_1
+ &\le \max_{0\le j\le m}\|W_j(p)\|_1\,(\exp D_m-1),
+                                                        \label{powertail}\\
+ D_m&=\sum_{h>L}\frac{m^h|q_h-p_h|2^{h-1}}{h\,h!}
+       \ \le\ L\sum_{h>L}\frac{(32e m/L^2)^h}{h}.        \notag
+\end{align}
+For clarity, multiply the $N$-bounds after dividing each
+degree by its factorial. The convolution with $F_p$ at degree
+$m$ then costs at most $m!/(m-j)!\le m^j$ for a correction
+of degree $j$. For the last estimate use $h!\ge(h/e)^h$,
+$h>L$ and the eigenvalue bound. The empty tensor has norm one.
+
+\begin{proof}[Conclusion of Theorem~\ref{copylaw}]
+Let $x=L^2 b^r$ and take $c$ small enough that
+$m\le c L^{2-2/r}$ gives $b\le1/2$ and $x\le1/4$.
+The bound \eqref{expcompare} gives $O(\sqrt x)$ in trace
+norm uniformly for all smaller sample sizes too.
+In \eqref{powertail}, $D_m\le 2 b^{L+1}\le 2 b^r$ when
+$r\le L$. Thus \eqref{universalcomparison} is $O(\sqrt x)$.
+Decreasing $c$ uniformly makes the distance strictly less than
+$1/3$. This completes the proof.
+\end{proof}
+
+We record two consequences for the limit experiment. For fixed
+$r$, $m=O(L^{2-2/r})$ and $z$ in a fixed complex disk, set
+\[
+         W(z)=W_m(u+z L^{1-r} e_r),
+\]
+where $e_r$ changes just the power sum of order $r$.
+Then
+\begin{equation}\label{radiusestimate}
+ \sup_{|z|\le R_0}\|W(z)\|_1=O(1),\qquad
+             \|W(-1)-W_m(q)\|_1=o(1).
+\end{equation}
+For the first assertion keep all orders in the exponential
+of Step 1, replacing the multiplier one at order $r$ by $1+z$.
+The other coefficients are those of $L\log(1+w)$,
+using $w$ as the polynomial variable. On $|w|=1/2$ the
+modulus is at most $\exp(C_{R_0} L)$. On a sufficiently
+small fixed disk $|w|\le d_{R_0}$ the modulus is at least
+$\exp(-L)$ and the tail bound
+$\exp(C_{R_0}L)(2d_{R_0})^{L+1}/(1-2d_{R_0})$ is smaller.
+Thus Steps 2 and 3 still apply with a fixed larger constant
+in the bound on $|a_i|L$. The exponent is bounded, and the
+tail in \eqref{powertail} tends to zero.
+
+For $W(-1)$ and $W_m(q)$ the two centered alphabets so
+obtained agree in powers through $r$. Character orthogonality
+rewrites the inner sum of \eqref{alphaestimate} as
+\[
+       \sum_{\nu\vdash j}\frac1{z_\nu}
+       \left|\prod_{h\in\nu}\tr X^h-
+                       \prod_{h\in\nu}\tr (X')^h\right|^2 ,
+ \qquad z_\nu=\prod_{k\ge1} k^{m_k(\nu)}m_k(\nu)!,
+\]
+where $m_k(\nu)$ is the multiplicity of the part $k$.
+Only partitions with a part above $r$ contribute. Bound the
+square by twice the sum of squares. In each exponential series
+the part of the exponent from $h>r$ is
+$O(L^2(m/L^2)^{r+1})=o(1)$ and the full exponent is bounded.
+This proves the second assertion.
+
+\subsection{Three levels of access to the same Bell sources}\label{threeaccess}
+
+Fix the pair of Theorem~\ref{allorders}, put $r=k+1$, and
+append $\Id/L$ to the first helper on every preparation.
+This preserves all proper reductions as equalities between
+the sources, the common global spectrum and both optimal
+fidelities. Locally preparing or discarding this register is
+free. The rates have the same invariance. Compare three ways
+of concealing the bases, using independent persistent frames
+on the displayed factors and at the other laboratories.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+Factors of the first helper that have separate frames
+ & First difference & Reliable copies\\
+\midrule
+All registers in one frame & $r$ & $\Theta(L^{2-2/r})$\\
+Label separate, record mixed with the added register
+ & $4$ & $\Theta(L)$\\
+Added register separate, label mixed with the record
+ & $r$ & $\Theta(1)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A separate frame still hides the basis of its factor.
+In the first row Proposition~\ref{powercriterion} gives
+equality of open moments through $r-1$. The order $r$
+witness survives all the other averages and dilution multiplies
+it by $L^{1-r}$. This proves the claimed exponent by
+Theorem~\ref{copylaw} and the variance calculation. In the
+last row one can simply discard the added register. Its state
+is independent of everything else.
+
+For the middle row, the first-difference argument in
+Section~\ref{partlabels} is unchanged since every record
+permutation acquires the same nonzero factor in both hypotheses.
+For a lower bound reveal all frames except that on the
+record times the extra register. The reductions on the
+remaining systems, including the label, agree. Apply
+Theorem~\ref{copylaw} with two as the first possible order,
+using \eqref{universalcomparison} if necessary. To see the
+matching upper bound, discard the label. This leaves
+\[
+              W(t)=(1-t)W_0+tW_1
+    \quad\text{against}\quad W(1-t),\qquad t=b_*<1/2.
+\]
+We show that the Hilbert--Schmidt norms of the two open
+second moments differ. Thus no change of side frame can align
+them, and Corollary~\ref{alignmentcost} gives the upper bound.
+
+In the transposition contraction on the record at $C$, the
+two differences at the terminals must both equal the same
+$u$ by the flags and injectivity of $H^{\mathsf T}$. Put
+$w=|H^{\mathsf T}u|$. In each such matrix entry, up to common
+scalar factors and the same operators on the flags and inactive
+systems at $D$, the active data operator at $D$ is
+\begin{equation}\label{secondcore}
+    \big[2^w(1-t)^2+2t(1-t)\big]\Id + t^2 F_w ,
+\end{equation}
+where $F_w$ swaps the two active $w$-qubit systems. In one
+active coordinate, tracing the two $C$ data qubits with the
+transposition gives $2\Id$ for two identities, $\Id$ for
+one swap, and the data swap at $D$ for two swaps. Multiply
+over active coordinates before averaging the two types.
+The normalized trace of $F_w$ is $2^{-w}$. Consequently
+the normalized squared Hilbert--Schmidt norm in
+\eqref{secondcore} minus that at $1-t$ is
+\[
+ ((1-t)^4-t^4)(4^w-1)
+   +4t(1-t)((1-t)^2-t^2)(2^w-2^{-w}).
+\]
+This is positive for $w>0$ and zero otherwise. The terminal
+matrix units are orthogonal and some $w>0$ occurs. In
+particular, writing $M_j^a$ for the open record contraction
+of $W_a$, we have
+$\|M_2^0\|_2^2>\|M_2^1\|_2^2$. The scalar fourth-order
+difference and the second-order alignment obstruction are
+consistent. Squaring the norm of an open two-copy contraction
+uses four copies.
+
+\paragraph{One family with a growing order.}
+Fix the terminal size, choosing it large enough for any
+desired fixed separation below one between the fidelities.
+Take $r=\lceil 2\log L\rceil$ for $L$ large and the real
+labels of Section~\ref{arbitraryblind}. For an absolute
+$c_0>0$ small enough, even at $\lfloor c_0 L^2\rfloor$
+the distance in the first row tends to zero. Indeed
+$L^2(289e c_0)^r\to0$ and the tail in
+\eqref{powertail} also vanishes. The total dimension $N$
+of the growing laboratory satisfies $N=O(L\log^3 L)$.
+Thus along this sequence reliable estimation of known-source
+fidelity to an error less than half the gap needs at least
+order $N^2/(\log N)^6$ copies. All other dimensions are
+fixed. This is a lower bound in the observation model.
+The constants in the fixed-order upper bound need not be
+uniform when the order grows.
+
+\section{The limiting observation is a Gaussian shift}\label{gaussianlaw}
+
+The first unmatched operator can determine more than an
+exponent. At the transition scale we can sometimes replace
+\emph{any} collective decision by a decision on one noisy
+matrix. We prove both directions of this replacement and
+specify when the noise is classical.
+
+\subsection{Statement and normalization}
+
+Use a fixed nonempty compact family of states $\rho_i$ on
+fixed finite spaces, all sharing $M_j$ for $j<r$, where
+$r\ge2$ is fixed. Initially only $C$ has an unknown basis.
+Restrict $E$ to the support of the common $\eta$, which
+loses nothing by positivity. Write $\eta_j=\eta^{\otimes j}$.
+Assume
+\begin{equation}\label{flatcondition}
+           [M_r(\rho_i),\eta_r]=0\quad\text{for all }i.
+\end{equation}
+This holds for a flat side reduction on its support, including
+the Bell pair of sources in the first row above. No commutation
+of distinct $M_r$'s is required. Put
+\[
+ T_i=M_r(\rho_i)\eta_r^{-1},\qquad
+ \langle T_i,T_j\rangle=\tr(T_i^* T_j\eta_r),\qquad
+ V=\Span_{\mathbb R}\{T_i\}.
+\]
+The inner product is real by reversing the cycle, using
+\eqref{flatcondition} and cyclicity. Use its norm on $V$.
+The letter $i$ here indexes a source, not a classical label.
+
+\begin{theorem}[Two-way normal approximation]\label{normalexperiment}
+Suppose $m,L\to\infty$ and
+\[
+             \frac{m}{L^{2-2/r}}\ \longrightarrow\ c
+                  \ \in [0,\infty),\qquad
+                        a=\sqrt{c^r/r}.
+\]
+The observation is asymptotically equivalent to seeing
+\[
+                       Y=aT_i+Z,\qquad Z\sim N(0,I_V).
+\]
+There are measurements followed by classical randomization
+giving the Gaussian laws up to vanishing total variation
+error, and preparations from $Y$ giving the averaged states
+up to vanishing trace distance. Both errors are uniform in
+$i$ and neither procedure uses the unknown index.
+
+In particular, with $\Phi_{\rm N}$ the standard normal
+distribution function, the limiting trace distance of two
+candidates is
+\begin{equation}\label{gdist}
+             2\Phi_{\rm N}\big(a\|T_1-T_0\|/2\big)-1 .
+\end{equation}
+The optimal limiting equal-prior success probability is
+$\Phi_{\rm N}(a\|T_1-T_0\|/2)$.
+\end{theorem}
+
+For two spectra $p,p'$ first differing at power $r$, the
+norm in \eqref{gdist} is $|\sum_j p_j^r-\sum_j(p'_j)^r|$.
+For the labeled Bell sources it is
+\[
+       |s_r|\,\|(M_r^0-M_r^1)\eta_r^{-1/2}\|_2 .
+\]
+Here the side consists of both terminals and the second helper,
+and the scalar $s_r$ is the signed label power sum. In
+\eqref{codedomega} the common side reduction is flat on the
+span of the equal terminal strings tensored with the entire
+second helper. These formulas follow directly by doing the
+label sum in one cycle. The first helper's alphabet, the
+operational fidelity and the noise in the decision problem
+enter in distinct places.
+
+\subsection{Cycle statistics and their joint moments}\label{cyclestat}
+
+In the regular algebra with side matrices, write $\operatorname{Tr}$
+for the product trace and $\E_B P=\operatorname{Tr}(P B)$.
+For $T\in V$ define the self-adjoint statistic
+\begin{equation}\label{opscore}
+     K(T)=n_r^{-1/2}\sum_{\gamma}
+                    \gamma\otimes T_\gamma,\qquad
+     n_j=\frac{(m)_j}{j},\qquad a_m=\frac{\sqrt{n_r}}{L^{r-1}} .
+\end{equation}
+The sum runs over the $n_r$ distinct oriented $r$-cycles,
+once each. The side matrix $T_\gamma$ is obtained by
+relabeling the slots of $T$, with identity on the others.
+The choices of starting letter agree by cyclic symmetry, and
+$T_{\gamma^{-1}}=T_\gamma^*$. Put $B_i=B_{\rho_i}$.
+Directly from \eqref{permutationlift},
+\[
+          \E_{B_i} K(T)=a_m\langle T,T_i\rangle .
+\]
+
+\begin{lemma}\label{cycleclt}
+Every fixed ordered joint moment of the $K(T)$ under $B_i$
+converges to that of $\langle T,Y\rangle$ under the normal
+law of Theorem~\ref{normalexperiment}. Convergence holds also
+along converging sequences of sources and scores.
+\end{lemma}
+
+\begin{proof}
+Expand a word of fixed length in the cycle sums. Group its
+cycles into connected components by intersecting supports.
+The trace factors for disjoint components. For a component
+of $b$ cycles on $v$ letters, write $\pi$ for their ordered
+product. Including the choices of symbols, its order is at most
+\[
+                   O\big(m^{v-br/2}L^{-|\pi|}\big).
+\]
+Indeed there are only finitely many equality patterns and
+the side operators are bounded. By \eqref{wordmerge},
+$|\pi|\ge2(v-br/2)+b-2$. Since $m/L^2\to0$, a component
+with $b\ge3$ vanishes. For $v<br/2$ use just $|\pi|\ge0$.
+A pair can survive only with $v=r$ and $\pi=1$, hence with
+inverse cycles. Each such pair gives the inner product in $V$.
+A singleton gives the mean displayed above. For finitely many
+components, restricting their symbol sets to be disjoint
+multiplies the independent counts by $1+O(1/m)$. The surviving
+sum over singles and pairs is the Gaussian moment formula.
+All bounds are uniform on the stated compact sets.
+\end{proof}
+
+This proves attainability of the binary curve by measuring
+$K(T_1-T_0)$ and using the midpoint between its means when
+the difference is nonzero. A central limit theorem alone
+does not exclude extra information in other measurements.
+For that we will prove a trace norm approximation to an
+entire likelihood comparison.
+
+\subsection{Inserting disjoint cycles}\label{wickinsertions}
+
+Let $W_{\bar S}$ denote the sum in $W_m(u)$ over permutations
+fixing the specified slots $S$ pointwise. With $\rho_i$
+fixed define
+\[
+ J_h=n_r^{-h/2}
+ \sum_{\gamma_1,\ldots,\gamma_h\ {\rm disjoint}}
+  \left(\prod_{\ell=1}^h\gamma_\ell\otimes T_{i,\gamma_\ell}\right)
+              {\cal P}_{\rho_i}(W_{\bar S}),\qquad J_0=B_i .
+\]
+The cycles are ordered and $S$ is the union of their supports.
+The notation in parentheses means the product of the $h$
+tensor-product operators. Each fixed slot of
+$\mathcal P_{\rho_i}(W_{\bar S})$ carries a separate factor
+$\eta$. Marking $h$ cycles in the coefficients of $W(z)$
+therefore gives the exact identity
+\begin{equation}\label{markedcoefficient}
+      [z^h]\mathcal P_{\rho_i}(W(z))=\frac{a_m^h}{h!}J_h .
+\end{equation}
+Use the Hermite polynomials defined by
+$\exp(tx-vt^2/2)=\sum_{h\ge0}H_h(x;v)t^h/h!$.
+
+\begin{lemma}[Trace norm replacement]\label{wicklemma}
+For each fixed $h$, setting $v_i=\|T_i\|^2$,
+\[
+  \left\|J_h-H_h\big(K(T_i)-a v_i;v_i\big) B_i\right\|_1\longrightarrow0 .
+\]
+The convergence is uniform on the given compact family.
+\end{lemma}
+
+\begin{proof}
+For $h>0$ first work before the trace over $F$, in the state
+\[
+            \Omega=D(W_m(u))(\Id\otimes R^{\otimes m}).
+\]
+We suppress identity factors on $F$ in the scores and write
+$R_m=\Id\otimes R^{\otimes m}$. We need an approximation to
+the subgroup sum that is valid even when $W_m(u)$ has a kernel.
+
+\paragraph{Finite inverse expansion.}
+Order the slots with $S$ last, using their natural order
+within each part. In this order put
+\[
+ A_j=\sum_{i\text{ before }j}D((ij)),\qquad
+        U_S=\prod_{j\in S}(1+A_j/L)-1.
+\]
+By the Jucys--Murphy product formula \cite{jucys},
+$D(W_m(u))=(1+U_S)D(W_{\bar S})$. The factors are commuting
+self-adjoint matrices. The product formula also follows by
+inserting each new symbol either as a fixed point or next to
+a previous symbol in its cycle. The sum of transpositions
+to a new symbol commutes with the entire subgroup on earlier
+symbols, giving the commutation assertion. For a fixed integer
+$H>hr(r-1)$ put
+\[
+ Q_S=\sum_{l=0}^{H-1}(-U_S)^l,\qquad
+ D(W_{\bar S})=Q_S D(W_m(u))+(-U_S)^H D(W_{\bar S}).
+\]
+This polynomial identity involves no actual inverse.
+
+In the positive state $\Omega_{\bar S}=D(W_{\bar S})R_m$
+we have
+\begin{equation}\label{jmerror}
+         \operatorname{Tr}(U_S^{2H}\Omega_{\bar S})
+                              = O((m/L^2)^H).
+\end{equation}
+A monomial of $U_S$ has between one and $|S|$ transpositions,
+each touching $S$, with a factor $1/L$ for each transposition.
+A word in the power $2H$ has length $d\ge2H$. With $w$ new
+symbols outside $S$, $v$ used vertices and $b$ components,
+$v-b\ge w$. For product $\pi$ the regular trace either
+vanishes or supplies the extra $L^{-|\pi|}$, and
+$d+|\pi|\ge2\max(H,w)$ by \eqref{wordmerge}. There are
+$O(m^w)$ words for each $w$ since $h,r,H$ are fixed.
+This proves \eqref{jmerror} using $1\le m\le L^2$.
+Trace Cauchy--Schwarz now bounds the remainder after multiplying
+by $R_m$ by $O((\sqrt m/L)^H)$ in trace norm for each fixed
+tuple. The normalized sum costs $O(m^{hr/2})$, and
+$m^{hr/2}(\sqrt m/L)^H=o(1)$ by the choice of $H$.
+
+\paragraph{The polynomial multiplying the state.}
+Let $P_h$ be the sum defining $J_h$ with its last factor
+replaced by $Q_S$, before tracing out $F$. Thus
+$J_h=\tr_{F^m}(P_h\Omega)+o_1(1)$, where $o_1(1)$ denotes
+vanishing trace norm. It suffices to approximate $P_h$ by
+the stated Hermite polynomial in the norm
+$\|Z\|_\Omega^2=\operatorname{Tr}(Z^* Z\Omega)$, since
+$\|Z\Omega\|_1\le\|Z\|_\Omega$ and partial trace contracts
+trace norm.
+
+Expand any fixed word in the scores, $P_h$ and $P_h^*$.
+Call the original $r$-cycles the marked cycles. Draw an edge
+for every extra transposition as well as a spanning tree of
+transpositions representing each marked cycle. Every component
+contains a marked cycle. If it contains $b$ marked cycles, $t$
+extra transpositions and $v$ letters with permutation product
+$\pi$, the estimate in Lemma~\ref{cycleclt} becomes
+\[
+ O(m^{v-br/2}L^{-t-|\pi|}),\qquad
+                 t+|\pi|\ge 2(v-br/2)+b-2 .
+\]
+Indeed $\Omega$ supplies $L^{-|\pi|}$ and a unitary on the
+purifying side, while $Q_S$ supplies $L^{-t}$. The normalized
+side trace stays bounded. Thus all components with three or
+more marked cycles vanish. A surviving pair must still have
+$v=r$, $t=0$ and inverse cycles. It gives the same covariance.
+Two cycles from the same $P_h$ or $P_h^*$ cannot pair, since
+they have disjoint supports.
+
+\paragraph{Cancellation of isolated insertions.}
+For a singleton only $v=r$ and $t+|\pi|=r-1$ can contribute.
+A score on its own still gives its mean. A singleton from
+$P_h$ or its adjoint instead gives zero after summation.
+Here are the coefficient details. On surviving terms the
+extra transpositions in one block are internal to its
+isolated marked cycles. Each transposition touches a slot of
+the block, and touching a paired cycle or joining two cycles
+would violate the preceding conditions. Keep only the internal
+transpositions on the isolated cycles in the product for
+$1+U_S$. The result factors over those cycles into the ordinary
+products on their own $r$ letters with the inherited orders.
+Through total degree $h(r-1)<H$ in $z=1/L$, $Q_S$ on those
+words gives the corresponding product of formal inverses.
+
+For one such cycle $\gamma$, abbreviate
+$W_r[z]=\sum_{\pi\in\sym_r}z^{|\pi|}\pi$. If an internal
+word gives $\beta$, its side permutation followed by the
+one selected by the regular trace is
+$U_\beta U_{(\gamma\beta)^{-1}}=U_{\gamma^{-1}}$.
+It is independent of the word. For the adjoint use cyclicity
+and commutation of $R^{\otimes r}$ with permutations, or
+take the conjugate of the isolated trace. Thus the scalar
+coefficient to sum is precisely
+\[
+        [z^{r-1}]\tau\big(\gamma W_r[z]^{-1}W_r[z]\big)=0 .
+\]
+No convergence of an infinite inverse is used. At the orders
+in question disjoint choices of letters give the same leading
+normalization as in Lemma~\ref{cycleclt}.
+
+We have obtained the Gaussian pairing formula with all singles
+and internal pairs forbidden within each $P_h$ or $P_h^*$
+block. This is exactly the joint moment formula for
+$H_h(X-a v_i;v_i)$ with $X$ the limiting score for $T_i$.
+Indeed multiplying the Gaussian exponential generating function
+by $\exp(-a v_i t-v_i t^2/2)$ for each such block deletes
+those terms. Apply the formula to the squared $\Omega$-norm
+of the difference. Its limit is zero. The same proof along
+every convergent sequence gives uniformity by compactness.
+\end{proof}
+
+\subsection{From moments to simulation of every measurement}\label{normalchannels}
+
+\begin{proof}[Proof of Theorem~\ref{normalexperiment}]
+If $c=0$, \eqref{universalcomparison} and Theorem~\ref{copylaw}
+allow a common state and a common normal law, so suppose $c>0$.
+Put $B=\mathcal P_{\rho_i}(W_m(q))$, independent of $i$.
+The key point is that we can approximate this initially signed
+reference from each actual density $B_i$.
+
+\paragraph{Recovering the likelihood.}
+For a scalar $x$ put
+$f_i(x)=\exp(-a x+a^2 v_i/2)$ and $K_i=K(T_i)$.
+We claim
+\begin{equation}\label{likelihoodcut}
+ \lim_{D\to\infty}\limsup_{L\to\infty}
+      \sup_i\|B-\min(f_i(K_i),D) B_i\|_1=0.
+\end{equation}
+By \eqref{radiusestimate}, Taylor expansion of
+$\mathcal P_{\rho_i}(W(z))$ at zero through degree $k$,
+evaluated at $-1$, has error $O(2^{-k})+o(1)$ relative to
+$B$. This follows by Cauchy's estimate on the circle of
+radius two. By \eqref{markedcoefficient} and
+Lemma~\ref{wicklemma} each fixed truncation can be replaced
+by the corresponding Hermite sum times $B_i$. The Hermite
+sum tends to $f_i$ in squared mean for $N(a v_i,v_i)$.
+Indeed its squared tail norm is
+$\sum_{h>k}(a^2v_i)^h/h!$. For fixed $k,D$ the squared
+difference of the polynomial and the clipped function has
+convergent expectation by Lemma~\ref{cycleclt} and uniform
+integrability from higher moments. Trace Cauchy--Schwarz,
+then sending $D$ and $k$ to infinity, gives
+\eqref{likelihoodcut}. The bounds are uniform by boundedness
+of $v_i$ and the subsequence assertion of Lemma~\ref{cycleclt}.
+
+\paragraph{Positivity and commutation.}
+Write $g=1/(1+f_i(K_i))$. Multiplying \eqref{likelihoodcut}
+on the left by $g$ gives
+\[
+                     gB=(1-g)B_i+o_1(1).
+\]
+Indeed $g f_i(K_i)$ is bounded and the clipped-off part
+after multiplication has vanishing squared mean. Taking
+adjoints shows $[g,B+B_i]=o_1(1)$. Since
+$B=(1-g)(B+B_i)+o_1(1)$, both $B$ and $B_i$ commute with
+$g$ up to $o_1(1)$. Their trace norms are bounded. Polynomial
+approximation on $[0,1]$ extends this to every continuous
+function of $K_i$ with limits at both infinities, including
+the square root of the clipped likelihood. Thus the product
+on the right of \eqref{likelihoodcut} can be replaced by
+the positive sandwich with those square roots for each fixed
+$D$. It follows that the trace of the negative part of $B$
+is $o(1)$. Normalize the positive part to obtain a state
+$B_*$ with $\|B-B_*\|_1=o(1)$.
+
+Conversely, put $l_{i,A}(x)=\min(A,1/f_i(x))$. Then
+\begin{equation}\label{likelihoodback}
+ \lim_{A\to\infty}\limsup_{L\to\infty}
+      \sup_i\|B_i-l_{i,A}(K_i) B_*\|_1=0 .
+\end{equation}
+For fixed $A$ use \eqref{likelihoodcut} with $D\to\infty$
+and the bounded product $l_{i,A} f_i=\min(1,A f_i)$.
+The residual under $B_i$ tends to zero as $A\to\infty$
+by the same squared-mean argument. These arguments also
+give commutation in trace norm of $B_*$ with each bounded
+continuous function of each $K_i$ having limits at infinity.
+
+\paragraph{Joint bounded functions.}
+Under $B_*$, products of bounded continuous functions of
+the scores, in any fixed order, converge in expectation to
+the corresponding functions of $\langle T,Z\rangle$. Under
+$B_i$ use $Y$ instead of $Z$. Here are details of the
+noncommutative approximation involved. For $B_i$ replace
+the rightmost bounded factor by a polynomial accurate in
+the limiting Gaussian squared mean. All factors to its left
+are bounded. At each subsequent step the norm for replacing
+the next factor, with polynomial suffix $P$, is the squared
+mean for the finite positive measure
+\[
+          S\longmapsto
+           \operatorname{Tr}\big(P^*\mathbf1_S(K(T))P B_i\big).
+\]
+Its moments converge by Lemma~\ref{cycleclt} to those of a
+Gaussian coordinate weighted by the squared modulus of
+the corresponding Gaussian polynomial. This measure has
+exponential moments of all orders, so is determinate and
+polynomials are dense in its $L^2$. For the density assertion
+an orthogonal function gives a signed measure whose Fourier
+transform is analytic with all derivatives zero at zero.
+Moment convergence therefore gives weak convergence and
+controls the squared polynomial tails by higher moments.
+This proves the assertion by successive approximation.
+It also permits indicators of intervals whose endpoints
+have zero limiting mass.
+
+For $B_*$ insert the clipped likelihood in
+\eqref{likelihoodcut} as the last bounded factor, using any
+one member of the family. Letting $D\to\infty$ tilts the
+normal law back to mean zero. The same argument applies to
+continuously varying bounded score functions on compact
+parameter sets by taking convergent subsequences, with fixed
+partitions chosen on nondegenerate basis coordinates.
+
+\paragraph{A pair of channels.}
+Choose a basis of $V$ from the $T_i$'s and partition the
+coordinates $\langle T_j,Z\rangle$ into finitely many
+intervals, including outer tails. These coordinates need
+not be orthonormal. Write $\gamma$ for the standard normal
+measure on $V$, and $D$ for a rectangular cell. Perform the
+spectral measurements of the basis scores sequentially,
+recording only their intervals. Write $P_D$ for the product
+of their interval projections in application order, so the
+effect is $E_D=P_D^*P_D$. The preceding convergence gives
+the correct limiting cell probabilities under every source.
+For a nonempty cell output a fresh sample from
+$\gamma(\,\cdot\,|D)$. The limiting density on that cell
+relative to $\gamma$ is the cell average of
+\[
+            l_i(y)=\exp\big(a\langle T_i,y\rangle-a^2v_i/2\big).
+\]
+These averages approach $l_i$ uniformly in $i$ in $L^2(\gamma)$
+as the box grows and the mesh tends to zero. This follows
+from the common exponential bound and uniform continuity
+on each compact box. This gives the forward channel.
+
+For the reverse channel, given $y\in D$, prepare the state
+proportional to $P_D B_* P_D^*$, with an arbitrary fallback
+on null cells. Each basis projection commutes with $B_*$
+up to vanishing trace norm by continuous approximation at
+its endpoints and trace Cauchy--Schwarz. For a fixed partition,
+\[
+              P_D B_* P_D^*= E_D B_*+o_1(1).
+\]
+To see this, move $B_*$ to the right, and use the joint
+bounded-function limit on the squared difference of the
+two ordered products $P_D P_D^*$ and $P_D^*P_D$. They
+coincide for commuting indicators. The normalizer tends
+to $\gamma(D)$. Therefore the output on the shifted law
+is, up to $o_1(1)$, the sum of $E_D B_*$ times the cell
+averages of $l_i$. Its distance in trace norm from
+$l_{i,A}(K_i) B_*$ has limit superior bounded by the
+$L^2(\gamma)$ error of those averages against the clipped
+likelihood. This is again the joint bounded-function limit
+and trace Cauchy--Schwarz. Now use \eqref{likelihoodback}.
+Choosing the partitions increasingly fine sufficiently
+slowly gives the two channels. All comparisons are uniform
+by compactness. Compose with the physical channels in
+Section~\ref{permutationreference}.
+
+Contraction of distance in both directions proves the
+binary formula, since the likelihood boundary for the two
+normal laws is the perpendicular bisector of their means.
+\end{proof}
+
+\subsection{Which side frames survive at threshold?}\label{coset}
+
+\begin{corollary}[Residual uncertainty]\label{residualgroup}
+Let the side have the compact frame group $G$ of
+Corollary~\ref{alignmentcost}. Choose representatives with
+common moments through $r-1$, assume \eqref{flatcondition},
+and put
+\[
+       H=\{g\in G:g\cdot M_j=M_j\ (1\le j<r)\}.
+\]
+In the setting of Theorem~\ref{normalexperiment} with $c>0$,
+the equivalent observation is now
+\[
+                 a(h\cdot T_i)+Z,\qquad h\sim{\rm Haar}(H)
+\]
+with $h$ unobserved, independent of $Z$. Use the span of
+the $H$-orbits in defining $V$. Binary error is determined
+by the two Gaussian \emph{mixtures}. One cannot simply put
+the distance between the closest orbit points into
+\eqref{gdist}.
+\end{corollary}
+
+\begin{proof}
+For preparation, apply Theorem~\ref{normalexperiment} to
+the compact enlarged family indexed by $(i,h)$. After preparing
+the state, rotate the side by an independent Haar element
+of $G$. This gives the desired experiment up to vanishing error.
+
+In the measurement direction reserve $o(m)$ copies,
+growing faster than $L^{2-2/(r-1)}$, for estimation of the
+common lower moments in the actual side frame. Such a choice
+exists since $r$ is fixed. The variance proof in
+Section~\ref{openmoments} gives uniformly consistent estimates.
+The map $gH\mapsto (g\cdot M_j)_{j<r}$ is a continuous
+injection from a compact space and hence a homeomorphism
+onto its image. Use an increasingly fine finite net and
+choose a closest list, obtaining a representative $\hat g$.
+After correction by $\hat g^{-1}$ the residual rotation is
+within a distance tending to zero in probability of $H$.
+Randomize further on the left by an independent Haar element
+of $H$. This removes any bias along $H$ induced by estimation.
+
+The reserved and remaining observations are independent
+conditional on the frames. The first measurements are
+invariant under the frame at $C$, so that frame remains
+Haar. Use the fixed-partition score measurements on the
+remaining copies, extending the side scores by zero off
+the support used to define them. Along any sequence of
+residual rotations converging to $h\in H$, the proof of
+Lemma~\ref{cycleclt} gives the same moments as for the exact
+rotation $h$. Indeed only the one-copy side reduction and
+the order $r$ operator enter the surviving components, and
+both converge. The bounded-function argument under the
+actual state applies without any rate of approach of
+$\hat g$. Compactness, averaging the extra random rotation
+and then refining the partition give the forward channel.
+\end{proof}
+
+The stabilizer can matter even for two candidates. Suppose
+it rotates two equal-length opposite means into each other.
+The mixtures agree although the two chosen representatives
+give different means. More generally, convolving a probability
+measure with a nondegenerate Gaussian preserves distinctness
+of measures by Fourier transformation. Disjoint compact
+orbits at order $r$ therefore give distinct limiting laws for
+every $c>0$.
+
+\section{How many copies can one noisy bit replace?}\label{weakbit}
+
+We return to the same fixed labeled Bell sources with
+$r=k+1\ge4$, now always mixing the added $L$ levels with
+the whole first helper. Set $\sigma_i=1$ on $S$, $-1$ on
+$B'$, and $z_i=\sigma_i-\sum_jp_j\sigma_j$. Supply the
+observer, on each preparation, with a calibrated classical
+bit $b\in\{-1,1\}$ with
+\[
+            \Pr(b\mid i)=(1+b\epsilon z_i)/2,
+             \qquad 0\le\epsilon\le1/4 .
+\]
+This is the same readout channel for both candidates. The
+bit is fair under each and the observer need not be told
+the label. It is an observation aid only. No added resource
+enters the conversion protocol.
+
+\begin{theorem}[A continuous tradeoff]\label{exchangebit}
+For any nonzero $\epsilon$ the first difference with all
+laboratories uncalibrated is at four copies. Uniformly for
+$\epsilon$ allowed to depend on $L$, the reliable count for
+fixed error in $(0,1/2)$ is
+\begin{equation}\label{weakcount}
+       \Theta\left(\min\left\{L^{2-2/r},\,L/\epsilon\right\}\right),
+       \qquad L/0=\infty .
+\end{equation}
+The count holds both with the other laboratories calibrated
+and with their independent bases unknown.
+\end{theorem}
+
+For example, $\epsilon=L^{-\alpha}$ with $0<\alpha<1-2/r$
+eventually gives exponent $1+\alpha$. Beyond that interval the
+bit ceases to improve the exponent even though a four-copy
+difference persists. Its single-copy distribution gives no
+clue in either regime.
+
+\begin{proof}[Visibility and upper bound]
+Condition on the bit being $+1$. The label probabilities
+are $p_i(1+\epsilon z_i)$. Put $x,y$ equal to the sums of
+their squares over $S,B'$ respectively. The open second
+moments before dilution are
+\[
+              x M_2^0+y M_2^1,\qquad
+              y M_2^0+x M_2^1 .
+\]
+The two sums at $\epsilon=0$ coincide and are positive.
+The two constant values of $z_i$ differ by two, so $x-y$
+is bounded above and below by positive multiples of
+$\epsilon$, and $x+y$ is bounded below. The squared
+Hilbert--Schmidt norm difference is
+\[
+           (x^2-y^2)\big(\|M_2^0\|_2^2-\|M_2^1\|_2^2\big),
+\]
+strictly positive by \eqref{secondcore}. Squaring the norm
+is a four-copy invariant, also after the factor $L^{-2}$.
+Conditioning on four plus bits costs only a constant factor.
+Through three copies the fixed-label argument in
+Section~\ref{partlabels} still applies. The label constraint
+within a helper cycle is common to the sources, and the same
+is true of every fixed bit probability. This proves first
+visibility at four with all laboratory frames unknown.
+
+For reliable decisions, estimate the conditional open
+second moment to error a sufficiently small multiple of
+$\epsilon$ in any fixed basis, then compare its norm. The
+order-two variance bound gives $O(L/\epsilon)$ copies
+when this cost is the smaller one. Equivalently include
+the bit projections in the side scores and divide by the
+known conditioning probability. No samples need be discarded.
+One can also ignore the bit and use the order $r$ test.
+\end{proof}
+
+\subsection{A bound on movement along a path}\label{biasmotion}
+
+For the converse it is essential to retain the factor
+$\epsilon$ when $m$ is much larger than $L$. The following
+estimate also gives a way to handle other weak side observations.
+
+\begin{lemma}\label{movement}
+Let $\rho_s$ be a differentiable family with normalized
+purification $\psi_s$ on $C_0 E F$ satisfying
+$\dot\psi_s=(\Id\otimes K_s)\psi_s$ for an operator on $EF$.
+Dilute and average at $C$ as before. In the derivative of
+the lifted state $B_s$, retain only the differentiated slots
+belonging to cycles of length at least $j\ge2$ in each
+permutation coefficient. Call the resulting operator $D_j$.
+For fixed $r\ge j$ and $1\le m\le C L^{2-2/r}$,
+\[
+           \|D_j\|_1\le C_{r,C}\|\dot\psi_s\|\,
+                             m^{j/2}L^{1-j}.
+\]
+In particular $D_j=\dot B_s$ if the moments below $j$ are
+constant on the path.
+\end{lemma}
+
+\begin{proof}
+Suppress $s$. Differentiation on the ket at marked slot
+$i_1$ multiplies the coefficient before the trace over $F$
+by $K_{i_1}$ on the left. The bra terms sum to the adjoint
+by inversion. On a retained cycle follow $\pi$ for the
+first $j$ distinct positions $i_1,\ldots,i_j$. Set
+$\gamma=(i_1\,\dots\,i_j)$, $S=\{i_1,\ldots,i_{j-1}\}$.
+There is an exact factorization
+\[
+           \pi=\gamma\beta,\qquad
+           \beta|_S=\mathrm{id},\qquad
+           |\pi|=j-1+|\beta|.
+\]
+Every such $\beta$ works, by splicing the first $j-1$
+positions into the cycle containing $i_j$. Thus
+$D_j=\tr_{F^m}(X+X^*)$, where
+\[
+ X=L^{1-j}\sum_{i_1,\ldots,i_j\ \mathrm{distinct}}
+              K_{i_1}D(\gamma) D(W_{\bar S})R_m .
+\]
+This handles cycles of unbounded length without charging
+them one at a time. If the short moments are constant,
+their differentiated terms cancel after tracing $F$ by
+differentiating each short cycle as a whole.
+
+Use the expansion in Lemma~\ref{wicklemma} with
+$H>j(r-1)$. For each tuple split the remainder as
+$K_{i_1}D(\gamma)\Omega_{\bar S}^{1/2}$ times
+$(-U_S)^H\Omega_{\bar S}^{1/2}$. The first factor has
+squared Hilbert--Schmidt norm $\tr R K^*K=\|\dot\psi\|^2$
+by the identity coefficient. By \eqref{jmerror} the total
+trace norm cost is
+\[
+        O\big(\|\dot\psi\| L^{1-j}m^j(\sqrt m/L)^H\big)
+           =O\big(\|\dot\psi\| L^{1-j}m^{j/2}\big),
+\]
+with a vanishing relative factor as $L\to\infty$.
+
+The main part has form $P\Omega$ with the factor $L^{1-j}$
+included. The trace of $X$ is zero since every retained
+permutation moves the mark. Thus $|\E_\Omega P|$ is at
+most the remainder bound. Bound the centered squared norm
+of $P$ by expanding covariances of pairs of words.
+Disjoint symbol sets cancel exactly, since the $\Omega$
+expectation factors there. For intersecting pairs with $v$
+letters and $d$ transpositions including the two $j$-cycles
+written with $j-1$ transpositions each, the joint term
+is bounded by
+$\|\dot\psi\|^2 L^{-d-|\pi|}$, where $\pi$ is the product
+permutation. Indeed the regular trace fixes its inverse,
+and moving permutations past $K$ simply changes its slot.
+The remaining weighted trace with two insertions is bounded
+by Cauchy--Schwarz in $R_m$, with one adjoint on the left.
+The product of the two separate expectations has the same
+bound by subadditivity of permutation length. The word
+graph is connected and $v\ge j$. By \eqref{wordmerge},
+each equality pattern costs at most
+\[
+      O\big(\|\dot\psi\|^2 m^v/L^{2(v-1)}\big)
+       =O\big(\|\dot\psi\|^2 m^j/L^{2(j-1)}\big)
+\]
+for $m\le L^2$. There are finitely many patterns. Trace
+Cauchy--Schwarz proves the result for large $L$, and the
+bounded remaining sizes can be included by increasing the
+constant.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{exchangebit}]
+For each candidate vary the bias from zero to $\epsilon$.
+A purification can store a copy of the label and the bit
+in $F$ with amplitudes proportional to
+$\sqrt{1+b s z_i}$. Its derivative is obtained by the
+diagonal operator $b z_i/(2(1+b s z_i))$ on those flags
+in $F$. This operator is uniformly bounded. The side
+reduction is the common reduction tensored with a fair bit
+for every $s$, since the two types have the same reduction
+and $\sum_i p_i z_i=0$. Thus Lemma~\ref{movement} with
+$j=2$ bounds the trace norm change for each endpoint by
+$O(\epsilon m/L)$. The zero-bias distance is bounded by
+Theorem~\ref{copylaw}. At a sufficiently small fixed multiple
+of the minimum in \eqref{weakcount} the sum of these bounds
+is smaller than the distance required for the specified
+error. The bound holds even with the remaining laboratories
+calibrated.
+\end{proof}
+
+\subsection{The crossover with a calibrated side}\label{crossbit}
+
+There is an exact limit where the weak readout and the
+original high-order difference are both informative. In
+this subsection only $C$ is uncalibrated. Include the
+reported bit in $E$. Use indices $i=0,1$ for the two sources
+and write $\rho_i(s)$ for the undiluted states with bias $s$.
+The common side state $\eta$ is constant and flat on its
+support. Write, on that support,
+\[
+ T_i=M_r(\rho_i(0))\eta_r^{-1},\qquad
+ S_i=\left.\frac{\dd}{\dd s}M_2(\rho_i(s))\right|_{s=0}\eta_2^{-1}.
+\]
+Use the inner products of Theorem~\ref{normalexperiment}
+at the respective orders. An order-two derivative has a
+centered bit in one of the slots. Thus every $S_i$ is
+orthogonal to $M_2(\rho_j(0))\eta_2^{-1}$ for both candidates.
+Also $S_1\ne S_0$ by the conditional calculation in the
+proof of Theorem~\ref{exchangebit}.
+
+\begin{theorem}[Two independent normal observations]\label{crosslaw}
+Let $m,L\to\infty$, $\epsilon\to0$, and assume
+\[
+     \frac{m}{L^{2-2/r}}\to c\in[0,\infty),\qquad
+     \frac{m\epsilon}{L}\to t\in[0,\infty).
+\]
+Then the equivalent experiment consists of two independent
+standard Gaussian noises with respective means
+$aT_i$ and $tS_i/\sqrt2$ on the two spans, with
+$a=\sqrt{c^r/r}$. The limiting optimal equal-prior success is
+\[
+     \Phi_{\rm N}\left(
+     \tfrac12\sqrt{\frac{c^r}{r}\|T_1-T_0\|^2
+                      +\frac{t^2}{2}\|S_1-S_0\|^2}
+                   \right).
+\]
+\end{theorem}
+
+\begin{proof}
+If $t=0$, Lemma~\ref{movement} allows us to set the bias
+to zero at vanishing cost and append independent noise.
+Suppose $t>0$, so $m/L\to\infty$. Put $s=uL/m$ with
+$u$ in any fixed bounded positive interval including zero.
+Write $B_i(u)$ for the lifted state at this bias and
+$K_j(T)$ for \eqref{opscore} at order $j$.
+
+\paragraph{Moments on both scales.}
+In $B_i(u)$, joint moments of the two order-$r$ scores
+and the two order-two scores converge to the stated
+independent normal systems with $u$ in place of $t$.
+For a component of $b$ cycles with lengths $j_1,\ldots,j_b$,
+replace $br/2$ in Lemma~\ref{cycleclt} by
+$J=\sum j_l/2$. Then $|\pi|\ge2(v-J)+b-2$.
+A surviving pair requires $v=J$ and inverse cycles, hence
+equal lengths. Singletons of order $r$ have the same limits
+as at zero bias. For any $S$ in the second span, the
+order-two mean is
+\[
+ \frac{\sqrt{n_2}}{L}
+      \tr\big(S^*M_2(\rho_i(uL/m))\big)
+        =\frac{u}{\sqrt2}\langle S,S_i\rangle+o(1).
+\]
+Indeed the constant term vanishes by the centered bit,
+the quadratic term is $O(L/m)$ and
+$\sqrt{n_2}/m\to 1/\sqrt2$. All these estimates hold
+uniformly on bounded $u$ intervals. In particular the
+singletons are bounded.
+
+\paragraph{A derivative in trace norm.}
+Let $K=K_2(S_i)$ and $v=\|S_i\|^2$. We claim
+\begin{equation}\label{tagderivative}
+    \frac{\dd}{\dd u}B_i(u)
+        =\left(K/\sqrt2-u v/2\right)B_i(u)+o_1(1)
+\end{equation}
+uniformly on those intervals. The terms marking cycles of
+length at least three have norm $O(\sqrt m/L)=o(1)$ by
+Lemma~\ref{movement} with $j=3$, including the derivative
+factor $L/m$. Singletons give zero. On cycles of exactly
+two slots the differentiated moment is
+$T(s)\eta_2$ with $T(s)=M_2'(\rho_i(s))\eta_2^{-1}$,
+where the prime means differentiation of the composed
+function in $s$. Thus the remaining sum is exactly
+$\sqrt{n_2}/m$ times $J_1$ at order two with $T(s)$
+in place of $T_i$ in the insertion.
+
+Here the mean of a general order-two score need not be
+bounded. The following centered version of
+Lemma~\ref{wicklemma} applies to any uniformly bounded
+self-adjoint $T$ invariant under exchange of the two slots:
+\[
+    J_1(T)=
+       \big(K_2(T)-\E_{B_i(u)}K_2(T)\big) B_i(u)+o_1(1).
+\]
+To prove it use the same polynomial replacement with
+$|S|=2$, $H>2(r-1)$, where $r$ still bounds the sample
+scale. The remainder is $O(m(\sqrt m/L)^H)=o(1)$.
+Subtract $K_2(T)$ from the resulting polynomial. Each
+remaining word has at least one extra transposition.
+Its centered squared norm after summing tends to zero.
+Indeed disjoint pairs cancel in the covariance, and an
+intersecting pair on $v'$ letters with $d'$ extra
+transpositions costs
+$O(m^{v'-2} L^{-d'-|\pi|})$ per equality pattern. For
+$v'>2$ use $d'+|\pi|\ge2(v'-2)$, and for $v'=2$ use
+$d'\ge1$. The product of means has the same bounds by
+subadditivity of length. The insertion itself has trace
+zero, fixing the centering. This proves the claimed formula.
+
+Replace $T(s)$ by $S_i$ in the centered score at cost
+$O(s)$ by the variance estimate of Section~\ref{openmoments}
+and trace Cauchy--Schwarz. Substitution of the mean yields
+\eqref{tagderivative}.
+
+\paragraph{Integrating on bounded spectral windows.}
+Let $P_R=\mathbf1_{[-R,R]}(K)$. Multiply
+\eqref{tagderivative} by $P_R$ on the left and integrate
+the resulting equation with bounded coefficient. For each
+fixed $R$ this gives
+\[
+   P_R B_i(u)=P_R\exp(u K/\sqrt2-u^2v/4) B_i(0)+o_1(1).
+\]
+The norm of $(1-P_R)B_i(u)$ is bounded by the square root
+of the corresponding tail probability. It goes to zero
+uniformly in the successive limits by bounded second moments.
+Consequently $B_i(u)$ is given by the displayed likelihood
+times $B_i(0)$ with bounded clipping in the sense of
+\eqref{likelihoodcut}. To justify clipping, compare the two
+multipliers in the squared mean at bias zero for fixed
+window and fixed clip. Their limiting error is the Gaussian
+squared-mean error by the moment argument, and the exponential
+has finite Gaussian second moment. For a zero score use
+the constant likelihood one.
+
+\paragraph{Combining the comparisons.}
+At zero bias the reference $B_*$ of the order-$r$ calculation
+has the joint centered normal moments for bounded functions
+of both orders by the preceding mixed moment argument and
+\eqref{likelihoodcut}. If $c=0$ one may simply take either
+zero-bias state as $B_*$ by \eqref{universalcomparison}.
+For any fixed clip on the new exponential, substitute
+\eqref{likelihoodback} for $B_i(0)$. Thus $B_i(u)$ is
+approximated by the product of the two clipped likelihoods
+times $B_*$. The inner clip is first allowed to grow for
+each fixed outer clip. The corresponding limiting functions
+converge in Gaussian squared mean to the product likelihood
+by independence.
+
+For clarity, the commutation needed for the two channels
+also holds in this argument. At a fixed $u>0$ the likelihood
+above is a strictly monotone exponential in $K$. Write it
+as $f(K)$ and put $g=1/(1+f(K))$. The same bounded identity
+$gB_i(u)=(1-g)B_i(0)+o_1(1)$ as in the proof of
+Theorem~\ref{normalexperiment} shows that bounded continuous
+functions of $K$ with limits at infinity commute with
+$B_i(0)$ up to $o_1(1)$. By \eqref{likelihoodcut} they
+commute with $B_*$ as well. Indeed for a fixed clip the
+commutator of the two bounded functions times $B_i(0)$
+has vanishing trace norm by trace Cauchy--Schwarz and the
+joint moment limit in the commuting Gaussian model.
+For $c=0$ use closeness to $B_i(0)$ directly. This proves
+commutation with $B_*$ for each of the second-order scores.
+For $c>0$ the order-$r$ scores were already handled, and
+for $c=0$ their noise can be generated independently.
+
+Apply the same interval measurement and preparation argument
+on the two spans, using the product of the bounded likelihoods
+in the reverse comparison. The limiting squared-mean errors
+tend to zero as before. Taking $u=m\epsilon/L\to t$ gives
+the stated two-way equivalence and the binary formula.
+\end{proof}
+
+\subsection{A numerical prediction from 45 labels}\label{fortyfive}
+
+Use one raw bit, $H=(1)$, $d=2$, and the rational choice
+$R=2$, $k=3$. The positive group has 32 weights one and
+one weight four. The negative group has twelve weights two.
+Divide by 60. Thus $b_*=2/5$, $s_2=s_3=0$,
+$s_4=1/135000$ and $\sum p_i^2=2/75$. The helper dimensions
+after dilution are $180L$ and four. The calibrated Bell
+fidelities are $9/10$ and $17/20$ by \eqref{weightedf}.
+This small example illustrates statistical calibration rather
+than an extreme fidelity gap.
+
+For the core alone let
+$D_j^2=\|(M_j^0-M_j^1)\eta_j^{-1/2}\|_2^2$, omitting the
+reported bit. Then
+\begin{equation}\label{onebitformula}
+ D_j^2=\frac4{16^j}
+  \sum_{\substack{2\le w\le j\\w\ {\rm even}}}
+            \binom{j}{w}\big(5-2^{3-w}\big).
+\end{equation}
+Indeed, for each set of $w$ active positions there are
+$2^j$ terminal matrix units. The flag at $C$ kills odd
+$w$, and at zero the two terms agree. For positive even
+$w$ the difference in each matrix entry has scalar factor
+$2/32^j$, a unitary on the flags at $D$, and data operator
+$2\Id-U$ with $U$ a cycle on the active positions. Its
+normalized squared norm on data is $5-4\cdot 2^{1-w}$.
+Multiply by $4^j$ for the dimension at $D$ and $8^j$ for
+the inverse side density. This gives
+$D_2^2=3/64$ and $D_4^2=45/32768$.
+
+For the reported bit, the derivative of its two-slot
+likelihood at zero is $z_i(b_1+b_2)$, with
+$\E (b_1+b_2)^2=2$ at zero. Since
+$\sum_i\sigma_i p_i^2 z_i=\sum_i p_i^2$, this yields
+\[
+  \|S_1-S_0\|^2=2(2/75)^2 D_2^2=1/15000,\qquad
+  \|T_1-T_0\|^2=D_4^2/135000^2 .
+\]
+At $m\sim3000L^{3/2}$ and $\epsilon=1/(15\sqrt L)$,
+the two terms under the square root in
+Theorem~\ref{crosslaw} are $3125/2048$ and $4/3$.
+With the side calibrated, the predicted limiting optimal
+success with no bit is about $0.7316$. With the bit it is
+about $0.8011$. These numbers describe the limit. They
+are not finite-$L$ confidence bounds. The contribution from
+each scale depends on the state, even for this elementary
+choice of signs and probabilities.
+
+\subsection{Comparison with earlier work and limits of the method}\label{dilutionlimits}
+
+The connection between the invariant degree needed for
+identification and the difficulty of statistical recovery
+has a classical precedent in the Gaussian orbit recovery
+work of Bandeira and collaborators \cite{orbitrecovery}.
+That problem uses independent actions across observations.
+Here a single Haar frame persists over all copies and the
+added register is maximally mixed. Group actions that are
+redrawn every time can erase the information altogether.
+
+For scalar spectra, compare O'Donnell and Wright
+\cite{odonnell} on quantum spectrum testing. Fanizza,
+O'Donnell and Wadhwa \cite{fow} obtain nearly quadratic
+lower bounds with random spectral ensembles and match
+terms in expansions in Jucys--Murphy elements. Wang
+\cite{wangtesting} develops Haar moment encoding and
+polynomial approximation for quantum property testing.
+Bakshi, Singh and Tan \cite{bst} give matching spectrum
+estimation upper bounds and analyze polynomial moment
+estimates. The near-quadratic order alone is therefore
+not a novelty claim. Our question concerns fixed base
+states with arbitrary quantum side information and one
+growing laboratory. In particular every global spectral
+test has exactly zero power to distinguish the Bell pair
+of sources above, at every sample size.
+
+Gaussian character fluctuations and quantum local asymptotic
+normality have a substantial literature \cite{sniady,kahn}.
+The comparison in Theorem~\ref{normalexperiment} uses a
+growing dimension and fixed distinct base states, with
+an averaged common frame that correlates the preparations.
+The complex diagonal comparison, removal of disjoint
+cycles in trace norm, and calibrated-bit crossover are the
+parts for which a direct prior-work comparison and
+independent proof checks would be most useful. We do not
+assert priority. The power bound does not require
+\eqref{flatcondition}. The classical experiment comparison
+does. Without it the weighted pairing of two score matrices
+can depend on their order. A scalar central limit theorem
+for each individual measurement would not justify simultaneous
+classical simulation in that case.
+
+The dilution, fixed error and persistence assumptions matter.
+These results do not give a dimension-only worst-case law for
+all preparations, an efficient circuit for an arbitrary
+collective measurement, or an asymptotic estimate of the
+error at the specific finite dimension in
+Section~\ref{certificate}. The estimate there uses the
+finite label probabilities directly. None of the observation
+channels supplies a missing reference frame to the parties
+in a conversion task.
+
+\paragraph{Finite tests of the new comparison.}
+The exact replay uses Newton's identities and rational
+Jacobi--Trudi determinants on 150 examples, with $2\le L\le6$,
+$2\le r\le L$, $1\le m\le10$. It checks the centered
+squared-norm decomposition, Schur coefficients, power sum
+identity and a finite version of the tail estimate before
+replacing falling factorials by powers. There are 555
+nonzero formal coefficients past the physical row cutoff
+and 231 negative coefficients in the full signed comparison.
+Dropping the absent blocks before comparing the two
+specializations would require separate justification.
+
+A second check uses the scalar reference and sums products
+of $p$ cycles over ordered letters. Let $m\sim L^{2-2/r}$
+and divide each ordered cycle sum by $m^{r/2}$. Its limiting
+normal variable $X$ has mean one and variance $r$ in this
+normalization. In the regular trace with $h$ further
+disjoint insertions, the inserted cycles must invert whole
+cycles of the product of the original $p$ cycles. If the
+product $\pi$ has $d$ cycles of size $r$, this gives
+$r^h(d)_h$ choices including starting letters. The power
+of $L$ after summing uses $v$ distinct letters and has
+exponent
+\[
+        \big(2(r-1)v-r(r-1)p-r|\pi|\big)/r .
+\]
+The replay groups words by the cycle type on all used
+letters, including fixed ones, and numbers fresh letters
+in order of first appearance. This groups
+$70\,684\,364\,326$ equality patterns without iterating
+over each one. The leading coefficients in 94 tests agree
+with $\E[X^p H_h(X-1;r)]=r^h(p)_h\E X^{p-h}$ for
+$0\le h\le p$ and $2\le r\le5$. Another 42 counts check
+the entire enumerator at finite sizes. This test checks
+the moment prediction only.
+
+For the 45-label example an independent contraction starts
+from the actual one-bit matrix elements. If $A_{ef}$ and
+$B_{ef}$ are the two sets of record matrices at side
+entry $(e,f)$, the Hilbert--Schmidt inner product of the
+open $j$-cycles is
+$\tr[(\sum_{e,f}\overline{A_{ef}}\otimes B_{ef})^j]$.
+This follows by summing the two traces entry by entry.
+The replay uses 48 transfer matrix powers and ten mixtures
+in the second-moment test. It checks the two squared
+distances and bounds the normal integrals by rational
+intervals. The simulation theorem itself is a written proof.
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -12250,6 +13750,12 @@ the calibrated-report criterion, the separate-frame witness
 for all codes and the fourth-order PPT equivalence. Astra
 derived \eqref{exactneg} and Corollary~\ref{ratehidden}.
 ChatGPT/Codex then derived Theorem~\ref{assistrate}.
+Astra suggested the independent normalizer calculation
+in Section~\ref{certificate}. ChatGPT/Codex developed the
+open moment law, complex power matching, Gaussian simulation,
+frame alignment, weak-bit tradeoff and limit formulas in
+Sections~\ref{dilution}--\ref{weakbit}. These are written
+arguments and are outside the supporting Lean modules.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -12436,6 +13942,27 @@ review is claimed.
 \begin{thebibliography}{99}
 \small
 \setlength{\itemsep}{1.5pt}
+\bibitem{symmetricfunctions} I. G. Macdonald.
+\href{https://academic.oup.com/book/52932}{\emph{Symmetric Functions and Hall Polynomials}}.
+Second edition, Oxford University Press, 1995, Chapter I.
+
+\bibitem{orbitrecovery} A. S. Bandeira, B. Blum-Smith, J. Kileel,
+A. Perry, J. Niles-Weed and A. S. Wein.
+\href{https://arxiv.org/abs/1712.10163}{\emph{Estimation under group actions: recovering orbits from invariants}}.
+arXiv 1712.10163.
+
+\bibitem{fow} M. Fanizza, R. O'Donnell and C. Wadhwa.
+\href{https://arxiv.org/abs/2607.29680}{\emph{Spectrum Estimation is Almost as Hard as Tomography}}.
+arXiv 2607.29680.
+
+\bibitem{wangtesting} Q. Wang.
+\href{https://arxiv.org/abs/2608.02600}{\emph{A Unified Complexity Framework for Quantum Property Testing}}.
+arXiv 2608.02600.
+
+\bibitem{bst} A. Bakshi, A. V. Singh and X. Tan.
+\href{https://arxiv.org/abs/2609.30171}{\emph{Optimal spectrum estimation}}.
+arXiv 2609.30171.
+
 \bibitem{valiant} P. Valiant.
 \href{https://eccc.weizmann.ac.il/eccc-reports/2007/TR07-135/index.html}{\emph{Testing symmetric properties of distributions}}.
 ECCC TR07-135 (2007).

@@ -1,0 +1,1203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson},pdftitle={PPT formation of dephased Bell states through a Fourier-norm extremal problem}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}PPT formation of dephased Bell states}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 15\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}RESEARCH NOTE \enspace 15\hfill
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/notes/bell-formation.tex}{Source and verification}\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{12pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright PPT formation of dephased Bell states through a Fourier-norm extremal problem\par}
+\vspace{4pt}
+{\sffamily\large\color{secondary}\raggedright Finite quantum completion, asymptotic cost and an exact half-pair point\par}
+\vspace{10pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
+\vspace{5pt}
+{\color{rulegray}\hrule}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\proj}[1]{|#1\rangle\langle#1|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\KK}{\mathbf K}
+\newcommand{\EL}{\mathbf E}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\numberwithin{theorem}{section}
+\begin{abstract}
+We study formation of the two-qubit state
+$\rho_c=\frac{1+c}{2}\proj{\Phi_+}+\frac{1-c}{2}\proj{\Phi_-}$,
+where $\ket{\Phi_\pm}=(\ket{00}\pm\ket{11})/\sqrt2$, by completely
+positive-partial-transpose-preserving channels. The error is the trace
+distance of the entire output block and tends to zero. We give an exact
+finite linear program allowing output outside the target support. Its
+asymptotic limit becomes a Fourier-norm problem for correlated sign laws.
+A subharmonic obstacle construction and a theorem of Bergweiler and
+Eremenko on positive-coefficient polynomials give a parametric formula for
+the proposed asymptotic cost. In particular, at $c=2/\pi$ the cost is
+$(\ln2)/2$, or half a Bell pair per output. The proof includes an
+exponential strong converse. An explicit filtering lemma turns a
+finite sign law with the correct mean into a sequence approaching the
+product law, with a sublinear additional logarithmic Fourier budget.
+The central analytic argument is a written proof; the finite arithmetic
+checks do not constitute an end-to-end formal verification.
+\end{abstract}
+
+\Needspace{6\baselineskip}
+\section{Operational setting and results}
+\label{sec:setup}
+
+Partial transpose on Alice's system in fixed local bases is denoted by
+$\Gamma$. A channel $\Lambda$ is \emph{completely PPT-preserving} when
+both $\Lambda$ and $\Gamma_{\rm out}\Lambda\Gamma_{\rm in}$ are completely
+positive and trace preserving. This is the operation class throughout.
+Let $\Phi_M=M^{-1/2}\sum_{j=1}^M\ket{j,j}$. For a density matrix $\rho$,
+write $T(\rho,\sigma)=\frac12\norm{\rho-\sigma}_1$ and define the cost
+in nats by
+\begin{equation}
+ C_{\PPT}(\rho)=\inf\left\{\limsup_{n\to\infty}\frac{\ln M_n}{n}:
+ T\!\left(\Lambda_n(\proj{\Phi_{M_n}}),\rho^{\otimes n}\right)\to0
+ \right\}.
+ \label{eq:cost-definition}
+\end{equation}
+The logarithms are natural. Division by $\ln2$ converts the answer to
+Bell pairs per output. Rounding $M_n$ up to a power of two does not
+change a rate. The requirement concerns the full output state, including
+all correlations among its copies.
+
+For $b>0$ and $x\ge0$, define
+\begin{align}
+ a_b(x)&=\frac1\pi\int_0^{\pi/2}
+  \sqrt{\left(1-\frac{\cos^2t}
+       {b^2+\sinh^2x\sin^2t}\right)_+}\dd t,\nonumber\\
+ c_b&=2a_b(0),\qquad
+ e_b=\ln2+\int_0^\infty\left(a_b(x)-\frac12\right)\dd x.
+ \label{eq:curve}
+\end{align}
+Here $v_+=\max(v,0)$. We show below that $b\mapsto c_b$ and
+$b\mapsto e_b$ are continuous and strictly increasing, with ranges
+$(0,1)$ and $(0,\ln2)$ respectively.
+
+\begin{theorem}[Asymptotic formation formula]
+\label{thm:main}
+For the state
+\[
+ \rho_c=\frac{1+c}{2}\proj{\Phi_+}
+       +\frac{1-c}{2}\proj{\Phi_-},\qquad 0\le c\le1,
+\]
+the formula established by the argument below is
+\begin{equation}
+ C_{\PPT}(\rho_{c_b})=e_b.
+ \label{eq:main}
+\end{equation}
+The endpoint values are $0$ and $\ln2$. In particular,
+\begin{equation}
+ C_{\PPT}(\rho_{2/\pi})=\tfrac12\ln2.
+ \label{eq:half}
+\end{equation}
+If $\limsup_n n^{-1}\ln M_n<C_{\PPT}(\rho_c)$, every corresponding
+output sequence has trace distance tending to one exponentially. Its
+squared fidelity with the target tends to zero exponentially.
+\end{theorem}
+
+The finite result is stated for arbitrary laws and therefore also
+applies to correlated targets. For $s\in\{+1,-1\}^n$ and
+$z\in\{0,1\}^n$, put
+\begin{align*}
+ \chi_z(s)&=\prod_{j:z_j=1}s_j,&
+ \ket{\Phi_s}&=2^{-n/2}\sum_z\chi_z(s)\ket{z,z},\\
+ \widehat q(z)&=\sum_s q_s\chi_z(s),&
+ B(q)&=\sum_z|\widehat q(z)|.
+\end{align*}
+
+\begin{theorem}[Exact finite error]
+\label{thm:finite}
+Let $n\ge1$, let $P$ be any probability law on $n$ signs, and let
+$M\ge1$ be an integer. The least trace distance from
+$\sum_sP_s\proj{\Phi_s}$ achievable from $\Phi_M$ by a completely
+PPT-preserving channel is
+\begin{equation}
+ \min_{\substack{q_s\ge0,\ \sum_s q_s\le1\\ B(q)\le M}}
+ \frac12\left(\sum_s|P_s-q_s|+1-\sum_s q_s\right).
+ \label{eq:finite-error}
+\end{equation}
+For an exchangeable target, permutation averaging reduces this to a
+linear program in $n+1$ count probabilities and auxiliary absolute-value
+variables.
+\end{theorem}
+
+\Needspace{6\baselineskip}
+\subsection{Relation to previous work}
+
+Audenaert, Plenio, and Eisert distinguished exact PPT formation from
+formation with asymptotically vanishing error and related exact cost
+to logarithmic negativity under a positivity condition
+\cite{APE03}. That condition holds for the maximally correlated
+states used here; related pairing-state results appear in
+\cite{ZHC18}. The measure-and-prepare dilution channel in
+Section~\ref{sec:quantum} is a specialization of this framework.
+The stronger finite statement here includes an explicit completion
+of a subnormalized Bell law outside the target support.
+
+Vidal, D\"ur, and Cirac computed the LOCC cost of mixtures of two Bell
+states \cite{VDC02}. Thus the LOCC benchmark for this precise family
+is already known. Rains computed the PPT distillable entanglement
+of maximally correlated states and developed the corresponding
+semidefinite and polynomial methods \cite{Rains01}.
+Irreversibility under PPT operations was established
+for other families by Wang and Duan \cite{WD17}, and computable faithful
+PPT-cost lower bounds and full-rank examples were obtained by Wang,
+Jing, and Zhu \cite{WJZ25}. The contribution investigated here is the
+evaluation of the vanishing-error PPT cost for the dephased Bell
+family, together with the finite optimization and its scalar proof.
+
+Scalar test polynomials and harmonic estimates also appear in the
+recent distillation converse of Barber and Pirandola \cite{BP26},
+building on Rains's polynomial representation. Their question is
+attainment of the Rains bound by Bell-diagonal states. The present
+formation problem requires a different obstacle function and an
+achievability construction through positive-coefficient polynomials.
+
+The computability results of Lami, Mele, and Regula \cite{LMR25} and
+the finite-level result of Mele, Sen, and Lami \cite{MSL26} concern
+\emph{zero-error} PPT cost. Their error convention differs from
+\eqref{eq:cost-definition}. The proof below does not require either
+of these more recent theorems. Its main external analytic input is
+the positive-polynomial theorem of Bergweiler and Eremenko
+\cite{BE15}. No priority claim is inferred from the absence of a
+matching formula in the literature search.
+
+\Needspace{6\baselineskip}
+\section{Quantum reduction and the finite linear program}
+\label{sec:quantum}
+
+Write $D=2^n$ and $\mathcal H_0=\operatorname{span}\{\ket{z,z}\}_z$.
+For a sign law $q$, the matrix
+$X_q=\sum_s q_s\proj{\Phi_s}$ is supported on $\mathcal H_0$.
+Its partial transpose is a weighted swap:
+\begin{equation}
+ X_q^\Gamma\ket{z,v}=D^{-1}\widehat q(z\oplus v)\ket{v,z}.
+ \label{eq:weighted-swap}
+\end{equation}
+Consequently $S=|X_q^\Gamma|$ is diagonal and
+\begin{equation}
+ \Tr S=B(q),\qquad S^\Gamma=S,\qquad
+ D_0:=S|_{\mathcal H_0}=\alpha I_{\mathcal H_0}/D,
+ \quad \alpha=\sum_s q_s.
+ \label{eq:swap-data}
+\end{equation}
+Fourier inversion also gives $0\le q_s\le B(q)/D$.
+
+\begin{lemma}[Necessary Fourier budget]
+\label{lem:necessity}
+If a density matrix $\sigma$ is prepared from $\Phi_M$ by a completely
+PPT-preserving channel and $q_s=\bra{\Phi_s}\sigma\ket{\Phi_s}$, then
+$\sum_s q_s\le1$ and $B(q)\le M$.
+\end{lemma}
+\begin{proof}
+The partial transpose of the input has trace norm $M$. A trace-preserving
+positive map contracts the trace norm on Hermitian matrices, so
+$\norm{\sigma^\Gamma}_1\le M$. Character orthogonality gives
+\[
+ B(q)=\sum_u\left|\sum_z
+       \bra{z,z}\sigma\ket{z\oplus u,z\oplus u}\right|
+ \le\sum_{z,v}|\bra{z,z}\sigma\ket{v,v}|
+ \le\norm{\sigma^\Gamma}_1.
+\]
+For the last inequality, choose unit phases on the entries of the
+swap $\ket{z,v}\mapsto\ket{v,z}$ so that its trace pairing with
+$\sigma^\Gamma$ is the displayed entrywise absolute sum. This weighted
+swap has operator norm one; trace-norm duality proves the claim.
+\end{proof}
+
+We will use the following elementary dilution criterion. Suppose $Y$
+is a density matrix and $T=|Y^\Gamma|^\Gamma\succeq0$, with
+$MT\succeq Y$ and $\Tr T\le M$. For $M>1$, put
+\[
+ Z=\frac{MT-Y}{M^2-1},\qquad
+ \tau=Z+(1-\Tr Z)I/D^2.
+\]
+Then $\tau$ is a density matrix. Testing the input for
+$\proj{\Phi_M}$, and preparing $Y$ on acceptance and $\tau$ otherwise,
+is a channel. Its conjugate by partial transpose is completely positive
+because its two swap sectors have positive output operators:
+\begin{align*}
+ (M-1)\tau^\Gamma+Y^\Gamma&\succeq
+       \frac{M}{M+1}(|Y^\Gamma|+Y^\Gamma)\succeq0,\\
+ (M+1)\tau^\Gamma-Y^\Gamma&\succeq
+       \frac{M}{M-1}(|Y^\Gamma|-Y^\Gamma)\succeq0.
+\end{align*}
+For $M=1$, any PPT density can be prepared by a constant channel.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Measurement in the Bell-sign basis together with its orthogonal
+complement gives the lower bound in \eqref{eq:finite-error} by
+Lemma~\ref{lem:necessity} and contractivity of trace distance.
+
+For the reverse inequality, fix a feasible subprobability $q$ and write
+$X=X_q$, $A=X^\Gamma$, $S=|A|$, $B=\Tr S$, and $\alpha=\Tr X$.
+First suppose $B\ge1$ and $B>\alpha$. Set
+\begin{equation}
+ \lambda=\frac{1-\alpha}{B-\alpha}\in[0,1],\qquad
+ Y=X+\lambda(S-D_0).
+ \label{eq:completion}
+\end{equation}
+This is a density matrix. All its added mass lies outside $\mathcal H_0$,
+so its trace distance from the target is exactly the objective in
+\eqref{eq:finite-error}. On every off-diagonal two-word sector $A$ is a
+signed swap with equal absolute eigenvalues. Since $0\le\lambda\le1$,
+\begin{equation}
+ |Y^\Gamma|=S+\lambda(A-D_0),\qquad
+ T:=|Y^\Gamma|^\Gamma=S+\lambda(X-D_0),\qquad \Tr T=B.
+ \label{eq:completion-absolute}
+\end{equation}
+On $\mathcal H_0$, $T=(1-\lambda)D_0+\lambda X\succeq0$; outside
+it $T=S\succeq0$. The inequality $MT\succeq Y$ is immediate outside
+$\mathcal H_0$ and, if $M\lambda\ge1$, also on it. If $M\lambda<1$,
+use $X\preceq(B/D)I\preceq(M/D)I$ and
+\[
+ 1-M\lambda\le(1-\lambda)\alpha,
+\]
+which follows from $1-\alpha\le(M-\alpha)\lambda$. Thus the dilution
+criterion applies when $M>1$. If $M=1$, then $B=1$ and
+$\norm{Y^\Gamma}_1=\Tr Y=1$, so $Y$ is PPT.
+
+If $B<1$, use
+\[
+ Y=X+(S-D_0)+(1-B)\proj{z,v}
+\]
+for any distinct words $z\ne v$. The density is PPT: on each
+off-diagonal sector, $A+S$ is positive, and the added product projector
+is PPT. It has the same required trace distance. The only remaining
+case with $B\ge1$ and $B=\alpha$ is $B=\alpha=1$; every nonconstant
+Fourier coefficient then vanishes, and $X$ is separable. This completes
+the construction for every feasible $q$.
+
+The objective and $B$ are convex and permutation invariant. Averaging
+over permutations therefore preserves feasibility and cannot increase
+the objective when the target is exchangeable.
+\end{proof}
+
+\begin{corollary}[Asymptotic Fourier formulation]
+\label{cor:fourier}
+Let $p=(1+c)/2$ and let $P_p$ be the single-sign law of plus
+probability $p$. Then
+\begin{equation}
+ C_{\PPT}(\rho_c)=
+ \inf_{\norm{\nu_n-P_p^{\otimes n}}_{\TV}\to0}
+        \limsup_n\frac1n\ln B(\nu_n),
+ \label{eq:fourier-cost}
+\end{equation}
+where the infimum is over normalized sign laws.
+\end{corollary}
+\begin{proof}
+For approximate outputs the measured masses in
+Lemma~\ref{lem:necessity} have total mass $1-o(1)$. Their normalization
+approaches the target in total variation, and changes $n^{-1}\ln B$ by
+$o(1)$. Conversely, for a normalized law $\nu$, the proof above with
+$\alpha=1$ prepares $X_\nu$ from every integer $M\ge B(\nu)$.
+Trace distance equals total variation for these orthogonal mixtures.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\section{A mean-to-product filtering lemma}
+\label{sec:smoothing}
+
+This section removes a potential difficulty in the use of polynomial
+approximation: the approximating zero measures need not give any
+control over the variance of the count. The following result uses
+only a correct finite-block mean.
+
+\begin{theorem}[Mean constraint is sufficient]
+\label{thm:mean}
+For $0\le p\le1$ define
+\[
+ L(p)=\inf_{m\ge1}\frac1m\ln
+       \min_{\substack{\nu\text{ on }m\text{ signs}\\
+                         \EE_\nu J=mp}}B(\nu),
+\]
+where $J$ counts plus signs. Then $L(p)$ equals the right-hand side
+of \eqref{eq:fourier-cost}. For a fixed feasible block of length $m$
+and $0<p<1$, the construction gives, at every sufficiently large
+length $N$, a law with error $O_p(N^{-1/8})$ and
+\begin{equation}
+ \frac1N\ln B(\nu_N)
+ \le\frac1m\ln B(\nu)
+ +\frac{l\ln2+4\pi q+\ln(2N+2)}{N},
+ \label{eq:smoothing-budget}
+\end{equation}
+where $q=\lceil N^{3/4}\rceil$, $k=\lfloor(N-N^{3/4})/m\rfloor$,
+and $l=N-km=O_m(N^{3/4})$. The sufficiently-large threshold can depend
+on the chosen block and on $p$.
+\end{theorem}
+\begin{proof}
+First take $0<p<1$ and a fixed block of mean $mp$. Repeat the block
+independently $k$ times, using $n=km$ sites and reserving $l$ sites.
+The count $J$ on these $n$ sites has mean $np$ and variance at most
+$nm/4$. Chebyshev's inequality gives probability at least $1/2$ in
+$|J-np|\le N^{2/3}$ for all sufficiently large $N$. Hence some integer
+$j_0$ in this interval has probability at least $1/(2N+2)$.
+
+Multiply the law of these sites by the nonnegative filter
+\begin{equation}
+ h_N(j)=\left|\frac1q\sum_{r=0}^{q-1}
+             \exp\!\left(\frac{\ii\pi r(j-j_0)}{N}\right)\right|^{16}
+ \label{eq:filter}
+\end{equation}
+and normalize. Its normalizer is at least $1/(2N+2)$. The geometric
+sum and $\sin t\ge2t/\pi$ for $0\le t\le\pi/2$ imply
+\[
+ h_N(j)\le\left(\frac{N}{q|j-j_0|}\right)^{16}\quad(j\ne j_0).
+\]
+Outside $|j-j_0|\le N^{3/8}$ this is at most $N^{-2}$.
+The filtered law thus has probability at most $(2N+2)/N^2$ outside
+that window.
+
+To bound the cost, extend $B$ to complex measures by the same Fourier
+formula. Multiplication by a sign $s_i$ permutes the Walsh
+coefficients. The identity
+\[
+ e^{\ii\theta J}=\prod_{i=1}^{n}e^{\ii\theta/2}
+       \left(\cos(\theta/2)+\ii s_i\sin(\theta/2)\right)
+\]
+therefore gives
+\[
+ B(e^{\ii\theta J}\nu)
+ \le\left(|\cos(\theta/2)|+|\sin(\theta/2)|\right)^nB(\nu)
+ \le e^{n|\theta|/2}B(\nu).
+\]
+The trigonometric expansion of \eqref{eq:filter} has sum of absolute
+coefficients one and frequencies bounded by $8\pi(q-1)/N$. Including
+normalization, filtering multiplies the budget by at most
+$(2N+2)e^{4\pi q}$.
+
+Independently draw $T\sim\bin(N,p)$. Put
+$\max(0,\min(l,T-j_0))$ plus signs in the reserve. Since
+$|j_0-np|\le N^{2/3}$ and $l\ge N^{3/4}$, clipping has probability
+at most
+\[
+ \frac{4Np(1-p)}{l^2\min(p,1-p)^2}
+\]
+for all sufficiently large $N$. Without clipping the total count is
+$T+J-j_0$, where the filtered $J$ is independent of $T$.
+For a unimodal integer law the total variation from its shift by one
+equals its largest atom. A shift by $d$ thus costs at most $|d|$
+times the largest atom. Consequently the distance of the resulting
+count from $\bin(N,p)$ is bounded by
+\[
+ \frac{4Np(1-p)}{l^2\min(p,1-p)^2}
+  +\frac{2N+2}{N^2}+N^{3/8}\max_j\PP\{T=j\}
+ =O_p(N^{-1/8}).
+\]
+The last equality uses the elementary binomial maximal-atom estimate
+$\max_j\PP\{T=j\}=O_p(N^{-1/2})$. A final uniform permutation makes
+the full laws exchangeable; their total variation equals the variation
+of their counts. Fourier budgets multiply on independent blocks,
+the reserve costs at most $2^l$, and permutation averaging cannot
+increase the budget. This proves \eqref{eq:smoothing-budget} and one
+inequality in the theorem.
+
+For the reverse inequality, a law of length $m$ and mean fraction
+$p'$ can be corrected to mean fraction $p$ by appending
+\[
+ r=\left\lceil\frac{m|p-p'|}{\min(p,1-p)}\right\rceil
+\]
+independent signs with a suitable common plus probability. These
+signs cost at most $2^r$. If laws approach the product in total
+variation, their mean fractions approach $p$. The relative extra
+length and extra cost therefore tend to zero.
+
+At $p=0,1$ the mean condition forces the deterministic law. Any law
+within total variation $\delta$ of that law has every Fourier
+coefficient of absolute value at least $1-2\delta$. Both asymptotic
+expressions are then $\ln2$.
+\end{proof}
+
+\begin{remark}
+The estimate in Theorem~\ref{thm:mean} is quantitative relative to an
+already chosen block. It provides no convergence rate for the block
+length required to approach the optimal value $L(p)$. Its proof
+also specifies the order of limits: first fix a block and increase
+$N$, then choose blocks with rates approaching the infimum. A
+diagonal sequence works at all lengths, not merely a subsequence.
+\end{remark}
+
+\Needspace{6\baselineskip}
+\section{The subharmonic extremal bound}
+\label{sec:analytic}
+
+Average a sign law over permutations. Write $p_j$ for its mass on
+the count $j$ and form
+\begin{equation}
+ G(w)=\sum_{j=0}^n p_jw^j,\quad
+ C(u)=e^{-nu/2}G(e^u),\quad
+ F(z)=(1-z)^nG\!\left(\frac{1+z}{1-z}\right).
+ \label{eq:transforms}
+\end{equation}
+The last expression is a polynomial; the apparent singularity at
+$z=1$ is removable. Its coefficient of $z^r$ is the sum of the
+Fourier coefficients of weight $r$. Exchangeability makes those
+coefficients equal within a weight. Hence, if
+$B_*:=\max_{|z|=1}|F(z)|$, coefficient extraction gives
+\begin{equation}
+ B_*\le B(\nu)\le(n+1)B_*.
+ \label{eq:norm-compare}
+\end{equation}
+
+Put $H(u)=n^{-1}\ln|C(u)|$ and $e=n^{-1}\ln B_*$. The function
+$H$ is subharmonic and has imaginary period $2\pi$. Positivity
+and normalization of the coefficients, followed by the M\"obius
+change of variables in \eqref{eq:transforms}, give
+\begin{align}
+ H(\ii y)&\le0,\nonumber\\
+ H(x+\ii(\pi/2+\pi j))&\le e+g(x),
+ \quad g(x)=\tfrac12\ln(\cosh x/2),\quad j\in\mathbb Z.
+ \label{eq:obstacles}
+\end{align}
+Indeed $w=e^u$ is imaginary on the second line,
+$z=(w-1)/(w+1)$ has modulus one, and
+$F(z)=2^nG(w)/(1+w)^n$. At the two ends,
+\begin{equation}
+ H(x+\ii y)\le |x|/2+e-\ln2+o(1),\qquad |x|\to\infty,
+ \label{eq:H-ends}
+\end{equation}
+uniformly in $y$, since $2^np_n=F(1)$ and $2^np_0=F(-1)$.
+Furthermore,
+\begin{equation}
+ H(0)=0,\qquad H_x(0)=\EE_\nu(J/n)-\tfrac12.
+ \label{eq:mean-derivative}
+\end{equation}
+
+\Needspace{6\baselineskip}
+\subsection{Construction and boundary regularity}
+
+In the quadrant $x>0$, $0<y<\pi/2$, set
+\begin{align}
+ R_b(u)&=\sqrt{b^2+\sinh^2u},\qquad
+ p_b(t)=\sqrt{(1-1/(b^2+t^2))_+},\nonumber\\
+ A_b(u)&=\frac{R_b(u)}\pi\int_0^\infty
+             \frac{p_b(t)}{t^2+R_b(u)^2}\dd t.
+ \label{eq:holomorphic-A}
+\end{align}
+The square root has positive real and imaginary parts. The function
+$A_b$ is holomorphic there and equals $a_b$ on the positive real
+axis, by $t=R_b(x)\tan\theta$. Define
+\[
+ h_b(u)=\Ree\int_0^u A_b(v)\dd v
+\]
+by continuation from a neighborhood of zero. Reflect evenly in
+$x$ and $y$, and extend with imaginary period $\pi$.
+
+Since $p_b$ increases from $p_b(0)$ to one, integration with respect
+to its increments gives the useful representation
+\begin{equation}
+ A_b(u)=\frac{p_b(0)}2+
+       \frac1\pi\int_0^\infty\arctan(R_b(u)/t)\dd p_b(t).
+ \label{eq:arctan}
+\end{equation}
+The branch is real on the positive real axis. In the first quadrant
+its real part lies between zero and $\pi/2$, and its imaginary part
+is
+$\frac12\ln|(t-\ii R)/(t+\ii R)|\ge0$. At $R=\ii r$, approached
+from the right, the real part is $\pi/2$ for $t<r$ and zero for
+$t>r$. Thus
+\begin{equation}
+ 0\le\Ree A_b\le\tfrac12,\qquad \Imm A_b\ge0,
+ \qquad \Ree A_b|_{R=\ii r}=p_b(r)/2.
+ \label{eq:A-signs}
+\end{equation}
+
+On its positive support, the density of $\dd p_b$ is
+\[
+ \frac{t}{(b^2+t^2)^{3/2}\sqrt{b^2+t^2-1}}.
+\]
+Its worst finite singularity is inverse square root and its tail is
+$O_b(t^{-3})$. The logarithmic singularity of \eqref{eq:arctan}
+is therefore locally integrable uniformly in its location. For
+example, an interval of radius $\delta$ about it contributes
+$O_b(\sqrt\delta(1+|\ln\delta|))$ to the absolute integral. The
+complement is controlled by dominated convergence. This proves
+continuous boundary values, also at $R=0$, and bounded first
+derivatives of $h_b$ near the finite junctions.
+
+We now list the boundary conditions with their proofs. Since
+$h_x=\Ree A_b$ and $h_y=-\Imm A_b$, on $x=0$ and $\sin y\le b$
+we have $h_y=0$ and $h_b=0$. On the rest of that edge,
+$R=\ii\sqrt{\sin^2y-b^2}$ and $p_b(|R|)=0$. Hence $h_x=0$ there,
+while $h_b\le0$. On $y=\pi/2$ and $\cosh x\ge b$,
+$R=\ii\sqrt{\cosh^2x-b^2}$, so
+$h_x=\frac12\tanh x=g'(x)$. Thus $h_b=E+g$ on this ray for a
+constant $E$. If $\cosh x<b$, then $b>1$, the root is real,
+$h_y=0$, and
+\[
+ h_x\ge p_b(0)/2\ge\tfrac12\tanh x=g'(x).
+\]
+Integration backwards from the ray's endpoint gives $h_b\le E+g$
+on this remaining interval.
+
+The normal derivative jumps under reflection are $2h_x(0+,y)$
+across the vertical edge and $-2h_y(x,\pi/2-)$ across the upper
+edge. Both are nonnegative. They vanish off the contact sets
+described above. The real edge has zero jump. Thus $h_b$ is
+continuous and subharmonic everywhere, and harmonic away from
+the contact sets; bounded gradients exclude additional point
+masses at their endpoints. Moreover,
+\begin{equation}
+ h_b(x+\ii y)\le h_b(x)
+ \label{eq:radial-maximum}
+\end{equation}
+by the sign of $h_y$ and the reflections.
+
+For completeness, \eqref{eq:arctan} gives
+$A_b(u)=\frac12+O_b(|R_b(u)|^{-1})$ uniformly in the closed
+quadrant as $|R_b(u)|\to\infty$. On $t<|R|/2$, use
+$\arctan(R/t)=\pi/2-\arctan(t/R)$ and the finite first moment
+of $\dd p_b$. On the complement, scale by $|R|$ and use the
+$O_b(t^{-3})$ density and the integrable logarithmic singularity.
+Integration on the real axis, followed by a bounded vertical
+segment, now gives
+\begin{equation}
+ h_b(x+\ii y)=|x|/2+e_b-\ln2+O_b(e^{-|x|}).
+ \label{eq:h-ends}
+\end{equation}
+Since $g(x)=x/2-\ln2+o(1)$ at $+\infty$, the boundary constant
+$E$ above is precisely $e_b$ in \eqref{eq:curve}.
+
+The integrand in \eqref{eq:curve} is strictly increasing with $b$.
+At $b=0$ its limiting value is
+$a_0(x)=\frac12\tanh(x/2)$, as follows in
+\eqref{eq:holomorphic-A} by substituting $t=1/\sin\theta$.
+The integrable envelope $\frac12-a_0(x)$ permits dominated
+convergence in the integral defining $e_b$. Hence $c_b,e_b$ are
+continuous and strictly increasing, with the ranges stated in
+Section~\ref{sec:setup}.
+
+\Needspace{6\baselineskip}
+\subsection{Maximum principle and the converse}
+
+\begin{lemma}[Mean bound]
+\label{lem:mean-bound}
+For a normalized sign law on $n$ sites, if
+$n^{-1}\ln B_*\le e_b$, then
+\begin{equation}
+ 2\EE(J/n)-1\le c_b.
+ \label{eq:mean-bound}
+\end{equation}
+The comparison $H\le h_b$ also holds for subnormalized nonnegative
+coefficients when $n^{-1}\ln B_*\le e_b$.
+\end{lemma}
+\begin{proof}
+On the cylinder of imaginary period $2\pi$, remove the portions
+where $h_b$ meets the obstacles. Off these sets, $H-h_b$ is
+subharmonic. Its boundary upper limits are nonpositive by
+\eqref{eq:obstacles}, and its upper limits at the two ends are
+nonpositive by \eqref{eq:H-ends} and \eqref{eq:h-ends}. Apply
+the maximum principle on truncated cylinders and let the
+truncation tend to infinity. Thus $H\le h_b$ everywhere. In the
+normalized case both functions vanish at zero; their right
+derivatives there give \eqref{eq:mean-bound}. For subnormalized
+coefficients, only the derivative conclusion is omitted.
+\end{proof}
+
+If laws approach $P_p^{\otimes n}$ in total variation, their mean
+signs approach $c=2p-1$. Apply Lemma~\ref{lem:mean-bound} at
+every $b'$ with $c_{b'}<c_b$, together with
+\eqref{eq:norm-compare}. This proves the lower bound
+$C_{\PPT}(\rho_{c_b})\ge e_b$.
+
+\Needspace{6\baselineskip}
+\section{Positive polynomials and achievability}
+\label{sec:achievement}
+
+The maximum principle supplies a converse. Attaining it requires
+actual nonnegative probabilities. We give the relevant consequence
+of positive-polynomial approximation explicitly.
+
+For $w\ne0$ define
+\begin{equation}
+ U(w)=h_b(\ln w)+\tfrac12\ln|w|.
+ \label{eq:potential}
+\end{equation}
+Periodicity makes this single valued. It extends continuously and
+subharmonically to zero, with $U(0)=e_b-\ln2$, and
+\[
+ U(w)=\ln|w|+e_b-\ln2+O_b(|w|^{-1})\quad(|w|\to\infty).
+\]
+It is conjugation symmetric, $U(1)=0$, and
+$U(w)\le U(|w|)$ by \eqref{eq:radial-maximum}.
+
+Its Riesz measure $\mu=(2\pi)^{-1}\Delta U$ has mass one,
+by the large-circle flux. The seam densities in logarithmic
+coordinates decay as $O_b(e^{-|x|})$. Consequently the densities
+on the imaginary rays are bounded near zero and $O_b(r^{-2})$
+near infinity; the contributions on the unit circle have bounded
+densities. These estimates give finite logarithmic moments at
+zero and infinity. The logarithmic potential
+$V(w)=\int\ln|w-\zeta|\dd\mu(\zeta)$ is continuous and satisfies
+$V(w)=\ln|w|+o(1)$ at infinity: split the integral at radius
+$|w|/2$, and use the ray-density bound on the tail and near a
+possible logarithmic singularity. The functions $U,V$ have the
+same distributional Laplacian and differ by a constant by
+the bounded harmonic Liouville theorem.
+
+Theorem~1 of Bergweiler and Eremenko \cite{BE15} states that a
+conjugation-symmetric measure of mass at most one is a weak
+limit of empirical zero measures of polynomials with positive
+coefficients exactly when its specified logarithmic potential
+has its maximum on each circle at the positive real point.
+The preceding properties verify its hypotheses for $\mu$.
+Choose the resulting polynomials $G_m$, with degrees $m\to\infty$
+along a sequence, normalized by $G_m(1)=1$.
+
+\begin{lemma}[Control after normalization]
+\label{lem:polynomial-control}
+Let $U_m=m^{-1}\ln|G_m|$. Then $U_m(r)\to U(r)$ for each
+$r>0$, and for any convergent sequence $w_m\to w$ on the
+Riemann sphere,
+\begin{equation}
+ \limsup_m\left(U_m(w_m)-\tfrac12\ln(1+|w_m|^2)\right)
+ \le U(w)-\tfrac12\ln(1+|w|^2),
+ \label{eq:moving-point}
+\end{equation}
+with the continuous weighted extension at infinity. In particular,
+\begin{equation}
+ \limsup_m\max_{w\in\ii\R\cup\{\infty\}}
+ \left[\ln2+U_m(w)-\tfrac12\ln(1+|w|^2)\right]\le e_b.
+ \label{eq:weighted-bound}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For chordal distance
+$[w,\zeta]_{\rm ch}=|w-\zeta|/
+ (\sqrt{1+|w|^2}\sqrt{1+|\zeta|^2})$, factorization gives
+\[
+ U_m(w)-\tfrac12\ln(1+|w|^2)
+ =\int\bigl(\ln[w,\zeta]_{\rm ch}
+             -\ln[1,\zeta]_{\rm ch}\bigr)\dd\mu_m(\zeta)
+   -\tfrac12\ln2.
+\]
+The same equation holds for $U,\mu$. Since $\mu$ has mass one,
+weak convergence on the plane also gives weak convergence on
+the sphere with no lost mass.
+
+For a fixed $r>0$, a disk of radius $\delta<r/2$ around $r$
+lies in an angular sector of half-width $O_r(\delta)$ about
+the positive real axis. Obrechkoff's inequality, recorded as
+(1.3) in \cite{BE15}, bounds its $\mu_m$-mass by $O_r(\delta)$.
+Integration over logarithmic scales makes the discarded
+logarithmic tail $O_r(\delta(1+|\ln\delta|))$, uniformly in $m$.
+This proves convergence of the normalization term and of
+$U_m(r)$.
+
+For moving $w_m$, truncate the numerator logarithm below by a
+finite negative constant. The truncated integrand is continuous
+on the product of two spheres. Weak convergence applies; then
+let the truncation level decrease to minus infinity. This
+proves \eqref{eq:moving-point}. Compactness of the imaginary
+axis with infinity adjoined, together with
+\eqref{eq:obstacles} for $h_b$, proves
+\eqref{eq:weighted-bound}.
+\end{proof}
+
+\begin{proof}[Achievability in Theorem~\ref{thm:main}]
+Set $f_m(x)=m^{-1}\ln G_m(e^x)-x/2$. These are convex functions
+and converge pointwise to $h_b(x)$. At every fixed $x>0$,
+the two secant bounds for a convex derivative therefore give
+$f_m'(x)\to a_b(x)$. Tilt the probability polynomial by
+\[
+ \widetilde G_m(w)=G_m(e^xw)/G_m(e^x).
+\]
+Its plus-count mean fraction tends to $p_x=1/2+a_b(x)$.
+Because $G_m(e^x)\ge1$, dilation of the imaginary axis and
+\[
+ \frac{\sqrt{1+e^{2x}|w|^2}}{\sqrt{1+|w|^2}}\le e^x
+\]
+show from \eqref{eq:weighted-bound} and
+\eqref{eq:norm-compare} that the tilted Fourier budget has
+upper rate at most $e_b+x+o_m(1)$.
+
+For $p=(1+c_b)/2\in(0,1)$, append the independent mean-correction
+signs from Theorem~\ref{thm:mean}. First choose $x>0$ small and
+then take $m$ sufficiently large at that fixed $x$. Their relative
+number can be made arbitrarily small, since $p_x\to p$ as
+$x\downarrow0$. Thus for every
+$\varepsilon>0$ there is a finite block with exactly the
+required mean and Fourier rate at most $e_b+\varepsilon$.
+Theorem~\ref{thm:mean}, followed by Corollary~\ref{cor:fourier},
+gives $C_{\PPT}(\rho_{c_b})\le e_b$.
+
+More explicitly, fix such a block at each precision, let the
+output length tend to infinity with that block fixed, and then
+take a staircase through the precision levels. All sufficiently
+large lengths at a given level obey the bounds. This defines a
+sequence at every length with vanishing error and upper rate
+$e_b$. No differentiation of a weakly convergent zero measure
+and no variance estimate for the approximating polynomials are
+used. The endpoint $c=0$ is separable; $c=1$ is the maximally
+entangled state and costs $\ln2$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\section{Consequences and comparisons}
+
+\Needspace{6\baselineskip}
+\subsection{An explicit calculation at the half-pair point}
+
+For $b=1$, $R_1(x)=\cosh x$ and $p_1(t)=t/\sqrt{1+t^2}$.
+The substitution $v=\sqrt{1+t^2}$ in
+\eqref{eq:holomorphic-A} yields
+\begin{equation}
+ a_1(x)=\frac{\cosh x}{\pi\sinh x}\arctan(\sinh x),\qquad
+ h_1(x)=\frac1\pi\int_0^{\sinh x}\frac{\arctan t}{t}\dd t.
+ \label{eq:critical-explicit}
+\end{equation}
+The continuous value at zero is $a_1(0)=1/\pi$.
+If $\operatorname{Ti}_2(z)=\int_0^z\arctan(t)\dd t/t$ for
+$z>0$, differentiating and evaluating at $z=1$ gives
+\[
+ \operatorname{Ti}_2(z)-\operatorname{Ti}_2(1/z)
+       =\tfrac\pi2\ln z.
+\]
+Thus $h_1(x)=x/2-(\ln2)/2+o(1)$ as $x\to\infty$.
+Comparison with \eqref{eq:h-ends} gives
+$e_1=(\ln2)/2$, independently checking the critical
+normalization in \eqref{eq:half}. The sign error is
+$1/2-1/\pi\simeq0.1816901$.
+
+\Needspace{6\baselineskip}
+\subsection{Exponential strong converse}
+
+Fix a rate $R<e_b$. Choose $b'<b$ with $R<e_{b'}$ and a
+number $p_0$ strictly between $(1+c_{b'})/2$ and
+$(1+c_b)/2$. For any output, its measured subprobability $q$
+satisfies $B(q)\le M_n$. Lemma~\ref{lem:mean-bound} applies
+for all large $n$. Therefore for each $x>0$,
+\[
+ q\{J\ge np_0\}\le
+ \exp\!\left(n\left[h_{b'}(x)-x(p_0-1/2)\right]\right).
+\]
+The exponent is negative for all sufficiently small fixed $x$,
+because $h_{b'}'(0+)=c_{b'}/2$. On the target, the same event
+has probability $1-e^{-\Omega(n)}$ by the binomial tail
+bound. This event includes the test for the target support;
+its missing mass is correctly charged to failure. The
+probability difference proves $T\ge1-e^{-\Omega(n)}$.
+Fidelity is monotone under measurement, and for this binary
+test its square root is at most the sum of the square roots
+of the two small error probabilities. Squared fidelity
+therefore also vanishes exponentially. At $c=1$, choose
+any finite $b'$ with $R<e_{b'}$ and use the same test.
+
+\Needspace{6\baselineskip}
+\subsection{Known rates and strict separation}
+
+Let $h(p)=-p\ln p-(1-p)\ln(1-p)$. The known distillation
+and LOCC formation benchmarks, and the directly evaluated
+exact PPT formation cost, are
+\begin{align}
+ D_{\PPT}(\rho_c)=D_{\LOCC}(\rho_c)
+       &=\ln2-h((1-c)/2),\nonumber\\
+ C_{\LOCC}(\rho_c)&=h((1-\sqrt{1-c^2})/2),\nonumber\\
+ C_{\PPT}^{\rm exact}(\rho_c)&=\ln(1+c).
+ \label{eq:known-rates}
+\end{align}
+The first follows from hashing and the matching relative-entropy
+bound using the separable dephasing \cite{BDSW96,DW05}; the
+matching PPT value is the maximally correlated case in
+\cite{Rains01}. The second is the two-Bell-state case in \cite{VDC02}. The last
+also follows from Section~\ref{sec:quantum}, since the product
+law has Fourier budget $(1+c)^n$.
+
+For clarity, we include the strict comparisons needed to locate
+the new curve. In the unit disk set
+\[
+ W(z)=h_b\!\left(\ln\frac{1+z}{1-z}\right)
+                  +\tfrac12\ln|1-z^2|.
+\]
+This is subharmonic, is bounded above by $e_b$ using the
+boundary conditions, and has continuous limits $e_b$ at
+$z=\pm1$. Since $W(0)=0<e_b$, the strong maximum principle
+gives $W<e_b$ in the disk. Convexity of $h_b$ on the real
+axis and $h_b'(0+)=c_b/2$ imply, at $c=c_b$,
+\[
+ W(c)\ge c\,\artanh c+\tfrac12\ln(1-c^2)
+         =\ln2-h((1-c)/2).
+\]
+Thus $D_{\PPT}(\rho_c)<e_b$ for $0<c<1$.
+
+To show strict improvement over the LOCC cost, put
+$q=(1-\sqrt{1-c^2})/2$, so $2\sqrt{q(1-q)}=c$.
+Choose a nonnegative unit vector $a_x$ on binary words
+supported on layers $||x|-nq|\le n^{2/3}$, giving each
+selected layer equal squared mass and distributing it
+uniformly within that layer. Define
+\[
+ \nu(s)=2^{-n}\left|\sum_x a_x\chi_x(s)\right|^2.
+\]
+Character orthogonality gives
+$\widehat\nu(v)=\sum_x a_xa_{x\oplus v}$ and
+$F(z)=\sum_{x,y}a_xa_yz^{d_H(x,y)}$.
+Adjacent normalized layers have one-bit-flip matrix element
+$\sqrt{(n-r)(r+1)}$. Dividing the sum by $n$ and including
+both directions shows that the mean sign tends to $c$.
+Moreover,
+$B(\nu)=(\sum_xa_x)^2\le\exp(nh(q)+o(n))$.
+
+On any fixed closed arc of $|z|=1$ separated from $1,-1$,
+the exponent of $|F(z)|$ is strictly less than $h(q)$.
+For fixed $x$ of weight $r$, the sum over words $y$ of
+weight $j$ is
+\[
+ z^{r+j}[w^j](1+wz^{-2})^r(1+w)^{n-r}.
+\]
+On $|w|=q/(1-q)$, the two factors cannot attain their triangle
+bounds simultaneously. Compactness supplies a uniform
+$e^{-\epsilon n}$ loss on the chosen arc, since both
+$r/n$ and $1-r/n$ stay bounded away from zero. The normalizing
+binomial-coefficient ratio is $e^{o(n)}$, and summing the
+polynomially many layers preserves the strict loss.
+
+If $e_b=h(q)$, maximum-principle comparison gives
+$H_n\le h_b+o(1)$ globally, with a fixed improvement on a
+short arc corresponding to the interior of a horizontal
+contact ray. In a rectangle $0<x<X$, $|y|<\pi/2$ containing
+that segment of its upper edge, let $u$ be harmonic with
+continuous nonnegative boundary data supported on that
+segment, positive somewhere and smaller than the improvement.
+Then $H_n\le h_b-u+o(1)$ on the rectangle. At $(0,0)$,
+$u=0$ and the inward derivative $u_x>0$ by the boundary
+point lemma. Jensen gives
+$H_n(x)\ge x(\EE J/n-1/2)$. First let $n\to\infty$, then
+$x\downarrow0$. This contradicts $h_{b,x}(0+)=c/2$.
+Hence $e_b<h(q)$. Finally $h(q)<\ln(1+c)$ is strict
+monotonicity of the binary R\'enyi entropy from order
+$1/2$ to one. In all,
+\[
+ D_{\PPT}(\rho_c)<C_{\PPT}(\rho_c)
+ <C_{\LOCC}(\rho_c)<C_{\PPT}^{\rm exact}(\rho_c),\qquad0<c<1.
+\]
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{figures/bell_cost_comparison.pdf}
+ \caption{Rates for the dephased Bell family as a function of sign-flip
+ probability $p=(1-c)/2$. The new vanishing-error PPT formation curve is
+ compared with the established exact PPT cost, LOCC cost, and distillation
+ rate described in this section. The marked point is $c=2/\pi$.
+ Curve evaluation uses the two equivalent integrals checked in the
+ supplied source archive; this plot is not an asymptotic proof.}
+ \label{fig:bell-cost}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\section{Finite certificates and reproducibility}
+\label{sec:certificates}
+
+For exchangeable $P$, let $P_j$ be its count probabilities and
+define
+\begin{equation}
+ K_{rj}=[z^r](1+z)^j(1-z)^{n-j}
+       =\sum_a(-1)^{r-a}\binom ja\binom{n-j}{r-a}.
+ \label{eq:krawtchouk}
+\end{equation}
+Binomial coefficients with invalid lower indices are zero.
+The optimum in \eqref{eq:finite-error} equals one minus
+the largest overlap $\sum_j\min(P_j,q_j)$ subject to
+$q_j\ge0$, $\sum_jq_j\le1$, and $\norm{Kq}_1\le M$.
+
+A simple independently checkable dual bound avoids trusting
+the status returned by a floating-point optimizer.
+If $\lambda\ge0$ and a real vector $z$ satisfy
+$\lambda+(K^{\mathsf T}z)_j\ge0$ for every $j$, then
+\begin{equation}
+ \sum_j\min(P_j,q_j)\le
+ \sum_jP_j\bigl(1-\lambda-(K^{\mathsf T}z)_j\bigr)_+
+          +\lambda+M\norm{z}_\infty.
+ \label{eq:dual}
+\end{equation}
+Indeed, for $t_j=\lambda+(K^{\mathsf T}z)_j\ge0$,
+$\min(P_j,q_j)\le P_j(1-t_j)_++t_jq_j$.
+Sum, use $\sum q_j\le1$, and apply
+$z\cdot Kq\le\norm{z}_\infty\norm{Kq}_1$.
+
+The supplied finite certificates at $c=2/\pi$ give the
+following outward bounds. They are bounds on the optimum
+among all allowed quantum outputs, including off-support
+outputs, by Theorem~\ref{thm:finite}.
+% BEGIN CHECKED TABLE bell-formation
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Output copies & Input Bell pairs & Lower error & Upper error\\
+\midrule
+64 & 32 & 0.340693 & 0.340694\\
+64 & 40 & 0.024447 & 0.024448\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE bell-formation
+The verification uses rational arithmetic on the recorded
+primal and dual vectors. For the irrational target probability,
+a rational interval for $\pi$ supplies a coupling bound on
+the change of the binomial law. These finite computations
+support the finite result and numerical examples. They
+do not establish the analytic limit in Theorem~\ref{thm:main}.
+
+\subsection*{Proof and review scope}
+
+The manuscript is a focused revision of the preserved research
+notes \texttt{coin.md} and \path{price_audit/coin.md}.
+The achievability argument now uses the mean-to-product filtering
+lemma directly. It requires only a mean constraint on the
+approximating polynomials. The finite off-support
+construction has been made part of the central theorem.
+The half-pair normalization has the additional explicit
+calculation \eqref{eq:critical-explicit}.
+
+The new finite Lean development formalizes the coefficient-matrix
+completion and an actual completely PPT-preserving CPTP preparation
+channel. Its inputs are real symmetric coefficient matrices with
+positive semidefinite complexification, constant diagonal, uniform
+absolute row sums, and the stated subnormalization and budget bounds.
+A Gershgorin argument derives the spectral bound. The explicit Choi
+matrix has a square-root Kraus factorization, proving complete
+positivity on every finite ancillary space; trace preservation holds
+for every input matrix. The partially transposed Choi map is proved
+to be the actual partial-transpose-conjugated channel. The resource
+is the normalized maximally entangled projector, including its
+one-dimensional endpoint, which uses a separate constant channel.
+The output preserves the equal-word core and adds positive diagonal
+mass outside it. The generated evidence appendix names the exact
+compiled statements. Instantiating the Boolean-character transform
+from arbitrary $q$, necessity for arbitrary channels, and the exact
+trace-distance objective in Theorem~\ref{thm:finite} remain written
+interfaces. The finite rational checker supplies separate evidence
+for its displayed examples.
+
+The proof depends on the classical maximum principle and
+boundary point lemma, elementary potential theory, and
+the cited positive-polynomial theorem. It does not depend
+on the separate proposals concerning general state
+computability, tensor-norm multiplicativity, channel
+activation, or second-order formation rates. The analytic
+argument has not been checked end to end by a proof
+assistant or by an independent human specialist. Formal
+and computational coverage must be reported theorem by
+theorem in the accompanying verification record.
+
+\appendix
+\Needspace{6\baselineskip}
+\section{Derivative and reciprocal parameter identity}
+
+The curve has a convenient independent one-dimensional
+evaluation. For $b\ne1$, differentiation under the integral,
+or first integrating the nonnegative derivative over a
+$b$-interval and applying Tonelli, gives
+\[
+ \frac{\partial a_b(x)}{\partial b}
+ =\frac{b}{\pi\sqrt{b^2+\sinh^2x}}
+   \int_{\sqrt{(1-b^2)_+}}^\infty
+    \frac{\dd t}{(b^2+t^2)^{3/2}\sqrt{b^2+t^2-1}}.
+\]
+The integral factor is independent of $x$. Dividing the
+derivative of $e_b$ by that of $c_b=2a_b(0)$ gives
+\begin{equation}
+ \frac{\mathrm d e_b}{\mathrm d c_b}
+ =\frac b2\int_0^\infty\frac{\dd x}{\sqrt{b^2+\sinh^2x}}
+ =\frac12\int_0^{\pi/2}
+       \frac{\dd t}{\sqrt{1-(1-b^{-2})\sin^2t}}.
+ \label{eq:slope}
+\end{equation}
+The substitution for the last equality is $\tanh x=\sin t$.
+It extends continuously through $b=1$ with value $\pi/4$.
+Since it is strictly increasing with $b$, the cost is
+strictly convex as a function of $c$.
+
+Let $\KK(m)$ and $\EL(m)$ denote the complete elliptic
+integrals with parameter $m$. For $0<u<1$, a change of
+variable in \eqref{eq:curve} yields
+\[
+ c_u=\frac{2}{\pi u}[\EL(u^2)-(1-u^2)\KK(u^2)],\qquad
+ c_{1/u}=\frac2\pi\EL(u^2).
+\]
+Thus
+\[
+ \frac{\mathrm d c_u}{\mathrm d u}
+    =\frac{2}{\pi u^2}[\KK(u^2)-\EL(u^2)],\qquad
+ \frac{\mathrm d c_{1/u}}{\mathrm d u}
+    =-u\frac{\mathrm d c_u}{\mathrm d u}.
+\]
+Changing $t$ to $\pi/2-t$ in \eqref{eq:slope} gives
+$e'(c_u)=u e'(c_{1/u})$. The endpoint limits then imply
+\begin{equation}
+ e_u+e_{1/u}=\ln2,\qquad
+ e_u=\int_0^u
+       \frac{[\KK(v^2)-\EL(v^2)]\KK(1-v^2)}{\pi v}\dd v.
+ \label{eq:reciprocal}
+\end{equation}
+This identity is useful for numerical evaluation without
+nesting the two integrals in \eqref{eq:curve}.
+
+\clearpage
+{\small\raggedright
+\Needspace{29\baselineskip}
+\section*{Evidence and scope}
+\begingroup\small\raggedright
+The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-formation-linear-duality}{\textbf{Finite overlap dual certificate and completion-weight algebra.}} \texttt{FormationCertificate.\allowbreak{}completion\_\allowbreak{}weight}, \texttt{FormationCertificate.\allowbreak{}distance\_\allowbreak{}lower\_\allowbreak{}bound}, \texttt{FormationCertificate.\allowbreak{}min\_\allowbreak{}le\_\allowbreak{}penalty}, \texttt{FormationCertificate.\allowbreak{}overlap\_\allowbreak{}bound}, \texttt{FormationCertificate.\allowbreak{}pairing\_\allowbreak{}le}, \texttt{FormationCertificate.\allowbreak{}pairing\_\allowbreak{}transform}. Finite real nonnegative primal masses, explicit signed transform, nonnegative dual scalar and the displayed pointwise dual constraints. The theorem proves the overlap/error bound from these premises. Quantum output semantics and the Walsh reduction are separate.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-formation-quantum-channel}{\textbf{Actual completely PPT-preserving formation channel from a coefficient-matrix budget.}} \texttt{BellPPTChannel.\allowbreak{}formation\_\allowbreak{}channel}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}completely\_\allowbreak{}positive}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}transpose\_\allowbreak{}completely\_\allowbreak{}positive}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}trace\_\allowbreak{}preserving}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}transpose\_\allowbreak{}action}. Finite real symmetric coefficient matrix with positive semidefinite complexification, constant nonnegative diagonal, uniform absolute row sums, subnormalized mass and entrywise absolute budget at most the positive integer resource dimension. Constructs a complex linear channel, proves trace preservation on every input matrix and complete positivity before and after the actual partial-transpose conjugation on every finite ancillary space, and proves its output on the normalized maximally entangled resource. The output retains the equal-word core and positive diagonal off-support mass; M=1 is handled by a separate constant channel. Boolean-character instantiation, necessity, the trace-distance objective and the finite optimal-error equality remain written.
+\par\textbf{Partially formalized.} Finite PPT formation program with physical off-support completion.
+\par\textbf{Written proof.} Vanishing-error Bell formation cost, half-pair point and strong converse.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
+\par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
+See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/bell-formation.md}{reading record} for internal AI review and its limitations.
+This research note makes no claim of peer review or priority.
+\par\endgroup
+\Needspace{12\baselineskip}
+
+\begin{thebibliography}{99}
+\bibitem{APE03}
+K.~Audenaert, M.~B.~Plenio, and J.~Eisert,
+``Entanglement cost under positive-partial-transpose-preserving operations,''
+\emph{Phys. Rev. Lett.} \textbf{90}, 027901 (2003).
+\href{https://doi.org/10.1103/PhysRevLett.90.027901}{doi:10.1103/PhysRevLett.90.027901};
+\href{https://arxiv.org/abs/quant-ph/0207146}{arXiv:quant-ph/0207146}.
+
+\bibitem{BE15}
+W.~Bergweiler and A.~Eremenko,
+``Distribution of zeros of polynomials with positive coefficients,''
+\emph{Ann. Acad. Sci. Fenn. Math.} \textbf{40}, 375--383 (2015).
+\href{https://doi.org/10.5186/aasfm.2015.4022}{doi:10.5186/aasfm.2015.4022};
+\href{https://arxiv.org/abs/1409.4640}{arXiv:1409.4640}.
+
+\bibitem{BDSW96}
+C.~H.~Bennett, D.~P.~DiVincenzo, J.~A.~Smolin, and W.~K.~Wootters,
+``Mixed-state entanglement and quantum error correction,''
+\emph{Phys. Rev. A} \textbf{54}, 3824--3851 (1996).
+\href{https://doi.org/10.1103/PhysRevA.54.3824}{doi:10.1103/PhysRevA.54.3824};
+\href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+
+\bibitem{Rains01}
+E.~M.~Rains,
+``A semidefinite program for distillable entanglement,''
+\emph{IEEE Trans. Inf. Theory} \textbf{47}, 2921--2933 (2001).
+\href{https://doi.org/10.1109/18.959270}{doi:10.1109/18.959270};
+\href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+
+\bibitem{BP26}
+M.~Barber and S.~Pirandola,
+``When does a noisy Bell pair attain the Rains bound?,''
+\href{https://arxiv.org/abs/2611.33317}{arXiv:2611.33317} (2026).
+
+\bibitem{DW05}
+I.~Devetak and A.~Winter,
+``Distillation of secret key and entanglement from quantum states,''
+\emph{Proc. R. Soc. A} \textbf{461}, 207--235 (2005).
+\href{https://doi.org/10.1098/rspa.2004.1372}{doi:10.1098/rspa.2004.1372};
+\href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+
+\bibitem{VDC02}
+G.~Vidal, W.~D\"ur, and J.~I.~Cirac,
+``Entanglement cost of bipartite mixed states,''
+\emph{Phys. Rev. Lett.} \textbf{89}, 027901 (2002).
+\href{https://doi.org/10.1103/PhysRevLett.89.027901}{doi:10.1103/PhysRevLett.89.027901};
+\href{https://arxiv.org/abs/quant-ph/0112131}{arXiv:quant-ph/0112131}.
+
+\bibitem{WD17}
+X.~Wang and R.~Duan,
+``Irreversibility of asymptotic entanglement manipulation under quantum
+operations completely preserving positivity of partial transpose,''
+\emph{Phys. Rev. Lett.} \textbf{119}, 180506 (2017).
+\href{https://doi.org/10.1103/PhysRevLett.119.180506}{doi:10.1103/PhysRevLett.119.180506};
+\href{https://arxiv.org/abs/1606.09421}{arXiv:1606.09421}.
+
+\bibitem{ZHC18}
+H.~Zhu, M.~Hayashi, and L.~Chen,
+``Axiomatic and operational connections between the $l_1$-norm of coherence
+and negativity,'' \emph{Phys. Rev. A} \textbf{97}, 022342 (2018).
+\href{https://doi.org/10.1103/PhysRevA.97.022342}{doi:10.1103/PhysRevA.97.022342};
+\href{https://arxiv.org/abs/1704.02896}{arXiv:1704.02896}.
+
+\bibitem{WJZ25}
+X.~Wang, M.~Jing, and C.~Zhu,
+``Computable and faithful lower bound on entanglement cost,''
+\emph{Phys. Rev. Lett.} \textbf{134}, 190202 (2025).
+\href{https://doi.org/10.1103/PhysRevLett.134.190202}{doi:10.1103/PhysRevLett.134.190202};
+\href{https://arxiv.org/abs/2311.10649}{arXiv:2311.10649}.
+
+\bibitem{LMR25}
+L.~Lami, F.~A.~Mele, and B.~Regula,
+``Computable entanglement cost under positive partial transpose operations,''
+\emph{Phys. Rev. Lett.} \textbf{134}, 090202 (2025).
+\href{https://doi.org/10.1103/PhysRevLett.134.090202}{doi:10.1103/PhysRevLett.134.090202};
+\href{https://arxiv.org/abs/2405.09613}{arXiv:2405.09613}.
+
+\bibitem{MSL26}
+F.~A.~Mele, S.~Sen, and L.~Lami,
+``Cost of entanglement simplified: a single-letter formula (after all),''
+\href{https://arxiv.org/abs/2611.41528}{arXiv:2611.41528} (2026).
+\end{thebibliography}
+}
+\end{document}
