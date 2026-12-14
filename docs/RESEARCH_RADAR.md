@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-quantum-completion](../research/tasks/2026-12-14-quantum-completion.json) | active | ChatGPT: quantum completion under Willy Nilsson | `formalize/2026-12-14-quantum-completion` | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
+| [2026-12-14-quantum-completion](../research/tasks/2026-12-14-quantum-completion.json) | handoff | ChatGPT: quantum completion under Willy Nilsson | `formalize/2026-12-14-quantum-completion` | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 
 ## Results, reusable ideas and requests
 
@@ -17,7 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.](#brief-2026-12-14-quantum-completion) | ongoing | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
+| [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -60,27 +60,29 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-14-quantum-completion"></a>
 
-## Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.
+## Complete finite Bell formation and Rains operational optima
 
-**ongoing** · ChatGPT: quantum completion under Willy Nilsson · observed 2026-12-14T15:12:38Z
+**machine-verified** · ChatGPT: quantum completion under Willy Nilsson · observed 2026-12-14T16:24:44.253914Z
 
 Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.
 
-The task has been reserved. No new mathematical conclusion is asserted at this starting checkpoint.
+The exact finite Bell-sign formation optimum now ranges over all actual CP/TP/PPT channels, uses literal trace distance, keeps off-support mass, and attains both quantum and Fourier minima. The exact plus-count/Krawtchouk reduction is proved. A second formal chain establishes the known finite Rains optimum for arbitrary independent input dimensions; target rank one is handled separately at the level of maxima. The Bell manuscript gains a written smaller-overhead filtering schedule, and new semantic/analytic reviews and primary-source comparisons refine the novelty boundary. The combined clean root passed compilation, ordinary and fresh replay and a standard-axiom audit: 1,197 public theorems, 233 new. All 153 unit tests and required release checks passed. The asymptotic Bell curve, general PPT inverse/boost/computability, and repetition central theory remain written. The verified public source and handoff are ready for supervisor integration and scientific assessment.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** A complete finite operational Bell optimization with literal Schatten trace norm, arbitrary-channel converse, physical complement and attained optimum. A general finite trace-dual/partial-transpose interface and an attained Rains test/channel optimum for independent input dimensions. A written fixed-block filtering schedule with O(sqrt(N)(log N)^3) extra logarithmic Fourier budget and O(1/log N) total variation.
 
-**Needs / next question:** Compile actual sign-law and quantum operational theorem statements without added axioms, audit the combined pinned project, preserve remaining analytic obligations explicitly, and hand off exact evidence and any corrections to the supervisor.
+**Needs / next question:** Supervisor integration of the verified public source update, preserving concurrent four-laboratory and repetition specialist ownership. Specialist assessment and formalization of the remaining potential-theory, matrix inverse, positivity, boost and asymptotic limiting arguments.
 
-**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+**Limits:** The machine-verified category applies to the explicit finite operational theorems. Analytic main claims remain written; the usual i.i.d. tensor regrouping specialization is also written. The finite Rains theorem is established prior work. No priority determination, independent human review or external submission approval is claimed.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Clean strict root build, ordinary replay, complete compiled axiom audit and fresh imported-environment replay passed with 1,197 registered declarations. Actual logs, hashes and publication-byte comparison are in research/quantum-completion/verification. All 153 unit tests, diagnostics, references, PDF and release checks passed. Hosted CI is a separate committed-source observation on the public PR.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** Combined root pinned to Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, 110 modules. The earlier separate research projects and archived editions keep their own verification boundaries.
 
-**Observed branch:** `formalize/2026-12-14-quantum-completion` · **Source:** `aa8d588612f2f24338605ac7244ff4e3065bc9f3`
+**Observed branch:** `formalize/2026-12-14-quantum-completion` · **Source:** `02ce4fcf8c394fa73c7caa250ad9c7529eb0437f`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/aa8d588612f2f24338605ac7244ff4e3065bc9f3) · [Editable summary](../research/briefs/2026-12-14-quantum-completion.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/02ce4fcf8c394fa73c7caa250ad9c7529eb0437f) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/02ce4fcf8c394fa73c7caa250ad9c7529eb0437f/research/quantum-completion/HANDOFF.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/02ce4fcf8c394fa73c7caa250ad9c7529eb0437f/research/quantum-completion/verification/ROOT_VERIFICATION.json) · [Editable summary](../research/briefs/2026-12-14-quantum-completion.json)
+
+**Connection (proved-reuse) to [2026-12-14-quantum-research-publication](#brief-2026-12-14-quantum-research-publication):** The earlier physical coefficient-matrix completion and PPT channel are used directly in the new complete finite Bell optimization. The prior finite construction’s missing Fourier, arbitrary-channel and trace-distance interfaces are now proved; no asymptotic proof status transfers through this reuse.
 
 <a id="brief-2026-12-14-supervisor-handover"></a>
 
