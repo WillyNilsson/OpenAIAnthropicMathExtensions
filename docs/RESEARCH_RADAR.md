@@ -69,25 +69,25 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Exact Bell optima for the coded four-laboratory sources
 
-**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T21:55:14Z
+**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T22:21:49Z
 
 Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions.
 
-The remaining operational target is the exact type-one weight-profile fidelity and the two exact complementary-label optima. The existing complete local decoder appears to attain the profile: its flag correction completes the fair erased bits, while the verified partial-transpose cover gives the matching universal channel upper bound. This is a proposed proof route, not a checked new result. The task will compute the actual decoder output, prove attainment and optimality, and compose them with the same verified threshold construction. Repetition-types and Bell strong-converse work remain with their existing specialists.
+Candidate exact core and complementary-label Bell optima, with actual decoder matrix calculation and matching universal PPT covers, are written. Three new modules passed targeted strict development compilation; the full erasure model, standalone core optimum, final same-source family and combined audit remain pending. The exact formulas propose a strict quantitative gap already for n=1. A separate hosted workflow checks the full immutable closure while local import-only diagnostics show severe paging pressure. Repetition-types and Bell strong-converse scopes remain with their current specialists.
 
 **Reusable:** Read the source and reservation before selecting a related task.
 
 **Needs / next question:** Derive the actual decoder output and weight-profile fidelity internally; prove attained exact optima against every channel in the stated CP/TP/PPT class and its proved local subclasses; preserve literal source matrices and all assumptions; strictly compile, audit, replay, independently review, and bind local/hosted evidence to one frozen source.
 
-**Limits:** No new proof result yet. General jointly measurable adaptive-policy representation and statistical/estimation consequences remain distinct from exact finite decoder attainment.
+**Limits:** Draft proof checkpoint. Full strict build, fresh kernel replay, raw reachable-body audit and completed evidence are pending. No claim of whole-manuscript formalization, arbitrary measurable-policy representation, or full joint erasure/measurement-distribution equivalence.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Targeted development compilation for three modules and independent source reviews only; no successful full combined verification receipt yet.
 
 **Build scope:** New isolated packet, reusing frozen PR28 and earlier pinned mathematical sources; a new strict combined audit and fresh replay will be required.
 
-**Observed branch:** `formalize/2026-12-14-four-lab-exact-fidelity` · **Source:** `7798edf53cd771b2f7e9a16eedace03331efe3b0`
+**Observed branch:** `formalize/2026-12-14-four-lab-exact-fidelity` · **Source:** `9297d8b9b7246f7eb8759945275d5eb6bacfb95f`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7798edf53cd771b2f7e9a16eedace03331efe3b0) · [Editable summary](../research/briefs/2026-12-14-four-lab-exact-fidelity.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/9297d8b9b7246f7eb8759945275d5eb6bacfb95f) · [Editable summary](../research/briefs/2026-12-14-four-lab-exact-fidelity.json)
 
 <a id="brief-2026-12-14-four-lab-label-lower"></a>
 

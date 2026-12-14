@@ -1,20 +1,46 @@
 # Exact Bell fidelity for the coded four-laboratory sources
 
-## Reserved objective, not yet verified
+## Draft proof checkpoint; full verification pending
 
 This isolated continuation of PR28 targets manuscript `codefidelity` and
-`weightedf` in `research/observation-thresholds/observation.tex`. The intended
-result is exact type-one decoder attainment and the exact complementary-label
-optima on the same actual source matrices, followed by composition with the
+`weightedf` in `research/observation-thresholds/observation.tex`. The candidate
+proofs establish exact type-one decoder attainment and exact complementary-label
+optima on the same actual source matrices, then compose them with the
 verified four-laboratory observation threshold and matching dimensions.
 
-The proposed route reuses the already complete local computational-basis
-measurement and flag-controlled phase correction. On a type-one coordinate,
-agreeing data reveal the phase; disagreeing data leave a fair erased bit.
-The same flag-based correction should therefore attain the code weight profile
-`f_H = totalWeight H / card(Bits I)`. The existing exact labelled PPT cover
-supplies the matching upper bound for actual CP/TP/completely-PPT-preserving
-channels. Every output and equality must be derived before this status changes.
+The actual complete local computational-basis measurement and flag-controlled
+phase correction are evaluated entry by entry. Their exact type-one Bell
+overlap is `f_H = totalWeight H / card(Bits I)`. Existing partial-transpose
+covers provide matching upper bounds over actual CP/TP/completely-PPT-preserving
+channels on the same input spaces. With normalized nonnegative labels and
+`b = falseMass p c`, the proposed exact values are
+
+\[
+F_+ = 1-b(1-f_H),\qquad F_- = f_H+b(1-f_H).
+\]
+
+The internally selected family has a proposed strict quantitative gap for
+every `n >= 1`, including the case `n = 1` where earlier separate coarse bounds
+were inconclusive. The finite erasure model is defined independently from a
+literal uniform count; its value is identified with this actual decoder's
+fidelity. This scalar identity does not assert an unproved equivalence of all
+physical measurement records and conditional distributions.
+
+## Current checking status
+
+The exact decoder matrix calculation, finite-to-integral decoder bridge, and
+exact labelled optima passed targeted strict development compilation. The
+new standalone core optimum, full erasure algebra/profile, final family
+composition and combined audit still require successful compilation and replay.
+An initial rank/fiber subset compiled, which does not certify the full current
+erasure files. Independent source reviews are retained under `reviews/`.
+
+The shared local environment developed severe mapped-import paging pressure;
+even import-only files timed out. Interrupted and timed-out runs are not
+successful verification. The dedicated workflow checks this exact source in a
+fresh hosted environment. No full verification receipt or completed result is
+claimed by this checkpoint. The full strict rebuild, fresh kernel replay, raw
+body audit and source-bound evidence are acceptance requirements below.
 
 ## Acceptance
 

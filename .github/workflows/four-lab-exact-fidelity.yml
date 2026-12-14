@@ -1,0 +1,89 @@
+name: Check exact four-lab Bell fidelity
+
+on:
+  pull_request:
+    paths:
+      - 'research/four-lab-exact-fidelity/**'
+      - 'research/four-lab-label-lower/**'
+      - 'research/four-lab-labelsize/**'
+      - 'research/four-lab-converse/**'
+      - 'research/four-lab-formalization/**'
+      - 'Extensions/**'
+      - 'research/observation-thresholds/Extensions/ObservationComparison.lean'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+      - '.github/workflows/four-lab-exact-fidelity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/four-lab-exact-fidelity/**'
+      - 'research/four-lab-label-lower/**'
+      - 'research/four-lab-labelsize/**'
+      - 'research/four-lab-converse/**'
+      - 'research/four-lab-formalization/**'
+      - 'Extensions/**'
+      - 'research/observation-thresholds/Extensions/ObservationComparison.lean'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
+      - '.github/workflows/four-lab-exact-fidelity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: four-lab-exact-fidelity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-fidelity:
+    name: Strict build, declaration audit and fresh imported-closure replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch the exact locked Lean and Mathlib inputs
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/.elan/bin/lake" ]]; then
+            installer="$(mktemp -d)"
+            curl -fsSL --retry 3 'https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz' -o "$installer/elan.tar.gz"
+            echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $installer/elan.tar.gz" | sha256sum --check
+            tar xzf "$installer/elan.tar.gz" -C "$installer"
+            "$installer/elan-init" -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          git fetch --no-tags origin 76aeb0c4f84e9919bf46b914b50e2b95efa45afe 02ce4fcf8c394fa73c7caa250ad9c7529eb0437f 74e818eebaff252e0b3a43f116f5782aa0da1e73 e215e5e7b592105079254634c57e9bf46d420b02 c832b4ba6f676325a2af6d11d8016a1d9c134c1b
+          mapfile -t roots < <(python3 research/four-lab-exact-fidelity/verify.py --mathlib-roots)
+          ((${#roots[@]} > 0))
+          lake exe cache get "${roots[@]}"
+          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
+      - name: Rebuild exact sources, inspect every declaration and replay from empty environment
+        run: lake env python3 research/four-lab-exact-fidelity/verify.py --output build/four-lab-exact-fidelity-verified
+      - name: Independently inspect reachable declaration bodies
+        run: >-
+          lake env python3 research/four-lab-exact-fidelity/verification-extra/run_raw_audit.py
+          --proof-source-commit "$GITHUB_SHA"
+          --receipt build/four-lab-exact-fidelity-verified/verification.json
+          --output build/four-lab-exact-fidelity-raw-audit
+      - name: Preserve the actual commands, source hashes, theorem types and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: four-lab-exact-fidelity-verification
+          path: |
+            build/four-lab-exact-fidelity-verified/*.json
+            build/four-lab-exact-fidelity-verified/*.txt
+            build/four-lab-exact-fidelity-verified/*.log
+            build/four-lab-exact-fidelity-raw-audit/*.json
+            build/four-lab-exact-fidelity-raw-audit/*.txt
+            build/four-lab-exact-fidelity-raw-audit/*.log
+          retention-days: 30
+          if-no-files-found: warn
