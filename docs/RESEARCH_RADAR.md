@@ -8,7 +8,6 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-four-lab-state-bridge](../research/tasks/2026-12-14-four-lab-state-bridge.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-state-bridge` | Implement issue12 P1 actual-matrix label cancellation for the four-laboratory theorem, preserving the persistent whole-helper frame and open remaining-system operator. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
@@ -60,7 +59,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## P1 four-laboratory actual-state bridge
 
-**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T15:02:48Z
+**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T15:29:36Z
 
 Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame?
 
@@ -72,7 +71,7 @@ The rational-label lower-order observation bridge is complete: actual normalized
 
 **Limits:** The concrete coded cores, k+1 witness, full Bell separation and optimal polynomial helper dimension remain unformalized. The arbitrary-real-label theorem explicitly retains its dimension premise. No whole-paper status upgrade.
 
-**Evidence:** Lean 4.33.1 / Mathlib 0df444a: clean strict build, recursive standard-only axiom audit of all 293 project declarations, and successful leanchecker --fresh on the complete composed import closure. Exact source hashes and logs are preserved.
+**Evidence:** Lean 4.33.1 / Mathlib 0df444a: clean strict build, recursive standard-only axiom audit of all 293 project declarations, and successful leanchecker --fresh on the complete composed import closure. Exact source hashes and logs are preserved. Dedicated GitHub replay49316695913 also completed successfully; the bounded task is complete and PR14 remains for supervisor integration.
 
 **Build scope:** Isolated four-lab extension; unchanged exact ObservationComparison import. New sources rebuilt against pinned compiled dependency imports, then all imported/local constants freshly replayed. Dependency sources were not all rebuilt.
 
