@@ -14,8 +14,11 @@ Bell-pair conjecture of Pollock, Wang and Chitambar. One
 projective measurement attains twice the smaller of the two
 least marginal eigenvalues. At most two positive outcomes
 are not already maximally entangled. Lean checks the ensemble
-optimization and the sharp count, as well as the graph identity
-in finite Schmidt coordinates. For many copies, losing a
+optimization and the sharp count. For a classical table on a common
+finite square alphabet, the formal graph optimum now uses complete
+helper instruments on any finite purification and the spectral entropy
+of actual branch densities, without supplied Schmidt data. Finite
+matrix Kraus refinement is also checked. For many copies, losing a
 vanishing fraction of the requested dimensions can change
 the exact-success exponent. The two limiting probabilities
 per copy are one minus the trace distance and the root fidelity
@@ -380,12 +383,56 @@ checks that the transcribed expression with the original
 amplitudes and weights is the greatest score, after changing
 both sides to natural logs. The transcription and the
 interpretation of the authors' amplitude list were checked
-against the preprint by reading it. The usual finite-dimensional Schmidt
-representation, padding unequal alphabets, the operational
-measurement interpretation and the asymptotic results are
-outside these formal statements. Padding cannot add nonzero
-outcomes on a zero row or column because the mean squared
-coefficients there vanish.
+against the preprint by reading it.
+
+\texttt{HelperMeasurement} now constructs the helper instrument
+on the canonical purification. Its scalar-output Kraus operators
+are complete on the full helper space, including zero-support
+coordinates; additional completion outcomes have zero probability.
+The actual branch vectors and Born probabilities equal those of
+the supplied ensemble. For every finite ancillary register, the
+explicit density update preserves positivity and total trace.
+The theorem
+\texttt{HelperMeasurement.\allowbreak graph\_entropy\_assistance}
+then identifies the attained physical score, still with supplied
+finite Schmidt data, with the same stable-set graph entropy.
+
+The module \texttt{PurificationTransport} removes the canonical
+purification restriction. From an actual finite coefficient array
+with diagonal reduced density, it normalizes supported rows,
+transports the instrument and completes the orthogonal complement.
+The added branches are zero on that input; the prescribed vectors,
+Born probabilities and supplied-Schmidt score set are unchanged.
+The helper and terminal dimensions may differ.
+
+\texttt{InstrumentRefinement} further decomposes finite rectangular
+matrix Kraus outcomes into scalar output-basis rows. For every finite
+ancilla and arbitrary input density, forgetting the refinement
+recovers the original coarse terminal density exactly. This identity
+does not supply convexity or monotonicity of an unspecified mixed-state
+score. A common finite Kraus output space is used.
+
+The module \texttt{SchmidtRepresentation} now constructs the local
+orthonormal bases and Schmidt coefficients from every actual square
+complex coefficient matrix, including zero singular values. The module
+\texttt{SchmidtEntropy} identifies the actual reduced density and proves
+its positivity and trace, then identifies its spectral entropy with
+the entropy of the squared Schmidt coefficients. This identity allows
+unequal local and Schmidt dimensions and includes zero coefficients.
+The attained finite helper optimum
+\texttt{SchmidtEntropy.\allowbreak graph\_entropy\_assistance}
+therefore uses normalized actual branch vectors and their intrinsic
+reduced-density entropy, without supplied Schmidt data, for any finite
+purification of the diagonal state on a common square terminal alphabet.
+The score domain explicitly uses finite complete helper realizations
+of pure output branches.
+
+Unequal terminal alphabet padding of that final score domain,
+outcome-dependent output padding, adaptive LOCC reduction, comparison
+of mixed coarse-outcome scores and asymptotic results remain outside
+these formal statements.
+Padding cannot add nonzero outcomes on a zero row or column because
+the mean squared coefficients there vanish.
 
 \section{Separate helpers and the cost of a Bell target}\label{ops}
 

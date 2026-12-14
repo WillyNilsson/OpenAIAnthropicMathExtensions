@@ -1112,9 +1112,28 @@ no witness supplied by the caller.
 Separately, the declarations in
 \texttt{Extensions.TwoHelpers} prove simultaneous rounding, the two
 projection equivalences and the single-count interval property for
-the component rows. For this rounding statement the interpretation of the increments
-by clique components and the orientation formulation are written.
-The exchange argument for the nonleaf variant is also written.
+the component rows. The concrete interpretation is now formalized as
+well. The recovered \texttt{Duo.Stock} component declarations derive
+the four rows from actual resource subinventories. Explicit endpoint
+flows with shared resource capacities produce disjoint trees, and
+minimal connected trees construct root flows in the converse direction.
+The declarations
+\texttt{Duo.Stock.\allowbreak orientation\_iff\_packing} and
+\texttt{Duo.Stock.\allowbreak orientation\_one\_count\_iff}
+state the exact equivalences for integer demands and appearance counts,
+including rounding the second count while the first is fixed.
+These are statements about the finite indexed-resource model, not an
+integrality assertion about every vertex of the full allocation polytope.
+The new \texttt{TreeExchange} module proves simultaneous exchanges
+of actual labelled trees, with resource-union and disjointness
+preservation, and leaf attachment and pruning. In the actual inventory,
+\texttt{NonleafPacking.necessary} proves both resource tests for
+excluding helper leaves. Its actual pruning construction proves that
+the least ordinarily feasible helper count is attained without leaves.
+The sufficient upper-endpoint criterion still needs the slot/resource
+transfers and endpoint redirection composed with those exchanges.
+Physical quantum protocols and operational limits retain separate
+written obligations.
 
 \Needspace{30\baselineskip}
 \section*{Evidence and scope}
@@ -1140,7 +1159,11 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-profile}{\textbf{One integer profile for all marked tests.}} A single optimal terminal partition supplies the two peaks. Under the two ordinary tests their sum is bounded, their scores restrict to subdomains, and the explicit integer type counts pass the connected and disconnected tests simultaneously.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-duo}{\textbf{Two optional vertices, from port lists to disjoint trees.}} The ordinary partition tests are equivalent to existence of four nonnegative type counts of total k and disjoint trees. Each resource offers at most one pair across all slots, including resources with only the two optional ports. Trees are minimal connected selections.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-round}{\textbf{Rounding the component inequalities.}} Rounds the second-helper count and second-only count with demand and first count fixed. The real and integer projections agree on integer points. This formal result assumes the two inequalities on the component increments.
-\par\textbf{Partially formalized.} The projected relaxation for two helpers.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-plan}{\textbf{The projected relaxation for two helpers.}} For every natural demand and pair of appearance counts, explicit root-orientation feasibility is equivalent to an actual resource-disjoint minimal connected tree profile with four natural type counts. With only the demand and first count fixed to naturals, a real feasible second count is equivalent to an integer second count realized by such a packing. The converse constructs 0/1 root flows from minimal connected selections and derives shared capacities from resource injectivity. This concerns the finite indexed unit-resource model; it does not assert integrality of the full allocation polytope or the nonleaf refinement.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-components}{\textbf{Actual components and integer profiles for two helpers.}} The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-orientation}{\textbf{Integer tree profiles from concrete root orientations.}} Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed. Transport and addition preserve the explicit endpoint-flow constraints.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-tree-exchange}{\textbf{Actual simultaneous tree exchange and leaf operations.}} For actual finite labelled minimal spanning selections on the same vertex set, exchange one edge in each tree while preserving both trees, the edge union, disjointness and assigned resource identities. Also prove exchange avoiding a protected nonconnecting subset, actual edge replacement, and leaf attachment/pruning across different prescribed vertex sets. These finite combinatorial interfaces do not assert the nonleaf packing converse or physical operations.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-nonleaf-components}{\textbf{Nonleaf packing necessities and the unchanged lower endpoint.}} In the actual finite Inventory model with resource-injective selections, construct a finite maximal-degree/minimal-leaf selection, prove each slot is a labelled tree, bound the helper-degree sum and establish both necessary resource inequalities for proper nonleaf packings. Actual helper-leaf pruning proves that a least ordinarily feasible helper count is attained without helper leaves. The sufficient upper-endpoint criterion, legal slot/resource transfers, physical GHZ interpretation and asymptotic rates are not established.
 \par\textbf{Written proof.} Directed cuts for prescribed counts and extremal demands. Fixed-parameter decision for binary multiplicities. Alternative vector proof of the prescribed-set criterion. Exact counts with helper leaves excluded. Three helpers can separate partition and fractional packing values.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.

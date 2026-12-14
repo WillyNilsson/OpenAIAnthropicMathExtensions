@@ -53,12 +53,14 @@ def encode(obj):
 
 
 def request(common):
-    require(isinstance(common,str) and 100<len(common.encode())<=370000,
+    require(isinstance(common,str) and 100<len(common.encode()),
             "Missing or excessive public input")
-    return {"model":MODEL, "instructions":SYSTEM, "input":common,
+    payload = {"model":MODEL, "instructions":SYSTEM, "input":common,
             "service_tier":"default", "reasoning":{"effort":"xhigh"},
             "max_output_tokens":MAX_OUTPUT, "store":False, "stream":True,
             "prompt_cache_options":{"mode":"explicit"}, "tools":[]}
+    editions.check_size_limits(payload,common)
+    return payload
 
 
 def prepare(spec, commit):

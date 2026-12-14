@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-14T01:55:09Z",
+  "base_commit": "80367c69836992b2e616154f4778ac56b7e4b88c",
+  "scope": "Two separately compiled channel modules; this is not yet a combined supervisor replay.",
+  "strict_compilation": {
+    "warningAsError": true,
+    "threads": 1,
+    "exit_code": 0,
+    "modules": [
+      "Extensions/ChannelBoundary.lean",
+      "Extensions/ChannelPolytope.lean"
+    ]
+  },
+  "source_sha256": {
+    "Extensions/ChannelBoundary.lean": "f586543350847531ccf18c65a934a171c7d9b9c306343c7240bbd6eaa846a76c",
+    "Extensions/ChannelPolytope.lean": "982933488e2f488bb054d52cd4699c244cc3860cb880a44c535e4445ad16811b"
+  },
+  "compiled_axiom_audit": {
+    "exit_code": 0,
+    "public_theorems": 6,
+    "all_private_declarations_checked": true,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_sha256": "a8ed4ba13c9ba07ec280303a2dd9dd541c81dc3dd4acff78d13ae4afddc10aed"
+  },
+  "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ChannelBoundary",
+      "name": "Extensions.ChannelBoundary.channel_certificate",
+      "statement": "\u2200 {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty X] [Nonempty Y] (W : X \u2192 Y \u2192 \u211d),\n  (\u2200 (x : X), Extensions.Laws.Prob (W x)) \u2192\n    \u2203! q,\n      Extensions.Laws.Prob q \u2227\n        (\u2200 (y : Y), 0 < q y \u2194 Extensions.ChannelBoundary.Reachable W y) \u2227\n          (\u2200 (x : X), Extensions.Laws.rowD q (W x) \u2264 Extensions.Laws.capacity W) \u2227\n            \u2200 (p : X \u2192 \u211d),\n              Extensions.Laws.Prob p \u2192\n                (Extensions.Laws.information p W = Extensions.Laws.capacity W \u2194\n                  Extensions.Laws.out p W = q \u2227\n                    \u2200 (x : X), 0 < p x \u2192 Extensions.Laws.rowD q (W x) = Extensions.Laws.capacity W)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ChannelBoundary",
+      "name": "Extensions.ChannelBoundary.optimal_output_support",
+      "statement": "\u2200 {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty Y] (W : X \u2192 Y \u2192 \u211d),\n  (\u2200 (x : X), Extensions.Laws.Prob (W x)) \u2192\n    \u2200 (p : X \u2192 \u211d),\n      Extensions.Laws.Prob p \u2192\n        Extensions.Laws.information p W = Extensions.Laws.capacity W \u2192\n          \u2200 (y : Y), 0 < Extensions.Laws.out p W y \u2194 \u2203 x, 0 < W x y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ChannelBoundary",
+      "name": "Extensions.ChannelBoundary.optimality",
+      "statement": "\u2200 {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty Y] (W : X \u2192 Y \u2192 \u211d),\n  (\u2200 (x : X), Extensions.Laws.Prob (W x)) \u2192\n    \u2200 (p : X \u2192 \u211d),\n      Extensions.Laws.Prob p \u2192\n        Extensions.Laws.information p W = Extensions.Laws.capacity W \u2192\n          (\u2200 (y : Y), 0 < Extensions.Laws.out p W y \u2194 Extensions.ChannelBoundary.Reachable W y) \u2227\n            (\u2200 (x : X),\n                Extensions.Laws.rowD (Extensions.Laws.out p W) (W x) \u2264 Extensions.Laws.capacity W) \u2227\n              \u2200 (r : X \u2192 \u211d),\n                Extensions.Laws.Prob r \u2192\n                  (Extensions.Laws.information r W = Extensions.Laws.capacity W \u2194\n                    Extensions.Laws.out r W = Extensions.Laws.out p W \u2227\n                      \u2200 (x : X),\n                        0 < r x \u2192\n                          Extensions.Laws.rowD (Extensions.Laws.out p W) (W x) =\n                            Extensions.Laws.capacity W)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ChannelPolytope",
+      "name": "Extensions.ChannelPolytope.rational_generators",
+      "statement": "\u2200 {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty X] [Nonempty Y] (W : X \u2192 Y \u2192 \u211a),\n  (\u2200 (x : X), Extensions.Laws.Prob (Extensions.Endpoints.castW W x)) \u2192\n    \u2200 (q : Y \u2192 \u211a),\n      (\u2203 p,\n          Extensions.ChannelPolytope.Optimal (Extensions.Endpoints.castW W) p \u2227\n            Extensions.Laws.out p (Extensions.Endpoints.castW W) = Extensions.Endpoints.lift q) \u2192\n        \u2203 a,\n          (\u2200 (s : Finset X),\n              Extensions.ChannelPolytope.Optimal (Extensions.Endpoints.castW W)\n                (Extensions.Endpoints.lift (a s))) \u2227\n            (\u2200 (s : Finset X),\n                Extensions.Laws.out (Extensions.Endpoints.lift (a s))\n                    (Extensions.Endpoints.castW W) =\n                  Extensions.Endpoints.lift q) \u2227\n              \u2200 (p : X \u2192 \u211d),\n                Extensions.ChannelPolytope.Optimal (Extensions.Endpoints.castW W) p \u2194\n                  \u2203 u,\n                    Extensions.Laws.Prob u \u2227\n                      \u2200 (x : X), p x = \u2211 s, u s * Extensions.Endpoints.lift (a s) x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ChannelPolytope",
+      "name": "Extensions.ChannelPolytope.likelihood_laws",
+      "statement": "\u2200 {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty X] [Nonempty Y] (W : X \u2192 Y \u2192 \u211a),\n  (\u2200 (x : X), Extensions.Laws.Prob (Extensions.Endpoints.castW W x)) \u2192\n    \u2200 (q : Y \u2192 \u211a),\n      (\u2203 p,\n          Extensions.ChannelPolytope.Optimal (Extensions.Endpoints.castW W) p \u2227\n            Extensions.Laws.out p (Extensions.Endpoints.castW W) = Extensions.Endpoints.lift q) \u2192\n        \u2203 L,\n          (\u2200 (s : Finset X), (L s).mean = Extensions.Laws.capacity (Extensions.Endpoints.castW W)) \u2227\n            (\u2200 (p : X \u2192 \u211d),\n                Extensions.Laws.Prob p \u2192\n                  (Extensions.Laws.information p (Extensions.Endpoints.castW W) =\n                      Extensions.Laws.capacity (Extensions.Endpoints.castW W) \u2194\n                    \u2203 u,\n                      Extensions.Laws.Prob u \u2227\n                        \u2200 (g : \u211d \u2192 \u211d),\n                          Extensions.ChannelPolytope.statistic (Extensions.Endpoints.castW W) p g =\n                            \u2211 s, u s * \u2211 z, \u2191((L s).p z) * g \u2191((L s).r z))) \u2227\n              (\u2200 (u : Finset X \u2192 \u211d),\n                  Extensions.Laws.Prob u \u2192\n                    \u2203 p,\n                      Extensions.ChannelPolytope.Optimal (Extensions.Endpoints.castW W) p \u2227\n                        \u2200 (g : \u211d \u2192 \u211d),\n                          Extensions.ChannelPolytope.statistic (Extensions.Endpoints.castW W) p g =\n                            \u2211 s, u s * \u2211 z, \u2191((L s).p z) * g \u2191((L s).r z)) \u2227\n                ((\u2200 (x : X) (y : Y), 0 < W x y) \u2192 \u2200 (s : Finset X), \u2211 z, (L s).p z / (L s).r z = 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ChannelPolytope",
+      "name": "Extensions.ChannelPolytope.realize_likelihood_laws",
+      "statement": "\u2200 {A I : Type} [inst : Fintype A] [inst_1 : Fintype I] [Nonempty A] (L : A \u2192 Extensions.Laws.Law I)\n  (C : \u211d),\n  (\u2200 (a : A), (L a).mean = C) \u2192\n    \u2203 n,\n      \u2203 (_ : NeZero n),\n        \u2203 w,\n          (\u2200 (x : A \u00d7 Fin n), Extensions.Laws.Prob (Extensions.Laws.Law.channel w x)) \u2227\n            Extensions.Laws.capacity (Extensions.Laws.Law.channel w) = C \u2227\n              (\u2200 (p : A \u00d7 Fin n \u2192 \u211d),\n                  Extensions.Laws.Prob p \u2192\n                    (Extensions.Laws.information p (Extensions.Laws.Law.channel w) = C \u2194\n                      \u2203 u,\n                        Extensions.Laws.Prob u \u2227\n                          \u2200 (g : \u211d \u2192 \u211d),\n                            Extensions.ChannelPolytope.statistic (Extensions.Laws.Law.channel w) p\n                                g =\n                              \u2211 a, u a * \u2211 i, \u2191((L a).p i) * g \u2191((L a).r i))) \u2227\n                (\u2200 (u : A \u2192 \u211d),\n                    Extensions.Laws.Prob u \u2192\n                      \u2203 p,\n                        Extensions.ChannelPolytope.Optimal (Extensions.Laws.Law.channel w) p \u2227\n                          \u2200 (g : \u211d \u2192 \u211d),\n                            Extensions.ChannelPolytope.statistic (Extensions.Laws.Law.channel w) p\n                                g =\n                              \u2211 a, u a * \u2211 i, \u2191((L a).p i) * g \u2191((L a).r i)) \u2227\n                  ((\u2200 (a : A), \u2211 i, (L a).p i / (L a).r i = 1) \u2192\n                    \u2200 (x : A \u00d7 Fin n) (y : Fin n), 0 < Extensions.Laws.Law.channel w x y)"
+    }
+  ],
+  "combined_fresh_replay": "pending supervisor integration",
+  "review": "Separate AI conceptual reviews of support positivity and the rational support-face/likelihood-law argument found no scope gap. No human expert review is claimed."
+}

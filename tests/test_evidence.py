@@ -76,3 +76,26 @@ class Records(unittest.TestCase):
         self.assertEqual(price(8)["equal"], 14)
         self.assertEqual(exhaustive(2, 6)["positive_graph_k_p_triples"],2575)
         self.assertEqual(exhaustive(2, 6, forbid_leaf=True)["positive_graph_k_p_triples"],1695)
+
+    def test_paper_maps_preserve_parent_scope_and_exact_types(self):
+        data = {"registry": self.book, "audit": self.parse(), "base_commit": "a" * 40,
+                "sources": {"example": "b" * 64}, "lean": {"inputs": {"Extensions/Example.lean": "c" * 64}},
+                "toolchain": "test pinned toolchain", "revisions": {}, "linked": {}}
+        mapping = e.paper_maps(data)["example"]
+        claims = {c["id"]: c for c in mapping["claims"]}
+        self.assertEqual(claims["b"]["kind"], "partial")
+        self.assertEqual(claims["b"]["compiled_declarations"], [])
+        self.assertEqual(claims["demo"]["compiled_declarations"][0]["statement"], self.row["statement"])
+        self.assertEqual(claims["demo"]["compiled_declarations"][0]["name"], "Extensions.demo")
+
+    def test_paper_maps_include_dependencies_without_foreign_claims(self):
+        book = deepcopy(self.book)
+        book["papers"]["example"]["claims"] = ["b"]
+        book["claims"]["foreign"] = {"kind": "written", "scope": "Another paper only", "title": "Foreign"}
+        data = {"registry": book, "audit": self.parse(), "base_commit": "a" * 40,
+                "sources": {"example": "b" * 64}, "lean": {"inputs": {}},
+                "toolchain": "test", "revisions": {}, "linked": {}}
+        claims = {c["id"]: c for c in e.paper_maps(data)["example"]["claims"]}
+        self.assertEqual(set(claims), {"demo", "b"})
+        self.assertFalse(claims["demo"]["direct_paper_claim"])
+        self.assertTrue(claims["b"]["direct_paper_claim"])

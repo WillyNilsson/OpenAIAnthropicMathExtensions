@@ -67,14 +67,15 @@ each cut as another tensor and a different cost of approximate
 preparation. We treat tensors whose flattenings are disjoint unions
 of rank-one rectangles in a common product basis. For independent
 copies at fixed accuracy we obtain the joint Gaussian correction
-and a negative half-logarithm per fluctuating cut, with a bounded
-remainder. The result holds both for pure-state fidelity and for
-integer tensor approximation with a free divisible error on binary
-supports. The proof uses a single loss on the complement of the
-support to control overlapping exceptional events. It works for
-some states whose subtree marginals fail a commutation condition
-at every root. A joint version of the cut bound applies to single
-networks in Euclidean space.
+and a negative half-logarithm per fluctuating cut, with remainder
+$O(1+\log K_N)$. Here $K_N=1$ for pure-state fidelity and for
+integral tensor approximation; the arithmetic factor for rational
+approximants is defined below. The arithmetic result allows a free
+divisible error on binary supports. The proof uses a single loss
+on the complement of the support to control overlapping exceptional
+events. It works for some states whose subtree marginals fail a
+commutation condition at every root. A joint version of the cut
+bound applies to single networks in Euclidean space.
 \end{abstract}
 
 \Needspace{6\baselineskip}
@@ -325,6 +326,9 @@ and score, uniformly in the denominator and modulus. In the
 arithmetic problem this also holds if the local factors of $Z$
 must be zero-one. The converse bound applies to any fixed finite
 family of cuts as in Theorem~\ref{windows}.
+In particular the remainder is bounded when $K_N$ is bounded.
+For varying arithmetic parameters, the estimate identifies the
+displayed logarithmic coefficient when $\log K_N=o(\log N)$.
 \end{theorem}
 \begin{proof}
 The Gaussian minimum exists. Each marginal bounds its offset below.
@@ -511,9 +515,10 @@ The exact cost of preparing $N$ copies is
 \]
 At any fixed positive squared fidelity threshold up to and including one,
 the cost divided by $N$ tends to $B\log_2 q$. The same limit holds for
-integer tensor approximation on this tree at fixed positive normalized
-squared-error score, with arbitrary correction divisible by any common
-integer $M\ge2$.
+integer tensor approximation on this tree at fixed normalized
+squared-error score in $(0,1]$, with integral $Z$ (so $a=1$ and
+$K=1$) and arbitrary correction divisible by any common integer
+$M\ge2$.
 \end{corollary}
 \begin{proof}
 Across edge $e$, a rank-$r$ normalized vector has squared overlap at
@@ -566,7 +571,8 @@ and lengths $w$. Use zero when the set is empty.
 \begin{corollary}[Joint spatial lower bound]\label{geometry}
 Suppose a single tensor network with bond dimensions $d_{vw}$ and
 possibly extra Euclidean vertices realizes $Z$ at score at least
-$\eta$ for $Y^{\otimes N}$. At fixed terminal locations,
+$\eta$ for $Y^{\otimes N}$, where $0<\eta<1$ is fixed.
+At fixed terminal locations,
 \[
  \sum_{vw} \|v-w\|\log d_{vw}
     \ \ge\ N\mathcal W(H)
