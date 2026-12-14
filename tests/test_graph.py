@@ -70,3 +70,13 @@ class GraphTests(unittest.TestCase):
         trial=g.feedback_threshold()
         self.assertEqual(Q(trial["threshold"]),Q(118,125))
         self.assertLess((3*Q(trial["upper"])/5)**125,2**236)
+
+    def test_dimension_boundary(self):
+        control=g.rank_boundary()
+        self.assertEqual((control["targets"],control["types"]),(873,99))
+        self.assertEqual((Q(control["full"]),Q(control["near"])),(Q(1,4),Q(1,2)))
+        self.assertEqual(g.flow_test([[3,4],[1,0]],2),Q(1,4))
+        for a,b,c,d in ((1,1,1,1),(3,4,0,1),(1,3,5,2),(1,0,0,0)):
+            p=Q(2*min(a+b,c+d,a+c,b+d),a+b+c+d)
+            self.assertEqual(g.flow_test([[a,b],[c,d]],2),p)
+            self.assertEqual(p,Q(2*(min(a,d)+min(b,c)),a+b+c+d))

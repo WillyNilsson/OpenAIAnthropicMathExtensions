@@ -6,6 +6,16 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 
 ## Current research
 
+### A Bell-pair conjecture for arbitrary helper dimension
+
+[Section 8 of the graph paper](papers/graph.pdf) proves the conjecture stated by [Pollock, Wang and Chitambar on p. 8](https://arxiv.org/pdf/2010.11431#page=8). Two recipients each hold one qubit. A helper holds any purification. The maximum probability of one perfect Bell pair is **twice the smaller of the two least marginal eigenvalues**. The helper needs just one projective measurement. The proof uses four real equations to separate a Bell outcome whenever there are at least three remaining helper dimensions.
+
+- [Lean statement in terms of actual eigenvectors](Extensions/HelperSpectrum.lean) and [full ensemble optimization](Extensions/HelperBasis.lean). A square isometry attains the bound. The comparison covers every finite pure ensemble with the same density matrix. The physical filter and the general LOCC upper bound have written proofs.
+- [Sharp count](docs/theorems.md#claim-pwc). If both marginals are maximally mixed, every positive outcome can be Bell. Equal nonzero marginal eigenvalue gaps require one exception. Unequal gaps require two. These minima can all be attained while maximizing success.
+- [Constructive checks](tools/test_assistance.py) include 453 complex-state measurements, 3,600 products in the feedback inequalities, and a negative control for the complex transpose.
+
+**Why the last dimensions matter.** Take the diagonal two-qubit distribution (3, 4, 1, 0)/8. Asking for all 2ⁿ dimensions succeeds with probability (1/4)ⁿ. Drop a fraction 1/n and the nth root of success approaches 1/2. Dropping just one dimension leaves the limit at 1/4. The general two-qubit endpoints are one minus trace distance and root fidelity between the state and its spin flip. These are written results, valid even when the helpers merge.
+
 ### What a purifying helper can do
 
 [**Graph entropy and entanglement of assistance**](papers/graph.pdf) gives a formula for the largest average entanglement obtainable from a classical joint distribution held in a pure quantum state with a helper. Regard each occupied cell as an edge between its row and column. Distribute a total budget of one among the rows and columns. A cell of combined price `x` costs `−log₂(x)` bits. The smallest mean cost is the entropy of the graph connecting **disjoint** edges.
@@ -39,6 +49,8 @@ The [many-group theorem](notes/assistance.tex) lets the number of copies per gro
 Section 12 determines what information is missing at a discontinuity with exactly one flat minimizing cut. The optimal fidelity curve recovers a conditional probability distribution. In an example of flat dimension three, rounding the demand to a whole number of Bell pairs makes the limiting fidelity oscillate across an interval.
 
 ### Joint processing and conference keys
+
+[The public certXiv version](https://certxiv.org/abs/certxiv:2612.00075/when-bell-pairs-beat-private-bits) has the same PDF as this repository. Its proof replay covers the formal results listed in the paper.
 
 [When Bell pairs beat private bits](papers/advantage.pdf) studies conference keys with three recipients and any number of trusted helpers. The proposed sharp advantage is **12/11 in the limit**. No finite graph attains it. Joint measurements can approach it even when every qubit is measured before the public discussion. The comparison allows unlimited classical interaction and collective processing within each original link.
 

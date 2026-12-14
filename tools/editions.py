@@ -208,7 +208,11 @@ def packet_list(spec):
                                  record["reading_record_sha256"],35_000)
             # Bound historical context without truncating the proof or its evidence.
             starts = [m.start() for m in re.finditer(r"(?m)^## Publication reading of ",prior)]
-            if len(starts)>2:
+            if name=="graph" and "### Full reading of the first graph entropy release" in prior:
+                # The complete proof, formal sources, claims and tests have priority.
+                start=prior.index("### Full reading of the first graph entropy release")
+                prior = "Earlier decisions omitted. Full history in reviews/graph.md.\n"+prior[start:]
+            elif len(starts)>2:
                 prior = "Latest two editorial decisions only. Earlier records omitted.\n"+prior[starts[-2]:]
             data["prior_decisions"] = prior
         suite = {"entropy":"logarithms","arrays":"primes","laws":"logarithms","fields":"logarithms"}.get(name)

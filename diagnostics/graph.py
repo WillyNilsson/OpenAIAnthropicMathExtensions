@@ -540,9 +540,49 @@ def feedback_threshold():
     return dict(trace=str(tr),product=str(det),upper=str(L),threshold="118/125")
 
 
+def rank_boundary():
+    """Cut and filter bounds for the transition, using integer word weights."""
+    from math import prod
+    checks=blocks=0
+    for table,nmax in [(((4,3),(0,1)),8),(((3,4,0),(0,2,1),(0,0,6)),5)]:
+        d=len(table)
+        for n in range(1,nmax+1):
+            D=d**n
+            def kind(x):
+                return (sum(x),tuple(x.count(i) for i in range(d)))
+            words=sorted(product(range(d),repeat=n),key=kind)
+            def weight(x,y):
+                return prod(table[i][j] for i,j in zip(x,y))
+            z=sorted([weight(x,x) for x in words],reverse=True)
+            sizes=[]
+            start=0
+            while start<D:
+                end=start+1
+                while end<D and kind(words[end])==kind(words[start]):
+                    end+=1
+                size=end-start
+                mass=sum(weight(x,y) for x in words[start:] for y in words[:end])
+                check(mass==size*weight(words[start],words[start]) and mass>0,
+                      "isolate exactly one type of the matching")
+                sizes.append((size,mass))
+                start=end
+                blocks+=1
+            for K in range(1,D+1):
+                for L,W in sizes:
+                    if L>D-K:
+                        check(z[K-1]*(L-(D-K))<=W,"filter respects rectangle")
+                checks+=1
+            check(z[-1]==min(table[i][i] for i in range(d))**n,"last dimension")
+    # Full size and geometric means for the rational three-cell example.
+    p=Fraction(2*min(4,1),8)
+    c=Fraction(2*isqrt(4*1),8)
+    check(p==Fraction(1,4) and c==Fraction(1,2),"distinct success roots")
+    return dict(targets=checks,types=blocks,full=str(p),near=str(c))
+
+
 def run():
     return dict(capacities=entropy_checks(),scaling=scaling_test(),flows=flow_suite(),
-                replacement=auxiliary_example(),feedback=feedback_threshold(),
+                replacement=auxiliary_example(),feedback=feedback_threshold(),boundary=rank_boundary(),
                 diagonal_qubits=rational_qubits(),pattern_gaps=spectrum_gap_checks())
 
 

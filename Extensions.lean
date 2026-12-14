@@ -24,6 +24,9 @@ import Extensions.Fields
 import Extensions.Filter
 import Extensions.Frame
 import Extensions.Gap
+import Extensions.HelperBasis
+import Extensions.HelperPair
+import Extensions.HelperSpectrum
 import Extensions.Laws
 import Extensions.Lift
 import Extensions.Mesh
@@ -35,6 +38,7 @@ import Extensions.Partition
 import Extensions.Potential
 import Extensions.Prescribe
 import Extensions.Pruning
+import Extensions.Qubit
 import Extensions.Rectangle
 import Extensions.RefinedAlphabet
 import Extensions.Representatives
