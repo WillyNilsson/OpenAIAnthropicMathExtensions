@@ -7,8 +7,11 @@ This is the active continuation of the `positive-floor` obligation in
 `formalize/2026-12-14-positive-floor` have **passed strict compilation and a
 compiled axiom/type audit**. Their exact types, source hash and audit results
 are recorded in [PositiveFloorEvidence.json](PositiveFloorEvidence.json).
-The new module still awaits the supervisor's combined fresh replay and
-registry integration. The full rational-channel sharpness claim remains
+The module is now included in the public combined source checkpoint
+[`32e93bcae72fdab084ef06f350fa7a2df32af3c2`](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/32e93bcae72fdab084ef06f350fa7a2df32af3c2).
+That root project passed strict compilation, the compiled type/axiom audit
+covering 650 registered public theorem statements, and the fresh combined
+replay; all three exited 0. The full rational-channel sharpness claim remains
 open. The actual local base is `cec1c046dedc46282c6683ab47b5e2929bfcbe64`; the six completed
 channel results are also preserved in the public supervisor foundation
 [`f3f8cf89ef31518e7fd1097fd69a02aa77ffb97a`](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f3f8cf89ef31518e7fd1097fd69a02aa77ffb97a).
@@ -155,11 +158,12 @@ three authored theorem types, each depending only on `Classical.choice`,
 `Quot.sound` and `propext`. The source SHA256 is
 `6af384cf1856c1d67bb06836eded2fc783597d6d891c4b4529c4b757a7f05fff`.
 
-The combined fresh replay of this new module is still required before
-publication-status upgrade. The full `positive-floor` claim remains open
-until the rational-grid and arithmetic obligations are also discharged or
-the registry explicitly separates their status. The supervisor may register
-the analytic component separately while preserving those obligations.
+The subsequent combined strict compilation, 650-statement compiled audit
+and fresh replay all passed with exit 0 at the source checkpoint above.
+These results cover the registered analytic component. The full
+`positive-floor` claim remains open until the rational-grid and arithmetic
+obligations are discharged; their status remains separate from the verified
+analytic component.
 
 Another ChatGPT agent has reviewed the exact cross-multiplied monotonicity
 identity, the explicit IVT bracket, the actual-channel moment transfer and

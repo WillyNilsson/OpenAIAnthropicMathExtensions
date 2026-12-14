@@ -4,7 +4,9 @@ Research direction and orchestration: Willy Nilsson. Mathematical and technical 
 
 ## Status
 
-The two new modules compile strictly and their 24 authored public statements pass a recursive standard-only axiom audit as of 2026-12-14T02:20:33Z. Development is based on the recovered Ports commit 8610ea1556e24fac019f5dec32ede97f5b2722f6. The previously recovered proof source and Filter remain unchanged. The full nonleaf converse and its upper endpoint remain open; the actual necessary conditions and the unchanged lower endpoint are now machine-verified components. Combined project replay is an integration gate, not evidence supplied by this isolated check.
+The two new modules compile strictly and their 24 authored public statements pass a recursive standard-only axiom audit as of 2026-12-14T02:20:33Z. Development is based on the recovered Ports commit 8610ea1556e24fac019f5dec32ede97f5b2722f6. The previously recovered proof source and Filter remain unchanged. The full nonleaf converse and its upper endpoint remain open; the actual necessary conditions and the unchanged lower endpoint are now machine-verified components.
+
+The later combined root project at public source [32e93bcae72fdab084ef06f350fa7a2df32af3c2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/32e93bcae72fdab084ef06f350fa7a2df32af3c2) passed strict compilation, the compiled type/axiom audit covering 650 registered public theorem statements, and the fresh combined replay; all three exited 0. This combined evidence includes these two modules and is separate from the isolated 24-statement receipt below. It does not discharge the remaining nonleaf sufficiency argument.
 
 ## Intended criterion
 
@@ -50,7 +52,7 @@ Both modules were compiled with the repository's unchanged Lean 4.33.1 and Mathl
 | `build/NonleafAudit.lean` | `14deac33080ba00d2ec1d7f9f94973b5817f3b017fca9f0d84732e7e9c59d1d7` |
 | `build/nonleaf-audit.log` | `eecbae8c59781e177d06c7e8c5570f3aacba3d80b0b5683d1cab5d5ce3b29e78` |
 
-The local receipt `build/nonleaf-audit-receipt.json` contains exact audited theorem types and axiom lists. Its script and logs are reproducible build artifacts; the integration owner must regenerate combined evidence. The selected source depends on `TreeOrientation.lean` recovered byte-for-byte from 40b816dae8276ec45c88d65755437db63fbd4cd9, and on the existing `Components.lean` and `Packing.lean` interfaces at 80367c69836992b2e616154f4778ac56b7e4b88c. The finite component-label argument in `linked_of_count_insert` is adapted from the existing private `Graph.strict_if` proof; the remaining new exchange and inventory composition proofs were developed by ChatGPT under Willy Nilsson's direction.
+The local receipt `build/nonleaf-audit-receipt.json` contains exact audited theorem types and axiom lists. Its script and logs remain reproducible isolated build artifacts; the subsequent 650-statement combined audit and successful fresh replay are recorded separately at the source checkpoint above. The selected source depends on `TreeOrientation.lean` recovered byte-for-byte from 40b816dae8276ec45c88d65755437db63fbd4cd9, and on the existing `Components.lean` and `Packing.lean` interfaces at 80367c69836992b2e616154f4778ac56b7e4b88c. The finite component-label argument in `linked_of_count_insert` is adapted from the existing private `Graph.strict_if` proof; the remaining new exchange and inventory composition proofs were developed by ChatGPT under Willy Nilsson's direction.
 
 Fresh fetched preflight at 2026-12-14T02:20:55Z observed origin/main c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0. No remote reservation overlapped these two proof files. The isolated local base remains 8610ea1556e24fac019f5dec32ede97f5b2722f6. No remote branch was pushed or merged by this workstream.
 

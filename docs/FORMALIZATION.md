@@ -29,7 +29,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P2 · `variance-realizability` | active | Rational-channel converse and sharp bounded-likelihood variance floor. | Scalar bounded-likelihood inequalities have prior literature; realizability is a separate obligation. |
 | P3 · `array-arithmetic-coverage` | available | Arbitrary-array sharpness and density consequences. | Check the two existing upstream builds before duplicating their completed dependencies. |
 | P3 · `conditional-logarithm-classification` | available | General algebraic Z-channel classification with explicit transcendence assumptions. | Keep the exact assumptions visible until the local classification is proved and both upstream inputs are discharged by pinned application builds. Independent upstream machine reports are separate evidence. |
-| P3 · `packing-nonleaf-extension` | active | Packing counts with excluded helper leaves. | The existing PR1 already contains important completed packing work; use its handoff. |
+| P3 · `packing-nonleaf-extension` | handoff | Packing counts with excluded helper leaves. | The existing PR1 already contains important completed packing work; use its handoff. |
 
 ## bell-operational-realization
 
@@ -85,7 +85,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `star-rate`, `star-unbounded`, `star-feedback`
 
-**Missing:** Arbitrary-purification transport, finite matrix Kraus refinement, Schmidt representation from actual square matrices and the intrinsic reduced-density entropy bridge are compiled components pending the final combined replay. Unequal terminal padding, actual adaptive LOCC reduction, score monotonicity and asymptotic concentration remain.
+**Missing:** Arbitrary-purification transport, finite matrix Kraus refinement, actual square Schmidt representation and intrinsic reduced-density entropy now pass the combined replay. Unequal terminal score padding, actual adaptive LOCC reduction, score monotonicity and asymptotic concentration remain.
 
 **Acceptance:** Formalize the actual operation class, both performance criteria and the limiting rate, then instantiate the equal-spectrum family. Separately establish the one-silent-terminal feedback exponent; keep unrestricted two-way feedback open.
 
@@ -159,7 +159,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `real-fields`
 
-**Missing:** The complete general channel optimality certificate, including zero transitions and unreachable columns, is a compiled prerequisite. Positive rational Laurent interpolation and its full positive-capacity field realization remain unformalized.
+**Missing:** The complete general-channel optimality certificate, including zero transitions and unreachable columns, now passes the combined replay. Positive rational Laurent interpolation and its full positive-capacity field realization remain unformalized.
 
 **Acceptance:** Formalize B>1 construction with positivity, stochastic normalization, capacity and exact generated field.
 
@@ -271,7 +271,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `all-polytopes`, `positive-floor`
 
-**Missing:** The exact rational likelihood-law classification and the sharp analytic variance floor for actual channels are compiled components. Combined release replay is pending. Rational-grid sharpness and necessary/sufficient arithmetic equality conditions remain the open part of positive-floor.
+**Missing:** The exact rational likelihood-law classification and sharp analytic variance floor for actual channels now pass the combined replay. Rational-grid sharpness and necessary/sufficient arithmetic equality conditions remain the open part of positive-floor.
 
 **Acceptance:** Use actual marginals and capacity-optimal priors; state rational attainment versus infimum separately.
 
@@ -305,7 +305,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `nonleaf`
 
-**Missing:** Actual simultaneous tree exchange, both Inventory necessary bounds, and the unchanged least feasible helper count are compiled components pending the final combined replay. Sufficiency still requires legal slot/resource transfers, permitted endpoint redirection and the maximal-degree/minimal-leaf contradiction, including helper-free comparison slots.
+**Missing:** Actual simultaneous tree exchange, both Inventory necessary bounds and the unchanged least feasible helper count now pass the combined replay. Sufficiency still requires legal slot/resource transfers, permitted endpoint redirection and the maximal-degree/minimal-leaf contradiction, including helper-free comparison slots.
 
 **Acceptance:** Prove actual edge choices and leaf restrictions in the current or reviewed completed Ports definitions.
 

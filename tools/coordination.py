@@ -469,18 +469,24 @@ def dashboards(registry, catalog, plan, tasks, briefs=()):
              "this page cannot see unpublished work in another chat.", "",
              "[Active reservations](../research/tasks) · [Proof queue](FORMALIZATION.md) · "
              "[Contribution instructions](../AGENTS.md)", "", "## Work in progress", "",
-             "| Task | Owner | Branch | Current question |", "|---|---|---|---|"]
+             "| Task | State | Owner | Branch | Current question |", "|---|---|---|---|---|"]
     active = [task for task in tasks if task["status"] in OPEN_STATES]
     for task in active:
-        radar.append(f"| [{task['id']}](../research/tasks/{task['id']}.json) | {escape(task['owner'])} | "
+        radar.append(f"| [{task['id']}](../research/tasks/{task['id']}.json) | {task['status']} | {escape(task['owner'])} | "
                      f"`{escape(task['branch'])}` | {escape(task['purpose'])} |")
     if not active:
         radar += ["", "No live reservation is recorded in this checkout. Fetch current remote observations before starting."]
     radar += ["", "## Results, reusable ideas and requests", "",
               "A connection labelled **hypothesis** is a research suggestion. It is not a proved implication. "
               "The build scope and limitations below remain part of every result."]
-    for item in sorted(briefs, key=lambda x: (x["updated_utc"], x["id"]), reverse=True):
-        radar += ["", f"## {item['title']}", "", f"**{item['result_kind']}** · {item['owner']} · observed {item['updated_utc']}",
+    ordered = sorted(briefs, key=lambda x: (x["updated_utc"], x["id"]), reverse=True)
+    if ordered:
+        radar += ["", "| Topic | Evidence category | Question |", "|---|---|---|"]
+        for item in ordered:
+            radar.append(f"| [{escape(item['title'])}](#brief-{item['id']}) | "
+                         f"{item['result_kind']} | {escape(item['question'])} |")
+    for item in ordered:
+        radar += ["", f"<a id=\"brief-{item['id']}\"></a>", "", f"## {item['title']}", "", f"**{item['result_kind']}** · {item['owner']} · observed {item['updated_utc']}",
                   "", item["question"], "", item["summary"], "", "**Reusable:** " + " ".join(item["reusable"]),
                   "", "**Needs / next question:** " + " ".join(item["needs"]), "", "**Limits:** " + item["limits"],
                   "", "**Evidence:** " + item["evidence"], "", "**Build scope:** " + item["build_scope"],
@@ -488,7 +494,7 @@ def dashboards(registry, catalog, plan, tasks, briefs=()):
                   " · ".join(f"[Source {i+1}]({url})" for i, url in enumerate(item["sources"])) +
                   f" · [Editable summary](../research/briefs/{item['id']}.json)"]
         for link in item.get("connections", []):
-            radar += ["", f"**Connection ({link['status']}) to {link['with']}:** {link['idea']}"]
+            radar += ["", f"**Connection ({link['status']}) to [{link['with']}](#brief-{link['with']}):** {link['idea']}"]
     radar += ["", "At a meaningful checkpoint and before a handoff, update the short summary: result, evidence, "
               "reusable construction, failed approaches and next question. Keep the full proof and logs in their source files. "
               "Regenerate this page with `python3 tools/coordination.py dashboard --write`.", ""]
