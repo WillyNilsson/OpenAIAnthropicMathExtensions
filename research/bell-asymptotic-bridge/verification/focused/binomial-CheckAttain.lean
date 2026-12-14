@@ -1,0 +1,10 @@
+import Extensions.BellMeanCorrection
+#check IsLeast.csInf_eq
+#check csInf_eq_of_forall_ge_of_forall_gt_exists_lt
+#check IsLeast
+#check le_ciInf
+#check iInf_le
+#check le_iInf
+#check EReal.coe_le_coe_iff
+#check csInf_le
+#check le_csInf

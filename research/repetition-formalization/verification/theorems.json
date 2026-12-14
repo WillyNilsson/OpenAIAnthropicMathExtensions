@@ -1,0 +1,1062 @@
+[
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positiveLocalScores_nonempty",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [(l : L) → DecidableEq (H l)] [∀ (l : L), Nonempty (H l)]\n  (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ), (RepetitionPolar.positiveLocalScores Ω).Nonempty"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.productMatrix_nonneg",
+    "statement": "∀ {L : Type} [inst : Fintype L] [DecidableEq L] {H : L → Type} [(l : L) → Fintype (H l)]\n  [(l : L) → DecidableEq (H l)] (X : (l : L) → Matrix (H l) (H l) ℂ),\n  (∀ (l : L), 0 ≤ X l) → 0 ≤ RepetitionPolar.productMatrix X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.productMatrix_mul",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (X Y : (l : L) → Matrix (H l) (H l) ℂ),\n  RepetitionPolar.productMatrix X * RepetitionPolar.productMatrix Y =\n    RepetitionPolar.productMatrix fun l => X l * Y l"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.normalized_trace_bound",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ)\n  (X : (l : L) → Matrix (H l) (H l) ℂ),\n  (∀ (l : L), RepetitionPolar.hsSq (X l) = 1) →\n    ‖(Ω * RepetitionPolar.productMatrix X).trace‖ ≤ √(RepetitionPolar.hsSq Ω)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positiveLocalNorm_bound",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ)\n  (A : (l : L) → Matrix (H l) (H l) ℂ),\n  (∀ (l : L), 0 ≤ A l) →\n    (∀ (l : L), RepetitionPolar.hsSq (A l) = 1) →\n      Third.rt (Ω * RepetitionPolar.productMatrix A) ≤ RepetitionPolar.positiveLocalNorm Ω"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positive_local_bound_iff",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [(l : L) → DecidableEq (H l)]\n  (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ Ω →\n    ∀ (c : ℝ),\n      0 ≤ c →\n        ((∀ (A : (l : L) → Matrix (H l) (H l) ℂ),\n            (∀ (l : L), 0 ≤ A l) →\n              (∀ (l : L), RepetitionPolar.hsSq (A l) = 1) →\n                Third.rt (Ω * RepetitionPolar.productMatrix A) ≤ c) ↔\n          ∀ (X : (l : L) → Matrix (H l) (H l) ℂ),\n            (∀ (l : L), RepetitionPolar.hsSq (X l) = 1) →\n              ‖(Ω * RepetitionPolar.productMatrix X).trace‖ ≤ c)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_productMatrix",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (X : (l : L) → Matrix (H l) (H l) ℂ),\n  RepetitionPolar.hsSq (RepetitionPolar.productMatrix X) = ∏ l, RepetitionPolar.hsSq (X l)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.abs_dilation",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (X : Matrix I I ℂ),\n  CFC.abs (RepetitionPolar.dilation X) = Matrix.fromBlocks (CFC.abs X.conjTranspose) 0 0 (CFC.abs X)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_abs_adjoint",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (X : Matrix I I ℂ),\n  RepetitionPolar.hsSq (CFC.abs X.conjTranspose) = RepetitionPolar.hsSq X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positiveLocalNorm_nonneg",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ RepetitionPolar.positiveLocalNorm Ω"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.abs_kronecker",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {J : Type} [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J] (X : Matrix I I ℂ) (Y : Matrix J J ℂ),\n  CFC.abs (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y) =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (CFC.abs X) (CFC.abs Y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positiveLocalScores_bddAbove",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  BddAbove (RepetitionPolar.positiveLocalScores Ω)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.trace_productMatrix_le",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [(l : L) → DecidableEq (H l)]\n  (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ Ω →\n    ∀ (X : (l : L) → Matrix (H l) (H l) ℂ),\n      ‖(Ω * RepetitionPolar.productMatrix X).trace‖ ≤\n        RepetitionPolar.positiveLocalNorm Ω * ∏ l, √(RepetitionPolar.hsSq (X l))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.complexLocalNorm_nonneg",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ RepetitionPolar.complexLocalNorm Ω"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.abs_block_nonneg",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (X : Matrix I I ℂ),\n  0 ≤ Matrix.fromBlocks (CFC.abs X.conjTranspose) X X.conjTranspose (CFC.abs X)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.abs_productMatrix",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [inst_3 : (l : L) → DecidableEq (H l)]\n  (X : (l : L) → Matrix (H l) (H l) ℂ),\n  CFC.abs (RepetitionPolar.productMatrix X) = RepetitionPolar.productMatrix fun l => CFC.abs (X l)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_adjoint",
+    "statement": "∀ {I : Type} [inst : Fintype I] (X : Matrix I I ℂ),\n  RepetitionPolar.hsSq X.conjTranspose = RepetitionPolar.hsSq X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.complexLocalNorm_bound",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ)\n  (X : (l : L) → Matrix (H l) (H l) ℂ),\n  (∀ (l : L), RepetitionPolar.hsSq (X l) = 1) →\n    ‖(Ω * RepetitionPolar.productMatrix X).trace‖ ≤ RepetitionPolar.complexLocalNorm Ω"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.trace_polar_kronecker",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {J : Type} [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J] (Ω : Matrix (I × J) (I × J) ℂ),\n  0 ≤ Ω →\n    ∀ (X : Matrix I I ℂ) (Y : Matrix J J ℂ),\n      ‖(Ω * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y).trace‖ ^ 2 ≤\n        Third.rt (Ω * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (CFC.abs X) (CFC.abs Y)) *\n          Third.rt\n            (Ω *\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (CFC.abs X.conjTranspose)\n                (CFC.abs Y.conjTranspose))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_smul",
+    "statement": "∀ {I : Type} [inst : Fintype I] (c : ℂ) (X : Matrix I I ℂ),\n  RepetitionPolar.hsSq (c • X) = ‖c‖ ^ 2 * RepetitionPolar.hsSq X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_abs",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (X : Matrix I I ℂ),\n  RepetitionPolar.hsSq (CFC.abs X) = RepetitionPolar.hsSq X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.trace_polar",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (Ω X : Matrix I I ℂ),\n  0 ≤ Ω → ‖(Ω * X).trace‖ ^ 2 ≤ Third.rt (Ω * CFC.abs X) * Third.rt (Ω * CFC.abs X.conjTranspose)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_eq_zero_iff",
+    "statement": "∀ {I : Type} [inst : Fintype I] (X : Matrix I I ℂ), RepetitionPolar.hsSq X = 0 ↔ X = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_kronecker",
+    "statement": "∀ {I : Type} [inst : Fintype I] {J : Type} [inst_1 : Fintype J] (X : Matrix I I ℂ)\n  (Y : Matrix J J ℂ),\n  RepetitionPolar.hsSq (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y) =\n    RepetitionPolar.hsSq X * RepetitionPolar.hsSq Y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positiveLocalNorm_eq_complexLocalNorm",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [(l : L) → DecidableEq (H l)]\n  (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ Ω → RepetitionPolar.positiveLocalNorm Ω = RepetitionPolar.complexLocalNorm Ω"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_nonneg",
+    "statement": "∀ {I : Type} [inst : Fintype I] (X : Matrix I I ℂ), 0 ≤ RepetitionPolar.hsSq X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.dilation_hermitian",
+    "statement": "∀ {I : Type} (X : Matrix I I ℂ), (RepetitionPolar.dilation X).IsHermitian"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.hsSq_eq_sum",
+    "statement": "∀ {I : Type} [inst : Fintype I] (X : Matrix I I ℂ), RepetitionPolar.hsSq X = ∑ p, ‖X p.1 p.2‖ ^ 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.complexLocalScores_bddAbove",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  BddAbove (RepetitionPolar.complexLocalScores Ω)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.productMatrix_smul",
+    "statement": "∀ {L : Type} [inst : Fintype L] {H : L → Type} (c : L → ℂ) (X : (l : L) → Matrix (H l) (H l) ℂ),\n  (RepetitionPolar.productMatrix fun l => c l • X l) = (∏ l, c l) • RepetitionPolar.productMatrix X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.unnormalized_local_bound",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [(l : L) → DecidableEq (H l)]\n  (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ Ω →\n    ∀ (c : ℝ),\n      0 ≤ c →\n        (∀ (A : (l : L) → Matrix (H l) (H l) ℂ),\n            (∀ (l : L), 0 ≤ A l) →\n              (∀ (l : L), RepetitionPolar.hsSq (A l) = 1) →\n                Third.rt (Ω * RepetitionPolar.productMatrix A) ≤ c) →\n          ∀ (X : (l : L) → Matrix (H l) (H l) ℂ),\n            ‖(Ω * RepetitionPolar.productMatrix X).trace‖ ≤ c * ∏ l, √(RepetitionPolar.hsSq (X l))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positiveLocalNorm_eq_sSup",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [(l : L) → DecidableEq (H l)] [∀ (l : L), Nonempty (H l)]\n  (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ Ω → RepetitionPolar.positiveLocalNorm Ω = sSup (RepetitionPolar.positiveLocalScores Ω)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.productMatrix_trace",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] (X : (l : L) → Matrix (H l) (H l) ℂ),\n  (RepetitionPolar.productMatrix X).trace = ∏ l, (X l).trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.trace_polar_productMatrix",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {H : L → Type}\n  [inst_2 : (l : L) → Fintype (H l)] [inst_3 : (l : L) → DecidableEq (H l)]\n  (Ω : Matrix ((l : L) → H l) ((l : L) → H l) ℂ),\n  0 ≤ Ω →\n    ∀ (X : (l : L) → Matrix (H l) (H l) ℂ),\n      ‖(Ω * RepetitionPolar.productMatrix X).trace‖ ^ 2 ≤\n        Third.rt (Ω * RepetitionPolar.productMatrix fun l => CFC.abs (X l)) *\n          Third.rt (Ω * RepetitionPolar.productMatrix fun l => CFC.abs (X l).conjTranspose)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.positive_product_bound_iff",
+    "statement": "∀ {I : Type} [inst : Fintype I] [DecidableEq I] {J : Type} [inst_2 : Fintype J] [DecidableEq J]\n  (Ω : Matrix (I × J) (I × J) ℂ),\n  0 ≤ Ω →\n    ∀ (c : ℝ),\n      0 ≤ c →\n        ((∀ (A : Matrix I I ℂ) (B : Matrix J J ℂ),\n            0 ≤ A →\n              0 ≤ B →\n                RepetitionPolar.hsSq A = 1 →\n                  RepetitionPolar.hsSq B = 1 →\n                    Third.rt (Ω * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B) ≤ c) ↔\n          ∀ (X : Matrix I I ℂ) (Y : Matrix J J ℂ),\n            RepetitionPolar.hsSq X = 1 →\n              RepetitionPolar.hsSq Y = 1 →\n                ‖(Ω * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y).trace‖ ≤ c)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionPolar",
+    "name": "Extensions.RepetitionPolar.productMatrix_adjoint",
+    "statement": "∀ {L : Type} [inst : Fintype L] {H : L → Type} (X : (l : L) → Matrix (H l) (H l) ℂ),\n  (RepetitionPolar.productMatrix X).conjTranspose =\n    RepetitionPolar.productMatrix fun l => (X l).conjTranspose"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.gram_average",
+    "statement": "∀ {I O S : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : Fintype S] (J : Matrix I I ℂ)\n  (V : S → Matrix O I ℂ),\n  Third.rt (J * (RepetitionGram.average V).conjTranspose * RepetitionGram.average V) =\n    (↑(Fintype.card S))⁻¹ ^ 2 * ∑ s, ∑ t, Third.rt (J * (V s).conjTranspose * V t)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.qform_nonneg",
+    "statement": "∀ {I : Type} [inst : Fintype I] (M : Matrix I I ℂ),\n  0 ≤ M → ∀ (v : I → ℂ), 0 ≤ RepetitionGram.qform M v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.apply_le_hilbertSchmidt",
+    "statement": "∀ {I O : Type} [inst : Fintype I] [inst_1 : Fintype O] (A : Matrix O I ℂ) (v : I → ℂ),\n  RepetitionGram.vecSq (A.mulVec v) ≤ Third.rt (A * A.conjTranspose) * RepetitionGram.vecSq v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.qform_adjoint_mul",
+    "statement": "∀ {I O : Type} [inst : Fintype I] [inst_1 : Fintype O] (A : Matrix O I ℂ) (v : I → ℂ),\n  RepetitionGram.qform (A.conjTranspose * A) v = RepetitionGram.vecSq (A.mulVec v)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.weighted_factor",
+    "statement": "∀ {I O : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : DecidableEq I] (A : Matrix O I ℂ)\n  (R S : Matrix I I ℂ) (v : I → ℂ),\n  R * S = 1 →\n    RepetitionGram.vecSq (A.mulVec v) ≤\n      RepetitionGram.vecSq (S.mulVec v) * Third.rt (R * R.conjTranspose * (A.conjTranspose * A))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.average_apply",
+    "statement": "∀ {I O S : Type} [inst : Fintype I] [inst_1 : Fintype S] [Nonempty S] (V : S → Matrix O I ℂ)\n  (v : I → ℂ) (w : O → ℂ), (∀ (s : S), (V s).mulVec v = w) → (RepetitionGram.average V).mulVec v = w"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.averaged_gram_factor",
+    "statement": "∀ {I O S : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : DecidableEq I]\n  [inst_3 : Fintype S] [Nonempty S] (V : S → Matrix O I ℂ) (R T : Matrix I I ℂ) (v : I → ℂ)\n  (w : O → ℂ),\n  R * T = 1 →\n    (∀ (s : S), (V s).mulVec v = w) →\n      RepetitionGram.vecSq w ≤\n        RepetitionGram.vecSq (T.mulVec v) *\n          ((↑(Fintype.card S))⁻¹ ^ 2 *\n            ∑ s, ∑ t, Third.rt (R * R.conjTranspose * (V s).conjTranspose * V t))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.gram_sum",
+    "statement": "∀ {I O S : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : Fintype S] (J : Matrix I I ℂ)\n  (V : S → Matrix O I ℂ),\n  Third.rt (J * (∑ s, V s).conjTranspose * ∑ s, V s) =\n    ∑ s, ∑ t, Third.rt (J * (V s).conjTranspose * V t)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.vecSq_nonneg",
+    "statement": "∀ {I : Type} [inst : Fintype I] (v : I → ℂ), 0 ≤ RepetitionGram.vecSq v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.weighted_inverse",
+    "statement": "∀ {I O : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : DecidableEq I] (A : Matrix O I ℂ)\n  (R : Matrix I I ℂ) (v : I → ℂ),\n  IsUnit R.det →\n    RepetitionGram.vecSq (A.mulVec v) ≤\n      RepetitionGram.vecSq (R⁻¹.mulVec v) * Third.rt (R * R.conjTranspose * (A.conjTranspose * A))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.vecSq_eq_dot",
+    "statement": "∀ {I : Type} [inst : Fintype I] (v : I → ℂ), RepetitionGram.vecSq v = (star v ⬝ᵥ v).re"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.averaged_gram_bound",
+    "statement": "∀ {I O S : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : DecidableEq I]\n  [inst_3 : Fintype S] [Nonempty S] (V : S → Matrix O I ℂ) (J : Matrix I I ℂ),\n  J.PosDef →\n    ∀ (v : I → ℂ) (w : O → ℂ),\n      (∀ (s : S), (V s).mulVec v = w) →\n        ∀ (d e : ℝ),\n          (∀ (s : S), Third.rt (J * (V s).conjTranspose * V s) ≤ d) →\n            (∀ (s t : S), s ≠ t → Third.rt (J * (V s).conjTranspose * V t) ≤ e) →\n              RepetitionGram.vecSq w ≤\n                RepetitionGram.qform J⁻¹ v *\n                  ((1 - (↑(Fintype.card S))⁻¹) * e + (↑(Fintype.card S))⁻¹ * d)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.averaged_gram",
+    "statement": "∀ {I O S : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : DecidableEq I]\n  [inst_3 : Fintype S] [Nonempty S] (V : S → Matrix O I ℂ) (J : Matrix I I ℂ),\n  J.PosDef →\n    ∀ (v : I → ℂ) (w : O → ℂ),\n      (∀ (s : S), (V s).mulVec v = w) →\n        RepetitionGram.vecSq w ≤\n          RepetitionGram.qform J⁻¹ v *\n            ((↑(Fintype.card S))⁻¹ ^ 2 * ∑ s, ∑ t, Third.rt (J * (V s).conjTranspose * V t))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionGram",
+    "name": "Extensions.RepetitionGram.weighted_posDef",
+    "statement": "∀ {I O : Type} [inst : Fintype I] [inst_1 : Fintype O] [inst_2 : DecidableEq I] (A : Matrix O I ℂ)\n  (J : Matrix I I ℂ) (v : I → ℂ),\n  J.PosDef →\n    RepetitionGram.vecSq (A.mulVec v) ≤\n      RepetitionGram.qform J⁻¹ v * Third.rt (J * (A.conjTranspose * A))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.trace_diagonalContract",
+    "statement": "∀ {I : Type u_1} {K : Type u_3} [inst : Fintype I] [inst_1 : Fintype K] (J A : Matrix I I ℂ)\n  (B : Matrix K K ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B *\n        RepetitionContraction.diagonalContract J X).trace =\n    ∑ b', ∑ u', ∑ b, ∑ u, ∑ a, ∑ a', J a' a * A b' b * B u' u * X (a, b, u) (a', b', u')"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.contract_factor",
+    "statement": "∀ {I₁ : Type u_5} {I₂ : Type u_6} {K₁ : Type u_7} {K₂ : Type u_8} [inst : Fintype I₁]\n  [inst_1 : Fintype I₂] (J₁ : Matrix I₁ I₁ ℂ) (J₂ : Matrix I₂ I₂ ℂ)\n  (X : Matrix (RepetitionContraction.Physical I₁ K₁) (RepetitionContraction.Physical I₁ K₁) ℂ)\n  (Y : Matrix (RepetitionContraction.Physical I₂ K₂) (RepetitionContraction.Physical I₂ K₂) ℂ),\n  RepetitionContraction.contract (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) J₁ J₂)\n      (RepetitionContraction.physicalProduct X Y) =\n    RepetitionContraction.remainingProduct (RepetitionContraction.contract J₁ X)\n      (RepetitionContraction.contract J₂ Y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.physical_mul_insertRight",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ)\n  (a b c : I) (u : K) (e f g : R) (v : Q),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 * RepetitionContraction.insertRight T U)\n      ((a, b, u), e, f, v) (c, g) =\n    if f = g then ∑ a', ∑ u', X (a, b, u) (a', c, u') * T a' e * U u' v else 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.contract_pi",
+    "statement": "∀ {L : Type u_5} [inst : Fintype L] [inst_1 : DecidableEq L] {I : L → Type u_6} {K : L → Type u_7}\n  [inst_2 : (l : L) → Fintype (I l)] (J : (l : L) → Matrix (I l) (I l) ℂ)\n  (X :\n    (l : L) →\n      Matrix (RepetitionContraction.Physical (I l) (K l))\n        (RepetitionContraction.Physical (I l) (K l)) ℂ)\n  (p q : ((l : L) → I l) × ((l : L) → K l)),\n  RepetitionContraction.contract (fun a b => ∏ l, J l (a l) (b l))\n      (fun a b => ∏ l, X l (a.1 l, a.2.1 l, a.2.2 l) (b.1 l, b.2.1 l, b.2.2 l)) p q =\n    ∏ l, RepetitionContraction.contract (J l) (X l) (p.1 l, p.2 l) (q.1 l, q.2 l)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.trace_contract",
+    "statement": "∀ {I : Type u_1} {K : Type u_3} [inst : Fintype I] [inst_1 : Fintype K] (J A : Matrix I I ℂ)\n  (B : Matrix K K ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B * RepetitionContraction.contract J X).trace =\n    ∑ a', ∑ u', ∑ b, ∑ u, ∑ a, ∑ b', J b' a * A a' b * B u' u * X (a, b, u) (a', b', u')"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.disjoint_gram_trace",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (J : Matrix I I ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) J 1 *\n        ((RepetitionContraction.insertLeft T U).conjTranspose *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 *\n          RepetitionContraction.insertRight T U)).trace =\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (T * T.conjTranspose) (U * U.conjTranspose) *\n        RepetitionContraction.contract J X).trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.insertRight_purification",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : Fintype I]\n  [inst_1 : Fintype R] [inst_2 : DecidableEq I] [inst_3 : DecidableEq R] (T : Matrix I R ℂ)\n  (U : Matrix K Q ℂ),\n  ((RepetitionContraction.insertRight T U).mulVec fun z => T z.1 z.2) = fun p =>\n    T p.1.1 p.2.1 * T p.1.2.1 p.2.2.1 * U p.1.2.2 p.2.2.2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.insertion_diagonal_apply",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ)\n  (a a' : I) (e e' : R),\n  ((RepetitionContraction.insertLeft T U).conjTranspose *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 *\n        RepetitionContraction.insertLeft T U)\n      (a, e) (a', e') =\n    if e = e' then\n      ∑ b,\n        ∑ u,\n          ∑ f,\n            ∑ v,\n              ∑ b',\n                ∑ u', (starRingEnd ℂ) (T b f * U u v) * X (a, b, u) (a', b', u') * T b' f * U u' v\n    else 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.physical_mul_insertLeft",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ)\n  (a b c : I) (u : K) (e f g : R) (v : Q),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 * RepetitionContraction.insertLeft T U)\n      ((a, b, u), e, f, v) (c, g) =\n    if e = g then ∑ b', ∑ u', X (a, b, u) (c, b', u') * T b' f * U u' v else 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.insertion_diagonal_density",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ)\n  (a a' : I) (e e' : R),\n  ((RepetitionContraction.insertLeft T U).conjTranspose *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 *\n        RepetitionContraction.insertLeft T U)\n      (a, e) (a', e') =\n    if e = e' then\n      ∑ b,\n        ∑ u,\n          ∑ b',\n            ∑ u', (T * T.conjTranspose) b' b * (U * U.conjTranspose) u' u * X (a, b, u) (a', b', u')\n    else 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.trace_kronecker_identity",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} [inst : DecidableEq R] [inst_1 : Fintype I] [inst_2 : Fintype R]\n  (J : Matrix I I ℂ) (W : Matrix (I × R) (I × R) ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) J 1 * W).trace =\n    ∑ b, ∑ e, ∑ a, J b a * W (a, e) (b, e)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.insertion_cross_density",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ) (a b : I)\n  (e f : R),\n  ((RepetitionContraction.insertLeft T U).conjTranspose *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 *\n        RepetitionContraction.insertRight T U)\n      (a, e) (b, f) =\n    ∑ c,\n      ∑ u,\n        ∑ c',\n          ∑ u',\n            (starRingEnd ℂ) (T c f) * T c' e * (U * U.conjTranspose) u' u * X (a, c, u) (c', b, u')"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.disjoint_gram_trace_sum",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (J : Matrix I I ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) J 1 *\n        ((RepetitionContraction.insertLeft T U).conjTranspose *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 *\n          RepetitionContraction.insertRight T U)).trace =\n    ∑ b',\n      ∑ a,\n        ∑ b,\n          ∑ u,\n            ∑ a',\n              ∑ u',\n                J b' a * (T * T.conjTranspose) a' b * (U * U.conjTranspose) u' u *\n                  X (a, b, u) (a', b', u')"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.insertion_common_vector",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : Fintype I]\n  [inst_1 : Fintype R] [inst_2 : DecidableEq I] [inst_3 : DecidableEq R] (T : Matrix I R ℂ)\n  (U : Matrix K Q ℂ),\n  ((RepetitionContraction.insertLeft T U).mulVec fun z => T z.1 z.2) =\n    (RepetitionContraction.insertRight T U).mulVec fun z => T z.1 z.2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.diagonalContract_pi",
+    "statement": "∀ {L : Type u_5} [inst : Fintype L] [inst_1 : DecidableEq L] {I : L → Type u_6} {K : L → Type u_7}\n  [inst_2 : (l : L) → Fintype (I l)] (J : (l : L) → Matrix (I l) (I l) ℂ)\n  (X :\n    (l : L) →\n      Matrix (RepetitionContraction.Physical (I l) (K l))\n        (RepetitionContraction.Physical (I l) (K l)) ℂ)\n  (p q : ((l : L) → I l) × ((l : L) → K l)),\n  RepetitionContraction.diagonalContract (fun a b => ∏ l, J l (a l) (b l))\n      (fun a b => ∏ l, X l (a.1 l, a.2.1 l, a.2.2 l) (b.1 l, b.2.1 l, b.2.2 l)) p q =\n    ∏ l, RepetitionContraction.diagonalContract (J l) (X l) (p.1 l, p.2 l) (q.1 l, q.2 l)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.insertLeft_purification",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : Fintype I]\n  [inst_1 : Fintype R] [inst_2 : DecidableEq I] [inst_3 : DecidableEq R] (T : Matrix I R ℂ)\n  (U : Matrix K Q ℂ),\n  ((RepetitionContraction.insertLeft T U).mulVec fun z => T z.1 z.2) = fun p =>\n    T p.1.1 p.2.1 * T p.1.2.1 p.2.2.1 * U p.1.2.2 p.2.2.2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.insertion_cross_apply",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ) (a b : I)\n  (e f : R),\n  ((RepetitionContraction.insertLeft T U).conjTranspose *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 *\n        RepetitionContraction.insertRight T U)\n      (a, e) (b, f) =\n    ∑ c,\n      ∑ u,\n        ∑ v, ∑ c', ∑ u', (starRingEnd ℂ) (T c f * U u v) * X (a, c, u) (c', b, u') * T c' e * U u' v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionContraction",
+    "name": "Extensions.RepetitionContraction.diagonal_gram_trace",
+    "statement": "∀ {I : Type u_1} {R : Type u_2} {K : Type u_3} {Q : Type u_4} [inst : DecidableEq I]\n  [inst_1 : DecidableEq R] [inst_2 : Fintype I] [inst_3 : Fintype R] [inst_4 : Fintype K]\n  [inst_5 : Fintype Q] [inst_6 : DecidableEq Q] (T : Matrix I R ℂ) (U : Matrix K Q ℂ)\n  (J : Matrix I I ℂ)\n  (X : Matrix (RepetitionContraction.Physical I K) (RepetitionContraction.Physical I K) ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) J 1 *\n        ((RepetitionContraction.insertLeft T U).conjTranspose *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X 1 *\n          RepetitionContraction.insertLeft T U)).trace =\n    ↑(Fintype.card R) *\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (T * T.conjTranspose) (U * U.conjTranspose) *\n          RepetitionContraction.diagonalContract J X).trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.inverseSqrt_density_normalization",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (D : Matrix I I ℂ),\n  D.PosDef →\n    D.transpose = D →\n      D.trace = 1 →\n        RepetitionGram.qform (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) D D)\n            (RepetitionCovariance.inverseSqrt D).vec =\n          1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.inverseSqrt_symmetric",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (D : Matrix I I ℂ),\n  D.PosDef →\n    D.transpose = D →\n      (RepetitionCovariance.inverseSqrt D).transpose = RepetitionCovariance.inverseSqrt D"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.product_domination",
+    "statement": "∀ {I : Type} [Fintype I] (D A B : Matrix I I ℂ) (C : ℝ),\n  0 ≤ D →\n    0 ≤ A →\n      0 ≤ C →\n        A ≤ C • D →\n          B ≤ C • D →\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B ≤\n              C ^ 2 • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) D D"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.mixture_domination",
+    "statement": "∀ {I : Type} [Fintype I] {F : Type} [inst : Fintype F] (p : F → ℝ),\n  (∀ (s : F), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (D : Matrix I I ℂ) (A B : F → Matrix I I ℂ) (C : ℝ),\n        0 ≤ D →\n          (∀ (s : F), 0 ≤ A s) →\n            0 ≤ C →\n              (∀ (s : F), A s ≤ C • D) →\n                (∀ (s : F), B s ≤ C • D) →\n                  ∑ s, p s • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A s) (B s) ≤\n                    C ^ 2 • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) D D"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.inverseSqrt_whitens",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (D : Matrix I I ℂ),\n  D.PosDef → RepetitionCovariance.inverseSqrt D * D * RepetitionCovariance.inverseSqrt D = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.qform_kronecker_vec",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (P : Matrix I I ℂ) (Q : Matrix K K ℂ)\n  (X : Matrix I K ℂ),\n  RepetitionGram.qform (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Q P) X.vec =\n    Third.rt (X.conjTranspose * P * X * Q.transpose)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.kronecker_mono",
+    "statement": "∀ {I K : Type} [Fintype I] [Fintype K] {A B : Matrix I I ℂ} {P Q : Matrix K K ℂ},\n  0 ≤ A →\n    0 ≤ Q →\n      A ≤ B →\n        P ≤ Q →\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A P ≤\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) B Q"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.inverseSqrt_hermitian",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (D : Matrix I I ℂ),\n  (RepetitionCovariance.inverseSqrt D).IsHermitian"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionCovariance",
+    "name": "Extensions.RepetitionCovariance.inverseSqrt_vector_normalization",
+    "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (D : Matrix I I ℂ),\n  D.PosDef →\n    D.transpose = D →\n      RepetitionGram.qform (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) D D)\n          (RepetitionCovariance.inverseSqrt D).vec =\n        Third.rt D"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.qform_add",
+    "statement": "∀ {P : Type} [inst : Fintype P] (A B : Matrix P P ℂ) (j : P → ℂ),\n  RepetitionGram.qform (A + B) j = RepetitionGram.qform A j + RepetitionGram.qform B j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.hsSq_disjoint_contract_inverseSqrt",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] (D : Matrix I I ℂ),\n  D.PosDef →\n    D.transpose = D →\n      D.trace = 1 →\n        ∀ (X : Matrix (I × I × K) (I × I × K) ℂ) (R : Matrix (I × I) (I × I) ℂ),\n          R.IsHermitian →\n            ∀ (C η : ℝ),\n              R ≤ C ^ 2 • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) D D →\n                RepetitionMarginal.traceNorm\n                      (RepetitionMarginal.marginal (RepetitionMarginal.crossView X) - R) ≤\n                    η →\n                  RepetitionPolar.hsSq\n                      (RepetitionContraction.contract (RepetitionCovariance.inverseSqrt D) X) ≤\n                    C ^ 2 + η * RepetitionPolar.hsSq (RepetitionCovariance.inverseSqrt D)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.qform_le_trace",
+    "statement": "∀ {P : Type} [inst : Fintype P] [DecidableEq P] (A : Matrix P P ℂ),\n  0 ≤ A → ∀ (j : P → ℂ), RepetitionGram.qform A j ≤ Third.rt A * RepetitionGram.vecSq j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.traceNorm_nonneg",
+    "statement": "∀ {P : Type} [inst : Fintype P] [inst_1 : DecidableEq P] (E : Matrix P P ℂ),\n  0 ≤ RepetitionMarginal.traceNorm E"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.contract_eq_star_adjoint_mulVec",
+    "statement": "∀ {P Q : Type} [inst : Fintype P] (Y : Matrix P Q ℂ) (j : P → ℂ),\n  RepetitionMarginal.contract Y j = star (Y.conjTranspose.mulVec j)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.weightVector_sq",
+    "statement": "∀ {I : Type} [inst : Fintype I] (J : Matrix I I ℂ),\n  RepetitionGram.vecSq (RepetitionMarginal.weightVector J) = RepetitionPolar.hsSq J"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.contract_sq_eq_rankOne_trace",
+    "statement": "∀ {P Q : Type} [inst : Fintype P] [inst_1 : Fintype Q] (Y : Matrix P Q ℂ) (j : P → ℂ),\n  RepetitionGram.vecSq (RepetitionMarginal.contract Y j) =\n    Third.rt (RepetitionMarginal.rankOne j * RepetitionMarginal.marginal Y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.marginal_nonneg",
+    "statement": "∀ {P Q : Type} [Fintype P] [inst : Fintype Q] (Y : Matrix P Q ℂ), 0 ≤ RepetitionMarginal.marginal Y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.marginal_trace",
+    "statement": "∀ {P Q : Type} [inst : Fintype P] [inst_1 : Fintype Q] (Y : Matrix P Q ℂ),\n  Third.rt (RepetitionMarginal.marginal Y) = RepetitionGram.vecSq fun z => Y z.1 z.2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.hsSq_disjoint_contract_le",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] (J : Matrix I I ℂ)\n  (X : Matrix (I × I × K) (I × I × K) ℂ) (R B : Matrix (I × I) (I × I) ℂ),\n  R.IsHermitian →\n    R ≤ B →\n      ∀ (η : ℝ),\n        RepetitionMarginal.traceNorm\n              (RepetitionMarginal.marginal (RepetitionMarginal.crossView X) - R) ≤\n            η →\n          RepetitionPolar.hsSq (RepetitionContraction.contract J X) ≤\n            RepetitionGram.qform B (RepetitionMarginal.weightVector J) + η * RepetitionPolar.hsSq J"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.qform_mono",
+    "statement": "∀ {P : Type} [inst : Fintype P] {A B : Matrix P P ℂ},\n  A ≤ B → ∀ (j : P → ℂ), RepetitionGram.qform A j ≤ RepetitionGram.qform B j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.abs_qform_le_traceNorm",
+    "statement": "∀ {P : Type} [inst : Fintype P] [inst_1 : DecidableEq P] (E : Matrix P P ℂ),\n  E.IsHermitian →\n    ∀ (j : P → ℂ),\n      |RepetitionGram.qform E j| ≤ RepetitionMarginal.traceNorm E * RepetitionGram.vecSq j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.cross_marginal_trace",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (X : Matrix (I × I × K) (I × I × K) ℂ),\n  Third.rt (RepetitionMarginal.marginal (RepetitionMarginal.crossView X)) = RepetitionPolar.hsSq X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.contract_crossView",
+    "statement": "∀ {I K : Type} [inst : Fintype I] (X : Matrix (I × I × K) (I × I × K) ℂ) (J : Matrix I I ℂ)\n  (p q : I × K),\n  RepetitionMarginal.contract (RepetitionMarginal.crossView X) (RepetitionMarginal.weightVector J)\n      (p, q) =\n    ∑ a, ∑ b', J b' a * X (a, p.1, p.2) (q.1, b', q.2)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.contract_sq_le_of_marginal_approximation",
+    "statement": "∀ {P Q : Type} [inst : Fintype P] [inst_1 : Fintype Q] [inst_2 : DecidableEq P] (Y : Matrix P Q ℂ)\n  (R B : Matrix P P ℂ),\n  R.IsHermitian →\n    R ≤ B →\n      ∀ (j : P → ℂ) (η : ℝ),\n        RepetitionMarginal.traceNorm (RepetitionMarginal.marginal Y - R) ≤ η →\n          RepetitionGram.vecSq (RepetitionMarginal.contract Y j) ≤\n            RepetitionGram.qform B j + η * RepetitionGram.vecSq j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.hsSq_disjoint_contract_covariance",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] (J D : Matrix I I ℂ)\n  (X : Matrix (I × I × K) (I × I × K) ℂ) (R : Matrix (I × I) (I × I) ℂ),\n  R.IsHermitian →\n    ∀ (C η : ℝ),\n      R ≤ C ^ 2 • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) D D →\n        RepetitionGram.qform (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) D D)\n              (RepetitionMarginal.weightVector J) =\n            1 →\n          RepetitionMarginal.traceNorm\n                (RepetitionMarginal.marginal (RepetitionMarginal.crossView X) - R) ≤\n              η →\n            RepetitionPolar.hsSq (RepetitionContraction.contract J X) ≤\n              C ^ 2 + η * RepetitionPolar.hsSq J"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.qform_sub",
+    "statement": "∀ {P : Type} [inst : Fintype P] (A B : Matrix P P ℂ) (j : P → ℂ),\n  RepetitionGram.qform (A - B) j = RepetitionGram.qform A j - RepetitionGram.qform B j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.weightVector_eq_vec",
+    "statement": "∀ {I : Type} (J : Matrix I I ℂ),\n  J.IsHermitian → J.transpose = J → RepetitionMarginal.weightVector J = J.vec"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.hsSq_disjoint_contract_mixture",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] {F : Type}\n  [inst_3 : Fintype F] (D : Matrix I I ℂ),\n  D.PosDef →\n    D.transpose = D →\n      D.trace = 1 →\n        ∀ (X : Matrix (I × I × K) (I × I × K) ℂ) (p : F → ℝ),\n          (∀ (s : F), 0 ≤ p s) →\n            ∑ s, p s = 1 →\n              ∀ (A B : F → Matrix I I ℂ),\n                (∀ (s : F), 0 ≤ A s) →\n                  (∀ (s : F), 0 ≤ B s) →\n                    ∀ (C η : ℝ),\n                      0 ≤ C →\n                        (∀ (s : F), A s ≤ C • D) →\n                          (∀ (s : F), B s ≤ C • D) →\n                            RepetitionMarginal.traceNorm\n                                  (RepetitionMarginal.marginal (RepetitionMarginal.crossView X) -\n                                    ∑ s,\n                                      p s •\n                                        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A s) (B s)) ≤\n                                η →\n                              RepetitionPolar.hsSq\n                                  (RepetitionContraction.contract\n                                    (RepetitionCovariance.inverseSqrt D) X) ≤\n                                C ^ 2 +\n                                  η * RepetitionPolar.hsSq (RepetitionCovariance.inverseSqrt D)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.marginal_partial_trace",
+    "statement": "∀ {P Q : Type} [inst : Fintype Q] (Y : Matrix P Q ℂ) (p p' : P),\n  RepetitionMarginal.marginal Y p p' =\n    ∑ q, RepetitionMarginal.rankOne (fun z => Y z.1 z.2) (p, q) (p', q)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.hsSq_disjoint_contract",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (J : Matrix I I ℂ)\n  (X : Matrix (I × I × K) (I × I × K) ℂ),\n  RepetitionPolar.hsSq (RepetitionContraction.contract J X) =\n    RepetitionGram.qform (RepetitionMarginal.marginal (RepetitionMarginal.crossView X))\n      (RepetitionMarginal.weightVector J)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.trace_rankOne_mul",
+    "statement": "∀ {P : Type} [inst : Fintype P] (j : P → ℂ) (M : Matrix P P ℂ),\n  Third.rt (RepetitionMarginal.rankOne j * M) = RepetitionGram.qform M j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.rankOne_nonneg",
+    "statement": "∀ {P : Type} [Fintype P] (j : P → ℂ), 0 ≤ RepetitionMarginal.rankOne j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.hsSq_diagonal_contract_le",
+    "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [DecidableEq I] (J : Matrix I I ℂ)\n  (X : Matrix (I × I × K) (I × I × K) ℂ),\n  RepetitionPolar.hsSq (RepetitionContraction.diagonalContract J X) ≤\n    RepetitionPolar.hsSq J * RepetitionPolar.hsSq X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.qform_real_smul",
+    "statement": "∀ {I : Type} [inst : Fintype I] (c : ℝ) (A : Matrix I I ℂ) (j : I → ℂ),\n  RepetitionGram.qform (c • A) j = c * RepetitionGram.qform A j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.contract_sq_eq_marginal",
+    "statement": "∀ {P Q : Type} [inst : Fintype P] [inst_1 : Fintype Q] (Y : Matrix P Q ℂ) (j : P → ℂ),\n  RepetitionGram.vecSq (RepetitionMarginal.contract Y j) =\n    RepetitionGram.qform (RepetitionMarginal.marginal Y) j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionMarginal",
+    "name": "Extensions.RepetitionMarginal.contract_sq_le_of_traceNorm_le",
+    "statement": "∀ {P Q : Type} [inst : Fintype P] [inst_1 : Fintype Q] [inst_2 : DecidableEq P] (Y : Matrix P Q ℂ)\n  (R : Matrix P P ℂ),\n  R.IsHermitian →\n    ∀ (j : P → ℂ) (η : ℝ),\n      RepetitionMarginal.traceNorm (RepetitionMarginal.marginal Y - R) ≤ η →\n        RepetitionGram.vecSq (RepetitionMarginal.contract Y j) ≤\n          RepetitionGram.qform R j + η * RepetitionGram.vecSq j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionFinite",
+    "name": "Extensions.RepetitionFinite.offDiagonal_residual_bound",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {I K F : L → Type}\n  [inst_2 : (l : L) → Fintype (I l)] [inst_3 : (l : L) → DecidableEq (I l)]\n  [inst_4 : (l : L) → Fintype (K l)] [(l : L) → DecidableEq (K l)]\n  [inst_6 : (l : L) → Fintype (F l)] (Ω : Matrix ((l : L) → I l × K l) ((l : L) → I l × K l) ℂ),\n  0 ≤ Ω →\n    ∀ (D : (l : L) → Matrix (I l) (I l) ℂ),\n      (∀ (l : L), (D l).PosDef) →\n        (∀ (l : L), (D l).transpose = D l) →\n          (∀ (l : L), (D l).trace = 1) →\n            ∀\n              (X :\n                (l : L) →\n                  Matrix (RepetitionContraction.Physical (I l) (K l))\n                    (RepetitionContraction.Physical (I l) (K l)) ℂ)\n              (p : (l : L) → F l → ℝ),\n              (∀ (l : L) (s : F l), 0 ≤ p l s) →\n                (∀ (l : L), ∑ s, p l s = 1) →\n                  ∀ (A B : (l : L) → F l → Matrix (I l) (I l) ℂ),\n                    (∀ (l : L) (s : F l), 0 ≤ A l s) →\n                      (∀ (l : L) (s : F l), 0 ≤ B l s) →\n                        ∀ (C : L → ℝ) (η : ℝ),\n                          (∀ (l : L), 0 ≤ C l) →\n                            (∀ (l : L) (s : F l), A l s ≤ C l • D l) →\n                              (∀ (l : L) (s : F l), B l s ≤ C l • D l) →\n                                (∀ (l : L),\n                                    RepetitionMarginal.traceNorm\n                                        (RepetitionMarginal.marginal\n                                            (RepetitionMarginal.crossView (X l)) -\n                                          ∑ s,\n                                            p l s •\n                                              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A l s)\n                                                (B l s)) ≤\n                                      η) →\n                                  ‖(Ω *\n                                          RepetitionPolar.productMatrix fun l =>\n                                            RepetitionContraction.contract\n                                              (RepetitionCovariance.inverseSqrt (D l))\n                                              (X l)).trace‖ ≤\n                                    RepetitionPolar.positiveLocalNorm Ω *\n                                      ∏ l,\n                                        √(C l ^ 2 +\n                                            η *\n                                              RepetitionPolar.hsSq\n                                                (RepetitionCovariance.inverseSqrt (D l)))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.RepetitionFinite",
+    "name": "Extensions.RepetitionFinite.diagonal_residual_bound",
+    "statement": "∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {I K : L → Type}\n  [inst_2 : (l : L) → Fintype (I l)] [(l : L) → DecidableEq (I l)]\n  [inst_4 : (l : L) → Fintype (K l)] [(l : L) → DecidableEq (K l)]\n  (Ω : Matrix ((l : L) → I l × K l) ((l : L) → I l × K l) ℂ),\n  0 ≤ Ω →\n    ∀ (J : (l : L) → Matrix (I l) (I l) ℂ)\n      (X :\n        (l : L) →\n          Matrix (RepetitionContraction.Physical (I l) (K l))\n            (RepetitionContraction.Physical (I l) (K l)) ℂ),\n      (∀ (l : L), RepetitionPolar.hsSq (X l) = 1) →\n        ‖(Ω *\n                RepetitionPolar.productMatrix fun l =>\n                  RepetitionContraction.diagonalContract (J l) (X l)).trace‖ ≤\n          RepetitionPolar.positiveLocalNorm Ω * ∏ l, √(RepetitionPolar.hsSq (J l))"
+  }
+]

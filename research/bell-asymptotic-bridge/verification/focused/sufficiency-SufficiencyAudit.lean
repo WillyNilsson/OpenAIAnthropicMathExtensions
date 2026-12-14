@@ -1,0 +1,56 @@
+import Extensions.BellMeanSufficiency
+
+#check Extensions.BellMeanSufficiency.frequency_pos
+#print axioms Extensions.BellMeanSufficiency.frequency_pos
+#check Extensions.BellMeanSufficiency.frequency_le
+#print axioms Extensions.BellMeanSufficiency.frequency_le
+#check Extensions.BellMeanSufficiency.mainLength_le
+#print axioms Extensions.BellMeanSufficiency.mainLength_le
+#check Extensions.BellMeanSufficiency.main_add_reserve
+#print axioms Extensions.BellMeanSufficiency.main_add_reserve
+#check Extensions.BellMeanSufficiency.reserve_ge_frequency
+#print axioms Extensions.BellMeanSufficiency.reserve_ge_frequency
+#check Extensions.BellMeanSufficiency.reserve_lt_frequency_add
+#print axioms Extensions.BellMeanSufficiency.reserve_lt_frequency_add
+#check Extensions.BellMeanSufficiency.frequency_lower
+#print axioms Extensions.BellMeanSufficiency.frequency_lower
+#check Extensions.BellMeanSufficiency.frequency_upper
+#print axioms Extensions.BellMeanSufficiency.frequency_upper
+#check Extensions.BellMeanSufficiency.reserve_upper
+#print axioms Extensions.BellMeanSufficiency.reserve_upper
+#check Extensions.BellMeanSufficiency.window_pos
+#print axioms Extensions.BellMeanSufficiency.window_pos
+#check Extensions.BellMeanSufficiency.window_pow_four
+#print axioms Extensions.BellMeanSufficiency.window_pow_four
+#check Extensions.BellMeanSufficiency.window_pow_eight
+#print axioms Extensions.BellMeanSufficiency.window_pow_eight
+#check Extensions.BellMeanSufficiency.length_tendsto
+#print axioms Extensions.BellMeanSufficiency.length_tendsto
+#check Extensions.BellMeanSufficiency.window_tendsto
+#print axioms Extensions.BellMeanSufficiency.window_tendsto
+#check Extensions.BellMeanSufficiency.errorEnvelope_tendsto
+#print axioms Extensions.BellMeanSufficiency.errorEnvelope_tendsto
+#check Extensions.BellMeanSufficiency.rateRemainder_tendsto
+#print axioms Extensions.BellMeanSufficiency.rateRemainder_tendsto
+#check Extensions.BellMeanSufficiency.normalizer_reciprocal
+#print axioms Extensions.BellMeanSufficiency.normalizer_reciprocal
+#check Extensions.BellMeanSufficiency.filterTail_le_envelope
+#print axioms Extensions.BellMeanSufficiency.filterTail_le_envelope
+#check Extensions.BellMeanSufficiency.shiftError_le_envelope
+#print axioms Extensions.BellMeanSufficiency.shiftError_le_envelope
+#check Extensions.BellMeanSufficiency.finiteError_le_envelope
+#print axioms Extensions.BellMeanSufficiency.finiteError_le_envelope
+#check Extensions.BellMeanSufficiency.centerVariance_eventually
+#print axioms Extensions.BellMeanSufficiency.centerVariance_eventually
+#check Extensions.BellMeanSufficiency.clipping_margins
+#print axioms Extensions.BellMeanSufficiency.clipping_margins
+#check Extensions.BellMeanSufficiency.finiteRate_le_envelope
+#print axioms Extensions.BellMeanSufficiency.finiteRate_le_envelope
+#check Extensions.BellMeanSufficiency.fourierCost_le_of_eventual_approximation
+#print axioms Extensions.BellMeanSufficiency.fourierCost_le_of_eventual_approximation
+#check Extensions.BellMeanSufficiency.fixed_accuracy_law
+#print axioms Extensions.BellMeanSufficiency.fixed_accuracy_law
+#check Extensions.BellMeanSufficiency.fixed_accuracy_cost
+#print axioms Extensions.BellMeanSufficiency.fixed_accuracy_cost
+#check Extensions.BellMeanSufficiency.mean_block_sufficient
+#print axioms Extensions.BellMeanSufficiency.mean_block_sufficient

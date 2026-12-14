@@ -1,0 +1,15 @@
+# Unsent response to AI review rev-129065bd2658
+
+This response is a draft for the supervisor. No message has been posted and no revised manuscript has been submitted.
+
+Thank you for the detailed source-level review. We retain its distinction between the mathematical assessment and verification evidence. A later event now supplies evidence that was unavailable in the review dossier: certXiv job `job-168113a27555` completed with TCB-0 at exact source `48c7d9b547d6457355599e21167b38c0153d98e4` on 14 December 2026 at 19:13:39 UTC, after the review's 18:58:22 UTC timestamp. The [public report](https://certxiv.org/objects/verifications/job-168113a27555/TKYTJKNBQD6YS7VAV4KAEZRDTA/report.json) records successful compilation and ordinary Lean kernel replay.
+
+The separate historical fresh-replay receipt remains available in the repository. We checked that its 126 proof/configuration hashes, 110 rebuilt-source hashes and 112 command-log hashes agree with the standalone source. The short replay log alone records initiation; its structured receipt records successful termination with a zero exit status and matching digest. We will make these links and their different scopes explicit in a later source edition. Neither receipt is an independent implementation of Lean's kernel or independent human review.
+
+The venue's nineteen author mappings remain unlinked to standing declaration checks. Its fifteen generic verified declaration rows and fifty detected theorem names should not be read as validation of those nineteen mappings. We will preserve that limitation in status descriptions while a supported linking mechanism is investigated.
+
+We agree that the single broad contextual citation to Christandl et al. does not make a specific comparison relevant to the sharp spectral or lattice results. The proposed next-edition patch removes that sentence and bibliography entry. The Lieb–Ruskai and van Erven references are already correctly identified in both the source bibliography and submitted TeX. Their corrupted `ref-` lookup records should be reconciled in the venue metadata without changing the correct source citations.
+
+The proposed patch also makes the covariance-tail correspondence explicit: the generic `finite_distributive_covariance_tail` theorem is applied to the actual `latticeVector` field with the defect supplied by `lattice_norm_defect`; `coefficient_monotone` allows the stated upper spectral width. Its retained rank is the join-irreducible count plus one. `irreducible_card_le` and the injective helper-coordinate map yield the separate helper-count bound, which is the named physical endpoint. No new Lean theorem is claimed by this clarification.
+
+We retain the manuscript's limited novelty statement. This response does not newly certify all theorem-level literature comparisons; the existing primary-source audit and its limits remain available. More detailed source excerpts and expansions of the compressed written steps can be included in a later dossier. The preserved v1 has not been replaced merely because the earlier AI dossier lacked the later replay evidence.

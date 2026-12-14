@@ -94,7 +94,8 @@ spectral pinching, bounds the loss of mutual information by an arbitrary
 global score. It yields dimension-independent trace-norm faithfulness of
 conditional entanglement of mutual information and its comparison with
 regularized relative entropy of entanglement. Specific algebraic and
-sequence components are checked in Lean; the full mathematical
+sequence components, together with actual finite complex-matrix
+foundations, are checked in Lean; the full mathematical
 arguments have not been independently reviewed or fully formalized.
 \end{abstract}
 \tableofcontents
@@ -2047,6 +2048,30 @@ operator $(A I-BF)\otimes(A I-BF)$, and for the tilted Werner score
 in Lemma~\ref{werner:two}. No scalar contraction constraint is
 assumed in the final physical theorem.
 
+The additional finite matrix development proves the complex polar
+trace inequality, equality of the actual positive and unrestricted
+complex local norms, weighted Hilbert--Schmidt Gram estimates, and
+the concrete purification insertion and contraction identities.
+It also proves inverse-square-root whitening for supplied real
+symmetric positive-definite trace-one covariances, actual marginal
+trace-norm perturbation estimates, and their finite residual
+composition for any fixed number of possibly unequal laboratories.
+These are the statements in
+\texttt{Extensions.\allowbreak{}RepetitionPolar},
+\texttt{RepetitionGram}, \texttt{RepetitionContraction},
+\texttt{RepetitionCovariance}, \texttt{RepetitionMarginal}, and
+\texttt{RepetitionFinite}.
+
+The composed off-diagonal bound assumes the explicit covariance
+domination and selected-marginal approximation hypotheses. It
+propagates the approximation error through each local contraction
+before multiplication by the remaining-score norm. It does not
+construct the universal covariance, its polynomial cost and
+square-root comparison, or a common selected subset uniformly over
+all input states. The arbitrary tensor-block assembly and the
+asymptotic upper bound used by the rigidity implication therefore
+remain separate written steps.
+
 These modules use Lean 4.33.1 and the
 \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{pinned Mathlib revision}.
 The root project has a strict compilation, transitive axiom audit
@@ -2080,9 +2105,9 @@ even length but does not generally determine odd finite
 lengths. The Ramsey proof provides an exact multiplicativity
 result through asymptotic rigidity, without a practical
 finite-size selection threshold. Sharper constructive
-thresholds and a full formalization of the covariance
-and Gram argument would strengthen the verification of
-the main theorem.
+thresholds, a formal construction of the universal covariance,
+uniform common-subset selection, and their tensor-power assembly
+would strengthen the verification of the main theorem.
 
 \paragraph{Attribution.}
 Willy Nilsson directed the research questions and the
@@ -2403,6 +2428,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-repetition-sequence-rigidity}{\textbf{Supermultiplicative rigidity from a quantified asymptotic upper bound.}} \texttt{RepetitionBridge.\allowbreak{}multiples\_\allowbreak{}lower}, \texttt{RepetitionBridge.\allowbreak{}superadditive\_\allowbreak{}rigidity}, \texttt{RepetitionBridge.\allowbreak{}supermultiplicative\_\allowbreak{}rigidity}. A positive supermultiplicative real sequence with a0=1 and a for-every-epsilon eventual logarithmic upper bound is exactly a1 to the nth power. The quantified upper bound is an explicit hypothesis, not a Lean proof of the Ramsey/covariance step.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-werner-scalar-algebra}{\textbf{Complex trace inequality and two-copy scalar optimization.}} \texttt{WernerTwoCopy.\allowbreak{}first\_\allowbreak{}branch}, \texttt{WernerTwoCopy.\allowbreak{}ratio\_\allowbreak{}switch}, \texttt{WernerTwoCopy.\allowbreak{}scalar\_\allowbreak{}attained}, \texttt{WernerTwoCopy.\allowbreak{}scalar\_\allowbreak{}upper}, \texttt{WernerTwoCopy.\allowbreak{}second\_\allowbreak{}branch}, \texttt{WernerTwoCopy.\allowbreak{}tilt\_\allowbreak{}switch}, \texttt{WernerTwoCopy.\allowbreak{}trace\_\allowbreak{}hilbert\_\allowbreak{}schmidt}. Complex finite-matrix trace versus Hilbert-Schmidt norm, affine score optimization under explicitly supplied overlap/contraction constraints, scalar branch attainment and branch-switch algebra. The scalar result alone does not assert physical state realizability.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-werner-physical-two-copy}{\textbf{Actual separable-state two-copy Werner optimum and all real tilts.}} \texttt{WernerQuantum.\allowbreak{}separable\_\allowbreak{}twoColumn\_\allowbreak{}optimum}, \texttt{WernerQuantum.\allowbreak{}tilted\_\allowbreak{}optimum}. Arbitrary finite local alphabet of cardinality at least two; all complex normalized local two-column vectors and their separable density-matrix convex hull. The literal regrouped tensor score has attained maximum max(A\textsuperscript{2}, A\textsuperscript{2}$-$2AB/d+B\textsuperscript{2}) for A,B nonnegative. The tilted specialization is proved for every real tilt, including the nonpositive branch. Reshaping, swap contractions, endpoint vectors, positivity and normalization are proved; no scalar contraction or endpoint-realizability hypothesis remains. No all-copy, logarithmic-rate or entropy conclusion is included.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-repetition-matrix-finite}{\textbf{Finite residual contraction bounds.}} \texttt{RepetitionFinite.\allowbreak{}offDiagonal\_\allowbreak{}residual\_\allowbreak{}bound}, \texttt{RepetitionFinite.\allowbreak{}diagonal\_\allowbreak{}residual\_\allowbreak{}bound}. Composed finite residual off-diagonal/diagonal bounds under explicit covariance-domination and selected-marginal approximation hypotheses; the full tensor-power bound and repetition law are not asserted.
 \par\textbf{Partially formalized.} Positive-operator Hilbert--Schmidt tensor multiplicativity. Regularized relative entropy of every Werner state to the separable set.
 \par\textbf{Written proof.} Universal half exponent and exact even-copy law for real effects. Constructive two-copy rate and bounded entropy remainder. Global-score memory bound and dimension-independent CEMI consequences.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.

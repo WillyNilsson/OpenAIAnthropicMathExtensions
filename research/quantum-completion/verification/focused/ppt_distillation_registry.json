@@ -1,0 +1,192 @@
+[
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.testChoi_normalized",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype K] [inst_1 : DecidableEq A] [inst_2 : DecidableEq B]\n  [inst_3 : DecidableEq K] [Nontrivial K] (T : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  Extensions.BellChannelCore.outputTrace (Extensions.PPTDistillationChannel.testChoi T) = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.pptChoi_action",
+    "statement": "\u2200 {A B C D : Type} [inst : Fintype A] [inst_1 : Fintype B]\n  (J : Extensions.BellCompletion.Mat ((A \u00d7 B) \u00d7 C \u00d7 D))\n  (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  Extensions.BellChannelCore.fromChoi (Extensions.PPTDistillationChannel.pptChoi J) rho =\n    Extensions.Third.pt (Extensions.BellChannelCore.fromChoi J (Extensions.Third.pt rho))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.testChoi_nonneg",
+    "statement": "\u2200 {A B K : Type} [Fintype A] [Fintype B] [inst : Fintype K] [inst_1 : DecidableEq A]\n  [inst_2 : DecidableEq B] [inst_3 : DecidableEq K] [Nontrivial K]\n  (T : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  0 \u2264 T \u2192 T \u2264 1 \u2192 0 \u2264 Extensions.PPTDistillationChannel.testChoi T"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.channel_of_test",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq K] [Nontrivial K]\n  (T : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  Extensions.PPTDistillationChannel.testFeasible (\u2191(Fintype.card K)) T \u2192\n    Extensions.BellChannelRepresentation.CompletelyPositive\n        (Extensions.PPTDistillationChannel.testMap T) \u2227\n      (\u2200 (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n          Matrix.trace ((Extensions.PPTDistillationChannel.testMap T) rho) = Matrix.trace rho) \u2227\n        Extensions.BellChannelRepresentation.CompletelyPositive\n            (Extensions.PPTDistillationChannel.transposeConjugate\n              (Extensions.PPTDistillationChannel.testMap T)) \u2227\n          \u2200 (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n            Extensions.Third.rt\n                (Extensions.BellChannelInput.bell *\n                  (Extensions.PPTDistillationChannel.testMap T) rho) =\n              Extensions.Third.rt (T * rho)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.testMap_overlap",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq K] [Nonempty K]\n  (T rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  Extensions.Third.rt\n      (Extensions.BellChannelInput.bell * (Extensions.PPTDistillationChannel.testMap T) rho) =\n    Extensions.Third.rt (T * rho)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.transposeConjugate_fromChoi",
+    "statement": "\u2200 {A B C D : Type} [inst : Fintype A] [inst_1 : Fintype B]\n  (J : Extensions.BellCompletion.Mat ((A \u00d7 B) \u00d7 C \u00d7 D)),\n  Extensions.PPTDistillationChannel.transposeConjugate\n      (Extensions.BellPPTChannel.fromChoiLinear J) =\n    Extensions.BellPPTChannel.fromChoiLinear (Extensions.PPTDistillationChannel.pptChoi J)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.bell_mul_orthogonalState",
+    "statement": "\u2200 {K : Type} [inst : Fintype K] [inst_1 : DecidableEq K] [Nonempty K],\n  Extensions.BellChannelInput.bell * Extensions.PPTDistillationChannel.orthogonalState = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.constantMap_action",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (Y : Extensions.BellCompletion.Mat (K \u00d7 K))\n  (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  (Extensions.PPTDistillationChannel.constantMap Y) rho = Matrix.trace rho \u2022 Y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.orthogonalState_trace",
+    "statement": "\u2200 {K : Type} [inst : Fintype K] [inst_1 : DecidableEq K] [Nontrivial K],\n  Matrix.trace Extensions.PPTDistillationChannel.orthogonalState = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.orthogonalState_nonneg",
+    "statement": "\u2200 {K : Type} [inst : Fintype K] [inst_1 : DecidableEq K] [Nontrivial K],\n  0 \u2264 Extensions.PPTDistillationChannel.orthogonalState"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.testMap_action",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq K]\n  (T rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  (Extensions.PPTDistillationChannel.testMap T) rho =\n    (T * rho).trace \u2022 Extensions.BellChannelInput.bell +\n      ((1 - T) * rho).trace \u2022 Extensions.PPTDistillationChannel.orthogonalState"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.testChoi_ppt",
+    "statement": "\u2200 {A B K : Type} [Fintype A] [Fintype B] [inst : Fintype K] [inst_1 : DecidableEq A]\n  [inst_2 : DecidableEq B] [inst_3 : DecidableEq K] [Nontrivial K]\n  (T : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  -((\u2191(Fintype.card K))\u207b\u00b9 \u2022 1) \u2264 Extensions.Third.pt T \u2192\n    Extensions.Third.pt T \u2264 (\u2191(Fintype.card K))\u207b\u00b9 \u2022 1 \u2192\n      0 \u2264 Extensions.PPTDistillationChannel.pptChoi (Extensions.PPTDistillationChannel.testChoi T)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationChannel",
+    "name": "Extensions.PPTDistillationChannel.constant_channel",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [DecidableEq K]\n  (Y : Extensions.BellCompletion.Mat (K \u00d7 K)),\n  0 \u2264 Y \u2192\n    Matrix.trace Y = 1 \u2192\n      0 \u2264 Extensions.Third.pt Y \u2192\n        Extensions.BellChannelRepresentation.CompletelyPositive\n            (Extensions.PPTDistillationChannel.constantMap Y) \u2227\n          (\u2200 (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n              Matrix.trace ((Extensions.PPTDistillationChannel.constantMap Y) rho) =\n                Matrix.trace rho) \u2227\n            Extensions.BellChannelRepresentation.CompletelyPositive\n              (Extensions.PPTDistillationChannel.transposeConjugate\n                (Extensions.PPTDistillationChannel.constantMap Y))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationFinite",
+    "name": "Extensions.PPTDistillationFinite.test_of_channel",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq K] [Nonempty K]\n  (F : Extensions.BellCompletion.Mat (A \u00d7 B) \u2192\u2097[\u2102] Extensions.BellCompletion.Mat (K \u00d7 K)),\n  Extensions.BellChannelRepresentation.CompletelyPositive F \u2192\n    (\u2200 (rho : Extensions.BellCompletion.Mat (A \u00d7 B)), Matrix.trace (F rho) = Matrix.trace rho) \u2192\n      Extensions.BellChannelRepresentation.CompletelyPositive\n          (Extensions.PPTDistillationChannel.transposeConjugate F) \u2192\n        Extensions.PPTDistillationChannel.testFeasible (\u2191(Fintype.card K))\n            ((Extensions.PPTChannelDual.dual F) Extensions.BellChannelInput.bell) \u2227\n          \u2200 (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n            Extensions.Third.rt\n                ((Extensions.PPTChannelDual.dual F) Extensions.BellChannelInput.bell * rho) =\n              Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationFinite",
+    "name": "Extensions.PPTDistillationFinite.rank_one_optimum",
+    "statement": "\u2200 {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  0 \u2264 rho \u2192\n    Extensions.Third.rt rho = 1 \u2192\n      Extensions.PPTDistillationChannel.testFeasible 1 1 \u2227\n        Extensions.Third.rt (1 * rho) = 1 \u2227\n          (\u2200 (T : Extensions.BellCompletion.Mat (A \u00d7 B)),\n              Extensions.PPTDistillationChannel.testFeasible 1 T \u2192\n                Extensions.Third.rt (T * rho) \u2264 1) \u2227\n            \u2203 F,\n              Extensions.BellChannelRepresentation.CompletelyPositive F \u2227\n                (\u2200 (X : Extensions.BellCompletion.Mat (A \u00d7 B)),\n                    Matrix.trace (F X) = Matrix.trace X) \u2227\n                  Extensions.BellChannelRepresentation.CompletelyPositive\n                      (Extensions.PPTDistillationChannel.transposeConjugate F) \u2227\n                    Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho) = 1 \u2227\n                      \u2200\n                        (G :\n                          Extensions.BellCompletion.Mat (A \u00d7 B) \u2192\u2097[\u2102]\n                            Extensions.BellCompletion.Mat (Fin 1 \u00d7 Fin 1)),\n                        Extensions.BellChannelRepresentation.CompletelyPositive G \u2192\n                          (\u2200 (X : Extensions.BellCompletion.Mat (A \u00d7 B)),\n                              Matrix.trace (G X) = Matrix.trace X) \u2192\n                            Extensions.BellChannelRepresentation.CompletelyPositive\n                                (Extensions.PPTDistillationChannel.transposeConjugate G) \u2192\n                              Extensions.Third.rt (Extensions.BellChannelInput.bell * G rho) \u2264 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationFinite",
+    "name": "Extensions.PPTDistillationFinite.bell_partialTranspose_bounds",
+    "statement": "\u2200 {K : Type} [inst : Fintype K] [inst_1 : DecidableEq K],\n  -((\u2191(Fintype.card K))\u207b\u00b9 \u2022 1) \u2264 Extensions.Third.pt Extensions.BellChannelInput.bell \u2227\n    Extensions.Third.pt Extensions.BellChannelInput.bell \u2264 (\u2191(Fintype.card K))\u207b\u00b9 \u2022 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationFinite",
+    "name": "Extensions.PPTDistillationFinite.operational_fidelity_iff",
+    "statement": "\u2200 {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq K] [Nontrivial K]\n  (rho : Extensions.BellCompletion.Mat (A \u00d7 B)) (f : \u211d),\n  (\u2203 F,\n      Extensions.BellChannelRepresentation.CompletelyPositive F \u2227\n        (\u2200 (X : Extensions.BellCompletion.Mat (A \u00d7 B)), Matrix.trace (F X) = Matrix.trace X) \u2227\n          Extensions.BellChannelRepresentation.CompletelyPositive\n              (Extensions.PPTDistillationChannel.transposeConjugate F) \u2227\n            Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho) = f) \u2194\n    \u2203 T,\n      Extensions.PPTDistillationChannel.testFeasible (\u2191(Fintype.card K)) T \u2227\n        Extensions.Third.rt (T * rho) = f"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationFinite",
+    "name": "Extensions.PPTDistillationFinite.objective_mem_unitInterval",
+    "statement": "\u2200 {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (M : \u211d) (T rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n  Extensions.PPTDistillationChannel.testFeasible M T \u2192\n    0 \u2264 rho \u2192\n      Extensions.Third.rt rho = 1 \u2192\n        0 \u2264 Extensions.Third.rt (T * rho) \u2227 Extensions.Third.rt (T * rho) \u2264 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.PPTDistillationFinite",
+    "name": "Extensions.PPTDistillationFinite.rains_finite_optimum",
+    "statement": "\u2200 {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (M : \u2115),\n  2 \u2264 M \u2192\n    \u2200 (rho : Extensions.BellCompletion.Mat (A \u00d7 B)),\n      0 \u2264 rho \u2192\n        Extensions.Third.rt rho = 1 \u2192\n          \u2203 T F,\n            Extensions.PPTDistillationChannel.testFeasible (\u2191M) T \u2227\n              Extensions.BellChannelRepresentation.CompletelyPositive F \u2227\n                (\u2200 (X : Extensions.BellCompletion.Mat (A \u00d7 B)),\n                    Matrix.trace (F X) = Matrix.trace X) \u2227\n                  Extensions.BellChannelRepresentation.CompletelyPositive\n                      (Extensions.PPTDistillationChannel.transposeConjugate F) \u2227\n                    Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho) =\n                        Extensions.Third.rt (T * rho) \u2227\n                      0 \u2264 Extensions.Third.rt (T * rho) \u2227\n                        Extensions.Third.rt (T * rho) \u2264 1 \u2227\n                          (\u2200 (S : Extensions.BellCompletion.Mat (A \u00d7 B)),\n                              Extensions.PPTDistillationChannel.testFeasible (\u2191M) S \u2192\n                                Extensions.Third.rt (S * rho) \u2264 Extensions.Third.rt (T * rho)) \u2227\n                            \u2200\n                              (G :\n                                Extensions.BellCompletion.Mat (A \u00d7 B) \u2192\u2097[\u2102]\n                                  Extensions.BellCompletion.Mat (Fin M \u00d7 Fin M)),\n                              Extensions.BellChannelRepresentation.CompletelyPositive G \u2192\n                                (\u2200 (X : Extensions.BellCompletion.Mat (A \u00d7 B)),\n                                    Matrix.trace (G X) = Matrix.trace X) \u2192\n                                  Extensions.BellChannelRepresentation.CompletelyPositive\n                                      (Extensions.PPTDistillationChannel.transposeConjugate G) \u2192\n                                    Extensions.Third.rt (Extensions.BellChannelInput.bell * G rho) \u2264\n                                      Extensions.Third.rt (T * rho)"
+  }
+]

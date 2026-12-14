@@ -1,0 +1,1825 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex},pdftitle={Blind compression at the entropy boundary}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Blind compression at the entropy boundary}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lablink}{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\TL}{\operatorname{Tr}}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\sy}{\mathfrak S}
+\newcommand{\rev}{\mathcal R}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\dagger}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\DL}[2]{\tfrac12\|#1-#2\|_1}
+\newcommand{\obs}{\lablink/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/observation.pdf}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\tx}{\mathsf T}
+\newcommand{\llg}{\log_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rF}{\mathsf f}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\opn}{\mathrm{op}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}QUANTUM INFORMATION\hfill RESEARCH NOTE\par}
+\vspace{4pt}
+{\color{rulegray}\hrule height 1.15pt}
+\vspace{13pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright
+Blind compression at the entropy boundary\par}
+\vspace{5pt}
+{\sffamily\large\color{secondary}\raggedright
+Quantum messages, prior entanglement and shared randomness\par}
+\vspace{13pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and computation\par}
+\vspace{7pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+A blind encoder receives a register correlated with an
+inaccessible reference. How many bits below the asymptotic
+rate can it operate before the joint fidelity collapses?
+For an observed classical letter with a quantum reference,
+we find three scales. When one conditional reference
+support is contained in another, the width is
+$\sqrt n\llg n$, with a limiting fidelity determined by
+a quadratic minimization over the allowed changes. For
+incomparable supports the width is $\sqrt n$ at positive
+information variance. At zero variance a discrete law
+appears on the scale $\llg n$. We treat quantum messages,
+prior entanglement and shared randomness. A fourth-power
+bound on a matrix of transition amplitudes separates the
+two communication costs. We also obtain a bound for
+general mixed-state ensembles with free classical data
+using an earlier overlap inequality.
+\end{abstract}
+
+\section{An example with two commuting mixed states}\label{intro}
+
+A referee draws an independent fair bit $X$ at each
+position. An encoder receives only the noisy bit $Y$,
+flipped from $X$ with probability $q\in(0,1/2)$. In
+quantum notation the two possible signals are
+$\diag(1-q,q)$ and $\diag(q,1-q)$. The receiver must
+produce the correct joint law with the referee, measured
+by \emph{squared} fidelity on the whole block. Neither
+party sees the referee's string. They need not preserve
+a copy of the particular noise that was drawn.
+
+The first-order rate without assistance is one bit per
+letter. Suppose instead the total message size is
+$n-b\sqrt n\llg n+o(\sqrt n\llg n)$ bits, with $b>0$.
+Allow a separate shared seed of $s\sqrt n\llg n+
+o(\sqrt n\llg n)$ bits, $s\ge0$. The result below gives
+the limiting optimal fidelity
+\begin{equation}\label{binary}
+       \exp\left[-\frac{(1-2q)^2}{q(1-q)}
+                       \big(b+(b-s)_+\big)^2\right].
+\end{equation}
+The same formula holds for a quantum message of this
+many qubits in place of the bits, with no prior
+entanglement. For $q=1/4$ and $b=1/2$ the two values
+at $s=0$ and $s\ge1/2$ are $e^{-4/3}$ and $e^{-1/3}$.
+At fixed target fidelity a sufficiently large shared
+seed doubles the leading saving below $n$. Private
+randomness is free in both cases.
+
+This question concerns the approach to a rate boundary.
+Kuroiwa \cite[Section VI]{kuroiwa} proves exponential
+decay at fixed rates strictly outside a blind compression
+region and asks what happens for rates approaching the
+boundary. We address specific source classes and resource
+constraints. The classical-register proofs are independent
+of that paper's overlap lemma. Section~\ref{free} uses it
+explicitly for a different bound.
+
+\section{Model and statements}\label{model}
+
+Let the one-letter joint density on a classical register
+and an inaccessible finite reference be
+\begin{equation}\label{cq}
+         P=\bigoplus_{y=1}^g p_y\rho_y,\qquad
+           p_y>0,\quad\sum_y p_y=1 .
+\end{equation}
+The $\rho_y$ are density matrices. Merge equal ones,
+adding their probabilities, before defining the alphabet
+size $g$, and suppose $g\ge2$. This merging and its
+reverse by conditional resampling preserve the target
+exactly, so the optimal fidelity is unchanged in both
+directions by data processing. All source data are
+fixed as $n$ changes.
+
+The encoder receives the classical part of $P^{\otimes n}$,
+the receiver returns a register of the same kind, and
+the reference is untouched. Measurement in the given basis
+on input and output cannot hurt, since it fixes the target.
+Thus any scheme has an effective channel $T(z\mid y)$ on
+strings and outputs
+\[
+           Q_z=\sum_y p^n(y) T(z\mid y)\rho_y^{(n)},
+       \qquad \rho_y^{(n)}=\bigotimes_{i=1}^n\rho_{y_i}.
+\]
+We use strings as indices when the block length is clear.
+The fidelity of interest is
+\[
+    F(P^{\otimes n},Q)=\rF(P^{\otimes n},Q)^2,\qquad
+                  \rF(A,B)=\|\sqrt A\sqrt B\|_1 .
+\]
+In particular, for a blind ensemble of commuting signal
+densities, take $y$ to be the observed eigenbasis index
+and $\rho_y$ the diagonal posterior law of the unobserved
+preparation label. This gives exactly the global squared
+fidelity on signal and label. It is the square of a
+weighted average of root fidelities, not the average
+of their squares. The quantum posteriors in \eqref{cq}
+need not commute.
+
+\paragraph{Resources.}
+A one-way message has $J$ classical values and a quantum
+system of dimension $M$. A shared random seed has at most
+$S$ values, with arbitrary probabilities. Conditional on it,
+the parties may start with a shared state whose receiving
+system has dimension at most $E$. This includes any pure
+resource of Schmidt rank at most $E$, after a local
+isometry. All initial resources are independent of the
+source. The quantities $J,M,S,E$ are positive integers
+that may depend on $n$. Private randomness and fixed public
+descriptions of the protocol are free. There is no
+unbilled communication or shared randomness. Put
+\begin{equation}\label{volumes}
+                  C=JM\min(M,E),\qquad L=JMES .
+\end{equation}
+Use $S=E=1$ for no assistance. The two numbers in
+\eqref{volumes} have different roles. $C$ bounds how
+well the input string can be guessed. $L$ also counts
+resources that can coordinate the two maps. Write $F_n^*$
+for the supremum of $F$ over the specified schemes.
+
+\paragraph{Single-letter data.}
+Let $\Pi_y$ be the support projection of $\rho_y$.
+Draw a directed edge $y\to z$ if $y\ne z$ and
+$\supp\rho_y\subseteq\supp\rho_z$, allowing equality
+of supports. Put
+\[
+ H=\sum_y p_y\llg(1/p_y),\qquad
+ V=\operatorname{Var}_{p}(\llg(1/p_y)),\qquad
+ \kappa=\max_{y\ne z}\tr\Pi_z\rho_y .
+\]
+Thus an edge exists exactly when $\kappa=1$.
+All logarithms of counts and entropies are base two.
+We use $\ln$ and $\exp$ with base $e$. Define deficits
+in bits by
+\[
+       B_1=nH-\llg C,\quad B_2=nH-\llg L,\qquad
+       b_j=(B_j)_+ .
+\]
+Here $B_1\ge B_2$. In particular the second deficit
+may be negative even when the first is positive.
+
+\subsection{When a change can stay inside the target support}
+
+On an edge $y\to z$, define the block matrix $D^{yz}$
+to be $-\rho_y$ at $y$, $+\rho_y$ at $z$ and zero
+elsewhere. For every $D$ in their convex hull solve
+\[
+             (P A_D+A_D P)/2=D
+\]
+on the support of $P$, using zero outside. This symmetric
+logarithmic derivative is well defined by support inclusion.
+Define
+\begin{equation}\label{cost}
+                     I=\min_D\tr P A_D^2 .
+\end{equation}
+
+\begin{theorem}[An edge is present]\label{smoothcase}
+Suppose $\kappa=1$. Then $I>0$. If
+$b_j/(\sqrt n\llg n)\to\beta_j<\infty$ for $j=1,2$,
+\begin{equation}\label{curve}
+           F_n^*\longrightarrow
+                   \exp[-I(\beta_1+\beta_2)^2] .
+\end{equation}
+If $b_1/(\sqrt n\llg n)\to\infty$, fidelity tends to
+zero. More precisely, for $b_1=o(n)$ and
+$\liminf b_1/(\sqrt n\llg n)>0$, let $a\in(0,1/2)$
+solve $n h(a)=b_1$, using binary entropy $h$. Then
+\begin{equation}\label{smoothrate}
+   -\ln F_n^*=(1+o(1))\,\frac I4\,n a^2
+                                    (1+b_2/b_1)^2 .
+\end{equation}
+\end{theorem}
+
+For the fair binary example the directed edges are
+symmetric. By convexity and bit exchange the minimizing
+flow is half on each edge. Substitution gives
+$I=(1-2q)^2/(q(1-q))$, proving \eqref{binary}. At $q=0$
+the support graph changes. The fixed-source limits in
+this note are not uniform as positive eigenvalues disappear.
+
+\subsection{Incomparable supports}
+
+\begin{theorem}[No edge and unequal probabilities]\label{normalcase}
+Suppose $\kappa<1$ and $V>0$. Write $\Phi$ for the
+standard normal distribution function. If
+$(\llg C-nH)/\sqrt n\to x$ in the extended real line,
+\begin{equation}\label{normalcurve}
+                         F_n^*\longrightarrow\Phi(x/\sqrt V)^2 .
+\end{equation}
+If $B_1/\sqrt n\to\infty$ and $B_1=o(n)$, then
+$-\ln F_n^*\sim B_1^2/(nV)$.
+\end{theorem}
+
+\begin{theorem}[No edge and a uniform alphabet]\label{staircase}
+Suppose $\kappa<1$ and $p_y=1/g$. For $j=1,2$ assume
+$B_j/\llg n\to x_j$ with $x_j$ either negative
+(possibly $-\infty$) or positive and nonintegral.
+Put $k_j=0$ at negative limits and $k_j=\lceil x_j\rceil$
+otherwise. Then
+\begin{equation}\label{steps}
+                          F_n^*\longrightarrow\kappa^{k_1+k_2}
+\end{equation}
+using $0^0=1$. If instead $0<\kappa<1$,
+$b_1/\llg n\to\infty$ and $b_1=o(n)$, with $a$ as
+in Theorem~\ref{smoothcase},
+\begin{equation}\label{powerrate}
+     -\ln F_n^*\sim(-\ln\kappa)\,n a(1+b_2/b_1).
+\end{equation}
+For $b_1/\llg n\to\infty$ the fidelity always tends
+to zero, including at $\kappa=0$.
+\end{theorem}
+
+At the nonnegative integer limits the leading logarithmic
+coefficient alone may not describe the resources. We do
+not assert \eqref{steps} there. For example $B_1=0$ permits
+exact transmission for uniform letters, whereas
+$B_1\to\infty$ with $B_1=o(\llg n)$ already rules out
+fidelity tending to one by the exact-guess bound below.
+
+\paragraph{A partially erased label.}
+Let $Y$ be a fair bit. With probability $1-\kappa$
+the reference contains $Y$ exactly and with probability
+$\kappa$ it contains an erasure. Equivalently the blind
+signals are $\ket0\bra0,\ket1\bra1,\Id/2$ with probabilities
+$(1-\kappa)/2,(1-\kappa)/2,\kappa$. For $0<\kappa<1$
+the supports are incomparable. At $\llg C=n-\frac12\llg n+
+O(1)$ without additional shared randomness and $L=C$,
+\eqref{steps} gives $\kappa^2$. With an additional
+$\llg n+O(1)$ shared bits it gives $\kappa$. Some
+shared information can thus replace a change in the
+signal. In particular at $\kappa=1/2$ the two limiting
+fidelities are $1/4$ and $1/2$.
+
+\section{How many strings can stay close?}\label{fourcycle}
+
+Here is the finite estimate responsible for the two
+deficits. Let $d(y,z)$ be Hamming distance on the
+$g$-letter strings. Write
+\[
+   V_g(n,r)=\sum_{j=0}^r\binom nj(g-1)^j,\qquad
+   U(n,r)=\sum_{j=0}^r\binom nj
+\]
+for integer $0\le r\le n$. For $r=o(n)$ the logarithms
+are at most $r\llg(n/r)+O_g(r)$, with the term at zero
+understood as zero. For fixed $r$ the volumes are $O_{g,r}(n^r)$.
+
+\begin{lemma}[Two path bounds]\label{paths}
+Let $T=[T_{yz}]$ be a rectangular matrix in blocks
+indexed by input and output strings with
+$\|T\|_{\hs}=1$ and rank at most $D$. Form $B$ by
+keeping any subset of the blocks with $d(y,z)\le r$,
+zeroing the rest. Put
+\[
+  p=\|B\|_{\hs}^2,\quad
+  \alpha=\max_y\Big\|\sum_z B_{yz}B_{yz}^*\Big\|_{\op},
+   \quad
+  \beta=\max_z\Big\|\sum_y B_{yz}^*B_{yz}\Big\|_{\op}.
+\]
+Then
+\begin{equation}\label{pathsbound}
+  p^3\le D(r+1)^4 g^{2r}
+       \max_{\substack{i,j\ge0\\i+j\le r}}
+                    \min\{\alpha U(n,i),\,\beta U(n,j)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $p=\tr T^*B$, Schatten H\"older and
+$\|T\|_{4/3}\le D^{1/4}\|T\|_{\hs}$ give
+$p^4\le D\|B\|_4^4$. Expand the fourth power as the sum of
+\[
+       \tr B_{yz}^* B_{yz'} B_{y'z'}^* B_{y'z}
+\]
+over cycles with input vertices $y,y'$ and output
+vertices $z,z'$. Each of the four adjacent distances
+is at most $r$. For each of the four vertices count the
+positions at which the other three letters all agree and
+this vertex alone differs. Denote the counts by
+$l_y,l_{y'},l_z,l_{z'}$, treating repeated vertices
+as separate occurrences. They are at most $r$. The
+exceptional positions for any two vertices are disjoint.
+In particular
+\[
+        i=\max(l_y,l_{y'}),\quad j=\max(l_z,l_{z'}),
+                              \qquad i+j\le r ,
+\]
+since the vertices realizing the two maxima are adjacent.
+
+Fix all four counts. Split each trace into the two
+paths centered at $y,y'$ and use Cauchy--Schwarz in
+Hilbert--Schmidt norm and over cycles. For the path
+centered at $y$, the other input $y'$ is missing.
+Given $z,y,z'$, the three letters fail to agree at no
+more than $2r$ positions. At these positions there are
+at most $g^{2r}$ choices for $y'$. Elsewhere $y'$ is
+forced except at its $l_{y'}$ exceptional positions,
+which have at most $\binom{n}{l_{y'}}(g-1)^{l_{y'}}$
+choices. If $a$ positions among these three are
+nonconstant, then $a+l_{y'}$ is exactly the number
+of nonconstant coordinates of the four vertices.
+Count all four edge discrepancies.
+Each nonconstant coordinate of the four contributes
+at least two discrepancies to their sum, at most $4r$.
+Thus $a+l_{y'}\le2r$. The entire choice count is at most
+$g^{2r} U(n,i)$.
+
+Without the missing vertex the sum of the squared path
+norms is
+\[
+  \sum_{y,z,z'}\|B_{yz}^*B_{yz'}\|_{\hs}^2
+       =\sum_y\tr\left(\sum_z B_{yz}B_{yz}^*\right)^2
+       \le\alpha p .
+\]
+The two paths have the same bound after including choices
+for the missing vertex. Splitting instead at $z,z'$ gives
+$g^{2r}U(n,j)\beta p$. Use the smaller of the two,
+sum over the at most $(r+1)^4$ counts, and divide by $p$
+if positive.
+\end{proof}
+
+\subsection{Quantum messages and shared resources}
+
+Condition on a value of the shared seed. Let $\omega_y$
+be the state available to the receiver given input string
+$y$, before the final measurement with effects $D_z$.
+It is block diagonal on the $J$ classical values. The
+marginal on the receiver's prior system is a state
+$\sigma$ independent of $y$ by trace preservation. Then
+\begin{equation}\label{domination}
+   \omega_y\le M\Id_{JM}\otimes\sigma,\qquad
+                  T(z\mid y)=\tr\omega_y D_z .
+\end{equation}
+Indeed, for a positive matrix on the $M$ by $E$ system,
+Cauchy--Schwarz bounds the form at a sum of $M$ coordinate
+vectors by $M$ times the sum of their diagonal forms.
+Each corresponding diagonal block is bounded by the
+marginal $\sigma$, also within any one classical block.
+Together with $\omega_y\le\Id$ this proves the following
+list bound for each seed and hence for any mixture:
+\begin{equation}\label{list}
+     \Pr\{Y\in\mathcal A,\ d(Y,Z)\le r\}
+           \le C V_g(n,r)\max_{y\in\mathcal A}p^n(y).
+\end{equation}
+To see this sum the measurement effects weighted by the
+largest allowed probability of any input within each
+output ball. Use either the identity bound of trace $JME$
+or the first bound of trace $JM^2$. The same argument for
+$r=0$ gives the exact-guess upper bound $C/g^n$ at the
+uniform law.
+
+For the stronger bound assume first that the rank of
+$\sigma$ is $e$, and either $e\le M$ or
+$\|\sigma\|_{\op}\le 2/e$. Form the block matrix
+\[
+                  T_{yz}=\sqrt{p^n(y)}\,\sqrt{\omega_y}\sqrt{D_z}.
+\]
+It factors into a block column and a block row, so has
+rank at most $JMe$. Its squared block norms are exactly
+the joint probabilities, summing to one. For any kept
+blocks with input probabilities at most $p_0$ and output
+probabilities at most $p_1$ conditional on this seed,
+\[
+   \alpha\le p_0\min(1,M\|\sigma\|_{\op}),\qquad \beta\le p_1 .
+\]
+The first bound uses the operator norm of the row sum,
+the second just the trace of the column sum. Thus
+$JMe\,\alpha\le 2C p_0$, whereas
+$JMe\,\beta\le JME p_1$. The order of the two path
+splittings in Lemma~\ref{paths} matters here.
+
+\begin{lemma}[Discarding small weights]\label{truncseed}
+Fix $0<\zeta<1$. Keep a set of input strings of
+individual probabilities at most $p_0$ and a set of
+outputs whose individual probabilities are at most
+$p_1$ under the auxiliary distribution described below.
+This distribution is determined by the protocol and
+$\zeta$ before choosing the kept sets. The probability
+in the \emph{original} protocol of a kept pair with $d(Y,Z)\le r$ is at most
+\begin{equation}\label{uniformpath}
+  A_0\left[2\zeta+
+   \left((r+1)^4g^{2r}
+     \max_{i+j\le r}
+     \min\{2 C p_0 U(n,i),\, L A_0 p_1 U(n,j)/\zeta\}
+   \right)^{1/3}\right],
+\end{equation}
+where $i,j$ are nonnegative integers. One may take
+$A_0=1$ for $E\le M$, and otherwise
+$A_0=4+\lceil\llg(E/(M\zeta))\rceil$.
+\end{lemma}
+
+\begin{proof}
+When $E\le M$, there is no need to divide the receiving
+system into bands. Otherwise split
+$\sigma$ into spectral bands. Put eigenvalues at least
+$1/M$ in one band of rank at most $M$, discard eigenvalues
+below $\zeta/E$ of total weight at most $\zeta$, and group
+the remainder by adjacent factors of two. Including
+the discarded group there are at most $A_0$ bands.
+On each retained band the normalized marginal has the
+required rank or norm property. Compression of
+$\omega_y$ to a band has the same trace for every $y$.
+Pinching into the bands dominates the original state
+after multiplication by $A_0$, by the same
+Cauchy--Schwarz argument as in \eqref{domination}.
+
+Use as auxiliary distribution the unconditional output
+law of the pinched scheme, including the seed and all
+bands. For $E\le M$ this is the original output law.
+In addition to the discarded bands omit seed-band
+combinations of probability less than $\zeta/(S A_0)$,
+losing at most another $\zeta$ in the pinched scheme.
+On each remaining combination every kept output has
+conditional probability at most $p_1 S A_0/\zeta$.
+Apply Lemma~\ref{paths} and the preceding estimates
+with this new column bound, average, then multiply by
+$A_0$. This proves \eqref{uniformpath}. The auxiliary
+distribution need not be the original one. Its role
+is only to select columns, and at most $1/p_1$ columns
+can exceed the cutoff.
+\end{proof}
+
+\paragraph{Classical resources available for constructions.}
+The same two volumes can be realized to within a constant
+factor. Use the $J$ ordinary messages. If $E\le M$,
+a maximally entangled vector of rank $E$ permits $ME$
+perfectly distinguishable messages through the $M$
+levels. The vectors
+\[
+  E^{-1/2}\sum_{l=0}^{E-1}
+       e^{2\pi\mathrm i b l/E}
+                  \ket{(l+a)\bmod M}\ket l,\quad
+         0\le a<M,\quad 0\le b<E
+\]
+are orthonormal by direct summation and obtained by
+isometries of the sender's half. If $E>M$ use $M$
+levels of entanglement in this construction and
+$\lfloor E/M\rfloor$ further shared values from a
+separate factor of the resource. This is a choice of
+the initially allowed state. Thus a classical code
+can use $C$ messages and a uniform seed of size $S'$
+with
+\begin{equation}\label{construct}
+                    L/2\le C S'\le L .
+\end{equation}
+This elementary use of dense coding is why an increase
+in entanglement beyond $M$ can still affect the boundary
+through coordination.
+
+\subsection{Consequences at sublinear deficits}\label{trim}
+
+Let $m=b_1\to\infty$ with $m=o(n)$ and
+$m/\llg n\to\infty$. Write $a=h^{-1}(m/n)$ on
+the increasing half of the binary entropy curve and
+$w=na$. Then $w\to\infty$, $w=o(m)$, and
+\begin{equation}\label{volscale}
+ \begin{split}
+        m&=w\llg(n/w)+O(w),\\
+        \llg U(n,i)&\le (i/w)m+O(w),\qquad 0\le i\le3w .
+ \end{split}
+\end{equation}
+The same estimate holds for $V_g$. Indeed expand $h$
+at zero and use boundedness of $x\llg(1/x)$ on
+$[0,3]$ with the value zero at zero.
+
+For a fixed small $\delta>0$ discard inputs whose
+probability exceeds $2^{-nH+\delta m}$. For outputs
+discard strings exceeding that same \emph{target}
+probability and those on which the auxiliary law
+of Lemma~\ref{truncseed}, with $\zeta=2^{-\delta m}$,
+exceeds $2^{-nH+2\delta m}$. The first two exceptional
+masses under the respective input and target laws are
+zero at $V=0$, and otherwise at most
+$e^{-c_\delta m^2/n}$ by the bounded sum tail inequality.
+The final exceptional set within the remaining target
+has probability at most $2^{-\delta m}$ by counting.
+If only the list estimate is needed we can omit this
+last cut.
+
+Fix $0<\epsilon<1$ and put
+\begin{equation}\label{largechange}
+        r=\left\lfloor (1+b_2/m-\epsilon) w\right\rfloor .
+\end{equation}
+For sufficiently small fixed $\delta$ depending on
+$\epsilon$, the probability of a retained pair at
+distance at most $r$ is $2^{-\Omega_\epsilon(m)}$.
+Indeed if $b_2/m\le\epsilon/2$, \eqref{list} suffices.
+Otherwise $L<2^{nH}$, whence $E/M\le L/C\le2^m$
+when $E>M$, and $A_0=O(m+1)$. In \eqref{uniformpath}
+either $i/w\le1-\epsilon/2$ or
+$j/w\le b_2/m-\epsilon/2$. Apply \eqref{volscale} to
+the corresponding side of the minimum. The costs of
+cutoffs in that exponent are at most
+$3\delta m+O(\log(m+1))$, and $(r+1)^4 g^{2r}=2^{o(m)}$.
+This proves the assertion.
+
+For the logarithmic case of Theorem~\ref{staircase} with
+$k_1>0$, set $m=\llg n$ only for the cutoffs, still taking
+$\zeta=2^{-\delta m}$. Distances at most
+$r=k_1+k_2-1$ now have probability $o(1)$ on the retained
+set. If $k_2=0$ use \eqref{list}. Otherwise
+$A_0=O(\llg n)$, and either $i\le k_1-1<x_1$ or
+$j\le k_2-1<x_2$. The strict margins in the exponents
+absorb the cuts and the logarithmic factors. This
+argument uses the two separate integer counts. Averaging
+the two bounds first could lose the steps.
+
+\paragraph{Fidelity accounting.}
+For positive matrices,
+$\rF(P,Q)=\tr\sqrt{\sqrt P Q\sqrt P}$ is subadditive
+in $Q$, since the square root factors for a sum can
+be written as a block row and one can apply the trace
+norm triangle inequality. Dropping output columns thus
+costs at most the square root of the dropped target
+probability in root fidelity, by blockwise Cauchy--Schwarz.
+Dropping inputs or a positive part of the output mixture
+costs at most the square root of its actual trace.
+Only the parts surviving both cuts will require a
+sharp upper estimate. These cuts are for the proof.
+They do not give the protocol the actual source label.
+
+\section{Converse bounds from the reference}\label{posterior}
+
+\subsection{The cost of a supported change}
+
+Suppose there is an edge. On the real space of Hermitian
+perturbations supported on $P$ the form
+$\langle B,D\rangle=\tr B A_D$ is an inner product,
+by the eigenbasis formula
+$(A_D)_{ij}=2D_{ij}/(p'_i+p'_j)$ for positive eigenvalues
+$p'_i$ of $P$. The convex hull in \eqref{cost} misses
+zero. Indeed the block test with values
+$\|\rho_z\|_{\hs}^2\Id-2\rho_z$ at $z$ pairs with
+$D^{yz}$ to give $\|\rho_y-\rho_z\|_{\hs}^2>0$.
+This also works after restriction to the support of $P$.
+Hence $I>0$. If $D$ minimizes the form and $A=A_D$,
+then
+\begin{equation}\label{expose}
+        \tr P A=0,\qquad
+        \tr P A^2=I,\qquad
+        \tr\rho_y(A_z-A_y)\ge I\quad(y\to z).
+\end{equation}
+The last assertion is the first variation toward each
+vertex of the convex hull.
+
+Here and below inverses on a support are extended by zero.
+For positive $H_0$ invertible on $\supp P$ and supported
+there,
+\begin{equation}\label{testop}
+     \rF(P,Q)^2\le\tr(P H_0)\tr(Q H_0^{-1})
+\end{equation}
+by trace norm Cauchy--Schwarz after inserting its square
+root and inverse. In particular components of $Q$ outside
+the target support do not contribute. The notation also
+applies on the tensor product support.
+
+Take $H_0$ to be the tensor power of the block operator
+with blocks $e^{u A_z}$ restricted to $\Pi_z$, $u>0$.
+At a changed letter the ratio
+\[
+        \frac{\tr\rho_y \Pi_z e^{-u A_z}}
+             {\tr\rho_y e^{-u A_y}}
+                         \le e^{-u I+O(u^2)}
+\]
+holds uniformly as $u\downarrow0$. This follows from
+\eqref{expose} on an edge. Off the graph the ratio at
+zero is strictly below one, giving the same inequality
+for all sufficiently small $u$ since the alphabet is
+finite. Thus for the subnormalized output $Q'$ consisting
+only of pairs at distance at least $r$,
+\begin{align*}
+ \rF(P^{\otimes n},Q')^2
+       &\le(\tr P e^{u A}\tr P e^{-u A})^n
+                                      e^{-r u I+O(r u^2)}\\
+       &\le\exp\big(n I u^2-r u I+O(nu^3+ru^2)\big).
+\end{align*}
+Indeed after bounding the changed-letter ratios in every
+term, the unchanged denominator factors depend only on
+the input string. Their average over the full input law
+is $(\tr P e^{-uA})^n$. Take $u=r/(2n)$ to obtain
+\begin{equation}\label{far}
+         \rF(P^{\otimes n},Q')^2
+             \le\exp\big(-I r^2/(4n)+O(r^3/n^2)\big).
+\end{equation}
+
+Under the hypotheses of \eqref{smoothrate}, use
+\eqref{largechange}. The discarded terms of Section~\ref{trim}
+are negligible in root fidelity: $m^2/n$ exceeds $w^2/n$
+by a diverging factor, and $w^2/n$ is bounded away from
+zero. Apply \eqref{far}, then let $\epsilon$ decrease
+to zero. This proves the required upper bound on fidelity
+in \eqref{smoothrate}. If $\beta_1>0$ in \eqref{curve},
+then $w/\sqrt n\to2\beta_1$ by \eqref{volscale}. The
+upper bound on the curve follows. If $b_1$ is not
+sublinear along some subsequence on which the normalized
+deficit diverges, enlarge the ordinary classical message
+alphabet so that the new deficit is sublinear but still
+much larger than $\sqrt n\llg n$. For example reduce
+$b_1$ to $\min(b_1,n^{3/4})$ up to one bit by multiplying
+$J$ by a power of two. This gives the vanishing assertion.
+
+\subsection{The cost of leaving a support}
+
+When $\kappa<1$, a pair at distance $r$ places at most
+$\kappa^r$ of its conditional reference state in the
+target support. In particular \eqref{testop} with the
+support projection bounds the squared fidelity of the
+part at distances at least $r$ by $\kappa^r$.
+Section~\ref{trim} therefore gives the upper bounds of
+Theorem~\ref{staircase}: for fixed integer cutoffs the
+other terms vanish, and in \eqref{powerrate} the discarded
+masses are $2^{-\Omega_\epsilon(m)}$ since $p$ is
+uniform. Here $m/w\to\infty$ makes these negligible.
+When $\kappa=0$ only exact matches can contribute, and
+\eqref{list} at $r=0$ suffices. For non-sublinear
+deficits the enlargement argument applies.
+
+For completeness, in the uniform case with no edge the
+same support test and the probability of exact matches
+give $F_n^*\le\kappa+(1-\kappa)\min(1,C/g^n)$. This
+justifies the stated caution on the integer limits.
+
+\subsection{A nonuniform law with no edge}
+
+To prove Theorem~\ref{normalcase}, return to the information of a string,
+$I(y)=-\llg p^n(y)$. Write $m_0=\llg C$ and let
+$A=\max_{i,j}|\llg(p_i/p_j)|$. Given integers $r\ge1$
+and $\ell>0$, set
+\[
+    t=m_0+\ell+\llg V_g(n,r)+Ar,\qquad
+          P_t=\Pr\{I(Y)\le t\}.
+\]
+Project the reference onto the target support separately
+in every output block. This does not change root fidelity.
+On outputs $I(z)>t$ the projected trace is at most
+$2^{-\ell}+\kappa^r$: distant pairs are suppressed by
+the support, and at distance at most $r$ the input
+has $I(y)>t-Ar$, so \eqref{list} applies.
+On the other outputs the projected trace is at most
+$P_{t+Ar}+\kappa^r$. Cauchy--Schwarz separately on
+these two parts gives
+\begin{equation}\label{cdf}
+ P_{m_0}\le\sqrt{F_n^*}\le
+       \sqrt{P_t(P_{t+Ar}+\kappa^r)}
+                            +\sqrt{2^{-\ell}+\kappa^r}.
+\end{equation}
+For the lower bound send the strings with probability
+at least $1/C$ exactly using \eqref{construct}. There
+are at most $C$ of them. The output contains that
+part of the target as a positive summand.
+
+Take $r=\ell=\lceil n^{1/4}\rceil$ and use the central
+limit theorem to obtain \eqref{normalcurve}. For the
+moderate deviations statement put $m=B_1$ and suppose
+$\sqrt n\ll m\ll n$, meaning both ratios tend to zero.
+Take $r=\ell=\lceil m\sqrt{m/n}\rceil$. Then
+$r/(m^2/n)\to\infty$ and $t+Ar=m_0+o(m)$.
+The relevant lower-tail probabilities satisfy
+\[
+ \ln\Pr\{I(Y)\le nH-m+o(m)\}
+                  =-(1+o(1))m^2/(2nV).
+\]
+To see this use the centered single-letter information
+$Z$ in bits. Its log moment generating function is
+$V u^2/2+O(u^3)$ near zero. The exponential bound at
+$u=-m/(nV)$ gives one direction. For the other tilt the
+law by $u=-(1+\epsilon)m/(nV)$ and restrict the centered
+sum to $[-(1+2\epsilon)m,-(1+\epsilon/2)m]$. Its tilted
+probability tends to one by the derivative of the same
+expansion and variance $O(n)$. Undo the tilt on this
+interval and send $\epsilon\downarrow0$. Substitution
+in \eqref{cdf} proves the assertion, including the factor
+of two from squaring the root fidelity.
+
+\section{Matching constructions by two noisy transitions}\label{synth}
+
+We give the covering argument explicitly. It is related
+to distributed channel synthesis \cite{cuff} and to
+quantum soft covering \cite{he}. The relative scales of
+the two small transition probabilities will be important.
+
+\begin{lemma}[A covering estimate]\label{cover}
+Suppose $U$ is random and $W_U$ a positive matrix of
+trace at most one. Let $P_0$ be a density matrix.
+If $0\le W_U'\le W_U$,
+$W_U'\le A P_0$ for every $U$ and
+$\E\tr(W_U-W_U')\le\eta$, then $l$ independent samples
+obey
+\[
+  \E\left\|\frac1l\sum_{j=1}^l W_{U_j}-\E W_U\right\|_1
+                       \le2\eta+\sqrt{A/l}.
+\]
+\end{lemma}
+\begin{proof}
+Use the triangle inequality for the discarded parts.
+For the retained average minus its mean $D$,
+$\|D\|_1^2\le\tr D P_0^{-1} D$ by Schatten
+Cauchy--Schwarz on the support. Independence gives
+expectation at most
+$l^{-1}\E\tr W_U' P_0^{-1} W_U'\le A/l$ by the
+order bound. Apply Jensen's inequality.
+\end{proof}
+
+\paragraph{One book, two uses.}
+Choose an auxiliary random variable $U$ and kernels
+$Y\mid U$, $Z\mid U$, conditionally independent, with
+ideal marginal $Y\sim p^n$. Given $Y=y$ the reference
+is in $\rho_y^{(n)}$. For each of the $S'$ shared values
+in \eqref{construct} make an independent book of $C$
+independent samples from the law of $U$. In the ideal
+experiment for a fixed book choose an index uniformly
+and then use the two kernels at that entry. In the actual
+scheme the sender observes the true $Y$ and chooses the
+index according to the ideal posterior given $Y$ and
+the shared value, choosing arbitrarily on a zero-probability
+input. The receiver generates $Z$ from that index and
+book. Only the index is communicated.
+
+The trace norm cost of this replacement is at most the
+$\ell^1$ error of the ideal input marginal from $p^n$
+averaged over books, since the conditional law given
+the input has been kept. Use Lemma~\ref{cover} for this
+marginal with $C$ samples per book. Use it again for
+the desired output and reference, with all $CS'$ samples,
+since the shared value is uniform. In this application
+we may first compress the reference to the target
+support at each output, since that leaves fidelity
+unchanged and is trace norm contractive on Hermitian
+differences. The expected sum of the two error bounds
+is achieved or improved by some fixed books. No random
+book description needs to be transmitted. If the total
+trace norm error is $\gamma$ the root fidelity changes
+by at most $\sqrt\gamma$, by Cauchy--Schwarz and
+$\|\sqrt A-\sqrt B\|_{\hs}^2\le\|A-B\|_1$.
+For the latter inequality test $A-B$ against the sign
+of $\sqrt A-\sqrt B$ in its eigenbasis.
+
+\subsection{The construction when an edge is present}
+
+Use the minimizing $D=\sum_{y\to z}f_{yz}D^{yz}$ in
+\eqref{cost} with $f_{yz}\ge0$ summing to one. Write
+$o_y=\sum_z f_{yz}$, $i_z=\sum_y f_{yz}$, filling
+missing entries of the flow with zero. For small
+$\alpha,\beta>0$ define a single-letter joint law by
+\begin{align*}
+ \Pr(Y=y,U=z)&=\alpha f_{yz}\quad (z\ne y),
+     &\Pr(Y=y,U=y)&=p_y-\alpha o_y,\\
+ p'_y&=\Pr(U=y)=p_y+\alpha(i_y-o_y),
+     &\Pr(Z=z\mid U=y)&=\beta f_{yz}/p'_y\quad(z\ne y).
+\end{align*}
+Complete the last kernel by its diagonal. The reference
+conditioned on $U=y$ has density
+\[
+      \psi_y=\big[(p_y-\alpha o_y)\rho_y+
+                        \alpha\sum_x f_{xy}\rho_x\big]/p'_y .
+\]
+On an edge $\rho_x\le c_0\rho_y$ for a fixed finite
+$c_0$ since supports are nested. Consequently
+$(1-O(\alpha))\rho_y\le\psi_y\le(1+O(\alpha))\rho_y$.
+The ideal output density $\widetilde P$ has blocks
+$(p'_z-\beta o_z)\psi_z+\beta\sum_y f_{yz}\psi_y$.
+Transitivity of support inclusion and the expansions give
+\begin{equation}\label{tangent}
+ \widetilde P=P+(\alpha+\beta)D+O(\alpha\beta),
+       \qquad \supp\widetilde P=\supp P
+\end{equation}
+for small enough parameters.
+
+The expansion of squared fidelity is
+\begin{equation}\label{metric}
+   -\ln F(P,\widetilde P)
+           = I(\alpha+\beta)^2/4+O((\alpha+\beta)^3).
+\end{equation}
+Indeed on the support let $G$ be the positive solution
+of $G P G=\widetilde P$. Then
+$G=P^{-1/2}(\sqrt P\widetilde P\sqrt P)^{1/2}P^{-1/2}$
+and $\rF=\tr P G$. The equation has invertible linearization
+$X\mapsto XP+PX$ at $\Id$, so
+$G=\Id+(\alpha+\beta) A_D/2+O((\alpha+\beta)^2)$.
+Now $2-2\rF=\tr P(G-\Id)^2$ gives \eqref{metric}.
+
+Use these two kernels independently at each site. We first prove
+\eqref{smoothrate} under the assumptions
+$m=b_1=o(n)$ and $\liminf m/(\sqrt n\llg n)>0$.
+Put $w=na$ as in Section~\ref{trim}, fix $\epsilon>0$
+and choose
+\[
+               \alpha=(1+\epsilon)a,\qquad
+               \beta=(b_2/m+\epsilon)a .
+\]
+We verify that the two covering errors decay faster
+than $e^{-c n a^2}$ for every fixed $c>0$.
+
+For $Y$ given $U$ the number of changes $j$ has marginal
+law $\operatorname{Bin}(n,\alpha)$ before sampling books.
+Keep strings for which $j\ge n\alpha-\epsilon w/4$ and
+$-\llg p^n(y)\le nH+\epsilon m/8$. The omitted probability
+is at most $e^{-c_\epsilon w}+e^{-c_\epsilon m^2/n}$
+by the binomial and bounded sum inequalities. The
+conditional probability of each retained string is at
+most $(C_0\alpha)^j$ for a constant $C_0$. Thus the
+logarithm of its ratio to $p^n(y)$ is bounded by
+\[
+ nH+\epsilon m/8-(1+3\epsilon/4)w\llg(1/(C_0\alpha))
+                  \le\llg C-c_\epsilon m .
+\]
+Here and below different positive constants may share
+the same subscript.
+
+For the output given $U$, keep $z$ with
+$j=d(z,U)\ge n\beta-\epsilon w/4$ and
+$-\llg p^n(z)\le nH+\epsilon m/8$. The same bounds
+apply with adjusted constants: $j$ is binomial before
+sampling, and the mean of the last sum changes by
+$O(na)=o(m)$ because the new single-letter law differs
+from $p$ by $O(a)$. Relative to the block
+$p^n(z)\rho_z^{(n)}$ the retained conditional matrix is
+bounded above in positive order by the scalar
+\[
+             \frac{(C_1\beta)^j(1+C_1\alpha)^n}{p^n(z)} .
+\]
+Indeed on unchanged letters use the estimate for
+$\psi_z$, and on each change use the edge domination.
+The log of this scalar is at most
+$nH-b_2-c_\epsilon m\le\llg(CS')-c_\epsilon m+1$.
+This uses \eqref{construct}, \eqref{volscale} and the
+fact that $\beta/a$ stays between $\epsilon$ and
+$1+\epsilon$. Lemma~\ref{cover} proves both estimates.
+The three exponents $w,m^2/n,m$ all exceed $na^2$
+by diverging factors, and $na^2$ is bounded below.
+
+The target approximation in \eqref{metric} can therefore
+be raised to the $n$th power with negligible relative
+error in root fidelity. Letting $\epsilon\downarrow0$
+gives the lower bound on $F_n^*$ in \eqref{smoothrate}.
+For $b_1=o(\sqrt n\llg n)$, take instead
+$\alpha=\beta=\epsilon/\sqrt n$. The same argument uses
+slack of order $\epsilon\sqrt n\llg n$ in both covering
+estimates and discarded probabilities tending to zero.
+For example keep at least $\epsilon\sqrt n/2$ changes
+and at most $nH+\epsilon\sqrt n\llg n/8$ bits of
+self-information. The resulting limit inferior is
+at least $e^{-I\epsilon^2}$ for every $\epsilon>0$.
+This completes the proof of Theorem~\ref{smoothcase}.
+
+\subsection{The construction for incomparable supports and a uniform alphabet}
+
+If $C\ge g^n$ the input can be sent exactly. In the
+fixed-step regime with $k_1>0$, set $r_1=k_1$ and
+$r_2=k_2$. In the regime of \eqref{powerrate} choose
+\[
+           r_1=\lceil(1+\epsilon)w\rceil,\qquad
+           r_2=\lceil(b_2/m+\epsilon)w\rceil .
+\]
+Write $r=r_1+r_2=o(n)$. We can assume $0<\kappa<1$,
+since the remaining assertion at $\kappa=0$ already
+follows from the upper bounds.
+
+Choose symbols $i\ne j$ giving $\tr\Pi_j\rho_i=\kappa$.
+Take $Y$ uniform on all strings. Except on an event of
+probability exponentially small in $n$, its counts of
+$i$ and $j$ are both at least $n/(2g)$. On this good
+event obtain $U$ by changing a uniform subset of $r_1$
+occurrences of $i$ into $j$. From $U$ obtain $Z$ by
+changing another uniform subset of $r_2$ occurrences
+of $i$ into $j$. For exceptional $Y$ let $U$ be a
+special symbol with arbitrary output. These operations
+define an ideal law of $U$ and two conditionally independent
+kernels. In reverse, given a good $U$, the $r_1$
+positions in $U$ that were changed are a uniform subset
+of its $j$ positions. Indeed all predecessors have the
+same counts and hence the same forward probability and
+the same good-event status.
+
+Apply Lemma~\ref{cover} for $Y$ relative to its uniform
+law, and for the projected output relative to $P^{\otimes n}$.
+Discard the special symbol. The two order bounds may be
+taken to be
+\begin{equation}\label{shellcaps}
+  A_1=\frac{g^n}{\binom{\lfloor n/(3g)\rfloor}{r_1}},
+    \qquad
+  A_2=\frac{g^n C_0^r}{\binom{\lfloor n/(3g)\rfloor}{r_2}} .
+\end{equation}
+For $A_2$ the conditional probability of an output
+string uses only the $r_2$ choices. Every predecessor
+reference differs from its target at $r$ sites and,
+after projection, is bounded by $C_0^r$ times the
+corresponding conditional density. This follows from
+$\Pi_j\rho_i\Pi_j\le C_0\rho_j$.
+For fixed $r_1,r_2$ the two ratios $A_1/C$ and
+$A_2/(CS')$ tend to zero by the strict integer margins,
+including when $r_2=0$ and $x_2<0$. In the growing regime
+both are $2^{-\Omega_\epsilon(m)}$ by
+$\llg\binom{\lfloor n/(3g)\rfloor}{l}
+=l\llg(n/l)+O_g(l)$ for $l=o(n)$ and
+\eqref{volscale}. These covering errors are negligible
+even compared with $\exp(-c r)$ for any fixed $c>0$
+in the growing case.
+
+\paragraph{Fidelity of the ideal projected output.}
+The two subsets combine to a uniform set of $r$ original
+$i$ positions, and projection has probability exactly
+$\kappa^r$ on every good string. A reference at a changed
+site becomes $\rho'=\Pi_j\rho_i\Pi_j/\kappa$ there after
+normalization. Put $\omega=\ket j\bra j\otimes\rho'$,
+a density supported on $P$. Let $B$ be the uniform
+mixture over all $r$-subsets of positions of the product
+with density $\omega$ on those positions and $P$ elsewhere.
+We compare the actual good part to this simpler mixture.
+
+In the good part retain only inputs with at least
+$n(1/g-\delta)$ occurrences of $i$ for fixed small
+$\delta>0$. This retains mass $1-o(1)$ before projection.
+Denote by $D$ the resulting projected ideal output divided
+by $\kappa^r$. Its construction can be indexed by original
+strings and subsets. For a particular string $y$ and a
+chosen set of its $i$ sites, the coefficient of the
+normalized product is $g^{-n}/\binom{N_i(y)}r$.
+The corresponding term in $B$ has coefficient
+$g^{-(n-r)}/\binom nr$. Thus
+\begin{equation}\label{comparemix}
+       D\le c_n B,\qquad
+       c_n\le \big(1-g\delta-g r/n\big)^{-r}.
+\end{equation}
+For fixed $r$ we may take $\delta=n^{-1/4}$, giving
+$c_n\to1$ and still $\tr D\to1$.
+
+Write $P_n=P^{\otimes n}$. For independent uniform
+$r$-subsets $S_1,S_2$ and $a_0=\tr\omega P^{-1}\omega\ge1$,
+\[
+  \tr B P_n^{-1} B=\E a_0^{|S_1\cap S_2|}
+       \le \big(1+(a_0-1)r/n\big)^r .
+\]
+Expand the power as a product over sites $l\in S_1$
+with factors $1+(a_0-1)\mathbf1_{\{l\in S_2\}}$.
+Each specified $h$-subset of $S_1$ has inclusion probability
+$(r)_h/(n)_h\le(r/n)^h$.
+
+For clarity this bound transfers to fidelity without
+requiring $D,B,P_n$ to commute. Measure in an eigenbasis
+of the positive solution of $G P_n G=D$ on the support.
+For diagonal entries $p_l,d_l,b_l$ of $P_n,D,B$ in
+this basis, $\rF(P_n,D)=\sum_l\sqrt{p_l d_l}$.
+Cauchy--Schwarz gives
+$\sum_l b_l^2/p_l\le\tr B P_n^{-1} B$ by inserting
+$P_n^{1/2}$ and its inverse. Hence H\"older yields
+\[
+   \rF(P_n,D)^2\ge
+          \frac{(\sum_l d_l)^3}{\sum_l d_l^2/p_l}
+         \ge\frac{(\tr D)^3}{c_n^2\exp((a_0-1)r^2/n)} .
+\]
+Returning to the projected output multiplies this bound
+by $\kappa^r$, since the ignored positive summands cannot
+decrease root fidelity. For fixed $r$ the remaining factors
+tend to one. For growing $r$ their cost in log fidelity
+is $O_g(\delta r)+o(r)$, with $\delta$ arbitrarily small.
+Using \eqref{shellcaps}, then taking $\delta,\epsilon$
+to zero, proves both lower bounds in
+Theorem~\ref{staircase}.
+
+\section{How close can a general mixed source get?}\label{free}
+
+This section changes the input system. Consider a fixed
+finite ensemble $\{p_x,\rho_x\}$ of finite-dimensional
+quantum signals, with $p_x>0$. At each position a fresh
+label $x$ is drawn independently and retained by the
+referee. The encoder receives only the signal, which
+need not commute with the other signals. Write
+\[
+  \omega=\sum_x p_x \ket x\bra x\otimes\rho_x,\qquad
+  F_n(\mathcal N)=
+     F\big(\omega^{\otimes n},
+                (\mathrm{id}\otimes\mathcal N)(\omega^{\otimes n})\big)
+\]
+for the fidelity of an effective round trip
+$\mathcal N$ on the $n$ signals. This agrees with the
+earlier model for commuting signals and a classical
+reference. We keep the resources $J,M,E,S$ of
+Section~\ref{model}. The next upper bounds hold with
+arbitrary shared classical randomness.
+
+\paragraph{Reduced source parameters.}
+Use the Koashi--Imoto decomposition \cite{ki,signals}
+on the support of the average state. In its notation
+the signals are direct sums, over a classical block
+label $c$, of a weight times a density on $Q_c$ tensor
+a fixed redundant density on a separate space depending
+only on $c$. The redundant factor may be discarded and
+restored by channels. Use the canonical decomposition,
+in which the remaining quantum pieces have no further
+classical or redundant splitting for the family.
+Write the average after reduction as
+\[
+                    \tau=\bigoplus_c s_c\,\tau_c,\qquad
+              H_{\rm c}=H(s),\qquad
+              Q=\sum_c s_c S(\tau_c)
+\]
+with all entropies in bits. The eigenvalues of $\tau_c$
+will be denoted by $\lambda_{i\mid c}>0$. The classical
+index is internal to the signals. It is not the referee's
+label.
+
+\begin{theorem}[Three deficits]\label{mixed}
+Define the nonnegative bit deficits
+\begin{align*}
+ d_{\rm q}&=(n Q-\llg(ME))_+,\\
+ d_{\rm t}&=(n(H_{\rm c}+Q)-\llg(JME))_+,\\
+ d_{\rm a}&=(n(H_{\rm c}+2Q)-\llg(JM^2))_+ .
+\end{align*}
+There are positive constants $A,a$ depending only on the
+given ensemble such that every allowed code satisfies
+\begin{align}
+    F_n&\le A e^{-a d_{\rm q}^2/n},\label{qc}\\
+    F_n&\le A\exp\left(-\frac{a d^2}
+                   {n\ln^2(e+n/d)}\right)
+                      \qquad(d=d_{\rm t},d_{\rm a}) .\label{mixedct}
+\end{align}
+At $d=0$ use exponent zero. In fact one can replace
+$JME$ in $d_{\rm t}$ by $C=JM\min(M,E)$.
+The first bound holds directly for any effective channel
+whose Kraus operators can all be chosen of rank at most
+$ME$.
+
+In the opposite direction, if all three resource
+logarithms exceed the corresponding entropy quantities
+by at least $n\delta$ for some fixed $\delta>0$, there
+are codes with fidelity tending to one exponentially.
+When classical data are free, only the first constraint
+remains. If $-\llg\lambda_{i\mid c}$ has positive
+variance under $s_c\lambda_{i\mid c}$, then in that
+case at $\sqrt n\ll d_{\rm q}\ll n$ the optimal
+$-\ln F_n$ is of order $d_{\rm q}^2/n$.
+\end{theorem}
+
+In particular the bounds give a sufficient scale for
+the strong converse when the per-letter deficit
+vanishes. A deficit much larger than $\sqrt n\llg n$
+bits suffices on either total resource constraint.
+A deficit much larger than $\sqrt n$ suffices for
+the quantum constraint even with free classical data.
+The logarithmic correction in the total bounds cannot
+be removed for all sources by \eqref{binary}. These
+are general bounds, not a claim that every source
+has the same sharp scale.
+
+\subsection{External overlap inequality}\label{import}
+
+We use Kuroiwa's source reductions and Lemma 5,
+Eq.~(79) of \cite{kuroiwa}. We state this input explicitly,
+since the general mixed-source conclusions depend on it.
+Removing the redundant subsystem before the code and
+reattaching it as needed allows any code on the original
+source to be tested on the reduced one at no lower
+fidelity: prepare the redundant part on input and
+discard it on output. One may also replace each reduced
+signal by $(1-\lambda)\rho_x+\lambda\tau$ at any fixed
+$0<\lambda<1$. This applies a channel to the referee's
+label, resampling independently with probability $\lambda$,
+and cannot decrease fidelity. The linear spans and
+average are unchanged, so the preserving channels and
+Koashi--Imoto structure are unchanged. This supplies
+the positive-definiteness hypotheses of the cited
+overlap inequality. On rank-restricted channels these
+preparations and discards cannot increase the upper
+bound on the rank of the Kraus operators, by composition.
+
+For these reduced full-rank signals set
+\[
+    B=\sum_x p_x \rho_x\ln\rho_x-\tau\ln\tau,\qquad
+    \tau(u)=\frac{\tau+uB}{1+u\tr B}
+                    =\bigoplus_c s_c(u)\tau_c(u)
+\]
+for small positive $u$. Let $\Omega_u$ be the state
+obtained by applying the effective channel on the first
+half of the product of $n$ vectorized $\sqrt{\tau(u)}$
+purifications. In an eigenbasis of the perturbed blocks
+let
+\[
+       \Pi(u)=\sum_c \ket{\sqrt{\tau_c(u)}}\bra{\sqrt{\tau_c(u)}} ,
+\]
+where each vector is normalized within its own block
+with the same block label on both halves. On the
+reference we use conjugate bases. The cited inequality
+gives constants $A_0,b,u_0>0$ depending only on the
+fixed source such that for $0<u\le u_0$,
+\begin{equation}\label{overlap}
+   F_n\le e^{A_0 n u^2}
+      \tr\!\left[\Omega_u
+        \big(\Pi(u)+e^{-bu}(\Id-\Pi(u))\big)^{\otimes n}\right].
+\end{equation}
+This is the ingredient we take from \cite{kuroiwa}.
+In particular we do not infer a quantitative shrinking
+rate from a fixed-rate strong converse by interchanging
+limits.
+
+Reduce $u_0$ if necessary so the perturbed probabilities
+and individual eigenvalues stay uniformly positive.
+Both $H_{\rm c}(u)$ and $Q(u)$ differ from their
+original values by $O(u)$, by the spectral bounds and
+smoothness of trace entropy there. Below we omit $u$
+on the projections, blocks and eigenvalues where
+unambiguous.
+
+Let $P_{\le k}$ project onto tensors with at most $k$
+factors in the complement of $\Pi$. The trace term
+of \eqref{overlap} is at most
+\begin{equation}\label{high}
+           \tr\Omega_u P_{\le k}+e^{-bu(k+1)} .
+\end{equation}
+For a projection $R$ on the reference alone and any
+projection $P'$, Hilbert--Schmidt triangle gives
+\[
+       \tr\Omega_u P'\le
+         2\tr(P'R\Omega_u R)+2\tr\Omega_u(\Id-R).
+\]
+We will cut off unlikely reference strings once, before
+any expansion in the exceptional sites.
+
+\subsection{The bounds that count classical messages}
+
+For a reference string of eigenbasis indices $(c,i)$
+write
+\[
+  p(c,i)=\prod_{\ell=1}^n s_{c_\ell}\lambda_{i_\ell\mid c_\ell},
+  \qquad
+  q(c,i)=\prod_{\ell=1}^n s_{c_\ell}\lambda_{i_\ell\mid c_\ell}^2 .
+\]
+This reference always has law $p$. For the first total
+bound keep the strings with
+$-\llg p(c,i)\ge n(H_{\rm c}(u)+Q(u))-z$.
+For the second use
+$-\llg q(c,i)\ge n(H_{\rm c}(u)+2Q(u))-z$.
+Each reference error is at most $e^{-c_0 z^2/n}$
+by bounded-sum concentration uniformly in small $u$.
+Use the appropriate diagonal projection $R$.
+
+For a subset $D$ of $k$ sites write $P_D$ for identity
+on those sites and the product of $\Pi$ on the others.
+Then $P_{\le k}\le\sum_{|D|=k}P_D$. In the first case
+each $P_D$ is bounded above by the diagonal projection
+requiring equality of output and reference eigenbasis
+indices off $D$. Measuring the reference in that basis
+supplies the corresponding eigenvector at the input.
+For each measured output the allowed input list has
+size at most $d_0^k$, with $d_0$ the dimension of the
+reduced system. The list argument \eqref{list} works
+for any list of this size and gives
+\[
+        \tr(P_D R\Omega_u R)\le
+             C\,d_0^k\,2^{-n(H_{\rm c}(u)+Q(u))+z}.
+\]
+
+For the second bound we use the domination
+\begin{equation}\label{assistant}
+   \Omega_u\le JM^2\,\nu\otimes(\tau(u)^{\mathsf T})^{\otimes n}
+\end{equation}
+for some density $\nu$ on the output. Indeed before
+decoding the joint state on message, receiving system
+and reference is at most $M$ times the message identity
+tensor the prior receiving marginal tensor the reference
+marginal, by the same block Cauchy--Schwarz argument as
+in \eqref{domination}. Here the last two systems have
+product marginal because the encoder's operation is
+trace preserving and the prior resource is independent.
+Decode, normalize the message identity by $JM$ and
+average over any shared seed to obtain \eqref{assistant}.
+This argument also allows arbitrary prior entanglement
+dimension, as in the assisted converse of \cite{kuroiwa}.
+
+Fix the output string outside $D$. The corresponding
+reference indices give the factor
+$\prod_{\ell\notin D}s_{c_\ell}\lambda_{i_\ell\mid c_\ell}^2$
+in the trace with $P_D$. One factor of $\lambda$ comes
+from the reference law and one from the squared coefficient
+in the normalized block vector. Only diagonal entries
+survive because the reference is diagonal. If an extension
+of the string is retained this product is at most
+$2^{-n(H_{\rm c}(u)+2Q(u))+z+C_0 k}$ by the uniform
+lower eigenvalue bound. Sum the remaining reference
+probabilities on $D$ with bound one and the diagonal
+of the output density with bound one. This proves
+\[
+       \tr(P_D R\Omega_u R)\le
+               JM^2\,2^{-n(H_{\rm c}(u)+2Q(u))+z+C_0 k}.
+\]
+
+For either estimate let $d$ be the corresponding positive
+deficit, using $C$ in the first, and put $l=\ln(e+n/d)$.
+All deficits are at most a fixed multiple of $n$.
+Combining the two cases with \eqref{high} yields, for
+a fixed constant $C_1$,
+\begin{equation}\label{generalbound}
+ F_n\le e^{A_0 n u^2}\left[
+            2e^{-c_0 z^2/n}
+       +2\binom nk\,2^{-d+z+C_1(nu+k)}
+                    +e^{-bu(k+1)}\right].
+\end{equation}
+In particular the first tail term has no binomial
+multiplier. Take $z=d/4$, $k=\lfloor\delta d/l\rfloor$
+and $u=\gamma d/(nl)$. First choose $\delta$ small
+enough that $k\le n$ and
+$\llg\binom nk+C_1 k\le d/4$ uniformly. This follows
+from $\ln\binom nk\le k\ln(en/k)$ for $k\ge1$, since
+$\delta\ln(e(n/d)l/\delta)/l$ is uniformly small on
+the relevant range as $\delta\downarrow0$. Then choose
+$\gamma>0$ small enough that $u\le u_0$, the middle
+exponent is at most $-d/4$ in bits, and the prefactor
+absorbs less than half of each decay exponent. For
+the last term use $bu(k+1)\ge b\gamma\delta d^2/(nl^2)$
+against $A_0\gamma^2 d^2/(nl^2)$. This proves
+\eqref{mixedct}.
+
+\subsection{A dimension bound without counting positions}
+
+An expansion over all subsets is unnecessary when
+bounding the quantum resource alone. The following
+fourth-moment estimate is used in place of that sum.
+
+\begin{lemma}[Few exceptional factors]\label{moment}
+Fix input and output strings of block labels, and write
+$\sigma=\bigotimes_{\ell=1}^n\tau_{c_\ell}(u)$ on the
+chosen input string. Identify a unit vector in the
+corresponding part of $\operatorname{ran}P_{\le k}$
+with a rectangular matrix $X=F\sqrt\sigma$ of
+Hilbert--Schmidt norm one. Then for a constant $C_2$
+depending only on the source,
+\begin{equation}\label{fourth}
+                         \tr\sigma(F^*F)^2\le C_2^k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At matching labels use a Hilbert--Schmidt orthonormal
+matrix basis starting with $\sqrt{\tau_{c_\ell}(u)}$.
+At mismatches use any such rectangular basis; every
+basis element on a mismatch counts as exceptional.
+Multiply local basis matrices on the right by
+$\tau_{c_\ell}(u)^{-1/2}$. The first element at a match
+becomes identity, the others have zero mean in
+$\tau_{c_\ell}(u)$. The norms of all transformed factors
+are bounded by a fixed $A\ge1$. Expand $F$ in products
+of these matrices. The coefficients have squared sum
+one by the original orthonormality of the expansion
+of $X$, and every product uses a set of at most $k$
+exceptional positions.
+
+In the fourth moment every term with a position exceptional
+in only one of the four factors vanishes. Such a position
+must be a match, and the centered local trace kills it.
+All other terms are bounded in modulus by $A^{4k}$ times
+the absolute coefficient product. Group coefficients
+by their exceptional set $S$, with $f_S$ the square
+root of the squared sum in the group. Their absolute sum
+is at most $d_0^k f_S$ by the local dimension bound.
+
+To sum over the four sets let $\xi_\ell$ be independent
+real variables of mean zero satisfying $\xi_\ell^2=1+\xi_\ell$,
+using the two roots with the probabilities giving mean
+zero. Their second, third and fourth moments are $1,1,2$.
+Thus the remaining nonnegative sum over four sets with
+no singleton is bounded by the fourth moment of
+$Z=\sum_S f_S\prod_{i\in S}\xi_i$.
+For real $a,b$,
+\[
+   \E(a+b\xi)^4=a^4+6a^2b^2+4ab^3+2b^4
+                          \le (a^2+4b^2)^2.
+\]
+Write $Z=Z_0+\xi_n Z_1$, condition on the other
+variables and use the $L^2$ triangle inequality.
+This gives $\|Z\|_4^2\le\|Z_0\|_4^2+4\|Z_1\|_4^2$.
+Iteration bounds it by
+$\sum_S4^{|S|} f_S^2\le4^k$. This proves \eqref{fourth}
+with a uniform exponential in $k$, independent of $n$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{mixed}]
+Let $K=ME$. Conditional on a fixed seed the effective
+process can be regarded as sending a classical value
+and a quantum system of dimension $K$: the sender could
+prepare the shared state locally and include its receiving
+half in this enlarged message. Thus the channel admits
+a decomposition by rank-at-most-$K$ Kraus operators,
+also after averaging. The resulting $\Omega_u$ is a
+sum of pure contributions with coefficient matrices
+of rank at most $K$.
+
+Now keep reference eigenstrings with conditional
+surprisal $-\sum_\ell\llg\lambda_{i_\ell\mid c_\ell}
+\ge nQ(u)-z$. Again the omitted probability is at most
+$e^{-c_0 z^2/n}$. Projecting onto the two strings of
+block labels does not change the test by $P_{\le k}$,
+since it commutes with these projections. On one such
+pair let $D$ be a remaining pure coefficient matrix and
+$R_0$ its right support. Its rank is at most $K$,
+and $\tr\sigma R_0\le K\,2^{-nQ(u)+z}$. For any $X$
+in Lemma~\ref{moment},
+\begin{align*}
+ |\tr D^* X|^2
+  &\le\|D\|_{\hs}^2\|X R_0\|_{\hs}^2\\
+  &\le\|D\|_{\hs}^2
+        \sqrt{(\tr\sigma R_0)\,\tr\sigma(F^*F)^2}.
+\end{align*}
+For the last step write the square norm of $XR_0$
+as $\tr(\sqrt\sigma R_0\sqrt\sigma F^*F)$ and use
+Hilbert--Schmidt Cauchy--Schwarz on $R_0\sqrt\sigma$
+and $R_0\sqrt\sigma F^*F$. Take the supremum over
+the unit vectors of this low-exception subspace, and
+sum $\|D\|_{\hs}^2$ over all pure contributions and
+all label pairs, at most one. This proves
+\[
+  \tr\Omega_u P_{\le k}\le
+       2e^{-c_0z^2/n}+2 C_2^{k/2}\sqrt{K\,2^{-n Q(u)+z}} .
+\]
+No counting of exceptional position sets remains.
+For $d=d_{\rm q}>0$ take $z=d/4$,
+$k=\lfloor\delta d\rfloor$ and $u=\gamma d/n$.
+Choose $\delta$ and then $\gamma$ sufficiently small
+as in \eqref{generalbound}. Equations \eqref{overlap}
+and \eqref{high} prove \eqref{qc}.
+
+\paragraph{Above all three thresholds.}
+Measure the block labels, discard redundancy, and
+compress the labels and conditional eigenvectors on
+their usual typical sets. Explicitly, with probability
+at least $1-e^{-\Omega(n)}$ in the average state, the
+two surprisals of $s_c$ and $\lambda_{i\mid c}$ are
+at most $n(H_{\rm c}+\epsilon)$ and $n(Q+\epsilon)$,
+respectively. Keep the label string and project within
+its block onto the conditional eigenvectors satisfying
+the second bound. The two counts are at most the two
+corresponding powers of two. This succeeds with
+exponentially small average trace error by the projection
+bound on a purification and Jensen. Restore the discarded
+conditional factors after decoding.
+
+To see the resource accounting, round $\llg J,\llg M,
+\llg E$ down to integers $c_0,q_0,e_0$ and the storage
+requirements up to $c_1,q_1$. With $\epsilon$ sufficiently
+small the assumed margins give
+\[
+     q_1\le q_0+e_0,\qquad
+     c_1+q_1\le c_0+q_0+e_0,\qquad
+     c_1+2q_1\le c_0+2q_0 .
+\]
+If $q_1>q_0$ teleport the difference using that many
+ebits and twice as many classical bits. The last inequality
+leaves room for $c_1$. Otherwise use $q_1$ qubits
+directly and send classical information on the remaining
+qubits, using dense coding on up to
+$\min(q_0-q_1,e_0)$ of them. The last two inequalities
+give the needed capacity. This establishes the upper
+construction with no hidden side communication.
+
+\paragraph{Free classical data.}
+In this case a $K$-level register can always be used
+by transmitting an $M$-level factor and teleporting
+an $E$-level factor. Conditional on the label string
+project onto eigenstrings of conditional probability
+at least $1/K$. The rank is at most $K$ within each
+block. The squared fidelity is at least the square of
+the mass retained in the average state. Indeed on a
+purification the successful projection has root-overlap
+contribution equal to its success probability, and
+one may purify each block separately since the
+classical label is already diagonal. The lower-tail
+estimate used for \eqref{cdf}, now for conditional
+surprisal, proves the claimed matching order at positive
+variance.
+\end{proof}
+
+The general upper estimate at a positive quantum deficit
+does not by itself give a normal limit at the boundary.
+In particular, vanishing conditional information variance
+does not decide the error scale. We next give a full-rank
+noncommuting example with a sharp curve.
+
+\section{Two sharp curves for the same noncommuting source}\label{six}
+
+Let a uniform label specify either eigenvector of one
+of the three Pauli axes, with one-letter projector
+$P_x$. Supply the full-rank signal
+\[
+          \rho_x=(1-q)P_x+q(\Id-P_x),\qquad 0<q<1/2 .
+\]
+This source has no classical block label or redundant
+subsystem: a channel fixing all six states fixes the
+Pauli basis and identity by linearity. Its average is
+$\Id/2$. Define
+\[
+          V=q(1-q),\qquad \Delta=\tfrac23(1-2q).
+\]
+
+\begin{theorem}[Six mixed qubit states]\label{sixcurve}
+For the global squared fidelity with independently
+drawn labels, the following limits hold.
+\begin{enumerate}
+\item With free classical communication and $K$ quantum
+levels put $m=(n-\llg K)_+$. For $m=o(n)$ and
+$\liminf m/\sqrt n>0$ the optimal fidelity satisfies
+\[
+       -\ln F_n^*\sim \frac{(\ln2)^2\Delta^2}{16 V}
+                                                     \frac{m^2}{n}.
+\]
+Thus at $m/\sqrt n\to b\ge0$ finite the limiting fidelity
+is $\exp(-(\ln2)^2\Delta^2 b^2/(16 V))$.
+The same result holds for free classical communication,
+$M$ quantum levels and prior receiving dimension $E$
+with $K=ME$.
+\item With unlimited prior entanglement put
+$m=(2n-\llg(JM^2))_+$. For $m=o(n)$ and
+$\liminf m/(\sqrt n\llg n)>0$ let $n h(a)=m$ with
+$a<1/2$. Then
+\[
+                  -\ln F_n^*\sim\frac{\Delta^2}{4 V}n a^2 .
+\]
+Thus at $m/(\sqrt n\llg n)\to b\ge0$ finite the
+limiting fidelity is $\exp(-\Delta^2 b^2/V)$.
+The construction uses receiving dimension at most $2^n M$.
+\end{enumerate}
+\end{theorem}
+
+In both cases fidelity tends to zero when the normalized
+positive deficit tends to infinity, by
+Theorem~\ref{mixed}. The two communication models have
+different first-order costs as well as different
+boundary widths.
+
+\begin{proof}
+For the converse, observe the output in the eigenbasis
+specified by each referee label and keep just the number
+of wrong eigenvectors. Under the target this has law
+$\operatorname{Bin}(n,q)$. We give the other law for
+\emph{arbitrary} effective channels. Expand each Kraus
+matrix $B$ in the Hermitian Pauli strings $P$ with
+coefficients $\widehat B(P)=2^{-n}\tr(P B)$. Let
+\[
+             \pi(P)=\sum_B|\widehat B(P)|^2,\qquad
+             W=|\supp P|\quad(P\sim\pi),
+\]
+where the support is the set of nonidentity positions.
+Parseval and trace preservation make this a probability
+law. In the average of the count measurement we can
+conjugate the channel at input and output by any common
+Pauli string, since the labels are uniform and the
+measurements transform along with them. Averaging the
+conjugations cancels every cross term between distinct
+Pauli strings by character orthogonality. This is a
+calculation of one statistic, requiring no shared
+randomness in the original protocol.
+
+For a fixed Pauli string a nonidentity factor reverses
+the eigenvector on two of the three axes. Thus the
+actual count law conditional on the string is the
+sum of independent
+$\operatorname{Bin}(n-W,q)$ and
+$\operatorname{Bin}(W,q+\Delta)$ variables.
+Fidelity can only increase in this measurement. By the
+same exponential Cauchy--Schwarz test as in \eqref{far},
+for small positive $s$,
+\begin{align}
+  F_n&\le [b_q(s)b_q(-s)]^n\,\E u^W,\label{tilt}\\
+  b_p(s)&=1-p+p e^s,\qquad
+           u=b_{q+\Delta}(-s)/b_q(-s)=1-\Delta s+O(s^2).
+             \notag
+\end{align}
+The log of the first factor is $n V s^2+O(ns^3)$.
+
+\paragraph{Free classical data.}
+Each Kraus operator can be taken to have rank at most
+$K$. With normalized Schatten norm
+$\|B\|_{p,0}=(2^{-n}\tr|B|^p)^{1/p}$,
+the qubit depolarizing hypercontractive inequality
+\cite[Corollary 2]{king}, also \cite{mo}, gives
+\[
+ \sum_P u^{|\supp P|}|\widehat B(P)|^2
+   = \|\mathcal D_{\sqrt u}^{\otimes n}(B)\|_{2,0}^2
+   \le \|B\|_{1+u,0}^2
+   \le (K/2^n)^{(1-u)/(1+u)}\|B\|_{2,0}^2 ,
+\]
+where $\mathcal D_r$ acts as the identity on the scalar
+and multiplies traceless matrices by $r$. The last step
+is H\"older on the singular values. Summing and taking
+logs in \eqref{tilt} gives
+\[
+       \ln F_n\le n V s^2-\tfrac12 m(\ln2)\Delta s+
+                                            O(ns^3+ms^2).
+\]
+Choose $s=m(\ln2)\Delta/(4nV)$ to obtain the first
+converse.
+
+To see sharpness, fix $\epsilon>0$ and choose
+$\delta>0$ by
+\[
+        n[1-h(1/2+\delta)]=(1+\epsilon)m .
+\]
+Use the unit Hilbert--Schmidt seed
+$B=\diag(\sqrt{1/2+\delta},\sqrt{1/2-\delta})^{\otimes n}$.
+Truncate to diagonal strings with surprisal at most
+$\llg K$ under the squared entries, then renormalize
+in Hilbert--Schmidt norm. This gives rank at most $K$
+and omitted mass $e^{-\Omega_\epsilon(m)}$. Indeed
+the single-letter surprisal has range $O(\delta)$,
+the threshold exceeds the mean by $\epsilon m$,
+and $\delta^2\sim(1+\epsilon)m\ln2/(2n)$.
+
+For any unit Hilbert--Schmidt seed $D$ average
+$2^n U D U^*(\cdot)U D^* U^*$ over independent
+single-site Clifford rotations $U$, meaning the finite
+rotations permuting the signed Pauli axes. This is a
+trace-preserving channel by averaging $D^*D$ to
+$2^{-n}\Id$. It is implemented via rank-limited Kraus
+operators and their free classical index for the
+truncated seed. Averaging the Pauli subgroup first
+gives a Pauli channel with probabilities
+$2^n|\widehat D(P)|^2$. The remaining rotations
+randomize the axes of nonzero entries. The $\ell^1$
+change of these probabilities under a seed perturbation
+is at most twice its Hilbert--Schmidt norm by Parseval
+and Cauchy--Schwarz. Thus truncating costs at most
+$e^{-\Omega_\epsilon(m)}$ in trace norm on the joint
+state, permitting a change of the constant.
+
+For the untruncated seed the channel applies independent
+uniform nonidentity Paulis with total single-site
+probability
+\[
+        p=\frac{1-\sqrt{1-4\delta^2}}2\sim\delta^2 .
+\]
+Indeed these are the two squared Pauli coefficients
+of the diagonal seed after normalization and randomizing
+the nonzero axis. Each signal keeps its eigenbasis
+and its error parameter becomes $q+\Delta p$.
+The fidelity of the whole joint state is
+\begin{equation}\label{sixideal}
+        \big(\sqrt{q(q+\Delta p)}
+               +\sqrt{(1-q)(1-q-\Delta p)}\big)^{2n}
+           =\exp\left(-\frac{n\Delta^2 p^2}{4V}+O(np^3)\right).
+\end{equation}
+The truncation error is negligible even relative to
+this expression since $m=o(n)$. Let $\epsilon$ decrease
+to zero. Smaller deficits $m=o(\sqrt n)$ follow by
+monotonicity and comparison to every fixed positive
+multiple of $\sqrt n$. The equality of the possible
+channels at $K=ME$ follows from the rank bound and
+teleportation argument above.
+
+\paragraph{Unlimited prior entanglement.}
+Feed half of a maximally entangled vector of rank $2^n$
+through the effective channel and measure the resulting
+state in the Pauli Bell basis. Its outcome law is $\pi$
+by vectorization of each Kraus operator.
+Inequality \eqref{assistant}, now with the maximally
+mixed reference, bounds every probability by $JM^2/4^n$,
+since the other marginal of each Bell vector is maximally
+mixed too. For $r=\lfloor(1-\epsilon)na\rfloor$,
+\[
+          \Pr(W\le r)\le 2^{-m}\sum_{l\le r}\binom nl3^l
+                                      \le 2^{-\Omega_\epsilon(m)}.
+\]
+Indeed $na=o(m)$ and \eqref{volscale} applies.
+Use $\E u^W\le u^r+2^{-\Omega_\epsilon(m)}$ in
+\eqref{tilt} with $s=\Delta r/(2nV)$. This gives the
+second converse after $\epsilon\downarrow0$.
+
+For achievability first teleport all $n$ signals.
+The Bell outcomes form a uniform quaternary string
+independent of the source and its reference. Conditional
+on this string the receiver holds the input with its
+known-in-principle Pauli correction still missing.
+Use $J M^2$ classical indices by dense coding with a
+separate entangled resource of rank $M$. Make a fixed
+book of that many quaternary words. In the ideal experiment
+choose an index uniformly and perturb its word by independent
+additive errors, uniform on the three nonzero letters
+when an error occurs, with probability $p=(1+\epsilon)a$.
+The error string has the chosen product law independently
+of which book is fixed. We need the perturbed word to
+approximate the uniform law.
+
+With a random uniform book the estimate of
+Lemma~\ref{cover} proves existence at trace norm
+error $e^{-\Omega_\epsilon(na)}$. Indeed keep error
+counts $j\ge(1+\epsilon/2)na$. The omitted probability
+is exponentially small in $na$, and the log probability
+ratio of any kept word to uniform is at most
+$2n-j\llg(3/p)\le2n-(1+c_\epsilon)m$ by
+\eqref{volscale}. Fix a good book. The encoder chooses
+the posterior index given the actual Bell outcome and
+the receiver corrects by the word at that index. The
+remaining Pauli string has the desired product law up
+to the same error, because replacing the ideal word by
+the uniform Bell outcome changes only the marginal in
+this posterior simulation. Thus \eqref{sixideal} applies
+up to a negligible root fidelity error. Take
+$\epsilon\downarrow0$ and use monotonicity at smaller
+deficits. This proves Theorem~\ref{sixcurve}.
+\end{proof}
+
+\section{Independent checks and the remaining questions}\label{end}
+
+\paragraph{Finite calculations.}
+Run \texttt{python3 -I -S -B boundary\_check.py} with
+Python 3.11 or later. All comparisons use integer or
+rational arithmetic. The small test matrices use a
+fixed seed.
+\begin{itemize}
+\item Directly count 146,745 ordered four-cycles across
+17 radii for binary and ternary strings, checking the
+two opposite maxima and the actual number of possible
+missing vertices. Twelve rectangular block calculations
+test both path splittings, the rank factor and the
+fourth-power trace identity.
+\item The binary kernels give 36 exact compositions.
+For a noncommuting reference take the two densities
+\[
+  \rho_1=\ket0\bra0,\qquad
+  \rho_2=\begin{pmatrix}2/3&1/6\\1/6&1/3\end{pmatrix}
+\]
+with probabilities $b,1-b$. There is just one edge,
+$1\to2$. Solving the symmetric logarithmic derivative
+equation gives $I=1/b+11/(7(1-b))$. In fact for the
+second block the solution before division by $1-b$
+has entries $11/7,-2/7,1/7$ in the upper triangle.
+The script solves the full system at three probabilities
+and checks 12 support-preserving kernels.
+\item The program compares 1,080 count moments with
+direct convolutions and tests 30 finite books under
+posterior reweighting. It checks 176 truncated or full
+diagonal filters by a Walsh transform, including
+the rank inequality at one tilt. A further 81 examples
+use centered matrix bases on two sites with nonuniform
+weights among the cases.
+\end{itemize}
+The checks do not certify the imported inequality,
+asymptotic bounds, or arbitrary optimization over
+protocols.
+
+\paragraph{Scope and attribution.}
+The Koashi--Imoto structure and first-order compression
+laws have substantial precedents \cite{ki,signals,bhjw,bk}.
+The comparison of a communication cost with a soft
+covering threshold builds on channel synthesis and
+covering methods \cite{cuff,he}. There are earlier
+second-order results with other source and fidelity
+models \cite{dl}. In particular a requirement of
+entanglement fidelity on an outside purification is
+different from fidelity on the specified joint density.
+Likewise an average of local distortions \cite{rate}
+does not impose a common global accuracy.
+
+The general bound in Section~\ref{free} depends on
+\cite[Lemma 5]{kuroiwa}. The contribution proposed
+there is the quantitative dependence on the three
+shrinking deficits, including a fourth-moment estimate
+that avoids counting all exceptional sets in the
+quantum constraint. The classical and six-state proofs
+do not depend on that lemma. The latter uses established
+qubit hypercontractivity \cite{mo,king}. We do not give
+the sharp limiting fidelity for general noncommuting
+ensembles at an arbitrary point of the resource boundary.
+Other open cases include the full interpolation with
+a fixed finite supply of entanglement in the six-state
+example, the integer transitions in \eqref{steps}, and
+uniform limits as distinct posterior states coalesce.
+
+Willy Nilsson directed and coordinated the research.
+ChatGPT/Codex developed the mathematical arguments,
+wrote the text and implemented the finite checks.
+The calculation was motivated by the distinction between
+recovering a whole experiment and answering individual
+questions about it in the
+\href{\lablink/blob/4d98a47a8492990beff3746230465c6a8e09c3c2/research/quantum-memory/limit.pdf}{companion recovery study}.
+The prior work above and the overlap inequality are
+independent inputs. These are written research results
+with finite controls. Scientific priority, independent
+expert review and formal verification remain open.
+
+\Needspace{29\baselineskip}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{kuroiwa} K. Kuroiwa.
+\href{https://arxiv.org/abs/2609.38328}{\emph{Exponential strong converse for blind quantum data compression}}.
+arXiv 2609.38328, version 1, Sections III and VI and Lemma 5.
+
+\bibitem{ki} M. Koashi and N. Imoto.
+\href{https://doi.org/10.1103/PhysRevA.66.022318}{\emph{Operations that do not disturb partially known quantum states}}.
+Phys. Rev. A 66, 022318 (2002).
+
+\bibitem{signals} M. Koashi and N. Imoto.
+\href{https://doi.org/10.1103/PhysRevLett.87.017902}{\emph{Compressibility of quantum mixed-state signals}}.
+Phys. Rev. Lett. 87, 017902 (2001).
+
+\bibitem{bhjw} H. Barnum, P. Hayden, R. Jozsa and A. Winter.
+\href{https://arxiv.org/abs/quant-ph/0011072}{\emph{On the reversible extraction of classical information from a quantum source}}.
+arXiv quant-ph/0011072.
+
+\bibitem{bk} Z. Baghali Khanian.
+\href{https://arxiv.org/abs/2206.09415}{\emph{Strong converse bounds for compression of mixed states}}.
+arXiv 2206.09415.
+
+\bibitem{cuff} P. Cuff.
+\href{https://arxiv.org/abs/1208.4415}{\emph{Distributed channel synthesis}}.
+arXiv 1208.4415.
+
+\bibitem{he} X. He and S. S. Pradhan.
+\href{https://arxiv.org/abs/2402.11112}{\emph{Quantum soft covering with relative entropy criterion}}.
+arXiv 2402.11112.
+
+\bibitem{dl} N. Datta and F. Leditzky.
+\href{https://arxiv.org/abs/1403.2543}{\emph{Second-order asymptotics for source coding, dense coding and pure-state entanglement conversions}}.
+arXiv 1403.2543.
+
+\bibitem{rate} Z. Baghali Khanian, K. Kuroiwa and D. Leung.
+\href{https://arxiv.org/abs/2208.11698}{\emph{Rate-distortion theory for mixed states}}.
+arXiv 2208.11698.
+
+\bibitem{mo} A. Montanaro and T. J. Osborne.
+\href{https://arxiv.org/abs/0810.2435}{\emph{Quantum boolean functions}}.
+arXiv 0810.2435.
+
+\bibitem{king} C. King.
+\href{https://arxiv.org/abs/1210.8412}{\emph{Hypercontractivity for semigroups of unital qubit channels}}.
+arXiv 1210.8412, Corollary 2.
+\end{thebibliography}
+\end{document}

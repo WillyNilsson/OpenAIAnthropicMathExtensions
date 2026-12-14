@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "phase": "publish",
+  "status": "passed",
+  "started_utc": "2026-12-14T19:55:31.479467+00:00",
+  "source_base_commit": "1d5a1fae15f552b8310c6175ed1afa7323346d69",
+  "proof_input_checkpoint": "32401309e2dfdc62d25174eb36eebfeca770ce52",
+  "proof_inputs_sha256": "cd872c5418f4ac15fcf9b241a9a0bd0c8fcf8f6fe9f4171d5d1bf0df10b6172c",
+  "runner_sha256": "1cc9aaf64ea8c1b11efbb465039259603ae46487459a0ab692277ea1a6074f17",
+  "stages": [
+    {
+      "name": "publish-working-editions",
+      "command": [
+        "python3",
+        "tools/papers.py",
+        "--publish"
+      ],
+      "exit_code": 0,
+      "seconds": 0.204,
+      "log": "publish-working-editions.log",
+      "sha256": "23d68aec3471dc39e202a1e6814975f17f8390574379de759a7f5a89168341a4"
+    },
+    {
+      "name": "unit-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 4.298,
+      "log": "unit-tests.log",
+      "sha256": "02a4f606fcdfbe356f5fec30a3a7ac54e380ea04df73becc76d8993c965f1e00"
+    },
+    {
+      "name": "release-manifest-check",
+      "command": [
+        "python3",
+        "tools/papers.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.184,
+      "log": "release-manifest-check.log",
+      "sha256": "23d68aec3471dc39e202a1e6814975f17f8390574379de759a7f5a89168341a4"
+    },
+    {
+      "name": "coordination-history-check",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "check",
+        "--base",
+        "1d9d7a7a5be0313abf459aecad25ad9d71811167"
+      ],
+      "exit_code": 0,
+      "seconds": 0.192,
+      "log": "coordination-history-check.log",
+      "sha256": "e2ae5868c852d869b2a5da862fdeb08e6a9885e928fc8cce82c08defc679d73f"
+    },
+    {
+      "name": "final-dashboard-check",
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "dashboard",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.168,
+      "log": "final-dashboard-check.log",
+      "sha256": "5bfe4a5ff52b133a8458d22451d8b4b8af81e1eea344f8bd4d9f0105ffec01df"
+    },
+    {
+      "name": "whitespace-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.028,
+      "log": "whitespace-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "finished_utc": "2026-12-14T19:55:36.569077+00:00",
+  "proof_inputs_unchanged": true
+}

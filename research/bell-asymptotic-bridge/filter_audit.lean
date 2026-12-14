@@ -1,0 +1,118 @@
+import Extensions.BellFilterConstruction
+
+#check Extensions.BellFourierFilter.complexTransform_realLift
+#print axioms Extensions.BellFourierFilter.complexTransform_realLift
+#check Extensions.BellFourierFilter.complexBudget_realLift
+#print axioms Extensions.BellFourierFilter.complexBudget_realLift
+#check Extensions.BellFourierFilter.complexBudget_nonneg
+#print axioms Extensions.BellFourierFilter.complexBudget_nonneg
+#check Extensions.BellFourierFilter.complexTransform_add
+#print axioms Extensions.BellFourierFilter.complexTransform_add
+#check Extensions.BellFourierFilter.complexTransform_mul_const
+#print axioms Extensions.BellFourierFilter.complexTransform_mul_const
+#check Extensions.BellFourierFilter.complexBudget_add_le
+#print axioms Extensions.BellFourierFilter.complexBudget_add_le
+#check Extensions.BellFourierFilter.complexBudget_mul_const
+#print axioms Extensions.BellFourierFilter.complexBudget_mul_const
+#check Extensions.BellFourierFilter.complexTransform_sum
+#print axioms Extensions.BellFourierFilter.complexTransform_sum
+#check Extensions.BellFourierFilter.complexBudget_sum_le
+#print axioms Extensions.BellFourierFilter.complexBudget_sum_le
+#check Extensions.BellFourierFilter.complexTransform_character_mul
+#print axioms Extensions.BellFourierFilter.complexTransform_character_mul
+#check Extensions.BellFourierFilter.complexBudget_character_mul
+#print axioms Extensions.BellFourierFilter.complexBudget_character_mul
+#check Extensions.BellFourierFilter.complexBudget_affine_character_le
+#print axioms Extensions.BellFourierFilter.complexBudget_affine_character_le
+#check Extensions.BellFourierFilter.complexBudget_affine_product_le
+#print axioms Extensions.BellFourierFilter.complexBudget_affine_product_le
+#check Extensions.BellFourierFilter.character_singleBit
+#print axioms Extensions.BellFourierFilter.character_singleBit
+#check Extensions.BellFourierFilter.expPhase_zero
+#print axioms Extensions.BellFourierFilter.expPhase_zero
+#check Extensions.BellFourierFilter.expPhase_add
+#print axioms Extensions.BellFourierFilter.expPhase_add
+#check Extensions.BellFourierFilter.norm_expPhase
+#print axioms Extensions.BellFourierFilter.norm_expPhase
+#check Extensions.BellFourierFilter.bitPhase_exp
+#print axioms Extensions.BellFourierFilter.bitPhase_exp
+#check Extensions.BellFourierFilter.countPhase_eq_prod
+#print axioms Extensions.BellFourierFilter.countPhase_eq_prod
+#check Extensions.BellFourierFilter.bitPhase_affine
+#print axioms Extensions.BellFourierFilter.bitPhase_affine
+#check Extensions.BellFourierFilter.norm_phaseA
+#print axioms Extensions.BellFourierFilter.norm_phaseA
+#check Extensions.BellFourierFilter.norm_phaseB
+#print axioms Extensions.BellFourierFilter.norm_phaseB
+#check Extensions.BellFourierFilter.complexBudget_modulate_le
+#print axioms Extensions.BellFourierFilter.complexBudget_modulate_le
+#check Extensions.BellFourierFilter.trig_cost_le_exp
+#print axioms Extensions.BellFourierFilter.trig_cost_le_exp
+#check Extensions.BellFourierFilter.complexBudget_modulate_exp_le
+#print axioms Extensions.BellFourierFilter.complexBudget_modulate_exp_le
+#check Extensions.BellFourierFilter.complexBudget_finite_modulations_le
+#print axioms Extensions.BellFourierFilter.complexBudget_finite_modulations_le
+#check Extensions.BellFourierFilter.complexBudget_bounded_frequencies_le
+#print axioms Extensions.BellFourierFilter.complexBudget_bounded_frequencies_le
+#check Extensions.BellFourierFilter.fourierBudget_div_pos
+#print axioms Extensions.BellFourierFilter.fourierBudget_div_pos
+#check Extensions.BellFilterConstruction.expPhase_sum
+#print axioms Extensions.BellFilterConstruction.expPhase_sum
+#check Extensions.BellFilterConstruction.expPhase_nat_mul
+#print axioms Extensions.BellFilterConstruction.expPhase_nat_mul
+#check Extensions.BellFilterConstruction.conj_expPhase
+#print axioms Extensions.BellFilterConstruction.conj_expPhase
+#check Extensions.BellFilterConstruction.dirichletMean_zero
+#print axioms Extensions.BellFilterConstruction.dirichletMean_zero
+#check Extensions.BellFilterConstruction.norm_dirichletMean_le_one
+#print axioms Extensions.BellFilterConstruction.norm_dirichletMean_le_one
+#check Extensions.BellFilterConstruction.conj_dirichletMean
+#print axioms Extensions.BellFilterConstruction.conj_dirichletMean
+#check Extensions.BellFilterConstruction.countFilter_nonneg
+#print axioms Extensions.BellFilterConstruction.countFilter_nonneg
+#check Extensions.BellFilterConstruction.countFilter_le_one
+#print axioms Extensions.BellFilterConstruction.countFilter_le_one
+#check Extensions.BellFilterConstruction.countFilter_center
+#print axioms Extensions.BellFilterConstruction.countFilter_center
+#check Extensions.BellFilterConstruction.sampleSum_nonneg
+#print axioms Extensions.BellFilterConstruction.sampleSum_nonneg
+#check Extensions.BellFilterConstruction.sampleSum_le
+#print axioms Extensions.BellFilterConstruction.sampleSum_le
+#check Extensions.BellFilterConstruction.abs_sampleSum_sub_le
+#print axioms Extensions.BellFilterConstruction.abs_sampleSum_sub_le
+#check Extensions.BellFilterConstruction.sum_phase_pow
+#print axioms Extensions.BellFilterConstruction.sum_phase_pow
+#check Extensions.BellFilterConstruction.dirichletMean_pow
+#print axioms Extensions.BellFilterConstruction.dirichletMean_pow
+#check Extensions.BellFilterConstruction.ofReal_norm_even_pow
+#print axioms Extensions.BellFilterConstruction.ofReal_norm_even_pow
+#check Extensions.BellFilterConstruction.countFilter_expansion
+#print axioms Extensions.BellFilterConstruction.countFilter_expansion
+#check Extensions.BellFilterConstruction.abs_filterFrequency_le
+#print axioms Extensions.BellFilterConstruction.abs_filterFrequency_le
+#check Extensions.BellFilterConstruction.norm_filterCoefficient
+#print axioms Extensions.BellFilterConstruction.norm_filterCoefficient
+#check Extensions.BellFilterConstruction.sum_norm_filterCoefficient
+#print axioms Extensions.BellFilterConstruction.sum_norm_filterCoefficient
+#check Extensions.BellFilterConstruction.fourierBudget_filter_mul_le
+#print axioms Extensions.BellFilterConstruction.fourierBudget_filter_mul_le
+#check Extensions.BellFilterConstruction.fourierBudget_normalized_filter_le
+#print axioms Extensions.BellFilterConstruction.fourierBudget_normalized_filter_le
+#check Extensions.BellFilterConstruction.fourierBudget_filter_pi_le
+#print axioms Extensions.BellFilterConstruction.fourierBudget_filter_pi_le
+#check Extensions.BellFilterConstruction.fourierBudget_normalized_filter_pi_le
+#print axioms Extensions.BellFilterConstruction.fourierBudget_normalized_filter_pi_le
+#check Extensions.BellFilterConstruction.norm_expPhase_sub_one
+#print axioms Extensions.BellFilterConstruction.norm_expPhase_sub_one
+#check Extensions.BellFilterConstruction.phase_denominator_lower
+#print axioms Extensions.BellFilterConstruction.phase_denominator_lower
+#check Extensions.BellFilterConstruction.phase_geometric_sum
+#print axioms Extensions.BellFilterConstruction.phase_geometric_sum
+#check Extensions.BellFilterConstruction.norm_phase_sum_le
+#print axioms Extensions.BellFilterConstruction.norm_phase_sum_le
+#check Extensions.BellFilterConstruction.norm_dirichletMean_tail
+#print axioms Extensions.BellFilterConstruction.norm_dirichletMean_tail
+#check Extensions.BellFilterConstruction.countFilter_tail
+#print axioms Extensions.BellFilterConstruction.countFilter_tail
+#check Extensions.BellFilterConstruction.countFilter_window_tail
+#print axioms Extensions.BellFilterConstruction.countFilter_window_tail

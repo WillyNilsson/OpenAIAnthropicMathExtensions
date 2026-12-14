@@ -1,0 +1,109 @@
+Extensions.BellMeanConstraint.binomialAtom_nonneg {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (n k : ℕ) :
+  0 ≤ Extensions.BellMeanConstraint.binomialAtom p n k
+'Extensions.BellMeanConstraint.binomialAtom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAtom_eq_zero {n k : ℕ} (p : ℝ) (h : n < k) :
+  Extensions.BellMeanConstraint.binomialAtom p n k = 0
+'Extensions.BellMeanConstraint.binomialAtom_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_succ (p : ℝ) (n : ℕ) (f : ℕ → ℝ) :
+  Extensions.BellMeanConstraint.binomialAverage p (n + 1) f =
+    (1 - p) * Extensions.BellMeanConstraint.binomialAverage p n f +
+      p * Extensions.BellMeanConstraint.binomialAverage p n fun k => f (k + 1)
+'Extensions.BellMeanConstraint.binomialAverage_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_add (p : ℝ) (n : ℕ) (f g : ℕ → ℝ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun k => f k + g k) =
+    Extensions.BellMeanConstraint.binomialAverage p n f + Extensions.BellMeanConstraint.binomialAverage p n g
+'Extensions.BellMeanConstraint.binomialAverage_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_mul (p c : ℝ) (n : ℕ) (f : ℕ → ℝ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun k => c * f k) =
+    c * Extensions.BellMeanConstraint.binomialAverage p n f
+'Extensions.BellMeanConstraint.binomialAverage_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_one (p : ℝ) (n : ℕ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun x => 1) = 1
+'Extensions.BellMeanConstraint.binomialAverage_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_const (p c : ℝ) (n : ℕ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun x => c) = c
+'Extensions.BellMeanConstraint.binomialAverage_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_mean (p : ℝ) (n : ℕ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun k => ↑k) = ↑n * p
+'Extensions.BellMeanConstraint.binomialAverage_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_factorialMoment (p : ℝ) (n : ℕ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun k => ↑k * (↑k - 1)) = ↑n * (↑n - 1) * p ^ 2
+'Extensions.BellMeanConstraint.binomialAverage_factorialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_variance (p : ℝ) (n : ℕ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun k => (↑k - ↑n * p) ^ 2) = ↑n * p * (1 - p)
+'Extensions.BellMeanConstraint.binomialAverage_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_sum (p : ℝ) (n : ℕ) :
+  Extensions.BellMeanConstraint.binomialHistogram p n =
+    ∑ k ∈ Finset.range (n + 1), Finsupp.single (↑k) (Extensions.BellMeanConstraint.binomialAtom p n k)
+'Extensions.BellMeanConstraint.binomialHistogram_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_apply_nat (p : ℝ) (n k : ℕ) :
+  (Extensions.BellMeanConstraint.binomialHistogram p n) ↑k = Extensions.BellMeanConstraint.binomialAtom p n k
+'Extensions.BellMeanConstraint.binomialHistogram_apply_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_apply_neg (p : ℝ) (n : ℕ) {z : ℤ} (hz : z < 0) :
+  (Extensions.BellMeanConstraint.binomialHistogram p n) z = 0
+'Extensions.BellMeanConstraint.binomialHistogram_apply_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_nonneg {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (n : ℕ) (z : ℤ) :
+  0 ≤ (Extensions.BellMeanConstraint.binomialHistogram p n) z
+'Extensions.BellMeanConstraint.binomialHistogram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_mass (p : ℝ) (n : ℕ) :
+  Extensions.BellCountCoupling.mass (Extensions.BellMeanConstraint.binomialHistogram p n) = 1
+'Extensions.BellMeanConstraint.binomialHistogram_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialMass_nonneg {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (n : ℕ) (j : Fin (n + 1)) :
+  0 ≤ Extensions.BellTensorPower.binomialMass p n j
+'Extensions.BellMeanConstraint.binomialMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialMass_sum (p : ℝ) (n : ℕ) : ∑ j, Extensions.BellTensorPower.binomialMass p n j = 1
+'Extensions.BellMeanConstraint.binomialMass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialMass_mean (p : ℝ) (n : ℕ) :
+  ∑ j, Extensions.BellTensorPower.binomialMass p n j * ↑↑j = ↑n * p
+'Extensions.BellMeanConstraint.binomialMass_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialMass_variance (p : ℝ) (n : ℕ) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellTensorPower.binomialMass p n) (fun j => ↑↑j) (↑n * p) =
+    ↑n * p * (1 - p)
+'Extensions.BellMeanConstraint.binomialMass_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAtom_raise_success (p : ℝ) (n k : ℕ) :
+  ↑(n + 1) * p * Extensions.BellMeanConstraint.binomialAtom p n k =
+    ↑(k + 1) * Extensions.BellMeanConstraint.binomialAtom p (n + 1) (k + 1)
+'Extensions.BellMeanConstraint.binomialAtom_raise_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAtom_raise_failure (p : ℝ) (n k : ℕ) (hk : k ≤ n + 1) :
+  ↑(n + 1) * (1 - p) * Extensions.BellMeanConstraint.binomialAtom p n k =
+    (↑(n + 1) - ↑k) * Extensions.BellMeanConstraint.binomialAtom p (n + 1) k
+'Extensions.BellMeanConstraint.binomialAtom_raise_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAtom_difference (p : ℝ) (n k : ℕ) (hk : k ≤ n + 1) :
+  ↑(n + 1) * p * (1 - p) *
+      ((if k = 0 then 0 else Extensions.BellMeanConstraint.binomialAtom p n (k - 1)) -
+        Extensions.BellMeanConstraint.binomialAtom p n k) =
+    (↑k - ↑(n + 1) * p) * Extensions.BellMeanConstraint.binomialAtom p (n + 1) k
+'Extensions.BellMeanConstraint.binomialAtom_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_derivative (p : ℝ) (n : ℕ) :
+  (↑(n + 1) * p * (1 - p)) •
+      (Extensions.BellCountCoupling.shift 1 (Extensions.BellMeanConstraint.binomialHistogram p n) -
+        Extensions.BellMeanConstraint.binomialHistogram p n) =
+    ∑ k ∈ Finset.range (n + 2),
+      Finsupp.single (↑k) ((↑k - ↑(n + 1) * p) * Extensions.BellMeanConstraint.binomialAtom p (n + 1) k)
+'Extensions.BellMeanConstraint.binomialHistogram_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialAverage_abs_centered_le {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (n : ℕ) :
+  (Extensions.BellMeanConstraint.binomialAverage p n fun k => |↑k - ↑n * p|) ≤ √(↑n * p * (1 - p))
+'Extensions.BellMeanConstraint.binomialAverage_abs_centered_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_adjacentVariation_le {p : ℝ} (hp : 0 < p) (hp1 : p < 1) (n : ℕ) :
+  Extensions.BellCountCoupling.adjacentVariation (Extensions.BellMeanConstraint.binomialHistogram p n) ≤
+    1 / (2 * √(↑(n + 1) * p * (1 - p)))
+'Extensions.BellMeanConstraint.binomialHistogram_adjacentVariation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_shift_bound {p : ℝ} (hp : 0 < p) (hp1 : p < 1) (n : ℕ) (d : ℤ) :
+  Extensions.BellCountCoupling.tv
+      (Extensions.BellCountCoupling.shift d (Extensions.BellMeanConstraint.binomialHistogram p n))
+      (Extensions.BellMeanConstraint.binomialHistogram p n) ≤
+    |↑d| / (2 * √(↑(n + 1) * p * (1 - p)))
+'Extensions.BellMeanConstraint.binomialHistogram_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanConstraint.binomialHistogram_window_bound {p : ℝ} (hp : 0 < p) (hp1 : p < 1) (n : ℕ) (W : ℝ)
+  (hW : 0 ≤ W) :
+  W * Extensions.BellCountCoupling.adjacentVariation (Extensions.BellMeanConstraint.binomialHistogram p n) ≤
+    W / (2 * √(↑(n + 1) * p * (1 - p)))
+'Extensions.BellMeanConstraint.binomialHistogram_window_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
