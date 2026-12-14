@@ -44,6 +44,7 @@ import Extensions.Six
 import Extensions.StarEntropy
 import Extensions.StarExamples
 import Extensions.StarFactor
+import Extensions.StarGraph
 import Extensions.StarMeasure
 import Extensions.Tree
 import Extensions.Twin

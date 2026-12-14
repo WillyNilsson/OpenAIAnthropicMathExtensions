@@ -59,3 +59,14 @@ class GraphTests(unittest.TestCase):
             g.log_bounds(0)
         with self.assertRaises(AssertionError):
             g.scaled_graphs(0)
+
+    def test_auxiliary_teaches_a_different_tail(self):
+        trial=g.auxiliary_example()
+        self.assertEqual(list(map(Q,trial["envelope"])),[Q(1,2),Q(1,5),Q(1,5),Q(1,10)])
+        self.assertEqual(Q(trial["before"]),Q(127,200))
+        self.assertEqual(Q(trial["gain_per_unit"]),Q(27,200))
+
+    def test_strict_separation(self):
+        trial=g.feedback_threshold()
+        self.assertEqual(Q(trial["threshold"]),Q(118,125))
+        self.assertLess((3*Q(trial["upper"])/5)**125,2**236)

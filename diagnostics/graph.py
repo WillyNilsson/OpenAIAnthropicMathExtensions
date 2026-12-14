@@ -467,6 +467,8 @@ def spectrum_gap_checks():
                 # The exponent of q in each dimension is an integer.
                 aligned=n+t
                 split=min(n+t,2*n-t)
+                check(q**split==min(q**(n+t),q**(2*n-t)) and q**aligned==q**n*q**t,
+                      "conditional dimensions")
                 gain+=Fraction(comb(n,t)*(aligned-split),2**n)
             alternative=Fraction(n*comb(n-1,(n-1)//2),2**n)
             check(gain==alternative,"central binomial loss")
@@ -475,8 +477,72 @@ def spectrum_gap_checks():
     return 60
 
 
+def auxiliary_example():
+    """Equal optimal spectra can fail the simultaneous tail condition."""
+    from itertools import combinations as choose
+    x=[Fraction(j,40) for j in (10,3,6,1)]
+    y=[Fraction(j,40) for j in (10,6,1,3)]
+    def val(e):
+        return x[e[0]]+y[e[1]]
+    first=list(enumerate((0,1,2,3)))
+    second=list(enumerate((0,2,3,1)))
+    eta=sorted(map(val,first),reverse=True)
+    check(eta==sorted(map(val,second),reverse=True),"same spectra")
+    p={e:val(e)*Fraction((e in first)+(e in second),2) for e in set(first+second)}
+    check(sum(p.values())==1,"matching mixture")
+    chosen=[(0,0),(1,1),(2,3)]
+    check(all(e in p and val(e)>=eta[1] for e in chosen)
+          and len({i for i,j in chosen})==len({j for i,j in chosen})==3,"larger matching")
+    # Exhaust every cover size and compute the upper concave envelope.
+    hull=[]
+    for r in range(5):
+        h=max(sum((mass for (i,j),mass in p.items() if i in J or j+4 in J),Fraction(0))
+              for J in choose(range(8),r))
+        while len(hull)>=2:
+            (a,s),(b,t)=hull[-2:]
+            if (t-s)/(b-a)>(h-t)/(r-b):
+                break
+            hull.pop()
+        hull.append((r,h))
+    lam=[]
+    for (a,s),(b,t) in zip(hull,hull[1:]):
+        lam.extend([(t-s)/(b-a)]*(b-a))
+    check(lam==[Fraction(j,10) for j in (5,2,2,1)],"envelope")
+    def top(m):
+        return sum(sorted([q*t for q in m.values()
+                   for t in (Fraction(3,5),Fraction(2,5))],reverse=True)[:3])
+    for eps in (Fraction(1,100),Fraction(1,1000),Fraction(1,10**6)):
+        groups=[{e:val(e)/2 for e in M} for M in (first,second)]
+        old=sum(map(top,groups))
+        extra={}
+        for e in chosen:
+            delta=eps*val(e)
+            next(m for m in groups if e in m)[e]-=delta
+            extra[e]=delta
+        groups.append(extra)
+        check(all(min(m.values())>=0 for m in groups)
+              and all(sum(m.get(e,0) for m in groups)==p[e] for e in p),"mass transferred")
+        new=sum(map(top,groups))
+        check(old==Fraction(127,200) and old-new==eps*Fraction(27,200),"strict tail gain")
+    return dict(envelope=list(map(str,lam)),before=str(old),gain_per_unit="27/200")
+
+
+def feedback_threshold():
+    """Strict separation at R=118/125 by a rational matrix scaling."""
+    x=Fraction(11,20)
+    tr=(2-x)/(3*x*(1-x))
+    det=1/(9*x*(1-x))
+    L=Fraction(1233,200)
+    check(tr==Fraction(580,297) and det==Fraction(400,891),"scaled singular data")
+    check(L>tr and (L-tr)**3>27*det*L,"strict cubic bound")
+    ratio=3*L/5
+    check(ratio**125<2**236,"strict rate separation")
+    return dict(trace=str(tr),product=str(det),upper=str(L),threshold="118/125")
+
+
 def run():
     return dict(capacities=entropy_checks(),scaling=scaling_test(),flows=flow_suite(),
+                replacement=auxiliary_example(),feedback=feedback_threshold(),
                 diagonal_qubits=rational_qubits(),pattern_gaps=spectrum_gap_checks())
 
 

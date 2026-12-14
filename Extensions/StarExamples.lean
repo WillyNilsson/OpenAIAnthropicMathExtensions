@@ -157,5 +157,63 @@ theorem all_qubits (p : Fin 2 × Fin 2 → ℝ) (hp : ∀ i, 0 ≤ p i) (one : (
     · exact ad
   rw [eq,f] at g
   exact g
+
+/- The four squared amplitudes and the two mixing weights, in the
+order of Eq. (27) of the 1998 preprint. The statement below compares
+the resulting symbolic entropy, with no numerical approximation. -/
+def base : ℝ := 5 + Real.sqrt 7
+def A2 : ℝ := (6-24/base)⁻¹
+def B2 : ℝ := (9-18/base)⁻¹
+def C2 : ℝ := base/18
+def D2 : ℝ := (3-12/base)⁻¹
+def w₁ : ℝ := 1/6-2/(3*base)
+def w₂ : ℝ := 2/(3*base)
+def h (x : ℝ) := -x*Real.log x
+
+def published : ℝ :=
+  4*w₁*(2*h A2+2*h B2) + 2*w₁*(h D2+2*h B2) + 6*w₂*(2*h C2+h B2)
+
+theorem entries : A2=a ∧ B2=2*b ∧ C2=a+b ∧ D2=2*a := by
+  have he : 0 < base := by unfold base; positivity
+  have eq : base^2-10*base+18 = 0 := by
+    unfold base
+    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 7)]
+  have l : 7 ≤ base := by unfold base; linarith [radical.1]
+  have aa : a=(2*base-9)/18 := by unfold a base; ring
+  have bb : b=(9-base)/18 := by unfold b base; ring
+  rw [aa,bb]
+  unfold A2 B2 C2 D2
+  refine ⟨?_,?_,?_,?_⟩
+  · apply inv_eq_of_mul_eq_one_right
+    field_simp
+    nlinarith
+  · apply inv_eq_of_mul_eq_one_right
+    field_simp
+    nlinarith
+  · ring
+  apply inv_eq_of_mul_eq_one_right
+  field_simp
+  nlinarith
+
+theorem weights :
+    4*w₁*a=1/9 ∧ (12*w₁+6*w₂)*(2*b)=2/9 ∧ 6*w₂*(a+b)=2/9 := by
+  have sq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 7)
+  have he : 0 < 5 + Real.sqrt 7 := by positivity
+  unfold w₁ w₂ a b base
+  refine ⟨?_,?_,?_⟩ <;> field_simp <;> nlinarith
+
+/-- The entropy expression of Eq. (29) is the maximum over all finite
+ensembles of the specified diagonal state, in natural log units. -/
+theorem appendix_optimum : IsGreatest (scores doubleLaw) published := by
+  obtain ⟨ha,hb,hc,hd⟩ := entries
+  obtain ⟨u,v,w⟩ := weights
+  have eq : published = -(Real.log (2*a) + 4*Real.log (a+b) +
+        2*Real.log a + 2*Real.log (2*b))/9 := by
+    unfold published h
+    rw [ha,hb,hc,hd]
+    linear_combination
+      -(2 * Real.log a + Real.log (2*a)) * u - Real.log (2*b) * v - 2*Real.log (a+b) * w
+  rw [eq]
+  exact two_copies
 end
 end Extensions.StarExamples

@@ -535,21 +535,23 @@
         "star-entropy",
         "star-measure",
         "star-factor",
+        "star-graph",
         "star-values",
         "edge-law",
         "star-rate",
         "star-moments",
         "star-strong",
+        "star-feedback",
         "assist-flow",
         "star-major",
         "equal-marginals",
         "star-unbounded",
         "star-fusion"
       ],
-      "claude_contribution": "checked the graph entropy argument in a focused reading, proposed the high-rank ensemble calculation and a power inequality, and gave the parity correction for a finite graph example. Codex developed the graph entropy theorem, separate-helper rate and fluctuations, flow and overlap laws, exact entropy certificates, examples, calculations and Lean proofs.",
-      "reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
-      "astra_contribution": "suggested the full-row product law, a dual proof of high-rank fidelity multiplication and improvements to the interpretation of a flow decomposition. These contributions began during readings of the earlier many-helper manuscript.",
-      "astra_reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
+      "claude_contribution": "proposed the high-rank matching ensemble and a power inequality, the parity correction for a finite graph and a singular-value bound near the rank limit. Codex derived the graph entropy identity, rate, normal limits, one-sided feedback theorem, flows, examples, inverse criterion and Lean proofs.",
+      "reviewed_commit": "7749116fb2681a678a2aa9b94f3b15c6093e0049",
+      "astra_contribution": "suggested the complementary-dimension proof for full-row success, the high-rank fidelity product, an alternating-path argument for auxiliary pairs, a four-row stress test and coherent outcomes extending the three-cell success exponent.",
+      "astra_reviewed_commit": "7749116fb2681a678a2aa9b94f3b15c6093e0049",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -2480,7 +2482,7 @@
       ]
     },
     "star-factor": {
-      "title": "Graph entropy equals the greatest ensemble entropy",
+      "title": "Attainment and the price formula",
       "kind": "lean",
       "scope": "For every probability table on a finite nonempty square, the greatest finite ensemble score equals the least row and column price cost. The score domain uses normalized complex Schmidt expansions. Both sides use natural logs.",
       "formal": [
@@ -2499,10 +2501,22 @@
         "Extensions.StarFactor.diagonal_assistance"
       ]
     },
+    "star-graph": {
+      "title": "Stable set formulation on the occupied cells",
+      "kind": "lean",
+      "scope": "The optimum over the convex hull of stable set indicators for the edge-disjointness graph equals the greatest finite ensemble score on the given diagonal density matrix. Zero cells are excluded from the graph.",
+      "formal": [
+        "Extensions.StarGraph.stable_star",
+        "Extensions.StarGraph.contained",
+        "Extensions.StarGraph.support_price",
+        "Extensions.StarGraph.price_of_support",
+        "Extensions.StarGraph.graph_entropy_assistance"
+      ]
+    },
     "star-values": {
       "title": "The two 1998 entropy values",
       "kind": "lean",
-      "scope": "Lean covers all diagonal two-qubit distributions and the exact radical expression for two copies of the uniform three-cell law, after grouping the registers of each terminal. The identification with the published examples is a separate comparison.",
+      "scope": "All diagonal two-qubit distributions and two grouped copies of the uniform three-cell law are covered. The formalized entropy expression from the 1998 Appendix A, Eq. (29), equals the greatest score. The transcription and log convention are described in the paper.",
       "formal": [
         "Extensions.StarExamples.qubit",
         "Extensions.StarExamples.radical",
@@ -2512,7 +2526,10 @@
         "Extensions.StarExamples.two_copies",
         "Extensions.StarExamples.product_law",
         "Extensions.StarExamples.split_mass",
-        "Extensions.StarExamples.all_qubits"
+        "Extensions.StarExamples.all_qubits",
+        "Extensions.StarExamples.entries",
+        "Extensions.StarExamples.weights",
+        "Extensions.StarExamples.appendix_optimum"
       ]
     },
     "edge-law": {
@@ -2543,7 +2560,7 @@
       "kind": "written",
       "scope": "A common adjoint test, independent random endpoint choices and a Fourier multiplier control all adaptive LOCC protocols. The two criteria have a common normal profile. Average pure-state collaboration is additive across resources with separate helpers.",
       "uses": [
-        "star-factor"
+        "star-graph"
       ]
     },
     "star-moments": {
@@ -2557,7 +2574,7 @@
     "star-strong": {
       "title": "A single-table strong converse exponent",
       "kind": "written",
-      "scope": "The fidelity exponent is a distributional minimum or a scalar maximum. The same expression applies to exact success only in the stated initial range below the rank boundary.",
+      "scope": "The fidelity exponent is a distributional minimum or a scalar maximum. Exact success shares that exponent in an initial range. A coherent measurement extends that range in the three-cell example.",
       "uses": [
         "star-moments"
       ]
@@ -2565,7 +2582,7 @@
     "star-major": {
       "title": "When a pure terminal pair suffices for every ensemble",
       "kind": "written",
-      "scope": "All expected Schmidt tails are optimized separately by the concave majorant of vertex cover masses. Equality between the entropy and the induced spectral entropy characterizes a universal pure representative.",
+      "scope": "The optimal mean Schmidt tails come from vertex covers. The entropy of their common candidate list characterizes universal pure replacement. A matching criterion decides the same question even with any additional bipartite pure pair.",
       "uses": [
         "assist-flow",
         "star-rate"
@@ -2585,6 +2602,15 @@
       "kind": "written",
       "scope": "At a tie with nondegenerate surprisal difference the capacity per block has a constant correction beyond the square-root loss. The normal law about the exact center permits arbitrary relative growth when the limiting variance is positive.",
       "uses": [
+        "star-rate"
+      ]
+    },
+    "star-feedback": {
+      "title": "The three-cell success exponent with restricted feedback",
+      "kind": "written",
+      "scope": "For the uniform three-cell law the exact success exponent is determined when one fixed terminal stays silent until the helpers finish. Without this restriction the exponents separate from rate 118/125 to the rank bound. A possible advantage of two-way feedback remains open.",
+      "uses": [
+        "star-strong",
         "star-rate"
       ]
     }

@@ -11,8 +11,10 @@ of assistance. Lean verifies the general equality in finite
 Schmidt coordinates and the two examples. If every copy has
 a separate helper, the same quantity is the reliable rate
 even under adaptive local operations and classical communication.
-We give its fluctuations, a fidelity exponent, and the change
-in capacity when each helper gains access to a larger block.
+We give its fluctuations, the fidelity exponent and the change
+in capacity as blocks grow. In the original three-cell example
+we also determine the exact-success exponent when at most one
+fixed terminal sends messages before the helpers finish.
 Three states with identical local density matrices and the same
 spectra on every cut have different reliable rates. With growing
 blocks, one of these states can give success tending to one
@@ -310,11 +312,24 @@ completion of $p_e/\ell_e$, where $s=\sqrt7$.
 The only filled entry is at $11,11$, of price zero.
 Entrywise multiplication by the price sums gives exactly the
 input. Equation~\eqref{oldvalue} follows from the certificate.
-The four squared amplitudes called $a^2,b^2,c^2,d^2$ in
-\cite[Appendix A]{div} are, in our notation, $a,2b,a+b,2a$.
-The three groups of outcomes in their Eq.~(29) have masses
-$1/(9a),1/(18a),2/[9(a+b)]$. Substitution gives
-\eqref{oldvalue} exactly. This verifies optimality independently of the rounded value.
+To compare the expressions symbolically, let $d=5+\sqrt7$.
+The four squared amplitudes in \cite[Eq.~(27)]{div} are
+\[
+   (6-24/d)^{-1}=a,\qquad (9-18/d)^{-1}=2b,\qquad
+   d/18=a+b,\qquad (3-12/d)^{-1}=2a .
+\]
+The two weights are $\alpha_1=1/6-2/(3d)$ and
+$\alpha_2=2/(3d)$. Put $h(x)=-x\log x$. Using the listed
+Schmidt probabilities, the expression in their Eq.~(29) is
+\begin{align*}
+ &4\alpha_1[2h(a)+2h(2b)]+2\alpha_1[h(2a)+2h(2b)]\\
+ &\hspace{35mm}{}+6\alpha_2[2h(a+b)+h(2b)] .
+\end{align*}
+Since $4\alpha_1 a=1/9$,
+$(12\alpha_1+6\alpha_2)2b=2/9$ and
+$6\alpha_2(a+b)=2/9$, this equals \eqref{oldvalue} exactly.
+Thus the indicated value is optimal independently of the
+rounded decimal.
 
 \subsection{Formal statement and scope}
 
@@ -337,10 +352,20 @@ permutations using the doubly stochastic completion directly.
 Any extra positive entry of the completion has zero price,
 so there is no need to delete it. \texttt{StarFactor} proves
 existence of the prices, the deficit completion and the
-optimization identity. In \texttt{StarExamples}, the declarations
+optimization identity. The final statement
+\texttt{StarGraph.\allowbreak graph\_entropy\_assistance}
+also proves equality with the minimum over the convex hull of
+stable set indicators on the occupied cells. In the definition
+of a stable set, every pair of its cells must share a row or
+a column. In \texttt{StarExamples}, the declarations
 \texttt{all\_qubits}, \texttt{two\_copies} and
 \texttt{product\_law} verify \eqref{qubits}, the radical formula
-and the two-copy table. The usual finite-dimensional Schmidt
+and the two-copy table. The theorem \texttt{appendix\_optimum}
+checks that the transcribed expression with the original
+amplitudes and weights is the greatest score, after changing
+both sides to natural logs. The transcription and the
+interpretation of the authors' amplitude list were checked
+against the preprint by reading it. The usual finite-dimensional Schmidt
 representation, padding unequal alphabets, the operational
 measurement interpretation and the asymptotic results are
 outside these formal statements. Padding cannot add nonzero
@@ -714,9 +739,294 @@ it tend to zero.
 \end{proof}
 
 The proof gives a single-table optimization for fidelity.
-It leaves open the exact-success exponent between $C(q_*)$
-and $\log\nu(p)$ when these differ. In particular the linear
-part of \eqref{expr} cannot simply be assigned to success.
+It does not settle the general success exponent between
+$C(q_*)$ and $\log\nu(p)$ when these differ. The next example
+explains why this range needs care.
+
+\subsection{Coherent outcomes beyond the initial range}
+
+For the original three-cell table, GPT-6.3 Astra suggested a
+strict extension of the equality for exact success.
+Here $S_r=(1+2\cdot 2^r)/3$ for $0\le r\le1$. Indeed the
+occupied price sums can be taken to be $1,1/2,1/2$ by placing
+half the weight on the first row and half on the first column.
+The last two sums always add to one and the first cannot
+exceed one. Consequently $C(q_*)=4/5$.
+
+Put $R_0=h_2((1-1/\sqrt5)/2)=0.85049\ldots$.
+For all $4/5\le R\le R_0$ the exact success exponent is also
+\[
+                            R-\log(5/3).
+\]
+To see this, one helper can produce the pure coefficient matrix
+\[
+              \frac1{\sqrt3}\begin{pmatrix}1&1\\1&0\end{pmatrix}
+\]
+up to local signs. Independent random signs on the rows and
+columns erase all off-diagonal entries in the average state.
+The squared Schmidt list is
+$a=((3+\sqrt5)/6,(3-\sqrt5)/6)$. Write
+$b_i=\sqrt{a_i}/\sum_j\sqrt{a_j}$. Then
+$H(b)=R_0$ and $D(b\|a)=R_0-\log(5/3)$.
+Projection of repeated outputs onto a Schmidt type approaching
+a law of entropy slightly above $R_0$ gives the asserted
+achievable exponent at $R_0$ by letting the excess decrease
+after taking the limit. The converse follows from
+the fidelity bound \eqref{allmom} at $r=1$.
+At $4/5$ use Theorem~\ref{strong}. Time sharing these two
+protocols fills the interval. Use upward rounding for the
+block demands and allow $o(m)$ extra log dimension, absorbed
+in either positive-length block. Majorization gives the desired
+rank exactly upon joint success.
+
+The same example rules out extending the inequality
+$P_K\le K^{-r}(\min_w\sum p_e\ell_e^{-r})^m$
+to all $r>1$. The price expression here stays
+$(1+2\cdot2^r)/3$ by the same minimization. Its base-two log
+has derivative $4/5$ at one. Just above one the proposed
+inequality would therefore give a strictly larger exponent
+than the attainable one at $R_0$.
+
+\subsection{When one terminal stays silent}\label{feedback}
+
+We keep the same three-cell example and now separate two
+protocol classes. In the first, the helpers may collaborate
+classically with one designated terminal, say Bob, while
+Alice sends no messages until the helpers are finished.
+Both terminals have unrestricted LOCC thereafter. The
+designated terminal is fixed in advance. By symmetry the
+choice of Bob is immaterial. The second class is unrestricted.
+
+Use $E_{\rm one}(R)$ and $E_{\rm all}(R)$ for the exponents
+of exact success in these two classes. For $r\ge1$ put
+\[
+  \alpha=\frac1{1+r},\qquad
+  \chi_r(Y)=\left(\sum_i\sigma_i(Y)^{2\alpha}\right)^{1/\alpha},
+ \qquad M=\frac1{\sqrt3}\begin{pmatrix}1&1\\1&0\end{pmatrix},
+ \qquad L_r=\chi_r(M).
+\]
+Here $\sigma_i$ are singular values. Let $a$ be the squared
+Schmidt list of $M$ and, for $R_0\le R<1$, let $b_R$ be
+the decreasing binary probability list of entropy $R$.
+
+\begin{theorem}\label{oneway}
+For $R_0\le R<1$,
+\begin{align}
+ E_{\rm one}(R)&=D(b_R\|a)=\sup_{r\ge1}(rR-\log L_r),\label{oneexp}\\
+ E_{\rm one}(R)-(1-R)&\le E_{\rm all}(R)\le E_{\rm one}(R).
+                                                        \label{window}
+\end{align}
+Both exponents tend to $\log(3/2)$ as $R$ increases to one.
+For every $118/125\le R<1$, even unrestricted exact success
+has a strictly larger exponent than fidelity. For lower rates
+through $R_0$ both success exponents equal the fidelity exponent.
+\end{theorem}
+
+For clarity, these limits exist. At $K_m=\lceil2^{mR}\rceil$
+optimal success is supermultiplicative in $m$ by concatenation
+and deterministic target reduction. Each class can achieve
+at least $(2/3)^m$ at every $K_m\le 2^m$ by taking a size-two
+matching on every copy. Subadditivity of the negative log
+therefore gives the limit. Time sharing equal-length blocks
+gives midpoint convexity in $R$ by the same ceiling inequality.
+The exponents are bounded and nondecreasing. To see continuity
+at an interior point, repeatedly take midpoints with a fixed
+point to its right to get right continuity, then use midpoint
+convexity with equidistant neighbors for left continuity.
+Thus any $o(m)$ change of log demand gives the same answer
+in the interior by monotonicity. At $R=0$ use the reliable
+rate. We distinguish $K=2^m$ from sequences that ever exceed
+the available rank.
+
+\paragraph{A scalar inequality.}
+For a matrix $Y$ with two rows put $u=\Tr YY^*$ and
+$c=2\sqrt{\det(YY^*)}/u$ when $u>0$.
+Then $\chi_r(Y)=u f(c)$ with $f$ increasing and concave on
+$[0,1]$. Indeed write $c=1/\cosh t$ for $t\ge0$. The normalized
+squared singular values are $e^{\pm t}/(2\cosh t)$, hence
+\[
+      f(c)=2^{1/\alpha-1}c\cosh(\alpha t)^{1/\alpha}.
+\]
+It increases with $c$ since $\tanh(\alpha t)\le\tanh t$.
+For $z=\cosh t$ the second derivative of
+$g(z)=\cosh(\alpha t)^{1/\alpha}$ has the sign of
+\[
+              \sinh((1-2\alpha)t)-(1-2\alpha)\sinh t
+\]
+for $t>0$. In fact multiply the derivative of order two by
+$2\cosh^2(\alpha t)\sinh^3(t)/g(z)$ to get that expression.
+It is nonpositive by convexity of $\sinh$ on the positive
+half-line. The perspective $c\,g(1/c)$ is concave, and
+continuity supplies the endpoints.
+
+\paragraph{A bound that tensors on one side.}
+Let $X=\operatorname{diag}(x,y)$ with $x,y>0$.
+For a helper bra with entries $h=(h_0,h_1,h_2)$ in the occupied
+cell order, write
+\[
+ M_h=\frac1{\sqrt3}\begin{pmatrix}h_0&h_1\\h_2&0\end{pmatrix},
+ \qquad N_h=X^{-1/2}M_h,\qquad
+              L_r(X)=\chi_r(X^{-1/2}M).
+\]
+Take the tangent $A+Bc$ of $f$ at the value for $X^{-1/2}M$.
+Both coefficients are nonnegative by concavity and monotonicity.
+For any matrix $Y$ with two rows,
+\begin{align}
+ \chi_r(N_hY)&\le\Tr(Y^*Q_hY),\label{localq}\\
+ Q_h&=A N_h^*N_h+
+      \frac{B(|h_1|^2+|h_2|^2)}{6\sqrt{xy}}I_2.\nonumber
+\end{align}
+Indeed the second term in the tangent bound before estimation
+is $2B|\det N_h|\sqrt{\det(YY^*)}$. Apply
+$2\sqrt{\det(YY^*)}\le\Tr(YY^*)$ and
+$2|h_1h_2|\le |h_1|^2+|h_2|^2$.
+
+The inequality remains valid for arbitrary $Y$ of compatible
+size after replacing $N_h,Q_h$ by their respective tensor
+products over different bras. Here is why. Write
+$\|T\|_p=(\sum\sigma_i(T)^p)^{1/p}$ for positive $p$.
+For $p=2\alpha$ and $q=2/r$,
+\[
+                 \sup_{Y\ne0}\frac{\|TY\|_p}{\|Y\|_2}
+                          =\|T\|_q ,
+\]
+where the supremum allows square $Y$. This follows from
+Schatten H\"older, since $1/p=1/q+1/2$. For equality take the
+left singular directions of $Y$ to be the right ones of $T$
+and its singular values proportional to $\sigma_i(T)^{q/2}$.
+For completeness, H\"older for any positive exponents follows
+by applying exterior powers to a product to bound each initial
+product of singular values by the product of the corresponding
+initial products. Taking logs gives weak majorization, which
+bounds the sums after the increasing convex map $z\mapsto e^{pz}$.
+One can see this by summing positive parts above each level and
+integrating against $p^2e^{pz}\,dz$, including zero singular
+values by a limit. Scalar H\"older finishes the inequality.
+
+Apply the supremum formula to $T=N_h(Q_h+\eps I)^{-1/2}$.
+By \eqref{localq} its $q$-quantity is at most one.
+These quantities multiply on tensor products. Change variables
+back and let $\eps\downarrow0$ to prove the assertion, including
+singular $Q_h$.
+
+To sum over adaptive protocols, let $\Psi$ be the one-copy
+purification of the three-cell law,
+$\Psi_X=(X^{-1/2}\otimes I\otimes I)\Psi$ and
+$\Pi$ the helper projection onto the last two labels. Then
+\[
+  W_X=A\,\Tr_A|\Psi_X\rangle\langle\Psi_X|
+           +\frac B{6\sqrt{xy}} I_B\otimes\Pi
+\]
+is positive, has trace $L_r(X)$ by the tangent equality,
+and contracting its helper register against $h$ gives
+$Q_h^{\mathsf T}$. These identities follow by matrix
+multiplication. In particular the second trace term is
+$2B/(3\sqrt{xy})$.
+
+\begin{proof}[Proof of Theorem~\ref{oneway}]
+First take $X=I_2$. With Alice silent one may defer her
+operations to the terminal stage. Any earlier local operations
+can be carried out in their original order then, conditional
+on the recorded messages. They supply no classical input to
+the other parties before that stage. Refine the remaining
+systems at the helpers in local bases. Before the final
+terminal operations each output vector therefore has matrix
+$T=(\bigotimes M_{h_j})D^{\mathsf T}$ with $D$ Bob's branch
+operator, possibly rectangular, and $h_j$ the separate helper
+bras. Keep the records of any local refinements, allowing Bob
+to retain his local environment. The tensor bound shows
+\[
+ \chi_r(T)\le\Tr\bigl(\overline D(\bigotimes Q_{h_j})D^{\mathsf T}\bigr).
+\]
+Summing the right side gives $\Tr W_I^{\otimes m}=L_r^m$
+by completeness of the operators $D\otimes\bigotimes h_j$
+on Bob and the helpers. The transpose in the contraction
+identity is what gives this trace pairing.
+
+From an unnormalized terminal vector $T$, the success weight
+on rank $K$ is at most $\chi_r(T)/K^r$. Indeed the average
+sorted list of the refined terminal outputs majorizes the
+input list, using unnormalized lists of the same total mass.
+The sum of $\alpha$-powers decreases under majorization.
+A success weight $\pi$ contributes $\pi/K$ on each of the
+first $K$ coordinates of the average, giving the claim.
+Thus $P_K\le L_r^m/K^r$ in the restricted class.
+
+The coherent preparation of $M$ followed by a Schmidt type
+of entropy just above $R$ attains exponent $D(b_R\|a)$.
+For $R_0\le R<1$ one has $b_R(i)\propto a_i^{1/(1+r)}$
+for some $r\ge1$. The entropy of this tilted binary list
+increases continuously to one. Substitution gives
+$D(b_R\|a)=rR-\log L_r$. The upper bound on probability
+for every $r$ proves \eqref{oneexp}. The previously proved
+achievability at lower rates already uses independent helpers
+acting first.
+
+For unrestricted LOCC let $x+y=1$. Refining the discarded
+registers locally on each exact success is harmless since the
+target is pure. Let $D_A,D_B$ be the terminal maps. The final
+matrix is
+\[
+        D_A (X^{1/2})^{\otimes m}
+              \left(\bigotimes N_{h_j}\right)D_B^{\mathsf T}.
+\]
+It has $K$ singular values $\sqrt{\pi/K}$ for branch weight
+$\pi$. Its squared Schatten quantity at $2/(r+2)$ is therefore
+$\pi K^{r+1}$. H\"older and the tensor bound give
+\[
+  \pi K^{r+1}\le
+   \Tr(D_A X^{\otimes m}D_A^*)\,
+   \Tr\bigl(\overline{D_B}(\bigotimes Q_{h_j})D_B^{\mathsf T}\bigr).
+\]
+The right side is the weight of the same branch evaluated
+on the positive operator $X^{\otimes m}\otimes W_X^{\otimes m}$,
+with registers regrouped. Sum over successful branches and
+use completeness, with no restriction on the message order.
+This gives the finite bound
+\begin{equation}\label{feedbackbound}
+                     P_K\le L_r(X)^m/K^{r+1}.
+\end{equation}
+This uses only the product form of refined Kraus operators
+and completeness, so also holds for separable operations across
+the individual laboratories. In particular
+\[
+ E_{\rm all}(R)\ge
+ \sup_{\substack{r\ge1\\0<x<1}}
+      \bigl((r+1)R-\log L_r(\operatorname{diag}(x,1-x))\bigr).
+\]
+For $X=I_2/2$ one has $L_r(X)=2L_r$. Taking the supremum
+in \eqref{oneexp} proves \eqref{window}. As $R\uparrow1$
+the binary list tends to uniform, with divergence
+$\log(3/2)$ from $a$. The gap in \eqref{window} vanishes.
+At exactly $K=2^m$, Corollary~\ref{fullproduct} below gives
+$P_K=(2/3)^m$.
+
+For an explicit strict separation take $r=2$, $x=11/20$.
+The two squared singular values of $X^{-1/2}M$ have sum
+$580/297$ and product $400/891$. Hence $L=L_2(X)$ satisfies
+\[
+       (L-580/297)^3=27(400/891)L,\qquad L<1233/200 .
+\]
+Indeed cube the sum of the two cube roots. The ratio of the
+left side to $L$ increases for $L>580/297$ and direct rational
+substitution gives the strict bound. Since
+$(3699/1000)^{125}<2^{236}$, for $R\ge118/125$,
+\[
+           3R-\log L>R-\log(5/3).
+\]
+Use \eqref{feedbackbound} and the known fidelity exponent
+to finish.
+\end{proof}
+
+The gap between the bounds for unrestricted success above
+$R_0$ is at most $1-R$. We do not know whether the two
+terminal feedback classes give distinct exponents.
+For $R_0<R<118/125$ the strict comparison of unrestricted
+success with fidelity is also not established throughout.
+The singular-value method was prompted by a Claude Fable 5.2
+reading that bounded both terminal factors by their dimensions.
+The one-sided tensor inequality keeps one of the two terminal
+maps inside the trace pairing.
 
 \section{An exact test and three states with identical marginals}\label{tables}
 
@@ -730,7 +1040,7 @@ cannot succeed at all. The limiting squared fidelities are
 also distinct. This section proves these facts directly without
 the general rate formula.
 
-\subsection{The two finite optimizations}
+\subsection{One helper at finite dimension}
 
 Suppose the input is
 \[
@@ -823,7 +1133,8 @@ eigenvalue one. This proves equality, including when $K$
 exceeds a local dimension. The feasible set is compact.
 \end{proof}
 
-For a diagonal table the second optimization reduces to the
+For a table supported on a matching, the second optimization
+reduces to the
 pure-state distillation norm of Regula and coauthors
 \cite[Theorem 15 and Eq.~(59)]{rfwg}. In general row and
 column bounds are both needed. Deterministic success holds
@@ -885,9 +1196,9 @@ if and only if
 \[
                             C(p)=H(\lambda).
 \]
-Its squared Schmidt list must then be $\lambda$, and the
-equivalence remains valid after adjoining any bipartite pure
-state of the two terminals.
+Its squared Schmidt list must then be $\lambda$. In that
+case the same replacement works after adjoining any
+bipartite pure state of the two terminals.
 \end{theorem}
 \begin{proof}
 A rank-$r$ approximation to a coefficient matrix has squared
@@ -965,6 +1276,130 @@ Yet its $F_2$ is $5/6$ by Theorem~\ref{high} or
 \eqref{hellinger}, while the pure pair gives
 $1/2+\sqrt2/3$. Thus knowing every exact Bell success
 probability need not suffice to simulate the resource.
+
+\paragraph{An auxiliary pair cannot create universality.}
+The preceding tensor argument starts with an attainable
+$\lambda$. We now prove a stronger converse. Even if a
+\emph{different} universal list is allowed for the augmented
+resource, its existence implies that the original resource
+already had a universal list. The pair is independent and can be consumed. No return of a
+catalyst is required. The argument below grew out of a
+GPT-6.3 Astra reading.
+
+Use optimal prices and a matching mixture from
+Theorem~\ref{main}. For $u>0$ let $G_u$ consist of the occupied
+edges with $\ell_e\ge u$. Write $\nu(G_u)$ for its maximum
+matching size.
+\begin{proposition}\label{aux}
+The following are equivalent.
+\begin{enumerate}
+\item Some bipartite pure auxiliary pair makes the augmented
+resource admit a universal pure representative.
+\item The original resource admits such a representative.
+\item At every distinct positive occupied price sum $u$,
+\begin{equation}\label{covers}
+                 \nu(G_u)=\sum_{e\in G_u} p_e/\ell_e .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The second implies the first, even with a trivial auxiliary.
+The right side in \eqref{covers} is the average count of
+edges from $G_u$ in a random matching of our mixture. If the
+third condition holds every positive-weight matching reaches
+that maximum at each threshold. Their sorted probability lists
+are therefore identical, say $\eta$. At each positive breakpoint
+$k$ of $\eta$, the subgraph $G_{\eta_k}$ has a vertex cover of
+size $k$ by the bipartite matching theorem. Indeed a maximum
+matching and a minimum vertex cover have the same size by
+the unit-capacity source and sink arcs of the bipartite flow
+network with unbounded middle capacities. Integrality follows
+as in the proof of \eqref{flow}. This cover captures at least
+the first $k$ entries of $\eta$ in total mass, by averaging
+over the matchings. The converse in Theorem~\ref{tails} gives
+the reverse inequality for $L(k)$. Between breakpoints use
+concavity of $L$. Hence $\eta=\lambda$, proving the second
+condition.
+
+Suppose now that the first condition holds with auxiliary list
+$\tau$ and universal output list $\xi$. Discard zero entries.
+The greatest collaboration entropy with the auxiliary pair
+is $C(p)+H(\tau)$. The lower bound uses the pair unchanged.
+For the upper bound supply the pair using an independent
+diagonal table on a matching with probabilities $\tau$ and
+an extra helper, then apply Corollary~\ref{collab}. The extra
+helper can erase the labels deterministically up to correctable
+phases. Apply strict concavity and majorization as in
+Theorem~\ref{tails} to the original optimal matching ensemble
+tensored with this pair. Every sorted product list must equal
+$\xi$. It follows that the original sorted lists all coincide,
+say with $\eta$. Indeed their positive integer power sums
+agree after cancellation of the strictly positive power sums
+of $\tau$. These determine a finite multiset by Newton's
+identities after zero padding. Thus $\xi$ is the sorted list
+of $\eta\otimes\tau$.
+
+If the third condition fails take the first breakpoint $k$ of
+$\eta$, in increasing order of index, at which
+$G_{\eta_k}$ has a matching larger than $k$. Such a breakpoint
+exists since every occupied edge occurs in a used matching.
+Include the last positive index among the breakpoints.
+Start with the $k$ highest edges of one used matching. Augment
+them to $k+1$ edges in $G_{\eta_k}$ along an alternating path,
+which exists by taking the symmetric difference with a larger
+matching. This preserves all previously matched vertices.
+Call the resulting matching $N$.
+
+For each earlier breakpoint $h$ there is an $h$-vertex cover
+of $G_{\eta_h}$. Every used matching saturates it on exactly
+$h$ high edges, each incident to only one cover vertex.
+Every occupied edge incident to this cover must therefore be
+such a high edge and cannot hit two cover vertices, since it
+occurs in some used matching. Thus $N$ still has exactly $h$
+edges in $G_{\eta_h}$.
+
+Let $t=\eta_k\max_j\tau_j$ and let $r$ count the entries
+of $\eta\otimes\tau$ at least $t$. For each $j$ the number
+of entries of $\eta$ at least $t/\tau_j$ is zero, an earlier
+breakpoint or $k$, with the last case occurring at least once.
+Every occupied price sum is an entry of $\eta$ because every
+occupied edge occurs in a used matching. Thus thresholds between
+successive distinct entries give the same counts as at the
+next larger entry. No occupied price sum exceeds $\eta_1$.
+The list $(\ell_e\tau_j)_{e\in N,j}$ therefore has strictly more
+than $r$ entries at least $t$.
+
+For each edge $e$ of $N$ choose one used matching containing it.
+From its unnormalized squared masses transfer $\eps\ell_e$
+on that edge to a single new matching component on $N$.
+This is done before tensoring with the auxiliary pair.
+Renormalize probabilities and branch lists by their new
+masses and use uniform signs in each component. The mean
+diagonal is unchanged and the off-diagonal entries still
+cancel. This is a legitimate helper ensemble.
+
+In every old component, for small enough $\eps>0$, membership
+in the largest $r$ entries after tensoring is unchanged. The
+original list included all entries at least the threshold
+and there is a strict gap to any remaining entry. The old
+components thus lose in their expected top-$r$ sum exactly
+$\eps$ times the sum of \emph{all} entries of the new list
+at least $t$. The new component restores only $\eps$ times
+the largest $r$ entries of that list. This strictly decreases
+the expected top-$r$ sum below that of $\xi$, contradicting
+the ensemble criterion. This proves the third condition.
+\end{proof}
+
+Equality of the used spectra alone is insufficient. Take row
+and column prices $(10,3,6,1)/40$ and $(10,6,1,3)/40$.
+Multiply their sums entry by entry with the equally weighted
+mixture of the identity and the permutation $0\mapsto0$,
+$1\mapsto2$, $2\mapsto3$, $3\mapsto1$. Both sorted lists
+are $(20,9,7,4)/40$, but the edges $(0,0),(1,1),(2,3)$ give
+three entries at least $9/40$ where the mixture uses only two.
+Thus \eqref{covers} fails. With $\tau=(3/5,2/5)$ the above
+transfer reduces the expected top-three sum from $127/200$
+by $27\eps/200$ for small $\eps$.
 
 \subsection{The same three local density matrices}\label{examples}
 
@@ -1695,6 +2130,15 @@ For $h_{ij}=\alpha_i+\beta_j>0$ on the edges,
 by $\sqrt r\le hr+1/(4h)$. Floating point only proposes a
 candidate. The interval checks use rational arithmetic.
 
+The script also checks the rational inequalities following
+\eqref{feedbackbound}. In an optional NumPy test,
+\texttt{python tools/test\_assistance.py} checks 450 products
+of one to three matrices, including complex bras and singular
+inputs. It verifies the transpose in the contraction, the
+one-sided quadratic estimate and the additional terminal
+factor. The proof of Theorem~\ref{oneway} is independent of
+these finite checks.
+
 Lean additionally checks a flow statement on all positive
 tensor powers in \texttt{EdgeLaw.contrast}. For $k=2,4$ the
 largest feasible fractions are $2^{-n},0$. For $k=0$ the
@@ -1728,8 +2172,10 @@ pure inputs, including noncommuting marginal observables.
 \begin{thebibliography}{99}
 \bibitem{div} D. P. DiVincenzo, C. A. Fuchs, H. Mabuchi,
 J. A. Smolin, A. Thapliyal and A. Uhlmann,
-\href{https://arxiv.org/abs/quant-ph/9803033}{Entanglement of Assistance},
-arXiv:quant-ph/9803033 (1998).
+\href{https://doi.org/10.1007/3-540-49208-9_21}{Entanglement of Assistance},
+Quantum Computing and Quantum Communications, Lecture Notes in
+Computer Science 1509 (1999), 247--257. Equation numbers refer to
+the \href{https://arxiv.org/abs/quant-ph/9803033}{1998 preprint}.
 \bibitem{svw} J. A. Smolin, F. Verstraete and A. Winter,
 \href{https://doi.org/10.1103/PhysRevA.72.052317}{Entanglement of assistance and multipartite state distillation},
 Phys. Rev. A 72 (2005), 052317.
@@ -1743,8 +2189,8 @@ Combinatorica 10 (1990), 27--40.
 \href{https://doi.org/10.1103/PhysRevLett.83.436}{Conditions for a class of entanglement transformations},
 Phys. Rev. Lett. 83 (1999), 436--439.
 \bibitem{gs} G. Gour and R. W. Spekkens,
-\href{https://arxiv.org/abs/quant-ph/0512139}{Entanglement of Assistance is not a bipartite measure nor a tripartite monotone},
-arXiv:quant-ph/0512139 (2005).
+\href{https://doi.org/10.1103/PhysRevA.73.062331}{Entanglement of assistance is not a bipartite measure nor a tripartite monotone},
+Phys. Rev. A 73 (2006), 062331.
 \bibitem{bd} F. Buscemi and N. Datta,
 \href{https://arxiv.org/abs/1009.4464}{General theory of environment-assisted entanglement distillation},
 arXiv:1009.4464 (2010).
@@ -1755,6 +2201,6 @@ Canad. J. Math. 8 (1956), 399--404.
 \href{https://arxiv.org/abs/1906.01648}{One-shot entanglement distillation beyond local operations and classical communication},
 arXiv:1906.01648 (2019).
 \bibitem{jp} D. Jonathan and M. B. Plenio,
-\href{https://arxiv.org/abs/quant-ph/9903054}{Minimal conditions for local pure-state entanglement manipulation},
-arXiv:quant-ph/9903054 (1999).
+\href{https://doi.org/10.1103/PhysRevLett.83.1455}{Minimal Conditions for Local Pure-State Entanglement Manipulation},
+Phys. Rev. Lett. 83 (1999), 1455--1458.
 \end{thebibliography}
