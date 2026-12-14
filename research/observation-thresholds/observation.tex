@@ -192,7 +192,8 @@ reliable decisions and access to a longer record. For the stationary
 example and its test of time reversal see Section~\ref{time}.
 Section~\ref{coherent} identifies a regime where even unknown quantum
 bases have the same leading sample threshold as anonymous labels.
-Section~\ref{geometry} resolves a difference inside the transition window.
+Section~\ref{geometry} resolves a difference inside the transition
+window and quantifies the effect of supplying selected local axes.
 
 \subsection{Ranks and successful branches}
 
@@ -4510,17 +4511,17 @@ stationary one-step records with readable anonymous names at error
 $1/3$ under each direction. We obtain the bounds
 \[
   N_X\le4\,500,\qquad
-  N_Y\ge456\,110\,584\,685,\qquad
-  N_Y/N_X\ge101\,357\,907 .
+  N_Y\ge485\,023\,466\,611,\qquad
+  N_Y/N_X\ge107\,782\,992 .
 \]
 These are bounds on the optimal tests, not fitted sample counts.
 We use a written argument and a finite rational sum for the easy
 side. The upper bound on $N_X$ is not asserted for the unknown
 Haar experiment.
 
-For $9\le d\le57$ in the family we prove
+For $21\le d\le57$ in the family put $z_0=4307/10000$. We prove
 \begin{equation}\label{finitebridge}
- N_Y\ge\left\lceil\frac{157d}{450\epsilon^2}-2d\right\rceil,
+ N_Y\ge\left\lceil 2d\big((z_0/\epsilon)^2-1\big)\right\rceil,
                        \qquad N_X\le100d .
 \end{equation}
 First consider Y in the aligned names used in the lower bound.
@@ -4543,13 +4544,27 @@ Since $\pi B_j/2=\int_0^{\pi/2}\cos^{2j}t\,\dd t
 \le\int_0^\infty e^{-j t^2}\,\dd t$, we have
 $(2l+1)B_l=2(l+1)B_{l+1}\le\sqrt{4(l+1)/\pi}$.
 Here the integral identity follows by integration by parts and the
-bound from $\tan t\ge t$. Thus $U_j(x)\le x\sqrt{2(j+1)/\pi}$,
-including $j=0$. Jensen now requires
+bound from $\tan t\ge t$. Retain the factor $(1-x^2)^l\le e^{-l x^2}$. With $\Phi$ the
+standard normal distribution function, integration gives
 \[
-    \tfrac13\le \E U_R(\epsilon)
-          \le\epsilon\sqrt{2(N_Y/(2d)+1)/\pi}.
+  U_j(\epsilon)\le e^{\epsilon^2}
+       \big[2\Phi(\epsilon\sqrt{j+1})-1\big].
 \]
-Use $\pi>157/50$ for the stated rational lower bound.
+Indeed for $j=2l+1$ insert
+$e^{-l x^2}=e^{x^2}e^{-(j+1)x^2/2}$ in the integral. The even
+case follows by the tie identity and monotonicity of the right side,
+including the trivial $j=0$ case. This bound is concave in $j$, so
+at $N$ samples replace $j$ by $\E R=N/(2d)$ for an upper bound
+on distance. If $\epsilon\sqrt{N/(2d)+1}\le z_0$ it is at most
+\[
+    \frac{\sqrt{2/\pi}}{1-\epsilon^2}
+            \left(z_0-z_0^3/6+z_0^5/40\right)<\tfrac13.
+\]
+Use the quadratic upper bound on $e^{-t}$ for $t\ge0$ in the normal
+integral, $\pi>6283/2000$ and $\epsilon\le1/250$ in this range.
+The final strict inequality is rational after squaring. Two errors
+at most $1/3$ require distance at least $1/3$, proving the lower
+bound in \eqref{finitebridge}.
 
 For X use \emph{both} directions of the observed transitions,
 ignoring holds in the support graph. Set $N=100d$. Reconstruct
@@ -4591,7 +4606,7 @@ This is an upper bound on the error since it counts all larger
 crossing counts as failures. The probability of any wrong majority
 is at most $m e(1/2)+q e(1/3)$. Direct rational arithmetic in
 \texttt{check.py} verifies $B+m e(1/2)+q e(1/3)<329/1000$
-at each of $d=9,15,\ldots,57$. The script also compares these truncated majority sums to
+at each of $d=21,27,\ldots,57$. The script also compares these truncated majority sums to
 the full error computed from the coefficients of
 $[p_-+(1-p_--p_+)z+p_+z^2]^N$ for
 $p_\pm=(1\pm x)/(4d)$, with the exponent shifted by $N$.
@@ -5421,9 +5436,9 @@ change the answer inside its smaller transition window. The
 readable-label observer does not experience the same change.
 
 Fix $d=4q+3$ and bias all $d-2=4q+1$ inner columns. There are $2q$
-weak columns of strength $\lambda=d^{-100}$, with strength $1/2$
-elsewhere. The large power is a convenient sufficient condition for
-the uniform estimates below. Consider two placements, for $0\le j<q$:
+weak columns of strength $\lambda=\lambda_d>0$ and strength $1/2$
+elsewhere. Assume $d\lambda^2(\log d)^2\to0$. For example one can
+take $\lambda=1/d$. Consider two placements, for $0\le j<q$:
 \begin{align*}
  \text{separated:}\quad &4j+2,\ 4j+4,\\
  \text{paired:}\quad &4j+2,\ 4j+3 .
@@ -5474,128 +5489,167 @@ for the two expressions are
 \end{align*}
 \end{theorem}
 
-The sample count here is very large. The new comparison is about a
-shift in the location of the transition. The two locations have ratio
-tending to one. The polynomially small imbalance is part of the
-hypotheses and we do not claim these formulas for fixed strength.
+For $\lambda=1/d$ the sample order in this comparison is $d^3\log d$. The locations of the transitions differ while their ratio tends
+to one. A small imbalance is part of the hypotheses and we do not
+claim these formulas for fixed strength.
 
-\subsection{A two-way normal approximation}\label{normalapprox}
 
-A fixed number of isolated weak signs suggests a Gaussian test by
-the ordinary central limit theorem. To compare $q$ adjacent pairs
-we need errors small enough after summing over the pairs, and we must
-bound every collective quantum test. This is a local asymptotic
-normality question, compare \cite{kahn}. We prove the particular
-two-way estimate needed here directly at the maximally mixed state.
 
-Use either one or three pairwise anticommuting Pauli products $T_j$
-on two qubits, orthonormal in normalized trace, all traceless.
-For $x$ a unit vector in the corresponding real space, or $x=0$,
-write $T_x=\sum x_j T_j$. For unit $x$ this is a Hermitian involution.
-The state of one observation is $(\Id+\lambda T_x)/4$.
+\subsection{Two classical comparisons for nearly uniform qubits}\label{normalapprox}
+
+A fixed number of isolated weak signs suggests a Gaussian test by the
+central limit theorem. We need to compare errors of order $1/q$
+and rule out improvements by \emph{arbitrary} collective measurements.
+Ordinary convergence in distribution would not be enough. We use
+the spin decomposition of a qubit power \cite{bagan} to place its
+decision error between two classical experiments. For the broader
+local asymptotic normality question compare \cite{kahn}.
+
+In this section we use the following quantitative
+comparison of probability measures $P,Q$ on the same space.
+For every measurable event $A$,
+\begin{equation}\label{relativecontrol}
+           |P(A)-Q(A)|\le \eta_d Q(A)+\xi_d/d ,
+          \qquad \eta_d,\xi_d\longrightarrow0 .
+\end{equation}
+All errors will be uniform over the displayed parameters.
+The same comparison holds for tests in $[0,1]$ by integrating level
+sets. It passes to common randomizations and mixtures, and to any
+\emph{bounded} number of independent factors by successive integration.
+We will apply it to one sign or pair at a time. Two identity-covariance
+normals in fixed dimension whose means differ by $o(1/\sqrt{\log d})$
+satisfy this comparison: their density ratio is $1+o(1)$ on a ball
+of radius $C\sqrt{\log d}$ around one mean, and both tails outside it
+are $o(1/d)$ for large enough $C$.
 
 \begin{lemma}\label{twoWay}
-Suppose $\lambda=d^{-100}$ and $|N\lambda^2-c|\le d^{-10}$,
-$1\le c\le3\log d$. The experiment of $N$ such two-qubit systems
-and the classical normal experiment with mean $\sqrt c\,x$ and
-identity covariance each simulate the other with error $o(1/d)$,
-uniformly in $x$ and $c$. Here simulation means a measurement or
-a state preparation independent of $x$, with error in total
-variation or trace distance, respectively.
+Let $N\ge d$ and $\rho_v=(\Id+v\cdot\sigma)/2$ for a real
+three-vector with $|v|\log d=o(1)$, uniformly in the chosen family.
+There are two classical distributions $P_{N,v},Q_{N,v}$ on
+$\mathbb R^3$, with the following properties:
+\begin{enumerate}
+\item one measurement independent of $v$ on $\rho_v^{\otimes N}$
+has law $P_{N,v}$,
+\item one state preparation independent of $v$ takes input law
+$Q_{N,v}$ to $\rho_v^{\otimes N}$ exactly,
+\item both distributions satisfy \eqref{relativecontrol} relative
+to $\mathcal N(\sqrt N v,\Id)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Use blocks of $b=d^{24}$ and noise width $h=d^{-6}$ in the
-measurement of Lemma~\ref{paulimeasure}, restricted to the indicated
-observables. Let $M=\lfloor N/b\rfloor$, $n=bM$ and $a=\sqrt n\lambda$.
-The discarded systems can be restored in the uniform state with
-trace distance cost at most $b\lambda$ by telescoping. We have
-$|a^2-c|\le2d^{-10}$ and $M\ge d^{176}/2$ for large $d$.
-
-Write $Y$ for the unbiased block output there multiplied by $\sqrt b$.
-Its mean is $\sqrt b\lambda x$. Its covariance at $x=0$ is
-$\Id+O(d^{-12})$, since $h^2=d^{-12}$ and $1/(bh^2)=d^{-12}$.
-This bound persists at unit $x$. Indeed the density on a block has
-eigenvalues relative to the uniform state between
-$(1-\lambda)^b$ and $(1+\lambda)^b$. Thus every nonnegative outcome
-statistic has its mean changed by relative $O(b\lambda)$ at most.
-Apply this to squared linear functionals and subtract the mean square.
-In this fixed real dimension, $\E\|Y\|^3=O(b^{3/2})$, also with a
-weight $\exp(\|Y\|/\sqrt b)$. This follows by the same conditional
-Gaussian bound as in Lemma~\ref{paulimeasure}, since the means of raw
-outcomes are bounded by $\sqrt b$ and all the correcting factors
-$q_c$ there are bounded below by $1/2$.
-
-Let $Z$ be the sum of the $M$ independent outputs divided by $\sqrt M$,
-plus an independent normal of covariance $d^{-10}\Id$. Write $\mu_x$
-for its law. We record two consequences:
-\begin{align}
-  \|\mu_x-\mathcal N(a x,\Id)\|_{\rm TV}&=O(d^{-10}),\label{gausstv}\\
-  \log\E_{\mu_x}e^{v\cdot Z}
-       &=a v\cdot x+\|v\|^2/2+O(d^{-10}\log d)
-                     \qquad(\|v\|\le2a).\label{gaussmgf}
-\end{align}
-For the first, convolve any bounded test of absolute value at most
-one with the added Gaussian. Its third derivative has norm at most
-$C d^{15}$ by differentiating the density and integrating the
-absolute values. Replace the blocks one at a time by normals with
-identical first and second moments. Taylor through order two gives
-a total error at most $C d^{15} b^{3/2}/\sqrt M=O(d^{-37})$.
-The resulting normal has covariance $\Id+O(d^{-10})$. Integrating
-the absolute derivative of the normal density along the line of
-covariances gives $O(d^{-10})$ further error in fixed dimension.
-For the second, expand the centered one-block exponential at
-$v/\sqrt M$ to order two and take logs. The displayed weighted
-moment gives a total third-order error
-$O(b^{3/2}\|v\|^3/\sqrt M)$. The covariance perturbation and
-added noise give the stated error. This proves the measurement
-direction, also replacing $a$ by $\sqrt c$ by the normal translation
-bound.
-
-\paragraph{Reversing the measurement.}
-Use normalized trace $\tau$ on the $n$ systems, and write $\mathcal E$
-for the operator-valued measure giving $Z$, so $\mu_0=\tau\mathcal E$.
-For unit $x$ the likelihood operator relative to the uniform input is
-$R_x=(\Id+\lambda T_x)^{\otimes n}$. Set
+\textit{Exact distributions.}
+Write $r=|v|$, let $j=N,N-2,\ldots$ down to zero or one and put
+$k=(N-j)/2$. Here $j$ denotes \emph{twice} the usual spin.
+The Schur--Weyl blocks of $\rho_v^{\otimes N}$ are
 \[
-     g_x(z)=e^{a x\cdot z-a^2/2},\qquad
-     Q_x=\int g_x(z)\,\mathcal E(\dd z).
+  \Id_{m_j}\otimes(\det\rho_v)^k\operatorname{Sym}^{j}(\rho_v),
+            \qquad
+       m_j=\binom Nk\frac{j+1}{N-k+1} .
 \]
-Since $\int (g_x\Id-Q_x)\mathcal E(\dd z)(g_x\Id-Q_x)$ is positive,
-\[
- \tau(Q_x^2)\le\E_{\mu_0}g_x^2,\quad
- \tau(R_x Q_x)=\E_{\mu_x}g_x,\quad
- \tau(R_x^2)=(1+\lambda^2)^n\le e^{a^2}.
-\]
-Both scalar expectations on the right in the first two relations
-are $e^{a^2}(1+O(d^{-10}\log d))$ by \eqref{gaussmgf}. Thus
-$\tau|R_x-Q_x|\le\sqrt{\tau((R_x-Q_x)^2)}=
-O(e^{a^2/2}d^{-5}\sqrt{\log d})=o(1/d)$.
+This is the two-row decomposition, also equations (2.10)--(2.13)
+in \cite{bagan} with the indicated spin convention. Each two-box
+column supplies a determinant and the multiplicity is
+$\binom Nk-\binom N{k-1}$, the difference of adjacent weight
+multiplicities.
 
-On observing $z$ prepare the density
-$\mathcal E(z)/\tr\mathcal E(z)$, using the measurement density
-with respect to Lebesgue measure. The added normal gives a strictly
-positive scalar density. Input measure $g_x\mu_0$ would yield
-$Q_x/4^n$. Replace this unnormalized measure by the actual normal
-law of mean $a x$ and identity covariance, equal to $g_x$ times
-the standard normal law $\nu$. The integrated absolute error is
+Let $z$ be a unit qubit with Bloch direction $\omega\in S^2$.
+Use uniform probability measure on the sphere and put
+$w=v\cdot\omega$. On reading the block, measure the symmetric
+factor with density $(j+1)(zz^*)^{\otimes j}$. The joint density
+at $(j,\omega)$ is
 \[
-   \int g_x\,|\dd\mu_0-\dd\nu|
-       \le \Big(\int g_x^2\,\dd(\mu_0+\nu)\Big)^{1/2}
-                        \big(2\|\mu_0-\nu\|_{\rm TV}\big)^{1/2}
-       =O(e^{a^2/2}d^{-5})
+    P: \qquad B_j(1-r^2)^k(1+w)^j,\qquad
+       B_j=2^{-N}\binom Nk\frac{(j+1)^2}{N-k+1}.
 \]
-by \eqref{gausstv} and \eqref{gaussmgf}. Both errors are small enough
-since $e^{a^2}\le 2d^3$. For $x=0$ simply use $g_0=1$, and in all
-cases the small translation to $\sqrt c\,x$ costs $O(d^{-10})$.
-This proves the reverse simulation.
+For the opposite comparison prepare the uniform multiplicity
+register and $(zz^*)^{\otimes j}$ in block $j$, using joint density
+\[
+    Q: \qquad B_j(1-r^2)^{k+j+1}(1-w)^{-j-2}.
+\]
+Indeed for an invertible positive qubit density $\rho$,
+\[
+   \operatorname{Sym}^{j}(\rho)=
+        \frac{j+1}{\det\rho}\int
+          \frac{(zz^*)^{\otimes j}}{(z^*\rho^{-1}z)^{j+2}}\,\dd\omega .
+\]
+To see this take a standard circular complex Gaussian of covariance
+$\rho$ and integrate its rank-one projector power before normalizing
+the vector. The expectation is $j!\operatorname{Sym}^{j}(\rho)$
+on the symmetric space, by the isotropic moment formula followed by
+$\sqrt\rho$ on each factor. In polar coordinates the squared radius
+integration gives $(j+1)!/(z^*\rho^{-1}z)^{j+2}$ besides the determinant
+factor. Use $z^*\rho_v^{-1}z=2(1-w)/(1-r^2)$.
+This proves the preparation statement, including normalization.
+
+Spread each radial index uniformly in volume on the shell
+\[
+      (j-1)_+/\sqrt N\ \le |y| < (j+1)/\sqrt N ,
+         \qquad y/|y|=\omega .
+\]
+That is, conditional on $j,\omega$ sample the radius with density
+proportional to its square. The shells determine $j$ except on null
+boundaries. This gives the two asserted laws on $\mathbb R^3$.
+
+\paragraph{Uniform relative error.}
+Write $s=j/N$ and
+\[
+ I(s)=\tfrac12\big[(1+s)\log(1+s)+(1-s)\log(1-s)\big],\qquad
+ D(s,r)=I(s)-I(r)-I'(r)(s-r)
+\]
+with continuity at one. For $1\le j\le N/2$, Stirling's formula
+and the shell volume give
+\[
+ \frac{B_j}{\operatorname{vol}(\text{shell }j)}
+    =\frac{e^{-NI(s)}(1+O(1/j+1/N))}
+                 {(2\pi)^{3/2}(1+s)\sqrt{1-s^2}} .
+\]
+The bound from above by an absolute multiple of $e^{-NI(s)}$
+also holds at $j=0$. Combine the exponential with the factors
+in the two densities. The resulting exponents are
+\[
+  -N D(s,r)-Ns\log\frac{1+r}{1+w},\qquad
+  -N D(s,r)-Ns\log\frac{1-w}{1-r},
+\]
+respectively, with an additional factor $(1-r^2)/(1-w)^2$
+in the second density. This uses $I'(r)=\operatorname{artanh}r$.
+
+Both exponents are at most $-N|s\omega-v|^2/4$, since
+$I''(u)=1/(1-u^2)\ge1$ and each angular logarithm is at least
+$(r-w)/2$. For $j>N/2$ use
+$2^{-N}\binom Nk\le e^{-NI(s)}$ and the same exponents. The total
+mass there is at most a polynomial in $N$ times $e^{-\Omega(N)}$.
+On the other shells the point $\sqrt N s\omega$ differs from $y$
+by at most $1/\sqrt N$. The density is consequently bounded by
+$C_1 e^{-c_1|y-\sqrt N v|^2}$. The tails outside
+$|y-\sqrt N v|\le C_2\sqrt{\log d}$ have mass $o(1/d)$ for
+large $C_2$. Discard also $j<d^{1/10}$, of mass
+$O(d^{3/10}N^{-3/2})=o(1/d)$ by the volume bound. Both estimates
+hold for the comparison normal too, using the corresponding ball
+at the origin in the second estimate.
+
+In the remaining region $s\le r+O(\sqrt{\log d/N})$, so
+$s+r=o(1/\log d)$. Taylor's theorem gives
+$D(s,r)=\tfrac12(s-r)^2(1+O((s+r)^2))$ and the angular logarithms
+are $(r-w)(1+O(r))$. Since
+$N((s-r)^2+2s(r-w))=O(\log d)$, the exponents now both equal
+$-|y-\sqrt N v|^2/2+o(1)$, including the radial rounding.
+All remaining prefactors relative to the normal density tend to one
+uniformly. This proves \eqref{relativecontrol}.
 \end{proof}
 
 
 \subsection{The profile of a shared unknown axis}
 
 \begin{proof}[Proof of Theorem~\ref{spacing}]
-\textit{Revealing part of the frame.}
+It suffices first to treat $\log d\le c\le3\log d$.
+At $c=\log d$ both powers on the right tend to zero by the tail
+estimates below. Since both testing distances are nondecreasing
+in the sample count, the smaller values of $c$ then follow too
+(the same tails, or the two normal decision experiments below,
+give monotonicity of the powers).
+
+\paragraph{Revealing part of the frame.}
 As before randomize the effective signs of the inner columns by
 independent track swaps, fixing the attachments. This preserves
 the twirled input under each hypothesis. Under the equal prior the
@@ -5621,29 +5675,50 @@ anonymous readable labels use this same informed experiment without
 any of the continuous rotations.
 
 Except with probability $o(1)$ every inner column receives a count
-$N$ with $|N\lambda^2-c|\le d^{-10}$. Indeed the marginal count is
-binomial with mean $t/(d-1)$ and the variance after scaling by
-$\lambda^2$ is at most $c\lambda^2$. Apply Chebyshev and a union
-bound. This event also holds after removing $O(d^{153})$ samples
-or losing a relative $O(d^{-100})$ in any of the column probabilities.
-Conditional on the counts we may use the product experiments in
-Lemma~\ref{twoWay} on the weak columns. Replacing all of them costs
-$o(1)$ by telescoping in either direction, uniformly in the latent
-signs and axes. The order of the column labels carries no information
-given the counts.
+$N$ with $N\lambda^2=c+o(1)$ uniformly. Indeed a binomial variable
+of mean $\mu=t/(d-1)$ lies within $O(\sqrt{\mu\log d})$ of its
+mean simultaneously for all the columns, by a binomial tail and union
+bound. After multiplication by $\lambda^2$ the error is $O(\lambda
+\sqrt{c\log d})=o(1)$. The same conclusion holds after removing
+$o(d/\lambda^2)$ samples and changing any column probability by a
+relative $o(1/\log d)$. The order of the column labels carries no
+further information given their counts.
 
-\paragraph{One and two crossings.}
-For a weak column with known axes we have a single Pauli product,
-with its mean equal to the sign times $\lambda$. Its normalized
-Gaussian experiment is a scalar with mean $\pm\sqrt c$ and variance
-one, of distance $U(c)$. This applies also to the classical coins:
-the commuting diagonal state in the known axes and the two readable
-bits simulate each other.
+\paragraph{One and two crossings in the informed experiment.}
+For a weak column with known axes the conditional state is diagonal
+and equivalent to a single coin of mean $\pm\lambda$ besides a
+fair bit. The coin is also equivalent to a qubit diagonal along a
+known axis. By Lemma~\ref{twoWay} its $N$-sample optimal testing
+error equals the scalar normal sign error, up to a relative $o(1)$
+and additive $o(1/d)$. Indeed the measurement gives an achievable
+decision, while the classical preparation law can simulate any
+quantum test. Both laws satisfy \eqref{relativecontrol} relative
+to the normal experiment of means $\pm\sqrt c$ along one axis
+and identity covariance. We used
+$|\lambda\sqrt N-\sqrt c|\sqrt{\log d}=o(1)$ here. Indeed $N\lambda^2=c+o(1)$ and $c\ge\log d$ suffice for this
+statement, including the later pilot cost. Denote the normal
+error by $p_1=(1-U(c))/2$.
 
-In a shared layer let $x$ be the direction of the rotated third
-Pauli axis, uniform on the real unit sphere in dimension three.
-Each incident column uses three Pauli products, with the outer qubit
-on its known third axis and the inner qubit measured in three axes.
+For a shared layer let $x$ be its rotated third axis, uniform on
+the real unit sphere. On either incident weak column one may first
+read the outer qubit on its known axis: the state is already
+diagonal there. Its fair outcomes $+$ and $-$ leave qubits of
+Bloch vectors $\pm\theta_i\lambda x$, respectively. Given their
+counts $N_+,N_-$, apply the classical preparation comparison in
+Lemma~\ref{twoWay} separately to the two groups. Their counts are
+both at least $d$ except with probability $o(1/d)$, since
+$\lambda^2 d(\log d)^2\to0$. In the corresponding normal experiment
+the two vectors $Z_\pm$ have means
+$\pm\sqrt{N_\pm}\theta_i\lambda x$. The combination
+$(\sqrt{N_+}Z_+-\sqrt{N_-}Z_-)/\sqrt N$ has mean
+$\sqrt N\theta_i\lambda x$, and the orthogonal combination is
+independent pure noise. Thus the informed quantum error for the
+product sign of one pair is bounded below by the optimal error in
+the following normal experiment, up to the relative and additive
+errors of \eqref{relativecontrol}. Only four independent groups of
+qubits enter this comparison. Integrating over the common unknown
+axis is legitimate by uniformity.
+
 Absorb the first sign into $x$. Given the product sign $\theta$ of
 the two columns, the two Gaussian means are
 $\sqrt c\,x,\theta\sqrt c\,x$ with independent identity covariance
@@ -5674,87 +5749,126 @@ by the three symmetric and one alternating dimensions. The
 outer Pauli factors have absolute value one. This is a local
 two-edge experiment with the indicated side information.
 
-The distance for the parity of independent equally likely binary
-experiments multiplies by the posterior argument of
-Section~\ref{transition}. Thus we have the stated upper bounds on
-all distances. Revealing the strong signs only fixes the overall
-sign convention for the product decision.
+Write $p_2=(1-V(c))/2$. Conditional on the column counts and revealed
+strong signs, the weak signs are independent under the prior. Pair
+products are independent uniform as well, each with its own
+independent shared axis. For independent binary quantum experiments
+the distance for their parity is the product of their distances:
+subtract the two mixtures of product states for the two parities
+and obtain $2^{1-k}\bigotimes_{i=1}^k(\rho_i^+-\rho_i^-)$ for
+$k$ factors. Trace norms multiply. This step allows arbitrary joint
+measurements, including across pairs.
 
-\paragraph{Achieving the bounds.}
-For readable labels the support is recovered with probability
-$1-o(1)$, as every positive entry has weight at least $1/(4E)$.
-The support identifies the layers as in Section~\ref{coherentlaw}.
-Use arbitrary track names on the unfixed layers. The sign of the
-product of the empirical majorities does not depend on these choices.
-The strong signs are then correct in these conventions except with
-probability $o(1)$ by Hoeffding, and the scalar decisions have
-the stated limiting bias. Equivalently compare to this rule in
-the true names, charging the support failure separately.
+The per-factor lower bounds on error are $p_j(1-o(1))-o(1/d)$,
+$j=1,2$ as appropriate. For $k=2q$ or $q$ they imply the upper
+distance bounds $(1-2p_j)^k+o(1)$. Indeed if $k p_j$ stays bounded
+one may telescope the per-factor differences in the bounds. If
+$k p_j$ diverges both the product upper bound and the target vanish
+by $1-x\le e^{-x}$. Passing to subsequences covers arbitrary $c$
+in the stated range. The same argument applies to two-sided
+approximations of the per-factor errors. This is why a relative error
+estimate on only a bounded number of normal variables suffices.
 
-For the Haar test take a pilot of $\lceil d^{153}\rceil$ pure
-samples. Fit the nominal table with every weak strength set to zero
-and every strong sign positive. The reverse nominal table is equivalent
-to it: any odd change of strong signs can be balanced at a zero
-strength. The amplitude perturbation from setting the weak strengths
-to zero is $O(\lambda/\sqrt E)$ in injective norm by the helper
-orthogonality estimate of Corollary~\ref{orbitupper}.
-Lemma~\ref{estimate} attains error at most $d^{-75}/\sqrt E$
-with probability $1-o(1)$ by its net proof. Its typical error scale
-is $O(d^{-76})$. The nominal fit is therefore within
-$O(d^{-75}/\sqrt E)$ of the true nominal source in injective norm,
-up to phase.
 
-Use the finite-alphabet rounding argument. The nominal row and
-column classes are precisely the individual vertices except for the
-two tracks in each shared layer. In fact the support identifies all
-layers, the outer links orient the end layers, and a nonzero strong
-strength distinguishes rows or columns of the two tracks. The fit
-supplies orthogonal layers, singleton axes and a basis for each
-remaining pair. After a permutation preserving the nominal table,
-the estimated vectors or subspaces differ from the true ones by
-$O(d^{-75})$ in norm or projection norm. On the shared layers allow
-a unitary change of coordinates inside the pair. In the implied track
-convention the product of the weak signs equals the true direction:
-the strong signs are positive and every relabeling preserving the
-two attachments changes an even number of signs.
+\paragraph{Attainment with readable labels.}
+The support is recovered with probability $1-o(1)$ since every
+positive edge has probability at least $1/(4E)$. The support
+determines the layers as in Section~\ref{coherentlaw}.
+Use arbitrary track names on the unfixed layers and multiply the
+empirical majority signs. This decision is unchanged in law by those
+choices, with fair tie breaking. Analyze it in the true coordinates
+and charge support failure separately. Strong signs have total error
+$o(1)$ by Hoeffding. The independent weak majorities given the
+counts are optimal for their scalar binary experiments, whose errors
+were estimated above. This proves attainment in both placements.
 
-For clarity we detail the accuracy needed from this fit. Fix the true
-frames and pilot. Project the fresh terminal copies onto the fitted
-layers, retaining only weak edges. Each selected pair has probability
-$(1+O(d^{-150}))/(d-1)$, using the leakage bound of
-Section~\ref{qubits} with squared error $O(d^{-150})$ for each
-wrong vertex. In the fitted coordinates each retained two-qubit state
-differs in trace norm by $O(d^{-150}+\lambda d^{-75})$ from the
-ideal state with its signed Pauli product. Indeed on a true layer
-the positive part of the projection differs from identity by
-$O(d^{-150})$. The polar isometry gives the common axis on a shared
-layer. At a singleton-resolved layer its transported third axis
-differs from the fitted one by $O(d^{-75})$, which enters the
-correlation term multiplied by $\lambda$. The identity term is
-unchanged by any such axis error. The contamination estimate includes
-all contributions from other columns.
+\paragraph{Obtaining the axes for the quantum test.}
+Fix the true frames first. Use the support fit and layer refinement
+of Section~\ref{coherentlaw}, with
+$n=\lceil\sqrt d\log d/\lambda\rceil$. Both directions have the
+same support. There is no need to identify the true individual
+track names by that fit. Take $O(dn)$ pilot samples, including
+the preliminary support estimate with failure $o(1)$. Indeed
+$n/d\to\infty$ and $n\lambda^2=o(1)$. In the notation of
+Section~\ref{qubits},
+\[
+  \rho^2=d/n=o(1/(\log d)^2),\qquad \nu=(\log d)/n\le\lambda/\sqrt d .
+\]
+Thus the relative retention loss $O(\rho)$ is $o(1/\log d)$.
+Use a further $O(d(\log d)^6)$ pilot to estimate the Pauli means
+on every retained strong column by splitting among the observables.
+All errors are $O((\log d)^{-2})$ with probability $1-o(1)$ by
+binomial concentration and Hoeffding. These samples also have
+negligible cost on the scale $d/\lambda^2$.
 
-These errors remain negligible jointly over the retained samples,
-despite their large number. Each ideal density $\sigma$ has smallest
-eigenvalue at least $1/8$. For a perturbed density $\rho$, the
-Hilbert--Schmidt distance of the positive square roots is
-$O(\|\rho-\sigma\|_{\hs})$: expand the identity
-$\rho-\sigma=\sqrt\rho\,X+X\sqrt\sigma$ with
-$X=\sqrt\rho-\sqrt\sigma$ in the two eigenbases, dividing entrywise
-by sums of square roots of eigenvalues. The vectorized square roots
-are unit purifications with real nonnegative overlaps
-$1-O(d^{-300})$. Multiplying the overlaps gives trace distance
-$O(\sqrt{t d^{-300}})=o(1)$ on the products.
+By \eqref{paulicentered}, every layer incident to a strong column
+now has an estimated \emph{unsigned} unit Bloch axis to error
+$O((\log d)^{-2})$. Use leading singular vectors from one incident
+estimated centered matrix: its rank-one term has singular value
+$1/2$, and the claimed error follows by applying the perturbed map
+and its transpose to the leading singular vectors and projecting
+off the true axes. Choose either orientation, respecting the known
+end axes by selecting the nearer sign at the two ends. This assigns
+one consistent track sign per resolved layer, with the two end signs
+fixed in the true convention. In these coordinates the signs of
+all strong columns can be read from the projected estimated matrices,
+with no errors on the good event. Arbitrary internal sign choices
+cancel in the product over the diagram. In the separated placement
+every layer is resolved. In the paired placement only the common
+layer of each pair lacks a strong incident column.
 
-Apply the forward normal approximation and the sign or dot-product
-rule without being given the true axes. Its error on each pair is
-independent of the unknown shared direction, and the product rule
-works in either direction. On the ideal samples its bias is therefore
-the product computed above up to $o(1)$. The fitted samples have
-the same limit. This proves attainment without upgrading a
-conditional-on-frames calculation to an independence assertion after
-averaging.
+\paragraph{Canceling the local means.}
+Project the remaining samples onto the estimated layers. As above all
+weak counts satisfy $N\lambda^2=c+o(1)$ simultaneously with probability
+$1-o(1)$. On a weak column take a resolved end (the outside end
+in a pair) first, measuring its estimated oriented Pauli axis.
+Let $a$ be this binary outcome's mean, $b$ the Bloch vector of the
+other qubit, and $z$ the vector of their three product moments
+minus $a b$. By Section~\ref{qubits}, $|a|+\|b\|=O(\rho^2+\nu)$.
+For a true unit axis $x$ on the other qubit, oriented to agree
+with its estimated axis if resolved,
+\[
+      z=\theta_i\lambda x+
+         O\big(\lambda(\rho^2+(\log d)^{-2})+\nu\big)
+\]
+where $\theta_i$ now denotes the effective sign in these conventions.
+For a shared layer take one true orientation for both incident
+columns. The two conditional Bloch vectors at the second qubit are
+exactly $v_\pm=b\pm z/(1\pm a)$ by conditioning the first readout.
+They satisfy $\|v_\pm\|\log d=o(1)$. Also
+$N_\pm/N=(1\pm a)/2+O(\sqrt{\log d/N})$
+simultaneously with probability $1-o(1)$.
 
+Use the measurement in Lemma~\ref{twoWay} on the two groups.
+In the comparison normal law form the observable
+\[
+        Z=\sqrt{N_-/N}\,Z_+-\sqrt{N_+/N}\,Z_- .
+\]
+It has identity covariance and mean
+\[
+   \sqrt{N_+N_-/N}\,(v_+-v_-)
+       =\theta_i\sqrt c\,x+o(1/\sqrt{\log d}) .
+\]
+Indeed the common vector $b$ cancels exactly, and
+$v_+-v_-=2z/(1-a^2)$. The relative errors
+$O(\rho^2+(\log d)^{-2}+\nu/\lambda+\sqrt{\log d/N})$
+are all $o(1/\log d)$. This cancellation is necessary because the
+unscaled local mean can be larger than the weak signal.
+
+For a separated column take the sign of the projection of $Z$ on
+the estimated second axis. For a pair take the sign of the dot
+product of the two vectors in the same measured qubit space.
+The normal errors are independent of the actual orientation
+of the shared layer, and perturbing the means by the stated
+amounts respects \eqref{relativecontrol}. Hence each factor has
+error $p_j(1+o(1))+o(1/d)$, uniformly conditional on the true
+frames, successful pilot estimates and typical counts. Use independent
+stacks conditional on these parameters: for the first outcomes
+one can record the signs first, leaving independent products
+within the two groups. Thus multiplying the decisions and including
+the strong signs gives the required product biases up to $o(1)$,
+by the same product estimate as for the converse. Finally average
+over the frames.
 \paragraph{The two transition windows.}
 The scalar tail satisfies
 $1-U(c)\sim\sqrt{2/\pi}\,c^{-1/2} e^{-c/2}$
@@ -5802,6 +5916,88 @@ the claimed profiles. At $2\log q$ the exponent $2q(1-U(c))$
 vanishes while $q(1-V(c))$ diverges, proving the separation.
 \end{proof}
 
+
+\subsection{How many local bases must be revealed?}\label{referenceslaw}
+
+The two extreme placements give a quantitative tradeoff for partial
+reference information. For each of the $q$ blocks independently of
+the test data, choose in advance either the separated or the paired
+placement displayed above. These choices are known to the observer.
+For a specified subset of the paired blocks one may also give an exact
+classical description of the \emph{unordered} pair of rank-one vertex
+projections in the shared layer, expressed in the observer's own
+physical frame. The chosen layers are identified, but there is no
+track-zero name. No information is given about the individual
+realizations of the weak coins. Write $h$ for the number of paired
+blocks for which these axes remain unknown. We count the supplied
+axes separately from the copies, without assigning a cost to precision.
+
+\begin{corollary}\label{axiscount}
+With the hypotheses and samples of Theorem~\ref{spacing}, the optimal
+distance in the quantum experiment with these references is
+\begin{equation}\label{axisformula}
+              U(c)^{2(q-h)}V(c)^h+o(1).
+\end{equation}
+The corresponding anonymous readable distance without additional
+references stays $U(c)^{2q}+o(1)$.
+Define $c_h=2\log(2q+h\log q)-\log\log q$.
+For any sequence $0\le h\le q$ and fixed $w$, at $c=c_h+2w$
+the quantum distance tends to $\exp(-e^{-w}/\sqrt\pi)$.
+
+At the common budget $c=2\log q$, if $h\sqrt{\log q}/q\to x$
+in $[0,\infty]$, the limiting distance is $e^{-x/\sqrt\pi}$.
+In particular, starting with all weak crossings paired, reliable
+distinction with error tending to zero at this budget is possible
+if and only if one leaves $o(q/\sqrt{\log q})$ shared axes undisclosed.
+\end{corollary}
+
+\begin{proof}
+The placements create no further adjacencies between the blocks
+because column $4j+1$ is always strong. For the upper bound on distance use
+the same informed experiment, performing the unknown shared-axis
+rotations just in the $h$ unresolved blocks. The disclosed unordered
+pairs are unchanged by track permutations. They can be simulated
+in the physical coordinates by drawing the final local frames
+and returning the images of their two coordinate projections.
+Thus this more informative model still dominates the one in the
+statement. In a resolved pair both weak signs can be treated as
+scalar experiments. Giving the effective strong signs and independent
+track conventions has the same parity count as before. In particular
+the extra information does not specify which numerical sign a given
+physical direction represents.
+
+For attainment include each given unordered pair when resolving axes.
+Project either of its unit rays onto the estimated layer and normalize,
+using this ray to choose the positive direction of the measured Pauli
+axis. The projection has length $1-O(\rho^2)$ and the ray is within
+$O(\rho)$ of its ideal polar image. This is $o(1/\log d)$ and
+suffices for the mean comparison on the scale $\sqrt c$.
+Its sign convention affects two columns and cancels in their product.
+This gives two scalar decisions for the resolved pair. The other
+columns use exactly the preceding tests. All estimates were uniform
+in the actual frames, including the conditional choice of the measured
+axes. The helper reduction also holds conditionally on the disclosed
+terminal references, since the helper remains independently averaged.
+The product argument proves \eqref{axisformula}.
+
+In the stated windows $c\sim2\log q$. By the two tail estimates
+the negative log of the product in \eqref{axisformula} is asymptotic to
+\[
+          \frac{2(q-h)+h\log q}{\sqrt{\pi\log q}}e^{-c/2}
+                  \sim\frac{2q+h\log q}{\sqrt{\pi\log q}}e^{-c/2}.
+\]
+The second equivalence is uniform because $2h/(2q+h\log q)$
+tends uniformly to zero. Substitution proves the limits. For
+necessity in the last statement take a subsequence where the scaled
+count has a positive or infinite limit if it fails to tend to zero.
+\end{proof}
+
+This tradeoff concerns identified local axes in persistent frames.
+Its assumptions do not provide a universal conversion between
+information and physical distance. Supplying references can change the first possible
+signal as well. The first-operator agreement stated before
+Theorem~\ref{spacing} was for the experiment without them.
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -5834,6 +6030,12 @@ Our random partial isometries arise from a near-equality condition
 and the errors are averaged in normalized Hilbert--Schmidt norm.
 Compare the role of dimension witnesses in \cite{ostrev}. We have
 not established priority for the deductions here.
+
+The comparison of two unknown pure states \cite{barnett} and
+measurements of relative spin information \cite{bartlett} are
+established questions. The shared-axis calculation asks how a
+collection of these local ambiguities enters the error of one global
+parity decision near its sample threshold.
 
 There are several ways the interpretation could fail if extended.
 The number of helpers counts laboratories that can coordinate classically
@@ -5899,7 +6101,12 @@ isolated weak signs and a better tail bound for the finite example.
 ChatGPT/Codex developed the adjacent-pair comparison, uniform two-way
 normal approximation and critical windows in Section~\ref{geometry},
 as well as the two-direction decision and exact counts in
-\eqref{finitebridge}.
+\eqref{finitebridge}. Astra suggested retaining the derivative
+factor in the slow-side majority estimate. ChatGPT/Codex replaced
+the earlier small-signal normal approximation by the spin comparison
+and the conditional two-group test to allow the wider range in
+Theorem~\ref{spacing}, then derived the partial-reference law
+in Corollary~\ref{axiscount}.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -5920,6 +6127,8 @@ word-to-position disagreement estimate. For the finite bound a
 second calculation uses the generating polynomial of the signed
 walk. For Section~\ref{geometry} the checks compare 65 coefficients
 of $\pi V(c)$ with a separate noncentral chi-square expansion.
+The spin checks compare the measurement probabilities and preparation
+eigenvalues against direct binomial spectra through twenty qubits.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves
@@ -5963,6 +6172,18 @@ review is claimed.
 \bibitem{overlap} R. Chao, B. W. Reichardt, C. Sutherland and T. Vidick.
 \href{https://arxiv.org/abs/1701.01062}{\emph{Overlapping qubits}}.
 arXiv 1701.01062.
+
+\bibitem{bagan} E. Bagan, M. A. Ballester, R. D. Gill, A. Monras and R. Munoz-Tapia.
+\href{https://arxiv.org/abs/quant-ph/0510158}{\emph{Optimal full estimation of qubit mixed states}}.
+arXiv quant-ph/0510158.
+
+\bibitem{barnett} S. M. Barnett, A. Chefles and I. Jex.
+\href{https://arxiv.org/abs/quant-ph/0202087}{\emph{Comparison of two unknown pure quantum states}}.
+arXiv quant-ph/0202087.
+
+\bibitem{bartlett} S. D. Bartlett, T. Rudolph and R. W. Spekkens.
+\href{https://arxiv.org/abs/quant-ph/0310009}{\emph{Optimal measurements for relative quantum information}}.
+arXiv quant-ph/0310009.
 
 \bibitem{barnum} H. Barnum and E. Knill.
 \href{https://arxiv.org/abs/quant-ph/0004088}{\emph{Reversing quantum dynamics with near-optimal quantum and classical fidelity}}.

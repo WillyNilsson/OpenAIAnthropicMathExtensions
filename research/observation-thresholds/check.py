@@ -1085,22 +1085,27 @@ def bridge_checks():
             check(rem==0)
             prev,coef=coef,nxt
         return Q(2*neg+coef,2*(2*d*b)**N)
-    for d,lower in zip(range(9,58,6),(304,13720,493310,16256601,509226946,
-                                  15423827857,456110584685,13248230805640,379483272980805),
+    z0=Q(4307,10000)
+    check(2*(z0-z0**3/6+z0**5/40)**2/Q(6283,2000)/(1-Q(1,250)**2)**2 < Q(1,9))
+    # Machin's identity and alternating series bounds for pi.
+    check(16*sum((-1)**i*Q(1,(2*i+1)*5**(2*i+1)) for i in range(6))
+          -4*Q(1,239)>Q(6283,2000))
+    for d,lower in zip(range(21,58,6),(524584,17287112,541506882,16401545390,
+                                      485023466611,14088037084636,403538744243065),
                        strict=True):
         m=d//3
         q=2*m-2
         N=100*d
         eps=Q(1,2)*Q(2,3)**q
-        bound=157*d/(450*eps**2)-2*d
-        check(lower-1<bound<=lower and eps<=Q(1,9))
+        bound=2*d*((z0/eps)**2-1)
+        check(lower-1<bound<=lower and eps<=Q(1,250))
         miss=2*q*(1-Q(1,12*d))**N+(8*d-11)*(1-Q(1,8*d))**N+(1-Q(1,9*d))**N
         risk=miss+m*error(d,3,4)+q*error(d,2,3)
         check(0<risk<Q(329,1000),d)
         for a,b in ((3,4),(2,3)):
             check(0<=error(d,a,b)-full_error(d,a,b)<Q(1,10**28))
         if d==45:
-            check(N==4500 and lower//N==101357907)
+            check(N==4500 and lower//N==107782992)
             check(Q(2*d,4*d-3)==Q(30,59))
             print("180 states, X <=",N,"Y >=",lower,"ratio >=",lower//N,
                   "X error in millionths <",1+(risk*10**6)//1)
@@ -1485,16 +1490,17 @@ def adjacency_checks():
     positions=0
     for q in range(1,8):
         d=4*q+3
-        a={4*j+i for j in range(q) for i in (2,4)}
-        b={4*j+i for j in range(q) for i in (2,3)}
-        check(len(a)==len(b)==2*q)
-        for weak,pairs in ((a,0),(b,q)):
+        target=None
+        for paired in product((False,True),repeat=q):
+            weak={4*j+i for j,together in enumerate(paired) for i in (2,3 if together else 4)}
+            pairs=sum(paired)
+            check(len(weak)==2*q)
             check(sum(i+1 in weak for i in weak)==pairs)
             tab=[]
             for rev in (False,True):
-                # Signed conditional capacities. No floating point even at d^-100.
-                D=4*d**100
-                strengths={i:(Q(1,d**100) if i in weak else Q(1,2)) for i in range(1,d-1)}
+                # Signed conditional capacities for lambda = 1/d.
+                D=4*d
+                strengths={i:(Q(1,d) if i in weak else Q(1,2)) for i in range(1,d-1)}
                 straight={i:(1+(-x if rev else x))*D/2 for i,x in strengths.items()}
                 vs,t=layered_chain(d,straight,set(strengths),D)
                 edges={(x,y):Q(z,D) for (x,y),(z,_) in t.items() if not x[0]%2 and y[0]%2}
@@ -1503,7 +1509,7 @@ def adjacency_checks():
                 cols=list(zip(*rows))
                 check(sum(k==2 for k in Counter(rows).values())+
                       sum(k==2 for k in Counter(cols).values())==0)
-                if rev:
+                if target is not None:
                     check(sorted(edges.values())==target)
                 else:
                     target=sorted(edges.values())
@@ -1523,8 +1529,47 @@ def adjacency_checks():
                     mass=[x*p+y*(1-p),x*(1-p)+y*p]
                 tab.append(mass[0])
                 positions+=1
-            check(tab[0]-tab[1]==Q(1,d**(100*2*q)*2**(2*q+1)))
+            check(tab[0]-tab[1]==Q(1,d**(2*q)*2**(2*q+1)))
     print(f"Spacing effect: {K+1} exact coefficients, {positions} capacity and pilot spectra.")
+
+def spin_checks():
+    """Exact block probabilities from the two spin laws and the tensor spectrum."""
+    counts=entries=0
+    for N in range(1,21):
+        for r in (Q(0),Q(1,7),Q(1,2),Q(7,8)):
+            a,b=(1+r)/2,(1-r)/2
+            total=dimension=0
+            powers=Counter()
+            for k in range(N//2+1):
+                j=N-2*k
+                mult=comb(N,k)-(comb(N,k-1) if k else 0)
+                check(mult*(N-k+1)==comb(N,k)*(j+1))
+                dimension+=mult*(j+1)
+                # The coordinate w/r along the Bloch axis is uniform on [-1,1].
+                mass=Q(mult*(j+1),2**N)*(1-r*r)**k*sum(
+                    comb(j,h)*r**h/(h+1) for h in range(0,j+1,2))
+                direct=0
+                for l in range(j+1):
+                    powers[l+k]+=mult
+                    target=a**l*b**(j-l)
+                    direct+=mult*(a*b)**k*target
+                    # In the preparation integral substitute t=a*u/(b+(a-b)*u).
+                    # The rational integrand reduces to degree j. Test the change
+                    # at a nonsymmetric point and integrate in the monomial basis.
+                    u=Q(2,7)
+                    D=b+(a-b)*u
+                    t=a*u/D
+                    check(t**l*(1-t)**(j-l)/(t/a+(1-t)/b)**(j+2)/D**2==
+                          target*u**l*(1-u)**(j-l))
+                    moment=sum(Q((-1)**h*comb(j-l,h),l+h+1) for h in range(j-l+1))
+                    check((j+1)*comb(j,l)*target*moment==target)
+                    entries+=1
+                check(mass==direct)
+                total+=mass
+                counts+=1
+            check(dimension==2**N and total==1)
+            check(powers==Counter({i:comb(N,i) for i in range(N+1)}))
+    print(f"Spin laws: {counts} block masses, {entries} preparation eigenvalues.")
 
 
 def verify_interpolation(k):
@@ -1605,6 +1650,7 @@ def main():
     block_observations()
     reconstruction_checks()
     adjacency_checks()
+    spin_checks()
     import sys
     check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
     flat_corrections(5)
