@@ -387,6 +387,162 @@ def direct_eight():
             check(t == 0 and Q(r, scale**order) == expected, order, t, Q(r, scale**order))
     print("Both explicit 64 x 64 matrices passed exact marginal and partial transpose tests.")
 
+def graph_types(j):
+    """Connected, no parallel edges, modulo simultaneous relabeling and reversal."""
+    ps = list(permutations(range(j)))
+    pinv = {p:inverse(p) for p in ps}
+    collect = {}
+    seen = set()
+    for s,t in product(ps,repeat=2):
+        if (s,t) in seen or any(i==s[i] or i==t[i] or s[i]==t[i] for i in range(j)):
+            continue
+        if not connected(s,t):
+            continue
+        def conj(p,a):
+            return compose(compose(p,a),pinv[p])
+        orbit=set()
+        aut=0
+        for p in ps:
+            u,v=conj(p,s),conj(p,t)
+            aut+=int((u,v)==(s,t))
+            orbit.add((u,v))
+            orbit.add((pinv[u],pinv[v]))
+        seen.update(orbit)
+        collect[s,t]=(aut,(pinv[s],pinv[t]) in {(conj(p,s),conj(p,t)) for p in ps})
+    return collect
+
+
+def marked_matchings(q, target):
+    """Complete the 2j marked entries of a reduced colored graph.
+
+    A row lists (column, marker). Zero denotes an unvaried entry and
+    markers +1,...,+j and -1,...,-j identify the individual tensor phases.
+    """
+    s, t = target
+    j, d = len(s), 4*q
+    si, ti = inverse(s), inverse(t)
+    tiles = [{} for _ in range(q)]
+    reserved = set()
+    for i in range(j):
+        for a,b,w in [(i,i,i+1),(si[i],ti[i],-i-1)]:
+            check(a not in tiles[i] and (a,b) not in reserved)
+            tiles[i][a] = (b, w)
+            reserved.add((a,b))
+    for tile in tiles:
+        fixed = {b for b,_ in tile.values()}
+        owner = {}
+
+        def augment(a, tried):
+            for b in range(d):
+                if b in fixed or b in tried or (a,b) in reserved:
+                    continue
+                tried.add(b)
+                if b not in owner or augment(owner[b],tried):
+                    owner[b] = a
+                    return True
+            return False
+
+        for a in range(d):
+            if a not in tile:
+                check(augment(a,set()),q,j,a)
+        for b,a in owner.items():
+            tile[a] = (b,0)
+            reserved.add((a,b))
+        check(len(tile)==d and {b for b,_ in tile.values()} == set(range(d)))
+    check(len(reserved)==d*q)
+    return tuple(tuple(tile[i] for i in range(d)) for tile in tiles)
+
+
+def dual_coefficient(q, target, test):
+    """Take a finite Fourier coefficient without forming all 4^(2j) states.
+
+    Sum over helper labels and trace cycles. Marker exponents are added
+    modulo 4. Every occupied matrix entry has the same absolute value.
+    """
+    rows = marked_matchings(q,target)
+    d, j = 4*q, len(target[0])
+    cols = tuple({b:(a,w) for a,(b,w) in enumerate(tile)} for tile in rows)
+    s,t=test
+    k=len(s)
+    rings=cycles(compose(inverse(s),t))
+
+    @cache
+    def trace(word):
+        counts=Counter()
+        for start in range(d):
+            acc = [0]*(2*j)
+            u = start
+            for z,name in enumerate(word):
+                u, mark = (cols if z%2 else rows)[name][u]
+                if mark:
+                    idx = mark-1 if mark>0 else j-mark-1
+                    acc[idx] = (acc[idx]+(-1)**z) % 4
+            if u==start:
+                counts[tuple(acc)]+=1
+        return counts
+
+    # Signed average, weight 2 Re chi. Covers both orientations.
+    desired=(1,)*j+(3,)*j
+    def match(indices):
+        components=[]
+        for r in rings:
+            cf=trace(tuple(b for i in r for b in (indices[i],indices[t[i]])))
+            if not cf:
+                return 0
+            components.append(cf)
+        def pairs(needs, stop):
+            if stop==0:
+                return components[0][needs]
+            return sum(a*pairs(tuple((y-z)%4 for y,z in zip(needs,key)),stop-1)
+                       for key,a in components[stop].items())
+        return (pairs(desired,len(rings)-1)+pairs(desired[::-1],len(rings)-1))
+    total=0
+    for indices in product(range(q),repeat=k):
+        if all(i in indices for i in range(j)):
+            total+=match(indices)
+    return Q(total, d**len(rings)*q**(k+1-len(rings)))
+
+
+def normalized_difference(h,m):
+    c,x,y=moment(*h,m)
+    return m**(c-1)*(x-y)
+
+
+def verify_correction(k,m,packet=None):
+    q=k
+    types={}
+    for j in range(3,k+1):
+        types.update(graph_types(j))
+    scale={i:normalized_difference(i,m) for i in types}
+    goal = {i: Q(0) for i in types}
+    if packet is not None:
+        goal[next(i for i in types if len(i[0]) == k)] = Q(1, m)
+    cost=Q(0)
+    for i,(aut,symmetric) in types.items():
+        degree=len(i[0])
+        c=len(cycles(compose(inverse(i[0]),i[1])))
+        diag=Q((1+int(symmetric))*aut, (4*q)**c*q**(degree+1-c))
+        vals={f:dual_coefficient(q,i,f) for f in types}
+        check(vals[i]==diag,i,vals[i],diag)
+        check(all(val==0 for h,val in vals.items() if h!=i and len(h[0])<=degree))
+        r=(scale[i]-goal[i])/diag
+        cost+=abs(r)/2
+        scale={f:scale[f]-r*vals[f] for f in types}
+    check(scale == goal)
+    return len(types),cost
+
+
+def flat_corrections(k):
+    m = 10**9 + 1
+    n, cost = verify_correction(k, m, True)
+    check(0 < cost < 1)
+    ceiling = (Q(m+1, 2*m) + cost)/(1+cost)
+    print(f"Flat helper, first signal at {k} copies. {n} coordinates, "
+          f"helper seed m={m}, cost {cost}, ceiling {ceiling}.")
+    # Only for displaying a rigorous upper bound with six decimal places.
+    bound = -((-ceiling.numerator*10**6)//ceiling.denominator)
+    print(f"Ceiling at most {bound}/1000000 before adding an optional sign-fixing block.")
+
 
 def verify_interpolation(k):
     nodes = tuple(range(3, 4*k + 2, 2))
@@ -452,6 +608,11 @@ def main():
     direct_eight()
     small_terminal_pair()
     verify_small()
+    import sys
+    check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
+    flat_corrections(5)
+    if sys.argv[1:]:
+        flat_corrections(6)
     for m in (3, 5, 7, 9):
         verify_matrices(m)
     print("Signed matrices, Clifford and exterior coefficient identities passed for m = 3, 5, 7, 9.")

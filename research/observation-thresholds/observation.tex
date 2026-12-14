@@ -93,7 +93,8 @@ squared fidelity is $2^{-h}$. This holds both for an unconditional output and
 when one may keep an arbitrarily rare branch.
 The lower bound uses random local measurements. For the upper bound we compare
 Clifford matrices with exterior multiplication, then cancel finitely many
-permutation invariants by adding blocks of small total dimension fraction.
+permutation invariants using fourth roots of unity on disjoint permutations.
+The entire helper marginal can be maximally mixed.
 This construction can require enormous local dimensions. We give an eight-level example and a converse relating the necessary helper
 size to the order of observation. A related rank inequality for linear
 matrix spaces is sharp for every odd number of generators.
@@ -135,7 +136,10 @@ the same laboratories satisfying
 Over all finite local dimensions, both $\inf F(\phi)$ and $\inf F_*(\phi)$
 are $2^{-h}$. For any $\epsilon>0$ the examples can have a deterministic
 conversion of $\psi$ and $F_*(\phi)\le 2^{-h}+\epsilon$.
-For $k\ge3$ we can also require the first different observation to be
+All marginals in the examples are flat on their supports, the terminals
+and joint helper register are each maximally mixed on their own spaces,
+and every separating cut is flat of rank $D$.
+For $k\ge2$ we can also require the first different observation to be
 exactly at $k+1$.
 \end{theorem}
 
@@ -456,7 +460,7 @@ The complementary wedge basis also turns signed deletions into creations
 up to a fixed sign per generator. Thus equality determines the example
 up to local unitaries and a maximally entangled ancillary factor.
 
-\section{How to cancel a finite list of observations}\label{transport}
+\section{Which observations remain after fixing every local spectrum?}\label{transport}
 
 We first work with one helper. For $1\le j\le k$ and permutations
 $\sigma,\tau\in\sym_j$ put
@@ -476,67 +480,160 @@ A pair $(\sigma,\tau)$ is connected if the two permutations act transitively
 together. Disconnected moments factor over the common orbits. It suffices
 to compare connected ones.
 
-Use ordered pairs $X,Y$ of isospectral bistochastic states in a common local
-dimension $d$. For connected positions form the vector
-\[
-      v_{\sigma,\tau}(X,Y)=d^{j-1}(I_{\sigma,\tau}(X)-I_{\sigma,\tau}(Y)),
-       \qquad c(\sigma,\tau)=\#\mathrm{cycles}(\sigma\tau^{-1}).
-\]
-The following operations will be used exactly, at finite dimensions.
+We will insist that all three one-party marginals are maximally mixed.
+We call such a triple \emph{locally maximally mixed} and write $(d,d,m)$
+for its three dimensions. Every other marginal is then flat on its support.
+Use a tensor with entries $(K_i)_{ab}/\sqrt d$ for $i\in[m]$. Equivalently
+\begin{equation}\label{lmm}
+    \sum_i K_iK_i^*=\sum_i K_i^*K_i=\Id_d,\qquad
+    \tr(K_i^*K_l)=(d/m)\delta_{il}.
+\end{equation}
+The associated density on the terminals is
+$\rho=d^{-1}\sum_i\ket{\vv{K_i}}\bra{\vv{K_i}}$.
+A special case is $K_i=U_i/\sqrt m$ with pairwise Hilbert--Schmidt
+orthogonal unitaries $U_i$. Measuring the helper in the indicated basis
+leaves a known maximally entangled vector on every outcome.
 
-\paragraph{Joining blocks.}
-For blocks of terminal size $d_i$ set $D=\sum d_i$. The state on
-$(\bigoplus_i A_i)\otimes(\bigoplus_i B_i)$ is
-$\bigoplus_i(d_i/D)X_i$ on the matching blocks and zero elsewhere.
-It is bistochastic. Its partner using $Y_i$ has the same spectrum.
-Use a purification with mutually orthogonal helper blocks, so every cut
-has identical spectrum for the pair. For a connected moment all copies
-must occupy the same block, by equality of block indices along the
-permutation wires. Thus the new $v$ is
+\subsection{Graphs and their normalization}
+
+Represent $I_{\sigma,\tau}$ by a bipartite graph $G$ on $j$ positive
+and $j$ negative vertices for the ket and bra tensors. Its three perfect
+matchings of colors $A,B,C$ take positive vertex $a$ respectively to
+negative vertices $\sigma(a),\tau(a),a$. Sum each wire index from one
+to the dimension of that color. Isomorphisms preserve colors and the two
+sign classes. Reversing all signs conjugates the value. The connected
+graphs are exactly the transitive pairs used above. These contraction
+graphs have a long history in local invariant theory \cite{vrana}.
+We need their behavior on a restricted set of states.
+
+If two colors join the same two vertices, contract those two indices
+first. The remaining marginal is a scalar identity by \eqref{lmm}. This
+removes the two vertices, joins the other two wires and contributes
+the inverse of the remaining local dimension. The triple edge gives
+the scalar one. Thus, for sources of the same dimensions, it suffices
+to match connected \emph{simple} graphs, those with no parallel edges.
+All such graphs have $j\ge3$. The procedure can always be applied before
+factoring a disconnected graph.
+
+Let $c$ count the alternating $A,B$ cycles, namely the cycles of
+$\sigma^{-1}\tau$. Define the following normalized connected coordinate.
+\begin{equation}\label{normal}
+         J_G=m^{c-1} d^{j-c} I_{\sigma,\tau}.
+\end{equation}
+There are two reasons for this choice.
+
+\paragraph{Bell factors change the size at will.}
+Tensor the terminals with a Bell vector of size $x$ and do nothing to
+the helper. The resulting dimensions are $(dx,dx,m)$. Each alternating
+cycle contributes one free index and normalization contributes $x^{-j}$,
+so $I$ is multiplied by $x^{c-j}$. Thus $J$ is unchanged. The maximal
+matrix rank is multiplied by $x$ and the rank fraction is unchanged.
+Deterministic conversion is preserved whenever already available.
+
+\paragraph{Orthogonal blocks give rational averages.}
+Join finite blocks by taking a direct sum at \emph{each} of the three
+laboratories. First make their ratios $d_i/m_i$ identical by Bell
+factors. For example take a positive integer $L$ divisible by all
+original $d_i$ and set the new terminal sizes to $L m_i$.
+Write $d=\sum d_i$, $m=\sum m_i$ after the adjustment.
+Use the coherent sum of the block vectors with amplitudes
+$\sqrt{p_i}$ where $p_i=d_i/d=m_i/m$. This yields \eqref{lmm} in the
+new dimensions. In a connected graph the block index is constant, so
+$I=\sum_i p_i^j I_i$. Hence
 \begin{equation}\label{add}
-                         \sum_i(d_i/D)\,v(X_i,Y_i).
+                              J_G=\sum_i p_i J_{G,i}.
 \end{equation}
-Positive rational relative dimension weights are realizable exactly.
-Clear denominators and choose a common multiplier divisible by every
-$d_i$, then take the requisite numbers of copies as direct summands.
-A negative coefficient is implemented by swapping a pair, and consumes
-its absolute weight in the denominator of \eqref{add}.
+All positive rational weights up to common normalization can be realized
+by repeated direct summands, clearing denominators and ensuring the
+helper sizes divide the assigned totals.
 
-If each $X_i$ is mixed unitary then so is the joined state. Sample the
-block unitaries independently, multiply each by an independent random
-sign, and take their direct sum. The signs kill off-diagonal coherences.
-On the other side the maximal matrix rank in the support is the sum
-of the block maxima. This follows by choosing each diagonal block
-independently. Hence $F_*$ is the dimension-weighted average of its block
-values.
+If all block densities are mixed unitary, so is the joined density.
+Sample the block unitaries independently, multiply each by an independent
+random sign and take their direct sum. The signs kill the off-diagonal
+coherences. On the other hand the support is a direct sum of matrix
+spaces, so its maximal rank is the sum of the individual maxima.
+Equation~\eqref{posterior} gives the same dimension-weighted average
+for $F_*$. The use of a direct sum at the helper is essential to this
+particular rank calculation.
 
-\paragraph{Tensoring by a known Bell vector.}
-Denote the pair tensored with $\ket{\Bell_x}\bra{\Bell_x}$ by
-$(X,Y)[x]$ for an integer $x\ge1$. The normalized maximal rank and
-mixed-unitary property, when present, are preserved. The extra factor
-in $I_{\sigma,\tau}$ is $x^{c-j}$ by tracing a permutation. As a result
-\begin{equation}\label{scaling}
-                v_{\sigma,\tau}((X,Y)[x])=x^{c-1}v_{\sigma,\tau}(X,Y).
-\end{equation}
-A small fraction of a large auxiliary block can therefore change
-coordinates with $c>1$ substantially. The $c=1$ coordinates do not change.
-They are the main difficulty.
+\subsection{A finite basis of corrections on deterministic sources}\label{characters}
 
-\paragraph{Pairs that can be used in either order.}
-In dimension $d\ge2$ write $X(t)=tX+(1-t)\Id/d^2$, likewise for $Y$.
-Both states are mixed unitary for $0\le t\le1/(d^2-1)$ by Watrous's
-mixing theorem \cite{watrous}. Their spectra agree. Each coordinate of
-$v(X(t),Y(t))$ is a polynomial of degree at most $k$ in $t$ with zero
-constant term. Interpolation at zero and $k$ distinct positive rational
-points within that interval recovers $v(X,Y)$ at $t=1$ as a finite
-rational linear combination of vectors of pairs with \emph{both} states
-mixed unitary. Let $B_k(d)$ denote the sum of absolute coefficients for
-a fixed such choice. Only finiteness matters. Thus we can use multiples
-of $v(X,Y)$ of either sign at a dimension cost bounded by the absolute
-multiple times $B_k(d)$. This assertion concerns the numerator of
-\eqref{add}, prior to normalization.
+Here is the algebraic step. It also shows why the equality of all the
+marginal spectra does not by itself impose further linear relations on
+the simple connected coordinates, beyond complex conjugation.
 
-\section{The coordinates unaffected by Bell factors}\label{exterior}
+\begin{lemma}[Separating graph coordinates]\label{marker}
+Fix $K\ge3$. Choose one representative of each connected simple graph
+with at most $K$ vertices per sign, up to reversing all signs. For each
+representative $G$ of order $j$ there is a rational signed combination
+$D_G$ of locally maximally mixed, deterministically convertible sources
+of the \emph{same} dimensions $(4K,4K,K)$ with the following properties.
+\begin{enumerate}
+\item Its total weight is zero and the sum of its positive weights is
+$1/2$. Its coordinates are rational and invariant under reversing signs.
+\item On the chosen list it vanishes at all smaller orders and at every
+other representative of order $j$.
+\item Its $G$ coordinate is strictly positive.
+\end{enumerate}
+In particular the correction vectors form an invertible triangular
+matrix over the rationals for the real, sign-reversal-symmetric data.
+\end{lemma}
+
+\begin{proof}
+Set $q=K$, $d=4q$. Give the $j$ wires of each color in $G$ distinct
+indices $1,\ldots,j$ within that color. The $2j$ vertices prescribe
+$2j$ entries of an array of $q$ square matrices. The indices at a vertex
+specify its row, column and matrix number. Two such triples cannot
+agree at two positions since the graph is simple. Thus each matrix
+has at most two prescribed entries, in distinct rows and columns,
+and different matrices have disjoint prescribed positions.
+
+Complete them to $q$ disjoint permutation matrices. Do this one
+matrix at a time, retaining its prescribed entries and avoiding all
+previous matrices and the other prescribed positions. In the remaining
+square of size $r\ge d-2$ at most $q-1+2$ positions per row or column
+are forbidden. Thus the allowed graph has minimum degree at least $r/2$
+and has a perfect matching by Hall's theorem. For a set of at most
+$r/2$ rows one row has enough neighbors. For a larger set every
+column has a neighbor in it.
+
+At each marked entry $u$ put an independent uniform fourth root of
+unity $z_u$, keeping every other occupied entry equal to one. The
+resulting monomial unitaries $U_i$ are orthogonal by disjointness.
+Use $K_i=U_i/\sqrt q$. For
+\[
+           \chi(z)=\prod_{u\ {\rm positive}}z_u
+                        \prod_{u\ {\rm negative}}\bar z_u
+\]
+take the signed average of the coordinates with weight
+$\chi+\bar\chi$. Its mean is zero, its positive mass is $1/2$, and
+conjugation of every phase leaves the weight invariant. All surviving
+terms are rational because averaging characters of fourth roots is a
+zero-or-one test. In particular every imaginary component vanishes.
+
+In a test graph of order $s$, every nonzero index assignment gives a
+monomial with $s$ positive and $s$ negative factors, some equal to one.
+The normalization in \eqref{normal} gives each such term coefficient
+$d^{-c}q^{c-1-s}$. To survive the signed average the exponent at
+\emph{every} marked entry must be the specified sign modulo four, or all
+opposite. This uses at least $2j$ occurrences. For $s=j$ each marked
+entry occurs exactly once with the required sign and no unmarked
+entry can occur. The assignment is therefore an isomorphism to $G$
+or its reversal. Indeed each wire label of $G$ occurs precisely twice
+in its color, once with each sign, so it forces the adjacency.
+Conversely each such isomorphism gives a surviving assignment with
+positive coefficient. In particular the identity contributes.
+\end{proof}
+
+All states used by Lemma~\ref{marker} are mixed unitary even before
+taking any averages. Hence the positive and negative parts can be
+used on either side of an example. This is stronger than independence
+of polynomial invariants on unrestricted tensors. The statement about
+linear relations here is for real parts. For imaginary parts of non-self-
+reversing types one may use the real weight $(\chi-\bar\chi)/\mathrm i$
+instead, with the same leading coefficient up to the orientation sign.
+
+\section{Two matrix families with close connected coordinates}\label{exterior}
 
 An ensemble of matrices $K_i$ with $\sum_i K_iK_i^*=\sum_i K_i^*K_i=\Id$
 defines
@@ -567,124 +664,152 @@ eigenvalues $1/m$. The second gives
 \[
                  F_*=\binom{m-1}{l}/\binom m l=\frac{m+1}{2m}
 \]
-and proves the sharpness assertion of Theorem~\ref{finer}. For the pair
-make the terminal sizes equal by tensoring each side with a Bell factor
-of the other side's dimension. From now on $X_m,Y_m$ include this
-adjustment and $d_m=2^m\binom m l$. Use $v(m)=v(X_m,Y_m)$.
+and proves the sharpness assertion of Theorem~\ref{finer}. In the comparison their different terminal dimensions
+are harmless by the Bell-factor rule of Section~\ref{transport}.
 
-\begin{lemma}\label{onecycle}
-For $c=1$ and fixed $k$, every coordinate of $v(m)$ is a rational
-function of $m$ with denominator dividing $m^k(m+1)^k$ over the rationals
-and numerator after clearing that denominator of degree at most $2k-1$.
-In particular these coordinates tend to zero simultaneously.
+\begin{lemma}[Leading terms]\label{onecycle}
+For each fixed connected $G$, as odd $m$ tends to infinity,
+\[
+                 J_G(X_m)-J_G(Y_m)=O_G(1/m).
+\]
+The two coordinates are rational. For all $j\le K$ and $m\ge K$ a
+common integer denominator dividing
+\[
+           Q_K(m)=m^K(m+1)^K\big((m)_K\big)^K
+\]
+suffices, where $(u)_a=u(u-1)\cdots(u-a+1)$.
 \end{lemma}
 
 \begin{proof}
-The Bell factors can be omitted for $c=1$. Expanding the contractions
-before that adjustment, each ket matrix is paired on its $A$ index and
-on its $B$ index with bra matrices. Alternately following these two
-pairings visits the ket labels in cycles of $\tau^{-1}\sigma$ or its
-inverse. When there is one cycle, $d^{j-1} I_{\sigma,\tau}$ is a sum
-over $i_1,\ldots,i_j\in[m]$ of \emph{normalized} traces of alternating
-words of length $2j$ in $K$ and $K^*$. Each slot label occurs once in
-a ket and once in a bra. Explicitly the full contraction is
-\[
- I_{\sigma,\tau}=d^{-j}\sum_{i_1,\ldots,i_j}
-  \prod_{R\in\mathrm{cycles}(\sigma^{-1}\tau)}
-     \tr\left(\prod_{a\in R}^{\mathrm{cyclic}}
-                 K_{i_a}K^*_{i_{\tau(a)}}\right).
-\]
-Indeed the column index of ket slot $a$ leads to bra slot $\tau(a)$,
-whose row index leads to ket slot $\sigma^{-1}\tau(a)$.
+Write $\tau_d=\tr/d$ and $L_i=\sqrt m\,K_i$ in either family. Following
+the column wire from ket $a$ reaches bra $\tau(a)$ and its row wire
+leads to ket $\sigma^{-1}\tau(a)$. Thus
+\begin{equation}\label{rings}
+     J_G=m^{c-1-j}\sum_{i_1,\ldots,i_j=1}^m
+       \prod_{R\in\mathrm{cycles}(\sigma^{-1}\tau)}
+       \tau_d\left(\prod_{a\in R}^{\mathrm{cyclic}}
+                       L_{i_a} L_{i_{\tau(a)}}^*\right).
+\end{equation}
+The normalization is important. There are $c$ normalized traces
+and only $j-c+1$ powers of $m$ in the denominator.
 
-Partition the $j$ slots by equality of generator indices. A partition
-with $q$ blocks has $(m)_q=m(m-1)\cdots(m-q+1)$ assignments. In the
-Clifford case anticommute distinct labels to group equal ones.
-Each even power is the identity. The resulting contribution is
-$\pm(m)_q/m^j$ with sign depending only on the word and partition.
+Contract the $A,B$ cycles to $c$ vertices. The $j$ helper wires now
+give a connected directed multigraph $H$ with loops allowed. Direct
+each wire from its ket to its bra. Each vertex is balanced. Classify
+the summands of \eqref{rings} by the partition of the helper wires
+into $b$ nonempty classes of equal generator labels. The number of
+assignments for a fixed partition is $(m)_b$.
 
-For exterior multiplication, use the same interchanges of \emph{distinct}
-indices on the full exterior algebra. Only the original successive
-alternating products need to preserve the two indicated levels.
-For each index the resulting word has equally many creations and
-annihilations. It vanishes if two like operations become consecutive.
-Otherwise it tests occupation or vacancy of that index. If the word
-requires $a$ occupied and $q-a$ vacant indices on the trace level of size
-$u\in\{l,l+1\}$, its normalized trace apart from the coefficients and
-sign is $(u)_a(m-u)_{q-a}/(m)_q$. Multiplying by the number of assignments
-gives
+In the Clifford case a trace vanishes unless each label occurs an
+even number of times in that word. Indeed an odd occurrence toggles
+a subset coordinate. For exterior multiplication the counts of
+creations and deletions at each label must actually be equal.
+In either case each class gives an even subgraph of $H$, counting
+a loop twice at its vertex. The nonempty disjoint classes are
+linearly independent in the binary cycle space of dimension $j-c+1$.
+For clarity, the incidence matrix modulo two has rank $c-1$ because
+its rows sum to zero and the columns of a spanning tree are independent.
+Consequently $b\le j-c+1$. If strict, this partition contributes
+$O_G(1/m)$. All normalized traces are bounded in terms of $j$ alone
+since $\|L_i\|_{\op}\le\sqrt2$.
+
+\paragraph{The equality case of the count.}
+Suppose $b=j-c+1$. Then these classes are a disjoint basis of the
+cycle space. No class can contain a proper nonempty even subgraph
+since such a subgraph is not a union of whole classes. Each class
+therefore forms a single simple undirected cycle, allowing loops
+and pairs of parallel edges. Moreover each such cycle is consistently
+directed. To see this, decompose the balanced directed graph into
+simple directed cycles by repeatedly removing a cycle. The edge
+set of each belongs to the binary cycle space, hence is a union of
+classes. Minimality of a simple cycle makes it exactly one class.
+Thus at every trace a participating index occurs precisely once in
+each direction.
+
+Now group like indices within each word. Interchanging distinct
+indices gives the same sign in both families, by the anticommutation
+relations. In the Clifford case each adjacent pair reduces to the
+identity. For exterior multiplication perform the rearrangement on
+the full exterior algebra. Only the original alternating product
+must preserve the stated middle levels. Each adjacent pair tests
+occupation or vacancy of its index. If a word has $a$ occupation and
+$b'$ vacancy requirements, put $s=(m+1)/2$. Apart from the common sign,
+its trace in \eqref{rings} equals
 \[
-        \pm\left(\frac{2}{m+1}\right)^j (u)_a (m-u)_{q-a}.
+       (m/s)^{a+b'}\,
+       \frac{(s)_a(m-s)_{b'}}{(m)_{a+b'}}=1+O_G(1/m).
 \]
-The expression is zero for $q>m$ by falling factorials. When $q=j$,
-the two signs agree and both contributions have limit that same sign.
-Indeed each index then appears exactly once in each direction and the
-occupation factor has leading coefficient $2^{-j}$. All terms with
-$q<j$ tend to zero. This proves cancellation of the top degree and
-the stated denominator and degree bounds.
+The equality follows by counting subsets at the output level.
+Multiplying over the finitely many cycles proves the leading
+cancellation. Lower-order partitions are also rational. When there
+are repeated occurrences of a label, its grouped creation and
+annihilation word either vanishes or reduces to one occupation or
+vacancy test. The total scale across the words is $(m/s)^j$.
+Thus the denominators are covered by $Q_K(m)$, proving the lemma.
 \end{proof}
 
 \section{Exact agreement and the sharp constant}\label{construct}
 
 \begin{proof}[Construction for Theorem~\ref{main} with one helper]
-We describe a finite recipe. The free positive parameter $\eta$ controls
-the total relative size of the added blocks. For the main pair give
-$v(m)$ coefficient one. We will add signed corrections of total absolute
-dimension weight below $\eta$, using only pairs with two mixed-unitary
-sides. These weights are relative to the main dimension. All choices of
-integers can be made before any denominators are cleared.
+Fix $k\ge2$ and let $K=k+1$. Use as coordinates the representatives of
+Lemma~\ref{marker} through order $K$. Write $v$ for the vector of
+differences $J(X_m)-J(Y_m)$ for odd $m\ge K$. Both tuples are real,
+so this vector is real and symmetric under reversing all signs. It
+has size $O_K(1/m)$ in every coordinate by Lemma~\ref{onecycle}.
+The desired difference vector $b$ is zero except for $1/m$ on
+one simple connected graph of order $K$. For such a graph take
+the cyclic shifts by $1,-1,0$ on $K$ letters.
 
-\paragraph{First cancel $c=1$.}
-Let $J$ keep just the $c=1$ coordinates and set all others to zero.
-Use the distinct odd nodes $m_i=2i+1$, $1\le i\le 2k$, and let $L_i$
-be their Lagrange basis polynomials. By Lemma~\ref{onecycle},
-\begin{equation}\label{single}
- Jv(m)=\sum_{i=1}^{2k}\beta_i(m) Jv(m_i),\qquad
- \beta_i(m)=\frac{[m_i(m_i+1)]^k}{[m(m+1)]^k} L_i(m).
+The matrix of the $D_G$ is triangular and invertible over the rationals,
+independently of $m$. Solve
+\begin{equation}\label{solve}
+                       v+\sum_G t_G D_G=b .
 \end{equation}
-All coefficients are rational and $O_k(1/m)$. Each $Jv(m_i)$ is itself
-obtainable at fixed finite cost. Interpolate \eqref{scaling} at
-$x=1,\ldots,k$ to evaluate the polynomial at $x=0$. This means a
-linear combination of genuine Bell factors of positive integer sizes.
-Use the two-sided mixed-unitary interpolation of Section~\ref{transport}
-\emph{before} tensoring by Bell factors. Its cost is then bounded by
-$B_k(d_{m_i})$ times the sum of absolute Lagrange coefficients at zero.
-Choose odd $m$ so large that these corrections with the negatives of
-\eqref{single} cost less than $\eta/2$ and $1/(2m)<\eta$.
+All $t_G$ are rational and $O_K(1/m)$. Each signed correction is a
+linear combination of actual deterministic blocks with total weight
+zero and positive mass $|t_G|/2$. Add its positive part on the first
+side and its negative part with signs reversed on the second. The
+auxiliary dimension weight on either side is
+$\eta=\sum_G |t_G|/2=O_K(1/m)$, relative to the main block of weight
+one. The two sides use equal numbers of blocks of the same dimensions,
+since every phase choice in a given correction has the same size.
 
-\paragraph{Now cancel $c>1$.}
-Keep this $m$ fixed. For the vector polynomial $f(x)$ in
-\eqref{scaling} on the main pair, the remainder to cancel is
-$f(1)-f(0)$. Write $\lambda_i$ for the Lagrange basis on $1,\ldots,k$.
-For any positive integer $N$ we have exactly
-\begin{equation}\label{higher}
-          f(1)-f(0)=\sum_{i=1}^k
-              [\lambda_i(1/N)-\lambda_i(0)] f(Ni).
-\end{equation}
-Each bracket is rational and tends to zero as $N$ grows. Again apply
-the two-sided interpolation to the base pair first. The cost of the
-negative of \eqref{higher} is bounded by $B_k(d_m)$ times the sum
-of the absolute brackets. Choose $N$ large enough to put this below
-$\eta/2$. The size $Ni$ appears in the coordinate multiplier, while
-the coefficient in \eqref{add} already measures total dimension.
-Arbitrarily small dimension fractions of very large blocks are possible
-because the main block may be repeated arbitrarily often.
+Choose Bell factors as in Section~\ref{transport} so that every block
+has the same terminal-to-helper ratio. Realize the weights by finite
+multiplicities. More explicitly, choose an integer $N$ for which $N/m$
+is integral and each assigned positive auxiliary weight $w$ has
+$Nw/K$ integral. Use $N/m$ copies of the main block as \emph{summands}
+and $Nw/K$ summands of that auxiliary type. Thus the helper dimension
+is $N(1+\eta)$ on each side and the actual difference vector by
+\eqref{add} is $b/(1+\eta)$. All single-party marginals are maximally
+mixed. The graph reductions prove equality through $k$ for every
+permutation contraction and hence for the twirls. The chosen graph
+certifies a different twirl at $k+1$.
 
-\paragraph{Realize the weights.}
-Clear denominators as in Section~\ref{transport}. The total numerator
-of \eqref{add} is zero. This proves equality of all connected moments
-through $k$, hence of all the required twirls. The spectra match on
-every cut. Purify both joined states on a common helper. Every block
-on the first side is mixed unitary, so the first conversion is
-deterministic. On the second side all auxiliary blocks together occupy
-a dimension fraction below $\eta$. Therefore
+The first side is mixed unitary and gives deterministic conversion.
+By the rank formula on the other side,
 \[
-           F_*\le (m+1)/(2m)+\eta < 1/2+2\eta .
+        F_*=\frac{(m+1)/(2m)+\eta}{1+\eta}
+                    =\frac12+O_K(1/m).
 \]
-This construction uses finite dimensions, not passage to a limiting
-state. Only the fidelity estimate uses the freedom to let $\eta$ shrink.
+Choose $m$ sufficiently large. This is exact equality of finite-copy
+statistics at finite dimensions. The limit concerns only the fidelity.
+For $k=1$ the same infimum follows from any larger budget. In fact
+matching all cut spectra already forces two-copy equality, because
+the two-copy local permutations give just marginal purities.
 \end{proof}
 
+\paragraph{Size bound.}
+For each fixed $k$ the total helper dimension needed for
+$F_*\le1/2+\epsilon$ can be taken polynomial in $1/\epsilon$.
+Indeed all correction and inverse-matrix denominators and all
+phase-grid sizes are constants depending on $K$. Thus we can take
+$N=C_K m K Q_K(m)$ for an integer $C_K$ independent of $m$.
+With $m=O_K(1/\epsilon)$ this gives helper dimension at most
+$O_K(\epsilon^{-(K+1)^2})$. One may choose the common ratio
+$L=4K\,2^m\binom m{(m-1)/2}$, so the terminal dimension is at most
+$\exp(O_K(1/\epsilon))$. These crude bounds are for a fixed copy
+budget. The constants can be very large even at modest $k$.
 \subsection{Separate helpers and the cost of joining them}\label{helpers}
 
 Use $h$ tensor factors of the one-helper pair. Combine all $A$ registers
@@ -698,67 +823,30 @@ terminal permutation use the same permutation in all factors.
 The first side retains deterministic conversion. On the second side each
 product of helper bras gives a tensor product of matrices, so maximum
 rank is multiplicative by the rank formula for Kronecker products.
-Equation~\eqref{posterior} gives $F_*\le(1/2+2\eta)^h$. Choose $\eta$
-small enough for the asserted $\epsilon$. This completes the infimum
-claim for every $h$.
+Equation~\eqref{posterior} gives $F_*=(1/2+O_K(1/m))^h$. Choose $m$
+large enough for the asserted $\epsilon$. The order-$K$ separating contraction is raised to the $h$th power
+if we use identical permutations on the terminals and trivial permutations
+on every helper. To retain separation for even $h$, add a common deterministic
+block to the two one-helper sources before taking the product.
+Use a Bell vector with a one-dimensional helper, padded to the same
+terminal-to-helper ratio. It has $J_G=1$ at every connected coordinate.
+Add weight $1/m$ or $2/m$ relative to the main block, using the same
+denominator clearing. At most one weight makes the two real values
+sum to zero and their difference stays nonzero. This preserves the
+size and fidelity estimates. Thus the first different order is $K$
+on the product as well. Each separating cut is flat of rank $D$ and
+the entire helper marginal is maximally mixed.
 
 There is an operational check on the independence assumption. If all $h$
 helpers pool their systems, the two full-terminal marginals are still
 maximally mixed. Theorem~\ref{finer} then guarantees unconditional fidelity
 strictly above $1/2$ on the second side. For $h\ge2$ and sufficiently
-small $\eta$, this exceeds even the best postselected fidelity with
+large $m$, this exceeds even the best postselected fidelity with
 separate helpers. Thus changing the laboratories changes the prediction
 for the same physical state. Applying Theorem~\ref{smooth} with any
 $g$ groups gives at least $2^{-g}$ whenever the first source works
 deterministically. We have not assumed that every grouping of these
 examples attains its own infimum.
-
-\subsection{Placing the first signal at a specified copy}\label{firstsignal}
-
-For $k\ge3$, add a further packet of arbitrarily small rational dimension
-weight. The following two classical tables have total mass one, uniform
-row and column marginals and the same multiset of entries. Start both
-at the $4\times4$ table with all entries $1/16$. For each of the column
-pairs $(1,2),(3,4)$ add the checkerboard
-\[
-                \frac1{32}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
-\]
-on a pair of rows. In $X$ use rows $(1,2)$ for both changes. In $Y$
-use $(1,2)$ and then $(3,4)$. Regard the tables as diagonal bipartite
-states. Both are mixed unitary by the doubly stochastic matrix theorem,
-using a random permutation and independent signs on its entries.
-
-For $c=j$ we have $\sigma=\tau$, so the invariant is a product of spectral
-moments and its difference vanishes. All other differences scale as
-$x^{c-1}$ of degree at most $j-2$. Use the $k$ amplifications
-$x=1,\ldots,k$ with signed dimension weights proportional to
-$(-1)^{k-x}\binom{k-1}{x-1}$. These finite differences kill every such
-polynomial for $j\le k$. At $j=k+1$ take $\tau$ to have two cycles
-of sizes $2$ and $k-1$, and $\sigma$ on the row side to join them by
-one transposition.
-Then $c=k$. For a table $p$, its invariant is
-\[
-            \sum_a \left(\sum_b p_{ab}^2\right)
-                    \left(\sum_b p_{ab}^{k-1}\right).
-\]
-In each affected row, one checkerboard increases each power sum
-of order $s\ge2$ by
-$e_s=(3/32)^s+(1/32)^s-2(2/32)^s>0$.
-The counts of changes per row are $(2,2,0,0)$ and $(1,1,1,1)$, so
-the invariant difference is $4 e_2 e_{k-1}>0$. The finite difference
-on $x^{k-1}$ is $(k-1)!$. Thus at most one relative packet weight
-can cancel the original difference at this coordinate. Avoid that
-one choice and make the new fraction as small as needed. The joined
-construction still has all the required spectra and the same limiting
-fidelity bound.
-
-For $h$ factors the displayed invariant is raised to the $h$th power
-using identity permutations on the helpers. To avoid a sign ambiguity,
-both original values can be taken strictly positive. In fact for the
-row-joined choice each is the trace of the product of the two positive
-partial traces of $\rho^2$ and $\rho^{k-1}$ over the column space.
-These partial traces have the same support. This proves the final
-assertion of Theorem~\ref{main}.
 
 \section{Two eight-level systems and a qutrit}\label{small}
 
@@ -1224,7 +1312,10 @@ Several ingredients have independent precedents. The single-helper
 rank criterion \cite{li}, the measurement of permutation invariants
 \cite{invariants}, the redundancy of an uncalibrated purification
 \cite{chen}, and the mixed-unitary neighborhood \cite{watrous} are
-established. Exterior creation matrices are classical examples in
+established. An earlier argument in this project used that neighborhood
+for a nonflat helper. Lemma~\ref{marker} now constructs the corrections
+directly inside the more restrictive class. Compare Vrana's free generation
+result on unrestricted invariant algebras \cite{vrana}. Exterior creation matrices are classical examples in
 both operator spaces and algebraic complexity
 \cite{haag,neal,derksen}. In particular the factor $1/\sqrt2$ in
 a trace-norm inequality already has a close analogue in sharp
@@ -1263,8 +1354,8 @@ and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistanc
 
 The file \texttt{check.py} contains reproducible exact checks. These include
 direct small density contractions, checks of the Clifford and exterior
-relations, interpolation on every connected permutation pair through
-five copies having $c=1$, and the explicit $8,8,3$ pair. Lean 4 checks the generator bound for arbitrary complex square
+relations, the earlier single-cycle interpolation calculation, checks of the
+Fourier corrections, and the explicit $8,8,3$ pair. Lean 4 checks the generator bound for arbitrary complex square
 matrix tuples with the two normalization identities. The file
 \texttt{Extensions/ObservationRank.lean} proves the singular-spectrum
 bound and replaces the Gaussian moments by a finite phase calculation.
@@ -1324,6 +1415,10 @@ arXiv quant-ph/0505038.
 \bibitem{vidal} G. Vidal.
 \href{https://arxiv.org/abs/quant-ph/9902033}{\emph{Entanglement of pure states for a single copy}}.
 arXiv quant-ph/9902033.
+
+\bibitem{vrana} P. Vrana.
+\href{https://arxiv.org/abs/1102.2861}{\emph{An algebraically independent generating set of the algebra of local unitary invariants}}.
+arXiv 1102.2861.
 
 \bibitem{watrous} J. Watrous.
 \href{https://arxiv.org/abs/0807.2668}{\emph{Mixing doubly stochastic quantum channels with the completely depolarizing channel}}.
