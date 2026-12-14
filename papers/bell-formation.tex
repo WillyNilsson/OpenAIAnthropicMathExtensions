@@ -101,8 +101,10 @@ $(\ln2)/2$, or half a Bell pair per output. The proof includes an
 exponential strong converse. An explicit filtering lemma turns a
 finite sign law with the correct mean into a sequence approaching the
 product law, with a sublinear additional logarithmic Fourier budget.
-The central analytic argument is a written proof; the finite arithmetic
-checks do not constitute an end-to-end formal verification.
+The exact finite operational formula is formalized in Lean, including
+arbitrary allowed channels, off-support completion, minimum attainment
+and the count-variable reduction. The asymptotic analytic argument
+remains a written proof.
 \end{abstract}
 
 \Needspace{6\baselineskip}
@@ -198,8 +200,13 @@ to logarithmic negativity under a positivity condition
 states used here; related pairing-state results appear in
 \cite{ZHC18}. The measure-and-prepare dilution channel in
 Section~\ref{sec:quantum} is a specialization of this framework.
-The stronger finite statement here includes an explicit completion
-of a subnormalized Bell law outside the target support.
+Wang and Wilde's one-shot criterion \cite[Proposition~1]{WW20}
+expresses exact preparation through a normalized reject state and two
+partial-transpose inequalities. The criterion and the general
+measure-and-prepare construction are prior work. Our finite reduction
+eliminates the auxiliary quantum state for this Bell-sign family and
+keeps the mass outside the target support in the trace-distance objective.
+It includes an explicit completion of every feasible subnormalized law.
 
 Vidal, D\"ur, and Cirac computed the LOCC cost of mixtures of two Bell
 states \cite{VDC02}. Thus the LOCC benchmark for this precise family
@@ -228,6 +235,15 @@ of these more recent theorems. Its main external analytic input is
 the positive-polynomial theorem of Bergweiler and Eremenko
 \cite{BE15}. No priority claim is inferred from the absence of a
 matching formula in the literature search.
+
+An earlier conditional treatment of this same two-Bell family
+\cite{HOH02} identifies a regularized PPT entanglement-of-formation
+quantity with operational cost only under additional monotonicity and
+asymptotic-continuity assumptions. Those assumptions are not a proved
+cost formula for the operation class used here. We also do not invoke
+the general additivity claim for $E_\kappa$ in \cite{WW20};
+\cite{LMR25} gives a counterexample to that claim while establishing
+the corrected zero-error computation framework.
 
 \Needspace{6\baselineskip}
 \section{Quantum reduction and the finite linear program}
@@ -338,6 +354,9 @@ the construction for every feasible $q$.
 The objective and $B$ are convex and permutation invariant. Averaging
 over permutations therefore preserves feasibility and cannot increase
 the objective when the target is exchangeable.
+The feasible set contains the zero law and is closed in the compact
+cube $[0,1]^{2^n}$. The continuous objective therefore attains its
+minimum, so both sides of \eqref{eq:finite-error} are attained.
 \end{proof}
 
 \begin{corollary}[Asymptotic Fourier formulation]
@@ -483,6 +502,61 @@ also specifies the order of limits: first fix a block and increase
 $N$, then choose blocks with rates approaching the infimum. A
 diagonal sequence works at all lengths, not merely a subsequence.
 \end{remark}
+
+\begin{corollary}[A smaller-overhead filtering schedule]
+\label{cor:sqrt-filter}
+Fix a law $\nu$ on $m$ signs with mean count $mp$, where $0<p<1$.
+For every sufficiently large $N$ there is a law $\nu_N$ on $N$ signs
+with
+\[
+ \|\nu_N-P_p^{\otimes N}\|_{\TV}=O_p(1/\ln N),\qquad
+ \ln B(\nu_N)\le\frac Nm\ln B(\nu)
+                      +O_m(\sqrt N(\ln N)^3).
+\]
+An explicit bound on the added logarithmic budget is
+\begin{equation}
+ \ell\ln2+\frac\pi2rq+\ln(2N+2),
+ \label{eq:sqrt-filter-budget}
+\end{equation}
+where $L=q=\lceil\sqrt N(\ln N)^2\rceil$,
+$r=\lceil\ln N\rceil$, $k=\lfloor(N-L)/m\rfloor$,
+and $\ell=N-km\in[L,L+m)$. The large-$N$ threshold may depend on
+$m,p$ and the chosen law.
+\end{corollary}
+\begin{proof}
+Repeat the chosen block $k$ times and put $n=km$. The variance of its
+count is at most $nm/4$. For sufficiently large $N$, at least half the
+mass lies in $|J-np|\le\sqrt N\ln N$. Choose an integer $j_0$ in this
+window of probability at least $1/(2N+2)$. Replace the exponent $16$
+in \eqref{eq:filter} by $2r$. On
+$|j-j_0|>\sqrt N/\ln N$ the filter is at most $(\ln N)^{-2r}$.
+After normalization, the probability outside this window is at most
+$(2N+2)(\ln N)^{-2r}$.
+
+The filter's trigonometric coefficient absolute sum is one and its
+largest frequency is $r\pi(q-1)/N$. The modulation estimate from the
+preceding proof therefore gives the middle term of
+\eqref{eq:sqrt-filter-budget}. The other terms pay for the reserve
+and normalization. Since $B(\nu)\ge1$ and $k\le N/m$, this proves
+the budget bound.
+
+Use the same independent $T\sim\bin(N,p)$ and clipped reserve
+$\max(0,\min(\ell,T-j_0))$. Write $p_*:=\min(p,1-p)$.
+For large $N$ the center displacement is at most $\ell p_*/2$, so
+the clipping probability is at most
+$4p(1-p)/(p_*^2(\ln N)^4)$. On the retained window, the shift cost
+is at most $(\sqrt N/\ln N)\max_j\PP\{T=j\}=O_p(1/\ln N)$.
+The normalized filter tail is smaller than every fixed negative power
+of $N$ eventually. Uniformly permuting the final signs converts the
+count estimate to total variation of the full laws. All constructions
+apply at every sufficiently large integer $N$.
+\end{proof}
+
+The two schedules give different quantitative choices. Theorem~\ref{thm:mean}
+has polynomially decreasing error and $O_m(N^{3/4})$ added logarithmic
+budget; Corollary~\ref{cor:sqrt-filter} reduces that budget to
+$O_m(\sqrt N(\ln N)^3)$ with logarithmically decreasing error.
+Neither statement supplies the block length needed to approach $L(p)$.
 
 \Needspace{6\baselineskip}
 \section{The subharmonic extremal bound}
@@ -1016,25 +1090,30 @@ construction has been made part of the central theorem.
 The half-pair normalization has the additional explicit
 calculation \eqref{eq:critical-explicit}.
 
-The new finite Lean development formalizes the coefficient-matrix
-completion and an actual completely PPT-preserving CPTP preparation
-channel. Its inputs are real symmetric coefficient matrices with
-positive semidefinite complexification, constant diagonal, uniform
-absolute row sums, and the stated subnormalization and budget bounds.
-A Gershgorin argument derives the spectral bound. The explicit Choi
-matrix has a square-root Kraus factorization, proving complete
-positivity on every finite ancillary space; trace preservation holds
-for every input matrix. The partially transposed Choi map is proved
-to be the actual partial-transpose-conjugated channel. The resource
-is the normalized maximally entangled projector, including its
-one-dimensional endpoint, which uses a separate constant channel.
-The output preserves the equal-word core and adds positive diagonal
-mass outside it. The generated evidence appendix names the exact
-compiled statements. Instantiating the Boolean-character transform
-from arbitrary $q$, necessity for arbitrary channels, and the exact
-trace-distance objective in Theorem~\ref{thm:finite} remain written
-interfaces. The finite rational checker supplies separate evidence
-for its displayed examples.
+The finite Lean development now proves Theorem~\ref{thm:finite}
+end to end for every $n\ge1$, every integer resource rank $M\ge1$
+and every normalized nonnegative sign law. Its operational quantifier
+ranges over all complex-linear channels that are completely positive
+on every finite ancillary space, preserve the trace on every matrix,
+and remain completely positive after the actual input/output partial
+transposes. The Choi correspondence is proved in both directions.
+The sufficiency construction supplies physical off-support mass;
+the universal converse uses an explicit weighted-swap witness.
+The error is the literal matrix norm $\tfrac12\operatorname{Tr}
+\sqrt{A^*A}$, including the complement of the Bell-sign subspace.
+The classical and quantum minima are attained. Resource rank one
+uses a separate constant channel and is included in the theorem.
+
+Permutation averaging, the $n+1$ plus-count reduction and the explicit
+Krawtchouk coefficients in \eqref{eq:krawtchouk} are also formalized.
+The generated evidence appendix gives the exact compiled statements.
+The finite rational checker supplies separate evidence for its
+displayed examples. These results establish the finite operational
+optimization; the filtering estimates and the analytic limiting
+argument remain written proofs.
+The formal target uses the computational-basis Bell-sign projectors
+defined above; identifying the usual i.i.d. tensor-power target with
+its product-law mixture remains a written specialization.
 
 The proof depends on the classical maximum principle and
 boundary point lemma, elementary potential theory, and
@@ -1106,9 +1185,10 @@ nesting the two integrals in \eqref{eq:curve}.
 \section*{Evidence and scope}
 \begingroup\small\raggedright
 The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-formation-finite}{\textbf{Exact attained finite Bell formation under all completely PPT-preserving channels.}} \texttt{BellFormationOptimum.\allowbreak{}operational\_\allowbreak{}finite\_\allowbreak{}error\_\allowbreak{}iff}, \texttt{BellFormationOptimum.\allowbreak{}operational\_\allowbreak{}finite\_\allowbreak{}optimum}, \texttt{BellFormationOptimum.\allowbreak{}operational\_\allowbreak{}zero\_\allowbreak{}error\_\allowbreak{}iff}. Every n$\ge$1, integer resource rank M$\ge$1 and normalized nonnegative real law on Boolean signs. The actual maximally entangled resource, Bell-sign target and literal Schatten trace distance are used. Quantification covers all complex-linear CP/TP maps whose actual partial-transpose conjugates are CP on every finite ancillary space. The Fourier optimization and quantum minimum are equal and attained; off-support output mass is retained. The known zero-error budget criterion is included. No asymptotic cost statement follows from this finite theorem.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-formation-linear-duality}{\textbf{Finite overlap dual certificate and completion-weight algebra.}} \texttt{FormationCertificate.\allowbreak{}completion\_\allowbreak{}weight}, \texttt{FormationCertificate.\allowbreak{}distance\_\allowbreak{}lower\_\allowbreak{}bound}, \texttt{FormationCertificate.\allowbreak{}min\_\allowbreak{}le\_\allowbreak{}penalty}, \texttt{FormationCertificate.\allowbreak{}overlap\_\allowbreak{}bound}, \texttt{FormationCertificate.\allowbreak{}pairing\_\allowbreak{}le}, \texttt{FormationCertificate.\allowbreak{}pairing\_\allowbreak{}transform}. Finite real nonnegative primal masses, explicit signed transform, nonnegative dual scalar and the displayed pointwise dual constraints. The theorem proves the overlap/error bound from these premises. Quantum output semantics and the Walsh reduction are separate.
-\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-formation-quantum-channel}{\textbf{Actual completely PPT-preserving formation channel from a coefficient-matrix budget.}} \texttt{BellPPTChannel.\allowbreak{}formation\_\allowbreak{}channel}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}completely\_\allowbreak{}positive}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}transpose\_\allowbreak{}completely\_\allowbreak{}positive}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}trace\_\allowbreak{}preserving}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}transpose\_\allowbreak{}action}. Finite real symmetric coefficient matrix with positive semidefinite complexification, constant nonnegative diagonal, uniform absolute row sums, subnormalized mass and entrywise absolute budget at most the positive integer resource dimension. Constructs a complex linear channel, proves trace preservation on every input matrix and complete positivity before and after the actual partial-transpose conjugation on every finite ancillary space, and proves its output on the normalized maximally entangled resource. The output retains the equal-word core and positive diagonal off-support mass; M=1 is handled by a separate constant channel. Boolean-character instantiation, necessity, the trace-distance objective and the finite optimal-error equality remain written.
-\par\textbf{Partially formalized.} Finite PPT formation program with physical off-support completion.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-formation-quantum-channel}{\textbf{Actual completely PPT-preserving formation channel from a coefficient-matrix budget.}} \texttt{BellPPTChannel.\allowbreak{}formation\_\allowbreak{}channel}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}completely\_\allowbreak{}positive}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}transpose\_\allowbreak{}completely\_\allowbreak{}positive}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}trace\_\allowbreak{}preserving}, \texttt{BellPPTChannel.\allowbreak{}PPTChannel.\allowbreak{}transpose\_\allowbreak{}action}. Finite real symmetric coefficient matrix with positive semidefinite complexification, constant nonnegative diagonal, uniform absolute row sums, subnormalized mass and entrywise absolute budget at most the positive integer resource dimension. Constructs a complex linear channel, proves trace preservation on every input matrix and complete positivity before and after the actual partial-transpose conjugation on every finite ancillary space, and proves its output on the normalized maximally entangled resource. The output retains the equal-word core and positive diagonal off-support mass; M=1 is handled by a separate constant channel. The separate bell-formation-finite theorem now supplies Boolean-character instantiation, arbitrary-channel necessity, exact trace distance and the attained optimum; none is inferred from this construction alone.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-bell-formation-count-reduction}{\textbf{Exact Krawtchouk and plus-count reduction.}} \texttt{BellSymmetry.\allowbreak{}plusKernel\_\allowbreak{}coeff}, \texttt{BellSymmetry.\allowbreak{}plusKernel\_\allowbreak{}binomial}, \texttt{BellSymmetry.\allowbreak{}budget\_\allowbreak{}plusMass}, \texttt{BellSymmetry.\allowbreak{}error\_\allowbreak{}plusMass\_\allowbreak{}overlap}, \texttt{BellSymmetry.\allowbreak{}lawFromPlusMass\_\allowbreak{}feasible\_\allowbreak{}iff}, \texttt{BellSymmetry.\allowbreak{}exists\_\allowbreak{}count\_\allowbreak{}minimizer}. For exchangeable targets, a minimizing law can be chosen exchangeable and represented by n+1 plus-count masses. The explicit Krawtchouk coefficients, Fourier budget and lost-mass objective agree exactly, reconstruction preserves feasibility in both directions, and the count minimizer compares against every feasible Boolean law.
 \par\textbf{Written proof.} Vanishing-error Bell formation cost, half-pair point and strong converse.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
@@ -1131,6 +1211,21 @@ W.~Bergweiler and A.~Eremenko,
 \emph{Ann. Acad. Sci. Fenn. Math.} \textbf{40}, 375--383 (2015).
 \href{https://doi.org/10.5186/aasfm.2015.4022}{doi:10.5186/aasfm.2015.4022};
 \href{https://arxiv.org/abs/1409.4640}{arXiv:1409.4640}.
+
+\bibitem{WW20}
+X.~Wang and M.~M.~Wilde,
+``Cost of quantum entanglement simplified,''
+\emph{Phys. Rev. Lett.} \textbf{125}, 040502 (2020).
+\href{https://doi.org/10.1103/PhysRevLett.125.040502}{doi:10.1103/PhysRevLett.125.040502};
+\href{https://arxiv.org/abs/2007.14270}{arXiv:2007.14270}.
+We use the one-shot criterion, not its general additivity claim.
+
+\bibitem{HOH02}
+M.~Horodecki, J.~Oppenheim, and R.~Horodecki,
+``Are the laws of entanglement theory thermodynamical?,''
+\emph{Phys. Rev. Lett.} \textbf{89}, 240403 (2002).
+\href{https://doi.org/10.1103/PhysRevLett.89.240403}{doi:10.1103/PhysRevLett.89.240403};
+\href{https://arxiv.org/abs/quant-ph/0207177}{arXiv:quant-ph/0207177}.
 
 \bibitem{BDSW96}
 C.~H.~Bennett, D.~P.~DiVincenzo, J.~A.~Smolin, and W.~K.~Wootters,

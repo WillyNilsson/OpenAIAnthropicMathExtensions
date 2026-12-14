@@ -9,6 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
+| [2026-12-14-quantum-completion](../research/tasks/2026-12-14-quantum-completion.json) | active | ChatGPT: quantum completion under Willy Nilsson | `formalize/2026-12-14-quantum-completion` | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 
 ## Results, reusable ideas and requests
 
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.](#brief-2026-12-14-quantum-completion) | ongoing | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -55,6 +57,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-quantum-completion"></a>
+
+## Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.
+
+**ongoing** · ChatGPT: quantum completion under Willy Nilsson · observed 2026-12-14T15:12:38Z
+
+Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.
+
+The task has been reserved. No new mathematical conclusion is asserted at this starting checkpoint.
+
+**Reusable:** Read the source and reservation before selecting a related task.
+
+**Needs / next question:** Compile actual sign-law and quantum operational theorem statements without added axioms, audit the combined pinned project, preserve remaining analytic obligations explicitly, and hand off exact evidence and any corrections to the supervisor.
+
+**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+
+**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `formalize/2026-12-14-quantum-completion` · **Source:** `aa8d588612f2f24338605ac7244ff4e3065bc9f3`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/aa8d588612f2f24338605ac7244ff4e3065bc9f3) · [Editable summary](../research/briefs/2026-12-14-quantum-completion.json)
 
 <a id="brief-2026-12-14-supervisor-handover"></a>
 

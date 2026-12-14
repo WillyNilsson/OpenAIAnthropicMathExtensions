@@ -97,3 +97,16 @@ import Extensions.BellCoefficient
 import Extensions.BellChannelCore
 import Extensions.BellChannelInput
 import Extensions.BellPPTChannel
+import Extensions.BellWalsh
+import Extensions.BellWalshChannel
+import Extensions.BellChannelNegativity
+import Extensions.BellChannelRepresentation
+import Extensions.BellSwapWitness
+import Extensions.BellTraceNorm
+import Extensions.BellProgramCompactness
+import Extensions.BellFormationOptimum
+import Extensions.BellSymmetry
+import Extensions.PPTChannelDual
+import Extensions.PPTDistillationChannel
+import Extensions.PPTTestCompactness
+import Extensions.PPTDistillationFinite

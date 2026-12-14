@@ -34,10 +34,12 @@ Three connected but separately proved research manuscripts have been integrated 
 | Manuscript | Main proposed contribution | Formal and computational boundary |
 |---|---|---|
 | [Two tests at a time](papers/repetition.pdf) | Positive-operator Hilbert–Schmidt tensor multiplicativity, an exact even-copy law for real tests, memory and Werner-entropy consequences | Lean proves the actual finite two-copy separable Werner optimum and a conditional sequence-rigidity step; the tensor and asymptotic arguments remain written |
-| [PPT formation of dephased Bell states](papers/bell-formation.pdf) | Vanishing-error formation curve, including exactly half a Bell pair at coherence 2/pi | Actual finite matrix/channel components and 40 rational certificates; the Fourier and analytic limit arguments retain their stated proof boundaries |
-| [A matrix envelope for PPT distillation](papers/ppt-distillation.pdf) | A proposed computable characterization and fidelity exponent in fixed finite dimension | Complete written inverse and probability-boost arguments; no end-to-end Lean claim |
+| [PPT formation of dephased Bell states](papers/bell-formation.pdf) | Vanishing-error formation curve, including exactly half a Bell pair at coherence 2/pi | Lean proves the full finite Bell-sign optimum over actual allowed channels, literal trace distance, off-support completion, attained minima and count reduction; the asymptotic argument remains written |
+| [A matrix envelope for PPT distillation](papers/ppt-distillation.pdf) | A proposed computable characterization and fidelity exponent in fixed finite dimension | Lean proves the known finite Rains operational optimum for arbitrary input dimensions, including the rank-one maximum; the inverse, boost and asymptotic computability remain written |
 
 These are working research editions with explicit candidate-novelty assessments. Internal AI review found no definite blocker in its examined arguments; independent human expert review remains outstanding. The finite theorem types, hypotheses and dependency boundaries are in the [generated registry](docs/theorems.md).
+
+The [quantum completion handoff](research/quantum-completion/HANDOFF.md) records the new finite operational proofs, a smaller-overhead written filtering estimate, semantic and analytic reviews, further primary-literature comparisons and reproducible adversarial checks. It preserves the earlier editions and identifies the remaining analytic obligations for the supervisor.
 
 ### A Bell-pair conjecture for arbitrary helper dimension
 

@@ -650,7 +650,8 @@
         "bell-formation-finite",
         "bell-formation-asymptotic",
         "bell-formation-linear-duality",
-        "bell-formation-quantum-channel"
+        "bell-formation-quantum-channel",
+        "bell-formation-count-reduction"
       ],
       "internal_review_only": true,
       "submission": {
@@ -663,7 +664,7 @@
           "finite certificates",
           "Lean 4"
         ],
-        "plain_summary": "The proposed cost is given by an explicit extremal curve, with exactly half an input Bell pair per output at sign coherence 2/pi. The finite optimization allows off-support output states and has exact rational certificates. Lean verifies finite algebra and matrix completion components; the Fourier and potential-theoretic asymptotic proof remains written."
+        "plain_summary": "The proposed vanishing-error cost is an explicit extremal curve, with half an input Bell pair per output at sign coherence 2/pi. Lean now proves the exact finite optimum over all allowed quantum channels, its trace-distance objective including off-support mass, attainment and the count reduction. A smaller-overhead filtering estimate strengthens the written asymptotic argument; the analytic curve and limiting proof remain unformalized."
       },
       "assets": {
         "figures/bell_cost_comparison.pdf": "research/quantum-publication/figures/bell_cost_comparison.pdf"
@@ -677,6 +678,7 @@
       "area": "Quantum information",
       "checks": [],
       "claims": [
+        "ppt-distillation-finite",
         "ppt-matrix-envelope",
         "ppt-probability-boost",
         "ppt-distillation-computability"
@@ -692,7 +694,7 @@
           "strong converse",
           "complex analysis"
         ],
-        "plain_summary": "A proposed matrix-envelope characterization supplies effective upper bounds on PPT distillable entanglement. Written analytic approximation and probability-boosting theorems identify the fidelity exponent and yield a stopping algorithm for computable input states. No runtime guarantee or end-to-end Lean proof is claimed."
+        "plain_summary": "A proposed matrix-envelope characterization supplies effective upper bounds on PPT distillable entanglement. The finite Rains program is now formalized as an attained optimum over actual channels for arbitrary separate input dimensions, including the rank-one endpoint. The inverse approximation, probability booster and computable stopping argument remain written proofs; no runtime bound or end-to-end formal asymptotic theorem is claimed."
       }
     }
   },
@@ -3335,18 +3337,19 @@
       ]
     },
     "bell-formation-finite": {
-      "title": "Finite PPT formation program with physical off-support completion",
-      "kind": "partial",
-      "scope": "Dephased Bell tensor powers, arbitrary target distribution on the signs, subnormalized nonnegative q, Walsh-Fourier l1 budget at most input Schmidt rank, and full global trace-distance error including mass outside equal-word support. The actual coefficient-matrix completion, CPTP completely PPT-preserving sufficiency channel and scalar dual certificate are formalized. Boolean-character/Fourier instantiation, necessity for arbitrary channels, the trace-norm computation and exact finite optimal-error equality remain written.",
-      "uses": [
-        "bell-formation-linear-duality",
-        "bell-formation-quantum-channel"
+      "title": "Exact attained finite Bell formation under all completely PPT-preserving channels",
+      "kind": "lean",
+      "scope": "Every n≥1, integer resource rank M≥1 and normalized nonnegative real law on Boolean signs. The actual maximally entangled resource, Bell-sign target and literal Schatten trace distance are used. Quantification covers all complex-linear CP/TP maps whose actual partial-transpose conjugates are CP on every finite ancillary space. The Fourier optimization and quantum minimum are equal and attained; off-support output mass is retained. The known zero-error budget criterion is included. No asymptotic cost statement follows from this finite theorem.",
+      "formal": [
+        "Extensions.BellFormationOptimum.operational_finite_error_iff",
+        "Extensions.BellFormationOptimum.operational_finite_optimum",
+        "Extensions.BellFormationOptimum.operational_zero_error_iff"
       ]
     },
     "bell-formation-asymptotic": {
       "title": "Vanishing-error Bell formation cost, half-pair point and strong converse",
       "kind": "written",
-      "scope": "Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. Mean-to-product filtering, potential theory and asymptotic limit arguments remain written; exact zero-error PPT cost is a different task.",
+      "scope": "Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. Mean-to-product filtering, potential theory and asymptotic limit arguments remain written; exact zero-error PPT cost is a different task. The new fixed-block filtering schedule adds O(sqrt(N)(log N)^3) logarithmic Fourier budget with O(1/log N) total-variation error; its constants and threshold are not uniform over changing optimizing blocks.",
       "uses": [
         "bell-formation-finite"
       ]
@@ -3355,13 +3358,17 @@
       "title": "Complete matrix-envelope characterization of the PPT fidelity exponent",
       "kind": "written",
       "scope": "Fixed finite bipartite dimensions and all complex matrices, trace-norm cap, circular submean and positive-corner constraints. Completeness uses the new written inverse approximation, weighted d-bar estimate and Gaussian positivity proof. Pointwise positivity is not treated as operator positivity. No end-to-end Lean theorem is claimed.",
-      "uses": []
+      "uses": [
+        "ppt-distillation-finite"
+      ]
     },
     "ppt-probability-boost": {
       "title": "Probability boosting with arbitrarily small rate loss",
       "kind": "written",
       "scope": "Actual positive test operators for PPT distillation. Subexponential overlap is converted to overlap tending to one at any fixed positive rate loss, with explicit partial-transpose norm costs, rank-deficient boundary handling and all sufficiently large block lengths. This difficult operational argument remains a proposed written proof.",
-      "uses": []
+      "uses": [
+        "ppt-distillation-finite"
+      ]
     },
     "ppt-distillation-computability": {
       "title": "Computability of finite-dimensional PPT distillable entanglement",
@@ -3564,7 +3571,7 @@
     "bell-formation-quantum-channel": {
       "title": "Actual completely PPT-preserving formation channel from a coefficient-matrix budget",
       "kind": "lean",
-      "scope": "Finite real symmetric coefficient matrix with positive semidefinite complexification, constant nonnegative diagonal, uniform absolute row sums, subnormalized mass and entrywise absolute budget at most the positive integer resource dimension. Constructs a complex linear channel, proves trace preservation on every input matrix and complete positivity before and after the actual partial-transpose conjugation on every finite ancillary space, and proves its output on the normalized maximally entangled resource. The output retains the equal-word core and positive diagonal off-support mass; M=1 is handled by a separate constant channel. Boolean-character instantiation, necessity, the trace-distance objective and the finite optimal-error equality remain written.",
+      "scope": "Finite real symmetric coefficient matrix with positive semidefinite complexification, constant nonnegative diagonal, uniform absolute row sums, subnormalized mass and entrywise absolute budget at most the positive integer resource dimension. Constructs a complex linear channel, proves trace preservation on every input matrix and complete positivity before and after the actual partial-transpose conjugation on every finite ancillary space, and proves its output on the normalized maximally entangled resource. The output retains the equal-word core and positive diagonal off-support mass; M=1 is handled by a separate constant channel. The separate bell-formation-finite theorem now supplies Boolean-character instantiation, arbitrary-channel necessity, exact trace distance and the attained optimum; none is inferred from this construction alone.",
       "formal": [
         "Extensions.BellPPTChannel.formation_channel",
         "Extensions.BellPPTChannel.PPTChannel.completely_positive",
@@ -3659,6 +3666,341 @@
         "Extensions.BellPPTChannel.completion_one_ppt",
         "Extensions.BellPPTChannel.constantChannel_on_bell",
         "Extensions.BellPPTChannel.channel_of_completion"
+      ]
+    },
+    "bell-finite-optimum-support": {
+      "title": "Finite Bell converse, realization and optimum assembly",
+      "kind": "lean",
+      "scope": "Actual quantum channel outputs, their Born laws, trace-norm contraction, Fourier feasibility, exact completion error, threshold equivalence and simultaneous classical/quantum attainment. Each theorem retains its stated nonempty-resource and positive-copy hypotheses.",
+      "formal": [
+        "Extensions.BellFormationOptimum.channel_partialTranspose_traceNorm_bound",
+        "Extensions.BellFormationOptimum.channel_traceDistance_contracts",
+        "Extensions.BellFormationOptimum.channel_born_feasible",
+        "Extensions.BellFormationOptimum.channel_error_lower",
+        "Extensions.BellFormationOptimum.feasible_error_achievable",
+        "Extensions.BellFormationOptimum.finite_error_iff",
+        "Extensions.BellFormationOptimum.finite_optimum_attained"
+      ]
+    },
+    "bell-walsh-realization": {
+      "title": "Boolean Fourier transform and physical Bell-sign states",
+      "kind": "lean",
+      "scope": "Actual Boolean characters, inversion, coefficient matrices, normalized Bell projectors, Born laws and Fourier identities on arbitrary complex matrices. Fourier budgets equal the physical entrywise coefficient budget. Individual algebraic identities include n=0; the operational completion theorem separately requires n≥1.",
+      "formal": [
+        "Extensions.BellWalsh.card_word",
+        "Extensions.BellWalsh.card_word_real",
+        "Extensions.BellWalsh.dimension_pos",
+        "Extensions.BellWalsh.xor_comm",
+        "Extensions.BellWalsh.xor_self",
+        "Extensions.BellWalsh.xor_left_self",
+        "Extensions.BellWalsh.sum_xor",
+        "Extensions.BellWalsh.bitCharacter_symm",
+        "Extensions.BellWalsh.bitCharacter_xor",
+        "Extensions.BellWalsh.bitCharacter_orthogonality",
+        "Extensions.BellWalsh.character_symm",
+        "Extensions.BellWalsh.character_xor",
+        "Extensions.BellWalsh.character_zero",
+        "Extensions.BellWalsh.character_mul_self",
+        "Extensions.BellWalsh.character_abs",
+        "Extensions.BellWalsh.character_orthogonality",
+        "Extensions.BellWalsh.transform_zero",
+        "Extensions.BellWalsh.transform_inversion",
+        "Extensions.BellWalsh.coefficient_symm",
+        "Extensions.BellWalsh.coefficient_diagonal",
+        "Extensions.BellWalsh.coefficient_rows",
+        "Extensions.BellWalsh.coefficient_budget",
+        "Extensions.BellWalsh.rawBell_inner",
+        "Extensions.BellWalsh.bellProjector_nonneg",
+        "Extensions.BellWalsh.bellProjector_trace",
+        "Extensions.BellWalsh.bellProjector_rt",
+        "Extensions.BellWalsh.bellProjector_mul",
+        "Extensions.BellWalsh.bellProjector_apply",
+        "Extensions.BellWalsh.sum_bellProjector",
+        "Extensions.BellWalsh.mixture_nonneg",
+        "Extensions.BellWalsh.mixture_eq_core",
+        "Extensions.BellWalsh.coefficient_nonneg",
+        "Extensions.BellWalsh.mixture_rt",
+        "Extensions.BellWalsh.born_mixture",
+        "Extensions.BellWalsh.born_nonneg",
+        "Extensions.BellWalsh.sum_born",
+        "Extensions.BellWalsh.one_sub_equalWord_nonneg",
+        "Extensions.BellWalsh.sum_born_le",
+        "Extensions.BellWalsh.transform_character",
+        "Extensions.BellWalsh.xor_eq_right",
+        "Extensions.BellWalsh.fourierTest_apply",
+        "Extensions.BellWalsh.transform_born_eq_test",
+        "Extensions.BellWalsh.transform_born"
+      ]
+    },
+    "bell-walsh-channel": {
+      "title": "Physical formation channel from a feasible sign law",
+      "kind": "lean",
+      "scope": "For n≥1 and M≥1, nonnegative subnormalized q with Walsh l1 budget at most M gives an actual completely PPT-preserving CPTP channel. Its output has Born law q and a positive complement annihilated by all Bell projectors, which is the support condition needed for the exact trace-distance identity.",
+      "formal": [
+        "Extensions.BellWalshChannel.added_row_zero",
+        "Extensions.BellWalshChannel.projector_mul_added_zero",
+        "Extensions.BellWalshChannel.formation_channel",
+        "Extensions.BellWalshChannel.formation_channel_fin"
+      ]
+    },
+    "bell-channel-negativity": {
+      "title": "Partial-transpose decomposition of every allowed Bell resource output",
+      "kind": "lean",
+      "scope": "Actual normalized rank-M maximally entangled input and any represented PPT channel. Positivity, trace preservation and the signed swap decomposition produce positive matrices with difference equal to the partially transposed output and total trace M. No target norm bound is assumed.",
+      "formal": [
+        "Extensions.BellChannelNegativity.fromChoi_nonneg",
+        "Extensions.BellChannelNegativity.transposeMap_nonneg",
+        "Extensions.BellChannelNegativity.transposeMap_trace",
+        "Extensions.BellChannelNegativity.output_nonneg",
+        "Extensions.BellChannelNegativity.output_trace",
+        "Extensions.BellChannelNegativity.resourcePlus_nonneg",
+        "Extensions.BellChannelNegativity.resourceMinus_nonneg",
+        "Extensions.BellChannelNegativity.resource_difference",
+        "Extensions.BellChannelNegativity.resource_sum",
+        "Extensions.BellChannelNegativity.resource_trace_sum",
+        "Extensions.BellChannelNegativity.arbitrary_channel_decomposition"
+      ]
+    },
+    "bell-operational-representation": {
+      "title": "Operational complete positivity and exact Choi representation",
+      "kind": "lean",
+      "scope": "Actual identity amplification on every finite ancillary space, matrix-unit Choi construction and reconstruction, trace normalization and actual input/output partial-transpose conjugation. CP/TP/PPT linear maps and the finite Choi channel structure are equivalent. Equal local dimensions are those of Bell formation.",
+      "formal": [
+        "Extensions.BellChannelRepresentation.linear_expansion",
+        "Extensions.BellChannelRepresentation.fromChoi_choi",
+        "Extensions.BellChannelRepresentation.fromChoiLinear_choi",
+        "Extensions.BellChannelRepresentation.omega_nonneg",
+        "Extensions.BellChannelRepresentation.omega_block",
+        "Extensions.BellChannelRepresentation.amplify_omega",
+        "Extensions.BellChannelRepresentation.choi_nonneg",
+        "Extensions.BellChannelRepresentation.choi_normalized",
+        "Extensions.BellChannelRepresentation.amplify_fromChoi",
+        "Extensions.BellChannelRepresentation.completelyPositive_fromChoi",
+        "Extensions.BellChannelRepresentation.pt_single",
+        "Extensions.BellChannelRepresentation.choi_transposeConjugate",
+        "Extensions.BellChannelRepresentation.operational_channel",
+        "Extensions.BellChannelRepresentation.represented_completelyPositive",
+        "Extensions.BellChannelRepresentation.represented_transposeConjugate",
+        "Extensions.BellChannelRepresentation.represented_ppt",
+        "Extensions.BellChannelRepresentation.operational_iff_represented"
+      ]
+    },
+    "bell-fourier-converse": {
+      "title": "Universal Fourier-budget bound from a weighted swap witness",
+      "kind": "lean",
+      "scope": "Swap-symmetric coefficients bounded by one give a witness between minus and plus identity. Its pairing with the actual partial transpose of any complex output is the real coherence sum. Choosing the Fourier signs proves the Walsh budget bound for every allowed channel without a support restriction.",
+      "formal": [
+        "Extensions.BellSwapWitness.abs_diagonal_le_one",
+        "Extensions.BellSwapWitness.weightedSwap_bounds",
+        "Extensions.BellSwapWitness.weightedSwap_pairing",
+        "Extensions.BellSwapWitness.trace_bound_of_decomposition",
+        "Extensions.BellSwapWitness.channel_pairing_bound",
+        "Extensions.BellSwapWitness.fourierWitness_swap",
+        "Extensions.BellSwapWitness.fourierWitness_bound",
+        "Extensions.BellSwapWitness.fourierWitness_pairing",
+        "Extensions.BellSwapWitness.fourier_budget_of_channel"
+      ]
+    },
+    "bell-trace-distance": {
+      "title": "Literal Schatten trace norm and exact completion error",
+      "kind": "lean",
+      "scope": "The norm is Re Tr sqrt(AᴴA), with the Hermitian spectral formula, definiteness, positive trace-preserving contraction, measurement bounds including the complement effect, and exact distance for an orthogonal Bell mixture plus positive off-support filler.",
+      "formal": [
+        "Extensions.BellTraceNorm.traceNorm_eq_sqrt",
+        "Extensions.BellTraceNorm.traceNorm_nonneg",
+        "Extensions.BellTraceNorm.traceNorm_of_nonneg",
+        "Extensions.BellTraceNorm.traceNorm_neg",
+        "Extensions.BellTraceNorm.traceNorm_eq_zero_iff",
+        "Extensions.BellTraceNorm.traceDistance_nonneg",
+        "Extensions.BellTraceNorm.traceDistance_eq_zero_iff",
+        "Extensions.BellTraceNorm.traceNorm_eq_sum_abs_eigenvalues",
+        "Extensions.BellTraceNorm.traceNorm_le_of_psd_decomposition",
+        "Extensions.BellTraceNorm.jordan_decomposition",
+        "Extensions.BellTraceNorm.positive_trace_preserving_contracts",
+        "Extensions.BellTraceNorm.measurement_l1_le",
+        "Extensions.BellTraceNorm.submeasurement_l1_le",
+        "Extensions.BellTraceNorm.abs_weighted_sub_orthogonal",
+        "Extensions.BellTraceNorm.traceNorm_weighted_sub_orthogonal",
+        "Extensions.BellTraceNorm.sum_projectors_le_one",
+        "Extensions.BellTraceNorm.weighted_measurement",
+        "Extensions.BellTraceNorm.traceDistance_completion",
+        "Extensions.BellTraceNorm.traceDistance_measurement_lower"
+      ]
+    },
+    "bell-feasible-compactness": {
+      "title": "Compact finite Bell feasible set and attained minimum",
+      "kind": "lean",
+      "scope": "Continuity, closedness, coordinate bounds, compactness and nonemptiness of the exact nonnegative subnormalized Fourier-budget set. Its continuous trace-distance objective attains a minimum for every real nonnegative budget; the operational theorem imposes integer M≥1 and n≥1.",
+      "formal": [
+        "Extensions.BellProgramCompactness.continuous_mass",
+        "Extensions.BellProgramCompactness.continuous_transform",
+        "Extensions.BellProgramCompactness.continuous_budget",
+        "Extensions.BellProgramCompactness.continuous_error",
+        "Extensions.BellProgramCompactness.feasible_closed",
+        "Extensions.BellProgramCompactness.feasible_bounded",
+        "Extensions.BellProgramCompactness.feasible_compact",
+        "Extensions.BellProgramCompactness.zero_feasible",
+        "Extensions.BellProgramCompactness.exists_minimizer"
+      ]
+    },
+    "bell-formation-count-reduction": {
+      "title": "Exact Krawtchouk and plus-count reduction",
+      "kind": "lean",
+      "scope": "For exchangeable targets, a minimizing law can be chosen exchangeable and represented by n+1 plus-count masses. The explicit Krawtchouk coefficients, Fourier budget and lost-mass objective agree exactly, reconstruction preserves feasibility in both directions, and the count minimizer compares against every feasible Boolean law.",
+      "formal": [
+        "Extensions.BellSymmetry.plusKernel_coeff",
+        "Extensions.BellSymmetry.plusKernel_binomial",
+        "Extensions.BellSymmetry.budget_plusMass",
+        "Extensions.BellSymmetry.error_plusMass_overlap",
+        "Extensions.BellSymmetry.lawFromPlusMass_feasible_iff",
+        "Extensions.BellSymmetry.exists_count_minimizer"
+      ]
+    },
+    "bell-symmetry-support": {
+      "title": "Permutation averaging and shell reconstruction",
+      "kind": "lean",
+      "scope": "Coordinate relabeling, averaging, budget contraction, error convexity, Hamming orbits, binomial shell cardinalities, exact shell transforms and reconstruction establish the plus-count reduction. The displayed hypotheses in each compiled type distinguish general real laws from nonnegative feasible laws.",
+      "formal": [
+        "Extensions.BellSymmetry.relabel_comp",
+        "Extensions.BellSymmetry.sum_relabel",
+        "Extensions.BellSymmetry.character_relabel",
+        "Extensions.BellSymmetry.transform_relabel",
+        "Extensions.BellSymmetry.budget_relabel",
+        "Extensions.BellSymmetry.groupSize_pos",
+        "Extensions.BellSymmetry.average_exchangeable",
+        "Extensions.BellSymmetry.average_nonneg",
+        "Extensions.BellSymmetry.average_mass",
+        "Extensions.BellSymmetry.average_sub",
+        "Extensions.BellSymmetry.average_fixed",
+        "Extensions.BellSymmetry.average_abs_le",
+        "Extensions.BellSymmetry.transform_average",
+        "Extensions.BellSymmetry.budget_average_le",
+        "Extensions.BellSymmetry.average_feasible",
+        "Extensions.BellSymmetry.error_average_le",
+        "Extensions.BellSymmetry.exists_exchangeable_minimizer",
+        "Extensions.BellSymmetry.hammingWeight_le",
+        "Extensions.BellSymmetry.hammingWeight_relabel",
+        "Extensions.BellSymmetry.level_relabel",
+        "Extensions.BellSymmetry.exists_relabel_of_weight_eq",
+        "Extensions.BellSymmetry.exchangeable_eq_of_weight_eq",
+        "Extensions.BellSymmetry.card_shell",
+        "Extensions.BellSymmetry.card_shell_pos",
+        "Extensions.BellSymmetry.exists_level",
+        "Extensions.BellSymmetry.level_representative",
+        "Extensions.BellSymmetry.exchangeable_value",
+        "Extensions.BellSymmetry.exchangeable_iff_radial",
+        "Extensions.BellSymmetry.sum_by_level",
+        "Extensions.BellSymmetry.shellMass_sum",
+        "Extensions.BellSymmetry.shellMass_eq",
+        "Extensions.BellSymmetry.law_of_shellMass",
+        "Extensions.BellSymmetry.sum_radial",
+        "Extensions.BellSymmetry.shellMass_l1",
+        "Extensions.BellSymmetry.error_shellMass",
+        "Extensions.BellSymmetry.transform_exchangeable",
+        "Extensions.BellSymmetry.transform_shellMass",
+        "Extensions.BellSymmetry.budget_shellMass",
+        "Extensions.BellSymmetry.lawFromMass_exchangeable",
+        "Extensions.BellSymmetry.lawFromMass_shellMass",
+        "Extensions.BellSymmetry.shellMass_lawFromMass",
+        "Extensions.BellSymmetry.shellMass_nonneg",
+        "Extensions.BellSymmetry.lawFromMass_nonneg",
+        "Extensions.BellSymmetry.lawFromMass_mass",
+        "Extensions.BellSymmetry.lawFromMass_budget",
+        "Extensions.BellSymmetry.lawFromMass_feasible_iff",
+        "Extensions.BellSymmetry.error_lawFromMass",
+        "Extensions.BellSymmetry.exists_shell_minimizer",
+        "Extensions.BellSymmetry.hammingWeight_sum",
+        "Extensions.BellSymmetry.hammingWeight_representative",
+        "Extensions.BellSymmetry.character_generating",
+        "Extensions.BellSymmetry.shellCharacter_eq_coeff",
+        "Extensions.BellSymmetry.coeff_one_sub_X_pow",
+        "Extensions.BellSymmetry.shellCharacter_eq_krawtchouk",
+        "Extensions.BellSymmetry.shellBudget_krawtchouk",
+        "Extensions.BellSymmetry.sum_shell_character",
+        "Extensions.BellSymmetry.sum_shell_pair",
+        "Extensions.BellSymmetry.shellCharacter_duality",
+        "Extensions.BellSymmetry.weighted_shellTransform",
+        "Extensions.BellSymmetry.shellBudget_unweighted_krawtchouk",
+        "Extensions.BellSymmetry.plusMass_sum",
+        "Extensions.BellSymmetry.plusMass_l1",
+        "Extensions.BellSymmetry.error_plusMass",
+        "Extensions.BellSymmetry.shellError_overlap",
+        "Extensions.BellSymmetry.lawFromPlusMass_exchangeable",
+        "Extensions.BellSymmetry.plusMass_lawFromPlusMass",
+        "Extensions.BellSymmetry.lawFromPlusMass_plusMass",
+        "Extensions.BellSymmetry.lawFromPlusMass_mass",
+        "Extensions.BellSymmetry.lawFromPlusMass_budget",
+        "Extensions.BellSymmetry.error_lawFromPlusMass"
+      ]
+    },
+    "ppt-channel-dual": {
+      "title": "Actual trace dual and partial-transpose identities",
+      "kind": "lean",
+      "scope": "Finite complex-linear maps with independent input and output index spaces. The full complex trace pairing and explicit Kraus form imply positivity, monotonicity and unitality. The exact partial-transpose conjugation identity supports arbitrary independent bipartite input dimensions.",
+      "formal": [
+        "Extensions.PPTChannelDual.trace_pairing",
+        "Extensions.PPTChannelDual.dual_factor",
+        "Extensions.PPTChannelDual.dual_nonneg",
+        "Extensions.PPTChannelDual.dual_mono",
+        "Extensions.PPTChannelDual.dual_one",
+        "Extensions.PPTChannelDual.trace_pt",
+        "Extensions.PPTChannelDual.pt_trace_pairing",
+        "Extensions.PPTChannelDual.dual_partialTranspose",
+        "Extensions.PPTChannelDual.transpose_trace_preserving"
+      ]
+    },
+    "ppt-test-channel": {
+      "title": "Actual PPT distillation channel from a Rains test",
+      "kind": "lean",
+      "scope": "Arbitrary separate finite input laboratories A,B and rank-M maximally entangled target on M×M. For M≥2, each literal signed-partial-transpose feasible test gives an actual CP/TP/PPT channel with squared Bell fidelity equal to its trace objective. Explicit constant preparation supports the M=1 endpoint separately.",
+      "formal": [
+        "Extensions.PPTDistillationChannel.pptChoi_action",
+        "Extensions.PPTDistillationChannel.transposeConjugate_fromChoi",
+        "Extensions.PPTDistillationChannel.orthogonalState_nonneg",
+        "Extensions.PPTDistillationChannel.orthogonalState_trace",
+        "Extensions.PPTDistillationChannel.bell_mul_orthogonalState",
+        "Extensions.PPTDistillationChannel.testChoi_nonneg",
+        "Extensions.PPTDistillationChannel.testChoi_normalized",
+        "Extensions.PPTDistillationChannel.testMap_action",
+        "Extensions.PPTDistillationChannel.testMap_overlap",
+        "Extensions.PPTDistillationChannel.testChoi_ppt",
+        "Extensions.PPTDistillationChannel.channel_of_test",
+        "Extensions.PPTDistillationChannel.constantMap_action",
+        "Extensions.PPTDistillationChannel.constant_channel"
+      ]
+    },
+    "ppt-test-compactness": {
+      "title": "Compact Rains test set and attained objective",
+      "kind": "lean",
+      "scope": "The literal matrix order constraints are closed, 0≤T≤I bounds the operator norm, and zero gives nonemptiness. The trace objective attains a maximum for any complex input and real M≥0. Operational use requires integer M≥1; the inverse-zero algebraic boundary is not a physical resource claim.",
+      "formal": [
+        "Extensions.PPTTestCompactness.continuous_partialTranspose",
+        "Extensions.PPTTestCompactness.testFeasible_closed",
+        "Extensions.PPTTestCompactness.testFeasible_norm_le",
+        "Extensions.PPTTestCompactness.testFeasible_compact",
+        "Extensions.PPTTestCompactness.zero_testFeasible",
+        "Extensions.PPTTestCompactness.continuous_testObjective",
+        "Extensions.PPTTestCompactness.exists_maximizer"
+      ]
+    },
+    "ppt-distillation-finite": {
+      "title": "Attained operational finite Rains distillation theorem",
+      "kind": "lean",
+      "scope": "Known finite theorem, now formalized: arbitrary independent finite input spaces A,B, every positive trace-one input, and maximally entangled target of rank M. For M≥2, all operational channel overlaps equal all feasible Rains test values, and both maxima are attained. At M=1, a separate theorem proves equal maxima one; it does not assert equality of all attainable values. Fidelity means squared pure-target overlap. This does not establish the analytic envelope, boost or general asymptotic computability.",
+      "formal": [
+        "Extensions.PPTDistillationFinite.operational_fidelity_iff",
+        "Extensions.PPTDistillationFinite.rains_finite_optimum",
+        "Extensions.PPTDistillationFinite.rank_one_optimum"
+      ]
+    },
+    "ppt-finite-converse-support": {
+      "title": "Finite Rains channel converse and objective normalization",
+      "kind": "lean",
+      "scope": "The actual Bell projector has signed partial-transpose bounds, the trace dual of every operational channel gives a feasible Rains test, and every feasible objective on a positive normalized state lies in [0,1].",
+      "formal": [
+        "Extensions.PPTDistillationFinite.bell_partialTranspose_bounds",
+        "Extensions.PPTDistillationFinite.test_of_channel",
+        "Extensions.PPTDistillationFinite.objective_mem_unitInterval"
       ]
     }
   }
