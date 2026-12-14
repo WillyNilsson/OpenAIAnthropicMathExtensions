@@ -1,5 +1,6 @@
 import Lean
-import Extensions.ObservationFourLabBlindness
+import Extensions.ObservationFourLabThreshold
+import Extensions.ObservationCodedFidelity
 
 /-!
 Inspect the compiled project environment, including private and generated
@@ -51,7 +52,26 @@ run_cmd do
 
 -- The default pretty-printer hides the copy index of jointTwirl. Print the
 -- principal endpoint explicitly so Fin m and the whole helper remain visible.
+-- Hide instance implementation bodies, while retaining every mathematical
+-- type argument. Their full declarations are checked above and by the replay.
+set_option pp.instances false
+
 set_option pp.explicit true in
 #check Extensions.ObservationFourLabBlindness.tagged_haar_blindness
+
+set_option pp.explicit true in
+#check Extensions.ObservationCodedLabels.coded_fourLab_geometry_blindness
+
+set_option pp.explicit true in
+#check Extensions.ObservationFourLabThreshold.coded_fourLab_threshold
+
+set_option pp.explicit true in
+#check Extensions.ObservationFourLabThreshold.coded_fourLab_hermitian_witness
+
+set_option pp.explicit true in
+#check Extensions.ObservationCodedDecoder.decode_type_zero_core
+
+set_option pp.explicit true in
+#check Extensions.ObservationCodedFidelity.rationalCorePlus_overlap_dimension_bound
 
 end Extensions.ObservationFourLabAudit

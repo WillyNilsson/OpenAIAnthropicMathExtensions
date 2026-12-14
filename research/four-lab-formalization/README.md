@@ -1,83 +1,101 @@
-# Four-laboratory theorem: actual-state formalization
+# Four-laboratory theorem: actual quantum states and observation thresholds
 
-The lower-order observation bridge is implemented for the existing explicit rational labels: the same normalized positive labelled states have identical full joint Haar averages through the prescribed copy order. The clean strict rebuild, all-declaration axiom audit and combined fresh kernel replay have all passed. Exact commands, source hashes and logs are preserved with the result.
+The explicit coded states now realize the observation part of Theorem 67: the same two positive, normalized matrices have identical global spectra and every proper four-party reduction, identical persistent-C-frame averages through `k` copies, and different averages at `k+1` even with four independent persistent frames. A complete local measurement-and-correction protocol also achieves the high source's Bell-overlap lower bound `1-d⁻²`.
 
-This implements the first target in [P1 request #12](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12). The full four-laboratory Bell-separation theorem remains incomplete. The exact distinction between the checked generic construction and the remaining physical claims is recorded in [claims.json](claims.json).
+**Verification passed.** The clean build completed all 28 compilation/audit stages. The audit inspected 874 project declarations and generated 392 exported theorem records, allowing only `propext`, `Classical.choice` and `Quot.sound`. The separate-process fresh replay of the full imported closure passed in **800.547 seconds**. A separate [GitHub runner](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49334766290) rebuilt the same source tree and passed its fresh replay in **478.063 seconds**.
 
-Research direction and orchestration: Willy Nilsson. Mathematical and technical work: ChatGPT. The research supervisor retains integration, scientific assessment and external publication responsibility.
+Checked proof source: **`01a824014df42bfa2464ea3e113520e4fda4069f`**, tree `36e4c650611d054e1f9d2740d64390d10bad5e75`. The new [verification receipt](verification/coded-cores/verification.json), [theorem inventory](verification/coded-cores/theorems.json), [source binding](verification/coded-cores/source-binding.json), and [hosted check](verification/coded-cores/hosted-check.json) register the exact scope. The historical certificate in `verification/` still covers the earlier generic bridge; it is preserved separately. Counts are coverage inventories, not a count of complete scientific discoveries.
 
-## Exact source and ownership
+This continues [P1 request #12](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) in [PR #19](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/19), stacked on the earlier actual-state bridge in [PR #14](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/14). The full Bell-separation and optimal-dimension theorem remains incomplete. The supervisor retains integration, scientific assessment and external publication responsibility.
 
-Checked proof-source commit: **`8490e7580781f672c2c365f3f7743a092313e82b`**. The [source binding](verification/source-binding.json) records the exact source/tree identity and the successful pre-commit verification run.
+Research direction and orchestration: Willy Nilsson. Mathematical and technical work: ChatGPT.
 
-Discovery source: `0ea48977eb5831fd03b8fa08d5ce628e680fb21a` on `research/2026-12-14-observation-thresholds`. The relevant statements are Proposition 69 (`powercriterion`) and Theorem 67 (`allorders`) in `research/observation-thresholds/observation.tex`. The [specialist handoff](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0ea48977eb5831fd03b8fa08d5ce628e680fb21a/research/observation-thresholds/README.md#p1-request-for-the-formalization-specialist) specifies the actual-state lifting target.
+## Sources and exact mathematical scope
 
-Implementation branch: `formalize/2026-12-14-four-lab-state-bridge`; [PR #14](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/14). This branch owns its new proof directory, task, brief and dedicated verification workflow. The discovery manuscript and existing proof files remain unchanged. The imported `ObservationComparison.lean` is checked against exact Git blob `4bcd2e3a7e1b792a6cebd0c95a4d4693a6bb1fb5`.
+The scientific source is `0ea48977eb5831fd03b8fa08d5ce628e680fb21a`, particularly Theorem 67 (`allorders`), the coded preparation (`codedphase`), and Proposition 69 (`powercriterion`) in `research/observation-thresholds/observation.tex`. The preserved discovery branch subsequently advanced to `ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3`. Its manuscript and proof files are unchanged by this continuation.
 
-Before publication, the discovery branch advanced to `ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3`. This contribution preserves that update. Its proof import and dependency pins are byte-identical to the checked snapshot; every recorded input hash was rechecked in the publication tree. The new manuscript sections in that discovery update are outside this proof certificate.
+The prior generic bridge was checked at proof source `8490e7580781f672c2c365f3f7743a092313e82b`; its immutable [source binding](verification/source-binding.json), [receipt](verification/verification.json) and [theorem inventory](verification/theorems.json) remain available. The comparison module is still imported at exact Git blob `4bcd2e3a7e1b792a6cebd0c95a4d4693a6bb1fb5`.
 
+The current implementation branch is `formalize/2026-12-14-four-lab-coded-cores`. Its scope is the same concrete quantum states throughout, without supplied density, common-marginal, computed-witness or Haar-equality premises.
 
-## Main proved statement
+## The actual prepared states
 
-The principal theorem is **`Extensions.ObservationFourLabBlindness.tagged_haar_blindness`**, in [ObservationFourLabBlindness.lean](Extensions/ObservationFourLabBlindness.lean).
-
-Let `E` denote all retained systems and `H` the original helper. For arbitrary finite bases, suppose `W false` and `W true` are complex positive semidefinite trace-one matrices on `E × H` whose partial traces over `H` agree. Let `R > 1` and let `k` be any natural number. Use the existing exact rational label distribution `Tag R k` with probabilities `p_l` and type function `c_l` to form
-
-\[
-\omega_+=\sum_l p_l |l\rangle\langle l|\otimes W_{c_l},\qquad
-\omega_-=\sum_l p_l |l\rangle\langle l|\otimes W_{1-c_l}.
-\]
-
-The formal matrices are indexed by `E × (Tag R k × H)`. The label belongs to the helper. The theorem proves positivity and trace one for both actual matrices, equality of their reductions after tracing out the entire enlarged helper, and
+For finite terminal bit indices `I` and raw-coordinate indices `J`, let `H : Matrix I J (ZMod 2)` be a binary matrix. Write
 
 \[
-\mathcal T_m(\omega_+)=\mathcal T_m(\omega_-)
-\qquad\text{for every }m\le k,
+G=(\mathbb F_2)^I,\qquad d=|G|,\qquad L=16^{|J|}.
 \]
 
-where `jointTwirl` is the actual matrix-valued integral
+Each helper has one flag and one data qubit per raw coordinate. Its local basis is `J → (ZMod 2 × ZMod 2)`. The definitions implement the flag signs and, for type one, the swap of the two helper data qubits. From these entries the proofs derive actual unitary representations
 
 \[
-\mathcal T_m(\omega)=
-\int_{U\in U(\mathrm{Tag}\times H)}
-  (I_{E^{\otimes m}}\otimes U^{\otimes m})
-  \omega^{\otimes m}
-  (I_{E^{\otimes m}}\otimes U^{\otimes m})^\dagger
-  \,d\mu_{\mathrm{Haar}}(U).
+R_{T,u}=\bigotimes_{j\in J}Y_T^{(H^{\mathsf T}u)_j},\qquad
+W_T=\frac1{dL}\sum_{a,b\in G}|a,a\rangle\langle b,b|\otimes R_{T,a+b}.
 \]
 
-The copies are explicitly reindexed into retained-system and helper coordinates. The Haar measure has total mass one. The unitary acts on the **whole label-plus-data helper**, and the same unitary is used at every copy. Every retained-system row and column index remains open, including off-diagonal coherences. This is equality of the complete averaged matrices, so any measurement applied to these equal matrices has the same outcome probabilities.
+`preparedState_eq_codedCore` identifies this Fourier matrix with the literal uniform preparation over `y : J → ZMod 2`: a normalized phase-Bell projector indexed by `Hy`, tensored with records `(I + (-1)^y_j Y_T)/16`. This establishes the connection to the protocol's physical preparation rather than assuming it.
 
-There is no remaining dimension, commutant completeness, normalization, integrability, contraction-formula or supplied-average-equality premise in this rational-label endpoint. Its only scientific premises concern the original core states and their common reduction. The construction proves the required helper dimension bound internally. It covers the zero-copy and small-`k` boundary cases as well as the manuscript's `k >= 3` range.
+The Gram construction proves positivity and trace one. An explicit global controlled unitary conjugates the two matrices, giving equal characteristic polynomials. This global unitary certifies the spectrum; it is not asserted to be a local protocol.
 
-**Label orientation:** `ObservationComparison.choice = true` denotes a positive signed label. For the manuscript convention `T_i = 1` on negative labels, use `W true = W_0` and `W false = W_1`. This preserves the later high/low fidelity orientation.
+Four entrywise partial-trace identities imply equality on every proper subset of the four laboratories. The generalized reduction function sums exactly the discarded coordinates, including the empty retained set. For the labelled states, the entire label register is retained whenever C is retained and traced whenever C is discarded.
 
-## What the proof establishes along the way
+Physicality, preparation equivalence, matching spectra and proper reductions hold for arbitrary binary `H`. Actual full row rank, `H.rank = Fintype.card I`, and `Nonempty I` are needed for the strict witness. Injectivity of `Hᵀ` is derived from rank-nullity.
 
-| Module | Mathematical role |
-|---|---|
-| `ObservationPermutation` | Derives open permutation contractions, their decomposition over actual cycles, and constancy of labels from the block matrix entries. Different cycles may reuse the same label. |
-| `ObservationLabelStates`, `ObservationLabelMoments` | Lifts the existing finite cancellation to complex matrix entries and supplies the literal signed-power-sum interface. |
-| `ObservationLabelDensity` | Proves positivity, normalization, common reduction and the enlarged-helper dimension bound for the actual tagged matrices. |
-| `ObservationTensorInvariant` | Proves that the actual collective-unitary commutant is the span of copy permutations when copy count does not exceed helper dimension. Its final premise concerns actual unitaries; the all-matrix variant is derived. |
-| `ObservationTensorBlocks` | Identifies the copied state with its regrouped matrix, matches the contraction orientation to permutation traces, and preserves all retained-system blocks. |
-| `ObservationUnitaryHaar` | Proves compactness of the actual unitary group and constructs probability Haar measure normalized on the entire group. |
-| `ObservationTensorHaar` | Proves continuity and integrability of the actual conjugation map, invariance of its average, preservation of permutation traces and equality of full joint averages. |
-| `ObservationFourLabBlindness` | Composes the entire chain for the same normalized positive tagged states. |
+## End-to-end observation statement
 
-Singleton cycles use equality of the original helper reductions. Accordingly, cancellation is required only at orders two through `k`; the first signed moment remains unrestricted. This retains the label bias used by the later Bell-conversion argument.
+The main endpoint is **`Extensions.ObservationFourLabThreshold.coded_fourLab_threshold`**, in [ObservationFourLabThreshold.lean](Extensions/ObservationFourLabThreshold.lean).
 
-The general real-label theorem `jointTwirl_labelled_eq_of_signed_moments` takes precisely those signed power sums and preserves an explicit stable-dimension condition. It is not presented as the dimension-free general-label version of Proposition 69. The rational physical endpoint discharges its own size condition.
+For any full-row-rank binary `H`, at least one terminal bit, `R > 1` and `k ≥ 3`, construct the exact rational labels from the original comparison proof. The two sources are `rationalCorePlus H R k` and `rationalCoreMinus H R k`, with the label inside laboratory C. Positive labels select type zero in the plus state; reversing the assignments defines the minus state.
+
+The theorem proves all of the following about this same pair:
+
+1. Both matrices are positive semidefinite and have trace one.
+2. Their characteristic polynomials agree, backed by an explicit global unitary conjugation.
+3. Their reduced density matrices agree on every proper subset of A, B, C and D.
+4. For every `m ≤ k`, their full joint matrix-valued Haar averages agree when only C has an unknown unitary. This unitary acts on the whole label-plus-helper space and is reused across copies; all A, B and D indices remain open.
+5. At `k+1` copies, their full matrix-valued averages differ when all four laboratories independently draw Haar unitaries, each reused across copies.
+
+These are the two observation experiments specified in Theorem 67. The compiled lower-order conclusion is the C-only average, and the higher-order conclusion is the four-local average. A separate theorem identifying the lower-order four-local average by iterated averaging is not part of this certificate.
+
+### Why the first difference survives
+
+For `m = r+4`, the witness uses `(01)(23)` at both terminals, fixing later copies, a full `m`-cycle at C, and its inverse at D. The proof evaluates the literal contraction of `W_T`, including all terminal sums, to
+
+\[
+L^{1-m},\qquad
+L^{1-m}\frac1{d^2}\sum_{u,v\in G}
+4^{|\operatorname{supp}(H^{\mathsf T}u)\cap\operatorname{supp}(H^{\mathsf T}v)|}.
+\]
+
+The second coefficient is strictly larger for a full-row-rank code and nonempty terminal bit set. The actual full C cycle forces the orthogonal label to be constant over all copies, producing exactly the signed power sum at that order. Its nonzero value at `k+1` is derived from the rational-label construction. Products of local copy permutations commute with the four independent collective unitaries, so their trace difference survives the actual normalized product-Haar integral.
+
+The lower-order proof derives the complete collective-unitary commutant in the needed dimension range, its permutation-trace separation, continuity, integrability and full retained-system equality. The rational labels discharge their own dimension restriction. Singleton cycles use the common helper reduction and impose no first-moment balance condition.
+
+`coded_fourLab_hermitian_witness` also extracts an actual Hermitian observable, proves that it commutes with every collective local frame, and proves different real expectations on the two actual four-Haar averages. Hermiticity of those integrable matrix averages is derived.
+
+A first nonzero invariant establishes exact distinction. It does not establish a fixed decision error from `k+1` copies.
+
+## A complete local decoder and the high-source bound
+
+The decoder is an actual finite family of Kraus matrices. Each branch factors into identity at A, an outcome-dependent phase unitary at B, a local bra at C, and a local bra at D. For the labelled version, C's bra includes its label. C and D announce their classical measurement outcomes and B applies the prescribed correction.
+
+`decoderKraus_complete` and `labelDecoderKraus_complete` prove that the summed effects equal the identity. The resulting output retains every outcome, is positive semidefinite and has trace one. `decode_type_zero_core` proves that this protocol maps the same type-zero coded state to the exact full `d`-dimensional Bell projector.
+
+For the labelled plus state, positivity of the other branches gives
+
+\[
+\operatorname{Tr}(\Phi_d\,\Lambda(\omega_+))\ge 1-\frac1{R-1}.
+\]
+
+`rationalCorePlus_overlap_dimension_bound` chooses `R = d²+1` and proves the achievable bound `1-d⁻²`. The target `Φ_d` is a normalized rank-one Bell projector, so this trace overlap is the manuscript's unconditional squared fidelity. The theorem concerns this explicitly factored protocol. A generic inductive formalization of all finite-round LOCC protocols and the low-source converse remain separate obligations.
 
 ## Verification and reproducibility
 
-[verify.py](verify.py) checks Lean 4.33.1, the exact compiler commit, the full dependency lock and the tracked source state of each pinned dependency. Mathlib is pinned at `0df444a360eaa60ab8c11dca51a86af692955474`. It snapshots the exact proof inputs, builds all modules into new isolated outputs with `-DautoImplicit=false -DwarningAsError=true`, and inspects the compiled environment.
+[verify.py](verify.py) checks Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, the complete dependency lock, Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, and the tracked source state of every pinned dependency. It snapshots all project inputs and rebuilds them into isolated output with `-DautoImplicit=false -DwarningAsError=true`.
 
-The environment audit checks **every project declaration in this closure**, including private and generated declarations, and recursively checks their axiom dependencies. The exported theorem inventory is generated from the compiled environment, with actual types and axioms. The main endpoint is also printed with explicit parameters so the normally hidden `Fin m` copy type is visible. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The compiled-environment audit inspects every project declaration, including private and generated declarations, and recursively checks dependencies against only `propext`, `Classical.choice` and `Quot.sound`. Exported theorem types and axiom lists are generated from the environment, not inferred from source-name searches. Principal endpoints are also printed with explicit parameters to expose the copy types and helper spaces.
 
-The final gate is one `leanchecker --fresh -v Extensions.ObservationFourLabAudit` process. According to the [pinned checker source](https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/LeanChecker.lean), this replays all imported and local constants from an empty environment. It uses the Lean kernel in a separate process; it is not an independently implemented external verifier. The new proof sources are rebuilt against pinned compiled dependency imports, and their imported proof constants are freshly replayed. The run does not recompile every dependency from source.
-
-The [verification receipt](verification/verification.json) records all twelve successful stages, including the 748.283-second fresh replay. The audit inspected 293 project declarations and exported 117 theorem records, including the unchanged imported comparison module; these are coverage inventories, not a count of completed scientific claims. The [theorem inventory](verification/theorems.json) registers every exported theorem in the composed closure. The [source binding](verification/source-binding.json) separately connects the checked bytes to the published proof commit. Independent AI source/type reviews checked the cycle proof, actual unitary commutant, measure normalization, retained-system operator, and final wrapper. These are not human expert reviews.
+The final gate is `leanchecker --fresh -v Extensions.ObservationFourLabAudit`, which replays imported and local constants from an empty environment in a separate process using the Lean kernel. It is not an independently implemented verifier. New project sources are rebuilt against pinned compiled dependency imports; the run does not recompile every dependency source. Independent AI reviewers also check statement correspondence and operational meaning; those reviews are not human expert reviews.
 
 From a clean checkout with the pinned Lean and locked dependencies installed:
 
@@ -86,14 +104,10 @@ lake exe cache get
 lake env python3 research/four-lab-formalization/verify.py --output build/four-lab-verified
 ```
 
-A read-only dependency cache may instead be supplied with `--deps-root`. The output directory must be new or empty. The dedicated GitHub workflow invokes the same verifier and retains its generated evidence; a workflow that merely checks the unrelated root project does not cover this nested extension.
+A read-only dependency cache may be supplied with `--deps-root`. The output directory must be new or empty. The dedicated GitHub workflow invokes this same verifier and preserves the machine-generated logs, source identities and theorem inventory.
 
-## Remaining four-laboratory work
+## Remaining central work
 
-The next substantive target is the **same coded core states** used in the manuscript: their actual matrices, positivity, normalization, common reductions and spectra. That supplies the concrete physical instantiation for the generic observation theorem above and fixes the objects for the next two bridges.
+The low-source upper bound still needs its universal operational converse on these same matrices. A direct partial-transpose majorant route can reuse the repository’s existing PPT-channel machinery; exact erasure-decoder optimality can follow the central theorem. The good-code existence argument must supply the weight bound at `|J|=4|I|`. The optimal real-label family is needed for `dim D=d⁸` and `dim C=O(k³d¹²)`; the explicit rational labels used here do not establish that sharper size. The full moment-necessity direction also remains unformalized.
 
-The opposing-cycle invariant must then establish the first difference at order `k+1`, including the nonzero factor and Hermitian observable. The conversion proof must establish the actual unconditional full-size squared Bell-fidelity bounds under the stated finite-round LOCC model, connecting the partial-transpose converse and the code-erasure decoder to those same states. Optimal real-label size and the polynomial helper-dimension claim remain separate; the rational tag construction does not prove that dimension estimate. The full moment-necessity direction also remains unformalized here.
-
-The full Theorem 67 is therefore not marked verified. Known-source conversion and unknown persistent-frame observation retain their distinct definitions. A first nonzero invariant does not establish reliable discrimination at fixed error. The main claim registry and proof queue remain unchanged pending the supervisor's integration of the precisely scoped result.
-
-The next bounded construction and a direct isometry-based proof route are specified in [NEXT_CORE_TARGET.md](NEXT_CORE_TARGET.md).
+The next substantive proof sequence is recorded in [NEXT_CORE_TARGET.md](NEXT_CORE_TARGET.md). The main claim registry and proof queue remain unchanged because this work has its own scoped intake and the supervisor owns central integration. No verification status for the complete Theorem 67 or publication-readiness upgrade follows from this partial certificate.

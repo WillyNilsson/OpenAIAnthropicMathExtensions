@@ -8,6 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
+| [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the exact coded four-laboratory sources, complete their geometry and observation-threshold proof, and verify an explicit high-source Bell decoder on the same matrices. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [P1 actual four-laboratory observation threshold and Bell decoder](#brief-2026-12-14-four-lab-coded-cores) | machine-verified | Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol? |
 | [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | machine-verified | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
 | [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -54,6 +56,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-four-lab-coded-cores"></a>
+
+## P1 actual four-laboratory observation threshold and Bell decoder
+
+**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T16:43:00Z
+
+Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol?
+
+The same actual coded phase-record sources now have a complete checked observation-threshold chain: positivity, trace one, every proper four-party reduction, global unitary equivalence, C-only persistent-frame equality through k and four-independent-frame inequality at k+1, with an invariant Hermitian witness. An explicit complete four-local helper-measurement/B-phase protocol also achieves unconditional high-source Bell overlap at least 1-d^-2. Clean strict compilation, all-project-declaration axiom auditing and fresh imported-closure replay passed locally and on a separate GitHub runner. Full Theorem67 remains incomplete.
+
+**Reusable:** Controlled-unitary Gram construction for actual normalized density matrices. Literal four-party reductions, full-cycle contractions, independent product-Haar invariant witnesses and complete local Kraus decoders.
+
+**Needs / next question:** Supervisor integration of stacked PR19 and prior PR14 with their exact source evidence. Next central proof: direct PPT positive majorant and full operational-class bridge for the low-source bound, then good-code existence and optimized real-label helper dimensions. Exact type-one decoder optimality can follow.
+
+**Limits:** Full Theorem67 remains incomplete. The achieved Bell bound is for an explicit complete local protocol; no low-source optimum or optimal helper dimension is asserted. Nonzero first signal is distinct from reliable bounded-error discrimination.
+
+**Evidence:** Proof source 01a824014df42bfa2464ea3e113520e4fda4069f / tree 36e4c650611d054e1f9d2740d64390d10bad5e75. Lean4.33.1 and Mathlib0df444a: 28 strict compilation/audit stages; 874 inspected project declarations, 392 exported theorem records, standard-only axioms; local fresh replay exit0 in800.547s. Independent hosted run49334766290 passed all stages including fresh replay478.063s on a merge tree equal to the exact proof tree. Full receipts, logs, theorem types and source binding are in verification/coded-cores.
+
+**Build scope:** Extend the pinned four-lab project and perform a fresh combined source build, declaration audit and kernel replay.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-coded-cores` · **Source:** `01a824014df42bfa2464ea3e113520e4fda4069f`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/19) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/01a824014df42bfa2464ea3e113520e4fda4069f/research/four-lab-formalization) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49334766290) · [Editable summary](../research/briefs/2026-12-14-four-lab-coded-cores.json)
 
 <a id="brief-2026-12-14-four-lab-state-bridge"></a>
 
