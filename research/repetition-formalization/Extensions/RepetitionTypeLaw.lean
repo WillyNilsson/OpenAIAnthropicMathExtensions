@@ -221,7 +221,39 @@ theorem type_probability_bounds_of_pos
   rw [hrate]
   exact eventual_typeMaximum_lower_of_comparison M hM hreal r Q hQ v C N₀ hcomparison n hn k hk
 
+/-- Exact empirical-type asymptotics on the original alphabet, including
+proper target support faces. The polynomial dimension is the size of the
+positive target support, and both bounds concern the actual physical maximum. -/
+theorem type_probability_bounds
+    (M : A → Matrix (∀ l, H l) (∀ l, H l) ℂ) (hM : ∀ a, 0 ≤ M a)
+    (hsum : (∑ a, M a) ≤ 1) (hreal : ∀ a, (M a)ᵀ = M a)
+    (r : A → ℝ) (hr : IsProb r) (hactive : ∀ a, 0 < r a → M a ≠ 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀,
+      ∀ k : Counts (A := A) (Fintype.card (Fin n)),
+      (∀ a, (k.1 a:ℝ) = (n:ℝ)*r a) →
+      Real.exp (-(n:ℝ)*rate (family M) r -
+        ((Fintype.card (positiveSupport r):ℝ)-1)/2*Real.log n-C) ≤ typeMaximum M k ∧
+      typeMaximum M k ≤ Real.exp (-(n:ℝ)*rate (family M) r) := by
+  obtain ⟨C,hC,n₀,hbound⟩ := type_probability_bounds_of_pos
+    (fun a : positiveSupport r => M a) (fun a => hM a)
+    (restricted_effects_sum_le M hM hsum (positiveSupport r))
+    (fun a => hactive a a.property) (fun a => hreal a)
+    (fun a : positiveSupport r => r a) (isProb_positiveSupport r hr) (fun a => a.property)
+  refine ⟨C,hC,n₀,?_⟩
+  intro n hn k hk
+  have hkzero (a : A) (ha : a ∉ positiveSupport r) : k.1 a = 0 := by
+    have h := hk a
+    rw [zero_off_positiveSupport r hr a ha, mul_zero] at h
+    exact_mod_cast h
+  have hkface (a : positiveSupport r) :
+      ((RepetitionPOVMRestriction.faceCounts (positiveSupport r) k hkzero).1 a:ℝ) =
+        (n:ℝ)*r a := hk a
+  have h := hbound n hn (RepetitionPOVMRestriction.faceCounts (positiveSupport r) k hkzero) hkface
+  simpa only [physical_rate_face M hM hsum r hr hactive,
+    typeMaximum_face_eq M (positiveSupport r) k hkzero] using h
+
 #print axioms bounded_relative_entropy
 #print axioms type_probability_bounds_of_pos
+#print axioms type_probability_bounds
 
 end Extensions.RepetitionTypeLaw

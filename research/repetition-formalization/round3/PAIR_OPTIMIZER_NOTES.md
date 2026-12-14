@@ -17,11 +17,48 @@
   physical family, full-alphabet lift of the optimizing face law, preservation of
   finite KL and marginal, the original all-score rate identity, and the physical
   pair-cost infimum theorem for arbitrary target laws.
+- `Extensions/RepetitionCountEnvironment.lean`: literal iid diagonal/residual
+  environment, exact count conservation, centered second moments, joint energy
+  expectation at most `(1+4s)N`, and actual good-event mass at least one half.
+- `Extensions/RepetitionTypeSites.lean`: exact KL, support and histogram-mass
+  preservation under site equivalence, parity-complete pair partitions, and
+  extension of an eventual additive bound over finitely many early indices.
+- `Extensions/RepetitionTypeLaw.lean`: end-to-end physical relative-entropy
+  bounded remainder and matching empirical-type exponential bounds, both for
+  arbitrary target support faces.
 
-All four modules compile under the pinned development compiler with
+All seven modules compile under the pinned development compiler with
 `autoImplicit=false` and warnings as errors. Printed principal theorem audits
 contain only `propext`, `Classical.choice` and `Quot.sound`. Combined clean replay
 and release registration remain the parent agent's responsibility.
+
+## Completed physical statistical endpoints
+
+`Extensions.RepetitionTypeLaw.bounded_relative_entropy` proves
+
+`∃ C ≥ 0, ∀ n, n J(r) ≤ minCost_n(M,r) ≤ n J(r) + C`.
+
+The optimization domain is the actual supported finite KL costs of Born output
+laws for grouped-separable inputs. A faithful physical iid law makes this
+domain nonempty for every n. Independent pairs, bounded singleton columns,
+uniform position permutations and a half-weight faithful iid component realize
+the comparison. The finite early n are absorbed into the same constant.
+
+`Extensions.RepetitionTypeLaw.type_probability_bounds` proves, with
+`s = card(positiveSupport r)`, that some `C ≥ 0` and `n₀` satisfy
+
+`exp(-n J(r) - ((s-1)/2) log n - C) ≤ typeMaximum(M,k) ≤ exp(-n J(r))`
+
+for every `n ≥ n₀` and every literal histogram `k` with `k_a = n r_a`.
+The maximum is over actual physical record laws. Exact histogram restriction
+and physical lifting identify the full-alphabet and support-face optima.
+
+Both endpoints take the original nonnegative transpose-invariant effects,
+their sum bound `Σ M_a ≤ I`, a normalized target r, nonzero local dimensions,
+and nonzero effects on the positive target support. They contain no supplied
+optimizer, moment-control, local-limit, diagonal-mixture, concentration or
+physical-feasibility hypothesis. A normalized real POVM is the intended
+special case of the slightly more general effect-sum bound.
 
 ## Proof decisions
 
@@ -75,12 +112,21 @@ occupied effect is nonzero. Empty local Hilbert spaces are excluded by explicit
 an extended-value infinity convention for unreachable occupied labels is a
 separate wrapper, not silently encoded by Lean's total real logarithm.
 
-The optimizer and exact pair variational formula are complete components. The
-manuscript's bounded total relative-entropy/type-law remainder additionally
-needs the actual repeated-pair count construction, local lower estimate,
-symmetrization and entropy averaging being developed by the other agents.
+The optimizer and exact pair variational formula over the compact positive
+Gram family are complete components. The broader formula over every actual
+two-copy output is handled separately in `RepetitionPOVMOptima`. The bounded
+total relative-entropy and type-probability conclusions now import and apply
+the other agents' completed count construction, local lower estimate,
+symmetrization, entropy averaging and physical output interfaces.
 
 The initial attempted route through subgradients/Fenchel duality was replaced
 by compact Sion plus elementary coordinate calculus. The initial full-probability
 formulation was insufficient on support faces; the source now retains both the
 full-probability convenience wrappers and the necessary subprobability theorem.
+
+For successors: explicit site `DecidableEq` instances matter to the `Fintype`
+instance on word spaces. `TypeSites.kl_iid_reindex` and `countLaw_reindex` retain
+the site instances explicitly. The root classical endpoint uses canonical
+instances internally and transports them to `Fin` at specialization. Replacing
+these interfaces with implicit cardinal-only inference can cause expensive
+unification rather than an immediately readable type mismatch.

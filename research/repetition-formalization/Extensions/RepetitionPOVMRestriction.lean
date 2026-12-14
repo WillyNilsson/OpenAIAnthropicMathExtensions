@@ -146,6 +146,7 @@ theorem wordCounts_in_face (S : Set A) (k : Counts (A := A) (Fintype.card K))
     exact (lt_irrefl (0 : ℕ)) hp
   exact ⟨fun i => ⟨x i, hall i⟩, rfl⟩
 
+omit [DecidableEq K] in
 /-- Exact histogram fibers correspond under the injective alphabet-face
 map; zero counts outside the face are essential here. -/
 theorem wordCounts_eq_faceCounts_iff (S : Set A)

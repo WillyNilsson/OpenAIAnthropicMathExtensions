@@ -46,14 +46,17 @@ conjugate-pair upper bound, including complex effects and odd copy numbers.
   The faithful singleton reference is constructed from the effects.
 - `RepetitionPOVMRestriction`: physical output restriction/extension for
   arbitrary alphabet maps; exact iid KL and support-condition identities
-  on a target face. The same density realizes the full and restricted laws.
+  on a target face; exact histogram-fiber and histogram-mass identities.
+  The same density realizes the full and restricted laws.
 - `RepetitionPOVMEntropy`: every actual output obeys the normalized-tilt
   Gibbs lower bound, the exact `n * rate` KL lower bound on a positive face,
   and the matching exponential upper bound for exact type probabilities.
 - `RepetitionPOVMOptima`: physical subprobability mass bound; finite-cost
   infimum and candidate interface; a faithful iid finite-cost bound for all
   copy numbers; exact finite-cost and infimum face equalities; attained
-  physical type maximum and its dual-rate exponential upper bound.
+  physical type maximum and its dual-rate exponential upper bound; exact
+  type-maximum face equality; an attained pair variational formula over all
+  physical two-copy outputs and its literal two-copy-support dual identity.
 
 ## Support and normalization boundaries
 
@@ -71,6 +74,38 @@ from the real convention `log 0 = 0`.
 `finiteCosts_face_eq` and `minCost_face_eq` use a generic set `S` and only
 the assumption that the target vanishes outside `S`. These are exact equalities,
 not asymptotic comparisons, and do not assume the face reference is normalized.
+For exact histograms, `faceCounts`, `countLaw_face`, and `typeMaximum_face_eq`
+likewise assume only that the prescribed counts vanish outside the face.
+
+## Full physical pair variational formula
+
+The earlier `PairFace.rate_eq_sInf_physical_pairCosts` optimizes its reference
+only over the positive Gram family. That statement alone is narrower than
+the manuscript's `stat:pairvar`, whose reference ranges over all actual
+physical two-copy outputs. The extension in `POVMOptima` closes this gap.
+
+`physicalPairLaws` is the complete actual output set in pair-array coordinates;
+`physicalPairLaws_eq_image` proves exact equality with the coordinate image of
+`outputSet (K := Fin 2) M`. The lower-bound theorem permits an arbitrary target
+pair probability law, with only its averaged marginal fixed to `r`, against
+every such physical reference. It assumes neither symmetry nor positive
+semidefiniteness of the target pair law. Gibbs' inequality and the actual
+physical moment bound supply this universal lower bound.
+
+`physical_pair_variational_minimum` proves an attained `IsLeast` over the full
+physical supported-cost set. The positive Gram optimizer supplies a member
+of that larger set, through the explicitly proved physical realization.
+`rate_eq_sInf_full_physical_pairCosts` states the resulting equality.
+`logMoment_eq_physical_support` and `rate_eq_physical_support_dual` identify
+the formal logarithmic moment and rate with the manuscript's
+`(1/2) log h(Y(v)^{⊗2})` and its score supremum. The real-effect hypothesis
+is retained for this same-POVM identification and the attained upper witness.
+
+These statements cover the paper's finite case, including zero target
+coordinates, provided every occupied effect is nonzero. The finite cost
+domain keeps the support condition explicit; it does not assert an
+extended-real infinite-rate theorem for targets occupying identically zero
+effects.
 
 The same-POVM physical Gram and comparison constructions require real
 effects in the stated product basis. The general physical moment and KL
