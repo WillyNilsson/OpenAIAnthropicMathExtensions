@@ -1,112 +1,67 @@
-# Next bounded target: the same coded four-laboratory cores
+# Next central target: the low-source operational bound and optimal size
 
-This is a proof plan, not a verification claim. Source: Theorem 67 and Section
-`codedphase` of `research/observation-thresholds/observation.tex` at
-`0ea48977eb5831fd03b8fa08d5ce628e680fb21a`. It follows the completed-source
-rational-label actual-state observation bridge in this directory.
+The coded-state, geometry and exact observation-threshold implementation is now present. Its current checking status and exact source evidence are in [README.md](README.md) and [claims.json](claims.json). This document records the remaining proof obligations, not additional verification claims.
 
-## Acceptance target
+## What the completed implementation supplies
 
-Define the manuscript's actual matrices on the explicit four laboratory
-bases. Prove positive semidefiniteness, trace one, equality after discarding
-each one of the laboratories, and global unitary equivalence of the two cores.
-Instantiate `ObservationFourLabBlindness.tagged_haar_blindness` on those exact
-matrices, keeping the label at laboratory C. The same matrices must then be
-used for the first-difference witness and Bell-fidelity proof.
+The same `codedCore` matrices equal the actual uniform phase-record preparation. Their labelled versions are `rationalCorePlus` and `rationalCoreMinus`, with positive labels selecting type zero in the plus state. They have derived positivity, trace one, common proper reductions and global spectrum. The observation endpoint covers C-only equality through k and four-independent-frame inequality at k+1, with an invariant Hermitian witness.
 
-Also identify the Fourier expression below with the manuscript's preparation:
-the uniform mixture over binary strings `y` of the phase-Bell projector indexed
-by `Hy`, tensored with the helper records `(I + (-1)^y_j Y_T)/16`. This ties the
-matrix definition to the preparation later used by the decoder. Positivity,
-normalization and equality of the C-discard reductions can be proved for an
-arbitrary binary linear map if convenient; full row rank should be used only
-where its stronger consequences are needed.
+The actual complete local measurement-and-correction protocol maps type zero exactly to the full Bell projector. The labelled plus source achieves Bell overlap at least `1-1/(R-1)`, hence `1-d^-2` at `R=d^2+1`. The Kraus completeness and explicit four-local factorization are available for reuse. Every outcome is included.
 
-For `n >= 1`, let `G = (Z/2Z)^n`, `d = |G| = 2^n`, and let `H` be an `n` by
-`l` binary matrix of full row rank. The transpose map from `G` to binary
-`l`-strings is injective. Each of C and D carries one flag and one data qubit
-per raw coordinate, so both helper dimensions are `4^l` and their combined
-dimension is `L = 16^l`. Define the actual one-coordinate involutions
+## 1. Prove the operational converse on these same matrices
+
+The central missing assertion is the type-one optimal full-Bell fidelity
 
 \[
-Y_0=Z\otimes Z\otimes I,\qquad
-Y_1=Z\otimes Z\otimes F,
+f_H=\frac1d\sum_u 2^{-\operatorname{wt}(H^{\mathsf T}u)}.
 \]
 
-where the two Z factors act on the two flags and F swaps the two data qubits.
-The order of these factors must be reindexed explicitly into C and D. Set
+The manuscript proves a helper-record guessing bound via partial transposition and connects it to conversion through its phase-record theorem. Formalizing that route requires the full operational connection, not only the scalar Fourier estimate.
+
+A candidate direct route is to prove the Bell upper bound for channels whose partial-transposed transform is completely positive, then establish that the permitted finite-round LOCC protocols belong to that class. A complete product-Kraus representation gives a concrete finite-dimensional interface. Under transposition on B,D, the B and D local Kraus matrices are entrywise conjugated and completeness must be preserved. The Bell target's partial transpose is the swap divided by d, giving the candidate inequality
 
 \[
-R_{T,u}=\bigotimes_{j=1}^lY_T^{(H^{\mathsf T}u)_j},\qquad
-W_T=\frac1{dL}\sum_{a,b\in G}|a,a\rangle\langle b,b|\otimes R_{T,a+b}.
+\operatorname{Tr}(\Phi_d\Lambda(\rho))
+\le\frac{\|\rho^{\Gamma_{BD}}\|_1}{d}.
 \]
 
-No density matrix, representation law, helper-partial-trace identity or
-code injectivity result may be supplied as an unexplained scientific premise.
-The full-rank binary code is the stated input; its needed consequences must
-be proved.
+The remaining coded-state calculation is the exact partial-transpose trace norm, or an equivalent explicit positive majorant with the same trace. The already formalized helper partial-transpose matrices and their local Bell rank-one factors provide a starting point. This route is a mathematical proof plan; its channel and norm steps are not yet formalized.
 
-## A direct route for positivity, normalization and spectra
+The endpoint must explicitly cover the manuscript's actual protocol class, including permitted ancillas, adaptivity, discarding and classical outcomes. If a finite-outcome product-Kraus model is used first, any extension required for the manuscript's broader finite-round convention must be proved before claiming its optimum. A converse for a restricted decoder family does not settle the stated LOCC theorem.
 
-First derive from the actual flag/data operators that each `R_T` is a unitary
-representation of the binary additive group. The matrices are self-adjoint
-because every group element has order two. Define the rectangular matrix
+## 2. Attain the type-one bound and recover the mixture optima
+
+Formalize the actual data-and-flag measurement on the existing type-one record. Prove that its classical outcomes reveal each raw bit or erase it with probability one half. Conditioned on all outcomes, the erased bits must remain independent and uniform.
+
+For an erased coordinate set S, derive the uniform phase coset and its optimal guess probability `2^(-rank H_S)`. Prove the finite character-count identity and average it to f_H. Completeness and unconditional normalization must be retained, as in the type-zero decoder already available.
+
+For orthogonal labels at C, prove both directions of the exact weighted optimal-fidelity identities: announcing the label attains the weighted core optima, while restriction of any allowed protocol to a label branch bounds its contribution. This is needed for the low-source bound; the existing positivity argument establishes only an achievable high-source lower bound.
+
+## 3. Supply the actual good code
+
+For `|J|=4|I|`, prove existence of a binary H for which
 
 \[
-V_Tv=\frac1{\sqrt d}\sum_{a\in G}|a,a\rangle\otimes R_{T,a}v.
+\sum_{u\ne0}2^{-\operatorname{wt}(H^{\mathsf T}u)}
+\le(d-1)(3/4)^{4n}\le(81/128)^n<1.
 \]
 
-Orthogonality of the terminal basis gives `V_T† V_T = I`; the representation
-identity gives `W_T = V_T V_T†/L`. These two actual matrix identities prove
-positivity and trace one. They also identify the flat nonzero spectrum, but
-an explicit unitary equivalence can avoid a separate spectral multiplicity
-development.
+Uniform independent binary columns give the expectation. Derive full row rank from this strict bound: a nonzero left-null vector alone would contribute one. This produces the actual code needed simultaneously by the observation witness, operational bound and dimension count. Do not supply the good weight profile as a new hypothesis in the claimed existence theorem.
 
-For that equivalence, use the controlled unitary on the full joint basis
-whose helper block at terminal A value `a` is
-`R_1,a R_0,a†`, with the identity on terminal B. It maps `V_0` to `V_1`, hence
-conjugates `W_0` to `W_1`. This is a global unitary statement used only to
-prove isospectrality; it is not asserted to be an allowed local conversion.
+## 4. Complete optimal labels and dimensions
 
-## Proper reductions and observation instantiation
-
-For nonzero `u`, injectivity of `H^T` provides an active raw coordinate. Its
-flag Z has trace zero, so tracing out C or D annihilates that `R_T,u` term.
-Tracing out A or B instead kills the off-diagonal terminal terms. In each
-case the remaining diagonal identity expression is independent of T. Prove
-these as entrywise partial-trace equalities on the actual four-factor basis,
-then derive the other proper-subset reductions by further traces.
-
-Regroup the retained system as `E = A × B × D` and the helper as C, with an
-explicit basis equivalence. After the normalization and common-C-reduction
-facts are proved, the existing rational-label endpoint gives the complete
-joint Haar blindness through `k` for the same labelled coded cores. Use
-`W true = W_0` and `W false = W_1` to preserve the manuscript's orientation.
-
-## The following witness milestone
-
-At copy order `m >= 4`, use `(12)(34)` at each terminal, the full m-cycle at C
-and its inverse at D. Derive the exact contraction on the defined matrices.
-The source predicts the type-zero value `L^(1-m)` and the type-one value
+The rational labels currently formalized are sufficient for an arbitrary exact observation threshold and the high-source Bell bound. They do not prove the manuscript's polynomial helper dimension. Formalize the optimal real-label construction, its positive probabilities, signed power cancellations, bias and size. Then instantiate the same coded-state interfaces and prove
 
 \[
-L^{1-m}\,\mathbb E_{u,v\in G}
-4^{|\operatorname{supp}(H^{\mathsf T}u)\cap
-\operatorname{supp}(H^{\mathsf T}v)|}.
+\dim D=d^8,\qquad \dim C=O(k^3d^{12}).
 \]
 
-The latter is strictly larger for `n >= 1`, using `u=v != 0`. The labelled
-difference is therefore a nonzero factor times the signed m-th power sum.
-Prove local-frame invariance of the actual permutation observable and extract
-its Hermitian part. This gives a first nonzero signal at `k+1`; it does not
-give a bounded-error sample guarantee.
+The general signed-label Haar theorem retains an explicit stable-dimension condition. Discharge it for the chosen real-label construction or prove the required extension; do not remove it by assumption.
 
-## Scope held for later targets
+## Separate noncentral extension
 
-The finite-round LOCC partial-transpose converse, actual erasure decoder,
-weighted mixture fidelity formula and unconditional full-size Bell bounds
-remain operational targets. The optimal real-label family is needed for the
-polynomial helper-dimension claim. The rational tag family must not be used
-as evidence for that sharper dimension statement. Every completed endpoint
-requires its own source/type map, strict build, axiom audit and combined fresh
-kernel replay before it is registered as checked.
+The k≥5 necessity direction of Proposition 69, using the fourth- and fifth-order crossed-cycle witnesses, remains open in this project. It should not displace completion of the operational separation and dimension claims above.
+
+## Registration gate
+
+For each completed central endpoint: compare its full theorem type with the manuscript, compile the complete composed project, inspect every declaration and axiom dependency, replay the full imported closure in a fresh process, and bind the actual checked input bytes to the published source commit. The supervisor owns integration and external publication. The whole Theorem 67 remains incomplete until all its simultaneous claims are discharged.

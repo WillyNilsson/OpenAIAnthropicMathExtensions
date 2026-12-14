@@ -34,7 +34,14 @@ MODULES = [
     "ObservationComparison", "ObservationPermutation", "ObservationLabelStates",
     "ObservationLabelDensity", "ObservationLabelMoments", "ObservationTensorInvariant",
     "ObservationTensorBlocks", "ObservationUnitaryHaar", "ObservationTensorHaar",
-    "ObservationFourLabBlindness", "ObservationFourLabAudit",
+    "ObservationFourLabBlindness",
+    "ObservationCodedOperators", "ObservationCodedDensity", "ObservationCodedPreparation",
+    "ObservationLabelEquivalence", "ObservationCodedStates", "ObservationFourPartyMarginals",
+    "ObservationCodedLabels", "ObservationCodedWitness", "ObservationCodedRank",
+    "ObservationFourContraction", "ObservationLabelWitness", "ObservationLocalFrames",
+    "ObservationHermitianWitness",
+    "ObservationCodedObservation", "ObservationCodedDecoder", "ObservationCodedFidelity",
+    "ObservationFourLabThreshold", "ObservationFourLabAudit",
 ]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
