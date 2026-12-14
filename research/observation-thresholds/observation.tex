@@ -109,6 +109,8 @@ of Bell extraction to entropy production and determine the sample cost
 of recognizing the direction of time from anonymously labeled paths. At equal entropy
 production and identical cut spectra we exhibit a finite detection
 threshold in one process and complete invisibility in the other.
+In a connected example even an identical forward source and identical
+first signal allow polynomial versus exponential statistical costs.
 \end{abstract}
 
 \section{The operational question}
@@ -2257,6 +2259,69 @@ nonzero fourth-moment difference, so a fixed number of repetitions
 suffices at any such ambient dimension.
 
 
+\subsection{Which part of the cost buys a reference frame?}\label{frameexample}
+
+Two further estimates from Claude Fable distinguish these experiments.
+First, \eqref{knownC} is sharp in its joint dimension dependence for
+general testing with a calibrated helper, even when both sources
+have $P=1$. Suppose $2\le M\le D$ and $M$ divides $D$. Let $P_c$
+be mutually orthogonal projections of rank $D/M$ summing to the
+identity, $0\le c<M$, and $Z=\sum_c e^{2\pi\mathrm i c/M}P_c$.
+Consider the normalized vectors
+\[
+  \frac1{\sqrt M}\sum_{c=0}^{M-1}
+            \vv{\sqrt{M/D}\,P_c}\ket c,\qquad
+  \frac1{\sqrt M}\sum_{j=0}^{M-1}
+            \vv{Z^j/\sqrt D}\ket j .
+\]
+They have three maximally mixed marginals and differ only by a Fourier
+transform at the helper. Measuring in the second representation delivers
+a maximally entangled vector for every outcome. With a full Haar average
+at the helper there is therefore no difference at any order.
+
+With known helper basis measure its labels $c_i$ directly. On the
+$A$ registers measure
+$\sum_{i<j}\mathbf1_{\{c_i=c_j\}}\mathrm{Swap}_{ij}$.
+The two means differ by $\binom t2(1-1/M)/D$, since the conditional
+purities are $M/D$ and $1/D$. The variance in each case is at most
+$t^2/(2M)+t^3/D^2$. Disjoint pairs factor, repeated terms contribute
+$1/M$ and terms sharing one position contribute at most $1/D^2$,
+using the probability $1/M^2$ of three equal labels and the third
+moment of the conditional density. Chebyshev at the midpoint gives
+a test at $O(D/\sqrt M)$ copies, matching \eqref{knownC}.
+
+Second, put $R=\min(D,M)$ in the three-party full Haar model.
+For $2\le k<t\le R/3$ with initial agreement through $k$,
+\begin{equation}\label{bipolar}
+     \mathsf D_t\le 1.4\sqrt{(k+1)!}\,t^{(k+1)/2}R^{-k}.
+\end{equation}
+Lift all three permutation actions to their regular representations
+and compress by the diagonal average, of normalized trace $1/t!$.
+As in \eqref{regular}, this bounds $4\mathsf D_t^2$ by the sum of
+squared differences of the scalar contractions indexed by two relative
+permutations, with the $t!$ common choices canceled by the compression.
+Each connected block of size $j$ contributes at most $R^{1-j}$ in
+absolute value. This follows by the ordering proof of
+\eqref{circuit}, which does not require the terminal cycles to have
+length greater than one: a doubled edge is a cycle with two vertices.
+All $2j-2$ intermediate flattenings have norm at most $R^{-1/2}$.
+
+A difference needs a block larger than $k$. For size two there are
+three transitive permutation pairs and for $j\ge3$ at most $(j!)^2$.
+The disjoint-block count with one large block marked thus gives
+\[
+ \mathsf D_t^2\le
+ \exp\left(3t^2/(2R^2)+\sum_{j=3}^t v_j\right)
+           \sum_{j=k+1}^t v_j,\qquad v_j=j!t^j R^{2-2j}.
+\]
+Single-position blocks contribute one. Consecutive ratios through
+$t$ are at most $1/9$. Since $t\ge3$, $R\ge9$, the exponent is at
+most $1/6+(9/8)6t^3/R^4\le 1/6+1/36$.
+This proves \eqref{bipolar}. In particular when $M\ge D$, even
+$t=\lfloor D/3\rfloor$ yields only $O(D^{-1/2})$ distance for
+\emph{every} such flat pair, using $k=2$.
+
+
 \subsection{An upper bound using the unknown bases}
 
 \begin{theorem}\label{statupper}
@@ -2747,6 +2812,126 @@ for Haar bases and $3/16$ for unknown permutations, the latter by
 enumerating all $4^3$ ordered tuples of edges. Neither number is
 the probability of a successful conversion.
 
+
+\subsection{Unknown quantum bases cost more than anonymous labels}\label{cap}
+
+There is a polynomial separation even for \emph{one} path diagram,
+with unbounded collective measurements. At one edge per sample, the
+two forests take $\Theta(d\log d)$ readable samples. In full Haar
+bases the following lower bound is larger. It will also apply to
+the pure transition sources in Section~\ref{time}.
+
+\begin{theorem}\label{power}
+In the layered diagram, take independent samples consisting of one
+edge, with endpoints returned in color order in persistent local
+Haar bases. Each of the two outer columns has one edge of weight
+$1/E$. Each inner column has a two-by-two bistochastic matrix of
+weights divided by $E=2d-2$. In the second diagram one may exchange
+the two attachment choices at either end and exchange the two weights
+in any set of inner columns. If $t\le c d^{3/2}$, the trace distance
+of the two averaged experiments on $t$ samples is at most
+$\exp(-c'\sqrt d)$ for all sufficiently large $d$, for absolute
+$c,c'>0$. This also holds for the corresponding pure sources with
+one unknown helper basis.
+\end{theorem}
+
+Taking either endpoint convention for the forests is allowed. No
+lower bound on the positive entries is needed. The key to the proof
+is to limit how many times a column can appear \emph{before} estimating
+the permutation contractions. A naive untruncated sum of squares can
+be dominated by events on which many samples equal a single edge.
+
+\begin{proof}
+Put $m=\lceil\sqrt d\rceil$. Use the subnormalized mixture of histories
+with at most $m$ samples in each column. Since each column has
+probability at most $1/(d-1)$, the mass dropped under each hypothesis
+is at most
+\[
+ d\left(\frac{\mathrm e t}{m(d-1)}\right)^m
+       \le \exp(-c_0\sqrt d)
+\]
+for a sufficiently small fixed $c$, by a binomial tail bound.
+This truncation takes place on the diagonal terminal mixture after
+the one-helper reduction. It need not be a measurement by the observer.
+The loss in trace distance is at most the dropped mass.
+
+Write $F_j(\sigma,\tau)$ for the contraction of the retained mixture
+in hypothesis $j=0,1$ against a pair of permutations of $t$ slots.
+It sums the weights of retained histories for which the first endpoint
+is constant along every cycle of $\sigma$ and the second along every
+cycle of $\tau$. The contraction is unchanged by averaging the bases.
+As in Section~\ref{cells}, four times squared trace distance for the
+retained mixtures is at most
+$\sum_{\sigma,\tau}|F_0-F_1|^2$.
+
+Call the common orbits of the two permutations blocks. If each block
+has size below $d$, the two contractions are equal, \emph{even after
+truncation}. Indeed first fix the column at every slot. On each block
+at least one column was missed. Interchange tracks on successive
+layers to implement the requested weight exchanges, toggling the
+exchange at that missing column if necessary so the total number is
+even. Equivalently assign track flips cumulatively, starting and
+ending at zero on the two outer layers. This gives a weight-preserving
+bijection of the endpoint choices on that block. Different blocks can
+use different interchanges, since the cycle constraints never link
+them. The column counts used in truncation stay the same.
+
+For a permutation pair on $\ell$ slots with one common orbit, denote
+the corresponding capped contraction by $F_j^{[\ell]}$. We claim
+\begin{equation}\label{capcount}
+    \sum_{\text{one orbit}}(F_j^{[\ell]})^2
+       \ \le\ d^2\ell!
+          \left(\frac{C\min(\ell,m)}{d^2}\right)^\ell ,
+          \qquad \ell\ge2 ,
+\end{equation}
+with an absolute $C$. To square a contraction take two histories.
+Pair their respective first endpoints and likewise the second endpoints.
+Each slot now gives one edge in the bipartite graph on $d^2$ vertices
+of each color whose two coordinates are both allowed transitions.
+This graph has bounded degree $\Delta\le16$, and each paired edge
+has weight at most $d^{-2}$. The distinct edges used must be connected:
+following a permutation or its inverse always keeps one endpoint fixed.
+
+There are at most $d^2 C_1^\ell$ connected supports with positive
+edge multiplicities $r_e$ totaling $\ell$. Indeed a connected set
+of $a$ edges can be traversed in $2a$ steps by doubling those edges,
+with at most $2d^2$ choices for the start and at most $\Delta$ at
+each step. Then choose a composition of $\ell$ in a fixed order
+of the edges. Each $r_e\le\min(\ell,m)$ by the column cap.
+Write $n_v=\sum_{e\ni v}r_e$. There are $\ell!/\prod_e r_e!$
+orderings of the slots. The number of compatible permutation pairs
+for such an ordering is at most $\prod_v n_v!$, dropping the orbit
+condition. By the multinomial bound
+$n_v!\le\Delta^{n_v}\prod_{e\ni v}r_e!$, the product of these two
+counts is at most
+\[
+      \ell!\,\Delta^{2\ell}\prod_e r_e!
+           \le\ell!\,\big(\Delta^2\min(\ell,m)\big)^\ell .
+\]
+This proves \eqref{capcount}.
+
+For several blocks, relaxing the common cap to a separate cap per
+block can only increase the nonnegative contractions, which then
+factor. Use this relaxation only \emph{after} canceling the pairs
+with no large block. Singleton blocks cost one. The count of disjoint
+blocks used in Section~\ref{cells}, now with \eqref{capcount}, gives
+the bound on squared distance
+\[
+       \exp\left(\sum_{\ell=2}^t a_\ell\right)
+                    \sum_{\ell=d}^t a_\ell,\qquad
+       a_\ell=d^2\left(\frac{Ct\min(\ell,m)}{d^2}\right)^\ell .
+\]
+Here we used $|F_0-F_1|^2\le2(F_0^2+F_1^2)$ and marked a block of
+size at least $d$. The factor $t^\ell/\ell!$ per block covers label
+choices, with a factorial divisor for repeated block sizes.
+
+Consecutive ratios of the $a_\ell$ are at most
+$\mathrm e Ctm/d^2\le 2\mathrm e Cc$. For $c$ small the sum is at most
+$2a_2\le8C^2 c^2 d$ and the tail from $d$ is at most
+$2d^2(2Cc)^d$. Decreasing $c$ once more makes the squared distance
+exponentially small in $d$. Restoring the dropped mass proves the result.
+\end{proof}
+
 \section{When the hidden distinction is the direction of time}\label{time}
 
 The straight records in Section~\ref{paths} were chosen to maximize
@@ -2978,93 +3163,11 @@ uniformly for sufficiently large $T$. When $T$ is bounded the coverage
 term is bounded. The argument also allows extra identical pointer
 registers because the bijection preserves every equality.
 
-\paragraph{Reconstructing the undirected graph.}
-Ignore self-loops. The graph of positive transitions in either
-direction has a unique four-cycle, formed by the middle square.
-Removing its four edges leaves four arms. The two rooted at the same
-color have lengths $r$ and $r-1$. Thus a complete undirected record
-identifies the longer arm of each color even though the track names
-were hidden. The middle edge between their roots is straight. At
-$\lambda=1$ all four middle edges are still present as undirected edges,
-each with a positive direction.
-
-We show that the arm edges can all be learned with probability
-at least $11/12$ for $k\ge C_1(1+T\log(2+T))$. It suffices to use
-the first $L_0=\min(L,d^2)$ steps of each record. For bounded $L_0$
-one-step sampling covers every arm edge at cost $O(d\log(2d))$ by
-a union bound, which suffices with an absolute constant in that range.
-Otherwise put $b=\lfloor\sqrt{L_0}/64\rfloor\ge1$. Partition each
-arm into intervals of at most $b$ edges. Every arm has at least $5b$
-edges in this regime. For each interval, on at least one side there
-are $2b$ more arm edges. Take starting points at distances $b$ through
-$2b-1$ on that side. These $b$ points have total stationary probability
-$b/(2d)$. From one of them the opposite end of the interval is at
-distance at most $3b$. Stop on reaching it or going $b$ steps in
-distance in the other direction. Until this stopping time the walk is
-an ordinary symmetric walk. Neither boundary of the arm is passed.
-The probability of first reaching the desired end is at least $1/4$,
-and the mean stopping time is at most $3b^2$, by the elementary
-two-boundary ruin formulas. Thus by Markov's inequality the chance
-of covering the interval within $L_0$ conditional on such a start is
-at least $1/4-3b^2/L_0$. There are $O(1+T)$ intervals and the
-per-trial probability is at least a constant times $1/(1+T)$.
-This proves the claim by a union bound, with any fixed smaller
-failure probability available by increasing $C_1$.
-
-\paragraph{Counting visits to the four middle vertices.}
-Let $J$ be the set of these vertices. From any initial state the
-expected number of visits to $J$ at times $0,\ldots,L-1$ is at most
-$C_2(\sqrt L+L/d)$. Here is an explicit proof. For $d\ge5$ put
-$b=\min(\lceil\sqrt L\rceil,r-1)$ and use distance $x$ from $J$.
-Take $f(x)=x-x^2/(2b)$ up to $b$, constant $b/2$ thereafter.
-At $J$ its expected one-step increase is at least $1/4$.
-Everywhere else it is at least $-1/(2b)$, including a holding
-endpoint. Telescope to bound the expected visits by $2b+2L/b$.
-For $d=3$ the trivial bound $L$ suffices.
-
-In a stationary trial each given vertex $v\in J$ has visit count
-$N_v$ at departure times with mean $L/(2d)$. Expanding its square
-and using the previous bound from $v$ gives
-\[
-        \E N_v^2\le\frac L{2d}
-             \left[1+2 C_2(\sqrt L+L/d)\right].
-\]
-Chebyshev for $k$ independent trials and a union bound over the
-four vertices show that all four have at least $kL/(4d)$ departures
-except with probability at most $1/12$ when $k\ge C_3(1+T)$.
-This bound applies whether or not a trial spans the full diagram.
-
-\paragraph{Reading the bias.}
-Generate transitions by independent stacks of destinations at each
-vertex, consuming one entry at each departure, across all records.
-This has exactly the desired path law. For $k\ge C_4 d/(\lambda^2 L)$
-the preceding visit event provides at least $\lceil C_5/\lambda^2\rceil$
-departures per middle vertex. In the first that many stack entries,
-each middle edge is seen from at least one side with high probability,
-because one of its directions has probability at least $1/4$.
-At the longer-arm root of color $A$, the probability of moving to
-the longer-arm root of color $B$ is $(1+\lambda)/4$ or
-$(1-\lambda)/4$. Compare its empirical frequency with $1/4$.
-Hoeffding's inequality makes the probability of a classification
-error at most $1/12$ for sufficiently large $C_5$. Choose the same
-constant large enough that missing any middle edge has probability
-at most $1/12$. The stack estimates are unconditional. We take a
-union bound with coverage and sufficient visits, avoiding any claim
-of independence after conditioning on them.
-
-This gives a decoder from the records. Reconstruct the union,
-identify the four-cycle and the longer arms, then inspect the first
-specified number of departures at the identified root. If identification
-fails, return either answer. Increasing the constants makes the total
-error at most $1/4$.
-
-Finally with repeated quantum pointers use the product symmetric
-comparison of Section~\ref{pathcost} on each pair of same-color
-positions. Identical states always pass and distinct labels pass with
-probability $2^{-b'}$ for $b'$ supplied pointers. There are at most
-$(k(L+1))^2$ comparisons. Lemma~\ref{disturb}'s telescoping argument
-applied to the conditional product state ensures total comparison
-error at most $1/12$ for the stated logarithmic redundancy.
+The general upper bound in Theorem~\ref{manythm} below proves the
+matching order. For this specialization only the central column can
+have small strength. Its term is $O(d/(\lambda^2 L))$ and the others
+cost $O(d\log(2+d)/L)$, absorbed by the coverage term. Indeed
+$d=T\sqrt L$ and $\log(2+d)\le\log(2+T)+\log(\sqrt L)$.
 \end{proof}
 
 \paragraph{A limitation of the link.}
@@ -3234,221 +3337,691 @@ production rate together with the cut spectra therefore fails to
 determine the required observation budget.
 
 
-\subsection{The statistical cost of many hidden signs}\label{manycost}
+\subsection{The complete first signal}\label{weightedfirst}
 
-For a second solvable regime, bias \emph{every} inner column with the
-same strength $0<\lambda\le1/2$. Here $b=d-2$ is odd.
-The data model remains that of Theorem~\ref{timethm}.
-Write $T=d/\sqrt L$.
+The factor $W$ controls the full difference at the first possible
+total length. Fix the biased set, of odd size. Denote by
+$\Delta_{k,L}(\mathbf u)$ the forward-minus-reverse difference of
+the averaged record states. Then in either basis model
+\begin{equation}\label{firstfactor}
+                \Delta_{k,L}(\mathbf u)=W\Delta_{k,L}(\mathbf1)
+                        \quad\text{if }kL=d .
+\end{equation}
+This assertion concerns a total of exactly $d$ steps, including a
+choice of shorter prefixes totaling $d$. It does not assert equality
+for all $L\lceil d/L\rceil>d$.
+
+Indeed drop the histories missing a column by cancellation. The
+remaining histories use every column exactly once. Allow signed
+strengths at all inner columns, retaining the relative minus sign
+for departures of color $B$ at biased columns. The forward contribution
+is multi-affine and unchanged by reversing the signs at any even
+set of inner columns. This follows by the same track relabeling,
+which preserves the condition on touched columns. The only possible
+monomials are the constant and the product of all strengths. Every
+proper nonempty subset can be negated by flipping one sign inside
+and one outside it. Subtraction of the reverse contribution kills the
+constant. Evaluation at unit strengths proves \eqref{firstfactor}.
+
+Exactly the same argument applies to $d$ independent conditional
+$A$-to-$B$ samples. The single-helper reduction gives the trace distance
+on the pure sources. At unit strengths the two diagrams reduce to the
+path forests. Hence for odd $d$ and positive strengths
+\[
+  \log(2\mathsf D_d)=\log W+\tfrac12\log(d!)-d\log(2d-2)+o(d)
+\]
+by \eqref{firstnorm}. The dependence on $W$ is exact. There is also
+an equality of differences on the averaged pure states themselves.
+Indeed any test at that level compresses to a common terminal test
+as in Section~\ref{positive}, independently of the source.
+Theorem~\ref{power} shows that reliable distinction of these pure
+sources takes $\Omega(d^{3/2})$ copies, even for biases of order one.
+
+\subsection{Which crossings determine the statistical cost?}\label{manycost}
+
+Order \emph{all} inner strengths as
+$0<u_{(1)}\le\cdots\le u_{(d-2)}$, including ordinary edges at
+strength one and columns with symmetric mixing. Define
+\[
+            H=\max_{1\le j\le d-2}\frac{\log(1+j)}{u_{(j)}^2},
+            \qquad T=d/\sqrt L .
+\]
 
 \begin{theorem}\label{manythm}
-The number of records for error at most $1/3$ under each direction,
-using readable labels up to a common relabeling, is
+For odd bias parity, the number of independent stationary records
+required for error at most $1/3$ under each direction, with readable
+labels up to a common relabeling within colors, is
 \begin{equation}\label{manyrate}
-     \Theta\left(1+T\log(2+T)
-                       +\frac{d\log(2+d)}{L\lambda^2}\right).
+        \Theta\left(1+T\log(2+T)+\frac{dH}{L}\right)
 \end{equation}
-The last term has order $b\log(2+b)/(L\Sigma)$.
-The lower bound again holds for unknown Haar pointers. All constants
-are absolute.
+with absolute constants. The lower bound holds for arbitrary collective
+measurements on the unknown Haar pointers. The upper bound extends to
+such pointers if each occurrence supplies at least $C\log(2+kL)$
+identical pointers for sufficiently large absolute $C$.
 \end{theorem}
 
-Consider the consequence at one step per record. Put a fixed strength
-$\lambda_0\in(0,1/2]$ at the middle column of the first model. In
-the second model choose $\lambda$ by $(d-2)f(\lambda)=f(\lambda_0)$.
-The entropy production rates are identical and the first signal takes
-exactly $d$ records in both models. Nevertheless the reliable costs
-are of orders $d\log d$ and $d^2\log d$, respectively, since
-$\lambda^2$ has order $1/d$. The Bell success gap in the first
-model stays bounded away from zero. In the second it is zero for
-all sufficiently large $d$. This is a joint prediction about
-observation and operation at a fixed information rate for the pair
-of chains at each size.
+A single almost balanced crossing can dominate the price even when
+that crossing makes \emph{zero} contribution to entropy production.
+If exactly $b$ columns are biased, with common strength $\lambda$ and
+all other columns ordinary, the last term can be replaced by
+$d\log(1+b)/(L\lambda^2)$, absorbing the ordinary columns into coverage.
+For $0<\lambda\le1/2$ this is of order $b\log(1+b)/(L\Sigma)$.
+For example choose one fixed strength $\lambda_0\in(0,1/2]$ in the
+single-crossing model. In a second model let all $d-2$ inner columns
+be biased with $(d-2)f(\lambda)=f(\lambda_0)$. At $L=1$ the first
+difference is at $d$ in both and the rates agree. The reliable costs
+are of orders $d\log d$ and $d^2\log d$ respectively. The success
+gap stays positive in the first and eventually vanishes in the second.
+
+There is also a positive inference from the cut spectra. For this
+one diagram at known odd parity the helper spectrum of the conditional
+source determines $H$. Remove the two known outer weights, pad by
+zeros for missing entries and take the absolute values of $2Ew-1$
+on the remaining entries. Each strength appears four times, counting
+multiplicity. Thus these spectra determine the order in
+\eqref{manyrate} conditional on detectability. Section~\ref{bridge}
+tests how far this conclusion extends.
 
 \begin{proof}[Lower bound]
-The coverage proof of Theorem~\ref{timethm} applies verbatim because
-the attempted directions and range bound have not changed. For the
-remaining term give the reader the layer of every vertex, with the
-track convention known at layers $1,d-1$ and independently swapped
-or retained with equal probability at each intermediate layer. It
-can simulate the less informed experiment by random relabeling
-within colors. Take equal prior probabilities for the two directions.
-The effective signs $\theta_i$ of the $b$ middle transition matrices
-are now independent uniform signs. Indeed the adjacent relabeling
-differences range uniformly over the even patterns, and the change
-of time direction complements all $b$ bits. The direction to be
-recovered is their product.
+The coverage proof in Theorem~\ref{timethm} applies unchanged to the
+attempted directions. For the other term give the reader the layer of
+each vertex, the track names at layers $1,d-1$, and track names
+independently swapped or retained with equal probability on each
+intermediate layer. These names persist across trials. This experiment
+can simulate the less informed one by a further relabeling. Put equal
+prior probabilities on the two directions.
+The effective signs $\theta_i$ of all $d-2$ inner matrices are then
+independent uniform signs. Adjacent track changes give the uniform even
+pattern and reversing time adds a fixed odd pattern. The direction is
+their product.
 
-Given the entire observed record in these coordinates, the likelihood
-as a function of $\theta$ is a common factor times a product of $b$
-terms. Each crossing of column $i$ contributes $(1+\theta_i\lambda z)/2$
-with $z=1$ for a straight move from $A$ or a switch from color $B$,
-and $z=-1$ otherwise. Holds do not depend on these signs. Thus the
-posterior factors even though the visitation counts are dependent.
-With $R_i$ the signed count $\sum z$ over crossings of that column
-times $\log((1+\lambda)/(1-\lambda))$, the absolute posterior mean
-of the product is $U=\prod_i|\tanh(R_i/2)|$.
-
-Success at least $2/3$ implies $\E U\ge1/3$, hence
-$\Pr(U\ge1/6)\ge1/5$. On this event
-$\sum_i \exp(-|R_i|)\le\log 6$ by the scalar bound
-$-\log\tanh(x/2)\ge\exp(-x)$ for $x>0$. Jensen now requires
-$\sum_i |R_i|\ge b\log(b/\log6)$. On the other hand
+For an observed inner crossing write $z=1$ if straight in the
+randomized tracks and $-1$ otherwise, further negating $z$ on departure
+from color $B$ at a biased column. Each such move contributes
+$(1+\theta_i u_i z)/2$ besides the fair direction probability.
+All holds and stationary starts are independent of $\theta$ in this
+likelihood. The posterior therefore factors, even with adaptive
+visitation counts. For $u_i<1$ let
 \[
-  \E |R_i|\le \E[\theta_i R_i]+2/\mathrm e
-          = kL f(\lambda)/d+2/\mathrm e .
+       R_i=\log((1+u_i)/(1-u_i))\sum_{\text{crossings of }i}z .
 \]
-For the inequality use the conditional posterior mean and
-$x(1-\tanh(x/2))\le2x\exp(-x)$. For the equality use the stationary
-crossing probability $1/d$ and the mean of the signed increment
-on crossing. Consequently $kL f(\lambda)/d$ is at least a constant
-times $\log b$ for all sufficiently large $b$. For bounded $b$ the
-simple fully labeled relative entropy bound already suffices.
-Since $f(\lambda)$ has order $\lambda^2$ here, this proves the result.
+The conditional mean of $\theta_i$ is $\tanh(R_i/2)$. At strength one
+use the exactly observed sign if crossed and mean zero otherwise.
+Let $U$ be the product of the absolute conditional means. The best
+average success is $(1+\E U)/2$.
+
+For $u_{(j)}\le1/2$ consider the $j$ weakest positions. Success at
+least $2/3$ implies $\Pr(U\ge1/6)\ge1/5$. On this event
+$\sum_{i\text{ in these }j}\exp(-|R_i|)\le\log 6$ by the scalar bound
+$-\log\tanh(x/2)\ge\exp(-x)$ for $x>0$. Jensen now requires the
+sum of $|R_i|$ there to be at least $j\log(j/\log 6)$. Yet
+\[
+  \E |R_i|\le \E[\theta_iR_i]+2/\mathrm e
+                 = kL f(u_i)/d+2/\mathrm e .
+\]
+The inequality follows by taking the posterior mean and bounding
+$x(1-\tanh(x/2))$ by $2x\exp(-x)$. For the equality, every fixed sign
+pattern gives a uniform stationary chain, with crossing probability
+$1/d$ and conditional mean $\theta_i u_i$ for $z$.
+Thus $kLu_{(j)}^2/d\gtrsim\log(1+j)$ for all sufficiently large $j$.
+For bounded $j$ reveal all signs except the weakest one. The two
+remaining alternatives have relative entropy $kL f(u_{(1)})/d$, so
+Pinsker gives the required bound. For $u_{(j)}>1/2$ the contribution
+is absorbed by the coverage term as in Theorem~\ref{timethm}.
 \end{proof}
 
-We give details of the occupation estimate for the upper bound.
-A union bound over independent visits to individual vertices would
-incorrectly charge a full $\log d$ even when $L$ is comparable to $d^2$.
+
+\subsection{Uniform visits on the two tracks}
+
+The proof must allow long stretches with deterministic track choices.
+We use two martingales, reading each record in opposite directions.
+Compare resistance estimates for local times of reversible walks
+\cite{croydon}. We give the argument for the possibly nonreversible
+chains here, including the terms at the independent starts and ends.
 
 \begin{lemma}[Simultaneous visits]\label{visitlem}
-In the all-biased model of Theorem~\ref{manythm}, for
-$k\ge C(1+T\log(2+T))$, with probability at least $11/12$
-every vertex has at least $c kL/d$ departures in the combined records,
-for absolute constants $c,C>0$.
+Let $N_x$ count departures from vertex $x$, and $N'_x$ arrivals, over
+the $k$ independent records. Write $\mu=kL/(2d)$.
+For $0<\eta\le1/2$ and $0<\alpha\le1/2$, simultaneously
+\[
+           |N_x-\mu|,\ |N'_x-\mu|\le\eta\mu
+                \quad\text{for all }x
+\]
+with probability at least $1-\alpha$ if
+$k\ge C\eta^{-2}(1+T)\log((2+T)/\alpha)$.
+This holds for either direction, even without a biased column.
 \end{lemma}
 
 \begin{proof}
-Delete visits to the two outer vertices from the walk on layers.
-The embedded chain on $1,\ldots,d-1$ attempts independent fair
-$\pm1$ moves, clamped to this interval. At either boundary an
-outgoing attempt is a stay in the embedded chain. In physical time
-it is either a hold or an excursion to an outer vertex until the first
-return. Conditional on the embedded directions and track choices,
-the mean physical duration per attempted step is at most three,
-because an outer vertex returns with probability $1/2$ each step.
-An initial outer start costs at most two more steps in expectation.
+\textit{One vertex.}
+From any start the expected visits to a given vertex in $L$ steps,
+counting the $L$ departure times, are at most
+$B=C_0(\sqrt L+L/d)$. To see this erase times at the two outer
+vertices. On the inner layers the resulting walk attempts independent
+fair moves, clamped to $[1,d-1]$. A failed outgoing attempt at a
+boundary either holds or takes a trip to an outer vertex until the first
+return. This description uses only the layer process in embedded time.
+There are at most $L$ embedded departures. The clamped walk is a folding
+of a simple walk on the cycle of length $2(d-1)$ by the sequence
+$1,2,\ldots,d-1,d-1,\ldots,2,1$. Point probabilities after $s\ge1$
+moves are $O(1/\sqrt s+1/d)$, since in each monotone half of a binomial
+mass function the sum on a residue class of stride $d-1$ is at most
+the largest term plus $1/(d-1)$. The largest term is $O(1/\sqrt s)$.
+An outer vertex costs at most two expected visits per adjacent
+boundary visit, plus two for a possible initial trip, using the
+geometric return law. This proves the claimed bound for both forward
+and reversed walks.
 
-First suppose $L\le d^2$ and let $w=\lfloor\sqrt L/A\rfloor$ with
-a sufficiently large absolute $A$. We may take $w$ larger than an
-absolute constant. The bounded-$L$ case follows from the uniform
-starting points by the usual binomial tail bound over $2d$ vertices.
-Cover the inner layers by at most $1+d/w$ intervals of $w$ edges,
-allowing overlap at the end. Consider one interval $[a,a+w]$.
-With probability at least $c_1w/d$ a trial gets to $a$ within
-$O(w^2)$ embedded steps. For example start at one of the $w$ layers
-from $a+w$ through $a+2w-1$, if available with a further $w$ layers
-to spare, or at their reflections to the left. One side always has
-room. Stop when reaching $a$ or moving distance $w$ farther away.
-The chance of reaching $a$ first is at least $1/3$ and the mean
-time to this exit at most $2w^2$. Apply Markov's inequality.
+A single stationary record gives a count $Y$ with mean $h=L/(2d)$.
+For $j\ge2$,
+$\E Y^j\le j!\,h B^{j-1}$ by ordering the $j$ times, allowing
+equalities, and applying the Markov property after the first time and
+then successively. Hence for either count over $k$ records
+\begin{equation}\label{pointconcentration}
+    \Pr(|N_x-\mu|>\delta\mu)\le
+            2\exp(-c_1\delta^2\mu/B),\qquad 0<\delta\le1.
+\end{equation}
+Indeed expand $\E\exp(zY)$ to bound its logarithm by
+$zh+2z^2hB$ for $|z|\le1/(2B)$ and use $z=\pm\delta/(4B)$.
 
-From $a$ consider the next $128w$ excursions back to $a$ in the
-embedded chain, counting a stay as one excursion. With probability
-at least $7/8$ these take at most $C_2 w^2$ embedded steps for an
-absolute $C_2$. In fact each duration $V$ has
-$\Pr(V>u)\le C_3/\sqrt u$ for $u\ge1$. Starting one step away,
-reflection helps the return relative to the half-line walk, by using
-the same proposed increments in distance. On the half-line stop
-at zero or at $\lceil\sqrt u\rceil$. The chance of escaping through
-the upper end is its reciprocal, and the mean exit time is at most
-$\lceil\sqrt u\rceil$. Adjust constants at small $u$.
-The tail gives $\E\min(V,t)\le C_4\sqrt t$.
-Apply Markov's inequality to the sum of durations each truncated
-at $t=C_2w^2$, choosing $C_2$ large enough.
-
-The number $Z_1$ of excursions starting to the right is binomial
-with mean $64w$. With probability at least $7/8$ it exceeds $32w$.
-For $1\le j\le w$ let $Z_j$ count upcrossings of edge
-$(a+j-1,a+j)$ in those excursions. Until the last edge the next
-count is a sum of $Z_j$ independent geometric counts of mean one
-and variance two, counting moves up before the first move down.
-Indeed at level $a+j$ each upward excursion returns there before
-a later downward move. Independent stacks of fair directions per
-level yield the stated conditional law, even on a finite reflected
-interval. Thus given $Z_1$ the sequence is a martingale with
-$\operatorname{Var}(Z_w\mid Z_1)=2(w-1)Z_1$.
-The squared maximal inequality gives
+\paragraph{Increments.}
+Write $K$ for the kernel, $S=(K+K^{\mathsf T})/2$. Let $x,y$ be
+vertices on the same longitudinal track at distance $s\ge1$ along
+that track. Include both outer vertices on track zero. Along the track
+every $S$-weight is at least $1/4$. Solve
 \[
- \Pr\{\min_{j\le w} Z_j<Z_1/2\mid Z_1\}\le8(w-1)/Z_1 .
+         (\Id-S)g=\delta_x-\delta_y,\qquad
+         R=g(x)-g(y)=\tfrac12\sum_{v,w} K_{vw}(g(v)-g(w))^2.
 \]
-This is at most $1/4$ on the indicated event for $Z_1$. These bounds
-were taken on the infinite continuation of the walk. Intersect them
-with the time bound by a union bound, without conditioning the
-branching process on its duration.
+The right side of the linear system has sum zero on every component.
+Choose the additive constants so $0\le g\le R$ and $g(y)=0$, by the
+maximum principle, setting $g=0$ on other components. Cauchy--Schwarz
+along the track gives $R^2\le4sR$.
 
-At every one of the counted arrivals, either track has conditional
-probability at least $1/4$ given past tracks and the embedded directions,
-because all these crossings are biased with $\lambda\le1/2$.
-Use the downcrossings back to $a$ for that layer.
-A binomial lower-tail comparison gives at least $w$ visits to each
-track at each covered layer except with probability
-$O((w+1)\exp(-c_2w))$. To see the comparison for a specified track,
-use a new independent uniform variable on each arrival and assign
-that track an interval starting at zero of the requisite conditional
-probability. The event that the uniform variable is below $1/4$
-already suffices. Apply a union bound. Allow one further embedded
-step for the last departure. Conditional on any such bounded
-embedded history, the extra physical duration fails to fit within
-$L$ with arbitrarily small constant probability by Markov's inequality
-if $A$ was chosen large enough. This reasoning uses only a lower
-bound on the conditional track probabilities, including at the
-start of the excursions.
+For each forward step $v\to w$ sum $g(w)-Kg(v)$ to get $M$,
+and in reverse order sum $g(v)-K^{\mathsf T}g(w)$ to get $M'$.
+Both are martingale sums, by stationarity in the second case. The
+records may be concatenated for each sum by revealing a fresh start
+before its first step. With $h_*=(\Id-K^{\mathsf T})g$ we have
+\[
+   2(N_x-N_y)=M+M'+\sum_{\rm records}
+                            [h_*(X_0)-h_*(X_L)].
+\]
+Let $N_*=\max_v\max(N_v,N'_v)$. Each martingale increment has absolute
+value at most $R$. On $N_*\le A$ its sum of conditional variances is at
+most $2AR$, by bounding the conditional variance by the expected square
+of the change in $g$. The boundary sum has independent centered terms
+bounded by $2R$, with total variance at most $4kR/d$ by stationarity,
+Jensen and the energy identity.
 
-We have proved that for each interval an independent trial has
-probability at least $c_3 w/d$ of supplying at least $w$ departures
-at every inner vertex there. A binomial lower tail and a union
-bound over $O(1+T)$ intervals give at least a constant times
-$k w^2/d$ departures simultaneously, with arbitrarily small fixed
-failure probability at the stated order of $k$.
+For clarity, bounded martingale differences of absolute value at most
+$r$ give a two-sided tail at level $u$ on the event that the sum of
+conditional variances is at most $V$ of
+$2\exp(-c u^2/(V+ru))$. This form of Freedman's bound
+\cite{freedman} follows by applying $e^z\le1+z+z^2$ for $|z|\le1$
+and multiplying the conditional exponential bounds with the variance
+term subtracted in the exponent. Use both signs at parameter
+$u/(2(V+ru))$. Applying the bound to the three sums gives, for
+$A\ge\mu$ and $0<u\le A$,
+\begin{equation}\label{increments}
+ \Pr(|N_x-N_y|>u,\ N_*\le A)
+       \le 6\exp(-c_2 u^2/(As)).
+\end{equation}
+Here $k/d\le2\mu$. The same holds for arrivals by reversal.
+This is a joint-event estimate, without conditioning the walk on a
+bound on its visits.
 
-For $d^2<L<C_5d^2$ restrict to the first $d^2$ steps, at a constant
-loss. For $L\ge C_5d^2$ divide each record into pieces of length
-$\lfloor C_5d^2\rfloor$, ignoring a final remainder. In each piece,
-from an arbitrary start the embedded walk hits a specified anchor
-in mean at most $2d^2$ steps. For example the expected hitting time at
-distance $i$ from the target on a side of length $s$ is $i(2s+1-i)$
-by the first-step equations. Use the same excursions with
-$w=\lfloor d/A\rfloor$. For large $C_5$ this supplies at least $w$
-departures per inner vertex of the interval with constant probability
-given the past. The number of intervals is now bounded. The same
-binomial comparison over successive pieces gives the claimed order
-$kL/d$. For bounded $d$ one may instead use fixed length pieces of
-$2d+2$ steps. From every start there is a path to any chosen vertex
-with a subsequent departure, with each required transition having
-probability at least $1/8$. The bounded-length case again uses
-independent uniform starts.
+\paragraph{From a grid to all vertices.}
+Let $w$ be the largest power of two at most $\min(\sqrt L,d)$.
+Divide each track into consecutive groups of $w$ vertices, shortening
+a last group as needed. There are $O(1+T)$ groups. Use the first
+vertex of each as anchor, and bisect the index intervals down to
+singletons, ignoring empty parts. By \eqref{pointconcentration} all
+anchors are within $\eta\mu/2$ of the mean for both counts with
+failure probability at most $\alpha/2$ for the stated $k$, since
+$\mu/B\gtrsim k/(1+T)$.
 
-Finally consider a specified outer vertex. From any start its
-expected visits in $L$ steps are $O(\sqrt L+L/d)$. Indeed apply the
-capped quadratic potential from Theorem~\ref{timethm} on the embedded
-interval to distance from the adjacent boundary, with
-$b=\min(\lceil\sqrt L\rceil,d-2)$. There are at most $L$ embedded
-steps in the record. Each such boundary visit produces at most two
-outer visits in expectation, plus the possible initial excursion.
-The stationary second-moment argument for the four middle vertices
-therefore applies to these two outer vertices as well. Choose
-the absolute constants to give total failure probability at most
-$1/12$.
+At bisection depth $j\ge1$, every new left endpoint is within
+$w/2^j$ of its parent. For all $p\ge0$ use
+$A_p=2^{p+1}\mu$ in \eqref{increments}, with thresholds
+$u_{pj}=c_3\eta 2^p\mu\,2^{-j/4}$, choosing $c_3$ so the sum over
+$j$ is at most $\eta 2^p\mu/2$. By a union bound the probability
+of any violated increment estimate with $N_*\le A_p$, at any $p$, is at most
+\[
+ C_4(1+T)\sum_{p\ge0,j\ge1}2^j
+          \exp\big(-c_4 \eta^2 2^{p+j/2}\mu/w\big)
+           \le\alpha/2 .
+\]
+Indeed $\mu/w\gtrsim k/(1+T)$, and for exponent scale above a fixed
+constant the double series is bounded by a constant times an exponential
+in the negative scale, by absorbing $2^j$ and summing geometric tails.
+On the good event choose the least $p$ with $N_*\le A_p$. If $p\ge1$,
+chaining to the anchors gives
+$N_*\le(1+\eta/2)\mu+\eta2^p\mu/2<2^p\mu$, a contradiction.
+For $p=0$ the same chain gives the desired uniform errors.
 \end{proof}
 
 \begin{proof}[Upper bound in Theorem~\ref{manythm}]
-At the stated number of records Lemma~\ref{visitlem} supplies at
-least $C_6\lambda^{-2}\log(2d)$ departures per vertex with high
-probability. From each vertex of color $A$, inspect that many
-departures and retain a neighboring $B$ vertex if its empirical
-frequency exceeds $1/4$. The true probabilities are $1/2$ on the
-ordinary outer edges, $(1\pm\lambda)/4$ on the inner edges or zero.
-A union bound and Hoeffding on the independent destination stacks
-give the correct threshold decisions simultaneously with failure
-probability at most $1/12$ for suitable constants. This uses the
-first specified number of entries whether or not they all appear in
-the data, together with a separate failure event for not seeing them.
-The retained bipartite graph has a perfect matching exactly when the
-favored transitions have even parity, by the path description in
-Theorem~\ref{parity}. Thus one can decide the direction from the
-anonymous data, without knowing any layer indices.
+At the stated order of $k$, Lemma~\ref{visitlem} supplies at least
+$N=\lfloor\mu/2\rfloor$ departures at every vertex, with failure
+probability at most $1/12$. From each vertex of color $A$ use the
+first $N$ departures, retaining a neighbor of color $B$ exactly when
+its empirical frequency exceeds $1/4$. The true probabilities are
+$1/2$ on the outer edges, $(1\pm u_i)/4$ on the inner edges or zero.
+Use independent stacks of destinations per vertex, evaluated on their
+first $N$ entries whether or not all those entries are seen in the data.
+Hoeffding and a union bound give failure probability at most
+\[
+       4e^{-N/8}+8\sum_{j=1}^{d-2}\exp(-N u_{(j)}^2/8)
+\]
+besides insufficient visits. For $N\ge C_5 H$ this is at most $1/12$
+by summing powers of $(1+j)^{-1}$. On success the retained graph
+has a perfect matching exactly when the favored transitions have
+even parity, by Theorem~\ref{parity}. Thus the observer needs no
+layer indices.
+
+With repeated quantum pointers use one product of symmetric projections
+per same-color pair of positions. Equal states always pass and distinct
+ones pass with probability $2^{-a}$ with $a$ pointers per occurrence.
+Use only the coarse yes/no outcome. There are at most $(k(L+1))^2$
+comparisons. The sequential bound in Lemma~\ref{disturb} applied to the
+conditional product state makes the total comparison error at most
+$1/12$ for $a\ge C_6\log(2+kL)$. This proves both asserted upper bounds.
 \end{proof}
+
+
+\subsection{The transition from chance to reliable detection}\label{transition}
+
+The number of biased crossings has a measurable effect beyond the
+order bound. Suppose $b\to\infty$ is odd, with any positions for
+the $b$ biased columns, common strength $0<\lambda\le1/2$, and
+all other columns ordinary. Use independent stationary trajectories
+of $L$ steps with readable anonymous labels. Write $n=kL/d$,
+$B_0=\sqrt L+L/d$, and $D_{\rm lab}$ for total variation between
+the two anonymous distributions. All logs in this calculation
+are natural.
+
+\begin{theorem}\label{cutoff}
+If $\lambda^2 B_0\log(2d)=o(\log b)$, there is a sharp threshold
+at $n_*=2\log b/\lambda^2$. For any fixed $0<\delta<1$,
+$D_{\rm lab}$ tends to zero at $n\le(1-\delta)n_*$ and to one at
+$n\ge(1+\delta)n_*$. At the threshold the expected entropy production
+in the records satisfies $kL\Sigma\sim4b\log b$.
+
+If $\lambda^2 B_0\log(2d)\log b\to0$ and
+$n\lambda^2=2\log b-\log\log b+2w+o(1)$ for fixed $w\in\mathbb R$,
+then
+\[
+                      D_{\rm lab}\ \longrightarrow\
+                                \exp(-e^{-w}/\sqrt\pi).
+\]
+Both conclusions on distance also hold for $k$ independent
+conditional $A$-to-$B$ samples with anonymous readable endpoints,
+using $n=k/(d-1)$ and $B_0=1$.
+\end{theorem}
+
+\begin{proof}
+\textit{Recovering the diagram.}
+At the orders being considered the undirected support is seen in
+full with probability tending to one. Indeed each edge has stationary
+traversal probability bounded below by $c/d$. Its count has the same
+moment estimate as in \eqref{pointconcentration}, up to constants,
+since after any given traversal the expected additional count in
+a record is bounded by the visits to its endpoints. Thus the failure
+probability is $O(d\exp(-c'n/B_0))$. Similarly, except with probability
+$O(d\exp(-c'\eta^2 n/B_0))$, every biased column is crossed between
+$n_-=\lfloor(1-\eta)n\rfloor$ and $n_+=\lceil(1+\eta)n\rceil$
+times, for $0<\eta<1/2$. For independent conditional edges both
+claims follow by binomial concentration. In either experiment the
+event of full support concerns undirected nonloop edges only.
+
+Here is why full support identifies the layers needed for decoding.
+Write $a$ and $z$ for the first and last biased indices. Repeatedly
+pruning leaves gives exactly layers $a$ through $z+1$, since each
+vertex there retains degree at least two. The four exterior tails
+have lengths $a,a-1$ on the left and $d-1-z,d-2-z$ on the right,
+including zero lengths. The two vertices at each end of the pruned
+graph have identical neighbors there. Each pair is identified by
+a positive tail and its root's unique twin in that graph. Indeed the
+distance between the end layers is at least three, and every interior
+vertex has neighbors on both sides. The ends cannot exchange under
+a color-preserving automorphism: equality of their tail-length sets
+would imply $a=d-1-z$, making their colors opposite. Distances from
+the left pair now give the layers in the pruned graph. Tail lengths
+resolve the outer track choices. Consequently the remaining freedom
+is exactly a swap or retention of tracks on each ordinary stretch
+between consecutive biased columns, including a stretch of one layer.
+This gives every even sign change at the biased columns.
+
+\paragraph{The sign experiment.}
+Give the reader the diagram modulo precisely these swaps. As before,
+the $b$ effective signs are independent under the equal prior and the
+direction is their product. Use independent stacks of $\pm1$ coins
+at the biased columns, with mean $\theta_i\lambda$. For the walk, the
+coin is the straight-versus-crossed sign corrected for departure color.
+An attempted crossing is determined before its next coin is used.
+For conditional edges the column is sampled independently and a fair
+track at the $A$ end suffices besides the coin. In aligned coordinates
+the likelihood on full support also gives, for the log likelihood
+ratio $\Lambda$ of the two anonymous laws,
+\[
+   \tanh(\Lambda/2)=
+       \prod_{i\in\mathcal B}\tanh(X_i\operatorname{artanh}\lambda),
+\]
+where $X_i$ is the signed count of the coins there. This follows by
+summing the factored likelihood over the two parity classes. The
+orbit calculation ensures that no other labelings contribute.
+
+For $m$ coins of mean $+\lambda$, let
+$\epsilon_m=\Pr(S_m<0)+\Pr(S_m=0)/2$, where $S_m$ is their sum.
+With exactly $m$ coins per stack the optimal distance for the parity is
+$(1-2\epsilon_m)^b$, by multiplying the independent posterior means
+in absolute value and taking expectations. Equivalently take a majority
+with fair tie breaking in each stack, then multiply.
+
+These fixed-length experiments bound the actual one on both sides:
+\begin{equation}\label{stack}
+ (1-2\epsilon_{n_-})^b-o(1)\ \le\ D_{\rm lab}\
+              \le\ (1-2\epsilon_{n_+})^b+o(1),
+\end{equation}
+provided the preceding failure bounds are $o(1)$.
+For the upper bound simulate the records using $n_+$ coins per stack
+and stop on overflow. A coupling with infinite stacks bounds the error
+by the overflow probability. For the lower bound reconstruct the
+diagram on full support and take only the first $n_-$ coins per
+column. The product decision is unchanged in law under even flips,
+including fair tie breaking. Insufficient counts or incomplete support
+cost only their failure probabilities. Neither argument conditions
+a coin stack on its number of uses.
+
+\paragraph{Constants.}
+The assumptions imply $\lambda\to0$. For $m\lambda^2\to\infty$,
+\[
+     \epsilon_m\sim
+            \frac{(1-\lambda^2)^{m/2}}{\lambda\sqrt{2\pi m}} .
+\]
+Indeed relative to fair coins the mass at $s$ is multiplied by
+$(1-\lambda^2)^{m/2}\exp(s\operatorname{artanh}\lambda)$.
+For $-A/\lambda\le s\le0$ of the correct parity the fair mass is
+uniformly $(1+o(1))\sqrt{2/(\pi m)}$ by Stirling for each fixed $A$.
+The exponential weights form a geometric series with stride two.
+The farther tail is bounded using the same maximal fair mass and
+the geometric tail. Let $A$ grow. The tie correction is negligible.
+
+For the first assertion take $n$ near $(1\pm\delta)n_*$, choosing
+$\eta=o(1)$ with $\eta^2 n/B_0\gg\log(2d)$ in the sense that the ratio
+diverges. Then $b\epsilon_{n_\pm}$ tends to infinity on the lower
+side and to zero on the upper side. Integer rounding is harmless since
+$dn_*/L\to\infty$ in the trajectory model. Monotonicity in the number
+of records extends the conclusion away from the threshold. Also
+$kL\Sigma=n b f(\lambda)$ and $f(\lambda)\sim2\lambda^2$.
+For the second assertion one can take $\eta\log b=o(1)$ while retaining
+the failure estimates. Then $n_\pm\lambda^4=o(1)$ and
+$b\epsilon_{n_\pm}\to e^{-w}/(2\sqrt\pi)$, giving the stated limit.
+\end{proof}
+
+The sharp constant concerns readable labels. For instance take
+$b=d-2$ and $\lambda=d^{-1/10}$. Independent conditional edges have
+a readable threshold of order $d^{6/5}\log d$. By Theorem~\ref{power}
+even a collective test on the corresponding pure sources in fully
+unknown bases has vanishing advantage there.
+
+
+\subsection{Equal sources, equal first differences, exponentially different costs}\label{bridge}
+
+We can hold the forward source \emph{itself} fixed. We can also
+hold fixed the entire first nonzero operator difference, every
+operating cut spectrum and a positive entropy production rate
+independent of dimension. The number of observations can still
+change exponentially. The construction uses a very small imbalance
+of two positive transition probabilities. We quantify that dependence.
+
+\begin{theorem}\label{bridgelaw}
+For $d=3m$ with odd $m\ge3$ there are two irreducible, aperiodic
+stationary chains on the same $4d$ vertices, denoted X and Y.
+Each has entropy production $(\log3)/12$ per step. Their forward
+conditional Bell sources coincide. The four sources, forward and
+reversed for each chain, have equal spectra on every cut and the
+same exact full Bell success probability $2d/(4d-3)$.
+
+In both chains the first different anonymous trajectory records
+occur exactly at $kL\ge d$. At $kL=d$ the forward-minus-reverse
+operator differences coincide, for either basis model. For the
+conditional pure sources the forward averages coincide at all orders
+and the reversed averages coincide through order $d$, where the first
+forward-to-reverse difference is nonzero.
+
+Nevertheless the following numbers of independent observations at
+error at most $1/3$ are possible, writing $q=2m-2$ and
+$\epsilon=(1/2)(2/3)^q$.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Observation} & \text{X} & \text{Y} \\
+\midrule
+\text{One-step records with anonymous labels}
+          & \Theta(d\log d) & \Theta(d/\epsilon^2)\\
+\text{Conditional edges with anonymous labels}
+          & \Theta(d\log d) & \Theta(d/\epsilon^2)\\
+\text{Pure copies in full Haar bases}
+          & \Omega(d^{3/2}),\ O(d^3\log d) & \Theta(d/\epsilon^2)\\
+\bottomrule
+\end{array}
+\]
+The problem in each column is to tell the two directions of that
+specified chain apart. It is not to decide which chain was supplied.
+\end{theorem}
+
+\begin{proof}[Construction and operating task]
+Take two diagrams of Section~\ref{multiple} called left and right.
+Add one undirected bridge between layer zero of the left diagram
+and layer $d$ of the right diagram. Use transition probability $1/2$
+each way in place of the two outer holds there. Every inner column
+in either diagram has full four-edge support. The stationary law is
+uniform, the support connected with both directions positive, and
+some holds remain.
+
+Give the first $m$ inner columns of each diagram strength $1/2$.
+Give the other $q$ inner columns of the left diagram strength $1/3$.
+On the right use strength $1/2$ at $q-1$ of the other columns and
+$\epsilon$ at the last. The products of all inner strengths on the
+two sides are identical, since
+\[
+           (1/3)^q=(1/2)^{q-1}\epsilon .
+\]
+In X bias the first $m$ columns of the left diagram only. In Y bias
+the first $m$ columns of the right diagram only. Write \emph{active}
+for the side containing the biased columns. Every other crossing
+uses its forward weights in both directions. The active side has odd
+bias parity. The log ratio for a fully named stationary step has the
+same law in both models: with probability $m/(2d)=1/6$ the step crosses
+a biased column, then the ratio in logs is $\log3$ or $-\log3$ with
+probabilities $3/4,1/4$. Otherwise it is zero.
+
+In the conditional $A$-to-$B$ table use the previous capacities with
+one additional unit on the bridge, and denominator $E'=4d-3$.
+The table is exactly the same forward in the two models. Reversing
+interchanges positions but leaves all row sums, column sums and entry
+multisets unchanged. Each side has $C\ge(d-2)/4>1$ in the notation
+of Theorem~\ref{parity}, hence supports a unit matching flow in
+either direction. Combine the two flows by taking independent matching
+choices in the two sides. This gives success $2d/E'$. No perfect
+matching can use the bridge, since it is the only link between two
+color-balanced sides. Deleting a forced nonbridge outer edge kills all
+perfect matchings. The discarded-vector bound of Theorem~\ref{commonlaw}
+proves optimality.
+\end{proof}
+
+\begin{proof}[First difference]
+The switch at an untouched active column preserves the bridge, which
+has only outer vertices as endpoints. A step crossing it does not
+probe an active column. Thus at total length $d$ every uncanceled
+history lies entirely on the active side. The same holds for $d$
+conditional edges. None of the histories contributing to the difference
+uses an outward hold at an outer vertex, since it would be uncharged.
+After identifying the two active diagrams in their layer order,
+the bases are averaged in the same ambient spaces. The proof of
+\eqref{firstfactor} now applies, with the same set of biased positions
+and equal products. This gives equality of the complete differences,
+including the conditional pure case by compression. In the joined
+walk witness replace the factor $(2d)^{-a}$ by $(4d)^{-a}$. The
+unit-strength joined walk is still nonzero in the difference.
+For the conditional samples use the same swap joining on $d$ edges,
+ordering each edge by the indicated traversal direction. The only
+uncanceled traversal starting at $A$ goes from layer zero to layer $d$,
+with difference $W/(E')^d$ in edge weights. This proves sharpness.
+\end{proof}
+
+\begin{proof}[Classical costs and the slow lower bound]
+Each step probes at most one active column. At one step per record or
+one independent conditional edge, the active inner columns are disjoint
+categories with probabilities at most $1/(2d)$ or $2/E'$ respectively.
+The disjoint-occupancy bound and switch give $\Omega(d\log d)$ samples.
+
+For Y, interchange tracks across the $m$ biased columns and the single
+weak column. This even pattern leaves the bridge unchanged. The reverse
+law in those names differs from the forward law only by a sign on the
+weak column. The one-sample relative entropy is
+$f(\epsilon)/(2d)$ for a stationary step or $2f(\epsilon)/E'$ for
+a conditional edge. Thus Pinsker gives the stronger lower bound
+$\Omega(d/\epsilon^2)$. This applies to the pure-source experiment
+in full Haar bases by the one-helper reduction and by preparing the
+unknown pointers from the conditional edges.
+
+For the upper bounds, at one step keep just $A$-to-$B$ transitions,
+an event of constant probability, obtaining independent conditional
+samples. Every nonzero entry is between $1/(4E')$ and $1/E'$.
+At $O(d\log d)$ samples the support can be read with high probability.
+The bridge is its unique edge whose deletion gives two equal components:
+inside each diagram every inner edge lies on a square and each outer
+edge cuts off a single vertex. Its $A$ endpoint identifies the left
+diagram. The reader knows which side should be active in the specified
+test. Within that side retain entries of empirical frequency above
+$1/(2E')$. For an entry in an inner column of strength $x$ the
+classification error with $t$ samples is at most
+$2\exp(-c t x^2/d)$ by the binomial Bernstein bound. Outer edges
+have a constant relative margin. Thus the stated costs suffice by a
+union bound, paying for just one weak column in Y. The favored graph
+of the active side has a perfect matching only forward.
+\end{proof}
+
+
+\begin{proof}[Quantum cost for X]
+The proof of Theorem~\ref{power} applies with absolute changes of
+constants. Cap the counts on all the
+columns and the bridge. Each slot has a single
+column or bridge index, preserved by a switch. Every block smaller
+than $d$ misses an active column. In the counting argument the product
+graph has $4d^2$ vertices of each color, still bounded degree and
+paired edge weights at most $d^{-2}$. This proves the lower bound.
+
+For an upper bound consider any pair of conditional tables $P,Q$
+with entries at most $p_{\max}$, and write $\delta$ for their minimum
+Euclidean distance under independent row and column permutations.
+The minimum Hilbert--Schmidt distance of the diagonal terminal
+densities under local unitaries is also $\delta$. Indeed the cross
+term in the squared norm takes the form
+$\sum P_{ij}Q_{ab}|U_{ia}|^2|V_{jb}|^2$. Both matrices of squared
+moduli are bistochastic, so their convex decompositions into permutations
+give the claim. In X, $\delta\ge c/d$. Any permutation changing
+the support incurs such a mismatch. A support-preserving one fixes
+the two sides by the bridge and cannot identify the favored graphs
+on the active side, where every nonzero entry has a constant relative
+margin from the threshold.
+
+For any local rotations of the two pure sources let $J,K$ be their
+flattenings from the helper to the terminals. They have Hilbert--Schmidt
+norm one and operator norms at most $\sqrt{p_{\max}}$. Choosing a
+global phase gives
+\[
+  \delta\le\|JJ^*-KK^*\|_{\hs}
+     \le 2\sqrt{p_{\max}}\,\|J-K\|_{\hs},\qquad
+   |\tr J^*K|\le 1-\delta^2/(8p_{\max}).
+\]
+Thus for the two averaged pure powers $\rho_t,\sigma_t$ one has
+$\tr(\rho_t\sigma_t)\le\exp(-t\delta^2/(4p_{\max}))$.
+Also $\rank\rho_t\le R=(t+1)^{D_A^2+D_B^2+D_C^2}$ where the $D_i$
+are the three dimensions: expand a rotated tensor power in monomials
+in the entries of the three rotations. Each variable has degree at
+most $t$, and the coefficient vectors span all the rotated powers.
+A common helper dimension $D_C=O(d)$ suffices here by using the
+support edges as labels.
+
+Project onto eigenvalues of $\rho_t$ at least $1/(6R)$. The false
+negative probability is at most $1/6$ and the false positive probability
+at most $6R\tr(\rho_t\sigma_t)$. This proves the stated upper bound
+by taking $t$ a sufficiently large multiple of $d^3\log d$.
+This argument gives a general polynomial upper bound whenever the
+dimensions are polynomial and the distance between the tables modulo
+permutations is at least inverse polynomial. See also the broader
+setting of hypothesis testing with symmetry \cite{hiai}.
+\end{proof}
+
+\begin{proof}[Quantum cost for Y]
+The previous argument alone would waste a polynomial factor in the
+slow case. We give an explicit two-stage test. Use the relabeling
+from the lower bound, so the two possible tables are now
+\[
+                P_\pm=P_0\pm\frac{\epsilon}{2E'}Z.
+\]
+Here $P_0$ sets the weak strength to zero, and $Z$ is zero except
+on the weak square, with $+1$ on its straight edges and $-1$ on
+the others. Every row-column symmetry of $P_0$ preserves $Z$.
+Indeed the four entries $1/(2E')$ identify its square. A permutation
+preserving that square either preserves or negates the pattern. Negation
+would identify the favored graphs of the right side for $P_+$ and
+$P_-$, which is impossible by the bridge and matching test. All
+distinct entries of $P_0$ are separated by at least $1/(12E')$.
+
+Use the terminal copies alone. Estimate their common density in the
+observer's frame to Hilbert--Schmidt error
+$\eta=c_0\sqrt\epsilon/E'$ with failure probability at most $1/12$.
+On a space of dimension $D=(2d)^2$ this takes $O(D^2/\eta^2)$
+copies. For example, measure in independent Haar bases and return
+$(D+1)vv^*-\Id$ for the observed unit vector $v$. The uniform
+second projector moment $(\Id+\mathrm{Swap})/(D(D+1))$ makes this
+unbiased and its squared norm is $D^2+D-1$. Average and use Markov's
+inequality on the squared error.
+
+Fit the local unitary orbit of the diagonal $P_0$ to this estimate
+in Hilbert--Schmidt distance. Compactness gives a minimizer. Denote by
+$\widetilde P_0$ the diagonal density in the fitted basis and by
+$P_0^{\rm true}$ the same nominal density in the true basis. On
+the good estimation event,
+\[
+   \|\widetilde P_0-P_0^{\rm true}\|_{\hs}
+       \le 2(\eta+\epsilon/E') .
+\]
+When measuring in the fitted bases, the distribution on the two indices
+is a convex combination of row-column permutations of $P_\pm$,
+by the squared-modulus matrices above. In this combination the
+\emph{mean squared} Euclidean distance of the permuted nominal tables
+to $P_0$ is exactly
+$\|\widetilde P_0-P_0^{\rm true}\|_{\hs}^2$, by expanding the cross
+term. Thus the total weight of permutations not preserving $P_0$ is
+at most $4(12E')^2(\eta+\epsilon/E')^2$, at most $\epsilon/10$
+for small enough $c_0$ and all sufficiently large $d$.
+This quadratic control of misalignment is important.
+
+On fresh samples in the fitted bases score the observed pair with
+$Z$. Good permutations have mean $\pm2\epsilon/E'$ and every permutation
+has absolute mean and second moment at most $4/E'$. Hence the sign of
+the mean is correct with magnitude at least $\epsilon/E'$. Chebyshev
+shows that $O(d/\epsilon^2)$ new samples suffice for error at most
+$1/12$. The preliminary cost $O(d^6/\epsilon)$ is negligible because
+$\epsilon$ is exponentially small. This proves the matching order.
+\end{proof}
+
+The exponential cost in this example does not come from exponentially
+rare edges. All nonzero transition probabilities are bounded below by
+$1/8$. The two probabilities at a nearly balanced \emph{symmetric}
+column differ by $\epsilon/2$. This requires increasing precision in
+the family. In particular a bounded-degree table on a fixed rational
+grid of inverse polynomial mesh cannot exhibit the same exponential
+effect in this one-step problem: either the two permutation classes
+coincide or the table distance is at least the mesh. The bridge
+example isolates the cost of resolving a track convention, even when
+the calibrated arrow is strong.
 
 \section{Scope, competing explanations and checks}
 
@@ -3517,14 +4090,30 @@ representation bound, the uniform linear lower bound and the
 decision protocol. In the next reading Astra proposed the shorter
 integer list by conditioning on character classes and the extension
 to nonuniform terminal marginals. ChatGPT/Codex developed the
-stationary crossing model and its time-direction theorem. The underlying operating model
-also appears in the project's \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
-and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} manuscripts.
+stationary crossing model, its time-direction theorem and the
+column truncation proof of Theorem~\ref{power}. Fable contributed
+the calibrated frame example, the small-distance estimate in
+Section~\ref{frameexample} and the parity test with its sharp
+transition and limiting profile in Section~\ref{transition}.
+ChatGPT/Codex and Astra independently found the sorted-strength
+formula. The proof here uses ChatGPT/Codex's forward and backward
+martingale argument. Astra proposed the first-signal identity
+\eqref{firstfactor} and an exponential separation at fixed entropy
+production. ChatGPT/Codex developed the connected example with
+identical forward sources, the shared first differences and the
+quantum tests of Section~\ref{bridge}.
+
+The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
+and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
 
 The exact calculations in \texttt{check.py} cover direct density
 contractions, Clifford and exterior identities, the earlier single-cycle
 interpolation check, the Fourier corrections, the explicit $8,8,3$ pair,
 path switches, the three-edge regular matrix and the small-value witness.
+They also compare capped contractions with paired occupancies, solve
+the energy equations on small nonreversible examples, recover pruned
+supports, and check the connected example by an independent residual
+flow calculation and signed counts of joined walks.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves
@@ -3559,6 +4148,10 @@ arXiv 2404.04599.
 \href{https://arxiv.org/abs/2304.12114}{\emph{Decoupling by local random unitaries without simultaneous smoothing, and applications to multi-user quantum information tasks}}.
 arXiv 2304.12114.
 
+\bibitem{croydon} D. A. Croydon.
+\href{https://arxiv.org/abs/1405.2765}{\emph{Moduli of continuity of local times of random walks on graphs in terms of the resistance metric}}.
+arXiv 1405.2765.
+
 \bibitem{derksen} H. Derksen and V. Makam.
 \href{https://arxiv.org/abs/1606.06701}{\emph{On non-commutative rank and tensor rank}}.
 arXiv 1606.06701.
@@ -3566,6 +4159,10 @@ arXiv 1606.06701.
 \bibitem{div} D. P. DiVincenzo, C. A. Fuchs, H. Mabuchi, J. A. Smolin, A. Thapliyal and A. Uhlmann.
 \href{https://arxiv.org/abs/quant-ph/9803033}{\emph{Entanglement of Assistance}}.
 arXiv quant-ph/9803033.
+
+\bibitem{freedman} D. A. Freedman.
+\href{https://doi.org/10.1214/aop/1176996452}{\emph{On Tail Probabilities for Martingales}}.
+Ann. Probab. 3 (1975), 100--118.
 
 \bibitem{gao} J. Gao.
 \href{https://arxiv.org/abs/1410.5688}{\emph{Quantum union bounds for sequential projective measurements}}.
@@ -3578,6 +4175,10 @@ arXiv quant-ph/0209025.
 \bibitem{haag} U. Haagerup and M. Musat.
 \href{https://arxiv.org/abs/math/0611160}{\emph{On the best constants in noncommutative Khintchine-type inequalities}}.
 arXiv math/0611160.
+
+\bibitem{hiai} F. Hiai, M. Mosonyi and M. Hayashi.
+\href{https://arxiv.org/abs/0904.0704}{\emph{Quantum hypothesis testing with group symmetry}}.
+J. Math. Phys. 50 (2009), 103304.
 
 \bibitem{hjw} L. P. Hughston, R. Jozsa and W. K. Wootters.
 \href{https://doi.org/10.1016/0375-9601(93)90880-9}{\emph{A complete classification of quantum ensembles having a given density matrix}}.

@@ -2,13 +2,30 @@
 
 **Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and exact tests. Lean checks specific steps on matrix rank, measurement disturbance and parity. Its novelty and the full proof await independent review.
 
-## A link to the arrow of time
+## The same first signal can cost exponentially more to use
 
-Section 13 gives a concrete link and a counterexample. In a stationary two-track walk, a single biased crossing determines the per-step entropy production, the difference between the two known-source Bell success probabilities, and the first observation that can distinguish the forward direction. The quantum source is a specified encoding of one-step transition weights. Reading a classical trajectory does not supply entanglement.
+[Section 13.9](observation.pdf#page=51) gives two connected stationary processes with the same entropy production per step, $(\log 3)/12$ nats. They have the same forward quantum source, all the same cut spectra and the same optimal Bell success. Even the **entire first difference** between forward and reverse averaged states agrees. For both, a one-step observer first sees a difference at exactly $d$ samples.
 
-With several biased crossings the conclusion changes. Two processes can have the same stationary law, the same entropy production, identical forward operating tables and the same cut spectra in both directions. In one, an observer who lacks the vertex names can recover the direction. In the other, no number of observations under that restriction ever works. The deciding feature in this model is the parity of the track changes.
+How many independent samples let an observer tell the time direction with error at most one third? Let $d=3m$ for odd $m\ge3$ and $\epsilon=\tfrac12(2/3)^{2m-2}$.
 
-A further comparison holds when the **first** signal also occurs at exactly the same order. At one step per observation, two chains with equal entropy production require orders $d\log d$ and $d^2\log d$ records for a reliable decision. The gap in Bell success stays positive for the first family and vanishes in the second.
+| Information available | Process X | Process Y |
+| --- | --- | --- |
+| Anonymous one-step records | $\Theta(d\log d)$ | $\Theta(d/\epsilon^2)$ |
+| Conditional edges, anonymous readable labels | $\Theta(d\log d)$ | $\Theta(d/\epsilon^2)$ |
+| Quantum sources, unknown bases, arbitrary collective tests | Between orders $d^{3/2}$ and $d^3\log d$ | $\Theta(d/\epsilon^2)$ |
+
+Every nonzero transition has probability at least $1/8$. The exponential cost comes from an exponentially small **difference** between two probabilities on a symmetric crossing. The transition weights therefore require increasing precision. The reader knows which process is being tested. The unknown is whether the data run forward or backward. A classical record does not itself supply entanglement.
+
+### When is detection even possible?
+
+A single crossing in the model of Section 13 ties the known-source Bell success gap to entropy production. With several crossings, only the parity of the time-asymmetric ones survives a consistent exchange of track names. Two processes can have equal positive entropy production, identical forward operating tables and the same cut spectra, yet the time direction can be detectable in one and invisible forever in the other.
+
+In a single diagram with odd parity, sort the inner strengths as $u_{(1)}\le \cdots \le u_{(d-2)}$. With anonymous readable labels and independent stationary records of $L$ steps, the first signal occurs precisely when $kL\ge d$. The sample count at error one third is of order
+
+$$1+\frac{d}{\sqrt L}\log\left(2+\frac{d}{\sqrt L}\right)
++\frac dL\max_j \frac{\log(1+j)}{u_{(j)}^2}.$$
+
+This separates the distance the walk must explore from the effort of resolving its track choices. The helper spectrum recovers these strengths in one diagram. Joining two diagrams shows why that inference needs its hypotheses. In the many-weak-crossing regime Section 13.8 gives the sharp constant and limiting probability curve for readable labels.
 
 ## The claim to test
 
@@ -38,7 +55,7 @@ The same argument predicts that over complex matrix spaces of noncommutative ran
 
 For a single helper, assume that all three local density matrices are uniform. We derive a lower bound proportional to the terminal dimension for distinguishing any two such sources with a fixed advantage in the unknown-basis experiment. This holds even with arbitrary measurements on all copies together. At any fixed helper size we get a matching order for the operational gap. This is a different question from the first order at which two density matrices cease to be identical.
 
-There is also a concrete exchange between access and repetitions. In a pair of forests of paths, let $d$ denote the number of vertices of each color, $L$ the maximum length of one recorded path in edges and $k$ the number of records. A first difference exists exactly when $kL\ge d$ in the stated observation model. If the bases reset too often, arbitrary repetition stays blind. With persistent relabeled vertices the bounded-error order is $(d/L)\log(2+d/L)$. The same order holds for Haar bases when the recorded length is at least a sufficiently large multiple of $\log d$.
+There is also a concrete exchange between access and repetitions. In a pair of forests of paths, let $d$ denote the number of vertices of each color, $L$ the maximum length of one recorded path in edges and $k$ the number of records. A first difference exists exactly when $kL\ge d$ in the stated observation model. If the bases reset too often, arbitrary repetition stays blind. With persistent relabeled vertices the bounded-error order is $(d/L)\log(2+d/L)$. The same order holds for Haar bases when the recorded length is at least a sufficiently large multiple of $\log d$. At $L=1$, Section 12.6 proves an $\Omega(d^{3/2})$ lower bound in full Haar bases. This gives a polynomial separation from the labels. The proof removes rare histories with very high multiplicities, cancels the small components exactly and counts pairs of the surviving histories.
 
 ## Where to start checking
 
@@ -69,7 +86,7 @@ From this directory, in Python 3.11 or later, run
 python3 -I -S -B check.py --deep
 ```
 
-This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). An executable test at fixed order cannot replace the proof for all orders.
+This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). The later checks cover 46 capped contraction arrays, 2,446 small-block equalities, 69,680 martingale step identities, 1,329 pruned supports and four connected examples up to 108 vertices. An independent residual network checks the Bell capacities. An executable test at fixed order cannot replace the proof for all orders.
 
 The PDF can be rebuilt with Tectonic and its standard TeX bundle from this directory. The supplied PDF is a working document outside the project's registered manuscript set. No article has been submitted from this work.
 

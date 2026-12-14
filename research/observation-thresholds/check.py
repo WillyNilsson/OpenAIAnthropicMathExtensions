@@ -906,6 +906,298 @@ def spectral_checks():
         check(sum(x*x for x in residual) <= 50*sum(x*x for x in v)*Q(4,4**n))
     print(f"Christoffel formula: {cases} systems, 28 clock mixtures, 6 small-value witnesses.")
 
+def capped_checks():
+    """Contractions by endpoint patterns, then independently by paired occupancies."""
+    @cache
+    def allowed(p):
+        return tuple(s for s in permutations(range(len(p)))
+                     if all(p[s[i]]==p[i] for i in range(len(p))))
+
+    @cache
+    def pair_count(p,q):
+        return prod(factorial(r) for r in Counter(zip(p,q)).values())
+
+    def labels(p):
+        seen={}
+        return tuple(seen.setdefault(x,len(seen)) for x in p)
+
+    @cache
+    def largest(s,t):
+        todo=set(range(len(s)))
+        n=0
+        while todo:
+            c={min(todo)}
+            while True:
+                z=c|{s[i] for i in c}|{t[i] for i in c}
+                if z==c:
+                    break
+                c=z
+            n=max(n,len(c))
+            todo-=c
+        return n
+
+    def mixture(d,nums,n,cap):
+        # Weights with unit 1/8 before dividing by 2d-2.
+        edges=[((0,0),(1,0),0,8),((d-1,0),(d,0),d-1,8)]
+        for i,num in enumerate(nums,1):
+            for a,b in product(range(2),repeat=2):
+                v=num if a==b else 8-num
+                if v:
+                    edges.append(((i,a),(i+1,b),i,v))
+        entries=[(y,x,i,v) if i%2 else (x,y,i,v) for x,y,i,v in edges]
+        H=Counter()
+        for row in product(entries,repeat=n):
+            if max(Counter(e[2] for e in row).values())>cap:
+                continue
+            p,q=(labels(e[j] for e in row) for j in (0,1))
+            H[p,q]+=prod(e[3] for e in row)
+        F=Counter()
+        for (p,q),w in H.items():
+            for s,t in product(allowed(p),allowed(q)):
+                F[s,t]+=w
+        lhs=sum(v*v for v in F.values())
+        rhs=sum(x*y*pair_count(p,q)*pair_count(r,s)
+                for (p,r),x in H.items() for (q,s),y in H.items())
+        check(lhs==rhs,d,nums,n,cap)
+        return F
+
+    count=matrices=0
+    for d in (3,4,5):
+        for n in range(2,min(4,d+1)+1):
+            for cap in range(1,n):
+                if n>cap*d:
+                    continue
+                nums=[5+i%3 for i in range(d-2)]
+                a=mixture(d,nums,n,cap)
+                b=mixture(d,[8-nums[0]]+nums[1:],n,cap)
+                matrices+=2
+                for s,t in product(permutations(range(n)),repeat=2):
+                    if largest(s,t)<d:
+                        check(a[s,t]==b[s,t],d,n,cap,s,t)
+                        count+=1
+                if n>=d:
+                    check(a!=b)
+        # At exactly d copies only cap-one histories can matter.
+        z=[8]*(d-2)
+        top=mixture(d,z,d,1)
+        low=mixture(d,[0]+z[1:],d,1)
+        p=[5+i%3 for i in range(d-2)]
+        a=mixture(d,p,d,1)
+        b=mixture(d,[8-p[0]]+p[1:],d,1)
+        sgn=prod(2*x-8 for x in p)
+        check(a!=b)
+        for k in a.keys()|b.keys()|top.keys()|low.keys():
+            check((a[k]-b[k])*8**(d-2)==sgn*(top[k]-low[k]),d,k)
+        matrices+=4
+    print(f"Capped contractions: {matrices} squared arrays, {count} small-block equalities.")
+
+
+def bridge_chain(m,active):
+    """Return exact capacities 2*K of a connected 4d-state chain."""
+    d=3*m
+    q=2*m-2
+    eps=Q(1,2)*Q(2,3)**q
+    den=12*3**q
+    out={}
+    vs=[]
+    for side in range(2):
+        u=[Q(1,2)]*m+([Q(1,3)]*q if side==0 else [Q(1,2)]*(q-1)+[eps])
+        p={i:den*(1+t)/2 for i,t in enumerate(u,1)}
+        check(all(x.denominator==1 for x in p.values()))
+        v,t=layered_chain(d,p,set(range(1,m+1)) if side==active else set(),den)
+        vs.extend((side,)+x for x in v)
+        for (x,y),(a,_) in t.items():
+            if a:
+                out[(side,)+x,(side,)+y]=Q(a,den)
+    a,b=(0,0,0),(1,d,0)
+    check(out.pop((a,a))==out.pop((b,b))==1)
+    out[a,b]=out[b,a]=Q(1)
+    return vs,out,eps
+
+
+def fractional_match(table):
+    """Unit row and column demands. Direct residual network, no layered reduction."""
+    source,sink='source','sink'
+    r=Counter()
+    left={x for x,y in table}
+    right={y for x,y in table}
+    for x in left:
+        r[source,x]=Q(1)
+    for y in right:
+        r[y,sink]=Q(1)
+    r.update(table)
+    adj={}
+    for x,y in r:
+        adj.setdefault(x,set()).add(y)
+        adj.setdefault(y,set()).add(x)
+    f=Q(0)
+    while True:
+        prev={source:None}
+        todo=[source]
+        for x in todo:
+            for y in sorted(adj.get(x,()),key=str):
+                if y not in prev and r[x,y]>0:
+                    prev[y]=x
+                    todo.append(y)
+            if sink in prev:
+                break
+        if sink not in prev:
+            return f
+        path=[]
+        cur=sink
+        while cur!=source:
+            path.append((prev[cur],cur))
+            cur=prev[cur]
+        delta=min(r[x,y] for x,y in path)
+        for x,y in path:
+            r[x,y]-=delta
+            r[y,x]+=delta
+        f+=delta
+
+
+def bridge_checks():
+    joins=flows=switches=0
+    for m in (3,5,7,9):
+        d=3*m
+        product0=Q(1,2)**m*Q(1,3)**(2*m-2)
+        forward=[]
+        spectra=[]
+        for active in (0,1):
+            vs,K,eps=bridge_chain(m,active)
+            rev={(y,x):t for (x,y),t in K.items()}
+            for M in (K,rev):
+                check(all(sum(t for (v,w),t in M.items() if v==x)==2 for x in vs))
+                reach={vs[0]}
+                for _ in vs:
+                    reach |= {y for x,y in M if x in reach}
+                check(reach==set(vs) and min(M.values())>=Q(1,4))
+                # Test the full discrete step log-likelihood law including null increments.
+                ratios=Counter()
+                for (x,y),t in M.items():
+                    ratios[t/M[y,x]]+=t/(8*d)
+                check(ratios=={Q(1):Q(5,6),Q(3):Q(1,8),Q(1,3):Q(1,24)})
+                p={(x,y):t for (x,y),t in M.items() if x[1]%2==0 and y[1]%2}
+                check(sum(p.values())==4*d-3)
+                if M is K:
+                    forward.append(p)
+                spectra.append((sorted(p.values()),
+                      sorted(sum(t for (x,y),t in p.items() if x==v) for v in vs if not v[1]%2),
+                      sorted(sum(t for (x,y),t in p.items() if y==v) for v in vs if v[1]%2)))
+                check(fractional_match(p)==2*d)
+                hot={(x,y):Q(1) for (x,y),t in p.items()
+                     if x[0]==y[0]==active and t>Q(1,2)}
+                check((fractional_match(hot)==d)==(M is K))
+                flows+=2
+            # Verify the exact switch at each missed active column including holds and bridge.
+            for miss in range(d):
+                ch=set(range(1,m+1))^{miss}
+                def flip(x):
+                    j,i,u=x
+                    return (j,i,u^sum(v<i for v in ch)%2) if j==active and i not in (0,d) else x
+                def col(x,y):
+                    if x[0]!=active or y[0]!=active:
+                        return None
+                    if x!=y:
+                        return min(x[1],y[1])
+                    if x[1]==1:
+                        return 0
+                    if x[1]==d-1:
+                        return d-1
+                    return None
+                mapped={(flip(x),flip(y)):t for (x,y),t in K.items() if col(x,y)!=miss}
+                check(mapped=={(x,y):t for (x,y),t in rev.items() if col(x,y)!=miss})
+                switches+=1
+            for conditional in (True,False):
+                def join(M):
+                    t={(x,y):z for (x,y),z in M.items() if x!=y}
+                    if conditional:
+                        t={(x,y):z if x[1]%2==0 else M[y,x] for (x,y),z in t.items()}
+                    a={v:int(v[1]%2==0) for v in vs}
+                    for _ in range(d):
+                        f=Counter()
+                        for (x,y),z in t.items():
+                            f[y]+=z*a.get(x,0)
+                        a=f
+                        yield sum(f.values())
+                diff=[x-y for x,y in zip(join(K),join(rev))]
+                check(diff[:-1]==[0]*(d-1))
+                check(diff[-1]==product0*(1 if conditional else (-1)**((m+1)//2)),m,diff[-1])
+                joins+=d
+        check(forward[0]==forward[1] and spectra.count(spectra[0])==4)
+    print(f"Connected examples: {flows} flow tests, {switches} switches, {joins} joined orders.")
+
+def resistance_checks():
+    """Solve the grounded energy equations and check the increment identity pointwise."""
+    points=graphs=0
+    for d in (3,5,7,9):
+        inner=set(range(1,d-1))
+        for biased in ({1},inner,{d-2},{d//2}):
+            for mode in (0,1,2):
+                nums={i:(8 if mode==0 else (4+i%4 if mode==1 else 7))
+                      for i in inner if i in biased or mode==1}
+                vs,t=layered_chain(d,nums,biased,8)
+                K={(v,w):Q(a,16) for (v,w),(a,i) in t.items() if a}
+                n=len(vs)
+                L=[[int(v==w)-(K.get((v,w),Q(0))+K.get((w,v),Q(0)))/2
+                    for w in vs] for v in vs]
+                rows=[r[:-1]+[Q(i==j) for j in range(n-1)] for i,r in enumerate(L[:-1])]
+                for i in range(n-1):
+                    a=rows[i][i]
+                    check(a>0)
+                    rows[i]=[x/a for x in rows[i]]
+                    for j in range(n-1):
+                        if j!=i and rows[j][i]:
+                            rows[j]=[x-rows[j][i]*y for x,y in zip(rows[j],rows[i])]
+                inv={v:r[n-1:]+[Q(0)] for v,r in zip(vs,rows)}
+                inv[vs[-1]]=[Q(0)]*n
+                for x,y in combinations(vs,2):
+                    if x[1]!=y[1]:
+                        continue
+                    g={v:a-b for v,a,b in zip(vs,inv[x],inv[y])}
+                    R=g[x]-g[y]
+                    check(0<R<=4*(y[0]-x[0]) and R==max(g.values())-min(g.values()))
+                    check(sum(z*(g[v]-g[w])**2 for (v,w),z in K.items())==2*R)
+                    P=Counter()
+                    rev=Counter()
+                    for (v,w),z in K.items():
+                        P[v]+=z*g[w]
+                        rev[w]+=z*g[v]
+                    for v,w in K:
+                        step=g[w]-P[v]+g[v]-rev[w]
+                        boundary=g[v]-rev[v]-g[w]+rev[w]
+                        check(step+boundary==2*((v==x)-(v==y)))
+                        points+=1
+                graphs+=1
+    print(f"Resistance checks: {graphs} networks, {points} oriented step identities.")
+
+
+def skeleton_checks():
+    """Recover the end pairs on pruned support, including adjacent and separated marks."""
+    total=0
+    for d in range(5,14,2):
+        for b in range(3,d-1,2):
+            for marked in combinations(range(1,d-1),b):
+                vs,t=layered_chain(d,{i:3 for i in marked},set(marked),4)
+                g={v:{y for (x,y),(a,i) in t.items() if x==v and y!=x and a} for v in vs}
+                core=set(vs)
+                while True:
+                    remain={v for v in core if len(g[v]&core)>=2}
+                    if remain==core:
+                        break
+                    core=remain
+                a,z=marked[0],marked[-1]
+                check(core=={v for v in vs if a<=v[0]<=z+1})
+                endpoints=set()
+                for v in core:
+                    if g[v]-core:
+                        twins={w for w in core if (g[w]&core)==(g[v]&core)}
+                        check(twins=={(v[0],0),(v[0],1)})
+                        endpoints |= twins
+                check(endpoints=={(j,i) for j in (a,z+1) for i in range(2)})
+                check((a%2,a,a-1)!=((z+1)%2,d-1-z,d-2-z))
+                total+=1
+    print("Skeleton recovery on odd marked sets with at least three marks:",total)
+
 
 def verify_interpolation(k):
     nodes = tuple(range(3, 4*k + 2, 2))
@@ -976,6 +1268,10 @@ def main():
     verify_paths()
     regular_matrix_three()
     spectral_checks()
+    capped_checks()
+    bridge_checks()
+    resistance_checks()
+    skeleton_checks()
     import sys
     check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
     flat_corrections(5)
