@@ -343,3 +343,48 @@ No mathematical or scope issue was found in these proof-only repairs or the
 audit reorder. The reviewer performed no local compile. The next complete
 hosted strict build, both audits, and fresh replay remain pending; this
 addendum preserves the earlier hash-specific review history.
+
+## Addendum: erasure-profile elaboration repairs and recovered local checks
+
+The reviewer compared the final `ObservationErasureProfile` directly with
+source `b328bc1fcddda4a0af1f345a7981463701c19e74`. Its definitions, public
+theorem statements, hypotheses, and imports are unchanged. The repairs make
+three existing proof steps explicit: case analysis normalizes the decision
+instances for the same universal predicate over a finite set; a displayed
+finite double-sum interchange and division calculation replace implicit
+simplifier rearrangement; and the last bridge rewrites the already proved
+type-one decoder specialization directly. The factors remain exactly the
+number of erased subsets, `2 ^ card J`, and the terminal cardinality,
+`card (Bits I)`. No rank, nonempty-index, or other scientific assumption is
+introduced. The last theorem still states equality of the independently
+defined classical half-erasure optimum and the actual quantum decoder's
+full-Bell value; it does not assert a probability-space identification of
+measurement outcomes and classical posteriors.
+
+The final profile source has SHA-256
+`5ccf4616426c9b1be8b32a91dc85908bac6383ad4ebc5f282866f2054a147f78`.
+The independently authored `ObservationErasureAlgebra` source is unchanged
+at `b170dcc8c4cc2402440214757da5a7191161d73070ab521d9f66b88144b90fab`.
+No mathematical or scope defect was found in this proof-only patch. This
+review remains independent of the erasure author's implementation; the
+reviewer does not claim independent review of the decoder module that the
+reviewer authored.
+
+After local imports recovered, the erasure author produced strict native
+development receipts with `autoImplicit=false`, warnings as errors, one
+Lean thread, exit code 0, and no timeout: 4.781 seconds for algebra and 10.282
+seconds for the profile. The reviewer read both receipts and authenticated
+their before/after source hashes, compiler executable hash, original log
+hashes, and actual generated `.olean` hashes. Both original compiler logs
+are empty. The receipts, relative to this packet, are:
+
+| Development receipt | SHA-256 |
+| --- | --- |
+| `build/erasure-algebra-recovered-native-dev-check.json` | `256cfca6d5a1408467d26c9d07df7f0cfeb387eee7477c6224d0f4c1e2acadb3` |
+| `build/erasure-profile-recovered-native-dev-check.json` | `155b317a325f95c2af2b8bdcf03e564fca1aa6f9b25246c213b583065efdb4a8` |
+
+The reviewer ran no compiler for this addendum. These two source-specific
+development checks reuse existing compiled imports and establish neither a
+clean combined source rebuild nor the final main/raw audits and fresh kernel
+replay. Those later gates require their own completed, source-bound receipts;
+the earlier failed and pending checkpoints above remain preserved as history.

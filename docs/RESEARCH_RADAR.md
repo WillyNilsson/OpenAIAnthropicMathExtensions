@@ -10,7 +10,7 @@ Read this before choosing a direction or importing another workstream's result. 
 |---|---|---|---|---|
 | [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the exact coded four-laboratory sources, complete their geometry and observation-threshold proof, and verify an explicit high-source Bell decoder on the same matrices. |
 | [2026-12-14-four-lab-converse](../research/tasks/2026-12-14-four-lab-converse.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-converse` | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
-| [2026-12-14-four-lab-exact-fidelity](../research/tasks/2026-12-14-four-lab-exact-fidelity.json) | active | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-exact-fidelity` | Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions. |
+| [2026-12-14-four-lab-exact-fidelity](../research/tasks/2026-12-14-four-lab-exact-fidelity.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-exact-fidelity` | Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions. |
 | [2026-12-14-four-lab-label-lower](../research/tasks/2026-12-14-four-lab-label-lower.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-label-lower` | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
 | [2026-12-14-four-lab-labelsize](../research/tasks/2026-12-14-four-lab-labelsize.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-labelsize` | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
@@ -21,7 +21,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Exact Bell optima for the coded four-laboratory sources](#brief-2026-12-14-four-lab-exact-fidelity) | ongoing | Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions. |
+| [Exact Bell optima for the coded four-laboratory sources](#brief-2026-12-14-four-lab-exact-fidelity) | machine-verified | Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions. |
 | [Cubic label optimality and the actual four-laboratory threshold](#brief-2026-12-14-four-lab-label-lower) | machine-verified | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
 | [P1 optimized real labels and helper-C dimension](#brief-2026-12-14-four-lab-labelsize) | machine-verified | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | machine-verified | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
@@ -69,25 +69,27 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Exact Bell optima for the coded four-laboratory sources
 
-**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T22:21:49Z
+**machine-verified** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T23:26:20Z
 
 Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions.
 
-Candidate exact core and complementary-label Bell optima, with actual decoder matrix calculation and matching universal PPT covers, are written. Three new modules passed targeted strict development compilation; the full erasure model, standalone core optimum, final same-source family and combined audit remain pending. The exact formulas propose a strict quantitative gap already for n=1. A separate hosted workflow checks the full immutable closure while local import-only diagnostics show severe paging pressure. Repetition-types and Bell strong-converse scopes remain with their current specialists.
+Exact attained core and complementary-label full-Bell optima are now checked on the actual quantum matrices, with a concrete four-laboratory decoder and matching universal PPT bounds. The independently defined half-erasure rank average equals the actual decoder value. One internally selected family retains the observation threshold, geometry and matching dimensions for every n>=1,k>=3, and the exact formulas prove a strict quantitative gap already at n=1. Clean local and separate hosted compilation, fresh kernel replay and direct proof-body auditing passed on the same frozen source. The bounded completion is ready for supervisor integration; other specialists retain repetition/entropy and Bell work.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** Actual finite decoder attainment paired with a matching PPT cover on the same literal source. Finite counting-measure embedding of this decoder into the recursive integral class. Independent erasure fiber/rank calculation, its scalar quantum bridge and same-source exact-gap composition.
 
-**Needs / next question:** Derive the actual decoder output and weight-profile fidelity internally; prove attained exact optima against every channel in the stated CP/TP/PPT class and its proved local subclasses; preserve literal source matrices and all assumptions; strictly compile, audit, replay, independently review, and bind local/hosted evidence to one frozen source.
+**Needs / next question:** Supervisor review and integration of PR28 and PR32, reconciling shared generated metadata with current main.
 
-**Limits:** Draft proof checkpoint. Full strict build, fresh kernel replay, raw reachable-body audit and completed evidence are pending. No claim of whole-manuscript formalization, arbitrary measurable-policy representation, or full joint erasure/measurement-distribution equivalence.
+**Limits:** Exact operational maxima refer to the explicitly defined finite, recursive integral and PPT classes. No unrestricted measurable-policy representation, full joint erasure/measurement-law equivalence, fixed-error discrimination, unrestricted dimension optimum, whole-manuscript completion or human peer review is claimed.
 
-**Evidence:** Targeted development compilation for three modules and independent source reviews only; no successful full combined verification receipt yet.
+**Evidence:** Frozen source 4e405bbbfcf61368220246660906c034b6d247d0: 100 strict modules, 1176 exact public theorem records (52 new, 1124 reused); 2760 inspected declarations; 2756 raw roots/62141 reachable declarations, standard three axioms only. Local and hosted strict build/fresh replay/raw audit passed; hosted run 49414464028. Original receipts, 108 input hashes, compiled statements and independent reviews are retained.
 
-**Build scope:** New isolated packet, reusing frozen PR28 and earlier pinned mathematical sources; a new strict combined audit and fresh replay will be required.
+**Build scope:** One combined inherited/new import closure at the pinned Lean 4.33.1 and nine dependency revisions, with 92 exact inherited source pins. Both actual runs recompile all 100 project modules and freshly replay safe imported proof declarations. The same kernel implementation and pinned compiled dependency cache remain trust boundaries.
 
-**Observed branch:** `formalize/2026-12-14-four-lab-exact-fidelity` · **Source:** `9297d8b9b7246f7eb8759945275d5eb6bacfb95f`
+**Observed branch:** `formalize/2026-12-14-four-lab-exact-fidelity` · **Source:** `4e405bbbfcf61368220246660906c034b6d247d0`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/9297d8b9b7246f7eb8759945275d5eb6bacfb95f) · [Editable summary](../research/briefs/2026-12-14-four-lab-exact-fidelity.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/4e405bbbfcf61368220246660906c034b6d247d0/research/four-lab-exact-fidelity) · [Editable summary](../research/briefs/2026-12-14-four-lab-exact-fidelity.json)
+
+**Connection (proved-reuse) to [2026-12-14-four-lab-label-lower](#brief-2026-12-14-four-lab-label-lower):** The exact attained optima compose with the same actual source family and unchanged internally selected code/labels, preserving the verified threshold and construction dimension certificate.
 
 <a id="brief-2026-12-14-four-lab-label-lower"></a>
 

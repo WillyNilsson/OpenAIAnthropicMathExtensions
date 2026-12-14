@@ -1,105 +1,135 @@
-# Exact Bell fidelity for the coded four-laboratory sources
+# Exact attained Bell optima for the four-laboratory sources
 
-## Draft proof checkpoint; full verification pending
+**The complete packet passed strict source compilation, fresh kernel replay,
+declaration/type auditing and direct stored-proof-body auditing both locally
+and in a separate GitHub runner.** The frozen mathematical/checker source is
+`4e405bbbfcf61368220246660906c034b6d247d0`, tree `a09b30cc3571520034329ccefea27bc2a16aa5ee`.
+The [completed-run comparison](verification/completed-run-comparison.json)
+authenticates all 108 protected inputs and byte-identical theorem inventories.
+The [independent completed-evidence review](reviews/completed-evidence-independent-review.md)
+checks the original records and their scope. This is a completed formalization
+of the bounded claims below; supervisor integration and publication decisions
+remain separate.
 
-This isolated continuation of PR28 targets manuscript `codefidelity` and
-`weightedf` in `research/observation-thresholds/observation.tex`. The candidate
-proofs establish exact type-one decoder attainment and exact complementary-label
-optima on the same actual source matrices, then compose them with the
-verified four-laboratory observation threshold and matching dimensions.
+## Scientific result
 
-The actual complete local computational-basis measurement and flag-controlled
-phase correction are evaluated entry by entry. Their exact type-one Bell
-overlap is `f_H = totalWeight H / card(Bits I)`. Existing partial-transpose
-covers provide matching upper bounds over actual CP/TP/completely-PPT-preserving
-channels on the same input spaces. With normalized nonnegative labels and
-`b = falseMass p c`, the proposed exact values are
+The actual complete local decoder is evaluated entry by entry on the coded
+quantum sources. For an arbitrary finite binary matrix \(H\), set
 
 \[
-F_+ = 1-b(1-f_H),\qquad F_- = f_H+b(1-f_H).
+d=2^{|I|},\qquad
+f_H=\frac1d\sum_{u\in\mathbb F_2^I}2^{-\operatorname{wt}(H^{\mathsf T}u)}.
 \]
 
-The internally selected family has a proposed strict quantitative gap for
-every `n >= 1`, including the case `n = 1` where earlier separate coarse bounds
-were inconclusive. The finite erasure model is defined independently from a
-literal uniform count; its value is identified with this actual decoder's
-fidelity. This scalar identity does not assert an unproved equivalence of all
-physical measurement records and conditional distributions.
+The unlabelled cores have exact attained full-Bell fidelities \(1\) and
+\(f_H\). With nonnegative normalized complementary labels and false-label
+mass \(b\), the exact values of the actual labelled sources are
 
-## Current checking status
+\[
+F_+=1-b(1-f_H),\qquad F_-=f_H+b(1-f_H).
+\]
 
-All seven current mathematical modules and the combined declaration audit
-passed strict targeted development compilation. The audit reports 1,176 public
-theorems, including 52 new statements and 1,124 inherited statements, and
-inspects 2,760 imported project declarations. Only `propext`, `Classical.choice`
-and `Quot.sound` occur in the reported theorem axiom lists. These development
-checks reuse previously verified inherited objects; the complete clean source
-rebuild, fresh kernel replay and raw-body audit remain pending. Independent
-source reviews are retained under `reviews/`.
+The concrete four-laboratory decoder attains these values. Every actual
+CP/TP/completely-PPT-preserving channel on the stated grouped cut obeys the
+matching bound. The Lean statements give attained maxima for the defined
+finite local grammar, finite-depth recursive integral class and PPT class.
+They include all finite \(H\), without full-rank or nonempty-index premises.
+The general unnormalized weighted result is a homogeneous operator statement;
+the normalized wrappers describe density matrices and physical fidelities.
 
-The shared local environment developed severe mapped-import paging pressure;
-even import-only files timed out. Interrupted and timed-out runs are not
-successful verification. The dedicated workflow checks this exact source in a
-fresh hosted environment. No full verification receipt or completed result is
-claimed by this checkpoint. The full strict rebuild, fresh kernel replay, raw
-body audit and source-bound evidence are acceptance requirements below.
+`Extensions.ObservationExactFourLab.exists_fourLab_exact_fidelity` internally
+chooses one code and label family for every \(n\ge1\), \(k\ge3\). The same
+actual source pair retains positivity, unit trace, equal spectra, all proper
+marginal equalities, the persistent-frame observation threshold and matching
+construction dimensions. Its exact operational values satisfy
 
-The first hosted attempt, run `49408220122` at source `cc9e633b5fc0b30f85490e019c7415caa6a5b348`,
-passed its first 50 strict module builds and then rejected a redundant simp
-argument in `ObservationExactCoreOptimum`. The redundant argument was removed;
-the theorem and checking settings are unchanged. The original failed receipt,
-specific error log, and artifact identity are retained under
-`verification/failed-hosted-cc9e633/`. Later modules and replay were not reached
-by that attempt. The repaired complete source requires another full check.
+\[
+F_+-F_-\ge
+\left(1-\frac2{d^2}\right)
+\left(1-\frac{1+(81/128)^n}{d}\right)>0,
+\qquad d=2^n.
+\]
 
-The second hosted attempt, run `49409545941` at source `b328bc1fcddda4a0af1f345a7981463701c19e74`,
-passed 96 strict module builds, including the direct core optimum. The final
-composition exposed two elaboration issues: a local real-cardinality
-abbreviation and equivalent function-space cardinalities using different
-enumeration instances. The next revision repairs those conversions while
-preserving all statements. Its original failure evidence is retained under
-`verification/failed-hosted-b328bc1/`. The audit imports are reordered to check
-the remaining erasure calculation earlier; the full 100-module closure,
-92 inherited source pins, and all strict gates are unchanged.
+At \(n=1\), this general bound specializes arithmetically to \(47/512\).
+The exact common dependence on \(b\) and \(f_H\) yields a stronger conclusion
+than the earlier separate coarse bounds, which did not certify strict
+separation at that size. This is not a claim of scientific novelty.
 
-The third hosted attempt, run `49411678017` at source `35f02769bd67423d52fbed89f8e620245b431b33`,
-strictly compiled the full conditional erasure algebra. Its averaging module
-then exposed two tactic sequencing lints and an indicator rewrite affected by
-two equivalent decision procedures for finite universal quantification. The
-repaired proof evaluates both decisions by their true/false cases and states
-the finite sum interchange explicitly. All statements and definitions are
-preserved. The repaired profile passed local strict compilation after the
-shared environment recovered. Original failure evidence is retained under
-`verification/failed-hosted-35f0276/`.
+The packet also defines the finite uniform half-erasure experiment directly
+and proves its rank-average value equals \(f_H\) and the quantum decoder
+overlap. It establishes equality of these scalar operational values; a full
+joint measurement-record equivalence is outside this result.
 
-## Acceptance
+## Verification evidence
 
-- Derive the actual decoder output and exact type-one Bell overlap.
-- Prove exact labelled attainment and a universal matching upper bound, with
-  zero-weight, normalization and finite type assumptions explicit.
-- Connect the profile to the independent half-erasure calculation where
-  implemented, preserving the actual-state bridge.
-- Select code and labels internally for the final same-source threshold,
-  geometry, exact operational values and dimension certificate.
-- Strictly compile the full inherited/new closure, audit actual statements and
-  proof bodies, freshly replay, independently review, and retain source-bound
-  local and separate hosted evidence.
+| Completed check | Local run | Separate hosted run |
+| --- | --- | --- |
+| Strict rebuild of all 100 project modules | Passed, 457.372 s | Passed, 235.013 s |
+| Fresh imported-proof kernel replay | Passed, 816.474 s | Passed, 443.552 s |
+| Direct stored-type/body audit | Passed, 131.109 s | Passed, 71.506 s |
 
-## Scope and coordination
+Both runs report 1,176 exact public theorem records: 52 new and 1,124 inherited.
+The declaration audit inspects 2,760 imported project declarations. The raw
+audit traverses 2,756 project roots and 62,141 reachable declarations, finding
+only `propext`, `Classical.choice` and `Quot.sound`, with no reachable unsafe or
+partial declaration. Counts identify the checked inventory; they do not measure
+whole-manuscript completeness.
 
-Base: `7798edf53cd771b2f7e9a16eedace03331efe3b0`, completed PR28.
-Branch: `formalize/2026-12-14-four-lab-exact-fidelity`.
-The proof files, earlier evidence, manuscript, dependency pins, main, and the
-registered-claims-only main proof queue remain unchanged. The new task/brief
-and P1 issue12 carry this bounded continuation. The other specialists retain
-repetition-types and Bell strong-converse work, as checked against their latest
-chat handoffs and fetched public reservations.
+The 92 inherited modules are authenticated against their original source
+commits in [UPSTREAM.json](UPSTREAM.json). Lean 4.33.1, the pinned Mathlib commit
+and all nine dependency revisions remain unchanged. The fresh replay uses a
+separate process with the same Lean kernel implementation. Compiled dependency
+caches are used and are not authenticated by rebuilding every dependency from
+source. This record does not claim an independently implemented verifier or
+human expert review.
 
-The finite adaptive grammar and recursive local-integral converse class have
-their existing precise meanings. This packet does not silently promote them
-to a representation of every jointly measurable adaptive policy. Fixed-error
-discrimination and later estimation claims remain separate.
+- [Claims and exact compiled theorem types](claims.json)
+- [Explicit printed definitions and signatures](verification/EXPLICIT_STATEMENTS.md)
+- [Original local evidence and source binding](verification/local-evidence/source-binding.json)
+- [Original hosted evidence and source binding](verification/hosted-source-binding.json)
+- [Hosted verification run 49414464028](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49414464028)
+- [All three completed source-workflow results](verification/source-workflow-results.json)
+- [Independent semantic, infrastructure and evidence reviews](reviews/)
 
-Willy Nilsson directs and orchestrates. ChatGPT performs the mathematical and
+Original receipts are preserved verbatim, including the main runner's null
+`proof_source_commit` field. Separate binding reports connect their recorded
+input hashes to the frozen source. The hosted checkout is synthetic merge
+`91994bf81d43aaf387647d5444a2ce447e9baa42`, whose complete tree equals the
+frozen proof tree. Evidence and documentation children do not change the
+108 protected mathematical/checker inputs.
+
+Three earlier failed hosted attempts and the timed-out local import diagnostics
+remain under `verification/failed-hosted-*` and
+`verification/local-import-diagnostics/`. They are retained as failures;
+only the completed source above supplies the successful verification claim.
+
+## Manuscript mapping, reproduction and coordination
+
+[CLAIM_MAP.md](CLAIM_MAP.md) gives exact assumptions and declaration mappings.
+[HANDOFF.md](HANDOFF.md) explains the physical interpretation, integration
+history and standalone reproduction commands. [MANUSCRIPT_REFERENCE.json](MANUSCRIPT_REFERENCE.json)
+records the exact manuscript at research source
+`ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3` and its byte hash.
+
+PR32 is stacked on completed PR28 head
+`7798edf53cd771b2f7e9a16eedace03331efe3b0`. The supervisor has integrated the
+predecessor work through PR26 into main via preserved ancestry; PR28 and PR32
+remain separate integration decisions. The final coordination observation
+found no overlapping exact-fidelity work. The other specialists retain
+repetition/entropy and Bell-converse/logarithmic-potential work.
+
+The task and brief carry this bounded result. The registered-claims-only main
+proof queue, prior proof/evidence packets and manuscript bytes are preserved.
+Unrestricted measurable-policy representation, fixed-error discrimination,
+later estimation results and unrestricted quantum dimension optimality remain
+separate questions. The inherited universal physical label lower bound retains
+its complementary-construction and `k >= 5` scope, including nonempty terminal
+bits, full row rank, positive normalized labels, bounded false-label mass and
+the stated observation-blindness hypothesis. In that generic lower bound the
+false-label mass is at most \(\delta\), with \(0<\delta\le1/4\).
+The constructed-family theorem
+selects and proves its own required properties internally.
+
+Willy Nilsson directs and orchestrates. ChatGPT performed the mathematical and
 technical work. The supervisor retains integration, scientific assessment,
 publication readiness and external submission decisions.

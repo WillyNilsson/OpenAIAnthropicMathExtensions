@@ -2,26 +2,16 @@
 
 ## Checking status
 
-**This is a draft source-to-statement map; full packet verification is pending.**
-All seven current mathematical modules and the combined declaration audit
-passed targeted strict development compilation. The audit reports 1,176 public
-theorem statements, including 52 new statements, with only the three standard
-axioms. The complete clean source rebuild, fresh kernel replay and raw-body
-audit still require completed checking of this exact source. Targeted passes
-using the previously verified inherited objects do not substitute for those
-full gates.
-
-The final composition received a serialized 45-second development attempt
-without compiler output and was stopped at the timeout. The source hash was
-unchanged. That attempt is a failure to obtain checking evidence, not a proof
-failure or a successful verification. Its local receipt is retained under
-`verification/local-import-diagnostics/exact-fourlab-bounded-45s.json`. The local environment also stalled
-on import-only checks. No full clean replay, raw proof-body audit or hosted
-success is asserted here. Those remain acceptance requirements, together with
-source-bound evidence and the independent reviews in [reviews/](reviews/).
-
-The statement descriptions below say what the current candidate declarations
-claim. They must be read with this checking boundary.
+**The complete packet passed strict source compilation, fresh kernel replay,
+declaration/type auditing and direct stored-proof-body auditing both locally
+and in a separate GitHub runner.** The frozen mathematical/checker source is
+`4e405bbbfcf61368220246660906c034b6d247d0`, tree `a09b30cc3571520034329ccefea27bc2a16aa5ee`.
+The [completed-run comparison](verification/completed-run-comparison.json)
+authenticates all 108 protected inputs and byte-identical theorem inventories.
+The [independent completed-evidence review](reviews/completed-evidence-independent-review.md)
+checks the original records and their scope. This is a completed formalization
+of the bounded claims below; supervisor integration and publication decisions
+remain separate.
 
 ## Manuscript, source identity and conventions
 
@@ -67,7 +57,7 @@ depend on an unproved identification with an additional singleton label.
 All declaration names in this table are fully qualified. Their checking
 status is as stated above.
 
-| Manuscript claim or proof step | Exact candidate declaration | Hypotheses and scope |
+| Manuscript claim or proof step | Exact checked declaration | Hypotheses and scope |
 | --- | --- | --- |
 | `codefidelity`: the actual complete decoder attains \(1\) on \(W_0\) and \(f_H\) on \(W_1\) | `Extensions.ObservationExactDecoder.bellOverlap_decode_codedCore` | Arbitrary finite `I`, `J` and arbitrary binary `H`; no rank or nonempty-index premise. |
 | `codedomega` preparation interpretation for the same evaluation | `Extensions.ObservationExactDecoder.bellOverlap_decode_preparedState` | The existing preparation equality is used on the actual source, with the same arbitrary finite code. |
@@ -193,7 +183,7 @@ additional representation claim.
 
 `Extensions.ObservationExactFourLab.ExactFourLabCertificate` extends the
 existing optimized certificate for exactly the same `H`, `p` and `c`.
-Its proposed existence theorem retains positive trace-one sources,
+Its checked existence theorem retains positive trace-one sources,
 identical global spectra, all proper marginal equalities, and the
 internally selected full-row-rank code with \(|J|=4n\).
 It also retains the actual persistent-frame statements: averaging only
@@ -212,8 +202,10 @@ The same certificate carries \(d=2^n\), \(\dim D=d^8\), and
 \]
 
 These are the inherited matching bounds for this constructed family.
-The previous universal physical label lower bound is scoped to the
-complementary coded construction and \(k\ge5\). This new theorem does not
+The previous universal physical label lower bound requires the complementary
+coded construction, a nonempty terminal-bit index type, full row rank, strictly
+positive normalized labels, false mass at most \(\delta\) with
+\(0<\delta\le1/4\), and actual four-frame blindness through \(k\ge5\). This new theorem does not
 extend physical moment necessity to \(k=3\) or \(k=4\), and none of these
 dimension statements is a lower bound for unrestricted quantum sources.
 
