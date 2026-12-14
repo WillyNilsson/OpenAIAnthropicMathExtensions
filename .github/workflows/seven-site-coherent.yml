@@ -1,0 +1,53 @@
+name: Recheck seven-site coherent frontier
+on:
+  push:
+    branches:
+      - main
+      - 'research/2026-12-14-seven-site-coherent'
+    paths:
+      - 'research/seven-site-reliable-closure/coherent-frontier/**'
+      - 'research/tasks/2026-12-14-seven-site-coherent.json'
+      - 'research/briefs/2026-12-14-seven-site-coherent.json'
+      - '.github/workflows/seven-site-coherent.yml'
+  pull_request:
+    paths:
+      - 'research/seven-site-reliable-closure/coherent-frontier/**'
+      - 'research/briefs/2026-12-14-seven-site-coherent.json'
+      - '.github/workflows/seven-site-coherent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seven-site-coherent-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  frontier-checks:
+    name: Exact channel, Fourier and protocol certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - name: Check both frozen predecessors and the new payload
+        run: |
+          cd research/seven-site-reliable-closure
+          sha256sum --check MANIFEST.sha256
+          cd continuation
+          sha256sum --check MANIFEST.sha256
+          cd ../coherent-frontier
+          sha256sum --check MANIFEST.sha256
+      - name: Verify the exact all-cut PPT channel certificates
+        run: python3 research/seven-site-reliable-closure/coherent-frontier/ppt_relaxation_check.py
+      - name: Verify the exact compatible Fourier generator
+        run: python3 research/seven-site-reliable-closure/coherent-frontier/adversary_fourier_generator_check.py
+      - name: Install the pinned finite-check dependency
+        run: python3 -m pip install -r research/seven-site-reliable-closure/continuation/requirements.txt
+      - name: Verify the exact known-protocol inventory and normalized decoders
+        run: python3 research/seven-site-reliable-closure/coherent-frontier/operational_protocol_check.py
