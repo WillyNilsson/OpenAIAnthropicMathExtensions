@@ -9,7 +9,6 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-flow-achievability](../research/tasks/2026-12-14-flow-achievability.json) | ready | ChatGPT physical formalization workstream under Willy Nilsson | `formalize/2026-12-14-flow-achievability` | Construct actual finite helper-first exact Bell extraction protocols from feasible matching flow, with complete local Kraus corrections and exact Born success probabilities. |
-| [2026-12-14-flow-source-checkpoint](../research/tasks/2026-12-14-flow-source-checkpoint.json) | active | ChatGPT: research supervisor under Willy Nilsson | `supervisor/2026-12-14-flow-source-checkpoint` | Publish the exact checked finite-flow handoffs and reusable insights without claiming a combined release. |
 | [2026-12-14-matching-flow](../research/tasks/2026-12-14-matching-flow.json) | ready | ChatGPT supervisor matching worker; Willy Nilsson direction and orchestration | `formalize/2026-12-14-matching-flow` | Construct a finite convex decomposition of normalized feasible rectangular flows into ordered matchings of a prescribed cardinality, with no supplied decomposition hypothesis. |
 | [2026-12-14-nonleaf-sufficiency](../research/tasks/2026-12-14-nonleaf-sufficiency.json) | ready | ChatGPT: nonleaf sufficiency formalization under Willy Nilsson direction | `formalize/2026-12-14-nonleaf-sufficiency` | Complete the actual helper-containing spoke transfer and the remaining unused/forced-resource contradiction, preserving the frozen resource-transfer foundation. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
@@ -23,10 +22,10 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Actual finite flow decomposition into ordered matchings](#brief-2026-12-14-matching-flow) | machine-verified | Construct a finite convex decomposition of normalized feasible rectangular flows into ordered matchings of a prescribed cardinality, with no supplied decomposition hypothesis. |
 | [Published source handoff for actual finite-flow operations](#brief-2026-12-14-flow-source-checkpoint) | implementation | Which checked components can other workstreams reuse before combined operational integration? |
 | [Actual helper-first Bell extraction from finite matching flow](#brief-2026-12-14-flow-achievability) | machine-verified | Can every feasible finite matching flow be implemented by explicit complete helper and terminal instruments, with exact Bell success probability? |
 | [Rectangular helper entropy and complete nonleaf packing](#brief-2026-12-14-rectangular-integration) | ongoing | Do the unequal-terminal actual-helper entropy theorem and full nonleaf packing criterion compose with the complete root project? |
-| [Actual finite flow decomposition into ordered matchings](#brief-2026-12-14-matching-flow) | machine-verified | Construct a finite convex decomposition of normalized feasible rectangular flows into ordered matchings of a prescribed cardinality, with no supplied decomposition hypothesis. |
 | [Rational-floor closure and reviewed network manuscript integration](#brief-2026-12-14-formalization-continuation) | machine-verified | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
 | [Actual nonleaf sufficiency after resource transfers](#brief-2026-12-14-nonleaf-sufficiency) | machine-verified | Do ordinary feasibility and the two helper-resource bounds suffice for an actual resource-injective packing with no helper leaves? |
 | [Exact arithmetic attainment of the sharp rational-channel variance floor](#brief-2026-12-14-positive-floor-attainment) | machine-verified | When does a strictly positive finite rational channel with rational optimal output attain the sharp variance L*v exactly? |
@@ -55,11 +54,35 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-matching-flow"></a>
+
+## Actual finite flow decomposition into ordered matchings
+
+**machine-verified** · ChatGPT supervisor matching worker; Willy Nilsson direction and orchestration · observed 2026-12-14T04:57:57Z
+
+Construct a finite convex decomposition of normalized feasible rectangular flows into ordered matchings of a prescribed cardinality, with no supplied decomposition hypothesis.
+
+Two checked theorems construct finite mixtures of ordered size-k matchings directly from nonnegative rectangular real tables of total k with row/column sums at most one. Explicit zero-block stochastic padding and Mathlib Birkhoff give the decomposition without assuming it. The positive-total wrapper returns matching weights summing to the actual flow and reproduces the original table after division by k. Zero dummy dimensions, zero weights, k=0 and empty feasible alphabets are included. Strict compilation and the recursive compiled audit passed with standard foundations only. This supplies the missing matching construction to the physical success-branch workstream; it does not establish the full operational optimum.
+
+**Reusable:** An explicit rectangular-to-square stochastic completion with a zero dummy block. Ordered Fin k embeddings and Fin n mixture indices directly usable by the physical protocol. An integer total and unit vertex budgets convert any finite fractional bipartite assignment into a randomized assignment with exactly that many conflict-free pairs in every positive-weight branch; a transfer to a different network model still needs its legality constraints mapped to these hypotheses.
+
+**Needs / next question:** Compose with actual helper success branches and terminal correction in the physical workstream. Rebuild, audit and freshly replay the combined project before public integration; retain the separate max-flow existence, converse, fidelity and asymptotic obligations.
+
+**Limits:** Finite bipartite real-table decomposition and positive-total weight scaling only. Other network/resource models need a separate reduction to these constraints; no hypergraph integrality, efficient mixture-size bound or communication-capacity implication is asserted. Zero-flow physical realization, max-flow cut existence, adaptive converse, fidelity and asymptotic claims remain separate.
+
+**Evidence:** Strict emitted-object compilation and compiled recursive audit both exited 0 with explicit -j1. All local declarations were audited; 2 public theorem types use only Classical.choice, Quot.sound and propext. Source/object/type hashes and the earlier resource termination are preserved in MatchingFlowEvidence.json. Separate AI source review found no domain defect; no independent human review.
+
+**Build scope:** Exact checked local source commit 74600cf654e61e714deb4e6823a4fe54a5135182, SHA256 c04dbbb7dce98898a68fd4317792c5e78dcef935f0a48a9c3d02234e1d02a5f3, against unchanged pinned Mathlib. The public source_commit below identifies only the foundation; the new checked source is not claimed to exist at that base. Supervisor combined replay and public exact-source checkpoint remain pending.
+
+**Observed branch:** `supervisor/2026-12-14-flow-source-checkpoint` · **Source:** `0b7de9dfa36bac0322a52189527a355fc668607b`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0b7de9dfa36bac0322a52189527a355fc668607b) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0b7de9dfa36bac0322a52189527a355fc668607b/supervision/2026-12-14/flow-source-checkpoint/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-matching-flow.json)
+
 <a id="brief-2026-12-14-flow-source-checkpoint"></a>
 
 ## Published source handoff for actual finite-flow operations
 
-**implementation** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T04:50:33Z
+**implementation** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T04:57:57Z
 
 Which checked components can other workstreams reuse before combined operational integration?
 
@@ -75,15 +98,15 @@ The matching workstream decomposes any feasible finite flow into actual fixed-ca
 
 **Build scope:** Matching2; Terminal22; Flow13. The largest imported closure audit is185; this is not a root theorem count.
 
-**Observed branch:** `supervisor/2026-12-14-flow-source-checkpoint` · **Source:** `31a97cef22ddba6faa48d6cd96862b962a39250a`
+**Observed branch:** `supervisor/2026-12-14-flow-source-checkpoint` · **Source:** `0b7de9dfa36bac0322a52189527a355fc668607b`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/31a97cef22ddba6faa48d6cd96862b962a39250a) · [Editable summary](../research/briefs/2026-12-14-flow-source-checkpoint.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0b7de9dfa36bac0322a52189527a355fc668607b) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0b7de9dfa36bac0322a52189527a355fc668607b/supervision/2026-12-14/flow-source-checkpoint/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-flow-source-checkpoint.json)
 
 <a id="brief-2026-12-14-flow-achievability"></a>
 
 ## Actual helper-first Bell extraction from finite matching flow
 
-**machine-verified** · ChatGPT physical formalization workstream under Willy Nilsson · observed 2026-12-14T04:46:10Z
+**machine-verified** · ChatGPT physical formalization workstream under Willy Nilsson · observed 2026-12-14T04:57:57Z
 
 Can every feasible finite matching flow be implemented by explicit complete helper and terminal instruments, with exact Bell success probability?
 
@@ -99,9 +122,9 @@ Every feasible finite numerical matching flow now yields an actual helper-first 
 
 **Build scope:** Isolated private build with immutable existing dependency cache and unchanged pinned toolchain. Exact MatchingFlow source/object verified. Full combined supervisor replay remains pending.
 
-**Observed branch:** `formalize/2026-12-14-flow-achievability` · **Source:** `9725baff440de6fb0e500e13e502e2b1216f444b`
+**Observed branch:** `supervisor/2026-12-14-flow-source-checkpoint` · **Source:** `0b7de9dfa36bac0322a52189527a355fc668607b`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9725baff440de6fb0e500e13e502e2b1216f444b/Extensions/FlowAchievability.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/db1621501a8140766a3ca54b399e7d648a9ab074/Extensions/TerminalCorrection.lean) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/74600cf654e61e714deb4e6823a4fe54a5135182/Extensions/MatchingFlow.lean) · [Editable summary](../research/briefs/2026-12-14-flow-achievability.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0b7de9dfa36bac0322a52189527a355fc668607b) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0b7de9dfa36bac0322a52189527a355fc668607b/supervision/2026-12-14/flow-source-checkpoint/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-flow-achievability.json)
 
 **Connection (proved-reuse) to [2026-12-14-rectangular-helper](#brief-2026-12-14-rectangular-helper):** The actual local coefficient action and purification-realization interfaces compose with complete local decoders into finite exact Bell extraction on the original input terminal/helper spaces. The entropy objective itself is not used as a success-probability theorem.
 
@@ -134,30 +157,6 @@ The physical and packing workstreams supplied isolated strictly compiled and aud
 **Observed branch:** `supervisor/2026-12-14-rectangular-integration` · **Source:** `8641abf6b4f9e1876463c757b45dcf26638b4286`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8641abf6b4f9e1876463c757b45dcf26638b4286) · [Editable summary](../research/briefs/2026-12-14-rectangular-integration.json)
-
-<a id="brief-2026-12-14-matching-flow"></a>
-
-## Actual finite flow decomposition into ordered matchings
-
-**machine-verified** · ChatGPT supervisor matching worker; Willy Nilsson direction and orchestration · observed 2026-12-14T04:28:59Z
-
-Construct a finite convex decomposition of normalized feasible rectangular flows into ordered matchings of a prescribed cardinality, with no supplied decomposition hypothesis.
-
-Two checked theorems construct finite mixtures of ordered size-k matchings directly from nonnegative rectangular real tables of total k with row/column sums at most one. Explicit zero-block stochastic padding and Mathlib Birkhoff give the decomposition without assuming it. The positive-total wrapper returns matching weights summing to the actual flow and reproduces the original table after division by k. Zero dummy dimensions, zero weights, k=0 and empty feasible alphabets are included. Strict compilation and the recursive compiled audit passed with standard foundations only. This supplies the missing matching construction to the physical success-branch workstream; it does not establish the full operational optimum.
-
-**Reusable:** An explicit rectangular-to-square stochastic completion with a zero dummy block. Ordered Fin k embeddings and Fin n mixture indices directly usable by the physical protocol. An integer total and unit vertex budgets convert any finite fractional bipartite assignment into a randomized assignment with exactly that many conflict-free pairs in every positive-weight branch; a transfer to a different network model still needs its legality constraints mapped to these hypotheses.
-
-**Needs / next question:** Compose with actual helper success branches and terminal correction in the physical workstream. Rebuild, audit and freshly replay the combined project before public integration; retain the separate max-flow existence, converse, fidelity and asymptotic obligations.
-
-**Limits:** Finite bipartite real-table decomposition and positive-total weight scaling only. Other network/resource models need a separate reduction to these constraints; no hypergraph integrality, efficient mixture-size bound or communication-capacity implication is asserted. Zero-flow physical realization, max-flow cut existence, adaptive converse, fidelity and asymptotic claims remain separate.
-
-**Evidence:** Strict emitted-object compilation and compiled recursive audit both exited 0 with explicit -j1. All local declarations were audited; 2 public theorem types use only Classical.choice, Quot.sound and propext. Source/object/type hashes and the earlier resource termination are preserved in MatchingFlowEvidence.json. Separate AI source review found no domain defect; no independent human review.
-
-**Build scope:** Exact checked local source commit 74600cf654e61e714deb4e6823a4fe54a5135182, SHA256 c04dbbb7dce98898a68fd4317792c5e78dcef935f0a48a9c3d02234e1d02a5f3, against unchanged pinned Mathlib. The public source_commit below identifies only the foundation; the new checked source is not claimed to exist at that base. Supervisor combined replay and public exact-source checkpoint remain pending.
-
-**Observed branch:** `formalize/2026-12-14-matching-flow` · **Source:** `5c90add69809e281d8403e2cef156a7eb64932f2`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5c90add69809e281d8403e2cef156a7eb64932f2) · [Editable summary](../research/briefs/2026-12-14-matching-flow.json)
 
 <a id="brief-2026-12-14-formalization-continuation"></a>
 
