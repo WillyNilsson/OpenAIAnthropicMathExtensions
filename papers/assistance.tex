@@ -56,43 +56,36 @@
 \vspace{12pt}
 {\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright Reliability of entanglement distillation with many helpers\par}
 \vspace{4pt}
-{\sffamily\large\color{secondary}\raggedright Error exponents and the joint fluctuations of minimum cuts\par}
+{\sffamily\large\color{secondary}\raggedright Error exponents, quantum cuts and the possible shapes of a transition\par}
 \vspace{10pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
 \vspace{5pt}
 {\color{rulegray}\hrule}
 \begin{abstract}
-Two specified parties want maximally entangled pairs from a known
-pure state. Any number of other laboratories may help by local
-operations and classical communication. We give bounds on the
-failure probability at finite block length in terms of the large
-Schmidt coefficients across the cuts separating the two parties.
-They determine the rate at every positive direct error exponent
-for both exact success and infidelity. For one helper the formula
-reduces to Vrana's tripartite result. At the entropy threshold
-all minimizing cuts enter a joint Gaussian limit, even when their
-marginal observables do not commute. With two independent W states
-and separate helpers, the limiting probability of success at the
-threshold is $\arcsin(1/4)/\pi$, about $8.04\%$.
-One sequence of simultaneous local basis measurements at the
-helpers achieves the limiting Schmidt profile. This also gives a
-formula for conversion to an arbitrary nonuniform entangled pair.
-Above capacity we give a regularized convex characterization of
-the fidelity exponent. For networks of independent pure pairs and triples we
-give regularized formulas for both exponents, with an endpoint
-qualification for exact success. Finally we allow arbitrarily
-many separate groups of helpers. For parallel W states at the
-entropy threshold, success decays exponentially in the number
-of helpers with base $0.596508\ldots$ as both the number of
-helpers and the copies per helper diverge.
-Three explicit states with identical spectra on all separating
-cuts have limiting squared fidelities $1/2$, $4/9$ and $1/4$
-at full dimension. When exactly one minimizing cut is flat
-the fidelity curve recovers a probability distribution, which
-also determines the effect of losing a fixed number of bits
-per group. Lean checks the
-matrix concentration argument, the joint measurement bound for
-one helper and auxiliary results. The protocols have written proofs.
+Two terminals want Bell pairs from a pure state shared with
+any finite number of helpers. A finite comparison gives
+the direct error exponent. At the entropy threshold the
+limiting success probability, at continuity points, is
+determined by the minimum of correlated Gaussian fluctuations
+over all minimizing cuts. Two independent W states with
+separate helpers give $\arcsin(1/4)/\pi$, about $8.04\%$,
+where each cut separately would give $50\%$.
+
+We also solve the inverse problem in weak closure. On the
+normal probability scale the quantile of the required
+shortfall must be convex and satisfy $Q(\lambda t)\le
+\lambda Q(t)$ for $\lambda\ge1$. These restrictions suffice.
+Every nonsingular Gaussian covariance can be realized on a
+chain of minimizing cuts. At rank one, arithmetic obstructions
+already occur with a single helper.
+
+One sequence of simultaneous helper measurements attains the
+limiting Schmidt profile. We treat nonuniform targets, the
+fidelity exponent above capacity, growing helper groups and
+a flat cut at a discontinuity. Lean checks the matrix moment
+argument, a one-helper spectral estimate, the scalar shape
+criterion and supporting results. The protocols, limit
+theorems and network constructions have written proofs.
 \end{abstract}
 
 \newcommand{\E}{\mathbb E}
@@ -260,6 +253,17 @@ Section~\ref{teams} returns to general pure states and lets
 the number of separate helper groups grow. Section~\ref{atom}
 treats a boundary at which the Gaussian minimum alone no longer
 determines the answer.
+
+Section~\ref{shapes} asks the converse question. Which
+transition curves can occur in the first place? At a success
+level of $\Phi(t)$, how many standard $\sqrt n$ units below
+the limiting rate must the parties aim? Here $\Phi$ denotes
+the standard normal distribution function. Convexity of that
+shortfall curve follows from a known Gaussian inequality.
+An additional dilation condition distinguishes centered
+maxima. We prove that the two conditions, together with
+monotonicity, are sufficient for approximation by actual
+quantum networks.
 
 \Needspace{6\baselineskip}
 \section{A finite-block comparison}\label{finite}
@@ -3239,7 +3243,468 @@ atom the exact-success base is zero, the squared-fidelity base is
 $1/4$ and the formal substitution in $b_+$ gives $1/2$.
 
 \Needspace{6\baselineskip}
+\section{Which transition curves can occur?}\label{shapes}
+
+We now reverse Theorem~\ref{gauss}. A source was given and
+the question was how sharply it stops delivering Bell pairs.
+Instead prescribe the entire transition in advance.
+Use the sign convention
+\[
+             W=-\min_{X\in\tight}G_X .
+\]
+Then at every continuity point $x$ of the distribution of $W$,
+both success and squared fidelity converge to $\Pr\{W\le x\}$
+at log demand $nH-x\sqrt n+o(\sqrt n)$. The positive direction
+is a reduction of the requested number of bits. Take $H>0$.
+If needed add one independent Bell pair between the terminals,
+which shifts $H$ and leaves all centered vectors unchanged.
+We consider first this limit for each fixed source, then weak
+limits as the source, dimensions and number of helpers vary.
+A value of success \emph{at} an atom is not specified by a
+weak limit. Section~\ref{atom} illustrates the distinction.
+
+For a real law with cumulative distribution $F$ use the
+normal quantile function
+\[
+              Q(t)=\inf\{x:F(x)\ge\Phi(t)\},
+\]
+where $\Phi$ is the standard normal distribution function.
+All values at finite $t$ are finite.
+
+\begin{theorem}\label{classification}
+A real law is a weak limit of the transition laws $W$ of
+finite pure sources if and only if $Q$ is nondecreasing,
+convex and satisfies
+\begin{equation}\label{dilation}
+                  Q(\lambda t)\le\lambda Q(t)
+                 \qquad(t\in\mathbb R,\ \lambda\ge1).
+\end{equation}
+One can use sources in which the minimizing cuts form a chain
+and their covariance is positive definite. In particular each
+individual approximating curve has no atoms.
+\end{theorem}
+
+For example, $\max(0,g-1)$ for a standard normal $g$ cannot
+arise even in this closure. Its quantile is $\max(0,t-1)$.
+It passes convexity but violates \eqref{dilation} at $t=1$
+and $\lambda=2$. In contrast $\max(0,g+1)$ is allowed.
+The restriction to \emph{centered} cut observables matters.
+
+We first describe the attainable covariance data. We then
+prove the shape theorem and bound the number of helpers
+needed to approximate a fixed positive shortfall.
+
+\Needspace{6\baselineskip}
+\subsection{Realizing an arbitrary nonsingular covariance}
+
+Fix any nonempty family of separating cuts closed under
+intersection and union. Use the partial order of free classes
+from Section~\ref{fluct}, with $k$ classes. Every member is
+the bottom cut extended by an ideal $J$ of this order. The
+information vectors have the form
+\begin{equation}\label{framevar}
+                    V_J=V_0+\sum_{j\in J}V_j.
+\end{equation}
+Here $V_0$ is the bottom vector and $V_j$ are the increments.
+The point of the subscripts $J$ and $j$ is to distinguish a
+whole cut from an individual increment. The companion study of
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/5c0745ad5bb87f0836fdc06f8fc49cc21ed2c511/research/entropy-fluctuation-rigidity/MANUSCRIPT.md}{conditional information fluctuations}
+(W. Nilsson, Sections 5--6) gives a general saturation principle
+and quantitative stability under a spectral bound. We ask
+whether the exact linear relations exhaust the restrictions.
+
+\begin{theorem}\label{realcov}
+Every real positive definite $(k+1)$ by $(k+1)$ matrix occurs
+as the Gram matrix of the base and increments in
+\eqref{framevar}, with exactly the prescribed minimizing cuts.
+The closure of these Gram matrices is the full positive
+semidefinite cone. The common minimum entropy and local
+dimensions are free.
+\end{theorem}
+\begin{proof}
+First enforce the desired family with independent maximally
+entangled pairs. Put $x_i=1$ for a helper on Alice's side.
+A unit edge means one Bell pair and contributes one bit exactly
+when its endpoints are separated. Force a helper in or out by
+linking it to the appropriate terminal. To enforce
+$x_j\le x_i$, put edges between $i,j$, between $j$ and Bob,
+and between $i$ and Alice. Their total contribution is
+\[
+           |x_i-x_j|+x_j+1-x_i=1+2x_j(1-x_i).
+\]
+Use implications for the order and in both directions within
+a class. These pairs give a constant plus nonnegative
+penalties, with no centered fluctuations.
+
+Write $C$ for the desired matrix and $e_0$ for the first
+coordinate. Choose $\eta>0$ small enough that
+$C'=C-\eta e_0e_0^{\mathsf T}$ remains positive definite.
+There are integer vectors $v_i$ and positive real numbers
+$\alpha_i$ such that
+\[
+                       C'=\sum_i\alpha_i v_i v_i^{\mathsf T}.
+\]
+Indeed choose an invertible rational $B$ close enough to
+$(C')^{1/2}$ that $B^{-1} C' B^{-\mathsf T}$ is strictly
+diagonally dominant. For each off-diagonal entry $c_{ij}$
+with $i<j$ subtract $|c_{ij}|$ times the outer square of
+$e_i+\operatorname{sign}(c_{ij}) e_j$. A positive diagonal
+remains. Multiply back by $B$ and clear denominators.
+
+For a sufficiently large integer $L$, take a finite random
+vector $z$ with mass $\alpha_i/(2L^2)$ at each of
+$\pm Lv_i$ and the remaining positive mass at zero.
+Keep the labels $s$ distinct and write $p_s$ for their masses.
+This vector has mean zero and covariance $C'$.
+
+Prepare a pure superposition of the labels with amplitudes
+$\sqrt{p_s}$, putting identical orthogonal flags at the two
+terminals. Conditional on $s$, use independent maximally
+entangled pairs of the following dimensions, in registers
+padded to common sizes. One representative of class $j$
+shares dimension $2^{(-z_j)_+}$ with Alice and $2^{(z_j)_+}$
+with Bob. The two terminals also share dimension
+\[
+           N_s\,2^{M+z_0-\sum_j(-z_j)_+}
+\]
+directly, where $M$ is an integer making every exponent
+nonnegative and $N_s$ is a positive integer still to be chosen.
+The flags are on opposite sides of every separating cut.
+Within each flag the Schmidt list is uniform on the product
+of the crossing dimensions. Thus the surprisal at an
+allowed cut, apart from the first deterministic pairs, is
+\begin{equation}\label{flags-real}
+      M+\log(N_s/p_s)+z_0+\sum_{j\in J}z_j .
+\end{equation}
+The corresponding information vector acts by that scalar
+on the entire flag component before centering. The same
+formula, using the memberships of the chosen representatives,
+holds at the other cuts. This construction therefore adds
+the same mean at every cut and does not change the minimizers.
+
+Choose $N_s=\lceil T p_s\rceil$ with $T$ large. Then
+$\log(N_s/p_s)-\log T$ tends uniformly to zero. This offset
+is the same for opposite signs and hence uncorrelated with
+every coordinate of $z$. Its variance $v$ contributes only
+to the base, and we can make $v<\eta$. Finally add an
+independent pure pair between the terminals with entropy
+variance $\eta-v$. Such a pair exists for any prescribed
+nonnegative variance. On a list consisting of one atom of
+mass $1-u$ and $D$ equal atoms of total mass $u$ the variance
+varies continuously from zero to $(\log D)^2/4$ as $u$
+ranges from zero to $1/2$. This supplies exactly $C$.
+The closure follows by adding a vanishing scalar matrix to
+any positive semidefinite matrix and using necessity of
+positivity.
+\end{proof}
+
+In particular every positive definite covariance matrix of
+$m$ centered Gaussian variables is attained on exactly $m$
+minimizing cuts using $m-1$ helpers. Use a chain of initial
+segments. The change between the successive values and the
+base and differences is invertible. This statement concerns
+the Gaussian limit of the information vectors, not joint
+measurements of noncommuting observables on one copy.
+
+\paragraph{A fixed helper budget.}
+For a fixed $h$ the weak closure consists exactly of maxima
+\[
+           \max_{J\ \mathrm{ideal}}\left(G_0+\sum_{j\in J}G_j\right)
+\]
+for a partial order on at most $h$ elements and a centered
+Gaussian vector of any positive semidefinite covariance.
+Indeed realize the order as above, forcing any spare helpers
+onto one specified side. For the other direction, along any
+convergent sequence take a subsequence with the same order.
+Tightness of the maxima bounds every cut variance, since
+an individual centered Gaussian of diverging variance would
+have probability tending to $1/2$ of exceeding each fixed
+upper bound. The base and increments are values and differences
+of values, so their covariance matrices are bounded. Extract
+a convergent subsequence and use continuity of the finite
+maximum. In geometric terms the limits are Gaussian support
+functions of affine images of the convex hull of the ideal
+indicators. The sign reversal in $W$ is absorbed by symmetry.
+
+\Needspace{6\baselineskip}
+\subsection{The shape theorem}
+
+\begin{proof}[Proof of Theorem~\ref{classification}]
+By the preceding construction and the symmetry of a centered
+Gaussian vector, the required closure equals the weak closure
+of finite maxima of centered real Gaussian variables.
+A singular covariance is approximated by adding independent
+Gaussian noise of vanishing variance to each coordinate.
+Write a typical maximum as $W=\max_i v_i\cdot g$ with $g$
+a standard Gaussian vector in a finite Euclidean space.
+
+\paragraph{Convexity.}
+The sublevel sets $A_x$ are intersections of half-spaces and
+$\theta A_x+(1-\theta)A_y\subseteq A_{\theta x+(1-\theta)y}$
+for $0<\theta<1$. The Ehrhard--Borell inequality
+\cite{borell} gives concavity of $\Phi^{-1}(F(x))$ on
+the nontrivial range. Equivalently $Q$ is convex. Indeed
+apply the set inequality at $x=Q(s),y=Q(t)$ using
+$F(Q(s))\ge\Phi(s)$ and likewise at $t$. The constant
+case is immediate. This argument also allows an atom at
+the lower end. The general correspondence with convex
+images of a Gaussian is discussed in
+\cite[Theorem 4.3]{conveximages}. We need an additional
+condition for homogeneous maxima.
+
+\paragraph{The two slopes.}
+Set
+\[
+      u=\max_i\|v_i\|,\qquad
+      l=\min_{v\in\operatorname{conv}\{v_i\}}\|v\|.
+\]
+As $W$ dominates $v\cdot g$ for every $v$ in this convex
+hull, $Q(t)\ge\max(ut,lt)$ for all $t$. We claim
+\begin{equation}\label{tailslopes}
+      \lim_{t\to+\infty}Q(t)/t=u,\qquad
+      \lim_{t\to-\infty}Q(t)/t=l.
+\end{equation}
+The first follows by a union bound on the Gaussian upper
+tails. For the second, if $l=0$ the lower bound is zero
+on the negative axis and monotonicity suffices. If $l>0$
+let $v$ be the nearest point of the hull to zero. Then
+$v_i\cdot v\ge l^2$ by variation along the segment to $v_i$.
+For $x>0$ the ball of radius one about $-(x+u)v/l^2$
+lies in $A_{-x}$. Its Gaussian mass is at least
+$\exp(-x^2/(2l^2)-O(x+1))$, by the least density there.
+The upper bound is $\Phi(-x/l)$ from the single projection.
+These estimates give the second limit by inversion, using
+$\ln\Phi(-z)=-z^2/2+o(z^2)$ as $z\to+\infty$.
+This elementary estimate follows by integration over
+$[z,z+1]$ for the lower bound and exponential Markov for
+the upper bound.
+
+For fixed $t$, the convex function $q(s)=Q(st)$ satisfies
+$\lim_{s\to+\infty}q(s)/s\le q(1)$. Each secant slope from
+one to $\lambda>1$ is at most that limit. This proves
+\eqref{dilation}.
+
+\paragraph{Passage to limits.}
+For a weakly convergent sequence tightness bounds the
+nondecreasing quantiles uniformly on each compact interval
+of the normal coordinate. Convexity bounds the slopes on a
+smaller interval by the oscillation on an interval enlarged
+by one. A subsequence therefore converges locally uniformly
+to a finite continuous $Q$ with the same three properties.
+Applying these functions to one standard normal variable
+gives the specified weak limit. A continuous nondecreasing
+function of that variable is its own normal quantile map,
+including across a constant interval. Thus the conditions
+are necessary for the limit law itself.
+
+\paragraph{Construction.}
+At any $t$ a supporting line $a s+b$ of $Q$ has $a\ge0$
+by monotonicity. Also $2at+b\le Q(2t)\le 2(at+b)$, so
+$b\ge0$. Conversely a supremum of such affine functions
+has all three properties when finite. By compactness, on
+$[-j,j]$ take finitely many of the lines whose maximum is
+within $1/j$ of $Q$. Indeed each point has a tangent
+minorant with a strict error below $1/j$ on a neighborhood.
+The finite maxima now give convergence in law on a common
+standard normal input.
+
+For any finite list of these lines let $g,g_1,\ldots,g_N$
+be independent standard real normals. The maximum of
+\[
+                    a_i g + b_i g_j/\sqrt{2\ln N}
+            \qquad(1\le j\le N,\ N\ge2)
+\]
+over $i,j$ converges in law to $\max_i(a_i g+b_i)$.
+Indeed $\max_j g_j/\sqrt{2\ln N}\to1$ in probability by
+the same normal tail estimate, a union bound above, and
+$(1-p)^N\le e^{-Np}$ below. The signs of the $b_i$ are
+essential. Each variable before taking the maximum is
+centered. A diagonal sequence of the positive definite
+chain approximations now proves sufficiency.
+\end{proof}
+
+The module \texttt{Quantile.lean} proves the scalar
+implication from the ray limits, preservation under
+pointwise limits, equivalence with compact approximation
+from below by affine minorants with nonnegative slopes and
+intercepts, and the exclusion of $\max(0,t-1)$. The Gaussian
+and source realization steps are written proofs.
+
+\Needspace{6\baselineskip}
+\subsection{How many helpers are needed?}
+
+A strictly positive constant $b$ is an admissible limiting
+shortfall. It cannot itself be $W$ at a fixed finite source,
+since the Gaussian vector can be arbitrarily close to zero.
+For $h\ge1$ let $E_h(b)$ be the infimum of $\E(W-b)^2$
+over sources with $h$ helpers. Write $\mu_h$ for the mean
+length of a standard $h$-dimensional Gaussian vector and
+$c=\pi/2-1$.
+
+\begin{proposition}\label{resolution}
+\[
+      b^2\left(1-\frac{\mu_h^2}{h}\right)
+              \le E_h(b)\le b^2\frac{c}{h+c}.
+\]
+The right side is the exact infimum if all $2^h$ cuts are
+minimizers. In particular the minimum helper count for
+root mean square error $\epsilon b$ is of order
+$\epsilon^{-2}$ as $\epsilon\downarrow0$.
+\end{proposition}
+\begin{proof}
+Project the Gaussian base coordinate onto the span of the
+increments. The independent centered residual adds its variance
+to the error. After removing it the maximum is a positively
+homogeneous function of at most $h$ independent normal inputs
+by \eqref{framevar}. Pad to $h$ and write it as $R V$ with
+$R$ the Gaussian length and $V$ a function of its direction,
+independent of $R$. Completing the square gives
+\[
+  \E(RV-b)^2=h\E(V-b\mu_h/h)^2+b^2(1-\mu_h^2/h).
+\]
+Radial integration gives
+$\mu_h=\sqrt2\,\Gamma((h+1)/2)/\Gamma(h/2)$.
+Stirling's formula gives $1-\mu_h^2/h=1/(2h)+O(h^{-2})$.
+
+For all cuts active, take the negative field so
+$W=G_0+\sum_{j=1}^h(G_j)_+$.
+Its even part under sign reversal is $\sum_j|G_j|/2$.
+The odd linear part is orthogonal to that part and to constants.
+Absolute values of two centered Gaussians have nonnegative
+covariance. Indeed the conditional expectation of one
+absolute value given the other coordinate is an even convex
+function of that coordinate, hence increasing in its absolute
+value. Two increasing functions of the same real variable
+have nonnegative covariance by comparison with an independent
+copy. Each absolute value has variance $c$ times its squared
+mean. Cauchy--Schwarz therefore gives
+\[
+             \E(W-b)^2\ge(\E W-b)^2+c(\E W)^2/h.
+\]
+The minimum is the stated upper bound. Use independent
+equal-variance increments, set $G_0=-\sum_jG_j/2$ and
+choose their scale to give $\E W=bh/(h+c)$.
+Theorem~\ref{realcov} approximates this possibly singular
+choice by physical sources with every cut active. Adding
+vanishing independent Gaussian noise to the coordinates
+gives mean square convergence of the finite maximum.
+\end{proof}
+
+There is also a more economical construction for many lines
+than the independent maximum in the preceding proof.
+For $m$ affine pieces use an ordered sequence of $m$ antichains
+with $2N$ elements each. Between consecutive antichains insert
+one element. Everything in an earlier group precedes everything
+in a later group. Start the field at $a_1g$. Give the intervening
+elements increments $(a_{i+1}-a_i)g$. Within group $i$ use the
+opposite pairs of increments
+$\pm b_i g_j/(N\E|g_1|)$, with the same $g_j$ in every group.
+An ideal partially fills at most one group. Every full group
+has sum zero. The resulting maximum is exactly
+\[
+       \max_i\left(a_i g+b_i\frac{\sum_{j=1}^N |g_j|}
+                                       {N\E|g_1|}\right).
+\]
+The squared error against $\max_i(a_i g+b_i)$ on this
+coupling is at most $c\max_i b_i^2/N$ in expectation.
+The same covariance approximation adds arbitrarily little
+error using $2mN+m-1$ helpers in total.
+
+\Needspace{6\baselineskip}
+\subsection{An arithmetic exception with only two cuts}
+
+Can one always dispense with closure in the covariance
+theorem? Already for a single helper with both cuts active
+there are missing boundary points. Let $C$ be the covariance
+of the \emph{two cut values}, before changing to increments.
+
+\begin{proposition}\label{twoarith}
+All positive definite $C$ occur. On the rank-one rays with
+direction $(1,1)$, $(1,0)$ or $(0,1)$ every positive scale
+occurs. All remaining attainable rank-one matrices form a
+countable dense subset of the remaining rank-one boundary.
+They are given exactly by the following rule.
+
+Take two finite lists of positive integers $m_i,n_i$ of
+equal length with $d_i=\log(m_i/n_i)$ taking both signs.
+Find the unique real $s$ satisfying
+\[
+                  \sum_i m_i d_i\,2^{-s d_i}=0.
+\]
+Omit $s=0,1$. Put $w_i=m_i2^{-s d_i}/\sum_j m_j2^{-s d_j}$
+and $u=(s,s-1)^{\mathsf T}$. The matrix is
+\begin{equation}\label{tilt}
+                     C=\left(\sum_i w_i d_i^2\right)uu^{\mathsf T}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The positive definite case follows from Theorem~\ref{realcov}.
+For the two cuts use the terminal observables on Alice and
+Bob. These commute, and acting on the pure input the logarithm
+on a cut equals the complementary logarithm by Schmidt
+expansion. Thus the two centered surprisals have an ordinary
+joint law. Their uncentered means are equal since both cuts
+are active.
+
+Off the three special rays a rank-one covariance forces the
+centered surprisals $X,Y$ to satisfy $Y=\beta X$ almost
+surely with $\beta\ne0,1$. The positive eigenvalue groups
+are paired bijectively since the relation is invertible.
+If their multiplicities are $m_i,n_i$ and their common
+probability is $w_i$, the uncentered values are
+$\log(m_i/w_i)$ and $\log(n_i/w_i)$. Thus $X-Y=d_i$ and
+$(X,Y)=(s,s-1)d_i$ with $s=1/(1-\beta)$.
+Recovering $w_i$ from $X$ and centering gives the displayed
+rule. The signed sum is strictly decreasing, with opposite
+limits at the ends of the real line. The strict comparison
+is also verified in Lean by \texttt{Quantile.tilt\_unique}.
+
+Conversely, take a classical law on disjoint rectangular
+blocks of sizes $m_i$ by $n_i$, uniform within each block
+of mass $w_i$. Purify the cell labels at the helper. The
+centering equation makes both entropies equal and the
+covariance is \eqref{tilt}. There are countably many choices.
+For density, approximate a target outer square of $(a,b)$,
+where $ab(a-b)\ne0$, by rounding the two pairs
+\[
+             (m_\pm,n_\pm)\approx
+                       (T2^{\pm a},T2^{\pm b})
+\]
+to integers as $T\to\infty$. The two log ratios tend to
+$\pm(a-b)$. After division by $T$ the signed sum converges
+at each $s$ to a strictly decreasing function with root
+$a/(a-b)$. Bracketing the root proves convergence of the
+tilts. The normalized weights tend to $1/2,1/2$.
+
+For the common ray use any pure pair with the requested
+variance, as constructed earlier. For one zero coordinate
+let one marginal be uniform on two letters. The other can
+have entropy one and any specified variance. Use masses
+$(1-\delta)q,(1-\delta)(1-q)$ and $D$ equal masses of
+total weight $\delta$. Increase $\delta$ from zero to the
+first solution of $h_2(\delta)+\delta\log D=1$. At each
+point choose $q\in[0,1/2]$ continuously to give entropy
+one. This is possible since the minimum entropy is at most
+one and the maximum is at least one. The variance starts
+at zero and at the far endpoint is
+$\delta(1-\delta)\log^2(D(1-\delta)/\delta)$, unbounded
+as $D$ grows since $\delta\log D\to1$. Use the product
+of the two laws and purify at the helper. The zero matrix
+is attained by a maximally entangled pair.
+\end{proof}
+
+\Needspace{6\baselineskip}
 \section{Checks and limitations}
+
+The program also exhausts the 73 nonempty subfamilies of
+the three-helper cut cube closed under union and intersection.
+It checks that the penalty edges give exactly the specified
+family, constructs paired integer flag increments and checks
+all 916 ordered covariance entries across these examples.
+For a realization by three ordered antichains it enumerates
+the ideal maxima on 343 integer inputs and compares them with
+the affine expression. These finite checks are independent
+of the approximation and Gaussian proofs.
 
 The standard-library program \texttt{diagnostics/assistance.py}
 computes the table by Pascal recurrences. It compares all words
@@ -3378,8 +3843,9 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-signed-matrices}{\textbf{A common frame for rectangular matrices.}} \texttt{SignTrace.\allowbreak{}rectangular\_\allowbreak{}frame}. For independent signs Lean proves the even trace moment bound by a sign-flip recurrence. Given row and column variance caps, total squared norm at most one per cut and a numerical threshold, one finite weighted list controls both Gram matrices for every cut. The signs in this list can be dependent.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-signed-tails}{\textbf{Spectral tails after one helper.}} \texttt{CutStep.\allowbreak{}one\_\allowbreak{}helper}. Lean constructs the truncations and a common measurement for arbitrary complex matrix families of total squared norm at most one per cut. Above the new threshold the expected eigenvalue mass is at most four times the sum of the two precursor tails. The physical interpretation uses a common eigenbasis.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-rank-growth}{\textbf{Exact even crossing and two-step growth.}} \texttt{Parity.\allowbreak{}partial\_\allowbreak{}sum}, \texttt{Parity.\allowbreak{}crossing}, \texttt{Parity.\allowbreak{}center\_\allowbreak{}ratio}, \texttt{Parity.\allowbreak{}binomial\_\allowbreak{}step}, \texttt{Parity.\allowbreak{}row\_\allowbreak{}growth}, \texttt{Parity.\allowbreak{}normalized\_\allowbreak{}growth}. For the integer binomial sum with alphabet size two, two-step growth and the exact inequalities at 186 and 188 are checked by the kernel. The connection to achievable ranks is written.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-quantile}{\textbf{The scalar shape criterion.}} \texttt{Quantile.\allowbreak{}supporting}, \texttt{Quantile.\allowbreak{}approx}, \texttt{Quantile.\allowbreak{}compare}, \texttt{Quantile.\allowbreak{}of\_\allowbreak{}approx}, \texttt{Quantile.\allowbreak{}excluded}, \texttt{Quantile.\allowbreak{}shape\_\allowbreak{}of\_\allowbreak{}ray\_\allowbreak{}limits}, \texttt{Quantile.\allowbreak{}pointwise\_\allowbreak{}limit}, \texttt{Quantile.\allowbreak{}tilt\_\allowbreak{}unique}, \texttt{Quantile.\allowbreak{}shape\_\allowbreak{}iff\_\allowbreak{}finite}. For a real function the three conditions are equivalent to approximation on compact intervals by finitely many global affine minorants with nonnegative slopes and intercepts. Also checked are the ray-limit implication, pointwise closure, the excluded example and uniqueness of the signed tilt.
 \par\textbf{Partially formalized.} Direct one-shot bounds independent of local dimensions.
-\par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect. Failure of the local Schur method on a four-site factor. Arbitrarily many independent helper groups. Parallel W states attain the covariance rank bound. Fidelity at an atom with a unique flat minimizing cut. Recovering a distribution from the demand curve.
+\par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect. Failure of the local Schur method on a four-site factor. Arbitrarily many independent helper groups. Parallel W states attain the covariance rank bound. Fidelity at an atom with a unique flat minimizing cut. Recovering a distribution from the demand curve. Realization of positive definite cut covariance data. Which Gaussian transition laws are possible.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
 Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
@@ -3434,5 +3900,12 @@ IEEE Trans. Inform. Theory 63 (2017), 1829--1857.
 \bibitem{kw} M. Keyl and R. F. Werner,
 \href{https://doi.org/10.1103/PhysRevA.64.052311}{Estimating the spectrum of a density operator},
 Phys. Rev. A 64 (2001), 052311.
+\bibitem{borell} C. Borell,
+\href{https://doi.org/10.1016/j.crma.2003.09.031}{The Ehrhard inequality},
+C. R. Math. Acad. Sci. Paris 337 (2003), 663--666.
+\bibitem{conveximages} M. Fern\'andez-Unzueta, J. Melbourne and
+G. Palafox-Castillo,
+\href{https://arxiv.org/abs/2510.06676}{On Convex Functions of Gaussian Variables},
+arXiv:2510.06676 (2025).
 \end{thebibliography}
 \end{document}

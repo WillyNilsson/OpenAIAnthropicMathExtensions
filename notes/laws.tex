@@ -10,13 +10,13 @@ of information variances are exactly the intervals whose endpoints
 are finite sums of squared logarithms of positive rationals with
 nonnegative rational coefficients. If every channel entry must be
 positive, exactly the intervals with positive lower endpoint remain.
-Lean checks both directions of the variance interval classification,
-including the strictly positive variant, and the zero-capacity
-endpoint. It also checks capacity attainment and uniqueness of
-the output at capacity for general finite channels, and the complete
-optimality certificate when the output is positive. Positivity is
-derived for strictly positive channels. The general likelihood
-polytope converse is a written argument.
+Lean checks the full likelihood-law classification and both directions
+of the variance interval classification, including the strictly positive
+variant and the zero-capacity endpoint. It also checks actual capacity
+attainment, uniqueness of the output and the complete optimality
+certificate for general finite channels, including zero transition
+entries and unused output columns. The rational likelihood-law
+hypothesis retains an explicitly rational optimal output.
 A sharp bound quantifies the cost of excluding tiny likelihood
 ratios. We also give a conditional decision procedure for polynomial
 relations between the extremal variances of rational channels.
@@ -100,19 +100,16 @@ $D(W_x\Vert q_*)-C\le0$. Equality in the bound on $I$ requires
 both conditions in the display, and these suffice.
 \end{proof}
 
-Capacity attainment and uniqueness of the actual optimal output
-in Lemma~\ref{center} are formalized without removing unused
-columns. At zero capacity Lean also proves that all channel rows
-coincide, every input is optimal and every information variance
-vanishes. These support-sensitive results allow zero transition
-entries. Lean now also derives the row-divergence bound and the
-complete optimizer characterization from an actual optimum with
-positive output. A sufficient certificate proves the actual
-capacity value from row bounds and one attaining prior. For a
-strictly positive channel the output positivity is derived, giving
-the full analytic lemma end to end. For general channels with zero
-entries, positivity on every reachable column remains a written
-step, as do the rational-vertex and polytope arguments below.
+Lemma~\ref{center} is now formalized for actual finite stochastic
+channels, including zero transitions and unused columns. A finite
+point-prior perturbation proves that the optimal output charges every
+reachable column; restriction to those columns then gives all row
+bounds and the complete optimizer characterization. The source
+\texttt{ChannelBoundary} records that argument without assuming a
+derivative at a zero mass. At zero capacity every row coincides,
+every input is optimal and every information variance vanishes.
+The likelihood-law proof below also has a complete formal counterpart
+using rational support-face generators instead of a vertex theorem.
 
 Represent a probability law on a finite set of ratios by its vector
 of masses, adding zero coordinates as necessary. A rational law on
@@ -133,11 +130,17 @@ throughout. All constructions may use a uniform optimal output.
 \end{theorem}
 \begin{proof}
 For necessity, Lemma~\ref{center} gives a rational polytope of
-optimizers after the active rows are identified. In particular
-its vertices are rational by linear elimination. With $q_*$ fixed,
-the distribution of $R$ is linear in $p$ and supported on positive
-rational values. Its image is therefore the convex hull of the laws
-at these vertices. The mean condition is automatic. In each active row
+optimizers after the active rows are identified. One may use its
+rational vertices. The formal proof instead chooses one rational
+optimum on every nonempty support face, preserving its support and
+output by the rationalization argument below. For an optimum $p$
+and its same-support representative $a$, either $p=a$, or
+$t=\min_{a_i>0}p_i/a_i$ lies in $(0,1)$ and
+$b=(p-ta)/(1-t)$ is optimal with strictly smaller support.
+Induction gives a finite rational generating family.
+With $q_*$ fixed, the law of $R$ is linear in $p$ and supported on
+positive rational values. Its image is therefore the convex hull
+of the laws at those generators. The mean condition is automatic. In each active row
 \[
            \mathbb E[1/R\mid x]=\sum_{y:W_{xy}>0}q_{*,y}\le1,
 \]
@@ -558,9 +561,14 @@ pair of endpoints and with a flag requiring strict positivity.
 Its channel side includes a positive rational output common to all
 optimizers after removal of unused symbols. Its other side quantifies
 over finite rational presentations of the two variances. It uses no
-transcendence hypothesis. The necessity of the full likelihood-polytope
-description, dimension construction and arithmetic applications are
-written arguments.
+transcendence hypothesis. The three declarations in
+\texttt{ChannelPolytope} prove the rational generating-family
+construction, exact likelihood-law mixtures against every real test
+function, and the converse realization, including strict positivity.
+They do not require arbitrary optimal inputs to be rational and do
+not identify the chosen generators as vertices. The sharp variance
+floor, dimension construction and arithmetic applications retain
+their separate written arguments.
 
 The diagnostic reconstructs both small channel matrices and checks
 26 mixtures of their input laws. Independently of \eqref{balance},

@@ -6,7 +6,9 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 | Priority / target | State | Exact intended result | Remaining boundary |
 |---|---|---|---|
+| P1 · `bell-operational-realization` | handoff | Connect the finite Bell ensemble optimum to actual helper instruments, local filters and the general LOCC terminal upper bound. | The existing60-declaration ensemble theorem does not prove every physical conversion step. |
 | P1 · `channel-capacity-endpoint` | completed | Capacity attainment, uniqueness of the actual optimal output and the zero-capacity endpoint. | The general positive-capacity number-field prescription remains a separate written construction. |
+| P1 · `cut-covariance-realization` | handoff | Construct actual finite quantum states realizing every stated positive definite cut covariance, with exactly the prescribed minimizing-cut lattice. | The scalar Quantile module does not prove this construction. Exact rank-one restrictions and the positive semidefinite closure must remain distinct. |
 | P1 · `general-helper-one-shot` | available | The simultaneous physical one-helper and iterated many-helper one-shot theorem. | The existing spectral estimate is a component; asymptotic conclusions need additional proofs. |
 | P1 · `graph-operational-rates` | available | Adaptive separate-helper converse and the resulting reliable-rate separation. | The finite ensemble equality and classical flow contrast do not close this first-order operational result. |
 | P1 · `helper-measurement` | completed | Concrete helper measurement realizing the finite ensemble optimum. | Does not itself formalize general Schmidt representation, arbitrary adaptive LOCC or asymptotic rates. |
@@ -15,6 +17,10 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P1 · `positive-channel-optimality` | completed | The optimal-row divergence certificate for actual strictly positive finite channels. | This strictly positive subclass does not establish the general zero-transition/reachable-output boundary or the entire likelihood-polytope converse. |
 | P2 · `arithmetic-rank-completion` | available | Sharp denominator thresholds and limiting rank approximation sets. | An exact finite minor bound is not a proof of the whole equidistribution limit. |
 | P2 · `channel-field-prescription` | available | General positive rational-channel capacity and number-field prescription. | The existing nine-input example and zero-capacity endpoint do not prove the general construction. |
+| P2 · `gaussian-transition-closure` | handoff | Prove the Gaussian transition-law weak closure and compose it with the stated quantum operational limits. | No automatic conclusion at atoms; no claim that finite covariance matching or nine scalar declarations establish an operational rate theorem. |
+| P2 · `graph-rank-boundary` | handoff | Prove the dimension-deficit transition for arbitrary square supports with a merged helper, and for all groupings in the unique-matching case. | The active graph owner has supplied a written arbitrary-support extension; this formalization target does not claim that result is already in Lean. |
+| P2 · `graph-spin-flip-endpoints` | handoff | Formalize actual-state spin-flip identities and the grouped-helper dimension-limit endpoints. | Scalar spectral identities alone do not establish an operational rate or success root. |
+| P2 · `graph-volume-law` | handoff | Formalize the G-concurrence operational law and the grouping witness. | The quantum operation class and target scaling remain essential. |
 | P2 · `helper-limit-theorems` | available | Direct exponents, joint Gaussian thresholds and qualified endpoint laws. | No generic scalar CLT or finite fluctuation count closes the quantum operational limit. |
 | P2 · `relay-operational-performance` | handoff | Actual GHZ/key performance and public-flag exponents with at most two helpers. | Do not duplicate the completed Ports branch; reconcile its source and PR first. |
 | P2 · `simultaneous-window-asymptotics` | available | Simultaneous windows and integrated spatial prices with the correct remainder. | The one-cut estimate or shared-loss scalar lemma does not establish a simultaneous quantum protocol. |
@@ -22,8 +28,20 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P2 · `variance-extrema` | available | Sharp finite-dimension asymptotic variance bounds and matching constructions. | Classical capacity, Holevo capacity and unrestricted joint laws remain different theorem domains. |
 | P2 · `variance-realizability` | available | Rational-channel converse and sharp bounded-likelihood variance floor. | Scalar bounded-likelihood inequalities have prior literature; realizability is a separate obligation. |
 | P3 · `array-arithmetic-coverage` | available | Arbitrary-array sharpness and density consequences. | Check the two existing upstream builds before duplicating their completed dependencies. |
-| P3 · `conditional-logarithm-classification` | blocked | General algebraic Z-channel classification with explicit transcendence assumptions. | Do not claim unconditional completion by hiding a Schanuel-type premise. |
+| P3 · `conditional-logarithm-classification` | available | General algebraic Z-channel classification with explicit transcendence assumptions. | Keep the exact assumptions visible until the local classification is proved and both upstream inputs are discharged by pinned application builds. Independent upstream machine reports are separate evidence. |
 | P3 · `packing-nonleaf-extension` | handoff | Packing counts with excluded helper leaves. | The existing PR1 already contains important completed packing work; use its handoff. |
+
+## bell-operational-realization
+
+**Claims:** `bell-operational`
+
+**Intended result claims:** `bell-operational`
+
+**Missing:** Local Bell filters, operation semantics and the full adaptive upper bound.
+
+**Acceptance:** Prove the claimed physical success probability under the stated operation class, including zero support.
+
+**Depends on:** helper-measurement
 
 ## channel-capacity-endpoint
 
@@ -39,6 +57,18 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Evidence:** supervision/2026-12-14/omega/FORMALIZATION_EVIDENCE.json · docs/theorems.md
 
+## cut-covariance-realization
+
+**Claims:** `cut-inverse`
+
+**Intended result claims:** `cut-inverse`
+
+**Missing:** The written flag/Bell-pair construction, entropy/operator covariance correspondence, exact minimizer preservation and singular closure need Lean proofs.
+
+**Acceptance:** Start with actual finite states, prove normalization and cut entropies/operators, realize the supplied covariance and exact minimizer lattice, and separately state the closure and rank-one boundaries. Coordinate with the active assistance owner before editing.
+
+**Evidence:** research/briefs/gaussian-cut-realization.json
+
 ## general-helper-one-shot
 
 **Claims:** `assist-finite`
@@ -51,13 +81,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 ## graph-operational-rates
 
-**Claims:** `star-rate`, `star-unbounded`
+**Claims:** `star-rate`, `star-unbounded`, `star-feedback`
 
-**Intended result claims:** `star-rate`, `star-unbounded`
+**Intended result claims:** `star-rate`, `star-unbounded`, `star-feedback`
 
-**Missing:** General Schmidt representation/padding, actual adaptive LOCC reduction and asymptotic concentration.
+**Missing:** Arbitrary-purification transport and finite matrix Kraus refinement are compiled components awaiting the combined replay. General Schmidt representation/padding, actual adaptive LOCC reduction, score monotonicity and asymptotic concentration remain.
 
-**Acceptance:** Formalize the actual operation class, both performance criteria and the limiting rate, then instantiate the equal-spectrum family.
+**Acceptance:** Formalize the actual operation class, both performance criteria and the limiting rate, then instantiate the equal-spectrum family. Separately establish the one-silent-terminal feedback exponent; keep unrestricted two-way feedback open.
 
 **Depends on:** helper-measurement, orthogonal-purifier-optima
 
@@ -133,6 +163,56 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Acceptance:** Formalize B>1 construction with positivity, stochastic normalization, capacity and exact generated field.
 
+## gaussian-transition-closure
+
+**Claims:** `shape`, `quantile`, `assist-window`
+
+**Intended result claims:** `shape`
+
+**Missing:** Gaussian quantile necessity/sufficiency, actual Gaussian constructions, weak convergence and fixed-source operational limit composition remain written.
+
+**Acceptance:** Use the proved scalar approximation criterion, define actual probability laws and weak convergence, prove both directions and enforce fixed-source limits before source variation. Coordinate the missing helper protocol and CLT steps with the assistance owner.
+
+**Depends on:** cut-covariance-realization
+
+**Evidence:** research/briefs/gaussian-cut-realization.json
+
+## graph-rank-boundary
+
+**Claims:** `rank-curve`
+
+**Intended result claims:** `rank-curve`
+
+**Missing:** Finite operational flow/rank optimum, perfect-matching support reduction, constrained type limits and uniform error control.
+
+**Acceptance:** Use the current arbitrary-support theorem: prove the support-core reduction and entropy-constrained variational formula with actual target/deficit scaling; preserve the different grouping hypotheses.
+
+**Depends on:** orthogonal-purifier-optima
+
+## graph-spin-flip-endpoints
+
+**Claims:** `spin-flip`
+
+**Intended result claims:** `spin-flip`
+
+**Missing:** Trace-distance/root-fidelity identities and quantified operational upper and lower limiting bounds.
+
+**Acceptance:** Connect exact finite success and target deficits to both asymptotic endpoint formulas.
+
+**Depends on:** orthogonal-purifier-optima
+
+## graph-volume-law
+
+**Claims:** `volume`
+
+**Intended result claims:** `volume`
+
+**Missing:** G-concurrence optimization and operation-aware asymptotic upper and lower bounds.
+
+**Acceptance:** Prove the one-helper-per-copy law with exact target/deficit regime and the separate grouping example.
+
+**Depends on:** orthogonal-purifier-optima
+
 ## helper-limit-theorems
 
 **Claims:** `assist-direct`, `assist-window`, `assist-network`, `assist-flat`
@@ -151,7 +231,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `ghz`, `ghz-exponent`, `ghz-window`
 
-**Missing:** Translate graph resources to proved selectable-pair packing, then construct the physical protocol and converse.
+**Missing:** The finite two-helper orientation-to-tree interface is now composed from its completed source. Actual quantum GHZ protocol construction, converse and operational limits remain; the nonleaf exchange is separate.
 
 **Acceptance:** Connect the packing theorem to finite GHZ yield, actual fidelity and asymptotic public-flag laws.
 
@@ -191,7 +271,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `all-polytopes`, `positive-floor`
 
-**Missing:** Connect arbitrary feasible channel rows to the existing law model and prove the extremal scalar construction with exact attainment conditions.
+**Missing:** The exact rational likelihood-law classification is now compiled and awaiting the combined release replay. The sharp exponential-moment envelope, rational-grid sharpness and arithmetic equality conditions for positive-floor remain separate proof obligations.
 
 **Acceptance:** Use actual marginals and capacity-optimal priors; state rational attainment versus infimum separately.
 
@@ -213,7 +293,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `zchannel`
 
-**Missing:** The general case split depends on a stronger logarithm independence statement than the closed rational-coin applications.
+**Missing:** The general local algebraic Z-channel classification is not formalized. The existing pinned logarithm bridge supplies general logarithm independence; the full upstream Schanuel source exists, but its larger closure and this application have not been composed and replayed.
 
 **Acceptance:** Expose the exact assumption in the theorem type and connect any valid upstream proof by a pinned application build.
 
@@ -261,7 +341,6 @@ This is the complete current non-Lean claim list, including conditional results.
 - `cuts` (written): An explicit closure network uses at most n−1 minimum cuts for a prescribed pair. A strictly decreasing penalty gives quadratic cut counts for the interval and the largest demand.
 - `fixed-optional` (written): An orientation formulation and the prescribed-slot criterion reduce the decision problem to mixed-integer feasibility with one integer count per admissible vertex set.
 - `rado` (written): A separate induction on incidence vectors using quotient spaces. The Lean proof uses the deletion argument instead.
-- `two-plan` (partial): The rounding and segment argument is formalized at component-row level. Its connection to the orientation relaxation and the clique increments is written.
 - `nonleaf` (written): The lower endpoint is unchanged and the two extra upper tests are sufficient by a spoke exchange argument for arbitrary port sets.
 - `three-gap` (written): A four-terminal example has ordinary value two and fractional tree value nine fifths, as in the earlier secret-key literature.
 
@@ -304,7 +383,6 @@ This is the complete current non-Lean claim list, including conditional results.
 
 ### Prescribing information variance at channel capacity
 
-- `all-polytopes` (partial): The construction and mixture formula are formal. The description of the entire likelihood polytope via active vertices is written separately from the formal variance theorem.
 - `positive-floor` (written): Inverting the two-point exponential moment bound gives the sharp infimum at rational exponentiated capacity among positive rational channels with rational optimal output, together with the arithmetic condition for attainment.
 - `width` (partial): The explicit bin construction and the two-sided order estimate are written. The converse uses the formal bound in terms of the smaller alphabet.
 - `comparison-laws` (conditional): The Gram representation and algebraicity of the optimal output for rational matrices are written. Uniqueness and the proposed decision procedure use the two external logarithm statements specified in the text.
@@ -367,17 +445,23 @@ This is the complete current non-Lean claim list, including conditional results.
 - `assist-parallel` (written): For m separate W paths the rank is m plus one, and in the joint growing limit the success and fidelity decay at the entropy point with exponential base approximately 0.596508. The exact expression is an analytic result. The narrow bracket is checked in rational arithmetic.
 - `assist-flat` (written): The Gaussian minimum does not determine the full-dimension answer at this endpoint. A compressed covariance and independent residual coordinates determine the fidelity base uniformly in the number of groups. A nonzero compressed centered observable forces exponentially small exact success in total copies.
 - `assist-curve` (written): When exactly one minimum cut is flat, changing the target dimension by a constant factor recovers the distribution of a conditional Gaussian probability. Its fractional moments determine the fidelity base at every fixed offset in bits per group as group count and block length diverge independently.
+- `cut-inverse` (written): For any prescribed nonempty lattice of separating cuts every real positive definite covariance on the base and increments is attained. The full positive semidefinite cone is the closure. A two-cut arithmetic obstruction is classified.
+- `shape` (written): A law occurs in the weak closure precisely when its normal quantile is nondecreasing, convex and subhomogeneous for factors at least one. We also bound the number of helpers needed to approximate a constant and give the sharp infimum when all cuts are active. Fixed-source asymptotics precede variation of the source.
 
 ### Graph entropy and entanglement of assistance
 
 - `star-rate` (written): A common adjoint test, independent random endpoint choices and a Fourier multiplier control all adaptive LOCC protocols. The two criteria have a common normal profile. Average pure-state collaboration is additive across resources with separate helpers.
 - `star-moments` (written): A matching mixture attains each optimal average power functional. At or above the product of matching sizes the squared fidelity is explicit for independent helpers.
 - `star-strong` (written): The fidelity exponent is a distributional minimum or a scalar maximum. Exact success shares that exponent in an initial range. A coherent measurement extends that range in the three-cell example.
-- `star-feedback` (written): For the uniform three-cell law the exact success exponent is determined when one fixed terminal stays silent until the helpers finish. Without this restriction the exponents separate from rate 118/125 to the rank bound. A possible advantage of two-way feedback remains open.
+- `star-feedback` (written): For two qubits with arbitrary purifications the high-rate formula holds when one fixed terminal stays silent until the helpers finish. It covers every rate below one for diagonal inputs. A possible advantage of two-way feedback above the coherent transition remains open.
 - `assist-flow` (written): For a purified joint law the finite optima are a rectangular minimum and a constrained overlap. Full-row success is multiplicative for separate helpers. A type formula applies under full support with uniform rows and a larger column alphabet.
 - `star-major` (written): The optimal mean Schmidt tails come from vertex covers. The entropy of their common candidate list characterizes universal pure replacement. A matching criterion decides the same question even with any additional bipartite pure pair.
 - `equal-marginals` (written): With identical local density matrices, at the common full row dimension one exact success probability tends to a half, one is two to the negative block length and one is zero. The squared fidelity limits are a half, four ninths and a quarter. Both conclusions admit elementary proofs from the two finite formulas.
 - `star-unbounded` (written): At growing alphabet sizes the gap in bits per copy is unbounded even though all bipartition spectra agree. An explicit Schmidt list works for every fixed assignment of copies to separate helpers.
 - `star-fusion` (written): At a tie with nondegenerate surprisal difference the capacity per block has a constant correction beyond the square-root loss. The normal law about the exact center permits arbitrary relative growth when the limiting variance is positive.
+- `spin-flip` (written): With any grouping of two-qubit purifications, the per-copy exact success root at full dimension equals one minus the spin-flip trace distance. If the target and its missing dimension both have full exponential size the root tends to the spin-flip root fidelity.
+- `rank-curve` (written): An entropy-constrained variational formula works for all square supports with a merged helper. Entries outside all perfect matchings can be discarded on this exponential scale. The unique-matching formula holds for all groupings.
+- `volume` (written): For a general square bipartite state with one helper per copy, G-concurrence of assistance determines the success root when the target and its missing dimension both have full exponential size. A two-copy alternating example gives a strict change on grouping.
+- `bell-operational` (partial): The ensemble optimum and square helper isometry are formal. The actual local Bell filter, physical instrument composition and general LOCC terminal upper bound remain written.
 
 A completed dependency must be registered with its actual type and source. Only then may its status change. Full operational and asymptotic claims keep their own remaining obligations.

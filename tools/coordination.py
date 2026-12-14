@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
@@ -26,6 +27,8 @@ KINDS = ("lean", "partial", "written", "conditional", "conjecture", "refuted")
 TASK_STATES = {"active", "ready", "blocked", "handoff", "completed", "cancelled"}
 OPEN_STATES = {"active", "ready", "blocked", "handoff"}
 PLAN_STATES = {"available", "active", "blocked", "handoff", "completed", "deferred"}
+BRIEF_RESULTS = {"ongoing", "machine-verified", "written-proof", "numerical", "conjecture",
+                 "conditional", "refuted", "inconclusive", "implementation", "review"}
 
 
 def require(condition, message):
@@ -188,6 +191,74 @@ def validate_tasks(root, registry, policy):
     return tasks
 
 
+def pinned_source_url(url, commit):
+    parsed = urlsplit(url)
+    parts = parsed.path.strip("/").split("/")
+    if parsed.scheme != "https" or parsed.query or parsed.fragment:
+        return False
+    if parsed.netloc.lower() == "github.com":
+        return (len(parts) >= 4 and all(parts[:2]) and parts[2] in {"blob", "tree", "commit"}
+                and parts[3] == commit)
+    if parsed.netloc.lower() == "raw.githubusercontent.com":
+        return len(parts) >= 4 and all(parts[:2]) and parts[2] == commit
+    return False
+
+
+def validate_briefs(root, tasks, policy):
+    """Check short cross-project handoffs without upgrading their scientific status."""
+    by_task = {item["id"]: item for item in tasks}
+    briefs = {}
+    for path in sorted((root / "research/briefs").glob("*.json")):
+        item = read_json(local_file(root, path.relative_to(root).as_posix()))
+        key = item.get("id", "")
+        require(item.get("schema") == 1 and (SLUG.fullmatch(key) or TASK_ID.fullmatch(key))
+                and path.stem == key and key not in briefs, f"Invalid research brief identity: {path.name}")
+        for field in ("title", "owner", "question", "summary", "limits", "evidence", "build_scope"):
+            nonempty(item.get(field), f"{field} in research brief {key}")
+        require(len(item["summary"].split()) <= 180, f"Keep the research brief short: {key}")
+        require(item.get("result_kind") in BRIEF_RESULTS, f"Unknown evidence category in brief {key}")
+        require(SHA.fullmatch(item.get("source_commit", "")), f"Brief needs an exact source commit: {key}")
+        require(isinstance(item.get("branch"), str) and item["branch"], f"Brief needs an observed branch: {key}")
+        utc(item.get("updated_utc"))
+        sources = item.get("sources", [])
+        require(sources and all(isinstance(s, str) and s.startswith("https://")
+                               and not any(c in s for c in "\n\r\t<>") for s in sources),
+                f"Brief needs public source links: {key}")
+        require(any(pinned_source_url(s, item["source_commit"]) for s in sources),
+                f"Brief source link must pin its commit: {key}")
+        for field in ("reusable", "needs"):
+            require(isinstance(item.get(field), list) and item[field]
+                    and all(isinstance(x, str) and 12 <= len(x.strip()) <= 700 for x in item[field]),
+                    f"Brief needs concise {field}: {key}")
+        task_id = item.get("task")
+        if task_id:
+            require(task_id in by_task, f"Brief refers to an unknown task: {key}")
+        require(isinstance(item.get("connections", []), list), f"Invalid brief connections: {key}")
+        briefs[key] = item
+    for key, item in briefs.items():
+        for link in item.get("connections", []):
+            require(isinstance(link, dict) and link.get("with") in briefs and link["with"] != key,
+                    f"Brief connection has no target: {key}")
+            require(link.get("status") in {"hypothesis", "proved-reuse", "tested", "refuted"},
+                    f"Label the evidence for a suggested connection: {key}")
+            nonempty(link.get("idea"), f"the connection from {key}")
+    if policy.get("briefs_required"):
+        legacy = set(policy.get("legacy_brief_tasks", []))
+        require(legacy <= set(by_task), "Unknown grandfathered research brief task")
+        for task in tasks:
+            if task["id"] in legacy:
+                continue
+            key = task.get("brief")
+            require(key in briefs and briefs[key].get("task") == task["id"],
+                    f"Task needs its own research brief: {task['id']}")
+            if task["status"] in {"ready", "handoff", "completed", "cancelled"}:
+                brief = briefs[key]
+                require(brief["result_kind"] != "ongoing", f"Update the research brief before handoff: {task['id']}")
+                require(utc(brief["updated_utc"]) >= utc(task["updated_utc"]),
+                        f"Research brief predates the task handoff: {task['id']}")
+    return list(briefs.values())
+
+
 def validate_plan(root, registry, plan, tasks):
     require(plan.get("schema") == 1 and plan.get("tasks"), "Missing formalization plan")
     ids, by_id = set(), {x["id"]: x for x in tasks}
@@ -285,6 +356,10 @@ def compare_base(root, base, catalog, publications, policy):
     if old_policy:
         require(set(old_policy["immutable_paths"]) <= set(policy["immutable_paths"]), "Existing historical protections cannot be removed")
         require(set(policy["legacy_branches"]) <= set(old_policy["legacy_branches"]), "New branches must follow the naming rule, not be grandfathered")
+        if old_policy.get("briefs_required"):
+            require(policy.get("briefs_required"), "Research brief requirements cannot be disabled")
+            require(set(policy.get("legacy_brief_tasks", [])) <= set(old_policy.get("legacy_brief_tasks", [])),
+                    "New tasks cannot bypass research summaries as legacy")
     changes = git(root, "diff", "--name-status", "-z", "--no-renames", base, "--").stdout.split("\0")
     require(changes[-1] == "" and (len(changes) - 1) % 2 == 0, "Unexpected Git diff record")
     for status, path in zip(changes[0:-1:2], changes[1:-1:2]):
@@ -312,6 +387,7 @@ def check(root=ROOT, base=None, branch=None):
         require(BRANCH.fullmatch(branch) or branch in policy["legacy_branches"], f"Branch naming policy: {branch}")
     validate_catalog(root, registry, catalog)
     tasks = validate_tasks(root, registry, policy)
+    validate_briefs(root, tasks, policy)
     if branch and branch != "main" and branch not in policy["legacy_branches"]:
         require(any(task["branch"] == branch for task in tasks),
                 f"New research branch has no task reservation: {branch}")
@@ -327,10 +403,10 @@ def escape(value):
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
-def dashboards(registry, catalog, plan, tasks):
+def dashboards(registry, catalog, plan, tasks, briefs=()):
     portfolio = ["# Research portfolio", "", "Generated by `python3 tools/coordination.py dashboard --write`. "
                  "The claim registry is authoritative. Counts describe claim groups, not percentages of a proof.", "",
-                 "[Contribution rules](../AGENTS.md) · [Formalization queue](FORMALIZATION.md) · "
+                 "[Shared research overview](RESEARCH_RADAR.md) · [Contribution rules](../AGENTS.md) · [Formalization queue](FORMALIZATION.md) · "
                  "[Exact theorem types](theorems.md) · [Published editions](../research/publications.json)", "",
                  "| Stable ID / paper | Main question | Central claim status | Lean / partial / written / conditional groups |",
                  "|---|---|---|---|"]
@@ -375,7 +451,36 @@ def dashboards(registry, catalog, plan, tasks):
             formal += [f"- `{k}` ({c['kind']}): {c['scope']}" for k, c in remaining]
     formal += ["", "A completed dependency must be registered with its actual type and source. "
                "Only then may its status change. Full operational and asymptotic claims keep their own remaining obligations.", ""]
-    return {"docs/PORTFOLIO.md": "\n".join(portfolio), "docs/FORMALIZATION.md": "\n".join(formal)}
+    radar = ["# Shared research overview", "", "Read this before choosing a direction or importing another workstream's result. "
+             "Summaries are written by agents and tied to observed sources. Check the current branch before editing; "
+             "this page cannot see unpublished work in another chat.", "",
+             "[Active reservations](../research/tasks) · [Proof queue](FORMALIZATION.md) · "
+             "[Contribution instructions](../AGENTS.md)", "", "## Work in progress", "",
+             "| Task | Owner | Branch | Current question |", "|---|---|---|---|"]
+    active = [task for task in tasks if task["status"] in OPEN_STATES]
+    for task in active:
+        radar.append(f"| [{task['id']}](../research/tasks/{task['id']}.json) | {escape(task['owner'])} | "
+                     f"`{escape(task['branch'])}` | {escape(task['purpose'])} |")
+    if not active:
+        radar += ["", "No live reservation is recorded in this checkout. Fetch current remote observations before starting."]
+    radar += ["", "## Results, reusable ideas and requests", "",
+              "A connection labelled **hypothesis** is a research suggestion. It is not a proved implication. "
+              "The build scope and limitations below remain part of every result."]
+    for item in sorted(briefs, key=lambda x: (x["updated_utc"], x["id"]), reverse=True):
+        radar += ["", f"## {item['title']}", "", f"**{item['result_kind']}** · {item['owner']} · observed {item['updated_utc']}",
+                  "", item["question"], "", item["summary"], "", "**Reusable:** " + " ".join(item["reusable"]),
+                  "", "**Needs / next question:** " + " ".join(item["needs"]), "", "**Limits:** " + item["limits"],
+                  "", "**Evidence:** " + item["evidence"], "", "**Build scope:** " + item["build_scope"],
+                  "", f"**Observed branch:** `{item['branch']}` · **Source:** `{item['source_commit']}`", "",
+                  " · ".join(f"[Source {i+1}]({url})" for i, url in enumerate(item["sources"])) +
+                  f" · [Editable summary](../research/briefs/{item['id']}.json)"]
+        for link in item.get("connections", []):
+            radar += ["", f"**Connection ({link['status']}) to {link['with']}:** {link['idea']}"]
+    radar += ["", "At a meaningful checkpoint and before a handoff, update the short summary: result, evidence, "
+              "reusable construction, failed approaches and next question. Keep the full proof and logs in their source files. "
+              "Regenerate this page with `python3 tools/coordination.py dashboard --write`.", ""]
+    return {"docs/PORTFOLIO.md": "\n".join(portfolio), "docs/FORMALIZATION.md": "\n".join(formal),
+            "docs/RESEARCH_RADAR.md": "\n".join(radar)}
 
 
 def resolve_reservations(rows):
@@ -474,13 +579,36 @@ def new_task(args, root=ROOT):
             "owner": args.owner, "status": "active", "purpose": args.purpose, "papers": args.paper,
             "claims": args.claim, "paths": args.path, "acceptance": args.acceptance,
             "created_utc": now, "updated_utc": now, "depends_on": []}
+    brief_path = None
+    if policy.get("briefs_required"):
+        item["brief"] = args.id
+        brief_path = destination(root, "research/briefs/" + args.id + ".json")
+        require(not brief_path.exists(), "Research brief already exists; preserve its history")
+        brief = {"schema": 1, "id": args.id, "task": args.id, "title": args.purpose,
+                 "owner": args.owner, "question": args.purpose, "result_kind": "ongoing",
+                 "summary": "The task has been reserved. No new mathematical conclusion is asserted at this starting checkpoint.",
+                 "reusable": ["Read the source and reservation before selecting a related task."],
+                 "needs": args.acceptance, "limits": "The acceptance criteria remain obligations until the work and its evidence are complete.",
+                 "evidence": "Reservation and fetched starting revision only; no new proof evidence yet.",
+                 "build_scope": "Use the task's documented project and preserve separate upstream build boundaries.",
+                 "branch": args.branch, "source_commit": observed["head"], "updated_utc": now,
+                 "sources": [policy["repository"] + "/tree/" + observed["head"]], "connections": []}
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as handle:
         handle.write(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+    brief_written = False
     try:
-        validate_tasks(root, registry, policy)
+        if brief_path:
+            brief_path.parent.mkdir(parents=True, exist_ok=True)
+            with brief_path.open("x", encoding="utf-8") as handle:
+                brief_written = True
+                handle.write(json.dumps(brief, indent=2, ensure_ascii=False) + "\n")
+        current_tasks = validate_tasks(root, registry, policy)
+        validate_briefs(root, current_tasks, policy)
     except Exception:
         path.unlink()
+        if brief_written:
+            brief_path.unlink()
         raise
     return path
 
@@ -511,7 +639,9 @@ def main(argv=None):
                 print("Snapshot-only check: history has not been compared. Pass --base <full-commit> before a PR.")
             print("This gate does not replace kernel replay, semantic proof review, or server-side branch protection.")
         elif args.command == "dashboard":
-            for name, body in dashboards(*check()).items():
+            data = check()
+            briefs = validate_briefs(ROOT, data[3], read_json(ROOT / "research/coordination.json"))
+            for name, body in dashboards(*data, briefs=briefs).items():
                 path = destination(ROOT, name)
                 if args.write:
                     path.write_text(body, encoding="utf-8")

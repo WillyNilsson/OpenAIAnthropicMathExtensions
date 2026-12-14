@@ -26,6 +26,9 @@ import Extensions.Fields
 import Extensions.Filter
 import Extensions.Frame
 import Extensions.Gap
+import Extensions.HelperBasis
+import Extensions.HelperPair
+import Extensions.HelperSpectrum
 import Extensions.HelperMeasurement
 import Extensions.Laws
 import Extensions.Lift
@@ -38,6 +41,8 @@ import Extensions.Partition
 import Extensions.Potential
 import Extensions.Prescribe
 import Extensions.Pruning
+import Extensions.Quantile
+import Extensions.Qubit
 import Extensions.Rectangle
 import Extensions.RefinedAlphabet
 import Extensions.Representatives
@@ -54,3 +59,14 @@ import Extensions.Twin
 import Extensions.TwoHelpers
 import Extensions.Valuations
 import Extensions.Windows
+import Extensions.AllocationSum
+import Extensions.FlowTransport
+import Extensions.Orientation
+import Extensions.RootFlow
+import Extensions.TreeAllocation
+import Extensions.TreeCounts
+import Extensions.TreeOrientation
+import Extensions.InstrumentRefinement
+import Extensions.PurificationTransport
+import Extensions.ChannelBoundary
+import Extensions.ChannelPolytope

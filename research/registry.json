@@ -117,7 +117,9 @@
         "two-round",
         "two-plan",
         "nonleaf",
-        "three-gap"
+        "three-gap",
+        "two-components",
+        "two-orientation"
       ],
       "claude_contribution": "proposed the one-helper merger and flow tests, joint table, jump estimate, leaf restrictions and a two-tree special case of the projection question. Codex derived the full two-helper criterion, its algorithm and rounding proof, the nonleaf exchange and the three-helper calculation. It implemented the Lean proofs and exhaustive checks.",
       "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
@@ -131,7 +133,7 @@
           "representative selection",
           "Lean 4"
         ],
-        "plain_summary": "Each resource can connect one pair of its listed vertices. If all but at most two vertices are required, counting the resources that cross each partition into groups containing required vertices gives the exact maximum number of disjoint trees. Lean checks the equivalence for one and two optional vertices. With three optional vertices even fractional packing can fall short."
+        "plain_summary": "Each resource can connect one pair of its listed vertices. If all but at most two vertices are required, counting the resources that cross each partition into groups containing required vertices gives the exact maximum number of disjoint trees. Lean checks the equivalence for one and two optional vertices. With three optional vertices even fractional packing can fall short. The actual endpoint-flow orientation formulation and integer tree profiles are also equivalent in the finite two-helper model; the nonleaf exchange and physical protocols remain separate."
       }
     },
     "rectangles": {
@@ -328,7 +330,8 @@
         "channel-optimal-output",
         "channel-zero-information",
         "zero-capacity-interval",
-        "channel-positive-optimality"
+        "channel-positive-optimality",
+        "channel-general-optimality"
       ],
       "submission": {
         "primary_category": "math.PR",
@@ -340,7 +343,7 @@
           "rational matrices",
           "Lean 4"
         ],
-        "plain_summary": "A communication channel can have many optimal input distributions with different information fluctuations. We characterize the variance intervals for rational channels with rational optimal output. Lean checks both directions, including positive channels and the zero-capacity endpoint, and proves actual capacity optimality certificates at a positive output. Positivity is derived for strictly positive channels. The full likelihood-polytope converse remains partly formalized."
+        "plain_summary": "A communication channel can have many optimal input distributions with different information fluctuations. We characterize both the full likelihood-law polytope and the variance intervals for rational channels with rational optimal output. Lean checks the exact law converse and construction, both variance directions including positive channels and the zero-capacity endpoint, and the complete actual finite-channel optimality certificate including unused outputs. The sharp bounded-likelihood variance floor and arithmetic extensions retain their stated proof boundaries."
       },
       "claude_contribution": "proposed the elementary positivity bound, an independent vertex computation and the separation of soundness from termination. Codex derived the sharp two-point infimum, its rational attainment condition and the full interval proof in Lean.",
       "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
@@ -364,7 +367,8 @@
         "rational-zero-capacity",
         "channel-zero-information",
         "zero-capacity-interval",
-        "channel-positive-optimality"
+        "channel-positive-optimality",
+        "channel-general-optimality"
       ],
       "submission": {
         "primary_category": "math.NT",
@@ -377,7 +381,7 @@
           "Laurent polynomials",
           "Lean 4"
         ],
-        "plain_summary": "A channel can have rational transition probabilities even when its optimal output is irrational. We characterize capacities, prescribe the number field of the optimal output and set individual output probabilities. Lean checks the motivating nine-input channel, general capacity attainment and output uniqueness, the zero-capacity rational-output endpoint, and optimality certificates at a positive output. The general positive-capacity field construction remains a written proof."
+        "plain_summary": "A channel can have rational transition probabilities even when its optimal output is irrational. We characterize capacities, prescribe the number field of the optimal output and set individual output probabilities. Lean checks the motivating nine-input channel, general capacity attainment and output uniqueness, the zero-capacity rational-output endpoint, and the complete optimality certificate including zero transitions and unused columns. The general positive-capacity field construction remains a written proof."
       },
       "claude_contribution": "posed the rational-output question while reviewing the earlier variance paper. Codex constructed the counterexample, generalized it to a prescription theorem and proved the explicit nine-input example in Lean.",
       "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
@@ -482,7 +486,7 @@
       "issue": 12,
       "title": "Reliability of entanglement distillation with many helpers",
       "short": "Entanglement distillation with many helpers",
-      "subtitle": "Error exponents and the joint fluctuations of minimum cuts",
+      "subtitle": "Error exponents, quantum cuts and the possible shapes of a transition",
       "area": "Quantum information",
       "checks": [
         "assistance"
@@ -512,7 +516,10 @@
         "assist-collection",
         "assist-parallel",
         "assist-flat",
-        "assist-curve"
+        "assist-curve",
+        "quantile",
+        "cut-inverse",
+        "shape"
       ],
       "astra_contribution": "proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and nonbinary rounding example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, recovery curve and formal proofs.",
       "astra_reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
@@ -526,7 +533,7 @@
           "entanglement distillation",
           "second-order asymptotics"
         ],
-        "plain_summary": "Two parties want Bell pairs from a known pure state shared with separate helpers. We derive how fast failure can vanish. With two W paths the limiting success probability at the entropy point is about 8 percent even though each cut allows 50 percent. At a boundary, identical spectra on all separating cuts can give three different fidelities. We show how varying the target recovers the missing distribution. Lean checks the matrix bound and the change in spectral tails at one helper. The operational results have written proofs."
+        "plain_summary": "Two parties want Bell pairs from a known pure state shared with helpers. With two independent W states the success probability at the entropy point tends to about 8 percent even though every individual cut allows 50 percent. We also ask which transition curves one can build. We characterize their weak closure, give a physical construction of every nonsingular covariance on a chain of cuts, and find an arithmetic obstruction at rank one. The finite matrix bounds and the scalar shape criterion are checked in Lean. The Gaussian limits and quantum constructions have written proofs."
       },
       "reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
       "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control."
@@ -535,7 +542,7 @@
       "issue": 13,
       "title": "Graph entropy and entanglement of assistance",
       "short": "Graph entropy and entanglement of assistance",
-      "subtitle": "Exact values for diagonal states and the cost of separating helpers",
+      "subtitle": "Diagonal states, separate helpers and the Bell-pair conjecture for two qubits",
       "area": "Quantum information",
       "checks": [
         "graph"
@@ -556,12 +563,19 @@
         "equal-marginals",
         "star-unbounded",
         "star-fusion",
-        "helper-measurement"
+        "pwc",
+        "spin-flip",
+        "rank-curve",
+        "volume",
+        "helper-measurement",
+        "bell-operational",
+        "purification-transport",
+        "instrument-refinement"
       ],
       "claude_contribution": "proposed the high-rank matching ensemble and a power inequality, the parity correction for a finite graph and a singular-value bound near the rank limit. Codex derived the graph entropy identity, rate, normal limits, one-sided feedback theorem, flows, examples, inverse criterion and Lean proofs.",
       "reviewed_commit": "7749116fb2681a678a2aa9b94f3b15c6093e0049",
-      "astra_contribution": "suggested the complementary-dimension proof for full-row success, the high-rank fidelity product, an alternating-path argument for auxiliary pairs, a four-row stress test and coherent outcomes extending the three-cell success exponent.",
-      "astra_reviewed_commit": "7749116fb2681a678a2aa9b94f3b15c6093e0049",
+      "astra_contribution": "suggested the complementary-dimension argument, the auxiliary matching path, diagonal-qubit feedback extension, jump example and a filtered rank-three test. Astra and Codex both obtained the positive-table transition. Codex proved the arbitrary-support extension, general two-qubit formulas, spin-flip comparison, determinant law and the conjecture.",
+      "astra_reviewed_commit": "a8fa5d0ae27715b22969de9f587af16d7bd43462",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -572,7 +586,7 @@
           "majorization",
           "quantum information"
         ],
-        "plain_summary": "How much entanglement can a helper create by measuring a purification of a classical probability table? The answer is a graph entropy. A constructive proof settles the values suggested by numerical searches in two examples from 1998. Lean checks the finite Schmidt-coordinate equality, the examples and an explicit helper instrument on the canonical purification. General Schmidt existence, arbitrary-purification equivalence and adaptive/asymptotic protocols remain separate. Written operational proofs show how joint processing changes reliable rates, including arbitrarily large additive gaps for sources with the same local density matrices."
+        "plain_summary": "How much entanglement can a helper create by measuring a purification? A graph formula gives the answer for average entropy on classical tables and proves two numerical predictions from 1998. For arbitrary two-qubit states a projective measurement attains the best Bell-pair probability allowed by either terminal. This proves a conjecture from 2021. Lean checks the ensemble statements and the sharp number of exceptional outcomes. Separate written proofs determine how much success can improve when even a vanishing fraction of the requested dimensions is dropped. A separate formal construction realizes the classical-table ensemble by a complete helper instrument on any finite purification of the diagonal state and proves exact finite Kraus refinement. Generic Schmidt representation and adaptive/asymptotic interfaces retain their stated limits."
       }
     }
   },
@@ -1567,14 +1581,13 @@
       ]
     },
     "all-polytopes": {
-      "title": "Converse on rational channels with rational optimal output",
-      "kind": "partial",
-      "scope": "The construction and mixture formula are formal. The description of the entire likelihood polytope via active vertices is written separately from the formal variance theorem.",
-      "uses": [
-        "likelihood",
-        "interval",
-        "channel-optimal-output",
-        "channel-positive-optimality"
+      "title": "Complete rational likelihood-law polytope classification",
+      "kind": "lean",
+      "scope": "For finite nonempty rational stochastic channels with an explicitly rational capacity-achieving output, every real optimal prior is a mixture of a finite rational generating family indexed by support subsets. Their rational likelihood laws have common logarithmic mean equal to actual capacity and reciprocal moment at most one; exact equality against every real test function proves both directions of the full-law convex-mixture statement. The cyclic rational construction realizes every admissible finite family; reciprocal equality gives the strictly positive variant. No rationality of arbitrary optimal inputs or of every rational channel output is assumed or inferred; no assertion that the chosen generators are vertices is needed. The sharp variance-floor and field-prescription theorems remain separate.",
+      "formal": [
+        "Extensions.ChannelPolytope.rational_generators",
+        "Extensions.ChannelPolytope.likelihood_laws",
+        "Extensions.ChannelPolytope.realize_likelihood_laws"
       ]
     },
     "width": {
@@ -1612,7 +1625,7 @@
       "uses": [
         "laurent",
         "center",
-        "channel-positive-optimality"
+        "channel-general-optimality"
       ]
     },
     "variance-field": {
@@ -1761,12 +1774,18 @@
     },
     "two-plan": {
       "title": "The projected relaxation for two helpers",
-      "kind": "partial",
-      "scope": "The rounding and segment argument is formalized at component-row level. Its connection to the orientation relaxation and the clique increments is written.",
-      "uses": [
-        "two-round",
-        "fixed-optional",
-        "rado"
+      "kind": "lean",
+      "scope": "For every natural demand and pair of appearance counts, explicit root-orientation feasibility is equivalent to an actual resource-disjoint minimal connected tree profile with four natural type counts. With only the demand and first count fixed to naturals, a real feasible second count is equivalent to an integer second count realized by such a packing. The converse constructs 0/1 root flows from minimal connected selections and derives shared capacities from resource injectivity. This concerns the finite indexed unit-resource model; it does not assert integrality of the full allocation polytope or the nonleaf refinement.",
+      "formal": [
+        "Extensions.Choice.Graph.count_empty",
+        "Extensions.Choice.Graph.nodes_le_count_add_card",
+        "Extensions.Choice.Graph.connected_card_lower",
+        "Extensions.Choice.Graph.card_of_minimal",
+        "Extensions.Choice.Graph.rootFlow_of_minimal",
+        "Extensions.Duo.Stock.rootAllocation_of_slots",
+        "Extensions.Duo.Stock.Trees.rootAllocation",
+        "Extensions.Duo.Stock.orientation_iff_packing",
+        "Extensions.Duo.Stock.orientation_one_count_iff"
       ]
     },
     "nonleaf": {
@@ -2619,12 +2638,107 @@
       ]
     },
     "star-feedback": {
-      "title": "The three-cell success exponent with restricted feedback",
+      "title": "The success exponent with restricted feedback",
       "kind": "written",
-      "scope": "For the uniform three-cell law the exact success exponent is determined when one fixed terminal stays silent until the helpers finish. Without this restriction the exponents separate from rate 118/125 to the rank bound. A possible advantage of two-way feedback remains open.",
+      "scope": "For two qubits with arbitrary purifications the high-rate formula holds when one fixed terminal stays silent until the helpers finish. It covers every rate below one for diagonal inputs. A possible advantage of two-way feedback above the coherent transition remains open.",
       "uses": [
         "star-strong",
         "star-rate"
+      ]
+    },
+    "pwc": {
+      "title": "Bell-pair conjecture for two qubits",
+      "kind": "lean",
+      "scope": "A square isometry attains twice the lesser of the two least marginal eigenvalues. All finite pure ensembles of the same state obey this bound. The simultaneous minimum number of non-Bell outcomes is also checked. The formal proof uses actual complex matrices and eigenvectors. The operational conversion is a written argument.",
+      "formal": [
+        "Extensions.Qubit.spin_sq",
+        "Extensions.Qubit.lengths",
+        "Extensions.Qubit.sw_sw",
+        "Extensions.Qubit.magic_zero",
+        "Extensions.Qubit.sw_mix",
+        "Extensions.Qubit.polarized",
+        "Extensions.Qubit.spin_pair",
+        "Extensions.Qubit.line_direction",
+        "Extensions.Qubit.sphere_lift",
+        "Extensions.Qubit.test_apply",
+        "Extensions.Qubit.det_four",
+        "Extensions.Qubit.test_det",
+        "Extensions.Qubit.line_mix",
+        "Extensions.Qubit.collinear_cost",
+        "Extensions.Qubit.strict_pair",
+        "Extensions.Qubit.defect_zero",
+        "Extensions.Qubit.magic_scale",
+        "Extensions.Qubit.tied_pair",
+        "Extensions.Qubit.optimal_pair",
+        "Extensions.Qubit.preserves",
+        "Extensions.Qubit.comp_iso",
+        "Extensions.Qubit.comp_rotate",
+        "Extensions.Qubit.gram_rotate",
+        "Extensions.Qubit.gram_diag",
+        "Extensions.Qubit.same_mass",
+        "Extensions.Qubit.same_left",
+        "Extensions.Qubit.same_right",
+        "Extensions.Qubit.same_gap",
+        "Extensions.Qubit.cost_bound",
+        "Extensions.Qubit.unit_magic",
+        "Extensions.Qubit.complete_row",
+        "Extensions.Qubit.peel",
+        "Extensions.Qubit.same_required",
+        "Extensions.Qubit.zeros",
+        "Extensions.Qubit.remove_required",
+        "Extensions.Qubit.exceptions_bound",
+        "Extensions.Qubit.no_cost",
+        "Extensions.Qubit.id_iso",
+        "Extensions.Qubit.id_action",
+        "Extensions.Qubit.pair_iso",
+        "Extensions.Qubit.solve_two",
+        "Extensions.Qubit.lifted_iso",
+        "Extensions.Qubit.lifted_cost",
+        "Extensions.Qubit.remove_zero",
+        "Extensions.Qubit.optimal_basis",
+        "Extensions.Qubit.yield_eq",
+        "Extensions.Qubit.optimum_eq",
+        "Extensions.Qubit.bell_bound",
+        "Extensions.Qubit.bell_basis",
+        "Extensions.Qubit.bell_assistance",
+        "Extensions.Qubit.sharp_count",
+        "Extensions.Qubit.eigen_iff",
+        "Extensions.Qubit.least_eigen",
+        "Extensions.Qubit.spin_gap",
+        "Extensions.Qubit.mass_diag",
+        "Extensions.Qubit.left_small",
+        "Extensions.Qubit.right_small",
+        "Extensions.Qubit.branch_small",
+        "Extensions.Qubit.yields_iff",
+        "Extensions.Qubit.pollock_wang_chitambar"
+      ]
+    },
+    "spin-flip": {
+      "title": "Trace distance and root fidelity at the dimension limit",
+      "kind": "written",
+      "scope": "With any grouping of two-qubit purifications, the per-copy exact success root at full dimension equals one minus the spin-flip trace distance. If the target and its missing dimension both have full exponential size the root tends to the spin-flip root fidelity.",
+      "uses": [
+        "pwc",
+        "assist-flow",
+        "star-feedback"
+      ]
+    },
+    "rank-curve": {
+      "title": "The dimension transition for square tables",
+      "kind": "written",
+      "scope": "An entropy-constrained variational formula works for all square supports with a merged helper. Entries outside all perfect matchings can be discarded on this exponential scale. The unique-matching formula holds for all groupings.",
+      "uses": [
+        "assist-flow",
+        "spin-flip"
+      ]
+    },
+    "volume": {
+      "title": "An operational meaning for G-concurrence of assistance",
+      "kind": "written",
+      "scope": "For a general square bipartite state with one helper per copy, G-concurrence of assistance determines the success root when the target and its missing dimension both have full exponential size. A two-copy alternating example gives a strict change on grouping.",
+      "uses": [
+        "star-feedback",
+        "spin-flip"
       ]
     },
     "channel-zero-information": {
@@ -2669,7 +2783,7 @@
     "helper-measurement": {
       "title": "Concrete helper measurement and finite physical assistance",
       "kind": "lean",
-      "scope": "For finite nonnegative normalized diagonal inputs and finite normalized complex pure ensembles matching the diagonal density at every entry, an explicit scalar-output Kraus family on the canonical purification realizes the prescribed subnormalized branches and Born weights. Null outcomes complete the full helper identity on zero-support coordinates. The actual density update is positive for every finite ancilla and preserves total trace. For supplied complex Schmidt data on a common finite nonempty alphabet, the physical score set equals StarMeasure.scores and its greatest value equals the least graph-price cost and the stable-set graph entropy on the occupied cells, with both extrema attained. General Schmidt existence, unequal-alphabet padding, arbitrary-purification equivalence, higher-rank-outcome refinement, adaptive LOCC and asymptotic rates are not claimed.",
+      "scope": "For finite nonnegative normalized diagonal inputs and finite normalized complex pure ensembles matching the diagonal density at every entry, an explicit scalar-output Kraus family on the canonical purification realizes the prescribed subnormalized branches and Born weights. Null outcomes complete the full helper identity on zero-support coordinates. The actual density update is positive for every finite ancilla and preserves total trace. For supplied complex Schmidt data on a common finite nonempty alphabet, the physical score set equals StarMeasure.scores and its greatest value equals the least graph-price cost and the stable-set graph entropy on the occupied cells, with both extrema attained. This module treats the canonical purification; arbitrary-purification transport and finite matrix-outcome refinement are registered separately. General Schmidt existence, unequal terminal-alphabet padding, adaptive LOCC and asymptotic rates are not claimed.",
       "formal": [
         "Extensions.HelperMeasurement.purification_branch",
         "Extensions.HelperMeasurement.purification_mass",
@@ -2708,6 +2822,131 @@
         "Extensions.ChannelOptimality.capacity_certificate",
         "Extensions.ChannelOptimality.optimality_of_positive_output",
         "Extensions.ChannelOptimality.positive_channel_certificate"
+      ]
+    },
+    "bell-operational": {
+      "title": "Operational Bell assistance for arbitrary two-qubit purifications",
+      "kind": "partial",
+      "scope": "The ensemble optimum and square helper isometry are formal. The actual local Bell filter, physical instrument composition and general LOCC terminal upper bound remain written.",
+      "uses": [
+        "pwc"
+      ]
+    },
+    "quantile": {
+      "title": "The scalar shape criterion",
+      "kind": "lean",
+      "scope": "For a real function the three conditions are equivalent to approximation on compact intervals by finitely many global affine minorants with nonnegative slopes and intercepts. Also checked are the ray-limit implication, pointwise closure, the excluded example and uniqueness of the signed tilt.",
+      "formal": [
+        "Extensions.Quantile.supporting",
+        "Extensions.Quantile.approx",
+        "Extensions.Quantile.compare",
+        "Extensions.Quantile.of_approx",
+        "Extensions.Quantile.excluded",
+        "Extensions.Quantile.shape_of_ray_limits",
+        "Extensions.Quantile.pointwise_limit",
+        "Extensions.Quantile.tilt_unique",
+        "Extensions.Quantile.shape_iff_finite"
+      ]
+    },
+    "cut-inverse": {
+      "title": "Realization of positive definite cut covariance data",
+      "kind": "written",
+      "scope": "For any prescribed nonempty lattice of separating cuts every real positive definite covariance on the base and increments is attained. The full positive semidefinite cone is the closure. A two-cut arithmetic obstruction is classified.",
+      "uses": [
+        "assist-joint"
+      ]
+    },
+    "shape": {
+      "title": "Which Gaussian transition laws are possible",
+      "kind": "written",
+      "scope": "A law occurs in the weak closure precisely when its normal quantile is nondecreasing, convex and subhomogeneous for factors at least one. We also bound the number of helpers needed to approximate a constant and give the sharp infimum when all cuts are active. Fixed-source asymptotics precede variation of the source.",
+      "uses": [
+        "assist-window",
+        "cut-inverse",
+        "quantile"
+      ]
+    },
+    "channel-general-optimality": {
+      "title": "General finite-channel support and complete optimality certificate",
+      "kind": "lean",
+      "scope": "For finite stochastic channels, actual optimal output is positive exactly on reachable columns. Full row-divergence upper bounds and the complete active-row/output-fiber characterization hold without strict channel positivity; unused columns remain zero. A unique output with this complete certificate exists on nonempty alphabets. Input uniqueness, rational output and coding theorems are not asserted.",
+      "formal": [
+        "Extensions.ChannelBoundary.channel_certificate",
+        "Extensions.ChannelBoundary.optimal_output_support",
+        "Extensions.ChannelBoundary.optimality"
+      ]
+    },
+    "two-components": {
+      "title": "Actual components and integer profiles for two helpers",
+      "kind": "lean",
+      "scope": "The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.",
+      "formal": [
+        "Extensions.Duo.Stock.component_count_formula",
+        "Extensions.Duo.Stock.component_row_coefficients",
+        "Extensions.Duo.Stock.component_row_test",
+        "Extensions.Duo.Stock.packing_of_component_point",
+        "Extensions.Duo.Stock.concrete_integer_projection",
+        "Extensions.Duo.Stock.slot_component_count",
+        "Extensions.Duo.Stock.packing_component_point",
+        "Extensions.Duo.Stock.concrete_component_projection",
+        "Extensions.Duo.Stock.concrete_one_count_projection"
+      ]
+    },
+    "two-orientation": {
+      "title": "Integer tree profiles from concrete root orientations",
+      "kind": "lean",
+      "scope": "Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed. Transport and addition preserve the explicit endpoint-flow constraints.",
+      "formal": [
+        "Extensions.Choice.RootedAllocation.internal_bound",
+        "Extensions.Choice.RootedAllocation.component_deficit",
+        "Extensions.Choice.RootedAllocation.transfer",
+        "Extensions.Choice.RootedAllocation.congr",
+        "Extensions.Choice.RootedAllocation.sum",
+        "Extensions.Duo.Stock.type_candidate_owner",
+        "Extensions.Duo.Stock.type_candidate_active",
+        "Extensions.Duo.Stock.RootAllocation.component_bound",
+        "Extensions.Duo.Stock.RootAllocation.component_point",
+        "Extensions.Duo.Stock.orientation_to_packing",
+        "Extensions.Duo.Stock.orientation_to_one_count"
+      ]
+    },
+    "purification-transport": {
+      "title": "Actual helper instruments for arbitrary finite purifications",
+      "kind": "lean",
+      "scope": "For an arbitrary finite coefficient-array purification whose actual reduced density is the supplied nonnegative diagonal state, construct complete scalar Kraus operators realizing every finite ensemble identity. The helper and terminal dimensions may differ; zero source probabilities and zero ensemble weights are allowed. Prove exact branch vectors, Born weights, the converse identity and equality of supplied-Schmidt physical scores with the graph-entropy optimum. No generic Schmidt existence, unequal terminal padding, adaptive LOCC reduction or asymptotic rate is inferred.",
+      "formal": [
+        "Extensions.PurificationTransport.gram",
+        "Extensions.PurificationTransport.row_mass",
+        "Extensions.PurificationTransport.zero_row",
+        "Extensions.PurificationTransport.normalizer_gram",
+        "Extensions.PurificationTransport.normalizer_support",
+        "Extensions.PurificationTransport.projection_self_adjoint",
+        "Extensions.PurificationTransport.projection_idempotent",
+        "Extensions.PurificationTransport.projection_action",
+        "Extensions.PurificationTransport.normalizer_source",
+        "Extensions.PurificationTransport.transport_complete",
+        "Extensions.PurificationTransport.transport_branch",
+        "Extensions.PurificationTransport.transport_null",
+        "Extensions.PurificationTransport.realize_ensemble",
+        "Extensions.PurificationTransport.branch_average",
+        "Extensions.PurificationTransport.realizes_iff",
+        "Extensions.PurificationTransport.purification_mass",
+        "Extensions.PurificationTransport.realize_normalized",
+        "Extensions.PurificationTransport.physical_scores_eq",
+        "Extensions.PurificationTransport.graph_entropy_assistance"
+      ]
+    },
+    "instrument-refinement": {
+      "title": "Finite matrix Kraus refinement and exact coarse density",
+      "kind": "lean",
+      "scope": "A finite family of rectangular complex Kraus matrices with a common finite output space is refined into scalar output-basis rows. Completeness holds on the full input space; for every finite ancilla and arbitrary input density, forgetting the refinement recovers the original coarse terminal density exactly. Positive normalized inputs yield positive refined states with total trace one. Outcome-dependent output padding, convexity or monotonicity of an unspecified entanglement score, and arbitrary adaptive LOCC trees are not asserted.",
+      "formal": [
+        "Extensions.InstrumentRefinement.refined_complete",
+        "Extensions.InstrumentRefinement.diagonal_block",
+        "Extensions.InstrumentRefinement.coarse_density",
+        "Extensions.InstrumentRefinement.postMatrix_positive",
+        "Extensions.InstrumentRefinement.refined_density_instrument",
+        "Extensions.InstrumentRefinement.coarse_trace"
       ]
     }
   }

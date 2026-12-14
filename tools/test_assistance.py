@@ -468,7 +468,7 @@ def atom_checks():
 
 
 def feedback_check():
-    """Quadratic witness and product contractions for the three occupied cells."""
+    """Positive witness for arbitrary purifications and complex terminal maps."""
     rng=np.random.default_rng(116318)
     def draw(rows,cols):
         return rng.standard_normal((rows,cols))+1j*rng.standard_normal((rows,cols))
@@ -481,50 +481,229 @@ def feedback_check():
         return out
     def check_le(a,b):
         check(a<=b+1e-8*max(1.,a,b),"one-sided tensor bound")
+    # Astra's negative control. A wrong transpose predicts an impossible 3/18.
+    N=np.array([[1,1j],[1,0]])/3
+    Y=np.array([[1],[-1j]])/np.sqrt(2)
+    Q=N.conj().T@N+np.eye(2)/9
+    check(np.allclose([val(N@Y,1),(Y.conj().T@Q@Y)[0,0],(Y.conj().T@Q.T@Y)[0,0]],
+                      np.array([5,7,3])/18),"transpose negative control")
     count=0
-    for r in (1,1.1,2,4,8):
-        alpha=1/(1+r)
-        for x,y in ((1.,1.),(.55,.45),(.74,.26)):
-            def mat(h):
-                return np.diag([x**-.5,y**-.5])@np.array([[h[0],h[1]],[h[2],0]])/np.sqrt(3)
-            M=mat([1.,1.,1.])
-            u=np.linalg.norm(M)**2
-            c=2*abs(np.linalg.det(M))/u
-            z=np.arccosh(1/c)
-            f=val(M,r)/u
-            # Differentiate log f with respect to z and divide by dc/dz.
-            B=f*(1-np.tanh(alpha*z)/np.tanh(z))/c
-            A=f-c*B
-            check(A>=0 and B>=-1e-12,"positive tangent")
-            def witness(h):
-                N=mat(h)
-                return A*(N.conj().T@N)+B*sum(abs(v)**2 for v in h[1:])/(6*np.sqrt(x*y))*np.eye(2)
-            rho=np.zeros((2,2,3))
-            rho[0,0,0]=rho[0,1,1]=1/np.sqrt(3*x)
-            rho[1,0,2]=1/np.sqrt(3*y)
-            Z=rho.reshape(2,-1)
-            W=A*Z.T@Z+B*np.kron(np.eye(2),np.diag([0,1,1]))/(6*np.sqrt(x*y))
-            check(abs(np.trace(W)-val(M,r))<1e-10,"witness trace")
-            for m in (1,2,3):
-                for which in range(10):
-                    hs=[draw(1,3)[0] for _ in range(m)]
-                    if which==0:
-                        hs[0]=np.array([1.,0.,0.])
-                    if which==1:
-                        hs[-1]=np.ones(3)
-                    for h in hs:
-                        C=np.kron(np.eye(2),h.reshape(1,3))
-                        check(np.allclose(C@W@C.conj().T,witness(h).T),"contraction orientation")
-                    N=tensor([mat(h) for h in hs])
-                    Q=tensor([witness(h) for h in hs])
-                    D=2**m
-                    Y=draw(D,D-which%D)
-                    T=draw(1+which%D,D)
-                    bound=np.trace(Y.conj().T@Q@Y).real
-                    check_le(val(N@Y,r),bound)
-                    check_le(val(T@N@Y,r+1),np.linalg.norm(T)**2*bound)
-                    count+=1
+    S=np.kron([[0,-1j],[1j,0]],[[0,-1j],[1j,0]])
+    inputs=[np.eye(4)[:3]/np.sqrt(3),np.sqrt(np.diag([3.,4.,1.,0.])/8),
+            np.sqrt(np.diag([1.,2.,3.,5.])/11),np.eye(4)/2]
+    for k in (1,2,4,7):
+        X=draw(k,4)
+        inputs.append(X/np.linalg.norm(X))
+    for src in inputs:
+        k=len(src)
+        Z=src.reshape(k,2,2)
+        U,s,_=np.linalg.svd(src@S@src.T)
+        D0=(U*s)@U.conj().T
+        for r in (1,1.1,2,4,8):
+            alpha=1/(1+r)
+            for x,y in ((1.,1.),(.55,.45),(.74,.26)):
+                # For random inputs also turn the filter away from the standard basis.
+                R=np.eye(2) if src is inputs[0] else np.linalg.qr(draw(2,2))[0]
+                G=R@np.diag([x**-.5,y**-.5])@R.conj().T
+                F=G@Z
+                u=np.linalg.norm(F)**2
+                c=min(1.,s.sum()/(np.sqrt(x*y)*u))
+                z=np.arccosh(1/c)
+                a=(1+np.sqrt(max(0,1-c*c)))/2
+                f=(a**alpha+(c*c/(4*a))**alpha)**(1/alpha)
+                B=f*(1-(np.tanh(alpha*z)/np.tanh(z) if z>1e-8 else alpha))/c
+                A=f-c*B
+                check(A>=0 and B>=-1e-12,"positive tangent")
+                def mat(h):
+                    return np.einsum("i,ijk->jk",h,F)
+                def witness(h):
+                    N=mat(h)
+                    return (A*(N.conj().T@N)
+                        +B*(h@D0@h.conj()).real/(2*np.sqrt(x*y))*np.eye(2))
+                W0=F.transpose(1,2,0).reshape(2,-1)
+                W=A*W0.T@W0.conj()+B*np.kron(np.eye(2),D0)/(2*np.sqrt(x*y))
+                check(abs(np.trace(W)-f*u)<1e-9*max(1,f*u),"witness trace")
+                for m in (1,2,3):
+                    for which in range(10):
+                        hs=[draw(1,k)[0] for _ in range(m)]
+                        if which==0:
+                            hs[0]=np.eye(k)[0]
+                        if which==1:
+                            hs[-1]=np.ones(k)
+                        for h in hs:
+                            C=np.kron(np.eye(2),h.reshape(1,k))
+                            check(np.allclose(C@W@C.conj().T,witness(h).T),"contraction orientation")
+                            check_le(2*abs(np.linalg.det(mat(h))),
+                                     (h@D0@h.conj()).real/np.sqrt(x*y))
+                        N=tensor([mat(h) for h in hs])
+                        Q=tensor([witness(h) for h in hs])
+                        D=2**m
+                        Y=draw(D,D-which%D)
+                        T=draw(1+which%D,D)
+                        bound=np.trace(Y.conj().T@Q@Y).real
+                        check_le(val(N@Y,r),bound)
+                        check_le(val(T@N@Y,r+1),np.linalg.norm(T)**2*bound)
+                        count+=1
     print("Feedback product checks",count)
+
+
+def qubit_basis(X):
+    """Rows of a unitary on the helper. X[s] contains amplitudes of outcome s."""
+    def defect(A):
+        (a,b),(c,d)=A
+        return np.array([a-d.conjugate(),b+c.conjugate()]).view(float)
+
+    def spin(A):
+        m=A@A.conj().T
+        return np.array([(m[0,0]-m[1,1]).real,2*m[1,0].real,2*m[1,0].imag])
+
+    def step(A):
+        n=len(A)
+        if n<2:
+            return np.eye(n)
+        T=np.stack([defect(z*M) for M in A for z in [1,1j]],axis=1)
+        if n==2:
+            r,s=(sum(spin(M) for M in B) for B in (A,A.transpose(0,2,1)))
+            nr,ns=map(np.linalg.norm,(r,s))
+            check(np.isclose(4*np.linalg.det(T),nr**2-ns**2,atol=2e-11),"real determinant")
+            if abs(nr-ns)>1.e-10:
+                M,N=A if nr>ns else A.transpose(0,2,1)
+                a,b=spin(M),spin(N)
+                total=a+b
+                L=np.stack([a-b,spin(M+N)-total,spin(M+1j*N)-total],axis=1)
+                v=np.linalg.svd((np.eye(3)-np.outer(total,total)/(total@total))@L)[2][-1]
+                x,y,z=v if v[0]>=0 else -v
+                u=np.sqrt((1+x)/2)
+                w=(y+1j*z)/(2*u)
+                return np.array([[u,w],[-w.conjugate(),u]])
+        # Real null vector of the quaternion conditions. Complete its row.
+        v=np.linalg.svd(T,full_matrices=True)[2][-1].copy().view(complex)
+        check(np.linalg.norm(defect(np.einsum("i,ijk->jk",v,A)))<1.e-8,"magic output")
+        return np.vstack([v,np.linalg.svd(v[None,:],full_matrices=True)[2][1:]])
+
+    U=np.eye(len(X),dtype=complex)
+    for k in range(len(X)-1):
+        U[k:]=step(np.einsum("ij,jxy->ixy",U[k:],X))@U[k:]
+    return U
+
+
+def bell_assistance_check():
+    """Compare the constructed projective ensemble to both marginal spectra."""
+    rng=np.random.default_rng(814338)
+    eps=2.e-8
+    sy=np.array([[0,-1j],[1j,0]])
+    flip=np.kron(sy,sy)
+    counts=[0,0,0]
+    def trial(X):
+        X=np.array(X,dtype=complex)
+        X/=np.linalg.norm(X)
+        U=qubit_basis(X)
+        Y=np.einsum("ij,jxy->ixy",U,X)
+        def rho(Q):
+            W=Q.reshape(len(Q),-1)
+            return W.T@W.conj()
+        def gap(Q):
+            return 2*np.linalg.eigvalsh(sum(M@M.conj().T for M in Q))[0]
+        r=rho(X)
+        check(np.linalg.norm(r-rho(Y))<eps and
+              np.linalg.norm(U@U.conj().T-np.eye(len(X)))<eps,"full density and unitary")
+        p,q=gap(X),gap(X.transpose(0,2,1))
+        g=np.linalg.eigvalsh(Y@Y.conj().transpose(0,2,1))
+        check(abs(min(p,q)-2*g[:,0].sum())<eps,"Bell conversion")
+        need=2 if abs(p-q)>eps else int(p<1-eps)
+        check(np.count_nonzero(g[:,1]-g[:,0]>eps)==need,"few non-Bell rows")
+        counts[need]+=1
+        other=flip@r.conj()@flip
+        check(abs(1-.5*np.linalg.norm(r-other,ord="nuc")-min(p,q))<eps,"spin distance")
+        v,W=np.linalg.eigh(r)
+        s=(W*np.sqrt(np.maximum(0,v)))@W.conj().T
+        c=np.linalg.norm(s@flip@s.conj()@flip,ord="nuc")
+        A=X.reshape(len(X),-1)
+        check(abs(np.linalg.norm(A@flip@A.T,ord="nuc")-c)<eps,"root fidelity")
+        check(min(p,q)-eps<=c<=np.sqrt(max(0,min(p,q)*(2-min(p,q))))+eps,"endpoint bounds")
+        if min(v)>1.e-6:
+            # Positive solution to Z rho Z = flip(rho), and its local factors.
+            v,W=np.linalg.eigh(s@other@s)
+            J=np.linalg.inv(s)
+            Z=J@(W*np.sqrt(np.maximum(0,v)))@W.conj().T@J
+            Z4=Z.reshape(2,2,2,2)
+            X1=np.trace(Z4,axis1=1,axis2=3)
+            X2=np.trace(Z4,axis1=0,axis2=2)
+            filt=np.kron(X1/np.sqrt(np.linalg.det(X1)),X2/np.sqrt(np.linalg.det(X2)))
+            check(np.allclose(filt,Z,atol=2.e-7) and abs(np.trace(r@filt)-c)<eps,
+                  "local determinant-one minimizer")
+    def draw(n,k):
+        return rng.standard_normal((n,k))+1j*rng.standard_normal((n,k))
+    I=np.eye(2)
+    B=np.stack([I,sy,np.array([[0,1],[1,0]]),np.diag([1,-1])])
+    for n in (1,2,3,4,7,12):
+        for j in range(25):
+            trial(draw(n,4).reshape(n,2,2))
+            U=np.linalg.qr(draw(n,n))[0]
+            Q=np.zeros((n,2,2),dtype=complex)
+            Q[:min(4,n)]=B[:min(4,n)]*draw(min(4,n),1)[:,:,None]
+            trial(np.einsum("ij,jxy->ixy",U,Q))
+            Q[0]=draw(2,2)
+            trial(np.einsum("ij,jxy->ixy",U,Q))
+    trial([[[1,0],[0,0]],[[0,0],[0,1]]])
+    trial([[[1,0],[0,0]],[[0,1],[0,0]]])
+    trial([[[1,0],[0,0]],np.zeros((2,2))])
+    print("Optimal Bell measurements by non-Bell outcome count",counts)
+
+
+def alternating_check():
+    """Every paired Bell outcome, and random contractions of the two helpers."""
+    I=np.eye(3)
+    J=[np.cross(I,i) for i in I]
+    w=np.exp(2j*np.pi/3)
+    ensemble=np.stack([np.roll(np.diag(w**(a*np.arange(3))),b,axis=1)/np.sqrt(3)
+                       for a,b in product(range(3),repeat=2)])
+    U=ensemble.reshape(9,9)
+    check(np.allclose(U@U.conj().T,np.eye(9)),"joint helper basis")
+    rng=np.random.default_rng(90264)
+    Hs=rng.normal(size=(100,3,3))+1j*rng.normal(size=(100,3,3))
+    Hs/=np.linalg.norm(Hs,axis=(1,2))[:,None,None]
+    for k,H in enumerate(np.concatenate([ensemble,Hs])):
+        M=sum(H[i,j]*np.kron(J[i],J[j]) for i,j in product(range(3),repeat=2))
+        check(abs(abs(np.linalg.det(M))-2*abs(np.linalg.det(H))**3)<1.e-11,"skew determinant")
+        z=np.linalg.svd(M,compute_uv=False)**2/4
+        check(abs(z.sum()-1)<1.e-10 and 9*z.prod()**(1/9)<=.75*4**(1/9)+1.e-10,
+              "G-concurrence bound")
+        if k<9:
+            check(np.allclose(z,np.array([4]+[1]*8)/12),"maximizing singular weights")
+    print("Alternating matrix contracts",len(ensemble)+len(Hs))
+
+
+def filtered_tie_check():
+    """A rank-three, complex tied example from the independent reading."""
+    I=np.eye(2)
+    Y=np.array([[0,-1j],[1j,0]])
+    Z=np.diag([1.,-1.])
+    X=np.array([[0.,1.],[1.,0.]])
+    def root(W):
+        w,V=np.linalg.eigh(W)
+        return (V*np.sqrt(w))@V.conj().T
+    A=root((5*I+3*Z)/4)
+    B=root((5*I+3*Y)/4)
+    P=np.stack([A@M@B.T for M in (X,Y,Z)])/np.sqrt(6)
+    weight=np.linalg.norm(P)**2
+    check(np.isclose(weight,25/16),"filtered mixture norm")
+    P/=np.sqrt(weight)
+    def bloch(R):
+        S=sum(M@M.conj().T for M in R)
+        return np.array([np.trace(W@S).real for W in (X,Y,Z)])
+    check(np.allclose(25*bloch(P),[0,4,15]) and
+          np.allclose(25*bloch(P.transpose(0,2,1)),[0,15,-4]),"Bloch sign")
+    U=qubit_basis(P)
+    V=np.einsum("ab,bij->aij",U,P)
+    s=np.linalg.svd(V,compute_uv=False)**2
+    check(min(s.sum(axis=1))>0 and np.count_nonzero(s[:,0]-s[:,1]>1.e-9)==1,
+          "rank-three projective optimum")
+    check(abs(2*s[:,1].sum()-(1-np.sqrt(241)/25))<1.e-10,"exact Bell yield")
+    w=P.reshape(3,4)
+    c=np.linalg.norm(w@np.kron(Y,Y)@w.T,ord="nuc")
+    check(abs(c-16/25)<1.e-10,"determinant endpoint")
+    print("Filtered rank-three state",2*s[:,1].sum(),c)
 
 
 def main():
@@ -534,6 +713,9 @@ def main():
     derivative_check()
     atom_checks()
     feedback_check()
+    bell_assistance_check()
+    alternating_check()
+    filtered_tie_check()
     fidelity_curve()
     pure_helper_control()
     four_site_sector()

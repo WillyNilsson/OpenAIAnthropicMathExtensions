@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 from tools import coordination as c
 
@@ -322,6 +323,165 @@ class CoordinationTests(unittest.TestCase):
             "head": c.git(self.root, "rev-parse", "HEAD").stdout.strip(), "remote_reservations": []})
         with self.assertRaisesRegex(ValueError, "Preflight is stale"):
             c.new_task(args, self.root)
+        self.assertFalse((self.root / "research/tasks/2026-12-14-new.json").exists())
+
+    def brief(self, key="2026-12-14-example", kind="ongoing"):
+        return {"schema": 1, "id": key, "task": key, "title": "A reusable physical construction",
+            "owner": "ChatGPT: test owner", "question": "Which actual conversions are possible?",
+            "summary": "The finite construction is being checked against the actual physical definitions.",
+            "result_kind": kind, "reusable": ["A construction with explicit support handling."],
+            "needs": ["Connect the finite construction to the complete operational statement."],
+            "limits": "The full adaptive operational theorem remains a separate obligation.",
+            "evidence": "The exact source and current evidence are linked for inspection.",
+            "build_scope": "This project only; separate dependency builds retain their own receipts.",
+            "source_commit": "a" * 40, "branch": "formalize/2026-12-14-example",
+            "updated_utc": "2026-12-13T23:00:00Z",
+            "sources": ["https://github.com/example/research/tree/" + "a" * 40], "connections": []}
+
+    def test_new_task_requires_its_own_summary(self):
+        self.policy.update(briefs_required=True, legacy_brief_tasks=[])
+        self.write("research/coordination.json", self.policy)
+        self.write("research/tasks/2026-12-14-example.json", self.task())
+        self.assert_rejected("own research brief")
+        task = self.task(); task["brief"] = task["id"]
+        self.write("research/tasks/2026-12-14-example.json", task)
+        self.write("research/briefs/2026-12-14-example.json", self.brief())
+        c.check(self.root)
+
+    def test_completed_task_cannot_keep_starting_summary(self):
+        self.policy.update(briefs_required=True, legacy_brief_tasks=[])
+        self.write("research/coordination.json", self.policy)
+        (self.root / "handoff.md").write_text("Actual result, limitations and evidence are recorded.")
+        task = self.task(status="completed")
+        task.update(brief=task["id"], handoff="handoff.md", evidence=["A completed source and proof audit."])
+        self.write("research/tasks/2026-12-14-example.json", task)
+        self.write("research/briefs/2026-12-14-example.json", self.brief())
+        self.assert_rejected("before handoff")
+        brief = self.brief(kind="inconclusive")
+        self.write("research/briefs/2026-12-14-example.json", brief)
+        c.check(self.root)
+        task["updated_utc"] = "2026-12-14T01:00:00Z"
+        self.write("research/tasks/2026-12-14-example.json", task)
+        self.assert_rejected("predates the task handoff")
+
+    def test_research_summary_requires_pinned_source(self):
+        self.write("research/tasks/2026-12-14-example.json", self.task())
+        brief = self.brief(); brief["sources"] = ["https://github.com/example/research/tree/main"]
+        self.write("research/briefs/2026-12-14-example.json", brief)
+        self.assert_rejected("pin its commit")
+
+    def test_hash_in_mutable_or_foreign_url_does_not_pin_a_source(self):
+        commit = "a" * 40
+        for url in ("https://github.com/example/research/tree/main?ref=" + commit,
+                    "https://example.org/blob/" + commit + "/proof.lean",
+                    "https://github.com/example/research/tree/main/" + commit,
+                    "https://user@github.com/example/research/tree/" + commit):
+            with self.subTest(url=url):
+                self.assertFalse(c.pinned_source_url(url, commit))
+        self.assertTrue(c.pinned_source_url("https://github.com/example/research/blob/" + commit + "/proof.lean", commit))
+
+    def test_suggested_connection_needs_target_and_evidence_label(self):
+        self.write("research/tasks/2026-12-14-example.json", self.task())
+        brief = self.brief()
+        brief["connections"] = [{"with": "missing-work", "status": "proved-reuse", "idea": "A proposed application of the finite construction."}]
+        self.write("research/briefs/2026-12-14-example.json", brief)
+        self.assert_rejected("no target")
+        other = self.brief(); other.update(id="other-work"); other.pop("task")
+        self.write("research/briefs/other-work.json", other)
+        brief["connections"][0].update({"with": "other-work", "status": "obvious"})
+        self.write("research/briefs/2026-12-14-example.json", brief)
+        self.assert_rejected("evidence for a suggested connection")
+        brief["connections"][0]["status"] = "hypothesis"
+        self.write("research/briefs/2026-12-14-example.json", brief)
+        data = c.check(self.root)
+        docs = c.dashboards(*data, briefs=c.validate_briefs(self.root, data[3], self.policy))
+        self.assertIn("Connection (hypothesis)", docs["docs/RESEARCH_RADAR.md"])
+        self.assertIn("full adaptive operational theorem", docs["docs/RESEARCH_RADAR.md"])
+
+    def test_research_summary_cannot_become_a_long_paper(self):
+        self.write("research/tasks/2026-12-14-example.json", self.task())
+        brief = self.brief(); brief["summary"] = "word " * 181
+        self.write("research/briefs/2026-12-14-example.json", brief)
+        self.assert_rejected("Keep the research brief short")
+
+    def test_research_summary_cannot_point_to_an_unrelated_task(self):
+        brief = self.brief()
+        self.write("research/briefs/2026-12-14-example.json", brief)
+        self.assert_rejected("unknown task")
+
+    def test_reservation_creates_starting_summary(self):
+        self.policy.update(briefs_required=True, legacy_brief_tasks=[])
+        self.write("research/coordination.json", self.policy)
+        head = self.commit()
+        self.write(".git/research-preflight.json", {"captured_utc": c.timestamp(), "fetched": True,
+            "head": head, "remote_reservations": []})
+        args = SimpleNamespace(id="2026-12-14-new", branch="formalize/2026-12-14-new",
+            owner="ChatGPT: test owner", purpose="A bounded task with a verifiable outcome.",
+            paper=["example"], claim=["main"], path=["Extensions/New.lean"],
+            acceptance=["Compile and audit the exact intended statement."])
+        path = c.new_task(args, self.root)
+        self.assertEqual(c.read_json(path)["brief"], args.id)
+        self.assertEqual(c.read_json(self.root / "research/briefs/2026-12-14-new.json")["result_kind"], "ongoing")
+        c.check(self.root)
+
+    def test_summary_requirement_cannot_be_disabled_or_grandfathered_away(self):
+        self.policy.update(briefs_required=True, legacy_brief_tasks=[])
+        self.write("research/coordination.json", self.policy)
+        base = self.commit()
+        self.policy["briefs_required"] = False
+        self.write("research/coordination.json", self.policy)
+        with self.assertRaisesRegex(ValueError, "cannot be disabled"):
+            c.check(self.root, base=base)
+        self.policy.update(briefs_required=True, legacy_brief_tasks=["2026-12-14-example"])
+        self.write("research/coordination.json", self.policy)
+        self.write("research/tasks/2026-12-14-example.json", self.task())
+        with self.assertRaisesRegex(ValueError, "cannot bypass research summaries"):
+            c.check(self.root, base=base)
+
+    def prepare_brief_creation(self):
+        self.policy.update(briefs_required=True, legacy_brief_tasks=[])
+        self.write("research/coordination.json", self.policy)
+        head = self.commit()
+        self.write(".git/research-preflight.json", {"captured_utc": c.timestamp(), "fetched": True,
+            "head": head, "remote_reservations": []})
+        return SimpleNamespace(id="2026-12-14-new", branch="formalize/2026-12-14-new",
+            owner="ChatGPT: test owner", purpose="A bounded task with a verifiable outcome.",
+            paper=["example"], claim=["main"], path=["Extensions/New.lean"],
+            acceptance=["Compile and audit the exact intended statement."])
+
+    def test_failed_brief_write_cleans_only_its_owned_partial_file(self):
+        args = self.prepare_brief_creation()
+        brief_path = self.root / "research/briefs/2026-12-14-new.json"
+        original_open = Path.open
+        class FailingWriter:
+            def __init__(self, handle): self.handle = handle
+            def __enter__(self): self.handle.__enter__(); return self
+            def write(self, text):
+                self.handle.write("{"); self.handle.flush()
+                raise OSError("Simulated interrupted brief write")
+            def __exit__(self, *exc): return self.handle.__exit__(*exc)
+        def intercepted(path, *a, **kw):
+            handle = original_open(path, *a, **kw)
+            return FailingWriter(handle) if path == brief_path and a[0] == "x" else handle
+        with mock.patch.object(Path, "open", intercepted):
+            with self.assertRaisesRegex(OSError, "interrupted brief write"):
+                c.new_task(args, self.root)
+        self.assertFalse(brief_path.exists())
+        self.assertFalse((self.root / "research/tasks/2026-12-14-new.json").exists())
+
+    def test_concurrent_brief_is_preserved_when_exclusive_open_fails(self):
+        args = self.prepare_brief_creation()
+        brief_path = self.root / "research/briefs/2026-12-14-new.json"
+        original_open = Path.open
+        def intercepted(path, *a, **kw):
+            if path == brief_path and a[0] == "x":
+                with original_open(path, "w", encoding="utf-8") as handle:
+                    handle.write("Preserve the other writer's file.")
+            return original_open(path, *a, **kw)
+        with mock.patch.object(Path, "open", intercepted):
+            with self.assertRaises(FileExistsError):
+                c.new_task(args, self.root)
+        self.assertEqual(brief_path.read_text(), "Preserve the other writer's file.")
         self.assertFalse((self.root / "research/tasks/2026-12-14-new.json").exists())
 
 

@@ -8,6 +8,7 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 
 | Purpose | Current source of truth |
 |---|---|
+| Learn what other agents are doing and what can be reused | [Shared research overview: active work, short findings, failed approaches and requests](docs/RESEARCH_RADAR.md) |
 | Find a paper and its central claims | [Portfolio and stable paper IDs](docs/PORTFOLIO.md) |
 | Choose a valuable missing proof | [Prioritized formalization queue and remaining claims](docs/FORMALIZATION.md) |
 | Start work without colliding with another thread | [Agent instructions](AGENTS.md), [contribution checklist](CONTRIBUTING.md) and [task reservations](research/tasks) |
@@ -20,6 +21,22 @@ The manuscripts below are working research editions. A newer working proof or PD
 Before a new task, run `python3 tools/coordination.py preflight --fetch`. Before a PR, run `python3 tools/coordination.py check --base <full-base-commit>` and `python3 tools/coordination.py dashboard --check`, followed by the relevant proof and release gates below. The base comparison checks publication history; a plain `check` checks the current snapshot only. Reservations are advisory records; inspect current remote work before taking over a topic.
 
 ## Current research
+
+### A Bell-pair conjecture for arbitrary helper dimension
+
+[Section 8 of the graph paper](papers/graph.pdf) proves the conjecture stated by [Pollock, Wang and Chitambar on p. 8](https://arxiv.org/pdf/2010.11431#page=8). Two recipients each hold one qubit. A helper holds any purification. The maximum probability of one perfect Bell pair is **twice the smaller of the two least marginal eigenvalues**. The helper needs just one projective measurement. The proof uses four real equations to separate a Bell outcome whenever there are at least three remaining helper dimensions.
+
+- [Lean statement in terms of actual eigenvectors](Extensions/HelperSpectrum.lean) and [full ensemble optimization](Extensions/HelperBasis.lean). A square isometry attains the bound. The comparison covers every finite pure ensemble with the same density matrix. The physical filter and the general LOCC upper bound have written proofs.
+- [Sharp count](docs/theorems.md#claim-pwc). If both marginals are maximally mixed, every positive outcome can be Bell. Equal nonzero marginal eigenvalue gaps require one exception. Unequal gaps require two. These minima can all be attained while maximizing success.
+- [Constructive checks](tools/test_assistance.py) include 453 complex-state measurements, 3,600 products in the feedback inequalities, and a negative control for the complex transpose.
+
+**Why the last dimensions matter.** Take the diagonal two-qubit distribution (3, 4, 1, 0)/8. Asking for all 2ⁿ dimensions succeeds with probability (1/4)ⁿ. Drop a fraction 1/n and the nth root of success approaches 1/2. Dropping just one dimension leaves the limit at 1/4. The general two-qubit endpoints are one minus trace distance and root fidelity between the state and its spin flip. These are written results, valid even when the helpers merge.
+
+### Entropy constraints and information fluctuations
+
+[**A sharp spectral bound for conditional information fluctuations**](research/entropy-fluctuation-rigidity/README.md) connects entropy constraints to joint information fluctuations. It proves an optimal bound in terms of the full state's logarithmic condition number, compatible-state sharpness, and quantitative stability across a distributive lattice of quantum network cuts. Its general entropy-saturation principle includes singular states; the quantitative spectral bounds require faithfulness of the relevant state.
+
+The [separate Lean project](research/entropy-fluctuation-rigidity/formal) includes its required quantum data-processing and strong-subadditivity proof sources. The [completed verification run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49184969795) rebuilt 110 project and vendored modules, recursively audited 1,197 declarations and completed a fresh kernel replay. The [claim registry](research/entropy-fluctuation-rigidity/formal/CLAIMS.json) identifies 61 principal declarations in 19 groups; the [verification record](research/entropy-fluctuation-rigidity/VERIFICATION.md) specifies their hypotheses and remaining manuscript-only scope.
 
 ### What a purifying helper can do
 
@@ -44,6 +61,14 @@ In Section 6 the same three individual density matrices occur in three experimen
 
 The [finite checks](diagnostics/graph.py) include a sparse flow solver through four copies and rational bounds of width 10⁻¹¹ on the single-copy fidelities. [Lean checks the flow separation](Extensions/EdgeLaw.lean) at all positive lengths. A further family has an unbounded additive gap in the reliable rates as the alphabet grows. Its all-cut spectra still agree. These operational statements have written proofs.
 
+### Which success curves can a quantum network produce?
+
+The last theoretical section of [Reliability of entanglement distillation with many helpers](papers/assistance.pdf) works backwards from the shape of the curve. Ask how many bits below the leading rate to target, in units of √n, to hit a given probability of success. Label that probability by the standard normal percentile Φ(t), and write Q(t) for the corresponding quantile of the shortfall.
+
+The proposed characterization in weak closure is that Q is nondecreasing and convex, with **Q(λt) ≤ λQ(t)** for all λ ≥ 1. For example, max(0, t + 1) is approximable and max(0, t − 1) is excluded. We take the limit in block length separately for each network before allowing the network to change. The theorem describes the curve at continuity points. Atoms need additional analysis.
+
+The construction realizes any positive definite covariance on a chain of m minimizing cuts with m − 1 helpers. Even for a single helper, however, some rank-one boundary data can only be approximated. The [Lean module](Extensions/Quantile.lean) checks the scalar shape criterion, pointwise closure and an arithmetic uniqueness step. The Gaussian and physical arguments are written proofs. The [finite diagnostics](diagnostics/assistance.py) exhaust all 73 nonempty closed cut families on three helpers.
+
 ### General pure states
 
 [How reliably can helpers distill Bell pairs?](papers/assistance.pdf) The direct error rate for a general pure input with several separate helpers was left as a difficulty in [Vrana’s discussion](https://arxiv.org/pdf/2507.13778#page=29). Our proposed solution keeps each physical measurement local and uses a different hypothetical truncation for each cut. At the entropy threshold, even cuts whose operators fail to commute enter a joint Gaussian limit. For two W states with separate helpers the predicted limit is **8.04%**, compared with **50%** from each individual cut. The [exact counts](diagnostics/assistance.py) check the corresponding fluctuation events. The [operator tests](tools/test_assistance.py) are optional and use NumPy. Lean checks the [matrix concentration argument](Extensions/SignTrace.lean) and [one-helper spectral tail estimate](Extensions/CutStep.lean). The operational results have written proofs.
@@ -55,6 +80,8 @@ The [many-group theorem](notes/assistance.tex) lets the number of copies per gro
 Section 12 determines what information is missing at a discontinuity with exactly one flat minimizing cut. The optimal fidelity curve recovers a conditional probability distribution. In an example of flat dimension three, rounding the demand to a whole number of Bell pairs makes the limiting fidelity oscillate across an interval.
 
 ### Joint processing and conference keys
+
+[The public certXiv version](https://certxiv.org/abs/certxiv:2612.00075/when-bell-pairs-beat-private-bits) has the same PDF as this repository. Its proof replay covers the formal results listed in the paper.
 
 [When Bell pairs beat private bits](papers/advantage.pdf) studies conference keys with three recipients and any number of trusted helpers. The proposed sharp advantage is **12/11 in the limit**. No finite graph attains it. Joint measurements can approach it even when every qubit is measured before the public discussion. The comparison allows unlimited classical interaction and collective processing within each original link.
 
@@ -128,7 +155,7 @@ The tree note gives a one-shot reduction, a joint Gaussian limit and a logarithm
 
 For a read-only numerical replay in a clean checkout run `python3 -I -S -B verify.py`. The [certXiv instructions](certxiv.json) invoke the same script. It compares all computed results with the stored record and checks the corresponding TeX tables. No network, external Python packages, model key or write access is needed.
 
-The root is a single Lean project. Both `lake build` and `lake env leanchecker` target `Extensions`. The [two optional source builds](bridges) use templates with distinct version pins. Their scripts create separate projects under `build/` and fetch the corresponding public sources. The default replay checks the portable implications. The external builds supply the hypotheses separately.
+The top-level Lake project targets `Extensions`. Both `lake build` and `lake env leanchecker` target that library. The separate [entropy-fluctuation project](research/entropy-fluctuation-rigidity/README.md) has its own workflow, toolchain pins and claim registry. The [two optional source builds](bridges) use templates with distinct version pins. Their scripts create separate projects under `build/` and fetch the corresponding public sources. The default replay checks the portable implications. The external builds supply the hypotheses separately.
 
 Use a clean Linux checkout with Git, curl, Bash, and Python 3.12.14. The workflow supplies a pinned Lean installer when needed, restores the locked Mathlib imports and rebuilds the project. It uses no third-party Python packages.
 

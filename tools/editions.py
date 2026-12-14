@@ -155,6 +155,32 @@ def composition(suite, linked):
     return data
 
 
+def compact_claims(records):
+    """Shorten repeated Markdown in the reviewer copies, preserving every type."""
+    legend = {
+        "§A": "Axioms used — Classical.choice, Quot.sound, propext",
+        "Ex.": "Extensions.",
+    }
+    # Keep fully qualified Lean names unambiguous. Generate an alias for
+    # each proof-source link. Expand in the reverse order to recover Markdown.
+    text = "\n".join(records)
+    for i,link in enumerate(sorted(set(re.findall(r"\(\.\./Extensions/[A-Za-z0-9]+\.lean\)",text)))):
+        legend[f"(§{i})"] = link
+    for alias in legend:
+        require(alias not in text, "Claim alias conflicts with a statement")
+    short=[]
+    for src in records:
+        s=src
+        for alias,full in legend.items():
+            s=s.replace(full,alias)
+        decoded=s
+        for alias,full in reversed(list(legend.items())):
+            decoded=decoded.replace(alias,full)
+        require(decoded==src, "Lossy claim conversion")
+        short.append(s)
+    return short,legend
+
+
 def packet_list(spec):
     manifest = json.loads(checked_text(ROOT/"papers/manifest.json"))
     def get(path):
@@ -196,6 +222,8 @@ def packet_list(spec):
                 "checked_examples":checks,"portable_lean_sources":modules,
                 "build_scope":"Standard portable root compiled with warning-as-error, dependency audit "
                               "and fresh kernel replay. Separate application evidence has its own source commit."}
+        if name in ("graph","assistance"):
+            data["claims"],data["claim_abbreviations"] = compact_claims(evidence)
         if item.get("astra_contribution"):
             data["adopted_astra_contributions"] = item["astra_contribution"]
         if name in ("assistance","graph"):
@@ -208,7 +236,11 @@ def packet_list(spec):
                                  record["reading_record_sha256"],35_000)
             # Bound historical context without truncating the proof or its evidence.
             starts = [m.start() for m in re.finditer(r"(?m)^## Publication reading of ",prior)]
-            if len(starts)>2:
+            if name=="graph" and "### Full reading of the first graph entropy release" in prior:
+                # The complete proof, formal sources, claims and tests have priority.
+                start=prior.index("### Full reading of the first graph entropy release")
+                prior = "Earlier decisions omitted. Full history in reviews/graph.md.\n"+prior[start:]
+            elif len(starts)>2:
                 prior = "Latest two editorial decisions only. Earlier records omitted.\n"+prior[starts[-2]:]
             data["prior_decisions"] = prior
         suite = {"entropy":"logarithms","arrays":"primes","laws":"logarithms","fields":"logarithms"}.get(name)

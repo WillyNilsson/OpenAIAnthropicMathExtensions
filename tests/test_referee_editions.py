@@ -124,6 +124,18 @@ class Editions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 e.perform(env,[("tree",unsafe)],self.fail,lambda:NOW,self.fail)
 
+    def test_lossless_proof_index(self):
+        for topic in ("graph","assistance"):
+            record=json.loads(e.packet_list(topic)[0][1]["messages"][0]["content"])
+            index=(e.ROOT/"docs/theorems.md").read_text(encoding="utf-8")
+            self.assertTrue(record["claims"])
+            for fragment in record["claims"]:
+                for k,v in record["claim_abbreviations"].items():
+                    fragment=fragment.replace(k,v)
+                self.assertIn(fragment,index)
+        with self.assertRaises(ValueError):
+            e.compact_claims(["Conflicting Ex. abbreviation"])
+
     def test_scoped_premises(self):
         packets = dict(e.packet_list("all"))
         for key,req in packets.items():

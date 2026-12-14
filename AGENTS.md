@@ -4,7 +4,7 @@ This repository contains active research and previously published results. Read 
 
 ## Start here
 
-1. Read [the portfolio](docs/PORTFOLIO.md), [the formalization queue](docs/FORMALIZATION.md), and the relevant entries in `research/registry.json`. Read the current manuscript and recent `reviews/<paper>.md`; a saved chat summary may describe an older version.
+1. Read [the shared research overview](docs/RESEARCH_RADAR.md), [the portfolio](docs/PORTFOLIO.md), [the formalization queue](docs/FORMALIZATION.md), and the relevant entries in `research/registry.json`. Read the current manuscript and recent `reviews/<paper>.md`; a saved chat summary may describe an older version.
 2. Run `python3 tools/coordination.py preflight --fetch`. Inspect the current main commit, remote branches and active reservations. Use an isolated checkout or worktree. Record the exact base commit.
 3. Reserve a bounded task in `research/tasks/` with an owner, paper/claim IDs, paths, acceptance criteria and handoff. Use `python3 tools/coordination.py new-task --help`. Reservations are advisory coordination records, not an atomic lock across chats. Check recent remote work before starting and again before publishing.
 4. Use a branch named `<role>/YYYY-MM-DD-<topic>`, where role is `research`, `formalize`, `fix`, `supervisor` or `release`. Existing branches listed in `research/coordination.json` are grandfathered. Never rename another thread's branch.
@@ -34,6 +34,16 @@ This repository contains active research and previously published results. Read 
 - Increase meaningful end-to-end coverage. Prefer a central missing dependency or operational bridge over many easy supporting lemmas. Counts of declarations or claim groups are not percentages of mathematical completeness.
 - Before upgrading status, compile the actual statements, audit axioms, replay the combined project and compare the theorem types with the manuscript. A newly formalized component does not upgrade the whole paper.
 
+## Share findings so other workstreams can use them
+
+Every new task has a short record in `research/briefs/`, created with its reservation and displayed in [the shared research overview](docs/RESEARCH_RADAR.md). Read related summaries before choosing a direction. A useful connection may come from a different paper, a negative result, or a method whose original application is unrelated to yours.
+
+Update your summary after a meaningful result, failed approach or change of direction, and before marking a task ready, handed off, completed or cancelled. Keep the main summary within 180 words. State the question, current result, exact evidence category, reusable construction or counterexample, limits, and the next question or help needed. Link exact source commits and preserve separate project/toolchain verification boundaries. Keep full proofs and logs in the corresponding source and evidence files.
+
+Record suggested connections with an explicit status: `hypothesis`, `tested`, `proved-reuse` or `refuted`. A promising analogy is a hypothesis until the actual implication is established. Explain which assumptions survive the proposed transfer, including support, operations, approximation criteria and scaling. Do not copy a proof status or theorem count from another project into this one.
+
+Publish summary updates through the task's branch/PR so other agents can discover them. Run `python3 tools/coordination.py dashboard --write`. A local summary alone is not visible to other chats. The preflight observes published reservations, and the overview records last observed sources; neither can inspect another thread's unpublished work.
+
 ## Before a PR or scientific release
 
 Follow the [contribution checklist](CONTRIBUTING.md). Run `python3 tools/coordination.py check` and regenerate/check the dashboards. Run the existing tests, diagnostics and the relevant formal/release gates. Review the diff for accidental source, metadata or PDF changes.
@@ -42,4 +52,4 @@ For a new paper, first add an admission record with the exact question, its rela
 
 Distinguish written proof, finite computation, Lean component, full formal theorem, AI review and completed independent human expert review. Record unresolved objections prominently. Never turn an AI score, a venue label or a checker's acceptance of a smaller statement into a claim of independent scientific validation.
 
-Close a task only with a precise handoff: source changes, tested statements, exact evidence, remaining gaps and ownership. Record speculative ideas and failed approaches as research notes, without representing them as established findings.
+Close a task only with a precise handoff and an updated short research summary: source changes, tested statements, exact evidence, reusable ideas, remaining gaps and ownership. Record speculative ideas and failed approaches without representing them as established findings.

@@ -257,6 +257,78 @@ def w_constant():
             "location":["1.374403850","1.374403851"]}
 
 
+def lattice_flags():
+    """Exhaust closed families on three helpers and exact flag dimensions."""
+    count=cov=0
+    words=range(8)
+    for mask in range(1,256):
+        L={i for i in words if (mask>>i)&1}
+        if any((x&y) not in L or (x|y) not in L for x in L for y in L):
+            continue
+        def b(a,j):
+            return (a>>j)&1
+        H=range(3)
+        must=[j for j in H if all(b(x,j) for x in L)]
+        out=[j for j in H if not any(b(x,j) for x in L)]
+        free=[j for j in H if j not in must+out]
+        links=[(i,j) for i in free for j in free if i!=j and
+               all(b(x,i)>=b(x,j) for x in L)]
+        def penalty(x):
+            return (sum(1-b(x,j) for j in must)+sum(b(x,j) for j in out)+
+                    sum(abs(b(x,i)-b(x,j))+b(x,j)+1-b(x,i) for i,j in links))
+        check({x for x in words if penalty(x)==len(links)}==L,"exact penalty graph")
+        reps=[j for j in free if not any(i<j and (i,j) in links and (j,i) in links
+                                        for i in free)]
+        d=1+len(reps)
+        vecs=[[1+int(i==j) for j in range(d)] for i in range(d)]
+        signs=[[s*a for a in v] for v in vecs for s in (-1,1)]
+        M=2*d
+        logs={}
+        for x in words:
+            logs[x]=[]
+            for z in signs:
+                powers=[(max(-u,0),max(u,0)) for u in z[1:]]
+                direct=M+z[0]-sum(a for a,_ in powers)
+                check(direct>=0,"integral dimensions")
+                rank=(2**direct)
+                for j,pair in zip(reps,powers):
+                    rank*=2**pair[b(x,j)]
+                check(rank==2**(M+z[0]+sum(z[i+1]*b(x,j) for i,j in enumerate(reps))),
+                      "crossing rank")
+                logs[x].append(rank.bit_length()-1-M)
+            check(sum(logs[x])==0,"unchanged mean")
+        for x,y in product(L,repeat=2):
+            def dot(v,t):
+                return v[0]+sum(v[i+1]*b(t,j) for i,j in enumerate(reps))
+            lhs=sum(a*c for a,c in zip(logs[x],logs[y]))
+            rhs=sum(dot(v,x)*dot(v,y) for v in vecs)
+            check(lhs==2*rhs,"Gram realization")
+            cov+=1
+        count+=1
+    return {"closed_families":count,"covariances":cov}
+
+
+def affine_ideals():
+    """Enumerate all ideals of three ordered groups with opposite increments."""
+    from itertools import combinations
+    slopes,shifts=(0,1,4),(2,3,1)
+    rows=0
+    for g,a,b in product(range(-3,4),repeat=3):
+        value=slopes[0]*g
+        values=[]
+        for i,k in enumerate(shifts):
+            if i:
+                value+=(slopes[i]-slopes[i-1])*g
+            w=[k*a,-k*a,k*b,-k*b]
+            for size in range(5):
+                values.extend(value+sum(t) for t in combinations(w,size))
+            value+=sum(w)
+        check(max(values)==max(c*g+k*(abs(a)+abs(b)) for c,k in zip(slopes,shifts)),
+              "affine envelope")
+        rows+=1
+    return rows
+
+
 def run():
     compare_small()
     rows=[]
@@ -264,7 +336,8 @@ def run():
         x,y=thresholds(n)
         rows.append([n,decimal(x),decimal(y)])
     return {"fluctuations":rows,"curve":w_curve(),"w_constant":w_constant(),"signs":sign_moment(),"dense":equal_coefficients(),
-            "parity":orientations(),"optimizer":w_stationary(),"pooled":pooled_checks()}
+            "parity":orientations(),"optimizer":w_stationary(),"pooled":pooled_checks(),
+            "flags":lattice_flags(),"affine":affine_ideals()}
 
 
 if __name__=="__main__":

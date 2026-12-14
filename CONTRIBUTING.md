@@ -4,13 +4,13 @@ Read [AGENTS.md](AGENTS.md) first. The aim is to improve the strongest existing 
 
 ## 1. Start a bounded task
 
-- [ ] Read the current paper, claim registry, review record and [formalization queue](docs/FORMALIZATION.md).
+- [ ] Read the [shared research overview](docs/RESEARCH_RADAR.md), current paper, claim registry, review record and [formalization queue](docs/FORMALIZATION.md). Check related workstreams for a reusable construction, known failure or active overlapping question.
 - [ ] Run `python3 tools/coordination.py preflight --fetch`; inspect current remote commits and active work.
 - [ ] Choose a distinct question or missing proof step and reserve it in `research/tasks/`. Describe the files you expect to edit and a checkable finish condition.
 - [ ] Work in an isolated branch/check-out using `<role>/YYYY-MM-DD-<topic>`. Reuse the existing paper key and namespace family.
 - [ ] If the task overlaps another branch, make a handoff or choose a disjoint step. Do not silently duplicate it.
 
-Example reservation (creates a local JSON record only):
+Example reservation (creates a local task record and starting research summary; it does not push a branch):
 
 ```sh
 python3 tools/coordination.py new-task \
@@ -65,6 +65,7 @@ The fast coordination gate checks identities, ownership records, missing work pl
 - [ ] Include a before/after statement for any corrected claim and identify affected published versions.
 - [ ] Keep source changes separate from generated artifacts where practical. Do not merge unrelated research.
 - [ ] Credit the systems that performed the work and Willy Nilsson for direction/orchestration.
+- [ ] Update the task's `research/briefs/` summary: result in at most 180 words, evidence category, reusable method, limits, next question and exact source links. Label proposed cross-project connections as hypotheses unless established. Regenerate the shared overview.
 - [ ] Mark the task ready or completed with a real handoff and evidence. Do not label a queued build as passed.
 
 ## 5. Publish a scientific edition

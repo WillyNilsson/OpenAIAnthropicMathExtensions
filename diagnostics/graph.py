@@ -126,12 +126,18 @@ def tensor_success(table,n):
                 j=j*b+d
             edges.append((i,left+j))
     check(len(edges)==size,"all tensor edges")
+    return weighted_flow([1]*left,[1]*right,[(i,j,1) for i,j in edges],left,size)
+
+
+def weighted_flow(rows,cols,edges,K,size):
+    """Integer ratio cuts. Column nodes in the edge list start at len(rows)."""
+    left,right=len(rows),len(cols)
+    check(0<K<=min(sum(rows),sum(cols)) and size>=1,"vertex caps")
     source=left+right
     sink=source+1
-    answer=Fraction(1)
+    answer=Fraction(sum(w for _,_,w in edges),size)
     while answer:
-        # In integer units a middle capacity is answer.denominator*left.
-        u,v=answer.numerator*size,answer.denominator*left
+        u,v=answer.numerator*size,answer.denominator*K
         adj=[[] for _ in range(sink+1)]
         cap=[]
         def arc(i,j,w):
@@ -139,14 +145,14 @@ def tensor_success(table,n):
             adj[i].append((j,k))
             adj[j].append((i,k+1))
             cap.extend((w,0))
-        for i in range(left):
-            arc(source,i,u)
-        for i,j in edges:
-            arc(i,j,v)
-        for j in range(left,source):
-            arc(j,sink,u)
+        for i,k in enumerate(rows):
+            arc(source,i,u*k)
+        for i,j,w in edges:
+            arc(i,j,v*w)
+        for j,k in enumerate(cols,left):
+            arc(j,sink,u*k)
         sent=0
-        while sent<left*u:
+        while sent<K*u:
             level=[-1]*(sink+1)
             level[source]=0
             queue=[source]
@@ -171,17 +177,87 @@ def tensor_success(table,n):
                             return amount
                     pos[i]+=1
                 return 0
-            while (delta:=push(source,left*u-sent)):
+            while (delta:=push(source,K*u-sent)):
                 sent+=delta
-        if sent==left*u:
+        if sent==K*u:
             return answer
-        deficit=sum(l>=0 for l in level[:left])-sum(l>=0 for l in level[left:source])
-        crossing=sum(level[i]>=0>level[j] for i,j in edges)
-        check(deficit>0 and sent==(left-deficit)*u+crossing*v,"residual cut certificate")
-        upper=Fraction(left*crossing,size*deficit)
+        deficit=K-sum(w for i,w in enumerate(rows) if level[i]<0)
+        deficit-=sum(w for j,w in enumerate(cols,left) if level[j]>=0)
+        crossing=sum(w for i,j,w in edges if level[i]>=0>level[j])
+        check(deficit>0 and sent==(K-deficit)*u+crossing*v,"residual cut certificate")
+        upper=Fraction(K*crossing,size*deficit)
         check(upper<answer,"strict demand improvement")
         answer=upper
     return answer
+
+
+def word_type_comparison(table,n,demands):
+    """Compare exact word, type and matching-support flows at arbitrary ranks."""
+    from itertools import permutations
+    from math import prod
+    d=len(table)
+    words=list(product(range(d),repeat=n))
+    D=len(words)
+    size=sum(map(sum,table))**n
+    core=set()
+    for perm in permutations(range(d)):
+        if all(table[i][j] for i,j in enumerate(perm)):
+            core.update(enumerate(perm))
+    check(all((i,i) in core for i in range(d)),"diagonal support")
+    ids={}
+    index=[]
+    for word in words:
+        kind=tuple(word.count(i) for i in range(d))
+        index.append(ids.setdefault(kind,len(ids)))
+    counts=[index.count(i) for i in range(len(ids))]
+    raw=[]
+    all_types={}
+    kept={}
+    for i,x in enumerate(words):
+        for j,y in enumerate(words):
+            w=prod(table[a][b] for a,b in zip(x,y))
+            if w:
+                raw.append((i,D+j,w))
+                key=index[i],len(ids)+index[j]
+                all_types[key]=all_types.get(key,0)+w
+                if all(e in core for e in zip(x,y)):
+                    kept[key]=kept.get(key,0)+w
+    def compressed(E,K):
+        return weighted_flow(counts,counts,[(i,j,v) for (i,j),v in E.items()],K,size)
+    total=forward=gains=0
+    for K in demands:
+        p=weighted_flow([1]*D,[1]*D,raw,K,size)
+        check(p==compressed(all_types,K),"word/type flow equality")
+        p0=compressed(kept,K)
+        check(p0<=p,"monotonicity")
+        total+=1
+        gains+=int(p0<p)
+        k=K-n*(d-1)*(D-K)
+        if k>0:
+            check(k*p<=K*compressed(kept,k),"cost of deleting forward edges")
+            forward+=1
+    return total,forward,gains
+
+
+def merged_tables():
+    out=[0,0,0]
+    def trial(t,n,ranks):
+        for i,r in enumerate(word_type_comparison(t,n,ranks)):
+            out[i]+=r
+    for a,d in product((1,2),repeat=2):
+        for b,c in product(range(3),repeat=2):
+            for n in (1,2,3):
+                trial([[a,b],[c,d]],n,range(1,2**n+1))
+    for k,bits in enumerate(product((0,1),repeat=6)):
+        it=iter(bits)
+        t=[[i+1 if i==j else next(it)*(1+(3*i+j)%5)
+            for j in range(3)] for i in range(3)]
+        for n in (1,2):
+            trial(t,n,range(1,3**n+1))
+        if k%5==0:
+            trial(t,3,[1,7,18,24,25,26,27])
+    check(out[2]>0,"the discarded entries can matter at finite rank")
+    return dict(word_and_type=out[0],positive_reduced_demand=out[1],strict_gains=out[2])
 
 
 def graph_formula(k,n):
@@ -540,9 +616,50 @@ def feedback_threshold():
     return dict(trace=str(tr),product=str(det),upper=str(L),threshold="118/125")
 
 
+def rank_boundary():
+    """Cut and filter bounds for the transition, using integer word weights."""
+    from math import prod
+    checks=blocks=0
+    for table,nmax in [(((4,3),(0,1)),8),(((3,4,0),(0,2,1),(0,0,6)),5)]:
+        d=len(table)
+        for n in range(1,nmax+1):
+            D=d**n
+            def kind(x):
+                return (sum(x),tuple(x.count(i) for i in range(d)))
+            words=sorted(product(range(d),repeat=n),key=kind)
+            def weight(x,y):
+                return prod(table[i][j] for i,j in zip(x,y))
+            z=sorted([weight(x,x) for x in words],reverse=True)
+            sizes=[]
+            start=0
+            while start<D:
+                end=start+1
+                while end<D and kind(words[end])==kind(words[start]):
+                    end+=1
+                size=end-start
+                mass=sum(weight(x,y) for x in words[start:] for y in words[:end])
+                check(mass==size*weight(words[start],words[start]) and mass>0,
+                      "isolate exactly one type of the matching")
+                sizes.append((size,mass))
+                start=end
+                blocks+=1
+            for K in range(1,D+1):
+                for L,W in sizes:
+                    if L>D-K:
+                        check(z[K-1]*(L-(D-K))<=W,"filter respects rectangle")
+                checks+=1
+            check(z[-1]==min(table[i][i] for i in range(d))**n,"last dimension")
+    # Full size and geometric means for the rational three-cell example.
+    p=Fraction(2*min(4,1),8)
+    c=Fraction(2*isqrt(4*1),8)
+    check(p==Fraction(1,4) and c==Fraction(1,2),"distinct success roots")
+    return dict(targets=checks,types=blocks,full=str(p),near=str(c))
+
+
 def run():
     return dict(capacities=entropy_checks(),scaling=scaling_test(),flows=flow_suite(),
-                replacement=auxiliary_example(),feedback=feedback_threshold(),
+                replacement=auxiliary_example(),feedback=feedback_threshold(),boundary=rank_boundary(),
+                merged=merged_tables(),
                 diagonal_qubits=rational_qubits(),pattern_gaps=spectrum_gap_checks())
 
 
