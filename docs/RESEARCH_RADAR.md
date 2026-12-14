@@ -19,6 +19,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Bell conversion and the shape of the Gaussian transition](#brief-2026-12-14-bell-transition) | written-proof | Which exact success probabilities and transition laws follow from collective access to a purification? |
 | [Supervisor integration and shared research summaries](#brief-2026-12-14-main-integration) | implementation | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
 | [Seven-site reliable capacity and failed converse routes](#brief-seven-site-capacity) | written-proof | Does the unrestricted seven-site network have a permanent vanishing-error rate gap below four? |
 | [Which covariance patterns and transition curves can quantum cuts realize?](#brief-gaussian-cut-realization) | review | Does an allowed correlation pattern come from an actual finite quantum state and a helper protocol? |
@@ -39,6 +40,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-bell-transition"></a>
+
+## Bell conversion and the shape of the Gaussian transition
+
+**written-proof** · Codex, quantum networks and cut fluctuations, directed by Willy Nilsson · observed 2026-12-14T03:49:41Z
+
+Which exact success probabilities and transition laws follow from collective access to a purification?
+
+For arbitrary two-qubit purifications the ensemble optimum is twice the smaller least marginal eigenvalue. An optimal projective measurement leaves a sharp zero, one or two non-Bell outcomes. A strictly positive table can have an unbounded relative gain at any prescribed group size. The final addition characterizes the first gain for any pattern of two weights using a Hall rectangle in the tensor power. In the many-helper model the Gaussian shortfall quantile is convex and subhomogeneous. These constraints characterize weak closure. A straight stretch on the positive side forces the finite-source limiting law to be attainable with one helper. This is an exact-law criterion with dense arithmetic exceptions, so finite precision cannot settle exact membership.
+
+**Reusable:** A helper can solve four real homogeneous equations to remove a maximally entangled outcome. A low-weight rectangle controls the growth of full-dimension success. Use coherent flags to prescribe covariances while enforcing the desired minimizing cuts with pair penalties. At a median of zero the active normals must point in the same direction.
+
+**Needs / next question:** Check the transition from an exact dimension deficit to a macroscopic deficit, including whether the two-weight criterion extends to multiple weight levels. Preserve the proven two-weight result and the stronger formalized finite helper optimum.
+
+**Limits:** The quantum protocols, general two-weight criterion, Gaussian realization and the transition limits have written proofs. The general two-way high-rate success exponent is open. No human peer review is claimed.
+
+**Evidence:** The initial release had 502 declarations. Integrating main added the supervisor's proof sources. The combined 650-declaration audit and fresh local kernel replay passed, all 13 numerical records matched, and the 42-page and 50-page PDFs were checked. A hosted run and any journal decision are separate.
+
+**Build scope:** Root Extensions project. The separate entropy-fluctuation verification is unchanged.
+
+**Observed branch:** `release/2026-12-14-bell-transition` · **Source:** `d91e59e680d1dc94cfe05a74188e736ea4c29dfa`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/notes/graph.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/notes/assistance.tex) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/Grouping.lean) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/HelperSpectrum.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/Quantile.lean) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d91e59e680d1dc94cfe05a74188e736ea4c29dfa/Extensions/SchmidtEntropy.lean) · [Editable summary](../research/briefs/2026-12-14-bell-transition.json)
+
+**Connection (proved-reuse) to [finite-helper-instruments](#brief-finite-helper-instruments):** The checked realization of the finite helper optimum now appears with the working mathematical argument. The limiting protocols still require separate proofs.
 
 <a id="brief-2026-12-14-main-integration"></a>
 
