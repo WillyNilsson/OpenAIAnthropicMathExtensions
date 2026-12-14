@@ -1815,10 +1815,13 @@ upper bound at most $N$. Then $m4^m\asymp N$.
 For any surplus sites append single qubits in
 $\ket+=\big(\ket0+\ket1\big)/\sqrt2$ as a
 continuation of the controlled-$Z$ path.
-This adds only bounded depth. The first-rail trace
-still removes all these extra gates and the diagonal
-subgroup argument is unchanged with identity on the
-extra sites. For a whole-pair cut that separates
+This adds only bounded depth. When reading
+the original coefficients, trace out the appended
+sites as well as the first rails. The joining gate
+and all gates internal to the appended path then
+act entirely on the discarded systems. The diagonal
+subgroup argument is unchanged with identity on
+the extra sites. For a whole-pair cut that separates
 path units, projection is needed only at its endpoints
 that are encoded pairs. Each new single-site endpoint
 has occupation $1/2$, so the same determinant and
@@ -2720,8 +2723,8 @@ Allow the endpoints to coincide. It suffices to
 consider walks with no internal terminal, by splitting
 at terminals. By Iwata, Yamaguchi and Yoshida
 \cite[Section 2.2 and Theorem 2]{iwata} there are
-nonnegative half-integral vertex weights $x_v$
-and half-integral packing weights $y_P$ on these
+vertex weights $x_v\in\{0,1/2,1\}$
+and packing weights $y_P\in\{0,1/2,1\}$ on these
 conflicting walks such that
 \begin{align}
   &\sum_v m_v(P)x_v\ge1\quad\text{for every conflicting walk},
@@ -2730,8 +2733,16 @@ conflicting walks such that
 \end{align}
 Here $m_v(P)$ counts occurrences, including the
 endpoints. We apply the cited theorem only to
-permutation constraints, taking its size parameter
-large enough since unit vertex weights give a cover.
+permutation constraints. Every such walk starting
+at a terminal transports a unique label, so it
+is implicational in the terminology of the paper.
+The conflict test in its Section 2.3 can be
+implemented just by composing the finite
+permutations and checking the endpoint. Use
+size parameter $2|V|$ in that paper's Theorem 2
+since unit vertex weights give a cover of size
+$|V|$. See also its explicit occurrence convention
+in the introductory packing formulation.
 In the cited formulation weights apply to the
 entire vertex set, terminals included. The definition
 of a conflicting walk does not require distinct
@@ -3097,9 +3108,26 @@ of Lemma~\ref{cutgraph}. This argument applies
 term by term in the coordinate expansion and
 through the bounded number of stages of that lemma.
 
+More explicitly, suppose a monomial at one stage
+uses datum $i$ at most $d_i$ times, and the
+replacement of a degree-$d_i$ product uses
+earlier datum $j$ at most $C d_i m_{ij}$ times.
+Here $m_{ij}$ counts occurrences on the defining
+paths, or a single local incidence. The new
+maximum degree is bounded by
+\[
+  \max_j \sum_i C d_i m_{ij}
+           \le C(\max_i d_i)\max_j\sum_i m_{ij}.
+\]
+The column sums are bounded in each of the
+fixed number of stages above. In the routing
+step one adds at most three traversals per tree
+edge for the tour and odd-site pairing. This
+recurrence gives $O(k)$ throughout.
+
 All remaining expressions are polynomials in the
-original patch entries of degree $O(k)$ per patch:
-each original patch supplied boundedly many
+original patch entries of degree $O(k)$ per patch.
+Each original patch supplied boundedly many
 transports and local data, and each occurs only
 $O(k)$ times in any term. The result is invariant
 on both orbits, with common coefficients by the
@@ -3486,8 +3514,12 @@ Pauli snapshots of the whole system and estimate
 each patch's complex entries in pole bases
 obtained from the one-site Pauli estimates.
 Use one common pole and one transverse convention
-per site, with an arbitrary choice on a failed
-estimate. No knowledge of the actual basis is used
+per site. Choose the pole and transverse fallback
+deterministically from that site's own data, using
+a fixed transverse chart at a zero pole estimate.
+Give any zero estimated entry a fixed phase in the
+chosen chart. These conventions use only the data
+of the patch in question. No knowledge of the actual basis is used
 in computing the estimated list.
 
 Conditional on fixed true rotations, the estimated
@@ -4635,7 +4667,12 @@ multiplicity and reconstruction lemmas, the
 azimuth count and the question answered in
 Section~\ref{torsion}. The external walk theorem
 was checked against the paper by ChatGPT/Codex.
-Neither model reading covers the full final note. The results are proposed written
+A separate GPT-6.3 Astra reading of the
+public 49-page checkpoint prompted the explicit
+discard of padding sites, local estimation fallbacks
+and the substitution count above. It assumed the
+quoted external theorems. No model reading covers
+the full final version. The results are proposed written
 arguments with finite checks. Expert review,
 priority and full formal verification remain open.
 

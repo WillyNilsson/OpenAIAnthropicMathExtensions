@@ -2,10 +2,10 @@
 
 | Question | Written argument | Replay |
 |---|---|---|
-| Can changing the observed sites recover a hidden message, and what memory does the experiment require? | [Copies, missing qubits and changing frames](access.pdf) · 50 pages · [TeX](access.tex) | [Exact checks](access_check.py) · [Scope](access-admission.json) |
-| How many copies are needed to distinguish two known shallow quantum circuits under hidden local frames? | [Hidden phases in shallow quantum circuits](shallow.pdf) · 49 pages · [TeX](shallow.tex) | [Exact checks](shallow_check.py) · [Scope](shallow-admission.json) |
+| Can changing the observed sites recover a hidden message, and what memory does the experiment require? | [Copies, missing qubits and changing frames](access.pdf) · 55 pages · [TeX](access.tex) | [Exact checks](access_check.py) · [Scope](access-admission.json) |
+| How many copies are needed to distinguish two known shallow quantum circuits under hidden local frames? | [Hidden phases in shallow quantum circuits](shallow.pdf) · 50 pages · [TeX](shallow.tex) | [Exact checks](shallow_check.py) · [Scope](shallow-admission.json) |
 | Can learning a hidden phase predict what it costs to store the source? | [Blind compression at the entropy boundary](boundary.pdf) · 48 pages · [TeX](boundary.tex) | [Exact checks](boundary_check.py) · [Scope](boundary-admission.json) |
-| When does a hidden phase become readable, and what must be stored? | [Hidden phases and quantum memory](frames.pdf) · 46 pages · [TeX](frames.tex) | [Exact checks](frames_check.py) · [Scope](frames-admission.json) |
+| When does a hidden phase become readable, and what must be stored? | [Hidden phases and quantum memory](frames.pdf) · 55 pages · [TeX](frames.tex) | [Exact checks](frames_check.py) · [Scope](frames-admission.json) |
 | What does it cost to retain a whole sample at a given accuracy? | [Quantum and classical memory for identical copies](memory.pdf) · 49 pages · [TeX](memory.tex) | [Exact checks](memory_check.py) · [Scope](memory-admission.json) |
 | When can a classical record replace the observation? | [When does a classical record suffice?](limit.pdf) · 39 pages · [TeX](limit.tex) | [Exact checks](limit_check.py) · [Scope](limit-admission.json) |
 
@@ -21,17 +21,27 @@ For the specified family there are $m$ ordinary words, with $m$ of order $N\ln N
 
 $$
 H=m\,H_{\rm nats}\big(\mathrm{Poisson}(3k/(4m))\big),\qquad
-J=\tfrac N2\ln(3\pi e k/8).
+J=\tfrac N2\ln(3\pi e k/8)-N^2/(4m).
 $$
 
 | Position | How much can be read? | What must a blind memory retain? |
 |---|---|---|
-| $H-J\le-\delta N$ | Even the two orthogonal inputs give asymptotically identical observations. | One fixed reconstructed state suffices. |
-| $H-J\ge\delta N$ | An appropriate code carries $H-J+o(N)$ nats with vanishing error. | The quantum register needs log dimension $H-J+o(N)$ even if classical storage is free. The two registers together need log dimension $H+o(N)$. |
+| $H-J\le-\delta N/\ln N$ | Even the two orthogonal inputs give asymptotically identical observations. | One fixed reconstructed state suffices. |
+| $H-J\ge\delta N/\ln N$ | An appropriate code carries $H-J+o(N/\ln N)$ nats with vanishing error. | The quantum register needs log dimension $H-J+o(N/\ln N)$ even if classical storage is free. The two registers together need log dimension $H+o(N/\ln N)$. |
 
-Here $\delta$ is any fixed positive constant. The total storage law in the smaller window $\lvert H-J\rvert=o(N)$ is open. The memory has to restore the state averaged over the unknown bases for **every** phase list. It does not have to restore a purification. Once a particular classical message has been decoded, it can of course be stored classically.
+Here $\delta$ is any fixed positive constant. The total storage law in the smaller window $\lvert H-J\rvert=o(N/\ln N)$ is open. The memory has to restore the state averaged over the unknown bases for **every** phase list. It does not have to restore a purification. Once a particular classical message has been decoded, it can of course be stored classically.
 
-The extra $J$ comes from the record of how many ones occurred at each physical site. This record has the same distribution for every message. The proof shows that a successful decoder must still reproduce a compatible record. The most important checks are the [same-sample recovery of the diagonal phase experiment](access.pdf#page=38), the [conditional histogram estimate](access.pdf#page=40) and the [two separate dimension bounds](access.pdf#page=46). In particular, check the use of several conditionally independent histograms as their number grows slowly with $N$. The full-access argument uses a different experiment from the independent-label source coding in [boundary.pdf](boundary.pdf).
+The extra $J$ comes from the record of how many ones occurred at each physical site. This record has the same distribution for every message. The proof shows that a successful decoder must still reproduce a compatible record. The most important checks are the [same-sample recovery of the diagonal phase experiment](access.pdf#page=38), the [conditional histogram estimate](access.pdf#page=40) and the [two separate dimension bounds](access.pdf#page=51). In particular, check the use of several conditionally independent histograms as their number grows slowly with $N$. The full-access argument uses a different experiment from the independent-label source coding in [boundary.pdf](boundary.pdf).
+
+The [previous checkpoint](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/cdafe2669a5ae0cdd17194f0d19ae9c12a22aa11/research/quantum-memory/access.pdf#page=37) used order $N$ margins. An Astra reading suggested averaging the empirical covariance fluctuations. The revised argument also tests a second quadratic statistic of the word matrix. This yields the $-N^2/(4m)$ term in $J$. Check [the residual projection and the perturbed Fourier integral](access.pdf#page=43) independently. The [finer decision location](access.pdf#page=38) uses an implicit root. The coarser explicit expansion alone cannot give that precision.
+
+## Every binary comparison can agree while total storage changes
+
+[Theorem 20 in the phase note](frames.pdf#page=44) uses $n$ product qubits and a visible random flag. It gives two experiments with $2n+1$ possible labels. Any two-label experiment can be simulated perfectly by the other. On any list of $r=o(n)$ alternatives, simulation error vanishes uniformly in the length of the product words offered as alternatives.
+
+For a fixed number $k$ of independent repetitions of the same unknown label, one design can be stored in $O_k(\log n)$ total bits. The other needs $n$ times the bit entropy of a fair binomial count of $k$ tosses, up to $o(n)$. This gives $n+o(n)$ bits at one copy and $1.5n+o(n)$ at two copies. Yet on **any sequence of copy counts tending to infinity**, decoding the label and storing just that classical label suffices for asymptotically faithful recovery. This last assertion uses a vanishing-error limit. Exact recovery has a different cost.
+
+[Proposition 21](frames.pdf#page=46) reduces an optimal phase simulation to a classical comparison with mixtures of translations. [Theorem 24 and Corollary 25](frames.pdf#page=50) show how conditional means of sign counts govern asymptotic simulation, including a realization of convex order while binary comparisons remain perfectly interchangeable. The flag in this model is supplied explicitly. It differs from the unknown physical axes in the binary word construction.
 
 ## How access, copies and time trade off
 
@@ -48,16 +58,16 @@ The [finite controls](access_check.py) include a fresh contraction of the indepe
 [Theorem 1](shallow.pdf#page=2) and [Theorem 16](shallow.pdf#page=26) consider two known bounded-depth circuits with bounded gate arity, constant separation under all choices of local bases and fixed positive depolarizing retention. The worst first order is $\Theta(\sqrt{N/\ln N})$ and the worst reliable decision cost is $\Theta(N)$. Both can be attained by the same orthogonal pair with matching spectra on every subsystem and a uniform entanglement gap on every nontrivial pure cut.
 
 - A [fixed-gate construction on a line](shallow.pdf#page=6) has $6m+3$ qubits per chain. A three-by-three record and adjacent weights force count changes of $3,6,12,\ldots$. The first distinction requires exactly $K=3\cdot2^{m-1}$ copies. The [oriented permutation](shallow.pdf#page=9) has signal magnitude $\lambda^{4K+1}6^{3-2K}$. One chain needs order $K^2$ copies for fixed confidence and its two orbits approach one another. Linking $K^2$ chains gives fixed separation and decision cost of order $N/(\ln N)^2$.
-- The [linear example](shallow.pdf#page=15) uses one sparse binary code, a spreading map and size-dependent amplitudes. The [weighted binary formula](shallow.pdf#page=17) controls the continuous angular optimization. With a fixed finite gate and input alphabet and nonzero site polarizations, the [sharp worst decision order](shallow.pdf#page=36) is $N/\ln N$ for unrestricted wiring.
-- [Two layers](shallow.pdf#page=39) of fixed but potentially large arity suffice. [One disjoint layer](shallow.pdf#page=42) has a power saving at each fixed arity. With two-qubit gates the [one-layer worst order](shallow.pdf#page=43) at fixed separation is $\sqrt N$.
+- The [linear example](shallow.pdf#page=15) uses one sparse binary code, a spreading map and size-dependent amplitudes. The [weighted binary formula](shallow.pdf#page=17) controls the continuous angular optimization. With a fixed finite gate and input alphabet and nonzero site polarizations, the [sharp worst decision order](shallow.pdf#page=37) is $N/\ln N$ for unrestricted wiring.
+- [Two layers](shallow.pdf#page=39) of fixed but potentially large arity suffice. [One disjoint layer](shallow.pdf#page=42) has a power saving at each fixed arity. With two-qubit gates the [one-layer worst order](shallow.pdf#page=44) at fixed separation is $\sqrt N$.
 - The first-order upper bound uses a [reverse Minkowski estimate](shallow.pdf#page=20), [rotation transports](shallow.pdf#page=26) and a half-integral packing of conflicting walks. The separate [phase-list theorem](shallow.pdf#page=34) shows that a lattice covering radius governs the worst cost of resolving finite choices. A Walsh transform gives an obstruction even when unit-size vectors generate the continuous relations.
-- [Learning an unknown state](shallow.pdf#page=45) has a different cost from deciding between two known circuits. The [local comparison lemma](shallow.pdf#page=3) enters both problems.
+- [Learning an unknown state](shallow.pdf#page=46) has a different cost from deciding between two known circuits. The [local comparison lemma](shallow.pdf#page=3) enters both problems.
 
 The [shallow replay](shallow_check.py) checks 66,660 supported words, every cut of a 15-qubit example, 12 direct noisy permutation contractions and 10,935 signed graph cases among its finite controls. [Theorem 5](shallow.pdf#page=6) on the first distinguishing permutation and [Lemma 20](shallow.pdf#page=34) on parity and the covering radius are self-contained formalization targets.
 
 ## Reading history
 
-Astra’s [phase and boundary reading](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3a8bbff0b78369b7c921101bb18e40f25fb99369) concerned an earlier revision. It prompted a correction to the scope of the block-matrix tests and a clarification of the classical data in the list code. Fable's focused readings of the later research suggested removing a second code, the continuous-to-binary comparison, a question about finite phase choices and the use of Dicke shifts between symmetric weight vectors. The returned rotation critique was partial. No model reading is an independent review of all six manuscripts.
+Astra’s [phase and boundary reading](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3a8bbff0b78369b7c921101bb18e40f25fb99369) concerned an earlier revision. It prompted a correction to the scope of the block-matrix tests and a clarification of the classical data in the list code. Fable's focused readings of the later research suggested removing a second code, the continuous-to-binary comparison, a question about finite phase choices and the use of Dicke shifts between symmetric weight vectors. The returned rotation critique was partial. Astra subsequently read selected claims on the [first six-note checkpoint](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3583012cdf82fc91d53cde40a3d67d15aace581b). We made the preliminary pole condition explicit in the ring measurement estimates, corrected the discard of appended qubits in the shallow preparation proof, and made both the fallback choices and the path degree count explicit. The new sign-count comparison and the finer occupancy correction extend beyond those readings. No model reading covers all six manuscripts.
 
 ## A phase one can learn without learning the cost of storage
 

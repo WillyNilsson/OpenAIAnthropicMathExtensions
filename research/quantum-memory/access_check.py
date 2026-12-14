@@ -611,6 +611,54 @@ def test_fiber_count():
     print(f"Integer fibers: {checks} complete bounded lists and simultaneous translation bounds.")
 
 
+def test_projected_charges():
+    # Directly average the typical quadratic statistic before centering
+    # over every small sign matrix, without using asymptotic normality.
+    checked = 0
+    for N,m in ((2,3),(3,3),(3,4),(4,3)):
+        for y in (tuple((-1)**i for i in range(m)),tuple(i%3-1 for i in range(m))):
+            total = frob = 0
+            for z in product((-1,1),repeat=N*m):
+                A = [z[i*m:(i+1)*m] for i in range(N)]
+                Z = [sum(a*b for a,b in zip(row,y)) for row in A]
+                for i,j in permutations(range(N),2):
+                    g = sum(a*b for a,b in zip(A[i],A[j]))
+                    total += Z[i]*Z[j]*g
+                    frob += g*g
+                checked += 1
+            check(Q(total,2**(N*m)*m*m)==Q(N*(N-1)*sum(v*v for v in y),m*m))
+            check(Q(frob,2**(N*m)*m*m)==Q(N*(N-1),m))
+    print(f"Charge geometry: {checked} signed matrix and direction pairs with both quadratic averages.")
+
+
+def test_refined_exponent():
+    # Differentiate the two determinants by the exact permutation
+    # expansion. Check the net second-order contribution after the
+    # orthogonal-residual and covariance corrections.
+    def det_slope(E):
+        n = len(E)
+        result = 0
+        for perm in permutations(range(n)):
+            parity = (-1)**sum(perm[i]>perm[j] for i,j in combinations(range(n),2))
+            constant,linear = 1,0
+            for i,j in enumerate(perm):
+                constant,linear = constant*int(i==j),linear*int(i==j)+constant*E[i][j]
+            result += parity*linear
+        return result
+    count = 0
+    for s in range(2,7):
+        r = s-1
+        check(-Q(r*r,4)+Q(comb(s,2),2)==Q(r,4))
+        for a,b in combinations_with_replacement(range(s+1),2):
+            D = [[int((i,j) in ((a,b),(b,a))) for j in range(s+1)] for i in range(s+1)]
+            L = [(1,)+(0,)*s,(0,)+(1,)*s]
+            T = [[-x for x in row] for row in mm(mm(L,D),list(zip(*L)))]
+            derivative = -Q(det_slope(D)+det_slope(T),2)
+            check(derivative==int(1<=a<b),s,a,b,derivative)
+            count += 1
+    print(f"Refined threshold: {count} determinant derivatives and five fluctuation cancellations.")
+
+
 if __name__ == "__main__":
     test_ring()
     test_charge()
@@ -631,3 +679,5 @@ if __name__ == "__main__":
     test_hidden_clock()
     test_dicke_shift()
     test_fiber_count()
+    test_projected_charges()
+    test_refined_exponent()

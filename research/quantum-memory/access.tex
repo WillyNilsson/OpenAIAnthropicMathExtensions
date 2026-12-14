@@ -153,9 +153,10 @@ transition. Above it the logarithm of the number
 of reliably readable messages matches the quantum
 memory needed to preserve the entire phase family
 with free classical storage. The total logarithmic
-memory cost exceeds this by $\tfrac N2\ln(3\pi e k/8)$
-up to $o(N)$ for $k$ preparations in the stated
-range. Below it even a fixed output state suffices.
+memory cost exceeds this by
+$\tfrac N2\ln(3\pi e k/8)-N^2/(4m)$ up to
+$o(N/\ln N)$, for $k$ preparations and $m$
+ordinary words in the stated range. Below it even a fixed output state suffices.
 \end{abstract}
 
 \section{What the observer receives}\label{intro}
@@ -729,6 +730,8 @@ one-copy estimates after multiplying by $N/\lambda^4$
 or $N/\lambda^2$. Its mean is $R$ up to \eqref{tilt}.
 
 \begin{lemma}[A uniform moment estimate]\label{ringmom}
+Condition on the estimated axes satisfying the
+stated angular bound $\delta$, and use fresh copies.
 For every deterministic coefficient matrix $H$ with
 $\sum |H_{ij}|^2=1$ and $p=2,3$,
 \begin{equation}\label{ringeq}
@@ -1306,7 +1309,7 @@ to many messages encoded in the word phases, with
 a strong converse at the rate in \eqref{rateformula}.
 At full access Theorem~\ref{store} also identifies a
 memory threshold and Corollary~\ref{decisionlocation}
-locates the decision cost to additive $o(N)$.
+locates the decision cost to additive $o(N/\ln N)$.
 The statements will hold with probability tending
 to one over the random construction for each fixed
 accuracy in the estimates of exponents. A deterministic
@@ -3477,94 +3480,113 @@ the analogous bounds with largest block dimension
 and total dimension.
 
 Suppose $k/m$ stays in a fixed compact subinterval
-of $(0,\infty)$. Define
+of $(0,\infty)$. Put $R=\ln N$ in this section and
+$\Xi_N=N/R$. Define
 \begin{equation}\label{entropies}
  \begin{split}
  \mu&=3k/(4m),\qquad \mathcal H(a)=
                        H\big(\mathrm{Poisson}(3a/4)\big),\\
  H_m&=m\mathcal H(k/m),\qquad
- B_N=H_m-J_N,\qquad
- J_N=\frac N2\ln\left(\frac{3\pi e k}{8}\right).
+ J_N^{(0)}=\frac N2\ln\left(\frac{3\pi e k}{8}\right),\\
+ J_N&=J_N^{(0)}-\frac{N^2}{4m},\qquad
+ B_N=H_m-J_N .
  \end{split}
 \end{equation}
 All entropies here are in nats.
-In particular $J_N/m\to1/(2C_*)$.
+In particular $J_N/m\to1/(2C_*)$. The correction in
+$J_N$ is of order $\Xi_N$. We include it because
+the sensed occupation sums are correlated for
+a given word matrix.
 
 \begin{theorem}[Readable information and blind storage]\label{store}
 The binary word supports can be chosen as in the
 preceding results with the following simultaneous
 properties. Let $\delta>0$ be fixed.
 \begin{enumerate}
-\item If $B_N\le-\delta N$, every phase list gives
+\item If $B_N\le-\delta\Xi_N$, every phase list gives
 the same output up to uniformly vanishing trace
 distance. A fixed state suffices for recovery.
-\item If $B_N\ge\delta N$, the two orthogonal
+\item If $B_N\ge\delta\Xi_N$, the two orthogonal
 conjugates of \eqref{wordstate} can be distinguished
 with error tending to zero. For general phase
 codes the optimal log message size is
-$B_N+o(N)$. Here $\ln M\le B_N-\epsilon N$
+$B_N+o(\Xi_N)$. In detail, $\ln M\le B_N-\epsilon\Xi_N$
 is achievable with vanishing maximal error for
 any fixed $\epsilon>0$, whereas
-$\ln M\ge B_N+\epsilon N$ forces average success
+$\ln M\ge B_N+\epsilon\Xi_N$ forces average success
 on uniform messages to tend to zero.
 \item In the same positive range the two storage
-requirements, up to $o(N)$ additive terms, are
+requirements, up to $o(\Xi_N)$ additive terms, are
 \begin{equation}\label{memoryregion}
              \ln D\ge B_N,\qquad
              \ln(D L_{\rm cl})\ge H_m .
 \end{equation}
-Violating either inequality by $\epsilon N$ for
+Violating either inequality by $\epsilon\Xi_N$ for
 fixed $\epsilon>0$ forces trace error tending to
 one even on average under uniform independent
-phases. One can attain $\ln D=B_N+o(N)$ and
-$\ln L_{\rm cl}=J_N+o(N)$ with vanishing uniform
+phases. One can attain $\ln D=B_N+o(\Xi_N)$ and
+$\ln L_{\rm cl}=J_N+o(\Xi_N)$ with vanishing uniform
 error. Any part of the classical register can
 instead be stored in quantum dimension.
 \end{enumerate}
 \end{theorem}
 
-In words, above the transition the amount that
-can be read in a suitable code equals the mandatory
-quantum part of the memory for the whole family,
-to the stated precision in natural log units.
-There is an additional total memory requirement
-of $J_N$. It comes from information that carries
-no message by itself. Below the transition even
-this extra requirement disappears. We leave
-the fine window $|B_N|=o(N)$ open for total
-memory. The proof gives the upper bounds
-$\ln D\le[B_N]_++o(N)$ and
-$\ln L_{\rm cl}\le J_N+o(N)$ there.
+Above the transition, the amount that can be read
+in a suitable code equals the mandatory quantum
+part of the memory for the whole family, to the
+stated precision. There is an additional total
+memory requirement of $J_N$. It comes from information
+that carries no message by itself. Below the
+transition even this extra requirement disappears.
+We leave the narrower window $|B_N|=o(\Xi_N)$
+open for total memory. The proof gives the upper
+bounds $\ln D\le[B_N]_++o(\Xi_N)$ and
+$\ln L_{\rm cl}\le J_N+o(\Xi_N)$ there.
 
 \begin{corollary}[Location for any fixed confidence]\label{decisionlocation}
 Let $a_*>0$ solve $\mathcal H(a_*)=1/(2C_*)$.
-For the conjugate pair with full access,
-\begin{equation}\label{secondorder}
-     k_{\rm dec}=a_* m+
-         \frac{N}{2\mathcal H'(a_*)}
+Let $k_0$ be the real solution of $H_m=J_N^{(0)}$
+near $a_*m$, with the word count $m$ held fixed
+while $k$ varies. For the conjugate pair with full
+access,
+\begin{align}
+  k_{\rm dec}&=k_0-\frac{N^2}{4m\mathcal H'(a_*)}
+                                  +o(N/\ln N),\label{corrected}\\
+  k_0&=a_* m+\frac{N}{2\mathcal H'(a_*)}
            \left(\ln\ln N+\ln(3\pi e C_* a_*/8)\right)
-                +o(N).
-\end{equation}
+                +o(N).\label{secondorder}
+\end{align}
+The second line is a coarser expansion. Use the
+implicit $k_0$ in the first line at the finer scale.
 \end{corollary}
 
 \begin{proof}
 The Poisson entropy $h(t)$ is smooth for $t>0$
-by the exponential tails on compact parameter
-intervals. Its derivative is
-$\E\ln((Y+1)/t)>0$ for $Y$ Poisson of mean $t$.
-Differentiate $t-t\ln t+\E\ln(Y!)$ for the
-formula. Positivity follows by Jensen from
-$\E[t/(Y+1)]=1-e^{-t}$. The entropy tends to
-zero at zero and grows unboundedly by the
-vanishing maximum atom as $t$ increases.
-The solution is unique. Substitute the displayed
-sample size without its remainder into \eqref{entropies}.
-The linear Taylor term cancels the correction
-in $J_N$, with remaining quadratic error
-$O(N(\ln\ln N)^2/\ln N)=o(N)$. Add or subtract
-any fixed positive multiple of $N$. Theorem~\ref{store}
-places these two budgets on opposite sides for
-large $N$. Monotonicity proves \eqref{secondorder}.
+by exponential tails on compact parameter intervals.
+Its derivative is $\E\ln((Y+1)/t)>0$ for $Y$
+Poisson of mean $t$. Differentiate
+$t-t\ln t+\E\ln(Y!)$ for the formula. Positivity
+follows by Jensen from $\E[t/(Y+1)]=1-e^{-t}$.
+The entropy tends to zero at zero and grows
+unboundedly by the vanishing maximum atom as $t$
+increases. The solution $a_*$ is unique.
+For $k/m$ near $a_*$ the derivative of
+$H_m-J_N^{(0)}$ is
+$\mathcal H'(k/m)-N/(2k)$, bounded below by
+a positive constant. Its opposite signs on
+the two sides at fixed small offsets in $k/m$
+give existence of the stated root. Substitution
+of the expression in \eqref{secondorder} without
+the remainder gives residual
+$O(N(\ln\ln N)^2/\ln N)=o(N)$ by Taylor expansion.
+For \eqref{corrected} the derivative tends to
+$\mathcal H'(a_*)$ on the relevant $O(N/\ln N)$
+neighborhood of $k_0$. Shift by the indicated
+correction and then add or subtract any fixed
+positive multiple of $N/\ln N$, rounding to
+integer budgets. Theorem~\ref{store} places these
+on opposite sides for large $N$. Monotonicity
+proves \eqref{corrected}.
 \end{proof}
 
 We prove the theorem in four steps. First we show
@@ -3751,7 +3773,7 @@ The following estimates are stated in detail
 because counting all possible histograms, or
 bounding only the number of likely occupation
 tuples, would not prove the memory lower bounds.
-Write $w=\ln\ln N$ and $a_N=N/w^2$ throughout
+Write $w=\ln\ln N$ and $a_N=N/(R w^2)$ throughout
 this part.
 
 \begin{lemma}[Typical conditional lists]\label{typlists}
@@ -3759,14 +3781,14 @@ For the random word matrix, with high probability
 there are retained histograms $\mathcal T$ of
 mass $1-o(1)$ with the following properties.
 \begin{enumerate}
-\item On the list, $-\ln q(n)=H_m+O(N/w^{20})$
-and $|n_0-k/4|\le N/w^{20}$.
-At most $\exp(J_N+o(N))$ sectors occur and
-$P(u)\ge\exp(-J_N-o(N))$ in each.
+\item On the list, $-\ln q(n)=H_m+O(N/R^{10})$
+and $|n_0-k/4|\le N/R^{10}$.
+At most $\exp(J_N+o(\Xi_N))$ sectors occur and
+$P(u)\ge\exp(-J_N-o(\Xi_N))$ in each.
 \item In every sector at most
-$\exp([B_N]_++o(N))$ histograms are retained.
-If $B_N\le-\delta N$, at most one is retained.
-\item Suppose $B_N\ge\delta N$. Let
+$\exp([B_N]_++o(\Xi_N))$ histograms are retained.
+If $B_N\le-\delta\Xi_N$, at most one is retained.
+\item Suppose $B_N\ge\delta\Xi_N$. Let
 $p_u(n)=q(n)/P(u)$ for $n\in\mathcal T$ with
 $Xn=u$, zero otherwise. Then in every retained
 sector
@@ -3801,213 +3823,590 @@ and also
 \begin{equation}\label{singletyp}
  \max_{j>0} n_j\le\ln^2 m,\quad
  \left|\frac1m\sum_{j>0}(n_j-\mu)^2-\mu\right|
-       \le w^{-30},\quad
- \frac1m\sum_{j>0}n_j^2\mathbf 1_{\{n_j>w^2\}}\le w^{-40}.
+       \le R^{-10},\quad
+ \frac1m\sum_{j>0}n_j^2\mathbf 1_{\{n_j>w^2\}}\le R^{-12}.
 \end{equation}
 All these constraints hold with probability $1-o(1)$.
 Before conditioning, the sum of the ordinary
 negative log probabilities has mean $H_m$ and
 variance $O(m)$, and the zero-label negative log
-probability on $0\le n_0\le k$ exceeds $N/(4w^{20})$
-with probability at most $(k+1)e^{-N/(4w^{20})}$.
+probability on $0\le n_0\le k$ exceeds $N/(4R^{10})$
+with probability at most $(k+1)e^{-N/(4R^{10})}$.
 The log conditioning cost is $O(\ln k)$.
 Chebyshev for the ordinary sum and the count of
 the zero label suffices since
-$\sqrt{k}\,m w^{40}/N^2=o(1)$.
+$\sqrt{k}\,m R^{20}/N^2=o(1)$.
 The same reasoning applies to the empirical second
 moments with uniformly bounded fourth moments.
 The Poisson mean of the tail in the last expression
-is smaller than every inverse power of $w$.
+is smaller than every inverse power of $R$.
 The maximum bound follows by the Poisson tail
 and a union bound.
 
-For such $n$, put
+\paragraph{Two quadratic constraints on physical charges.}
+Write $A_{ij}=2X_{ij}-1$ for the signs of the word
+matrix in this section and $G=AA^{\mathsf T}/m$.
+Let $P$ denote the orthogonal projection off the
+all-ones direction on $\rr^N$. Put
 \[
-  Z_i(n)=\frac{\sum_{j>0}(2X_{ij}-1)(n_j-\mu)}
-                   {\sqrt{m\mu}},\qquad
-  \bar Z=N^{-1}\sum_{i=1}^N Z_i .
+  y_j=(n_j-\mu)/\sqrt\mu\quad(j>0),\qquad
+  Z=A y/\sqrt m,\qquad z=PZ .
 \]
-Require also
+For our typicality test impose
 \begin{equation}\label{variance}
-         \left|N^{-1}\sum_i(Z_i-\bar Z)^2-1\right|
-                                      \le w^{-20}.
+ \begin{split}
+   &\|Z\|_\infty\le\ln^2 m,\qquad
+        \|A\mathbf1/\sqrt m\|_\infty\le\ln^2 m,\\
+   &\big|\|z\|^2-N\big|\le N/R^8,\qquad
+   \left|z^{\mathsf T}(G-\Id)z-N^2/m\right|\le N/R^8 .
+ \end{split}
 \end{equation}
-For fixed $n$ satisfying \eqref{singletyp} the rows
-are independent centered subgaussian sums of
-variance $1+O(w^{-30})$. A bounded-sign exponential
-moment estimate gives subgaussian tails uniformly,
-hence centered squares have a uniform exponential
-moment near zero. Bernstein concentration for
-the mean and the mean of the squares gives failure
-probability at most $C e^{-c N/w^{40}}$.
-By Markov the deleted mass is negligible with
-high probability over $X$, simultaneously over
-the $O(m)$ relevant $k$.
+The second quadratic test uses the actual sensing
+matrix. Conditioning only on ordinary Euclidean
+length would lose the correction in \eqref{entropies}.
 
-\paragraph{The correct charge volume.}
-Subtracting $\bar Z$ removes a scalar multiple
-of the all-ones vector. Thus eligible $u$ lie
-within distance
-$(1+O(w^{-20}))\sqrt{N m\mu}/2$ of the line
-through $\mu X\mathbf 1$ parallel to that vector.
-Only a segment of polynomial length is needed
-since $0\le u_i\le k$. Cover the segment by a
-polynomial number of unit steps, put unit cubes
-around the eligible lattice points and enlarge
-the radius by $1+\sqrt N$. The volume formula
-for a Euclidean ball and Stirling give the log
-count upper bound
-\begin{equation}\label{chargevol}
-         \frac N2\ln\left(\frac{2\pi e}{N}
-                            \frac{N m\mu}{4}\right)
-              +O(N/w^{20}+\sqrt{N}+\ln N)
-                       =J_N+O(N/w^{20}).
+Here are the concentration details. With probability
+tending to one the matrix itself satisfies
+\begin{equation}\label{matrixconc}
+   \|G-\Id\|_{\op}\le C\sqrt{N/m},\qquad
+   \tr(G-\Id)^2=N^2/m+O(N/R^8).
 \end{equation}
-Discard sectors with $P(u)<\exp(-J_N-N/w^{15})$.
-Their total mass among these sectors is negligible.
+For a fixed unit vector the quadratic form of $G$
+is the average of $m$ independent squares of
+subgaussian sign sums of variance one. The tail
+at $0<t<1$ is bounded by $2e^{-cmt^2}$ by
+Bernstein's inequality. Use a $1/4$-net of at
+most $9^N$ points and the bound of the operator
+norm by twice the maximum absolute form on the
+net. For the trace use the sum over distinct
+row pairs of squared normalized inner products.
+Its mean is $N(N-1)/m$ and variance $O(N^2/m^2)$
+since distinct unordered pairs are uncorrelated,
+by conditioning on a shared row.
+
+For a fixed individually typical $n$ the $Z_i$
+are independent centered subgaussian sums of
+variance $1+O(R^{-10})$. The maximum conditions,
+the same Bernstein bound for the squared norm
+and the estimate $|\bar Z|\le N^{-1/3}$ for
+the mean hold with failure smaller than any
+inverse power. For the last quadratic test, before
+removing the mean, the statistic is
+\[
+          \frac1m\sum_{i\ne l} Z_i Z_l
+                                  \langle A_i,A_l\rangle ,
+\]
+where $A_i$ denotes row $i$. Its expectation is
+$N(N-1)\|y\|^2/m^2$ since
+$\E[Z_i A_i]=y/\sqrt m$. Its variance is
+$O(N^2/m+N^3/m^2)$. Indeed each summand including
+$1/m$ has second moment $O(1/m)$ by Cauchy--Schwarz
+and fourth moments. Its conditional expectation
+given one row is $Z_i^2/m$, giving covariance
+$O(1/m^2)$ for two terms sharing that row.
+The centered statistic has degree at most four
+in independent signs. The fixed-degree moment
+bound $\|f\|_{12}\le11^{\deg(f)/2}\|f\|_2$ on
+the Boolean cube \cite[Chapter 9]{odbook} makes
+the failure probability at $N/(3R^8)$
+$o(N^{-4})$. On \eqref{matrixconc} centering $Z$
+changes the form by $O(N^{2/3})$ on the other
+good events. The mean differs from $N^2/m$ by
+$o(N/R^8)$. Markov on deleted histogram mass
+and a union bound over $O(m)$ budgets justify
+\eqref{variance} simultaneously, imposing
+\eqref{matrixconc} just once.
+
+\paragraph{Counting likely charges.}
+We have
+$z=P\,2(u-\mu X\mathbf1)/\sqrt{m\mu}$.
+By \eqref{variance},
+\[
+                z^{\mathsf T}(2\Id-G)z
+                       \le N-N^2/m+O(N/R^8).
+\]
+The matrix $2\Id-G$ is positive definite with all
+eigenvalues near one. Also
+\[
+     \ln\det(2\Id-G)=-N^2/(2m)+O(N/R^{3/2})
+\]
+by \eqref{matrixconc}, $\tr(G-\Id)=0$ and Taylor
+expansion with third-order remainder bounded by
+$C\|G-\Id\|_{\op}\tr(G-\Id)^2$.
+Thus the eligible lattice points lie in translates,
+along a polynomial-length segment parallel to
+$\mathbf1$, of an ellipsoid with this matrix and
+squared radius
+$(m\mu/4)(N-N^2/m+O(N/R^8))$. Use the full
+$N$-dimensional ellipsoid to cover its central
+section. Cover the segment by unit steps, put unit
+cubes about the lattice points and enlarge the
+radius by $O(\sqrt N)$. The extra log cost is
+$O(N/\sqrt m+\ln N)$. By the ball volume formula
+and Stirling the log count is at most
+\begin{align}
+  J_N^{(0)}+\frac N2\ln\big(1-N/m+O(R^{-8})\big)
+           -\tfrac12\ln\det(2\Id-G)+O(\sqrt N+\ln N)
+        &=J_N+O(N/R^{3/2}).\label{chargevol}
+\end{align}
+Discard sectors with $P(u)<\exp(-J_N-N/R^{6/5})$.
+Their mass among these sectors is negligible.
 Call the resulting list $\mathcal T_0$.
 
 \subsection{Several histograms with the same occupations}\label{multituple}
 
-We will need up to $l=\lceil K w\rceil$ histograms
-at once for a fixed sufficiently large $K$.
-We give uniform estimates in that slowly growing
-dimension. Take $2\le s\le l$ histograms
+The matching collision bound needs both a correction
+for common fluctuations of the counts and a correction
+for the geometry of the word matrix. We give the
+details because these corrections are comparable to
+one another. The first is positive in the log
+probability, and the second is negative.
+
+Take up to $l=\lceil K w\rceil$ histograms at
+once, for fixed sufficiently large $K$. Write
+$2\le s\le l$, $r=s-1$, and take
 $n^1,\ldots,n^s$ satisfying the individual conditions
 through \eqref{singletyp}, before the test depending
-on $X$. Set
+on $X$. Put
 \[
-       v_j=(n^a_j-n^1_j)_{a=2}^s,\qquad
-       b_j=(n^a_j-\mu)_{a=1}^s,\qquad 1\le j\le m .
+    c_j=(1,n_j^1,\ldots,n_j^s)^{\mathsf T},\qquad
+    b_j=(1,y_j^1,\ldots,y_j^s)^{\mathsf T}\quad(j>0),
+    \quad y_j^a=(n_j^a-\mu)/\sqrt\mu .
 \]
-Call a tuple regular if every entry of
-$m^{-1}\sum_j b_j b_j^{\mathsf T}-\mu\Id$
-has modulus at most $w^{-25}$ and
+Let $C,B$ be the matrices with rows $c_j^{\mathsf T}$
+and $b_j^{\mathsf T}$ respectively. Use
+\[
+      M=B^{\mathsf T}B/m=\Id+D,\qquad
+      \alpha=\max_{a,b}|D_{ab}| .
+\]
+Indices start at zero. In particular $D_{0a}$
+and all diagonal entries are $O(R^{-10})$ by
+individual typicality and the count of the zero
+word. Call a tuple regular when $\alpha\le w^{-25}$
+and
 \begin{equation}\label{empiricalchar}
- \sup_{t\in[-\pi,\pi]^{s-1}}\left|
- \frac1m\sum_j e^{\imag t\cdot v_j}
-                  -\E e^{\imag t\cdot v(P)}
-                           \right|\le w^{-50}.
+ \sup_{t\in[-\pi,\pi]^{s+1}}\left|
+ \frac1m\sum_{j=1}^m e^{\imag c_j\cdot t}
+                 -\E e^{\imag(1,Y)\cdot t}
+                            \right|\le w^{-50},
 \end{equation}
-Here $P$ consists of $s$ independent Poisson
-variables of mean $\mu$, with $v(P)$ their
-differences from the first.
+where $Y$ has $s$ independent Poisson entries
+of mean $\mu$.
 
 Under independent draws of histograms the probability
 of meeting the individual conditions but failing
-regularity is at most $e^{-m/w^{C}}$ for a fixed
-$C$ and large $N$. To see this, work first with
-independent Poisson variables. In the covariance
-test truncate each variable at $w^2$. The tails
-of the empirical products on \eqref{singletyp}
-cost $O(w^{-40})$ up to constants. If
-one variable is above $w^2$ and the other below,
-their product there is bounded by the square of
-the larger one, and if both are above use the sum
-of their squares. The same applies after centering
-and to the theoretical tails. Apply bounded
+regularity is at most $e^{-m/w^{C_1}}$ for a fixed
+$C_1$ and large $N$. Work first with independent
+Poisson variables. In the covariance test truncate
+at $w^2$. The tails of empirical products on
+\eqref{singletyp} cost $O(R^{-12})$ per entry,
+because at a deleted position the product with
+a smaller count is bounded by the square of the
+larger count. The theoretical tails cost less than
+every inverse power of $R$. Apply bounded
 concentration to the truncated test. For
 \eqref{empiricalchar} use bounded concentration
 on a mesh of width $w^{-60}$ per coordinate.
-The empirical first absolute moments are bounded
-per coordinate by the individual conditions, so
-the interpolation error is $O(s w^{-60})$.
-The theoretical first moments obey the same bound
-on interpolation. The mesh cost is $e^{O(s\ln w)}$
-and conditioning on the Poisson totals costs
-$e^{O(s\ln k)}$, both absorbed by increasing $C$.
+Empirical and theoretical first absolute moments
+are bounded per coordinate on the indicated sets,
+so the interpolation error is $O(s w^{-60})$.
+The mesh cost is $e^{O(s\ln w)}$ and conditioning
+on the totals costs $e^{O(s\ln k)}$, both absorbed
+by increasing $C_1$.
 
-\begin{lemma}[A collision estimate at typical occupations]\label{weightedclt}
-For a regular tuple the probability over $X$
-that all $X n^a$ are equal and that
-\eqref{variance} holds for $n^1$ is at most
+\begin{lemma}[Typical collisions at the finer scale]\label{weightedclt}
+Consider $s$ independent histogram draws,
+$2\le s\le l$, subject to the individual conditions,
+regularity and common occupation $Xn^1=\cdots=Xn^s$.
+Require \eqref{variance} for all the histograms.
+The joint probability over $X$ and the draws is
+at most
 \begin{equation}\label{multibound}
-                  \exp\big(-(s-1)J_N+O(N/w^{15})\big).
+                  \exp\big(-rJ_N+O(N/R^{5/4})\big).
 \end{equation}
+Increasing the fixed $K$ if necessary, for $s=l$
+one can multiply this upper bound by
+$e^{-a_N/2}$ when also requiring
+$\sum_{j>0}\min_a n_j^a\ge a_N$.
 \end{lemma}
 
-\begin{proof}
-Consider one row of $X$. We first bound the point
-probability of $\sum_j X_{ij}v_j$ for independent
-bits of probabilities $p_j'$ with
-$\max|p_j'-1/2|\le m^{-1/4}$. The allowed tilt
-will be used momentarily. Fourier inversion gives
-the upper bound
-\[
-  (2\pi)^{-(s-1)}\int_{[-\pi,\pi]^{s-1}}
-      \exp\left(-\sum_j p_j'(1-p_j')
-                  (1-\cos(t\cdot v_j))\right)\,\dd t .
-\]
-For $\|t\|\ge w^{-20}$ the integrand is at most
-$e^{-c m/w^{40}}$. Indeed the absolute theoretical
-characteristic function in \eqref{empiricalchar}
-equals
-\[
-    \exp\left(-\mu\left[
-             \sum_a(1-\cos t_a)+
-                     1-\cos\left(\sum_a t_a\right)\right]\right)
-                \le e^{-c\|t\|^2}.
-\]
-For smaller $t$, retain only positions where
-all counts are at most $w^2$. Their Gram matrix
-$\sum v_jv_j^{\mathsf T}$ is at least
-\[
-        (1-O(w^{-21}))m\mu
-                    (\Id+\mathbf 1\mathbf 1^{\mathsf T})
-\]
-in positive matrix order. Indeed the full
-centered count covariance has entry errors
-at most $w^{-25}$. Deleting positions costs at
-most $O(s w^{-40})$ per entry by the tail
-estimates, since at a deleted position every
-smaller count is bounded by the largest.
-Use the operator norm bound by $s$ times the
-entry bound, then take differences from the
-first count. Also $|t\cdot v_j|=O(w^{-17})$ on the
-retained positions. Use the quadratic lower
-bound for $1-\cos$ there, with relative error
-$O(w^{-34})$, and extend the Gaussian integral
-to all space. Since $\det(\Id+\mathbf 1\mathbf
-1^{\mathsf T})=s$, the point probability is at most
-\begin{equation}\label{localclt}
-       (1+O(w^{-17}))s^{-1/2}
-                      \left(\frac{2}{\pi m\mu}\right)^{(s-1)/2}.
-\end{equation}
-The omitted integral is negligible even at
-$s=O(w)$.
+The proof has two parts. We first keep the
+histograms fixed and bound the collision probability
+in terms of their empirical covariance. We then
+average this bound, retaining the leading
+contribution of covariance fluctuations.
+In estimates below $w^{O(1)}$ denotes bounds
+by fixed powers of $w$ with constants allowed
+to depend on $K$ and the fixed interval of $k/m$.
+Use $r=s-1$.
 
-To impose typicality, take
-$Y_i=s^{-1}\sum_a Z_i(n^a)$ under unbiased bits.
-When the charges agree, the $s$ vectors $Z(n^a)$
-differ only along the all-ones direction. Thus
-\eqref{variance} implies
-$\sum_i Y_i^2\ge N(1-w^{-20})$.
-Weight the one-row equality event by
-$\exp((s-1)Y_i^2/2)$ and use an independent
-standard normal $g$ to write this weight as
-$\E_g\exp(\sqrt{s-1}\,gY_i)$. At fixed $g$
-the tilted row bits are independent. If
-$|g|\le m^{1/8}$ their probability offsets are
-$O(\sqrt s\, |g|(\ln m)^2/\sqrt m)\le m^{-1/4}$
-by \eqref{singletyp}. The normalization of the
-tilt is at most
+\begin{proof}[Fixed regular tuple]
+For each row of $X$ specify the number $l_i$
+of its ones and the common value $u_i$ of the
+$s$ charges in that row. These are $s+1$ scalar
+constraints, with right side $(l_i,u_i,\ldots,u_i)$
+against the columns $c_j$. In centered coordinates
+put
+\begin{equation}\label{rowparameters}
+   h_i=\frac{B^{\mathsf T} A_i^{\mathsf T}}{\sqrt m}
+       =\left(\frac{2l_i-m}{\sqrt m},
+                    Z_i(n^1),\ldots,Z_i(n^s)\right)^{\mathsf T}.
+\end{equation}
+Here $A_i$ is a row of $A$. In particular
 \[
-       \exp\left(\tfrac12(s-1)g^2(1/s+O(w^{-25}))\right)
+  Z_i(n^a)=
+     \frac{2(u_i-\mu l_i)-(k-n_0^a-m\mu)}{\sqrt{m\mu}} .
 \]
-by the centered covariance bound and
-$\cosh x\le e^{x^2/2}$. Integrating this against
-the standard normal gives
-$\sqrt s(1+O(w^{-21}))$. The part beyond
-$m^{1/8}$ is negligible even with point probability
-bounded by one, using the remaining Gaussian
-decay $e^{-g^2/(C s)}$. Thus the weighted
-one-row probability is at most \eqref{localclt}
-times $\sqrt s(1+O(w^{-17}))$.
-Multiply over rows and use the necessary squared
-norm, paying $\exp(-(s-1)N(1-w^{-20})/2)$.
-This gives \eqref{multibound}. The typicality
-test is needed for the factor $e$ in
-\eqref{chargevol} and \eqref{multibound} to agree.
+Write $Y_i=s^{-1}\sum_a Z_i(n^a)$. Then
+$Z_i(n^a)=Y_i+d_a$ with the $d_a$ independent
+of $i$, and $z=PY$ is common to all the histograms.
+We sum initially only over values consistent with
+the maximum and first squared-norm bounds in
+\eqref{variance}.
+
+\paragraph{The unavoidable part in the span of the counts.}
+Let $Q$ be the orthogonal projection onto the
+orthogonal complement of the columns of $B$ in
+$\rr^m$. Since the last $s$ entries of
+$\sum_i z_i h_i$ are all $\|z\|^2$,
+\begin{align*}
+ \frac1m\|(\Id-Q) A^{\mathsf T}z\|^2
+   &=\left(\sum_i z_i h_i\right)^{\mathsf T}
+                    M^{-1}\left(\sum_i z_i h_i\right)\\
+   &\ge (s-O(s^2\alpha))\|z\|^4/m .
+\end{align*}
+Use $\|M-\Id\|_{\op}\le(s+1)\alpha$.
+Subtract this from $z^{\mathsf T}Gz$ using
+\eqref{variance}. A necessary condition is
+\begin{equation}\label{residual}
+      \|Q A^{\mathsf T}z\|^2/m\le
+      L_0=N-rN^2/m+
+            O\big(s^2\alpha N/R+s N/R^8\big),
+\end{equation}
+with the error taken upwards. The gain here is
+lost if one disregards the orthogonal complement.
+
+\paragraph{A row estimate with a Fourier perturbation.}
+Let $g$ be an independent standard real Gaussian
+in $\rr^m$. A bound on the joint probability of
+the prescribed rows and \eqref{residual} is
+\begin{equation}\label{gperturb}
+ e^{rL_0/2}\E_g\prod_i
+ \left|\E_{A_i}
+       \mathbf1_{\{\text{specified row }i\}}
+              e^{\imag\langle \lambda_i,A_i^{\mathsf T}\rangle}
+ \right|,\qquad
+           \lambda_i=\sqrt{r/m}\, z_i Qg .
+\end{equation}
+Indeed use the exponential bound
+$\exp((r/2)(L_0-\|Q A^{\mathsf T}z\|^2/m))$
+on the indicator of the necessary condition,
+then the Gaussian characteristic function and
+row independence. The values $z_i$ are fixed for
+these prescribed rows.
+
+For $\|Qg\|\le2\sqrt m$ write
+$\mathcal J=\{j:|(Qg)_j|\le R^{40}\}$.
+For each factor of the product in \eqref{gperturb}
+we claim the upper bound
+\begin{equation}\label{rowestimate}
+ \frac{(2/(\pi m))^{(s+1)/2}\,\mu^{-s/2}}{\sqrt{\det M}}
+ \exp\left(-\tfrac12 h_i^{\mathsf T}M^{-1}h_i
+          -\frac{r z_i^2}{2m}\sum_{j\in\mathcal J}(Qg)_j^2
+          +O(R^{-3})\right).
+\end{equation}
+For unrestricted $g$ the same estimate with
+the term involving $Qg$ omitted always follows
+from the row probability, that is, the estimate
+with perturbation zero.
+
+Here are the details. Perform a real exponential
+tilt of the sign row by the vector
+$B M^{-1} h_i/\sqrt m$. Its inner product with
+the row on the prescribed event is
+$h_i^{\mathsf T}M^{-1}h_i$, also the squared
+norm of the tilt vector. By $\cosh x\le e^{x^2/2}$
+the resulting prefactor is at most
+$e^{-h_i^{\mathsf T}M^{-1}h_i/2}$.
+The tilted \emph{bits} are independent with
+probabilities $p'_j$ within $m^{-1/4}$ of $1/2$
+for large $N$, by the maximum conditions on the
+counts and on $h_i$. Now use Fourier inversion in
+the original integer constraints with columns $c_j$.
+Up to the prefactor, the absolute value is at most
+\begin{equation}\label{pertintegral}
+ \frac1{(2\pi)^{s+1}}\int_{[-\pi,\pi]^{s+1}}
+       \exp\left(-\sum_j p'_j(1-p'_j)
+               [1-\cos(c_j\cdot t+2\lambda_{ij})]\right)\,\dd t .
+\end{equation}
+The factor two on the perturbation comes from
+the sign representation.
+
+For $\|t\|\ge w^{-20}$ the integral has integrand
+at most $e^{-c m/w^{46}}$. In fact, if the norm
+of the last $s$ entries of $t$ is at least
+$w^{-22}$, the modulus of the theoretical
+characteristic function in \eqref{empiricalchar}
+is at most
+$\exp(-\mu\sum_{a=1}^s(1-\cos t_a))\le1-cw^{-44}$.
+Otherwise the phase from the constant coordinate
+is of magnitude at least $w^{-20}/2$ modulo
+$2\pi$ after adding $\mu\sum_{a=1}^s\sin t_a$.
+Use the real part in this case. The empirical
+error $w^{-50}$ and the perturbation of the
+mean cosine bounded by $2\|\lambda_i\|/\sqrt m$
+are negligible. Here
+$\|\lambda_i\|^2=O(s\ln^4 m)$.
+
+On $R^{-8}\le\|t\|\le w^{-20}$ keep positions with
+all counts at most $w^2$. Their matrix of rows
+$b_j^{\mathsf T}$ has Gram matrix at least
+$m\Id/2$ by regularity and \eqref{singletyp}.
+Indeed removing positions costs $O(s R^{-12})$
+per normalized entry using the largest count
+on each removed position. The triangular change
+of columns between $C$ and $B$ and its inverse
+have operator norms $O(1+\sqrt s)$. Thus the
+sum of $(c_j\cdot t)^2$ over these retained
+positions is at least $c m\|t\|^2/(1+s)$,
+and $|c_j\cdot t|=o(1)$ there. The perturbation
+cannot affect this bound by more than a constant
+factor for large $N$: use
+$|1-e^{\imag(x+y)}|^2\ge
+|1-e^{\imag x}|^2/2-|1-e^{\imag y}|^2$.
+The loss $O(\|\lambda_i\|^2)$ is negligible.
+Thus this part of the integral is exponentially
+small in $m/R^{18}$ or smaller.
+
+Finally for $\|t\|\le R^{-8}$ keep just $\mathcal J$.
+There are at most $4m/R^{80}$ deleted positions.
+The full vector $\lambda_i$ is orthogonal to the
+columns of $C$ since they span the same space
+as those of $B$. Hence
+\begin{equation}\label{smallgram}
+  \sum_{j\in\mathcal J}(c_j\cdot t+2\lambda_{ij})^2
+     \ge(1-O(R^{-8}))\|Ct\|^2
+           +4\sum_{j\in\mathcal J}\lambda_{ij}^2
+           -O(R^{-10}).
+\end{equation}
+For instance, on deleted positions the squared
+norm of $Ct$ is at most
+$O(ms\ln^4 m/R^{80})\|t\|^2$, at most
+$O(R^{-70})\|Ct\|^2$. The deleted cross term
+is bounded by four times that restricted norm
+times $\|\lambda_i\|$. Use the scalar inequality
+$2ab\le R^{-8}a^2+R^8b^2$.
+On $\mathcal J$ all arguments of cosine are
+$O(\sqrt s\, R^{-6})+O(\sqrt s\,R^{40}\ln^2m/\sqrt m)$
+by the count bound. Use the quadratic estimate
+for $1-\cos$ and $p'_j(1-p'_j)=1/4+O(m^{-1/2})$
+in \eqref{smallgram}. The relative error
+$O(R^{-8})$ on the perturbation norm costs
+$O(R^{-3})$ in the exponent by its norm bound.
+Extending the remaining Gaussian integral to
+all space gives the factor in front of the
+exponential in \eqref{rowestimate}, since
+$\det(C^{\mathsf T}C)=m^{s+1}\mu^s\det M$.
+The other two integration regions are negligible
+even relative to this bound. This proves
+\eqref{rowestimate}.
+
+\paragraph{Averaging the residual perturbation.}
+The part $\|Qg\|>2\sqrt m$ has probability
+$e^{-\Omega(m)}$. Use the unrestricted row
+bound there. On the other part the product
+of perturbation factors in \eqref{rowestimate}
+has expectation at most
+\begin{equation}\label{gaussfactor}
+       \exp\left(-\tfrac m2
+              \ln(1+r\|z\|^2/m)+O(N/R^3)\right).
+\end{equation}
+To see this, impose also
+$\|(\Id-Q)g\|\le\ln m$. This is independent of
+$Qg$ with probability tending to one, so it
+costs a factor at most two in an upper bound.
+On these events
+\[
+ \sum_{j\in\mathcal J}(Qg)_j^2
+       \ge\sum_{j:\,|g_j|\le R^{40}/2}g_j^2
+                               -O(\sqrt m\ln m).
+\]
+The right-side coordinates selected by the
+cutoff are in $\mathcal J$, and the norm
+perturbation gives the displayed error by
+Cauchy--Schwarz. Now average over unrestricted
+independent $g_j$. Each scalar truncated
+Gaussian integral is at most
+$(1+r\|z\|^2/m)^{-1/2}+e^{-\Omega(R^{80})}$.
+The bound \eqref{gaussfactor} follows, since
+$r\|z\|^2\ln m/\sqrt m=o(N/R^3)$.
+The omitted $e^{-\Omega(m)}$ term is negligible
+beside this factor, which is at least
+$e^{-O(wN)}$ at the indicated scale.
+Combining with $e^{r L_0/2}$ in \eqref{gperturb}
+and expanding the logarithm gives a net factor
+of at most
+\begin{equation}\label{resfactor}
+   \exp\left(-\frac{r^2N^2}{4m}
+      +O\left(Nw^{O(1)}
+                \left(\frac{\alpha}{R}+\frac1{R^2}\right)\right)\right).
+\end{equation}
+In particular the first-order term of the
+logarithm cancels. Its quadratic term recovers
+half of the gain in \eqref{residual}.
+
+\paragraph{Summing the two row parameters.}
+The remaining factors in \eqref{rowestimate}
+can now be summed over $l_i,u_i$.
+Multiply each by $e^{rY_i^2/2}$ and pay the
+global factor $e^{-rN/2+O(rN/R^8)}$, since
+$\sum_iY_i^2\ge\|z\|^2$.
+In the row exponent this gives the quadratic form
+$h_i^{\mathsf T}M^{-1}h_i-rY_i^2$.
+It is positive definite on all $h_i$ for large
+$N$: the subtracted operator has norm $r/s$ and
+$\|M^{-1}-\Id\|_{\op}=O(s\alpha)=o(1/s)$.
+
+Write $L$ for the matrix of two columns
+$(1,0,\ldots,0)^{\mathsf T}$ and
+$(0,1,\ldots,1)^{\mathsf T}$ in $\rr^{s+1}$.
+On the free coordinates
+$((2l_i-m)/\sqrt m,Y_i)$ the quadratic matrix is
+\[
+               T=L^{\mathsf T}M^{-1}L-\diag(0,r).
+\]
+Its eigenvalues lie between $1/2$ and $2$ since
+it is $\Id+O(s^2\alpha)$ in operator norm.
+The fixed offsets $d_a$ cost no increase in the
+Gaussian integral by completing the square.
+The row lattice has step $2/\sqrt m$ in the first
+coordinate and $2/\sqrt{m\mu}$ in the second
+given the first. Extend both sums over all integers.
+The Gaussian sum is at most
+\[
+          (1+o(R^{-10}))\,\frac{m\sqrt\mu}{4}
+                            \frac{2\pi}{\sqrt{\det T}} .
+\]
+For example, complete the square first in $Y_i$
+and use one-dimensional Poisson summation.
+The relative error from nonzero frequencies is
+$e^{-\Omega(m)}$ uniformly in the offset. Apply
+the same estimate in the first coordinate.
+This bound remains valid for the sheared lattice.
+
+Multiplying the normalizations in \eqref{rowestimate}
+and this row sum, including the global factor above,
+gives the log contribution
+\[
+          -r J_N^{(0)}
+            -\tfrac N2(\ln\det M+\ln\det T)
+                       +O(N w/R^3).
+\]
+Since $T=\Id-L^{\mathsf T}D L+O(s^3\alpha^2)$,
+\[
+      -\tfrac12(\ln\det M+\ln\det T)
+         =\sum_{1\le a<b\le s} D_{ab}
+                           +O(s^4\alpha^2).
+\]
+Indeed the trace terms on the diagonal cancel.
+Including \eqref{resfactor} proves the following
+bound on the conditional log probability for
+every fixed regular tuple:
+\begin{equation}\label{refinedfixed}
+  -rJ_N^{(0)}-\frac{r^2N^2}{4m}
+    +N\sum_{1\le a<b\le s}D_{ab}
+    +O\left(Ns^6
+          \left(\alpha^2+\frac{\alpha}{R}+\frac1{R^2}\right)\right).
+\end{equation}
+\end{proof}
+
+\begin{proof}[Averaging over the histograms to finish Lemma~\ref{weightedclt}]
+The term linear in the empirical covariance must
+be averaged with its coefficient intact. Bounding
+it by the maximum typical covariance would be
+too expensive. We first remove the part of the
+regular range where $\alpha>R^{-2/3}$.
+For $R^{-2/3}\le x\le w^{-25}$ the independent
+histogram probability of $\alpha\ge x$ together
+with the individual conditions is at most
+\[
+                        e^{-c m x^2+O(s\ln k)} .
+\]
+Indeed use the truncated products at $w^2$
+as in the regularity argument. They have variance
+bounded by a constant and absolute bound $O(w^4)$.
+Bernstein gives the stated exponent since
+$x w^4=o(1)$ and the truncation errors are
+$O(R^{-12})$. Include the Poisson conditioning
+and the union over entries. On each dyadic
+interval $[x,2x]$ these costs dominate
+$O(Ns^6 x)$ and $O(s^2N/R)$ in
+\eqref{refinedfixed} since $R x\ge R^{1/3}$.
+Thus the contribution to the probability is
+at most $\exp(-rJ_N-c N/R^{1/3})$ for some
+$c>0$, also negligible when imposing the
+minimum-count event in the lemma.
+
+On the remaining range the error in
+\eqref{refinedfixed} is $O(N/R^{5/4})$.
+Work under the independent Poisson model, paying
+$e^{O(s\ln k)}$ to remove the conditioning
+on totals in upper bounds. For each ordinary
+position $j$, let $V_{aj}$ be the Poisson count
+truncated above at $w^2$, centered at its own
+truncated mean and divided by $\sqrt\mu$. Write
+\[
+           U_j=\sum_{1\le a<b\le s} V_{aj} V_{bj}.
+\]
+On the individual conditions the linear term in
+\eqref{refinedfixed} differs from
+$(N/m)\sum_j U_j$ by $O(Ns^2 R^{-12})$
+up to errors smaller than every inverse power
+of $R$ times $N$. The independent $U_j$ have
+mean zero, variance $\binom s2(1+o(R^{-10}))$
+and magnitude $O(s^2w^4)$. Only identical pairs
+in the square have nonzero expectation. Hence
+\begin{equation}\label{fluctuation}
+ \ln\E\exp\left(\frac Nm\sum_j U_j\right)
+           =\binom s2\frac{N^2}{2m}
+                        +O(Nw^{O(1)}/R^2).
+\end{equation}
+Use Taylor's formula with the uniform bound
+$(N/m)\max|U_j|=o(1)$.
+
+For the additional minimum-count condition at
+$s=l$, retain the tilted product law across
+positions in \eqref{fluctuation}. At one position
+its density relative to the original Poisson
+law of the $l$ counts is at most $1+o(1)$
+uniformly by the same scalar bound. Thus
+\[
+  \E_{\rm tilt}\exp(\min_{1\le a\le l} n^a_j)
+        \le 1+C(1-e^{-\mu_{\max}})^{l-1}.
+\]
+Apply the density comparison to the nonnegative
+exponential minus one. For the unweighted law
+this difference is at most $e^{n^1_j}-1$ times
+the indicator that all other counts are positive.
+Choose $K$ so the extra term times $m$ is $o(a_N)$,
+which is possible because $m/a_N=O(R^2w^2)$
+and $l=\lceil K\ln R\rceil$. Independence across
+$j$ gives a further factor $e^{-a_N+o(a_N)}$.
+This step would lose precision if one used
+Cauchy--Schwarz on the entire likelihood ratio.
+
+Finally the two corrections in
+\eqref{refinedfixed} and \eqref{fluctuation}
+combine to
+\[
+             \left(-\frac{r^2}{4}+
+                         \frac12\binom s2\right)\frac{N^2}{m}
+                    =\frac{r N^2}{4m}.
+\]
+This is exactly $r(J_N^{(0)}-J_N)$.
+The remaining errors, including the Poisson
+conditioning cost, are $O(N/R^{5/4})=o(a_N)$.
+This proves both conclusions.
 \end{proof}
 
 \subsection{Excluding concentration on a shifted list}\label{minima}
@@ -4032,8 +4431,8 @@ $\sqrt N<j\le C m/w^3$ its upper bound
        j\left(2\ln(e m/j)+C w\ln w+\ln 2\right)
 \]
 is $o(m)$, whereas the negative log probability
-is at least $N\ln N/4-O(N)$. The absence of such a nonzero vector holds
-simultaneously for all the histograms used here.
+is at least $N\ln N/4-O(N)$. This exclusion
+is simultaneous over the histograms used here.
 
 \paragraph{The frequent patterns of a tuple.}
 Take any $2\le l'\le l$ histograms. Keep the
@@ -4094,28 +4493,28 @@ histogram of law $q$, counted only on the event
 \eqref{sparsehard} and with both in $\mathcal T_0$,
 is at most
 \begin{equation}\label{fibermean}
-                      \exp(B_N+O(N/w^{15})).
+                      \exp(B_N+O(N/R^{5/4})).
 \end{equation}
 Indeed give the second histogram its probability
-under $q$ and pay at most $\exp(H_m+N/w^{20})$
-to undo it. Sum the regular contribution using
-\eqref{multibound} with $s=2$ and the exceptional
+under $q$ and pay at most $\exp(H_m+N/R^{10})$
+to undo it. The regular joint probability is bounded by
+\eqref{multibound} with $s=2$. Bound the exceptional
 contribution using \eqref{crudetuple} and the
 small probability of a nonregular base.
 All charge-dependent restrictions other than
 equality and \eqref{variance} can be dropped for
 this upper bound.
 
-For $B_N\le-\delta N$ discard all these collisions.
+For $B_N\le-\delta\Xi_N$ discard all these collisions.
 In general discard sectors with more than
-$\exp([B_N]_++N/w^{10})$ retained histograms
+$\exp([B_N]_++N/R^{11/10})$ retained histograms
 from $\mathcal T_0$. By \eqref{fibermean} and
 Markov the discarded mass is negligible with
 high probability. This proves the first two
 parts with the more precise errors needed below.
 
 \paragraph{Several draws.}
-For $B_N\ge\delta N$, consider the following
+For $B_N\ge\delta\Xi_N$, consider the following
 subprobability. Draw $u$ with probability $P(u)$,
 then $l$ independent histograms conditional
 on that charge, counting only choices in
@@ -4124,46 +4523,32 @@ $\mathcal T_0$. We bound the mass of
                   \sum_{j=1}^m\min_{1\le a\le l} n^a_j
                                   \ge a_N .
 \end{equation}
-For completely independent Poisson arrays this
-event has probability at most $e^{-a_N/2}$
-for large enough $K$. In fact, if $Y_a$ are
-independent Poisson variables of mean $\mu$, then
-\[
-  \E\exp(\min_a Y_a)
-       \le 1+C(1-e^{-\mu_{\max}})^{l-1}.
-\]
-Condition on whether the last $l-1$ variables are
-all positive, and use the exponential moment of
-the first. Choose $K$ so the extra term times $m$
-is $o(a_N)$. Use the exponential bound across
-coordinates. Conditioning on all $l$ totals
-costs only $e^{O(l\ln k)}$, so the event has
-probability at most $e^{-a_N/3}$ under independent
-histogram draws.
-
 Under the common-charge law the weight of an
 eligible tuple is
 $\prod_a q(n^a)P(u)^{1-l}$.
 The last factor is bounded by
-$\exp((l-1)(J_N+N/w^{15}))$ on $\mathcal T_0$.
+$\exp((l-1)(J_N+N/R^{6/5}))$ on $\mathcal T_0$.
 Average over $X$ on the event \eqref{sparsehard}.
 When $r=l-1$ and the base is regular,
-\eqref{multibound} cancels the last factor up to
-$\exp(O(N/w^{14}))$. The independent probability
-of \eqref{minevent} therefore still gives an
-exponentially small bound in $a_N$.
+the second conclusion of Lemma~\ref{weightedclt}
+bounds the joint probability of the event before
+the normalization. It gives a factor $e^{-a_N/2}$
+in addition to the cancellation of the $J_N$
+term. The log cost of the remaining terms is
+$O(lN/R^{6/5})=o(a_N)$.
 
 For $r<l-1$ enumerate the base and affine
 descriptions above. Each of the $l-1-r$
 determined histograms contributes at most
-$\exp(-H_m+N/w^{20})$ to the product probability.
+$\exp(-H_m+N/R^{10})$ to the product probability.
 Sum over the base with its original probability
 weights. In the regular case use \eqref{multibound}
-for $s=r+1$, using one as the bound if $s=1$.
+on the joint draw of the base and matrix for
+$s=r+1$, using one as the bound if $s=1$.
 Including the number of descriptions, the result
 is at most
 \[
-       \exp\big(-(l-1-r)B_N+O(N/w^{12})\big).
+       \exp\big(-(l-1-r)B_N+O(N/R^{7/6})\big).
 \]
 No further use of \eqref{minevent} is needed in
 this case. For any rank, a nonregular base costs
@@ -4184,10 +4569,12 @@ $p^l$ since all $l$ draws can contain the same
 required counts. Thus the supremum is bounded
 by $e^{-c a_N/l}=o(1)$ without a union bound
 over shifts. This remains true after any further
-trimming. All high-probability bounds on $X$ here
-allow the union over $O(m)$ budgets, since
-\eqref{sparsehard} is common and the other
-failure estimates decay faster than any power.
+trimming. The bounds permit the union over $O(m)$ budgets.
+The matrix and sparse-relation events are common
+to all of them. The estimates used to remove
+atypical charge mass have polynomial slack beyond
+this union, and the collision and minimum bounds
+have exponential slack.
 This finishes the lemma.
 \end{proof}
 
@@ -4216,11 +4603,11 @@ states on the retained sectors. Their squared
 amplitudes have maximum at most
 \begin{equation}\label{smallentry}
            \max_{n\in\mathcal T:\,Xn=u} q(n)/P_{\mathcal T}(u)
-                         \le e^{-B_N+o(N)} .
+                         \le e^{-B_N+o(\Xi_N)} .
 \end{equation}
 For a message code, average over the known
 sector probabilities. Within each such sector
-the dimension is at most $e^{B_N+o(N)}$ by
+the dimension is at most $e^{B_N+o(\Xi_N)}$ by
 Lemma~\ref{typlists}. The bound on decoding
 success by dimension divided by message count
 proves the strong converse.
@@ -4247,7 +4634,7 @@ matrix, and the last bound is scalar on the
 eigenvalues. See also \cite{pgm}. Measure the
 occupation sector first and apply this procedure
 within it. The expected average error on retained
-sectors is at most $(M-1)e^{-B_N+o(N)}$.
+sectors is at most $(M-1)e^{-B_N+o(\Xi_N)}$.
 Start with twice the desired number of messages
 and expurgate the worse half on a code with
 small mean error. This gives vanishing maximal
@@ -4276,7 +4663,7 @@ terms give at most \eqref{smallentry}. In the
 positive range the average over sectors of this
 squared inner product tends to zero with high
 probability by Markov. The bound is exponential
-in $N$ for fixed slack, so it allows the union
+in $\Xi_N$ for fixed slack, so it allows the union
 over the budgets. The conditional two-state test
 therefore has vanishing error. All lower conclusions
 below threshold were uniform in the phases.
@@ -4295,7 +4682,7 @@ The inverse isometry with that label, followed
 by Haar averaging, recovers the original experiment
 to uniformly vanishing error. The register sizes
 follow from Lemma~\ref{typlists}. In the range
-$|B_N|=o(N)$ only the first two parts of that lemma
+$|B_N|=o(\Xi_N)$ only the first two parts of that lemma
 are needed.
 
 We prove the two converses separately. A channel
@@ -4356,12 +4743,12 @@ all the positive required counts. The second
 factors sum to at most one by trace preservation,
 as each entry is counted at most once per $K$.
 
-For all remaining displacements, $|t_0|\le2N/w^{20}$
+For all remaining displacements, $|t_0|\le2N/R^{10}$
 by typicality. Since the total count is fixed,
-$\|t\|_1\le 2a_N+O(N/w^{20})$. The number of
+$\|t\|_1\le 2a_N+O(N/R^{10})$. The number of
 integer displacements in this ball is at most
 \begin{equation}\label{fewshifts}
-      \exp\big(O(a_N\ln(e m/a_N))\big)=\exp(o(N)),
+      \exp\big(O(a_N\ln(e m/a_N))\big)=\exp(o(\Xi_N)),
 \end{equation}
 by compositions and signs. This smaller scale
 is why we used several conditional histograms
@@ -4379,16 +4766,16 @@ $\sqrt{q(n)}$. Its rank is still at most $D$.
 The sum in \eqref{accept} is the Hilbert--Schmidt
 pairing of $A$ with a weighted partial shift whose
 operator norm is at most
-$\max_n\sqrt{p_v(n)}\le e^{-B_N/2+o(N)}$ by
+$\max_n\sqrt{p_v(n)}\le e^{-B_N/2+o(\Xi_N)}$ by
 \eqref{smallentry}. Trace-norm duality and
 $\|A\|_1\le\sqrt D\|A\|_{\hs}$ therefore bound
-the square by $D e^{-B_N+o(N)}\|A\|_{\hs}^2$.
+the square by $D e^{-B_N+o(\Xi_N)}\|A\|_{\hs}^2$.
 Sum over the displacements in \eqref{fewshifts}
 and then over sectors and operators, where
 $\sum\|A\|_{\hs}^2\le1$. Including the large
 displacements, the mean acceptance is at most
 \begin{equation}\label{quantumineq}
-                     D e^{-B_N+o(N)}+o(1).
+                     D e^{-B_N+o(\Xi_N)}+o(1).
 \end{equation}
 
 \paragraph{Total dimension.}
@@ -4396,14 +4783,14 @@ Call $u,v$ near when at least one of the small
 displacements could take $u$ to $v$. All far
 pairs together contribute $o(1)$ by the large
 displacement bound. At each $v$ there are only
-$e^{o(N)}$ near input labels since $u=v-Xt$.
+$e^{o(\Xi_N)}$ near input labels since $u=v-Xt$.
 For a near pair retain the entire acceptance on
 these labels, including any large terms there.
 The encoded, unnormalized input from sector $u$
 is bounded in positive order by
 \[
                   P_{\mathcal T}(u)\Id_{\rm mem}
-                           \le e^{-J_N+o(N)}\Id_{\rm mem},
+                           \le e^{-J_N+o(\Xi_N)}\Id_{\rm mem},
 \]
 using the list size and typical histogram
 probabilities. The decoder is a fixed channel
@@ -4411,13 +4798,13 @@ $\mathcal D$. Replace the memory by this upper
 bound before integrating the output test.
 The phase average of $\site{f_{v,\vartheta}}$ is
 diagonal with entries $p_v(n)$, hence at most
-$e^{-B_N+o(N)}\Pi_v$ where $\Pi_v$ is the
+$e^{-B_N+o(\Xi_N)}\Pi_v$ where $\Pi_v$ is the
 corresponding sector projector. Sum over the near
 labels and then $v$. The projectors are orthogonal,
 and $\tr\mathcal D(\Id_{\rm mem})=D L_{\rm cl}$.
 Thus the mean acceptance is at most
 \begin{equation}\label{totalineq}
-                   D L_{\rm cl} e^{-H_m+o(N)}+o(1).
+                   D L_{\rm cl} e^{-H_m+o(\Xi_N)}+o(1).
 \end{equation}
 This argument uses that one decoder must work
 for the whole family. It receives no copy of
@@ -4443,7 +4830,7 @@ message. A decoder which preserves the family
 still needs to produce an occupation compatible
 with the input. The estimate \eqref{overlap}
 forces that compatibility into a list of
-subexponential size at scale $N$. The dimension
+subexponential size at scale $\Xi_N$. The dimension
 left within a typical label determines the
 rate at which a message can be read. This is
 why the two quantities in \eqref{memoryregion}
@@ -4543,6 +4930,12 @@ shift phases for 249 pairs of weights in
 pure and mixed inputs. Enumerate 1,099 integer
 fibers and compare their differences with the
 simultaneously bounded kernel.
+\item Check both quadratic charge expectations on
+17,536 pairs of sign matrices and prescribed
+directions. Compute 80 derivatives of the two
+small determinants by permutation expansion,
+and the five covariance and residual combinations
+through tuple size six.
 \end{itemize}
 
 For an arithmetic illustration of the discrete
@@ -4642,6 +5035,17 @@ derived the mixed-input phase control, the full
 Haar lower witness for this regime and the clock
 comparison. The review did not cover those proofs
 or the general rate and memory results.
+GPT-6.3 Astra reviewed selected arguments at
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3583012cdf82fc91d53cde40a3d67d15aace581b}{the first public access checkpoint}.
+It noted the preliminary condition in
+Lemma~\ref{ringmom} and proposed averaging
+the empirical covariance error using exponential
+moments. That reading concerned the coarser
+$o(N)$ storage law. ChatGPT/Codex developed
+the additional quadratic constraint and Fourier
+perturbation yielding the finer occupation
+correction. The coarser review does not certify
+this refinement.
 Earlier work on the independent team's even-ring
 source is developed separately in \cite{frames}.
 These are proposed written results. Priority,
@@ -4681,6 +5085,9 @@ arXiv 1705.09652.
 L. Zdeborov\'a and M. I. Jordan.
 \href{https://arxiv.org/abs/1611.09981}{\emph{Decoding from pooled data: sharp information-theoretic bounds}}.
 arXiv 1611.09981.
+\bibitem{odbook} R. O'Donnell.
+\href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{\emph{Analysis of Boolean Functions}}.
+Cambridge University Press (2014), Chapter 9.
 \bibitem{yang} Y. Yang, G. Chiribella and M. Hayashi.
 \href{https://arxiv.org/abs/1606.02893}{\emph{Optimal compression for identically prepared qubit states}}.
 arXiv 1606.02893.

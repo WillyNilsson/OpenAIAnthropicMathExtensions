@@ -745,7 +745,103 @@ def test_paired_log():
     print(f"Phase correction: {cases} independent logarithm expansions and negative controls for reusing a sample.")
 
 
+def phase_walk(n,counts,k):
+    M,q = 2*n+1,8*n-1
+    w = [1]+[0]*(M-1)
+    for j,c in enumerate(counts,1):
+        for s in [j]*c+[-j]*(k-c):
+            w = [q*e+w[(i-s)%M] for i,e in enumerate(w)]
+    return w
+
+
+def test_cyclic_profiles():
+    # Exactly enumerate the coefficients of the residue law. Its cyclic
+    # autocorrelation is equivalent to squared Fourier moduli at all labels.
+    cases = 0
+    for n,k in product(range(2,6),range(1,5)):
+        M,q = 2*n+1,8*n-1
+        seen = set()
+        ref = None
+        for counts in product(range(k+1),repeat=n):
+            w = phase_walk(n,counts,k)
+            check(sum(w)==(q+1)**(n*k))
+            peak = [i for i,x in enumerate(w) if x%q]
+            check(len(peak)==1 and w[peak[0]]%q==1)
+            t = peak[0]
+            key = tuple(w[t:]+w[:t])
+            check(key not in seen)
+            seen.add(key)
+            check(all(key[-j]//q%q==counts[j-1] and key[j]//q%q==k-counts[j-1]
+                      for j in range(1,n+1)))
+            if k>=2:
+                check(min(key)>0)
+            corr = tuple(sum(w[j]*w[(j+i)%M] for j in range(M)) for i in range(M))
+            if ref is None:
+                ref = corr
+            check(ref==corr)
+            cases += 1
+        check(len(seen)==(k+1)**n)
+    print(f"Sign profiles: {cases} distinct cyclic translations with a common autocorrelation at each size.")
+
+
+def test_address_witness():
+    cases = 0
+    for n in range(2,7):
+        q,M = 8*n-1,2*n+1
+        data = {x:phase_walk(n,x,1) for x in product(range(2),repeat=n)}
+        for src,w in data.items():
+            pos = [j if x else M-j for j,x in enumerate(src,1)]
+            for dst,v in data.items():
+                a = sum(x!=y for x,y in zip(src,dst))
+                score = sum(w[j]-v[j] for j in pos)
+                check(score*4>=3*a*(q+1)**(n-1))
+                cases += 1
+    print(f"One-copy transport: {cases} exact signed-address witnesses, all ordered flag pairs through n=6.")
+
+
+def test_word_masks():
+    # The sign code on all nonzero addresses. Multiplying by a
+    # deterministic mask does not change one- or two-coordinate laws.
+    pairs = 0
+    for d in range(2,7):
+        n = 2**d-1
+        rows = [tuple((a&b).bit_count()%2 ^ ((b*b+b//3)%2)
+                      for b in range(1,n+1)) for a in range(1<<d)]
+        for i in range(n):
+            check(sum(x[i] for x in rows)*2==len(rows))
+            for j in range(i):
+                check(set(Counter((x[i],x[j]) for x in rows).values())=={1<<(d-2)})
+                pairs += 1
+    print(f"Walsh flags: {pairs} masked pairs with all four outputs equally frequent.")
+
+
+def test_martingale_control():
+    # Forward simulation in the two-row example. The target average
+    # profile is a convolution of two independent fair orientations at
+    # each site. The reverse cost E|Bin(2,1/2)-1| is exactly 1/2.
+    cases = []
+    for n in (2,4,8,16,32):
+        M,q = 2*n+1,8*n-1
+        src = phase_walk(n,[1]*n,2)
+        w = [1]+[0]*(M-1)
+        for j in range(1,n+1):
+            for _ in range(2):
+                w = [2*q*x+w[(i+j)%M]+w[(i-j)%M] for i,x in enumerate(w)]
+        d = Q(sum(abs(a*2**(2*n)-b) for a,b in zip(src,w)),2*(2*(q+1))**(2*n))
+        check(sum(w)==(2*(q+1))**(2*n) and 0<d<=Q(1,32*n))
+        # The telescoping error is at most the sum of the probabilities
+        # of two successes at the same site, as the one-hit laws agree.
+        check(d<=Q(n,(q+1)**2))
+        cases.append(d)
+    check(sum(Q(comb(2,i)*abs(i-1),4) for i in range(3))==Q(1,2))
+    print(f"Conditional means: {len(cases)} forward profile comparisons through n=32 and reverse cost 1/2.")
+
+
 if __name__ == "__main__":
+    test_cyclic_profiles()
+    test_address_witness()
+    test_word_masks()
+    test_martingale_control()
     test_counts()
     test_flags()
     test_phase_variance()

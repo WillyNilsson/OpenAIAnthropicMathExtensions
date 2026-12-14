@@ -48,6 +48,8 @@
 \newtheorem{definition}[theorem]{Definition}
 \renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
 
+\newcommand{\imag}{\mathrm i}
+\newcommand{\site}[1]{\ket{#1}\bra{#1}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\E}{\mathbb E}
@@ -116,7 +118,14 @@ sectors. Bounded rank of the integer relation lattice
 extends the approximate test to arbitrary phase families.
 For growing rank we construct two families with matching
 pairwise fidelities and many identical traces of products
-but different asymptotic memory rates. We also obtain
+but different asymptotic memory rates.
+A product-qubit example preserves every binary
+experiment exactly and all sublinear lists
+asymptotically while changing the total memory
+by a linear number of bits. Allowing any diverging
+number of repetitions removes that gap. In this
+model a conditional-mean transport problem decides
+asymptotic simulation. We also obtain
 a matching order for reading a noisy cycle with unknown
 local Haar frames. For noiseless qubits even full
 unknown site rotations give a sharp Poisson transition.
@@ -156,6 +165,7 @@ Ideal cycle & The random number and strengths of nearly ambiguous sectors &
 Common clock & The sum of evidence from intervals of random length & \pageref{clocklaw}\\
 Independent clocks & Occupied intervals and paths around changes of frame & \pageref{siteclocks}\\
 Equal-size groups & Whether synchronized sites are adjacent on the ring & \pageref{layouts}\\
+Visible sign flags & Short lists and the total memory cost & \pageref{orientation}\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -3902,6 +3912,849 @@ supplied clocks by the earlier monitor proves
 Theorem~\ref{layouts}.
 \hfill$\square$
 
+\section{How many alternatives reveal a memory gap?}\label{orientation}
+
+Here is a different way a record can matter. Every
+binary comparison agrees exactly between two
+experiments. Even growing lists of alternatives
+can be simulated by each other, with no bound on
+the number of copies in an alternative. Nevertheless
+the memory needed to preserve the entire family
+can differ by a linear number of bits.
+Giving the observer still more copies eventually
+eliminates this gap.
+
+We count both resources in this section. The encoder
+has $B$ classical alternatives and a quantum register
+of dimension $D$. Thus $\log_2(BD)$ counts the total
+log dimension. The recovery requirement remains
+trace distance to the joint state, including any
+visible classical flag. The encoder and decoder
+know the family but do not know which member is
+present. There is no outside side information.
+The construction uses a prescribed classical flag
+distribution, without any further Haar averaging.
+
+\subsection{Two experiments made of product qubits}
+
+Set $M=2n+1$, $p=1/(8n)$, $\omega=e^{2\pi\imag/M}$.
+The unknown label $t$ belongs to the cyclic group
+$\mathbb Z_M$. Draw a uniform flag on $n$ bits.
+Given the flag, supply the $n$ qubits
+\begin{equation}\label{flagstate}
+  \ket{\psi_{u,t}}=
+       \bigotimes_{j=1}^n
+       \big(\sqrt{1-p}\ket0+\sqrt p\,\omega^{t j u_j}\ket1\big)
+\end{equation}
+with a known sign vector $u\in\{1,-1\}^n$
+determined by the flag. Keep the original flag
+as an orthogonal classical register in the output.
+Conditional on that register the signal is pure.
+The two rules for $u$ are as follows.
+
+\begin{enumerate}
+\item In experiment $\mathsf A$ take
+$d=\lceil\log_2(n+1)\rceil$ bits of the flag as
+$a\in\mathbb F_2^d$ and use
+$u_j=\epsilon_j(-1)^{a\cdot v_j}$ with distinct
+nonzero $v_j\in\mathbb F_2^d$.
+The fixed signs $\epsilon_j$ are chosen below.
+\item In experiment $\mathsf B$ the $n$ bits directly
+give the $n$ signs independently.
+\end{enumerate}
+Both sign laws are unbiased and pairwise
+independent. Each density has the same spectrum
+in either experiment, namely the uniform
+nonzero spectrum on $2^n$ flags.
+Repeated preparations use independent flags.
+One may discard and regenerate the unused flag
+bits in $\mathsf A$.
+
+\begin{theorem}[Short lists and total memory]\label{listgap}
+These two experiments have the following properties.
+\begin{enumerate}
+\item On any two labels they simulate each other
+exactly by channels. More generally, fix a list of
+$r$ words of any common length $k$, each word
+specifying one label per preparation. There are
+channels in both directions, depending on the
+list but not the selected word, with maximum
+trace error at most $C(r/n)^{1/4}$. For $r=2$
+the error is zero. In particular every list
+of size $o(n)$ has vanishing simulation error
+uniformly in $k$.
+\item Now take $k$ repetitions of \emph{one} unknown
+label and require recovery on the whole $M$-label
+family. For each fixed $k\ge1$ the minimum total
+log dimension at vanishing error is $O_k(\log n)$
+in $\mathsf A$ and
+\begin{equation}\label{flagmemory}
+                  n\,H_2(\mathrm{Bin}(k,1/2))+o(n)
+\end{equation}
+in $\mathsf B$, where $H_2$ is Shannon entropy
+in bits. In both, even with unlimited classical
+storage, one needs quantum dimension at least
+$(1-o(1))M$ and dimension $M$ suffices.
+\item At exactly zero error, for $2\le k<8n-1$
+the minimum total dimension in $\mathsf B$
+is exactly $M(k+1)^n$.
+\item For every sequence $k=k_n\to\infty$ the
+whole repeated-label experiment in either case
+can be recovered with vanishing maximum error
+using just $M$ classical values. The minimum
+total dimension then lies between $(1-o(1))M$
+and $M$ at this accuracy.
+\end{enumerate}
+\end{theorem}
+
+For example, one copy needs $n+o(n)$ total bits
+in $\mathsf B$, and two copies need
+$3n/2+o(n)$. Yet an arbitrarily slowly diverging
+number of copies needs only $\log_2(2n+1)$
+bits up to rounding. These are different
+limits. The quantum dimension lower bound in
+part 2 only holds for \emph{fixed} $k$. In fact neither
+experiment can simulate the other with vanishing
+error on the entire list at fixed $k$. We prove
+this by identifying an ordinary transportation
+problem for the two distributions of sign counts.
+
+\paragraph{Exact binary comparison and small lists.}
+Write
+\[
+  g_u(l)=\langle\psi_{u,t},\psi_{u,t+l}\rangle
+       =\prod_{j=1}^n(1-p+p\omega^{l j u_j}).
+\]
+Its modulus $g(l)$ does not depend on $u$. This
+proves exact binary equivalence even between
+two words of arbitrary length: draw the target
+flags, and conditional on both flag lists take a
+unitary matching the two pure rays. Two pairs of
+unit vectors admit such a unitary if the absolute
+inner products agree, by adjusting a scalar
+phase and identifying the two spans isometrically.
+
+For $l\ne0$, even if $M$ is composite,
+$\sum_{j=1}^n(1-\cos(2\pi l j/M))=M/2$
+by summing all roots with their multiplicities.
+Taylor expansion of the log, uniformly in $l$,
+gives
+\begin{equation}\label{flagmod}
+        g(l)=e^{-1/8}+O(1/n),\qquad
+        0<c\le g(l)\le q<1
+\end{equation}
+for large $n$. Also
+$g_u(l)=g(l)e^{\imag\sum_j u_j b_j(l)}$
+with $b_j(l)=\arg(1-p+p\omega^{lj})$ of size
+$O(1/n)$. Hence under either law
+$\E|g_u(l)-g(l)|^2\le C/n$ by pairwise independence.
+Two label words differing in $a>0$ positions
+have a product overlap within root mean square
+$C a q^{a-1}/\sqrt n$ of the corresponding product
+of moduli by telescoping. This is $O(1/\sqrt n)$
+uniformly, irrespective of how long the words are.
+
+For a prior $\pi$ on the $r$ proposed words, let
+$G_u,G_v$ denote their Gram matrices conditional
+on two independent flag lists in the two experiments,
+using column weights $\sqrt{\pi_i}$.
+Then
+\[
+  \E\|G_u-G_v\|_{\hs}^2\le C/n,\qquad
+  \E\|G_u-G_v\|_1\le C\sqrt{r/n}.
+\]
+The first bound sums the entry estimates with
+weights $\pi_i\pi_j$. The second is Cauchy--Schwarz
+on singular values. Align the pure-state columns
+by isometries to the columns of their positive
+Gram square roots. The weighted mean squared
+vector error can be taken at most
+\[
+         \|\sqrt{G_u}-\sqrt{G_v}\|_{\hs}^2
+                         \le\|G_u-G_v\|_1 .
+\]
+The inequality is the trace square-root inequality.
+The construction uses the polar decompositions of
+the column matrices. One may embed both spaces in
+a common larger space and return any excess space
+to a fixed output state, which contracts trace
+distance to the targets. Zero-prior columns can
+be ignored.
+
+The channel samples fresh target flags and uses
+these alignments conditional on both lists.
+Cauchy--Schwarz now gives prior-average trace
+error at most $C(r/n)^{1/4}$. This holds for
+every prior. Finite-dimensional minimax for
+channels and priors gives the same bound on
+maximum error, since trace distance is convex in
+the channel and the average is affine in the prior.
+Interchanging the experiments proves part 1.
+
+\paragraph{When the number of copies grows.}
+For all $M$ labels take the uniform prior and
+condition on the $k$ flags in one experiment.
+Compare the weighted Gram matrix with the
+matrix having diagonal $1/M$ and all
+off-diagonal entries $e^{-k/8}/M$.
+By \eqref{flagmod} and the preceding estimates
+the expected trace norm difference is at most
+$C\sqrt M\, k q_1^{k-1}/\sqrt n$ for fixed
+$q_1<1$, taking $q_1\ge\max(q,e^{-1/8})$.
+The comparison matrix is within trace norm
+$2e^{-k/8}$ of $\Id/M$. Thus whenever $k\to\infty$
+the pure labels can be aligned to orthogonal
+vectors with vanishing average trace error by the
+same square-root argument. Measuring them gives
+a classical decision. Covariance under cyclic
+translation of $t$ makes the worst error equal to
+the average after randomizing by a known shift
+and undoing it on the estimate.
+
+Store that estimate and prepare the entire ideal
+target with fresh flags on decoding. Its trace
+error is bounded by the decision error. Conversely
+a faithful recovery would also allow almost
+perfect reading of the $M$ messages, requiring total
+dimension at least $(1-o(1))M$ by the dimension
+bound for uniform messages. This proves part 4.
+
+\subsection{An exact comparison for pure phase sectors}\label{transportfidelity}
+
+Here and in the next subsection consider any finite
+abelian character group $G$ with unknown dual label
+$t$. Write $\chi_x(t)$ for the character indexed by
+$x\in G$. Given a probability profile $\mu$ on $G$,
+put
+\[
+             \ket{\mu,t}=\sum_x\sqrt{\mu(x)}\chi_x(t)\ket x .
+\]
+An input experiment first supplies a classical
+flag $u$ of law $P$ and then $\ket{\mu_u,t}$.
+A target supplies a flag $v$ of law $Q$ and
+$\ket{\nu_v,t}$. Remove zero-mass flags.
+Phases on support amplitudes that depend on the
+flag but are known and fixed can be absorbed into
+the basis vectors.
+
+\begin{proposition}[Translation and root fidelity]\label{transferformula}
+The optimal worst-label root fidelity of a single
+channel simulating the target from the input is
+\begin{equation}\label{transportvalue}
+ \max_{w}\ \sum_{u,x}\sqrt{
+       P(u)\mu_u(x)
+             \sum_{v,d} Q(v) w(u,d\mid v)\nu_v(x+d)} .
+\end{equation}
+Here $w(\cdot,\cdot\mid v)$ is a probability law
+on an input flag and a group shift for each target
+flag. Thus the channel optimization reduces to
+the classical overlap with a mixture of translates.
+\end{proposition}
+
+\begin{proof}
+Pinch the two flags and average the channel over
+a common translation of the unknown label, undoing
+the translation on the output. This cannot decrease
+the worst root fidelity by concavity, and the
+resulting fidelities are constant in $t$.
+A Kraus matrix from $u$ to $v$ under this averaging
+can be split by shifts $d$. Indeed its entry from
+$x$ to $x+d$ acquires a character depending only
+on $d$, so cross terms of different shifts vanish.
+We can use the full character spaces, extending
+the channel off the given supports arbitrarily.
+
+For fixed input flag $u$ write the coefficients
+of these Kraus operators as $c_{uvdl}(x)$,
+where $l$ allows repeated operators. The trace
+condition is just
+$\sum_{v,d,l}|c_{uvdl}(x)|^2=1$ for each $u,x$,
+since translation is one-to-one. The root fidelity
+is the sum over $v$ of the Euclidean norms of
+the vectors with components
+\[
+          \sqrt{Q(v)P(u)}
+                 \sum_x\sqrt{\mu_u(x)\nu_v(x+d)}
+                                     c_{uvdl}(x)
+\]
+indexed by $u,d,l$. This follows from the pure
+target in each flag and the root fidelity formula
+for block diagonal states. The coefficients can
+be chosen nonnegative by the triangle inequality.
+Write each norm as a maximum against a nonnegative
+unit vector $b_{vudl}$. Maximizing over the $c$
+first now takes a Euclidean norm for each fixed
+$u,x$. The result is \eqref{transportvalue} with
+$w(u,d\mid v)=\sum_l b_{vudl}^2$. Every such
+law is feasible even with one $l$. This proves
+both directions.
+\end{proof}
+
+This is a flagged phase version of the comparison
+by pure-state transformations and characteristic
+functions \cite{chefles,marvian}. For a constrained
+memory we cannot assume the same shift splitting
+preserves the rank of each individual Kraus operator.
+We give a separate bound that avoids this problem.
+
+\begin{lemma}[Stability of the translation rule]\label{stableshift}
+Suppose an encoder and decoder recover the input
+family with mean trace error $\epsilon$ under
+uniform $t$. Take the target profiles equal to
+the input profiles and keep the two flag names
+$u,v$. There are nonnegative weights $w_{uvd}$
+with $\sum_{v,d}w_{uvd}\le1$ such that
+\begin{equation}\label{shiftclose}
+  \sum_u P(u)\left\|\mu_u-
+       \sum_{v,d}w_{uvd}\mu_v(\cdot+d)\right\|_1
+                                       \le2\sqrt\epsilon .
+\end{equation}
+Moreover $P(u)\sum_d w_{uvd}$ is bounded entrywise
+by the actual joint input and decoded flag law
+under uniform labels. The total difference is at
+most $\epsilon$. The decoded flag marginal is
+within variation distance $\epsilon$ of $P$.
+\end{lemma}
+
+\begin{proof}
+Compose the encoder and decoder, retaining their
+classical branches in the Kraus decomposition.
+Write $K_{vul}$ for the Kraus operators between
+fixed flags. All can be taken of rank at most $D$.
+The target at label $t$ passes the test projecting
+onto $\ket{\mu_v,t}$ at every output flag with
+certainty. Define
+\[
+          a_{vul}(t)=\bra{\mu_v,t}K_{vul}\ket{\mu_u,t}.
+\]
+Thus the mean squared residual upon replacing
+$K_{vul}\ket{\mu_u,t}$ by
+$a_{vul}(t)\ket{\mu_v,t}$, summed over $v,l$ and
+averaged over $u,t$, is at most $\epsilon$.
+Expand $a_{vul}(t)=\sum_d a_{vul,d}\overline{\chi_d(t)}$.
+Parseval on this vector residual gives
+\begin{equation}\label{fourierres}
+ \sum_{u,v,l,d,x} P(u)
+       \left|\sqrt{\mu_u(x)}(K_{vul})_{x+d,x}
+                     -a_{vul,d}\sqrt{\mu_v(x+d)}\right|^2
+                                    \le\epsilon .
+\end{equation}
+Put $w_{uvd}=\sum_l |a_{vul,d}|^2$. By projection
+and Parseval its sum over $d$ times $P(u)$ is the
+actual joint mass of $u,v$ that passes the test.
+This proves the claims on the weights and flag law.
+The two arrays in \eqref{fourierres} with the
+factor $\sqrt{P(u)}$ have norms at most one.
+The sum of absolute differences of their squared
+moduli is at most $2\sqrt\epsilon$ by Cauchy--Schwarz.
+Sum over $v,l,d$ inside the absolute value and
+use trace preservation. This proves \eqref{shiftclose}.
+\end{proof}
+
+\begin{corollary}[Exact packing by translated profiles]\label{packprofile}
+Suppose no profile is invariant under a nonzero
+group shift. Group the profiles into classes of
+translates. Exact recovery in $B$ classical
+alternatives of dimension $D$ is possible if and
+only if one item of size $|\supp\mu|$ per class
+fits into $B$ bins of capacity $D$.
+\end{corollary}
+
+\begin{proof}
+At zero error \eqref{shiftclose} is an equality
+of profiles with probability weights and stationary
+flag law. By convexity the squared Euclidean norm
+of each mixture is at most the mixture of the
+squared norms. Summing with $P$ gives equality
+by stationarity and translation invariance of this
+norm. Strict convexity forces
+$\mu_v(\cdot+d)=\mu_u$ on every used transition.
+The shift for each used pair $u,v$ is unique by
+hypothesis. By \eqref{fourierres} each nonzero
+Kraus operator on that input support is a scalar
+times the corresponding whole-support translation.
+Thus any classical branch of the memory used for
+a profile must have room for its entire support:
+at least one composed Kraus operator through that
+branch has this full rank.
+
+Select one input flag from each class. Its encoded
+support in any memory branch is orthogonal to the
+encoded support there of every other class, since
+the decoder separates the classes perfectly by
+its output flag. Here one can use the inputs
+averaged over $t$, each faithful on its support.
+Consequently assigning each selected flag to any
+branch that it uses gives the required packing.
+Conversely measure the input flag, translate to a
+representative, and encode using the packing.
+On decoding draw the flag from its original law
+conditional on the class and undo the translation.
+It changes the pure signal only by the desired
+coordinate shift and an irrelevant scalar phase.
+\end{proof}
+
+\subsection{How many flag bits must the decoder reproduce?}\label{flagrate}
+
+Return to the product qubits of \eqref{flagstate}.
+A flag list $u$ specifies $k$ rows of signs.
+Within it let $S_j(u)$ count the positive signs
+at site $j$. For repeated label $t$ group the
+computational basis amplitudes according to
+the cyclic sum of the signed addresses of the
+ones. The resulting profile is
+\begin{equation}\label{bernsum}
+           \mu_u=\mathcal L\left(
+              \sum_{a=1}^k\sum_{j=1}^n j\,u_{aj} Y_{aj}
+                                 \pmod M\right),
+\end{equation}
+where the $Y_{aj}$ are independent Bernoulli
+variables of mean $p$. In each residue take the
+normalized superposition of its terms at label
+zero as the basis vector. This gives exactly
+the pure phase sector above by a known isometry.
+An unused character can be padded with zero
+amplitude. The law depends only on the count
+vector $S$. Conditional isometries, padding and
+their inverses preserve all the memory bounds.
+
+\paragraph{Upper bounds.}
+The flag can be compressed to $S$ and regenerated
+with its conditional distribution. In $\mathsf B$,
+$S$ has $n$ independent $\mathrm{Bin}(k,1/2)$
+coordinates. For fixed $k$ a typical set therefore
+takes $n H_2(\mathrm{Bin}(k,1/2))+o(n)$ bits
+at vanishing error by the law of large numbers.
+The conditional signal needs quantum dimension
+at most $M$. In $\mathsf A$ one can keep the
+$k$ indices of the Walsh signs with $kd$ bits
+and regenerate the remaining flag bits. This
+cost is $O_k(\log n)$, including the quantum
+register.
+
+\paragraph{Exact total dimension for $\mathsf B$.}
+With $Q=8n-1$, multiplying the profile by $(8n)^{nk}$
+gives integers. Reduce them modulo $Q$. The
+only surviving configuration is success at
+every address, so there is a unique residue
+with value one and all others have value zero
+modulo $Q$. Call the distinguished residue $a$.
+No nonzero translation preserves the profile.
+Subtract the contribution at $a$, divide by $Q$
+and again reduce modulo $Q$. Now one reads the
+configurations with exactly one omitted address.
+At $a-j$ their count is $S_j$, and at $a+j$
+it is $k-S_j$. The addresses $\pm j$ are all
+the nonzero residues, with no repetitions in
+this list. For $k<Q$ these counts are determined
+exactly even up to translation of the original
+profile, because $a$ moves along with the profile.
+
+For $k\ge2$ every profile has full support. The
+first two copies separately allow the zero residue
+and one signed address for every $j$, two sets
+each of size $n+1>M/2$. Every residue is a sum
+of an element from each, by intersection after
+translation and reflection. In $\mathsf B$
+all $(k+1)^n$ count vectors occur. Thus
+Corollary~\ref{packprofile} gives the exact
+total dimension in part 3 of Theorem~\ref{listgap}.
+
+\paragraph{A common atom.}
+Fix $k$ in what follows. Uniformly in all flags
+in either experiment, with $a_0=(1-p)^{nk}$,
+\begin{equation}\label{flatside}
+                 \mu_u=a_0\delta_0+\eta_u,\qquad
+                 0\le \eta_u(x)\le C_k/n .
+\end{equation}
+The zero-success term gives the atom. Conditional
+on any positive number $l$ of successes at most
+$nk/2$, expose their addresses without replacement
+in random order. The last signed address has
+at most $k$ possible positions giving a specified
+sum, out of at least $nk/2$ positions. The
+remaining tail probability at more than $nk/2$
+successes is $o(1/n)$ by binomial concentration.
+
+Let mean recovery error tend to zero.
+Lemma~\ref{stableshift} at $x=0$ implies
+that the total shifted weight
+$\sum_{u,v,d\ne0}P(u)w_{uvd}$ tends to zero.
+Indeed the shifted terms there are at most
+$C_k/n$, and $a_0$ is bounded below for fixed
+$k$. Denote the actual joint input and output
+flag law by $\pi$. Restoring its missing mass
+and moving the small shifted mass to zero gives
+\begin{equation}\label{unshift}
+           \sum_u P(u)\left\|\eta_u-
+                 \sum_v\pi(v\mid u)\eta_v\right\|_1=o(1).
+\end{equation}
+Subtracting the common atom here uses that
+$\pi(\cdot\mid u)$ sums to one.
+The second marginal of $\pi$ is close in variation
+to $P$. Hence
+\begin{equation}\label{resvariance}
+                  n\,\E_\pi\|\mu_u-\mu_v\|_2^2=o(1).
+\end{equation}
+In fact the two expectations of $n\|\eta\|_2^2$
+differ by $o(1)$ by \eqref{flatside}, and
+\eqref{unshift} bounds the difference of the
+first squared norm and the cross term after
+multiplication by $n$, since $n\|\eta_u\|_\infty$
+is bounded. This proves \eqref{resvariance}.
+
+\paragraph{Recovering almost all of the counts in $\mathsf B$.}
+With $\widehat\mu_u(l)=\sum_x\mu_u(x)\omega^{lx}$,
+\[
+       \widehat\mu_u(l)=g(l)^k e^{\imag\alpha_u(l)},\qquad
+       \alpha_u(l)=\sum_j (2S_j(u)-k)b_j(l).
+\]
+Under the independent signs of $\mathsf B$,
+$\max_l|\alpha_u(l)|=o(1)$ with probability
+tending to one by bounded concentration and a
+union bound, using $\sum_{a,j} b_j(l)^2=O_k(1/n)$.
+The same is true for the decoded flag by its
+marginal law. On these two events
+$|\widehat\mu_u(l)-\widehat\mu_v(l)|$ is at
+least $c_k|\alpha_u(l)-\alpha_v(l)|$ by
+\eqref{flagmod}. Uniformly
+$b_j(l)=p\sin(2\pi lj/M)+O(p^2)$. The resulting
+error in the phase difference is $O_k(1/n)$.
+The sine vectors for $1\le j\le n$ are orthogonal,
+of squared length $M/2$. Parseval and
+$|a+b|^2\ge |a|^2/2-|b|^2$ yield
+\[
+           n\|\mu_u-\mu_v\|_2^2
+             \ge \frac{c_k}{n}\sum_j(S_j(u)-S_j(v))^2
+                                                -O_k(1/n).
+\]
+Here $c_k>0$ may decrease between displays.
+By \eqref{resvariance} the two count strings
+then differ in $o(n)$ positions in probability.
+
+For completeness this forces the claimed total
+log dimension. Under a uniform label the encoder
+sees an input with a random count string $S$.
+Averaging inputs conditionally on $S$ defines
+a state in the memory for each string. Reading
+the decoded flag counts gives a measurement of
+those states into a Hamming ball of radius $o(n)$
+about the true string with probability tending
+to one. Choose a deterministic vanishing relative
+radius sufficiently slowly for this conclusion.
+Each ball contains only $2^{o(n)}$ strings at fixed
+$k$. Restrict the input to a typical set, whose
+individual probabilities are at most
+$2^{-n H_2(\mathrm{Bin}(k,1/2))+o(n)}$.
+Since a memory density is bounded by the identity,
+summing the traces of the decoding effects bounds
+success by
+\[
+                  o(1)+BD\,2^{-nH_2(\mathrm{Bin}(k,1/2))+o(n)} .
+\]
+This proves \eqref{flagmemory}.
+
+\paragraph{Quantum dimension in both experiments.}
+With probability tending to one under independent
+signs the conditional profile has
+$\min_x\mu_u(x)\ge c_k/n$. This holds even
+simultaneously for all the sign choices in a
+suitable $\mathsf A$. To see it, fix $x\ne0$
+and count unordered pairs of different indices
+in the first copy whose signed addresses sum
+to $x$. Among the nonzero residues, exclude
+choices with a zero partner, a repeated address
+or an opposite address. There remain $\Omega(n)$
+pairs of residues with different unsigned indices.
+Each prescribed pair is available with probability
+$1/4$. Changing one sign affects at most two
+matched address pairs, because each sign choice
+has at most one complementary address. Bounded
+differences therefore gives an exponentially
+small probability of a count below $c n$.
+Sum over the $2n$ residues. Requiring exactly
+two successes at those positions in the first
+copy and none elsewhere gives the lower bound,
+since $n p^2(1-p)^{nk-2}\ge c_k/n$.
+The common atom covers $x=0$.
+To choose $\mathsf A$, draw one independent
+uniform mask $\epsilon$. Every one of its
+$2^d$ Walsh rows after masking is marginally
+uniform. Another union bound supplies a fixed
+mask with the pair property for all rows.
+
+By the vanishing shifted weight, the acceptance
+of the projection test in Lemma~\ref{stableshift}
+is $1-o(1)$ from the terms $d=0$ alone.
+For one such term its amplitude is
+\[
+            \sum_x\sqrt{\mu_v(x)\mu_u(x)}(K_{vul})_{x,x}.
+\]
+It is the Hilbert--Schmidt pairing between
+$\diag\sqrt{\mu_v}$ and
+$K_{vul}\diag\sqrt{\mu_u}$. The latter has
+rank at most $D$. Project the first matrix onto
+the column space of the second, then apply
+Cauchy--Schwarz. The squared amplitude is bounded
+by the sum of the $D$ largest atoms of $\mu_v$
+times $\|K_{vul}\diag\sqrt{\mu_u}\|_{\hs}^2$,
+using all atoms if $D\ge M$. The weighted squared
+norms sum to one over $u,v,l$ by trace preservation.
+Their marginal on $v$ is the actual decoded
+flag law averaged over uniform labels, since
+the phase average on the input is diagonal.
+Almost every output flag consequently has the
+minimum atom bound. Its sum of the $D$ largest
+atoms is at most $1-c_k(M-D)_+/n$.
+This forces $D\ge M-o(n)$ and proves part 2.
+
+\subsection{Which flag distributions can simulate one another?}\label{flagequiv}
+
+There is a direct operational criterion for these
+phase experiments. For a law of flags in $k$
+preparations let $P_S$ denote its induced law on
+the positive sign counts. For another such law
+write $Q_S$. Define the normalized Hamming
+transportation cost
+\[
+  W(P_S,Q_S)=\min_\pi\frac1n
+       \E_\pi\,\#\{j:S_j\ne S'_j\},
+\]
+over all couplings of these two count distributions.
+The flags in this comparison may have any known
+label-independent joint laws. The unknown label
+$t$ is repeated in all $k$ slots.
+
+A second cost is asymmetric:
+\[
+    W_{\rm m}(P_S,Q_S)
+       =\min_\pi \frac1n\E_\pi
+                    \|S-\E_\pi[S'\mid S]\|_1 .
+\]
+It vanishes exactly for a martingale coupling
+with source counts $S$ and destination counts $S'$.
+
+\begin{theorem}[Simulation by matching sign counts]\label{signtransport}
+For one preparation and arbitrary flag laws,
+simulation in either one direction with uniformly
+vanishing trace error is possible if and only if
+$W(P_S,Q_S)\to0$.
+For any fixed $k$, suppose both laws satisfy
+$\max_l|\alpha_u(l)|=o(1)$ in probability for
+the unwrapped phases defined above.
+Simulation from the first law to the second
+with uniformly vanishing trace error is then
+equivalent to $W_{\rm m}(P_S,Q_S)\to0$.
+If in addition the two expectations of
+$n^{-1}\sum_j S_j^2$ differ by $o(1)$, this is
+equivalent to $W(P_S,Q_S)\to0$.
+
+A coupling of cost $W$ always gives channels in
+both directions with maximum trace error at most
+$C_k\sqrt W$. Conversely a channel with mean
+error $\epsilon$ under uniform labels implies
+$W\le C_k\sqrt{\epsilon}+o(1)$ in each of the
+cases asserting the symmetric criterion.
+\end{theorem}
+
+\begin{proof}
+For sufficiency of the symmetric criterion, sample
+destination counts conditional on source counts
+under the given coupling, then destination flags
+given their counts. At each site permute the $k$
+qubits to align equal signs as much as possible.
+At most $k$ signs per mismatched position remain
+different. One differing qubit has squared pure
+trace distance at most $4p$. The pure product
+bound and Jensen give the asserted maximum error.
+
+For necessity repeat Lemma~\ref{stableshift} with
+the two different flag laws. Its proof is unchanged
+with the target profiles in the second term.
+Equation~\eqref{flatside} has the same atom $a_0$
+for all flags on both sides. Thus the shifted
+weight is at most $C_k\sqrt\epsilon+O_k(1/n)$.
+The actual second flag marginal is within
+$\epsilon$ of the target one. Couple that marginal
+to the desired law, changing it with probability
+at most $\epsilon$. Restore the missing weights
+and move shifts to zero as in \eqref{unshift}.
+This gives a coupling with
+\begin{equation}\label{transporterr}
+  \E_\pi\|\mu_S-\E_\pi[\mu_{S'}\mid S]\|_1
+                 \le C_k\sqrt\epsilon+O_k(1/n),
+\end{equation}
+where we have conditioned down to the count
+vectors by Jensen. Conversely a coupling with
+left side $\delta$ gives maximum trace error
+at most $\sqrt{\delta}$: in \eqref{transportvalue}
+use only zero shifts, with the reverse conditional
+law of the coupling. The root fidelity is at
+least $1-\delta/2$, using the common mass of
+the two classical laws. Passing between the
+counts and original flags uses the known conditional
+laws.
+
+For $k=1$ test a profile against the indicator
+of the signed addresses $\{j u_j:1\le j\le n\}$
+of the source. Couple the Bernoulli variables
+for two flags identically. If $a$ positions differ,
+a single success on one of them gives a difference
+of one in this test. Any opposite contribution
+requires some differing position and at least one
+further success. Thus the expectation difference
+between these profiles is at least
+\[
+       a p(1-p)^{n-1}-a p(1-(1-p)^{n-1})
+                                        \ge 3a p/4 .
+\]
+The test depends only on the source sign vector,
+so this lower bound averages over its coupled
+destinations. Equation~\eqref{transporterr}
+gives the one-copy conclusion without any
+typicality hypothesis on the flags.
+
+For fixed $k$ under the stated phase condition,
+write $\lambda_0=e^{-1/8}$ and let $\mu_*$ be
+the inverse Fourier transform of $g(l)^k$.
+We have in mean $\ell_1$ error under either law
+\begin{equation}\label{linearprofiles}
+ \mu_S=\mu_*+\frac{p\lambda_0^k}{2}
+          \sum_{j=1}^n (2S_j-k)(\delta_j-\delta_{-j})
+                       +o_{\ell_1}(1).
+\end{equation}
+Indeed $\alpha_u(l)$ is within $O_k(1/n)$
+uniformly of $p\sum_j(2S_j-k)\sin(2\pi lj/M)$
+and the latter has bounded $\ell_2$ norm over
+$l$ by sine orthogonality. The error in linearizing
+$e^{\imag\alpha_u(l)}$ has $\ell_2$ norm at most
+$C\max_l|\alpha_u(l)|\,\|\alpha_u\|_2$.
+This tends to zero in mean by the hypothesis and
+uniform bounds. Use \eqref{flagmod} on the linear
+term for $l\ne0$. Fourier inversion bounds the
+$\ell_1$ error by the raw $\ell_2$ error on the
+transform side by Parseval. This proves
+\eqref{linearprofiles}, with the sign convention
+of \eqref{bernsum}.
+
+The displayed coordinate pairs are disjoint.
+Consequently the left side in \eqref{transporterr}
+equals
+$2p\lambda_0^k\E_\pi\|S-\E_\pi[S'\mid S]\|_1+o(1)$
+uniformly over couplings. This proves the
+martingale criterion. Finally
+\[
+ \E_\pi\|S-S'\|_2^2
+  =\E\|S'\|_2^2-\E\|S\|_2^2+
+             2\E_\pi\langle S,S-\E_\pi[S'\mid S]\rangle .
+\]
+If the two second moments agree to $o(n)$,
+the normalized Hamming cost is at most
+$2k W_{\rm m}+o(1)$ for a minimizing coupling
+of the second kind. This proves the result.
+\end{proof}
+
+For the chosen two designs the extra phase
+condition holds. When selecting the fixed
+mask for $\mathsf A$, impose also
+$\max_l|\sum_j u_j b_j(l)|\le C\ln n/\sqrt n$
+on every Walsh row. This succeeds with high
+probability by the earlier single-row concentration
+and a union bound. The condition follows for
+each fixed $k$. The count second moments match
+because each coordinate across copies is a fair
+binomial under both laws. Yet one count law
+is supported on at most $(2n+2)^k$ strings
+and the other is an independent product with
+positive entropy per position. By the same
+typical set and Hamming ball count used above,
+$W$ is bounded away from zero. Thus
+\emph{neither} direction of simulation works
+to vanishing error on the full $2n+1$ labels,
+although every sublinear list works in both
+directions, even allowing arbitrary product
+words.
+
+The asymmetric case also occurs in this model.
+For $k=2$ let the source always have one positive
+and one negative sign at every site. Take as
+target two independent unbiased rows. The
+constant source count vector is the target mean.
+The reverse conditional expectation from the
+constant vector cannot reproduce the random one,
+whose mean absolute deviation from one is
+$1/2$ per position. Thus the forward simulation
+has vanishing error and the reverse one does not.
+This comparison uses two different joint laws of
+the flags, as permitted in this subsection.
+
+\begin{corollary}[Embedding conditional-mean transport]\label{embed}
+Fix $k$. Take \emph{any} two laws on
+$\{0,\ldots,k\}^n$. There are flag rules for
+the product qubits \eqref{flagstate} for which
+vanishing one-direction simulation error is
+equivalent to vanishing normalized conditional-mean
+cost $W_{\rm m}$ of the given laws. The two
+experiments simulate one another exactly on every
+two-label list. For these rules they also simulate
+one another to vanishing error on every list
+of $o(n/\ln^2 n)$ labels.
+\end{corollary}
+
+\begin{proof}
+For each count vector use any deterministic sign
+array realizing it. Multiply every row by the
+same fixed mask $\epsilon\in\{\pm1\}^n$. On counts
+this changes coordinates by $S_j\mapsto k-S_j$
+where $\epsilon_j=-1$. This common affine isometry
+preserves the conditional-mean cost.
+With a random independent fair mask, conditional
+on any original array, each $\alpha_u(l)$ is a
+sum of independent centered variables bounded
+by $C k/n$. Hence the chance that its maximum
+over $l$ exceeds $C_k\ln n/\sqrt n$ is
+$e^{-\Omega_k(\ln^2 n)}$ by bounded concentration
+and a union bound. Average over both prescribed laws
+and choose a common deterministic mask for which
+the exceptional probability under both laws is
+at most twice the sum of those bounds. Theorem
+\ref{signtransport} applies. The binary assertion
+does not depend on the mask or on independence.
+In the small-list proof the mean squared Gram
+entry discrepancy is now $O_k(\ln^2 n/n)$, which
+gives the claimed range.
+\end{proof}
+
+In particular one can represent a fixed scalar
+law on $\{0,\ldots,k\}$ by repeating its value
+at all $n$ positions before applying the mask.
+In this case $W_{\rm m}$ is exactly the minimum
+mean absolute conditional-mean error of a scalar
+coupling. Its vanishing is equivalent to convex
+order: one law integrates every convex function
+to at most the integral under the other. This is
+the classical martingale coupling criterion in
+weak optimal transport \cite{weak,weakfund}.
+For finite laws the necessity is Jensen's inequality.
+Sufficiency follows by separating the possible
+second marginals of couplings with prescribed
+first marginal and conditional means from the
+desired one. For a test function on the finite
+second support, the minimum expectation over these
+couplings is the first marginal's integral of its
+lower convex envelope. The convex-order hypothesis
+bounds that value by the desired expectation.
+The first support must lie in the convex hull of
+the second by the same hypothesis, so such
+couplings exist before imposing the second marginal.
+
+A common mask can be chosen for any fixed finite
+collection of these laws by the same averaging
+argument. Thus classical convex order can decide
+which way an entire quantum family can be
+simulated, while each of its binary subexperiments
+admits perfect simulation both ways.
+
 \section{Checks, related work and scope}\label{record}
 
 \paragraph{Finite replay.}
@@ -4007,12 +4860,32 @@ The series tail before division by $\ln2$ is at most
 $e^{-\alpha I_{2J}}/(4J)$ after term $J$, since
 $jc_j$ increases. It gives
 $658403389<10^{10} R(1/256)<658403390$.
+\item For the visible sign construction enumerate
+5,680 distinct count vectors through $n=5$, $k=4$,
+checking uniqueness up to translation and a common
+cyclic autocorrelation within each size. Test all
+5,456 ordered sign pairs for $2\le n\le6$ against
+the signed-address inequality and 2,547 pairs of
+masked Walsh columns. In the two-row example
+compute five exact profile comparisons through
+$n=32$. In the forward direction the variation
+distance to the average profile is at most
+$n p^2$ by coupling successes at each site.
+If a site has at most one success, its contribution
+has the same law under a balanced pair of signs
+and two independent signs. The reverse conditional
+mean cost is $1/2$.
 \end{itemize}
 
 \paragraph{Prior work and delimited claims.}
 Group-symmetric testing and reference frames are established
-subjects \cite{hiai,frame}. For classical orbit recovery
-with independent actions see \cite{orbit}. In contrast,
+subjects \cite{hiai,frame}. The finite pure-sector comparison
+of Section~\ref{transportfidelity} uses a different
+experiment with the classical flag visible. Its
+simulation criterion concerns the full family
+and can be tested using conditional means in the
+sign-count construction. For classical orbit recovery
+with independent actions see \cite{orbit}. In this note
 the unknown frame used for \eqref{fiber} persists on a
 block. Zhou and Leditzky \cite[Theorem 6]{zhou} give an
 abelian-walk formula for a mixing parameter used in
@@ -4072,6 +4945,19 @@ Phys. Rev. A 66, 022318 (2002).
 \href{https://arxiv.org/abs/1701.03394}{\emph{Minimal sufficient statistical experiments on von Neumann algebras}}.
 arXiv 1701.03394.
 
+\bibitem{chefles} A. Chefles, R. Jozsa and A. Winter.
+\href{https://arxiv.org/abs/quant-ph/0307227}{\emph{On the existence of physical transformations between sets of quantum states}}.
+arXiv quant-ph/0307227.
+\bibitem{marvian} I. Marvian and R. W. Spekkens.
+\href{https://arxiv.org/abs/1104.0018}{\emph{The theory of manipulations of pure state asymmetry: basic tools and equivalence classes of states under symmetric operations}}.
+arXiv 1104.0018.
+\bibitem{weak} N. Gozlan and N. Juillet.
+\href{https://arxiv.org/abs/1808.02681}{\emph{On a mixture of Brenier and Strassen theorems}}.
+arXiv 1808.02681.
+\bibitem{weakfund} M. Beiglb\"ock, G. Pammer, L. Riess
+and S. Schrott.
+\href{https://arxiv.org/abs/2501.16316}{\emph{The fundamental theorem of weak optimal transport}}.
+arXiv 2501.16316.
 \bibitem{hiai} F. Hiai, M. Mosonyi and M. Hayashi.
 \href{https://arxiv.org/abs/0904.0704}{\emph{Quantum hypothesis testing with group symmetry}}.
 arXiv 0904.0704.
