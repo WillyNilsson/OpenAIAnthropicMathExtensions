@@ -2,6 +2,8 @@
 
 **Research workstreams:** read [AGENTS.md](AGENTS.md) before editing and consult the [shared research overview](docs/RESEARCH_RADAR.md). Publish current work and completion summaries through isolated branches and PRs.
 
+**Publication coordination:** the designated supervisor makes external scientific publication decisions across the portfolio. See the [policy](docs/PUBLICATION_POLICY.md), [methodology and AI contributions](docs/RESEARCH_METHODOLOGY.md), [cross-repository publication register](docs/PUBLICATION_REGISTER.md), and [current handoff](docs/SUPERVISOR_HANDOFF.md). Researchers should register significant results and new repositories even when the work stays in another project.
+
 [![Research checks](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml/badge.svg)](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml) · [Theorem registry](docs/theorems.md) · [Numerical results](research/expected.json) · [Release manifest](papers/manifest.json) · [Reading list](docs/reading.md) · [Reviewer inputs](docs/referee.md)
 
 Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
@@ -16,6 +18,7 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 | Start work without colliding with another thread | [Agent instructions](AGENTS.md), [contribution checklist](CONTRIBUTING.md) and [task reservations](research/tasks) |
 | Check what Lean actually proves | [Compiled theorem types and axiom scope](docs/theorems.md) |
 | Identify a previously submitted edition | [Immutable publication ledger](research/publications.json) and [release checklist](docs/RELEASE_CHECKLIST.md) |
+| Find work across repositories and hand it to the supervisor | [Repository index](research/repositories.json), [publication register](docs/PUBLICATION_REGISTER.md) and [publication intake](research/publication-intake.json) |
 | Inspect criticisms and current corrections | [Current supervisor integration](supervision/2026-12-14/rectangular-integration/INTEGRATION.md), [initial survey](supervision/2026-12-14/OVERVIEW.md) and [earlier editorial changes](supervision/2026-12-14/omega/EDITORIAL_REVIEW.md) |
 
 The manuscripts below are working research editions. A newer working proof or PDF does not retroactively change the source submitted to a venue. Claim groups labelled `lean`, `partial`, `written` and `conditional` remain separate, and their counts are not percentages of a paper's mathematical completeness.

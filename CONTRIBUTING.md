@@ -2,6 +2,8 @@
 
 Read [AGENTS.md](AGENTS.md) first. The aim is to improve the strongest existing results, their proof coverage and reproducibility. New paper count is not a success measure.
 
+The [publication policy](docs/PUBLICATION_POLICY.md) assigns external scientific publication decisions to the designated supervisor. Research PRs and manuscript contributions continue under the existing authorization. Register new repositories and important results in the [central index](research/repositories.json) and supply a source-pinned publication handoff through the [register](docs/PUBLICATION_REGISTER.md). Keep private material in the authorized private catalogue. The [methodology](docs/RESEARCH_METHODOLOGY.md) defines evidence and AI contribution disclosures.
+
 ## 1. Start a bounded task
 
 - [ ] Read the [shared research overview](docs/RESEARCH_RADAR.md), current paper, claim registry, review record and [formalization queue](docs/FORMALIZATION.md). Check related workstreams for a reusable construction, known failure or active overlapping question.
@@ -77,4 +79,4 @@ The fast coordination gate checks identities, ownership records, missing work pl
 
 ## 5. Publish a scientific edition
 
-Use [the release checklist](docs/RELEASE_CHECKLIST.md). Check the manuscript, exact commit and venue metadata as one edition. A new source commit is not automatically a new scientific edition. A publication record is added only after the venue or public repository confirms the edition exists.
+Use [the release checklist](docs/RELEASE_CHECKLIST.md) and obtain the supervisor's recorded decision for the exact edition and external venue. This implements the standing publication responsibility; it does not add a repeated user-confirmation step for authorized work. Check the manuscript, exact commit and venue metadata as one edition. A new source commit is not automatically a new scientific edition. A publication record is added only after the venue or public repository confirms the edition exists.
