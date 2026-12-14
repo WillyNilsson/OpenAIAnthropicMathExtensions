@@ -6,6 +6,12 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 
 ## Current research
 
+### Entropy constraints and information fluctuations
+
+[**A sharp spectral bound for conditional information fluctuations**](research/entropy-fluctuation-rigidity/README.md) connects entropy constraints to joint information fluctuations. It proves an optimal bound in terms of the full state's logarithmic condition number, compatible-state sharpness, and quantitative stability across a distributive lattice of quantum network cuts. Its general entropy-saturation principle includes singular states; the quantitative spectral bounds require faithfulness of the relevant state.
+
+The [separate Lean project](research/entropy-fluctuation-rigidity/formal) includes its required quantum data-processing and strong-subadditivity proof sources. The [completed verification run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49184969795) rebuilt 110 project and vendored modules, recursively audited 1,197 declarations and completed a fresh kernel replay. The [claim registry](research/entropy-fluctuation-rigidity/formal/CLAIMS.json) identifies 61 principal declarations in 19 groups; the [verification record](research/entropy-fluctuation-rigidity/VERIFICATION.md) specifies their hypotheses and remaining manuscript-only scope.
+
 ### What a purifying helper can do
 
 [**Graph entropy and entanglement of assistance**](papers/graph.pdf) gives a formula for the largest average entanglement obtainable from a classical joint distribution held in a pure quantum state with a helper. Regard each occupied cell as an edge between its row and column. Distribute a total budget of one among the rows and columns. A cell of combined price `x` costs `−log₂(x)` bits. The smallest mean cost is the entropy of the graph connecting **disjoint** edges.
@@ -110,7 +116,7 @@ The tree note gives a one-shot reduction, a joint Gaussian limit and a logarithm
 
 For a read-only numerical replay in a clean checkout run `python3 -I -S -B verify.py`. The [certXiv instructions](certxiv.json) invoke the same script. It compares all computed results with the stored record and checks the corresponding TeX tables. No network, external Python packages, model key or write access is needed.
 
-The root is a single Lean project. Both `lake build` and `lake env leanchecker` target `Extensions`. The [two optional source builds](bridges) use templates with distinct version pins. Their scripts create separate projects under `build/` and fetch the corresponding public sources. The default replay checks the portable implications. The external builds supply the hypotheses separately.
+The top-level Lake project targets `Extensions`. Both `lake build` and `lake env leanchecker` target that library. The separate [entropy-fluctuation project](research/entropy-fluctuation-rigidity/README.md) has its own workflow, toolchain pins and claim registry. The [two optional source builds](bridges) use templates with distinct version pins. Their scripts create separate projects under `build/` and fetch the corresponding public sources. The default replay checks the portable implications. The external builds supply the hypotheses separately.
 
 Use a clean Linux checkout with Git, curl, Bash, and Python 3.12.14. The workflow supplies a pinned Lean installer when needed, restores the locked Mathlib imports and rebuilds the project. It uses no third-party Python packages.
 
