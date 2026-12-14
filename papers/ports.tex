@@ -75,7 +75,8 @@ and forbidding a leaf, and compute the endpoints with quadratically
 many minimum cuts. For $r$ optional vertices a mixed-integer
 formulation uses at most $2^r$ integer variables. Lean checks the ordinary partition criterion in both cases,
 including construction of disjoint choices and pruning to trees.
-It also checks the rounding of the two-vertex component inequalities.
+It also checks the complete nonleaf count interval for one optional
+vertex and rounding of the two-vertex component inequalities.
 \end{abstract}
 
 \Needspace{6\baselineskip}
@@ -477,8 +478,13 @@ tree, so this also describes the convention of counting only
 nonleaf occurrences.
 
 \begin{theorem}[A stricter use convention]\label{proper}
-For any feasible demand $k$ with one optional vertex, the possible
-nonleaf counts are all integers from $L$ through
+Fix a feasible demand $k$ with one optional vertex. A nonnegative
+integer $p$ is feasible without helper leaves if and only if it is
+feasible when helper leaves are allowed and
+\[
+       2p\le Y,\qquad p\le Y-y(\{t\})\quad(t\in T).
+\]
+Consequently the possible nonleaf counts are all integers from $L$ through
 \[
        \min\left(U,\lfloor Y/2\rfloor,
                     Y-\max_{t\in T}y(\{t\})\right).
@@ -492,8 +498,9 @@ $L$ has no helper leaf, since pruning it would contradict minimality.
 These necessary conditions and the unchanged lower endpoint were
 suggested in the ordinary graph case by Claude Fable.
 
-For sufficiency fix $p$ in the stated range. Among packings with
-exactly $p$ trees containing $h$ maximize the total degree of $h$,
+For sufficiency fix an ordinarily feasible $p$ satisfying the two
+resource bounds. Among packings with exactly $p$ trees containing
+$h$ maximize the total degree of $h$,
 then minimize the number of times it is a leaf. Call an edge incident with $h$ a spoke. In every
 tree containing $h$, each used resource that offers $h$ supplies
 a spoke. Otherwise root at $h$ and join the child of the chosen
@@ -513,7 +520,10 @@ $B$ defines two components. Take an edge on the $u$--$v$ path
 in $A$ crossing those components. Transfer this edge to $B$.
 Its removal splits $A$ with $u,v$ on opposite sides, so use the
 freed resource to join $h$ to whichever endpoint is on the other
-side from $h$. This increases the total degree.
+side from $h$. This increases the total degree. Each transfer
+reassigns existing resource indices with permitted endpoints. Only
+a terminal edge enters a tree avoiding $h$, and every originally
+selected resource is still spent exactly once.
 
 Thus all used helper resources are spokes, and there are at most
 $2p-1$ of them. At least one helper resource is unused. Every
@@ -522,9 +532,13 @@ any other terminal would let $A$ delete a terminal edge on the
 resulting cycle. Every tree containing $h$ must already have an
 $ht$ spoke, since otherwise it could add one and delete a terminal
 edge on the cycle. All $p$ such spokes must use resources forced
-to $t$. Indeed a flexible one could be replaced by an unused forced
-resource, freeing the flexible resource for a new spoke in $A$.
-Consequently at most $p-1$ helper resources are not forced to $t$,
+to $t$. Indeed replace any such spoke by the unused forced resource,
+keeping its slot and endpoints. The replacement preserves all helper
+degrees and spoke neighbors, while freeing the old resource. If that
+old resource had another terminal port, it would now supply a new
+spoke in $A$ and increase the total degree. Thus its support must
+also be $\{t\}$. Consequently at most $p-1$ helper resources are not
+forced to $t$,
 contrary to $p\le Y-y(\{t\})$. This excludes a leaf and proves
 sufficiency.
 \end{proof}
@@ -1133,11 +1147,22 @@ the least ordinarily feasible helper count is attained without leaves.
 The \texttt{NonleafTransfers} module now proves legal slot/resource
 reassembly and endpoint redirection, preserving exactly the originally
 selected resources. It also handles a helper-free comparison slot using
-the existing leaf spoke as a temporary graph edge. The sufficient
-upper-endpoint criterion still needs the helper-containing degree-transfer
-argument and the unused/forced-resource counting contradiction.
-Physical quantum protocols and operational limits retain separate
-written obligations.
+the existing leaf spoke as a temporary graph edge, removed before
+reassembling the actual resource selection.
+The declaration
+\texttt{NonleafSufficiency.\allowbreak proper\_iff} now proves the
+complete criterion in Theorem~\ref{proper}. Its construction includes
+the helper-containing degree transfer, an actual insertion using a
+resource proved to be unused, and the forced-resource replacement
+and counting contradiction. No exchange operation or fresh-resource
+supply is assumed. The declaration
+\texttt{NonleafSufficiency.\allowbreak nonleaf\_interval} composes
+this criterion with the ordinary interval and leaf pruning, preserving
+its lower endpoint and giving the stated upper endpoint. The formal
+statements also cover zero demand and singleton terminal sets.
+These are finite indexed-resource results. Physical quantum protocols,
+adaptive LOCC converses and asymptotic rate statements retain separate
+proof obligations.
 
 \Needspace{30\baselineskip}
 \section*{Evidence and scope}
@@ -1164,12 +1189,13 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-duo}{\textbf{Two optional vertices, from port lists to disjoint trees.}} The ordinary partition tests are equivalent to existence of four nonnegative type counts of total k and disjoint trees. Each resource offers at most one pair across all slots, including resources with only the two optional ports. Trees are minimal connected selections.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-round}{\textbf{Rounding the component inequalities.}} Rounds the second-helper count and second-only count with demand and first count fixed. The real and integer projections agree on integer points. This formal result assumes the two inequalities on the component increments.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-plan}{\textbf{The projected relaxation for two helpers.}} For every natural demand and pair of appearance counts, explicit root-orientation feasibility is equivalent to an actual resource-disjoint minimal connected tree profile with four natural type counts. With only the demand and first count fixed to naturals, a real feasible second count is equivalent to an integer second count realized by such a packing. The converse constructs 0/1 root flows from minimal connected selections and derives shared capacities from resource injectivity. This concerns the finite indexed unit-resource model; it does not assert integrality of the full allocation polytope or the nonleaf refinement.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-nonleaf}{\textbf{Exact counts with helper leaves excluded.}} Complete finite single-helper criterion on the original Inventory: ordinary realization of p helper slots, 2p $\le$ Y and p $\le$ Y $-$ y(\{t\}) for every terminal are equivalent to an actual legal resource-injective packing with helper degree at least two in those slots. Actual helper-containing exchanges, unused-resource insertion, same-endpoint forced replacement and the final count contradiction discharge the sufficiency construction without an exchange or fresh-resource assumption. The exact interval retains the ordinary lower endpoint and has upper endpoint min(U, floor(Y/2), Y $-$ max\_t y(\{t\})); zero demand and singleton terminal sets are covered. Physical GHZ/key realization, operational converses and asymptotic rates remain separate.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-components}{\textbf{Actual components and integer profiles for two helpers.}} The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-orientation}{\textbf{Integer tree profiles from concrete root orientations.}} Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed. Transport and addition preserve the explicit endpoint-flow constraints.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-tree-exchange}{\textbf{Actual simultaneous tree exchange and leaf operations.}} For actual finite labelled minimal spanning selections on the same vertex set, exchange one edge in each tree while preserving both trees, the edge union, disjointness and assigned resource identities. Also prove exchange avoiding a protected nonconnecting subset, actual edge replacement, and leaf attachment/pruning across different prescribed vertex sets. These finite combinatorial interfaces do not assert the nonleaf packing converse or physical operations.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-nonleaf-components}{\textbf{Nonleaf packing necessities and the unchanged lower endpoint.}} In the actual finite Inventory model with resource-injective selections, construct a finite maximal-degree/minimal-leaf selection, prove each slot is a labelled tree, bound the helper-degree sum and establish both necessary resource inequalities for proper nonleaf packings. Actual helper-leaf pruning proves that a least ordinarily feasible helper count is attained without helper leaves. The sufficient upper-endpoint criterion, legal slot/resource transfers, physical GHZ interpretation and asymptotic rates are not established.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-nonleaf-transfers}{\textbf{Actual selected-resource exchanges and helper redirection.}} In the existing Inventory model, rebuild legal globally resource-injective selections from actual local tree replacements and slot exchanges, preserving exactly the originally selected resource identities. Redirect a selected helper-capable terminal edge toward the helper and prove maximal-degree selections already use such resources as spokes. When a helper leaf exists, transfer a selected helper-capable resource from a helper-free comparison slot using the leaf's existing spoke only inside the tree proof; final reassembly uses no extra resource and raises helper degree by one. Full nonleaf sufficiency, the degree-three comparison, unused/forced-resource contradiction and physical protocols remain separate.
-\par\textbf{Written proof.} Directed cuts for prescribed counts and extremal demands. Fixed-parameter decision for binary multiplicities. Alternative vector proof of the prescribed-set criterion. Exact counts with helper leaves excluded. Three helpers can separate partition and fractional packing values.
+\par\textbf{Written proof.} Directed cuts for prescribed counts and extremal demands. Fixed-parameter decision for binary multiplicities. Alternative vector proof of the prescribed-set criterion. Three helpers can separate partition and fractional packing values.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
 Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, proposed the one-helper merger and flow tests, joint table, jump estimate, leaf restrictions and a two-tree special case of the projection question. Codex derived the full two-helper criterion, its algorithm and rounding proof, the nonleaf exchange and the three-helper calculation. It implemented the Lean proofs and exhaustive checks. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/ports.md}{reading record}.

@@ -29,7 +29,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P2 · `variance-realizability` | completed | Rational-channel converse and sharp bounded-likelihood variance floor. | Finite rational channels with explicitly rational optimal output; for the floor, rational B>1, L>log B, real optimal priors and varying finite alphabet sizes. The scalar bound is classical. Positive-capacity field prescription, irrational optimal outputs, asymptotic coding and originality assessment remain separate. |
 | P3 · `array-arithmetic-coverage` | available | Arbitrary-array sharpness and density consequences. | Check the two existing upstream builds before duplicating their completed dependencies. |
 | P3 · `conditional-logarithm-classification` | available | General algebraic Z-channel classification with explicit transcendence assumptions. | Keep the exact assumptions visible until the local classification is proved and both upstream inputs are discharged by pinned application builds. Independent upstream machine reports are separate evidence. |
-| P3 · `packing-nonleaf-extension` | handoff | Packing counts with excluded helper leaves. | The existing PR1 already contains important completed packing work; use its handoff. |
+| P3 · `packing-nonleaf-extension` | completed | Packing counts with excluded helper leaves. | Finite single-helper indexed-resource packings. Physical GHZ/key realization, multi-helper nonleaf extensions and adaptive/asymptotic performance remain separate. |
 
 ## bell-operational-realization
 
@@ -85,7 +85,7 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `star-rate`, `star-unbounded`, `star-feedback`
 
-**Missing:** Arbitrary-purification transport, finite matrix Kraus refinement, actual square Schmidt representation and intrinsic reduced-density entropy now pass the combined replay. Unequal terminal score padding, actual adaptive LOCC reduction, score monotonicity and asymptotic concentration remain.
+**Missing:** Arbitrary-purification transport, finite matrix Kraus refinement, actual Schmidt representation, intrinsic reduced-density entropy and unequal-terminal score padding now pass the combined replay. Actual adaptive LOCC reduction, score monotonicity and asymptotic concentration remain.
 
 **Acceptance:** Formalize the actual operation class, both performance criteria and the limiting rate, then instantiate the equal-spectrum family. Separately establish the one-silent-terminal feedback exponent; keep unrestricted two-way feedback open.
 
@@ -307,11 +307,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `nonleaf`
 
-**Missing:** Actual simultaneous tree exchange, both Inventory necessary bounds and the unchanged least feasible helper count now pass the combined replay. Sufficiency still requires legal slot/resource transfers, permitted endpoint redirection and the maximal-degree/minimal-leaf contradiction, including helper-free comparison slots.
+**Missing:** The complete actual single-helper nonleaf criterion and exact interval now pass strict combined compilation, recursive axiom audit and fresh hosted replay. No remaining obligation within this specified finite packing target.
 
 **Acceptance:** Prove actual edge choices and leaf restrictions in the current or reviewed completed Ports definitions.
 
 **Reservation:** [2026-12-14-packing-nonleaf](../research/tasks/2026-12-14-packing-nonleaf.json)
+
+**Evidence:** supervision/2026-12-14/rectangular-integration/FORMALIZATION_EVIDENCE.json · docs/theorems.md
 
 ## Remaining claims by manuscript
 

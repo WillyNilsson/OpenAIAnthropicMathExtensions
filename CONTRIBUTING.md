@@ -41,7 +41,6 @@ Use the real definitions in this project. A hypothesis stating the intended conc
 
 ```sh
 python3 tools/coordination.py check
-python3 -m unittest discover -s tests -v
 python3 -I -S -B verify.py
 bash tools/lean-ci.sh
 python3 tools/diagnostics.py
@@ -54,7 +53,15 @@ bash tools/pdf-ci.sh
 
 For the PR history check, also run `python3 tools/coordination.py check --base <full-base-commit>`. A plain `check` validates the current snapshot; it cannot detect a changed historical record without a base. The PR workflow supplies the actual base commit automatically.
 
-Run the relevant expensive gates after the source has stabilized. Check the printed theorem types and generated PDF pages. Update the published working artifacts with `python3 tools/papers.py --publish` only after the clean evidence and fresh PDFs exist. This changes the working edition; previously submitted editions remain immutable.
+For changed proofs or manuscripts, run the expensive proof build after the source has stabilized, then regenerate the index and PDFs in the order above. `pdf-ci.sh` typesets and inspects the fresh PDFs; it does not publish them. Inspect the printed theorem types and generated PDF pages before updating the working edition:
+
+```sh
+python3 tools/papers.py --publish
+python3 -m unittest discover -s tests -v
+python3 tools/papers.py --check
+```
+
+The full tests check release-derived inputs and must follow regeneration and publication of the working PDFs. An unchanged release can be checked directly. Previously submitted editions remain immutable; rerun the proof gates if their source inputs change.
 
 The fast coordination gate checks identities, ownership records, missing work plans, publication-history changes and obvious prohibited proof placeholders. The existing kernel audit remains the authoritative axiom check. Neither tool automatically establishes that prose and theorem statements mean the same thing.
 
