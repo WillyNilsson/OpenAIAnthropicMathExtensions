@@ -20,10 +20,11 @@ run_cmd do
       for axiomName in axioms do
         unless allowed.contains axiomName do
           throwError "Unapproved axiom {axiomName} in {name}"
+      let type ← liftTermElabM <| Meta.ppExpr info.type
       let record := Json.mkObj [
         ("name", toJson name.toString),
         ("kind", toJson (if info.isTheorem then "theorem" else "declaration")),
-        ("type", toJson info.type.toString),
+        ("type", toJson type.pretty),
         ("axioms", toJson (axioms.map Name.toString))]
       liftIO <| IO.println ("AXIOM_AUDIT " ++ record.compress)
       count := count + 1
