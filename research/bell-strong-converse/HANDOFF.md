@@ -58,6 +58,6 @@ The most useful next analytic target is the normalized positive-polynomial limit
 
 ## Coordination and publication
 
-The [coordination record](COORDINATION.md) identifies both other Lean chats' inspected sources. Their four-laboratory and repetition proof scopes are preserved. This branch is stacked on PR25 head `5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f`; its reservation is `00d46c528ad2d6e9f7ef441a19d1f791540be220`. Exact scientific-source and verification bindings will be added after the release gates pass.
+The [coordination record](COORDINATION.md) identifies both other Lean chats' inspected sources. Their four-laboratory and repetition proof scopes are preserved. This branch is stacked on PR25 head `5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f`; its reservation is `00d46c528ad2d6e9f7ef441a19d1f791540be220`. The successor authenticated scientific source `7e0b199527c5195601f765d355ff02ea159f1349` against all frozen proof and manuscript bytes. The [source-binding receipt](../bell-converse-publication/source-binding.json) preserves the original local checkout qualification, and the [publication continuation](../bell-converse-publication/HANDOFF.md) records the separate hosted-verification handoff.
 
 This handoff is an ordinary authorized public source update. The supervisor owns integration into main and any new external scientific edition. Previous submissions, publication ledger entries, branch heads and evidence archives remain unchanged. No external acceptance, independent human validation or whole-paper formal certification is asserted.

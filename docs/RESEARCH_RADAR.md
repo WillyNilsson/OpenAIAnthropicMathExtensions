@@ -8,6 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
+| [2026-12-14-bell-converse-handoff](../research/tasks/2026-12-14-bell-converse-handoff.json) | active | ChatGPT: successor of Publication Package Review under Willy Nilsson | `release/2026-12-14-bell-converse-handoff` | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
 | [2026-12-14-bell-strong-converse](../research/tasks/2026-12-14-bell-strong-converse.json) | ready | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-strong-converse` | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
@@ -18,6 +19,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | machine-verified | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
+| [Recovered Bell strong-converse publication package](#brief-2026-12-14-bell-converse-handoff) | review | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
 | [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | machine-verified | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
@@ -64,7 +66,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Bell exponential strong converse from the operational cost
 
-**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T20:42:46.367226Z
+**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T21:59:28Z
 
 Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve.
 
@@ -76,13 +78,37 @@ The operational exponential strong converse is fully formalized for the manuscri
 
 **Limits:** The explicit analytic curve, half-pair point and two sharper quantitative schedules remain written. No optimal exponent, independent human review or exhaustive novelty determination is claimed.
 
-**Evidence:** Clean strict root build, ordinary replay, compiled actual types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests and all local release gates passed. The 134 exact proof inputs match the recorded audit; all 1,578 prior records remain identical. Exact receipt: research/bell-strong-converse/verification/ROOT_VERIFICATION.json. Source pinning follows publication; hosted PR CI is separate.
+**Evidence:** The historical clean strict build, ordinary replay, compiled actual types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests and release gates passed. The successor Git-blob check binds all 134 proof inputs, six frozen modules, manuscript/PDF and 1,676 recorded types to 7e0b199 without rewriting the original receipt. See research/bell-converse-publication/source-binding.json. Hosted PR verification remains a separate pending observation.
 
 **Build scope:** The unchanged pinned root Lean 4.33.1/Mathlib project; no theorem counts or proof status imported from the two other specialists.
 
-**Observed branch:** `formalize/2026-12-14-bell-strong-converse` · **Source:** `5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f`
+**Observed branch:** `formalize/2026-12-14-bell-strong-converse` · **Source:** `7e0b199527c5195601f765d355ff02ea159f1349`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f) · [Editable summary](../research/briefs/2026-12-14-bell-strong-converse.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7e0b199527c5195601f765d355ff02ea159f1349) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7e0b199527c5195601f765d355ff02ea159f1349/research/bell-strong-converse/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-bell-strong-converse.json)
+
+<a id="brief-2026-12-14-bell-converse-handoff"></a>
+
+## Recovered Bell strong-converse publication package
+
+**review** · ChatGPT: successor of Publication Package Review under Willy Nilsson · observed 2026-12-14T21:59:28Z
+
+Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification.
+
+Recovered the interrupted Bell strong-converse publication checkpoint and authenticated all 134 proof inputs, six module freezes, preserved logs, manuscript and PDF against public scientific source 7e0b199. A separate AI semantic review found no substantive mismatch in the actual-channel theorem, its global error measures, rate threshold or endpoints. The 98 added public declarations and all 1,578 unchanged predecessor records match the saved audit. This continuation preserves the scientific sources and both Lean specialists' scopes. It completes source registration and prepares a stacked PR; hosted clean compilation, replay and release checks are separate pending observations. The explicit potential-theory curve and half-pair value remain written.
+
+**Reusable:** A reproducible Git-blob verifier binds archived proof evidence to immutable scientific source.
+
+**Needs / next question:** Complete hosted PR verification and provide its source-bound receipt to the supervisor for coordinated main integration.
+
+**Limits:** Source integrity checks and bounded internal AI review do not replace a fresh hosted proof replay, independent human review or the remaining analytic proofs.
+
+**Evidence:** All 134 proof inputs, 42 preserved logged-file hashes, six module freezes, exact manuscript/PDF hashes and the 1,676-row audit match scientific source. All 154 unit tests were rerun successfully in the successor checkout.
+
+**Build scope:** Unchanged Lean 4.33.1/Mathlib Bell root: 129 modules, 1,676 public theorem records. No other specialist proof counts are imported.
+
+**Observed branch:** `release/2026-12-14-bell-converse-handoff` · **Source:** `7e0b199527c5195601f765d355ff02ea159f1349`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7e0b199527c5195601f765d355ff02ea159f1349) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7e0b199527c5195601f765d355ff02ea159f1349/research/bell-strong-converse/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-bell-converse-handoff.json)
 
 <a id="brief-2026-12-14-bell-asymptotic-bridge"></a>
 
