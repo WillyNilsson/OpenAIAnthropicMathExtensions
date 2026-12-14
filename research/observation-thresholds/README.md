@@ -1,6 +1,6 @@
 # What can observers infer about Bell extraction?
 
-**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main results have written arguments and exact tests. Lean checks specific steps on rank, measurements, parity, basis calibration and spin. Novelty and the full proof await independent review.
+**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main results have written arguments and exact tests. Lean checks specific steps on rank, measurements, parity, basis calibration, spin and hidden matchings. Novelty and the full proof await independent review.
 
 For a concrete entry point, imagine being shown two consecutive states of a stationary process, with their names scrambled once and kept that way. You know the process and have to decide whether the samples were played forward or backward. [Page 61](observation.pdf#page=61) gives two examples where the first possible clue appears at the same time. Turning that clue into a reliable answer can take more than 107 million times as many samples in one as in the other.
 
@@ -21,14 +21,19 @@ Take the five-step example on $2D$ states. The two chains agree in each directio
 
 Here 1 denotes bounded sample count as $D$ grows. Five steps in the first chain expose many repeated instances of the same directional bias. In the second, the only detectable bias is at one end. Even with readable names, records of length $L$ there have cost of order $1+D/\sqrt L$. For $L\ge3$ just the ordered colors attain this bound. Larger families allow an arbitrary finite list of different exponents at the same forward source.
 
-**How many copies can make up for a shorter path?** The source can supply $r$ identical pointers per position. In the first chain the following quantities determine whether a quantum measurement can recover the readable order $\sqrt D$.
+**How many copies can make up for a shorter path?** The source can supply $r$ identical pointers per position. In the first chain the following quantities determine whether a quantum measurement can recover the readable order in the table.
 
-| Length | Quantity that must be at least a constant times $D$ |
-| --- | --- |
-| 3 | $\binom{2r}{r}^2$ |
-| 4 | $\big((3r)!/(r!)^3\big)^2$ |
+| Steps per record | Readable sample order | Quantity that must be at least a constant times $D$ |
+| --- | --- | --- |
+| 1 | $D^{4/5}$ | $\binom{2r}{r}$ |
+| 2 | $D^{2/3}$ | $\binom{2r}{r}$ |
+| 3 | $\sqrt{D}$ | $\binom{2r}{r}^2$ |
+| 4 | $\sqrt{D}$ | $\big((3r)!/(r!)^3\big)^2$ |
+| 5 | Bounded | Colors suffice |
 
-[Theorem 43](observation.pdf#page=91) proves both directions. The three-step test joins the two common positions of two records. With four steps a hold at each end of the overlap supplies another copy there. The proof uses a collective measurement of a sum of projections. It leaves part of the intermediate sample curve open.
+[Theorem 43](observation.pdf#page=91) treats the case of two records. The three-step test joins their two common positions. With four steps a hold at each end of the overlap supplies another copy there. The leading repetition count per position falls from $\log D/\log 16$ to $\log D/\log 729$, with explicit $\log\log D$ corrections. The proof uses a collective measurement of a sum of projections and leaves part of the intermediate sample curve open.
+
+[Theorem 44](observation.pdf#page=95) covers three or more records. To span $b$ steps with $q=\lceil b/L\rceil$ records, divide the extra $qL-b$ steps as evenly as possible among the $q-1$ joins. The shortest overlap then has $a=1+\lfloor(qL-b)/(q-1)\rfloor$ positions. The quantity that decides whether the readable order is attainable is $\binom{2r}{r}^a$. Even with arbitrarily chosen overlaps an observer cannot beat this threshold. Check the [hidden matching argument](observation.pdf#page=97), especially the disclosure of all but one join without disclosing its partners.
 
 [Theorem 41](observation.pdf#page=87) gives a more general reason for the cost at a fixed number of pointers. Each record is a bounded word of basis vectors with colors and possibly a bounded classical tag. Any particular colored label occurs with probability at most $A/D$. For $k$ independent records the trace distance between using one persistent set of Haar bases and freshly drawn bases in every record is $O(k/D)$. This allows repetitions and even a report of all within-record equalities. Its constant depends on the maximum word length and alphabet of tags. It places no restriction on the number of different words that may use a label.
 
@@ -140,7 +145,7 @@ From this directory, in Python 3.11 or later, run
 python3 -I -S -B check.py --deep
 ```
 
-This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). The later checks cover 46 capped contraction arrays, 2,446 small-block equalities, 69,680 martingale step identities, 1,329 pruned supports and four connected examples up to 108 vertices. An independent residual network checks the Bell capacities. The reconstruction checks cover 2,518 interval swaps, 264 reserved-register layouts, 75,884 interval coverage tests and 38,400 mixtures. The window and calibration checks also include 192,712 ordered window pairs, 105,764 multinomial estimates, 240 conditional spectra and all 225 ordered products of nonidentity two-qubit Pauli matrices. The spacing example checks 65 exact coefficients of the Gaussian formula against a noncentral chi-square expansion and verifies 508 strength and nominal support configurations. The spin-law checks compare 480 block masses and 3,780 preparation eigenvalues with exact spectra. The fixed-probability family is checked on 12 chains with 48 flow comparisons. The tests cover 2,854 colored equality patterns, 11,729 permutations with flags, 14,690 pairs of layer walks grouped by counts, 54 overlap maxima and 18 gated two-record tests. An executable test at fixed order cannot replace the proof for all orders.
+This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). The later checks cover 46 capped contraction arrays, 2,446 small-block equalities, 69,680 martingale step identities, 1,329 pruned supports and four connected examples up to 108 vertices. An independent residual network checks the Bell capacities. The reconstruction checks cover 2,518 interval swaps, 264 reserved-register layouts, 75,884 interval coverage tests and 38,400 mixtures. The window and calibration checks also include 192,712 ordered window pairs, 105,764 multinomial estimates, 240 conditional spectra and all 225 ordered products of nonidentity two-qubit Pauli matrices. The spacing example checks 65 exact coefficients of the Gaussian formula against a noncentral chi-square expansion and verifies 508 strength and nominal support configurations. The spin-law checks compare 480 block masses and 3,780 preparation eigenvalues with exact spectra. The fixed-probability family is checked on 12 chains with 48 flow comparisons. The tests cover 2,854 colored equality patterns, 11,729 permutations with flags, 14,690 pairs of layer walks grouped by counts, 54 overlap maxima and 18 gated two-record tests. The checks for more records cover 45,176 layer profiles of minimal covers, 108 tests of the weakest join, 7,670 partial matchings and 18 weighted gates. An executable test at fixed order cannot replace the proof for all orders.
 
 The PDF can be rebuilt with Tectonic and its standard TeX bundle from this directory. The dedicated workflow also compiles the TeX source using a checksum-pinned Tectonic release, inspects the final log and requires the rebuilt PDF to match the committed bytes. The local Windows and hosted Ubuntu rebuilds matched at the same epoch. The supplied PDF is a working document outside the project's registered manuscript set. No article has been submitted from this work.
 
@@ -166,10 +171,12 @@ The proof uses the actual Hermitian spectrum and a finite fourth-moment calculat
 
 [ObservationSpin.lean](Extensions/ObservationSpin.lean) checks the real integrals behind the spin comparison at arbitrary positive qubit eigenvalues and every symmetric-power occupation. It proves equality of the measurement mass and the sum of prepared occupations. The representation theory, azimuthal average and relative normal approximation are written steps.
 
+[ObservationMatching.lean](Extensions/ObservationMatching.lean) starts with two uniform injections that specify the endpoints of a random matching of size $m$. It derives the inclusion probability of an ordered list of $s$ prescribed links, computes the normalized sum of squared probabilities and proves its exponential bound for all nonnegative weights. The conditional reduction from the quantum records to this matching experiment remains written.
+
 The [separate check](../../.github/workflows/observation-thresholds.yml) uses the repository's locked toolchain. From the repository root with its mathlib cache available, run
 
 ```sh
 lake env bash research/observation-thresholds/lean.sh
 ```
 
-This compiles with warnings treated as errors, checks all 49 named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.
+This compiles with warnings treated as errors, checks all 57 named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.

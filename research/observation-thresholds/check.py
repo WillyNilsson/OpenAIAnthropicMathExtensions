@@ -1336,6 +1336,106 @@ def gated_mass(t, b, length):
     return sum(h(x)*w for x,w in a.items())
 
 
+def several_covers(b, length):
+    """Layer profiles of all minimal covers. Exterior visits are clamped to the ends."""
+    q = (b+length-1)//length
+    check(q >= 3)
+    profiles = set()
+    def step(w, charged):
+        if len(w) == length+1:
+            if charged:
+                x,y = min(charged), max(charged)+1
+                check(set(range(x,y)) == charged)
+                profiles.add((x,y,tuple(w.count(i) for i in range(b+1))))
+            return
+        i = w[-1]
+        for j in range(max(0,i-1), min(b,i+1)+1):
+            if i != j:
+                step(w+(j,), charged | {min(i,j)})
+            elif i in (0,b):
+                step(w+(j,), charged)
+            elif i in (1,b-1):
+                step(w+(j,), charged | {0 if i == 1 else b-1})
+    for i in range(b+1):
+        step((i,), set())
+    def search(parts):
+        if len(parts) == q:
+            check(parts[-1][1] == b)
+            sums = tuple(sum(w[j] for _,_,w in parts) for j in range(b+1))
+            interfaces = []
+            for split in range(1,q):
+                shared = []
+                for j,total in enumerate(sums):
+                    count = sum(w[j] for _,_,w in parts[:split])
+                    if 0 < count < total:
+                        check(parts[split-1][2][j] == count and parts[split][2][j] == total-count)
+                        shared.append((count,total-count))
+                interfaces.append(tuple(sorted(shared)))
+            yield tuple(interfaces)
+            return
+        start,stop = (parts[-1][0]+1,parts[-1][1]) if parts else (0,0)
+        for x,y,w in profiles:
+            if start <= x <= stop < y and b-y <= (q-1-len(parts))*length:
+                yield from search(parts+[(x,y,w)])
+    yield from search([])
+
+
+def several_checks():
+    covers = levels = matches = 0
+    for b in range(5,16,2):
+        for length in range(1,b//2+1):
+            q = (b+length-1)//length
+            a = 1+(q*length-b)//(q-1)
+            hist = Counter(several_covers(b,length))
+            covers += sum(hist.values())
+            for r in (1,2,4,11):
+                best = max(min(prod(comb((x+y)*r, x*r) for x,y in cut)
+                               for cut in shape) for shape in hist)
+                check(best == comb(2*r,r)**a,b,length,r,best)
+                levels += 1
+    # Compare an actual uniform hidden matching to the probability and
+    # second-moment formulas for every specified set of its links.
+    for l,h in product(range(1,6),repeat=2):
+        for m in range(1,min(l,h)+1):
+            counts = Counter()
+            for left in combinations(range(l),m):
+                for right in permutations(range(h),m):
+                    links = tuple(zip(left,right))
+                    for s in range(m+1):
+                        counts.update(combinations(links,s))
+            total = counts[()]
+            for sub,n in counts.items():
+                s = len(sub)
+                check(n*falling(l,s)*falling(h,s) == total*falling(m,s))
+            for R in (2,6,36):
+                sq = sum(R**len(sub)*n**2 for sub,n in counts.items())
+                calc = sum(Q(R**s*falling(m,s)**2,factorial(s)*falling(l,s)*falling(h,s))
+                           for s in range(m+1))
+                check(sq == calc*total**2)
+            matches += len(counts)
+    return covers,levels,matches
+
+
+def multi_word(t, b, length):
+    q = (b+length-1)//length
+    lo,extra = divmod(q*length-b,q-1)
+    start = 0
+    powers = [0]*b
+    for i in range(q):
+        for j in range(start,start+length):
+            powers[j] += 1
+        start += length-lo-int(i < extra)
+    check(min(powers) == 1 and max(powers) <= 2 and sum(powers) == q*length)
+    a = {x:1 for x,y in t if x[1]%2 == 0}
+    for power in powers:
+        z = Counter()
+        for (x,y),w in t.items():
+            if x != y and x in a:
+                z[y] += a[x]*w**power
+        a = z
+    return sum(a.values())
+
+
 def persistent_checks():
     """Check normalized permutation sums for bounded words with a rare flag."""
     # One color. A squared contraction asks for both histories to be
@@ -1380,7 +1480,7 @@ def persistent_checks():
 
 
 def fixed_checks():
-    cases = flows = joined = patterns = gates = 0
+    cases = flows = joined = patterns = gates = longer = 0
     for lengths,m in (((5,),2), ((5,),4), ((7,),4), ((5,7),4), ((9,),8)):
         common = spectra = reference = None
         for bits in product(range(2),repeat=len(lengths)):
@@ -1459,6 +1559,11 @@ def fixed_checks():
                     check(gated_mass(fake,b,length)-gated_mass(k,b,length)
                           == m*4**(2*length)//2**(b-2),b,length)
                     gates += 1
+                for length in range(1,b//2+1):
+                    q = (b+length-1)//length
+                    check(multi_word(fake,b,length)-multi_word(k,b,length)
+                          == m*4**(q*length)//2**(b-2),b,length)
+                    longer += 1
             cases += 1
             if lengths == (5,) and m == 2:
                 pat = connected_patterns(k,4)
@@ -1469,6 +1574,8 @@ def fixed_checks():
                     patterns = len(pat)
     pairs, levels = overlap_checks()
     reg = persistent_checks()
+    covers, scores, matchings = several_checks()
+    print(f"Several records: {covers} covers, {scores} weakest joins, {matchings} partial matchings, {longer} gates.")
     print(f"Persistent bases: {reg} permutation tests, {pairs} layer pairs, {levels} maxima, {gates} gates.")
     print(f"Fixed transitions: {cases} chains, {flows} flow bounds, {joined} path gaps, {patterns} colored patterns.")
 

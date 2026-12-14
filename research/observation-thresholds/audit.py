@@ -4,6 +4,9 @@ import sys
 from pathlib import Path
 
 TARGETS = {
+    "ObservationMatching": {"selection_count", "relabel_selection", "equal_hits",
+                            "total_hits", "inclusion", "energy_formula", "ratio_le_pow",
+                            "hidden_matching"},
     "ObservationSpin": {"beta_step", "beta_factorial", "beta_normalized",
                         "tilted_derivative", "preparation_entry", "measurement_mass",
                         "preparation_matches"},

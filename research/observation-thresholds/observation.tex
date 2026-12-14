@@ -109,9 +109,9 @@ identical forward source and identical first signal allow polynomial
 versus exponential costs of detecting the direction of time. Moving
 weak crossings can change a quantum decision from near perfect to
 near chance. We also give chains using just three positive transition
-probabilities. The direction determines Bell success. In a five-step
-example we compute how many repetitions replace access to one more
-position. A general estimate for bounded classical words shows when
+probabilities. The direction determines Bell success. We compute
+the repetition threshold to recover the readable order at every
+fixed path length in one family. A bound for classical words shows when
 a shared unknown quantum basis is statistically indistinguishable
 from independently reset bases.
 \end{abstract}
@@ -6131,7 +6131,8 @@ For each $b$ append $2M+1$ diagrams of length $b$, alternating
 unmarked diagrams and variable diagrams, starting and ending
 unmarked. The $M$ variable diagrams may have marks at the
 $h=(b-1)/2$ odd inner columns only. Take each of the $2^{h-1}$
-subsets of parity $\theta_b$ equally often, in any fixed order.
+subsets of parity $\theta_b$ equally often, in an order fixed by
+$(b,M,\theta_b)$ independently of the other bits.
 The unmarked diagrams on either side keep a small connected
 observation from reaching a neighboring variable diagram.
 In either parity class each eligible position is marked exactly
@@ -6922,6 +6923,10 @@ event, the exposed pairs, and the internal flags of all other
 records have the same probabilities in both models. This follows
 by using the pair alignment on exposed records and individual
 alignments on the others, even if an unexposed pair spans.
+Only the laws of the disclosed classical data are aligned at this
+step. The two records of an unexposed spanning pair need not admit
+a common track exchange. Their actual quantum compatibilities
+are compared below.
 
 Conditional on these data we can give the reader the physical frame
 vectors for all locations of the exposed pairs, including both
@@ -6968,7 +6973,7 @@ physical label $v$ let $a_v,c_v$ count its occurrences in the two
 words before repetitions. The compatible permutation count on this
 pair divided by the internal group sizes is
 \begin{equation}\label{overlapcount}
-             \prod_v\binom{r(a_v+c_v)}{ra_v}\le C_b R .
+             \prod_v\binom{r(a_v+c_v)}{ra_v}\le R .
 \end{equation}
 We justify the bound even for records with backtracking or holds.
 One record charges the left outer column, the other the right.
@@ -6991,13 +6996,24 @@ This argument also covers an excursion outside the diagram, by
 using the segment between the outer charge and the farthest layer
 in either temporal order.
 
-If $m=g$, both extremal traversals have used all their steps.
-There is one occurrence per layer in each record except for a
-possible duplication at either end for $L=b-1$, giving at most
-$R$. When $m<g$ use $\binom{n}{j}\le2^n$. For $L\le b-2$ this
-gives at most $2^{(2g-1)r}=O_b(B_r^g)$. For $L=b-1$ it gives
-at most $2^{(2g+1)r}=O_b(B_r^{g-2}T_r^2)$ since
-$2\cdot4^g<4^{g-2}(27/4)^2$. Both comparisons follow by Stirling.
+The exact comparison in \eqref{overlapcount} is due to Astra.
+At each layer merge the two tracks for an upper bound by
+Vandermonde's identity. Both records visit each layer of the common
+interval. For $n\ge2$, splitting off $2r$ factors of $1+x$ gives
+$\binom{nr}{j}\le B_r\,2^{(n-2)r}$ for every $j$.
+Multiplication therefore bounds the left side by
+$B_r^m2^{r(g-m+e)}$. Now $B_r\ge2^r$, which suffices for $L\le b-2$.
+If $L=b-1$ and $m<g$, the common interval cannot contain both outer
+holds, so $e\le1$. Here
+\[
+            T_r/B_r=\prod_{j=1}^r (2r+j)/(r+j)\ge(3/2)^r
+\]
+absorbs the extra factor $2^r$ upon squaring. Finally, at $m=g$
+both extremal traversals use all their steps. Each shared layer
+gets one occurrence per record, except for a possible duplication
+at either end for $L=b-1$. This gives the bound $R$ exactly.
+The paths in the upper bound, with consistent tracks, realize
+equality in both regimes.
 
 Apply the regular bound in the proof of Theorem~\ref{fresh} to
 the two conditional experiments in the remaining spaces. Permutations
@@ -7027,6 +7043,339 @@ curve between bounded $r$ and the range $R\ge D^{2/3}$. Configurations
 of three or more intersecting records can no longer be discarded
 at larger sample counts. The first signal alone would not have
 predicted either repetition threshold.
+
+\subsection{The weakest join for three or more records}\label{several}
+
+For three or more records the available overlap has to be divided
+among several joins. Simply multiplying all the comparison factors
+can give the wrong threshold. We show necessity by revealing all
+but one join of each relevant configuration, while keeping the
+partners at that join hidden among many independent occurrences
+of its two parts.
+
+Again take $J=\{b\}$, $\theta_b=1$. Suppose
+$1\le L<b$ and $q=\lceil b/L\rceil\ge3$. Let
+\[
+ u=qL-b,\qquad
+ a=1+\left\lfloor\frac{u}{q-1}\right\rfloor,\qquad
+ R=B_r^a,\qquad B_r=\binom{2r}{r}.
+\]
+Thus $0\le u<L$. Divide $u$ as evenly as possible among $q-1$
+nonnegative integers and add one to each, obtaining $a_1,\ldots,a_{q-1}$
+of minimum $a$. Put $R_i=B_r^{a_i}$.
+
+\begin{theorem}[Several joins]\label{multijoin}
+The number $N=N_\theta^{\rm H}(L,r)$ of records satisfies
+\[
+\begin{split}
+ N&\ge c_b\max\left(D^{1-1/q},
+             \min\left(D^{1-1/(q+1)},D/R^{1/q}\right)\right),\\
+ N&\le C_b\max_{\varnothing\ne S\subseteq\{1,\ldots,q\}}
+  \left[D^{|S|-1}\prod_{i:\ i,i+1\in S}(1+D/R_i)\right]^{1/|S|}.
+\end{split}
+\]
+In particular $N=\Theta(D^{1-1/q})$ if and only if $R=\Omega(D)$.
+The threshold for matching the readable order is
+\[
+             r=\frac{\log D}{a\log4}
+                  +\frac{\log\log D}{2\log4}+O_b(1),
+\]
+with the same convention about bounded deficits as before. The
+bounds also hold for independent conditional edges with $L=1$,
+returning $r$ pointers at each of their two endpoints.
+\end{theorem}
+
+For $b=5$, lengths one and two have the same repetition threshold
+even though their readable costs are of orders $D^{4/5}$ and
+$D^{2/3}$. At length two, any three-record cover needs at least
+one join with only one common position in the optimal balanced
+arrangement. One extra step to length three halves the coefficient
+of $\log D$. A fourth step makes the two end holds available,
+and a fifth suffices with colors alone. The result concerns a
+bounded ratio of sample counts as $D$ grows. Neither the absolute
+sample count nor the leading constant in that count is specified.
+
+\begin{proof}[A measurement with several joins]
+Place $q$ length-$L$ intervals in order along the $b$ edges, sharing
+$a_i$ vertices at join $i$. They fit exactly since
+$\sum_i(a_i-1)=u$. The two overlaps in any interior interval are
+disjoint sets of positions since $u<L$. Require the colors of the
+alternating walk starting at $A$. For conditional edges always
+read the endpoints in the proposed traversal order.
+
+Use $q$ independent lists of $n$ records. For each tuple with one
+record in each list, test the color gate and form a Hermitian
+operator as follows. For each pair of corresponding positions in
+each overlap take the symmetric projection on its $2r$ pointers
+minus $\Id/B_r$. Multiply all these operators on disjoint registers
+and set the term to zero if the gate fails. Measure the sum over
+the $n^q$ tuples. At fixed words the expectation of one factor
+is zero for distinct labels and $1-1/B_r$ for equal labels.
+Thus the mean counts exact joins, multiplied by the common factor
+$(1-1/B_r)^{\sum a_i}$, bounded below in terms of $b$.
+
+The probability difference for exact joins is of order $D^{1-q}$.
+Indeed each joined history gives a length-$b$ walk, with overlap
+steps counted twice. If the initial piece is kept forward, only the
+$M$ complete monotone traversals survive, by track exchanges. As in
+\eqref{jointprob}, squared entries give the same signed eigenvalue.
+The absolute difference is therefore
+\[
+          M\,2^{-(b-2)} 2^{-qL}(2D)^{-q}
+\]
+or $M\,2^{-(b-2)} E^{-b}$ in the conditional experiment. Restoring
+the true reversal changes this probability by $O_b(D^{-q})$.
+There are only boundedly many length-$b$ walks visiting the fixed
+initial piece, and each requires $q$ independent starts. The mean
+gap of the observable is consequently at least $c_b n^q D^{1-q}$
+for large $D$.
+
+To check the variance, consider two tuples sharing precisely the
+indices in a nonempty set $S$, with $s=|S|$. Their two paths of
+record indices, identified at $S$, have $2q-s$ vertices. A join
+common to both occurs exactly at $i,i+1\in S$, and its edge is a
+bridge of this graph. At fixed words all other joins must match
+at every compared position for a nonzero product expectation.
+Indeed two different joins at the same interface either have
+disjoint records or one shared record, in which case the contraction
+argument of Theorem~\ref{overlapcost} applies separately at each
+position. Distinct interfaces use disjoint registers. A common
+join contributes at most one if any position matches and at most
+$B_r^{-a_i}$ otherwise, by the second moments of the centered factors.
+
+Choose a spanning tree, necessarily containing every common edge,
+and drop other constraints. Integrate from the leaves. Given its
+parent word, a fresh word has probability at most $C_b/D$ to
+match any specified position, also for conditional edges.
+The absolute product expectation is bounded by
+\[
+         C_b D^{-(2q-s-1)}
+                      \prod_{i:\ i,i+1\in S}(1+D/R_i).
+\]
+The product of the means obeys the same bound since each requires
+$q-1$ joins. Empty $S$ gives zero covariance. Counting at most
+$n^{2q-s}$ pairs for each nonempty $S$ and dividing by the squared
+mean gap gives the upper bound by Chebyshev and a midpoint test.
+\end{proof}
+
+\begin{proof}[A cut of small compatibility in every cover]
+Call a collection of records at a variable diagram a cover if it
+charges all $b$ columns. Every cover by $q$ records is minimal
+since $(q-1)L<b$. The charged columns of each record form an
+interval, including any charged holds. Use endpoints in layer
+coordinates, so the interval $[x_i,y_i]$ has $d_i=y_i-x_i$
+charged columns. None is empty or contained in another. In increasing
+order of $x_i$, the $y_i$ also increase,
+$x_1=0$, $y_q=b$ and $x_{i+1}\le y_i$. Nonconsecutive intervals
+cannot even share a layer. If $y_i\ge x_{i+2}$ the middle interval
+could be removed. Set
+\[
+             v_i=y_i-x_{i+1},\qquad z_i=L-d_i,\qquad
+             \sum_{i<q} v_i+\sum_{i\le q} z_i=u .
+\]
+Only the first or last record can visit the exterior of the
+diagram, and they do so on opposite sides.
+
+For each cut after $i$ let $A_v,C_v$ be the numbers of occurrences
+of physical label $v$ on its two sides before repetitions. We
+claim that a cut can be chosen from the \emph{layer walks alone}
+such that
+\begin{equation}\label{minjoin}
+                 \prod_v\binom{r(A_v+C_v)}{r A_v}\le B_r^a .
+\end{equation}
+Only records $i$ and $i+1$ can contribute across that cut.
+They share exactly $1+v_i$ layers. Indeed each record visits
+every layer in its charged interval except possibly the extreme
+layer zero or $b$ when a hold supplies the corresponding charge.
+In place of such a missing extreme the adjacent layer gets a
+second occurrence. Besides these baseline occurrences there are
+at most $z_i$ extra positions in record $i$.
+
+First suppose that neither such duplicated end is shared with
+another record. If $w_i$ counts the extra positions in the shared
+layers of interface $i$, summed on both sides, then
+$\sum_i w_i\le\sum_i z_i$ since the overlaps are disjoint.
+The Vandermonde bound in \eqref{overlapcount} gives a factor at
+most $B_r^{1+v_i}2^{rw_i}\le B_r^{1+v_i+w_i}$. Minimize over $i$
+to prove \eqref{minjoin}.
+
+If the doubled left end is shared, then $x_2=1$. The last $q-1$
+records must cover $b-1\ge(q-1)L$ columns. Equality is forced.
+They use disjoint columns with no slack. For $L\ge2$ all joins
+among those $q-1$ records share a single layer, without a duplicated
+end there. One such join exists since $q\ge3$. The right end is
+symmetric. If $L=1$, then $q=b\ge5$ and we may choose a join
+away from both ends. This proves the claim in every case.
+\end{proof}
+
+\begin{proof}[Hiding the two parts of a cover]
+We give details about the conditional experiment. A rule that
+identifies the locations of all parts of all covers would identify
+their partners and lose the lower bound. Instead we will mix each
+part with many occurrences of the same pattern that have no partner.
+
+Fix $k$ with
+\[
+          c'_bD^{1-1/q}\le k\le c_bD^{1-1/(q+1)} .
+\]
+The readable bound handles smaller $k$. Keep the initial piece
+forward, costing $O_b(k/D)$ in distance. A record visiting a variable
+diagram is local to it and cannot visit another one. The other
+records are called exterior. Around each variable diagram take
+the zone of vertices within distance $L$ of it, containing all
+records local to it. Each zone has bounded size and meets only
+boundedly many other zones. These facts refer to the unweighted
+support.
+
+Call a diagram occupied if it has local records. It is isolated
+if no exterior record visits its zone and no other occupied
+diagram has an intersecting zone. Except with probability at most
+$C_b k^{q+1}/D^q$, every cover occurs on an isolated diagram with
+exactly $q$ local records, and no diagram has more than $q$ local
+records. Indeed a violation requires at least $q+1$ distinct records
+visiting a bounded neighborhood of one of the $M$ diagrams. For
+each specified record that probability is $O_b(1/D)$ independently.
+Discard violations. This and the other selection events below
+use location data with the same law in the two alternatives.
+Each individual record misses some column and can be aligned by
+a track exchange preserving its locations.
+
+The type of a variable diagram specifies its mark set. There are
+a fixed number of types, each on a constant fraction of the $M$
+diagrams. For a local record its shape specifies its ordered layer
+walk relative to this diagram, including positions in adjacent
+unmarked diagrams if visited. Ignore tracks and use only feasible
+shapes. The probability of a given shape at a specified diagram
+of its type is between $c_b/D$ and $C_b/D$. It is identical in
+the two alternatives by the individual exchange. All these claims
+also apply to the conditional single-edge version with $L=1$.
+
+Form a separate pool for each diagram type and possible ordered
+cover shape, that is, the list of the $q$ shapes in interval order.
+There are boundedly many pools. Choose a deterministic cut from
+\eqref{minjoin} for each, giving parts of sizes $i$ and $q-i$.
+A full cover puts these two parts, which are secretly paired,
+in its pool. For any isolated occupied diagram with fewer than
+$q$ records, consider all the pool sides of its type having exactly
+its list of shapes. If there are any, choose one uniformly,
+independently across diagrams, and add its records as a single
+unpaired part there. These additional lists have unambiguous
+interval order because any sublist of a minimal cover does.
+All diagrams outside the pools have a missed column.
+
+Here is precisely what can be disclosed.
+\begin{itemize}
+\item Disclose the exterior histories, the occupied set, and the set of
+diagram indices used by each pool. For every occupied diagram outside
+the pools disclose all local records in common aligned coordinates,
+using the first missed column.
+\item In a pool disclose the lists of left and right parts, including
+their sample indices and individual trajectories in local coordinates.
+Align the second alternative separately on each part using its own
+first missed column. Disclose the number of paired parts, but neither
+the pairing nor any assignment of a part to a diagram. List parts by
+sample indices, independently of diagram indices.
+\end{itemize}
+The data so disclosed have a common law. Conditional on the data,
+each pool has a uniform matching of the prescribed size between
+its two lists, independently across pools. To verify this, fix any
+such matching. Each matched pair needs one diagram, as does each
+unpaired part. Assign these objects bijectively to the pool's
+disclosed set of diagrams. Every bijection works, since the type
+is fixed and the occupied set and isolation rules are unchanged.
+Assignments recover the original words by undoing the indicated
+exchanges. The probability of those words is the product over
+records of the forward probabilities in their aligned coordinates,
+independent of the matching. Overlapping records are independent
+draws even when they visit the same vertices. The probability of
+the auxiliary random choices is also constant. The number of
+unpaired parts on each side is fixed and its choice probability
+depends only on its type and shape list. There are the same number
+of bijections for each matching. Summing proves the assertion.
+This argument gives no alignment of the quantum states across a
+secret pair.
+\end{proof}
+
+\begin{proof}[The number of possible partners]
+Write $\mu=k^q/D^{q-1}$. In each pool let $l,h$ be the two list
+sizes and $m$ the number of matches. Simultaneously, with probability
+at least $1-\eta-o(1)$ apart from the preceding discard, we have
+\begin{equation}\label{partcounts}
+      m\le C_{b,\eta}\mu,\qquad
+      l\ge c_b k^i/D^{i-1},\qquad h\ge c_b k^{q-i}/D^{q-i-1}.
+\end{equation}
+For $m$ this follows by counting $q$-tuples local to a single
+diagram and applying Markov. For a side with $j<q$ records, first
+count diagrams of the given type having exactly that local shape
+list. Before enforcing isolation, the expectation is of order
+$k^j/D^{j-1}$, at least a constant times $D^{1-j/q}$. Indeed at
+one diagram the probability is $(k)_j\prod_s p_s(1-p)^{k-j}$,
+where $(k)_j$ is a falling factorial, the $p_s$ are the probabilities
+of the $j$ distinct listed shapes and $p$ is the total probability
+of visiting this diagram. For two distinct diagrams the joint
+probability divided by the product tends uniformly to one.
+The factorial ratio is $(k)_{2j}/(k)_j^2$ and the remaining factor is
+$(1-2p)^{k-2j}/(1-p)^{2(k-j)}$, tending to one since $k=o(D)$.
+The variance is therefore little-oh of the squared mean.
+Conditional on the exact list, loss of isolation has probability
+$O_b(k/D)$ by a union bound on the other records conditioned to
+avoid the diagram. Markov and the independent choices of pool
+sides, each with probability bounded below when eligible, give
+the two lower bounds. The estimates use the original experiment,
+without conditioning the concentration argument on successful
+selection.
+
+Use the regular permutation bound of Theorem~\ref{fresh} conditional
+on the disclosure. Take $H$ to permute equal letters within each
+part, and equal letters within the entire collection outside the
+pools. These groups are common to both alternatives. Distinct pool
+diagrams have disjoint zones, also disjoint from all other records
+by isolation. Thus the only possible additional links are across
+matched parts. For a prescribed set of $s$ disjoint links in a
+pool, the probability of all the required matches is
+\[
+        \frac{(m)_s}{(l)_s(h)_s}.
+\]
+It bounds each compatible coefficient with this set of linked
+parts. For a given matching, the count of such permutations divided
+by the internal group size is at most $R^s$ by \eqref{minjoin}.
+In fact the permutations allowed on any linked pair are fixed
+once its two local lists and the direction are given. All other
+parts must be internally permuted unless another link is specified.
+There are $(l)_s(h)_s/s!$ choices of the prescribed links. The
+contribution to the normalized squared sum for this pool, including
+the empty choice, is thus bounded by
+\[
+       \sum_{s=0}^m\frac{R^s(m)_s^2}{s!\,(l)_s(h)_s}
+                \le \exp\big(Rm^2/(lh)\big),
+\]
+since $m\le\min(l,h)$. The estimate uses the square of the
+matching probability. Giving away the partners would remove
+this saving.
+
+Multiply over pools, subtract the all-empty choice which cancels,
+and use the two separate squared sums for the difference. Since
+$lh\ge c_b D\mu$ by \eqref{partcounts}, the conditional squared trace
+norm is at most
+\[
+                 4\big(\exp(C_{b,\eta} R(k/D)^q)-1\big).
+\]
+Choose $\eta$ small, then take $k$ at most a sufficiently small
+constant times both $D^{1-1/(q+1)}$ and $D/R^{1/q}$. Averaging and
+restoring the discarded mass gives distance below $1/3$. This
+proves the asserted converse. If $R=o(D)$ along any subsequence
+the ratio to the readable order diverges there. If $R=\Omega(D)$
+every factor in the upper bound is bounded. Stirling's formula
+gives the stated repetition threshold.
+\end{proof}
+
+The value of the weakest join is attained by balancing the
+overlaps in the construction. At the threshold the number of
+records needed to span a diagram can be arbitrary but fixed.
+The lower bound does not resolve every rate below that threshold.
+For example, when several joins are short the upper bound can
+involve more than one small comparison factor, while the
+disclosure above hides just one cut.
 
 \section{Scope, competing explanations and checks}
 
@@ -7139,8 +7488,10 @@ Theorem~\ref{spacing}, then derived the partial-reference law
 in Corollary~\ref{axiscount}. ChatGPT/Codex developed the family
 with fixed transition probabilities and the observation laws
 in Sections~\ref{alphabet} and~\ref{pointertest}, including the
-comparison with independently redrawn bases and the two-record
-repetition threshold.
+comparison with independently redrawn bases, the two-record
+repetition threshold and the hidden matching argument for several
+records. Astra audited the initial two-record argument and supplied
+the exact compatibility maximum via Vandermonde's identity.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -7170,8 +7521,10 @@ through four steps for the smallest pair.
 For Section~\ref{pointertest} the checks cover 11,729 permutations
 with flag patterns, 14,690 pairs of layer walks after grouping by
 counts, 54 extremal comparisons for the pointer multiplicities and
-18 weighted tests of the two overlapping records. The general
-claims of both sections remain written arguments.
+18 weighted tests of the two overlapping records. For several joins
+they also cover 45,176 layer profiles of minimal covers, 108 tests
+of the weakest join, 7,670 partial matchings and 18 weighted gates.
+The general claims of both sections remain written arguments.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves
@@ -7220,6 +7573,17 @@ Here $t$ is the squared first coordinate of the coherent qubit ray
 in the eigenbasis. The spin decomposition, elimination of the
 off-diagonal terms by azimuthal integration, asymptotic comparisons
 and the passage to the observation experiment remain written.
+
+In \texttt{ObservationMatching.lean}, a random matching on finite
+sets of sizes $l,h$ is represented by two independent uniform
+injections of $m$ link indices. Each unordered matching has $m!$
+orderings. Lean counts the injections selecting any given ordered
+list of $s$ disjoint links and proves the inclusion probability
+$(m)_s/((l)_s(h)_s)$. It sums the squares of these probabilities
+with weights $R^s/s!$ over all ordered lists and all $0\le s\le m$,
+proving the bound $\exp(Rm^2/(lh))$ of Section~\ref{several}.
+The construction of the pools, the conditional uniformity of
+their hidden matchings and the passage to trace norm are written.
 
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction
