@@ -4,6 +4,28 @@
 
 [P1 handoff for formalization](#p1-request-for-the-formalization-specialist)
 
+## How much is knowledge of one laboratory worth?
+
+[Theorem 76 on page 159](observation.pdf#page=159) gives a way to turn an exact first difference into a cost of reliable testing. Start with two fixed quantum states. Add an independent, maximally mixed $L$-level register at one laboratory, then hide its entire basis with one Haar unitary reused across copies. A fixed probability of error below one half requires order $L^{2-2/r}$ copies. Here $r$ is the first unequal cyclic contraction at that laboratory, with all other systems left open. For unknown frames at the other laboratories, use the first order at which one cannot align the whole list of contractions by a common change of frame. [The lower bound](observation.pdf#page=160) works uniformly over arbitrary side systems. The matching upper constant can depend on the pair.
+
+Consider the [same two Bell sources](observation.pdf#page=163) throughout. The laboratories carrying out conversion know the basis. All other laboratories can be uncalibrated for observation. The observer knows which tensor factors get separate frames but does not know those frames.
+
+| Unknown frames at the first helper | First differing copy count | Copies for reliable decisions |
+| --- | --- | --- |
+| One frame mixing label, record and added register | $r$ | $\Theta(L^{2-2/r})$ |
+| Label separate, record mixed with added register | 4 | $\Theta(L)$ |
+| Added register separate, label mixed with record | $r$ | $\Theta(1)$ |
+
+The first and last rows can have **exactly the same first difference** and very different costs. In the example at $r=33$, the first exponent is $64/33$. By taking $r$ logarithmic in $L$, one obtains a [lower bound of order $N^2/(\log N)^6$](observation.pdf#page=164) for estimating calibrated Bell fidelity as the total dimension $N$ of one helper grows. Every other dimension can stay fixed.
+
+[Theorem 78](observation.pdf#page=165) gives a stronger statistical comparison. When the relevant side moment commutes with the tensor power of its side reduction, the entire collective observation at the transition can be simulated by a Gaussian shift, and conversely. This includes flat reductions on support, even though candidate operators need not commute with each other. [Corollary 81](observation.pdf#page=169) describes the mixture remaining after learning a side frame up to its stabilizer. The classical simulation claim beyond the commutation condition remains open here.
+
+### When a weak bit helps
+
+With a [specified noisy bit about the label](observation.pdf#page=170) of strength $\epsilon$ per copy, the cost is $\Theta(\min(L/\epsilon,L^{2-2/r}))$. For every nonzero strength the first difference with unknown laboratory frames occurs at four copies. The reliable cost can still have any exponent between $1$ and $2-2/r$. With the other laboratories calibrated, [Theorem 84](observation.pdf#page=173) gives two independent Gaussian signals at the crossover. In the [45-label example](observation.pdf#page=175), at $m\sim3000L^{3/2}$, a bit with strength $1/(15\sqrt L)$ changes the limiting optimal success from about 73.16% to 80.11%. This is a prediction in a specified limit. No claim is made for an instrument at a particular finite size.
+
+The [replay](check.py) includes 150 signed power-sum comparisons with 555 nonzero coefficients beyond the physical row cutoff, 94 Gaussian insertion moment checks by grouping over 70 billion equality patterns, and independent matrix contractions and rational assessments of both probability limits. The [literature and scope discussion](observation.pdf#page=175) distinguishes classical orbit recovery, spectrum estimation and quantum local asymptotic normality. The new general proofs are written mathematics. These finite checks and the earlier Lean modules do not certify them.
+
 ## Four laboratories, an arbitrary number of blind copies
 
 Start with [Theorem 67 on page 145](observation.pdf#page=145) and the [numerical example on page 150](observation.pdf#page=150). Two laboratories want the full Bell state. Two helpers can exchange classical messages with them and with each other. The input is mixed. The parties doing the conversion know the source, including its local bases.
@@ -35,7 +57,7 @@ The [Lean comparison module](Extensions/ObservationComparison.lean) treats the f
 
 ## P1 request for the formalization specialist
 
-**Start with the exact indistinguishability and known-source Bell gap in [Theorem 67](observation.pdf#page=145).** This is a priority request from the discovery branch. It is not a registered release claim or a reservation for another worker. The working record is outside the 13-paper release. Please coordinate any assignment through the shared task process.
+**Start with the exact indistinguishability and known-source Bell gap in [Theorem 67](observation.pdf#page=145).** This is a priority request from the discovery branch. It is not a registered release claim or a reservation for another worker. The working record is outside the registered release. Please coordinate any assignment through the shared task process.
 
 The most useful first intermediate result is the implication in [Proposition 69](observation.pdf#page=147) on actual matrices. Take arbitrary finite states on one uncalibrated register and the remaining system with equal reductions on the remaining system. Adjoin a label to the uncalibrated register. The two complementary type assignments with signed powers zero at orders 2 through $k$ give identical averaged states through $k$ copies under one Haar unitary on the entire enlarged register. A different unitary may be used for each laboratory, but each must persist across the copies. Preserve the open operator on the remaining systems. Redrawing the frame on each copy or averaging the label and data registers separately changes the theorem.
 
