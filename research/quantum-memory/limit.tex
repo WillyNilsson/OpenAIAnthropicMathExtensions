@@ -84,7 +84,7 @@
 When does a classical record suffice?\par}
 \vspace{5pt}
 {\sffamily\large\color{secondary}\raggedright
-A Gaussian limit for an unknown quantum frame\par}
+Unknown frames, pairwise overlaps and finite quantum memory\par}
 \vspace{13pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
 {\sffamily\small ChatGPT/Codex and GPT-6.3 Astra\hfill\color{secondary}Mathematical work\par}
@@ -103,9 +103,12 @@ when all differences of the order-$r$ contractions commute with
 the tensor power of the common side reduction. Otherwise no
 bounded quantum memory suffices, even with unlimited classical
 storage. This alternative already occurs for separable inputs
-with identical spectra and identical proper reductions. The
-same method gives a local test for classical compression of
-ordinary independent copies in fixed dimension.
+with identical spectra and identical proper reductions. For
+ordinary copies in fixed dimension we give a pairwise
+criterion for classical recovery even with changing rank,
+and a matrix identity test for every fixed quantum size.
+In every growing dimension there are pure families easy on
+all short lists but requiring a positive quantum rate.
 \end{abstract}
 
 \section{Decision versus recovery}
@@ -123,6 +126,12 @@ a common substitute can suffice simply because the states
 are close. Above it a finite list of distinct states may
 be recovered by first identifying the source. Neither argument
 settles what happens at the transition.
+
+For readers interested in ordinary copies, Section~\ref{overlap}
+(page~\pageref{overlap}) starts a separate argument that
+requires no Gaussian approximation. Section~\ref{algebratest}
+tests any fixed memory size, and Section~\ref{signcode}
+gives the growing-dimension example.
 
 \paragraph{Model.}
 Let $\rho_i$ range over a compact family of states on fixed
@@ -1267,12 +1276,65 @@ of divergence at fixed positive finite $c$ because the
 number and temperatures of the limiting modes are fixed.
 
 
+\subsection{The whole informative subsystem}
+
+There is a stronger consequence for the Gaussian family.
+Translate to the baseline and whiten the classical
+variables. In their Euclidean space keep the real span
+of all the mean differences. In each group of modes
+with equal thermal ratio, keep the \emph{complex} span
+of all displacement differences in that group. Perform
+orthogonal and unitary rotations respectively to make
+these the first coordinates. The other coordinates have
+a common independent state and can be restored freely.
+
+On this reduced experiment every sequence of channels
+recovering the family with vanishing error must converge
+in trace norm to the identity on \emph{each fixed normal
+input state}. To see this take a pointwise ultraweak
+cluster map of adjoints as above. Apply the proof of
+\eqref{cocycle} to the baseline and each other member.
+All their displacement lines, separately in each
+frequency group, lie in the same fixed algebra in the
+sense of the corresponding displacement unitaries.
+Products therefore give the entire operator algebra
+on the retained quantum modes. Removing the quantum
+unitaries from the cocycles leaves the scalar functions
+$l_i(x)^{\mathrm i t}$. Their logarithmic likelihoods
+$\mu_i\cdot x-|\mu_i|^2/2$ generate the coordinates
+in the real span of the mean differences. Thus the
+cluster map fixes the entire reduced algebra. It
+follows by compactness that the adjoints $T_n$ converge
+pointwise ultraweakly to identity there.
+
+For the norm statement let $\omega$ be the baseline,
+represented by a vector $\xi$ in its cyclic representation.
+Use a Stinespring representation $T_n(Y)=V_n^*\pi_n(Y)V_n$.
+For each fixed $A$,
+\[
+ \|\pi_n(A)V_n\xi-V_n A\xi\|^2
+  =\omega(T_n(A^*A))+\omega(A^*A)
+            -2\Re\omega(A^*T_n(A))\to0 .
+\]
+Compare the two vector functionals on the unit ball,
+using also norm recovery of $\omega$. This gives norm
+recovery of $Y\mapsto\omega(A^*Y A)$. Those functionals
+are dense in the positive normal predual: truncate an
+integrable positive matrix density to finitely many
+levels and bounded norm, then factor it as $A\tau A^*$
+using the finite inverse on the retained levels.
+Contractivity completes the argument. There is no
+uniform assertion on the entire infinite-dimensional
+state space.
+
+
 \section{Unknown side frames and a physical application}\label{side}
 
 \subsection{Which frame information can be learned first?}
 
 Suppose there is also an independent persistent unknown
-frame on $E$, drawn from a compact unitary group $G$.
+frame on $E$, drawn with normalized Haar law from a
+compact unitary group $G$.
 Write $g\cdot M_j=g^{\otimes j} M_j(g^*)^{\otimes j}$.
 Choose representatives with a common list of open moments
 through $r-1$. Let $H$ stabilize this list in $G$. No
@@ -1345,7 +1407,7 @@ number basis.
 
 \subsection{Separable examples with both frames unknown}\label{anchors}
 
-One can preserve the entire phase experiment from
+One can preserve the form of the phase experiment from
 Section~\ref{dictionary} even when the qubit has an unknown
 full unitary frame. Fix $r\ge4$. Give the original polygon
 of $r$ labels total mass $1/2$, and add three more classical
@@ -1372,7 +1434,10 @@ two reduced Hermitian matrices have nonparallel Bloch
 vectors, so their common unitary stabilizer consists only
 of scalars. The residual group in Corollary~\ref{residual}
 acts trivially. The order-$r$ difference is the previous
-one multiplied by $2^{-r}$.
+one multiplied by $2^{-r}$. Thus the displacement at the
+original value of $c$ is scaled by $2^{-r}$. Replacing
+$c$ by $4c$ restores the original strength because
+$2^{-r}\sqrt{(4c)^r/r}=\sqrt{c^r/r}$.
 
 Thus for each $r\ge4$ and a fixed pair of phases differing
 at that order we have full-rank separable inputs with the
@@ -1416,7 +1481,14 @@ cited record. Here $C_0$ includes the first helper's label
 and record. The side $E$ consists of $A,B$ and the entire
 second helper in a calibrated frame.
 
-The two types have identical proper reductions. Tracing
+Positivity and normalization follow by writing
+$W_T=V_T V_T^*/16^\ell$ for the isometry
+\[
+ V_T v=d^{-1/2}\sum_a\ket{a,a}\otimes
+              \left(\bigotimes_jY_T^{(H^{\mathsf T}a)_j}\right)v .
+\]
+Here the binary exponents add modulo two since the factors
+are involutions. The two types have identical proper reductions. Tracing
 either terminal forces $a=b$, and deleting either helper
 kills each nontrivial term by its flag. They are conjugate
 by a unitary on the two helpers together, since $Y_0,Y_1$
@@ -1692,6 +1764,1373 @@ is finer than its encoding in the eigenvectors at local
 statistical scales. There is no independent eigenbasis
 parameter.
 
+\section{A pairwise test through changes of rank}\label{overlap}
+
+Here we address the classical question without any lower
+bound on the eigenvalues. Even pairs of states arbitrarily
+close in trace norm on one copy can retain an irreducible
+quantum distinction in many copies. The following test
+uses two scalar overlaps, computable before taking a
+tensor power. Put
+\[
+  f(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1,\qquad
+  a(\rho,\sigma)=\tr(\sqrt\rho\sqrt\sigma).
+\]
+These are root fidelity and affinity. Both are multiplicative
+and $f^2\le a\le f$. For the first inequality put
+$S=\sqrt\rho,\ T=\sqrt\sigma$. For a unitary $U$ giving
+$f=|\tr S T U|$, split the trace into the two factors
+$\sqrt S\sqrt T$ and $\sqrt T U\sqrt S$ and use
+Hilbert--Schmidt Cauchy--Schwarz. The second squared norm
+is $\tr(T U S U^*)\le1$.
+
+\begin{theorem}[Classical recovery with arbitrary ranks]\label{pairwise}
+Let $\mathcal S$ be any nonempty family of states on
+$\C^d$, $n\ge1$. Write $e_n$ for the least worst-case
+trace distance in reconstructing $\rho^{\otimes n}$ by
+measurement followed by preparation from its classical
+outcome, with $\rho\in\mathcal S$. Put $D=d^2$ and
+\[
+       \delta_n=\sup_{\rho,\sigma\in\mathcal S}
+            \big(f(\rho,\sigma)^n-a(\rho,\sigma)^n\big).
+\]
+Then
+\begin{equation}\label{pairbounds}
+ \frac{\delta_n^2}{8}\le e_n\le
+         C_d\,\delta_n^{1/(32(D(D+3)+1))}.
+\end{equation}
+Consequently for any sequence of families in a fixed
+dimension, the error tends to zero if and only if this
+pairwise defect tends to zero. There is no uniform
+positivity, rank, regularity or cardinality assumption.
+\end{theorem}
+
+The power in this bound is not expected to be sharp. The
+substantive point is that one measurement and one preparation
+rule work for the whole family. A different measurement for
+each pair would not suffice. The proof first treats short lists
+in \emph{arbitrary} dimension, then uses the geometry of the
+one-copy square roots to reduce to such lists. It also
+controls how many classical letters are needed.
+
+\begin{lemma}[Finite lists in any dimension]\label{finlist}
+For any $m$ states $\rho_i$ on the same finite-dimensional
+space, write $\delta=\max_{i,j}(f-a)(\rho_i,\rho_j)$.
+The optimal classical error $e$ for this list obeys
+\[
+                    \delta^2/8\le e\le C m\,\delta^{1/32}
+\]
+with a universal $C$. For any $0<h\le1$ one can instead
+use at most $(1+\lceil1/h\rceil)^m$ letters with error
+at most $C m(\delta^{1/32}+h)$.
+\end{lemma}
+
+\begin{proof}
+\textbf{The necessary pair test.}
+For a measurement with effects $E_y$ and two outcome
+laws $p_y,q_y$, $\sum_y\sqrt{p_y q_y}\ge f$. Insert
+$\sum_y E_y$ between the square roots in the trace formula
+for $f$ and use Cauchy--Schwarz term by term. Preparation
+of the same states at a given $y$ under both alternatives
+gives affinity at least this sum by joint concavity and
+homogeneity of affinity \cite{lieb}. Finite outcomes
+suffice here by approximating the prepared densities with
+a finite trace norm net. Moreover
+\begin{equation}\label{ps}
+       \|\sqrt U-\sqrt V\|_{\hs}^2\le\|U-V\|_1\quad(U,V\ge0).
+\end{equation}
+For this Powers--St{\o}rmer inequality diagonalize
+$H=\sqrt U-\sqrt V$. Testing $U-V=\sqrt U H+H\sqrt V$
+against $\operatorname{sign} H$ gives
+$\tr|H|(\sqrt U+\sqrt V)\ge\tr H^2$ by the diagonal
+entries. Hence moving both input densities by trace
+distance at most $e$ changes their affinity by at most
+$2\sqrt{2e}$. This proves the lower bound here and in
+\eqref{pairbounds} by multiplicativity.
+
+\paragraph{Controlling different spectral scales.}
+Let $S_i=\sqrt{\rho_i}$ and
+$\epsilon=\max_{i,j}\|[S_i,S_j]\|_1$. Then
+$\epsilon\le2\sqrt{2\delta}$. Indeed for $X=S_i S_j=U|X|$,
+\[
+    \|X-|X|\|_1\le\|(U-\Id)|X|^{1/2}\|_{\hs}
+                        \||X|^{1/2}\|_{\hs}
+       =\sqrt{2(f-a)f}.
+\]
+Apply the same bound to the adjoint difference and add.
+If $\delta=0$, all $S_i$ commute. Exact readout in a
+common basis handles the unrestricted alphabet. The
+finite-alphabet argument below also works at zero.
+
+Put $\tau=\sum_i S_i^2$ and restrict to its support.
+Without assuming a condition number bound we claim
+that for each $T=S_i$, in a $\tau$ eigenbasis with
+eigenvalues $p_j>0$,
+\begin{equation}\label{spectralband}
+   \sum_{j,l}\left(\frac{p_j-p_l}{p_j+p_l}\right)^2
+                  |T_{jl}|^2\le C m\epsilon .
+\end{equation}
+Use $X_{jl}=(p_j-p_l)T_{jl}/(p_j+p_l)^2$. The left side
+is $\tr X^*[\tau,T]$. Both $X\sqrt\tau$ and
+$\sqrt\tau X$ have bounded operator norm. In fact they
+are the entrywise multiplier with kernel
+\[
+             \frac{\sqrt{pq}(p-q)}{(p+q)^2}
+\]
+applied to the contractions $\tau^{-1/2}T$ and
+$T\tau^{-1/2}$ respectively, since $T^2\le\tau$.
+This multiplier is bounded independently of the spectrum:
+its kernel is the difference of the two inner products
+obtained by taking $p^{3/2}t e^{-pt}$ and $\sqrt q e^{-qt}$
+in $L^2(\mathbb R_+,\dd t)$ and interchanging $p,q$.
+The vector norms are bounded by scaling. A kernel of inner
+products $\langle u_j,v_l\rangle$ acts on $Z$ as
+$U^*(Z\otimes\Id)V$ where $U e_j=e_j\otimes u_j$ and
+$V e_l=e_l\otimes v_l$. This proves the norm bound.
+For each $R=S_j$ both $RX^*$ and $X^*R$ are then
+bounded, by inserting $\sqrt\tau$ and its inverse.
+Expand $[\tau,T]=\sum_R (R[R,T]+[R,T]R)$ and use trace
+duality to prove \eqref{spectralband}.
+
+Partition the values $\log p_j$ into unit intervals with
+a shared uniform random shift. The probability of a cut
+between two values is at most $C|p_j-p_l|/(p_j+p_l)$
+by the logarithm on comparable arguments and the trivial
+bound one otherwise. Pinch $S_i$ to these bands, obtaining
+$S_i'$. By \eqref{spectralband} and Cauchy--Schwarz its
+expected squared Hilbert--Schmidt change is at most
+$C\sqrt{m\epsilon}$ since $\|S_i\|_{\hs}=1$. Sum over $i$
+and fix one shift such that
+\[
+       \max_i\|S_i'-S_i\|_{\hs}\le u=C m^{3/4}\epsilon^{1/4},
+                 \qquad \|(S_i')^2-\rho_i\|_1\le2u .
+\]
+
+On the direct sum of the bands use trace
+$\phi=\sum_b w_b\tr_b$ with $w_b$ the largest eigenvalue
+of $\tau$ in that band. Thus $\phi(\Id)\le\exp(1)m$.
+Set $A_i=S_i'/\sqrt{w_b}$ on band $b$. These are positive
+contractions since $S_i\le\sqrt\tau$, with
+$\|A_i\|_{\phi,2}\le1$ in the weighted Hilbert--Schmidt
+norm. The density $A_i^2$ for $\phi$ corresponds to
+$(S_i')^2$ for ordinary trace. Furthermore
+\begin{equation}\label{smallcomm}
+  \|[A_i,A_j]\|_{\phi,2}^2\le
+       2\|[S_i',S_j']\|_1\le 2(\epsilon+4u)=:v .
+\end{equation}
+The first estimate uses operator norm at most two and
+cancellation of the weights in the trace norm, the
+second uses the product inequality for two Hilbert--Schmidt
+norms.
+
+\paragraph{A common measurement.}
+We need only the case $v\le1$ and $0<h\le1$, since
+otherwise the stated bound with a large constant is
+trivial. Let $\eta=\max(h,v^{1/4})$, and take a uniform
+grid $x_l$ on $[0,1]$ with $\lceil1/\eta\rceil$ equal
+steps. Use nonnegative functions $f_l$ supported within
+one step of $x_l$ with $\sum_l f_l(x)^2=1$. On each
+interval take the two endpoint functions to be cosine
+and sine of the fractional position times $\pi/2$, the
+rest zero. The vector of functions is Lipschitz into
+Euclidean space with constant $C/\eta$.
+
+Measure successively $i=1,\ldots,m$ with Kraus operators
+$f_l(A_i)$ at stage $i$, retaining the sequence of centers.
+Write $\Phi_i(X)=\sum_l f_l(A_i)X f_l(A_i)$. This map is
+a positive self-adjoint contraction on the $\phi$ Hilbert
+space. In an $A_i$ eigenbasis within each band its matrix
+entry multipliers are inner products of nonnegative unit
+vectors. Since one minus such an inner product is half
+the squared distance,
+\[
+   \langle A_j,(\Id-\Phi_i)A_j\rangle_\phi
+           \le C\eta^{-2}\|[A_i,A_j]\|_{\phi,2}^2 .
+\]
+For any ordered product $\Phi$ of these contractions
+without repetition and any vector $A$,
+\begin{equation}\label{telescope}
+  \Re\langle A,(\Id-\Phi)A\rangle_\phi
+           \le 2\sum_{i\text{ used}}
+                 \langle A,(\Id-\Phi_i)A\rangle_\phi .
+\end{equation}
+Indeed enumerate in application order, with $V_0=A$ and
+$V_i=\Phi_i V_{i-1}$ after relabeling. Since
+$\Id-\Phi_i\le\Id-\Phi_i^2$,
+\[
+ \sum_i\|(\Id-\Phi_i)^{1/2} V_{i-1}\|^2
+       \le\|A\|^2-\|\Phi A\|^2
+       \le2\Re\langle A,(\Id-\Phi)A\rangle .
+\]
+Telescope the inner product on the right and apply
+Cauchy--Schwarz after splitting each $\Id-\Phi_i$
+into its two square roots. This proves \eqref{telescope}.
+
+Write $E_y$ for the effect of a whole record $y$, and
+$g_i(y)$ for the $i$th center in it. We claim
+\[
+  r_i^2:=\sum_y\phi\big((A_i-g_i(y)\Id)^2 E_y\big)
+                     \le C m(\eta^2+v/\eta^2).
+\]
+Indeed let $P_x$ denote the spectral projections of $A_i$
+and $\Phi=\Phi_1\cdots\Phi_{i-1}$ in observable order.
+The joint masses $\phi(P_x\Phi(P_z))$ are nonnegative,
+with both marginals the spectral masses $\phi(P_x)$,
+since each stage is unital and trace preserving. Conditional
+on $z$, select center $x_l$ with probability $f_l(z)^2$.
+The resulting joint masses for $x$ and $x_l$ are just
+the marginals of $\phi(P_x E_y)$, since later stages
+sum out. The second moment of $x-z$ is
+$2\Re\langle A_i,(\Id-\Phi)A_i\rangle_\phi$, and
+$|z-x_l|\le\eta$. Apply \eqref{telescope} and
+\eqref{smallcomm} to obtain the claim.
+
+\paragraph{Preparation.}
+Given $y$, prepare $E_y/\phi(E_y)$ as a density for
+$\phi$, ignoring zero effects. In ordinary coordinates
+the prepared state has blocks $w_b E_{y,b}/\phi(E_y)$.
+The band index need not be transmitted. Compare the
+two columns with entries
+$\sqrt{E_y} A_i$ and $g_i(y)\sqrt{E_y}$ in the direct
+sum Hilbert--Schmidt norm. Their difference has norm
+$r_i$ and their norms are at most $1$ and $1+r_i$.
+Taking products with their adjoints in the two orders,
+or applying Cauchy--Schwarz to the summands, gives
+\begin{align*}
+ \big\|A_i^2-\sum_y g_i(y)^2 E_y\big\|_{\phi,1}
+                              &\le r_i(2+r_i),\\
+ \sum_y\big|\phi(A_i^2 E_y)-g_i(y)^2\phi(E_y)\big|
+                              &\le r_i(2+r_i).
+\end{align*}
+These bounds compare $A_i^2$ to the round trip of that
+density. Return to $\rho_i$ at cost at most $4u$ in
+trace norm by contraction. Extend the measurement on the
+unused support complement by a fixed outcome. The total
+trace distance is at most
+$C(u+\sqrt m(v^{1/4}+h))$, using the trivial bound one
+for large errors. Since $\epsilon\le2\sqrt{2\delta}$,
+this is at most $C m(\delta^{1/32}+h)$. Let $h$ tend to
+zero for the unrestricted assertion.
+\end{proof}
+
+\subsection{Localization without a minimum eigenvalue}\label{covering}
+
+Write $K_n$ for the maximum number of members of
+$\mathcal S$ whose square roots have pairwise
+Hilbert--Schmidt distance greater than $1/\sqrt n$.
+The number is finite by compactness of the ambient unit
+sphere, even for nonclosed $\mathcal S$.
+
+\begin{proposition}[Classical alphabet]\label{letters}
+For $0<z\le1$ there is a classical scheme with at most
+$C_{d,z}K_n$ letters and worst-case error at most
+\begin{equation}\label{netrate}
+        C_d\big(z+z^{-D(D+3)}\delta_n^{1/32}\big).
+\end{equation}
+Conversely at error at most $1/4$, even hybrid memory
+has total dimension at least $c_d K_n$.
+In particular, when $\delta_n\to0$, a classical alphabet
+of size $K_n$ times any prescribed diverging factor
+suffices for vanishing error.
+\end{proposition}
+
+\begin{proof}
+We first record a discrimination estimate. For
+subnormalized densities $R_i$ summing to trace one,
+the measurement with effects $R^{-1/2}R_i R^{-1/2}$
+on the support of $R=\sum_i R_i$ has average error at
+most $\sum_{i\ne j}\|\sqrt{R_i}\sqrt{R_j}\|_1$.
+Indeed the block Gram matrix $G_{ij}=\sqrt{R_i}\sqrt{R_j}$
+has square root with blocks $\sqrt{R_i}R^{-1/2}\sqrt{R_j}$
+by squaring. Error is the sum of the squared Hilbert--Schmidt
+norms of its off-diagonal blocks. This is at most
+$\|\sqrt G-\sqrt{\operatorname{diag}G}\|_{\hs}^2$, bounded
+by the stated sum using \eqref{ps} and the triangle
+inequality. Moreover for mixtures the pairwise term is
+at most the sum of such terms for all pairs of components
+across the two mixtures. Factor each density as $XX^*$
+with block row $X$ of the component square roots, and
+likewise $YY^*$. Polar decomposition identifies the
+pairwise term with $\|X^*Y\|_1$. Apply the block triangle
+inequality.
+
+Use the Euclidean metric on Hermitian square roots in
+real dimension $D$, scaled by $\sqrt n$. For two members at
+scaled distance $x$, $a=1-x^2/(2n)$, so
+\begin{equation}\label{netmetric}
+       f^n\le e^{-x^2/4},\qquad
+       \DL{\rho^{\otimes n}}{\sigma^{\otimes n}}\le x .
+\end{equation}
+The second estimate follows by purifying the two states
+as vectorized square roots, whose product overlap is
+$a^n$, and using $1-a^{2n}\le x^2$.
+
+Choose a maximal $z$-separated net of centers in this
+scaled metric. A ball of radius $R\ge1$ has at most
+$C_d(R/z)^D$ centers by volume comparison. In particular
+the net has size at most $C_d z^{-D} K_n$ by covering
+with unit balls. Partition the scaled coordinate space
+into half-open cubes of side $R$, with each coordinate
+shifted independently by a uniform choice among $H$ equally
+spaced shifts in one period. Two centers at distance $x$
+are in different cells with probability at most
+$C_d(x/R+1/H)$ by counting crossed boundaries.
+
+For any prior $p_i$ on the centers, discriminate the
+subnormalized cell mixtures of the product densities
+with this prior. By the preceding estimate, the average
+probability of a wrong cell, also averaged over the
+shifts, is bounded by
+\[
+    C_d\sum_{i\ne j}\sqrt{p_i p_j}\,
+         (x_{ij}/R+1/H)e^{-x_{ij}^2/4}
+              \le C_d z^{-D}(1/R+1/H).
+\]
+For the last inequality use $2\sqrt{p_i p_j}\le p_i+p_j$
+and sum in unit shells by the volume estimate. A single
+collection of measurements, one per shift, works for all
+centers with this same bound on the error averaged over
+shifts. Indeed apply finite-dimensional minimax to the
+simplex of priors and the compact convex product of the
+measurement sets, with fixed uniform probabilities on
+the shifts. The payoff is bilinear.
+
+Choose the shift randomly, perform the corresponding
+cell measurement by the square-root instrument on the
+whole block, and then apply Lemma~\ref{finlist} to the
+list in the chosen cell. Store the shift, cell and list
+record. If the correct effect has probability $1-q$ at
+a center, its unnormalized postmeasurement density differs
+from the original in trace norm by at most $2\sqrt q$.
+This follows on a purification using
+$(\Id-\sqrt E)^2\le\Id-E$ and then contraction.
+Wrong cells cost at most $q$ more in trace norm.
+Average over shifts and apply Jensen's inequality.
+Take $R=z^{-(D+2)}$, $H=\lceil R\rceil$. This costs
+$O_d(z)$ before the list error. Each cell has at most
+$m_*=C_d(R/z)^D$ centers. In Lemma~\ref{finlist} take
+$h=z/m_*$, increasing $m_*$ to an integer if needed.
+The resulting number of outcomes per cell is bounded
+in terms of $d,z$ only, independent of $n$ and of the
+smallest eigenvalue. The number of shifts is also so
+bounded. The list error is at most
+$C m_*\delta_n^{1/32}+Cz$. For a general input replace
+it by the nearest center at cost at most $2z$ by
+\eqref{netmetric} and channel contraction. This proves
+\eqref{netrate} and the upper alphabet bound.
+
+For the converse, a maximal subset of the unit-separated
+packing with separation $A\ge1$ has size at least
+$c_{d,A}K_n$ by the same volume argument. Under the uniform
+prior on this subset its members can be distinguished
+with error at most $1/4$ if $A$ is a sufficiently large
+constant depending on $d$. Use the discrimination bound
+and \eqref{netmetric}, summing the Gaussian tail in shells
+of width $A$. Recovery to trace distance $1/4$ leaves
+success at least $1/2$. For $l$ equally likely messages
+in total dimension $B$, any decoding has success at most
+$B/l$ by summing the traces of its effects. This proves
+the converse. The final assertion follows by taking
+$z\downarrow0$ sufficiently slowly.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{pairwise}]
+At $\delta_n>0$ take
+$z=\delta_n^{1/(32(D(D+3)+1))}$ in \eqref{netrate}.
+At zero, let $z\downarrow0$ or use simultaneous diagonalization.
+The lower bound was proved in Lemma~\ref{finlist}.
+\end{proof}
+
+\subsection{Consequences and a rare-event obstruction}\label{rare}
+
+For a fixed family the classical test is equivalent to
+\begin{equation}\label{fixedoverlap}
+  \lim_{\eta\downarrow0}\,
+   \sup_{0<1-a(\rho,\sigma)\le\eta}
+       \frac{f(\rho,\sigma)-a(\rho,\sigma)}{1-a(\rho,\sigma)}
+           =0 ,
+\end{equation}
+with the supremum taken over the family and empty
+suprema zero. In fact $nf^{n-1}(1-a)$ is uniformly
+bounded since $f^2\le a$. Split at $\eta$, using
+exponential decay on the far set. In reverse, take
+$n=\lceil(1-a)^{-1}\rceil$ along any sequence violating
+\eqref{fixedoverlap} and use
+$f^n-a^n\ge n a^{n-1}(f-a)$. Thus the local comparison
+is between two distances as their endpoints coalesce,
+even when the common limit is singular.
+
+Here is why small eigenvalues cannot be ignored in
+Theorem~\ref{localcriterion}. On $\C\oplus\C^2$ take
+\[
+  \rho_{n,i}=(1-1/n)\ket e\bra e\oplus n^{-1}\tau_i,
+  \qquad
+  \tau_0=(\Id+sZ)/2,\quad\tau_1=(\Id+sX)/2,\quad 0<s<1.
+\]
+Every state is full rank for $n>1$ and $b_n=O(n^{-3/2})$.
+Yet the pair defect tends to
+\[
+          e^{f(\tau_0,\tau_1)-1}-e^{a(\tau_0,\tau_1)-1}>0 .
+\]
+This follows from the common direct sum and strict
+inequality for noncommuting states, as proved by the
+commutator estimate in Lemma~\ref{finlist}.
+
+\begin{proposition}[Poisson counts]\label{poisson}
+For this pair any diverging bound on the quantum dimension
+suffices for vanishing error. No fixed bound suffices.
+If the dimension may depend on the classical outcome,
+exact recovery is possible using dimension one with
+probability tending to $e^{-1}$ and bounded \emph{mean}
+dimension.
+\end{proposition}
+
+\begin{proof}
+Measuring which slots occupy the rare block is
+nondisturbing. Conditional on the count $j$ the informative
+state is $\tau_i^{\otimes j}$ and the locations are uniform
+and can be restored. Storing precisely this state uses
+dimension $2^j$ with mean $(1+1/n)^n$. A diverging
+dimension bound therefore suffices by truncation. The
+experiments converge in both directions to
+\[
+             \Omega_i=\bigoplus_{j\ge0}
+                       \frac{e^{-1}}{j!}\tau_i^{\otimes j}.
+\]
+Indeed the binomial probabilities converge to the displayed
+probabilities termwise and in total variation by truncation
+of the tails. Embed by the common count space and replace
+overflow by a fixed state in the reverse direction.
+
+For a fixed bound pass to the limiting pair and the fixed
+algebra of Section~\ref{obstruction}. Both densities are
+faithful. The weighted-norm proof of \eqref{cocycle}
+applies in this countable sum of finite matrix algebras:
+use two eigenbases in each summand and truncate the
+count first. With $\beta=\operatorname{arctanh}s$ the
+algebra contains
+\[
+        \bigoplus_{j\ge0}
+        (e^{\mathrm i t\beta X}e^{-\mathrm i t\beta Z})^{\otimes j}
+\]
+and its conjugates by the simultaneous $Z$ rotations.
+Their single-qubit generators at zero span the three
+Pauli directions, since rotating $X-Z$ around $Z$
+gives both transverse directions and their common
+longitudinal part. Products of small steps and powers
+give every simultaneous $SU(2)$ rotation, with convergence
+on every fixed summand and hence strongly on the direct
+sum. Compress these observables to the symmetric subspace
+in one chosen count $j$. Their linear span there is the
+whole $(j+1)$-dimensional matrix representation by
+irreducibility. More explicitly the spectral projections
+of the diagonal generator isolate the individual symmetric
+weights and the raising operator joins consecutive ones.
+
+To apply the artificial-input test we may take observables
+supported on this spin type across all its multiplicities.
+Indeed integrate the simultaneous representations against
+matrix coefficients of the spin-$j/2$ irreducible
+representation. Schur orthogonality gives each matrix
+unit with identity on the multiplicity space and zero on
+other types. These are bounded weak integrals in the fixed
+algebra. Insert the chosen spin input using one copy of
+this representation and decode by tracing out its
+multiplicity, filling failure. The matrix-unit argument
+of Lemma~\ref{irreducible} forbids every memory of
+dimension less than $j+1$. The count $j$ was arbitrary.
+\end{proof}
+
+This example separates the worst-case dimension from
+the probability of using a small register. It also shows
+why a test for classical storage alone leaves open a
+question about two, three or any other fixed number of
+quantum levels.
+
+\section{A test for each fixed quantum dimension}\label{algebratest}
+
+We now give a hierarchy above the classical test. Its
+first step is commutation. The higher steps check a
+matrix identity which holds on every possible value of
+the classical record if the quantum register has at most
+$K$ levels. The identity itself is classical mathematics.
+The issue here is whether its approximate validity on
+suitable input operators is sufficient for a recovery
+channel, uniformly in the input dimension.
+
+Start with a list of $m$ states $\rho_1,\ldots,\rho_m$
+in any finite dimension. Write $e_K$ for the least
+worst-case trace distance through a classical record
+and a $K$-dimensional register. Throughout this section
+$m$ counts the alternatives, not the copies. All
+calculations can be made on the support of
+$\tau=m^{-1}\sum_i\rho_i$. Extend maps on a discarded
+complement by a fixed output when necessary.
+
+For $z>0$ define matrices $S_{i,z}$ and $A_{i,z}$ by
+\begin{align}
+  \tau S_{i,z}+z S_{i,z}\tau&=\rho_i,\label{score}\\
+  A_{i,z}&=\frac{z}{8m(1+z)}
+           (S_{i,z}-3S_{i,2z}+2S_{i,4z}).\label{difference}
+\end{align}
+Thus in an eigenbasis of $\tau$ with eigenvalues $p_j$
+one simply divides entry $(j,l)$ by $p_j+z p_l$ in
+\eqref{score}. The three-term difference will control
+multiplication on either side at arbitrarily small
+eigenvalues.
+
+Draw a letter by taking $i$ uniformly, $z=u^2$ with
+$u>0$ of density $2/(\pi(1+u^2))$, and choosing
+$A_{i,z}$ or $A_{i,z}^*$ equiprobably. All choices are
+independent. Draw a word $W$ as a product of independent
+letters with length $l\ge0$ of probability $2^{-l-1}$.
+Length zero means identity. Define the normalized
+alternating product
+\[
+  \mathcal P_q(W_1,\ldots,W_q)=\frac1{q!}
+   \sum_{\pi\in\sy_q}\operatorname{sign}(\pi)
+                      W_{\pi(1)}\cdots W_{\pi(q)} .
+\]
+Our statistic, with $2K$ independent words, is
+\begin{equation}\label{defectK}
+  \Delta_K(\rho_1,\ldots,\rho_m)=
+       \E\big\|\mathcal P_{2K}(W_1,\ldots,W_{2K})
+                                         \sqrt\tau\big\|_{\hs}^2 .
+\end{equation}
+This expectation specifies a number. No physical
+measurement of the random words is assumed. Below we
+give a finite evaluation using only second moments.
+
+\begin{theorem}[Uniform test for finite lists]\label{listK}
+For any $m,K\ge1$ and any finite input dimension,
+\[
+                     \Delta_K\le 4K(K+1)e_K .
+\]
+Conversely, for each fixed $m,K$ and $\epsilon>0$ there
+are $\gamma>0$ and $l<\infty$ depending only on
+$m,K,\epsilon$ such that $\Delta_K\le\gamma$ implies
+error at most $\epsilon$ with $K$ quantum levels and
+$l$ classical letters. Thus the scalar tends to zero
+if and only if the error does, even for growing input
+dimension at fixed list length.
+\end{theorem}
+
+\begin{theorem}[Uniform test for product sources]\label{productK}
+Fix $d$ and $K$. For any family $\mathcal S$ on $\C^d$ put
+\[
+   \Delta_{K,n}(\mathcal S)=
+       \sup_{m\ge1}\ \sup_{\rho_1,\ldots,\rho_m\in\mathcal S}
+            \Delta_K(\rho_1^{\otimes n},\ldots,\rho_m^{\otimes n}).
+\]
+For arbitrary nonempty families $\mathcal S_n$,
+uniform recovery of the $n$ copies with vanishing error
+and $K$ quantum levels is possible if and only if
+$\Delta_{K,n}(\mathcal S_n)\to0$. Equivalently, it suffices
+to have uniform convergence on tuples of each fixed
+length. In the affirmative case $K_n$ from
+Section~\ref{covering} times any prescribed diverging
+factor suffices for the classical alphabet.
+\end{theorem}
+
+In these results the classical record is otherwise
+unrestricted. Finite records suffice for the infimum
+in finite dimension. For example approximate all the
+decoder channels on the $K$-level output by a finite net
+and combine encoder operations assigned to the same
+approximation. Classical data can include a size choice
+up to $K$ by padding. These results address a fixed
+upper bound on the register, not its average size.
+
+\subsection{Quadratic information and recovery}\label{quadratic}
+
+For a matrix $Y$ supported on the support of $\tau$ define
+\[
+ h_z(Y,\tau)=\max_X\{2\Re\tr Y^*X-
+                         \tr\tau(XX^*+z X^*X)\}.
+\]
+The optimum solves $\tau X+zX\tau=Y$. The loss at another
+test $X'$ is exactly $\tr\tau(DD^*+z D^*D)$ with
+$D=X'-X$. This is completion of two weighted squares.
+For $Y=\rho_i$ abbreviate $S=S_{i,z}$. Then
+\begin{equation}\label{scorebounds}
+  \|S\|_{\op}\le m/(2\sqrt z),\qquad
+          h_z(\rho_i,\tau)\le m\min(1,1/z).
+\end{equation}
+For the first bound use
+$S=\int_0^\infty e^{-t\tau}\rho_i e^{-zt\tau}\,\dd t$.
+Apply Cauchy--Schwarz to a matrix element in the integral
+with $\rho_i\le m\tau$. For the second,
+$|\tr\rho_i X|^2$ is at most each of $m\tr\tau XX^*$
+and $m\tr\tau X^*X$. Optimize the scale of $X$.
+
+Any channel $\Phi$ decreases $h_z$ by Schwarz for
+its unital completely positive adjoint. This holds for
+general $Y$ too. In an eigenbasis, integration gives
+\begin{equation}\label{recoverymetric}
+   \|Y\|_{\tau}^2:=
+      \tr Y^*\tau^{-1/2}Y\tau^{-1/2}
+       =\int_0^\infty h_z(Y,\tau)\,\frac{\dd z}{\pi\sqrt z}
+\end{equation}
+by integrating $1/(p_j+zp_l)$. Write $\sigma=\Phi\tau$
+and restrict to its support. The adjoint of $\Phi$ for
+these two weighted Hilbert norms is the Petz channel
+\[
+             \mathcal R(Y)=
+    \sqrt\tau\,\Phi^*(\sigma^{-1/2}Y\sigma^{-1/2})\sqrt\tau .
+\]
+These definitions use the ordinary matrix trace summed
+across blocks when the algebra is a direct sum. Thus
+$0\le \Id-\mathcal R\Phi\le\Id$ as Hilbert space operators.
+Since $\|Y\|_1\le\|Y\|_\tau$ by Schatten H\"older with
+the two exterior factors $\tau^{1/4}$, we recover the
+symmetric $\chi^2$ inequality of Gao, Li, Marvian and
+Rouz\'e \cite[Theorem 1.5]{glmr}:
+\begin{equation}\label{petzloss}
+       \|\rho_i-\mathcal R\Phi\rho_i\|_1^2
+       \le\|\rho_i\|_\tau^2-\|\Phi\rho_i\|_\sigma^2 .
+\end{equation}
+The same recovery channel works for all $i$.
+
+At fixed $m$, to make the right side small uniformly it
+suffices to preserve $h_z$ to suitable accuracy at a
+finite list of positive rational $z$. In fact
+\eqref{scorebounds} controls both tails of the integral,
+including after any channel. On a compact subinterval
+of $(0,\infty)$ the objective evaluated at the other
+point's optimizer gives a uniform Lipschitz bound in
+$z$, again by \eqref{scorebounds}. This proves the
+finite reduction without any spectral gap.
+
+\subsection{Propagation through words}\label{weightedletter}
+
+Each letter $A$ in \eqref{difference}, including its
+adjoint, satisfies
+\begin{equation}\label{twocontractions}
+    \|A\|_{\op}\le1,\qquad
+    \|\tau^{-1/2}A\tau^{1/2}\|_{\op}\le1 .
+\end{equation}
+The first bound follows from \eqref{scorebounds}. For
+the other bound put $G=\tau^{-1/2}\rho_i\tau^{-1/2}/m$,
+a positive contraction. The two conjugations of
+$A_{i,z}$ by $\tau^{\mp1/2}$ act on $G$ by multiplying
+each entry by one of the following kernels, with
+$y=p_j/(zp_l)$:
+\[
+    \frac{-3}{8(1+z)}
+      \frac{y}{(y+1)(y+2)(y+4)},\qquad
+    \frac{-3z}{8(1+z)}
+      \frac{y^2}{(y+1)(y+2)(y+4)} .
+\]
+For $c>0$ the entrywise multiplier $\sqrt y/(y+c)$
+has norm at most $1/(2\sqrt c)$ by factoring the
+kernel as the inner product of
+$\sqrt{p_j} e^{-t p_j}$ and
+$\sqrt{zp_l} e^{-tc z p_l}$ in $L^2(\mathbb R_+)$,
+as in \eqref{spectralband}. In each displayed kernel
+factor out $\sqrt y/(y+1)$. The remaining rational factors
+after omitting the scalar prefactors are respectively
+\[
+  \frac12\left(\frac{\sqrt y}{y+2}-\frac{\sqrt y}{y+4}\right),
+     \qquad
+  -\frac{\sqrt y}{y+2}+2\frac{\sqrt y}{y+4}.
+\]
+This proves \eqref{twocontractions}. In particular
+$\|DA\sqrt\tau\|_{\hs}\le\|D\sqrt\tau\|_{\hs}$ even
+for rectangular $D$.
+
+Conversely every $S_{i,z}$ at fixed $m,z$ can be
+approximated uniformly in operator norm by finite linear
+combinations of $A_{i,2^j z}$, $j\in\mathbb Z$. The
+two-sided sequence $B_j=2^{j/2}S_{i,2^j z}$ is bounded.
+Writing $L$ for the forward shift on bounded sequences,
+the rescaled differences in \eqref{difference} are
+\[
+       (\Id-2^{-1/2}L)(\Id-\sqrt2 L)B .
+\]
+Both factors have bounded inverses by geometric series,
+the second using the backward shift. Truncate both series.
+The error bound depends only on $m,z$ and the truncation,
+as claimed.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{listK}]
+Write the memory encoder as $\Phi$ and its adjoint in
+Stinespring form $\Phi^*(X)=V^*\pi(X)V$ on the relevant
+supports. We may assume a finite classical record.
+Suppose the decoded error is at most $e$. For $Y=\rho_i$
+the loss $b_z=h_z(\rho_i,\tau)-h_z(\Phi\rho_i,\sigma)$
+is at most the loss through the entire round trip.
+Insert the input optimizer, extended by zero, in the
+decoded problem. Both the individual state and the
+average change by trace norm at most $2e$. Therefore
+\[
+       0\le b_z\le 2me/\sqrt z+m^2e(1+z)/(2z)
+                      \le (3/2)m^2 e(1+z)/z .
+\]
+For $X$ the optimizer after encoding and $S$ before it,
+completion of squares or direct expansion gives
+\[
+ b_z=\|(\pi(X^*)V-VS^*)\sqrt\tau\|_{\hs}^2
+               +z\|(\pi(X)V-VS)\sqrt\tau\|_{\hs}^2 .
+\]
+Form the letter $A'$ on the encoded list by the same
+parameters as $A$. At $z,2z,4z$ either norm on the right
+is at most $\sqrt{3/2}\,m\sqrt e (1+z)/z$. Since
+$6\sqrt{3/2}/8<1$,
+\[
+              \|(\pi(A')V-VA)\sqrt\tau\|_{\hs}\le\sqrt e .
+\]
+Errors for products add by telescoping: each prefix
+on the encoded side is contractive in operator norm and
+each suffix on the input side is contractive on the
+right by \eqref{twocontractions}.
+
+The encoded algebra has blocks of size at most $K$.
+It satisfies $\mathcal P_{2K}=0$ by the Amitsur--Levitzki
+theorem. To recall Rosset's proof \cite{rosset}, form
+$Z=\sum_{i=1}^{2K} \xi_i X_i$ with anticommuting exterior
+generators and matrices of size $K$, padding smaller
+matrices. Each trace of a positive even power of $Z$
+vanishes by cyclically moving one odd factor through
+the other odd factors. The entries of $Z^2$ belong to
+a commutative algebra. Newton identities and
+Cayley--Hamilton therefore give $(Z^2)^K=0$. The coefficient
+of $\xi_1\cdots\xi_{2K}$ is the unnormalized alternating
+product.
+
+Subtract the encoded zero in the weighted norm of
+\eqref{defectK}, using the same parameters on both sides.
+Since $V$ is isometric, the result is bounded before
+squaring by $\sqrt e$ times the sum of all word lengths.
+Each length has mean one and variance two. The second
+moment of the sum is $4K^2+4K$. Take expectations and
+then the infimum over schemes.
+\end{proof}
+
+\subsection{From the identity to an encoder}\label{constructK}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{listK}]
+Suppose the uniform assertion fails for some $m,K,\epsilon$.
+For each $l$ take a tuple with $\Delta_K\le1/l$ on
+which no scheme using $l$ classical letters and $K$
+quantum levels attains error $\epsilon$. Use $l$ also
+as the sequence index. We will construct schemes on
+a subsequence using a common finite number of letters
+with strictly smaller error.
+
+\paragraph{Limit moments.}
+Restrict to rational $z>0$. By a diagonal subsequence
+take limits of all word expectations $\tr\tau_l W_l$
+in the countably many contractions and their adjoints.
+For every fixed choice of $2K$ words, the weighted norm
+in \eqref{defectK} tends to zero, even when the parameters
+are specified exactly. Indeed fix the lengths, indices
+and adjoint choices, an event of positive probability.
+On any compact box in the positive parameters the
+integrand is uniformly equicontinuous. To check this for
+$S_{i,z}$ subtract the two exponential integral formulas
+or differentiate under the integral in
+Section~\ref{quadratic}. In the differentiated second
+factor the squared integral is bounded by
+$m\int_0^\infty t^2\langle v,\tau^3 e^{-2tz\tau}v\rangle
+\,\dd t=m\|v\|^2/(4z^3)$.
+The first factor has squared integral at most $m/2$ on
+unit vectors. Thus a persistent violation at a point
+would give a positive expectation on a neighborhood.
+By \eqref{twocontractions} the weighted norm still
+vanishes after multiplying on the right by any fixed
+word.
+
+Take the cyclic representation of the limiting moments.
+Explicitly give the unital polynomial algebra the
+inner product $\langle P,Q\rangle=\lim_l\tr\tau_l P_l^*Q_l$,
+quotient by its null space and complete. Left multiplication
+by each letter is well defined and contractive by the
+finite bounds. The vector $\Omega$ of the identity gives
+the limiting state. Let $\mathcal M$ be the generated
+von Neumann algebra. On any polynomial vector the
+alternating product of any words vanishes by the preceding
+right multiplication estimate. By multilinearity this
+holds on polynomial inputs to $\mathcal P_{2K}$. It holds
+on all of $\mathcal M$ by separate weak operator continuity
+of multiplication and the bicommutant theorem. No
+faithfulness assumption on the limiting state is needed.
+
+\paragraph{Matrix sizes.}
+We give the structure argument to specify exactly what
+the identity implies. There are no nonzero matrix units
+of size $K+1$ in $\mathcal M$. Otherwise insert
+\[
+           E_{11}, E_{12}, E_{22}, E_{23},\ldots,
+                                         E_{KK}, E_{K,K+1}.
+\]
+Only the displayed order has nonzero product, giving
+$E_{1,K+1}$. In any nonzero central summand choose a
+largest possible system of matrix units of size $j\le K$.
+The sum $P$ of its diagonal projections is central in
+that summand. Otherwise a nonzero corner from a diagonal
+projection to the complement of $P$ has by polar
+decomposition a pair of equivalent nonzero subprojections.
+Transport the inside subprojection to the other $j-1$
+diagonals by the units. This would give $j+1$ mutually
+equivalent orthogonal projections, hence matrix units
+of size $j+1$.
+
+The first diagonal corner is abelian. Otherwise it
+contains a noncentral projection by spectral calculus.
+The same off-diagonal argument splits off two equivalent
+nonzero subprojections there, giving $2j$ by transport,
+again impossible. The central summand cut by $P$ is
+therefore matrices of size $j$ over an abelian von Neumann
+algebra. Take a maximal orthogonal family of such central
+summands. Its complement must vanish by the same argument.
+Group together the summands of each size. In consequence
+any finite list of elements of $\mathcal M$ can be
+approximated simultaneously in operator norm by elements
+of one unital finite-dimensional subalgebra
+\[
+                \mathcal F=\bigoplus_\alpha M_{j_\alpha},
+                        \qquad j_\alpha\le K .
+\]
+Indeed approximate the finitely many central matrix
+entries by simple functions on a common finite partition
+using spectral projections of their real and imaginary parts.
+
+\paragraph{Returning to the original matrices.}
+We describe how to approximate the inclusion
+$\iota:\mathcal F\hookrightarrow\mathcal M$ by adjoints
+of finite-sample encoders. This step avoids assuming
+that exact matrix units exist in each approximating
+algebra. The Choi block
+$C_\alpha=[\iota(E_{ab}^{\alpha})]_{a,b}$ is positive.
+Approximate the entries of $C_\alpha^{1/2}$ by polynomials
+in the limit letters, uniformly bounded in $\mathcal M$
+and converging strongly with their adjoints, by
+Kaplansky density. For clarity, for a self-adjoint
+contraction write it as $2Y/(1+Y^2)$ with $Y$ bounded
+self-adjoint by continuous functional calculus. Approximate
+$Y$ strongly by self-adjoint polynomials, using weak
+density and equality of weak and strong closures for
+convex sets. The resolvents at $\pm\mathrm i$ then
+converge strongly by the resolvent identity and their
+uniform bound. Their sum gives bounded strong approximation
+to the desired contraction, and for each approximant
+one can use norm polynomial approximation to its resolvents.
+Apply this to real and imaginary parts. We may use sequences
+since the cyclic space is separable.
+
+For fixed such polynomials evaluate the block matrices
+$D_{\alpha,l}$ on sample $l$. Use $D_{\alpha,l}^*D_{\alpha,l}$
+as Choi blocks to obtain a completely positive map $L_l$
+from $\mathcal F$ to the input algebra. Write $E_l=L_l(\Id)$.
+Normalize by setting
+\[
+  \Theta_l(X)=g(E_l)L_l(X)g(E_l)+\omega_0(X)(\Id-E_l)_+,
+       \qquad g(t)=1/\sqrt{\max(1,t)}
+\]
+for a fixed state $\omega_0$ of $\mathcal F$. This is
+unital completely positive by direct substitution.
+For fixed polynomials all operator norms before normalization
+are bounded uniformly in $l$ by their coefficients. Thus
+all joint moments of the original letters and the images
+of the matrix units converge to the same construction
+in $\mathcal M$, by polynomial approximation of the two
+continuous functions of $E_l$. In the limit algebra, as
+the Choi approximations improve, the maps converge on
+every matrix unit strongly with adjoints to $\iota$,
+since the approximants there are bounded and
+$E$ converges strongly to the identity. Hence for any
+finite moment list we can first fix the approximating
+polynomials and then take $l$ large enough to reproduce
+the inclusion moments to arbitrary accuracy.
+
+\paragraph{Testing the encoded quadratic forms.}
+Choose a finite list of rational $z$ sufficient in
+\eqref{petzloss} for error strictly below $\epsilon$.
+By Section~\ref{weightedletter} the corresponding
+$S_{i,z}$ are uniform norm limits of linear combinations
+of letters, so they have representatives in $\mathcal M$
+with convergence of the same joint moments. Approximate
+these representatives in norm by $X_{i,z}$ in a common
+$\mathcal F$ as above. Use $\Phi_l=\Theta_l^*$, meaning the
+trace adjoint, as encoder. For each pair $(i,z)$ insert
+$X=X_{i,z}$ as a trial test on the encoded side. The
+resulting value is
+\[
+   2\Re\tr\rho_{i,l}\Theta_l(X)
+         -\tr\tau_l\Theta_l(XX^*+zX^*X).
+\]
+The first term also uses only the stated joint moments:
+substitute \eqref{score} and cycle the trace to put
+$\tau_l$ first. To arbitrary accuracy the expression
+therefore agrees with the limiting quadratic objective
+at $\iota(X)$. This in turn is arbitrarily close to
+the limiting optimum by norm approximation of the
+score and completion of squares. The finite list of
+losses can all be made small enough simultaneously.
+The Petz decoder now gives the required error. The
+number of summands of $\mathcal F$ is fixed, eventually
+less than $l$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{productK}]
+The lower bound holds on every tuple with the same
+constant, hence on the supremum. Conversely fix any
+target error. Apply the partition and gentle cell
+measurement in Section~\ref{covering} with a sufficiently
+small fixed $z$. Its disturbance and nearest-center
+cost are as small as desired. Each cell has at most a
+fixed number of alternatives. For all sufficiently
+large $n$, Theorem~\ref{listK} gives one finite alphabet
+bound for all the resulting lists, and error below
+the remaining allowance. First encode the cell and shift,
+then use the list scheme within it. This costs $K$ quantum
+levels and at most a constant times $K_n$ classical
+letters, with that constant depending only on the
+target accuracy, $K$ and $d$. Take the accuracy to zero
+sufficiently slowly. This proves both conclusions.
+\end{proof}
+
+\subsection{Finite evaluation and exact zeros}\label{evaluateK}
+
+For a fixed choice of the $2K$ words of total length
+$L>0$, the lower-bound proof gives a direct certificate
+\[
+  e_K\ge
+    L^{-2}\|\mathcal P_{2K}(W_1,\ldots,W_{2K})\sqrt\tau\|_{\hs}^2 .
+\]
+This test can use rational $z$ with rational input
+matrices. The averaged quantity in \eqref{defectK} also
+admits finite evaluation, without a series of growing
+matrix products.
+
+Use coordinates $v(X)$ on any finite-dimensional unital
+matrix algebra containing the tuple, restricted to the
+joint support. Write $L_A$ for left multiplication by
+a letter in these coordinates, and $C=\E v(W)v(W)^*$.
+By the geometric law of the length,
+\begin{equation}\label{gramword}
+  2C=v(\Id)v(\Id)^*+\E L_A C L_A^* .
+\end{equation}
+This system has a unique solution: in Hilbert--Schmidt
+orthonormal coordinates $\|L_A\|_{\op}\le1$, so the map
+on the right acting on $C$ has norm at most one.
+The coefficient tensor of this map requires only the
+second moments of a single letter. These have entries
+given by integrals of rational even functions of $u$
+times $2\,\dd u/(\pi(1+u^2))$. In the $\tau$ eigenbasis
+the only denominators apart from constants are powers
+of $1+u^2$ and $p_j+c u^2 p_l$, $c=1,2,4$.
+Partial fractions and
+\[
+  \frac{2}{\pi}\int_0^\infty\frac{\dd u}{(u^2+b)^j}
+           =b^{1/2-j}\binom{2j-2}{j-1}4^{1-j}
+                 \qquad(b>0,\ j\ge1)
+\]
+give algebraic values at algebraic input. The formula
+follows by differentiating the $j=1$ integral in $b$.
+Finally expand the squared norm in \eqref{defectK}.
+Each word occurs once in a product and once conjugated,
+so replace each such pair of coordinate entries by the
+corresponding entry of $C$, independently across words.
+This is a finite tensor contraction.
+
+For $n$ copies the simultaneous permutation-invariant
+algebra suffices. For example take sums of matrix units
+over the orbits of two strings under common permutations.
+They are indexed by the counts of $d^2$ ordered pairs
+and number $\binom{n+d^2-1}{d^2-1}$. Multiplication is
+obtained by counting middle strings, grouping by the
+counts of triples and using multinomial coefficients.
+Trace is obtained by counting the diagonal strings.
+Restriction to the support of $\tau$ uses its spectral
+projection in the same algebra. The resolvents in
+\eqref{score} likewise use just this algebra, since
+left and right multiplication by $\tau$ commute.
+Thus the calculation at fixed $d,K$ and fixed list size
+can be organized with polynomial-size arrays in $n$.
+This is not a bit complexity or a numerical conditioning
+bound. Nor does a test on a tuple automatically optimize
+over an arbitrary continuous family.
+
+The supremum over lengths has a uniform tail bound
+$\Delta_K\le 1/m$ for every tuple. Indeed
+$z\|S_{i,z}\sqrt\tau\|_{\hs}^2$ and
+$\|S_{i,z}^*\sqrt\tau\|_{\hs}^2$ are both at most
+$h_z(\rho_i,\tau)$ by the optimizing equation. Apply
+\eqref{scorebounds} at $z,2z,4z$ to get
+$\|A\sqrt\tau\|_{\hs}\le1/\sqrt m$ for either letter
+choice. In a product take the rightmost letter and use
+operator contractions on its left. If all words are
+empty the alternating sum vanishes. This proves the
+bound and allows truncation in $m$ for additive accuracy.
+
+For a fixed tuple, $\Delta_K=0$ is equivalent to exact
+preservation through $K$ levels. Indeed Theorem~\ref{listK}
+on the constant sequence gives arbitrary accuracy.
+The feasible round trips form a compact set here. Their
+normalized Choi states belong to the convex hull of pure
+states of Schmidt rank at most $K$ with the required
+marginal constraint on the mixture. This hull is compact
+in finite dimension. Conversely a finite decomposition
+gives rank-at-most-$K$ Kraus operators, implementable by
+keeping their index and their output in a $K$-dimensional
+space. This closes the zero-error implication.
+
+\subsection{A geometric form on pure states}\label{puretup}
+
+For pure inputs the fixed-size question reduces to
+counting nearby alternatives. Use the scaled distance
+$x_{ij}=\sqrt n\,\|\rho_i-\rho_j\|_{\hs}$ on the
+one-copy projectors. For pure states these are precisely
+the square-root distances used in Section~\ref{covering}.
+
+\begin{corollary}\label{pureK}
+For arbitrary changing families of pure states in fixed
+dimension, $K$ quantum levels permit vanishing recovery
+error if and only if for every $0<c<C<\infty$ the
+family eventually has no $K+1$ points with
+\[
+                       c\le x_{ij}\le C
+                              \qquad\text{for all }i\ne j .
+\]
+\end{corollary}
+
+\begin{proof}
+For sufficiency fix target accuracy, and take a fixed
+small net spacing and a fixed large cell size as in
+Section~\ref{covering}. The condition gives at most
+$K$ centers in each cell for large $n$. Store their
+product span exactly using the $K$ levels, sending
+inputs outside the span to a fixed state. Only the
+localization and net errors remain.
+
+For necessity take a violating subsequence. Rotate the
+first vector to the first coordinate and choose phases
+so all first coordinates are positive. The vectors can
+be written
+\[
+      \big(\sqrt{1-\|z_i\|^2/n},\,z_i/\sqrt n\big),
+                   \qquad z_i\in\C^{d-1}
+\]
+with $\|z_i\|$ bounded by the upper distance constraint.
+Take a further subsequence with limits $w_i$. They are
+distinct because $x_{ij}^2\to2\|w_i-w_j\|^2$.
+The product Gram matrix converges to
+\[
+       G_{ij}=\exp(\langle w_i,w_j\rangle
+                  -\|w_i\|^2/2-\|w_j\|^2/2).
+\]
+Every entry is nonzero and the matrix is strictly
+positive definite. Indeed expand the exponential in
+tensor powers. A null vector would give a linear relation
+among the tensor powers of all orders, with coefficients
+multiplied by nonzero scalar factors. Contract with powers
+of a linear functional separating the finite set of points
+and apply the Vandermonde determinant.
+
+Realize all these product lists as columns of the positive
+square roots of their Gram matrices on $\C^{K+1}$, using
+isometries of their spans. These lists converge. Vanishing
+error would yield an exactly preserving channel through
+$K$ for the limiting list by the compactness just proved.
+An isometric dilation of that channel maps each pure vector
+$v_i$ to $v_i\otimes e_i$. Inner products force every
+$\langle e_i,e_j\rangle=1$. Hence the channel is the
+identity on the full span, impossible through $K$ by the
+Schmidt rank test.
+\end{proof}
+
+For example, consider the $K+1$ pure qubit states
+proportional at the vector level to
+$\ket0+j\ket1/\sqrt n$ for $j=0,\ldots,K$.
+Every sublist of size $K$ is exactly preservable with
+$K$ levels for every $n$. For the full list even
+vanishing error is impossible at that size, while $K+1$
+levels suffice exactly. Thus checking only $K$ alternatives
+at a time can miss the obstruction, despite the input
+of each preparation being just a qubit. For a fixed
+pure family, infinitely many points give such a local
+pair along a subsequence unless it is finite. For
+$K>1$ a fixed infinite family can be much sparser on
+each scale. For example, take qubit angles $0$ and
+$2^{-2^j}$ for $j\ge1$ in a real coordinate plane.
+Two levels suffice asymptotically but one does not:
+among any three distinct small angles the smaller
+successive gap divided by the larger tends to zero
+as the largest angle tends to zero. Chordal distances
+are comparable to angle differences there.
+
+\subsection{Why the restrictions on dimension or list length matter}
+
+A product-family version with unbounded one-copy dimension
+would be false in general. First consider the union of a
+basis and its Fourier basis in $\C^D$, each vector as a
+pure state. On one copy the pairwise defect is at most
+$1/\sqrt D$. Yet every channel through $K\le D$ levels
+has worst-case error at least
+\[
+                            (1-K/D)/2 .
+\]
+Indeed for a Kraus matrix $B$ of rank at most $K$ the
+squared diagonal entries summed over both bases total
+at most $\|B\|_{\hs}^2+|\tr B|^2/D$. The two subspaces
+of traceless diagonal matrices are orthogonal because
+the bases are mutually unbiased, and their scalar part
+is counted twice. Also $|\tr B|^2\le K\|B\|_{\hs}^2$.
+Sum over Kraus operators and divide by $2D$. The average
+squared fidelity is at most $(1+K/D)/2$. Testing the
+target projector gives the error bound. If $K$ divides
+$D$ the bound is sharp. Choose either basis with equal
+probabilities and retain the block of $K$ coordinates
+by a projective block measurement followed by exact
+storage within the block. In the other basis each target
+vector has squared norm $K/D$ in every block, so is an
+eigenvector of its pinched state of eigenvalue $K/D$.
+
+Even the supremum of \eqref{defectK} over all tuples from
+this one-copy example tends to zero for fixed $K$.
+For any bounded number of distinct alternatives their
+Gram matrices tend uniformly to the identity, so they
+are simultaneously close to orthogonal vectors by the
+Gram square root. Repetitions cost nothing. Apply the
+lower bound in Theorem~\ref{listK} at bounded lengths,
+and $\Delta_K\le1/m$ for large lengths. Hence the
+restriction to a fixed dimension or fixed list length
+has content.
+
+\begin{proposition}[A nearly maximal global obstruction]\label{grow}
+There exist families of pure states in dimension $d=n^3$
+with $\delta_n\to0$ and $\Delta_{K,n}\to0$ for every
+fixed $K$, yet the optimal recovery error on the whole
+family tends to one even with
+$K$ growing as fast as $n^n$.
+\end{proposition}
+
+\begin{proof}
+Draw $L=d^{6n}$ independent Haar unit vectors in $\C^d$.
+With probability tending to one their distinct pairwise
+overlaps in modulus are at most $1/2$, by a union bound
+$L^2(3/4)^{d-1}$ from the beta law. Write
+$D_j=\binom{d+j-1}{j}$ and $\Pi_j$ for the symmetric
+projection of degree $j$. For the empirical average $T$
+of their degree-$2n$ projectors, Schur averaging gives
+$\E T=\Pi_{2n}/D_{2n}$ and independence gives
+$\E\|T-\E T\|_{\hs}^2\le1/L$. Thus we can fix a list
+with the overlap condition and
+$\|T\|_{\op}\le 1/D_{2n}+2/\sqrt L\le 2/D_{2n}$
+for large $n$, since $D_{2n}\le d^{2n}$.
+All distinct product overlaps are at most $2^{-n}$.
+The pair defect and every fixed-$K$ tuple supremum tend
+to zero just as above, now with actual $n$-copy inputs.
+
+For a rank-at-most-$K$ Kraus matrix $B$ on the symmetric
+input and output spaces,
+\[
+   \frac1L\sum_i|\bra{v_i^{\otimes n}}B\ket{v_i^{\otimes n}}|^2
+       =\tr\big(T(B\otimes B^*)\big)
+       \le \frac{2K}{D_{2n}}\|B\|_{\hs}^2 ,
+\]
+using $\|B\otimes B^*\|_1=\|B\|_1^2$. One can project
+the output to the symmetric space and fill failure,
+which preserves all targets and cannot increase the error.
+Sum over the Kraus operators to bound average squared
+fidelity by $2K D_n/D_{2n}\le 2K(2n/d)^n$. This tends
+to zero even for $K=n^n$, so the worst-case error tends
+to one.
+\end{proof}
+
+The growing dimension in this example is used to fit
+very many separated directions. The positive product
+results actually use only a uniform polynomial covering
+estimate and the shifted partitions in the one-copy
+square-root metric.
+
+\section{A sharp separation in every growing dimension}\label{signcode}
+
+The preceding obstruction already occurs when the
+dimension grows \emph{arbitrarily slowly}. We give a
+family for which every moderately large sublist is easy
+to retain classically, while the full family has a sharp
+positive quantum rate even with unlimited classical
+storage. The labels are chosen once per block. Each
+input is $n$ copies of the same pure state.
+
+\begin{theorem}\label{expcap}
+Let $d=d_n\to\infty$ at any speed, $t=\min(d-1,n)$,
+$c=1/64$, $p=(1-e^{-2c})/2$, and write
+\[
+  h(x)=-x\log_2 x-(1-x)\log_2(1-x),\qquad
+                  R=h(p)\simeq 0.114668.
+\]
+There are families of $2^{\lfloor t/2\rfloor}$ pure
+states in $\C^d$ with the following properties on
+$n$ copies.
+\begin{enumerate}
+\item Every subfamily of size at most $2^{t/512}$ admits
+a classical record with worst-case reconstruction error
+at most $e^{-\Omega(t)}$. The scheme may depend on the
+subfamily.
+\item On the entire family, at $\log_2 K\le t(R-\delta)$
+the best worst-case error through $K$ quantum levels and
+any classical data is at least $1-e^{-\Omega_\delta(t)}$.
+At $\log_2 K\ge t(R+\delta)$ the error can be at most
+$e^{-\Omega_\delta(t)}$ even without classical data.
+These statements hold for every fixed $\delta>0$.
+\end{enumerate}
+\end{theorem}
+
+Thus even checking all sublists of exponential size,
+with the cutoff in the theorem, need not predict the
+quantum cost. In this example $\delta_n$ and the scalar
+$\Delta_{K,n}$ for every fixed $K$ tend to zero. For
+the latter apply Theorem~\ref{listK} on short lists
+and $\Delta_K\le1/m$ on longer lists.
+
+\begin{proof}
+\textbf{A separated list of signs.}
+Take a binary linear code $\mathcal C\subset\mathbb F_2^t$
+of dimension $\lfloor t/2\rfloor$ with both it and its
+dual of minimum distance greater than $2t/25$. Such a
+code exists for all sufficiently large $t$. A uniform
+subspace and its dual each contain a fixed nonzero word
+with probability at most $2^{-\lfloor t/2\rfloor}$.
+There are at most $2^{t h(2/25)}$ short words by the
+binomial bound, and $h(2/25)<1/2$. Apply a union bound.
+Use the unit vectors
+\[
+        v_x=\sqrt{1-ct/n}\ket0+
+                  \sqrt{c/n}\sum_{j=1}^t(-1)^{x_j}\ket j ,
+                            \qquad x\in\mathcal C.
+\]
+The product overlap at distinct $x,y$ is positive and
+at most
+\[
+       (1-2c|x+y|/n)^n\le e^{-t/400},
+\]
+where $|\cdot|$ denotes Hamming weight. On a sublist of
+size $l$ the Gram matrix therefore differs from the
+identity in operator norm by at most $(l-1)e^{-t/400}$.
+For $l\le2^{t/512}$ this is exponentially small. Its
+positive square root gives representatives close to
+orthonormal vectors, so a basis measurement followed by
+preparation recovers every input with exponentially small
+error.
+
+\paragraph{A sparse expansion with controlled tails.}
+Group the standard basis strings of $v_x^{\otimes n}$
+by the parity vector $S$ of the counts of labels
+$1,\ldots,t$. This gives
+\[
+         v_x^{\otimes n}=\sum_{S\in\mathbb F_2^t}
+                   \sqrt{P_S}(-1)^{x\cdot S}\ket S ,
+\]
+where the displayed $\ket S$ are the normalized,
+mutually orthogonal groups for $x=0$. The law $P$ is
+that of the parities in $n$ independent trials of
+probability $c/n$ per nonzero label. It obeys a pointwise
+bound, with an absolute constant,
+\begin{equation}\label{poissondom}
+                P_S\le C\,p^{|S|}(1-p)^{t-|S|}.
+\end{equation}
+Indeed first take $t$ independent Poisson counts of
+mean $c$ and one independent background count of mean
+$n-ct$. Their law conditioned on total $n$ is exactly
+the required multinomial. For any event of the first $t$
+counts the increase in probability is at most the maximum
+atom of the background count divided by the probability
+that a mean-$n$ Poisson equals $n$. This is bounded by
+Stirling's inequalities since $t\le n$. The separate
+parities before conditioning are independent Bernoulli
+variables of parameter $p$.
+
+Fix a small $\epsilon>0$ and take
+$B=\{S:||S|-tp|\le\epsilon t\}$. By \eqref{poissondom}
+and binomial concentration $P(B^c)\le e^{-\Omega_\epsilon(t)}$.
+Within $B$ we have
+\[
+  \max_{S\in B}P_S\le C 2^{-t(h(p)-C_p\epsilon)},\qquad
+             |B|\le2^{t h(p+\epsilon)}
+\]
+for $p+\epsilon<1/2$, by expanding the logarithm in
+\eqref{poissondom} and the binomial count bound.
+Projection onto this span with failure replaced by a
+fixed state proves achievability.
+
+\paragraph{Why the other direction survives unlimited classical data.}
+Use the subnormalized vectors $w_x$ obtained by restricting
+the expansion to $B$. For any channel the change in
+squared target fidelity from replacing both input and
+test by these truncated projectors is at most
+$4\sqrt{P(B^c)}$, by trace norm contraction and the
+projector difference estimate. For a Kraus matrix $A$
+compressed to this span, put
+$D=A\operatorname{diag}(\sqrt{P_S}:S\in B)$.
+Every such matrix has rank at most $K$ for a scheme
+through $K$ levels, choosing its rank-constrained Kraus
+decomposition. The sum of $\|D\|_{\hs}^2$ over all
+branches is at most one by trace preservation.
+
+Choose $\epsilon$ so small that $4(p+\epsilon)<2/25$.
+The characters $(-1)^{x\cdot U}$ of the distinct sums
+$U=S+S'$ with $S,S'\in B$ are orthogonal on $\mathcal C$.
+Indeed a difference of two sums has weight at most
+$4(p+\epsilon)t$ and cannot be a nonzero dual word.
+Consequently
+\begin{align}
+  \E_{x\in\mathcal C}|\langle w_x,A w_x\rangle|^2
+       &=\sum_U\left|\sum_{S,S+U\in B}
+                          \sqrt{P_S}\, D_{S,S+U}\right|^2 \notag\\
+       &=\sup_{\|a\|_2=1}|\tr(M_a^*D)|^2,
+          \quad (M_a)_{S,S'}=\sqrt{P_S}\,a_{S+S'} .
+          \label{xor}
+\end{align}
+
+Split $M_a$ at $|U|=\alpha t$ for a small fixed
+$\alpha>0$. Each translation by $U$ is a partial
+permutation on the restricted coordinates. Thus the
+part $M_{\rm near}$ with $|U|\le\alpha t$ has
+\[
+      \|M_{\rm near}\|_{\op}^2\le
+           (\max_{S\in B}P_S)\, 2^{t h(\alpha)}
+\]
+by Cauchy--Schwarz on the translation coefficients.
+The other part has
+\[
+   \|M_{\rm far}\|_{\hs}^2\le
+       \sup_{|U|>\alpha t}\Pr_{S\sim P}(S+U\in B)
+                         \le e^{-\Omega_\alpha(t)}
+\]
+if $\epsilon<(1-2p)\alpha/2$. For the last estimate
+use \eqref{poissondom}: under independent Bernoulli
+coordinates the weight after translation is a sum of
+independent bits with mean $tp+(1-2p)|U|$. Its lower
+tail at $t(p+\epsilon)$ is exponentially small.
+The two bounds use different norms. In \eqref{xor} use
+$\|D\|_1\le\sqrt K\|D\|_{\hs}$ only on the near part,
+and use Hilbert--Schmidt Cauchy--Schwarz on the far part.
+The resulting average over the full channel is at most
+\[
+       2C K\,2^{-t(h(p)-C_p\epsilon-h(\alpha))}
+                         +2e^{-\Omega_\alpha(t)}
+                         +4\sqrt{P(B^c)} .
+\]
+Choose $\alpha$ first and $\epsilon$ second so that
+$h(\alpha)+C_p\epsilon<\delta$ with strict slack and
+all earlier inequalities hold. This gives exponentially
+small average squared fidelity. Testing the input projector
+gives the claimed worst-case trace distance.
+\end{proof}
+
+The proof uses the distance of the code to hide the
+obstruction on small lists and the distance of its dual
+to make the average in \eqref{xor} agree with a much
+larger ensemble. The input source is neither an arbitrary
+pure state on $n$ sites nor a sequence of independently
+chosen codewords. The exact numerical rate pertains to
+this construction. The general distinction between
+classical and quantum storage for irreducible pure
+sources has precedent in \cite{bhjw}.
+
 
 \section{Comparison with earlier work and scope}\label{scope}
 
@@ -1705,8 +3144,8 @@ of local product models. The main question here is the
 correlated family \eqref{model}, with one laboratory growing
 and fixed distinct base states. Its likelihood comparison
 is obtained by canceling common cycles at the level of
-the original density matrices. An ordinary product model
-enters only in Section~\ref{ordinary}.
+the original density matrices. The conventional independent-copy model first enters
+in Section~\ref{ordinary}.
 
 There is an established literature on sufficient quantum
 experiments, on information that can be read without
@@ -1737,14 +3176,42 @@ is recovery by a channel of the entire averaged state.
 In particular the output may be used for a later quantum
 operation.
 
-The proofs concern fixed base dimensions, fixed $r$,
+The exact no-broadcasting obstruction \cite{broadcast}
+and the structure of nondisturbing operations \cite{ki}
+are fundamental precedents. Approximation by commuting
+matrices in normalized Hilbert--Schmidt norm has been
+studied for instance in \cite{glebsky}. Here the output
+is a single common measurement and preparation, with
+errors in ordinary state trace norm. The estimator proof
+uses the trace appropriate to each spectral band. It makes
+no assertion that every approximate measurement is a
+basis measurement. The discrimination step uses a
+pretty-good measurement and \eqref{ps}. The example of
+two mutually unbiased bases is related to accessible
+fidelity \cite{accessiblefid}.
+
+Bluhm, Rauber and Wolf \cite{brw} study quantum compression
+with free classical data relative to prescribed observables.
+We demand restoration of the states themselves on a
+specified family. The quadratic distinguishability and
+recovery inequality \eqref{petzloss} are established
+ingredients \cite{glmr}. The proposed extension is a
+uniform, dimension-independent test on lists via
+\eqref{difference} and \eqref{defectK}, including a converse
+that returns from limiting moments to finite encoders.
+The classical threshold and the matrix identity tests are
+convergence criteria. We give no optimal modulus of
+sufficiency at $K>1$.
+
+The hidden-frame proofs concern fixed base dimensions, fixed $r$,
 positive finite $c$ and the specified experiment. They do
 not give optimal error constants for an expanding index
 space or an efficient circuit. The limit for ordinary
 local families allows repeated eigenvalues but assumes
 a uniform lower bound on the positive density in the whole
-space. The commutator criterion there does not establish
-a law at a change of rank. None of the comparisons
+space. Sections~\ref{overlap} and \ref{algebratest} instead
+allow arbitrary ranks. Their product arguments require
+fixed local dimension, as Section~\ref{signcode} illustrates. None of the comparisons
 establishes priority. The most important issues for
 independent checking are the noncommuting ordered products
 in Proposition~\ref{relative}, the reverse channel
@@ -1777,8 +3244,51 @@ directions in Section~\ref{anchors}. Finally 417 matrix
 units in rationally rotated finite thermal bases test the
 normalization and the column index $p_l$ in
 \eqref{preparation}, including the failure of the reversed
-index on every off-diagonal entry. These checks test
-identities at their stated inputs. They do not certify
+index on every off-diagonal entry. An oriented three-cycle test
+uses the cyclic sum of $\ket{001}\bra{101}$ and a
+correlated weight on $E,F$ with three classical $F$ blocks
+\[
+  \frac1{24}\begin{pmatrix}6&1\\1&2\end{pmatrix},\quad
+  \frac1{24}\begin{pmatrix}8&1\\1&3\end{pmatrix},\quad
+  \frac1{24}\begin{pmatrix}2&-2\\-2&3\end{pmatrix}.
+\]
+It checks 24 cancellations in the internal inverse
+including adjoints. The mean is $-1/768$. The two
+inverse-pair weights are $4/9$ and $2/9$, while replacing
+$\#$ by adjoint alone gives zero for both.
+
+The memory tests include six rare-event scales, 128
+Walsh-basis reconstructions, 85 alternating products
+of matrix units that must vanish, six larger corners
+that violate the smaller identity, and a full-rank
+eight-state example requiring at least three levels
+at sufficiently small error. For the four Pauli $X,Z$
+eigenstates \eqref{gramword} gives
+$\lfloor10^{26}\Delta_1\rfloor=2279887980365$.
+Indeed $\tau=\Id/2$ and every letter equals a scalar
+times the state. If $q$ is the mean squared scalar,
+the letter channel has eigenvalues $q/2,q/4,0,q/4$
+on $\Id,X,Y,Z$. The word channel has eigenvalues
+$l_i=(2-\lambda_i)^{-1}$ for those four values
+$\lambda_i$. Its Choi matrix is diagonal in the vectorized
+Pauli basis. Writing the channel as a sum of Pauli
+conjugations, its weights for $X,Z$ are each
+$v=(l_0-l_2)/4$ and that of $Y$ is
+$w=(l_0+l_2-2l_1)/4$. Only anticommuting pairs contribute
+to \eqref{defectK}, giving $2v(v+2w)$. The program
+checks the partial fractions for $q$ by an exact
+polynomial identity and brackets the resulting radical.
+
+Finally a binary $[15,11,3]$ code of dual distance eight
+tests the proof of Theorem~\ref{expcap}. On the weights
+zero and one, the replay compares 48 exact parity
+probabilities by recursion and Fourier inversion, then
+nine averages in \eqref{xor} against direct evaluation
+on all 2,048 words. Fixing one coordinate deliberately
+breaks the orthogonality. This tests the finite
+character argument, not concentration at large $t$.
+
+These checks test identities at their stated inputs. They do not certify
 the infinite-dimensional channel argument or the limit
 theorems. No full formal proof or independent human review
 is claimed.
@@ -1795,8 +3305,15 @@ example after Theorem~\ref{main}. The proof here uses
 ChatGPT/Codex's polynomial clipping, reconstruction of
 oscillator matrices, fixed-algebra memory argument, phase
 and reset examples, and local commutator criterion.
-The source-pinned review distinguishes that earlier
-reading from review of these stronger claims.
+A second Astra reading identified the need to specify
+Haar measure on the side, the Poisson example, the
+description of the whole informative subsystem, and the
+isometry for $W_T$. ChatGPT/Codex developed the pairwise
+criterion through changing rank, the weighted measurement
+and localization proofs, the fixed-dimension polynomial
+test with its encoder construction, and the growing
+dimension separations. These extensions postdate that
+reading.
 
 \begin{thebibliography}{99}
 \small\raggedright
@@ -1857,5 +3374,41 @@ arXiv 2609.30171.
 \bibitem{lahiry} S. Lahiry.
 \href{https://arxiv.org/abs/2609.29348}{\emph{Classical sufficiency in quantum statistical experiments}}.
 arXiv 2609.29348.
+
+\bibitem{lieb} E. H. Lieb.
+\href{https://doi.org/10.1016/0001-8708(73)90011-X}{\emph{Convex trace functions and the Wigner--Yanase--Dyson conjecture}}.
+Adv. Math. 11, 267--288 (1973).
+
+\bibitem{broadcast} H. Barnum, C. M. Caves, C. A. Fuchs, R. Jozsa and B. Schumacher.
+\href{https://arxiv.org/abs/quant-ph/9511010}{\emph{Noncommuting mixed states cannot be broadcast}}.
+Phys. Rev. Lett. 76, 2818 (1996).
+
+\bibitem{ki} M. Koashi and N. Imoto.
+\href{https://doi.org/10.1103/PhysRevA.66.022318}{\emph{Operations that do not disturb partially known quantum states}}.
+Phys. Rev. A 66, 022318 (2002).
+
+\bibitem{glebsky} L. Glebsky.
+\href{https://arxiv.org/abs/1002.3082}{\emph{Almost commuting matrices with respect to normalized Hilbert--Schmidt norm}}.
+arXiv 1002.3082.
+
+\bibitem{brw} A. Bluhm, L. Rauber and M. M. Wolf.
+\href{https://arxiv.org/abs/1708.04898}{\emph{Quantum compression relative to a set of measurements}}.
+arXiv 1708.04898.
+
+\bibitem{glmr} L. Gao, H. Li, I. Marvian and C. Rouz\'e.
+\href{https://arxiv.org/abs/2302.02341}{\emph{Sufficient statistic and recoverability via quantum Fisher information metrics}}.
+arXiv 2302.02341, Theorem 1.5.
+
+\bibitem{rosset} S. Rosset.
+\href{https://doi.org/10.1007/BF02756797}{\emph{A new proof of the Amitsur--Levitski identity}}.
+Israel J. Math. 23, 187--188 (1976).
+
+\bibitem{bhjw} H. Barnum, P. Hayden, R. Jozsa and A. Winter.
+\href{https://arxiv.org/abs/quant-ph/0011072}{\emph{On the reversible extraction of classical information from a quantum source}}.
+arXiv quant-ph/0011072.
+
+\bibitem{accessiblefid} C. A. Fuchs and M. Sasaki.
+\href{https://arxiv.org/abs/quant-ph/0302092}{\emph{Squeezing quantum information through a classical channel: measuring the quantumness of a set of quantum states}}.
+arXiv quant-ph/0302092.
 \end{thebibliography}
 \end{document}

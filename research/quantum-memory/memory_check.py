@@ -259,6 +259,13 @@ def test_spin_chain():
             pi = [Q(comb(n,i),comb(m,i)) for i in range(N)]
             P = [[Q((m+1)*comb(m,i)*comb(n,j),(n+m+1)*comb(n+m,i+j))
                   for j in range(N)] for i in range(N)]
+            # Swap input and output in the unnormalized A matrix.
+            # The newly normalized rectangular direction has transpose
+            # equal to the old one times (m+1)/(n+1).
+            for i,j in product(range(N),repeat=2):
+                direct = Q((n+1)*comb(m,i)*comb(n,j),(n+m+1)*comb(n+m,i+j))
+                reverse = Q((m+1)*comb(n,j)*comb(m,i),(n+m+1)*comb(n+m,i+j))
+                check(reverse==direct*Q(m+1,n+1)==P[i][j])
             up = [Q((i+1)*(n-i),m) for i in range(N)]
             down = [Q(i*(m+1-i),m) for i in range(N)]
             check(all(sum(row)==1 for row in P))
@@ -299,13 +306,13 @@ def test_spin_chain():
 def test_optics():
     """Rational gains, rank-k matrices crossing photon-number sectors.
 
-    B_ij = sqrt(i! j!) C_ij, C an integer matrix of rank at most k.
+    B_ij = sqrt(i! j!) C_ij, C a Gaussian-integer matrix of rank at most k.
     Integrate exactly by angular balance and compare with a rational
     Rayleigh lower estimate on the leading principal block.
     """
     from random import Random
     rng = Random(107239)
-    tested = mixed = 0
+    tested = mixed = complex_count = 0
     for g in (Q(1,4),Q(1,2),Q(1),Q(2),Q(4)):
         s = g*g
         for k in range(1,6):
@@ -318,26 +325,40 @@ def test_optics():
             size = 6
             moments = [[Q(factorial(i+j))*g**i/(1+s)**(i+j+1)
                         for j in range(size)] for i in range(size)]
-            for rep in range(32):
+            for rep in range(48):
                 u = [[rng.randrange(-2,3) for _ in range(k)] for _ in range(size)]
                 w = [[rng.randrange(-2,3) for _ in range(size)] for _ in range(k)]
-                C = multiply(u,w)
+                real = multiply(u,w)
                 if rep == 0:
-                    C = [[1]*size for _ in range(size)]
-                amps = [(i,j,C[i][j]) for i,j in product(range(size),repeat=2) if C[i][j]]
+                    real = [[1]*size for _ in range(size)]
+                if rep>=32:
+                    ui = [[rng.randrange(-2,3) for _ in range(k)] for _ in range(size)]
+                    wi = [[rng.randrange(-2,3) for _ in range(size)] for _ in range(k)]
+                    cross = multiply(ui,wi)
+                    first,second = multiply(ui,w),multiply(u,wi)
+                    C = [[(real[i][j]-cross[i][j],first[i][j]+second[i][j])
+                          for j in range(size)] for i in range(size)]
+                    check(any(b for row in C for a,b in row))
+                    complex_count += 1
+                else:
+                    C = [[(a,0) for a in row] for row in real]
+                amps = [(i,j,*C[i][j]) for i,j in product(range(size),repeat=2) if C[i][j]!=(0,0)]
                 sectors = {}
-                for i,j,amp in amps:
-                    sectors.setdefault(i-j,[]).append((i,j,amp))
-                norm = sum(a*a*factorial(i)*factorial(j) for i,j,a in amps)
-                value = sum(a*b*moments[i][l]*g**h for block in sectors.values()
-                            for i,j,a in block for h,l,b in block)
+                for i,j,a,b in amps:
+                    sectors.setdefault(i-j,[]).append((i,j,a,b))
+                norm = sum((a*a+b*b)*factorial(i)*factorial(j) for i,j,a,b in amps)
+                value = sum((a*c+b*d)*moments[i][l]*g**h for block in sectors.values()
+                            for i,j,a,b in block for h,l,c,d in block)
+                imag = sum((b*c-a*d)*moments[i][l]*g**h for block in sectors.values()
+                           for i,j,a,b in block for h,l,c,d in block)
+                check(imag==0)
                 check(0<=value<=lower*norm and norm>0)
                 tested += 1
                 mixed += int(len(sectors)>1)
             # Direct diagonal seed consistency with the same integral.
             check(sum(v[i]*v[j]*moments[i][j]*g**j/(factorial(i)*factorial(j))
                       for i,j in product(range(k),repeat=2)) == lower*sum(x*x for x in v))
-    print(f"Optical rank test: {tested} exact integrals including {mixed} with multiple number differences.")
+    print(f"Optical rank test: {tested} exact integrals including {mixed} with multiple number differences and {complex_count} complex products.")
 
 
 def optical_enclosure(k, steps):
@@ -361,6 +382,258 @@ def optical_table():
         print(f"Optical k={k}: k times optimum loss in millionths rounded down {a}.")
 
 
+def certificate_k2():
+    """Primal and dual witnesses. Neither optimizer nor interval packages needed.
+
+    k=2, eta=2, lambda=1. All decimal integers share denominator 10^54.
+    The second list is the mass of each ring *after* damping by exp(-t).
+    Success as a fraction is bracketed at 22 places after the point.
+    """
+    from math import isqrt
+    scale = 10**54
+    radii = [
+        279859144827468427473968481247895470376190451733946062,
+        1743595401995544466640833104661616660278738125335394726,
+        3889508468038201121503772380160775600383955022306478358,
+        8158905739546744330617653268483295697984610746179367694,
+        21888340067561283592411824458304485701705555300289986498
+    ]
+    damped = [
+        569660462067616984902543307930068421234145543562605598,
+        35440083884904167232880499146422606502610252421453209,
+        556907167968561743205294135007786670847467721534106,
+        115464667768481913210655239697511901392904050803,
+        108239326460072692399379420019252592
+    ]
+    prices = {
+        0: 339789706719614554860574431288284910427422150723611095,
+        1: 2751958789241531341116985155276765151582056490026507787,
+        2: 692939260259145897920311373702061774216550706141934520,
+        6: 4451389138661792716494851534882962226356838673091477339,
+        8: 45071443898029679641035607075752497333719205680207048,
+        9: 4611444170973172998793958754927086285620725453786748867,
+        18: 15342157277137692471965013892243727897159619282473541962,
+        47: 7538172931409269034706982752466735671424380409341898650718,
+        80: 20*scale
+    }
+    lo = Q(9838990923299458470338,10**22)
+    hi = Q(9838990923299458470339,10**22)
+    # At t=|alpha|^2, q_n(t)=exp(-t) t^n/n! (1-b+b(n-t)^2/t).
+    # All five t are positive and <22. Test both endpoints for b.
+    root = isqrt(5*scale*scale)
+    ends = [5*scale-root-1,5*scale-root]
+    den = 10*scale
+    check(root**2<=5*scale**2<(root+1)**2)
+    check(len(radii)==len(damped)==5 and all(0<t<22*scale for t in radii))
+    check(all(w>0 for w in damped))
+    # Integer powers for the two affine endpoint inequalities.
+    # After clearing t only n=0 needs a separate expression.
+    for B in ends:
+        for n in range(65):
+            if n==0:
+                value = sum(w*((den-B)*scale+B*t) for t,w in zip(radii,damped))
+                bound = den*scale**2
+            else:
+                value = sum(w*t**(n-1)*((den-B)*t*scale+B*(n*scale-t)**2)
+                            for t,w in zip(radii,damped))
+                bound = den*scale**(n+2)*factorial(n)
+            check(10**24*2**(n+1)*value < (10**24-1)*bound,n)
+    ratio = Q(44,65)*Q(43,42)**2
+    check(ratio<1 and ratio**(256-64)/(1-ratio)<Q(1,10**24))
+    # Positive Taylor truncation of exp(t) gives a lower bound on success.
+    mass = 0
+    for t,w in zip(radii,damped):
+        value = 1
+        for n in range(127,0,-1):
+            value = 1+Q(t,scale*n)*value
+        mass += Q(w,scale)*value
+    check(mass>lo)
+    # Dual prices are 0 on unlisted levels 0..80, 1 on all higher levels.
+    y = [prices.get(i,0) for i in range(81)]
+    check(min(y)>=0)
+    cost = sum(Q(x,scale*2**(n+1)) for n,x in enumerate(y))+Q(1,2**81)
+    check(cost<hi)
+    # For each b endpoint map t=x/(1-x), clear (1-x)^81, and express
+    # the price surplus without exp(-t) in the Bernstein basis.
+    # All coefficients carry the same positive overall factor.
+    def g(n):
+        return y[n]-scale if 0<=n<=80 else 0
+    counts = []
+    for B in ends:
+        coeff = [factorial(81-i)*((den-(2*i+1)*B)*g(i)
+                 + B*i*g(i-1) + B*(i+1)*g(i+1)) for i in range(82)]
+        stack = [(coeff,0)]
+        leaves = depth = 0
+        while stack:
+            row,d = stack.pop()
+            if min(row)>0:
+                leaves += 1
+                depth = max(depth,d)
+                continue
+            check(d<65 and row[0]>0 and row[-1]>0, d)
+            # Exact de Casteljau halving. Multiply both child polygons
+            # by 2^81 so the entire verification can use integers.
+            left,right = [],[]
+            while row:
+                left.append(row[0] << (len(row)-1))
+                right.append(row[-1] << (len(row)-1))
+                row = [a+b for a,b in zip(row,row[1:])]
+            stack.extend([(left,d+1),(right[::-1],d+1)])
+        counts.append((leaves,depth))
+    print(f"Optical success: 5 rings of 256 phases, 130 inequalities plus tails, dual subdivisions {counts}.")
+    print("At k=2, eta=2, lambda=1, optimal conditional fidelity permits success strictly "
+          "between 0.9838990923299458470338 and 0.9838990923299458470339.")
+    independent_bound(radii,damped,prices,scale)
+
+
+def independent_bound(r,w,pr,S):
+    """Repeat the same bracket over Q(sqrt(5)) by a direct Taylor test.
+
+    The integer witness is shared, but the photon sums, radical comparisons,
+    polynomial construction, subdivision criterion and tail cutoffs differ.
+    """
+    F = Q
+    p = pr
+    def sign(x,y): # exact sign x+y*sqrt(5)
+        if x>=0 and y>=0: return 1 if x or y else 0
+        if y>0:return 1 if 5*y*y>x*x else -1
+        if x<0:return -1
+        return 1 if x*x>5*y*y else -1
+    lo=F('0.9838990923299458470338');hi=lo+F(1,10**22)
+    cost=sum(F(v,S*2**(j+1)) for j,v in p.items())+F(1,2**81)
+    check(min(p.values())>0 and cost<hi)
+    # Square of each Fock coefficient computed from D(z)|1> = (a*-conj z) |z>.
+    # Local integer moments for 2**(j+1) times the mixture.
+    R=[F(x,S) for x in r];W=[F(y,S) for y in w]; M=[sum(v*t**j for v,t in zip(W,R)) for j in range(140)]
+    M.append(F(0))  # negative-index term vanishes at j=0
+    for j in range(139):
+        zero=M[j];one=M[j+1]-2*j*M[j]+j*j*M[j-1]
+        d=(1-F(1,10**24))*F(10*factorial(j),2**(j+1))
+        check(sign(d-5*(zero+one),one-zero)==1)
+    # Past j=138 each ratio <= 1/3 and the first tail after j=255 has mass < 10^-24.
+    check(max(R)<22 and F(44,139)*(1+F(1,116))**2<F(1,3))
+    check(F(3,2)*F(1,3)**(256-138)<F(1,10**24))
+    mass=sum(M[i]/factorial(i) for i in range(139))
+    check(lo<mass<cost)
+    # Q[sqrt5] polynomial derived by subtracting each q_n, over a common denominator.
+    a=[0]*82;b=[0]*82
+    for j in range(81):
+        c=(p.get(j,0)-S)*factorial(80)//factorial(j)
+        a[j]+=5*c;b[j]+=c
+        for h,f in ((j+1,1),(j,-2*j),(j-1,j*j)):
+            a[h]+=5*f*c;b[h]-=f*c
+    def shift(v,t):
+        v=v[:]
+        for i in range(len(v)-1):
+            for j in range(len(v)-2,i-1,-1):
+                v[j]+=v[j+1]*t
+        return v
+    T=256
+    check(all(sign(x,y)>0 for x,y in zip(shift(a,T),shift(b,T))))
+    # Interval Taylor centered at T/2. Bound all terms of degree >=1 by their absolute sum.
+    # Each child substitutes u=(v+/-1)/2 in the parent's polynomial.
+    V=[(T//2)**i for i in range(82)]
+    A=shift([x*v for x,v in zip(a,V)],1);B=shift([x*v for x,v in zip(b,V)],1)
+    def child(v,t):
+        return shift([x<<(81-i) for i,x in enumerate(v)],t)
+    stack=[(A,B,0)];n=count=0
+    while stack:
+        a,b,d=stack.pop();n+=1
+        x,y=a[0],b[0]
+        for e,f in zip(a[1:],b[1:]):
+            z=sign(e,f);x-=e*z;y-=f*z
+        if sign(x,y)>0:
+            count=max(d,count)
+            continue
+        check(sign(a[0],b[0])>0 and d<64)
+        for t in (1,-1):
+            stack.append((child(a,t),child(b,t),d+1))
+    print(f"Independent success bound: 139 levels, quadratic field signs, {n} Taylor cells, depth {count}.")
+
+
+def probe_ordered_splits():
+    """Minimize the ratio directly for small nonsymmetric 2 by 2 matrices.
+
+    Squared input list (1,x), split (1,y) (1,x/y), x<=y<=1.
+    The minimum numerator is a+d*x + min_y(c*y+b*x/y).
+    Check the value and equality case using rational signs only.
+    """
+    def le_root(A,B,z):
+        # A+B sqrt(z)<=0 when B nonnegative
+        return A<=0 and B*B*z<=A*A
+    n = eq = interior = 0
+    for a,b,c,d in product(range(1,9),repeat=4):
+        if not (a>max(b,c) and a+b>c+d and a+c>b+d and b!=c):
+            continue
+        disc = (a-d)**2+4*b*c
+        for t in range(25):
+            x = Q(t,24)
+            # Interior critical point y=sqrt(b*x/c), else use an endpoint.
+            if t==0:
+                u,v = a,0
+            elif b*x>=c:
+                u,v = a+d*x+c+b*x,0
+            elif b<=c*x:
+                u,v = a+d*x+c*x+b,0
+            else:
+                u,v = a+d*x,4*b*c*x
+                interior += 1
+            # 2*(u+sqrt(v)) <= (1+x)*(a+d+sqrt(disc)).
+            h = 2*u-(1+x)*(a+d)
+            if h<0 and h*h>=4*v:
+                equality = False
+            else:
+                A = h*h+4*v-(1+x)**2*disc
+                if h>=0:
+                    check(le_root(A,4*h,v))
+                else:
+                    check(A<=0 or A*A<=16*h*h*v)
+                equality = A*A==16*h*h*v and A*h<=0
+            # Perron product b1^2/b0^2 = (rho-a)/(rho-d).
+            check(equality == ((1-x)**2*disc==(1+x)**2*(a-d)**2 and a>=d))
+            eq += int(equality)
+            n += 1
+    check(n and eq and interior)
+    print(f"Ordered splits: {n} rational cases, {interior} interior minima, {eq} exact Perron equalities.")
+
+
+def laguerre_checks():
+    """Exact Laguerre form and a discriminant test for two optical seeds."""
+    def lag(n):
+        return [Q((-1)**j*comb(n,j),factorial(j)) for j in range(n+1)]
+    def integ(i,j,p,s):
+        return sum(a*b*Q(factorial(r+l+p),s**(r+l+p+1))
+                   for r,a in enumerate(lag(i)) for l,b in enumerate(lag(j)))
+    for i,j in product(range(12),repeat=2):
+        check(integ(i,j,0,1)==(i==j))
+        check(integ(i,j,0,2)==Q(comb(i+j,i),2**(i+j+1)))
+        check(integ(i,j,1,1)==(2*i+1 if i==j else -max(i,j) if abs(i-j)==1 else 0))
+    # For rank 3 and w=sqrt(s)/(1+s), let b_i=w^i v_i.
+    # The Perron system becomes rational in r=w^2.
+    for s,real in ((Q(1),True),(Q(1,10),False)):
+        r = s/(1+s)**2
+        A = [[comb(i+j,i)*r**j for j in range(3)] for i in range(3)]
+        v = [Q(1)]*3
+        def step(u):
+            return [sum(a*b for a,b in zip(row,u)) for row in A]
+        for _ in range(14):
+            v = step(v)
+        q = [a/b for a,b in zip(step(v),v)]
+        lo,hi = min(q),max(q)
+        # Normalize v0=1 and solve the last two equations.
+        # v1=(lambda-3*r^2)/det, v2=(lambda+r)/det.
+        def det(x):
+            return (x-2*r)*(x-6*r*r)-9*r**3
+        check(lo>max(2*r,6*r*r) and det(lo)>0)
+        lower = [1,r*((lo-3*r*r)/det(hi))**2,r*r*((lo+r)/det(hi))**2]
+        upper = [1,r*((hi-3*r*r)/det(lo))**2,r*r*((hi+r)/det(lo))**2]
+        # Q(x) is proportional to sum(p)-(p1+2p2)x+p2 x^2/2.
+        if real:
+            check((lower[1]+2*lower[2])**2>2*upper[2]*sum(upper))
+        else:
+            check((upper[1]+2*upper[2])**2<2*lower[2]*sum(lower))
+    print("Laguerre: 432 exact integrals; rank-three optical zeros real at s=1 and nonreal at s=1/10.")
+
 def main():
     check_characters()
     check_cartan()
@@ -370,6 +643,9 @@ def main():
     test_spin_chain()
     test_optics()
     optical_table()
+    certificate_k2()
+    probe_ordered_splits()
+    laguerre_checks()
 
 
 if __name__ == '__main__':

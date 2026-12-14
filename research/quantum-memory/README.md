@@ -1,8 +1,17 @@
 # How much of a sample must stay quantum?
 
-[Read the 29-page proof](memory.pdf) · [Theorem 1 and Corollary 2](memory.pdf#page=2) · [TeX](memory.tex) · [Exact checks](memory_check.py) · [Literature and scope](memory-admission.json)
+[Read the 41-page proof](memory.pdf) · [Theorem 1 and Corollary 2](memory.pdf#page=2) · [TeX](memory.tex) · [Exact checks](memory_check.py) · [Literature and scope](memory-admission.json)
 
 This is a research candidate with a written proof. Its novelty and mathematical correctness need independent scrutiny. It has no Lean certificate or human review. Willy Nilsson directed the work. ChatGPT/Codex developed the mathematics, wrote the notes and implemented the checks. GPT-6.3 Astra suggested the bounded-rank extension, the exact full-rank orbit argument and spin integral identities while reviewing the first version.
+
+## The sharpest separation
+
+[Theorem 16 in the second note](limit.pdf#page=34) asks whether small groups of quantum states tell us how much memory the whole set needs. In every sequence of dimensions $d_n$ tending to infinity, even arbitrarily slowly, set $t=\min(d_n-1,n)$. We give a family of $2^{\lfloor t/2\rfloor}$ pure states. A sample is $n$ copies of **one** member. The family has two properties.
+
+- **Every sublist of size at most $2^{t/512}$** admits a classical reconstruction scheme with exponentially small error. The scheme knows the sublist.
+- **The full list** has a threshold of $h_2((1-e^{-1/32})/2)\simeq 0.114668$ qubits per sign. Below that rate by a fixed amount, even with unlimited classical data, the best worst-case trace distance tends exponentially to one. Above it by a fixed amount, the error tends exponentially to zero. The statement leaves the boundary rate open.
+
+The two claims use different properties of a binary code. Its distance separates candidates. The distance of its dual makes the fidelity average over a restricted set of signs equal a sum over binary differences. [Pages 35–36](limit.pdf#page=35) prove the threshold. In fixed dimension there is a positive result in the other direction, described below. The constant belongs to this particular construction.
 
 ## A test of Namiki’s optical memory conjecture
 
@@ -10,16 +19,28 @@ This is a research candidate with a written proof. Its novelty and mathematical 
 
 The claimed upper bound on the average squared fidelity conditioned on success is the largest eigenvalue of the $k$ by $k$ matrix
 
-$
+$$
 G_{ij}=\frac{1}{1+s}\binom{i+j}{i}
   \left(\frac{\sqrt{s}}{1+s}\right)^{i+j},\qquad 0\le i,j< k .
-$
+$$
 
-Namiki gave a successful finite filter at that value. Our proof uses [an ordered factorization inequality](memory.pdf#page=18) and [De Palma’s Husimi majorization theorem](https://arxiv.org/abs/1703.02552) to bound **all** rank-constrained operators. It does not impose a definite photon-number difference. At every fixed finite Gaussian prior and $k>1$ we further predict a **strictly lower deterministic supremum**. [Pages 20–22](memory.pdf#page=20) prove the strict gap through the structure of the maximizing inputs and a compactness argument. Its exact size remains open. At effective gain one and $k=2$ the conditional value is $(3+\sqrt5)/8$.
+Namiki gave a successful finite filter at that value. Our proof uses [an ordered factorization inequality](memory.pdf#page=17) and [De Palma’s Husimi majorization theorem](https://arxiv.org/abs/1703.02552) to bound **all** rank-constrained operators. It does not impose a definite photon-number difference. At every fixed finite Gaussian prior and $k>1$ we further predict a **strictly lower deterministic supremum**. [Pages 20–22](memory.pdf#page=20) prove the strict gap through the structure of the maximizing inputs and a compactness argument. Its exact size remains open. At effective gain one and $k=2$ the conditional value is $(3+\sqrt5)/8$.
 
-[Theorem 15](memory.pdf#page=22) gives the finite spin version for different numbers of input and output copies. [Theorem 16](memory.pdf#page=24) gives the leading constant $j_{0,1}^2/4$ at low relative memory, where $j_{0,1}$ is the first positive zero of the Bessel function $J_0$. With $n$ pure qubits and $n$ quantum levels available, one short of the full symmetric space, the minimum trace loss is asymptotic to $1/(n\log n)$.
+### How often can an optimal filter succeed?
 
-These results need independent examination. The [script](memory_check.py) checks 800 rational integrals that mix photon-number sectors, 85 finite stochastic kernels and 385 eliminations of unused levels. It also encloses the optimal conditional value for six leading block sizes using integer matrix multiplication. A rank-one matrix can have a diagonal part of rank six, so a restriction to photon-number sectors alone would need additional justification.
+For $k=2,\lambda=1,\eta=2$, scaling Namiki’s centered filter permits success about 69.10% of the time. This is the probability of reporting success, distinct from the conditional fidelity of about 65.45%. With the same conditional fidelity and the same two-level bound, [Theorem 16 in the first note](memory.pdf#page=24) gives the following bracket for the largest possible success probability.
+
+$$
+0.9838990923299458470338 < P_* < 0.9838990923299458470339 .
+$$
+
+Five radii with 256 phases each achieve the lower bound. The upper bound covers all displacements and photon levels. The [integer certificate](memory_check.py) checks this twice using Bernstein subdivision and a separate calculation in the quadratic field with interval Taylor bounds. The analytic reduction from arbitrary operations to displaced seeds is in [Theorem 15](memory.pdf#page=22). [Theorem 17](memory.pdf#page=25) requires infinitely many radii for exact attainment. [Theorem 18](memory.pdf#page=27) derives the rate of failure from the real and complex roots of a Laguerre polynomial combination at fixed effective gain.
+
+[Theorem 19](memory.pdf#page=32) gives the finite spin version for different numbers of input and output copies. [Theorem 20](memory.pdf#page=33) gives the leading constant $j_{0,1}^2/4$ at low relative memory, where $j_{0,1}$ is the first positive zero of the Bessel function $J_0$. With $n$ pure qubits and $n$ quantum levels available, one short of the full symmetric space, the minimum trace loss is asymptotic to $1/(n\log n)$.
+
+[Theorem 22](memory.pdf#page=36) proves the sharp one-mode rank bound for the squared commutator with the annihilation operator, including the equality cases, following a conjecture from Claude Fable 5.2.
+
+These results need independent examination. The [script](memory_check.py) checks 1,200 rational integrals that mix photon-number sectors including 400 complex products, 9,800 two-dimensional ordered splits, 85 finite stochastic kernels and 385 eliminations of unused levels. It also encloses the optimal conditional value for six leading block sizes using integer matrix multiplication. A rank-one matrix can have a diagonal part of rank six, so a restriction to photon-number sectors alone would need additional justification.
 
 ## Storage for all identical inputs
 
@@ -60,7 +81,7 @@ The script checks character inequalities by direct branching, 605 spin conversio
 
 ## When can an entire quantum experiment be stored classically?
 
-[Read the 22-page limit argument](limit.pdf) · [TeX](limit.tex) · [Finite checks](limit_check.py) · [Prior work and scope](limit-admission.json)
+[Read the 39-page limit argument](limit.pdf) · [TeX](limit.tex) · [Finite checks](limit_check.py) · [Prior work and scope](limit-admission.json)
 
 Start with fixed candidate states, add an independent maximally mixed $L$-level factor and conceal the whole enlarged laboratory with one Haar unitary reused on each copy. Suppose all cyclic contractions below order $r$ agree, keeping the remaining system open. At $m\sim c L^{2-2/r}$ with $0<c<\infty$, [Theorem 1](limit.pdf#page=2) identifies a proposed statistically equivalent experiment made of classical normals and displaced thermal oscillators.
 
@@ -69,9 +90,19 @@ A classical record can preserve the entire family exactly in the limit if the **
 - [Page 3](limit.pdf#page=3) gives a full-rank separable example with the same global spectrum and both local reductions.
 - [Pages 8–15](limit.pdf#page=8) treat the relative likelihood, both simulation channels and the obstruction for a fixed quantum memory.
 - [Page 16](limit.pdf#page=16) treats two hidden frames. Three fixed extra labels retain the transition even when both laboratories have unknown bases. A separate Bell application shows why an arbitrarily small local reset can change the memory requirement.
-- [Pages 18–20](limit.pdf#page=18) give a local commutator criterion for arbitrary sets of ordinary full-rank states with a uniform lower eigenvalue bound, including a continuous curve of pairwise noncommuting states recoverable from a classical record.
+- [Pages 18–21](limit.pdf#page=18) give a local commutator criterion for arbitrary sets of ordinary full-rank states with a uniform lower eigenvalue bound, including a continuous curve of pairwise noncommuting states recoverable from a classical record.
 
-The checks compare 6,141 ordered thermal words with independent number-basis calculations, 252 direct finite tests with overlap counting, and 417 rotated matrix units with the reverse-channel normalization. The general theorems remain unformalized. Astra and Codex independently identified the commutation-of-differences criterion while inspecting the earlier classical result. The limit note credits the specific arguments. No independent human review or claim of established originality is made.
+### All ranks and all fixed quantum sizes
+
+For ordinary identical inputs in **fixed local dimension**, [Theorem 8](limit.pdf#page=21) tests whether the state can be reconstructed from a classical record with vanishing error. For any changing families take the largest difference between the following two overlaps raised to the $n$th power.
+
+$$
+\delta_n=\sup_{\rho,\sigma}\left(\|\sqrt\rho\sqrt\sigma\|_1^n-(\operatorname{tr}\sqrt\rho\sqrt\sigma)^n\right).
+$$
+
+The criterion is $\delta_n\to0$. This includes rank changes. [The Poisson counterexample](limit.pdf#page=25) shows why the earlier local commutator statistic fails without the uniform lower eigenvalue bound. [Theorems 12 and 13](limit.pdf#page=27) test each fixed number $K$ of quantum levels with an alternating matrix polynomial of degree $2K$. The necessity bound is explicit. The converse uses a compactness argument, so it gives no efficient error estimate. [Page 31](limit.pdf#page=31) reduces the word average to a finite matrix calculation. For pure inputs, [Corollary 14](limit.pdf#page=32) gives a simpler test using $K+1$ points.
+
+The checks compare 6,141 ordered thermal words with independent number-basis calculations, 252 direct finite tests with overlap counting, and 417 rotated matrix units with the reverse-channel normalization. Further checks exercise oriented three-cycles, eight full-rank qutrit states, an algebraic evaluation of the random-word statistic, and nine sign-code averages over 2,048 words. The general theorems remain unformalized. Astra and Codex independently identified the commutation-of-differences criterion while inspecting the earlier classical result. Astra later proposed the rare-event example and the success optimization. Fable reviewed earlier notebook arguments and independently found the Laguerre description and the leading Bessel constant. The notes credit the specific arguments. No independent human review or claim of established originality is made.
 
 ### Relation to the observation research
 

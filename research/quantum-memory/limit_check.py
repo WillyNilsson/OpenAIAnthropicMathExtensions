@@ -1,6 +1,6 @@
 """Finite rational checks for limit.tex. Run with Python 3.11+.
 
-The group calculation uses two-site matrix units in a product baseline.
+Includes oriented cycles, overlap and memory tests, and an exact sign code.
 No numerical Haar quadrature or floating point eigenvectors are used.
 """
 from collections import Counter
@@ -222,8 +222,277 @@ def test_units():
     print(f"Reverse channel: {count} rotated matrix units and off-diagonal orientation controls.")
 
 
+def test_oriented_cycles():
+    """r=3, genuinely oriented side matrix and correlated E,F weight."""
+    G = list(permutations(range(3)))
+    one = (0,1,2)
+    gamma = (1,2,0)
+    rev = (0,2,1)
+    def mul(g,h):
+        return tuple(g[h[i]] for i in range(3))
+    def inv(g):
+        return tuple(g.index(j) for j in range(3))
+    def act(g,x):
+        return tuple(x[j] for j in inv(g))
+    def orbit(u,v):
+        return {(act(g,u),act(g,v)) for g in (one,gamma,inv(gamma))}
+    A = orbit((0,0,1),(1,0,1))
+    Ad = {(v,u) for u,v in A}
+    flip = lambda a:{(act(rev,u),act(rev,v)) for u,v in a}
+    sharp = flip(Ad)
+    check(flip(A)!=A and len(A)==3)
+    # R_EF block diagonal on F. Qubit marginal diag(2,1)/3.
+    blocks = (((6,1),(1,2)),((8,1),(1,3)),((2,-2),(-2,3)))
+    check(all(b[0][0]*b[1][1]>b[0][1]**2 for b in blocks))
+    check(all(sum(b[i][j] for b in blocks)==(16 if i==j==0 else 8 if i==j else 0)
+              for i,j in product(range(2),repeat=2)))
+    bits = list(product(range(3),repeat=3))
+    def weight(x):
+        return Q(2**x.count(0),27)
+    # The right multiplication and J orientation cannot be interchanged.
+    check(all(2*weight(v)==weight(u) for u,v in A))
+    def pair(a,d):
+        return sum(weight(u) for u,v in a if (v,u) in flip(d))
+    check(pair(A,sharp)==Q(4,9) and pair(sharp,A)==Q(2,9))
+    check(pair(A,Ad)==pair(Ad,A)==0)
+
+    def wordtrace(left,a,right):
+        # tr(U_left (a tensor 1) U_right R^tensor3) on all E,F strings.
+        val = 0
+        for f in bits:
+            if act(left,act(right,f))!=f:
+                continue
+            for u,v in a:
+                x = act(left,u)
+                y = act(inv(right),v)
+                val += prod(blocks[f[j]][y[j]][x[j]] for j in range(3))
+        return Q(val,24**3)
+    # Coefficients of W^-1 are computed recursively by convolution.
+    deg = {g:merge_word_size(g) for g in G}
+    coeff = [Counter({one:1})]
+    for _ in range(5):
+        row = Counter()
+        for g in G:
+            if 0<deg[g]<=len(coeff):
+                for h,c in coeff[len(coeff)-deg[g]].items():
+                    row[mul(g,h)] -= c
+        coeff.append(row)
+    count = 0
+    for g,a in [(gamma,A),(inv(gamma),flip(A))]:
+        mu = wordtrace(one,a,inv(g))
+        check(mu and mu!=wordtrace(one,a,g))
+        for adj in (False,True):
+            traces = {}
+            for h in G:
+                gh = mul(g,h)
+                if adj:
+                    t = wordtrace(inv(h),{(v,u) for u,v in a},gh)
+                else:
+                    t = wordtrace(one,a,mul(h,inv(gh)))
+                check(t==mu)
+                traces[h] = t
+            for power in range(6):
+                total = sum(c*traces[h] for j,row in enumerate(coeff) for h,c in row.items()
+                            if j+deg[mul(g,h)]==power)
+                check(total==0)
+                count += 1
+    print(f"Oriented cycles: {count} internal cancellations, mean {mu}, inverse-pair weights 4/9 and 2/9.")
+
+
+def test_overlap_boundary():
+    """Moving pair with a rare full-rank block, a pure pair, and an exact list."""
+    # The rare qubits have eigenvalues 4/5 and 1/5, and axes Z and X.
+    # Their square roots in the computational basis are (1/sqrt5)
+    # times matrices diag(2,1) and [[3,1],[1,3]]/2.
+    # Affinity = 9/10. f^2 = tr(rho*sigma) + 2 sqrt(det(rho)*det(sigma)).
+    a = Q(9,10)
+    f2 = Q(1,2)+2*Q(4,25)
+    check(f2==Q(41,50) and a*a < f2 <= a)
+    # Rational enclosure for the root and a nonvanishing defect on products.
+    for n in (2,3,7,31,256,1024):
+        lower = (1+(Q(905,1000)-1)/n)**n-(1+(a-1)/n)**n
+        check(Q(905,1000)**2 < f2 and lower>Q(1,250))
+        check((1-Q(1,n))**n < Q(37,100))
+        check((1+Q(1,n))**n < 3)
+    # Two bases in dimension D, optimal fidelity (1+K/D)/2 for K|D.
+    # If e_j lies in the first, the K-block pinching in the other has
+    # eigenvalue K/D on e_j because all the block probabilities equal K/D.
+    # Check via +/- Walsh matrices, using explicitly all unnormalized blocks.
+    count = 0
+    for d in (2,4,8,16):
+        H = [[(-1)**((j&k).bit_count()) for k in range(d)] for j in range(d)]
+        for k in range(1,d+1):
+            if d%k:
+                continue
+            for j in range(d):
+                # Apply the pinched density to the input basis vector.
+                ans = [0]*d
+                for off in range(0,d,k):
+                    col = [sum(H[i][l]*H[j][l] for l in range(off,off+k)) for i in range(d)]
+                    for i in range(d):
+                        ans[i] += col[i]*col[j]
+                check(ans==[d*k*(i==j) for i in range(d)])
+                count += 1
+    print(f"Rank boundary: six rare-event scales and {count} Walsh reconstruction tests.")
+
+
+def test_matrix_identity():
+    """Exact alternating-product controls and a noncommuting score witness."""
+    def mm(A,B):
+        return tuple(tuple(sum(u*v for u,v in zip(row,col)) for col in zip(*B)) for row in A)
+    def eye(d):
+        return tuple(tuple(int(i==j) for j in range(d)) for i in range(d))
+    def unit(d,i,j):
+        return tuple(tuple(int(l==i and r==j) for r in range(d)) for l in range(d))
+    def linear(mats,cs):
+        return tuple(tuple(sum(c*a for c,a in zip(cs,x)) for x in zip(*rows))
+                     for rows in zip(*mats))
+    def alt(mats):
+        # Subset recursion for the unnormalized alternating product.
+        @cache
+        def rec(idx):
+            if not idx:
+                return eye(len(mats[0]))
+            return linear([mm(mats[i],rec(idx[:j]+idx[j+1:])) for j,i in enumerate(idx)],
+                          [(-1)**j for j in range(len(idx))])
+        return rec(tuple(range(len(mats))))
+    cases = 0
+    from itertools import combinations
+    for d in (2,3,4):
+        for k in range(1,d):
+            path = [unit(d,i,j) for i in range(k) for j in (i,i+1)]
+            check(alt(path)==unit(d,0,k))
+        if d<=3:
+            for mats in combinations([unit(d,i,j) for i,j in product(range(d),repeat=2)],2*d):
+                check(not any(any(row) for row in alt(mats)))
+                cases += 1
+    # Full rank qutrit ensemble of 8 equally likely perturbations of I/3.
+    # Their z=1 scores A are all -3*rho/1280 as checked below.
+    d = 3
+    I = eye(d)
+    terms = [linear([unit(d,0,0),I],[3,-1]),
+             linear([unit(d,0,1),unit(d,1,0)],[1,1]),
+             linear([unit(d,1,1),I],[3,-1]),
+             linear([unit(d,1,2),unit(d,2,1)],[1,1])]
+    states = [linear([I,h],[Q(1,3),Q(sign,12)]) for h in terms for sign in (-1,1)]
+    check(linear(states,[Q(1,8)]*8)==linear([I],[Q(1,3)]))
+    for a in states:
+        for i,row in enumerate(a):
+            check(row[i]>sum(abs(x) for j,x in enumerate(row) if i!=j))
+    def score(a,z):
+        S = [linear([a],[Q(3,1+h*z)]) for h in (1,2,4)]
+        check(all(linear([b],[Q(1+h*z,3)])==a for b,h in zip(S,(1,2,4))))
+        return linear([linear(S,[1,-3,2])],[Q(z,8*len(states)*(1+z))])
+    C = alt([score(a,1) for a in states[1::2]])
+    check(C==linear([alt(terms)],[Q(1,12)**4*Q(-3,1280)**4]))
+    lower = sum(x*x for row in C for x in row)/(3*factorial(4)**2*4**2)
+    check(lower>0)
+    print(f"Matrix sizes: {cases} alternating zeros, six larger corners and a positive qutrit lower bound.")
+
+
+def test_scalar_ensemble():
+    """One exact evaluation of Delta_1 via the geometric word covariance.
+
+    The four states are the two real qubit bases (+/- X, +/- Z).
+    tau=I/2. For z=u^2 all letters equal a scalar c(z) times a projector.
+    Compute q=E c(z)^2 and enclose it with rational arithmetic.
+    """
+    from math import isqrt
+    # Partial fractions after multiplying c(u^2)^2 by 1/(1+u^2).
+    table = {1:(Q(3737,20736),Q(127,1728),Q(11,384),Q(1,96),Q(1,256)),
+             2:(Q(-45,128),Q(9,128)),4:(Q(-23,1296),Q(1,432))}
+    # Common denominator has degree 9. Ten evaluations suffice.
+    for z in range(10):
+        c = Q(z,16*(1+z))*(Q(1,1+z)-Q(3,1+2*z)+Q(2,1+4*z))
+        check(c*c/(1+z)==sum(a/(1+h*z)**j for h,row in table.items()
+                             for j,a in enumerate(row,1)))
+    b = {h:sum(a*Q(comb(2*j,j),4**j) for j,a in enumerate(row)) for h,row in table.items()}
+    sc = 10**45
+    y = isqrt(2*sc*sc)
+    ends = [b[1]+b[2]*Q(v,2*sc)+b[4]/2 for v in (y,y+1)]
+    check(min(ends)>0 and max(ends)<1)
+    # The letter channel has eigenvalues q/2, q/4, 0, q/4 on I,X,Y,Z.
+    # The word channel (2I-Phi)^-1 has eigenvalues l0,l1,l2,l1.
+    # In its Pauli Kraus decomposition both X,Z have weight (l0-l2)/4.
+    # The Y weight is (l0+l2-2l1)/4. Only anticommuting pairs contribute.
+    def bounds(q):
+        return 1/(2-q/2),1/(2-q/4),Q(1,2)
+    x0,x1,x2 = bounds(min(ends))
+    y0,y1,y2 = bounds(max(ends))
+    ux,uy = (x0-y2)/4,(x0+x2-2*y1)/4
+    vx,vy = (y0-x2)/4,(y0+y2-2*x1)/4
+    check(0<ux<=vx and 0<uy<=vy)
+    low,high = 2*ux*(ux+2*uy),2*vx*(vx+2*vy)
+    digits = low*10**26//1
+    check(digits>0 and digits==high*10**26//1)
+    print(f"Word covariance: exact radical enclosure for four qubit states, floor(10^26 Delta_1) = {digits}.")
+
+
+def test_sign_list():
+    """Exact parity-shell and XOR-average comparisons for a [15,11,3] code."""
+    from math import prod
+    t = 15
+    columns = range(1,16)
+    dual = [sum(1<<j for j,h in enumerate(columns) if (h&u).bit_count()%2)
+            for u in range(16)]
+    check(min(w.bit_count() for w in dual if w)==8)
+    def syndrome(x):
+        s = 0
+        for j,h in enumerate(columns):
+            if x>>j&1:
+                s ^= h
+        return s
+    code = [x for x in range(1<<t) if not syndrome(x)]
+    check(len(set(code))==2048 and min(x.bit_count() for x in code if x)==3)
+    B = [0]+[1<<j for j in range(t)]
+    U = {i^j for i,j in product(B,repeat=2)}
+    check(not any((i^j) in dual for i,j in product(U,repeat=2) if i!=j))
+    rows = [[1-2*((s&x).bit_count()%2) for s in B] for x in code]
+    count = 0
+    for n in (15,18,31):
+        # counts[k] is the common numerator of P_S per subset of size k.
+        counts = [1]+[0]*t
+        for _ in range(n):
+            counts = [(64*n-t)*counts[j]+(j*counts[j-1] if j else 0)
+                      +((t-j)*counts[j+1] if j<t else 0) for j in range(t+1)]
+        check(sum(comb(t,k)*v for k,v in enumerate(counts))==(64*n)**n)
+        # Compare with Krawtchouk inversion for every weight.
+        for j in range(t+1):
+            fourier = sum((-1)**k*comb(j,k)*comb(t-j,h)*(64*n-2*(k+h))**n
+                          for k in range(j+1) for h in range(t+1-j))
+            check(fourier==counts[j]*(1<<t))
+        for rank in (1,2,3):
+            # Real matrix elements proportional to sqrt(P_S P_T) C_ST
+            # yield rational amplitudes. Keep the common denominator implicit.
+            L = [tuple((13*s+2*i+rank)%7-3 for i in range(rank)) for s in B]
+            R = [tuple((5*s-3*i+rank)%11-5 for i in range(rank)) for s in B]
+            def dot(x,y):
+                return sum(a*b for a,b in zip(x,y))
+            m = [counts[s.bit_count()] for s in B]
+            amps = Counter()
+            for i,j in product(range(len(B)),repeat=2):
+                amps[B[i]^B[j]] += m[i]*m[j]*dot(L[i],R[j])
+            target = sum(a*a for a in amps.values())
+            direct = 0
+            for sign in rows:
+                v = [a*b for a,b in zip(sign,m)]
+                direct += sum(dot(v,x)*dot(v,y) for x,y in zip(zip(*L),zip(*R)))**2
+            check(target and direct==len(code)*target)
+            count += 1
+    # Deliberately break the dual distance by fixing one bit.
+    # The characters of 0 and 1 now coincide.
+    fixed = [row for row in rows if row[1]==1]
+    check(sum((row[0]+row[1])**2 for row in fixed)==4*len(fixed)>2*len(fixed))
+    print(f"Sign code: 2048 words, 48 parity counts, {count} full XOR fidelity sums and a dual-distance control.")
+
+
 if __name__ == '__main__':
     test_ladder()
     test_patterns()
     test_phase()
     test_units()
+    test_oriented_cycles()
+    test_overlap_boundary()
+    test_matrix_identity()
+    test_scalar_ensemble()
+    test_sign_list()
