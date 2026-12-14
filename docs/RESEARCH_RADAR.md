@@ -8,7 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
+| [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 
 ## Results, reusable ideas and requests
 
@@ -16,7 +16,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [How much Bell extraction can remain hidden from every finite-copy test?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
+| [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Retiring stale reservations after a completed scope expansion](#brief-2026-12-14-reservation-retirement) | implementation | Retire stale remote reservations when canonical completed scope expands without changing task identity. |
 | [Actual finite flows now compose into quantum Bell protocols](#brief-finite-flow-handoff) | machine-verified | Can an admissible numerical flow be implemented by actual complete finite operations? |
 | [Rectangular helper entropy and complete nonleaf packing](#brief-2026-12-14-rectangular-integration) | machine-verified | Do the unequal-terminal actual-helper entropy theorem and full nonleaf packing criterion compose with the complete root project? |
@@ -49,9 +49,9 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-14-observation-thresholds"></a>
 
-## How much Bell extraction can remain hidden from every finite-copy test?
+## Which observations predict a Bell conversion or reveal a direction of time?
 
-**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T07:20:14Z
+**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T07:43:50Z
 
 Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
 
@@ -59,17 +59,17 @@ A two-forest test first distinguishes the sources when records times path length
 
 **Reusable:** A Fourier coefficient on marked entries of disjoint permutation matrices isolates a prescribed colored contraction graph while keeping every helper outcome maximally entangled. To avoid paying for all possible partners of all anchors, apply a pretty good measurement to full histories. Exchange clean intervals in a sparse batch to transfer a specified-occurrence risk to every physical window. Check proposals on reserved quantum registers. Measure a spin direction or prepare the qubits from a classical distribution. Relative normal approximations need only hold per factor. Parity then gives a closed formula depending on how many shared axes are unresolved.
 
-**Needs / next question:** Try to break the relative-error spin comparison and the partial reference result. Determine the full Haar order between d^(3/2) and d^2 in the strong-signal single-edge problem.
+**Needs / next question:** Independent audit of the full construction and layer estimation. The full Haar sample order between d^(3/2) and d^2 in the strong-signal single-edge problem remains open.
 
-**Limits:** Known-source conversion is separate from observation with persistent hidden frames. Inference uses independent stationary starts. A classical record is not an entanglement supply. The exponential comparison needs an exponentially small difference between probabilities of order one.
+**Limits:** Known-source conversion is separate from tests under persistent hidden frames. The 180-state comparison needs high precision in one transition and uses readable anonymous labels. The spacing result is asymptotic and covers separated or paired weak columns with predetermined references.
 
-**Evidence:** Written proofs and exact tests of 480 spin block probabilities, 3,780 preparation eigenvalues, 65 profile coefficients, 508 placement cases and the finite majority errors by two independent calculations. Four isolated Lean modules passed strict compilation, all 37 named audits and fresh replay. Earlier model readings preceded the new spin proof.
+**Evidence:** Written arguments. Exact tests include the finite majority error by two methods, 480 spin block probabilities, 3,780 preparation entries and 508 placement cases. Five Lean modules passed strict compilation, all 49 named audits and fresh local replay. Astra read the spin and finite arguments at 8a37c2f. No human review or claim of priority.
 
-**Build scope:** Isolated observation project with four Lean modules on the repository lock. No change to registered releases.
+**Build scope:** Five isolated Lean modules with a strict type and axiom check, fresh kernel replay, exact Python diagnostics and a byte comparison for the rebuilt PDF. No change to registered releases.
 
-**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `2ce7544daa5c9eeca67129b77357c903c4ee3a70`
+**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ce7544daa5c9eeca67129b77357c903c4ee3a70/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ce7544daa5c9eeca67129b77357c903c4ee3a70/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ce7544daa5c9eeca67129b77357c903c4ee3a70/research/observation-thresholds/rank_list.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ce7544daa5c9eeca67129b77357c903c4ee3a70/research/observation-thresholds/Extensions/ObservationRank.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ce7544daa5c9eeca67129b77357c903c4ee3a70/research/observation-thresholds/Extensions/ObservationSequence.lean) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ce7544daa5c9eeca67129b77357c903c4ee3a70/research/observation-thresholds/Extensions/ObservationParity.lean) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ce7544daa5c9eeca67129b77357c903c4ee3a70/research/observation-thresholds/Extensions/ObservationAlignment.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/rank_list.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/Extensions/ObservationRank.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/Extensions/ObservationSequence.lean) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/Extensions/ObservationParity.lean) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/Extensions/ObservationAlignment.lean) · [Source 8](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/dbec4da929a1d6ab6420ecbe15e2af3e273bcf7e/research/observation-thresholds/Extensions/ObservationSpin.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
 
 **Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
 
