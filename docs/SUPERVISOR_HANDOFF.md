@@ -23,7 +23,9 @@ The [public index](../research/repositories.json) covers 22 public research and 
 | Earlier contributions and feedback | Track the promised Chernoff issue links, the FCC trajectory request and the Medici upstream integration using the [publication intake](../research/publication-intake.json). |
 | Backup recurrence | Preserve the completed recovery evidence. The first actual scheduled run still needs confirmation through the existing backup follow-up; a push or rerun is insufficient. |
 
-The inherited standalone publication-policy PRs were independently checked for preservation of all existing scientific files. Their canonical central links are supplied by this handoff. Record their eventual exact merge receipts separately from the earlier preparation observations. Ordinary manuscript/source contributions remain authorized; new external scientific decisions belong to the supervisor.
+The central policy and initial handoff were merged through [PR16](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/16). All 19 inherited standalone policy PRs and the omitted historical-cipher fork update are now merged. Every post-merge comparison changes only AGENTS.md and preserves the earlier scientific files. The [rollout receipt](../research/supervision/2026-12-14-takeover/rollout.json) records all 20 exact merge commits. The private inventory and successor checkpoint were integrated in their restricted workspace. Ordinary manuscript/source contributions remain authorized; new external scientific decisions belong to the supervisor.
+
+The specialist refreshed its intake concurrently at `691dd99d643bd288eb916a06b254475e8e8726da` after the quantum release. The successor preserved all eleven refreshed source files and their ancestry, including both dated test logs, and regenerated the shared dashboards. The [refresh receipt](../research/supervision/2026-12-14-takeover/specialist-intake-refresh.json) distinguishes that historical verification from the successor metadata checks. The four-laboratory priority and implementation ownership are unchanged.
 
 ## Durable sources and update rules
 
