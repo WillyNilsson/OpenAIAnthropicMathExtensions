@@ -64,6 +64,14 @@ def rows(note, report):
         return [[r"$2^C$", "Inputs", "Outputs", "All positive", r"$V_{\min}$", r"$V_{\max}$"]] + [
             ["$"+x["B"]+"$", x["inputs"], x["outputs"], "Yes" if x["positive"] else "No",
              "$"+x["minimum"]+"$", "$"+x["maximum"]+"$"] for x in r["examples"]]
+    if note == "bell-formation":
+        chosen = [x for x in r["finite_bounds"] if x["n"] == 64 and x["input_bell_pairs"] in (32, 40)]
+        if len(chosen) != 2:
+            raise ValueError("Missing displayed Bell certificates")
+        return [["Output copies", "Input Bell pairs", "Lower error", "Upper error"]] + [
+            [x["n"], x["input_bell_pairs"],
+             f'{x["lower_millionths"] / 10**6:.6f}',
+             f'{x["upper_millionths"] / 10**6:.6f}'] for x in chosen]
     raise ValueError(f"No table for {note}")
 
 
