@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-The complete second-round source now proves the general positive-operator Hilbert–Schmidt tensor theorem and its physical repetition consequences. The exact actual matrix, probability and limit endpoints are listed in [README.md](README.md). Every new module has passed a strict individual build. The final isolated-source combined build and complete declaration audit have passed. Full imported-closure kernel replay is in progress. This checkpoint must not be presented as a completed combined verification until its receipt records success and its seal passes.
+The complete second-round source now proves the general positive-operator Hilbert–Schmidt tensor theorem and its physical repetition consequences. The exact actual matrix, probability and limit endpoints are listed in [README.md](README.md). The final clean combined source build, complete declaration and import audit, full imported-closure fresh Lean-kernel replay and post-run seal have all passed. The completed run finished at 2026-12-14 19:24:43 UTC. Every one of its 145 proof/configuration inputs matches public source commit `19d94001873ab44b8525d5d090843b60299c9afa`, tree `e4b3fcf7a045769847951d01769ffbb74cdaff38`. The exact source binding and original receipts are in [round2/verification/](round2/verification/README.md).
 
-The integration vehicle remains [PR20](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20), on branch `formalize/2026-12-14-repetition-tensor`, based on `aa8d588612f2f24338605ac7244ff4e3065bc9f3`. The earlier published proof source, `74e818eebaff252e0b3a43f116f5782aa0da1e73`, is the completed round-one foundations checkpoint. Its [verification records](verification/README.md) and [claims register](claims.json) are preserved unchanged. The new round has its own `round2/claims.json` and `round2/verification/` evidence records.
+The integration vehicle remains [PR20](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20), on branch `formalize/2026-12-14-repetition-tensor`, based on `aa8d588612f2f24338605ac7244ff4e3065bc9f3`. The earlier published proof source, `74e818eebaff252e0b3a43f116f5782aa0da1e73`, is the completed round-one foundations checkpoint. Its [verification records](verification/README.md) and [claims register](claims.json) are preserved unchanged. The new round has its own `round2/claims.json` and `round2/verification/` evidence records. Its 753 public packet statements comprise 106 retained foundations and 647 additions. The combined audit inspected 5,473 declarations and reported 1,788 public records, including 71 records in the five reused Observation modules. The three proof stages took 339.723, 11.644 and 823.096 seconds. The existing repository suite passed 153 tests.
 
 ## Ownership checked before continuation
 
@@ -49,6 +49,10 @@ All 38 packet proof modules, the five unchanged Observation modules and the audi
 
 This layout repairs the earlier PR20 generic release-check failure, which correctly rejected unregistered packet modules under the root `Extensions` directory. The ordinary release checker is unchanged; the isolated packet retains its separate exhaustive combined audit. The original root release sources remain byte-identical to the base. The pre-relocation run was intentionally stopped and retained as incomplete in `round2/interrupted-layout/`.
 
+## Hosted verification
+
+The exact proof source also passed the separate [GitHub PR run 49370517945](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49370517945), including its post-run seal. Its clean build took 205.755 seconds, its recursive axiom audit 5.923 seconds, and its full fresh replay 513.962 seconds. The raw job log confirms checkout of `19d9400` and sealing of all 145 inputs, nine pins and 753 theorem records. The [branch run 49370497603](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49370497603) passed as well. Exact observations and the complete decoded PR job log are in [round2/verification/hosted-proof.json](round2/verification/hosted-proof.json). The normal [Check research run 49370517930](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49370517930) also passed every job, including root theorem-index matching, release hashes and fresh PDF/reference/layout checks; see [hosted-research.json](round2/verification/hosted-research.json).
+
 ## Verification contract
 
 Lean is pinned to `4.33.1` (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), with mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and all nine package revisions locked by `lake-manifest.json`.
@@ -68,10 +72,12 @@ Compiled external dependencies are reused, their sources are not all rebuilt, an
 
 ## Supervisor integration and successor actions
 
+The concrete registry proposal now contains all 753 compiled names, partitioned into 625 tensor/infrastructure records and 128 operational records, with the 17 flagship endpoints retained separately. The [explicit statement export](round2/EXPLICIT_STATEMENTS.md) makes hidden copy indices and type arguments visible.
+
 Use [round2/REGISTRY_INTEGRATION.json](round2/REGISTRY_INTEGRATION.json) and [round2/MANUSCRIPT_UPDATE.md](round2/MANUSCRIPT_UPDATE.md) for the concrete central claim and verification-section updates. This packet imports the inherited release root plus its new modules through `RepetitionAudit`. It deliberately preserves the separately coordinated `Extensions.lean`, central release artifacts and existing published manuscript editions. Their promotion should use a combined supervisor integration build and exact-source evidence.
 
 The broader `repetition-analytic-closure` queue entry remains active because the exact type/histogram and entropy-remainder theorem, the memory/recovery/resolvent/pinching argument, and the all-copy Werner separable-relative-entropy characterization still have separate obligations. They are outside this completed central target. Existing finite Werner results are not enlarged by naming them here.
 
-For venue work, the supervisor must assess novelty and scientific scope, apply the current Palomar-compatible toolchain/module pipeline if that venue is chosen, and make the external publication decision. The completed proof packet itself is ready for that assessment after its evidence seals. A future researcher should read this handoff, the live GitHub ownership records and the exact theorem register before reserving any further work.
+For venue work, the supervisor must assess novelty and scientific scope, apply the current Palomar-compatible toolchain/module pipeline if that venue is chosen, and make the external publication decision. The completed proof packet and its sealed evidence are ready for that assessment. A future researcher should read this handoff, the live GitHub ownership records and the exact theorem register before reserving any further work.
 
 Willy Nilsson directed and orchestrated this research. ChatGPT performed the proof development, Lean implementation, technical verification and internal AI cross-reviews.

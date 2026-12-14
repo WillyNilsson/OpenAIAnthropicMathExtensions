@@ -190,13 +190,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `positive-hs-tensor`, `real-test-pair-law`, `repetition-type-law`, `repetition-memory`, `werner-separable-entropy`
 
-**Missing:** Universal covariance construction with polynomial cost and square-root mixture comparison; uniform Ramsey/tomographic common-subset extraction; arbitrary tensor-power block assembly, ordered analytic limits and mixed-input deduction; real-test pair-law implication; type/entropy limits; recovery/resolvent/pinching memory argument; all-copy Werner bridge. Specialist II has proved actual finite norm, Gram, contraction, covariance-normalization, marginal-error and residual-bound components in PR20. The actual finite two-copy separable optimum is already proved in werner-physical-two-copy.
+**Missing:** The central positive tensor theorem and actual operational repetition laws are complete in the sealed Specialist II packet at source 19d94001873ab44b8525d5d090843b60299c9afa (PR20), with concrete global-registry and manuscript integration proposals. Remaining mathematical targets: constructive type/histogram law and entropy remainder; recovery/resolvent/pinching memory/CEMI chain; all-copy Werner separable-relative-entropy bridge. Supervisor root release integration of the completed central packet is pending. The actual finite two-copy separable optimum retains its existing werner-physical-two-copy proof.
 
 **Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
 
 **Reservation:** [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json)
 
-**Evidence:** research/repetition-formalization/README.md · research/repetition-formalization/verification/verification.json · research/repetition-formalization/verification/source-binding.json
+**Evidence:** research/repetition-formalization/README.md · research/repetition-formalization/round2/verification/verification.json · research/repetition-formalization/round2/verification/seal.json · research/repetition-formalization/round2/verification/source-binding.json · research/repetition-formalization/round2/REGISTRY_INTEGRATION.json
 
 ## werner-two-copy-physical-optimum
 

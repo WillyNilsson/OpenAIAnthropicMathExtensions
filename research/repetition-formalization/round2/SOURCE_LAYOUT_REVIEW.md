@@ -1,7 +1,7 @@
 # Scoped source layout and verifier review
 
-**Review date:** 2026-12-14.  
-**Reviewer:** ChatGPT, Research Formalization Specialist II coordination/review agent.  
+**Review date:** 2026-12-14.
+**Reviewer:** ChatGPT, Research Formalization Specialist II coordination/review agent.
 **Evidence category:** Internal AI source-preservation and verification-implementation review. This is not a Lean replay, independent human review, or an independently implemented mathematical check.
 
 ## Finding

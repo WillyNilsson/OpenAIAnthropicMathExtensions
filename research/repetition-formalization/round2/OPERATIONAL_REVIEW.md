@@ -1,7 +1,7 @@
 # Internal AI semantic review of the tensor and operational interfaces
 
-**Review date:** 2026-12-14.  
-**Reviewer:** the `covariance_sqrt` agent in the same supervised AI workflow.  
+**Review date:** 2026-12-14.
+**Reviewer:** the `covariance_sqrt` agent in the same supervised AI workflow.
 **Review type:** cross-agent source review, not external peer review and not an independently implemented proof checker.
 
 ## Conclusion and scope
@@ -27,6 +27,8 @@ The working checkout was based on `aa8d588612f2f24338605ac7244ff4e3065bc9f3`; th
 | `Extensions/RepetitionLimit.lean` | `ed4d2549126c57e6667e6cfa9a8c2de8b154ef618a456b407530388b83010a27` |
 
 The manuscript comparison covers `tn:main`, the finite estimate and ordered-limit argument after `tn:finitebound`, `op:purification`, `op:finite`, `op:gproduct`, and the finite even-copy part of `op:realexact`. It does not assess novelty, priority, experimental consequences, the separate memory theorem, or the whole manuscript.
+
+**Role terminology:** In this internal review, “supervisor” refers to the coordinating Specialist II agent that maintained this proof packet. The separate publication supervisor did not perform those source edits or reviews and retains the integration and external-publication decisions.
 
 ## 1. Statement mapping
 

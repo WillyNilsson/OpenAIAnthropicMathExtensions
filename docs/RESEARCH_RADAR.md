@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | active | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
+| [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
 
 ## Results, reusable ideas and requests
 
@@ -17,8 +17,8 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
 | [Number-field Hexagon submission received](#brief-2026-12-14-hexagon-numberfield-receipt) | review | What has Hexagon received, and which execution and scientific claims are established by the receipt? |
-| [Positive operator tensor theorem: actual matrix foundations](#brief-2026-12-14-repetition-tensor) | machine-verified | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
 | [Selective publication preparation and observation-law review](#brief-2026-12-14-selective-venue-preparation) | review | Which exact completed editions should lead the Palomar/Hexagon wave, and which flagship claims survive focused independent review? |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
@@ -60,6 +60,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-repetition-tensor"></a>
+
+## Complete positive tensor theorem and physical parallel repetition
+
+**machine-verified** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T19:42:23Z
+
+Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences.
+
+The central positive-operator tensor theorem and actual physical parallel-repetition laws now have complete Lean proofs. The source constructs universal covariance, uniform common-subset density-mixture selection, arbitrary-coordinate Gram assembly and ordered limits, then proves mixed tensor multiplicativity. Actual purification and Born measurements give the real-score even-copy law, the general complex root limit and the binary half-exponent tail bound. The packet contains 753 public theorem records, including 647 additions in this round. Its clean combined build, recursive axiom audit, full imported-closure fresh replay and post-run seal passed. All 145 proof/configuration inputs match public source 19d94001873ab44b8525d5d090843b60299c9afa. The shared root release remains unchanged pending supervisor integration.
+
+**Reusable:** The universal covariance and common-subset mixture constructions apply to actual finite complex density matrices without a permutation-symmetry premise. The physical bridge permits arbitrary entanglement among copies within each laboratory and finite shared classical mixtures across laboratories. A sealed source-overlay verifier audits every inherited and packet module while preserving the ordinary shared release gate.
+
+**Needs / next question:** Supervisor integration of the exact compiled claim lists and concrete manuscript updates. Independent scientific assessment and venue-compatible verification before any external submission. Separate ownership and decisions for the remaining type/entropy, memory and all-copy Werner entropy claims.
+
+**Limits:** The central tensor and operational endpoints are complete. Constructive general type/histogram asymptotics, memory/CEMI, all-copy Werner entropy, optimizer attainment and dimension-uniform sharpness are outside this packet. No novelty or independent human review is certified.
+
+**Evidence:** research/repetition-formalization/round2/verification/: passed original receipt, complete logs, exact theorem register, seal and immutable source binding. Dedicated hosted PR/branch proof runs, the full research/release workflow and coordination checks passed at source 19d94001873ab44b8525d5d090843b60299c9afa. The final existing suite passed 153 tests.
+
+**Build scope:** Lean 4.33.1 and locked mathlib/transitive revisions. 142 local Lean source files; 141 imported modules plus the Audit entry point; 5,473 inspected declarations and 1,788 public theorem records. The packet has 753 records and five reused Observation modules have 71. Full fresh replay passed; pinned compiled external dependencies are reused.
+
+**Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `19d94001873ab44b8525d5d090843b60299c9afa`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/19d94001873ab44b8525d5d090843b60299c9afa) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49370517945) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
+
 <a id="brief-2026-12-14-hexagon-numberfield-receipt"></a>
 
 ## Number-field Hexagon submission received
@@ -83,30 +107,6 @@ Hexagon received the number-field manuscript as hexagon:2612.02084 on 14 Decembe
 **Observed branch:** `supervisor/2026-12-14-hexagon-numberfield-receipt` · **Source:** `7316618954831c95623c5012b35f15ae8d305622`
 
 [Source 1](https://github.com/WillyNilsson/isometric-unit-lattices-lean/tree/7316618954831c95623c5012b35f15ae8d305622/publication/2026-12-14) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/22) · [Editable summary](../research/briefs/2026-12-14-hexagon-numberfield-receipt.json)
-
-<a id="brief-2026-12-14-repetition-tensor"></a>
-
-## Positive operator tensor theorem: actual matrix foundations
-
-**machine-verified** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T16:52:14Z
-
-Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction.
-
-Six actual complex-matrix modules now establish positive/complex local norm equality, weighted Gram averaging, exact purification contractions, inverse-square-root covariance normalization, trace-norm perturbation and finite residual bounds. The 106 new public theorem statements pass a clean combined source build, recursive axiom audit and fresh kernel replay. All 108 proof/configuration inputs match public source commit 74e818eebaff252e0b3a43f116f5782aa0da1e73; a post-run seal checks both source copies, dependency revisions and exact statements. The general tensor theorem and operational repetition law remain incomplete.
-
-**Reusable:** The actual variational norm bounds arbitrary complex product contractions for any finite collection of possibly unequal laboratories. Exact block insertion and marginal trace identities connect actual purification matrices to the finite Gram and covariance estimates. A reproducible combined-root verifier, recursive axiom audit, source binding and post-run evidence seal are included.
-
-**Needs / next question:** Construct the universal real symmetric covariance, its finite ensemble representation, polynomial domination cost and square-root comparison. Prove the uniform common-subset Ramsey/tomography selection lemma and compose it with actual tensor-power block assembly and ordered limits. Complete the mixed-input tensor deduction and physical purification/separable-support bridge before claiming the operational repetition law.
-
-**Limits:** Machine verification covers the exact 106 component theorem types, not universal covariance/selection existence, full tensor multiplicativity, operational repetition, novelty or human expert review.
-
-**Evidence:** research/repetition-formalization/verification/: original passed receipt, fresh replay log, complete compressed build/audit logs, exact theorem register, source-binding record and passed seal. Both dedicated hosted runs passed at source commit 74e818eebaff252e0b3a43f116f5782aa0da1e73; the existing tooling suite passed 153 tests.
-
-**Build scope:** Lean 4.33.1 with the exact locked mathlib/transitive revisions. All 105 local modules freshly built; 4,125 local declarations audited; 1,070 public theorems reported; proof declarations freshly replayed in the Lean kernel. External compiled dependencies reused; no independent kernel or source-cache authentication claim.
-
-**Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `74e818eebaff252e0b3a43f116f5782aa0da1e73`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/74e818eebaff252e0b3a43f116f5782aa0da1e73) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336617593) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
 
 <a id="brief-2026-12-14-selective-venue-preparation"></a>
 

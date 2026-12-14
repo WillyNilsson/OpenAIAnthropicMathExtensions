@@ -1,6 +1,6 @@
 # Next actions after central repetition completion
 
-The central target is implemented: unconditional positive-operator tensor multiplicativity, actual physical repetition, the real two-copy law, the general complex root limit and the binary half-exponent tail bound. The final verification uses the isolated source layout described below. Complete its seal and exact-source binding before reporting the round as fully verified.
+The central target is implemented: unconditional positive-operator tensor multiplicativity, actual physical repetition, the real two-copy law, the general complex root limit and the binary half-exponent tail bound. The isolated-source combined build, declaration audit, full fresh kernel replay, post-run seal and exact-source binding have passed at source `19d94001873ab44b8525d5d090843b60299c9afa`. See `round2/verification/` for original receipts and complete logs.
 
 ## Integration
 

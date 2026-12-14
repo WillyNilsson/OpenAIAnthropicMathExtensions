@@ -1,0 +1,53 @@
+{
+  "schema": "repetition-repository-gates-v1",
+  "observed_utc": "2026-12-14T19:28:53+00:00",
+  "gates": [
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "tests": 153,
+      "evidence": "repository-tests.json"
+    },
+    {
+      "command": "python3 -I -S -B verify.py",
+      "exit_code": 0,
+      "numerical_record_sha256": "f2f2c896af2e7e67e81222258ac77ad274fcfb53c89d83932406a74311a7ebcd"
+    },
+    {
+      "command": "python3 tools/diagnostics.py",
+      "exit_code": 0,
+      "observed_output": "All recorded numerical checks and generated tables agree."
+    },
+    {
+      "command": "python3 tools/references.py",
+      "exit_code": 0,
+      "scope": "Local manuscript bibliography check; no manuscript was sent."
+    },
+    {
+      "command": "python3 tools/coordination.py check --base aa8d588612f2f24338605ac7244ff4e3065bc9f3 --branch formalize/2026-12-14-repetition-tensor",
+      "exit_code": 0,
+      "observed_counts": {
+        "papers": 16,
+        "proof_targets": 29,
+        "task_records": 35
+      }
+    }
+  ],
+  "unavailable_local_gate": {
+    "command": "python3 tools/papers.py --check",
+    "exit_code": 1,
+    "reason": "No local build/evidence.json was prepared for the unchanged inherited release. The source/referee release was preserved byte-for-byte and its normal hosted release workflow is checked separately. This local invocation is not represented as passed."
+  },
+  "scope": "Repository tooling checks are separate from mathematical proof verification.",
+  "subsequent_full_hosted_release_validation": {
+    "run_id": 49370517930,
+    "source_commit": "19d94001873ab44b8525d5d090843b60299c9afa",
+    "result": "passed",
+    "evidence": "verification/hosted-research.json"
+  },
+  "final_existing_test_suite": {
+    "result": "passed",
+    "tests": 153,
+    "evidence": "final-repository-tests.json"
+  }
+}
