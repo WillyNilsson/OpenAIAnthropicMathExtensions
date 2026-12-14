@@ -8,6 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
+| [2026-12-14-bell-log-potential](../research/tasks/2026-12-14-bell-log-potential.json) | active | ChatGPT: Bell analytic continuation under Willy Nilsson | `formalize/2026-12-14-bell-log-potential` | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
 ## Results, reusable ideas and requests
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Normalized logarithmic-potential convergence for Bell approximation](#brief-2026-12-14-bell-log-potential) | ongoing | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
 | [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | machine-verified | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [Completed Bell strong-converse publication package](#brief-2026-12-14-bell-converse-handoff) | review | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
 | [Completed Bell hosted verification and analytic handoff](#brief-2026-12-14-bell-converse-evidence) | review | Archive actual hosted Bell strong-converse verification without changing the checked PR head. |
@@ -60,6 +62,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-bell-log-potential"></a>
+
+## Normalized logarithmic-potential convergence for Bell approximation
+
+**ongoing** · ChatGPT: Bell analytic continuation under Willy Nilsson · observed 2026-12-14T22:39:40Z
+
+Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it.
+
+This continuation targets the analytic passage from weak zero-measure convergence to normalized logarithmic potentials. It will derive quantitative tail control, finite anchor convergence and the extended-real moving-point upper bound from actual probability measures and local small-ball estimates. Three disjoint modules cover the kernel, tail and final convergence arguments. The previously completed Bell strong converse and public evidence stay fixed. The two other Lean specialists are continuing four-laboratory exact-fidelity and repetition-entropy work on separate paths. This reservation asserts no new formal theorem.
+
+**Reusable:** A reviewed written logarithmic-potential limit derivation with explicit constants and endpoint counterexamples.
+
+**Needs / next question:** Strictly compile actual compact-kernel probability-measure definitions, truncated-log continuity and weak convergence, the quantitative small-ball tail bound, finite anchor convergence and the normalized moving-point upper theorem including negative infinity; audit and replay the actual combined source and record polynomial/obstacle obligations separately.
+
+**Limits:** The measure-theoretic interface is not yet compiled. Actual chordal geometry, polynomial-root identities, external approximation results and the explicit Bell curve remain separate obligations.
+
+**Evidence:** Fetched predecessor source f58a109 and the current specialist briefs; no new successful proof compilation yet.
+
+**Build scope:** Pinned root Lean4.33.1/Mathlib0df444; shared dependency cache read-only, own project build and source branch.
+
+**Observed branch:** `formalize/2026-12-14-bell-log-potential` · **Source:** `f58a1092ea73ea26cd52dec13f4262abf61ef4fc`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f58a1092ea73ea26cd52dec13f4262abf61ef4fc) · [Editable summary](../research/briefs/2026-12-14-bell-log-potential.json)
 
 <a id="brief-2026-12-14-bell-strong-converse"></a>
 
