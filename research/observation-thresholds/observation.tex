@@ -12010,6 +12010,22 @@ check also gives existence by applying the fixed point theorem
 to subtraction of this vector followed by coordinatewise
 clamping to the box. A fixed point cannot be on a face.
 
+\paragraph{A separate integer verification.}
+The short program \texttt{verify-label.mjs} reads only the
+certificate. It uses coordinates scaled by $2^{-330}$,
+rescaling each equation of degree $j$ by $2^{-330j}$.
+It computes a candidate inverse $B'$ by fixed-point
+Gauss--Jordan elimination with 1,536 fractional bits. It
+then checks, by integer inequalities with denominators cleared,
+the residual relative to the scaled radius and a bound on
+the contraction factor. For each row the program adds the
+absolute row sum of $1-B'J(c)$ to that row's variation
+estimate, then takes the maximum over rows in the scaled
+coordinates. The two bounds are below $2^{-97}$
+and $2^{-140}$ respectively. In particular $B'$ is invertible
+since the inverse defect is strictly below one. This check
+requires no accuracy assumption on the elimination.
+
 \paragraph{Certified consequences.}
 The bounds on the normalizer, the unchanged second moment
 and the largest weight give, using the first code in the file,

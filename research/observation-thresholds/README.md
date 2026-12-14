@@ -18,7 +18,9 @@ The [label certificate](label-certificate.json) stores groups of repeated weight
 python3 -I -S -B check.py --label-certificate
 ~~~
 
-The full replay also verifies the stored data, checks all 961 entries of the matrix inverse identity, tests the residual and contraction bounds and independently checks the signs on all 62 faces. The [Lean proof](Extensions/ObservationComparison.lean) proves the implication from those finite contraction tests to existence and uniqueness in the box. Python checks the specific numerical hypotheses. An exact polynomial root description does not imply a hardware implementation at finite precision.
+A [separate verifier](verify-label.mjs) reads the same data and uses fixed-point Gauss–Jordan elimination followed by integer inequalities. It checks the inverse defect as well as the derivative variation on the box. It also recomputes both code sums and the distinguishing-distance estimate. Run it with `node verify-label.mjs`.
+
+The full Python replay also verifies the stored data, checks all 961 entries of the matrix inverse identity, tests the residual and contraction bounds and independently checks the signs on all 62 faces. The [Lean proof](Extensions/ObservationComparison.lean) proves the implication from those finite contraction tests to existence and uniqueness in the box. Python checks the specific numerical hypotheses. An exact polynomial root description does not imply a hardware implementation at finite precision.
 
 * [Page 146](observation.pdf#page=146) computes the exact conversion probability for a binary code by counting erased bits. A matching upper bound uses a partial transpose. The guessing reduction is on [page 125](observation.pdf#page=125).
 * [Page 147](observation.pdf#page=147) hides or reveals information with a classical label at one helper. In observation tests the label is weighted by powers of its probability. In the actual protocol it is weighted by the first power. For this encoding and $k\ge5$ we give the precise moment criterion in both directions.
