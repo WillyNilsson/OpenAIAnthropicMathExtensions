@@ -14,7 +14,9 @@ TARGETS = {
                           "least_cut", "capped_least", "capacity_difference"},
     "ObservationRank": {"rank_trace_bound", "balanced_rank"},
     "ObservationSequence": {"disturbance", "branches_apply", "sum_identity",
-                            "sum_commutators", "reread_error", "switch_bound"},
+                            "sum_commutators", "reread_error", "switch_bound",
+                            "ordered_union", "history_measurement", "grouped_measurement",
+                            "simultaneous_history"},
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

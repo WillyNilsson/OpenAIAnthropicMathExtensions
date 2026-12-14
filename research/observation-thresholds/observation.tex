@@ -114,6 +114,9 @@ first signal allow polynomial versus exponential statistical costs.
 For paths of maximum observed length $L$ with $r$ copies of the
 vertex pointer per position, the leading threshold in $r(L+1)$ for
 matching the readable-label sample order is $\log d/\log\log d$.
+For weak crossings, changing their spacing can make one quantum test
+nearly perfect and the other asymptotically blind at the same sample
+count, while readable labels succeed in both.
 \end{abstract}
 
 \section{The operational question}
@@ -189,6 +192,7 @@ reliable decisions and access to a longer record. For the stationary
 example and its test of time reversal see Section~\ref{time}.
 Section~\ref{coherent} identifies a regime where even unknown quantum
 bases have the same leading sample threshold as anonymous labels.
+Section~\ref{geometry} resolves a difference inside the transition window.
 
 \subsection{Ranks and successful branches}
 
@@ -3268,8 +3272,10 @@ correct conditional law. For each history $x$, including its choice
 of forest, let $A_x$ be its Haar-averaged state on the unreserved
 pointers and classical color flags, multiplied by its prior. Put
 $S=\sum_x A_x$. Measure the effects $S^{-1/2}A_x S^{-1/2}$ on the
-support, completing arbitrarily on its complement. This is the pretty
-good measurement \cite{barnum}. Its output is a proposed history.
+support, completing arbitrarily on its complement. Use the direct
+sum over the observed classical flag strings and invert on each
+corresponding support. Thus a proposed history always has compatible
+colors. This is the pretty good measurement \cite{barnum}. Its output is a proposed history.
 For each function $f_i$, grouping its outputs gives the pretty good
 measurement on the grouped ensemble $B_y=\sum_{x:f_i(x)=y}A_x$.
 
@@ -3485,8 +3491,10 @@ order give four types, one at each endpoint. Each endpoint has
 $L-B+1$ such directed starts. With probability $1-o(1)$ every
 type has at least $n$ occurrences and their total is $O(\log d)$,
 by binomial tails and the choice of constants. Identify the four
-groups by testing each pair with the product of symmetric projections
-on the corresponding individual pointers. Different endpoint words
+groups by comparing only pairs with compatible color strings and
+rejecting the others. Test compatible pairs with the product of
+symmetric projections on the corresponding individual pointers.
+Different compatible endpoint words
 are disjoint for large $d$ and pass with probability $2^{-rB}$.
 This beats the $O((\log d)^2)$ tests. Use $n$ occurrences per type
 as additional exact groups. For the whole sequence of endpoint
@@ -4495,40 +4503,100 @@ of the active side has a perfect matching only forward.
 \end{proof}
 
 \paragraph{Finite example with an explicit guarantee.}
-For a check at ordinary dimensions take $d=45$, so there are
-$180$ states in each chain. Both have first difference at $45$
-one-step samples and full Bell success $30/59$. Write $N_X,N_Y$
-for the minimum numbers of independent stationary one-step records
-with readable anonymous names at error $1/3$ under each direction.
-We have
+Take $d=45$, so there are $180$ states in each chain. Both have
+first difference at $45$ one-step samples and full Bell success
+$30/59$. Write $N_X,N_Y$ for the minimum numbers of independent
+stationary one-step records with readable anonymous names at error
+$1/3$ under each direction. We obtain the bounds
 \[
-  N_X\le218\,880,\qquad
-  N_Y\ge290\,516\,296\,026,\qquad
-  N_Y/N_X\ge1\,327\,285 .
+  N_X\le4\,500,\qquad
+  N_Y\ge456\,110\,584\,685,\qquad
+  N_Y/N_X\ge101\,357\,907 .
 \]
 These are bounds on the optimal tests, not fitted sample counts.
+We use a written argument and a finite rational sum for the easy
+side. The upper bound on $N_X$ is not asserted for the unknown
+Haar experiment.
 
-For the lower bound use the aligned one-step relative entropy above,
-Pinsker and $f(x)\le 2x^2/(1-x^2)$, the latter by integrating
-$2/(1-x^2)$ from zero to $x$ and bounding by the final integrand.
-For the upper bound count $A$-to-$B$ edges directly in $N$ unconditioned
-stationary draws. For $9\le d\le57$ in the family,
+For $9\le d\le57$ in the family we prove
 \begin{equation}\label{finitebridge}
- N_Y\ge\left\lceil\frac{2d(1-\epsilon^2)}{9\epsilon^2}\right\rceil,
-                  \qquad N_X\le4864d .
+ N_Y\ge\left\lceil\frac{157d}{450\epsilon^2}-2d\right\rceil,
+                       \qquad N_X\le100d .
 \end{equation}
-Indeed a positive edge of capacity $a$ has probability $a/(8d)$,
-with $1/4\le a\le1$. The probability of missing any support edge
-is at most $(8d-11)e^{-N/(32d)}$. On the active side of X each
-positive edge has margin at least $1/(48d)$ from the threshold
-$1/(16d)$. The binomial Bernstein bound using variance at most
-$1/(8d)$ per draw gives total error at most
-$2(4d-6)e^{-N/(76\cdot8d)}$ for these decisions.
-With $N=4864d$ the sum of the failure bounds is below
-$16d e^{-8}<1/3$. The announced numbers follow by rational arithmetic
-at $\epsilon=(2/3)^{28}/2$. They concern the readable anonymous
-experiment. The upper bound on $N_X$ is not asserted for the
-unknown Haar experiment.
+First consider Y in the aligned names used in the lower bound.
+We can give these names to an observer before the final common
+random relabeling. Only the weak column differs, and each draw
+crosses it with probability $1/(2d)$ in either law. Conditional on
+the count $R$ all information about the direction is in $R$ independent
+signs of mean $\pm\epsilon$. At bias $x\ge0$ write $U_j(x)$ for the
+total variation between the two laws of $j$ signs. Majority is
+optimal, with half credit on ties. For $l\ge0$,
+\[
+ U_{2l+2}(x)=U_{2l+1}(x),\qquad
+ U'_{2l+1}(x)=(2l+1)\binom{2l}l4^{-l}(1-x^2)^l .
+\]
+The first equality follows by discarding a uniformly chosen sign
+in the even sample, which changes a decision only at a tie. The
+second follows by differentiating the binomial tail and canceling
+successive terms. Put $B_j=\binom{2j}{j}/4^j$.
+Since $\pi B_j/2=\int_0^{\pi/2}\cos^{2j}t\,\dd t
+\le\int_0^\infty e^{-j t^2}\,\dd t$, we have
+$(2l+1)B_l=2(l+1)B_{l+1}\le\sqrt{4(l+1)/\pi}$.
+Here the integral identity follows by integration by parts and the
+bound from $\tan t\ge t$. Thus $U_j(x)\le x\sqrt{2(j+1)/\pi}$,
+including $j=0$. Jensen now requires
+\[
+    \tfrac13\le \E U_R(\epsilon)
+          \le\epsilon\sqrt{2(N_Y/(2d)+1)/\pi}.
+\]
+Use $\pi>157/50$ for the stated rational lower bound.
+
+For X use \emph{both} directions of the observed transitions,
+ignoring holds in the support graph. Set $N=100d$. Reconstruct
+the bridge by the balanced split of the observed support, requiring
+the left half to have its full support and the right half merely
+to be connected. In a connected graph there is at most one edge
+whose deletion gives two equal components: any other bridge lies
+on one side of it and cuts off a strictly smaller component there.
+The color of the left bridge endpoint is $A$. Identify its layers
+as in Theorem~\ref{cutoff}, after removing the bridge.
+For the right half it suffices to see both outer edges, both
+straight edges of every inner column, and one specified crossed
+edge at its weak column. These include two longitudinal paths and
+one link between them.
+
+An undirected edge with directed capacities $a,b$ is observed
+with probability $(a+b)/(8d)$. The $2q$ less likely edges on
+the symmetric $1/3$ columns of the left side have probability
+$1/(12d)$. Every other required edge except the specified weak
+link has probability at least $1/(8d)$. That link has probability
+at least $1/(9d)$ since $\epsilon\le1/9$. An upper bound for
+support failure is consequently
+\[
+ B=2q(1-1/(12d))^N+(8d-11)(1-1/(8d))^N+(1-1/(9d))^N .
+\]
+The middle multiplicity deliberately overcounts.
+
+Take a majority on each inner column on the left, correcting
+departures from $B$ at biased columns as in Theorem~\ref{manythm}.
+The product decision is unchanged in law by consistent track
+relabeling. Analyze majorities in the true coordinates, charging
+support failure separately. For strength $x$ define
+\[
+ e(x)=1-\sum_{j=0}^{160}
+    \binom Nj (2d)^{-j}(1-1/(2d))^{N-j}
+                 \frac{1+U_j(x)}2 .
+\]
+This is an upper bound on the error since it counts all larger
+crossing counts as failures. The probability of any wrong majority
+is at most $m e(1/2)+q e(1/3)$. Direct rational arithmetic in
+\texttt{check.py} verifies $B+m e(1/2)+q e(1/3)<329/1000$
+at each of $d=9,15,\ldots,57$. The script also compares these truncated majority sums to
+the full error computed from the coefficients of
+$[p_-+(1-p_--p_+)z+p_+z^2]^N$ for
+$p_\pm=(1\pm x)/(4d)$, with the exponent shifted by $N$.
+Both calculations use exact integers and fractions. The displayed example follows at
+$\epsilon=(2/3)^{28}/2$.
 
 
 \begin{proof}[Quantum cost for X]
@@ -4894,7 +4962,7 @@ two-dimensional layers and those singletons. The mass estimate bounds
 the difference of corresponding projections in operator norm by
 $O(\eta)$, since each rank is at most two. The constants can be fixed
 uniformly. In the sharp-limit proof spend $\omega(d^2)$ copies here,
-still negligible relative to $d\log d/\lambda^2$, making failure
+still negligible relative to $dH$, making failure
 probability $o(1)$ by the same net estimate.
 
 \paragraph{A sharper layer measurement.}
@@ -5342,6 +5410,398 @@ This change does not move the exact first signal. The optimal Haar
 cost between the two displayed general bounds when $H\ll d$ remains
 open.
 
+
+\section{Moving the same weak crossings changes the quantum decision}\label{geometry}
+
+Can the same inventory of strengths, arranged in a different order,
+make a measurement go from almost perfect to almost useless?
+In the weak-signal setting of Theorem~\ref{haarlaw} the inventory
+determines the leading threshold. We show that adjacency alone can
+change the answer inside its smaller transition window. The
+readable-label observer does not experience the same change.
+
+Fix $d=4q+3$ and bias all $d-2=4q+1$ inner columns. There are $2q$
+weak columns of strength $\lambda=d^{-100}$, with strength $1/2$
+elsewhere. The large power is a convenient sufficient condition for
+the uniform estimates below. Consider two placements, for $0\le j<q$:
+\begin{align*}
+ \text{separated:}\quad &4j+2,\ 4j+4,\\
+ \text{paired:}\quad &4j+2,\ 4j+3 .
+\end{align*}
+Each marked pair in the second placement has a shared layer with
+no strong column incident on it. The two placements have the same
+positive entropy production, tending to $(\log3)/4$, the same cut
+spectra and, for large $q$, the same full Bell probabilities $d/E$
+in both directions. The signed differences of the two directions
+at total length $d$ are identical across placements by
+\eqref{firstfactor}, since the biased set and product agree.
+The forward tables are allowed to differ here.
+
+Use $t=\lfloor(d-1)c/\lambda^2\rfloor$ independent conditional edge
+samples or the corresponding pure sources. Write $D$ for total
+variation of the anonymous readable labels or trace distance of the
+full Haar averages, as specified. Let $\Phi$ denote the standard
+normal distribution function and put
+\[
+   U(c)=2\Phi(\sqrt c)-1,\qquad
+   V(c)=1-2\Pr\big(\|G+\sqrt{2c}\,e_1\|<\|G'\|\big),
+\]
+where $G,G'$ are independent standard real three-dimensional normals.
+The following limits use one simultaneous sequence of dimensions,
+signals and copy counts.
+
+\begin{theorem}\label{spacing}
+Uniformly for $1\le c\le3\log d$, the distances satisfy
+\[
+\begin{array}{lcc}
+\toprule
+ & \text{separated} & \text{paired}\\
+\midrule
+\text{readable anonymous edges} & U(c)^{2q}+o(1)&U(c)^{2q}+o(1)\\
+\text{unknown Haar bases}        & U(c)^{2q}+o(1)&V(c)^q+o(1)\\
+\bottomrule
+\end{array}
+\]
+In particular at $c=2\log q$ both readable distances tend to one.
+The separated Haar distance tends to one and the paired Haar
+distance tends to zero. For fixed real $w$ the transition profiles
+for the two expressions are
+\begin{align*}
+ c=2\log q-\log\log q+2w:\quad &U(c)^{2q}\to
+                  \exp(-2e^{-w}/\sqrt\pi),\\
+ c=2\log q+\log\log q+2w:\quad &V(c)^q\to
+                  \exp(-e^{-w}/\sqrt\pi).
+\end{align*}
+\end{theorem}
+
+The sample count here is very large. The new comparison is about a
+shift in the location of the transition. The two locations have ratio
+tending to one. The polynomially small imbalance is part of the
+hypotheses and we do not claim these formulas for fixed strength.
+
+\subsection{A two-way normal approximation}\label{normalapprox}
+
+A fixed number of isolated weak signs suggests a Gaussian test by
+the ordinary central limit theorem. To compare $q$ adjacent pairs
+we need errors small enough after summing over the pairs, and we must
+bound every collective quantum test. This is a local asymptotic
+normality question, compare \cite{kahn}. We prove the particular
+two-way estimate needed here directly at the maximally mixed state.
+
+Use either one or three pairwise anticommuting Pauli products $T_j$
+on two qubits, orthonormal in normalized trace, all traceless.
+For $x$ a unit vector in the corresponding real space, or $x=0$,
+write $T_x=\sum x_j T_j$. For unit $x$ this is a Hermitian involution.
+The state of one observation is $(\Id+\lambda T_x)/4$.
+
+\begin{lemma}\label{twoWay}
+Suppose $\lambda=d^{-100}$ and $|N\lambda^2-c|\le d^{-10}$,
+$1\le c\le3\log d$. The experiment of $N$ such two-qubit systems
+and the classical normal experiment with mean $\sqrt c\,x$ and
+identity covariance each simulate the other with error $o(1/d)$,
+uniformly in $x$ and $c$. Here simulation means a measurement or
+a state preparation independent of $x$, with error in total
+variation or trace distance, respectively.
+\end{lemma}
+
+\begin{proof}
+Use blocks of $b=d^{24}$ and noise width $h=d^{-6}$ in the
+measurement of Lemma~\ref{paulimeasure}, restricted to the indicated
+observables. Let $M=\lfloor N/b\rfloor$, $n=bM$ and $a=\sqrt n\lambda$.
+The discarded systems can be restored in the uniform state with
+trace distance cost at most $b\lambda$ by telescoping. We have
+$|a^2-c|\le2d^{-10}$ and $M\ge d^{176}/2$ for large $d$.
+
+Write $Y$ for the unbiased block output there multiplied by $\sqrt b$.
+Its mean is $\sqrt b\lambda x$. Its covariance at $x=0$ is
+$\Id+O(d^{-12})$, since $h^2=d^{-12}$ and $1/(bh^2)=d^{-12}$.
+This bound persists at unit $x$. Indeed the density on a block has
+eigenvalues relative to the uniform state between
+$(1-\lambda)^b$ and $(1+\lambda)^b$. Thus every nonnegative outcome
+statistic has its mean changed by relative $O(b\lambda)$ at most.
+Apply this to squared linear functionals and subtract the mean square.
+In this fixed real dimension, $\E\|Y\|^3=O(b^{3/2})$, also with a
+weight $\exp(\|Y\|/\sqrt b)$. This follows by the same conditional
+Gaussian bound as in Lemma~\ref{paulimeasure}, since the means of raw
+outcomes are bounded by $\sqrt b$ and all the correcting factors
+$q_c$ there are bounded below by $1/2$.
+
+Let $Z$ be the sum of the $M$ independent outputs divided by $\sqrt M$,
+plus an independent normal of covariance $d^{-10}\Id$. Write $\mu_x$
+for its law. We record two consequences:
+\begin{align}
+  \|\mu_x-\mathcal N(a x,\Id)\|_{\rm TV}&=O(d^{-10}),\label{gausstv}\\
+  \log\E_{\mu_x}e^{v\cdot Z}
+       &=a v\cdot x+\|v\|^2/2+O(d^{-10}\log d)
+                     \qquad(\|v\|\le2a).\label{gaussmgf}
+\end{align}
+For the first, convolve any bounded test of absolute value at most
+one with the added Gaussian. Its third derivative has norm at most
+$C d^{15}$ by differentiating the density and integrating the
+absolute values. Replace the blocks one at a time by normals with
+identical first and second moments. Taylor through order two gives
+a total error at most $C d^{15} b^{3/2}/\sqrt M=O(d^{-37})$.
+The resulting normal has covariance $\Id+O(d^{-10})$. Integrating
+the absolute derivative of the normal density along the line of
+covariances gives $O(d^{-10})$ further error in fixed dimension.
+For the second, expand the centered one-block exponential at
+$v/\sqrt M$ to order two and take logs. The displayed weighted
+moment gives a total third-order error
+$O(b^{3/2}\|v\|^3/\sqrt M)$. The covariance perturbation and
+added noise give the stated error. This proves the measurement
+direction, also replacing $a$ by $\sqrt c$ by the normal translation
+bound.
+
+\paragraph{Reversing the measurement.}
+Use normalized trace $\tau$ on the $n$ systems, and write $\mathcal E$
+for the operator-valued measure giving $Z$, so $\mu_0=\tau\mathcal E$.
+For unit $x$ the likelihood operator relative to the uniform input is
+$R_x=(\Id+\lambda T_x)^{\otimes n}$. Set
+\[
+     g_x(z)=e^{a x\cdot z-a^2/2},\qquad
+     Q_x=\int g_x(z)\,\mathcal E(\dd z).
+\]
+Since $\int (g_x\Id-Q_x)\mathcal E(\dd z)(g_x\Id-Q_x)$ is positive,
+\[
+ \tau(Q_x^2)\le\E_{\mu_0}g_x^2,\quad
+ \tau(R_x Q_x)=\E_{\mu_x}g_x,\quad
+ \tau(R_x^2)=(1+\lambda^2)^n\le e^{a^2}.
+\]
+Both scalar expectations on the right in the first two relations
+are $e^{a^2}(1+O(d^{-10}\log d))$ by \eqref{gaussmgf}. Thus
+$\tau|R_x-Q_x|\le\sqrt{\tau((R_x-Q_x)^2)}=
+O(e^{a^2/2}d^{-5}\sqrt{\log d})=o(1/d)$.
+
+On observing $z$ prepare the density
+$\mathcal E(z)/\tr\mathcal E(z)$, using the measurement density
+with respect to Lebesgue measure. The added normal gives a strictly
+positive scalar density. Input measure $g_x\mu_0$ would yield
+$Q_x/4^n$. Replace this unnormalized measure by the actual normal
+law of mean $a x$ and identity covariance, equal to $g_x$ times
+the standard normal law $\nu$. The integrated absolute error is
+\[
+   \int g_x\,|\dd\mu_0-\dd\nu|
+       \le \Big(\int g_x^2\,\dd(\mu_0+\nu)\Big)^{1/2}
+                        \big(2\|\mu_0-\nu\|_{\rm TV}\big)^{1/2}
+       =O(e^{a^2/2}d^{-5})
+\]
+by \eqref{gausstv} and \eqref{gaussmgf}. Both errors are small enough
+since $e^{a^2}\le 2d^3$. For $x=0$ simply use $g_0=1$, and in all
+cases the small translation to $\sqrt c\,x$ costs $O(d^{-10})$.
+This proves the reverse simulation.
+\end{proof}
+
+
+\subsection{The profile of a shared unknown axis}
+
+\begin{proof}[Proof of Theorem~\ref{spacing}]
+\textit{Revealing part of the frame.}
+As before randomize the effective signs of the inner columns by
+independent track swaps, fixing the attachments. This preserves
+the twirled input under each hypothesis. Under the equal prior the
+signs are independent uniform, and the direction is their product.
+For the paired quantum experiment additionally apply independent
+Haar rotations inside the two-dimensional layers shared by the two
+weak columns of each pair. The subsequent full Haar average absorbs
+these rotations. In the separated placement no such shared layer
+exists. We may discard the helper exactly by Section~\ref{positive}.
+
+Give the observer the layer coordinates, the bases outside these
+shared layers and the effective signs on strong columns, in the
+randomized convention. More precisely, generate the diagonal
+terminal mixture with the randomized signs, apply the shared-layer
+rotations just specified and omit the final full local randomization.
+The omitted operation can be simulated by this more informed observer.
+This construction leaves the shared rotations independent of all
+the revealed variables. The state is block diagonal in the choice
+of column and its probabilities are independent of the signs.
+One may read the column first without loss. No strong column uses
+a shared layer, so its state carries no further information. With
+anonymous readable labels use this same informed experiment without
+any of the continuous rotations.
+
+Except with probability $o(1)$ every inner column receives a count
+$N$ with $|N\lambda^2-c|\le d^{-10}$. Indeed the marginal count is
+binomial with mean $t/(d-1)$ and the variance after scaling by
+$\lambda^2$ is at most $c\lambda^2$. Apply Chebyshev and a union
+bound. This event also holds after removing $O(d^{153})$ samples
+or losing a relative $O(d^{-100})$ in any of the column probabilities.
+Conditional on the counts we may use the product experiments in
+Lemma~\ref{twoWay} on the weak columns. Replacing all of them costs
+$o(1)$ by telescoping in either direction, uniformly in the latent
+signs and axes. The order of the column labels carries no information
+given the counts.
+
+\paragraph{One and two crossings.}
+For a weak column with known axes we have a single Pauli product,
+with its mean equal to the sign times $\lambda$. Its normalized
+Gaussian experiment is a scalar with mean $\pm\sqrt c$ and variance
+one, of distance $U(c)$. This applies also to the classical coins:
+the commuting diagonal state in the known axes and the two readable
+bits simulate each other.
+
+In a shared layer let $x$ be the direction of the rotated third
+Pauli axis, uniform on the real unit sphere in dimension three.
+Each incident column uses three Pauli products, with the outer qubit
+on its known third axis and the inner qubit measured in three axes.
+Absorb the first sign into $x$. Given the product sign $\theta$ of
+the two columns, the two Gaussian means are
+$\sqrt c\,x,\theta\sqrt c\,x$ with independent identity covariance
+noises. The two likelihoods relative to standard normals are
+proportional to
+\[
+  \int_{S^2} e^{\sqrt c\,x\cdot(z_1+\theta z_2)}\,\dd x .
+\]
+This is strictly increasing in $\|z_1+\theta z_2\|$, by the positive
+even coefficients of its radial power series. The optimal decision
+is the sign of $z_1\cdot z_2$. With true sign plus, compare the
+norms of $(z_1+z_2)/\sqrt2$ and $(z_1-z_2)/\sqrt2$. These are
+independent conditionally on $x$, with respective mean vectors
+$\sqrt{2c}\,x$ and zero. The error is independent of $x$ and gives
+distance $V(c)$. This calculation concerns the two-column product
+sign. The individual signs could be changed together by rotating
+the shared axis.
+
+A small exact calculation illustrates the loss in this informed
+experiment. With just one sample on each of the two weak edges
+and the two outer axes given, a known shared axis gives distance
+$\lambda^2$ for the product sign after averaging the individual
+signs subject to their product. With an unknown shared axis the
+distance is $\lambda^2/2$. Indeed the average of
+$(x\cdot\sigma)\otimes(x\cdot\sigma)$ is
+$(2\,\mathrm{Swap}-\Id)/3$, of normalized trace norm $1/2$
+by the three symmetric and one alternating dimensions. The
+outer Pauli factors have absolute value one. This is a local
+two-edge experiment with the indicated side information.
+
+The distance for the parity of independent equally likely binary
+experiments multiplies by the posterior argument of
+Section~\ref{transition}. Thus we have the stated upper bounds on
+all distances. Revealing the strong signs only fixes the overall
+sign convention for the product decision.
+
+\paragraph{Achieving the bounds.}
+For readable labels the support is recovered with probability
+$1-o(1)$, as every positive entry has weight at least $1/(4E)$.
+The support identifies the layers as in Section~\ref{coherentlaw}.
+Use arbitrary track names on the unfixed layers. The sign of the
+product of the empirical majorities does not depend on these choices.
+The strong signs are then correct in these conventions except with
+probability $o(1)$ by Hoeffding, and the scalar decisions have
+the stated limiting bias. Equivalently compare to this rule in
+the true names, charging the support failure separately.
+
+For the Haar test take a pilot of $\lceil d^{153}\rceil$ pure
+samples. Fit the nominal table with every weak strength set to zero
+and every strong sign positive. The reverse nominal table is equivalent
+to it: any odd change of strong signs can be balanced at a zero
+strength. The amplitude perturbation from setting the weak strengths
+to zero is $O(\lambda/\sqrt E)$ in injective norm by the helper
+orthogonality estimate of Corollary~\ref{orbitupper}.
+Lemma~\ref{estimate} attains error at most $d^{-75}/\sqrt E$
+with probability $1-o(1)$ by its net proof. Its typical error scale
+is $O(d^{-76})$. The nominal fit is therefore within
+$O(d^{-75}/\sqrt E)$ of the true nominal source in injective norm,
+up to phase.
+
+Use the finite-alphabet rounding argument. The nominal row and
+column classes are precisely the individual vertices except for the
+two tracks in each shared layer. In fact the support identifies all
+layers, the outer links orient the end layers, and a nonzero strong
+strength distinguishes rows or columns of the two tracks. The fit
+supplies orthogonal layers, singleton axes and a basis for each
+remaining pair. After a permutation preserving the nominal table,
+the estimated vectors or subspaces differ from the true ones by
+$O(d^{-75})$ in norm or projection norm. On the shared layers allow
+a unitary change of coordinates inside the pair. In the implied track
+convention the product of the weak signs equals the true direction:
+the strong signs are positive and every relabeling preserving the
+two attachments changes an even number of signs.
+
+For clarity we detail the accuracy needed from this fit. Fix the true
+frames and pilot. Project the fresh terminal copies onto the fitted
+layers, retaining only weak edges. Each selected pair has probability
+$(1+O(d^{-150}))/(d-1)$, using the leakage bound of
+Section~\ref{qubits} with squared error $O(d^{-150})$ for each
+wrong vertex. In the fitted coordinates each retained two-qubit state
+differs in trace norm by $O(d^{-150}+\lambda d^{-75})$ from the
+ideal state with its signed Pauli product. Indeed on a true layer
+the positive part of the projection differs from identity by
+$O(d^{-150})$. The polar isometry gives the common axis on a shared
+layer. At a singleton-resolved layer its transported third axis
+differs from the fitted one by $O(d^{-75})$, which enters the
+correlation term multiplied by $\lambda$. The identity term is
+unchanged by any such axis error. The contamination estimate includes
+all contributions from other columns.
+
+These errors remain negligible jointly over the retained samples,
+despite their large number. Each ideal density $\sigma$ has smallest
+eigenvalue at least $1/8$. For a perturbed density $\rho$, the
+Hilbert--Schmidt distance of the positive square roots is
+$O(\|\rho-\sigma\|_{\hs})$: expand the identity
+$\rho-\sigma=\sqrt\rho\,X+X\sqrt\sigma$ with
+$X=\sqrt\rho-\sqrt\sigma$ in the two eigenbases, dividing entrywise
+by sums of square roots of eigenvalues. The vectorized square roots
+are unit purifications with real nonnegative overlaps
+$1-O(d^{-300})$. Multiplying the overlaps gives trace distance
+$O(\sqrt{t d^{-300}})=o(1)$ on the products.
+
+Apply the forward normal approximation and the sign or dot-product
+rule without being given the true axes. Its error on each pair is
+independent of the unknown shared direction, and the product rule
+works in either direction. On the ideal samples its bias is therefore
+the product computed above up to $o(1)$. The fitted samples have
+the same limit. This proves attainment without upgrading a
+conditional-on-frames calculation to an independence assertion after
+averaging.
+
+\paragraph{The two transition windows.}
+The scalar tail satisfies
+$1-U(c)\sim\sqrt{2/\pi}\,c^{-1/2} e^{-c/2}$
+by the normal tail estimate. For the shared-axis pair put $a=\sqrt{2c}$.
+The radius of $G+ae_1$ has density
+\[
+    \frac{r}{a\sqrt{2\pi}}
+       \big(e^{-(r-a)^2/2}-e^{-(r+a)^2/2}\big),\quad r\ge0,
+\]
+by integrating the normal density over a sphere. The central radius
+tail is
+$2(1-\Phi(r))+\sqrt{2/\pi}\, r e^{-r^2/2}$ by one integration by
+parts. In fact the integral gives the closed form
+\begin{equation}\label{gaussexact}
+ V(c)=U(c)^2-\frac{(c-1)e^{-c/2}}{\sqrt{2\pi c}}U(c)
+                            -\frac{e^{-c}}\pi .
+\end{equation}
+Here are details. Write $\phi$ for the standard normal density and
+$F(r)=\phi(r-a)-\phi(r+a)$. In the part of the integral with
+$2(1-\Phi(r))$, use
+$rF(r)=a(\phi(r-a)+\phi(r+a))-F'(r)$. The first term gives the
+one-dimensional probability that $|G_1+a|<|G'_1|$, namely
+$(1-U(c)^2)/2$ by taking the sum and difference divided by $\sqrt2$.
+The derivative term gives $-2\int_0^\infty F(r)\phi(r)\,\dd r/a
+=-e^{-a^2/4}U(c)/(a\sqrt\pi)$ by integration by parts.
+The remaining radial term in the error probability is
+\[
+ \frac{e^{-a^2/4}}{a\pi}
+ \int_0^\infty r^2\big(e^{-(r-a/2)^2}-e^{-(r+a/2)^2}\big)\,\dd r
+ =
+ \frac{e^{-a^2/4}}{a\pi}
+   \left[\sqrt\pi\left(\tfrac12+\tfrac{a^2}4\right)U(c)
+                      +\tfrac a2 e^{-a^2/4}\right],
+\]
+by translation and integration of the first two Gaussian moments.
+Subtract twice the combined error from one to obtain
+\eqref{gaussexact}. In particular $V(c)<U(c)^2$ for every $c>0$.
+For $0<c<1$ use $U(c)\le\sqrt{2c/\pi}$ and $1-c<e^{-c/2}$.
+As $c\to\infty$ the formula gives
+\[
+                  1-V(c)\sim\sqrt{c/(2\pi)}\,e^{-c/2}.
+\]
+Inserting the two values of $c$ into the corresponding powers gives
+the claimed profiles. At $2\log q$ the exponent $2q(1-U(c))$
+vanishes while $q(1-V(c))$ diverges, proving the separation.
+\end{proof}
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -5434,6 +5894,12 @@ those bounds and the necessity of the weak-coordinate condition.
 The anchored measurement, the clean interval exchange, validation
 with reserved quantum registers and the resulting leading coefficient
 one in Theorem~\ref{exchangeThm} were developed by ChatGPT/Codex.
+Astra suggested a Gaussian product profile for a fixed number of
+isolated weak signs and a better tail bound for the finite example.
+ChatGPT/Codex developed the adjacent-pair comparison, uniform two-way
+normal approximation and critical windows in Section~\ref{geometry},
+as well as the two-direction decision and exact counts in
+\eqref{finitebridge}.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -5450,14 +5916,22 @@ cover ordered windows, multinomial comparisons, conditional layer gaps,
 Pauli signs and a finite recurrence for propagation errors. The
 reconstruction checks exercise clean interval swaps, physical reserve
 masks, coverage in the presence of arbitrary grid offsets and the
-word-to-position disagreement estimate.
+word-to-position disagreement estimate. For the finite bound a
+second calculation uses the generating polynomial of the signed
+walk. For Section~\ref{geometry} the checks compare 65 coefficients
+of $\pi V(c)$ with a separate noncentral chi-square expansion.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves
 the singular-spectrum bound and replaces Gaussian integration by a finite
 phase calculation. \texttt{ObservationSequence.lean} proves the disturbance,
 reread and trace switch estimates for ordered products of actual projections,
-using unnormalized trace. In \texttt{ObservationParity.lean} the two
+using unnormalized trace. It also checks the ordered projection
+union bound on an amplitude matrix and the factor-two error bound
+for every grouping of a single pretty good measurement on a finite
+ensemble with positive definite total on its chosen space. Restriction
+to the support and the combinatorial risk transfer remain written.
+In \texttt{ObservationParity.lean} the two
 parity masses are finite sums over Boolean assignments. Lean checks
 their sum and difference, the posterior product, the even-route weight
 and the optimal cost among all singleton choices with the entrance
@@ -5541,6 +6015,10 @@ J. Math. Phys. 50 (2009), 103304.
 \bibitem{hjw} L. P. Hughston, R. Jozsa and W. K. Wootters.
 \href{https://doi.org/10.1016/0375-9601(93)90880-9}{\emph{A complete classification of quantum ensembles having a given density matrix}}.
 Phys. Lett. A 183 (1993), 14--18.
+
+\bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}.
+\href{https://arxiv.org/abs/0804.3876}{\emph{Local asymptotic normality for finite dimensional quantum systems}}.
+arXiv 0804.3876.
 
 \bibitem{lakhani} F. Lakhani and P. Mukhopadhyay.
 \href{https://eccc.weizmann.ac.il/report/2026/185/revision/1/download/}{\emph{Approximating commutative rank of matrix spaces in NC}}.

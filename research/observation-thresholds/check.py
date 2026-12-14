@@ -1056,20 +1056,57 @@ def fractional_match(table):
 
 
 def bridge_checks():
-    # Explicit bounds use unconditioned one-step records, denominators 8d.
-    # Check the exponential bound from below with a finite positive series.
-    check(sum(Q(8**j,factorial(j)) for j in range(32))>48*57)
-    for d,lower in zip(range(21,58,6),(314233,10354552,324348408,9824094217,
-                                      290516296026,8438363570525,241709091070637),strict=True):
-        eps=Q(1,2)*Q(2,3)**(2*(d//3)-2)
-        bound=2*d*(1-eps**2)/(9*eps**2)
-        check(lower-1<bound<=lower)
-        margin=Q(1,48*d)
-        rate=margin**2/(2*(Q(1,8*d)+margin/3))
-        check(rate*4864*d==8)
+    # Retain exact binomial weights. All counts >160 are charged as failures.
+    @cache
+    def majority(count,a,b):
+        # A favorable sign has probability a/b. Half credit on ties.
+        num=sum(comb(count,t)*a**t*(b-a)**(count-t)*(1 if 2*t==count else 2)
+                for t in range((count+1)//2,count+1))
+        return Q(num,2*b**count)
+    def error(d,a,b):
+        D=2*d
+        N=100*d
+        good=0
+        for j in range(161):
+            w=majority(j,a,b)*2*b**160
+            check(w.denominator==1)
+            good+=comb(N,j)*(D-1)**(N-j)*w.numerator
+        return 1-Q(good,D**N*2*b**160)
+    def full_error(d,a,b):
+        # Independent check from the exact generating function of the signed sum:
+        # (A+B*z+C*z^2)^N. Differentiate and compare coefficients.
+        N=100*d
+        A,B,C=b-a,(2*d-1)*b,a
+        prev,coef=0,A**N
+        neg=0
+        for k in range(N):
+            neg+=coef
+            nxt,rem=divmod(B*(N-k)*coef+C*(2*N-k+1)*prev,A*(k+1))
+            check(rem==0)
+            prev,coef=coef,nxt
+        return Q(2*neg+coef,2*(2*d*b)**N)
+    for d,lower in zip(range(9,58,6),(304,13720,493310,16256601,509226946,
+                                  15423827857,456110584685,13248230805640,379483272980805),
+                       strict=True):
+        m=d//3
+        q=2*m-2
+        N=100*d
+        eps=Q(1,2)*Q(2,3)**q
+        bound=157*d/(450*eps**2)-2*d
+        check(lower-1<bound<=lower and eps<=Q(1,9))
+        miss=2*q*(1-Q(1,12*d))**N+(8*d-11)*(1-Q(1,8*d))**N+(1-Q(1,9*d))**N
+        risk=miss+m*error(d,3,4)+q*error(d,2,3)
+        check(0<risk<Q(329,1000),d)
+        for a,b in ((3,4),(2,3)):
+            check(0<=error(d,a,b)-full_error(d,a,b)<Q(1,10**28))
         if d==45:
-            check(4864*d==218880 and lower//(4864*d)==1327285)
+            check(N==4500 and lower//N==101357907)
             check(Q(2*d,4*d-3)==Q(30,59))
+            print("180 states, X <=",N,"Y >=",lower,"ratio >=",lower//N,
+                  "X error in millionths <",1+(risk*10**6)//1)
+    for a,b in ((3,4),(2,3)):
+        for l in range(80):
+            check(majority(2*l+1,a,b)==majority(2*l+2,a,b))
     joins=flows=switches=0
     for m in (3,5,7,9):
         d=3*m
@@ -1406,6 +1443,89 @@ def reconstruction_checks():
     check(2*Q(149,1000)**2>Q(4,100)>Q(16,1000))
     print(f"Pilot groups: {cuts} interval swaps, {grids} masks, {coverage} covers, {mixtures} mixtures.")
 
+def adjacency_checks():
+    """Compare two exact power series for pi times the adjacent Gaussian distance.
+
+    Conditional on J~Poisson(c) the squared noncentral chi radius has
+    3+2J degrees of freedom. The probability of being smaller than
+    the independent three-dimensional central radius is
+    I_{1/2}(J+3/2,3/2). Its rational (times pi) successive decrements
+    follow from the incomplete-beta recursion.
+    """
+    K=64
+    @cache
+    def series(k):
+        return Q((-1)**k,2**k*factorial(k))
+    G=[series(k)/(2*k+1) for k in range(K+1)]
+    E=[2**k*series(k) for k in range(K+1)]
+    def dot(u,v,k):
+        return sum((u[i]*v[k-i] for i in range(k+1)),Q(0))
+    half=[series(k) for k in range(K+1)]
+    C=[dot(half,G,k) for k in range(K+1)]
+    gap=Q(2,3)
+    cumulative=Q(0)
+    beta=[]
+    coefs=[]
+    for k in range(K+1):
+        beta.append(2*cumulative/factorial(k))
+        rhs=2*dot(G,G,k-1)+C[k]-(C[k-1] if k else 0)-E[k]
+        check(dot(E,beta,k)==rhs,k)
+        coefs.append(rhs)
+        cumulative+=gap
+        gap*=Q(k+3,2*k+5)
+    check(coefs[:2]==[0,Q(4,3)])
+    # In the exposed end-axis test, the shared-axis average is
+    # (2*swap-I)/3. Triple degeneracy +1 and a single -3 before scaling.
+    swap=lambda j:2*(j%2)+(j//2)
+    B=[[2*int(i==swap(j))-int(i==j) for j in range(4)] for i in range(4)]
+    check(sum(B[i][i] for i in range(4))==0)
+    check(all(sum(B[i][k]*B[k][j] for k in range(4))==3*int(i==j)-2*B[i][j]
+              for i,j in product(range(4),repeat=2)))
+    check(Q(3*abs(1)+abs(-3),3*4)==Q(1,2))
+    positions=0
+    for q in range(1,8):
+        d=4*q+3
+        a={4*j+i for j in range(q) for i in (2,4)}
+        b={4*j+i for j in range(q) for i in (2,3)}
+        check(len(a)==len(b)==2*q)
+        for weak,pairs in ((a,0),(b,q)):
+            check(sum(i+1 in weak for i in weak)==pairs)
+            tab=[]
+            for rev in (False,True):
+                # Signed conditional capacities. No floating point even at d^-100.
+                D=4*d**100
+                strengths={i:(Q(1,d**100) if i in weak else Q(1,2)) for i in range(1,d-1)}
+                straight={i:(1+(-x if rev else x))*D/2 for i,x in strengths.items()}
+                vs,t=layered_chain(d,straight,set(strengths),D)
+                edges={(x,y):Q(z,D) for (x,y),(z,_) in t.items() if not x[0]%2 and y[0]%2}
+                check(sum(edges.values())==2*d-2)
+                rows=[tuple(edges.get((x,y),0) for y in vs if y[0]%2) for x in vs if not x[0]%2]
+                cols=list(zip(*rows))
+                check(sum(k==2 for k in Counter(rows).values())+
+                      sum(k==2 for k in Counter(cols).values())==0)
+                if rev:
+                    check(sorted(edges.values())==target)
+                else:
+                    target=sorted(edges.values())
+                # Zero-strength pilot identifies precisely the paired middles as twins.
+                for i in weak:
+                    straight[i]=D//2
+                vs,t=layered_chain(d,straight,set(strengths),D)
+                rows=[tuple(t.get((x,y),(0,None))[0] for y in vs if y[0]%2)
+                      for x in vs if not x[0]%2]
+                cols=list(zip(*rows))
+                check(sum(k==2 for k in Counter(rows).values())+
+                      sum(k==2 for k in Counter(cols).values())==pairs)
+                mass=[Q(1),Q(0)]
+                for u in strengths.values():
+                    p=(1+(-u if rev else u))/2
+                    x,y=mass
+                    mass=[x*p+y*(1-p),x*(1-p)+y*p]
+                tab.append(mass[0])
+                positions+=1
+            check(tab[0]-tab[1]==Q(1,d**(100*2*q)*2**(2*q+1)))
+    print(f"Spacing effect: {K+1} exact coefficients, {positions} capacity and pilot spectra.")
+
 
 def verify_interpolation(k):
     nodes = tuple(range(3, 4*k + 2, 2))
@@ -1484,6 +1604,7 @@ def main():
     conditional_layers()
     block_observations()
     reconstruction_checks()
+    adjacency_checks()
     import sys
     check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
     flat_corrections(5)

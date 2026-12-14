@@ -443,6 +443,201 @@ theorem switch_bound (ts : List (Test n)) (U V : Mat n)
   rw [cost_adj]
   exact le_of_eq (by ring)
 
+/-- The subnormalized amplitude on one prescribed sequence of outcomes.
+    As for run, the latest measurement comes first in the list. -/
+def accepted : List (Test n) → Mat n → Mat n
+  | [], A => A
+  | T :: ts, A => T.p * accepted ts A
+
+def initialLoss : List (Test n) → Mat n → ℝ
+  | [], _ => 0
+  | T :: ts, A => sq (T.q*A) + initialLoss ts A
+
+private lemma allowed_ip (T : Test n) (A B : Mat n) :
+    ip (T.q*A) (T.q*B) = ip A B - ip A (T.p*B) := by
+  rw [ip, conjTranspose_mul, qstar]
+  rw [Matrix.mul_assoc,← Matrix.mul_assoc T.q,qq,Test.q,sub_mul,one_mul]
+  simp only [mul_sub,trace_sub,Complex.sub_re,ip]
+
+private lemma loss_step (T : Test n) (A : Mat n) :
+    sq (T.q*A) = sq A - sq (T.p*A) := by
+  rw [sq, allowed_ip]
+  have h : ip A (T.p*A) = sq (T.p*A) := by
+    rw [sq, ip, ip, conjTranspose_mul,T.herm,Matrix.mul_assoc, ← Matrix.mul_assoc T.p,T.idem]
+  rw [h]
+  rfl
+
+private lemma path_potential (ts : List (Test n)) (A : Mat n) :
+    4 * (sq A - ip A (accepted ts A)) ≤
+      4 * initialLoss ts A + sq A - sq (accepted ts A) := by
+  induction ts with
+  | nil => simp [accepted,initialLoss,sq]
+  | cons T ts ih =>
+    have h := young (T.q*A) (T.q*accepted ts A)
+    rw [allowed_ip, loss_step T (accepted ts A)] at h
+    rw [accepted,initialLoss]
+    linarith only [ih,h]
+
+/-- A union bound for one ordered branch, including a branch of correct
+    answers chosen by adaptive control. A may be a purification matrix. -/
+theorem ordered_union (ts : List (Test n)) (A : Mat n) :
+    sq A - sq (accepted ts A) ≤ 4 * initialLoss ts A := by
+  have hh := pos (A - accepted ts A)
+  rw [diff] at hh
+  linarith only [hh,path_potential ts A]
+
+
+/-! One measurement for all functions of a hidden history.
+The ambient matrix space here is the support of the sum of the
+prior-weighted density operators. Hence the total is positive definite.
+The bound uses raw traces and does not require the prior to sum to one.
+-/
+
+open Finset
+variable {ι γ : Type} [Fintype ι] [Fintype γ] [DecidableEq γ]
+
+def groupTable (A : ι → Mat n) (f : ι → γ) (y : γ) : Mat n :=
+  ∑ x, if f x = y then A x else 0
+
+def payoff (B M : γ → Mat n) : ℝ :=
+  ∑ y, ((B y * M y).trace).re
+
+def historyTest (A : ι → Mat n) (x : ι) : Mat n :=
+  let D := (CFC.sqrt (∑ z, A z))⁻¹
+  D * A x * D
+
+private lemma sqrt_eq (R : Mat n) (hR : R.PosSemidef) :
+    CFC.sqrt R * CFC.sqrt R = R := by
+  rw [← pow_two, CFC.sq_sqrt R hR.nonneg]
+
+theorem history_measurement (A : ι → Mat n)
+    (hA : ∀ x, (A x).PosSemidef) (hs : (∑ x, A x).PosDef) :
+    (∀ x, (historyTest A x).PosSemidef) ∧ (∑ x, historyTest A x) = 1 ∧
+    ∀ x, CFC.sqrt (∑ z, A z) * historyTest A x * CFC.sqrt (∑ z, A z) = A x := by
+  let R := CFC.sqrt (∑ z, A z)
+  have he : R*R = ∑ z, A z := sqrt_eq _ hs.posSemidef
+  have hp : R.PosSemidef := (CFC.sqrt_nonneg _).posSemidef
+  have hu : IsUnit R := by
+    apply (isUnit_pow_iff (show 2 ≠ (0 : ℕ) by decide)).mp
+    rw [pow_two, he]
+    exact hs.isUnit
+  have hleft := Matrix.nonsing_inv_mul R ((Matrix.isUnit_iff_isUnit_det R).mp hu)
+  have hright := Matrix.mul_nonsing_inv R ((Matrix.isUnit_iff_isUnit_det R).mp hu)
+  refine ⟨?_,?_,?_⟩
+  · intro x
+    have h := (hA x).mul_mul_conjTranspose_same R⁻¹
+    rw [hp.inv.isHermitian.eq] at h
+    exact h
+  · change ∑ x, R⁻¹ * A x * R⁻¹ = 1
+    rw [← Finset.sum_mul, ← Finset.mul_sum, ← he, ← Matrix.mul_assoc,
+      hleft, one_mul, hright]
+  · intro x
+    change R*(R⁻¹*A x*R⁻¹)*R = A x
+    rw [← Matrix.mul_assoc,← Matrix.mul_assoc,hright,one_mul,
+      Matrix.mul_assoc,hleft,mul_one]
+
+omit [DecidableEq n] [Fintype n] [Fintype γ] in
+private lemma group_positive (A : ι → Mat n) (h : ∀ i, (A i).PosSemidef)
+    (f : ι → γ) (y : γ) : (groupTable A f y).PosSemidef := by
+  apply Matrix.posSemidef_sum
+  intro i _
+  split
+  · exact h _
+  · exact Matrix.PosSemidef.zero
+
+omit [DecidableEq n] [Fintype n] in
+private lemma group_sum (A : ι → Mat n) (f : ι → γ) :
+    ∑ y, groupTable A f y = ∑ x, A x := by
+  simp only [groupTable]
+  rw [Finset.sum_comm]
+  simp
+
+theorem grouped_measurement (A : ι → Mat n)
+    (hA : ∀ x, (A x).PosSemidef) (hs : (∑ x, A x).PosDef) (f : ι → γ) :
+    (∀ y, (groupTable (historyTest A) f y).PosSemidef) ∧
+    (∑ y, groupTable (historyTest A) f y) = 1 ∧
+    ∀ y, CFC.sqrt (∑ z, A z) * groupTable (historyTest A) f y *
+       CFC.sqrt (∑ z, A z) = groupTable A f y := by
+  obtain ⟨hp,h1,he⟩ := history_measurement A hA hs
+  refine ⟨group_positive _ hp f,by rw [group_sum,h1],?_⟩
+  intro y
+  rw [groupTable, groupTable, Finset.mul_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  split
+  · exact he i
+  · simp
+
+private lemma weighted_square (R X : Mat n) (hR : R.PosSemidef) (hX : Xᴴ = X) :
+    0 ≤ (R*X*R*X).trace.re := by
+  let B := CFC.sqrt R
+  have hb : Bᴴ = B := (CFC.sqrt_nonneg R).posSemidef.isHermitian.eq
+  have he : B*B = R := sqrt_eq _ hR
+  have h := (Complex.nonneg_iff.mp
+    (posSemidef_conjTranspose_mul_self (B*X*B)).trace_nonneg).1
+  rw [conjTranspose_mul,conjTranspose_mul,hb,hX, trace_mul_comm _ (B*X*B)] at h
+  have eq : B*X*B*(B*(X*B)) = B*X*R*X*B := by
+    rw [← he]
+    simp only [Matrix.mul_assoc]
+  rw [eq,trace_mul_cycle,← Matrix.mul_assoc,← Matrix.mul_assoc,he] at h
+  exact h
+
+private lemma trace_pos_mul (A B : Mat n) (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    0 ≤ (A*B).trace.re := by
+  have h := (Complex.nonneg_iff.mp
+    (hB.conjTranspose_mul_mul_same (CFC.sqrt A)).trace_nonneg).1
+  rw [(CFC.sqrt_nonneg A).posSemidef.isHermitian.eq,
+      trace_mul_cycle, sqrt_eq A hA] at h
+  exact h
+
+private lemma payoff_step (R M T : Mat n) (hR : R.PosSemidef)
+    (hM : M.PosSemidef) (hT : T.PosSemidef) (hm : M ≤ 1) :
+    2 * (R*T*R*M).trace.re ≤ ((R*R)*M).trace.re + (R*T*R*T).trace.re := by
+  have he : (M-T)ᴴ=M-T := by rw [conjTranspose_sub,hM.isHermitian.eq,hT.isHermitian.eq]
+  have h := weighted_square R (M-T) hR he
+  have hat : (R*M*R*T).trace = (R*T*R*M).trace := by
+    rw [Matrix.mul_assoc (R*M), trace_mul_comm (R*M),← Matrix.mul_assoc]
+  simp only [mul_sub,sub_mul,trace_sub,hat,Complex.sub_re] at h
+  have hm' : (1-M).PosSemidef := (sub_nonneg.mpr hm).posSemidef
+  have hr := hM.conjTranspose_mul_mul_same R
+  rw [hR.isHermitian.eq] at hr
+  have h1 := trace_pos_mul _ _ hr hm'
+  rw [mul_sub,mul_one,trace_sub,trace_mul_cycle R M R,Complex.sub_re] at h1
+  linarith
+
+/-- Grouping the same physical measurement by ANY function f of the
+    history has at most twice the error of any measurement for f alone.
+    The input matrices include the prior. Work in a basis of their joint support. -/
+theorem simultaneous_history (A : ι → Mat n)
+    (hA : ∀ x, (A x).PosSemidef) (hs : (∑ x, A x).PosDef) (f : ι → γ)
+    (M : γ → Mat n) (hm : ∀ y, (M y).PosSemidef) (hone : ∑ y, M y = 1) :
+    (∑ x, A x).trace.re - payoff (groupTable A f) (groupTable (historyTest A) f) ≤
+          2*((∑ x, A x).trace.re - payoff (groupTable A f) M) := by
+  let R := CFC.sqrt (∑ x, A x)
+  obtain ⟨hp,_,he⟩ := grouped_measurement A hA hs f
+  have hr : R.PosSemidef := (CFC.sqrt_nonneg _).posSemidef
+  have hsq : R * R = ∑ x, A x := sqrt_eq _ hs.posSemidef
+  have h (y : γ) :
+      2 * (groupTable A f y * M y).trace.re ≤
+        ((∑ x, A x)*M y).trace.re +
+         (groupTable A f y * groupTable (historyTest A) f y).trace.re := by
+    have hmy : M y ≤ 1 :=
+      (Finset.single_le_sum (f := M) (fun j _ => (hm j).nonneg) (mem_univ y)).trans_eq hone
+    have hh := payoff_step _ _ _ hr (hm y) (hp y) hmy
+    have hh' : R * groupTable (historyTest A) f y * R = groupTable A f y := he y
+    rw [hsq,hh'] at hh
+    exact hh
+  have he' := Finset.sum_le_sum (s := Finset.univ) (fun y _ => h y)
+  have trm : (∑ y, ((∑ x, A x)*M y).trace.re) = (∑ x, A x).trace.re := by
+    rw [← Complex.re_sum,← Matrix.trace_sum,← Finset.mul_sum,hone,mul_one]
+  rw [Finset.sum_add_distrib,← Finset.mul_sum,trm] at he'
+  unfold payoff
+  linarith only [he']
+#print axioms Extensions.ObservationSequence.history_measurement
+#print axioms Extensions.ObservationSequence.grouped_measurement
+#print axioms Extensions.ObservationSequence.simultaneous_history
+
+#print axioms Extensions.ObservationSequence.ordered_union
 #print axioms Extensions.ObservationSequence.disturbance
 #print axioms Extensions.ObservationSequence.branches_apply
 #print axioms Extensions.ObservationSequence.sum_identity
