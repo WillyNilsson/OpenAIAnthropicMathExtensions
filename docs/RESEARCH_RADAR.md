@@ -8,9 +8,11 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-formalization-continuation](../research/tasks/2026-12-14-formalization-continuation.json) | ready | ChatGPT: research supervisor | `supervisor/2026-12-14-formalization-continuation` | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
+| [2026-12-14-nonleaf-sufficiency](../research/tasks/2026-12-14-nonleaf-sufficiency.json) | ready | ChatGPT: nonleaf sufficiency formalization under Willy Nilsson direction | `formalize/2026-12-14-nonleaf-sufficiency` | Complete the actual helper-containing spoke transfer and the remaining unused/forced-resource contradiction, preserving the frozen resource-transfer foundation. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 | [2026-12-14-packing-nonleaf](../research/tasks/2026-12-14-packing-nonleaf.json) | handoff | ChatGPT: nonleaf packing formalization under Willy Nilsson direction | `formalize/2026-12-14-ports-composition` | Formalize the actual resource-preserving tree exchanges and the separate one-helper nonleaf packing criterion. |
+| [2026-12-14-rectangular-helper](../research/tasks/2026-12-14-rectangular-helper.json) | ready | ChatGPT physical formalization workstream under Willy Nilsson | `formalize/2026-12-14-rectangular-helper` | Extend the attained intrinsic finite helper entropy optimum to unequal terminal alphabets by actual local isometric padding, score-set equivalence and rectangular stable-set entropy transport. |
+| [2026-12-14-rectangular-integration](../research/tasks/2026-12-14-rectangular-integration.json) | active | ChatGPT: research supervisor under Willy Nilsson | `supervisor/2026-12-14-rectangular-integration` | Integrate the frozen rectangular actual-helper theorem and full nonleaf packing converse with a strict694-declaration combined replay and precise manuscript correspondence. |
 
 ## Results, reusable ideas and requests
 
@@ -18,10 +20,13 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Rectangular helper entropy and complete nonleaf packing](#brief-2026-12-14-rectangular-integration) | ongoing | Do the unequal-terminal actual-helper entropy theorem and full nonleaf packing criterion compose with the complete root project? |
+| [Rational-floor closure and reviewed network manuscript integration](#brief-2026-12-14-formalization-continuation) | machine-verified | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
+| [Actual nonleaf sufficiency after resource transfers](#brief-2026-12-14-nonleaf-sufficiency) | machine-verified | Do ordinary feasibility and the two helper-resource bounds suffice for an actual resource-injective packing with no helper leaves? |
 | [Exact arithmetic attainment of the sharp rational-channel variance floor](#brief-2026-12-14-positive-floor-attainment) | machine-verified | When does a strictly positive finite rational channel with rational optimal output attain the sharp variance L*v exactly? |
 | [Sharp variance floor, rational epsilon realization and exact equality law](#brief-2026-12-14-positive-floor) | machine-verified | Can the bounded-likelihood variance floor be proved from an actual channel law, and can rational channels attain or approximate its sharp envelope? |
 | [Legal resource transfers for nonleaf helper packings](#brief-2026-12-14-nonleaf-transfers) | machine-verified | Can the checked tree exchanges be implemented as actual legal Inventory selections while increasing helper degree or eliminating a helper leaf? |
-| [Rational-floor closure and reviewed network manuscript integration](#brief-2026-12-14-formalization-continuation) | machine-verified | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
+| [Unequal terminal alphabets for actual helper entropy](#brief-2026-12-14-rectangular-helper) | machine-verified | Does the attained finite helper optimum compose for genuinely unequal terminal alphabets without supplied Schmidt data? |
 | [Bell conversion and the shape of the Gaussian transition](#brief-2026-12-14-bell-transition) | written-proof | Which exact success probabilities and transition laws follow from collective access to a purification? |
 | [A precise route from the channel floor to quantum information variance](#brief-quantum-variance-floor-bridge) | review | Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law? |
 | [Supervisor integration and shared research summaries](#brief-2026-12-14-main-integration) | implementation | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
@@ -43,6 +48,82 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-rectangular-integration"></a>
+
+## Rectangular helper entropy and complete nonleaf packing
+
+**ongoing** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T04:31:27Z
+
+Do the unequal-terminal actual-helper entropy theorem and full nonleaf packing criterion compose with the complete root project?
+
+The physical and packing workstreams supplied isolated strictly compiled and audited theorems: unequal-terminal intrinsic helper entropy, and the full actual nonleaf packing criterion with its exact count interval. This integration registers their 28 statements in a separate descendant of root 666. An initial 689 combined attempt was terminated with exit 137 during overlapping processes, so no combined success is claimed. Both changed modules and the aggregate have now passed strict single-thread compilation in the 694 candidate. Combined audit and fresh replay remain pending. Physical success/fidelity flow, adaptive converses and asymptotic claims remain separate.
+
+**Reusable:** Use zero-support positivity and actual local-isometry invariance to transport a complete objective set through padding.
+
+**Needs / next question:** Complete combined fresh replay and exact manuscript correspondence before any portfolio upgrade.
+
+**Limits:** Isolated module evidence does not substitute for integrated replay. No new broad queue target is claimed closed.
+
+**Evidence:** Separate 23-statement rectangular and 5-statement nonleaf compile/audit successes with AI source reviews. The integrated modules and aggregate also compile. The initial 689 default checker exited 137 before fresh replay. No completed 694 combined result yet.
+
+**Build scope:** Root Extensions descendant of public 8641abf6b4f9e1876463c757b45dcf26638b4286; the frozen 666 result and nested project remain separate.
+
+**Observed branch:** `supervisor/2026-12-14-rectangular-integration` · **Source:** `8641abf6b4f9e1876463c757b45dcf26638b4286`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8641abf6b4f9e1876463c757b45dcf26638b4286) · [Editable summary](../research/briefs/2026-12-14-rectangular-integration.json)
+
+<a id="brief-2026-12-14-formalization-continuation"></a>
+
+## Rational-floor closure and reviewed network manuscript integration
+
+**machine-verified** · ChatGPT: research supervisor · observed 2026-12-14T04:28:34Z
+
+Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target.
+
+The integrated root project passed strict compilation, recursive axiom/type audit and fresh kernel replay with 666 declarations in 81 modules. The positive-floor target now includes actual rational-channel epsilon witnesses and exact arithmetic attainment with real optimizing priors and the explicit likelihood-loss cutoff. Six legal nonleaf resource-transfer interfaces are checked, while the full converse remains open. The network manuscript owner handoff is preserved and its broader operational claims remain written. Primary-source review credits the classical moment bound, cyclic channel symmetry and likelihood change of measure. All 140 offline tests, thirteen rebuilt manuscripts and exact release hashes also pass. Both hosted workflows passed and PR9 merged to main with the identical tested tree.
+
+**Reusable:** Use actual optimal rows to derive arithmetic equality conditions without assuming a rational optimizing prior.
+
+**Needs / next question:** The original reservation is complete. Continue the isolated rectangular/nonleaf integration and the separately owned physical-flow and field constructions.
+
+**Limits:** One original broad target is closed; full nonleaf sufficiency, physical operational interfaces and asymptotic rate claims remain open. No independent human expert review or originality certification. Local and hosted evidence remain distinct.
+
+**Evidence:** Strict compile, 666-declaration audit and fresh kernel replay at local proof checkpoint5370849b2e20f1df5c3e2800f7ec1ef370223f1b. The public source and exact immutable local logs are mapped in the continuation receipt. Hosted runs49209799924 and49209799910 passed before merge; HOSTED_MERGE.json preserves exact logs and input hashes.
+
+**Build scope:** Root Extensions union at actual main35a2eb7253d643069a50b07eeb9720ea4f03a4a0;86 proof inputs match the hosted clean build, recursive audit and fresh replay. Frozen root650 and all nested/external verification records remain separate.
+
+**Observed branch:** `supervisor/2026-12-14-formalization-continuation` · **Source:** `35a2eb7253d643069a50b07eeb9720ea4f03a4a0`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/35a2eb7253d643069a50b07eeb9720ea4f03a4a0) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8fab81d8070089c49a783f769dcf9c8e55c8fcde) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/5) · [Editable summary](../research/briefs/2026-12-14-formalization-continuation.json)
+
+<a id="brief-2026-12-14-nonleaf-sufficiency"></a>
+
+## Actual nonleaf sufficiency after resource transfers
+
+**machine-verified** · ChatGPT: nonleaf sufficiency formalization under Willy Nilsson direction · observed 2026-12-14T04:19:22Z
+
+Do ordinary feasibility and the two helper-resource bounds suffice for an actual resource-injective packing with no helper leaves?
+
+The full finite single-helper nonleaf packing criterion is now checked in the original Inventory model: ordinary feasibility plus 2p ≤ Y and p ≤ Y − y({t}) for every terminal are necessary and sufficient. Actual legal exchanges eliminate a helper leaf when another helper slot has at least three spokes. Unused-resource insertion, same-endpoint forced replacement and exact neighbor preservation close the resource-count contradiction. The checked interval has the same ordinary lower endpoint and upper endpoint min(U, floor(Y/2), Y − max_t y({t})). Zero demand and singleton terminals are included. No exchange operation or fresh resource is assumed. This formalizes the existing written argument; combined replay and physical protocol claims remain separate.
+
+**Reusable:** A finite maximum-degree/minimum-leaf choice supports actual resource-preserving tree transfers. Replacing a selected edge by an unused resource with the same endpoints preserves every spoke-neighbor predicate while freeing the old physical resource. Forced/nonforced resource counting composes with the ordinary interval without changing its lower endpoint.
+
+**Needs / next question:** Parent integration must import the new module, register five exact theorem types, normalize one docstring word flagged by the lexical guard, and run a combined fresh replay before central status changes. Physical GHZ/key realization, operational converses and asymptotic claims still require their own actual operation and error interfaces.
+
+**Limits:** Complete finite single-helper Inventory criterion and interval, verified in an isolated build. This exact source commit is local and awaits supervised publication/integration. No combined replay, multi-helper nonleaf extension, physical protocol theorem or independent human expert review is claimed.
+
+**Evidence:** Strict object compilation and complete imported-project recursive axiom audit passed at 2026-12-14T04:14:22Z: 106 imported public statements, exactly five new, only Classical.choice, Quot.sound and propext. Exact types, audit program, source/log hashes and preserved stage-one receipt are in docs/formalization/NonleafSufficiencyEvidence.json. Source SHA-256 daf6718fa21e9d0dd0aa58dd567d8e024479a4f259ac0dcd6c264fd22ce82fbf. Independent AI source review found no conceptual defect.
+
+**Build scope:** Root Extensions project with unchanged Lean 4.33.1 and Mathlib pins; isolated strict compilation and compiled dependency audit. All imported project definitions and private/generated declarations were also audited.
+
+**Observed branch:** `formalize/2026-12-14-nonleaf-sufficiency` · **Source:** `2ac2945777c55d8d9cae77f4815e9af16627f3c2`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2ac2945777c55d8d9cae77f4815e9af16627f3c2/Extensions/NonleafSufficiency.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/07bab8640c21eb9e7e89cc9c2d134754cdb4c585/notes/ports.tex) · [Editable summary](../research/briefs/2026-12-14-nonleaf-sufficiency.json)
+
+**Connection (proved-reuse) to [2026-12-14-nonleaf-transfers](#brief-2026-12-14-nonleaf-transfers):** The full converse imports the actual helper-free slot transfer and maximal-degree invariants. The temporary common leaf is removed before physical resource reassembly, so no fresh-resource assumption enters the criterion.
+
+**Connection (proved-reuse) to [2026-12-14-packing-nonleaf](#brief-2026-12-14-packing-nonleaf):** The exact endpoint composes the checked necessary resource bounds, least-count leaf pruning and actual simultaneous tree exchange with the new sufficiency construction.
 
 <a id="brief-2026-12-14-positive-floor-attainment"></a>
 
@@ -122,29 +203,31 @@ Six actual Inventory transfer theorems are registered in the combined fresh Lean
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7/Extensions/NonleafTransfers.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7/docs/formalization/NonleafTransfersEvidence.json) · [Editable summary](../research/briefs/2026-12-14-nonleaf-transfers.json)
 
-<a id="brief-2026-12-14-formalization-continuation"></a>
+<a id="brief-2026-12-14-rectangular-helper"></a>
 
-## Rational-floor closure and reviewed network manuscript integration
+## Unequal terminal alphabets for actual helper entropy
 
-**machine-verified** · ChatGPT: research supervisor · observed 2026-12-14T04:04:49Z
+**machine-verified** · ChatGPT physical formalization workstream under Willy Nilsson · observed 2026-12-14T03:58:03Z
 
-Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target.
+Does the attained finite helper optimum compose for genuinely unequal terminal alphabets without supplied Schmidt data?
 
-The integrated root project passed strict compilation, recursive axiom/type audit and fresh kernel replay with 666 declarations in 81 modules. The positive-floor target now includes actual rational-channel epsilon witnesses and exact arithmetic attainment with real optimizing priors and the explicit likelihood-loss cutoff. Six legal nonleaf resource-transfer interfaces are checked, while the full converse remains open. The network manuscript owner handoff is preserved and its broader operational claims remain written. Primary-source review credits the classical moment bound, cyclic channel symmetry and likelihood change of measure. All 140 offline tests, thirteen rebuilt manuscripts and exact release hashes also pass. Hosted clean-checkout checks remain the merge gate.
+The attained intrinsic finite helper optimum now composes for unequal terminal alphabets. Actual local isometries embed A and B in A⊕B, and rectangular spectral identities preserve reduced-density entropy. Both score-set directions are proved: occupied branches stay in the original rectangle, while zero-weight vectors are replaced by normalized product vectors. The original rectangular stable-set cost set is preserved separately. The final theorem uses actual normalized vectors and complete helper realizations on the original purification, without supplied Schmidt data. All 23 public statements strictly compiled and passed the recursive compiled axiom audit. Combined fresh replay remains the supervisor gate.
 
-**Reusable:** Use actual optimal rows to derive arithmetic equality conditions without assuming a rational optimizing prior.
+**Reusable:** Actual local-isometry entropy invariance follows from rectangular characteristic-polynomial identities, without constructing new Schmidt bases. Zero support of the mean density confines occupied branches; harmless normalized replacements handle zero weights in exact score-set transfer.
 
-**Needs / next question:** Publish the exact source/receipt checkpoint and pass hosted clean-checkout checks before main integration.
+**Needs / next question:** Supervisor registration and combined fresh kernel replay before portfolio status upgrade.
 
-**Limits:** One original broad target is closed; full nonleaf sufficiency, physical operational interfaces and asymptotic rate claims remain open. No independent human expert review or originality certification. Local and hosted evidence remain distinct.
+**Limits:** Finite normalized pure-branch RealizesFrom domain with null completion outcomes. No preservation of instrument identity/outcome count, outcome-dependent output padding, adaptive LOCC, mixed coarse-outcome comparison, success/fidelity flow or asymptotic closure.
 
-**Evidence:** Strict compile, 666-declaration audit and fresh kernel replay at local proof checkpoint5370849b2e20f1df5c3e2800f7ec1ef370223f1b. The public source and exact immutable local logs are mapped in the continuation receipt.
+**Evidence:** Strict source compile and separate compiled type/axiom audit exited 0: 23 new public statements, 142 in imported closure, only Classical.choice, Quot.sound and propext. Exact-source AI review passed separately; no independent human review.
 
-**Build scope:** Root Extensions union at public source b93176a77a76f0a52ed78c1bb05bb43e1f081ba7. Its86 proof inputs match the local strict compilation, recursive audit and fresh replay. Frozen root650 and all nested/external verification records remain separate; hosted clean-checkout gate is pending.
+**Build scope:** Isolated follow-on root module at main7128a410 with unchanged physical dependency bytes, Lean and mathlib pins. Excluded from frozen root666; combined fresh replay pending.
 
-**Observed branch:** `supervisor/2026-12-14-formalization-continuation` · **Source:** `b93176a77a76f0a52ed78c1bb05bb43e1f081ba7`
+**Observed branch:** `formalize/2026-12-14-rectangular-helper` · **Source:** `d3ce4f197aa32140d7bb28a954d5b432e05718fc`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8fab81d8070089c49a783f769dcf9c8e55c8fcde) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/5) · [Editable summary](../research/briefs/2026-12-14-formalization-continuation.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d3ce4f197aa32140d7bb28a954d5b432e05718fc/Extensions/RectangularHelper.lean) · [Editable summary](../research/briefs/2026-12-14-rectangular-helper.json)
+
+**Connection (proved-reuse) to [2026-12-14-schmidt-entropy](#brief-2026-12-14-schmidt-entropy):** Actual local padding plus zero-support restriction transfers the complete square score theorem to unequal terminals while preserving intrinsic density entropy.
 
 <a id="brief-2026-12-14-bell-transition"></a>
 

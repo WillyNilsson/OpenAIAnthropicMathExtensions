@@ -339,7 +339,6 @@ This is the complete current non-Lean claim list, including conditional results.
 - `ghz-loss` (written): Publicly known finite integer capacities and a rounded-down target rate. Allows dependence among links within each use.
 - `price` (written): Nonnegative linear costs and up to two fixed optional vertices. Success-weighted overlap uses a complete instrument.
 - `two-edge` (partial): The translation from an ordinary multigraph to its two-port inventory is written. The packing equivalence for arbitrary resource lists is checked in Lean.
-- `nonleaf` (written): The lower endpoint is unchanged and the two extra upper tests are sufficient by a spoke exchange argument for arbitrary port sets.
 - `coding-example` (written): The combination network attains the cut value by coding in both models, although its fractional packing falls short.
 
 ### Packing trees when each resource offers a choice of pairs
@@ -347,7 +346,6 @@ This is the complete current non-Lean claim list, including conditional results.
 - `cuts` (written): An explicit closure network uses at most n−1 minimum cuts for a prescribed pair. A strictly decreasing penalty gives quadratic cut counts for the interval and the largest demand.
 - `fixed-optional` (written): An orientation formulation and the prescribed-slot criterion reduce the decision problem to mixed-integer feasibility with one integer count per admissible vertex set.
 - `rado` (written): A separate induction on incidence vectors using quotient spaces. The Lean proof uses the deletion argument instead.
-- `nonleaf` (written): The lower endpoint is unchanged and the two extra upper tests are sufficient by a spoke exchange argument for arbitrary port sets.
 - `three-gap` (written): A four-terminal example has ordinary value two and fractional tree value nine fifths, as in the earlier secret-key literature.
 
 ### Rank with unrestricted divisible errors

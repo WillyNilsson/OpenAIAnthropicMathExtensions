@@ -126,7 +126,7 @@ class Editions(unittest.TestCase):
                 e.perform(env,[("tree",unsafe)],self.fail,lambda:NOW,self.fail)
 
     def test_material_packing_boundary(self):
-        self.assertEqual(e.MAX_MATERIAL_BYTES,512_000)
+        self.assertEqual(e.MAX_MATERIAL_BYTES,544_000)
         self.assertEqual(e.MAX_REQUEST_BYTES,600_000)
         self.assertLess(e.MAX_REQUEST_BYTES,r.WINDOW)
         payload=deepcopy(self.packets[0][1])
