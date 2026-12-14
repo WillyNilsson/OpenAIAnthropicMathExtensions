@@ -7990,8 +7990,14 @@ function. Thus $T$ is positive with $\tau_H(T)=1$.
 Schur--Weyl duality and the contraction lift of
 Section~\ref{stat} bound the physical trace norm by the regular
 one. Conversely the sign in the corner maps to a physical
-contraction attaining the regular pairing. This proves equality
-even if some blocks are absent in the physical representation.
+contraction attaining the regular pairing. In this particular
+example even the full compressed algebra acts faithfully. The
+distinct permutations of
+$e_1^{\otimes m_1}\otimes\cdots\otimes e_s^{\otimes m_s}$
+are orthogonal vectors indexed by $G/H$, since $s\le D$.
+Their span realizes $\C[G]e$, and an element of $e\C[G]e$
+acting as zero there annihilates $e$, hence is zero. This
+also explains directly why $n>D$ poses no issue.
 
 \begin{proof}[Upper bound by counting moved positions]
 The elements $\pi e$ for left cosets $\pi H$ are orthonormal
@@ -8028,6 +8034,20 @@ at most $(2/D)^a a!\binom na\le(2n/D)^a$. The term $a=0$
 cancels against $e$ and $a=1$ is impossible. For $n\le D/4$
 Cauchy--Schwarz in the corner gives $\Delta=O(n/D)$.
 Larger $n$ are covered by distance at most one.
+
+Here is the form of the counting step checked in Lean. For a
+permutation $\pi$ let $l(\pi)$ count $h\in H$ such that $h\pi$
+fixes every position sent inside its own group by $\pi$. On
+each group $i$, the values on the $m_i-r_i$ images of such
+positions are forced, leaving $r_i!$ bijections. Thus
+$l(\pi)=\prod_i r_i!$. Summing this weight over permutations
+with $a$ crossings counts the permutations fixing every
+noncrossing position, with a factor $|H|$ by the change of
+variable $\pi\mapsto h\pi$. Their supports have size $a$, so
+there are at most $\binom na a!\le n^a$ of them. The theorem
+\texttt{column\_norm} combines this count with the matrix norm
+estimate \eqref{finitegroup}. Its coefficient hypothesis
+is supplied here by \eqref{cosetmass} with $z=2/D$.
 
 To remove the largest group, reveal its actual vector in both
 experiments. Its law is identical and the supplied copies can
@@ -8174,8 +8194,10 @@ In the fourth power of the star of transpositions centered at
 $j$, four distinct other symbols give a forbidden tree. Three
 distinct other symbols give a nonidentity product, since a
 connected identity on four vertices would need six edges.
-They cost $O(n^2M)$ choices, as two other symbols must be in
-the same group and none is in the group of $j$. At most two
+These are three different physical positions. None belongs to
+the group of $j$, so membership of the product in $H$ forces
+two of them to belong to the same group. This costs $O(n^2M)$
+choices. At most two
 other symbols cost $O(n^2)$. This proves
 $\sum_j\varphi(z_j^4)=O(n^3 M+M^2n^2)=o(n^4)$, hence
 $\max_j|z_j|/n\to0$ in probability.
@@ -8507,6 +8529,692 @@ bound is within a fixed factor of \eqref{phaseformula}. This
 completes the proof.
 \end{proof}
 
+\subsection{When can the decision become nearly perfect?}\label{overlaplimits}
+
+The order estimate in Theorem~\ref{columnlaw} does not resolve
+distances close to one. The following comparison, proposed by
+Astra, handles all multiplicities. It also distinguishes two very
+different ways in which the remaining overlap can vanish.
+
+\begin{theorem}\label{vanishing}
+Write $\alpha=d_*/D$. There are absolute constants $C_1,C_2$
+such that whenever $\alpha>0$,
+\[
+  \exp(-C_1(\alpha+\alpha^2))\le 1-\Delta
+            \le C_2\frac{\log(\mathrm e+\alpha)}{\alpha}.
+\]
+Thus $\Delta$ tends to one if and only if $\alpha\to\infty$.
+Along some sequences the overlap is $\exp(-\Theta(\alpha^2))$.
+For two equal groups of size $m$ and $D\ge2$,
+\begin{equation}\label{tworem}
+     1-\Delta\ \sim\ \frac{D-1}{m}\log\frac{m}{D-1}
+                           \qquad(m/D\to\infty).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Lower bound on the overlap]
+Use the joint spectral law in Theorem~\ref{columnprofile}. Its
+contents $x_j$ come from a diagram of at most $s\le D$ rows,
+so $D+x_j>0$. Put $h(x)=-\log(1+x/D)$, and for $a\ge0$ use
+the remainder $r(x,a)=h(x)-h(a)-h'(a)(x-a)$. For $x\ge-D/2$,
+$0\le r(x,a)\le2(x-a)^2/D^2$. Below $-D/2$,
+$r(x,a)\le h(x)+(x-a)^2/D^2$ since $\log(1+a/D)\le a/D$
+and $a/D\le(a/D+1/2)^2$.
+
+In any column the sum of $h(x)$ over negative contents is at
+most $\sum_{\ell=1}^D\log(D/\ell)\le D$. A column reaching
+below $-D/2$ contains at least $D/4$ boxes with content at most
+$-D/4$, so $\sum (x_j-a_j)^2/D^2$ on that column is at least
+$D/64$. Hence the remainders sum to at most an absolute multiple
+of the sum of squared normalized increments on the entire diagram.
+Taking expectations, the linear terms vanish and
+$\E[-\log T]\le C N/D^2$. Since $(\log T)_+\le(T-1)_+$
+and $\E(T-1)_+=\Delta$, Jensen gives
+\[
+ 1-\Delta=\E\min(1,T)\ge
+       \exp\big(-\E(-\log T)_+\big)
+       \ge\exp\big(-C((n/D)^2+n/D)\big).
+\]
+
+Reveal the largest vector again. The independent alternative
+assigns mass
+\[
+        p_0=\prod_{i\ne i_{\max}}\frac{D-1}{D-1+m_i}
+                         \ge\exp(-d_* /(D-1))
+\]
+to all other groups lying in its perpendicular subspace, and its
+normalized restriction is the product of the independent symmetric
+averages there. This is a block decomposition, since each independent
+density is scalar on its symmetric subspace. The orthogonal alternative
+is supported on the indicated block. The sum of the two testing
+errors is therefore at least $p_0$ times the minimum such sum for
+the complement experiment. Apply the last estimate at total $d_*$
+and dimension $D-1$. Forgetting the revealed vector can only increase
+the overlap.
+\end{proof}
+
+\begin{proof}[Upper bound on the overlap]
+Use the physical measurement of $A$, the sum of all cross-group
+swaps. Write $W=N/D$, so $n\alpha/2\le W\le n\alpha$ by the
+definition of $N$. Under orthogonal columns, for every even $r$
+the same no-tree argument gives
+\[
+             \E A^r\le
+       \sum_{v=1}^{\min(n,r)}\binom nv v^{2r}\le (C n r)^r .
+\]
+For $r\le n$ each summand is at most
+$\mathrm e^r n^v r^{2r-v}\le(\mathrm e n r)^r$.
+For $r>n$ bound the sum by $2^n n^{2r}$.
+Choose an even order of size $\log(\mathrm e+\alpha)$, so that
+$\Pr(A>L)\le(\mathrm e+\alpha)^{-2}$ for
+$L=C' n\log(\mathrm e+\alpha)$ with a large enough constant.
+
+In the independent experiment, condition on the actual vectors
+$v_i$. The conditional mean and variance obey
+\[
+    X=\sum_{i<j}m_i m_j|\langle v_i,v_j\rangle|^2,\qquad
+                  \operatorname{Var}(A\mid v)\le N+4nX.
+\]
+Disjoint swaps factor. For two sharing a position the product
+expectation in absolute value is at most the geometric mean of
+the corresponding squared overlaps, by the three-cycle formula.
+Their covariance is bounded by the sum of those overlaps.
+Each swap meets at most $2n$ others.
+
+For every $x>0$, $\Pr(X\le x)\le4x/W$. On that event at least
+half the weight $N$ lies on pairs with squared overlap at most
+$2x/N$. For a Haar pair the probability of squared overlap at
+most $z$ is at most $(D-1)z$ by the beta law. Apply Markov to
+the weight of such pairs. If $W>2L$, split at $X=2L$. Above
+this point Chebyshev gives conditional failure probability at
+most $4(N+4nX)/X^2$. Sum over dyadic intervals from $2L$ to
+$W$ using the small-value bound, then use $X\ge W$ on the tail.
+This gives
+\[
+    \Pr(A\le L)\le C''\left(\frac{L}{W}+\frac{N}{WL}
+                       +\frac nW(1+\log(W/L))\right).
+\]
+Since $N\le n^2/2$, the two error bounds imply the claimed
+estimate. If $W\le2L$, then $\alpha\le4C'\log(\mathrm e+\alpha)$,
+so enlarging the constant suffices.
+\end{proof}
+
+\begin{proof}[The two extremes]
+At each fixed integer $t$, use $s=D$ groups of size $t$ in
+Theorem~\ref{columnprofile}. The limiting overlap is
+$2\Phi(-t/(2\sqrt2))$. For each successive $t$ choose $D$ large
+enough for relative error at most $1/t$. Then $\alpha\sim t$ and
+the Gaussian tail gives the stated quadratic exponential behavior.
+
+For equal groups of size $m$ the shapes are $(m+j,m-j)$ with
+$0\le j\le m$, each of multiplicity one. Put
+\[
+  R_j=\binom{2m}{m-j}\Big/\binom{2m}{m},
+      \qquad w_j=R_j-R_{j+1}=\frac{2j+1}{m+j+1}R_j
+\]
+with $R_{m+1}=0$. The likelihood increases with $j$ and equals
+\[
+    t_j=\frac{D-1}{D+m-1}
+           \prod_{a=1}^j\frac{m+D+a-1}{m+D-a-1}.
+\]
+Set $z=\log(m/(D-1))\to\infty$. Uniformly for $0\le j\le2\sqrt{mz}$,
+\[
+      \log R_j=-j^2/m+o(1),\qquad
+      \log t_j=-z+j^2/m+o(1).
+\]
+Indeed expand the logs of the factors in
+$R_j=\prod_{a=1}^j(m-a+1)/(m+a)$ and of those in $t_j$.
+The quadratic error bound $O(j^3/m^2)$ is $o(1)$ as
+$z\le\log m$, and replacing $m+D-1$ by $m$ in the quadratic
+scale costs $O(zD/m)=o(1)$. For the last $j_*$ with $t_{j_*}\le1$
+we consequently have $j_*^2/m=z+o(1)$, since the mesh in
+$j^2/m$ vanishes there. Therefore
+\[
+     1-\Delta=\sum_{j=0}^{j_*} w_j t_j+R_{j_*+1}
+                   \sim z\exp(-z).
+\]
+Indeed $R_j t_j=(1+o(1))\exp(-z)$ throughout the sum,
+$\sum_{j\le j_*}(2j+1)/(m+j+1)\sim z$, and the tail is only
+$(1+o(1))\exp(-z)$. This proves \eqref{tworem}.
+\end{proof}
+
+\subsection{The limiting experiment for arbitrary groups}\label{arbitrarycolumns}
+
+The total supply outside the largest group determines the order
+of the distance. It cannot determine the limiting success
+probability, even if we also fix the total supply and the
+dimension. We give a rule for calculating that probability.
+In the limit the contributions of pairs of large groups become
+independent. Groups individually too small to appear in the list
+leave two further terms, one Poisson and one Gaussian.
+
+For a positive scale $R\to\infty$ suppose $n/R\to b<\infty$.
+Order the $m_i$ decreasingly, extend by zeros, and suppose
+\[
+           m_i/R\to b_i\quad(i\ge1),\qquad
+           b_0=b-\sum_{i\ge1} b_i .
+\]
+One can always pass to such a subsequence when $n/R$ stays bounded.
+Write $F$ for a real function with $F(0)=0$ and two continuous
+derivatives on a neighborhood of $[0,b]$. For the moment take
+$F$ defined also at every argument used below. Construct a real
+variable $Y_F$ by adding the following independent terms.
+
+\begin{itemize}
+\item For every $i<j$ with $x=b_i\ge y=b_j>0$, include
+\begin{equation}\label{pairterm}
+   -F(y)+
+    \begin{cases}
+     (F(x)-F(y))\,G,&x>y,\\
+     xF'(x)\,E,&x=y.
+    \end{cases}
+\end{equation}
+Here $\Pr(G\ge h)=(y/x)^h$ for integers $h\ge0$, with $G$
+a nonnegative integer, and $E$ has the exponential law of mean one.
+\item For every $x=b_i>0$ include
+\begin{equation}\label{poispart}
+              -b_0 F'(0)+F(x)\,P,\qquad
+              P\sim\operatorname{Poisson}(b_0/x).
+\end{equation}
+\item Include a Gaussian of mean $b_0^2 F''(0)/4$ and variance
+$b_0^2 F'(0)^2/2$, allowing variance zero.
+\end{itemize}
+Each line uses fresh variables, also for ties. Terms are summed
+as written, keeping the deterministic subtraction inside each
+term. The series converges in mean square.
+
+\begin{theorem}[Pair contributions to the likelihood]\label{pairlimit}
+Draw a diagram $\lambda$ with the weights $w_\lambda$ of
+Section~\ref{reset} and write $c(u)$ for the content of a box.
+Then
+\begin{equation}\label{generalF}
+ S_F=\sum_{u\in\lambda}F(c(u)/R)
+                -\sum_i\sum_{j=0}^{m_i-1} F(j/R)
+                  \ \Rightarrow\ Y_F .
+\end{equation}
+In particular take $R=D$ and $F(t)=\log(1+t)$. Then $S_F=\log T$
+in spectral law, so
+\[
+            \Delta\longrightarrow \E(1-\exp Y_F)_+ .
+\]
+For prior probability $p$ of orthogonal columns, the minimum
+probability of error tends to $\E\min(p,(1-p)\exp Y_F)$.
+\end{theorem}
+
+The last assertion follows by the same pairing as
+\eqref{cornerlaw}, now with $p e-(1-p)T$, and bounded continuous
+convergence. The shape calculation is the fixed-content version
+of an experiment with random words. The Robinson--Schensted--Knuth
+correspondence counts $f^\lambda K_{\lambda,m}$ words of the
+given content and shape \cite{sagan}. Compare the random-word
+limits of Kuperberg \cite{kuperberg} and the growing rows in
+Bufetov \cite{bufetov}. Here the content is prescribed, including
+possible ties and an unbounded alphabet. It is the entire sum of
+a smooth function of box contents after a deterministic
+subtraction that we need.
+
+\paragraph{Equal totals, unequal success.}
+Take $D\to\infty$, $n=2D$, $M=D$. For two groups of size $D$
+the log likelihood tends to $-\log2+E/2$. Integrating gives
+$\Delta\to1/4$. Instead keep one group of size $D$ and distribute
+the remaining $D$ among $D-1$ groups as evenly as possible.
+Now the log likelihood tends to
+\[
+        -1+(\log 2)\operatorname{Poisson}(1)
+                            +\mathcal N(-1/4,1/2)
+\]
+with independent summands. The Gaussian factor after exponentiation
+has mean one. Jensen conditional on the Poisson variable gives
+a limiting distance at least
+$2/\mathrm e-3/\mathrm e^2>1/4$, by summing the contributions of
+zero and one. This comparison fixes $D,n,M$ simultaneously at
+each finite stage.
+
+\begin{proof}[Proof of Theorem~\ref{pairlimit}, first step]
+We first prove the assertion for polynomials. Write
+$F(t)=\sum_{k\ge1}f_k t^k$. For each positive integer $r$ we
+will show there is a symmetric polynomial $B_r(x,y)$ divisible
+by $xy$ such that
+\begin{equation}\label{paircumulant}
+  \kappa_r(S_F)=\sum_{i<j}B_r(m_i/R,m_j/R)+O_{F,r,b}(1/R).
+\end{equation}
+Here $\kappa_r$ denotes the ordinary cumulant, the coefficient
+of $z^r/r!$ in the logarithm of the moment generating function.
+
+For $J_j$ as in Theorem~\ref{columnprofile}, write $J_j^0$ for
+its part internal to the group of $j$. For any $k$ the element
+$\sum_j J_j^k$ is central by the symmetric polynomial identity
+for Jucys--Murphy elements. Equivalently, the coefficients of
+$\prod_j(1+tJ_j)$ are central by the cycle factorization, so
+Newton's identities give the assertion. Also
+$(J_j^0)^k e=a_j^k e$. In moments under $\varphi$, we can thus
+use
+\[
+          \sum_k f_k R^{-k}\sum_j\big(J_j^k-(J_j^0)^k\big)
+\]
+for $S_F$. Indeed all the full power sums commute with everything
+and the internal terms act as scalars on $e$ on the right.
+The difference for a single $j,k$ is a sum of words of $k$
+transpositions centered at $j$, each containing at least one
+edge between groups.
+
+Expand the $r$th cumulant in ordered lists of $r$ such words.
+For clarity, the coefficient assigned to a list $W_1,\ldots,W_r$
+before its scalar factors is
+\[
+ \sum_{\mathcal P}(-1)^{|\mathcal P|-1}(|\mathcal P|-1)!
+      \prod_{B\in\mathcal P}
+            \varphi\left(\prod_{\ell\in B}^{\longrightarrow}W_\ell\right),
+\]
+where $\mathcal P$ runs over set partitions and each product
+is in the original order. This expression follows directly by
+expanding the scalar cumulant. It vanishes when the support graph
+is disconnected. In fact each word has connected support and
+the indicator of membership in $H$ factors across disjoint
+supports. The polynomial
+$\varphi(\prod_\ell(1+t_\ell W_\ell))$ then factors according to
+the components, and the coefficient of $t_1\cdots t_r$ in its
+formal logarithm is zero.
+
+Write $a$ for the total word length and $v$ for the number of
+distinct symbols in a connected list. In any nonzero summand
+each block of $\mathcal P$ gives a product in $H$. Each connected
+component within a block contains a cross-group edge, hence
+cannot be a tree, as in Theorem~\ref{columnlaw}. Thus $a\ge v$.
+If there is more than one block, at least one symbol is counted
+twice among blocks by connectedness, so $a>v$. For fixed lengths
+the terms with $v<a$ contribute $O(n^{a-1}/R^a)=O(1/R)$ in total.
+
+At $v=a$ only the single block contributes. A connected product
+on $v$ symbols with $v$ transpositions has at least $v-1$ mergers
+of cycles and exactly one split, since $v$ mergers are impossible.
+It has precisely two cycles, counting fixed symbols. Membership
+in $H$ puts each cycle in one group, and the existence of a
+cross-group edge means the groups are different. This is the
+reason that only pairs survive.
+
+For a given pair of groups use the same order of their positions
+as in the whole experiment, numbering groups consecutively.
+Every leading list on these groups occurs in the two-group
+problem with the same coefficient. At length $a$ the count is
+a sum of multiples of
+$\binom{m_i}{h}\binom{m_j}{a-h}$ for $1\le h<a$, by specifying
+the symbols and their relative order. Take the homogeneous part
+of degree $a$ and include the scalar factors. All discarded
+monomials contain both group sizes and have degree at most $a-1$.
+Their sum over pairs, divided by $R^a$, is $O(1/R)$, since
+$\sum_{i<j}m_i^u m_j^v\le n^{u+v}$ for $u,v\ge1$.
+This proves \eqref{paircumulant}. Symmetry follows also from
+interchanging the two sizes in their exact shape law.
+\end{proof}
+
+\begin{proof}[Second step, evaluation of the pair polynomial]
+Take just two groups of sizes $u\ge v$ with $u/R\to x$ and $v/R\to y$,
+where $x>y>0$. Their shapes are $(u+j,v-j)$, with multiplicity one.
+The hook formula gives
+\[
+  \Pr(j\ge h)=\binom{u+v}{v-h}\Big/\binom{u+v}{v}
+             =\prod_{a=1}^h\frac{v-a+1}{u+a}.
+\]
+Thus $j$ tends in law to $G$ of \eqref{pairterm}, with a uniform
+geometric tail. At $j=0$ the difference of the second row's
+content sum and its baseline telescopes to
+$F(-1/R)-F((v-1)/R)$. Each increase by one adds a box in row
+one and removes one from row two, changing the statistic by
+$F((u+j-1)/R)-F((v-j-1)/R)$ at the new $j$.
+The moments therefore converge to those of \eqref{pairterm}.
+This identifies $B_r(x,y)$ with the cumulant of that term.
+Continuity gives the value at $x=y>0$, since $(x-y)G$ tends
+in moments to $xE$ as $y\uparrow x$.
+
+Put $L_r=B_r/(xy)$, using its polynomial extension. At the
+boundary $y=0$, expansion of the geometric law gives
+\[
+ L_r(x,0)=\frac{F(x)^r}{x^2}
+                   -\mathbf1_{\{r=1\}}\frac{F'(0)}x,\qquad
+ L_r(0,0)=
+ \begin{cases}
+     F''(0)/2 & r=1,\\
+     F'(0)^2 & r=2,\\
+     0 & r>2.
+ \end{cases}
+\]
+Indeed for each fixed $r$ the cumulant of $G$ starts with $y/x$
+as $y/x\downarrow0$, by expanding its log generating function.
+
+The measures $\sum_i(m_i/R)\delta_{m_i/R}$ converge weakly to
+$\sum_{i\ge1}b_i\delta_{b_i}+b_0\delta_0$. To see this, keep the
+first $k$ terms and use that every subsequent argument is at
+most $n/(R(k+1))$. Apply this convergence twice to $L_r$ and
+subtract the diagonal terms. The diagonal tail is bounded by
+a constant times $1/(k+1)$ for the same reason. We obtain
+\[
+ \lim\kappa_r(S_F)=
+      \sum_{i<j} B_r(b_i,b_j)
+       +b_0\sum_{i\ge1} b_i L_r(b_i,0)
+       +\tfrac12 b_0^2 L_r(0,0),
+\]
+where the pair sum uses positive indices. These are precisely
+the cumulants of the pair, Poisson and Gaussian terms.
+\end{proof}
+
+\begin{proof}[Third step, convergence and smooth functions]
+On a fixed compact interval, the absolute mean and variance
+of \eqref{pairterm} are bounded by $Cxy$, for a constant depending
+on a bound on the first two derivatives. In fact the mean is
+$-F(y)+y(F(x)-F(y))/(x-y)$ for $x>y$ and the variance is
+$xy((F(x)-F(y))/(x-y))^2$. The corresponding bounds for
+\eqref{poispart} are $Cb_0x$. Thus the series converges in
+mean square. These bounds also give continuity in mean square
+as $F$ varies in the twice continuously differentiable norm,
+using the same random variables.
+
+For completeness the limiting moments determine the law.
+For real $\theta$ near zero the second derivative of the
+log moment generating function of the pair is
+\[
+   (F(x)-F(y))^2\,\frac{z}{(1-z)^2},\qquad
+   z=(y/x)\exp\big(\theta(F(x)-F(y))\big),\quad x>y.
+\]
+Choose the neighborhood so that $z\le\sqrt{y/x}$, using
+$x-y\le x\log(x/y)$. Also $z\le C y/x$, so this derivative is
+bounded by $C'xy$. Ties follow by continuity or the exponential
+formula. For a Poisson term the bound is $C'b_0x$ directly.
+The partial sums consequently have uniformly bounded exponential
+moments in a common neighborhood of zero. This also justifies
+passing each cumulant to the infinite sum. The method of moments
+proves \eqref{generalF} for polynomials.
+
+To pass to $F$, use the joint law of the $J_j$ and write $c_j$
+for their content eigenvalues. All nonnegative arguments lie
+in $[0,n/R]$. With probability tending to one the negative
+arguments lie above $-\epsilon$ for any fixed $\epsilon>0$.
+Indeed a box below this threshold forces a first column with
+at least $\epsilon R/2$ boxes of content at most $-\epsilon R/2$
+up to rounding. This would give
+$\sum_j(c_j-a_j)^2\ge c_\epsilon R^3$, whereas its mean is
+$N=O(R^2)$. Here we use only that the joint eigenvalues enumerate
+the boxes of the diagram and that $a_j\ge0$.
+
+Approximate $F$ on a compact neighborhood of $[0,b]$ by
+polynomials vanishing at zero with error $\eta$ in the first
+two derivatives, by approximating the second derivative and
+integrating twice. For the difference $H$ between the functions
+the linear term of $S_H$ is
+$\sum_j H'(a_j/R)(c_j-a_j)/R$ and has variance at most
+$\eta^2 N/R^2$ by the zero covariances above. On the high
+probability event the absolute remainder is at most
+$\eta\sum_j(c_j-a_j)^2/(2R^2)$. Let $\eta$ tend to zero.
+This proves the conclusion, independently of how the function
+is defined away from that neighborhood. For the log likelihood
+all arguments exceed $-1$ since $s\le D$.
+\end{proof}
+
+\subsection{One exceptionally large group}\label{dominantcolumn}
+
+The case $M/D\to\infty$ can have a nontrivial limit even though
+$n/D$ diverges. We can remove that group with a relative error
+bound. This also resolves a small-distance regime where an
+additive approximation alone would be insufficient.
+
+\begin{proposition}\label{largestknown}
+Let $D\ge2$ and $M\ge d_*>0$. Put
+$p_0=\prod_{i\ne i_{\max}}(D-1)/(D-1+m_i)$.
+Let $T'$ be the spectral likelihood for the remaining groups in
+dimension $D-1$, and put $V=\E(1-p_0 T')_+$. Then
+\[
+     \exp\big(-d_* /(M+1-d_*)\big)V\ \le\ \Delta\ \le\ V,
+     \qquad 0\le V-\Delta\le d_* /(M+1-d_*).
+\]
+\end{proposition}
+
+\begin{proof}
+Revealing the largest vector gives distance $V$ by the block
+decomposition in Theorem~\ref{vanishing}. For a lower bound,
+retain only diagrams of the form $(M,\mu)$ with $|\mu|=d_*$
+in the positive part of \eqref{cornerlaw}. Their multiplicities
+are exactly those for $\mu$ with the remaining groups, since
+the first horizontal strip fills row one and every other strip
+lies below it. Their likelihoods are $p_0 t'_\mu$ by shifting
+contents down one row. The ratio of their weights to the
+remaining weights is, by the first row's hooks,
+\[
+  \frac{f^{(M,\mu)}}{\binom{M+d_*}M f^\mu}
+      =\prod_{j=1}^{\mu_1}
+         \frac{M+1-j}{M+1-j+\mu'_j}
+      \ge \exp\big(-d_* /(M+1-d_*)\big).
+\]
+Here $\mu'_j$ is the height of column $j$ of $\mu$. This gives
+both estimates.
+\end{proof}
+
+If $D\to\infty$, $M/D\to\infty$ and $d_*/D\to b<\infty$,
+apply Theorem~\ref{pairlimit} to the remaining groups with
+$R=D-1$ and $F(t)=\log(1+t)$. With the $b_i$ now referring to
+these groups, the answer is
+\[
+     \lim\Delta=
+       \E\left(1-\exp\left(Y_F-b_0-\sum_{i\ge1}\log(1+b_i)\right)\right)_+ .
+\]
+Indeed $-\log p_0$ tends to the indicated deterministic shift
+by the same measure convergence applied to $\log(1+x)/x$.
+This covers the remaining bounded values of $d_*/D$ by
+subsequences. For $d_*/D\to\infty$ use Theorem~\ref{vanishing}.
+
+\paragraph{First-order resolution at small distance.}
+For $n\to\infty$, $n/D\to0$, use $R=n$ and $F(t)=t$ in
+Theorem~\ref{pairlimit}. In that case $S_F$ has the law of
+$A/n$ and second moment at most $1/2$. Thus the transposition
+estimate in Theorem~\ref{columnlaw} gives
+\[
+                 \frac Dn\Delta\longrightarrow
+                           \tfrac12\E|Y_F|.
+\]
+This is positive when the largest limiting proportion is less
+than one, since the variance of $Y_F$ is then positive.
+If $d_*/M\to0$, $d_*\to\infty$ and $d_*/D\to0$, use $R=d_*$
+on the remaining groups and the same linear function. Then
+\[
+                  \frac{D}{d_*}\Delta\longrightarrow
+                              \E(1-Y_F)_+ .
+\]
+Indeed $p_0=1-d_*/D+o(d_*/D)$, and
+$T'=1+A'/(D-1)+o(d_*/D)$ in the absolute first moment of the
+remainder, where $A'$ is the corresponding cross-group sum.
+The positive part is Lipschitz and the relative error in
+Proposition~\ref{largestknown} tends to zero. This reasoning
+also works with fixed remaining sizes and $M,D\to\infty$,
+using their finite $A'/d_*$ in place of $Y_F$.
+
+\paragraph{Finite checks of the limiting argument.}
+For two groups we compare individual weights and likelihoods
+from hook lengths with a telescoping tail and successive ratios.
+There are 10,320 comparisons in 480 experiments. For 30 more
+experiments the code checks the shifted likelihoods and hook
+ratios for a largest group. Finally take $F(t)=t^k$ and scale
+all multiplicities by an integer $l$. The unscaled content
+cumulant of order $r$ is a polynomial in $l$ of degree at most
+$kr$ by the counting argument, with predicted leading coefficient
+given by \eqref{pairterm}. Finite differences of exact shape
+sums agree in 65 tests with $k,r\le4$ and $kr\le9$. At $l=1$,
+49 of the 65 full cumulants differ from that leading coefficient.
+Thus a literal finite pair decomposition would fail.
+
+\subsection{One joint experiment versus a fresh one for every pair}\label{freshpairs}
+
+There is an operational consequence. For $s\ge2$ groups, consider
+two ways of supplying evidence about the \emph{same single binary
+hypothesis}. The joint experiment uses $n$ copies, as above.
+The second experiment draws a fresh pair for each $i<j$, supplying
+$m_i$ copies of its first vector and $m_j$ of its second. Under
+one hypothesis every pair is orthogonal, under the other the two
+vectors in every pair are independent. Different pairs are drawn
+independently in either case. This uses $(s-1)n$ copies. In
+particular, vectors bearing one index in different pairs are
+separate draws. The second experiment cannot be produced just
+by sorting the registers of the first one.
+
+\begin{theorem}[Equivalence for the binary decision]\label{equivalence}
+As $D\to\infty$, uniformly in $2\le s\le D$ and all positive
+integer multiplicities, each experiment can be converted into
+the other by a channel with trace distance error $o(1)$ on
+both averaged input hypotheses. The channel can measure and
+then prepare a state. It may depend on $D$ and the group sizes,
+and must be the same for the two hypotheses. Furthermore if
+$d_*\to\infty$, the ratio of the two trace distances between
+hypotheses tends to one, even when both distances tend to zero.
+\end{theorem}
+
+This compares access to the averaged states. It makes no claim
+about reproducing the particular latent vectors that were drawn,
+about coherent oracle queries, or about computational efficiency.
+For instance $s=D$ and two copies per group give a distance
+tending to $2\Phi(1/\sqrt2)-1$ with $2D$ supplied registers.
+Fresh comparison of every pair uses $2D(D-1)$ registers for the
+same limiting binary experiment.
+
+\begin{proof}[Comparison of risks]
+Let $\widetilde T$ denote the likelihood under the orthogonal
+hypothesis for the fresh pairs. It is the product of independent
+two-group likelihoods. Suppose first that $n/D$ stays bounded.
+Pass to a subsequence as in Theorem~\ref{pairlimit}. The conclusion
+\eqref{generalF} holds with $S_F$ replaced by a sum of independent
+two-group versions of $S_F$, one for every pair and with the
+same scale $R$. In fact the leading terms in
+\eqref{paircumulant} agree. In the proof, every term of length $a$
+with fewer than $a$ symbols in a two-group cumulant uses both
+groups. Its count summed over pairs is $O(n^{a-1})$, using the
+same bound on monomials as before. Thus even the total discarded
+error is $O(1/R)$. In the smooth approximation step the variances
+and expected squared increments now add by independence, with
+total $\sum_{i<j}m_i m_j=N$ as before. A union bound with this
+total controls the bad event. Consequently $\log\widetilde T$
+and $\log T$ have the same weak limit for $R=D$. All fixed
+prior risks therefore agree up to $o(1)$.
+
+Suppose $d_* /D$ stays bounded but $M/D\to\infty$.
+Under the orthogonal law the shapes $(M,\mu)$ have probability
+$1-o(1)$, by the weight ratio in Proposition~\ref{largestknown}.
+Their likelihoods are $p_0 t'_\mu$, and their unnormalized weights
+differ in total mass by $o(1)$ from those of the remaining
+experiment. In the fresh pairs containing the largest group,
+the event that every two-row displacement $j$ is zero has
+probability at least $1-d_* /(M+1)$. On it their product of
+likelihoods is exactly $p_0$. Apply the bounded-total comparison
+to the other groups, using $D-1$ on the joint side and $D$
+on the fresh side. The normalized sizes have identical limits
+in both dimensions. This proves agreement of risks in this case
+as well, allowing a single remaining group with likelihood one.
+
+Finally if $\alpha=d_* /D\to\infty$, Theorem~\ref{vanishing}
+gives vanishing error for the joint experiment. For the fresh
+pairs sum their separate cross-group swap sums. In the orthogonal
+law the sum has mean zero and variance $N$. In the independent
+law the calculation of Theorem~\ref{vanishing} applies to the
+separate pairs with total conditional mean $X$. It only used the
+marginal distribution of each squared overlap and the fact that
+disjoint swaps factor conditionally. In particular
+$\Pr(X\le x)\le4x/W$ and the conditional variance is at most
+$N+4nX$. With threshold $L=n\sqrt\alpha$, the orthogonal error
+is at most $N/L^2$, and the independent error is at most
+$8L/W+N/L^2+8n/L$, by splitting at $2L$. Both tend to zero.
+The three cases exhaust all sequences after taking subsequences.
+\end{proof}
+
+\begin{proof}[Channels in both directions]
+Each pair of averaged states commutes. For the joint experiment
+the independent density is scalar on the groupwise symmetric
+subspace that contains the orthogonal state's support, and
+the fresh experiment is a tensor product of commuting pairs.
+One can therefore measure a common eigenbasis and recover
+either density exactly by preparing the basis state observed.
+For the resulting two classical laws $P,Q$, let
+$\nu=(P+Q)/2$ and let $U=P/(P+Q)$ pointwise on the support of
+$\nu$. The law of $U$ under $\nu$ suffices for exact recovery
+of the experiment. Indeed one can sample from $\nu$ conditional
+on $U$, since both densities relative to $\nu$ depend only on $U$.
+
+With prior $p$ on $P$ the optimal error is
+\[
+  2\E_\nu\min(pU,(1-p)(1-U))
+                   =\tfrac12-\E_\nu|U-(1-p)|.
+\]
+These errors for all $p$ determine the law of $U$ on $[0,1]$,
+by taking one-sided derivatives. Thus along any subsequence
+where the two posterior laws have weak limits, these limits
+coincide. Couple the posteriors $U,V$ by matching quantiles.
+Then $\E|U-V|=o(1)$, since the integral of the absolute difference
+of their distribution functions tends to zero by bounded
+convergence. Use the transition law from $U$ to $V$ in this
+coupling and then the recovery just described. Under $P$ the
+output error in total variation is bounded by
+$\tfrac12\E|2U-2V|$, by comparing the joint laws reweighted by
+$2U$ and $2V$ before taking a marginal. The same holds for $Q$
+and for the reverse transition. Basis preparation completes
+the channels. The subsequence argument proves uniformity.
+\end{proof}
+
+\begin{proof}[Relative error]
+It suffices to treat $d_*/D\to0$, by Theorem~\ref{columnlaw}.
+For a fresh pair $u\ge v$ with $n/D\to0$, write its likelihood as
+$1+A_{u,v}/D+E_{uv}$ in spectral law. In the two-group case the
+coefficient estimate \eqref{cosetmass} at $2l$ crossings, summed
+over the $\binom{u}l\binom{v}l$ cosets, gives at most
+$(4uv/D^2)^l$. Thus $E_{uv}$ has mean zero and second moment
+$O((uv/D^2)^2)$ by summing $l\ge2$. The full centered likelihood
+has second moment $O(uv/D^2)$. In the product of independent
+likelihoods, terms involving different nonempty subsets of
+centered factors are orthogonal. The sum of squared norms for
+subsets of size at least two is $O((N/D^2)^2)$ by the exponential
+series. Consequently
+\[
+       \left\|\widetilde T-1-\sum_{i<j}A_{m_i,m_j}/D
+                              \right\|_2=O(N/D^2).
+\]
+Here the subscripts on $A$ stand for the two group sizes, and
+different pairs use independent variables.
+
+If $M=O(d_*)$, apply the linear-function limit with $R=n$ to
+the joint statistic and the sum of pair statistics as in the
+first part of the proof. The first absolute moments converge to
+the same positive value. If $d_*/M\to0$, use the linear-function
+limit instead on the remaining groups with $R=d_*$. In fresh
+pairs involving the largest group, the product of the likelihoods
+is always at least $p_0$, since the two-row likelihood is increasing
+in $j$. It equals $p_0$ with probability at least $1-d_* /(M+1)$.
+Thus the distance for fresh pairs lies between
+$(1-d_* /(M+1))\widetilde V$ and $\widetilde V$, where
+$\widetilde V=\E(1-p_0\widetilde T_{\rm rest})_+$ uses the
+remaining fresh pairs in dimension $D$. As in
+Proposition~\ref{largestknown} and the calculation following it,
+the two distances divided by $d_*/D$ tend to the same
+$\E(1-Y_F)_+\ge1$ with $F(t)=t$. This completes the proof.
+\end{proof}
+
+\paragraph{A finite obstruction in both directions.}
+At $D=3$ with three singleton groups, the joint likelihood has
+values $2/9,8/9,20/9$ with weights $1/6,2/3,1/6$ under the
+orthogonal hypothesis. For fresh pairs it has values
+$8/27,16/27,32/27,64/27$ with binomial weights $1,3,3,1$
+divided by eight. The distances are $11/54$ and $13/54$,
+respectively, so a fair prior favors fresh pairs. At prior
+$1/5$ on orthogonality the joint error is $53/270$, strictly
+below the fresh error $1/5$. Neither direction of exact
+simulation is possible for these parameters. With three
+singletons and $D\to\infty$, the joint cross-group sum has
+values $-3,0,3$ with the same three weights as at $D=3$. The corresponding
+fresh sum is the sum of three independent fair signs. Their
+mean absolute values are $1$ and $3/2$, so the distance ratio
+tends to $2/3$. A growth condition matters for the relative
+conclusion.
+
+The code constructs both stochastic maps on 306 finite
+experiments. It checks both conditional errors and the quantile
+cost exactly, compares 1,836 prior risks and reproduces the
+preference reversal. These computations use the two spectral
+laws, with separate likelihoods multiplied only in the fresh
+experiment.
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -8653,7 +9361,14 @@ histories before disclosing them. The fixed even-parity exchanges
 above implement this alignment. ChatGPT/Codex developed the
 coset estimate for unequal supplies, the transition law for
 distinct columns and the growing-copy results in
-Section~\ref{reset}.
+Section~\ref{reset}. Astra suggested the orbit proof, the
+criterion for nearly perfect distinction, both uniform bounds
+on overlap and examples of their different orders. ChatGPT/Codex
+derived the equivalent in \eqref{tworem}, the limiting
+pair formula in Theorem~\ref{pairlimit} and the relative error
+estimate in Proposition~\ref{largestknown}. ChatGPT/Codex
+then derived the comparison with independent experiments on
+every pair in Theorem~\ref{equivalence}.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -8766,7 +9481,14 @@ sum of the absolute eigenvalues. The proof assumes the stated
 representation, support, coefficient and target conditions.
 The identification of the Haar commutant with the permutation
 span, the conditional assignment law, and the geometric facts
-that imply those conditions remain written.
+that imply those conditions remain written. In
+\texttt{column\_norm} the same module also proves the squared
+trace norm bound $2(nz)^2$ for $nz\le1/2$ and $z\ge0$, given
+zero trace coefficients for internal permutations and squared
+coefficients at most $l(\pi)z^a$ elsewhere. The count using
+supports of permutations is formalized. The factorial formula
+for $l(\pi)$, Haar moments, H\"older estimate, removal of the
+largest group, lower bounds and limiting laws are written.
 
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction
@@ -8777,6 +9499,14 @@ review is claimed.
 
 \begin{thebibliography}{99}
 \small
+\bibitem{kuperberg} G. Kuperberg.
+\href{https://arxiv.org/abs/math/9909104}{\emph{Random words, quantum statistics, central limits, random matrices}}.
+arXiv math/9909104.
+
+\bibitem{bufetov} A. Bufetov.
+\href{https://arxiv.org/abs/1105.1519}{\emph{The central limit theorem for extremal characters of the infinite symmetric group}}.
+arXiv 1105.1519.
+
 \bibitem{overlap} R. Chao, B. W. Reichardt, C. Sutherland and T. Vidick.
 \href{https://arxiv.org/abs/1701.01062}{\emph{Overlapping qubits}}.
 arXiv 1701.01062.

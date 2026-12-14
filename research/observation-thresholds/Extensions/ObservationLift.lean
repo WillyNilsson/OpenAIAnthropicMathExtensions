@@ -1,3 +1,6 @@
+import Mathlib.GroupTheory.Perm.Support
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Data.Finset.Powerset
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
@@ -398,6 +401,204 @@ theorem hidden_assignment {α β τ : Type} [Fintype α] [Fintype β]
   rw [inv_mul_le_iff₀ hcard]
   linarith
 
+/-! Counting the positions moved between groups in Section 18. -/
+
+section Columns
+
+variable {ι κ : Type} [Fintype ι] [DecidableEq ι]
+
+def internal (c : ι → κ) : Finset (Equiv.Perm ι) :=
+  univ.filter (fun h => ∀ i, c (h i) = c i)
+
+def cross (c : ι → κ) (g : Equiv.Perm ι) : Finset ι :=
+  univ.filter (fun i => c (g i) ≠ c i)
+
+def canonical (c : ι → κ) (g : Equiv.Perm ι) : Prop :=
+  ∀ i, c (g i) = c i → g i = i
+
+def lifts (c : ι → κ) (g : Equiv.Perm ι) : ℕ :=
+  ((internal c).filter fun h => canonical c (h*g)).card
+
+theorem internal_nonempty (c : ι → κ) : (internal c).Nonempty :=
+  ⟨1, mem_filter.mpr ⟨mem_univ _, fun _ => rfl⟩⟩
+
+theorem canonical_cross (c : ι → κ) (g : Equiv.Perm ι) (hg : canonical c g) :
+    cross c g = g.support := by
+  ext i
+  simp only [cross,mem_filter,mem_univ,true_and,Equiv.Perm.mem_support]
+  exact ⟨fun h h' => h (congrArg c h'), fun h he => h (hg i he)⟩
+
+theorem count_lifts (c : ι → κ) (f : ℕ → ℝ) :
+    (∑ g : Equiv.Perm ι, (lifts c g : ℝ) * f (cross c g).card) =
+      (internal c).card * ∑ g : Equiv.Perm ι,
+        if canonical c g then f g.support.card else 0 := by
+  have prefix_sum (g : Equiv.Perm ι) :
+      (lifts c g : ℝ) * f (cross c g).card =
+      ∑ h ∈ internal c, if canonical c (h*g) then f (cross c g).card else 0 := by
+    rw [← sum_filter, sum_const, nsmul_eq_mul, lifts]
+  simp_rw [prefix_sum]
+  rw [sum_comm]
+  set z := ∑ g : Equiv.Perm ι, if canonical c g then f g.support.card else (0 : ℝ)
+  rw [show (internal c).card * z = ∑ _ ∈ internal c, z by simp]
+  apply sum_congr rfl
+  intro h hh
+  have hin := (mem_filter.mp hh).2
+  unfold z
+  refine Fintype.sum_equiv (Equiv.mulLeft h) _ _ ?_
+  intro g
+  have e : cross c (h*g) = cross c g := by
+    ext x
+    simp only [cross, mem_filter, Equiv.Perm.mul_apply, hin]
+  change _ = if canonical c (h*g) then f (h*g).support.card else 0
+  by_cases hn : canonical c (h*g)
+  · rw [if_pos hn, if_pos hn, ← canonical_cross c _ hn, e]
+  · rw [if_neg hn, if_neg hn]
+
+
+theorem support_count (ι : Type) [Fintype ι] [DecidableEq ι] (k : ℕ) :
+    (univ.filter fun p : Equiv.Perm ι => p.support.card = k).card ≤
+      (Fintype.card ι)^k := by
+  let extS := fun t : Finset ι =>
+    (univ : Finset (Equiv.Perm t)).image
+      (fun p => (Equiv.Perm.ofSubtype p : Equiv.Perm ι))
+  let C := (univ : Finset ι).powersetCard k
+  have hc : (univ.filter fun p : Equiv.Perm ι => p.support.card = k) ⊆
+      C.biUnion extS := by
+    intro p hp
+    have pk := (mem_filter.mp hp).2
+    refine mem_biUnion.mpr ⟨p.support,
+      mem_powersetCard.mpr ⟨subset_univ _,pk⟩, ?_⟩
+    let r : Equiv.Perm p.support := p.subtypePerm
+      (Equiv.Perm.isInvariant_of_support_le (Subset.rfl : p.support ⊆ p.support))
+    refine mem_image.mpr ⟨r, mem_univ _, ?_⟩
+    apply Equiv.ext
+    intro x
+    by_cases h : x ∈ p.support
+    · exact Equiv.Perm.ofSubtype_apply_of_mem r h
+    · rw [Equiv.Perm.ofSubtype_apply_of_not_mem r h]
+      exact (Equiv.Perm.notMem_support.mp h).symm
+  have hcard : ∀ t ∈ C, (extS t).card ≤ k.factorial := by
+    intro t ht
+    apply le_trans card_image_le
+    rw [card_univ, Fintype.card_perm, Fintype.card_coe, (mem_powersetCard.mp ht).2]
+  apply le_trans (card_le_card hc)
+  apply le_trans card_biUnion_le
+  apply le_trans (sum_le_sum hcard)
+  rw [sum_const, smul_eq_mul, show C.card = (Fintype.card ι).choose k by
+         unfold C; rw [card_powersetCard, card_univ],
+      Nat.mul_comm, ← Nat.descFactorial_eq_factorial_mul_choose]
+  exact Nat.descFactorial_le_pow _ _
+
+def tailWeight (x : ℝ) (k : ℕ) := if 2 ≤ k then x^k else 0
+
+private lemma finite_tail (x : ℝ) (hx : 0 ≤ x) (hb : x ≤ 1/2) (N : ℕ) :
+    (∑ j ∈ range N, tailWeight x j) ≤ 2*x^2 := by
+  have ext : range N ⊆ range (2+N) := range_mono (Nat.le_add_left N 2)
+  have hn (j : ℕ) : 0 ≤ tailWeight x j := by unfold tailWeight; split <;> positivity
+  apply le_trans (sum_le_sum_of_subset_of_nonneg ext (fun j _ _ => hn j))
+  rw [sum_range_add]
+  have hz : (∑ j ∈ range 2, tailWeight x j) = 0 := by
+    apply sum_eq_zero
+    intro j hj
+    exact if_neg (not_le_of_gt (mem_range.mp hj))
+  have small : (∑ j ∈ range N, x^j) ≤ 2 := by
+    have h := geom_sum_mul x N
+    have prod_le := mul_le_mul_of_nonneg_left hb
+      (show 0 ≤ ∑ j ∈ range N, x^j by exact sum_nonneg fun _ _ => by positivity)
+    nlinarith [pow_nonneg hx N]
+  rw [hz,zero_add]
+  calc
+    _ = x^2 * ∑ j ∈ range N, x^j := by
+      rw [Finset.mul_sum]
+      apply sum_congr rfl
+      intro j _
+      rw [tailWeight, if_pos (Nat.le_add_right 2 j),pow_add]
+    _ ≤ _ := by rw [mul_comm]; exact mul_le_mul_of_nonneg_right small (sq_nonneg _)
+
+
+theorem column_count (c : ι → κ) (z : ℝ)
+    (hz : 0 ≤ z) (hb : Fintype.card ι * z ≤ 1/2) :
+    (∑ g : Equiv.Perm ι, (lifts c g : ℝ) * tailWeight z (cross c g).card) ≤
+      (internal c).card * (2*(Fintype.card ι * z)^2) := by
+  rw [count_lifts]
+  apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+  have hc : ∀ g ∈ (univ : Finset (Equiv.Perm ι)),
+      g.support.card ∈ range (Fintype.card ι + 1) := by
+    intro g _
+    exact mem_range.mpr (Nat.lt_succ_of_le (card_le_univ g.support))
+  calc
+    _ ≤ ∑ g : Equiv.Perm ι, tailWeight z g.support.card := by
+      apply sum_le_sum
+      intro g _
+      by_cases hg : canonical c g
+      · rw [if_pos hg]
+      · rw [if_neg hg]
+        unfold tailWeight
+        split <;> positivity
+    _ ≤ ∑ j ∈ range (Fintype.card ι + 1), tailWeight (Fintype.card ι * z) j := by
+      rw [← sum_fiberwise_of_maps_to (g := fun g : Equiv.Perm ι => g.support.card) hc]
+      refine sum_le_sum fun j _ => ?_
+      calc
+        _ = ((univ.filter fun g : Equiv.Perm ι => g.support.card = j).card : ℝ) *
+            tailWeight z j := by
+          rw [← nsmul_eq_mul,← sum_const]
+          exact sum_congr rfl fun g hg => congrArg (tailWeight z) (mem_filter.mp hg).2
+        _ ≤ _ := by
+          unfold tailWeight
+          split
+          · rw [mul_pow]
+            exact mul_le_mul_of_nonneg_right
+              (by exact_mod_cast support_count ι j) (pow_nonneg hz _)
+          · simp
+    _ ≤ _ := finite_tail _ (by positivity) hb _
+
+/-- After the squared overlap bound per canonical representative, the
+    dimension factor depends on total positions, not the number of groups
+    times total positions. The trace and representation hypotheses are
+    supplied by the two physical experiments in the paper. -/
+theorem column_norm {ν : Type} [Fintype ν] [DecidableEq ν] (c : ι → κ)
+    (U : Equiv.Perm ι → Mat ν) (hm : ∀ g h, U (g*h) = U g * U h)
+    (hi : ∀ g, U g⁻¹ = (U g)ᴴ) (hu : U 1 = 1)
+    {X : Mat ν} (hx : X.IsHermitian) (hr : X ∈ (rep U).range)
+    (hs : rep U (average (internal c)) * X = X)
+    (z : ℝ) (hz : 0 ≤ z) (hb : Fintype.card ι * z ≤ 1/2)
+    (trace_zero : ∀ g, cross c g = ∅ → (U g * X).trace = 0)
+    (overlap : ∀ g, (cross c g).Nonempty →
+        ‖(U g * X).trace‖^2 ≤ (lifts c g : ℝ) * z^(cross c g).card) :
+    (∑ i, |hx.eigenvalues i|)^2 ≤ 2*(Fintype.card ι * z)^2 := by
+  have hh := internal_nonempty c
+  have hp : (0 : ℝ) < (internal c).card := by exact_mod_cast card_pos.mpr hh
+  have h := regular_norm U hm hi hu _ hx hr hs
+  rw [average_norm _ hh] at h
+  apply h.trans
+  rw [inv_mul_le_iff₀ hp]
+  apply le_trans _ (column_count c z hz hb)
+  refine sum_le_sum fun g _ => ?_
+  by_cases hn : (cross c g).Nonempty
+  · have hpos := card_pos.mpr hn
+    by_cases htwo : 2 ≤ (cross c g).card
+    · rw [tailWeight, if_pos htwo]
+      exact overlap g hn
+    have he : (cross c g).card = 1 := by omega
+    have hzero : lifts c g = 0 := by
+      unfold lifts
+      rw [card_eq_zero]
+      refine eq_empty_iff_forall_notMem.mpr ?_
+      intro h hh'
+      have h1 := (mem_filter.mp hh').2
+      have h2 := (mem_filter.mp (mem_filter.mp hh').1).2
+      have eq : cross c (h*g) = cross c g := by
+        ext x
+        simp only [cross,mem_filter,Equiv.Perm.mul_apply,h2]
+      exact (h*g).card_support_ne_one (by rw [← canonical_cross c _ h1, eq, he])
+    simpa only [hzero,Nat.cast_zero,zero_mul] using overlap g hn
+  · have h0 := trace_zero g (not_nonempty_iff_eq_empty.mp hn)
+    rw [h0,norm_zero,zero_pow (by decide : 2 ≠ 0)]
+    unfold tailWeight
+    split <;> positivity
+
+end Columns
+
 end Extensions.ObservationLift
 
 #print axioms Extensions.ObservationLift.conv_ip
@@ -411,3 +612,9 @@ end Extensions.ObservationLift
 #print axioms Extensions.ObservationLift.second_moment
 #print axioms Extensions.ObservationLift.average_norm
 #print axioms Extensions.ObservationLift.hidden_assignment
+#print axioms Extensions.ObservationLift.internal_nonempty
+#print axioms Extensions.ObservationLift.canonical_cross
+#print axioms Extensions.ObservationLift.count_lifts
+#print axioms Extensions.ObservationLift.support_count
+#print axioms Extensions.ObservationLift.column_count
+#print axioms Extensions.ObservationLift.column_norm

@@ -1619,6 +1619,211 @@ def column_cosets(sizes,d):
     return Q(total,z*z),len(sums)
 
 
+def two_column_law(u,v,d):
+    """Two rows by a telescoping tail and successive likelihood ratios."""
+    check(u >= v >= 1 and d >= 2)
+    tail = Q(1)
+    likelihood = Q(d-1,d+v-1)
+    normalization = comb(u+v,v)
+    den = prod(d+j for m in (u,v) for j in range(m))
+    mean = overlap = 0
+    for j in range(v+1):
+        next_tail = tail*Q(v-j,u+j+1)
+        w = tail-next_tail
+        shape = (u+j,v-j) if j<v else (u+j,)
+        contents,f = contents_and_hooks(shape)
+        check(w == Q(f,normalization))
+        check(likelihood == Q(prod(d+x for x in contents),den))
+        mean += w*likelihood
+        overlap += w*min(1,likelihood)
+        tail = next_tail
+        if j<v:
+            likelihood *= Q(d+u+j,d+v-j-2)
+    check(not tail and mean==1)
+    return overlap
+
+
+def content_cumulants(sizes,power,r):
+    """Cumulants of the unscaled content power, centered at the row baselines."""
+    norm = factorial(sum(sizes))//prod(map(factorial,sizes))
+    shift = sum(j**power for s in sizes for j in range(s))
+    sums = [0]*(r+1)
+    for shape,mult in shapes_for_columns(tuple(sizes)).items():
+        contents,f = contents_and_hooks(shape)
+        s = sum(x**power for x in contents)-shift
+        for k in range(r+1):
+            sums[k] += f*mult*s**k
+    check(sums[0]==norm)
+    moments = [Q(t,norm) for t in sums]
+    cumulants = [Q(0)]
+    for k in range(1,r+1):
+        cumulants.append(moments[k]-sum(comb(k-1,j-1)*cumulants[j]*moments[k-j]
+                                        for j in range(1,k)))
+    return cumulants
+
+
+def leading_pair(u,v,p,r):
+    """Cumulants predicted by the geometric and exponential laws, r <= 4."""
+    check(u >= v > 0 and 1 <= r <= 4)
+    if u==v:
+        k = factorial(r-1)*(p*v**p)**r
+    else:
+        z = Q(v,u)
+        geom = (z/(1-z),z/(1-z)**2,z*(1+z)/(1-z)**3,z*(1+4*z+z*z)/(1-z)**4)
+        k = (u**p-v**p)**r*geom[r-1]
+    return k-(v**p if r==1 else 0)
+
+
+def column_limit_checks():
+    laws = positions = 0
+    for d in (2,3,7,31):
+        for v in range(1,41):
+            for u in (v,v+1,2*v+3):
+                overlap = two_column_law(u,v,d)
+                dist,_ = spectrum_columns((u,v),d)
+                check(overlap == 1-dist)
+                laws += 1
+                positions += v+1
+    print(f"Two columns: {laws} exact laws and {positions} individual shape weights and likelihoods.")
+    leads = residuals = 0
+    for sizes in ((1,1,1),(2,1,1),(3,2,1),(1,1,1,1),(2,1,1,1)):
+        for p in (1,2,3,4):
+            high = min(4,9//p)
+            rows = [[0]*(high+1)]
+            for t in range(1,p*high+2):
+                rows.append(content_cumulants(tuple(t*x for x in sizes),p,high))
+            for r in range(1,high+1):
+                order = p*r
+                lead = sum(leading_pair(u,v,p,r) for u,v in combinations(sizes,2))
+                diffs = [row[r] for row in rows]
+                if diffs[1] != lead:
+                    residuals += 1
+                for _ in range(order):
+                    diffs = [b-a for a,b in zip(diffs,diffs[1:])]
+                check(len(diffs)>=2 and all(x==factorial(order)*lead for x in diffs),
+                      sizes,p,r,diffs,lead)
+                leads += 1
+    check(residuals>0)
+    print(f"Content powers: {leads} leading cumulants by finite differences, {residuals} finite values unequal to the leading term.")
+    anchors = 0
+    for tail in ((1,1),(3,2),(4,2,1),(3,3,2,1),(1,)*7):
+        total = sum(tail)
+        for M in (total,total+1,3*total+2):
+            for d in (len(tail)+1,17):
+                entries = shapes_for_columns((M,)+tail)
+                block = {a[1:]:v for a,v in entries.items() if a[0]==M}
+                check(block == shapes_for_columns(tail))
+                norm = factorial(total)//prod(map(factorial,tail))
+                p0 = prod(Q(d-1,d-1+x) for x in tail)
+                den = prod(d+j for m in (M,)+tail for j in range(m))
+                den_rest = prod(d-1+j for m in tail for j in range(m))
+                known = 0
+                for mu,v in block.items():
+                    vals,f = contents_and_hooks((M,)+mu)
+                    vals0,f0 = contents_and_hooks(mu)
+                    ratio = prod(Q(M-j,M-j+sum(x>j for x in mu)) for j in range(mu[0]))
+                    check(f == ratio*comb(M+total,M)*f0)
+                    t = Q(prod(d+x for x in vals),den)
+                    check(t == p0*Q(prod(d-1+x for x in vals0),den_rest))
+                    known += Q(v*f0,norm)*min(1,t)
+                actual = 1-spectrum_columns((M,)+tail,d)[0]
+                check(known <= actual <= known+Q(total,M+1-total))
+                anchors += 1
+    print(f"Dominant group: {anchors} exact comparisons with revealing its vector.")
+
+
+def experiment_law(sizes,d):
+    """Likelihood weights under the orthogonal hypothesis."""
+    weights = Counter()
+    norm = factorial(sum(sizes))//prod(map(factorial,sizes))
+    den = prod(d+j for m in sizes for j in range(m))
+    for shape,mult in shapes_for_columns(tuple(sizes)).items():
+        contents,f = contents_and_hooks(shape)
+        weights[Q(prod(d+c for c in contents),den)] += Q(mult*f,norm)
+    check(sum(weights.values())==sum(t*p for t,p in weights.items())==1)
+    return weights
+
+
+def fresh_law(sizes,d):
+    weights = Counter({Q(1):Q(1)})
+    for pair in combinations(sizes,2):
+        law = experiment_law(pair,d)
+        updated = Counter()
+        for x,w in weights.items():
+            for y,v in law.items():
+                updated[x*y] += w*v
+        weights = updated
+    return weights
+
+
+def posterior_coupling(joint,fresh):
+    """Both stochastic maps, including stochastic splitting of posterior atoms."""
+    def posterior(law):
+        return {1/(1+x):w*(1+x)/2 for x,w in law.items()}
+    a,b = posterior(joint),posterior(fresh)
+    check(sum(a.values())==sum(b.values())==1)
+    edges = Counter()
+    l,r = dict(a),dict(b)
+    while l and r:
+        u,v = min(l),min(r)
+        weight = min(l[u],r[v])
+        edges[u,v] += weight
+        l[u] -= weight
+        r[v] -= weight
+        if not l[u]:
+            del l[u]
+        if not r[v]:
+            del r[v]
+    check(not l and not r)
+    cost = sum(w*abs(u-v) for (u,v),w in edges.items())
+    endpoints = sorted(a.keys() | b.keys())
+    gap = area = 0
+    for i,x in enumerate(endpoints[:-1]):
+        gap += a.get(x,0)-b.get(x,0)
+        area += abs(gap)*(endpoints[i+1]-x)
+    check(cost==area)
+    for reflected,source,target in ((False,a,b),(True,b,a)):
+        for f in (lambda u:2*u,lambda u:2*(1-u)):
+            out = Counter()
+            marginal = Counter()
+            for (u,v),w in edges.items():
+                if reflected:
+                    u,v = v,u
+                marginal[u] += w
+                channel = w/source[u]
+                out[v] += source[u]*f(u)*channel
+            check(marginal==source and sum(out.values())==1)
+            check(sum(abs(out[v]-f(v)*w) for v,w in target.items())/2<=cost)
+    return cost
+
+
+def fresh_pair_checks():
+    def risk(law,p):
+        return sum(w*min(p,(1-p)*t) for t,w in law.items())
+    m = (1,1,1)
+    joint,fresh = experiment_law(m,3),fresh_law(m,3)
+    check(joint=={Q(2,9):Q(1,6),Q(8,9):Q(2,3),Q(20,9):Q(1,6)})
+    check(fresh=={Q(8*2**j,27):Q(comb(3,j),8) for j in range(4)})
+    check([1-2*risk(w,Q(1,2)) for w in (joint,fresh)]==[Q(11,54),Q(13,54)])
+    check([risk(w,Q(1,5)) for w in (joint,fresh)]==[Q(53,270),Q(1,5)])
+    total = priors = 0
+    for n in range(2,11):
+        for sizes in column_partitions(n):
+            if not 2<=len(sizes)<=5:
+                continue
+            for d in (len(sizes),n+3,4*n):
+                a,b = experiment_law(sizes,d),fresh_law(sizes,d)
+                cost = posterior_coupling(a,b)
+                if len(sizes)==2:
+                    check(a==b and cost==0)
+                for j in (1,2,4,5,8,9):
+                    p = Q(j,10)
+                    check(abs(risk(a,p)-risk(b,p))<=cost)
+                    priors += 1
+                total += 1
+    print(f"Fresh pairs: {total} posterior couplings in both directions, {priors} prior comparisons and the decision reversal at D=3.")
+
+
 def column_checks():
     spectra = comparisons = cosets = 0
     for n in range(1,15):
@@ -1639,6 +1844,8 @@ def column_checks():
         d = sum(m)
         delta,_ = spectrum_columns(m,d)
         print(f"Orthogonal test: D={d}, groups={len(m)}, largest={max(m)}, floor of distance times a million = {delta*10**6//1}.")
+    column_limit_checks()
+    fresh_pair_checks()
     strips.cache_clear()
     shapes_for_columns.cache_clear()
     contents_and_hooks.cache_clear()
