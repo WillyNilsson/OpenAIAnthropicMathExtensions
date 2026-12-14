@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-14T03:36:02Z",
+  "base_commit": "69a77e5bef94847a93c2655c6e321e8073861b8a",
+  "api_source_commit": "4e85b6f990614a2e21f4d9a7e29b807be3db45ab",
+  "scope": "Exact iff for actual finite strictly positive rational channels with explicitly rational optimal output; optimizing priors may be real. Rational B>1, L>log B, positive v and envelope L v=B.",
+  "strict_compilation": {
+    "command": "LEAN_NUM_THREADS=1 lake env lean -DautoImplicit=false -DwarningAsError=true -o .lake/build/lib/lean/Extensions/PositiveFloorAttainment.olean Extensions/PositiveFloorAttainment.lean",
+    "exit_code": 0,
+    "threads": 1,
+    "autoImplicit": false,
+    "warningAsError": true,
+    "object_emitted": true,
+    "source_sha256": "a525db59a769b15603391ae761d0fd6e237e9a428b91c57d6bad8ee2ca433b4e",
+    "object_sha256": "dea7e7b277ff584d8d7efa5675b0e3d5f0b97d81b295627b6f31a8de9c30c8be",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compiled_axiom_audit": {
+    "command": "LEAN_NUM_THREADS=1 lake env lean -DautoImplicit=false -DwarningAsError=true /tmp/AttainmentAudit.lean",
+    "audit_source": "tools/Audit.lean with the sole import substitution Extensions -> Extensions.PositiveFloorAttainment",
+    "audit_source_sha256": "ca61b3d7b0bdc13bb213b11224f8d5e3c83d881ed3cb328c2535d1b3071d29f6",
+    "exit_code": 0,
+    "imported_public_theorems": 121,
+    "new_public_theorems": 4,
+    "all_imported_project_declarations_checked": true,
+    "all_private_declarations_checked": true,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_sha256": "4ed4e7fd3d7a39dd22396b7a56680e060de7cd33437cc4a4d227d0f10a387b48"
+  },
+  "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorAttainment",
+      "name": "Extensions.PositiveFloorAttainment.attained_iff",
+      "statement": "\u2200 (B : \u211a) (L v : \u211d),\n  1 < B \u2192\n    Real.log \u2191B < L \u2192\n      0 < v \u2192\n        Extensions.PositiveFloor.envelope L v = \u2191B \u2192\n          (Extensions.PositiveFloorAttainment.Attained B L v \u2194\n            Extensions.PositiveFloorAttainment.Arithmetic L v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorAttainment",
+      "name": "Extensions.PositiveFloorAttainment.channel_sufficiency",
+      "statement": "\u2200 (B : \u211a) (L v : \u211d),\n  1 < B \u2192\n    Real.log \u2191B < L \u2192\n      0 < v \u2192\n        Extensions.PositiveFloor.envelope L v = \u2191B \u2192\n          Extensions.PositiveFloorAttainment.Arithmetic L v \u2192\n            Extensions.PositiveFloorAttainment.Attained B L v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorAttainment",
+      "name": "Extensions.PositiveFloorAttainment.two_atom_law",
+      "statement": "\u2200 (B : \u211a) (L v : \u211d),\n  0 < B \u2192\n    0 < L \u2192\n      0 < v \u2192\n        Extensions.PositiveFloor.envelope L v = \u2191B \u2192\n          Extensions.PositiveFloorAttainment.Arithmetic L v \u2192\n            \u2203 \u2113,\n              \u2113.mean = Real.log \u2191B \u2227\n                \u2211 i, \u2113.p i / \u2113.r i = 1 \u2227\n                  Extensions.Prescribe.variance \u2113 (Real.log \u2191B) = L * v \u2227\n                    \u2200 (i : Bool), Real.log \u2191B - Real.log \u2191(\u2113.r i) \u2264 L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PositiveFloorAttainment",
+      "name": "Extensions.PositiveFloorAttainment.channel_necessity",
+      "statement": "\u2200 {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty Y] (B : \u211a) (L v : \u211d),\n  1 < B \u2192\n    Real.log \u2191B < L \u2192\n      0 < v \u2192\n        Extensions.PositiveFloor.envelope L v = \u2191B \u2192\n          \u2200 (W : X \u2192 Y \u2192 \u211a) (p : X \u2192 \u211d) (q : Y \u2192 \u211a),\n            Extensions.PositiveFloorAttainment.ChannelAttains B L v W p q \u2192\n              Extensions.PositiveFloorAttainment.Arithmetic L v"
+    }
+  ],
+  "dependency_receipt": {
+    "immutable_api_object_directory": "/tmp/positive-floor-api-4e85b6f",
+    "source_and_object_hashes_rechecked": true,
+    "source_sha256": {
+      "Extensions/PositiveFloor.lean": "5762a2ca527f647a055486774f8dee4aefb723784a5eea6d88840052e23deea8",
+      "Extensions/PositiveFloorRealization.lean": "bf12aba195d393272f7bd1fdd0a043e16c27ea9804be0db2ca85240659ab8834"
+    },
+    "object_sha256": {
+      "PositiveFloor.olean": "4512721c4a24d39c8871168504d83b66f595b78df7b41e972379ec1b5a00e3ae",
+      "PositiveFloorRealization.olean": "0eef951a3113c8f52d116afe2d9b8842386aaf655c8818d089f1bd17f98fbb57"
+    },
+    "dependency_rebuild": false,
+    "private_build": "/tmp/positive-floor-attainment-build"
+  },
+  "combined_fresh_replay": {
+    "status": "pending",
+    "note": "Follow-on isolated package; not included in frozen root650. Parent owns aggregate compiled replay and fresh kernel gate before status upgrade."
+  },
+  "review": {
+    "kind": "AI read-only mathematical and interface review",
+    "reviewer": "ChatGPT channel_completion workstream",
+    "source_sha256": "a525db59a769b15603391ae761d0fd6e237e9a428b91c57d6bad8ee2ca433b4e",
+    "result": "No mathematical or interface defect found. Checked actual-channel predicate, arbitrary real prior, active-row centering, both-node occurrence, rationality extraction, full reciprocal normalization, exact variance and indicator-test support transfer.",
+    "independent_human_review": false
+  },
+  "remaining": [
+    "Combined project import/registration and fresh replay by supervisor.",
+    "No assertion about zero-transition channels or irrational optimal output; those are outside this exact criterion.",
+    "Epsilon approximation is a separate channel-workstream package."
+  ],
+  "proof_source_commit": "e401b6945af9bf46ceea9b2312fa01fb06c9690d"
+}

@@ -76,3 +76,7 @@ import Extensions.PositiveFloor
 import Extensions.TreeExchange
 import Extensions.NonleafPacking
 import Extensions.SchmidtEntropy
+
+import Extensions.PositiveFloorRealization
+import Extensions.PositiveFloorAttainment
+import Extensions.NonleafTransfers

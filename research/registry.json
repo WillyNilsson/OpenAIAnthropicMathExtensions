@@ -121,7 +121,8 @@
         "two-components",
         "two-orientation",
         "tree-exchange",
-        "nonleaf-components"
+        "nonleaf-components",
+        "nonleaf-transfers"
       ],
       "claude_contribution": "proposed the one-helper merger and flow tests, joint table, jump estimate, leaf restrictions and a two-tree special case of the projection question. Codex derived the full two-helper criterion, its algorithm and rounding proof, the nonleaf exchange and the three-helper calculation. It implemented the Lean proofs and exhaustive checks.",
       "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
@@ -334,7 +335,9 @@
         "zero-capacity-interval",
         "channel-positive-optimality",
         "channel-general-optimality",
-        "positive-floor-analytic"
+        "positive-floor-analytic",
+        "positive-floor-grid-construction",
+        "positive-floor-attainment"
       ],
       "submission": {
         "primary_category": "math.PR",
@@ -346,7 +349,7 @@
           "rational matrices",
           "Lean 4"
         ],
-        "plain_summary": "A communication channel can have many optimal input distributions with different information fluctuations. We characterize both the full likelihood-law polytope and the variance intervals for rational channels with rational optimal output. Lean checks the exact law converse and construction, both variance directions including positive channels and the zero-capacity endpoint, and the complete actual finite-channel optimality certificate including unused outputs. The sharp bounded-likelihood variance floor and arithmetic extensions retain their stated proof boundaries."
+        "plain_summary": "A communication channel can have many optimal input distributions with different information fluctuations. For rational channels with rational optimal output, Lean checks the full likelihood-law classification, the variance-interval classification, general finite-channel optimality including unused outputs, and sharp cutoff variance bounds with rational approximation and exact arithmetic attainment. The scalar moment bound and the symmetry and change-of-measure ingredients are classical. Dimension asymptotics and conditional arithmetic decision procedures retain their separate proof boundaries."
       },
       "claude_contribution": "proposed the elementary positivity bound, an independent vertex computation and the separation of soundness from termination. Codex derived the sharp two-point infimum, its rational attainment condition and the full interval proof in Lean.",
       "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
@@ -538,8 +541,8 @@
         ],
         "plain_summary": "Two parties want Bell pairs from a known pure state shared with helpers. With two independent W states the success probability at the entropy point tends to about 8 percent even though every individual cut allows 50 percent. We also ask which transition curves one can build. We characterize their weak closure, give a physical construction of every nonsingular covariance on a chain of cuts, and find an arithmetic obstruction at rank one. The finite matrix bounds and the scalar shape criterion are checked in Lean. The Gaussian limits and quantum constructions have written proofs. If the normal quantile is straight on any open interval of positive inputs, the transition law of a finite source can already be realized by a single helper."
       },
-      "reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
-      "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control."
+      "reviewed_commit": "dc80140db9b51115f4c87e09fc65d9411ee585b2",
+      "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. It also checked the new inverse theorem and suggested clarifications on the positive interval and the tilt."
     },
     "graph": {
       "issue": 13,
@@ -581,8 +584,8 @@
       ],
       "claude_contribution": "suggested the high-rank matching ensemble, a power inequality, a parity correction, a singular value estimate and a three-letter separation with a small corner. Codex derived the arbitrary group threshold, exact ratio, graph entropy identity, operational and inverse results, and Lean proofs.",
       "reviewed_commit": "5abde98e32e6dcce54bac7655496ba2b46a35052",
-      "astra_contribution": "suggested the complementary-dimension argument, the auxiliary matching path, diagonal-qubit feedback extension, jump example and a filtered rank-three test. Astra and Codex both obtained the positive-table transition. Codex proved the arbitrary-support extension, general two-qubit formulas, spin-flip comparison, determinant law and the conjecture.",
-      "astra_reviewed_commit": "a8fa5d0ae27715b22969de9f587af16d7bd43462",
+      "astra_contribution": "suggested the complementary-dimension argument, the auxiliary matching path, diagonal-qubit feedback extension, jump example, filtered rank-three test and two-weight criterion. Astra and Codex both obtained the positive-table transition. Codex proved the arbitrary-support extension, qubit formulas, spin-flip comparison, determinant law and the conjecture.",
+      "astra_reviewed_commit": "dc80140db9b51115f4c87e09fc65d9411ee585b2",
       "submission": {
         "primary_category": "quant-ph",
         "requested_tcb": "TCB-0",
@@ -1653,11 +1656,11 @@
     },
     "positive-floor": {
       "title": "Sharp variance floor for bounded likelihood losses",
-      "kind": "written",
-      "scope": "Inverting the two-point exponential moment bound gives the sharp infimum at rational exponentiated capacity among positive rational channels with rational optimal output, together with the arithmetic condition for attainment.",
-      "uses": [
-        "all-polytopes",
-        "positive-floor-analytic"
+      "kind": "lean",
+      "scope": "For rational B>1 and L>log B, the analytic root interface supplies the unique v>0 with (v exp L+L exp(-v))/(L+v)=B. Actual strictly positive finite rational channels at capacity log B with explicitly rational optimal output and arbitrary real capacity-achieving prior, satisfying log B - log(W(x,y)/q(y)) <= L on every active row, obey the sharp natural-log variance floor L*v. Every positive tolerance has an actual rational-channel witness satisfying the same cutoff with variance in [L*v,L*v+epsilon), and equality is achievable exactly when exp L, exp v and v/L are rational. Alphabet sizes may vary with the tolerance. The scalar inequality is classical Bennett; originality of the rational-channel formulation is not certified by formalization.",
+      "formal": [
+        "Extensions.PositiveFloorRealization.sharp_rational_approximation",
+        "Extensions.PositiveFloorAttainment.attained_iff"
       ]
     },
     "divisibility": {
@@ -2985,11 +2988,13 @@
     "positive-floor-analytic": {
       "title": "Sharp analytic variance floor for actual finite channels",
       "kind": "lean",
-      "scope": "For an actual capacity-achieving finite-channel input at positive capacity, with strictly positive active rows and an upper bound on the negative centered information density, prove the unique positive envelope root, the sharp variance lower bound, a strictly stronger comparison to the simpler quadratic bound, and the complete two-point equality law against every real test function. Output positivity, centering and the exponential moment identity are proved from the actual joint channel law. Finite-law versions allow zero-mass atoms outside the support bound. Rational-channel density and arithmetic attainment are not asserted. The scalar envelope and its two-point equality law are classical Bennett results, explicitly stated by Seneta and Weber (1982), Corollary 1(i); this is a formalization and an actual-channel transfer, not a scalar novelty claim.",
+      "scope": "For an actual capacity-achieving finite-channel input at positive capacity, with strictly positive active rows and an upper bound on the negative centered information density, prove the unique positive envelope root, the sharp variance lower bound, a strictly stronger comparison to the simpler quadratic bound, and the complete two-point equality law against every real test function. Output positivity, centering and the exponential moment identity are proved from the actual joint channel law. Finite-law versions allow zero-mass atoms outside the support bound. Rational-channel density and arithmetic attainment are not asserted. The scalar envelope and its two-point equality law are classical Bennett results, explicitly stated by Seneta and Weber (1982), Corollary 1(ii); this is a formalization and an actual-channel transfer, not a scalar novelty claim.",
       "formal": [
         "Extensions.PositiveFloor.channel_floor",
         "Extensions.PositiveFloor.moment_envelope",
-        "Extensions.PositiveFloor.sharp_floor"
+        "Extensions.PositiveFloor.sharp_floor",
+        "Extensions.PositiveFloor.envelope_strictMono",
+        "Extensions.PositiveFloor.root_exists_unique"
       ]
     },
     "schmidt-representation": {
@@ -3062,6 +3067,39 @@
         "Extensions.SchmidtEntropy.state_scores_eq",
         "Extensions.SchmidtEntropy.synthesis_entropy",
         "Extensions.SchmidtEntropy.graph_entropy_assistance"
+      ]
+    },
+    "positive-floor-grid-construction": {
+      "title": "Exact rational grid laws and positive-channel realization",
+      "kind": "lean",
+      "scope": "Construct exact rational logarithmic-grid laws with mean, reciprocal normalization, support and variance bounds from adjacent rational bracketing inequalities, including the zero lower index and endpoint mixture weights. An actual strictly positive rational finite channel with capacity log B, an optimal real prior and rational uniform output realizes every real test function of the supplied law. Support is transferred by an indicator test. Existence of suitable arbitrarily fine brackets and the separate arithmetic attainment equivalence are registered under the central floor claim.",
+      "formal": [
+        "Extensions.PositiveFloorRealization.grid_channel",
+        "Extensions.PositiveFloorRealization.grid_law",
+        "Extensions.PositiveFloorRealization.realize_full_law"
+      ]
+    },
+    "positive-floor-attainment": {
+      "title": "Arithmetic necessity and exact positive-channel construction",
+      "kind": "lean",
+      "scope": "For the explicitly specified actual strictly positive rational-channel class with a real optimizing prior and rational actual output, equality forces exp L, exp v and v/L to be rational by one active row's zero mean. Conversely these arithmetic conditions construct an exact rational two-atom law and an actual positive cyclic channel at capacity log B with joint variance L*v and cutoff L. The final equivalence is registered under positive-floor. The prior need not be rational; zero transitions and irrational optimal outputs are outside this criterion.",
+      "formal": [
+        "Extensions.PositiveFloorAttainment.channel_necessity",
+        "Extensions.PositiveFloorAttainment.two_atom_law",
+        "Extensions.PositiveFloorAttainment.channel_sufficiency"
+      ]
+    },
+    "nonleaf-transfers": {
+      "title": "Actual selected-resource exchanges and helper redirection",
+      "kind": "lean",
+      "scope": "In the existing Inventory model, rebuild legal globally resource-injective selections from actual local tree replacements and slot exchanges, preserving exactly the originally selected resource identities. Redirect a selected helper-capable terminal edge toward the helper and prove maximal-degree selections already use such resources as spokes. When a helper leaf exists, transfer a selected helper-capable resource from a helper-free comparison slot using the leaf's existing spoke only inside the tree proof; final reassembly uses no extra resource and raises helper degree by one. Full nonleaf sufficiency, the degree-three comparison, unused/forced-resource contradiction and physical protocols remain separate.",
+      "formal": [
+        "Extensions.NonleafTransfers.replace_selection",
+        "Extensions.NonleafTransfers.redirect_selected",
+        "Extensions.NonleafTransfers.maximal_helper_resources_are_spokes",
+        "Extensions.NonleafTransfers.exchange_selection",
+        "Extensions.NonleafTransfers.redirect_from_avoiding_slot",
+        "Extensions.NonleafTransfers.maximal_used_helper_resources_are_spokes"
       ]
     }
   }

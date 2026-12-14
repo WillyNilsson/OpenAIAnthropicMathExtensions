@@ -218,7 +218,8 @@ theorem moment_envelope {I : Type*} [Fintype I]
 private theorem envelope_zero {L : ℝ} (hL : L ≠ 0) : envelope L 0 = 1 := by
   simp [envelope, hL]
 
-private theorem envelope_strictMono {L : ℝ} (hL : 0 < L) :
+/-- Reusable monotonicity interface for selecting logarithmic rational grids. -/
+theorem envelope_strictMono {L : ℝ} (hL : 0 < L) :
     StrictMonoOn (envelope L) (Set.Ici 0) := by
   intro s hs t ht hst
   change 0 ≤ s at hs
@@ -247,7 +248,9 @@ private theorem envelope_strictMono {L : ℝ} (hL : 0 < L) :
   rw [e1, e2]
   nlinarith only [hp]
 
-private theorem root_exists_unique (L B : ℝ) (hL : 0 < L)
+/-- The envelope has one positive root whenever its target lies strictly
+between one and the endpoint exponential. No probability law is assumed. -/
+theorem root_exists_unique (L B : ℝ) (hL : 0 < L)
     (hB : 1 < B) (hBL : B < exp L) :
     ∃! v : ℝ, 0 < v ∧ envelope L v = B := by
   let T := (B * L + 1) / (exp L - B)

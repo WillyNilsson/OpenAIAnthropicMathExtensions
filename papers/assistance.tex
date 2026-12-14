@@ -3262,7 +3262,8 @@ If needed add one independent Bell pair between the terminals,
 which shifts $H$ and leaves all centered vectors unchanged.
 We consider first this limit for each fixed source, then weak
 limits as the source, dimensions and number of helpers vary.
-A value of success \emph{at} an atom is not specified by a
+These limits need not hold uniformly when a source changes
+with the block length. A value of success \emph{at} an atom is not specified by a
 weak limit. Section~\ref{atom} illustrates the distinction.
 
 For a real law with cumulative distribution $F$ use the
@@ -3275,8 +3276,8 @@ All values at finite $t$ are finite.
 
 \begin{theorem}\label{classification}
 A real law is a weak limit of the transition laws $W$ of
-finite pure sources if and only if $Q$ is nondecreasing,
-convex and satisfies
+finite pure sources if and only if its necessarily
+nondecreasing $Q$ is convex and satisfies
 \begin{equation}\label{dilation}
                   Q(\lambda t)\le\lambda Q(t)
                  \qquad(t\in\mathbb R,\ \lambda\ge1).
@@ -3713,9 +3714,11 @@ For a fixed finite source the following are equivalent.
 \item $Q(t)=\max(at,bt)$ for some $a\ge b\ge0$.
 \end{enumerate}
 Every such transition law is realized with just one helper.
-For $a>b>0$ the attainable pairs are exactly the ordered
-positive slopes furnished by \eqref{tilt}. They form a
-countable dense subset of this wedge.
+For $a>b>0$ the attainable pairs come exactly from
+\eqref{tilt} with $s\notin[0,1]$. With
+$\sigma^2=\sum_i w_i d_i^2$ the pair is
+$\sigma(\max(|s|,|s-1|),\min(|s|,|s-1|))$.
+They form a countable dense subset of this wedge.
 \end{theorem}
 \begin{proof}
 Exclude first the identically zero maximum, for which all
@@ -3738,6 +3741,7 @@ positive $x$ by a Gaussian majorant where $\Re(x^2)>0$.
 It is strictly increasing there, since the nonzero
 continuous homogeneous maximum takes every positive value
 and the Gaussian gives positive mass to open sets.
+For $t>0$, $Q(t)\ge ut>0$ and $F(Q(t))=\Phi(t)$.
 Thus the second condition implies $F(x)=\Phi((x-c)/a)$
 on an open interval and hence on the entire positive axis,
 with $a>0$. By \eqref{tailslopes} we have $a=u$.
@@ -3763,6 +3767,18 @@ The constructed one-helper law has the same two slopes,
 so it has the same maximum in distribution. The common and
 zero slopes use the special cases of that proposition.
 \end{proof}
+
+The restriction to positive arguments is essential. Take
+two independent one-helper examples of Proposition~\ref{twoarith}
+with one flat and one fluctuating cut each. All four cuts
+are active. Their maximum, with the sign convention above,
+is the sum of the positive parts of two independent
+nondegenerate centered normals. It has mass $1/4$ at zero
+and positive median, but $Q$ is flat on a negative interval.
+The rigidity test concerns exact limiting laws. A dense set
+of allowable slopes prevents deciding exact membership from
+a finite-precision estimate alone. No conclusion about a
+finite-block success probability at an atom is intended.
 
 \Needspace{6\baselineskip}
 \section{Checks and limitations}
@@ -3919,7 +3935,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\textbf{Written proof.} Direct exponential rates with multiple separate helpers. A real covariance at all minimizing cuts. A joint Gaussian threshold for both performance measures. An arcsine probability for two independent W states. Convex test for the strong converse fidelity exponent. A restricted simultaneous smoothing bound. Simultaneous helper measurements for the limiting Schmidt profile. Second-order approximation of nonuniform pure pairs. A sector bound for exact success and fidelity. Strong exponents on arbitrary networks of pairs and triples. A strict separation of three exponents for two W resources. A sharp logarithmic rank transition and a parity effect. Failure of the local Schur method on a four-site factor. Arbitrarily many independent helper groups. Parallel W states attain the covariance rank bound. Fidelity at an atom with a unique flat minimizing cut. Recovering a distribution from the demand curve. Realization of positive definite cut covariance data. Which Gaussian transition laws are possible.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
-Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. It also checked the new inverse theorem and suggested clarifications on the positive interval and the tilt. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/assistance.md}{reading record}.
 GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign frame, covariance identity, two-W exponent, opposite fluctuations, flagged examples, compression test, nonbinary rounding and one-helper reduction for a centered median. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, boundary laws, shape criterion and formal proofs.
 This research note makes no claim of peer review or priority.
 \par\endgroup
