@@ -1983,10 +1983,11 @@ def cycle_moments(z,words,q,terms):
     check(j>0 and t>=j and ae2>0 and rev*ae2>=t*t)
     check(rev-2*t+ae2>=0 and ae4>=ae2**2)
     check(max(abs(t-j),abs(ae2-j),abs(rev-j))<=100*j/q**2)
-    return mm(a,b)!=mm(b,a)
+    return mm(a,b)!=mm(b,a),tuple(map(tuple,a+b))
 
 
 def cycle_checks():
+    distinct = set()
     cases = transitions = blind = higher = matrices = noncommute = 0
     for n in (3,4,5):
         edge_count = n*(n-1)//2
@@ -2017,11 +2018,13 @@ def cycle_checks():
                 z = loop_edges(n,mask,phases)
                 terms = cycle_terms(z,sizes)
                 for q in (10,31):
-                    noncommute += cycle_moments(z,sorted_words(sizes),q,terms)
+                    different,pair = cycle_moments(z,sorted_words(sizes),q,terms)
+                    distinct.add(pair)
+                    noncommute += different
                     matrices += 1
     check(noncommute and blind and higher)
     print(f"Cycle weights: {cases} graphs and phases, {transitions} word transitions, {blind} blind, {higher} with higher terms.")
-    print(f"Cycle matrices: {matrices} exact score comparisons, {noncommute} noncommuting.")
+    print(f"Cycle matrices: {matrices} calls, {len(distinct)} distinct pairs, {noncommute} noncommuting calls.")
 
 
 @cache
@@ -2134,6 +2137,114 @@ def heap_series(vertices,edges,depth):
     return count,full
 
 
+def square_readout(a,words,q):
+    """Check all four shifts and all M-letter maps from the five distinct scores."""
+    n = len(words)
+    pos = {w:i for i,w in enumerate(words)}
+    rot = [pos[tuple((x+2)%4 for x in w)] for w in words]
+    h = [[a[i][j]-(i==j) for j in range(n)] for i in range(n)]
+    # On c^2 = -1 the common eigenvalues of A are 1+2q,1-2q.
+    # Rotation conjugation pairs each with both signs of the imaginary signal.
+    check(sum(h[i][i]-h[i][rot[i]] for i in range(n))==0)
+    for i,j in product(range(n),repeat=2):
+        check(sum(h[i][k]*(h[k][j]-h[k][rot[j]]) for k in range(n))==
+              4*q*q*((i==j)-(i==rot[j])))
+    t = 2*q*q
+    scores = {Q(0):Q(1,2)}
+    for b in (1-2*q,1+2*q):
+        for sign in (-1,1):
+            scores[sign*t/b] = b/8
+    simple = {Q(0):Q(1,2),t:Q(1,4),-t:Q(1,4)}
+    def distance(dist,k):
+        return sum(prod(dist[v] for v in obs)*
+                   abs(prod(1+v for v in obs)-prod(1-v for v in obs))/2
+                   for obs in product(dist,repeat=k))
+    check(distance(simple,1)==distance(scores,1)==t/2)
+    check(distance(simple,2)==3*t/4 and distance(scores,2)==(3+q)*t/4)
+    check(distance(simple,3)<distance(scores,3))
+    v = sum(p*x*x for x,p in scores.items())
+    check(v==t**2/(2*(1-4*q*q)))
+    observed = 0
+    for m in range(2,6):
+        best = Q(0)
+        for mapping in product(range(m),repeat=5):
+            probability,numerator = [0]*m,[0]*m
+            for y,(x,p) in zip(mapping,scores.items()):
+                probability[y] += p
+                numerator[y] += x*p
+            info = sum(b*b/a for a,b in zip(probability,numerator) if a)
+            best = max(best,info)
+            observed += 1
+        check(best/v=={2:2*(1-4*q*q)/3,3:1-4*q*q,4:1-2*q*q,5:1}[m],q,m,best/v)
+    return observed
+
+
+def formal_proxy(depth=8):
+    """Finite group algebra, with formal coefficients in the overlap squared."""
+    rows = nonzero = 0
+    for g in (3,4,5):
+        e = tuple(range(g))
+        def blank():
+            return [Counter() for _ in range(depth+1)]
+        def initial():
+            a = blank()
+            a[0][e] = 1
+            return a
+        def add(a,b,z):
+            c = blank()
+            for k in range(depth+1):
+                c[k] = Counter(a[k])
+                for i,x in b[k].items():
+                    c[k][i] += z*x
+                c[k] = Counter({p:v for p,v in c[k].items() if v})
+            return c
+        def mult(a,b):
+            c = blank()
+            for i,left in enumerate(a):
+                for j,right in enumerate(b[:depth+1-i]):
+                    for p,x in left.items():
+                        for t,y in right.items():
+                            c[i+j][tuple(p[l] for l in t)] += x*y
+            return [Counter({p:v for p,v in terms.items() if v}) for terms in c]
+        def exponential(a,t):
+            z,term = initial(),initial()
+            for k in range(1,depth+1):
+                term = mult(term,a)
+                z = add(z,term,Q(t**k,factorial(k)))
+            return z
+        def convolution(a,b,k):
+            return sum(a[i][e]*b[k-i][e] for i in range(k+1))
+        ring = [(i,(i+1)%g) for i in e]
+        a = initial()
+        for mask in range(1,1<<g):
+            if any((mask>>i)&(mask>>j)&1 for i,j in ring):
+                continue
+            p = list(e)
+            for i,j in ring:
+                if mask>>i&1:
+                    p[i],p[j] = p[j],p[i]
+            a[mask.bit_count()][tuple(p)] += 1
+        u = add(a,initial(),-1)
+        logarithm,term,inv = blank(),initial(),initial()
+        for k in range(1,depth+1):
+            term = mult(term,u)
+            inv = add(inv,term,(-1)**k)
+            logarithm = add(logarithm,term,Q((-1)**(k+1),k))
+        check(mult(a,inv)==initial())
+        for h in (1,2,3):
+            b = logarithm[:h+1]+blank()[h+1:]
+            r = exponential(b,-1)
+            t = mult(a,exponential(b,-2))
+            if h>=2:
+                check(r[2][e]==inv[2][e]==g)
+            vals = [convolution(inv,t,j)-convolution(r,r,j) for j in range(depth+1)]
+            check(not any(vals[:2*h+2]) and vals[2*h+2]>=0)
+            rows += 1
+            nonzero += vals[2*h+2]>0
+    check(nonzero)
+    print(f"Score approximation: {rows} exact determinant cancellations, {nonzero} nonzero next coefficients.")
+
+
 def ring_checks():
     depth = 8
     unit = [1]+[0]*depth
@@ -2155,7 +2266,7 @@ def ring_checks():
                 for j,y in enumerate(gamma[g-k][:depth+1-i]):
                     values[i+j] += x*y
         gamma.append(values)
-    classes = tests = exact = 0
+    classes = tests = exact = encoders = 0
     for g in range(3,8):
         edges = [(i,(i+1)%g) for i in range(g)]
         count,full = heap_series(g,edges,depth)
@@ -2195,6 +2306,8 @@ def ring_checks():
                     for length,t in matchings:
                         a[i][pos[tuple(t[x] for x in w)]] += q**length
                 inv = rational_inverse(a)
+                if g==4:
+                    encoders += square_readout(a,words,q)
                 gain = inv[0][0]-inv[0][pos[shift2]]
                 check((gain==1 if g==3 else gain>1))
                 for i,w in enumerate(words):
@@ -2203,6 +2316,260 @@ def ring_checks():
                     check(inv[i][i]-inv[i][pos[tuple((x+2)%g for x in w)]]==gain)
                 exact += 1
     print(f"Long circles: {classes} commutation classes, {tests} group-algebra and renewal identities, {exact} rational inversions.")
+    print(f"Square readout: {encoders} deterministic maps, both priors equal, strict loss from two circles.")
+
+
+def odd_cycle_adaptation():
+    """Contract two steps on Weyl outcomes. Phases are integers modulo r."""
+    total = entries = 0
+    for r in range(2,7):
+        for x,z,y,w in product(range(r),repeat=4):
+            # W[a,b] has phase z*a for b=a+x, V[b,c] phase w*b for c=b+y.
+            # Directly apply the two swaps to a ket and project the middle.
+            f2 = {}
+            for i,j,b in product(range(r),repeat=3):
+                if j==(i+x)%r:
+                    f2[b,(b+x)%r,i,j] = z*(b-i)%r
+            check(f2=={(a,(a+x)%r,i,(i+x)%r):z*(a-i)%r
+                       for a,i in product(range(r),repeat=2)})
+            # Apply P_W and the last swap, then project using V.
+            nxt = {}
+            for (a,b,i,h),p in f2.items():
+                j = (b+y)%r
+                l = (h+y)%r
+                nxt[a,l,i,j] = (p+w*(h-b))%r
+            # The conjugated swap has entries U[a,j] conjugate(U[i,l]).
+            u = {a:((a+x+y)%r,(z*a-w*((a+x)%r))%r) for a in range(r)}
+            want = {(a,u[i][0],i,u[a][0]):(u[a][1]-u[i][1])%r
+                    for a,i in product(range(r),repeat=2)}
+            check(want==nxt)
+            total += 1
+            entries += len(nxt)
+    print(f"Odd cycles: {total} pairs of Weyl outcomes in dimensions 2 through 6, {entries} nonzero entries.")
+
+
+def mixed_moments():
+    """Graph contraction with two flag qubits and one swap edge, for every slot subset."""
+    lower = fourth = 0
+    for k in range(1,5):
+        for p,q in product(permutations(range(k)),repeat=2):
+            for mask in range(1<<k):
+                flags = 1
+                for c in cycles(p)+cycles(q):
+                    if sum((mask>>i)&1 for i in c)%2:
+                        flags = 0
+                    flags *= 2
+                edge = list(range(2*k))
+                for i in range(k):
+                    if mask>>i&1:
+                        edge[i],edge[k+i] = edge[k+i],edge[i]
+                perm = tuple(p)+tuple(k+j for j in q)
+                a = len(cycles(perm))
+                b = len(cycles(compose(perm,edge)))
+                if k<4 or mask!=15:
+                    check(not flags or a==b)
+                    lower += 1
+                elif p==(1,0,3,2) and q==(3,2,1,0):
+                    check((flags,a,b)==(16,4,2))
+                    fourth += 1
+    check(fourth==1)
+    print(f"Mixed observations: {lower} lower-order slot contractions and the fourth-copy cut coefficient.")
+
+
+def tag_groups(k,r):
+    """Integer label multiplicities and unnormalized probabilities by type."""
+    coeffs = [1]
+    for j in range(2,k+1):
+        coeffs = [a*r**j+b for a,b in zip(coeffs+[0],[0]+coeffs)]
+    return [(i%2,c,r**i) for i,c in enumerate(coeffs)]
+
+
+def tag_masses(groups,j):
+    return [sum(c*x**j for t,c,x in groups if t==b) for b in (0,1)]
+
+
+def check_tag_ode():
+    """Exact interpolation at starting and displaced nodes, without integrating the ODE."""
+    total = checks = 0
+    for m in range(2,26):
+        for shift in (-1,0,1):
+            t = Q(1,256)
+            nodes = [(Q(2*j-1,2))**2+Q(shift*(-1)**j,128) for j in range(1,m+1)]
+            values = [prod((t-y)/(x-y) for y in nodes if y!=x) for x in nodes]
+            check(all(abs(w)<=Q(8,j) for j,w in enumerate(values,1)))
+            for degree in range(m+1):
+                remainder = t**degree-sum(w*x**degree for x,w in zip(nodes,values))
+                check(remainder==(prod(t-y for y in nodes) if degree==m else 0))
+                checks += 1
+            total += 1
+    print(f"Label displacement: {total} rational node configurations and {checks} interpolation identities.")
+
+
+def hadamard_word(u,columns):
+    return sum(((x&u).bit_count()%2)<<j for j,x in enumerate(columns))
+
+
+def edim(columns):
+    pivots = {}
+    for y in columns:
+        while y:
+            i = y.bit_length()-1
+            if i not in pivots:
+                pivots[i] = y
+                break
+            y ^= pivots[i]
+    return len(pivots)
+
+
+def code_test(bits,columns):
+    l = len(columns)
+    wt = sum(1<<(l-hadamard_word(u,columns).bit_count()) for u in range(1<<bits))
+    # Independent parity recovery by enumeration of all sets of erased columns.
+    ranks = sum(1<<(bits-edim(x for j,x in enumerate(columns) if mask>>j&1))
+                for mask in range(1<<l))
+    check(wt==ranks)
+    return Q(wt,1<<(bits+l))
+
+
+def greedy_phase(bits):
+    # The unchosen columns have a common conditional expected factor.
+    d = 1<<bits
+    weights = [1]*(d-1)
+    columns = []
+    for _ in range(4*bits):
+        c = min(range(d),key=lambda col:sum(w for u,w in enumerate(weights,1)
+                                           if (col&u).bit_count()%2==0))
+        weights = [w if (c&u).bit_count()%2 else 2*w for u,w in enumerate(weights,1)]
+        columns.append(c)
+    check(edim(columns)==bits)
+    score = 1+Q(sum(weights),1<<len(columns))
+    check(score==sum(Q(1,1<<hadamard_word(u,columns).bit_count()) for u in range(d)))
+    check(score<=1+(d-1)*Q(3,4)**(4*bits))
+    return score/d
+
+
+def tag_graph_value(p,q,active,swapped):
+    """Trace flags and the actual permutation on the two data ends."""
+    k = len(p)
+    flags = 1
+    for c in cycles(p)+cycles(q):
+        if sum((active>>i)&1 for i in c)%2:
+            return 0
+        flags *= 2
+    exchange = list(range(2*k))
+    for j in range(k):
+        if (active&swapped)>>j&1:
+            exchange[j],exchange[k+j] = exchange[k+j],exchange[j]
+    pi = tuple(p)+tuple(k+j for j in q)
+    return flags*(1<<len(cycles(compose(pi,exchange))))
+
+
+def type_contraction(groups,p,q,columns):
+    """Terminal permutations (12)(34). Average over the two free binary vectors."""
+    bits = edim(columns)
+    cs = cycles(p)
+    sums = [tag_masses(groups,len(c)) for c in cs]
+    totals = [0,0]
+    for types in product((0,1),repeat=len(cs)):
+        swap = sum(t<<j for t,c in zip(types,cs) for j in c)
+        coeff = 0
+        for u,v in product(range(1<<bits),repeat=2):
+            a,b = hadamard_word(u,columns),hadamard_word(v,columns)
+            coeff += prod(tag_graph_value(p,q,3*((a>>j)&1)+12*((b>>j)&1),swap)
+                          for j in range(len(columns)))
+        for reverse in range(2):
+            totals[reverse] += coeff*prod(z[t^reverse] for z,t in zip(sums,types))
+    return totals[0]-totals[1]
+
+
+def partial_tag_contractions(k,r):
+    """Leave the second helper's data operators as formal permutations."""
+    rows = 0
+    groups = tag_groups(k,r)
+    for m in range(1,k+1):
+        for p in permutations(range(m)):
+            for bits in range(1<<m):
+                # The two choices of tag can couple all active positions in a cycle.
+                # A nonzero word must have even flag parity in each cycle at C.
+                out = [Counter({tuple(range(m)):1}) for _ in range(2)]
+                for c in cycles(p):
+                    used = [i for i in c if bits>>i&1]
+                    if len(used)%2:
+                        out = [Counter(),Counter()]
+                        break
+                    masses = tag_masses(groups,len(c))
+                    for rev in range(2):
+                        tmp = Counter()
+                        for perm,w in out[rev].items():
+                            for t in (0,1):
+                                target = list(perm)
+                                if used and t:
+                                    for a,b in zip(used,used[1:]+used[:1]):
+                                        target[a] = b
+                                # Trace flag (two), and a free data loop iff no active swap.
+                                tmp[tuple(target)] += w*masses[t^rev]*(2 if used and t else 4)
+                        out[rev] = tmp
+                check(out[0]==out[1])
+                rows += 1
+    return rows
+
+
+def power_checks():
+    formulas = codes = witness = lower = 0
+    for k in range(3,25):
+        for r in (2,3,7,17,257):
+            groups = tag_groups(k,r)
+            first,other = tag_masses(groups,1)
+            check(first+other==prod(r**j+r for j in range(2,k+1)))
+            check(other*(r-1)<=first+other)
+            for m in range(1,k+3):
+                x,y = tag_masses(groups,m)
+                check(x-y==prod(r**j-r**m for j in range(2,k+1)))
+                check((x==y)==(2<=m<=k))
+                formulas += 1
+    for bits in (1,2,3):
+        for l in range(bits,5):
+            for columns in product(range(1<<bits),repeat=l):
+                if edim(columns)<bits:
+                    continue
+                f = code_test(bits,columns)
+                check(0<f<1)
+                codes += 1
+    print(f"Hidden labels: {formulas} signed power sums and {codes} code identities by erasure enumeration.")
+    for k in range(3,8):
+        groups = tag_groups(k,3)
+        for cols in ((1,),(1,1),(1,2,3),(3,5,6,7)):
+            b = edim(cols)
+            for m in range(4,k+2):
+                p = tuple(range(1,m))+(0,)
+                q = inverse(p)
+                actual = type_contraction(groups,p,q,cols)
+                x,y = tag_masses(groups,m)
+                expected = sum(1-4**((hadamard_word(u,cols)&hadamard_word(v,cols)).bit_count())
+                               for u,v in product(range(1<<b),repeat=2))
+                check(actual==(x-y)*16**len(cols)*expected)
+                check((actual==0)==(m<=k))
+                witness += 1
+    for j in (2,3):
+        p = (1,0,3,2) if j==2 else (1,4,3,2,0)
+        q = (3,2,1,0) if j==2 else (3,2,1,0,4)
+        for groups in (tag_groups(3,2),tag_groups(5,2),[(0,1,2),(1,1,1)],
+                       [(0,1,2),(1,4,1)],[(0,1,2),(1,8,1)]):
+            a,b = tag_masses(groups,j)
+            c,d = tag_masses(groups,2)
+            for cols in ((1,),(1,2,3),(3,5,6,7)):
+                val = type_contraction(groups,p,q,cols)
+                check((val==0)==(a*c==b*d))
+                check(val*(a*c-b*d)>=0)
+                lower += 1
+    cases = partial_tag_contractions(5,2)
+    print(f"One unknown helper: {cases} formal partial contractions, {witness} full-cycle tests and {lower} lower-moment tests.")
+    for n in range(1,9):
+        f = greedy_phase(n)
+    d = 256
+    check(f<Q(401,100000) and f+Q(1,d*d)<Q(41,10000))
+    print(f"Greedy phase code: d={d}, 32 raw bits, swap fidelity {f}, other choices n=1 through 7 checked.")
+    check_tag_ode()
 
 
 def budget_checks():
@@ -2918,6 +3285,10 @@ def main():
     swap_graph_checks()
     combined_checks()
     ring_checks()
+    odd_cycle_adaptation()
+    mixed_moments()
+    formal_proxy()
+    power_checks()
     resistance_checks()
     skeleton_checks()
     window_checks()

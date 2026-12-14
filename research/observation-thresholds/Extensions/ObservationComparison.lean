@@ -1,5 +1,9 @@
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Max
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -8,6 +12,9 @@ import Mathlib.Tactic.Positivity
 /-!
 A finite comparison of binary experiments, on a common ordered grid of
 posteriors. The laws may put zero mass at different grid points.
+The transcript argument treats product terminal maps in the Bell-phase problem.
+The last section constructs finite labels and proves exact blindness of their
+cycle assignments through a prescribed order.
 -/
 
 open Finset
@@ -415,6 +422,330 @@ theorem binary_simulation {d p q : ι → ℝ} (hd : ∀ k, 0 ≤ d k) (ht : ∑
         (simulation_error d hq hp (hb.trans ha.symm) b) 2)
         (squared_cost hd ht hq hp hb ha (fun i => by rw [abs_sub_comm]; exact hr i))
 
+section Transcript
+open scoped ComplexConjugate
+
+variable {α τ : Type} [Fintype α] [DecidableEq α]
+
+/-- Unnormalized characters. The columns have squared norm equal to the
+    full terminal dimension. Includes cyclic phases and bit strings. -/
+def orthogonalPhases (P : α → α → ℂ) : Prop :=
+  ∀ i j, (∑ x, P x i * conj (P x j)) =
+    if i = j then (Fintype.card α : ℂ) else 0
+
+def amplitude (A B : α → α → ℂ) (i : α) : ℂ :=
+  ∑ j, A j i * B j i
+
+def dummy (A B : α → α → ℂ) : ℝ :=
+  (∑ i, (∑ j, ‖A j i‖ ^ 2) * (∑ j, ‖B j i‖ ^ 2)) / (Fintype.card α : ℝ)
+
+def fidelityTerm (P A B : α → α → ℂ) (x : α) : ℝ :=
+  ‖∑ i, P x i * amplitude A B i‖ ^ 2 / (Fintype.card α : ℝ) ^ 2
+
+theorem phase_parseval {P : α → α → ℂ} (h : orthogonalPhases P) (w : α → ℂ) :
+    (∑ x, ‖∑ i, P x i * w i‖^2) = (Fintype.card α : ℝ) * ∑ i, ‖w i‖^2 := by
+  apply Complex.ofReal_injective
+  simp only [Complex.ofReal_sum,Complex.ofReal_mul,Complex.ofReal_natCast,Complex.sq_norm,
+    ← Complex.mul_conj,map_sum,map_mul]
+  have e (x : α) : (∑ i, P x i * w i) * (∑ j, conj (P x j) * conj (w j)) =
+      ∑ i, ∑ j, P x i * conj (P x j) * (w i * conj (w j)) := by
+    rw [sum_mul]
+    apply sum_congr rfl
+    intro i _
+    rw [mul_sum]
+    exact sum_congr rfl fun j _ => by ring
+  simp_rw [e]
+  rw [sum_comm,mul_sum]
+  apply sum_congr rfl
+  intro i _
+  rw [sum_comm]
+  simp_rw [← sum_mul]
+  have hi (j : α) := h i j
+  simp_rw [hi]
+  simp [ite_mul]
+
+omit [DecidableEq α] in
+theorem amplitude_bound (A B : α → α → ℂ) (i : α) :
+    ‖amplitude A B i‖^2 ≤ (∑ j, ‖A j i‖^2) * (∑ j, ‖B j i‖^2) := by
+  unfold amplitude
+  apply le_trans (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2)
+  simp_rw [norm_mul]
+  exact sum_mul_sq_le_sq_mul_sq _ _ _
+
+theorem phase_transcript_bound [Nonempty α]
+    {P : α → α → ℂ} (h : orthogonalPhases P) (A B : α → α → ℂ) :
+    (∑ x, fidelityTerm P A B x) ≤ dummy A B := by
+  have hd : (0 : ℝ) < Fintype.card α := by positivity
+  unfold fidelityTerm dummy
+  simp_rw [div_eq_mul_inv]
+  rw [← sum_mul,phase_parseval h]
+  calc
+    _ = (∑ i, ‖amplitude A B i‖ ^ 2) * (Fintype.card α : ℝ)⁻¹ := by
+      rw [mul_comm (Fintype.card α : ℝ), pow_two, mul_inv, ← mul_assoc,
+        mul_assoc _ (Fintype.card α : ℝ) _, mul_inv_cancel₀ hd.ne',mul_one]
+    _ ≤ _ := mul_le_mul_of_nonneg_right
+      (sum_le_sum fun i _ => amplitude_bound _ _ _) (inv_nonneg.mpr hd.le)
+
+private lemma completion [Nonempty α] {w : ℝ} {f : α → ℝ}
+    (hf : ∀ i, 0 ≤ f i) (hs : ∑ i, f i ≤ w) :
+    ∃ g : α → ℝ, (∀ i, 0 ≤ g i) ∧ (∑ i, g i = 1) ∧ ∀ i, f i ≤ w * g i := by
+  let a := Classical.arbitrary α
+  have hw : 0 ≤ w := le_trans (sum_nonneg fun i _ => hf i) hs
+  rcases hw.eq_or_lt with hz|hp
+  · have h0 := (sum_eq_zero_iff_of_nonneg (s := univ) (f := f) fun i _ => hf i).mp
+      (le_antisymm (hs.trans_eq hz.symm) (sum_nonneg fun i _ => hf i))
+    refine ⟨fun i => if a=i then 1 else 0, ?_, ?_, ?_⟩
+    · intro i
+      by_cases h : a=i <;> simp [h]
+    · simp
+    · intro i
+      rw [h0 i (mem_univ i),← hz,zero_mul]
+  let r := w - ∑ i, f i
+  have hr : 0 ≤ r := sub_nonneg.mpr hs
+  refine ⟨fun i => (f i + if a=i then r else 0) / w,?_,?_,?_⟩
+  · intro i
+    exact div_nonneg (add_nonneg (hf i) (by split <;> first | exact hr | exact le_rfl)) hp.le
+  · simp only [div_eq_mul_inv,← sum_mul,sum_add_distrib,sum_ite_eq,mem_univ,if_true]
+    unfold r
+    rw [add_sub_cancel, mul_inv_cancel₀ hp.ne']
+  · intro i
+    rw [mul_div_cancel₀ _ hp.ne']
+    exact le_add_of_nonneg_right (by split <;> first | exact hr | exact le_rfl)
+
+/-- A finite list of product Kraus branches on the two terminals, and arbitrary
+    nonnegative prior-weighted record responses r(t,x). The constructed guesses
+    depend on the terminal maps and phase table alone. The weighted fidelity
+    bound holds for every record, even on zero-mass transcripts. -/
+theorem phase_guess [Nonempty α] [Fintype τ] {P : α → α → ℂ}
+    (h : orthogonalPhases P) (A B : τ → α → α → ℂ) :
+    ∃ g : τ → α → ℝ,
+      (∀ t, (∀ x, 0 ≤ g t x) ∧ ∑ x, g t x = 1) ∧
+      ∀ r : τ → α → ℝ, (∀ t x, 0 ≤ r t x) →
+        (∑ t, ∑ x, r t x * fidelityTerm P (A t) (B t) x) ≤
+          ∑ t, ∑ x, r t x * dummy (A t) (B t) * g t x := by
+  have ex (t : τ) := completion
+    (f := fidelityTerm P (A t) (B t)) (fun x => by unfold fidelityTerm; positivity)
+    (phase_transcript_bound h (A t) (B t))
+  let g := fun t => Classical.choose (ex t)
+  have hg (t : τ) := Classical.choose_spec (ex t)
+  refine ⟨g, fun t => ⟨(hg t).1,(hg t).2.1⟩, ?_⟩
+  intro r hr
+  apply sum_le_sum
+  intro t _
+  apply sum_le_sum
+  intro x _
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left ((hg t).2.2 x) (hr t x)
+
+end Transcript
+
+section Label
+
+/-- At coordinate j, choose one of R^(j+2) ordinary copies, or a single
+    negative copy of mass R. The labels are actual finite assignments. -/
+abbrev Tag (R k : ℕ) := (j : Fin (k-1)) → Option (Fin (R^(j.val+2)))
+
+def tagSign {R k : ℕ} (a : Tag R k) : ℝ :=
+  ∏ j, if a j = none then (-1 : ℝ) else 1
+
+def tagWeight {R k : ℕ} (a : Tag R k) : ℝ :=
+  ∏ j, if a j = none then (R : ℝ) else 1
+
+def tagTotal (R k : ℕ) : ℝ :=
+  ∏ j : Fin (k-1), ((R : ℝ)^(j.val+2) + R)
+
+def tagProb {R k : ℕ} (a : Tag R k) : ℝ := tagWeight a / tagTotal R k
+
+theorem tag_sign {R k : ℕ} (a : Tag R k) : |tagSign a| = 1 := by
+  unfold tagSign
+  have hs : (∏ j, if a j = none then (-1 : ℝ) else 1)^2 = 1 := by
+    rw [← prod_pow]
+    exact prod_eq_one fun j _ => by by_cases h : a j = none <;> simp [h]
+  exact (sq_eq_sq₀ (abs_nonneg _) zero_le_one).mp (by rwa [sq_abs,one_pow])
+
+private lemma total_pos {R k : ℕ} (hR : 1 < R) : 0 < tagTotal R k := by
+  have hh : 0 < R := by omega
+  unfold tagTotal
+  exact prod_pos fun _ _ => by positivity
+
+theorem tag_distribution {R k : ℕ} (hR : 1 < R) :
+    (∀ a : Tag R k, 0 < tagProb a) ∧ (∑ a : Tag R k, tagProb a) = 1 := by
+  have ht := total_pos (k:=k) hR
+  constructor
+  · intro a
+    refine div_pos (prod_pos fun i _ => ?_) ht
+    have hh : 0 < R := by omega
+    split <;> positivity
+  · have hw : (∑ a : Tag R k, tagWeight a) = tagTotal R k := by
+      let f := fun (j : Fin (k-1)) (v : Option (Fin (R^(j.val+2)))) =>
+        if v = none then (R : ℝ) else 1
+      refine Eq.trans (Fintype.prod_sum f).symm ?_
+      apply prod_congr rfl
+      intro i _
+      simp [Fintype.sum_option,f,add_comm]
+    simp only [tagProb,div_eq_mul_inv,← sum_mul,hw,mul_inv_cancel₀ ht.ne']
+
+theorem signed_moments (R k n : ℕ) :
+    (∑ a : Tag R k, tagSign a * tagProb a ^ n) =
+    (∏ j : Fin (k-1), ((R : ℝ) ^ (j.val+2) - (R : ℝ)^n)) / tagTotal R k ^ n := by
+  have hw : (∑ a : Tag R k, tagSign a * tagWeight a ^ n) =
+      ∏ j : Fin (k-1), ((R : ℝ) ^ (j.val+2) - (R : ℝ)^n) := by
+    let f := fun (j : Fin (k-1)) (v : Option (Fin (R^(j.val+2)))) =>
+      (if v = none then (-1 : ℝ) else 1) * (if v = none then (R : ℝ) else 1)^n
+    unfold tagSign tagWeight
+    simp_rw [← prod_pow,← prod_mul_distrib]
+    refine Eq.trans (Fintype.prod_sum f).symm ?_
+    apply prod_congr rfl
+    intro i _
+    simp [Fintype.sum_option,f,sub_eq_neg_add]
+  simp only [tagProb,div_pow]
+  simp only [div_eq_mul_inv,← mul_assoc,← sum_mul,hw]
+
+theorem vanish_through {k n : ℕ} (R : ℕ) (h₂ : 2 ≤ n) (hk : n ≤ k) :
+    (∑ a : Tag R k, tagSign a * tagProb a ^ n) = 0 := by
+  let i : Fin (k-1) := ⟨n-2, by omega⟩
+  have h : i.val+2=n := by dsimp [i]; omega
+  rw [signed_moments,prod_eq_zero (mem_univ i) (by rw [h,sub_self]),zero_div]
+
+theorem first_higher {R k : ℕ} (hR : 1 < R) (hk : 2 ≤ k) :
+    (∑ a : Tag R k, tagSign a * tagProb a ^ (k+1)) ≠ 0 := by
+  rw [signed_moments]
+  apply div_ne_zero _ (pow_ne_zero _ (total_pos hR).ne')
+  rw [prod_ne_zero_iff]
+  intro i _
+  exact sub_ne_zero.mpr (pow_lt_pow_right₀ (by exact_mod_cast hR : (1:ℝ) < R)
+    (show i.val+2<k+1 by omega)).ne
+
+/-- For an active cycle with n slots, changing the sign assignment to
+    branches cannot change the summed contribution, whatever the two
+    coefficients for the plain and swap alternatives. -/
+theorem cancel_choice {R k n : ℕ} (h₂ : 2 ≤ n) (hk : n ≤ k) (p q : ℝ) :
+    (∑ a : Tag R k, tagProb a ^ n * (if tagSign a = 1 then p else q)) =
+    ∑ a : Tag R k, tagProb a ^ n * (if tagSign a = 1 then q else p) := by
+  apply sub_eq_zero.mp
+  rw [← sum_sub_distrib]
+  calc
+    _ = ∑ a : Tag R k, (tagSign a * tagProb a ^ n) * (p-q) := by
+      apply sum_congr rfl
+      intro a _
+      have h := tag_sign a
+      rcases le_total 0 (tagSign a) with h₀|h₀
+      · rw [abs_of_nonneg h₀] at h
+        rw [if_pos h,if_pos h,h]
+        ring
+      · rw [abs_of_nonpos h₀] at h
+        have hn : tagSign a ≠ 1 := by linarith
+        have hv : tagSign a = -1 := by linarith
+        rw [if_neg hn,if_neg hn,hv]
+        ring
+    _ = 0 := by rw [← sum_mul,vanish_through R h₂ hk,zero_mul]
+
+private lemma bias_bound (x : ℝ) (hx : 1 < x) (m : ℕ) :
+    (1 - ∏ i ∈ range m, (x^(i+2)-x)/(x^(i+2)+x))*(x-1)
+      ≤ 2*(1-1/x^m) := by
+  have xp : 0 < x := by linarith
+  let f := fun i : ℕ => (x^(i+2)-x)/(x^(i+2)+x)
+  have f₀ (i : ℕ) : 0 ≤ f i := by
+    have hu := pow_lt_pow_right₀ hx (by omega : 1 < i+2)
+    rw [pow_one] at hu
+    exact div_nonneg (sub_nonneg.mpr hu.le) (by positivity)
+  have f₁ (i : ℕ) : f i ≤ 1 :=
+    (div_le_one (by positivity : 0 < x^(i+2)+x)).mpr (by linarith)
+  have gap (i : ℕ) : 1 - f i ≤ 2/x^(i+1) := by
+    unfold f
+    rw [one_sub_div (ne_of_gt (by positivity)),
+      div_le_div_iff₀ (by positivity) (by positivity)]
+    rw [show i+2 = i+1+1 by omega, pow_succ _ (i+1)]
+    nlinarith
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    let t := ∏ i ∈ range m, f i
+    have ht : t ≤ 1 := prod_le_one (fun i _ => f₀ i) (fun i _ => f₁ i)
+    rw [prod_range_succ]
+    change (1-t*f m)*(x-1) ≤ _
+    change (1-t)*(x-1) ≤ _ at ih
+    have he : 1-t*f m ≤ (1-t)+2/x^(m+1) := by
+      have hh := mul_le_mul_of_nonneg_right ht (sub_nonneg.mpr (f₁ m))
+      linarith [gap m]
+    have eq : 2*(1-1/x^m)+2/x^(m+1)*(x-1)=2*(1-1/x^(m+1)) := by
+      rw [pow_succ]
+      field_simp
+      ring
+    calc
+      _ ≤ ((1-t)+2/x^(m+1))*(x-1) :=
+        mul_le_mul_of_nonneg_right he (sub_nonneg.mpr hx.le)
+      _ ≤ 2*(1-1/x^m)+2/x^(m+1)*(x-1) := by
+        rw [add_mul]
+        exact add_le_add_left ih _
+      _ = _ := eq
+
+theorem label_bias {R k : ℕ} (hR : 1 < R) :
+    1-2/((R : ℝ)-1) ≤ ∑ a : Tag R k, tagSign a * tagProb a := by
+  have hx : (1:ℝ) < R := by exact_mod_cast hR
+  have he := signed_moments R k 1
+  simp only [pow_one,tagTotal,← prod_div_distrib] at he
+  rw [he,Fin.prod_univ_eq_prod_range (fun j => (((R:ℝ)^(j+2)-R)/((R:ℝ)^(j+2)+R)))]
+  have hh := bias_bound R hx (k-1)
+  have h₀ : 0 ≤ 1 / (R:ℝ)^(k-1) := by positivity
+  rw [sub_le_comm,le_div_iff₀ (sub_pos.mpr hx)]
+  linarith
+
+def choice {R k : ℕ} (a : Tag R k) : Bool := if tagSign a = 1 then true else false
+
+private lemma tag_indicator {R k n : ℕ} (h₂ : 2 ≤ n) (hk : n ≤ k) (s : Bool) :
+    (∑ a : Tag R k, tagProb a ^ n * (if choice a = s then (1:ℝ) else 0)) =
+    ∑ a : Tag R k, tagProb a ^ n * (if (!choice a) = s then (1:ℝ) else 0) := by
+  cases s
+  · have h := cancel_choice (R:=R) h₂ hk 0 1
+    apply Eq.trans _ (Eq.trans h _)
+    · apply sum_congr rfl
+      intro i _
+      by_cases hi : tagSign i = 1 <;> simp [choice,hi]
+    · apply sum_congr rfl
+      intro i _
+      by_cases hi : tagSign i = 1 <;> simp [choice,hi]
+  · have h := cancel_choice (R:=R) h₂ hk 1 0
+    apply Eq.trans _ (Eq.trans h _)
+    · apply sum_congr rfl
+      intro i _
+      by_cases hi : tagSign i = 1 <;> simp [choice,hi]
+    · apply sum_congr rfl
+      intro i _
+      by_cases hi : tagSign i = 1 <;> simp [choice,hi]
+
+variable {β : Type} [Fintype β] [DecidableEq β]
+
+private lemma assignment_sum {R k : ℕ} (n : β → ℕ) (g : Tag R k → Bool)
+    (F : (β → Bool) → ℝ) :
+    (∑ a : β → Tag R k, (∏ i, tagProb (a i) ^ n i) * F (fun i => g (a i))) =
+    ∑ b : β → Bool, (∏ i, ∑ x : Tag R k,
+        tagProb x ^ n i * (if g x = b i then (1:ℝ) else 0)) * F b := by
+  simp_rw [Fintype.prod_sum, sum_mul]
+  rw [sum_comm (s := (univ : Finset (β → Bool)))]
+  apply sum_congr rfl
+  intro a _
+  simp_rw [prod_mul_distrib,prod_ite_zero]
+  have hi (b : β → Bool) : (∀ i ∈ (univ : Finset β), g (a i) = b i) ↔
+      (fun i => g (a i)) = b := by simp [funext_iff]
+  simp_rw [hi]
+  simp [mul_ite,ite_mul]
+
+/-- Every mixed-state contraction whose remaining controlled cycles have
+    lengths 2 through k is invariant under reversing all tag choices.
+    No independence is required in the coefficient function F. -/
+theorem blind_assignments {k : ℕ} (R : ℕ) (n : β → ℕ)
+    (hn : ∀ i, 2 ≤ n i) (hk : ∀ i, n i ≤ k) (F : (β → Bool) → ℝ) :
+    (∑ a : β → Tag R k, (∏ i, tagProb (a i) ^ n i) * F (fun i => choice (a i))) =
+    ∑ a : β → Tag R k, (∏ i, tagProb (a i) ^ n i) * F (fun i => !choice (a i)) := by
+  rw [assignment_sum n choice F, assignment_sum n (fun a => !choice a) F]
+  apply sum_congr rfl
+  intro b _
+  exact congrArg (· * F b)
+    (prod_congr rfl fun i _ => tag_indicator (hn i) (hk i) (b i))
+
+end Label
+
 end Extensions.ObservationComparison
 
 #print axioms Extensions.ObservationComparison.joint_nonneg
@@ -429,3 +760,15 @@ end Extensions.ObservationComparison
 #print axioms Extensions.ObservationComparison.stochastic
 #print axioms Extensions.ObservationComparison.simulation_error
 #print axioms Extensions.ObservationComparison.binary_simulation
+#print axioms Extensions.ObservationComparison.phase_parseval
+#print axioms Extensions.ObservationComparison.amplitude_bound
+#print axioms Extensions.ObservationComparison.phase_transcript_bound
+#print axioms Extensions.ObservationComparison.phase_guess
+#print axioms Extensions.ObservationComparison.tag_sign
+#print axioms Extensions.ObservationComparison.tag_distribution
+#print axioms Extensions.ObservationComparison.signed_moments
+#print axioms Extensions.ObservationComparison.vanish_through
+#print axioms Extensions.ObservationComparison.first_higher
+#print axioms Extensions.ObservationComparison.cancel_choice
+#print axioms Extensions.ObservationComparison.label_bias
+#print axioms Extensions.ObservationComparison.blind_assignments

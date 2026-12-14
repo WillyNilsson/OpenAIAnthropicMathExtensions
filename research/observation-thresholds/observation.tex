@@ -113,9 +113,13 @@ independent Haar vectors we prove asymptotic equivalence to
 fresh comparisons of every pair. Reversing a loop
 of states can leave every pair unchanged. We compute the decision
 curve for weak cycle signals and an exponential loss from
-discarding part of a measurement outcome. We give mixed states
-with identical global spectra and identical proper reductions
-whose optimal Bell fidelities approach one and zero.
+discarding part of a measurement outcome. In one growing family,
+an optimized bit costs only a polynomial factor where recording
+the cyclic shift costs a stretched exponential. Finally,
+\hyperref[allorders]{two mixed sources} can agree on every proper
+reduction, their global spectrum and all observations through
+any prescribed order, yet have optimal Bell fidelities approaching
+one and zero. The required local dimensions grow polynomially.
 \end{abstract}
 
 \section{The operational question}
@@ -9395,7 +9399,10 @@ with probabilities $p_x$. Put
 \]
 The two terminals hold $B_x$. The remaining laboratories
 share the record $\sigma_x$ in a specified partition. All
-states and probabilities are known, but $x$ is hidden. Compare
+states and probabilities are known, but $x$ is hidden from every
+laboratory. Local ancillary systems are free. Only the specified
+shared input and any explicitly supplied assistance are allowed.
+Compare
 the key-correlated states and swap example of Christandl and
 Ferrara \cite{private}. A feature of the present question is
 that the helpers can be separate even from both terminals.
@@ -9440,8 +9447,9 @@ $(1+\Delta)/2$ for the record trace distance $\Delta$.
 This is also the best probability of deciding direction in a
 binary experiment with that record. For several qubit pairs
 one may use a string of phase bits instead of $x$ and replace
-the Fourier phases by $(-1)^{a\cdot x}$. The proof uses just
-orthogonality and the separable uniform average. The conclusion
+the Fourier phases by $(-1)^{a\cdot x}$. The proof uses
+orthogonality, a local phase correction for each label, and
+the separable uniform average. The conclusion
 concerns an unconditional output of the full size. It does not
 identify a distillation rate at a smaller output size or a
 best rare branch.
@@ -9873,14 +9881,13 @@ edges. With $X_0$ the helpers can recover the bit perfectly
 by reading their flags.
 
 \begin{theorem}[A graph of swaps]\label{cutloops}
-For $r$ a power of two,
+For every integer $r\ge2$,
 \[
                  r^{-(e-p)}\le \beta\le r^{-c}.
 \]
 In particular there is equality when deleting one edge of each
 listed odd cycle makes the graph bipartite. This covers all
-bipartite graphs and every single cycle. The upper bound and
-the lower bound for $p=0$ hold for every $r$. In the equality
+bipartite graphs and every single cycle. In the equality
 cases, on $n$ independent copies the optimal unconditional
 squared fidelity at full terminal dimension $2^n$ is exactly
 \[
@@ -9905,7 +9912,33 @@ in the computational basis gives bias $r^{-e}$. Indeed a swap
 has expectation one on matching basis labels and zero otherwise.
 
 To gain a factor $r$ on an odd cycle of length $g$, pair the
-two incident ends at each of its vertices locally. Measure in
+two incident ends at each of its vertices locally. Reserve one
+vertex for the last measurement. At each other vertex measure
+the two incident registers in an orthonormal basis of maximally
+entangled vectors $\ket{W}=\sum_{ij}W_{ij}\ket{i,j}/\sqrt r$
+for unitaries $W$. Cyclic shifts times diagonal Fourier phases
+give such a basis in every dimension. Write $P_W=\ket W\bra W$.
+Contracting the middle two registers gives
+\begin{align*}
+ \bra W_{bc}(F_{ab}\otimes F_{cd})\ket W_{bc}&=P_{W,ad},\\
+ \bra V_{bc}(P_{W,ab}\otimes F_{cd})\ket V_{bc}
+     &=r^{-2}(U\otimes 1)F_{ad}(U^\dagger\otimes1),
+                   \qquad U=W\overline V.
+\end{align*}
+Indeed the $(ad,a'd')$ entries on the left are
+$W_{ad}\overline W_{a'd'}/r$ and
+$U_{ad'}\overline U_{a'd}/r^2$, respectively.
+Cut the ring at the reserved vertex. Each pair of contractions
+along the chain returns a locally conjugated swap with a
+factor $r^{-2}$, carrying the known unitary on its first end
+through the next steps. After $g-1$ measurements the last
+helper measures the sign of a known conjugated swap scaled by
+$r^{1-g}$. For each of $r^{2(g-1)}$ lists of earlier outcomes
+the trace norm there is $r^{1-g}r^2$. The sum divided by
+$r^{2g}$ gives bias $r^{1-g}$.
+
+For $r$ a power of two one can even avoid adaptation.
+Measure in
 the real orthonormal basis of matrices $W/\sqrt r$, viewed as
 vectors, where the $W$ are tensor products of $1,X_{\rm bit},Z,
 X_{\rm bit}Z$ and $X_{\rm bit}$ flips the two basis labels.
@@ -10028,19 +10061,88 @@ The same separation is possible more simply with the swap flags
 alone. The role of the circles here is that losing one position
 in each circle puts \emph{both} fidelities at exactly $2^{-n}$.
 
+\paragraph{A first difference at four copies.}
+Apply now an \emph{additional} observation restriction to the
+mixed sources themselves. Independently at each laboratory,
+draw one Haar unitary on the entire local system and reuse it
+across the copies, averaging over these independent choices.
+This is different from the one common rotation used to make a
+circle record.
+
+\begin{proposition}\label{fourthmixed}
+For the two $\Omega_Y$ in Theorem~\ref{cutloops} and also for
+the two $\Theta_Y$ in Corollary~\ref{fullphase}, the averaged
+states on up to three copies agree. They differ at four copies
+if the graph has an edge and, for the latter pair,
+$\rho_0\ne\rho_1$. This holds also after taking any fixed
+positive tensor power of each source and grouping registers
+by laboratory before applying the local unitaries.
+\end{proposition}
+
+\begin{proof}
+Write the state as $D_0\otimes 1+H\otimes Y$ with $D_0,H$
+on the nongraph laboratories and $H$ Hermitian.
+In the copy expansion, an odd number of factors $Y$ vanishes
+under the helper average, since a local flip of one flag
+negates $Y$. For two such factors, contractions with all tuples
+of helper copy permutations reduce to
+$\tr[(\tr_{S^c}Y)^2]$ for subsets $S$ of helpers. These are
+zero for every proper subset and equal $L$ on the full set.
+They determine the average by Schur--Weyl duality. Additional
+identity slots are unchanged, proving the assertion through
+order three.
+
+At four copies use $\pi=(12)(34)$ at the nongraph laboratories
+and on one side of a graph cut with $c'>0$ crossing edges.
+Use $\eta=(14)(23)$ at the remaining laboratories. Terms with
+fewer than four $Y$ factors agree as before. In the remaining
+term the helper contraction is $L^2$ for $X_0$ and
+$L^2r^{-2c'}$ for $X$. Indeed, contracting the four swaps on
+a crossing edge gives $r^{\#\text{cycles}(\pi\eta)}=r^2$
+in place of $r^4$. On a noncrossing edge the two permutations
+agree, and the flag factors agree as well. The contraction
+on the nongraph laboratories is $(\tr H^2)^2>0$. This detects
+the difference.
+
+Grouping $n$ copies raises each of these permutation contractions
+to its $n$th power. The two fourth-order values used here are
+nonnegative, since flattening a Hermitian state across the
+chosen cut in orthonormal Hermitian operator bases gives a real
+matrix $M$ and the contraction $\tr[(M M^{\mathsf T})^2]$.
+This follows by pairing the two index lists according to
+$\pi,\eta$. Thus the difference survives.
+\end{proof}
+
+This four-copy observation detects a difference in principle.
+It gives no dimension-independent guarantee of small decision
+error. The use of mixed inputs here is essential. Two pure
+states with even one identical reduction after discarding a
+single laboratory are purifications of that reduction, hence
+related by a unitary at the discarded laboratory. All their
+LOCC conversion optima then agree. Also, the small unconditional
+fidelity of $\Omega_X$ does not imply a small best postselected
+fidelity. Keep the event that the computational measurements
+on both ends of every edge agree. This has positive probability
+and the flags then give the phase without error.
+
 \paragraph{Finite checks.}
 Enumerating the word transitions independently of the simple
 cycle list gives the same simple terms in 2,192 small graph and
 phase settings, including 1,164 blind settings. In 564 settings
 the squared coefficient sum contains additional terms. The code
 also uses rational matrices to check the second moments and
-inverse comparison on 24 small instances, including 14 in
-which the alternatives do not commute. For the graph argument
+inverse comparison in 24 calls, including phase-equivalent
+settings. There are 12 distinct matrix pairs and 14 calls
+in which the alternatives do not commute. For the graph argument
 it directly contracts all 21,824 lists of real Pauli outcomes
 on rings of lengths three through seven with qubit ends. It
 also enumerates 4,082 subspace choices in the assisted edge test.
 For Corollary~\ref{fullphase} it checks 12 pairs of block spectra
 and 60 exact four-laboratory reductions of five-laboratory inputs.
+It verifies the adaptive contractions for 2,274 pairs of Weyl
+outcomes in dimensions two through six. For one edge it compares
+8,946 terms with fewer than four active factors and checks the
+four-copy cut coefficient.
 These are finite examples. They do not prove the uniform
 approximation, optimize a general LOCC protocol by computation,
 or establish equality of the cut bound on an arbitrary graph.
@@ -10094,7 +10196,10 @@ For example, set $\epsilon=g^{-1/8}$ and take $K$ nearest to
 $\epsilon^{-2g}\exp(-\sqrt g/2)$, for sufficiently large $g$.
 The shift outcomes together give success tending to $1/2$,
 while unrestricted success tends to one. The loss is from
-discarding a second variable within each circle. A more
+discarding a second variable within each circle. At fixed
+$\epsilon$ the penalty in sample count is exponential in $g$.
+For the displayed varying $\epsilon$ it is stretched exponential.
+A more
 informative measurement can still be applied to each compressed
 component separately. In particular this is not a separation
 between joint and separate measurements on independent classical
@@ -10255,6 +10360,28 @@ $O(q^6)$ in total. Substitution gives
 $\lambda=1+q^2+4q^4+O(q^6)$, proving \eqref{ringrate}.
 \end{proof}
 
+\paragraph{Strict loss starting at two circles.}
+For $g\ge4$ and $q>0$ the two distances in
+Theorem~\ref{ringlaw} already differ for every $K\ge2$.
+Indeed $(A-1)E\ne0$, since otherwise $(A-1)c^2=A-1$.
+For any single edge swap $t$, its coefficient in $A-1$
+is positive while $tc^2$ is not a matching. Some vertex
+moves two steps unaffected by $t$. Thus for some $j$ with
+$e_j\ne0$, the restriction of $A$ to sector $j$ differs
+from the identity. Its mean eigenvalue is one, so there are
+two different eigenvalues there. Sector $-j$ has the same
+spectrum by conjugation. The shift outcomes $(j,-j)$ have
+equal probabilities under the two hypotheses. Refining by
+the $A$-eigenvalues $a',a''$ gives a difference proportional to
+\[
+  (a'+e_j)(a''-e_j)-(a'-e_j)(a''+e_j)=2e_j(a''-a').
+\]
+Both signs occur. Thus the distance increases strictly.
+Any further circles can be put in the zero sector with positive
+probability. For $g=3$ we have $(A-1)E=0$, so the likelihood
+depends only on the shift outcome and there is no loss for
+any $K$.
+
 \paragraph{Even the best single-circle binary decisions can lose the signal.}
 In the separation above, suppose one goes through the independent
 compressed components, keeping only a binary decision at each
@@ -10286,6 +10413,1132 @@ the heaps with full support. Four exact rational matrix inversions
 check commutation and the inverse coefficients. For a triangle
 $\Lambda_3=1$ exactly. Indeed $A=1+q\sum_j t_j$ and
 $(\sum_j t_j)(c-c^{-1})=0$ in the three-letter group algebra.
+
+\section{How many outcomes must a reader keep?}\label{resolution}
+
+The last example leaves open a distinction between the choice
+of measurement and the amount of data kept. Suppose every
+compressed circle can report just one bit. Must the reader
+pay the exponential penalty of the fair-prior decision? In
+the regime below the answer is no. An optimal single bit still
+loses a growing factor, but it does much better by reporting
+a rare event. We determine this factor, the scale of the
+alphabet needed to avoid it and the transition at that scale.
+
+\subsection{The reporting model and result}
+
+Use the independent compressed circles from Theorem~\ref{ringlaw}.
+An encoder processes one circle at a time and sends one of
+$M$ symbols per circle. Its choice may depend on all previous
+reports. Public randomization is allowed. Only the reports,
+past choices determined by them and public randomness are
+available at later steps. There is no retained quantum memory
+or additional communication of the measurement outcomes.
+This restriction is imposed \emph{after} the change of experiment.
+We do not claim a lower bound against all possible uses of a
+common physical frame with an arbitrary memory.
+
+Use the joint eigenvalue law of $(c,A)$ under the baseline $A$,
+as in \eqref{matchrotation}, and write it as $\mu$. Denote the
+score by $X=e_j/a'$ on eigenvalue $a'$ in sector $j$.
+The two distributions have densities $1\pm X$ relative to
+$\mu$. Since the two matrices commute, every measurement is a
+stochastic map from the joint eigenvalue observation. Take its
+diagonal entries in a common eigenbasis and average within
+identical eigenvalue pairs. In particular set
+\[
+  v=\E_\mu X^2=2\epsilon^{2g}\Lambda_g,\qquad
+  v_M=\max_{|\mathcal Y|\le M}\E_\mu\big(\E_\mu[X\mid Y]\big)^2
+\]
+where the maximum is over all such maps. This is the Fisher
+information retained by an output for the family $1+tX$ at
+$t=0$. The variable has finite support and the maximum is
+attained, taking zero contributions for unused outputs.
+
+Related questions are studied in scalar quantization
+\cite{quantize}, Fisher information under communication
+constraints \cite{quantizedinfo} and sample complexity of
+distributed binary decisions \cite{pensia,kazemi}. Our question
+is the sharp retention curve in a changing family, including
+the leading constant when an optimal bit reports a rare event.
+The fact that sequential interaction need not improve the order
+of sample complexity already has general precedents.
+
+\begin{theorem}[Resolution of a circle readout]\label{reportlaw}
+Take $g\to\infty$ and $0<q=\epsilon^2\le g^{-\theta}$ for
+some fixed $\theta>0$, with
+\[
+                  \sigma=\sqrt g\,q\longrightarrow\infty .
+\]
+For arbitrary integers $M\ge2$ and $K\ge1$ depending on $g$,
+the optimal success with $K$ reports at a fair prior is
+\[
+                     \Phi(\sqrt{K v_M})+o(1).
+\]
+For each fixed target $p\in(1/2,1)$, the least required $K$
+is asymptotic to $(\Phi^{-1}(p))^2/v_M$.
+Write $\varphi$ for the standard normal density in this section.
+Then
+\begin{align}
+  \frac{v_M}{v}&\sim\frac{M-1}{\sqrt{2\pi}\,\sigma}
+                       &&(M=o(\sigma)),\label{smallalphabet}\\
+  \frac{v_M}{v}&\longrightarrow\mathcal R(L)
+                       &&(M/\sigma\to L\in(0,\infty)),\label{midalphabet}\\
+  \frac{v_M}{v}&\longrightarrow1
+                       &&(M/\sigma\to\infty).\label{largealphabet}
+\end{align}
+The intermediate limit has the formula
+\begin{equation}\label{resourcecurve}
+ \mathcal R(L)=
+   \sup_{\rho\ge0,\ \int\rho\le L}
+       \int\varphi(x)\rho(x)
+                      \tanh(1/\rho(x))\,\dd x ,
+\end{equation}
+using measurable functions on the real line with the integrand
+zero at $\rho=0$.
+It is strictly between zero and one for every finite positive
+$L$. Thus the full leading efficiency is possible if and only
+if $M/\sigma\to\infty$.
+\end{theorem}
+
+For example, when $\epsilon=g^{-1/8}$ the shift has $g$
+possible values, yet it loses a factor $\exp((1+o(1))\sqrt g)$
+in circle count. A suitably chosen bit has penalty asymptotic
+to $\sqrt{2\pi}\,g^{1/4}$. It also beats every sequence of
+one-bit reports optimized separately for a fair decision on
+one circle. Order $g^{1/4}$ symbols suffice for constant
+efficiency. For a fixed number of bits the number of symbols
+is two raised to that number.
+
+\begin{proof}[From retained information to testing cost]
+After a given history write $D_i$ for the conditional score
+of the next output, namely the conditional expectation of $X$
+given that output for the chosen map with a fresh baseline
+input. Then $|D_i|\le b_g=2^{1-g}$ and the conditional mean
+is zero. Its conditional variance $w_i$ is at most $v_M$.
+To upper bound performance, augment the experiment by a
+second independent draw at that step, conditional on the
+past. Under the baseline this draw $T_i$ is a fair sign
+times $\sqrt{v_M-w_i}$, with alternative densities $1\pm T_i$.
+Do not feed the extra observations back to the encoder.
+This can only help the final decision.
+
+If $K v_M\to t<\infty$, the baseline sum $\sum_i(D_i+T_i)$
+tends in law to $\mathcal N(0,t)$. Indeed at any fixed frequency
+$u$ the conditional characteristic function of its next
+increment is $1-u^2v_M/2+O_u(b_g v_M)$ uniformly. Iterate,
+using the unit modulus of the past factor. Also
+$\sum_i(D_i^2+T_i^2)\to t$ in probability. Its difference
+from $K v_M$ is a sum of martingale differences with variance
+$O(K b_g^2 v_M)$. Taylor expansion therefore gives joint limiting
+likelihoods $\exp(\pm Z-t/2)$ with $Z\sim\mathcal N(0,t)$.
+Their second moments before passage to the limit are at most
+$\exp(K v_M)$ since $(1+w_i)(1+v_M-w_i)\le\exp(v_M)$.
+We may integrate the absolute difference. The resulting success
+is $\Phi(\sqrt t)$. The same calculation gives achievability
+by taking the maximizing encoder independently, without
+augmentation. For $K v_M\to\infty$ discard extra samples to
+reach an arbitrarily large fixed $t$. As $0<v_M\le b_g^2$,
+monotonicity then gives the assertion about the least $K$.
+It remains to determine $v_M$.
+\end{proof}
+
+\subsection{Which part of the spectrum carries the information?}
+
+An observation with score $X$ contributes its square to $v$.
+Define a probability law $R$ by
+$\dd R=X^2\,\dd\mu/v$. Under it let $U=\log|X|$ and keep
+also the sign. Zero scores have zero $R$-mass. We need the
+location of $U$ on intervals of fixed width, even though its
+standard deviation grows. We will not assume a density for a
+discrete spectrum.
+
+\begin{lemma}\label{weightedlocal}
+There exist centers $m_g$ with
+$m_g-\log\sqrt v\sim\sigma^2$ such that the following hold
+for either sign $s$. For every family of uniformly bounded
+and uniformly Lipschitz real functions $f$,
+\begin{equation}\label{broadtest}
+ \E_R[\mathbf1_{\{\mathrm{sign}(X)=s\}} f(U)]
+       =\tfrac12\int
+                 f(m_g+\sigma x)\varphi(x)\,\dd x+o(1)
+\end{equation}
+uniformly in that family. For the specific kernel
+$k(t)=(2\exp(t)-\exp(2t))_+$, uniformly in $z\in\mathbb R$,
+\begin{equation}\label{localtest}
+ \E_R[\mathbf1_{\{\mathrm{sign}(X)=s\}} k(z-U)]
+     =\frac{1}{\sigma}\varphi((z-m_g)/\sigma)+o(1/\sigma).
+\end{equation}
+The same formula holds for compactly supported Lipschitz
+truncations of $k$ with a factor equal to half their integral.
+\end{lemma}
+
+\begin{proof}[A finite polynomial instead of an operator expansion at fixed size]
+Choose a fixed integer $h\ge2$ large enough that
+$g q^{2h+2}=o(1/\sigma^2)$, possible because $q\le g^{-\theta}$.
+Let $B$ be the polynomial through degree $h$ in the \emph{formal}
+expansion of $\log A$ about $q=0$, with $A$ as in
+\eqref{matchrotation}. It is Hermitian for real $q$ and
+commutes with $c$. We do not require convergence of the operator
+series uniformly in $g$, nor commutation of $A$ with $B$.
+
+Mark each edge by a separate variable before expanding.
+The coefficient of a monomial in $B$ vanishes if its edge
+support is disconnected. Indeed set the other variables to zero.
+The matching sum factors over the connected components, whose
+generators commute across components. The logarithm is then
+additive. Each homogeneous part of degree $l\le h$ is a sum
+of translates of finitely many local expressions on runs of at
+most $l$ edges, independent of $g$ once $g>2h+2$. Each term
+is a word with $l$ transpositions before any cancellations.
+In particular, writing $H=\sum_j t_j$ and $H_2$ for the matching
+sum on two edges, we have
+\[
+           B=qH+q^2(H_2-H^2/2)+\cdots .
+\]
+
+We give the analytic estimates for the traces used below.
+On a fixed sufficiently small complex disk in $q$, the three
+functions
+\[
+        \tau(A^{-1}),\qquad \tau\exp(zB),\qquad
+                        \tau A\exp(zB)
+\]
+each have the form $\lambda_z(q)^g+O(2^{-g})$ for an analytic
+function $\lambda_z$ near one, different for the three traces.
+The assertions are uniform for $z$ in any fixed compact disk,
+shrinking the $q$ disk as needed. For the first function use the
+run proof of Theorem~\ref{ringlaw}. Its absolute bounds remain
+valid on replacing $q$ by $|q|$.
+
+For either other function, restrict to a set of edges by
+setting all omitted edge variables to zero. On $l$ available
+edges the operator norm of the restricted $B$ is at most
+$C_h l$ for $|q|\le1$, by the local description above.
+That of $A$ is at most $2^l$. The contribution using
+\emph{exactly} these edges is obtained by inclusion--exclusion
+over all subsets. It is analytic, bounded by $C^l$ on $|q|\le1$
+and vanishes through degree $l-1$. Its absolute value is
+therefore at most $(C|q|)^l$ by the maximum modulus principle.
+For disconnected support these contributions factor since
+the restricted exponentials factor and the regular trace
+multiplies on disjoint supports. For a proper run the value
+depends only on its length. This proves precisely the hypotheses
+of the run calculation above, with the new coefficients in
+place of $b_l$. The full-support contribution is exponentially
+small. The unique simple pole in $|w|<2$ of the resulting
+generating function in $w$ depends analytically on $q,z$,
+and its reciprocal is the claimed $\lambda_z$. These arguments
+give analytic logarithms of all three traces, zero at $q=0$
+and uniformly bounded by $C g$ on a common smaller disk.
+For example choose $|\lambda_z-1|<1/4$ and factor out its
+$g$th power.
+
+Write $\psi(z,q)$ for $\log\lambda_z(q)$ for the middle trace.
+Uniformly on compact $z$ disks,
+\begin{equation}\label{mgfpressure}
+   \psi(z,q)=\tfrac12(z^2-z)q^2+O(q^3),\qquad
+   \tau\exp(zB)=\exp(g\psi(z,q))(1+O((2/3)^g)).
+\end{equation}
+Indeed $\tau H=\tau H_2=0$ and $\tau H^2=g$. Expand the
+logarithm of the finite trace through degree two, divide by
+$g$ and let $g$ tend to infinity, using uniform analytic
+convergence. The Taylor bound holds also with any fixed
+number of $z$ derivatives on a smaller disk by Cauchy's formula.
+For $1\le j<g$, the trace $\tau(c^j\exp(zB))$ is exponentially
+small uniformly in $j$. Its series starts at degree at least
+$g/2$ because $c^j$ has at most $g/2$ cycles. Bound its norm
+on the unit disk by $C^g$ and shrink the $q$ disk once more.
+One can make this bound $4^{-g}$.
+
+Here is why a finite formal truncation suffices. Set
+\[
+      Z_0=\tau A^{-1},\qquad Z_1=\tau e^{-B},\qquad
+                                   Z_2=\tau A e^{-2B}.
+\]
+The product difference $Z_0 Z_2-Z_1^2$ vanishes through
+degree $2h+1$. Indeed $D=e^{-B}-A^{-1}$ starts at degree
+$h+1$, and the difference equals $Z_0\tau(A D^2)-(\tau D)^2$
+by cyclicity. The same vanishing holds for
+$\log Z_0+\log Z_2-2\log Z_1$. The analytic bounds give
+\begin{equation}\label{proxyerror}
+             Z_0 Z_2/Z_1^2-1=O_h(g q^{2h+2})=o(1/\sigma^2).
+\end{equation}
+In this estimate $h$ is fixed independently of $g$.
+
+In each rotation sector use the joint weights
+$\tau(P_{a',j} Q_{t,j})$, where the two projections give
+eigenvalues $a'$ of $A$ and $t$ of $B$ in the same sector.
+These are nonnegative, sum to one over all $a',t,j$ and give
+the correct trace marginals, whether or not the two projections
+commute. Tilt the weights first by $(a')^{-1}/Z_0$ and second
+by $\exp(-t)/Z_1$. Under the first law the ratio
+$W=a'\exp(-t) Z_0/Z_1$ has mean one and variance given by
+\eqref{proxyerror}. Thus the two laws have total variation
+distance $o(1/\sigma)$. Under the first law,
+\[
+ U=\log(2\epsilon^g)+\log|\sin(2\pi j/g)|
+                      -t+\log(Z_0/Z_1)-\log W
+\]
+on nonzero sectors of the score. To obtain $R$ from that law
+one also weights by $2\sin^2(2\pi j/g)Z_0/\Lambda_g$. This
+factor is bounded and $Z_0/\Lambda_g=1+O((4/9)^{g-2})$ by
+the inverse proof. For uniformly bounded Lipschitz tests we
+can drop $-\log W$ at cost $o(1/\sigma)$. Use
+$|\log W|\le2|W-1|$ on $|W-1|\le1/2$ and the variance
+bound elsewhere. We can then use the second law, with the
+same sine weight, at the same order of cost.
+\end{proof}
+
+\begin{proof}[Local estimate and removal of smoothing]
+Use the preceding second law with the sine weight, restricted to
+the indicated sign, and the variable $U$ with $-\log W$ omitted.
+This gives a positive measure $\xi_g$ on the real line. Take
+\[
+ m_g=\log(2\epsilon^g)+\log(Z_0/Z_1)
+                            -g\partial_z\psi(-1,q).
+\]
+Since $\log Z_0,\log Z_1,\log\Lambda_g$ are each asymptotic to
+$\sigma^2$ and $g\partial_z\psi(-1,q)\sim-3\sigma^2/2$,
+we obtain the specified gap from $\log\sqrt v$.
+
+Let $\chi_g(u)=\int\exp(\mathrm i u(y-m_g))\,\dd\xi_g(y)$.
+For every fixed $T<\infty$ and all $|u|\le T$, the sector
+projection formula and \eqref{mgfpressure} give
+\begin{align*}
+ \chi_g(u)={}&
+ \exp\left(g\left[\psi(-1-\mathrm i u,q)-\psi(-1,q)
+                        +\mathrm i u\partial_z\psi(-1,q)\right]\right)\\
+ &{}\quad\times\frac2g\sum_{j\text{ of sign }s}
+                 |\sin(2\pi j/g)|^{2+\mathrm i u}
+                 +O_T((3/4)^g).
+\end{align*}
+Indeed expand each sector projection in powers of $c$.
+The identity term gives $1/g$ of the trace. All other powers
+together cost at most $4^{-g}$ per sector before normalization.
+The real part of the exponent is at most $-c_0\sigma^2u^2$
+for some $c_0>0$ when $g$ is large. For this, apply the
+second-derivative version of \eqref{mgfpressure} on the whole
+vertical segment, so the error after linear subtraction is
+$O_T(g q^3 u^2)$. At $u=t/\sigma$ with fixed $t$, the exponent
+tends to $-t^2/2$. The sine factor tends to $1/2$, using
+$\sum_j\sin^2(2\pi j/g)=g/2$, sign symmetry and boundedness
+of $x^2|\log x|$ on $(0,1]$.
+
+Add independent noise $\delta Z$ with $\delta>0$ fixed and $Z$
+having a rapidly decreasing density with compactly supported
+Fourier transform. For example normalize the absolute square
+of the inverse Fourier transform of a nonzero smooth compactly
+supported function. After centering at $m_g$ and scaling by
+$1/\sigma$, the smoothed densities converge uniformly to
+$\varphi/2$. Indeed the characteristic functions converge in
+absolute integral by the preceding Gaussian bound on
+$|t|\le T_\delta\sigma$, with an exponentially small error
+integrated over this interval, and vanish beyond it.
+Use Fourier inversion. Convergence also holds in absolute
+integral of the densities, by convergence of their total masses
+and dominated convergence for their minimum with $\varphi/2$.
+Removing the noise in a uniformly bounded Lipschitz test costs
+$O(\delta)$, proving \eqref{broadtest} upon letting $\delta$
+decrease.
+
+For a single translated kernel we need smaller error. The same
+smoothing with $\delta=1$ shows every unit interval has
+$\xi_g$-mass $O(1/\sigma)$, since the noise stays in a fixed
+bounded interval with positive probability. The suprema of
+the absolute derivative of $k$ on consecutive unit intervals
+are summable, using one-sided values at the corner. Thus
+\[
+       \sup_z\int |k'(z-y)|\,\dd\xi_g(y)=O(1/\sigma).
+\]
+Integrating the translated derivative first shows the cost of
+removing $\delta Z$ is $O(\delta/\sigma)$ for the kernel.
+With the noise present, uniform density convergence, uniform
+continuity of $\varphi$ and $\int k=2$ give \eqref{localtest}
+by convolution. Let $\delta$ decrease. The argument works
+unchanged for the stated truncations. This proves the lemma.
+\end{proof}
+
+\subsection{Optimal assignments of classical symbols}
+
+\begin{proof}[Proof of \eqref{smallalphabet}]
+For real centers $a_1,\ldots,a_M$ the optimal assignment
+chooses a nearest center to the observed $X$. Conversely
+for fixed assignments conditional means are optimal. Completing
+the square therefore gives
+\[
+           v_M=\max_{a_1,\dots,a_M}
+                \E_\mu\max_j(2a_j X-a_j^2).
+\]
+Randomization cannot improve the maximum. One center at an
+optimum has absolute value at most $\sqrt v$, because the
+average square of the assigned conditional means is at most
+$v$. Replacing negative rewards by zero can only increase
+the value. For a lower bound include a zero center, which
+makes that replacement exact. Thus mass at $X=0$ causes
+no problem.
+
+After division by $v$ a nonzero center $a_j$ contributes
+through the kernel $k(\log|a_j|-U)$ under $R$, on its own
+sign only, when taking positive parts. The maximum is bounded
+by the sum of these kernels. By \eqref{localtest} the center
+of magnitude at most $\sqrt v$ contributes $o(1/\sigma)$
+because $(m_g-\log\sqrt v)/\sigma\to\infty$. Each other
+center contributes at most $(\varphi(0)+o(1))/\sigma$,
+uniformly. Conversely keep zero and choose $M-1$ positive
+centers with logs in a window of width $o(\sigma)$ about
+$m_g$, spaced sufficiently far apart for disjoint translates
+of a fixed compactly supported Lipschitz truncation from below.
+This is possible since $M=o(\sigma)$. Sum the lower estimates
+from \eqref{localtest} and then increase the truncation.
+This proves the sharp equivalent.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{midalphabet} and \eqref{largealphabet}]
+For either sign the upper envelope of translates of $k$ is
+bounded by one and uniformly Lipschitz, independently of
+the number of translates. Thus \eqref{broadtest} replaces
+the problem by two real lines of log magnitudes with density
+$\varphi((y-m_g)/\sigma)/(2\sigma)$ on each, up to $o(1)$.
+For the upper bound allow all $M$ nonzero centers and a free
+zero. For the lower bound reserve one of the symbols for zero.
+
+We detail the one-dimensional optimization. For $l\ge1$
+ordered centers in log coordinates $z_1<\cdots<z_l$, the
+unweighted area of $\max_j k(z_j-y)$ on the whole line is
+\[
+               2+\sum_{j=1}^{l-1}
+                       2\tanh((z_{j+1}-z_j)/2).
+\]
+Indeed the switch between consecutive centers occurs at
+$e^y=(e^{z_j}+e^{z_{j+1}})/2$. At larger $y$ the new center
+dominates all earlier ones. Integrate the difference there
+to get $2(e^{z_{j+1}}-e^{z_j})/(e^{z_{j+1}}+e^{z_j})$.
+On a finite interval of length $B$ containing $l$ centers the
+maximum possible area is consequently
+\[
+                       2l\tanh(B/(2l))+O(1),
+\]
+with zero leading term at $l=0$. Only the nearest exterior
+center on either side can matter and each adds at most two.
+For interior centers use concavity of $\tanh$ on nonnegative
+arguments and the sum of the gaps at most $B$. For a lower
+bound use spacing $B/l$ with centers at subinterval midpoints.
+The lost exterior area is at most four, since on either exterior
+ray only the nearest center can contribute to the envelope.
+These bounds are uniform in $l,B$.
+
+Partition a compact window of the scaled variable $x=(y-m_g)/
+\sigma$ into intervals of lengths $h$. On one such interval
+put $B=\sigma h$ and let $l_+,l_-$ be the numbers on its two
+signs. At fixed total, concavity of
+$l\mapsto l\tanh(B/(2l))$ gives the maximum by an even split,
+up to a bounded cost for integer rounding. Thus if
+$\rho=(l_++l_-)/(\sigma h)$ the contribution is bounded above
+by
+\[
+       h\max_{\text{interval}}\varphi\,
+                         \rho\tanh(1/\rho)+O(1/\sigma),
+\]
+and the analogous lower bound with the minimum density is
+attainable by the indicated spacings. The function
+$f(\rho)=\rho\tanh(1/\rho)$ extended at zero is increasing,
+concave and $1$-Lipschitz. This follows by differentiation.
+In particular $\mathcal R$ is continuous in the budget,
+by scaling down any allocation and using
+$\varphi\le\varphi(0)$.
+
+For the upper bound take the resulting step allocation, of
+integral at most $M/\sigma$. Discard the exterior at cost at
+most the Gaussian tail. For the lower bound start with any
+allocation of integral strictly below $L$, restrict to the
+window and average over each interval. Concavity ensures
+no decrease of the unweighted integral of $f$. Round the
+numbers of centers down and use the even splits, leaving room
+for zero. The cost of density variation in both directions
+vanishes with the mesh for a fixed window since $0\le f\le1$.
+Let $g$ grow, refine the partition and enlarge the window.
+This proves \eqref{resourcecurve}.
+
+Positive constant allocations on finite intervals give positive
+efficiency and show $\mathcal R(L)\to1$ as $L\to\infty$.
+For finite $L$ the efficiency stays strictly below one, since
+a subset of $[-1,1]$ of length at least one must have
+$\rho\le L$ there and $f(L)<1$. Monotonicity in $M$ yields
+\eqref{largealphabet}. This completes Theorem~\ref{reportlaw}.
+\end{proof}
+
+\paragraph{What the optimal bit can report.}
+Choose centers $0,\exp(m_g)$. Reporting whether
+$X\ge\exp(m_g)/2$ attains \eqref{smallalphabet} for $M=2$,
+by \eqref{localtest} and the matching upper bound. Its positive
+report has probability at most
+\[
+             4v\exp(-2m_g)=\exp(-(2+o(1))\sigma^2)
+\]
+under the baseline, and at most $1+b_g$ times that bound
+under either alternative. Changing $m_g$ by $o(\sigma)$
+preserves the leading efficiency. For $\epsilon=g^{-1/8}$
+one can simply report whether
+\[
+                         X\ge \epsilon^g \exp(3\sqrt g/2).
+\]
+Indeed the error in the expansion of $\psi$ in
+\eqref{mgfpressure} is actually $O(q^4)$, also for its first
+$z$ derivative. In the regular trace a term of odd degree
+has an odd number of transpositions and cannot be the identity.
+Use this parity for the trace series and its logarithm.
+Now $gq^4=1$, and \eqref{ringrate} gives
+$m_g=\log(2\epsilon^g)+3\sqrt g/2+O(1)$.
+
+\paragraph{Computing the intermediate curve.}
+For a given $L>0$, put $f(u)=u\tanh(1/u)$ with $f(0)=0$.
+There is a unique $b\in(0,\varphi(0))$ for which the following
+allocation has total integral $L$.
+\[
+    \rho_b(x)=
+       \begin{cases}
+       (f')^{-1}(b/\varphi(x)),&\varphi(x)>b,\\
+       0,&\varphi(x)\le b.
+       \end{cases}
+\]
+Indeed $f'$ decreases strictly from one to zero, and the total
+integral is continuous and strictly decreasing from infinity
+to zero. For continuity use bounded compact support locally
+in $b$. Pointwise maximization of $\varphi(x)f(u)-bu$ proves
+optimality and uniqueness up to null sets. In particular
+\[
+              1-\mathcal R(L)\sim 2\pi\sqrt3/L^2
+                                    \qquad(L\to\infty).
+\]
+To see this, write $C=\int\varphi^{1/3}$. Taking
+$\rho=L\varphi^{1/3}/C$ and using
+$\tanh t\ge t-t^3/3$ for $t\ge0$ gives loss at most
+$C^3/(3L^2)$. Conversely the optimizer tends uniformly to
+infinity on any fixed compact interval as $L\to\infty$.
+There $1-f(\rho)\sim1/(3\rho^2)$ uniformly and H\"older gives
+$\int\varphi/\rho^2\ge(\int\varphi^{1/3})^3/L^2$ with both
+integrals restricted to that interval. Enlarge the interval
+and use $C^3=6\pi\sqrt3$. This is an asymptotic of the limiting
+curve, with $L$ increased \emph{after} the limit at fixed $L$.
+
+\paragraph{At the low end of the curve.}
+Fable supplied the following refinement. As $L\downarrow0$,
+\[
+ \mathcal R(L)=\varphi(0)L
+    \left(1-(1+o(1))\frac{L^2\log^2(1/L)}{24}\right).
+\]
+Indeed $\mathcal R'(L)=b$ for the multiplier above. The tangent
+inequality for the pointwise maximization gives the supporting
+slope $b$, and it varies continuously with $L$. Put
+$b=\varphi(0)(1-\eta)$. The support of $\rho_b$ is $(-w,w)$
+with $w^2=-2\log(1-\eta)\sim2\eta$. Now
+$1-f'(1/s)\sim4s e^{-2s}$ as $s\to\infty$.
+For fixed $|u|<1$ we have
+$1-b/\varphi(wu)\sim(1-u^2)\eta$, so
+$\rho_b(wu)\sim2/\log(1/\eta)$. The value at zero is maximal,
+hence dominated convergence gives
+$L\sim4\sqrt{2\eta}/\log(1/\eta)$.
+Inverting, $\eta\sim L^2\log^2(1/L)/8$. Integrate the derivative
+from zero.
+
+\paragraph{Worst-case alphabet and entropy.}
+A further observation of Fable distinguishes the number of
+possible reports from their expected information content.
+Fix $0<\eta<1$. Among all finite output maps retaining at
+least $\eta v$, the infimum of Shannon entropy of the report
+under the baseline satisfies
+\[
+                        H_{\min}=\exp(-(2+o(1))\sigma^2).
+\]
+Here entropy is in nats. To prove the upper bound, keep
+$O(\sigma)$ centers in a window $|U-m_g|\le T\sigma$ giving
+limiting retention strictly larger than $\eta$, as in the
+lower construction for \eqref{resourcecurve}. Reserve a
+zero center and report it outside that window. The lower
+construction integrated only on the chosen window, so this
+change preserves the bound. The probability of a nonzero
+report is at most $v\exp(-2m_g+2T\sigma)$. Apply binary
+entropy plus that probability times the log alphabet size.
+
+Conversely let $N$ be the event of a report other than the
+most probable one, and $p=\mu(N)$. If $p>1/2$ the entropy is
+at least $\log2$. Otherwise, extend $R$ by the output channel.
+Conditional Jensen bounds the contribution from $N$ by
+$vR(N)$. The most probable output contributes at most
+$p v R(N)/(1-p)$ by Cauchy--Schwarz and $\E_\mu X=0$.
+Therefore $R(N)\ge\eta/2$. Choose $T$ large enough that
+$R(U>m_g+T\sigma)<\eta/4$ for large $g$, by the scaled
+Gaussian limit. We obtain
+\[
+             p\ge v\exp(-2m_g-2T\sigma)\,\eta/4 .
+\]
+Use the entropy lower bound $p\log(1/p)$ to finish.
+This statement concerns entropy. It does not include timing,
+framing or the cost of sending an individual prefix codeword.
+
+\subsection{An exact check with four vertices}
+
+Consider a square with the two imaginary cycle products, one
+copy per vertex. Put $t=2q^2$. The full score distribution
+under the equal mixture has five atoms. There is mass $1/2$
+at zero, and for $a'=1\pm2q$ there is mass $a'/8$ at each
+of $t/a'$ and $-t/a'$. To see this, restrict to $c^2=-1$.
+The sum of the two matchings of size two vanishes there because
+right multiplication by $c^2$ exchanges them. The sum $H$ of
+the four neighboring transpositions satisfies $H^2=4$ on
+this space. Indeed its square in the group algebra has four
+identity terms, two copies of each double matching and all
+eight three-cycles. Right multiplication by $c^2$ permutes the
+set of three-cycles. Also $H$ has trace zero in each of the
+two sectors $c=\pm\mathrm i$. Thus the two eigenvalues
+$1\pm2q$ occur equally often in each, giving the masses above
+when weighted by $A$.
+
+On two independent squares the distance is $\E|X_1+X_2|$,
+by subtracting the product likelihoods. It is $3t/4$ for
+shift outcomes and $(3+q)t/4$ for the full observation. Indeed
+the same-sign and zero cases give the same total, while the
+opposite nonzero signs contribute the extra $qt/4$ after
+refinement. Thus strict loss can be checked without any
+large-parameter approximation.
+
+The replay at $q=1/16,1/100$ checks the spectrum calculation
+directly in the regular matrices. It enumerates all 8,848
+assignments of the five scores to two through five symbols at
+these parameters, obtaining respectively the fractions
+\[
+           \tfrac23(1-4q^2),\qquad 1-4q^2,\qquad
+                   1-2q^2,\qquad 1
+\]
+of full information. An independent formal power calculation
+on three through five vertices with truncation orders one
+through three checks the cancellation of $Z_0 Z_2-Z_1^2$
+through degree $2h+1$ and a nonzero next coefficient in all
+nine cases. These finite checks do not verify the asymptotic
+local estimate.
+
+\section{An arbitrary first observation order at nearly opposite fidelities}\label{arbitraryblind}
+
+Can the four-copy boundary in Proposition~\ref{fourthmixed}
+be moved arbitrarily far while keeping both identical reductions
+and a large operational difference? We can do this with four
+laboratories. Only one of the laboratories needs an unknown
+local basis. The construction also gives a sharp size estimate
+for the classical label used to hide the difference.
+
+\begin{theorem}[Four laboratories]\label{allorders}
+Fix $k\ge3$, $n\ge1$ and $d=2^n$. There exist two mixed
+sources on terminals $A,B$ of dimension $d$ and two separate
+helpers $C,D$ with all the following properties.
+\begin{enumerate}
+\item They have identical global spectra and identical density
+matrices on every proper subset of the four laboratories.
+\item In the observation experiment, even if \emph{only} $C$
+has an unknown Haar basis, held fixed on all preparations,
+the two averaged $j$-copy states agree for $1\le j\le k$.
+At $k+1$ they differ even if all four laboratories have
+independent unknown Haar bases, each held fixed across copies.
+Arbitrary collective tests are allowed.
+\item In the known-source conversion experiment the optimal
+unconditional squared fidelities for the full Bell state under
+finite-round LOCC obey
+\[
+  F_{\rm high}\ge1-d^{-2},\qquad
+  \frac1d\le F_{\rm low}\le
+       \frac{1+(81/128)^n}{d}+d^{-2}.
+\]
+\item The helper dimensions can be taken to be
+$\dim D=d^8$ and $\dim C=O(k^3d^{12})$ with an absolute
+constant.
+\end{enumerate}
+\end{theorem}
+
+Thus as $n$ increases one fidelity tends to one and the other
+is asymptotic to the best product output $1/d$, even for
+arbitrarily growing $k$. The input changes with $k$ and $d$.
+The unknown basis concerns the observer. The laboratories
+carrying out the conversion know the source, including its
+basis. A nonzero distinguishing signal at order $k+1$ is
+not an assertion that $k+1$ copies suffice for a fixed decision
+error.
+
+\subsection{Coding the phases of the terminal pairs}\label{codedphase}
+
+All binary vector arithmetic below is over $\mathbb F_2$.
+Choose an $n$ by $l$ full row rank binary matrix $H$.
+For a uniform string $y$ of length $l$ give the terminals the
+Bell phase $x=Hy$ in dimension $d$, using the string convention
+of Theorem~\ref{phaserecord}. For each bit of $y$, give $C,D$
+a copy of the single-edge record of Section~\ref{swapgraph}
+with $r=2$, using signs $(-1)^{y_j}$. Thus each helper has
+one flag and one data qubit per bit. In type $T=0$ the two
+flags suffice to read the bit, whereas in type $T=1$ there is
+also a swap. Write $Y_0=Z\otimes Z\otimes 1$ and
+$Y_1=Z\otimes Z\otimes F$ in the order flags then data, so
+the density for a bit is $(1+(-1)^{y_j}Y_T)/16$.
+
+Let $L=16^l$, and for $u\in\mathbb F_2^n$ put
+$R_{T,u}=\bigotimes_{j=1}^l Y_T^{(H^{\mathsf T}u)_j}$.
+The density of all four laboratories is
+\begin{equation}\label{codedomega}
+  W_T=\frac1{dL}\sum_{a,b\in\mathbb F_2^n}
+                   \ket{a,a}\bra{b,b}\otimes R_{T,a+b}.
+\end{equation}
+This follows by averaging each $y_j$ separately. For nonzero
+$u$ there is at least one active coordinate, whose flag gives
+zero partial trace upon deleting either helper. Deleting a
+terminal retains only $a=b$. Thus every proper marginal is
+independent of $T$, and the global spectra agree since a
+unitary on the combined helper space changes each $Y_0$ to
+$Y_1$.
+
+\begin{lemma}\label{codefidelity}
+The optimal fidelities for $W_0,W_1$ are respectively one and
+\begin{equation}\label{weightprofile}
+          f_H=\frac1d\sum_{u\in\mathbb F_2^n}
+                            2^{-\operatorname{wt}(H^{\mathsf T}u)} .
+\end{equation}
+Here $\operatorname{wt}$ counts nonzero coordinates.
+For $l=4n$ some $H$ gives
+$d f_H\le1+(81/128)^n$.
+\end{lemma}
+
+\begin{proof}
+Use Theorem~\ref{phaserecord}. For $W_0$ simply read the flags.
+For $W_1$ let $M_x$ be any LOCC guessing effects on the record.
+For every $u$, $D_u=\sum_x(-1)^{u\cdot x}M_x$ stays a
+contraction after partial transposition at $D$. Fourier
+expansion of the success indicator for a guess equal to $Hy$
+gives success
+\[
+             \frac1{dL}\sum_u\tr(D_u R_{1,u}).
+\]
+Since $\|R_{1,u}^{\Gamma_D}\|_1/L=
+2^{-\operatorname{wt}(H^{\mathsf T}u)}$, this proves the upper
+bound.
+
+To attain it, measure the data qubits in the computational
+basis. If the two labels agree, the flags recover the bit.
+Otherwise their distribution is independent of the bit.
+This follows directly from the diagonal entries of $Y_1$.
+Averaging over the independent uniform bits gives independent
+erasures of probability $1/2$. Conditioned on all outcomes,
+the erased bits are still independent and fair. With erasure
+set $S$ and $H_S$ the corresponding columns, the terminal
+phase is uniform on a coset of the column span of $H_S$.
+The success probability of guessing it is
+\[
+        2^{-\rank H_S}=\frac1d
+                        \#\{u:H_S^{\mathsf T}u=0\}.
+\]
+Averaging the character count gives \eqref{weightprofile}.
+
+For independent uniform binary columns, each nonzero $u$
+contributes expected weight $(3/4)^l$. Thus some choice has
+sum over nonzero $u$ at most
+$(d-1)(3/4)^{4n}\le(81/128)^n<1$.
+That choice must have full row rank, since any nonzero left
+null vector alone contributes one. One can choose the columns
+successively by minimizing the conditional expected sum.
+\end{proof}
+
+\subsection{One local label and the exact moment criterion}\label{labelcriterion}
+
+Give $C$ an additional orthogonal label $i$ with positive
+probabilities $p_i$ summing to one. Partition the labels into
+sets $S,B'$ and write $b_*=\sum_{i\in B'}p_i$. Use the following
+two sources, placing the label register at $C$.
+\[
+ \omega_+=\sum_i p_i\ket i\bra i\otimes W_{T_i},\qquad
+ \omega_-=\sum_i p_i\ket i\bra i\otimes W_{1-T_i},
+ \qquad T_i=\mathbf1_{\{i\in B'\}} .
+\]
+They retain the identical reductions and global spectrum just
+proved. Their exact fidelities are
+\begin{equation}\label{weightedf}
+       F_+=1-b_*(1-f_H),\qquad F_-=f_H+b_*(1-f_H).
+\end{equation}
+Announcing the label attains these values. Conversely each
+protocol on the mixture restricts to a valid protocol for each
+label, bounding its average by these same numbers.
+
+Define the signed power sums
+\[
+                s_j=\sum_{i\in S}p_i^j-\sum_{i\in B'}p_i^j.
+\]
+
+\begin{proposition}\label{powercriterion}
+If $s_j=0$ for $2\le j\le k$, the experiments averaging
+just $C$ agree through $k$ copies. If also $s_{k+1}\ne0$ and
+$k\ge3$, the first difference is at exactly $k+1$ copies
+even when all local bases are averaged. For $k\ge5$, equality
+through $k$ copies with all local bases averaged already
+\emph{requires} $s_2=\cdots=s_k=0$ for this construction.
+\end{proposition}
+
+\begin{proof}[Sufficiency]
+To compare the $C$-averages on $m\le k$ copies, contract the
+$C$ registers with an arbitrary permutation of the copies,
+leaving an operator on the remaining registers.
+These contractions determine the average by Schur--Weyl
+duality. In each cycle of length $j$ the label must be constant
+by orthogonality. Its only other occurrence is in the choice
+of type. For $j\ge2$ summing its weight $p_i^j$ with either
+specified type gives the same answer for the two sources.
+Labels in distinct cycles need not be distinct. In a singleton
+cycle one traces out the whole local $C$ register of that
+copy, giving the same reduction for either type. Sum over
+labels independently for each cycle. This step works for
+any coefficient function of the type assignments, without
+requiring it to factor by cycles.
+\end{proof}
+
+\begin{proof}[A witness for each $s_m$ with $m\ge4$]
+Use the permutation $\pi=(12)(34)$ fixing all other slots
+at each terminal. At $C$ take the full $m$-cycle in natural
+order and at $D$ its inverse. Each permutation observable
+is invariant under the respective local frame. The label
+contributes a single weight $p_i^m$. In \eqref{codedomega} the
+terminal constraints are $b_j=a_{\pi(j)}$ in copy $j$. For
+the uniform sum over the $a_j$ the list of differences
+$a_j+b_j$ is therefore $(u,u,v,v,0,\ldots,0)$ with independent
+uniform $u,v$ in $\mathbb F_2^n$.
+
+At any one raw coordinate the flag traces each give two,
+as the number of active slots is even. For type zero the
+data contraction is four. For type one it is four when
+there are zero or two active slots and sixteen for four
+active slots. Indeed when there are active slots, suppress
+the identity slots in each permutation cycle. Two active
+slots give two equal transpositions whose product is the
+identity on two positions. Four give inverse cycles whose
+product is the identity on four. Contracting the swaps
+gives two raised to the number of product cycles.
+Consequently the contraction for $W_0$ is $L^{1-m}$ and
+that for $W_1$ is $L^{1-m}$ times
+\[
+              \E_{u,v}4^{|\supp(H^{\mathsf T}u)
+                            \cap\supp(H^{\mathsf T}v)|}>1.
+\]
+Strictness follows by taking $u=v\ne0$. Thus the difference
+is a nonzero constant times $s_m$. All values here are real,
+so one may measure the Hermitian part of the permutation
+observable.
+\end{proof}
+
+\begin{proof}[The two missing lower moments]
+It remains to force $s_2$ and $s_3$. Use $m=4,5$ in turn.
+Keep $\pi$ at the terminals. At $C$ use $(12)(34)$ for four
+copies and $(125)(34)$ for five. At $D$ use $(14)(23)$,
+fixing any extra slot. The two $C$-cycles choose labels
+independently with powers $j=m-2$ and two. The fifth slot,
+when present, has difference zero. Its $C$ register merely
+extends the first cycle by an identity on the nonlabel
+registers. Its $D$ register gives a common dimension factor.
+
+The $D$ flags force $H^{\mathsf T}u=H^{\mathsf T}v$, hence
+$u=v$. For any active raw coordinate, if neither $C$-cycle
+selects type one, the four data registers on each side give
+a total factor $2^4$. Otherwise they give $2^2$. With both
+cycles of type one this is the crossing calculation of
+Proposition~\ref{fourthmixed}. With just one such cycle,
+the two swaps join its two positions to distinct $D$-cycles.
+On these positions the induced $C$ permutation is a transposition
+and the induced $D$ permutation fixes both positions. They
+give one cycle, and the unused $C$-cycle gives the other.
+Thus the coefficient is identical for the three possibilities
+with at least one type one, and strictly larger for two type
+zeros after summing over $u$, since nonzero $u$ occur.
+All flag factors in the surviving terms are positive.
+
+Write $P_j=\sum_{i\in S}p_i^j$ and $Q_j=\sum_{i\in B'}p_i^j$.
+The total weights across all assignments agree, so equality
+forces $P_jP_2=Q_jQ_2$. Taking $j=2$ gives $P_2=Q_2>0$.
+Then $j=3$ gives $P_3=Q_3$, as required.
+\end{proof}
+
+\subsection{An explicit rational choice and the optimal number of labels}
+
+For an elementary example with no dimension optimization, take
+an integer $R\ge2$ and form
+\[
+           P(z)=\prod_{j=2}^k(R^j-z).
+\]
+For each coefficient of $z^i$, take its absolute value as
+a multiplicity of labels with unnormalized weight $R^i$,
+using set $S$ or $B'$ according to the sign. Normalize by
+$P(-R)$. Then
+\begin{equation}\label{rationalpowers}
+ s_j=\frac{P(R^j)}{P(-R)^j},\qquad
+ 1-2b_*=s_1=\prod_{j=1}^{k-1}\frac{1-R^{-j}}{1+R^{-j}}
+                              \ge1-\frac2{R-1}.
+\end{equation}
+The inequality uses the sum of the factor deficits.
+This gives zeros at precisely the required positive integer
+orders $2,\ldots,k$ and a difference at $k+1$.
+For example $k=3$, $R=2$ gives 32 positive labels of
+weight one, 12 negative labels of weight two and one positive
+label of weight four before normalization. The signed sums of
+squares and cubes vanish even though the masses differ.
+Large $R$ makes the first-order mass difference close to one.
+
+The choice of powers here is related to equal sums of like
+powers \cite{prouhet}. We need equality only from the second
+power onward and a large \emph{inequality} at the first power.
+The following count allows real probabilities. Compare the use
+of Chebyshev polynomials and matching moments in estimation
+of the unseen \cite{unseen}. Here multiplicities are integers
+and the power sums are exact. No approximation in the quantum
+observation experiment is allowed.
+
+\begin{theorem}[Size of the label register]\label{labelsize}
+For $k\ge3$ and $0<\delta\le1/4$, the minimum total number of
+positive weights summing to one, with $b_*\le\delta$ and
+$s_2=\cdots=s_k=0$, is
+\[
+                        \Theta(k^3/\delta^2)
+\]
+with absolute constants. The order is unchanged if we also
+require $s_{k+1}\ne0$.
+By Proposition~\ref{powercriterion}, for $k\ge5$ this is sharp
+for the stated complementary assignment of the two record
+types. It is not a bound for unrestricted quantum constructions.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Write $b=b_*>0$ and $h=\lfloor k/4\rfloor$. For $k=3$,
+equality of squares already gives
+$(1-b)^2\le |S|\sum_{i\in S}p_i^2\le |S| b^2$.
+Otherwise put $a=b/h$ and
+\[
+ Q(x)=\prod_{\substack{i\in B'\\p_i>a}}(1-x/p_i)^2,\qquad
+ V(x)=\frac{a}{2h^2 x}\left(1-T_h(1-2x/a)\right),
+\]
+where $T_h$ is the Chebyshev polynomial of the first kind.
+There are at most $h$ factors in $Q$. The continuous extension
+of $V$ is a polynomial of degree at most $h-1$ with $V(0)=1$.
+For $0<x\le a$ we have
+$0\le V(x)\le\min(1,a/(h^2 x))$. Indeed substitute
+$x=a\sin^2 t$ and use $|\sin(ht)|\le h|\sin t|$.
+
+Put $J(x)=(1-x/a)Q(x)V(x)^2$. The signed sum of $p_i J(p_i)$
+is $1-2b$, since $J(0)=1$ and the remaining powers have degrees
+between two and $4h\le k$. On $B'$ the summands before the
+sign are nonnegative, because the larger weights have been
+removed by $Q$. On $S$ weights above $a$ make a nonpositive
+contribution, thanks to the square on $V$. For $0\le x\le a$,
+$0\le J(x)^2\le Q(x)V(x)^2$. Thus Cauchy--Schwarz gives
+\[
+  (1-2b)^2\le |S|\sum_{i\in S}p_i^2 Q(p_i)V(p_i)^2
+    = |S|\sum_{i\in B'}p_i^2 Q(p_i)V(p_i)^2
+    \le |S|\,b a/h^2 .
+\]
+The equality uses the power constraints since $x^2 Q(x)V(x)^2$
+also has degree at most $4h$. The last step uses
+$xV(x)^2\le a/h^2$ on the surviving weights.
+This gives the lower bound.
+\end{proof}
+
+\begin{proof}[Upper bound by displacing positive weights]
+Let $m=k-1$, $h=\delta/(4k^3)$, and set
+\[
+ x_i=h(i-1/2)^2,\quad L_i=\lceil k^3/i^{7/2}\rceil
+       \quad(1\le i\le m),\qquad
+ N=\left\lceil 2^{16} k^3/\delta^2\right\rceil .
+\]
+Use unnormalized weights. On $B'$ take $L_i$ copies of $x_i$.
+Their total is at most $\delta$ since
+$\sum_{i\le m}i^2\le k^3/3$ and
+$\sum_{i\ge1}i^{-3/2}\le3$. On $S$ start with the same
+weights. Add $N$ new weights growing from zero to $1/N$ at
+the same time, and move the $L_i$ copies of $x_i$ together
+to $y_i(t)$ when the new weights are $t$. Use the differential
+equations
+\begin{equation}\label{movelabels}
+      L_i y_i y_i'=-N t\,\ell_i(t;y),\qquad y_i(0)=x_i,
+   \qquad
+      \ell_i(t;y)=\prod_{j\ne i}\frac{t-y_j}{y_i-y_j}.
+\end{equation}
+The right sides after division are smooth at distinct positive
+nodes. For $2\le j\le k$ the derivative of
+$N t^j+\sum_i L_i y_i^j$ is
+\[
+      jN t\left(t^{j-2}-\sum_i \ell_i(t;y)y_i^{j-2}\right)=0
+\]
+by interpolation on $m$ nodes. At $j=k+1$ the parenthesis
+is the monic product $\prod_i(t-y_i)$, as the interpolated
+polynomial has degree at most $m-1$. We will keep $y_i>t$,
+so this derivative has strict constant sign on $0<t\le1/N$.
+
+We justify uniform continuation, since the nodes can be small.
+Work in the box $|y_i-x_i|\le\rho h\sqrt i$, $\rho=1/64$.
+Here $y_i\ge h i^2/8$ and $t\le1/N\le h/128$.
+At the original nodes
+\[
+ |\ell_i(0;x)|=
+ \frac{2\prod_{j=1}^m(j-1/2)^2}
+      {(i-1/2)(m-i)!(m+i-1)!}\le\frac4i.
+\]
+To see the equality factor the differences of squares.
+For the bound,
+$\prod_{j=1}^m (1-1/(2j))^2\le\exp(-\sum_{j=1}^m 1/j)\le1/m$
+and $(m!)^2/((m-i)!(m+i-1)!)\le m$.
+
+The numerators of $\ell_i(t;y)$ grow by a factor at most
+$\exp(12\rho)$ in total, since
+$|t-y_j|\le x_j(1+4\rho j^{-3/2})$.
+The relative change of a denominator $x_i-x_j$ is at most
+\[
+       \frac{\rho(\sqrt i+\sqrt j)}{|i-j|(i+j-1)}
+                 \le\frac{2\rho}{|i-j|\sqrt{\max(i,j)}} .
+\]
+This is less than $1/2$, so the nodes remain distinct. The
+sum of the bounds at fixed $i$ is at most $10\rho$. For
+$j<i$ use $\sum_{a=1}^{i-1}1/a\le2\sqrt i$ and for $j>i$
+use $\sum_{a\ge1}a^{-3/2}\le3$. Thus the reciprocal product
+grows by at most $\exp(20\rho)$. We obtain
+$|\ell_i(t;y)|\le 8/i$. Integrating \eqref{movelabels} gives
+\[
+   |y_i(t)-x_i|\le\frac{32\sqrt i}{N h k^3}
+                                    \le \frac{\rho h\sqrt i}{2}.
+\]
+The solution cannot reach the boundary and extends over
+the full interval by ordinary local existence and continuation.
+
+At $1/N$ normalize both sets together. The added weights have
+total one before normalization, so $b_*\le\delta$ afterwards.
+Every weight is positive, the required moments agree, and the
+next one differs. The total count $N+2\sum_i L_i$ is
+$O(k^3/\delta^2)$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{allorders}]
+Use $\delta=d^{-2}$ in Theorem~\ref{labelsize} and $l=4n$
+in Lemma~\ref{codefidelity}. Each helper's record dimension
+before the label is $4^l=d^8$. The label multiplies the first
+helper dimension by $O(k^3 d^4)$. Equations \eqref{weightedf}
+and \eqref{weightprofile} give the two bounds, and
+Proposition~\ref{powercriterion} gives the exact threshold.
+\end{proof}
+
+\paragraph{A numerical scale for the theorem.}
+Take $d=256$, $k=32$ and $\delta=1/65536$. The greedy choice
+of 32 columns gives $f_H=16961553/4294967296$ exactly, choosing
+the smallest binary integer in case of a tie. Hence
+\[
+           F_{\rm high}>0.999984,\qquad
+           F_{\rm low}<0.003965,\qquad
+           1/d=0.00390625 .
+\]
+The two observation laws agree through 32 copies and differ
+at 33. These numbers come with large dimensions. The second
+helper has dimension $2^{64}$. In the real-weight construction
+$N=2^{63}$ and $N+2\sum_i L_i<2^{64}$, so the first helper
+has dimension below $2^{128}$. The code evaluates the character
+sum on 256 vectors. It does not construct the full states or
+numerically integrate the label equations.
+
+The replay compares character counts with direct enumeration
+of erased columns on 2,972 full-rank matrices. It checks 1,705
+signed power sums and tests the partial permutation calculation
+for one raw bit through five copies on 4,282 pairs of a local
+permutation and a set of active slots. In this calculation
+the other helper's data operators are retained as formal
+permutations. Further checks cover 60 full-cycle witnesses,
+30 lower-moment tests and 1,044 exact interpolation identities
+at 72 rational node configurations, including displaced nodes.
+The continuation and dimension bounds are written proofs.
+
+\paragraph{A sample lower bound with just one growing laboratory.}
+Use instead $n=l=1$, $H=(1)$ and $\delta=1/16$.
+Here $f_H=3/4$, so the two optimal fidelities are at least
+$63/64$ and at most $49/64$ respectively. The dimensions
+are $2,2,O(k^3),4$. Thus with three dimensions fixed at
+$2,2,4$ and the remaining dimension $N$, uniform estimation
+of the known-source fidelity to additive $1/10$ with probability
+at least $2/3$ requires $\Omega(N^{1/3})$ copies of the input
+state. Indeed take $k$ a sufficiently small constant times
+$N^{1/3}$ rounded down, and pad the first helper by a local
+isometry into dimension $N$. The known-source optimum is
+unchanged and the permutation contractions are unaffected.
+The two accuracy intervals are disjoint. Any estimator with
+the proposed guarantee on all states would distinguish the
+two equal averaged experiments, since the optimal fidelity
+is invariant under local basis changes. The same lower bound
+holds with just that helper uncalibrated even if the two
+candidate sources are specified. We do not claim a matching
+general upper bound.
+
+\paragraph{Full rank is possible.}
+One may replace both inputs by $(1-\xi)\omega_\pm+\xi\,1/m$
+where $m$ is the total dimension and $0<\xi<1$. Global spectra
+and proper reductions still agree. On each copy this is a
+linear depolarizing channel, commuting with the local averages
+and invertible as a linear map. It therefore preserves both
+the exact agreements and the first difference. Using the old
+protocol on the first input gives fidelity at least
+$(1-\xi)F_+$. On the second the optimum is at most
+$(1-\xi)F_-+\xi/d$ since the maximally mixed input is separable.
+In particular $\xi\to0$ permits the same limiting separation
+with full-rank mixed states.
+
+\subsection{The cost of a reliable answer can grow linearly}\label{linearestimation}
+
+The exact threshold and the cost of reliable inference are
+different questions. For the latter one can strengthen the
+last lower bound to $\Omega(N)$ at the same fixed accuracy.
+One can also keep any prescribed \emph{fixed} first nonzero
+order $k+1$ as $N$ grows. The implicit constant in this
+simultaneous statement can depend on $k$.
+
+\begin{proof}
+Fix either member of a pair from the preceding example,
+with helper dimension $N_0$ at $C$. Adjoin a maximally mixed
+local factor of dimension $u$ there, giving $N=uN_0$.
+This leaves the known-source fidelity unchanged. Every
+permutation contraction at $C$ on $j$ copies acquires only
+the positive factor $u^{\#\text{cycles}-j}$. Hence the first
+difference is unchanged. For other desired dimensions pad
+the largest fitting multiple by a local isometry and one may
+even tell the observer which subspace is used.
+
+The common reduction on the other laboratories is the
+normalized identity on a fixed space of dimension $b=8$,
+given by the correlated terminal subspace and the second
+helper. On the resulting $bN$ dimensions write the state
+as $(1+Z)/(bN)$. Then $\tr_C Z=0$ and $\|Z\|_{\op}\le B$
+for a constant independent of $u$, since tensoring with the
+normalized identity leaves the scaled eigenvalues unchanged.
+Let $\rho_m$ denote the $m$-copy average under one Haar basis
+at $C$. Expanding its purity with two independent rotations and
+using the Haar law of their relative rotation gives
+\[
+  (bN)^m\tr(\rho_m^2)-1
+      =\E(1+f(U))^m-1,\qquad
+  f(U)=\frac{\tr(Z(1\otimes U)Z(1\otimes U^*))}{bN}.
+\]
+The mean of $f$ is zero by the partial trace condition.
+It is $2B^2/\sqrt N$-Lipschitz in Hilbert--Schmidt distance. To see this,
+telescope the two appearances of $U$, use
+$\|Z\|_2\le B\sqrt{bN}$ and
+$\|1_b\otimes(U-V)\|_2=\sqrt b\,\|U-V\|_2$.
+Haar concentration \cite[Theorem~5.17]{meckes} gives
+$\Pr(f\ge t)\le\exp(-c_B N^2 t^2)$ for $N\ge4$ with
+$c_B>0$. Thus for $m\le N$ the displayed excess purity
+is bounded above by
+\[
+       m\int_0^\infty \exp(mt-c_B N^2t^2)\,\dd t
+                                  \le C_B m/N ,
+\]
+using $(1+f)^m\le\exp(mf)$ and integrating only the positive
+excess. By Cauchy--Schwarz the trace distance to the normalized
+identity on the common tensor power is at most half the square
+root of that excess purity. For a sufficiently small fixed
+multiple of $N$ the two averages are therefore at distance
+strictly below $1/3$, excluding the claimed estimation accuracy.
+For an absolute constant choose $k=3$ throughout.
+\end{proof}
 
 \section{Scope, competing explanations and checks}
 
@@ -10456,7 +11709,18 @@ failure of unbounded component size and bounds on the growth
 of the correction. ChatGPT/Codex derived the generating function
 for runs with an unused edge, the uniform pole estimate and
 the expansion in \eqref{ringrate}, and the adaptive binary
-decision consequence.
+decision consequence. Astra contributed the adaptive odd-cycle
+measurement in all dimensions, the strict difference at two
+circles and Proposition~\ref{fourthmixed}. ChatGPT/Codex
+derived the reporting model, polynomial approximation in the
+two weighted measurements, local limit estimates and the
+optimal reporting law of Section~\ref{resolution}. Fable
+independently obtained the optimizer and the large-budget
+constant, and derived the small-budget correction and
+entropy law. The four-copy observation of Astra motivated
+ChatGPT/Codex's local-label construction, the exact moment
+criterion, cubic size estimate, coded fidelity and sample
+lower bounds of Section~\ref{arbitraryblind}.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -10588,6 +11852,39 @@ at most one, with two probability laws of mean $1/2$ there.
 The reduction from commuting matrices to this grid, the weak
 limits, and the relative coupling on rare shapes remain written.
 
+The same module proves the finite matrix step of
+Theorem~\ref{phaserecord} in \texttt{phase\_guess}. For two
+complex terminal Kraus matrices $A,B$ at a resolved branch,
+and a phase table $P$ with orthogonal columns of squared norm
+$d$, the contributions to fidelity and dummy probability are
+\[
+ f_x=d^{-2}\left|\sum_i P_{xi}\sum_j A_{ji}B_{ji}\right|^2,
+ \qquad
+ w=d^{-1}\sum_i\left(\sum_j |A_{ji}|^2\right)
+                    \left(\sum_j |B_{ji}|^2\right).
+\]
+Lean proves $\sum_x f_x\le w$ by Parseval and Cauchy--Schwarz,
+constructs a guess distribution on each branch including $w=0$,
+and proves the weighted bound for arbitrary nonnegative record
+responses. We supply the Fourier phases, the reduction of a
+finite protocol to these matrices and the record holders'
+simulation in writing. The loop statistics and reporting
+limits also remain written.
+
+For the rational construction \eqref{rationalpowers} the
+module represents a label by a tuple, choosing one of $R^j$
+ordinary options or one negative option of weight $R$ at
+coordinate $j$. It proves normalization, the signed power
+formula, its vanishing, the next nonzero moment and the lower
+bound on the signed first mass. The theorem
+\texttt{blind\_assignments} sums over actual finite label
+tuples at every specified cycle of length two through $k$.
+It proves equality for every real coefficient function of the
+list of selected types, even when those coefficients couple
+the cycles. The Haar reduction, the witness, the coding
+argument and the sharper construction with real weights
+remain written.
+
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction
 are written arguments. A computational
@@ -10598,6 +11895,34 @@ review is claimed.
 \begin{thebibliography}{99}
 \small
 \setlength{\itemsep}{1.5pt}
+\bibitem{prouhet} H. D. Nguyen.
+\href{https://arxiv.org/abs/1411.6168}{\emph{A new proof of the Prouhet--Tarry--Escott problem}}.
+arXiv 1411.6168.
+
+\bibitem{unseen} Y. Wu and P. Yang.
+\href{https://arxiv.org/abs/1504.01227}{\emph{Chebyshev polynomials, moment matching, and optimal estimation of the unseen}}.
+arXiv 1504.01227.
+
+\bibitem{meckes} E. S. Meckes.
+\href{https://case.edu/artsci/math/mwmeckes/elizabeth/Haar_book.pdf}{\emph{The random matrix theory of the classical compact groups}}.
+Cambridge University Press (2019).
+
+\bibitem{quantize} R. Cabral Farias and J.-M. Brossier.
+\href{https://arxiv.org/abs/1310.6945}{\emph{Optimal scalar quantization for parameter estimation}}.
+arXiv 1310.6945.
+
+\bibitem{quantizedinfo} L. P. Barnes, Y. Han and A. {\"O}zg{\"u}r.
+\href{https://arxiv.org/abs/1902.02890}{\emph{Lower bounds for learning distributions under communication constraints via Fisher information}}.
+arXiv 1902.02890.
+
+\bibitem{pensia} A. Pensia, V. Jog and P.-L. Loh.
+\href{https://arxiv.org/abs/2206.02765}{\emph{Communication-constrained hypothesis testing. Optimality, robustness, and reverse data processing inequalities}}.
+arXiv 2206.02765.
+
+\bibitem{kazemi} H. Kazemi, A. Pensia and V. Jog.
+\href{https://arxiv.org/abs/2506.13686}{\emph{The sample complexity of distributed simple binary hypothesis testing under information constraints}}.
+arXiv 2506.13686.
+
 \bibitem{foata} P. Cartier and D. Foata.
 \href{https://irma.math.unistra.fr/~foata/paper/pub11.html}{\emph{Probl\`emes combinatoires de commutation et r\'earrangements}}.
 Lecture Notes in Mathematics 85 (1969).
