@@ -15,12 +15,12 @@ mixture, nor assume a general measurable-policy representation theorem.
 -/
 
 open Matrix Finset
-open scoped Classical Kronecker
+open scoped Classical Kronecker ComplexOrder MatrixOrder
 noncomputable section
 
 namespace Extensions.ObservationLocalUnitaryOptimum
 
-open BellCompletion ObservationCodedOperators ObservationCodedStates
+open BellCompletion ObservationCodedOperators ObservationCodedStates ObservationCodedFidelity
 open ObservationCodedLabels ObservationLabeledCover ObservationRealLabelQuantum
 open ObservationLocalOperations ObservationFiniteLOCC ObservationOperationalDecoder
 open ObservationExactLabelFidelity
@@ -28,9 +28,11 @@ open ObservationExactLabelFidelity
 section RightLocal
 
 variable {A B C D : Type} [Fintype A] [Fintype B] [Fintype C] [Fintype D]
+  [DecidableEq A] [DecidableEq B] [DecidableEq C] [DecidableEq D]
 
 /-- Leave the first factor unchanged and rotate the second local factor. -/
-def rightUnitary (A : Type) [Fintype A] (U : Matrix.unitaryGroup B ℂ) :
+def rightUnitary (A : Type) [Fintype A] [DecidableEq A]
+    (U : Matrix.unitaryGroup B ℂ) :
     Matrix.unitaryGroup (A × B) ℂ :=
   ⟨(1 : Mat A) ⊗ₖ (U : Mat B),
     Matrix.kronecker_mem_unitary (unitary (Mat A)).one_mem U.property⟩
@@ -68,7 +70,9 @@ theorem precompose_right_finiteLOCC
     {F : Mat (A × B) →ₗ[ℂ] Mat (C × D)} (hF : FiniteLOCC F) :
     FiniteLOCC (F.comp (rightChannel U)) := by
   have hcomplete : (∑ _s : Unit, (U : Mat B)ᴴ * U) = 1 := by
-    simpa only [Finset.univ_unique, Finset.sum_singleton] using U.property.1
+    have hu := U.property.1
+    change (U : Mat B)ᴴ * U = 1 at hu
+    simpa only [Finset.univ_unique, Finset.sum_singleton] using hu
   have h := FiniteLOCC.right (S := Unit) (B' := fun _ => B)
     (fun _ => (U : Mat B)) hcomplete (fun _ => F) (fun _ => hF)
   simpa only [rightStep, Finset.univ_unique, Finset.sum_singleton,
@@ -97,10 +101,18 @@ def rotateC (U : Matrix.unitaryGroup (L × Helper J) ℂ)
     (W : Mat (LabelCoreIndex I J L)) : Mat (LabelCoreIndex I J L) :=
   sourceCMatrix U * W * (sourceCMatrix U)ᴴ
 
+theorem sourceCMatrix_star_mul (U : Matrix.unitaryGroup (L × Helper J) ℂ) :
+    (sourceCMatrix (I := I) U)ᴴ * sourceCMatrix U = 1 := by
+  have hU := U.property.1
+  change (U : Mat (L × Helper J))ᴴ * U = 1 at hU
+  simp only [sourceCMatrix, Matrix.conjTranspose_kronecker,
+    Matrix.conjTranspose_one, ← Matrix.mul_kronecker_mul, Matrix.one_mul,
+    hU, Matrix.one_kronecker_one]
+
 theorem sourceCMatrix_mem_unitary (U : Matrix.unitaryGroup (L × Helper J) ℂ) :
-    sourceCMatrix (I := I) U ∈ Matrix.unitaryGroup (LabelCoreIndex I J L) ℂ :=
-  Matrix.kronecker_mem_unitary (unitary (Mat (Bits I × Bits I))).one_mem
-    (Matrix.kronecker_mem_unitary U.property (unitary (Mat (Helper J))).one_mem)
+    sourceCMatrix (I := I) U ∈ Matrix.unitaryGroup (LabelCoreIndex I J L) ℂ := by
+  apply Matrix.mem_unitaryGroup_iff'.mpr
+  exact sourceCMatrix_star_mul U
 
 theorem rotateC_posSemidef (U : Matrix.unitaryGroup (L × Helper J) ℂ)
     (W : Mat (LabelCoreIndex I J L)) (hW : W.PosSemidef) :
@@ -110,8 +122,8 @@ theorem rotateC_trace (U : Matrix.unitaryGroup (L × Helper J) ℂ)
     (W : Mat (LabelCoreIndex I J L)) :
     Matrix.trace (rotateC U W) = Matrix.trace W := by
   have hu : (sourceCMatrix (I := I) U)ᴴ * sourceCMatrix U = 1 :=
-    (sourceCMatrix_mem_unitary U).1
-  rw [rotateC, Matrix.trace_mul_cycle, hu, one_mul]
+    sourceCMatrix_star_mul U
+  rw [rotateC, Matrix.trace_mul_cycle, hu, Matrix.one_mul]
 
 /-- The same C rotation in the operational BD | AC input grouping. -/
 def cChannel (U : Matrix.unitaryGroup (L × Helper J) ℂ) :
@@ -140,10 +152,11 @@ theorem helperView_sourceCMatrix (U : Matrix.unitaryGroup (L × Helper J) ℂ) :
 theorem labelCut_rotateC (U : Matrix.unitaryGroup (L × Helper J) ℂ)
     (W : Mat (LabelCoreIndex I J L)) :
     labelCut (rotateC U W) = cChannel U (labelCut W) := by
-  simp only [rotateC, labelCut, Matrix.conjTranspose_submatrix,
-    Matrix.submatrix_mul_equiv]
-  change labelCut (sourceCMatrix U) * labelCut W * (labelCut (sourceCMatrix U))ᴴ = _
-  rw [labelCut_sourceCMatrix]
+  have he : labelCut (rotateC U W) =
+      labelCut (sourceCMatrix U) * labelCut W * (labelCut (sourceCMatrix U))ᴴ := by
+    simp only [rotateC, labelCut, Matrix.conjTranspose_submatrix,
+      Matrix.submatrix_mul_equiv]
+  rw [he, labelCut_sourceCMatrix]
   rfl
 
 /-- Exact basis transport to the source used by the persistent-frame Haar
@@ -154,10 +167,11 @@ theorem helperView_rotateC (U : Matrix.unitaryGroup (L × Helper J) ℂ)
       ((1 : Mat (Retained I J)) ⊗ₖ (U : Mat (L × Helper J))) *
         helperView W *
           ((1 : Mat (Retained I J)) ⊗ₖ (U : Mat (L × Helper J)))ᴴ := by
-  simp only [rotateC, helperView, Matrix.conjTranspose_submatrix,
-    Matrix.submatrix_mul_equiv]
-  change helperView (sourceCMatrix U) * helperView W * (helperView (sourceCMatrix U))ᴴ = _
-  rw [helperView_sourceCMatrix]
+  have he : helperView (rotateC U W) =
+      helperView (sourceCMatrix U) * helperView W * (helperView (sourceCMatrix U))ᴴ := by
+    simp only [rotateC, helperView, Matrix.conjTranspose_submatrix,
+      Matrix.submatrix_mul_equiv]
+  rw [he, helperView_sourceCMatrix]
 
 theorem cChannel_isPPTChannel (U : Matrix.unitaryGroup (L × Helper J) ℂ) :
     IsPPTChannel (cChannel (I := I) U) :=
@@ -172,7 +186,9 @@ theorem cChannel_inverse (U : Matrix.unitaryGroup (L × Helper J) ℂ)
     (X : Mat (CutSource I J L)) : cChannel U⁻¹ (cChannel U X) = X := by
   have hi : rightUnitary (Bits I) U⁻¹ = (rightUnitary (Bits I) U)⁻¹ := by
     apply Subtype.ext
-    simpa only [Matrix.UnitaryGroup.inv_val] using rightUnitary_inv (A := Bits I) U
+    change (rightUnitary (Bits I) U⁻¹ : Mat (Bits I × (L × Helper J))) =
+      (rightUnitary (Bits I) U : Mat (Bits I × (L × Helper J)))ᴴ
+    exact rightUnitary_inv U
   simp only [cChannel, hi]
   exact rightChannel_inverse _ X
 

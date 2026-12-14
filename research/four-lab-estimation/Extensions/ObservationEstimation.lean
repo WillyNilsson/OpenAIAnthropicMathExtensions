@@ -19,6 +19,8 @@ noncomputable section
 
 namespace Extensions.ObservationEstimation
 
+local instance : DecidableEq (Fin 1) := Classical.decEq (Fin 1)
+
 open ObservationCodedOperators ObservationCodedStates ObservationCodedLabels
 open ObservationRealLabelQuantum ObservationOneBitSource
 open ObservationQuantumTesting ObservationHaarTesting

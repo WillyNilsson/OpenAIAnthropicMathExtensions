@@ -42,9 +42,12 @@ theorem tensorPower_posSemidef [Fintype I] [Fintype Q]
 of the one-copy trace. -/
 theorem tensorPower_trace [Fintype I] [Fintype Q] (W : Matrix Q Q ℂ) :
     Matrix.trace (tensorPower (I := I) W) = Matrix.trace W ^ Fintype.card I := by
-  simp only [Matrix.trace, Matrix.diag_apply, tensorPower]
-  rw [← Fintype.prod_sum]
-  simp only [Finset.prod_const, Finset.card_univ]
+  change (∑ x : I → Q, ∏ i : I, W (x i) (x i)) =
+    (∑ q : Q, W q q) ^ Fintype.card I
+  calc
+    _ = ∏ _i : I, ∑ q : Q, W q q :=
+      (Fintype.prod_sum (fun (_i : I) (q : Q) => W q q)).symm
+    _ = _ := by simp
 
 theorem jointCopyMatrix_posSemidef [Fintype I] [Fintype E] [Fintype H]
     (W : Matrix (E × H) (E × H) ℂ) (hW : W.PosSemidef) :
@@ -68,7 +71,7 @@ theorem jointFrame_star_mul [Fintype I] [Fintype E] [Fintype H]
   have hU : (tensorPower (I := I) (U : Matrix H H ℂ))ᴴ * tensorPower U = 1 :=
     (tensorUnitary (I := I) U).property.1
   rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one,
-    Matrix.mul_kronecker_mul, hU]
+    ← Matrix.mul_kronecker_mul, hU]
   simp
 
 theorem jointConjugate_posSemidef [Fintype I] [Fintype E] [Fintype H]
@@ -114,8 +117,8 @@ theorem jointCopyMatrix_helperFrame [Fintype I] [Fintype E] [Fintype H]
     (U : Matrix.unitaryGroup H ℂ) :
     jointCopyMatrix (I := I) ((1 : Matrix E E ℂ) ⊗ₖ (U : Matrix H H ℂ)) =
       (1 : Matrix (I → E) (I → E) ℂ) ⊗ₖ tensorPower (I := I) (U : Matrix H H ℂ) := by
-  ext x y
-  have h := congrArg (fun A : Matrix (I → E) (I → E) ℂ => A x.1 y.1)
+  ext ⟨x, hx⟩ ⟨y, hy⟩
+  have h := congrArg (fun A : Matrix (I → E) (I → E) ℂ => A x y)
     (tensorPower_one (I := I) (H := E))
   simp only [tensorPower] at h
   simp only [jointCopyMatrix, copyBlock, Matrix.kronecker_apply,
@@ -146,8 +149,10 @@ theorem integral_posSemidef [Fintype Q] {T : Type*} [MeasurableSpace T]
   intro x
   let L := (quadraticLinear x).toContinuousLinearMap
   change 0 ≤ L (∫ t, f t ∂μ)
-  rw [← L.integral_comp_comm hf]
-  exact integral_nonneg (fun t => (hp t).dotProduct_mulVec_nonneg x)
+  calc
+    0 ≤ ∫ t, L (f t) ∂μ :=
+      integral_nonneg (fun t => (hp t).dotProduct_mulVec_nonneg x)
+    _ = L (∫ t, f t ∂μ) := L.integral_comp_comm hf
 
 theorem jointTwirl_posSemidef [Fintype I] [Fintype E] [Fintype H]
     (W : Matrix (E × H) (E × H) ℂ) (hW : W.PosSemidef) :
@@ -162,8 +167,8 @@ theorem jointTwirl_trace [Fintype I] [Fintype E] [Fintype H]
     ((I → E) × (I → H)) ℂ)).toContinuousLinearMap
   have he : ∀ X, L X = Matrix.trace X := by
     intro X
-    simp only [L, LinearMap.coe_toContinuousLinearMap, tracePairing,
-      LinearMap.coe_mk, AddHom.coe_mk, Matrix.one_mul]
+    change Matrix.trace (1 * X) = Matrix.trace X
+    rw [Matrix.one_mul]
   calc
     _ = L (∫ U : Matrix.unitaryGroup H ℂ, jointConjugate (I := I) U W ∂unitaryHaar H) :=
       (he _).symm
@@ -188,7 +193,7 @@ def bornLinear [Fintype Q] [Fintype Ω] (M : FinitePOVM Q Ω) (o : Ω) :
   toFun ρ := outcomeProbability M ρ o
   map_add' A B := by simp [outcomeProbability, Matrix.mul_add, Matrix.trace_add]
   map_smul' c A := by
-    simp [outcomeProbability, Matrix.mul_smul, Matrix.trace_smul, Complex.real_smul]
+    simp [outcomeProbability, Matrix.trace_smul, Complex.real_smul]
 
 theorem integrable_outcomeProbability_jointConjugate
     [Fintype I] [Fintype E] [Fintype H] [Fintype Ω]
@@ -233,7 +238,7 @@ theorem integrable_successProbability_jointConjugate
     Integrable (fun U : Matrix.unitaryGroup H ℂ =>
       successProbability M (jointConjugate (I := I) U W) report value error)
         (unitaryHaar H) := by
-  simpa only [LinearMap.coe_toContinuousLinearMap, successLinear_apply] using
+  simpa only [LinearMap.coe_toContinuousLinearMap', successLinear_apply] using
     (successLinear M report value error).toContinuousLinearMap.integrable_comp
       (integrable_jointConjugate W)
 
@@ -248,7 +253,7 @@ theorem successProbability_jointTwirl
       ∫ U : Matrix.unitaryGroup H ℂ,
         successProbability M (jointConjugate (I := I) U W) report value error
           ∂unitaryHaar H := by
-  simpa only [LinearMap.coe_toContinuousLinearMap, successLinear_apply] using
+  simpa only [LinearMap.coe_toContinuousLinearMap', successLinear_apply] using
     ((successLinear M report value error).toContinuousLinearMap.integral_comp_comm
       (integrable_jointConjugate W)).symm
 

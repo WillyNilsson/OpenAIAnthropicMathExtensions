@@ -15,16 +15,20 @@ identities are proved for the same internally selected labels.
 -/
 
 open Matrix Finset
-open scoped Classical
+open scoped Classical ComplexOrder MatrixOrder
 noncomputable section
 
 namespace Extensions.ObservationOneBitSource
 
+open BellCompletion
 open ObservationCodedOperators ObservationCodedLabels ObservationCodedStates
 open ObservationCodeExistence ObservationCodedFidelity ObservationOperationalDecoder
 open ObservationRealLabelConditions ObservationRealLabelQuantum
 open ObservationRealLabelExistence ObservationExactLabelFidelity
 open ObservationLocalFrames ObservationPermutation
+
+-- Match the inherited polymorphic source definitions' finite-function instances.
+local instance : DecidableEq (Fin 1) := Classical.decEq _
 
 /-- One terminal bit and one raw phase-record bit, with the identity code. -/
 def oneBitCode : Matrix (Fin 1) (Fin 1) Bit := 1
@@ -34,6 +38,8 @@ theorem oneBitCode_rank : oneBitCode.rank = Fintype.card (Fin 1) := by
 
 theorem oneBitCode_word (u : Bits (Fin 1)) : codeWord oneBitCode u = u := by
   ext j
+  have hj : j = 0 := Subsingleton.elim _ _
+  subst j
   simp [codeWord, oneBitCode, Matrix.one_apply]
 
 /-- Enumerating the actual one-bit functions by their value at the sole index. -/
@@ -77,7 +83,14 @@ theorem oneBit_exact_optima (p : L → ℝ) (c : L → Bool)
       ExactBellOptimum oneBitCode (realLowSource oneBitCode p c) (lowValue p c) := by
   have h := real_sources_exact_optima oneBitCode p hp c htotal
   rw [oneBitCode_fidelity] at h
-  convert h using 1 <;> unfold highValue lowValue <;> ring
+  have hh : 1 - falseMass p c * (1 - (3 / 4 : ℝ)) = highValue p c := by
+    unfold highValue
+    ring
+  have hl : (3 / 4 : ℝ) + falseMass p c * (1 - (3 / 4 : ℝ)) = lowValue p c := by
+    unfold lowValue
+    ring
+  rw [hh, hl] at h
+  exact h
 
 theorem oneBit_value_gap (p : L → ℝ) (c : L → Bool) :
     highValue p c - lowValue p c = 1 / 4 - falseMass p c / 2 := by
@@ -119,6 +132,7 @@ theorem oneBit_helperC_bound (p : L → ℝ) (c : L → Bool)
 
 /-- Regrouping the literal source for the C-only Haar experiment preserves
 its positivity; this is a basis equivalence, not a partial trace. -/
+omit [Fintype L] in
 theorem helperView_posSemidef (W : Mat (Source (Fin 1) (Fin 1) L))
     (hW : W.PosSemidef) : (helperView W).PosSemidef :=
   hW.submatrix _
@@ -172,6 +186,7 @@ structure OneBitCertificate (k : ℕ) (p : L → ℝ) (c : L → Bool) : Prop wh
 /-- Every field of the finite inference family is obtained from the literal
 one-bit code and the real-label contract. No quantum or statistical
 conclusion is assumed of the labels. -/
+set_option maxHeartbeats 1000000 in
 theorem oneBit_certificate (p : L → ℝ) (c : L → Bool) {k : ℕ} (hk : 3 ≤ k)
     (hlabels : LabelConditions k (1 / 16) 131072 p c) :
     OneBitCertificate k p c := by
