@@ -5,6 +5,8 @@ from pathlib import Path
 
 TARGETS = {
     "ObservationRank": {"rank_trace_bound", "balanced_rank"},
+    "ObservationSequence": {"disturbance", "branches_apply", "sum_identity",
+                            "sum_commutators", "reread_error", "switch_bound"},
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

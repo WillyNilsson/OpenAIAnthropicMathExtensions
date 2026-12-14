@@ -543,6 +543,159 @@ def flat_corrections(k):
     bound = -((-ceiling.numerator*10**6)//ceiling.denominator)
     print(f"Ceiling at most {bound}/1000000 before adding an optional sign-fixing block.")
 
+def records(d,side,limit):
+    """Vertices are (layer, track). Both outer layers use the dummy track 0."""
+    edges = [((0,0),(1,0)), ((d-1,side),(d,0))]
+    edges.extend(((i,a),(i+1,a)) for i in range(1,d-1) for a in range(2))
+    nbr={}
+    vs=set()
+    for x,y in edges:
+        vs.update([x,y])
+        nbr[x,1]=y
+        nbr[y,-1]=x
+    check(len(vs)==2*d and sum(x[0]%2 for x in vs)==d)
+    degree=Counter(x for edge in edges for x in edge)
+    check(all(sum(1 for v in vs if degree[v]==1 and v[0]%2==i)==2 for i in range(2)))
+    out=[]
+    for v,z in nbr:
+        path=[v]
+        slots=[]
+        for _ in range(limit):
+            col=v[0] if z==1 else v[0]-1
+            if 0<=col<d:
+                slots.append(col)
+            if (v,z) not in nbr:
+                break
+            v=nbr[v,z]
+            path.append(v)
+        out.append((tuple(path),tuple(slots)))
+    check(len(out)==4*(d-1))
+    return out
+
+
+def pattern(paths):
+    names={}
+    return tuple((p[0][0]%2,tuple(names.setdefault(v,len(names)) for v in p)) for p in paths)
+
+
+def count_histories(d,u,limit,n):
+    trials=[p for p,slots in records(d,u,limit)]
+    if limit==1:
+        # The independent fair direction bit is restored from the starting side.
+        trials=[p for p in trials if p[0][0]%2==0]
+    return Counter(pattern(v) for v in product(trials,repeat=n))
+
+
+def concatenate(d,u,lengths):
+    count=None
+    for length in lengths:
+        updated=Counter()
+        for p,_ in records(d,u,length):
+            if len(p)==length+1:
+                updated[p[-1]] += (int(p[0][0]%2==0) if count is None else count[p[0]])
+        count=updated
+    return sum(count.values())
+
+
+def verify_paths():
+    enumerated = switches = joins = 0
+    for d in range(3,25):
+        for limit in range(1,d+1):
+            left=records(d,0,limit)
+            right=records(d,1,limit)
+            # Check every possible switch on every record on which it is legal.
+            for col in range(d):
+                def mapped(p):
+                    return tuple((i,a^int(col<i<d)) for i,a in p)
+                check(Counter((mapped(p),s) for p,s in left if col not in s)==
+                      Counter((p,s) for p,s in right if col not in s))
+                switches+=1
+            n=(d+limit-1)//limit
+            lengths=[limit]*(n-1)+[d-(n-1)*limit]
+            for seq in set([tuple(lengths),tuple(reversed(lengths))]):
+                check(concatenate(d,0,seq)-concatenate(d,1,seq)==1+int(d%2==0))
+                joins+=1
+            size=len(left)//(2 if limit==1 else 1)
+            if d<=8 and n>=2 and size**(n-1)<=200000:
+                check(count_histories(d,0,limit,n-1)==count_histories(d,1,limit,n-1))
+                enumerated+=1
+    print(f"Paths d=3..24, {switches} switch tests, {joins} joins, {enumerated} blind laws.")
+
+
+def regular_matrix_three():
+    """Trace norm of the exact relative convolution at the first difference."""
+    ps=tuple(permutations(range(3)))
+    group=tuple(product(ps,repeat=2))
+    values=[]
+    for side in (0,1):
+        ed=[p for p,_ in records(3,side,1) if p[0][0]%2==0]
+        def hits(s,t):
+            return sum(all(row[i][0]==row[s[i]][0] and row[i][1]==row[t[i]][1]
+                           for i in range(3)) for row in product(ed,repeat=3))
+        values.append([hits(s,t) for s,t in group])
+    a,b=count_histories(3,0,1,3),count_histories(3,1,1,3)
+    tv=Q(sum(abs(a[k]-b[k]) for k in a.keys()|b.keys()),2*4**3)
+    check(tv==Q(3,16))
+    weights={p:r-s for p,r,s in zip(group,*values)}
+    check(Counter(weights.values())=={0:30,1:6})
+    mat=[[weights[compose(u,inverse(x)),compose(v,inverse(y))] for x,y in group]
+         for u,v in group]
+    check(mat==list(map(list,zip(*mat))))
+    def mm(a,b):
+        bt=list(zip(*b))
+        return [[sum(x*y for x,y in zip(row,col)) for col in bt] for row in a]
+    a2=mm(mat,mat)
+    a3=mm(mat,a2)
+    a4=mm(mat,a3)
+    a5=mm(mat,a4)
+    check(all(a5[i][j]-45*a3[i][j]+324*mat[i][j]==0
+              for i,j in product(range(36),repeat=2)))
+    # On {0,+/-3,+/-6}, |z|=(63*z^2-z^4)/162.
+    absolute_trace=Q(sum(63*a2[i][i]-a4[i][i] for i in range(36)),162)
+    distance=absolute_trace/(2*36*4**3)
+    check(absolute_trace==48 and distance==Q(1,96))
+    print("Three edges sampled: relabelled TV", tv, "and Haar trace distance", distance)
+
+
+def spectral_checks():
+    def rising(n,j):
+        return prod(n+i for i in range(j))
+    def solve_at_zero(mom,n):
+        # Solve the Hankel system for the minimizing polynomial.
+        mat=[[mom[i+j] for j in range(n+1)]+[Q(int(i==0))] for i in range(n+1)]
+        for i in range(n+1):
+            v=mat[i][i]
+            check(v!=0)
+            mat[i]=[x/v for x in mat[i]]
+            for j in range(n+1):
+                if i!=j:
+                    mat[j]=[x-mat[j][i]*y for x,y in zip(mat[j],mat[i])]
+        return 1/mat[0][-1]
+    cases=0
+    for m in (2,3,4,5,11,101,1001):
+        g=[sum(Q(comb(i,j)*(m-1),m-1+j) for j in range(0,i+1,2)) for i in range(19)]
+        for n in range(10):
+            check(solve_at_zero(g,n)==Q(m-1,(n+1)*(n+m-1)))
+            cases+=1
+        z=[Q(m**j*factorial(j),rising(m,j)) for j in range(5)]
+        for t in (Q(0), Q(1,1000),Q(1,3),Q(1)):
+            mix=[(1-t)*x+t*y for x,y in zip(g,z)]
+            a,b,c=mix[2:]
+            ratio=((a-1)*c-b*b+2*a*b-a**3)/(a*c-b*b)
+            check(solve_at_zero(mix,2)==ratio)
+    for n in (2,4,8,16,32,64):
+        # m=3, Haar direction proportional to (5,4,3).
+        v=[Q(0)]*(2*n)
+        v[n]=Q(1)
+        for i in reversed(range(n)):
+            v[i]=-v[i+1]/3
+        for i in range(n,2*n-1):
+            v[i+1]=-v[i]/3
+        residual=[(9 if i<n else 1)*x+3*v[(i+1)%(2*n)] for i,x in enumerate(v)]
+        check(all(x==0 for x in residual[:-1]))
+        check(sum(x*x for x in residual) <= 50*sum(x*x for x in v)*Q(4,4**n))
+    print(f"Christoffel formula: {cases} systems, 28 clock mixtures, 6 small-value witnesses.")
+
 
 def verify_interpolation(k):
     nodes = tuple(range(3, 4*k + 2, 2))
@@ -608,6 +761,9 @@ def main():
     direct_eight()
     small_terminal_pair()
     verify_small()
+    verify_paths()
+    regular_matrix_three()
+    spectral_checks()
     import sys
     check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
     flat_corrections(5)

@@ -11,7 +11,7 @@
 \definecolor{secondary}{HTML}{445A70}
 \definecolor{rulegray}{HTML}{B5C9CB}
 \hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
- pdfauthor={Willy Nilsson with ChatGPT/Codex and Claude Fable 5.2},pdftitle={What cut spectra and finite copies miss}}
+ pdfauthor={Willy Nilsson with ChatGPT/Codex, Claude Fable 5.2 and GPT-6.3 Astra},pdftitle={What cut spectra and finite copies miss}}
 \setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
@@ -79,7 +79,7 @@ What cut spectra and finite copies miss\par}
 A sharp limit on hidden Bell extraction with separate helpers\par}
 \vspace{10pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
-{\sffamily\small ChatGPT/Codex and Claude Fable 5.2\hfill\color{secondary}Mathematical work\par}
+{\sffamily\small ChatGPT/Codex, Claude Fable 5.2 and GPT-6.3 Astra\hfill\color{secondary}Mathematical work\par}
 \vspace{6pt}
 {\color{rulegray}\hrule}
 \begin{abstract}
@@ -101,7 +101,9 @@ built from the near-equality conditions. It also shows that the largest
 ratio of noncommutative rank to scalar rank at noncommutative rank
 at most $d$ is $2-\Theta(1/\log d)$. A separate generator bound is
 sharp for every odd number of generators. We give an eight-level
-example whose first distinguishing test takes four copies.
+example whose first distinguishing test takes four copies. For the
+three-laboratory model with flat marginals, any fixed testing advantage
+costs at least linearly many copies in the terminal dimension.
 \end{abstract}
 
 \section{The operational question}
@@ -129,6 +131,7 @@ every smaller order by discarding copies. It also excludes any test with
 a uniform advantage over all choices of unknown local bases, by averaging.
 A calibrated test of two known vectors is a different experiment.
 
+\Needspace{16\baselineskip}
 \begin{theorem}[Sharp hidden loss]\label{main}
 Fix $h\ge1$ and $k\ge1$. Consider pairs of pure sources $(\psi,\phi)$ on
 the same laboratories satisfying
@@ -164,6 +167,15 @@ Section~\ref{loggap} shows that at every fixed copy budget the terminal
 dimension required to come within $\epsilon$ of the infimum is exponential
 in $1/\epsilon$, up to constants in the exponent. The dependence of those
 constants on the copy budget is far from optimized.
+
+\paragraph{Guide.}
+For a concrete example see Section~\ref{small}. Sections~\ref{transport}--\ref{construct}
+give the exact construction. Section~\ref{resources} treats restrictions
+on helper size, including a failure of a proposed small-value bound.
+For the terminal dimension argument start at Section~\ref{loggap}.
+Section~\ref{algebra} gives the matrix-space consequences.
+Sections~\ref{stat} and~\ref{paths} distinguish first signals,
+reliable decisions and access to a longer record.
 
 \subsection{Ranks and successful branches}
 
@@ -628,7 +640,10 @@ entry can occur. The assignment is therefore an isomorphism to $G$
 or its reversal. Indeed each wire label of $G$ occurs precisely twice
 in its color, once with each sign, so it forces the adjacency.
 Conversely each such isomorphism gives a surviving assignment with
-positive coefficient. In particular the identity contributes.
+positive coefficient. More precisely the diagonal entry is
+$d^{-c}q^{c-1-j}|\operatorname{Aut}(G)|$ times two if $G$ is
+isomorphic to its reversal, and times one otherwise, with automorphisms
+preserving colors and sign classes.
 \end{proof}
 
 All states used by Lemma~\ref{marker} are mixed unitary even before
@@ -1087,23 +1102,32 @@ the same reason as before. This gives \eqref{avdetect}.
 The unrestricted bound \eqref{floor} has a quantitative improvement for
 \emph{every fixed list of helper ranks} once three copies agree. The
 cubic residual and its use to transfer information between the sources
-were suggested by GPT-6.3 Astra. Below we average that residual against
-the full resolution of Lemma~\ref{resolve} to improve the dimension factor.
+were suggested by GPT-6.3 Astra. We evaluate two slots of its polarization
+at a resolving vector and the third one in an independent direction.
 
 \begin{theorem}\label{thirdthm}
 Under the hypotheses of Theorem~\ref{main} with $k\ge3$, put
-$c=1/\lambda$, $M=\prod_i m_i$ and
-$B_2=\prod_i\binom{m_i+2}{2}$. Then
+$c=1/\lambda$, $M=\prod_i m_i$, $B=\min(M,8^h)$ and
+$B_2=\prod_i\binom{m_i+2}{2}$. For $M\ge2$,
 \[
            F(\phi)\ge \lambda+
-                     \frac{(1-\lambda)^2}{4 B_2(M+c)}.
+                     \frac{M\kappa}{B_2(B+c)c^2},
+ \qquad
+ \kappa=
+ \begin{cases}
+  2/9 & M=2,\\
+  1-c(2-c)/M & M\ge3 .
+ \end{cases}
 \]
-For a single helper the additive term has order $m^{-3}$ as $m$ grows.
+For a single helper the additive term has order $1/m$ as $m$ grows.
+This order is sharp even against postselection by the shared-label
+example in Section~\ref{small}.
 \end{theorem}
 
 \begin{proof}
 Use independent Haar unit vectors at the helpers, with product $v$.
-Let $Y=\sqrt{DM}\,B(v)$, $H=YY^*$, $\tau=\tr/D$,
+Write $Y(v)=\sqrt{DM}\,B(\bar v)$ so it is linear in $v$, and let
+$Y=Y(v)$, $H=YY^*$, $\tau=\tr/D$,
 $w=\tau(H)$ and $z=\tau(\sqrt H)$. These weights use a different
 normalization from \eqref{lip}. For both sources,
 \[
@@ -1114,69 +1138,264 @@ This average fidelity is achievable or bettered by a fixed choice of
 bases. Also $\E z\ge 1/\sqrt c$ by H\"older. For
 $p(t)=t(t-\sqrt c)^2(t+2\sqrt c)=t^4-3ct^2+2c^{3/2}t$ we have
 \[
- \E\tau p(\sqrt H)\le c^2\Delta,\qquad
- \E(z-1/\sqrt c)^2\le\Delta .
+ \E\tau p(\sqrt H)\le c^2\Delta .
 \]
-For the first inequality use
-$\E z\le\sqrt{1/c+\Delta}\le1/\sqrt c+\sqrt c\,\Delta/2$.
-Since $(t^2-\sqrt c\,t)^2\le p(t)$, the triangle inequality in
-$L^2$ gives $\|w-1\|_2\le(c+\sqrt c)\sqrt\Delta$.
-Moreover $t^2(t^2-c)^2\le(M+c)p(t)$ for $0\le t\le\sqrt M$.
-Therefore the matrix $R=(H-c\Id)Y$ satisfies
-\[
-             \E\tau(RR^*)\le(M+c)c^2\Delta .
-\]
-The two quantities $\E(w-1)^2$ and $\E\tau(RR^*)$ are expectations
-of invariant polynomials using at most three copies of the projector.
-They agree for $\phi$ and $\psi$, so these same estimates hold on
-$\psi$.
-
-We detail the change of distribution. On $\psi$ let $\mu$ give
-$v_\nu$ probability $a_\nu/M$ in the resolution of
-Lemma~\ref{resolve}. Thus $\E_\mu vv^*=\Id/M$.
-For any scalar or Hilbert-space-valued polynomial $f$ homogeneous of
-bidegree $(b,1)$ or $(1,b)$ in \emph{each} helper vector, with
-$b\in\{1,2\}$,
-\begin{equation}\label{designcompare}
-   \E_\mu\|f(v)\|^2\le B_b\,\E\|f(v)\|^2,\qquad
-       B_b=\prod_i \binom{m_i+b}{b}.
+Indeed $\E z\le\sqrt{1/c+\Delta}\le1/\sqrt c+\sqrt c\,\Delta/2$.
+Put $R=(H-c\Id)Y$. Since
+$t^2(t^2-c)^2\le(t^2+c)p(t)$ for $t\ge0$, we have
+$\E\tau[(H+c\Id)^{-1}RR^*]\le c^2\Delta$.
+We also have
+\begin{equation}\label{multiply}
+             \E\|Y^*R\|_2^2\le B\,\E\|R\|_2^2,\qquad
+             \|W\|_2^2=\tau(W^*W).
 \end{equation}
-To verify this represent $f$ as a linear map on the product of the
-feature vectors $u^{\otimes b}\otimes\bar u$, or their conjugates.
-The second moment matrix under $\mu$ is bounded by $\Id/M$: retain
-one copy per site and bound the remaining unit-vector projectors by
-identities, choosing the retained copies consistently. Under Haar
-measure at a site of dimension $m$, the feature second moment on
-$\operatorname{Sym}^b\C^m\otimes\overline{\C^m}$ is bounded below by
+The constant $M$ follows from $H\le M\Id$. A proof of the improved
+constant $8^h$, suggested by GPT-6.3 Astra, follows the theorem.
+Cauchy--Schwarz using the two weights $H+c\Id$ and its inverse now gives
 \[
-           \frac{b!}{m(m+1)\cdots(m+b)}\,\Id .
+  (\E\tau RR^*)^2\le c^2\Delta\,\E\tau[(H+c\Id)RR^*]
+    \le c^2\Delta(B+c)\,\E\tau RR^* .
 \]
-Indeed the Haar moment of order $b+1$ is the sum of permutations divided
-by the rising factorial, by unitary invariance on the symmetric subspace.
-Transpose the final factor. The $b!$ permutations fixing it act as
-identities on this compression. Every other permutation is the swap of
-that factor with one of the first $b$, times permutations on the first
-$b$ on the left and right. Those permutations disappear under symmetric
-compression and the partially transposed swap is positive, being a
-multiple of a Bell projector. Multiplication over sites and contraction
-with the coefficient map prove \eqref{designcompare}.
+Thus $\E\tau RR^*\le(B+c)c^2\Delta$.
+The polynomial $\E\tau(RR^*)$ uses at most three copies of the
+projector and is invariant under every allowed local rotation.
+Multiply lower-degree terms by powers of the projector trace, which
+is one. Thus this same bound holds on $\psi$ even though the
+intermediate inequality \eqref{multiply} involves fourth moments.
 
-The polynomial $w-1$ uses $b=1$ after multiplying the constant by the
-squared norms. Similarly $R$ uses $b=2$, homogenizing its linear term.
-On the resolving vectors $H=w\Id$, including the zero outcomes, and
-$\E_\mu w=1$. Thus
-\begin{align*}
- c-1
-    &=\E_\mu [w(c-w)]+\E_\mu(w-1)^2\\
-    &\le \sqrt{\E_\mu w(w-c)^2}+\E_\mu(w-1)^2\\
-    &\le c\sqrt{B_2(M+c)\Delta}
-               +B_1(c+\sqrt c)^2\Delta .
-\end{align*}
-For $c=1$ the result holds already. Otherwise at least one summand is
-at least $(c-1)/2$. The first case gives the displayed bound directly.
-The second gives it as well since $B_1\le B_2$, $1\le c\le M$, and
-$(c+\sqrt c)^2\le4c^2$. Finally $F(\phi)\ge1/c+\Delta$.
+On $\psi$ let $\mu$ give the conjugates $u$ of the resolving directions
+in Lemma~\ref{resolve} probabilities $a_\nu/M$. Then
+$\E_\mu uu^*=\Id/M$ and $Y(u)Y(u)^*=w(u)\Id$, including the zero
+outcomes. We have $\E_\mu w(u)=1$. For independent product Haar $v$ set
+\[
+        L(u,v)=Y(u)Y(v)^*Y(u)-c\,\langle v,u\rangle Y(u)
+\]
+with $\langle v,u\rangle=v^*u$. By $\E_v vv^*=\Id/M$,
+\[
+    \E_v\|L(u,v)\|_2^2
+       =(1-2c/M)w(u)^2+(c^2/M)w(u).
+\]
+Indeed the squared norm of the first term before averaging is
+$w(u)^2 w(v)$ and the mean of $\langle v,u\rangle Y(v)$ is $Y(u)/M$.
+For $M\ge3$ we have $M/c=\prod_i((m_i+1)/2)\ge2$. Jensen therefore gives
+$\E_{\mu,v}\|L(u,v)\|_2^2\ge 1-c(2-c)/M$.
+For $M=2$ we have $c=4/3$ and $\E_\mu w(u)^2\le2$ since $w(u)\le M$.
+This gives the lower bound $2/9$.
+
+We compare with the diagonal evaluation $L(v,v)=R$.
+For each site the feature vector is $u_i^{\otimes2}\otimes\bar v_i$.
+The coefficient map can be restricted to the symmetric first two slots.
+The second moment matrix of the product of the features under
+$\mu$ and independent $v$ is at most $\Id/M^2$. Retain one copy of
+$u$ and the independent $\bar v$ and bound the extra unit-vector
+projector by the identity. Under diagonal Haar evaluation $u_i=v_i$
+the site moment on $\operatorname{Sym}^2\C^m\otimes\overline{\C^m}$
+is bounded below by
+\[
+                      \frac{2}{m(m+1)(m+2)}\Id .
+\]
+Indeed the Haar third moment is the sum of permutations divided by
+the rising factorial, by unitary invariance on the symmetric subspace.
+Transpose the final factor. The two permutations fixing it act as
+identities on this compression. Every other permutation is the swap
+of that factor with one of the first two, times permutations on the
+first two on the left and right. Those permutations disappear under
+symmetric compression and the partially transposed swap is positive,
+being a multiple of a Bell projector.
+Thus the product diagonal moment dominates $\Id/(M B_2)$.
+Contracting with the coefficient map gives
+\[
+          \kappa\le\E_{\mu,v}\|L(u,v)\|_2^2
+                 \le (B_2/M)\E_v\|R\|_2^2
+                 \le (B_2/M)(B+c)c^2\Delta .
+\]
+Use $F(\phi)\ge1/c+\Delta$.
 \end{proof}
+
+\paragraph{The multiplication estimate.}
+Here is a finite-degree proof of \eqref{multiply}. Homogenize $R$ to
+bidegree $(2,1)$ at each site by inserting the squared norm there in
+the linear term. Write the resulting polynomial at standard complex
+Gaussian variables as $\widetilde R(g)$ and set
+$\widetilde Y(g)=\sqrt D\, B(\bar g)$.
+We first bound the operator of multiplication by $\widetilde Y^*$ on
+these polynomials in Gaussian $L^2$, with the Hilbert--Schmidt norm
+on matrix values.
+
+At one site, writing $\partial_j,\bar\partial_j$ for the Wirtinger
+derivatives, multiplication by $\bar g_j$ is
+$(\bar g_j-\partial_j)+\partial_j$.
+The first term is the adjoint of $\bar\partial_j$ by Gaussian integration
+by parts. On polynomials of holomorphic degree at most $r$ the column
+of $\partial_j$ has norm at most $\sqrt r$.
+Indeed its squared norm operator
+$\sum_j(g_j-\bar\partial_j)\partial_j$ is self-adjoint and triangular
+on spaces with bounded bidegrees. On monomials the diagonal entry is
+the holomorphic degree and the other term lowers both degrees.
+The conjugate version holds as well. Thus the lowering column
+$(\partial_j)_j$ has norm at most $\sqrt2$ on the input. The raising
+row $(\bar g_j-\partial_j)_j$ also has norm at most $\sqrt2$ there because
+its image has antiholomorphic degree at most two, and one can use the
+adjoint bound on that space. The same norm bounds hold with auxiliary
+Hilbert-space factors.
+
+For a subset of lowering sites in the expansion of the product, first
+apply these columns, then the coefficient tensor of $\widetilde Y^*$
+as a map, then the remaining raising rows. The map between them has
+input indices from $A$ and the lowering sites, and output indices
+from $B$ and the raising sites, acting trivially on the unused column
+of $\widetilde R$. It is a conjugate of a separating flattening
+multiplied by $\sqrt D$, hence has operator norm at most one.
+The operators at distinct sites commute on the polynomial variables.
+Each of the $2^h$ choices therefore costs at most $2^{h/2}$ in norm,
+giving $8^h$ for the squared norm bound. Returning from Gaussian radii
+to unit directions multiplies this last bound by
+$\prod_i m_i/(m_i+3)\le1$, because the squared radial moments in
+degrees four and three have ratio $m_i+3$ and $Y$ has the extra
+factor $\sqrt M$. This establishes the improvement.
+
+
+\subsection{The cost in helper size}\label{atom}
+
+Here is a different obstruction due to Claude Fable 5.2. It sees a
+kernel in the bad source through a polynomial of the small singular
+values in the good source. We extend its log-determinant estimate to
+multiple helpers and use a finite trigonometric kernel to avoid a
+logarithmic loss.
+
+For independent uniform unit helper vectors $v_i$ put
+$Y(v)=\sqrt{MD}\, B(v)$ as in Section~\ref{third}. Let $\mu_\psi$
+be the average empirical eigenvalue measure of $Y(v)Y(v)^*$,
+with eigenvalues counted with multiplicity and mass $1/D$ each.
+It is supported in $[0,M]$ and has mean one. Its moments through
+order $k$ agree for $\psi,\phi$ whenever $T_k$ does. The $j$th
+moment uses $j$ copies of the projector, is averaged over helper
+directions and is invariant at both terminals. Consequently for
+$n=\lfloor k/2\rfloor$,
+\begin{equation}\label{christ}
+  1-F_*(\phi)\le
+  \min_{\deg q\le n,\ q(0)=1}\int q(x)^2\,\dd\mu_\psi(x)
+\end{equation}
+over real polynomials. Every contraction on $\phi$ has at least
+$(1-F_*(\phi))D$ zero singular values. The right side is the
+Christoffel function at zero.
+
+\begin{theorem}\label{helpercost}
+Under the hypotheses of Theorem~\ref{main}, put $\alpha=1-F_*(\phi)$.
+Then
+\[
+           M\ge \exp\left(-\frac{h+2/\mathrm e}{1+\alpha}\right)
+                        (n+1)^{2\alpha/(1+\alpha)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Use natural logarithms. By Lemma~\ref{resolve} some unit product
+direction $u$ has $B(u)B(u)^*=w\Id/D$ with $w\ge1/M$.
+In particular $|\det Y(u)|\ge1$. For a homogeneous complex polynomial
+$f$ of degree $D$ on $\C^m$ and any unit $u$ with $f(u)\ne0$,
+\[
+       \E_v\log|f(v)|^2\ge\log|f(u)|^2-D H_{m-1},
+       \qquad H_b=\sum_{j=1}^b1/j .
+\]
+For $m>1$ write $v=z u+\sqrt{1-|z|^2}\,e$ with $e$ uniform in the
+orthogonal complement. Average first over the phase of $e$.
+The circle mean of the log modulus of a polynomial is at least
+the log modulus at the center, here giving $\log|z^D f(u)|^2$.
+The squared modulus $|z|^2$ has beta law with parameters $1,m-1$,
+of mean log $-H_{m-1}$ by integration. For $m=1$ the result is
+immediate. Conjugate polynomials satisfy the same statement.
+Apply this successively to the determinant at each helper, using
+the remaining reference directions. Logarithms at zeros may be
+handled by truncation from below or by subharmonicity. The finite
+lower bound and bounded positive part give integrability. This yields
+\[
+             \int\log x\,\dd\mu_\psi(x)
+                  \ge-\sum_i H_{m_i-1}\ge-\log M-h.
+\]
+Also $\int\log^+ x\,\dd\mu_\psi\le 1/\mathrm e$ because
+$\log^+x\le x/\mathrm e$.
+
+Take the degree-$n$ polynomial in $x$ defined by
+\[
+ q(x)=\left|\frac{1}{n+1}\sum_{a=0}^n \mathrm e^{\mathrm i a\theta}
+           \right|^2,\qquad \cos\theta=1-2x/M .
+\]
+It is a polynomial by the cosine expansion. It equals one at zero
+and is at most $\min(1,M/((n+1)^2 x))$ by the geometric sum.
+Set $L=\log((n+1)^2/M)$. If $L\le0$ the theorem follows directly.
+For $L>0$ put $y=\log^+(1/x)$. Then
+$L q(x)^2\le y+L\exp(-L)$.
+For $y\ge L$ this is immediate. Otherwise bound $q^2\le q\le\exp(y-L)$
+and use the chord of the exponential on $[0,L]$.
+Integrate and apply \eqref{christ}. We get
+$\alpha L\le \log M+h+2/\mathrm e$, proving the result.
+\end{proof}
+
+\paragraph{A restriction on using Clifford matrices alone.}
+For a single helper of dimension $m\ge2$ in the pure Clifford example
+of Section~\ref{exterior}, the exact expression is
+\begin{equation}\label{cliffordlaw}
+ \dd\mu(x)=\frac{m-1}{2}|x-1|^{m-2}\,\dd x\quad(0<x<2),
+ \qquad
+ \min\int q^2\,\dd\mu=\frac{m-1}{(n+1)(n+m-1)}
+\end{equation}
+with the constraints in \eqref{christ}. In particular at four copies
+any twin of a pure Clifford source has $F_*>2/3$. Simply increasing
+its terminal size by Bell factors cannot approach the hidden loss of
+Theorem~\ref{main}. The correction on the deterministic side matters.
+
+To prove the formula, for $z=x+\mathrm i y$ a unit coefficient vector
+the anticommutation relations show that
+$(\sum z_i\Gamma_i)(\sum z_i\Gamma_i)^*$ has eigenvalues
+$1\pm\sqrt{1-|z^{\mathsf T}z|^2}$ with equal weights. Indeed the
+traceless part is a scalar times the commutator of the two real
+Clifford combinations, and its square is
+$4(\|x\|^2\|y\|^2-(x\cdot y)^2)\Id$. The variable
+$T=|z^{\mathsf T}z|^2$ has beta law with parameters $1,b$ where
+$b=(m-1)/2$. For a direct check, the sphere moments give
+\[
+ \E T^p=\frac{(p!)^2(m-1)!}{(m+2p-1)!}
+       [u^p](1-4u)^{-m/2}
+       =\prod_{a=1}^p\frac{a}{a+b}.
+\]
+Expand both powers and retain equal multi-indices by phase averaging.
+The coefficient comes from $\sum_{j\ge0}\binom{2j}{j}u^j$ at each
+coordinate. This proves the density by compact moment determinacy.
+
+For the measure $\beta w^{\beta-1}\dd w$ on $[0,1]$ the squared norm
+of evaluation at $w=1$ in degree $J$ is $(J+1)(J+\beta)/\beta$.
+Indeed the Gram matrix has entries $\beta/(\beta+i+j)$.
+Expand $1-\prod_{a=0}^J(z-\beta-a)/(z+a)$ in partial fractions.
+Evaluation at $z=\beta+i$ gives the linear equations for the
+representer, with coefficients the residues divided by $\beta$.
+The $1/z$ coefficient gives their sum after division by $\beta$.
+Now split polynomials into even and odd parts in $x-1$.
+With $w=(x-1)^2$ the even part uses $\beta=b$ in degree
+$\lfloor n/2\rfloor$. The odd part uses $\beta=b+1$ in degree
+$\lfloor(n-1)/2\rfloor$ and mass $b/(b+1)$, omitting it if $n=0$.
+Add the squared evaluation norms and take the reciprocal to
+obtain \eqref{cliffordlaw}.
+
+\paragraph{A failed strengthening and a three-level counterexample.}
+One might try to bound $\mu_\psi([0,x))$ by an absolute constant
+times $m x$ for every perfectly convertible source. In fact the
+logarithmic small-value bound from the determinant can be sharp
+in order even with $m=3$ fixed. Let $D=2L$ with $L\ge2$. Use three
+orthogonal unitary slices $\Id,Z,S$ divided by $\sqrt3$, where
+$Z=\operatorname{diag}(\Id_L,-\Id_L)$ and $(Sv)_j=v_{j+1}$ cyclically.
+On a set of unit directions $(a,b,c)$ of fixed positive Haar measure,
+\[
+                     |a+b|>2|c|,\qquad 0<2|a-b|<|c|.
+\]
+For $Y=a\Id+bZ+cS$, put $v_{L+1}=1$. Solve $(Yv)_j=0$ backwards
+through rows $L,\ldots,1$ and forwards through rows $L+1,\ldots,2L-1$.
+The only residual has magnitude at most $2\cdot 2^{-L}$.
+Since $\|v\|\ge1$, the least squared singular value is at most
+$4\cdot4^{-L}$. Thus $\mu_\psi([0,5\cdot4^{-L}))\ge c_0/(2L)$ for
+an absolute $c_0>0$. This disproves the linear estimate even with
+uniform local spectra. It is an obstruction to a proof strategy.
+It supplies no indistinguishable partner by itself.
 
 \section{The cost in terminal dimension}\label{loggap}
 
@@ -1273,7 +1492,8 @@ Define $P_i=V_i^*V_i$, $Q_i=V_i V_i^*$. Then
 For a uniform phase $\omega$ set
 $Z=(V_1+\omega V_2)/\sqrt2$. Round $(X_1+\omega X_2)/\sqrt2$ to
 a partial isometry $U$ by the same rule as above. Conditional on $\xi$
-the unrounded combination has the original law for each $\omega$.
+the unrounded combination uses $(g_1+\bar\omega g_2)/\sqrt2$ and has
+the original law for each $\omega$.
 Averaging the cross term in the error against the phase, and applying
 \eqref{round} and the triangle inequality, gives
 $\E\|Z-U\|_2^2\le4\delta$.
@@ -1527,44 +1747,109 @@ The two pairings give the displayed expectations. This proof also
 distinguishes the elementary inequality from the stronger guaranteed
 \emph{unconditional} fidelity of Theorem~\ref{finer}.
 
-\subsection{There is a uniform gap for each fixed even number of generators}
+\subsection{An even number of generators}\label{even}
 
-Here is a compactness argument for rank, with no numerical estimate on
-the extra gap. Fix even $m$ and suppose a sequence approaches
-$n/r=2m/(m+1)$. Use the above normalized tuples and write $\tau$ for
-normalized trace in each dimension. For $G=\sum g_i K_i$ let
-$c(g)=2\|g\|^2/(m+1)$. Equality in the limit forces $J\to\Id/m$ and
+The half-integer contradiction in Section~\ref{rigid} has a quantitative
+version. The first sequential argument suggested by GPT-6.3 Astra
+gives an extra term of order $m^{-3}$. Comparing the future observables
+with their \emph{unrounded} sum in a random order improves that to the
+correct order $m^{-2}$.
+
+\begin{theorem}\label{evenbound}
+Let $m\ge2$ be even. In the normalized tuple of size $n$,
+including possible zero generators,
+\begin{equation}\label{evengap}
+        \frac{r}{n}\ \ge F\ \ge
+        \frac{m+1}{2m}+\frac1{4096m^2}.
+\end{equation}
+For an arbitrary matrix space the same bound on $r/n$ follows
+using the normalized limit from Theorem~\ref{ncrk}. The order
+of the improvement over $(m+1)/(2m)$ is sharp. Taking the exterior
+example on $m-1$ generators and one zero gives $m/(2(m-1))$,
+an excess of $1/[2m(m-1)]$.
+\end{theorem}
+
+\begin{proof}
+Put $s=(m+1)/2$, $\beta=s/m$ and $\delta=F-\beta$.
+Take an orthonormal basis $u_1,\ldots,u_m$ at random in the
+coefficient space with Haar law and set
+$G_i=\sqrt s\sum_j (u_i)_j K_j$.
+Thus $A_i=G_i^*G_i$ satisfy $\sum_i A_i=s\Id$ and
 \[
-              \E\{\tau[(G^*G)^2]-(n/r)(\tau[G^*G])^2\}\to0 .
+       \E\tau|G_i|^2=\E\tau|G_i|^4=\beta,\qquad
+       \E(\tau|G_i|)^2\le\beta F
 \]
-For the positive eigenvalues $x$ of $G^*G$, the sum of
-$(x-(n/r)\tau[G^*G])^2$ divided by $n$ is bounded above by the integrand,
-as there are at most $r$ of them. The integrand is homogeneous of
-bidegree $(2,2)$, so its spherical average tends to zero as well.
-On the unit sphere $\|G\|_{\op}\le1$ by the row sum of squares and
-$(n/r)\tau[G^*G]-c(g)$ tends uniformly to zero. Consequently
+by the spherical moment formulas. Here $\tau=\tr/n$.
+Round to partial isometries $V_i$ as in Section~\ref{loggap}, with
+$P_i=V_i^*V_i$. Then $[P_i,A_i]=0$ and
+$\E\|A_i-P_i\|_2^2\le2\delta$.
+The pair proof of Lemma~\ref{pairdef} works without independence for
+these columns. The combination $(u_i+\omega u_j)/\sqrt2$ for $i\ne j$
+has the same spherical law as a column, and averaging over $\omega$
+still removes the cross term of the rounding errors. In particular
+$\E\|[P_i,P_j]\|_2^2\le4C\delta$. Since the Hilbert--Schmidt norm of
+$[P,X]$ for a projection $P$ is no larger than that of $X$,
+\begin{equation}\label{unrounded}
+       \big(\E\|[P_i,A_j]\|_2^2\big)^{1/2}
+                   \le(2\sqrt C+\sqrt2)\sqrt\delta .
+\end{equation}
+
+Fix an order for now. Starting maximally mixed, measure the $P_i$
+in that order. Write $N$ for the number of positive outcomes and
+$\mathcal E_i$ for dephasing at step $i$, $R_i=1-\mathcal E_i$ on
+matrices. Define backwards
 \[
-             \E_{\mathrm{sphere}}\|GG^*G-c(g)G\|_{2,\tau}^2\to0,
-      \qquad \|H\|_{2,\tau}^2=\tau(H^*H).
+     T_m=S_m=0,\qquad T_{i-1}=P_i+\mathcal E_i T_i,
+                      \qquad S_{i-1}=A_i+S_i .
 \]
-Indeed each positive eigenvalue multiplies its squared deviation by
-at most one. For the fixed finite list of monomials of bidegree $(2,1)$
-the spherical Gram matrix is positive definite, by homogeneity and
-linear independence on $\C^m$. Thus each coefficient tends to zero
-in this norm.
+Thus $S_i$ is the sum of future $A_j$. At fixed projections the
+second moment has the exact identity
+\begin{equation}\label{counting}
+    \E_{\rm outcomes}(N-s)^2
+            =\|T_0-s\Id\|_2^2+\sum_i\|R_i T_i\|_2^2.
+\end{equation}
+Indeed, for the two outcomes at $i$ and $j>i$, the probability of
+two ones is $\tau(P_i\mathcal E_{i+1}\cdots\mathcal E_{j-1}P_j)$
+by unitality before $i$ and self-adjointness of dephasing.
+Thus $\E N^2=\sum_i (\tau P_i+2\tau(P_i T_i))$. Expand
+$\|T_{i-1}\|_2^2$ and telescope, using
+$\mathcal E_i P_i=P_i$ and $\E N=\tau T_0$.
 
-Form the algebra of bounded matrix sequences in the given dimensions
-modulo those tending to zero in normalized Hilbert--Schmidt norm. This is
-a two-sided $*$-ideal by the operator norm bound, and the identity survives.
-The classes of $\sqrt{(m+1)/2}\,K_i$ obey \eqref{cubic} there. The algebraic
-proof in Section~\ref{rigid} makes the $P_i$ commuting projections summing
-to $(m+1)\Id/2$. Expanding the identity as the sum of products choosing
-$P_i$ or $\Id-P_i$ at each index gives a contradiction. Each product
-is killed by the difference between an integer and the noninteger
-$(m+1)/2$. Thus the supremum for fixed even $m$ is strictly smaller
-than the displayed bound. The best even constant is not determined by
-this argument.
+For $E_i=T_i-S_i$,
+\[
+          E_{i-1}=\mathcal E_i E_i-R_i S_i+(P_i-A_i).
+\]
+The right side of \eqref{counting} is the squared norm of the
+list $(E_0,(R_i E_i+R_i S_i)_i)$. In the recurrence first keep
+only the forcing $-R_i S_i$. By orthogonality the squared norm
+of the resulting $(E_0,(R_i E_i)_i)$ is exactly $\sum_i\|R_i S_i\|_2^2$.
+A single forcing $P_i-A_i$ instead contributes a list of norm
+$\|P_i-A_i\|_2$, again by telescoping the retained and discarded
+parts. Linearity and the triangle inequality give
+\begin{equation}\label{tofuture}
+ \sqrt{\E_{\rm outcomes}(N-s)^2}
+       \le \sum_i\|P_i-A_i\|_2
+                     +2\left(\sum_i\|[P_i,S_i]\|_2^2\right)^{1/2}.
+\end{equation}
 
+Now take a uniform random ordering. For a fixed $i$ in the original
+index set, each other index follows it with probability $1/2$ and
+any two follow it with probability $1/3$. Since
+$\sum_{j\ne i}[P_i,A_j]=[P_i,s\Id-A_i]=0$, expansion of the square
+gives
+\[
+ \E_{\rm order}\sum_i\|[P_i,S_i]\|_2^2
+       =\tfrac16\sum_{i\ne j}\|[P_i,A_j]\|_2^2 .
+\]
+Every realization has $|N-s|\ge1/2$. Average \eqref{tofuture} and
+use \eqref{unrounded} to obtain
+\[
+  \frac12\le m\left(\sqrt2+
+          \frac{2(2\sqrt{320}+\sqrt2)}{\sqrt6}\right)\sqrt\delta
+       \le32m\sqrt\delta .
+\]
+This proves \eqref{evengap}. The exact even constant remains open here.
+\end{proof}
 \subsection{How far can the two ranks separate in a given size?}
 
 \begin{corollary}\label{ratio}
@@ -1586,6 +1871,840 @@ direction take an odd $m$ within two of $\log_2 N$ from below.
 The exterior example has $n=\binom m{(m-1)/2}\le 2^m\le N$ and
 $n/r=2m/(m+1)$.
 \end{proof}
+
+
+\subsection{What even complete scalar spectroscopy misses}\label{spectroscopy}
+
+Suppose the observer knows \emph{all} singular values of $\sum_i z_i A_i$
+for every complex tuple $z$. This determines scalar rank, but can leave
+almost the entire worst-case uncertainty about noncommutative rank.
+For every odd $m=2l+1$, set $d=\binom m l$ and $r=\binom{m-1}l$.
+Use the exterior matrix $z\wedge$ from Section~\ref{exterior}, now
+without scaling. Compare it with the block sum of $r$ copies of the
+one-row matrix $z^{\mathsf T}$. Pad both to square size $mr$ with
+zero rows or columns. Every nonzero scalar substitution has the
+same spectrum of singular values in both examples, namely $\|z\|$
+repeated $r$ times and the remaining singular values zero. The
+first noncommutative rank is $d$ by the explicit Clifford witness.
+The second is $r$, since every matrix substitution still uses just
+$r$ block rows, and scalar rank already equals $r$.
+Thus the multiplicative uncertainty is $2m/(m+1)$, the largest
+allowed by Theorem~\ref{ncrk}. As a function of ambient size at most
+$N$ the worst uncertainty is $2-\Theta(1/\log N)$ by
+Corollary~\ref{ratio} and these padded examples.
+This comparison does not impose equality of the spectra of the
+uncontracted terminal marginals. It concerns a different observer.
+
+\subsection{A short universal list of integer substitutions}\label{lists}
+
+A recent preprint by Lakhani and Mukhopadhyay \cite{lakhani} uses a
+four-wise independent sign family and scaling to get an initial constant
+factor for commutative rank. Their subsequent algorithm gives
+arbitrarily good fixed relative accuracy for that rank.
+The OpenAI hitting-list manuscript \cite{openai} gives a universal
+matrix-substitution list for noncommutative rank over the rationals.
+We ask how much of the latter rank a fixed list of \emph{scalar} inputs
+can certify. The following comparison uses the entropy argument, with
+no assumption about the correctness of a hitting-list algorithm.
+
+\begin{theorem}\label{list}
+There is a deterministically generated list $\mathcal L_m\subseteq
+\mathbb Z^m$ of length $O(m^5)$ with entries of size $O(m^{3/2})$,
+independent of the row and column dimensions, such that every nonzero
+complex rectangular tuple of length $m$ and noncommutative rank $n$
+satisfies
+\begin{equation}\label{listbound}
+ \frac1n\max_{x\in\mathcal L_m}\rank\sum_i x_i A_i
+ \ge\frac12+\frac12\max\left\{\frac1{2m},
+                 \frac1{8\cdot10^6(\log_2 n+1/2)}\right\}.
+\end{equation}
+Over tuples with $1\le n\le N$ the worst ratio for this list is
+$1/2+\Theta(1/\min\{m,\log(2N)\})$, even compared with an observer
+allowed every scalar substitution.
+\end{theorem}
+
+\begin{proof}
+For $m=1$ use the list containing 1. Otherwise let $q=2^b$ be the
+least power of two at least $m$. Use the following elementary version
+of an order-four relative difference set construction, related to
+the characteristic-two constructions in \cite{sidon}.
+On $\mathbb F_q^2$ put
+\[
+           (x,y)+(u,v)=(x+u,y+v+xu).
+\]
+This is an abelian group of order $q^2$ and exponent four. Associativity
+follows by expanding the bilinear term. Double an element to get
+$(0,x^2)$. The lifts $(e_i,0)$ of a binary field basis freely generate
+a product of $b$ cyclic groups of order four since their doubles form
+a basis in the second coordinate. Any $m$ distinct points $(x,0)$
+form a Sidon set, including sums of identical elements. A pair sum
+gives both the sum and the product of the two field elements.
+
+Let $T$ contain all $q^2$ character vectors evaluated on these $m$
+points, and also the $m$ axes $a e_j$ in coefficient space, where
+$a=\lceil\sqrt m\rceil$. Use a random vector $w$ uniform on the
+character list with probability $p=a^4/(a^4+m)$, otherwise uniform
+on the axes. Put $z=w/\sqrt{b_0}$, $b_0=p+(1-p)a^2/m$.
+Character orthogonality and the Sidon property give
+\begin{align*}
+ \E z_i\bar z_j &= \delta_{ij},\\
+ \E z_i\bar z_j z_k\bar z_l
+    &=\kappa(\delta_{ij}\delta_{kl}+\delta_{il}\delta_{jk}),\qquad
+       \kappa=\frac{a^4+m}{(a^2+1)^2}\le1 .
+\end{align*}
+The extra axis term contributes exactly the second copy of the
+all-equal case. Use the list of Gaussian integer vectors
+\[
+             \mathcal B=T\ \cup\
+             \{v+\omega w:v,w\in T,\quad\omega\in\{1,-1,\mathrm i,-\mathrm i\}\}.
+\]
+It has size $O(m^4)$.
+
+Let $R$ be its maximum observed rank. The rank bound $R$ at every
+specified vector survives restriction to the full noncommutative
+minor, left and right changes of bases and passage to the normalized
+limit in Theorem~\ref{ncrk}. In that limit use
+$X=\sum_i z_i K_i/\sqrt2$ and normalized trace $\tau$ on $n$ dimensions.
+The short moment proof of Theorem~\ref{ncrk} still gives
+$R/n\ge(m+1)/(2m)$, since both fourth-order expressions have the
+same factor $\kappa$. In detail, for $J$ as in that proof we have
+$\E(\tau|X|^2)^2=\kappa(1+\tr J^2)/4$ and
+$\E\tau|X|^4=\kappa/2$.
+
+Now put $\delta=R/n-1/2$. We verify exactly what replaces the
+Gaussian inputs of Section~\ref{loggap}. We have
+$\E X^*X=\E XX^*=\Id/2$. For two independent samples let
+$Z=(X_1+\omega X_2)/\sqrt2$ with an independent uniform fourth root.
+Then $\E\tau|Z|^2=1/2$ and $\E\tau|Z|^4=(\kappa+1)/4\le1/2$.
+To see the last formula, the phase average retains both unmixed
+fourth powers and four mixed terms of expected normalized trace
+$1/4$ before division by four. Both $X$ and $Z$ have rank at most $R$.
+
+Use the polar partial isometry $V$ of $X$, retaining every positive
+singular value as a one, and similarly for $Z$. With $P=V^*V$,
+\[
+ \E\|X-V\|_2^2\le\E\|X^*X-P\|_2^2
+       =\E\tau|X|^4-2\E\tau|X|^2+\E\tau P\le\delta .
+\]
+This holds for $Z$ too. These are precisely the rounding estimates
+needed for the two-draw proof. In detail the average squared error
+between $(V_1+\omega V_2)/\sqrt2$ and the polar part of $Z$ is at
+most $4\delta$. The four modes $-1,0,1,2$ of the cubic defect remain
+distinct modulo four. Thus Lemma~\ref{pairdef} holds with the same
+constant. The conditional variable $\xi$ is absent, and the half-moment
+bound is $\tau[(\E X^*X)^2]=1/4$. Equations~\eqref{spread}
+through \eqref{dimensionbits} now apply with $a$ there equal to $1/2$.
+Consequently $R/n$ exceeds $1/2$ by at least the maximum in
+\eqref{listbound}.
+
+Finally, for each $u+\mathrm i v\in\mathcal B$ with $u,v$ integral,
+take $u+t v$ at $t=0,\ldots,2m+1$. For a vector attaining $R$,
+an $R$-square minor nonzero at $t=\mathrm i$ is a polynomial of
+degree at most $R$. At each test value its vanishing order is at
+least the rank deficit from $R$, taken positive. Indeed constant row
+operations can make that many rows vanish at the point. Thus some
+test has rank at least $R(1-1/(2m+2))$. For $R/n=1/2+x$ with
+$x\ge1/(2m)$ this loses at most $x/2$ in the ratio.
+This proves \eqref{listbound}. All field operations can be made
+explicit in time polynomial in $m$, for example by finding an
+irreducible degree-$b$ polynomial by enumeration and trial division.
+The orders in $m,N$ cannot be improved up to constants. Apply the
+exterior example with an odd number of generators of order
+$\min(m,\log(2N))$, padding the generating list by zeros. For the
+bounded small cases use a single nonzero generator.
+\end{proof}
+
+The implementation in \texttt{rank\_list.py} streams the integer
+tuples. Taking ranks of the returned scalar matrices is a nonadaptive
+operation. The result gives no exact general commutative rank algorithm.
+For homogeneous rational input, if the matrix-list conclusion of
+\cite{openai} is used to obtain $n$, the two lists together give
+an explicit lower witness and an upper certificate for the scalar
+rank. The bound on their possible ratio is \eqref{listbound}.
+For rational inputs the ranks in the blow-up formulation are unchanged
+by extending to $\C$, since a nonzero polynomial minor on a complex
+matrix space has a rational specialization when the coefficients
+are rational.
+
+\section{How many copies give a reliable answer?}\label{stat}
+
+The first different expectation and the number of copies for a reliable
+decision can have different orders in the dimension. Write
+$\mathsf D_t=\frac12\|T_t(\psi)-T_t(\phi)\|_1$.
+For equal prior probabilities the best success probability is
+$(1+\mathsf D_t)/2$. In particular a difference at order four could
+mean a very small advantage.
+
+\begin{theorem}[Uniform statistical bound for three laboratories]\label{linear}
+Let the two pure sources on $A,B,C$ have the same dimensions $(D,D,M)$
+and all three one-party marginals maximally mixed. Let $T_k$ agree,
+where we can always take $k=2$. Then for all $t$,
+\begin{equation}\label{uniformlinear}
+     \mathsf D_t^2\le\sum_{s=k+1}^t(16t/D)^s .
+\end{equation}
+In particular any fixed positive advantage requires $\Omega(D)$
+copies, uniformly in $M$. A second estimate, valid even with the
+entire helper basis revealed and also with several helpers of joint
+maximally mixed marginal of size $M$, is
+\begin{equation}\label{knownC}
+       \mathsf D_t^2\le\prod_{j=0}^{t-1}(1+jM/D^2)-1.
+\end{equation}
+The latter estimate uses no initial moment agreement. In \eqref{knownC}
+the two terminal frames must still be unknown.
+\end{theorem}
+
+\subsection{Lifting the terminal test}
+
+Let $E$ be the product of $t$ copies of the helper space. Write
+$\Delta$ for the difference of the raw pure tensor powers as projectors,
+averaged over the permitted helper rotations, possibly none. For
+$g=(\sigma,\tau)\in G=\sym_t\times\sym_t$ put
+\[
+           F_g=\tr_{A^t B^t}[(P_g\otimes\Id_E)\Delta] .
+\]
+We claim the following without any restriction on $t$.
+\begin{equation}\label{regular}
+   4\mathsf D_t^2\le \frac{M^t}{t!}\sum_{g\in G}\|F_g\|_{\hs}^2 .
+\end{equation}
+The norm on the right is the ordinary unnormalized Hilbert--Schmidt
+norm. Take a Hermitian contraction attaining the trace norm of the
+difference averaged on the terminals, for example its sign with zero
+on the kernel. It commutes with the terminal rotations. By Schur--Weyl
+duality it belongs to the image of
+$\C[G]\otimes\operatorname{End}(E)$. Moreover it is supported on the
+simultaneously symmetric subspace, since both states are so supported.
+
+Regard the group algebra as matrices in its left regular representation
+and use normalized regular trace times ordinary trace on $E$.
+The contraction has a lift of norm at most one. Indeed a finite group
+algebra is a direct sum of matrix blocks. In the represented blocks use
+the given operator and in the absent blocks put zero. Equivalently a
+Hermitian lift can be clipped to the interval $[-1,1]$ by functional
+calculus. Compress on both sides by the projection
+\[
+                e=\frac1{t!}\sum_{\pi\in\sym_t}
+                         (\pi,\pi)\otimes P_\pi^E.
+\]
+It maps to the required symmetry projection, so this still lifts the
+test. Its trace is $M^t/t!$ because only the identity contributes.
+If the resulting lift is $\sum_g g\otimes L_g$, orthonormality in
+regular trace gives $\sum\|L_g\|_{\hs}^2\le M^t/t!$.
+Its pairing with $\Delta$ is $\sum_g\tr(L_g F_g)$. Cauchy--Schwarz
+proves \eqref{regular}. This retains the whole symmetric-subspace gain
+even above dimension $D$.
+
+Remove the common permutation $\tau$ using simultaneous symmetry of
+the state. It only contributes a unitary permutation of the helper
+copies. The remaining relative permutation $\pi$ on $A$ occurs $t!$
+times. On every fixed position it contributes the common factor
+$\Id/M$. If $s$ positions move, their product is therefore independent
+of these trivial factors even after averaging the helper frames.
+For a source $\omega$ on $s$ copies let $Z_\pi(\omega)$ denote the
+helper-valued contraction with $P_\pi$ on $A$ and the identity on $B$,
+before helper averaging. Let $\mathcal T$ denote the helper twirl on
+these $s$ copies. It may also be the identity. Thus
+\begin{equation}\label{derange}
+  4\mathsf D_t^2\le\sum_{s=2}^t\binom ts M^s
+     \sum_{\pi\in\sym_s\ \mathrm{without\ fixed\ points}}
+           \|\mathcal T[Z_\pi(\psi)-Z_\pi(\phi)]\|_{\hs}^2 .
+\end{equation}
+For the full local twirl every term with $s\le k$ vanishes because
+the partial contraction is unchanged by averaging either terminal,
+and the corresponding twirled input states agree.
+
+\subsection{Long permutations and a known helper}
+
+For either source and $\pi$ with $c$ cycles, one has
+\begin{equation}\label{cycleHS}
+           \|Z_\pi\|_{\hs}^2\le D^{-2(s-c)} M^{-c}.
+\end{equation}
+The operator is a tensor product over the cycles. For a cycle of
+length $\ell$ its entries, up to indexing, are
+$D^{-\ell}\tr(K_{i_1}^* K_{j_1}\cdots K_{i_\ell}^*K_{j_\ell})$.
+By Hilbert--Schmidt orthogonality and the two identities of
+\eqref{lmm},
+\[
+    \sum_{i,j}|\tr(K_i^*K_j X)|^2
+       \le (D/M)\sum_j\|K_j X\|_{\hs}^2=(D/M)\|X\|_{\hs}^2.
+\]
+Summing the remaining squared product norms gives $D$ by removing
+one factor at a time. This proves \eqref{cycleHS}. Using the triangle
+inequality, contractivity of averaging, and the factorization over fixed
+positions, we obtain \eqref{knownC} from
+$\sum_{\pi\in\sym_t}z^{t-c(\pi)}=\prod_{j<t}(1+jz)$, excluding the identity.
+The polynomial identity follows by inserting the newest letter in a
+cycle or making it a singleton.
+
+For \eqref{uniformlinear} it suffices to treat $t<D/16$, since otherwise
+the right side is at least one whenever $t>k$. If $s>M/2$, the contribution
+to $\mathsf D_t^2$ of support size $s$ in \eqref{derange} is at most
+\[
+ \binom ts\sum_{1\le c\le s/2}
+       \frac{2^s s!}{c!}(M/D^2)^{s-c}
+ \le (2t/D)^s\sum_{c\le s/2}\frac{M^c}{c!}(M/D)^{s-2c}
+ \le (2\mathrm e^2 t/D)^s .
+\]
+The count follows by writing out ordered cycles with optional separators
+and then forgetting their order. Here $M<2s\le 2t<D$.
+
+\subsection{Short permutations and the unknown helper}
+
+For $s\le M/2$ the permutation operators on the $s$ helper copies
+have normalized Gram matrix bounded below by
+$\prod_{i<s}(1-i/M)\Id\ge2^{-s}\Id$.
+Restrict the Hilbert--Schmidt calculation to strings of distinct basis
+indices. On each such string the permutations give orthogonal outputs.
+Consequently orthogonal projection onto their span, which is exactly
+the one-helper Haar twirl, satisfies
+\[
+         M^s\|\mathcal T Z\|_{\hs}^2
+                    \le2^s\sum_{\eta\in\sym_s}|\tr(P_\eta Z)|^2 .
+\]
+Indeed the projection norm squared is the quadratic form of the inverse
+Gram matrix on the overlaps, with ordinary trace Gram equal to $M^s$
+times normalized Gram. The overlaps here are closed tensor contractions
+with permutations $(\pi,\mathrm{id},\eta)$.
+
+For a connected component on $\ell$ vertices of each sign and $b$
+cycles of $\pi$, we use
+\begin{equation}\label{circuit}
+                     |I|\le D^{b-\ell}M^{1-b}.
+\end{equation}
+To see this, order its tensor vertices. Start with one alternating
+$A,B$ cycle. Choose a first and last vertex on it and order each of
+the two arcs monotonically between them. To insert the other cycles,
+contract each cycle to one vertex temporarily, leaving the helper edges.
+This connected multigraph has even degrees. Each component of uninserted
+cycles has at least two edges to the inserted ones. Link two such edges
+through a simple path of uninserted cycles, possibly just one cycle.
+Their attachment points in the existing order are distinct because
+each tensor vertex has one helper edge. Insert the path in the interval
+between these points, from earlier to later. On each new cycle make
+the arrival and departure vertices respectively first and last,
+ordering both arcs monotonically. Repeat until all cycles are inserted.
+
+View the scalar contraction as the composition of maps carrying
+the unfinished wires, processing one vertex at a time. A wire
+permutation has norm one. The first and last vertices have norm one.
+The first and last vertices of each subsequently inserted cycle have
+the helper wire alone on one side of their flattening, giving norm
+$1/\sqrt M$ each. At every other vertex the singleton wire is a terminal
+wire, giving norm $1/\sqrt D$. This uses the three flat marginals,
+also for conjugated tensors. The product gives \eqref{circuit}.
+
+Each component has $\ell\ge2$ and $2b\le\ell$, since $\pi$ has no
+fixed points. Hence by $\ell\le D,M$,
+\[
+                 |I|^2\le D^{-\ell}\ell^{2-\ell}.
+\]
+It remains to count. For a block of size $\ell$ there are at most
+$(\ell!)^2$ permutation pairs. With $n_\ell$ blocks of each size,
+there are $s!/\prod_\ell((\ell!)^{n_\ell}n_\ell!)$ ways to assign
+their labels. Summing the squared products for either source yields
+at most
+\[
+ s! D^{-s}
+ \sum_{\sum_{\ell\ge2}\ell n_\ell=s}
+       \prod_{\ell\ge2}\frac{(\ell!\,\ell^{2-\ell})^{n_\ell}}{n_\ell!}
+                 \le s! D^{-s}4^s .
+\]
+Indeed $\ell!\,\ell^{2-\ell}\le2$ by consecutive ratios, there are
+at most $s/2$ blocks, and at most $2^s$ integer partitions.
+Apply the triangle inequality in the array of all overlaps to take
+the difference of the two sources. Substituting in \eqref{derange}
+leaves at most $(8t/D)^s$ at this support size. Together with the
+large-support estimate this proves Theorem~\ref{linear}.
+
+
+\subsection{An upper bound using the unknown bases}
+
+\begin{theorem}\label{statupper}
+Suppose both terminals and the joint helper system have maximally
+mixed marginals, respectively of dimensions $D,D,M$.
+There is an observation protocol distinguishing $P=1$ from
+$F_*\le1-\gamma$ with error at most $1/3$ using
+\[
+           O\big((DM^7/\gamma + M^{11}/\gamma^2)\log(2M)\big)
+\]
+preparations. With one helper it also distinguishes $P=1$ from
+$F\le1-\gamma$. This is a sample bound, without a running-time guarantee.
+\end{theorem}
+
+\begin{proof}
+In the observer's own bases consider the real quartic
+\[
+              Q(v)=D M^2\tr[(B(v)B(v)^*)^2] .
+\]
+For a unit vector $v$ on the joint helper the probability of projection
+onto it is exactly $1/M$ and the remaining normalized pure state
+has marginal $\sigma_v=M B(v)B(v)^*$. Thus $Q(v)=D\tr\sigma_v^2$.
+A perfect source has some product direction with $Q=1$ by
+Lemma~\ref{resolve}. On the other side every product direction
+has $Q\ge1/(1-\gamma)$ by the rank bound and Cauchy--Schwarz.
+These statements are invariant under unknown local bases.
+The tester can optimize over the known product structure once the
+quartic has been estimated uniformly.
+
+For the single-helper version with $F$ instead of $F_*$, minimize the
+mean of $Q$ over probability measures on the sphere with first projector
+moment $\Id/M$. A perfect source has minimum one by the same resolution.
+Any such finite measure gives a measurement with the indicated outcome
+probabilities. The optimal alignment on a branch has fidelity at least
+$1/Q(v)$, so a source with $F\le1-\gamma$ has mean $Q$ at least
+$1+\gamma$, by $1-1/Q\le Q-1$. The minimum is attained with finite
+support by taking the convex hull of projector and quartic values.
+Either decision therefore tolerates uniform error less than $\gamma/3$.
+
+Here are explicit estimation details, using a permutation statistic
+as in quantum spectrum testing \cite{odonnell}. For each requested unit direction
+take batches of $N$ successful projections. Measure on the $A$ registers
+the single Hermitian observable
+\[
+                   \binom N2^{-1}\sum_{a<b} \mathrm{Swap}_{a b}.
+\]
+It has expectation $\tr\sigma_v^2$. Its variance is at most
+$4/N^2+4\tr(\sigma_v^3)/N$ for $N\ge2$ by expanding its square.
+Disjoint pairs factor, repeated pairs contribute one, and pairs meeting
+in one index give a three-cycle. Since $\sigma_v\le M\Id/D$,
+multiplication by $D$ gives variance at most
+$4D^2/N^2+4M^2/N$. Thus
+$N=O(D/\eta+M^2/\eta^2)$ gives additive error $\eta$ with small
+constant failure probability, by Chebyshev. A sufficiently large
+constant times $MN$ original preparations suffices per batch, counting
+failure to collect $N$ as an error by the binomial tail bound.
+
+Use coordinates over $\mathbb R^{2M}$. Each entry of the symmetric
+four-linear polarization of $Q$ is a signed sum of $16$ quartic values
+at sums of four signed basis vectors, divided by $16\cdot4!$. By
+homogeneity the error per entry is at most $4^4\eta/4!$ from unit
+directions, taking $Q(0)=0$. On a unit vector the entry errors are
+amplified by at most $\|v\|_1^4\le4 M^2$. Take
+$\eta=\gamma/(200M^2)$ and use $O(\log(2M))$ independent batches per
+direction with median selection. The union bound over $O(M^4)$
+directions gives uniform error below $\gamma/3$ with probability at
+least $2/3$. The optimization can also be approximated to a smaller
+fixed tolerance by compactness, with room in the displayed choice of
+$\eta$. The test permits joint processing by the observer. It places
+no such joint quantum operation in the conversion protocol.
+\end{proof}
+
+\paragraph{Consequences.}
+For each fixed $h,k$ and fixed positive tolerance below $1-2^{-h}$,
+choose one of the examples in Theorem~\ref{main} with that tolerance.
+Now tensor the terminals with arbitrarily large Bell factors. The rank
+fraction is unchanged and each permutation expectation is multiplied
+by a known positive scalar, so the first signal stays at $k+1$ for
+$k\ge2$. The helper dimension is fixed. Equations~\eqref{knownC}
+and Theorem~\ref{statupper} show that reliable discrimination takes
+$\Theta(D)$ copies, even if the helper bases are given. These examples
+compare the same property at two very different statistical accuracies.
+
+For examples approaching the sharp dimension order in
+Theorem~\ref{terminal}, the helper size is polynomial in $\log D$ at
+fixed $h,k$ by our construction with the displayed choice of $L$.
+They require and admit $D^{1+o(1)}$ copies at constant error. In the
+one-helper case \eqref{uniformlinear} gives an unconditional
+$\Omega(D)$ lower bound independently of that polynomial.
+
+\section{Copies versus the length of an accessible path}\label{paths}
+
+The preceding sharp examples do not describe the spatial resources of
+an observer. We give a separate model in which that tradeoff is exactly
+solvable. The permitted record is essential. Throughout this section a
+path length counts \emph{edges}. For $d\ge3$ let
+\[
+  G_0=P_d\sqcup P_{d-2},\qquad G_1=P_{d-1}\sqcup P_{d-1}.
+\]
+Close uncolored reconstruction phenomena for these same path lengths
+are known from Spinoza and West \cite{paths}. We keep the bipartite
+colors, edge sampling, quantum observation and operational task explicit.
+
+\paragraph{A common drawing.}
+Use layers $0,\ldots,d$. The two outer layers consist of a single
+vertex each. Every inner layer has two vertices, on tracks 0 and 1.
+Alternate the colors $A,B$ by layer starting at $A$.
+The first vertex is attached to track 0. Between inner layers connect
+each track to itself. Attach the final vertex to track $u$ for $G_u$.
+Number the columns between consecutive layers $0,\ldots,d-1$.
+There are $d$ vertices of each color and $E=2d-2$ edges.
+
+Use one terminal basis vector per vertex and an orthogonal helper
+label per edge. The source is
+\[
+        \psi_G=E^{-1/2}\sum_{ab\in G}\ket a_A\ket b_B\ket{ab}_C .
+\]
+Each terminal has two vertices of degree one and the others have
+degree two. The helper is uniform on $E$ labels. Thus every cut
+spectrum agrees. Exactly one graph has two odd edge lengths, and hence
+a perfect matching. It is $G_1$ for even $d$ and $G_0$ for odd $d$.
+The helper can select a perfect matching of $d$ edges with probability
+$d/E$, then erase the edge choice by a Fourier measurement. Every
+remaining branch can give $\Bell_d$. This is optimal since the
+smallest squared Schmidt coefficient across one terminal is $1/E$,
+and a success branch requires $1/d$. The other graph has maximum
+matching size $d-1$. Any larger nonsingular minor of a contraction
+would have a nonzero determinant term, hence a larger matching.
+Conversely a matching gives a partial permutation matrix, so the
+second source has $P=0$ and $F_*=(d-1)/d$.
+
+\subsection{The universal test for positive success}\label{positive}
+
+For any pure source and target rank $r\le D$, project the $r$ copies
+at both terminals onto their respective alternating subspaces and
+at each helper onto its symmetric subspace. This projector commutes
+with local changes of basis. Its expectation is nonzero if and only
+if a product contraction has rank at least $r$. Indeed identical
+bras in each helper power span the symmetric bras, by polarization.
+After such a contraction the alternating coordinates at the terminals
+are exactly the $r$-minors. Thus this test detects positivity in the
+sense of a first different statistic. For one helper its projector can
+be omitted, because the two terminal signs cancel under simultaneous
+copy permutation. At full rank on the path sources the acceptance
+probabilities are $1/(d!\,E^d)$ and zero. The first graph with a
+perfect matching has a unique one. Each ordering of that matching
+has probability $E^{-d}$ and conditional acceptance $(d!)^{-2}$.
+The sharpness of the copy order for this universal task follows below.
+
+\paragraph{A helper with no reference frame.}
+For a single helper one can discard it without changing the trace
+distance after averaging its full basis \cite{chen}. Here is the
+short testing argument. An optimal test can be averaged at $C$ and
+compressed by the simultaneous symmetry projection $P$. It is a sum
+of $P(X\otimes P_\pi^C)P$, and on symmetric vectors $P_\pi^C$ acts
+as the inverse permutation on $AB$. Hence the test has the form
+$P(Y\otimes\Id)P$. Take $Y$ Hermitian and average it over simultaneous
+$AB$ copy permutations without changing this compression. Now
+$Y\otimes\Id$ commutes with $P$. Clip $Y$ to the allowed interval
+$[0,1]$ by functional calculus. Its action on the symmetric subspace
+is unchanged, so this is a test on the $AB$ marginal alone.
+The same reasoning works after averaging the terminal bases.
+For these path sources the marginal is a uniform classical mixture
+over edges in orthogonal local bases.
+
+\subsection{A physically specified family of partial records}\label{prefix}
+
+A trial starts with a uniform directed edge. Continue in that direction
+without backtracking until a total of $L$ edges has been seen or the
+path ends, where $1\le L\le d$. Return the starting color, the number
+of edges seen, and one orthogonal vertex state at each visited position.
+A record that reaches $L$ has no additional end flag. The positions
+are correlated along a single path. The same unknown
+orthonormal basis for each color is used across positions and trials.
+
+One can supply the records from a fixed purification of the first-edge
+source. Isometrically replace each helper label by an equal superposition
+of its two oriented continuations, retaining an orthogonal edge and
+direction label in a hidden register. Store the order of the first two
+terminal registers by a direction tag and the later vertex pointers,
+with blank padding after termination, in the added system. A reader
+receives only the prefix, its actual length capped at $L$, and the tag.
+Tracing the hidden register gives the stated mixture. A calibrated
+helper with the entire register can undo the isometry. The prefix
+experiment assumes aligned pointers in that register. It does not give
+the observer an arbitrary pure helper register averaged under a full
+independent unitary. At $L=1$ the tag is just an independent coin
+once the edge is put in color order, so the preceding marginal
+argument applies to the original pure problem.
+
+\begin{theorem}[First difference]\label{firstpath}
+The averaged $k$-trial records of the two sources agree if and only if
+\[
+                              kL<d .
+\]
+The assertion holds under independent uniform relabelings within
+each color, and under full persistent Haar bases within the two
+colors. In particular the pure path sources with full unknown local
+frames first differ on exactly $d$ copies.
+\end{theorem}
+\begin{proof}
+A trial touches at most $L$ columns. Count the visited edges and, if
+the trial stops early, the next missing edge slot in its direction
+when this slot lies within the diagram. A failed look beyond the
+entire diagram need not be counted. This rule charges for the information
+that an extension is absent.
+
+If there is any untouched column, choose the first such $i$ and
+exchange the names of the two tracks in every inner layer strictly
+to its right. This is a color-preserving bijection of vertices which
+identifies the two graphs outside column $i$, including all missing
+edge slots there. It works also at $i=0$ and $i=d-1$. It maps the
+tuple of directed starts to another tuple with exactly the same
+visited and queried columns, lengths, starting colors and equalities
+between observed vertices. In particular $i$ is still the first
+untouched column, so the transformation is invertible. Every tuple
+has probability $(2E)^{-k}$. Averaging over uniform color relabelings
+therefore gives identical laws on this event. Further averaging by
+the Haar groups preserves equality. When $kL<d$ this covers all tuples.
+
+Conversely, select $b=\lceil d/L\rceil\le k$ trials. Take positive
+lengths $r_j\le L$ summing to $d$, ignore any extra trials and discard
+positions beyond the chosen prefixes. Require each trial to reach its
+chosen length and to have the prescribed starting color so that these
+segments concatenate from color $A$. Test the product of swaps between
+the last pointer of each segment and the first of the next. The
+pairs are disjoint. A swap on two pure pointers has expectation the
+squared inner product, hence the gated expectation counts exactly
+those walks which concatenate. Each has weight $(2E)^{-b}$. An empty
+product of swaps is one.
+
+Record the successive $\pm1$ increments of a concatenated walk along
+its path, constant within each segment. For a fixed increment list
+subtract the minimum height and let $R$ be its range. In the equal
+pair each of two paths has $d-R$ possible translation positions for
+$R\le d-1$. Their starting colors are opposite, so the two parity
+restrictions leave $d-R$ total translations. In the unequal pair the
+lengths of these two lists of positions are $d+1-R$ and $d-1-R$.
+Since they have the same parity and opposite color requirements the
+sum is again $d-R$, including the case of a zero list. At range $d$
+only a straight traversal of the longer path in $G_0$ works.
+At least the forward traversal starts at $A$. The expectation therefore
+differs in either basis model.
+\end{proof}
+
+If both color bases are independently resampled after blocks of $B$
+trials with $BL<d$, every block has the same averaged state. No number
+of such independent blocks distinguishes the alternatives. This rules
+out a law that depends on total copy count and range alone without
+also specifying the persistence of a reference frame.
+
+
+\subsection{The cost at constant error}
+
+\begin{theorem}\label{pathcost}
+The number of trials for error at most $1/3$ is
+\[
+             \Theta\big((d/L)\log(2+d/L)\big)
+\]
+for readable vertex labels up to a common relabeling within each color.
+The lower bound holds for arbitrary quantum measurements on the
+unknown-basis pointer states. The upper bound also holds in the Haar
+model when $L\ge C\log(2d)$ for a sufficiently large absolute $C$.
+The short-window upper bound for Haar bases is not asserted here.
+\end{theorem}
+\begin{proof}
+Choose the inner columns $1,1+L,\ldots$ through $d-2$. There are
+$q=\lceil(d-2)/L\rceil$ of them. A single trial reaches at most
+one. Each has probability at most $L/(d-1)$ of being reached, by
+counting possible directed starts on both tracks. It is an inner
+column so there is no missing slot to add. The switch in
+Theorem~\ref{firstpath} couples all histories except possibly those
+touching all $q$ selected columns. When $L<d-1$ the trace distance
+is therefore bounded by
+\begin{equation}\label{coverage}
+         \left(1-(1-L/(d-1))^k\right)^q .
+\end{equation}
+Indeed, for disjoint categories of independent draws the probability
+they are all nonempty is at most the product of their individual
+nonemptiness probabilities. Given the count in one category, the
+other draws have the conditional distribution outside it. The chance
+all other categories are nonempty decreases with that count. Conditioning
+on a positive count therefore cannot increase that chance. Induct.
+This proves the lower bound for $L\le(d-1)/2$ by $1-x\le\exp(-x)$
+and $-\log(1-x)\le 2x$ for $0\le x\le1/2$. For comparable $d,L$
+one trial is a sufficient lower bound in order. At $L=1$ the same
+estimate applies to the pure-source test by the one-helper reduction.
+
+For the upper bound with readable labels, partition each path into
+chunks of at most $\max(1,\lfloor L/2\rfloor)$ edges. When $L\ge2$,
+a given interval of $u\le L/2$ edges beginning at edge $j$ in a
+path of $p$ edges is covered from at least
+\[
+      \min(j,L-u+1)+\min(p-j-u+2,L-u+1)
+               \ \ge\ \min(p-u+2,L-u+1)\ \ge\ L/2
+\]
+directed starts. Indeed $p\ge d-2\ge L-2$. For $L=1$ use the
+two orientations of each edge. Every required chunk has probability
+at least $L/(8d)$ of being covered on a single trial. There are
+$O(1+d/L)$ chunks. A union bound at the displayed order of trials
+makes the probability of missing any chunk small. On coverage,
+observed equality of labels reconstructs the whole graph. The
+decoder knows $E$, so it can check when the union is complete.
+
+For unknown quantum bases let $r=\lfloor L/4\rfloor$ and assume $L$
+satisfies the stated logarithmic condition. Compare all $r$-edge
+windows, in either orientation, across different trials. Windows
+inside a trial are distinct by simplicity of the path. Only compare
+color-compatible orientations. For each comparison use a single
+two-outcome projection onto the product of the symmetric subspaces
+for all $r+1$ pairs of corresponding positions. Identical windows
+pass with certainty. If unequal, at most one position can agree. On a line the corresponding indices have equal slopes with different
+intercepts, or opposite slopes, or belong to disjoint components.
+Thus false acceptance probability on the original conditional
+product state is at most $2^{-r}$. Condition on all classical paths
+to make this statement before averaging over the draws.
+
+The comparisons reuse registers. Measure only the coarse yes/no
+projector, keeping coherence within each outcome. Apply the
+telescoping projection argument from Lemma~\ref{disturb} on the
+state-vector space to the sequence of correct projectors.
+The chance of any mistake is at most four times the sum of the
+individual error probabilities on the original vector. Thus at most
+$2(kL)^2$ comparisons cost at most $8(kL)^2 2^{-r}$ in error.
+At our value of $k$ this can be made smaller than $1/6$ by the choice
+of $C$.
+
+Identify the unoriented windows and put an edge between successive
+ones within a trial. In each path group the start positions of
+$(r+1)$-edge windows into chunks of $r$ consecutive starts. The required
+union in each chunk has length at most $2r\le L/2$. There are
+$O(1+d/L)$ chunks. The same coverage estimate makes the probability
+of any missing chunk smaller than $1/6$. On the good event the new
+graph is exactly the disjoint union of two paths of lengths $p-r$
+for the two original lengths $p$. Their lengths distinguish the inputs.
+\end{proof}
+
+\subsection{Fixed error in the conversion itself}\label{cells}
+
+Repeat a pair of path forests of size $b\ge3$ as $n$ disjoint cells,
+choosing the same alternative in each cell. The full terminal dimension
+is $nb$. This is a uniform sample from $n$ disjoint copies of a graph,
+as opposed to a tensor product of its quantum states.
+The good source has success probability $b/(2b-2)$, whereas the other
+one has $F_*=1-1/b$ since the maximum matching size is $n(b-1)$.
+Thus the conversion deficit can be held fixed while $n$ grows.
+
+For fixed $b,L$ with $1\le L\le b$, put $m=\lceil b/L\rceil$.
+The first signal occurs at exactly $m$ trials. Condition on the latent
+cell assignments. With fewer than $m$ trials in each cell the switch
+works independently in every cell. Conversely the concatenation test
+requires all the chosen segments to be in the same cell and its
+difference remains nonzero. The total variation distance for any
+observer is bounded by the probability some cell gets at least $m$
+trials, hence by $n\binom{k}{m}/n^m$ (use trace distance for the
+quantum records).
+
+With readable labels the order for constant error is therefore
+$\Theta_{b,L}(n^{1-1/m})$. To attain it, split the trials into $m$
+groups. In each cell of the unequal-length forest choose the $m$
+directed starts needed to expose its $b$-edge path. Require start $i$
+to occur in group $i$. For a given cell the probability is at least
+\[
+          \left[1-\left(1-\frac1{2n(2b-2)}\right)^{\lfloor k/m\rfloor}
+                    \right]^m .
+\]
+Events for distinct cells are pairwise nonpositively correlated by the
+disjoint-category argument in each group. For $m\ge2$ the expected
+number exposed can be made larger than three by choosing the constant
+in the trial count large enough. The variance is at most the mean, so
+the probability of seeing none is at most $1/3$. For $m=1$ a constant
+number of trials suffices by the constant chance of a complete traversal
+of some long component. Decide by the presence of a path of $b$ edges
+in the union. A useful prediction is the staircase of exponents
+$1-1/\lceil b/L\rceil$ as the range increases.
+
+\paragraph{A stronger obstruction in Haar bases at $L=1$.}
+In this case even $k\le d/8$ copies, $d=bn$, have trace distance
+$O_b(d^{1-b/2})$. Use the exact single-helper reduction and lift the
+test on $AB$ to the regular representation as before, now with no helper
+register. Its squared norm in normalized regular trace is at most one,
+by the contraction property alone. Thus $4\mathsf D_k^2$ is at most the
+sum of squared differences of the two-terminal permutation contractions.
+
+For a pair of permutations on $\ell$ positions, that contraction for the
+diagonal edge mixture is the number of color-preserving homomorphisms
+of a bipartite multigraph divided by $[2n(b-1)]^\ell$. Its two sides are
+the cycles of the respective permutations, and each position joins its
+two containing cycles. For a connected pair the graph is connected, so
+a spanning tree gives at most $d\,2^\ell$ maps since the maximum target
+degree is two. Thus the absolute contraction is at most
+$2^\ell d^{1-\ell}$. It is exactly one on singleton components.
+Differences factor through an unequal component of size at least $b$
+by the first-signal result.
+
+To see the numerical order, partition the positions by common orbits
+as in the short-permutation count, leaving all singletons as a remainder.
+For each size $\ell\ge2$ use activity
+$u_\ell=k^\ell\ell!\,4^\ell d^{2-2\ell}$. There are at most
+$(\ell!)^2$ pairs on each chosen block, and disjoint block selection
+costs at most $k^\ell/\ell!$ per block, divided by factorials of
+multiplicities. Squaring the difference costs at most twice the sum
+of the two squares. Marking one component of size at least $b$ therefore
+bounds $\mathsf D_k^2$ by
+$\exp(\sum_{\ell=2}^k u_\ell)\sum_{\ell=b}^k u_\ell$.
+Here $u_2=O(1)$ and $u_{\ell+1}/u_\ell=4k(\ell+1)/d^2\le1/16$
+for $\ell<k$. The tail is $O_b(d^{2-b})$.
+This shows a separation from the readable-label complexity at fixed
+conversion deficit. It leaves the precise Haar order for these
+nonuniform path marginals open.
+
+
+\subsection{How small is the first signal?}\label{signal}
+
+For the original two forests, with one cell and $L=1$, the optimal
+Haar-averaged trace distance at the first differing order satisfies
+\begin{equation}\label{firstnorm}
+     \log(2\mathsf D_d)=\tfrac12\log(d!)-d\log(2d-2)+o(d).
+\end{equation}
+By contrast, in readable labels the probability of observing a perfect
+matching among $d$ samples on the successful side is $d!/(2d-2)^d$,
+and it is zero on the other side. Thus the loss caused by the unobserved
+bases is already very large at the first signal. Use natural logarithms
+in this subsection.
+
+To prove this, use the marginal reduction and the permutation
+multigraph above. For connected tests place integer heights on the
+vertices, differing by one along every edge, with the minimum normalized
+to zero. Every homomorphism to a colored path amounts to such a pattern
+and a translation with parity fixed by the minimum color. All vertices
+at minimum height have the same color. The range is at most the number
+of edges. The parity count in Theorem~\ref{firstpath} gives equal
+numbers for ranges below $d$. For $d$ edges to attain range $d$ the
+whole test graph must be a simple $d$-edge path. Indeed a path joining
+the extremes must already use all $d$ edges. Disconnected tests cannot
+differ. The only differing permutation pairs are therefore the
+simultaneous conjugates of the alternating adjacent transpositions
+at the two colors of this labeled path. There is a single orbit that
+contributes. When $d$ is even, choose its two ends the color of the
+outer layers, since the reversed coloring contributes zero. The
+difference on the orbit is $b/E^d$, where $b=1$ for odd $d$ and
+$b=2$ for even $d$. The orbit size is $d!/b$, by the same count
+of color-preserving path automorphisms.
+
+Write $Y$ for the sum in the regular group algebra of $\sym_d^2$
+of these orbit elements with coefficient $b$. Each element is an
+involution. In normalized regular trace $\tau$,
+\[
+           2\mathsf D_d=\tau|Y|/E^d,\qquad \tau(Y^2)=b\,d!.
+\]
+For the first identity the terminal test attains the dual norm
+$\sup_{\|L\|\le1}|\tau(LY)|$. The lifting direction is the one
+used in \eqref{regular}. Conversely every regular contraction maps
+to a contraction in the physical representation since the latter
+is a $*$-representation of the finite group algebra. The coefficient
+pairing is exactly the trace pairing with the physical difference.
+There is no helper register in this application.
+
+For completeness bound $\tau(Y^4)$ by $b^4 N_d^2$, dropping the
+path constraint independently in the two coordinates. Here $N_d$
+counts quadruples of involutions in $\sym_d$ with product identity,
+including the identity as an involution. If $R(g)$ counts factorizations
+of $g$ into two involutions, then $N_d=\sum_g R(g)^2$. Equivalently
+$R(g)$ counts the involutions reversing $g$. If $g$ has $m_i$ cycles
+of size $i$,
+\[
+ R(g)=\prod_i\sum_{j=0}^{\lfloor m_i/2\rfloor}
+       \frac{m_i!\,i^{m_i-j}}{2^j j!(m_i-2j)!}.
+\]
+An involution pairs $j$ pairs of equal cycles and acts by a reversal
+on every remaining cycle. Each pair or singleton allows $i$ choices.
+Divide the $i$th sum by $\sqrt{i^{m_i}m_i!}$. It is at most
+$\exp(\sqrt{i m_i})$, since
+$\sqrt{r!}/(2^j j!)\le r^{(r-2j)/2}$ for $r=m_i>0$.
+There are at most $\sqrt{2d}$ occupied lengths. By Cauchy--Schwarz,
+the sum of the exponents is $O(d^{3/4})$. For each cycle type there
+are $d!/\prod_i i^{m_i}m_i!$ permutations and the number of types
+is at most $(d+1)^{2\sqrt{2d}+2}$ by listing lengths and counts.
+Hence $N_d\le d!\exp(o(d))$.
+
+The inequality
+$(\tau Y^2)^{3/2}/(\tau Y^4)^{1/2}\le\tau|Y|\le(\tau Y^2)^{1/2}$
+now proves \eqref{firstnorm}. At $d=3$, \texttt{check.py} constructs
+the regular matrix of order 36 directly. It verifies
+$Y(Y^2-9\Id)(Y^2-36\Id)=0$, so $|Y|=(63Y^2-Y^4)/162$.
+Its ordinary trace is 48. Thus the exact distances are $1/96$
+for Haar bases and $3/16$ for unknown permutations, the latter by
+enumerating all $4^3$ ordered tuples of edges. Neither number is
+the probability of a successful conversion.
 
 \section{Scope, competing explanations and checks}
 
@@ -1613,8 +2732,12 @@ noncommutative Khintchine inequalities \cite{haag}.
 The comparison we seek to have checked is the joint conclusion with
 arbitrary prescribed finite observation order, deterministic conversion
 on one side and an upper bound against postselection on the other.
-Priority for these deductions and for the generator-dependent rank
-bounds has not been established.
+The sequential measurements are related to the overlapping-qubit
+problem of Chao, Reichardt, Sutherland and Vidick \cite{overlap}.
+Our random partial isometries arise from a near-equality condition
+and the errors are averaged in normalized Hilbert--Schmidt norm.
+Compare the role of dimension witnesses in \cite{ostrev}. We have
+not established priority for the deductions here.
 
 There are several ways the interpretation could fail if extended.
 The number of helpers counts laboratories that can coordinate classically
@@ -1632,26 +2755,38 @@ ChatGPT/Codex developed the finite-order construction, the fidelity and
 rank arguments, and the calculations in this record. Claude Fable 5.2
 collaborated on the motivating problem of path networks, emphasizing
 the distinction between exact equality and reliable discrimination,
-the irrelevance of the helper frame in the single-helper test, and
-a repeated-block obstruction at fixed error. These were important
-precursors of the question addressed here. GPT-6.3 Astra read the initial proof,
+the irrelevance of the helper frame in the single-helper test,
+the switch argument and a repeated-cell obstruction at fixed error.
+Fable proposed the Christoffel and Clifford calculations and the
+log-determinant estimate. Its proposed stronger small-value bound led
+to the counterexample in Section~\ref{atom}. GPT-6.3 Astra read the initial proof,
 identified the balanced-moment qualification, proposed the spherical
 improvement and the cubic residual in Section~\ref{third}, and gave the
 Clifford proof of the blow-up witness. The resolution average and its
-sharper constant in Section~\ref{third} were developed by ChatGPT/Codex. The phase construction with flat helper spectra and the dimension
-bound came after that initial review. The underlying operating model
+sharper constant in Section~\ref{third} were developed by ChatGPT/Codex. A second Astra reading examined the flat-helper construction and the
+dimension bound. It suggested the Gaussian multiplication refinement,
+a quantitative even-generator estimate of order $m^{-3}$, and the
+cycle estimate for statistical distance. ChatGPT/Codex developed the polarized three-copy estimate, the
+random-order improvement to $m^{-2}$, the integer list, the regular
+representation bound, the uniform linear lower bound and the
+decision protocol. The underlying operating model
 also appears in the project's \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} manuscripts.
 
-The file \texttt{check.py} contains reproducible exact checks. These include
-direct small density contractions, checks of the Clifford and exterior
-relations, the earlier single-cycle interpolation calculation, checks of the
-Fourier corrections, and the explicit $8,8,3$ pair. Lean 4 checks the generator bound for arbitrary complex square
-matrix tuples with the two normalization identities. The file
-\texttt{Extensions/ObservationRank.lean} proves the singular-spectrum
-bound and replaces the Gaussian moments by a finite phase calculation.
+The exact calculations in \texttt{check.py} cover direct density
+contractions, Clifford and exterior identities, the earlier single-cycle
+interpolation check, the Fourier corrections, the explicit $8,8,3$ pair,
+path switches, the three-edge regular matrix and the small-value witness.
+
+In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
+complex square matrices with both sums of squares normalized. It proves
+the singular-spectrum bound and replaces Gaussian integration by a finite
+phase calculation. \texttt{ObservationSequence.lean} proves the disturbance,
+reread and trace switch estimates for ordered products of actual projections,
+using unnormalized trace.
+
 The passage to a maximal noncommutative square subtuple, its scaling,
-the full fidelity analysis and the indistinguishability construction
+the full fidelity analysis, information bound and indistinguishability construction
 are written arguments. A computational
 check of small instances, verification of individual lemmas, or review
 by a second model does not certify the full proof. No independent human
@@ -1659,6 +2794,10 @@ review is claimed.
 
 \begin{thebibliography}{99}
 \small
+\bibitem{overlap} R. Chao, B. W. Reichardt, C. Sutherland and T. Vidick.
+\href{https://arxiv.org/abs/1701.01062}{\emph{Overlapping qubits}}.
+arXiv 1701.01062.
+
 \bibitem{chen} K. Chen, Q. Wang and Z. Zhang.
 \href{https://arxiv.org/abs/2404.04599}{\emph{Local Test for Unitarily Invariant Properties of Bipartite Quantum States}}.
 arXiv 2404.04599.
@@ -1691,6 +2830,10 @@ arXiv math/0611160.
 \href{https://doi.org/10.1016/0375-9601(93)90880-9}{\emph{A complete classification of quantum ensembles having a given density matrix}}.
 Phys. Lett. A 183 (1993), 14--18.
 
+\bibitem{lakhani} F. Lakhani and P. Mukhopadhyay.
+\href{https://eccc.weizmann.ac.il/report/2026/185/revision/1/download/}{\emph{Approximating commutative rank of matrix spaces in NC}}.
+ECCC TR26-185, revision 1.
+
 \bibitem{invariants} M. S. Leifer, N. Linden and A. Winter.
 \href{https://arxiv.org/abs/quant-ph/0308008}{\emph{Measuring Polynomial Invariants of Multi-Party Quantum States}}.
 arXiv quant-ph/0308008.
@@ -1707,9 +2850,29 @@ arXiv quant-ph/9904093.
 \href{https://arxiv.org/abs/math/0410337}{\emph{Representation of contractively complemented Hilbertian operator spaces and the Fock space}}.
 arXiv math/0410337.
 
+\bibitem{openai} OpenAI.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026/build/sections/rank.tex}{\emph{Polynomial Hitting Lists for Noncommutative Rational Formulas, rank-detecting list corollary}}.
+Preliminary manuscript, September 2026.
+
+\bibitem{ostrev} D. Ostrev and T. Vidick.
+\href{https://arxiv.org/abs/1609.01652}{\emph{Entanglement of approximate quantum strategies in XOR games}}.
+arXiv 1609.01652.
+
+\bibitem{odonnell} R. O'Donnell and J. Wright.
+\href{https://arxiv.org/abs/1501.05028}{\emph{Quantum Spectrum Testing}}.
+arXiv 1501.05028.
+
+\bibitem{sidon} S. Hu, S. Li, T. Zhang, T. Feng and G. Ge.
+\href{https://arxiv.org/abs/1304.7044}{\emph{New pseudo-planar binomials in characteristic two and related schemes}}.
+arXiv 1304.7044.
+
 \bibitem{smolin} J. A. Smolin, F. Verstraete and A. Winter.
 \href{https://arxiv.org/abs/quant-ph/0505038}{\emph{Entanglement of assistance and multipartite state distillation}}.
 arXiv quant-ph/0505038.
+
+\bibitem{paths} H. Spinoza and D. B. West.
+\href{https://arxiv.org/abs/1609.00284}{\emph{Reconstruction from $k$-decks for graphs with maximum degree 2}}.
+arXiv 1609.00284.
 
 \bibitem{vidal} G. Vidal.
 \href{https://arxiv.org/abs/quant-ph/9902033}{\emph{Entanglement of pure states for a single copy}}.

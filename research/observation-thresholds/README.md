@@ -1,6 +1,6 @@
 # What can observers infer about Bell extraction?
 
-**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and exact tests. Lean checks the normalized matrix-rank bound separately. Its novelty and the full proof await independent review.
+**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and exact tests. Lean checks the normalized matrix-rank bound and specific steps on measurement disturbance separately. Its novelty and the full proof await independent review.
 
 ## The claim to test
 
@@ -26,14 +26,32 @@ This predicts a real cost to pushing the effect further. To get within $\epsilon
 
 The same argument predicts that over complex matrix spaces of noncommutative rank at most $d$, the largest possible ratio of noncommutative rank to ordinary rank is $2-\Theta(1/\log d)$. The exterior examples giving the approach to 2 are due to [Derksen and Makam](https://arxiv.org/abs/1606.06701). The quantitative reverse estimate is among the claims to scrutinize.
 
+## A first difference can be too small to use
+
+For a single helper, assume that all three local density matrices are uniform. We derive a lower bound proportional to the terminal dimension for distinguishing any two such sources with a fixed advantage in the unknown-basis experiment. This holds even with arbitrary measurements on all copies together. At any fixed helper size we get a matching order for the operational gap. This is a different question from the first order at which two density matrices cease to be identical.
+
+There is also a concrete exchange between access and repetitions. In a pair of forests of paths, let $d$ denote the number of vertices of each color, $L$ the maximum length of one recorded path in edges and $k$ the number of records. A first difference exists exactly when $kL\ge d$ in the stated observation model. If the bases reset too often, arbitrary repetition stays blind. With persistent relabeled vertices the bounded-error order is $(d/L)\log(2+d/L)$. The same order holds for Haar bases when the recorded length is at least a sufficiently large multiple of $\log d$.
+
 ## Where to start checking
 
 - Section 7 is small. Each terminal has dimension 8 and there is a three-dimensional helper. The first three orders agree. The fourth order separates the pair. One gives the exact target every time. The other cannot exceed $7/8$ even with postselection.
 - Sections 4–6 contain the most delicate inference. Phase labels on disjoint permutations isolate individual contraction graphs. The Clifford and exterior terms agree to leading order because the maximum number of index labels gives a disjoint basis for a binary cycle space. Check that the signed corrections really do give physical sources of equal dimensions.
 - Section 2 gives the lower bound and a version for small errors without assuming one common truncation of incompatible cuts.
+- Sections 11 and 12 separate exact moment differences from reliable detection. In the smallest path example the three-copy trace distance drops from $3/16$ to $1/96$ when unknown permutations are replaced by unknown quantum bases.
 - Section 3 sharpens the guarantee by using the ranks of the helpers’ marginal states. Section 8 limits how long a gap can stay hidden with fixed ranks and gives an extra guarantee at three copies. Section 9 derives the dimension bound via a quantum random access code. Section 10 applies it to the ratio of noncommutative and ordinary matrix rank.
 
 The work extends the questions in [graph entropy](../../notes/graph.tex) and [separate helpers](../../notes/assistance.tex). The underlying results on stochastic rank, local invariants, operator spaces and matrix blow-ups have their own authors. The references and the division of contributions appear in the proof. Neither an established priority claim nor an independent human review is implied.
+
+## A link to matrix substitutions
+
+Section 10 takes up a question suggested by [OpenAI's matrix substitution list](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026/build/sections/rank.tex). How much of that rank must appear when substituting ordinary integers? The proposed bound uses a list depending only on the number of generators and holds for arbitrary rectangular sizes. It is unconditional. Any use of the separate OpenAI algorithm to supply an exact noncommutative rank depends on its own hypotheses. The comparison with [earlier work on rank approximation](https://eccc.weizmann.ac.il/report/2026/185/) matters because a constant-factor witness from a short list was already known.
+
+[The generator](rank_list.py) tests the moment identities and a three-generator example where 11,704 scalar probes reach rank two and a two-dimensional matrix substitution reaches normalized rank three. Substituting integers in the whole scalar pencil cannot give rank three in this example. The example is classical. Our question concerns the uniform quantitative guarantee and the worst-case approach to rank ratio two. The list grows quickly, so inspect its count before streaming larger cases.
+
+```sh
+python3 -I -S -B rank_list.py --check
+python3 -I -S -B rank_list.py --count 3
+```
 
 ## Replay
 
@@ -61,10 +79,12 @@ $$n(m+1)\le 2mr.$$
 
 The proof uses the actual Hermitian spectrum and a finite fourth-moment calculation on fourth roots of unity and the individual generators. It takes no moment inequality as an assumption. The generic division algebra step, scaling to a normalized tuple, the quantum protocol, the interpolation argument and the main sharp infimum remain written proofs.
 
+[ObservationSequence.lean](Extensions/ObservationSequence.lean) treats an arbitrary list of binary measurements by orthogonal projections on complex matrices. The results include an exact sum over ordered outcomes, a reread-error bound, and the commutator estimate for a product of two partial isometries. These are parts of the proof of the dimension inequality. The random matrix argument and entropy encoding remain written proofs.
+
 The [separate check](../../.github/workflows/observation-thresholds.yml) uses the repository's locked toolchain. From the repository root with its mathlib cache available, run
 
 ```sh
 lake env bash research/observation-thresholds/lean.sh
 ```
 
-This compiles with warnings treated as errors, checks the two axiom reports and runs a fresh kernel replay. The module stays isolated from the registered release audit.
+This compiles with warnings treated as errors, checks the eight named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.
