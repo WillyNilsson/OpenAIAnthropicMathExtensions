@@ -1,0 +1,51 @@
+name: Recheck seven-site entropy continuation
+on:
+  push:
+    branches:
+      - main
+      - 'research/2026-12-14-seven-site-entropy'
+    paths:
+      - 'research/seven-site-reliable-closure/continuation/**'
+      - 'research/tasks/2026-12-14-seven-site-entropy.json'
+      - '.github/workflows/seven-site-entropy.yml'
+  pull_request:
+    paths:
+      - 'research/seven-site-reliable-closure/continuation/**'
+      - '.github/workflows/seven-site-entropy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seven-site-entropy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  continuation-checks:
+    name: Exact certificates and normalized quantum diagnostics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - name: Check frozen predecessor and continuation hashes
+        run: |
+          cd research/seven-site-reliable-closure
+          sha256sum --check MANIFEST.sha256
+          cd continuation
+          sha256sum --check MANIFEST.sha256
+      - name: Verify exact spectra and overlap attainment
+        run: python3 research/seven-site-reliable-closure/continuation/adversary_mode_sharing_check.py
+      - name: Install finite diagnostic dependency
+        run: python3 -m pip install -r research/seven-site-reliable-closure/continuation/requirements.txt
+      - name: Verify one-controlled entropy identity
+        run: python3 research/seven-site-reliable-closure/continuation/entropy_one_control_check.py
+      - name: Verify normalized operational examples
+        run: python3 research/seven-site-reliable-closure/continuation/operational_bridge_check.py
+      - name: Verify coherent sparse terminal decomposition and normalization
+        run: python3 research/seven-site-reliable-closure/continuation/sparse_terminal_check.py
