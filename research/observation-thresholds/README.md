@@ -1,23 +1,31 @@
 # What can observers infer about Bell extraction?
 
-**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main results have written arguments and exact tests. Lean checks specific steps on rank, measurements, parity, basis calibration, spin, hidden matchings, the trace estimate, simulation of binary experiments and exact label cancellation. Novelty and the full proof await independent review.
-
-For a concrete entry point, imagine being shown two consecutive states of a stationary process, with their names scrambled once and kept that way. You know the process and have to decide whether the samples were played forward or backward. [Page 61](observation.pdf#page=61) gives two examples where the first possible clue appears at the same time. Turning that clue into a reliable answer can take more than 107 million times as many samples in one as in the other.
-
-The quantum question uses those same transitions. Their probabilities specify the squared amplitudes of a state held by two recipients and a helper. How much can the recipients do with the state when they know it, and how much of that capability can an observer infer without knowing the local bases?
+**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main results have written arguments and exact tests. Lean checks specific steps on rank, measurements, parity, basis calibration, spin, hidden matchings, the trace estimate, simulation of binary experiments, exact label cancellation and the existence of solutions to certified moment equations. Novelty and the full proof await independent review.
 
 ## Four laboratories, an arbitrary number of blind copies
 
 Start with [Theorem 67 on page 145](observation.pdf#page=145) and the [numerical example on page 150](observation.pdf#page=150). Two laboratories want the full Bell state. Two helpers can exchange classical messages with them and with each other. The input is mixed. The parties doing the conversion know the source, including its local bases.
 
-We propose two sources whose **global spectra and every proper reduced density matrix agree**. Even an observer with joint access to all four laboratories, missing only the basis of one helper, gets exactly the same averaged input through any prescribed number $k$ of copies. That unknown Haar basis is reused across copies. A first difference occurs at $k+1$, even with all local bases unknown. A nonzero difference need not suffice for reliable classification.
+We propose two sources whose **global spectra and every proper reduced density matrix agree**. Even an observer with joint access to all four laboratories, missing only the basis of one helper, gets exactly the same averaged input through any prescribed number $k\ge 3$ of copies. The unknown Haar unitary mixes the helper’s classical label register with its data. It is reused across copies. Each preparation draws a fresh label. A first difference occurs at $k+1$, even with all local bases unknown. A nonzero difference need not suffice for reliable classification.
 
-At target dimension 256 and $k=32$, the optimal unconditional squared fidelities are **above 0.999984 and below 0.003965** respectively. The product output alone gives 0.00390625. The helper dimensions are large. The proof uses one of dimension $2^{64}$ and the other below $2^{128}$. The finite code calculation uses 256 binary vectors. The reduction and size estimates use written proofs.
+At target dimension 256 and $k=32$, the optimal unconditional squared fidelities are **at least 0.999994757993 and at most 0.003954411309** respectively. The product output alone gives 0.00390625. The helper dimensions are large. One is $2^{64}$ and the other is below $2^{128}$. The finite code calculation uses 256 binary vectors. The reduction and size estimates use written proofs.
+
+The [first detectable difference](observation.pdf#page=147) occurs at **33 copies**. Even at **2,097,152 copies**, the [fixed-count estimate](observation.pdf#page=152) and [integer certificate](observation.pdf#page=157) give trace distance at most $4.1555\times10^{-11}$. With equally likely candidates, the best possible probability of guessing correctly exceeds one half by at most half that distance. This is a mathematical example, with large finite-dimensional states. The code never constructs the full states.
+
+The [label certificate](label-certificate.json) stores groups of repeated weights, two binary codes and exact bounds for the 31 unknown positive weights. The weights are defined by a polynomial system and an isolating box. To reproduce the certificate from this directory, use Python 3.11 or later with arbitrary-precision integers.
+
+~~~sh
+python3 -I -S -B check.py --label-certificate
+~~~
+
+The full replay also verifies the stored data, checks all 961 entries of the matrix inverse identity, tests the residual and contraction bounds and independently checks the signs on all 62 faces. The [Lean proof](Extensions/ObservationComparison.lean) proves the implication from those finite contraction tests to existence and uniqueness in the box. Python checks the specific numerical hypotheses. An exact polynomial root description does not imply a hardware implementation at finite precision.
 
 * [Page 146](observation.pdf#page=146) computes the exact conversion probability for a binary code by counting erased bits. A matching upper bound uses a partial transpose. The guessing reduction is on [page 125](observation.pdf#page=125).
 * [Page 147](observation.pdf#page=147) hides or reveals information with a classical label at one helper. In observation tests the label is weighted by powers of its probability. In the actual protocol it is weighted by the first power. For this encoding and $k\ge5$ we give the precise moment criterion in both directions.
 * [Pages 148–150](observation.pdf#page=148) include a rational construction and a separate real-weight construction using $\Theta(k^3/\delta^2)$ labels. This count is sharp for this encoding when the minority probability is at most $\delta\le1/4$. We make no such dimension claim for all states.
 * [Page 151](observation.pdf#page=151) gives a full-rank variant and a linear lower bound on samples needed for reliable fidelity estimation as one local dimension grows. The simultaneous linear bound holds at fixed $k$ with a constant that can depend on $k$.
+* [Pages 153–154](observation.pdf#page=153) test which registers are scrambled. On the very same sources, preserving the label as a separate factor, even in its own unknown basis, moves the first difference back to four. For the rational construction a bit about just one label coordinate can place it at a selected order. A fourth-order invariant also tests perfect guessing under the positive-partial-transpose relaxation for uniformly averaged records.
+* [Pages 155–156](observation.pdf#page=155) compare two rates. With the first example code, the terminals can distill more than 7.99995 Bell pairs per preparation from one source. The other supplies fewer than 0.018. With the second code, demanding every pair at the full size requires the helpers to supply fewer than 0.00017 versus more than 31.99983 additional Bell pairs per preparation between themselves. The two resource questions have different output requirements.
 
 The [Lean comparison module](Extensions/ObservationComparison.lean) treats the finite matrix and guessing step, the rational labels, their exact moment identities and the sum over cycle assignments with arbitrary coupled coefficients. The reduction from local basis averaging, physical protocol, higher-order witness, coded example, optimal real-weight size and asymptotic bounds still require mathematical review.
 
@@ -71,6 +79,12 @@ More generally, in growing dimension the two sets of averaged inputs can be simu
 
 * For the single active chain when two records can span a variable diagram, the entire optimized sample cost is of order $\sqrt D+D/\sqrt{\binom{2K}K}$. This includes the regime where three or more records meet the same diagram.
 * For a single hidden label per record, drawn from half an alphabet, increasing the repetitions first improves detection. Around $\sqrt D$ records a repeated label becomes likely. With many more repetitions, even the small overlaps of independent directions become detectable.
+
+## The direction of time and entanglement
+
+For a concrete entry point, imagine being shown two consecutive states of a stationary process, with their names scrambled once and kept that way. You know the process and have to decide whether the samples were played forward or backward. [Page 61](observation.pdf#page=61) gives two examples where the first possible clue appears at the same time. Turning that clue into a reliable answer can take more than 107 million times as many samples in one as in the other.
+
+The quantum question uses those same transitions. Their probabilities specify the squared amplitudes of a state held by two recipients and a helper. How much can the recipients do with the state when they know it, and how much of that capability can an observer infer without knowing the local bases?
 
 ## Same number of quantum pointers, different sample costs
 
@@ -268,10 +282,12 @@ The same module proves `Extensions.ObservationLift.column_norm`. For a Hermitian
 
 The same file checks `phase_guess` for two complex terminal matrices at each transcript and arbitrary nonnegative prior-weighted responses. Its input includes the orthogonal character table condition. It derives the bound for actual amplitude sums and constructs the guesses. It also checks `blind_assignments` for explicit finite rational labels at arbitrary $k$. The latter does not require independence of the responses across cycles. The optimal label count uses a different, real-valued construction and remains written.
 
+The module also proves `certified_root` and `matched_unmatched` on an arbitrary finite maximum-norm box. It derives the secant estimate for powers, the contraction and the next-power inequality, starting from the finite arithmetic tests of Section 21.9. The concrete instance uses the separate Python check described above.
+
 The [separate check](../../.github/workflows/observation-thresholds.yml) uses the repository's locked toolchain. From the repository root with its mathlib cache available, run
 
 ```sh
 lake env bash research/observation-thresholds/lean.sh
 ```
 
-This compiles with warnings treated as errors, checks all 98 named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.
+This compiles with warnings treated as errors, checks all 102 named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.

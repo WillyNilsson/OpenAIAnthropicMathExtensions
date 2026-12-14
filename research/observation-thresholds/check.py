@@ -2431,13 +2431,13 @@ def code_test(bits,columns):
     return Q(wt,1<<(bits+l))
 
 
-def greedy_phase(bits):
+def greedy_phase(bits,all_ones=False,detail=False):
     # The unchosen columns have a common conditional expected factor.
     d = 1<<bits
     weights = [1]*(d-1)
     columns = []
     for _ in range(4*bits):
-        c = min(range(d),key=lambda col:sum(w for u,w in enumerate(weights,1)
+        c = min(range(1,d,2) if all_ones else range(d),key=lambda col:sum(w for u,w in enumerate(weights,1)
                                            if (col&u).bit_count()%2==0))
         weights = [w if (c&u).bit_count()%2 else 2*w for u,w in enumerate(weights,1)]
         columns.append(c)
@@ -2445,7 +2445,7 @@ def greedy_phase(bits):
     score = 1+Q(sum(weights),1<<len(columns))
     check(score==sum(Q(1,1<<hadamard_word(u,columns).bit_count()) for u in range(d)))
     check(score<=1+(d-1)*Q(3,4)**(4*bits))
-    return score/d
+    return (score/d,columns) if detail else score/d
 
 
 def tag_graph_value(p,q,active,swapped):
@@ -2570,6 +2570,274 @@ def power_checks():
     check(f<Q(401,100000) and f+Q(1,d*d)<Q(41,10000))
     print(f"Greedy phase code: d={d}, 32 raw bits, swap fidelity {f}, other choices n=1 through 7 checked.")
     check_tag_ode()
+
+
+def fingerprint_series(groups,m):
+    """Integer exponential generating functions. Slots of size one share a symbol."""
+    def mult(a,b):
+        s = Counter()
+        for (i,u),x in a.items():
+            for (j,v),y in b.items():
+                if i+j<=m:
+                    s[i+j,tuple(sorted(u+v))] += comb(i+j,i)*x*y
+        return s
+    out = Counter({(0,()):1})
+    for sign,c,x in groups:
+        a = Counter({(0,()):1})
+        for i in range(1,m+1):
+            a[i,(i if i==1 or not sign else -i,)] = x**i
+        while c:
+            if c&1:
+                out = mult(out,a)
+            c //= 2
+            if c:
+                a = mult(a,a)
+    return out
+
+
+def fingerprint_tests():
+    laws = compared = after = 0
+    for k,r in ((3,2),(4,2),(5,2),(6,3),(7,5),(8,2)):
+        groups = tag_groups(k,r)
+        normal = sum(tag_masses(groups,1))
+        largest = Q(max(x for _,_,x in groups),normal)
+        p2 = Q(sum(tag_masses(groups,2)),normal**2)
+        top = k+3
+        table = fingerprint_series(groups,top)
+        for j in range(1,top+1):
+            mass = sum(x for (m,f),x in table.items() if m==j)
+            check(mass==normal**j)
+            gap = 0
+            for (m,f),x in table.items():
+                if m==j:
+                    dual = tuple(sorted(1 if i==1 else -i for i in f))
+                    gap += abs(x-table[m,dual])
+            tv = Q(gap,2*mass)
+            check((tv==0)==(j<=k))
+            check(tv<=comb(j,2)*p2)
+            if 2*j*largest<=1:
+                bound = 4*Q(21,20)*j*j*p2*(2*j*largest)**(k-1)
+                if bound<1:
+                    check(tv<=bound/(2*(1-bound)))
+                    compared += 1
+                    after += j>k
+            laws += 1
+    # Certify -log(2-sqrt(e))<1.05 by a rational tail bound on exp(1/2).
+    partial = sum(Q(1,2**i*factorial(i)) for i in range(9))
+    upper = partial+Q(1,2**9*factorial(9))*Q(20,19)
+    lower = sum(Q(21,20)**i/factorial(i) for i in range(10))
+    check((2-upper)*lower>1)
+    x = Q(21,20)*32/2**32
+    check(x/(2*(1-x))<Q(4,10**9))
+    check(after>0)
+    print(f"Repeated labels: {laws} exact count laws, {compared} bounds including {after} after the matched orders.")
+    print("Rational tail certificate: distance below 4/10^9 through 2097152 copies at k=32 and delta=1/65536.")
+
+
+def extra_record_checks():
+    bits = 0
+    for k in range(4,10):
+        for r in range(4,k+1):
+            for m in range(2,k+1):
+                for a in range(m+1):
+                    # a positions of a fixed report string contain a one.
+                    # Conditional probabilities of a one are 1/3 and 2/3.
+                    diff = 0
+                    for mask in range(1<<(k-1)):
+                        mult = mass = 1
+                        for j in range(2,k+1):
+                            if mask>>(j-2)&1:
+                                mass *= 2
+                            else:
+                                mult *= 2**j
+                        reported = 2 if mask>>(r-2)&1 else 1
+                        diff += (-1)**mask.bit_count()*mult*mass**m*reported**a*(3-reported)**(m-a)
+                    expected = ((2**r)*2**(m-a)-(2**m)*2**a)*prod(
+                        2**j-2**m for j in range(2,k+1) if j!=r)
+                    check(diff==expected)
+                    if m<r:
+                        check(not diff)
+                    if m==r and not a:
+                        check(diff)
+                    bits += 1
+    trials = 0
+    for k in range(1,4):
+        for p,q in product(permutations(range(k)),repeat=2):
+            for active,swaps in product(range(1<<k),repeat=2):
+                check(tag_graph_value(p,q,active,swaps)==
+                      tag_graph_value(p,q,active,((1<<k)-1)^swaps))
+                trials += 1
+    p,q = (1,2,3,0),(3,0,1,2)
+    framed = 0
+    for cols in ((1,),(1,1),(1,2,3),(3,5,6,7)):
+        b = edim(cols)
+        values = []
+        for mask in range(16):
+            val = 0
+            for u,v in product(range(1<<b),repeat=2):
+                a,w = hadamard_word(u,cols),hadamard_word(v,cols)
+                val += prod(tag_graph_value(p,q,3*((a>>j)&1)+12*((w>>j)&1),mask)
+                            for j in range(len(cols)))
+            values.append(val)
+        for mask,v in enumerate(values):
+            if mask.bit_count()>2:
+                check(v>values[15^mask])
+            elif mask.bit_count()==2:
+                check(v==values[15^mask])
+        for den in range(3,10):
+            # Two complementary type probabilities t=1/den and 1-t.
+            check(sum(x*((den-1)**i.bit_count()-(den-1)**(4-i.bit_count()))
+                      for i,x in enumerate(values))>0)
+            framed += 1
+    print(f"Calibration: {bits} binary report coefficients, {trials} registerwise tests below four and {framed} strict fourth-order differences.")
+
+
+def label_certificate():
+    """Regenerate and check an exact existence certificate for 31 displaced weights.
+
+    The unknowns are roots specified by an integer polynomial system and one
+    isolating box. Rounding only finds a candidate center. The integer checks
+    of derivative, residual and sign are independent of Newton convergence.
+    """
+    from math import isqrt, lcm
+    k,n,precision = 32,8,320
+    d,scale = 1<<n,1<<precision
+    delta = Q(1,d*d)
+    h = delta/(4*k**3)
+    N = 2**16*k**3*d**4
+    added = Q(scale,N)/h
+    check(added.denominator==1)
+    t = int(added)
+    base = [(2*i-1)**2*(scale//4) for i in range(1,k)]
+    mult = [isqrt((k**6-1)//i**7)+1 for i in range(1,k)]
+    check(all((r-1)**2*i**7 < k**6 <= r*r*i**7 for i,r in enumerate(mult,1)))
+    radius = 1<<96
+    common = lcm(*range(2,k+1))
+
+    def residuals(c):
+        return [N*t**j+sum(m*(v**j-u**j) for v,u,m in zip(c,base,mult))
+                for j in range(2,k+2)]
+
+    def inverse(c):
+        # Row i, column j-2 of the inverse Jacobian at c, up to a row denominator.
+        out = []
+        for i,z in enumerate(c):
+            poly,den = [1],z*mult[i]*common
+            for j,u in enumerate(c):
+                if i==j:
+                    continue
+                den *= z-u
+                poly = [a-u*b for a,b in zip([0]+poly,poly+[0])]
+            check(den)
+            row = [a*(common//j) for j,a in enumerate(poly,2)]
+            out.append((row,den))
+        return out
+
+    c = list(base)
+    for _ in range(9):
+        err = residuals(c)
+        matrix = inverse(c)
+        c = [u-round(Q(sum(a*x for a,x in zip(row,err)),den))
+             for u,(row,den) in zip(c,matrix)]
+    check(t>0 and t<c[0]-radius and all(x+2*radius<y for x,y in zip(c,c[1:])))
+    matrix,err = inverse(c),residuals(c)
+    weighted = [sum(m*((x+radius)**(j-1)-x**(j-1)) for m,x in zip(mult,c))*j
+                for j in range(2,k+1)]
+    for i,(row,den) in enumerate(matrix):
+        # Independent check of all (31 by 31) entries of B times the Jacobian.
+        for j,(m,v) in enumerate(zip(mult,c)):
+            check(sum(a*l*m*v**(l-1) for l,a in enumerate(row,2))==den*(i==j))
+        check(4*abs(sum(a*x for a,x in zip(row,err))) <= abs(den)*radius)
+        check(4*sum(abs(a)*x for a,x in zip(row,weighted)) <= abs(den))
+    tailerr = sum(m*((x+radius)**(k+1)-x**(k+1)) for m,x in zip(mult,c))
+    check(abs(err[-1])>tailerr)
+    minority = sum(m*v for m,v in zip(mult,base))
+    mass = N*t+minority+sum(m*v for m,v in zip(mult,c))
+    low,high = mass-sum(mult)*radius,mass+sum(mult)*radius
+    b_lo,b_hi = Q(minority,high),Q(minority,low)
+    check(b_hi<=delta)
+    pmax = Q(max(base+[x+radius for x in c]+[t]),low)
+    p2 = Q(2*sum(m*x*x for m,x in zip(mult,base)),low**2)
+    samples = k*d*d
+    check(2*samples*pmax<=1)
+    majorant = 4*Q(21,20)*samples**2*p2*(2*samples*pmax)**(k-1)
+    bound = majorant/(2*(1-majorant))
+    check(0<majorant<1 and bound<Q(4,10**9))
+    f,columns = greedy_phase(n,detail=True)
+    check(f==Q(16961553,4294967296))
+    highF,lowF = 1-b_hi*(1-f),f+b_hi*(1-f)
+    check(highF>Q(999984,10**6) and lowF<Q(3965,10**6))
+    alt,other_columns = greedy_phase(n,all_ones=True,detail=True)
+    check(all(x&1 for x in other_columns) and alt<=(1+Q(81,128)**n)/d)
+    def ceiling(x):
+        return -((-x.numerator)//x.denominator)
+    # Machine-friendly short bounds. All arithmetic above is exact.
+    return dict(order=k,terminal_dimension=d,label_count=N+2*sum(mult),
+                majority_extra_count=N,majority_extra_weight=t,
+                multiplicities=mult,minority_weights=base,
+                majority_centers=c,radius=radius,scale=scale,
+                code_columns=columns,assisted_columns=other_columns,
+                assisted_code_fidelity=str(alt),matched_code_fidelity=str(f),
+                minority_trillionths=[int(10**12*b_lo),ceiling(10**12*b_hi)],
+                first_unmatched_sign=1 if err[-1]>0 else -1,
+                high_fidelity_lower_trillionths=int(10**12*highF),
+                low_fidelity_upper_trillionths=ceiling(10**12*lowF),
+                sample_count=samples,distance_upper_quadrillionths=ceiling(10**15*bound))
+
+
+def check_certificate_faces(certificate):
+    """A second exact test, using only signs of integrated cardinal polynomials."""
+    from math import lcm
+    centers = certificate['majority_centers']
+    base,mult = certificate['minority_weights'],certificate['multiplicities']
+    radius = certificate['radius']
+    t,N = certificate['majority_extra_weight'],certificate['majority_extra_count']
+    k = certificate['order']
+    check(k==len(centers)+1==len(base)+1==len(mult)+1)
+    check(centers[0]-radius>t>0 and all(x+2*radius<y for x,y in zip(centers,centers[1:])))
+    den = lcm(*range(1,k+1))
+    faces = 0
+    for i,c in enumerate(centers):
+        # Build the polynomial in descending degree by a different recurrence.
+        a = [1]
+        for j,r in enumerate(centers):
+            if j!=i:
+                a = [a[0]]+[a[z]-r*a[z-1] for z in range(1,len(a))]+[-r*a[-1]]
+        coeffs = [((-1)**(k-2-i))*x*(den//(k-j)) for j,x in enumerate(a)]
+        def integral(z):
+            v = 0
+            for b in coeffs:
+                v = v*z+b
+            return v*z*z
+        const = N*integral(t)-sum(r*integral(x) for r,x in zip(mult,base))
+        upper = lower = const
+        for j,v in enumerate(centers):
+            if j==i:
+                upper += mult[j]*integral(v-radius)
+                lower += mult[j]*integral(v+radius)
+            else:
+                # The only stationary point inside this box is its own center.
+                candidates = [mult[j]*integral(v+s*radius) for s in (-1,0,1)]
+                upper += max(candidates)
+                lower += min(candidates)
+        check(upper<0<lower)
+        faces += 2
+    return faces
+
+
+def certificate_test():
+    import json
+    from pathlib import Path
+    c = label_certificate()
+    supplied = json.loads(Path(__file__).with_name('label-certificate.json').read_text(encoding='utf-8'))
+    check(supplied==c)
+    faces = check_certificate_faces(supplied)
+    b = Q(c["minority_trillionths"][1],10**12)
+    check(8*(1-b)>Q(799995,100000) and 32*b<Q(17,100000))
+    check(Q(256*c["low_fidelity_upper_trillionths"],10**12)**500 < 2**9)
+    print(f"Label box: {faces} opposed faces certified by exact polynomial ranges.")
+    print(f"Label certificate: {c['label_count']} weights in groups, {len(c['majority_centers'])} roots, {c['sample_count']} copies, distance at most {c['distance_upper_quadrillionths']}/10^15.")
+    print(f"Fidelity: high at least {c['high_fidelity_lower_trillionths']}/10^12, low at most {c['low_fidelity_upper_trillionths']}/10^12. All-ones code {c['assisted_code_fidelity']}.")
 
 
 def budget_checks():
@@ -3268,6 +3536,11 @@ def verify_signal(k):
 
 
 def main():
+    import sys
+    if sys.argv[1:]==["--label-certificate"]:
+        import json
+        print(json.dumps(label_certificate(),indent=2))
+        return
     direct_eight()
     small_terminal_pair()
     verify_small()
@@ -3289,6 +3562,9 @@ def main():
     mixed_moments()
     formal_proxy()
     power_checks()
+    fingerprint_tests()
+    extra_record_checks()
+    certificate_test()
     resistance_checks()
     skeleton_checks()
     window_checks()
@@ -3297,8 +3573,7 @@ def main():
     reconstruction_checks()
     adjacency_checks()
     spin_checks()
-    import sys
-    check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
+    check(sys.argv[1:] in ([], ['--deep']), 'optional --deep or --label-certificate')
     flat_corrections(5)
     if sys.argv[1:]:
         flat_corrections(6)

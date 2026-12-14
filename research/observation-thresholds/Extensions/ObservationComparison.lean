@@ -1,3 +1,6 @@
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Analysis.Normed.Group.Constructions
+import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.FieldSimp
@@ -13,8 +16,9 @@ import Mathlib.Tactic.Positivity
 A finite comparison of binary experiments, on a common ordered grid of
 posteriors. The laws may put zero mass at different grid points.
 The transcript argument treats product terminal maps in the Bell-phase problem.
-The last section constructs finite labels and proves exact blindness of their
-cycle assignments through a prescribed order.
+The label section proves exact blindness of finite assignments through a
+prescribed order. A contraction proof then treats the isolating box for the
+separate construction with real labels.
 -/
 
 open Finset
@@ -746,6 +750,210 @@ theorem blind_assignments {k : ℕ} (R : ℕ) (n : β → ℕ)
 
 end Label
 
+section Box
+open scoped NNReal
+
+def variation (n : ℕ) (c r : ℝ) : ℝ := (c+r)^n - c^n
+
+private lemma var_nonneg (n : ℕ) {c r : ℝ} (hc : 0 ≤ c) (hr : 0 ≤ r) :
+    0 ≤ variation n c r :=
+  sub_nonneg.mpr (pow_le_pow_left₀ hc (le_add_of_nonneg_right hr) n)
+
+private lemma power_diff (n : ℕ) {x c r : ℝ} (hc : 0 ≤ c) (hr : 0 ≤ r)
+    (hx : |x - c| ≤ r) : |x^n - c^n| ≤ variation n c r := by
+  have hp : |x| ≤ c+r := by
+    have hh := abs_le.mp hx
+    apply abs_le.mpr
+    constructor <;> linarith
+  induction n with
+  | zero => simp [variation]
+  | succ n ih =>
+    calc
+      _ = |x*(x^n-c^n) + (x-c)*c^n| := by
+        congr 1
+        ring
+      _ ≤ |x| * |x^n-c^n| + |x-c| * |c^n| := by
+        simpa only [abs_mul] using abs_add_le (x*(x^n-c^n)) ((x-c)*c^n)
+      _ ≤ (c+r)*variation n c r + r*c^n := by
+        rw [abs_of_nonneg (pow_nonneg hc n)]
+        exact add_le_add (mul_le_mul hp ih (abs_nonneg _) (by positivity))
+          (mul_le_mul_of_nonneg_right hx (pow_nonneg hc n))
+      _ = _ := by unfold variation; ring
+
+/-- Uniform error in replacing a secant on a box by the derivative at its
+    centre. This is the numerical test used by the label certificate. -/
+theorem power_linearization (n : ℕ) {x y c r : ℝ} (hc : 0 ≤ c) (hr : 0 ≤ r)
+    (hx : |x-c| ≤ r) (hy : |y-c| ≤ r) :
+    |x^(n+1)-y^(n+1) - ((n:ℝ)+1)*c^n*(x-y)| ≤
+        ((n:ℝ)+1)*variation n c r * |x-y| := by
+  have hp : |x| ≤ c+r := by
+    have hh := abs_le.mp hx
+    apply abs_le.mpr
+    constructor <;> linarith
+  induction n with
+  | zero => simp [variation]
+  | succ n ih =>
+    let e := x^(n+1)-y^(n+1)-((n:ℝ)+1)*c^n*(x-y)
+    let f := ((n:ℝ)+1)*c^n
+    have hf : 0 ≤ f := by unfold f; positivity
+    calc
+      _ = |x*e + f*(x-c)*(x-y) + (y^(n+1)-c^(n+1))*(x-y)| := by
+        congr 1
+        unfold e f
+        push_cast
+        ring
+      _ ≤ (|x*e|+|f*(x-c)*(x-y)|)+|(y^(n+1)-c^(n+1))*(x-y)| :=
+        le_trans (abs_add_le _ _) (add_le_add_left (abs_add_le _ _) _)
+      _ ≤ ((c+r)*(((n:ℝ)+1)*variation n c r * |x-y|)+ f*r * |x-y|) +
+               variation (n+1) c r * |x-y| := by
+        simp only [abs_mul,abs_of_nonneg hf]
+        exact add_le_add (add_le_add
+          (mul_le_mul hp ih (abs_nonneg _) (by positivity))
+          (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hx hf) (abs_nonneg _)))
+          (mul_le_mul_of_nonneg_right (power_diff (n+1) hc hr hy) (abs_nonneg _))
+      _ = _ := by
+        unfold f variation
+        push_cast
+        ring
+
+variable {ι : Type} [Fintype ι]
+
+/-- Row j has degree n j + 1 and a prescribed power sum b j. -/
+def system (n : ι → ℕ) (w b x : ι → ℝ) : ι → ℝ :=
+  fun j => (∑ l, w l * x l ^ (n j+1)) - b j
+
+def jac (n : ι → ℕ) (w c : ι → ℝ) : Matrix ι ι ℝ :=
+  Matrix.of fun j l => w l * (((n j : ℝ)+1) * (c l)^(n j))
+
+def rowVariation (n : ι → ℕ) (w c : ι → ℝ) (r : ℝ) (j : ι) : ℝ :=
+  ∑ l, |w l| * (((n j : ℝ)+1)*variation (n j) (c l) r)
+
+theorem power_residual (n : ι → ℕ) (w b : ι → ℝ) {c : ι → ℝ} (hc : ∀ l, 0 ≤ c l)
+    {r : ℝ} (hr : 0 ≤ r) {x y : ι → ℝ}
+    (hx : x ∈ Metric.closedBall c r) (hy : y ∈ Metric.closedBall c r) (j : ι) :
+    |((system n w b x - system n w b y) - (jac n w c).mulVec (x-y)) j| ≤
+      rowVariation n w c r j * dist x y := by
+  have hd (z : ι → ℝ) (hz : z ∈ Metric.closedBall c r) (l : ι) :
+      |z l - c l| ≤ r := by
+    rw [← Real.dist_eq]
+    exact (dist_pi_le_iff hr).mp (Metric.mem_closedBall.mp hz) l
+  have hp (l : ι) : |x l-y l| ≤ dist x y := by
+    rw [← Real.dist_eq]
+    exact dist_le_pi_dist x y l
+  change |((∑ l, w l * x l ^ (n j+1)) - b j - ((∑ l, w l * y l ^ (n j+1)) - b j)) -
+    (∑ l, w l * (((n j : ℝ)+1) * (c l)^(n j)) * (x l-y l))| ≤ _
+  rw [sub_sub_sub_cancel_right,← sum_sub_distrib,← sum_sub_distrib]
+  unfold rowVariation
+  rw [sum_mul]
+  refine le_trans (abs_sum_le_sum_abs _ _) (sum_le_sum ?_)
+  intro l _
+  rw [← mul_sub,mul_assoc (w l),← mul_sub,abs_mul,mul_assoc |w l|]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  apply (power_linearization (n j) (hc l) hr (hd x hx l) (hd y hy l)).trans
+  exact mul_le_mul_of_nonneg_left (hp l)
+    (mul_nonneg (by positivity) (var_nonneg (n j) (hc l) hr))
+
+variable [DecidableEq ι]
+
+private lemma box_lipschitz {n : ι → ℕ} {w c : ι → ℝ} (b : ι → ℝ)
+    (hc : ∀ l, 0 ≤ c l) {r : ℝ} (hr : 0 ≤ r) {B : Matrix ι ι ℝ}
+    (hinv : B * jac n w c = 1)
+    (hrow : ∀ i, ∑ j, |B i j| * rowVariation n w c r j ≤ 1/4)
+    {x y : ι → ℝ} (hx : x ∈ Metric.closedBall c r) (hy : y ∈ Metric.closedBall c r) :
+    dist (x-B.mulVec (system n w b x)) (y-B.mulVec (system n w b y)) ≤
+      1/4 * dist x y := by
+  let e := (system n w b x - system n w b y) - (jac n w c).mulVec (x-y)
+  have he : B.mulVec e =
+      (y-B.mulVec (system n w b y)) - (x-B.mulVec (system n w b x)) := by
+    unfold e
+    rw [Matrix.mulVec_sub,Matrix.mulVec_sub,Matrix.mulVec_mulVec,hinv,Matrix.one_mulVec]
+    abel
+  rw [dist_comm (x-_)]
+  apply (dist_pi_le_iff (by positivity)).mpr
+  intro i
+  rw [Real.dist_eq,← Pi.sub_apply,← he]
+  change |∑ j, B i j * e j| ≤ _
+  calc
+    _ ≤ ∑ j, |B i j * e j| := abs_sum_le_sum_abs _ _
+    _ ≤ (∑ j, |B i j| * rowVariation n w c r j) * dist x y := by
+      rw [sum_mul]
+      apply sum_le_sum
+      intro j _
+      rw [abs_mul,mul_assoc]
+      exact mul_le_mul_of_nonneg_left (power_residual n w b hc hr hx hy j) (abs_nonneg _)
+    _ ≤ _ := mul_le_mul_of_nonneg_right (hrow i) dist_nonneg
+
+/-- Existence and uniqueness of the prescribed power sums in the certified
+    box, using only the finite matrix, residual, and row tests. No hypothesis
+    that a solution exists, or that the Newton search converges, is needed. -/
+theorem certified_root {n : ι → ℕ} {w c b : ι → ℝ}
+    (hc : ∀ l, 0 ≤ c l) {r : ℝ} (hr : 0 ≤ r) {B : Matrix ι ι ℝ}
+    (hinv : B * jac n w c = 1)
+    (hcenter : ∀ i, |B.mulVec (system n w b c) i| ≤ r/4)
+    (hrow : ∀ i, ∑ j, |B i j| * rowVariation n w c r j ≤ 1/4) :
+    ∃! x, x ∈ Metric.closedBall c r ∧ system n w b x = 0 := by
+  let S := Metric.closedBall c r
+  let f := fun x => x-B.mulVec (system n w b x)
+  have hcS : c ∈ S := Metric.mem_closedBall_self hr
+  have hf : dist (f c) c ≤ r/4 := by
+    apply (dist_pi_le_iff (by positivity)).mpr
+    intro i
+    rw [Real.dist_eq]
+    change |(c i - B.mulVec (system n w b c) i) - c i| ≤ r/4
+    rw [sub_right_comm,sub_self,zero_sub,abs_neg]
+    exact hcenter i
+  have hL : ∀ x ∈ S, ∀ y ∈ S, dist (f x) (f y) ≤ 1/4 * dist x y :=
+    fun _ hx _ hy => box_lipschitz b hc hr hinv hrow hx hy
+  have hS : Set.MapsTo f S S := by
+    intro x hx
+    apply Metric.mem_closedBall.mpr
+    apply le_trans (dist_triangle (f x) (f c) c)
+    have hh := Metric.mem_closedBall.mp hx
+    linarith [hL x hx c hcS]
+  let g := Set.MapsTo.restrict f S S hS
+  have hg : ContractingWith (1/4 : ℝ≥0) g := by
+    refine ⟨by norm_num, lipschitzWith_iff_dist_le_mul.mpr ?_⟩
+    intro x y
+    rw [Subtype.dist_eq, Subtype.dist_eq]
+    change dist (f x.val) (f y.val) ≤ ((1/4 : ℝ≥0) : ℝ) * dist x.val y.val
+    simpa using hL x.val x.property y.val y.property
+  have hsC : IsComplete S := Metric.isClosed_closedBall.isComplete
+  obtain ⟨x,hx,hfix,_⟩ := ContractingWith.exists_fixedPoint' hsC hS hg hcS (edist_ne_top _ _)
+  have h0 : B.mulVec (system n w b x) = 0 := by
+    have hh : x - B.mulVec (system n w b x) = x := hfix
+    exact sub_eq_self.mp hh
+  have h0' := congrArg (jac n w c).mulVec h0
+  rw [Matrix.mulVec_mulVec,mul_eq_one_comm.mp hinv,Matrix.one_mulVec,Matrix.mulVec_zero] at h0'
+  refine ⟨x, ⟨hx,h0'⟩, ?_⟩
+  rintro y ⟨hy,hzero⟩
+  have hyf : f y = y := by unfold f; rw [hzero,Matrix.mulVec_zero,sub_zero]
+  have hl := hL y hy x hx
+  rw [hyf,hfix.eq] at hl
+  exact dist_le_zero.mp (by linarith)
+
+/-- The box also gives a strict next-power inequality, using the upper corner
+    and positivity of all weights and nodes. -/
+theorem matched_unmatched {n : ι → ℕ} {w c b : ι → ℝ}
+    (hw : ∀ l, 0 ≤ w l) {r : ℝ} (hr : 0 ≤ r) (hc : ∀ l, r < c l)
+    {B : Matrix ι ι ℝ} (hinv : B * jac n w c = 1)
+    (hcenter : ∀ i, |B.mulVec (system n w b c) i| ≤ r/4)
+    (hrow : ∀ i, ∑ j, |B i j| * rowVariation n w c r j ≤ 1/4)
+    {p : ℕ} {t : ℝ} (hnext : ∑ l, w l * (c l + r)^p < t) :
+    ∃! x, x ∈ Metric.closedBall c r ∧ (∀ l, 0 < x l) ∧
+        system n w b x = 0 ∧ ∑ l, w l * (x l)^p < t := by
+  obtain ⟨x, ⟨hx,h0⟩, hu⟩ :=
+    certified_root (fun l => hr.trans (hc l).le) hr hinv hcenter hrow
+  have hb (l : ι) : 0 < x l ∧ x l ≤ c l + r := by
+    have hh := (dist_pi_le_iff hr).mp (Metric.mem_closedBall.mp hx) l
+    rw [Real.dist_eq,abs_le] at hh
+    constructor <;> linarith [hc l]
+  refine ⟨x, ⟨hx,fun l => (hb l).1,h0,?_⟩,fun y hy => hu y ⟨hy.1,hy.2.2.1⟩⟩
+  apply lt_of_le_of_lt _ hnext
+  exact sum_le_sum fun l _ =>
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hb l).1.le (hb l).2 p) (hw l)
+
+end Box
+
 end Extensions.ObservationComparison
 
 #print axioms Extensions.ObservationComparison.joint_nonneg
@@ -772,3 +980,7 @@ end Extensions.ObservationComparison
 #print axioms Extensions.ObservationComparison.cancel_choice
 #print axioms Extensions.ObservationComparison.label_bias
 #print axioms Extensions.ObservationComparison.blind_assignments
+#print axioms Extensions.ObservationComparison.power_linearization
+#print axioms Extensions.ObservationComparison.power_residual
+#print axioms Extensions.ObservationComparison.certified_root
+#print axioms Extensions.ObservationComparison.matched_unmatched
