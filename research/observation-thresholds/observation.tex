@@ -8809,7 +8809,10 @@ before its scalar factors is
 where $\mathcal P$ runs over set partitions and each product
 is in the original order. This expression follows directly by
 expanding the scalar cumulant. It vanishes when the support graph
-is disconnected. In fact each word has connected support and
+is disconnected. This graph has the physical positions used in
+the words as vertices and one edge per transposition, including
+repetitions, even when their product is the identity.
+In fact each word has connected support and
 the indicator of membership in $H$ factors across disjoint
 supports. The polynomial
 $\varphi(\prod_\ell(1+t_\ell W_\ell))$ then factors according to
@@ -8899,7 +8902,8 @@ the cumulants of the pair, Poisson and Gaussian terms.
 \end{proof}
 
 \begin{proof}[Third step, convergence and smooth functions]
-On a fixed compact interval, the absolute mean and variance
+On a fixed compact interval, the absolute value of the mean and
+the variance
 of \eqref{pairterm} are bounded by $Cxy$, for a constant depending
 on a bound on the first two derivatives. In fact the mean is
 $-F(y)+y(F(x)-F(y))/(x-y)$ for $x>y$ and the variance is
@@ -9000,6 +9004,11 @@ Indeed $-\log p_0$ tends to the indicated deterministic shift
 by the same measure convergence applied to $\log(1+x)/x$.
 This covers the remaining bounded values of $d_*/D$ by
 subsequences. For $d_*/D\to\infty$ use Theorem~\ref{vanishing}.
+The weak limit of the likelihood can lose first moment here.
+For example, if the sole remaining group has size asymptotic
+to $D$ while $M/D\to\infty$, the likelihood tends in probability
+to $1/2$ although its expectation is always one. The distance
+and error formulas use bounded functions of the likelihood.
 
 \paragraph{First-order resolution at small distance.}
 For $n\to\infty$, $n/D\to0$, use $R=n$ and $F(t)=t$ in
@@ -9139,19 +9148,44 @@ With prior $p$ on $P$ the optimal error is
   2\E_\nu\min(pU,(1-p)(1-U))
                    =\tfrac12-\E_\nu|U-(1-p)|.
 \]
-These errors for all $p$ determine the law of $U$ on $[0,1]$,
-by taking one-sided derivatives. Thus along any subsequence
-where the two posterior laws have weak limits, these limits
-coincide. Couple the posteriors $U,V$ by matching quantiles.
-Then $\E|U-V|=o(1)$, since the integral of the absolute difference
-of their distribution functions tends to zero by bounded
-convergence. Use the transition law from $U$ to $V$ in this
-coupling and then the recovery just described. Under $P$ the
-output error in total variation is bounded by
-$\tfrac12\E|2U-2V|$, by comparing the joint laws reweighted by
-$2U$ and $2V$ before taking a marginal. The same holds for $Q$
-and for the reverse transition. Basis preparation completes
-the channels. The subsequence argument proves uniformity.
+Here is a quantitative version of the comparison step, proved
+for finite posterior laws in \texttt{ObservationComparison.lean}.
+The two experiments use the same grid $0\le x_1\le\cdots\le x_l
+\le1$, taking the union of the two posterior supports and using
+zero masses where needed. Write $a_i,b_i$ for their posterior
+probabilities under their respective equal mixtures, $x_0=0$,
+$d_i=x_i-x_{i-1}$, $A_i=\sum_{j\ge i}a_j$ and
+$B_i=\sum_{j\ge i}b_j$. Put
+\[
+ c=\sum_i d_i|A_i-B_i|,\qquad
+ \eta=\max_i\left|\sum_j(a_j-b_j)|x_i-x_j|\right|.
+\]
+The risk formula shows that $\eta$ is the maximum absolute
+difference of optimal errors over priors $1-x_i$. It tends to
+zero by the preceding pointwise convergence, which is uniform
+in the prior since all risk functions are $1$-Lipschitz.
+Match equal quantiles of the two posterior laws. The coupling
+has upper quadrant probabilities $\min(A_i,B_j)$ by intersecting
+intervals. Thus $c=\E|U-V|$ by expanding
+$|u-v|=u+v-2\min(u,v)$ on the grid. Moreover
+\[
+  c^2\le\sum_i d_i(A_i-B_i)^2
+    =-\tfrac12\sum_{i,j}(a_i-b_i)(a_j-b_j)|x_i-x_j|
+    \le\eta .
+\]
+The first step uses Cauchy--Schwarz and $\sum d_i\le1$. In the
+identity, expand the absolute value again, use the zero total
+mass of $a-b$ and sum the two tails. Hence $c=o(1)$.
+Use the transition law from $U$ to $V$ in this coupling and
+then the recovery just described. Under $P$ the output error in
+total variation is bounded by $\tfrac12\E|2U-2V|$, by comparing
+the joint laws reweighted by $2U$ and $2V$ before taking a
+marginal. The same holds for $Q$ and for the reverse transition.
+Basis preparation completes the channels. The subsequence
+argument proves uniformity. This is an explicit construction
+for the commuting case of comparison of experiments. See
+Jen\v{c}ov\'a \cite[Corollary~1 and Theorem~6]{jencova} for
+general comparison criteria and the role of commutativity.
 \end{proof}
 
 \begin{proof}[Relative error]
@@ -9214,6 +9248,131 @@ cost exactly, compares 1,836 prior risks and reproduces the
 preference reversal. These computations use the two spectral
 laws, with separate likelihoods multiplied only in the fresh
 experiment.
+
+\subsection{Simulation when the signal itself vanishes}\label{smallsimulation}
+
+Having nearly equal distinguishing advantages need not by itself
+give accurate simulation. The following strengthening was suggested
+by Astra. The issue is concentrated on a small set of diagrams
+where the largest row grows.
+
+\begin{corollary}\label{relsim}
+If $D,d_*\to\infty$, the two channels in
+Theorem~\ref{equivalence} can be chosen with maximum error on
+the two averaged hypotheses
+\[
+                        o\big(\min(1,d_* /D)\big).
+\]
+Thus even when the distinguishing distance vanishes, the errors
+can be negligible relative to that distance.
+\end{corollary}
+
+\begin{proof}
+It remains to consider $\alpha=d/D\to0$, where in this proof
+$d=d_*$. We will couple the likelihoods $T,\widetilde T$ under
+the orthogonal laws with
+$\E|T-\widetilde T|=o(\alpha)$. In either direction, the
+resulting conditional map transports the orthogonal law exactly.
+Reweighting this coupling by the two likelihoods and taking
+a marginal gives total variation error at most
+$\tfrac12\E|T-\widetilde T|$ on the independent law. One can
+first measure the likelihood and last recover the full state
+as in Theorem~\ref{equivalence}.
+
+Set $Z=(T-1)/\alpha$, $\widetilde Z=(\widetilde T-1)/\alpha$.
+We need the minimum expected absolute difference between these
+variables to tend to zero. Recall that two sequences converging
+weakly to the same law with uniformly integrable first absolute
+moments admit such a coupling. Truncate to a compact interval,
+use the quantile argument there, and remove the truncation.
+If $M=O(d)$, the two linear expansions and the common limiting
+law at scale $n$ in Theorem~\ref{equivalence} give precisely
+these hypotheses along profile subsequences. The leading
+terms have bounded second moments and the normalized remainders
+tend to zero in absolute first moment.
+
+Suppose now that $d/M\to0$. For the joint experiment let $G$
+be the event that the first row exceeds $M$. For fresh pairs
+let $\widetilde G$ be the event of any positive displacement
+in a pair containing the largest group. Both have probability
+asymptotic to $d/M$. Indeed the logarithm of the hook ratio
+in Proposition~\ref{largestknown} is $-(1+o(1))d/M$ uniformly
+in the lower shape, by expanding each logarithm and using
+$\mu'_j\le d$. The probability of no displacement for fresh
+pairs is $\prod_{i\ne i_{\max}}(1-m_i/(M+1))$.
+Conditioned on the complementary events, both scaled variables
+converge along profile subsequences to $Y_F-1$ with $F(t)=t$
+on the remaining groups at scale $d$. Their first absolute
+moments are uniformly integrable by the preceding expansions
+at that scale. The hook ratio after normalization is uniformly
+$1+o(1)$, which preserves these conclusions. The limiting
+mean is $-1$. There is no assertion of uniform integrability
+on the entire experiment.
+
+We show that on the exceptional events the scaled variables
+may be replaced by the single value $M/d$ at vanishing expected
+absolute cost. Write $a=1+M/D$. First we prove
+\begin{equation}\label{jumplaw}
+                    \E[(a-T)_+\mathbf1_G]=o(\alpha).
+\end{equation}
+Use a tableau of the prescribed multiplicities with the largest
+group ordered first. Given a shape, choose its semistandard
+tableau uniformly. Condition on $h\ge1$ extra boxes in the
+first row, of which $\ell_i$ belong to group $i$ among the
+remaining groups. Write $m'_i=m_i-\ell_i$. The extra entries
+are in their forced sorted order and have no boxes below
+them, since $d\le M$. Hence the remaining tableau is unrestricted
+with counts $m'_i$, omitting zeros. The lower shape has its
+ordinary orthogonal law tilted by the first-row hook ratio
+with $M+h$ in place of $M$. The normalized tilt is at most
+two for all sufficiently large parameters, uniformly in the
+conditioning, by Proposition~\ref{largestknown}.
+
+For rising products $x^{\overline h}=\prod_{j=0}^{h-1}(x+j)$
+the likelihood is
+\[
+ T=T'_{\rm rem}
+    \prod_i\frac{D-1}{D-1+m'_i}\,
+    \frac{(D+M)^{\overline h}}
+         {\prod_i (D+m'_i)^{\overline{\ell_i}}},
+\]
+where $T'_{\rm rem}$ uses dimension $D-1$ and the remaining
+counts. This follows by shifting down the contents below row one.
+The multiplier is at least $a(1-O(\alpha))$, since the final
+ratio is at least $((D+M)/(D+d))^h$ and the first product is
+$1-O(\alpha)$. By Theorem~\ref{columnlaw} the expected negative
+deviation $\E(1-T'_{\rm rem})_+$ under the untilted law is
+$O(\alpha)$, also if the remainder is empty. The tilt costs
+at most a factor two. Thus
+$\E[(a-T)_+\mid G]\le C a\alpha$. Multiplying by the probability
+of $G$ gives \eqref{jumplaw}, since $a d/M=d/M+\alpha=o(1)$.
+
+For fresh pairs, a positive displacement increases one of the
+largest-group likelihoods by a factor at least
+$(D+M)/(D+m_i-2)$ over its zero-displacement value. This follows
+by moving the first box from the second row to the first.
+Together the zero-displacement values have product $p_0$.
+The remaining fresh experiment is independent and has distance
+$O(\alpha)$ by the product estimate. This gives
+\eqref{jumplaw} with tildes as well.
+
+Finally $\E Z=0$ and $\E[Z\mathbf1_{G^c}]\to-1$. Thus
+$\E[Z\mathbf1_G]\to1$, while $(M/d)\Pr(G)\to1$. By
+\eqref{jumplaw}, $\E[(M/d-Z)_+\mathbf1_G]=o(1)$, so also
+$\E[|Z-M/d|\mathbf1_G]=o(1)$. The same holds with tildes.
+After replacing both exceptional parts by atoms at $M/d$, match
+the smaller of their masses. Their difference is $o(d/M)$.
+Pair this excess with a proportional sample of the other
+complementary law at cost $o(1)$, using its bounded first
+absolute moment. Couple the remaining complementary laws
+by the truncation argument. The resulting total cost tends
+to zero, as required.
+\end{proof}
+
+The exact replay also splits 6,696 weighted shape terms by the
+extra first-row letters. Of these, 6,438 have positive
+displacement. The sums recover the original shape multiplicities
+and the shifted likelihoods including their rising products.
 
 \section{Scope, competing explanations and checks}
 
@@ -9368,7 +9527,11 @@ derived the equivalent in \eqref{tworem}, the limiting
 pair formula in Theorem~\ref{pairlimit} and the relative error
 estimate in Proposition~\ref{largestknown}. ChatGPT/Codex
 then derived the comparison with independent experiments on
-every pair in Theorem~\ref{equivalence}.
+every pair in Theorem~\ref{equivalence}. Astra proposed the
+stronger relative simulation error of Corollary~\ref{relsim}
+and its proof by controlling rare first-row displacements.
+ChatGPT/Codex developed the finite grid construction and its
+Lean proof.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -9490,6 +9653,16 @@ supports of permutations is formalized. The factorial formula
 for $l(\pi)$, Haar moments, H\"older estimate, removal of the
 largest group, lower bounds and limiting laws are written.
 
+\texttt{ObservationComparison.lean} constructs the two stochastic
+maps for finite posterior laws including zero masses, proves the
+optimal binary risks against randomized tests, and bounds the
+square of each conditional total variation error by the maximum
+risk difference at complementary grid points. The input is a
+common ordered grid given by nonnegative increments of total
+at most one, with two probability laws of mean $1/2$ there.
+The reduction from commuting matrices to this grid, the weak
+limits, and the relative coupling on rare shapes remain written.
+
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction
 are written arguments. A computational
@@ -9499,6 +9672,10 @@ review is claimed.
 
 \begin{thebibliography}{99}
 \small
+\bibitem{jencova} A. Jen\v{c}ov\'a.
+\href{https://arxiv.org/abs/1110.4792}{\emph{Comparison of quantum binary experiments}}.
+arXiv 1110.4792.
+
 \bibitem{kuperberg} G. Kuperberg.
 \href{https://arxiv.org/abs/math/9909104}{\emph{Random words, quantum statistics, central limits, random matrices}}.
 arXiv math/9909104.

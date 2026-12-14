@@ -1674,6 +1674,38 @@ def leading_pair(u,v,p,r):
     return k-(v**p if r==1 else 0)
 
 
+def anchor_displacements(tail,M,d):
+    """Split all first-row displacements by the extra letters sent upstairs."""
+    total = sum(tail)
+    check(M>=total and d>len(tail))
+    den = prod(d+j for m in (M,)+tail for j in range(m))
+    base = prod(Q(d-1,d-1+x) for x in tail)
+    recovered = Counter()
+    checks = jumped = 0
+    for extra in product(*(range(v+1) for v in tail)):
+        h = sum(extra)
+        sizes = tuple(v-t for v,t in zip(tail,extra))
+        den0 = prod(d-1+j for m in sizes for j in range(m))
+        mult = prod(Q(d-1,d-1+x) for x in sizes)
+        mult *= Q(prod(d+M+j for j in range(h)),
+                  prod(d+x+j for x,t in zip(sizes,extra) for j in range(t)))
+        if h:
+            check(mult>=base*Q(d+M,d+total))
+        for mu,v in shapes_for_columns(tuple(x for x in sizes if x)).items():
+            shape = (M+h,)+mu
+            recovered[shape] += v
+            vals,f = contents_and_hooks(shape)
+            vals0,f0 = contents_and_hooks(mu)
+            ratio = prod(Q(M+h-j,M+h-j+sum(x>j for x in mu))
+                         for j in range(mu[0] if mu else 0))
+            check(f == ratio*comb(M+total,M+h)*f0)
+            check(Q(prod(d+x for x in vals),den) == mult*Q(prod(d-1+x for x in vals0),den0))
+            checks += 1
+            jumped += h>0
+    check(recovered==shapes_for_columns((M,)+tail))
+    return checks,jumped
+
+
 def column_limit_checks():
     laws = positions = 0
     for d in (2,3,7,31):
@@ -1705,7 +1737,7 @@ def column_limit_checks():
                 leads += 1
     check(residuals>0)
     print(f"Content powers: {leads} leading cumulants by finite differences, {residuals} finite values unequal to the leading term.")
-    anchors = 0
+    anchors = displacements = jumps = 0
     for tail in ((1,1),(3,2),(4,2,1),(3,3,2,1),(1,)*7):
         total = sum(tail)
         for M in (total,total+1,3*total+2):
@@ -1729,7 +1761,11 @@ def column_limit_checks():
                 actual = 1-spectrum_columns((M,)+tail,d)[0]
                 check(known <= actual <= known+Q(total,M+1-total))
                 anchors += 1
+                count,positive = anchor_displacements(tail,M,d)
+                displacements += count
+                jumps += positive
     print(f"Dominant group: {anchors} exact comparisons with revealing its vector.")
+    print(f"First row: {displacements} tilted shape terms, {jumps} with positive displacement.")
 
 
 def experiment_law(sizes,d):
@@ -1782,6 +1818,11 @@ def posterior_coupling(joint,fresh):
         gap += a.get(x,0)-b.get(x,0)
         area += abs(gap)*(endpoints[i+1]-x)
     check(cost==area)
+    # The absolute risk gaps at the complementary posterior grid points
+    # bound the square of this coupling cost, including support mismatches.
+    gapmax = max(abs(sum(w*abs(t-u) for u,w in a.items())-
+                     sum(w*abs(t-v) for v,w in b.items())) for t in endpoints)
+    check(cost*cost<=gapmax<=cost)
     for reflected,source,target in ((False,a,b),(True,b,a)):
         for f in (lambda u:2*u,lambda u:2*(1-u)):
             out = Counter()

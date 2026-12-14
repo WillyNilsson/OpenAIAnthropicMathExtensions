@@ -4,6 +4,10 @@ import sys
 from pathlib import Path
 
 TARGETS = {
+    "ObservationComparison": {"joint_nonneg", "joint_flip", "row_sum", "quadrant",
+                              "joint_cost", "squared_cost", "risk_optimum",
+                              "experiment_laws", "risk_formula", "stochastic",
+                              "simulation_error", "binary_simulation"},
     "ObservationLift": {"conv_ip", "conv_rep", "adj_rep", "lift_control",
                         "trace_control", "diag_calculus", "regular_norm",
                         "coefficient_bound", "second_moment", "average_norm",
