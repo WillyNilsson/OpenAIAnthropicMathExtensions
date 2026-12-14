@@ -2,6 +2,7 @@ import datetime as dt
 import unittest
 import json
 from copy import deepcopy
+from unittest import mock
 from tools import editions as e
 from tools import referee as r
 
@@ -123,6 +124,89 @@ class Editions(unittest.TestCase):
                        dict(payload,tools=["any"]),dict(payload,output_config={"effort":"low"})):
             with self.assertRaises(ValueError):
                 e.perform(env,[("tree",unsafe)],self.fail,lambda:NOW,self.fail)
+
+    def test_material_packing_boundary(self):
+        self.assertEqual(e.MAX_MATERIAL_BYTES,512_000)
+        self.assertEqual(e.MAX_REQUEST_BYTES,600_000)
+        self.assertLess(e.MAX_REQUEST_BYTES,r.WINDOW)
+        payload=deepcopy(self.packets[0][1])
+        payload["messages"][0]["content"]="a"*e.MAX_MATERIAL_BYTES
+        e.check_packet_bounds(payload)
+        payload["messages"][0]["content"]+="a"
+        with self.assertRaisesRegex(ValueError,"public material limit"):
+            e.check_packet_bounds(payload)
+        # Count UTF-8 bytes, not Unicode code points.
+        payload["messages"][0]["content"]="é"*(e.MAX_MATERIAL_BYTES//2+1)
+        self.assertLess(len(payload["messages"][0]["content"]),e.MAX_MATERIAL_BYTES)
+        with self.assertRaisesRegex(ValueError,"public material limit"):
+            e.check_packet_bounds(payload)
+
+    def test_serialized_packing_boundary_and_unicode(self):
+        payload=deepcopy(self.packets[0][1])
+        padding=e.MAX_REQUEST_BYTES-len(json.dumps(payload).encode())
+        payload["system"]+="a"*padding
+        self.assertEqual(len(json.dumps(payload).encode()),e.MAX_REQUEST_BYTES)
+        e.check_packet_bounds(payload)
+        payload["system"]+="a"
+        with self.assertRaisesRegex(ValueError,"Serialized request"):
+            e.check_packet_bounds(payload)
+        payload=deepcopy(self.packets[0][1])
+        payload["messages"][0]["content"]="é"*(e.MAX_MATERIAL_BYTES//2)
+        self.assertEqual(len(payload["messages"][0]["content"].encode()),e.MAX_MATERIAL_BYTES)
+        # ASCII escaping on the actual Fable wire can exceed the second bound
+        # even when the raw UTF-8 material fits exactly.
+        with self.assertRaisesRegex(ValueError,"Serialized request"):
+            e.check_packet_bounds(payload)
+
+    def test_oversized_later_packet_stops_before_transport(self):
+        env=dict(ENV,EDITION_RECEIPT=self.open())
+        for field in ("material","request"):
+            with self.subTest(field=field):
+                packets=deepcopy(self.packets)
+                bad=packets[-1][1]
+                if field=="material":
+                    bad["messages"][0]["content"]="a"*(e.MAX_MATERIAL_BYTES+1)
+                else:
+                    bad["system"]="a"*e.MAX_REQUEST_BYTES
+                transport=mock.Mock(side_effect=AssertionError("Unexpected transport"))
+                save=mock.Mock()
+                with self.assertRaises(ValueError):
+                    e.perform(env,packets,save,lambda:NOW,transport)
+                transport.assert_not_called()
+                save.assert_not_called()
+
+    def test_oversized_material_stops_before_reservation(self):
+        with mock.patch.object(e,"MAX_MATERIAL_BYTES",1), \
+             mock.patch.object(e,"open_round") as reserve, \
+             mock.patch.object(e,"perform") as perform, \
+             mock.patch.object(e,"output"), \
+             mock.patch("sys.argv",["editions","--stage","reserve","--papers","tree"]):
+            with self.assertRaisesRegex(ValueError,"public material limit"):
+                e.main()
+            reserve.assert_not_called()
+            perform.assert_not_called()
+
+    def test_complete_sources_fit_bounded_packets(self):
+        manifest=json.loads((e.ROOT/"papers/manifest.json").read_text(encoding="utf-8"))
+        index=(e.ROOT/"docs/theorems.md").read_text(encoding="utf-8")
+        packets=dict(e.packet_list("all"))
+        self.assertEqual(set(packets),set(manifest["papers"]))
+        for name,request in packets.items():
+            with self.subTest(paper=name):
+                e.check_packet_bounds(request)
+                body=json.loads(request["messages"][0]["content"])
+                self.assertEqual(body["source"],(e.ROOT/"notes"/(name+".tex")).read_text(encoding="utf-8"))
+                sources=body["portable_lean_sources"]
+                expected=set(manifest["papers"][name]["modules"])
+                if name=="advantage":
+                    expected.add("Extensions/Duo.lean")
+                self.assertEqual(set(sources),expected)
+                for path,source in sources.items():
+                    self.assertEqual(source,(e.ROOT/path).read_text(encoding="utf-8"))
+                for fragment in body["claims"]:
+                    for alias,full in reversed(list(body.get("claim_abbreviations",{}).items())):
+                        fragment=fragment.replace(alias,full)
+                    self.assertIn(fragment,index)
 
     def test_numpy_excerpts(self):
         src=(e.ROOT/"tools/test_assistance.py").read_text(encoding="utf-8")

@@ -4,6 +4,8 @@ import Extensions.Arrays
 import Extensions.Assistance
 import Extensions.Binary
 import Extensions.Certificate
+import Extensions.CapacityZero
+import Extensions.ChannelOptimality
 import Extensions.Circuit
 import Extensions.Completion
 import Extensions.Components
@@ -28,6 +30,7 @@ import Extensions.Grouping
 import Extensions.HelperBasis
 import Extensions.HelperPair
 import Extensions.HelperSpectrum
+import Extensions.HelperMeasurement
 import Extensions.Laws
 import Extensions.Lift
 import Extensions.Mesh
@@ -57,3 +60,19 @@ import Extensions.Twin
 import Extensions.TwoHelpers
 import Extensions.Valuations
 import Extensions.Windows
+import Extensions.AllocationSum
+import Extensions.FlowTransport
+import Extensions.Orientation
+import Extensions.RootFlow
+import Extensions.TreeAllocation
+import Extensions.TreeCounts
+import Extensions.TreeOrientation
+import Extensions.InstrumentRefinement
+import Extensions.PurificationTransport
+import Extensions.ChannelBoundary
+import Extensions.ChannelPolytope
+import Extensions.SchmidtRepresentation
+import Extensions.PositiveFloor
+import Extensions.TreeExchange
+import Extensions.NonleafPacking
+import Extensions.SchmidtEntropy

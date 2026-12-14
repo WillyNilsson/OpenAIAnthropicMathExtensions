@@ -1,0 +1,73 @@
+# Contributing research
+
+Read [AGENTS.md](AGENTS.md) first. The aim is to improve the strongest existing results, their proof coverage and reproducibility. New paper count is not a success measure.
+
+## 1. Start a bounded task
+
+- [ ] Read the [shared research overview](docs/RESEARCH_RADAR.md), current paper, claim registry, review record and [formalization queue](docs/FORMALIZATION.md). Check related workstreams for a reusable construction, known failure or active overlapping question.
+- [ ] Run `python3 tools/coordination.py preflight --fetch`; inspect current remote commits and active work.
+- [ ] Choose a distinct question or missing proof step and reserve it in `research/tasks/`. Describe the files you expect to edit and a checkable finish condition.
+- [ ] Work in an isolated branch/check-out using `<role>/YYYY-MM-DD-<topic>`. Reuse the existing paper key and namespace family.
+- [ ] If the task overlaps another branch, make a handoff or choose a disjoint step. Do not silently duplicate it.
+
+Example reservation (creates a local task record and starting research summary; it does not push a branch):
+
+```sh
+python3 tools/coordination.py new-task \
+  --id 2026-12-14-graph-measurement \
+  --branch formalize/2026-12-14-graph-measurement \
+  --owner 'ChatGPT: helper formalization' \
+  --paper graph --claim star-factor \
+  --path Extensions/HelperMeasurement.lean \
+  --purpose 'Connect the finite ensemble construction to an actual helper measurement.' \
+  --acceptance 'Compile completeness, branch states and normalization; audit the exact theorem types.'
+```
+
+Reservations are not a global lock. A record becomes visible to other threads after it is shared through a branch/PR or a direct handoff. The preflight reports remote records when available and warns about conflicting active scopes. It does not choose an owner or merge work automatically.
+
+## 2. Establish what the result says
+
+- [ ] Write the exact claim and all hypotheses, including endpoints, zero support and degenerate cases.
+- [ ] Identify the closest primary literature and the precise addition. State whether novelty is unresolved, an extension or a rediscovery.
+- [ ] Check the most plausible counterexamples and compare independent computations where useful.
+- [ ] Match each manuscript theorem to the registry, its fully qualified Lean statement or the remaining written argument.
+- [ ] For quantum results, identify the allowed operations, the physical state, success versus fidelity and finite versus asymptotic claims separately.
+
+For an additional paper, use the admission template in `templates/paper-admission.json`. Existing papers are grandfathered, not retrospectively certified. A new paper requires a distinct question and a reason the result should not be integrated into an existing manuscript.
+
+## 3. Formalize and validate
+
+Use the real definitions in this project. A hypothesis stating the intended conclusion, an unconnected scalar surrogate, or a numerical test does not close a mathematical gap.
+
+```sh
+python3 tools/coordination.py check
+python3 -m unittest discover -s tests -v
+python3 -I -S -B verify.py
+bash tools/lean-ci.sh
+python3 tools/diagnostics.py
+python3 tools/evidence.py --update
+python3 tools/coordination.py dashboard --write
+python3 tools/coordination.py dashboard --check
+python3 tools/papers.py
+bash tools/pdf-ci.sh
+```
+
+For the PR history check, also run `python3 tools/coordination.py check --base <full-base-commit>`. A plain `check` validates the current snapshot; it cannot detect a changed historical record without a base. The PR workflow supplies the actual base commit automatically.
+
+Run the relevant expensive gates after the source has stabilized. Check the printed theorem types and generated PDF pages. Update the published working artifacts with `python3 tools/papers.py --publish` only after the clean evidence and fresh PDFs exist. This changes the working edition; previously submitted editions remain immutable.
+
+The fast coordination gate checks identities, ownership records, missing work plans, publication-history changes and obvious prohibited proof placeholders. The existing kernel audit remains the authoritative axiom check. Neither tool automatically establishes that prose and theorem statements mean the same thing.
+
+## 4. Prepare the reviewable result
+
+- [ ] Fetch again and compare the current remote base/head. Preserve concurrent changes.
+- [ ] Describe the problem, exact changes, mathematical scope, evidence and unresolved objections in the PR.
+- [ ] Include a before/after statement for any corrected claim and identify affected published versions.
+- [ ] Keep source changes separate from generated artifacts where practical. Do not merge unrelated research.
+- [ ] Credit the systems that performed the work and Willy Nilsson for direction/orchestration.
+- [ ] Update the task's `research/briefs/` summary: result in at most 180 words, evidence category, reusable method, limits, next question and exact source links. Label proposed cross-project connections as hypotheses unless established. Regenerate the shared overview.
+- [ ] Mark the task ready or completed with a real handoff and evidence. Do not label a queued build as passed.
+
+## 5. Publish a scientific edition
+
+Use [the release checklist](docs/RELEASE_CHECKLIST.md). Check the manuscript, exact commit and venue metadata as one edition. A new source commit is not automatically a new scientific edition. A publication record is added only after the venue or public repository confirms the edition exists.
