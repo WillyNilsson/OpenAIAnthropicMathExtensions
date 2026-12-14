@@ -634,6 +634,37 @@ def laguerre_checks():
             check((upper[1]+2*upper[2])**2<2*lower[2]*sum(lower))
     print("Laguerre: 432 exact integrals; rank-three optical zeros real at s=1 and nonreal at s=1/10.")
 
+def deterministic_witness():
+    """Lower, not upper, bound on the best deterministic fidelity.
+
+    k=2, eta=2, lambda=1. The five-ring mixture is used for right
+    marginal correction, not the fixed-ceiling success witness.
+    """
+    from math import isqrt
+    t = [Q(x,10**6) for x in (157083,941451,2534567,5305502,11762134)]
+    p = [Q(x,10**8) for x in (51841584,37404505,10044553,698448,3379)]
+    total = sum(p)
+    s = 10**20
+    a = isqrt(5*s*s)
+    check(a*a<5*s*s<(a+1)**2)
+    b = [Q(5*s-a-i,10*s) for i in [1,0]]
+    v = [Q(0)]*55
+    for radius,mass in zip(t,p):
+        u = Q(1)
+        # Odd Taylor degree 99 gives a global lower bound on exp(-radius).
+        for j in range(99,0,-1):
+            u = 1-u*radius/j
+        check(u>0)
+        factor = u*mass
+        for j in range(len(v)):
+            v[j] += factor*min(1-y+y*(j-radius)**2/radius for y in b)
+            factor *= radius/(j+1)
+    affinity = sum(Q(isqrt((s*s*x.numerator)//(x.denominator*2**(j+1))),s)
+                   for j,x in enumerate(v))
+    fidelity = Q(3*s+a,8*s)*affinity**2/total
+    check(0<sum(v)<=total and fidelity>Q(6544617,10**7))
+    print("Deterministic k=2: 55 photon terms on five corrected rings certify fidelity above 0.6544617.")
+
 def main():
     check_characters()
     check_cartan()
@@ -646,6 +677,7 @@ def main():
     certificate_k2()
     probe_ordered_splits()
     laguerre_checks()
+    deterministic_witness()
 
 
 if __name__ == '__main__':

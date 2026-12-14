@@ -92,7 +92,7 @@
 Blind compression at the entropy boundary\par}
 \vspace{5pt}
 {\sffamily\large\color{secondary}\raggedright
-Quantum messages, prior entanglement and shared randomness\par}
+Hidden phases, assisted communication and the cost of recovery\par}
 \vspace{13pt}
 {\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
 {\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and computation\par}
@@ -100,21 +100,22 @@ Quantum messages, prior entanglement and shared randomness\par}
 {\color{rulegray}\hrule}
 \begin{abstract}
 A blind encoder receives a register correlated with an
-inaccessible reference. How many bits below the asymptotic
-rate can it operate before the joint fidelity collapses?
-For an observed classical letter with a quantum reference,
-we find three scales. When one conditional reference
-support is contained in another, the width is
-$\sqrt n\llg n$, with a limiting fidelity determined by
-a quadratic minimization over the allowed changes. For
-incomparable supports the width is $\sqrt n$ at positive
-information variance. At zero variance a discrete law
-appears on the scale $\llg n$. We treat quantum messages,
-prior entanglement and shared randomness. A fourth-power
-bound on a matrix of transition amplitudes separates the
-two communication costs. We also obtain a bound for
-general mixed-state ensembles with free classical data
-using an earlier overlap inequality.
+inaccessible reference. For independent repetitions and
+unlimited prior entanglement we give a one-copy test for the
+width of the global fidelity transition. After exact source
+reduction, a linear map preserving the joint support beyond the
+block scalars permits savings of order
+$\sqrt n\llg n$ bits, with a quadratic law. Otherwise
+positive information variance gives a squared normal limit
+on the $\sqrt n$ scale, and flat information gives discrete
+steps on the $\llg n$ scale away from integer transitions.
+Two families of pure states have identical average density
+and are unitarily equivalent on every list of fewer than
+$d$ labels. At one common budget their optimal fidelities
+tend to one and zero. On a chain we derive the loss in storage fidelity
+from the optimal error of detecting a small phase.
+We also give a connected counterexample to any such
+prediction from the comparison experiment alone.
 \end{abstract}
 
 \section{An example with two commuting mixed states}\label{intro}
@@ -151,10 +152,32 @@ This question concerns the approach to a rate boundary.
 Kuroiwa \cite[Section VI]{kuroiwa} proves exponential
 decay at fixed rates strictly outside a blind compression
 region and asks what happens for rates approaching the
-boundary. We address specific source classes and resource
-constraints. The classical-register proofs are independent
-of that paper's overlap lemma. Section~\ref{free} uses it
-explicitly for a different bound.
+boundary. Our sharpest general answer uses unlimited
+prior entanglement. We also obtain bounds with all
+resources counted separately. Section~\ref{free} uses
+the overlap lemma of that paper. The sharp assisted
+curves in Section~\ref{qref} use a separate comparison.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Main question & Result & Page\\
+\midrule
+What sets the scale for any joint source? &
+  Theorems~\ref{assistedlaw}--\ref{hardlaw} & \pageref{assistedlaw}\\
+Can every small list hide a fidelity gap? &
+  Theorem~\ref{chaintheorem} & \pageref{chaintheorem}\\
+How small a phase change matters? &
+  Theorem~\ref{angletheorem} & \pageref{angletheorem}\\
+Which experiments determine the phase? &
+  Theorem~\ref{rootlaw} & \pageref{rootlaw}\\
+When does detection predict storage? &
+  Corollary~\ref{transfer} & \pageref{transfer}\\
+Why can the prediction fail? &
+  Theorem~\ref{forklaw} & \pageref{forklaw}\\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \section{Model and statements}\label{model}
 
@@ -1695,6 +1718,2379 @@ $\epsilon\downarrow0$ and use monotonicity at smaller
 deficits. This proves Theorem~\ref{sixcurve}.
 \end{proof}
 
+\section{A support test for an arbitrary quantum reference}\label{qref}
+
+We now address the assisted boundary for a fixed arbitrary
+bipartite density $\omega$ on $A\otimes R$. Only $A$ is
+encoded, and $R$ is inaccessible. The source and target
+are both $\omega^{\otimes n}$. The criterion is squared
+fidelity on this joint state. This includes the mixed
+ensembles above, and also a source entangled with the
+reference. We permit unlimited prior entanglement
+unless otherwise stated. The relevant resource is
+\[
+                        D=JM^2 .
+\]
+This need not be the dimension of an actual message.
+One can communicate $D$ classical values by dense coding
+with the prior resource. The converse allows arbitrary
+quantum encoders and decoders.
+
+\paragraph{Exact reduction.}
+For background see \cite{ki,kw}. Apply an informationally
+complete measurement to $R$ \emph{to specify an ensemble}
+on $A$, using effects whose real span is the Hermitian
+matrices. No such measurement is part of the protocol.
+A channel preserves $\omega$ exactly if and only if it
+preserves the resulting ensemble: one direction follows
+by tracing against the effects, and the other by their
+spanning property. Use Koashi--Imoto reduction on this
+ensemble, restricting to the support of the average.
+The decomposition of the joint density follows by the
+same linear reconstruction. Removing the fixed redundant
+states and restoring them by the classical block labels
+give channels inverse on the source. Thus the optimal
+fidelities on the two models coincide by applying these
+channels before encoding and after decoding in either
+direction.
+
+Continue to write $\omega$ for the reduced joint state,
+$A=\bigoplus_c Q_c$ for its signal space and $P_c$
+for the signal block projections. Both $\omega$ and
+its signal marginal $\tau=\bigoplus_c s_c\tau_c>0$
+are block diagonal. We use the exact nondisturbance
+property of the canonical reduction \cite{ki}: every
+Kraus operator of every channel preserving this reduced
+joint state belongs to
+$\mathcal Z=\spn\{P_c\}$. In the isometry formulation
+of that theorem the isometry acts as identity on each
+nonredundant quantum space with an environment vector
+depending on its block. Taking environment matrix
+elements gives the stated property. Equivalently one
+can reattach the redundant states and then compress
+the resulting preserving operation back to the
+nonredundant blocks.
+
+Use the norm $\|X\|_\tau^2=\tr \tau X^*X$ for signal
+matrices in this section and set
+\begin{equation}\label{Wform}
+  W(X)=\dist_\tau(X,\mathcal Z)^2
+    =\tr\tau X^*X-\sum_c s_c|\tr\tau_c X_{cc}|^2 .
+\end{equation}
+Always tensor signal operators by identity on $R$ when
+they act on $\omega$. Let $P$ denote the support of
+$\omega$ on the joint space. A matrix $X$ is
+\emph{support preserving} when
+\begin{equation}\label{supportcond}
+                    (\Id-P)(X\otimes\Id_R)P=0 .
+\end{equation}
+Every block scalar is support preserving. The test
+is whether any other matrix is. This is a linear
+system on a single copy. Because $P$ is block diagonal,
+each ordered block pair of a solution is a solution.
+The question is therefore equivalent to the existence
+of a nonzero support-preserving $X$ centered in the
+sense $\tr\tau_c X_{cc}=0$ at every $c$.
+
+The assisted information of one eigenbasis index is
+the real variable
+\[
+  Z=-\llg(s_c\lambda_{i\mid c}^2)
+  \quad\text{with probability }s_c\lambda_{i\mid c},
+       \qquad R_*=\E Z=H_{\rm c}+2Q,\quad V_*=\Var Z .
+\]
+Write $F_n^*$ for the optimum and
+$m=(nR_*-\llg D)_+$. The trivial case after reduction
+of a one-dimensional signal has $F_n^*=1$ and is
+excluded below.
+
+\subsection{The coefficient when a nontrivial change is possible}
+
+Suppose there is a support-preserving matrix outside
+$\mathcal Z$. Use lists of centered support-preserving
+matrices $L_j$ each from one ordered pair of blocks,
+and any Hermitian block-diagonal matrix $H$, subject to
+\[
+              B=\sum_j L_j^*L_j,\qquad \tr\tau B=1 .
+\]
+Their first-order change of the joint state is
+\begin{equation}\label{direction}
+      D_\omega=\sum_j L_j\omega L_j^*
+                    -\tfrac12(B\omega+\omega B)-\mathrm i[H,\omega].
+\end{equation}
+The matrices $L_j$ are the jump operators of a completely
+positive evolution. In the $\omega$ eigenbasis solve
+\[
+         (\omega A_0+A_0\omega)/2=D_\omega,\qquad
+                   (\Id-P)A_0(\Id-P)=0 .
+\]
+This is possible since the kernel-to-kernel part of
+$D_\omega$ is zero by \eqref{supportcond}. We allow
+the off-diagonal entries between the support and kernel.
+Define
+\begin{equation}\label{Gamma}
+            \Gamma=\min_{\{L_j\},H}\tr\omega A_0^2 .
+\end{equation}
+This is a finite-dimensional convex quadratic
+minimization. On a basis of allowed jumps for each
+block pair their sums of products are parametrized by
+a positive semidefinite coefficient matrix. Conversely
+factor any such coefficient matrix to obtain a list.
+Trace normalization bounds these positive matrices by
+faithfulness of $\tau$. The Hamiltonian variables can
+be eliminated by least squares on a finite-dimensional
+linear space. Thus the minimum exists.
+
+\begin{theorem}[Assisted boundary with a support-preserving change]\label{assistedlaw}
+If \eqref{supportcond} has a solution outside $\mathcal Z$,
+then $\Gamma>0$. For $m/(\sqrt n\llg n)\to b$ finite,
+\[
+                          F_n^*\longrightarrow e^{-\Gamma b^2} .
+\]
+When $m=o(n)$ and $\liminf m/(\sqrt n\llg n)>0$,
+\begin{equation}\label{fullrate}
+       -\ln F_n^*\sim \Gamma n a^2/4,\qquad
+                            nh(a)=m,\quad a<1/2 .
+\end{equation}
+For $m/(\sqrt n\llg n)\to\infty$ the fidelity vanishes.
+\end{theorem}
+
+For a classical signal in Section~\ref{model},
+block pairs off the diagonal are scalar jumps. Their
+condition is exactly support inclusion. The probability
+mass $p_y|L_{zy}|^2$ yields the flow used in \eqref{cost},
+so $\Gamma=I$. By contrast, two distinct nonorthogonal
+pure qubit signals can also admit such a change:
+the operator taking the two vectors as eigenvectors
+with opposite eigenvalues need not be normal. Requiring
+a common reducing subspace would lose this case.
+
+\begin{theorem}[Assisted boundary without a support-preserving change]\label{hardlaw}
+Suppose \eqref{supportcond} has only block-scalar
+solutions.
+\begin{enumerate}
+\item If $V_*>0$ and $(\llg D-nR_*)/\sqrt n\to x$
+in the extended real line, $F_n^*\to\Phi(x/\sqrt{V_*})^2$.
+For $\sqrt n\ll m\ll n$ we have
+$-\ln F_n^*\sim m^2/(nV_*)$.
+\item If $V_*=0$ define
+\[
+      \eta=\max_{\substack{X\perp_\tau\mathcal Z\\\|X\|_\tau=1}}
+                                \tr P X\omega X^* <1 .
+\]
+For $(nR_*-\llg D)/\llg n\to b>0$ finite and
+nonintegral, $F_n^*\to\eta^{\lceil b\rceil}$.
+If $0<\eta<1$, $\llg n\ll m\ll n$ then
+$-\ln F_n^*\sim(-\ln\eta)n a$ with $nh(a)=m$.
+If $\eta=0$ the exact optimum for every $n$ is
+$\min(1,D\,2^{-nR_*})$.
+\end{enumerate}
+\end{theorem}
+
+In both parts one can transmit exactly above the
+necessary full support size. In the flat case this
+size in classical equivalents equals $2^{nR_*}$.
+We do not give a universal interpolation through the
+integer offsets for positive $\eta$. Neither theorem
+uses \eqref{overlap}. They concern unlimited prior
+entanglement; the earlier multi-resource bounds still
+apply in their stated regimes.
+
+\subsection{The converse from a single quadratic comparison}\label{qtilt}
+
+We prove the upper bound on fidelity in
+Theorem~\ref{assistedlaw}. We first verify that the
+minimum \eqref{Gamma} cannot be zero. For any admissible
+choice, form the channel
+\begin{equation}\label{qchannel}
+ \mathcal T_t(X)=e^{-\mathrm itH}
+     \left[\sqrt{\Id-tB}\,X\sqrt{\Id-tB}
+                          +t\sum_j L_j X L_j^*\right] e^{\mathrm itH},
+ \qquad 0<t<1/\|B\|_{\op}.
+\end{equation}
+Its derivative at zero is the generator $\mathcal G$
+in \eqref{direction}. If $D_\omega=0$, the channels
+$e^{s\mathcal G}=\lim_{r\to\infty}\mathcal T_{s/r}^r$
+would preserve the joint source for every $s>0$.
+Apply them to the first half of the purification
+$\ket{\sqrt\tau}$. With $\Pi=\Pi(0)$ from
+Section~\ref{import}, the result must be supported
+on $\Pi$ by exact nondisturbance. Yet the derivative at
+$s=0$ of its mass on $\Id-\Pi$ equals
+$\sum_j\|L_j\|_\tau^2=1$. Indeed the terms from
+multiplication on just one side vanish in this test
+and all $L_j\sqrt\tau$ are orthogonal to the block
+purifications by centering. This proves $\Gamma>0$.
+
+Fix a minimizer. The symmetric derivative norm is
+quadratic in the tangent, with differential
+$2\tr A_0\,\delta D_\omega$ since the Sylvester map is
+self-adjoint on its range. Stationarity in $H$ gives
+\[
+     C_0=\tr_R A_0\omega=\tr_R\omega A_0=\tr_R D_\omega .
+\]
+Indeed the difference is block diagonal, and its
+pairing with every block Hamiltonian vanishes.
+In particular $C_0$ is Hermitian and traceless. For
+$l\ge0$ put $A_l=A_0+l(\Id-P)$. This replaces neither
+$C_0$ nor $\tr\omega A_l^2=\Gamma$. Define
+\[
+         M_l(X)=\tr A_l X\omega X^*-\tr C_0 X^*X .
+\]
+
+\begin{lemma}[One-copy inequality]\label{onematrix}
+For every $0<\epsilon<\Gamma$ some finite $l$ satisfies
+\[
+                   M_l(X)\ge(\Gamma-\epsilon)W(X)
+                     \qquad\text{for all complex }X .
+\]
+If $P=\Id$, one may take $l=\epsilon=0$.
+\end{lemma}
+
+\begin{proof}
+Both forms split as sums over ordered block pairs.
+For a centered support-preserving $X$ on one pair with
+$\|X\|_\tau=1$ the first variation toward the single
+jump $X$ with zero Hamiltonian yields
+\[
+      \tr A_0\left[X\omega X^*-\tfrac12\{X^*X,\omega\}\right]
+                   \ge\tr A_0 D_\omega=\Gamma .
+\]
+The left side equals $M_0(X)$. Here $\{U,V\}=UV+VU$.
+Polarization against each $P_c$ gives zero cross
+term for $M_l$ by the two expressions for $C_0$.
+Each $P_c$ is itself null. Thus the comparison with
+$\Gamma W$ holds on every support-preserving matrix.
+
+On the unit sphere of $\mathcal Z^{\perp_\tau}$ the
+difference $M_l-M_0=l\|(\Id-P)X\sqrt\omega\|_{\hs}^2$
+is a growing penalty vanishing precisely on the required
+subspace. If the asserted inequality failed along
+$l\to\infty$, a converging subsequence of violating unit
+vectors would have a support-preserving limit with
+$M_0\le\Gamma-\epsilon$. This is impossible.
+\end{proof}
+
+Set $\Gamma_c=\tr P_c\omega A_l^2$, so
+$\sum_c\Gamma_c=\Gamma$. For small positive $u$ use
+the following perturbed average in place of the one
+from Section~\ref{import}:
+\begin{equation}\label{pertavg}
+ \tau(u)=\tau-u C_0+
+          \tfrac12 u^2\bigoplus_c(\Gamma_c-\Gamma s_c)\tau_c .
+\end{equation}
+It is positive definite with trace one. Form
+$R_u(X)=\tr \tau(u) X^*X$, let $W_u$ be its squared
+distance to $\mathcal Z$ as in \eqref{Wform}, and put
+$\mathcal L_u(X)=\tr e^{-u A_l} X\omega X^*$. Then
+\begin{align}
+  \mathcal L_u(X)&\le
+   \big(1+\tfrac12\Gamma u^2+O_l(u^{5/2})\big)
+           \big[R_u(X)-(1-v_u)W_u(X)\big],\label{opcompare}\\
+       v_u&=1-(\Gamma-\epsilon)u+O_l(u^{3/2}).\notag
+\end{align}
+Here the remainders can be chosen uniformly over $X$,
+with signs giving an upper bound and $0<v_u<1$.
+To see this, subtract $(1+\Gamma u^2/2)R_u$
+from $\mathcal L_u$. The linear term is $-u M_l$.
+On $\mathcal Z$ the quadratic term vanishes by
+\eqref{pertavg}, separately on each block. With the
+orthogonal decomposition $X=Z+Y$ in the original norm,
+the remaining quadratic terms are bounded in magnitude
+by a constant times
+$u^2(\|Y\|_\tau^2+\|Y\|_\tau\|Z\|_\tau)$.
+The mixed term is at most a constant times
+$u^{3/2}\|Y\|_\tau^2+u^{5/2}\|Z\|_\tau^2$. The
+cubic remainder is $O_l(u^3)\|X\|_\tau^2$.
+Use Lemma~\ref{onematrix} and
+$W_u=(1+O(u))W$, the latter by taking infima in
+the equivalent norms. This proves \eqref{opcompare}.
+
+For any density matrices $\rho,\sigma$ and invertible
+positive $T$,
+\[
+                 F(\rho,\sigma)\le
+                      (\tr\rho T)(\tr\sigma T^{-1})
+\]
+by factoring $\sqrt\rho\sqrt\sigma$ and applying
+Schatten Cauchy--Schwarz. Choose $T=(e^{u A_l})^{\otimes n}$.
+The first factor is
+$(1+\Gamma u^2/2+O_l(u^3))^n$ since $\tr\omega A_l=0$.
+The second is the sum, over channel Kraus operators,
+of the tensor powers of the positive quadratic form
+$\mathcal L_u$ evaluated on those operators. This identity
+holds first on product matrices and their polarized
+cross terms and then by linearity. In the coordinates
+$X\sqrt{\tau(u)}$, $W_u$ is the squared projection
+onto $\Id-\Pi(u)$. Tensoring \eqref{opcompare} yields
+\begin{equation}\label{qoverlap}
+  F_n\le \exp\big(n\Gamma u^2+O_l(nu^{5/2})\big)
+    \tr\!\left[\Omega_u
+      \big(\Pi(u)+v_u(\Id-\Pi(u))\big)^{\otimes n}\right].
+\end{equation}
+Here $\Omega_u$ is defined as in Section~\ref{import}
+using \eqref{pertavg}. The second register in this test
+is an auxiliary purification register, distinct from
+the physical reference $R$.
+
+Take the regime in \eqref{fullrate}, fix $0<\delta<1/4$
+and put
+\[
+    r=\lfloor(1-3\delta)na\rfloor,\qquad
+                      u=(\Gamma-\epsilon)r/(2\Gamma n) .
+\]
+Use the proof of the second bound in
+\eqref{generalbound} with $z=\delta m$ and $k=r$.
+It requires only positivity of the perturbed blocks,
+their entropy change $O(u)$ and \eqref{assistant}.
+Consequently the trace in \eqref{qoverlap} is at most
+\[
+  2e^{-c\delta^2 m^2/n}
+  +2\binom nr\,2^{-m+\delta m+O(nu+r)}
+  + v_u^r .
+\]
+Since $na=o(m)$ and
+$\llg\binom nr\le(1-3\delta+o(1))m$ by
+\eqref{volscale}, both error terms are negligible
+relative to $e^{-Cna^2}$ for every fixed $C$. Thus
+\[
+    \ln F_n\le -\frac{(\Gamma-\epsilon)^2}{4\Gamma}
+                         \frac{r^2}{n}+o(na^2).
+\]
+Here $na^2$ is bounded below. Let $\delta$ and
+$\epsilon$ decrease to zero, in that order with $l$
+fixed for each $\epsilon$. This is the desired
+converse.
+
+\subsection{Simulation on a purification}\label{placement}
+
+We give the needed version of convex splitting
+\cite{adjj}. The proof records where the assistance
+enters. Let $\mu$ be the marginal of an auxiliary
+reference $R'$ purified by the sender's input. Let
+$\xi$ on $R'B'$ be a target density with $\xi_{R'}=\mu$.
+Use a full-rank density $\sigma$ on $B'$. Inverses
+on the reference always use its support.
+
+\begin{lemma}[Placement of one output]\label{place}
+Suppose $W'\ge0$ satisfies
+\[
+  \|W'-\xi\|_1\le e,\qquad
+                   W'\le L\,\mu\otimes\sigma .
+\]
+With unlimited prior entanglement and $D$ classical
+values the sender and receiver can produce a state on
+$R'B'$ within trace norm
+\[
+           2\left(2e+\sqrt{L(1+e)/D}\right)^{1/2}
+\]
+of $\xi$, leaving $R'$ untouched.
+\end{lemma}
+
+\begin{proof}
+Place $\xi$ uniformly at one of $D$ positions sharing
+$R'$, with $\sigma$ in all unused positions. Denote the
+mixture by $\overline\xi$ and the independent product by
+$\Lambda=\mu\otimes\sigma^{\otimes D}$. For the centered
+matrix $Y=W'-W'_{R'}\otimes\sigma$, two different placements
+are orthogonal in the inner product
+$\tr U^*\Lambda^{-1}V$: tracing over a position occupied
+by only one centered term gives zero. At one position
+the squared norm is
+\[
+ \tr W'(\mu\otimes\sigma)^{-1}W'
+       -\tr W'_{R'}\mu^{-1}W'_{R'}
+                   \le L\tr W'\le L(1+e).
+\]
+The bound follows by whitening the order inequality
+and squaring the resulting positive matrix. The trace
+norm is bounded by the weighted norm by Cauchy--Schwarz
+and $\tr\Lambda=1$. Replacing $\xi$ by $W'$ and its
+marginal by $W'_{R'}$ costs at most $2e$ in total.
+Hence $\|\overline\xi-\Lambda\|_1\le
+2e+\sqrt{L(1+e)/D}$.
+
+Initially the sender holds a purification of $\Lambda$,
+using $D$ shared purifications of $\sigma$. Choose a
+purification of $\overline\xi$ with the position as
+an orthogonal register at the sender. Uhlmann's theorem
+and the trace distance--fidelity inequalities allow a
+local isometry, adding ancillas as needed, within the
+stated trace norm of this purification. Communicate the
+position and retain its output. For the ideal purification
+this gives $\xi$, proving the claim by contractivity.
+\end{proof}
+
+All uses below take $\mu=(\tau^{\mathsf T})^{\otimes n}$
+and work on the canonical purification. Every extension
+of this signal marginal, in particular $\omega^{\otimes n}$,
+is obtained by a channel on $R'$ alone. To see it, purify
+that extension and use the Schmidt decomposition across
+the signal cut, then discard the extra purifying space.
+The simulation error therefore also holds for the
+physical source. The potentially very large prior
+dimension of this protocol is not charged in
+Theorems~\ref{assistedlaw} and~\ref{hardlaw}.
+
+\subsection{Matching the quadratic coefficient}\label{qach}
+
+Apply \eqref{qchannel} after pinching the signal blocks.
+The pinching leaves $\omega$ unchanged. Denote the
+output of the one-copy joint source by $\omega(t)$.
+We claim that
+\begin{equation}\label{rankdef}
+              \rF(\omega,\omega(t))
+                  =1-t^2\Gamma/8+O(t^3).
+\end{equation}
+The actual leakage into the kernel must be included
+here. Put $G=-B/2-\mathrm iH$ and
+$g=\tr(\Id-P)G\omega G^*$. The mass of $\omega(t)$
+outside $P$ is $t^2g+O(t^3)$. The jump terms contribute
+only $O(t^3)$ to this mass by \eqref{supportcond},
+while the remaining Kraus operator is
+$\Id+tG+O(t^2)$. Write
+$P\omega(t)P=\omega+tPD_\omega P+t^2D_2+O(t^3)$,
+so $\tr D_2=-g$.
+
+On $P$ solve $U(t)\omega U(t)=P\omega(t)P$ for the
+positive $U(t)=P+tU_1+t^2U_2+O(t^3)$. It is analytic
+there by the positive square-root formula.
+Then $U_1=PA_0P/2$ and
+$2\tr\omega U_2=-g-\tr\omega U_1^2$.
+Since $\rF=\tr\omega U(t)$ and
+$(\Id-P)A_0P=2(\Id-P)GP$ by \eqref{direction}, we have
+$\Gamma=\tr\omega(PA_0P)^2+4g$. This proves
+\eqref{rankdef}, including for singular joint states.
+
+Let $\xi_t$ be the output on one canonical purification
+of $\tau$, with reference written first, and let $\sigma_t$
+be its new signal marginal. At $t=0$ the joint density
+is the mixture of the orthogonal block purifications
+with weights $s_c$. As $t\downarrow0$ the large
+eigenvalues are $s_c+O(t)$ in some order, and all
+remaining eigenvalues are $O(t)$ with sum
+\begin{equation}\label{smallmass}
+                               t+O(t^2).
+\end{equation}
+For the sum, differentiate the trace on the spectral
+subspace continuing the zero eigenvalues. The derivative
+of its projection has only off-diagonal blocks against
+the original subspace, so contributes zero. The remaining
+term is the derivative of mass outside $\Pi$ computed
+above, still one after pinching since each jump starts
+in a single block. Analyticity of the cluster projection
+follows by integrating the resolvent around zero across
+a fixed gap. Also $\sigma_t=\tau+O(t)$ is full rank.
+
+Take $t=(1+\epsilon)a$ in the regime of
+\eqref{fullrate}, for fixed $0<\epsilon<1$. In
+$\xi_t^{\otimes n}$ keep eigenstrings of surprisal at least
+\[
+                       nH_{\rm c}+(1+\epsilon/2)m .
+\]
+The discarded mass is
+$e^{-\Omega_\epsilon(na)}+e^{-\Omega_\epsilon(m^2/n)}$.
+Indeed with the first tail probability the number of
+small eigenvalues can fall below $(1+3\epsilon/4)na$,
+by \eqref{smallmass} and the binomial bound. Otherwise
+these contribute at least
+$(1+3\epsilon/4)na(\llg(1/t)-O(1))$ bits, which is
+$(1+3\epsilon/4+o(1))m$. Count the large-eigenvalue
+surprisal as zero at a small index. This bounded variable
+has mean $H_{\rm c}+O(t)$, so its sum falls below
+$nH_{\rm c}-\epsilon m/8$ with at most the second tail
+probability.
+
+Also cut both marginal spectra to surprisal at most
+$n S(\tau)+\epsilon m/8$ each, where $S(\tau)=H_{\rm c}+Q$.
+Since $S(\sigma_t)=S(\tau)+O(t)$ and $nt=o(m)$, these
+cuts also have error probabilities
+$e^{-\Omega_\epsilon(m^2/n)}$. Apply their tensor
+projection on both sides of the retained joint matrix
+to obtain $W'$. The joint spectral cut need not commute
+with the marginal cuts. The trace norm error has the
+same displayed orders up to constants in the exponents
+by projecting a purification of the original state
+and using contractivity on the earlier difference.
+The joint cut bounds the largest eigenvalue, and each
+marginal cut gives a lower eigenvalue bound on its range.
+Thus
+\[
+  W'\le 2^{\,2n S(\tau)-n H_{\rm c}-(1+\epsilon/4)m}
+              \mu\otimes\sigma_t^{\otimes n}
+     =D\,2^{-\epsilon m/4}\mu\otimes\sigma_t^{\otimes n}.
+\]
+Apply Lemma~\ref{place} with $\xi=\xi_t^{\otimes n}$.
+The error remains negligible compared to $e^{-Cna^2}$
+for every fixed $C$, since $na,m^2/n,m$ all dominate
+$na^2$ by unbounded factors. The same holds for the
+change of root fidelity, bounded by the square root
+of trace norm error. By \eqref{rankdef} this achieves
+$-\ln F_n\le(1+o(1))\Gamma nt^2/4$.
+Let $\epsilon\downarrow0$.
+
+For $m\sim b\sqrt n\llg n$ with $b>0$, $a\sim2b/\sqrt n$.
+Smaller deficits and the vanishing limit for unbounded
+normalized deficit follow by comparison with fixed
+$b>0$ and monotonicity of the optimum in $D$.
+Indeed with unlimited entanglement the message can
+be converted both ways between the stated resources
+and $D$ classical values by dense coding and teleportation.
+This completes the proof of Theorem~\ref{assistedlaw}.
+
+\subsection{When the only changes are block scalars}\label{qnormal}
+
+Suppose now that \eqref{supportcond} has no other
+solutions. Define $\eta$ as in Theorem~\ref{hardlaw}
+even when $V_*>0$. It is strictly less than one by
+compactness, because
+\[
+  \tr PX\omega X^*=\|X\|_\tau^2-
+                               \|(\Id-P)X\sqrt\omega\|_{\hs}^2 .
+\]
+The subtracted form vanishes on $\mathcal Z$ with zero
+cross terms. Consequently
+\begin{equation}\label{qhard}
+   \tr PX\omega X^*\le \|X\|_\tau^2-(1-\eta)W(X).
+\end{equation}
+Tensoring this form incurs no prefactor. In particular
+the probability of passing the product support test is
+at most the right hand side of \eqref{qoverlap} with
+$u=0$, $v_0=\eta$ and prefactor one. Fidelity is bounded
+above by this probability since the target passes
+with certainty.
+
+We prove a simultaneous bound, temporarily allowing a
+finite prior dimension $E$ as in Section~\ref{model}.
+Use the one-letter information vector and threshold
+vector in bits
+\[
+  \begin{aligned}
+   \mathbf I(c,i)&=\left(
+       -\llg\lambda_{i\mid c},\
+       -\llg(s_c\lambda_{i\mid c}),\
+       -\llg(s_c\lambda_{i\mid c}^2)\right),\\
+   \mathbf T&=(\llg ME,\llg JME,\llg JM^2).
+  \end{aligned}
+\]
+Write $P_n(v)$ for the probability that in $n$ draws
+with probabilities $s_c\lambda_{i\mid c}$ all three
+information sums are at most their respective thresholds
+plus $v$. An unlimited resource drops the corresponding
+vacuous inequalities.
+
+\begin{proposition}[Simultaneous spectral cut]\label{qsim}
+There are positive constants $C,c$ depending only on
+the fixed reduced source such that for $n\ge2$,
+$1\le k\le n$ and $v\ge C k\llg(en/k)$,
+\begin{equation}\label{qsimineq}
+ P_n(-C\llg n)\ \le\ \sqrt{F_n^*}\
+   \le\sqrt{P_n(v)P_n(2v)}+C e^{-ck}.
+\end{equation}
+The lower bound works for every source. The upper
+bound assumes only block-scalar solutions and allows
+any amount of shared randomness.
+\end{proposition}
+
+\begin{proof}
+For the lower bound measure the classical block string
+$c$ and keep the eigenvectors in that block passing
+all three tests with slack $w=C\llg n$. Let $d_c$ be
+their number, and use $s_c$ here for the block string
+probability. Then
+\[
+  \max_c d_c\le ME\,2^{-w},\qquad
+  \sum_c d_c\le JME\,2^{-w},\qquad
+  \sum_c d_c^2\le JM^2\,2^{-w}.
+\]
+The first two inequalities count conditional and
+unconditional probabilities. For the third, each
+retained conditional eigenvalue is at least
+$(s_c JM^2 2^{-w})^{-1/2}$ and they sum to at most one.
+
+Group nonzero $d_c$ by $q=\lceil\llg d_c\rceil$.
+There are at most $1+n\lceil\llg\dim A\rceil$ groups.
+Within each group round the quantum dimensions up to
+$2^q$ and the label count to a power of two. This costs
+only a constant factor in each displayed bound. Use
+a prefix of $O(\llg n)$ bits in the larger of the
+classical and quantum message alphabets to transmit
+the group. If there are any retained vectors then
+$JM^2\ge 2^w$, so this is possible for $C$ large.
+Rounding down the available resources to powers of
+two, including division by the prefix size, still
+leaves all three inequalities of the construction in
+Theorem~\ref{mixed}, by the choice of slack. Use that
+construction within the group. One common supply
+of Bell pairs suffices, as its use can depend on the
+group and the receiver can first read the prefix.
+Use a default output on failure. The projected part
+contributes at least its input probability to root
+fidelity, by the projection overlap on a purification
+and block diagonality. This proves the lower bound.
+Unbounded resources may equivalently be taken finite
+and large enough that their tests never bind.
+
+For the converse let $N_j$ be Kraus operators of the
+round trip with ranks at most $ME$. For a row of
+operators $B=(B_j)$ write
+\[
+   \mathcal A(B)=\left\|\big[\sqrt{\omega_n} B_j
+                   \sqrt{\omega_n}\big]_j\right\|_1,\qquad
+                    \omega_n=\omega^{\otimes n} .
+\]
+The brackets are a horizontal concatenation, with
+identities on the inaccessible registers implicit.
+Multiplication by its adjoint shows
+$\mathcal A(N)=\sqrt{F_n}$. We use subadditivity
+of this norm and
+\begin{equation}\label{rowtest}
+  \mathcal A(B)^2
+    \le\sum_j \tr P^{\otimes n} B_j\omega_n B_j^* .
+\end{equation}
+Indeed insert $P^{\otimes n}$ to the right of the
+first square root and use Schatten Cauchy--Schwarz.
+
+Split off input columns that fail a test at $+v$,
+grouping by the first test failed. For each such
+group the right side of \eqref{rowtest} is bounded
+using the tensor power of \eqref{qhard}. In the
+weighted matrix coordinates the column restriction
+is just the corresponding reference projection $R_0$
+on $\Omega_0$, since it commutes with the marginal.
+Thus the bound is
+\[
+           \tr(P_{\le k} R_0\Omega_0 R_0)+\eta^{k+1}.
+\]
+The three estimates in Section~\ref{free}, now on
+the violating columns alone, bound the first term
+respectively by
+\[
+     C_2^{k/2}2^{-v/2},\qquad
+     \binom nk d_0^k\,2^{-v},\qquad
+     \binom nk 2^{-v+C_0 k}.
+\]
+For the first, the reference support in each block
+has all conditional eigenvalues at most $2^{-v}/(ME)$,
+so Lemma~\ref{moment} applies to the restricted
+rank-$ME$ matrices. For the second, each reference
+probability is at most $2^{-v}/(JME)$ and the list
+bound uses $C$ of \eqref{volumes} at most $JME$.
+For the third use \eqref{assistant} and the product
+bound for $q(c,i)$ on the restricted indices.
+Here $C_0$ in the exponent denotes a fixed real
+constant as in Section~\ref{free}. All three errors
+are exponentially small in $k$ for large enough
+slack constant.
+
+Among columns passing at $+v$, split off output rows
+failing at $+2v$. Every remaining entry in this
+discarded piece differs between row and column at
+more than $k$ sites, by the bounded one-letter
+information ranges and the choice of $v$. Since
+$\Pi$ uses only pairs of equal indices, its
+low-exception projection is zero. This costs at most
+$\eta^{(k+1)/2}$ in \eqref{rowtest} and \eqref{qhard}.
+
+Finally let $L$ be the row projection at $+2v$ and
+$U$ the column projection at $+v$. For the retained
+piece use
+\[
+   \mathcal A((L N_j U)_j)
+   \le\|\sqrt{\omega_n}L\|_{\hs}
+                          \|[N_j U\sqrt{\omega_n}]_j\|_{\hs}
+   =\sqrt{P_n(2v)P_n(v)}
+\]
+by trace preservation. Summing the norm bounds proves
+\eqref{qsimineq}.
+\end{proof}
+
+Consequently, when the three thresholds equal their
+means plus $\sqrt n$ times convergent offsets, the
+limit is the square of the lower-orthant probability
+for the centered normal vector with covariance
+$\operatorname{Cov}(\mathbf I)$. This assertion requires
+that the limiting event be a continuity set, for
+example if each active coordinate has positive
+variance. Use $k=\lceil n^{1/4}\rceil$ and the
+multivariate central limit theorem. The same holds
+when slack constraints are dropped, including with
+offsets tending to $+\infty$.
+
+With unlimited assistance only the third threshold
+remains. This proves the normal limit of
+Theorem~\ref{hardlaw}, including infinite offsets
+by monotonicity. For $\sqrt n\ll m\ll n$ use
+$k=\lceil m\sqrt{m/n}\rceil$ and $v=Ck\llg(en/k)$.
+Then $v=o(m)$ and $k\gg m^2/n$. The bounded-variable
+tilt used for \eqref{cdf} gives logarithm
+$-(1+o(1))m^2/(2nV_*)$ for all three probabilities
+in \eqref{qsimineq}. This proves the stated moderate
+decay with its factor of two.
+
+\subsection{Flat information and a discrete law}\label{qflat}
+
+Return to unlimited entanglement. If $V_*=0$ there
+is a positive integer $T$ such that
+\[
+  \tau_c=\Id_{Q_c}/d_c,\qquad
+  s_c=d_c^2/T,\qquad
+  T=\sum_c d_c^2=2^{R_*},\qquad d_c=\dim Q_c .
+\]
+Indeed $s_c\lambda_{i\mid c}^2$ must be constant.
+Here $d_c$ denotes a one-letter dimension. One may
+transmit exactly with $T^n$ classical values: measure
+the block string and teleport inside it, using a
+distinct supply of entanglement for each possible
+string if necessary. The number of pairs of string
+and Bell outcome is $T^n$.
+
+For $\eta=0$, \eqref{qhard} leaves only the projection
+$\Pi^{\otimes n}$. Its trace against $\Omega_0$ is at
+most $D/T^n$ by \eqref{assistant}. For $D<T^n$ use a
+uniform shared subset of $D$ of the classical values
+and transmit exactly if the pair belongs to that subset.
+Otherwise send one of the allowed values. The shared
+randomness can be generated from the prior entanglement.
+The average output contains $D/T^n$ times the target
+as a positive summand. Thus the bound is sharp.
+
+Suppose $0<\eta<1$. For any $0\le r<n$,
+\begin{equation}\label{flatupper}
+              F_n\le \eta^{r+1}+\binom nr D\,T^{-n+r}.
+\end{equation}
+This follows by splitting the tensor test
+\eqref{qhard} at $r$ exceptions and applying
+\eqref{assistant} on each set of $r$ exceptional
+positions as before, now with no spectral restriction.
+For a positive nonintegral $b$ as in
+Theorem~\ref{hardlaw} take $r=\lfloor b\rfloor$.
+For $\llg n\ll m\ll n$ use
+$r=\lfloor(1-\epsilon)na\rfloor$. The last term is
+then $2^{-\Omega_\epsilon(m)}$ by \eqref{volscale},
+and $m\gg na$. These are the two required upper bounds.
+
+\paragraph{Placing the exceptional factors.}
+Choose a centered unit matrix $X$ in the definition
+of $\eta$ supported on a single ordered block pair.
+This is possible since the two forms in
+\eqref{qhard} split over the pairs. The effect
+$X^*X$ therefore commutes with $\tau$. Write $\xi_0$
+for the one-copy canonical output after block pinching
+as above. Replace it on one exceptional site by the unit
+vector state $\xi_X$ of $X\sqrt\tau$, in the order
+$R'B'$ of Lemma~\ref{place}. Thus
+\[
+  \xi_0\text{ is supported on }\Pi,\qquad
+  \xi_X\text{ is supported on }\Id-\Pi .
+\]
+Let $W_k$ be the uniform average over $k$-subsets of
+the tensor product with $\xi_X$ on the subset and
+$\xi_0$ elsewhere. Put
+$\mu=(\tau^{\mathsf T})^{\otimes n}$,
+$\sigma=\tau^{\otimes n}$. Then for some $C_3\ge1$,
+\begin{equation}\label{flatdom}
+         W_k\le\frac{T^n C_3^k}{\binom nk}\,\mu\otimes\sigma .
+\end{equation}
+Indeed on a normalized block purification the independent
+product has eigenvalue $(d_c/T)^2=s_c/T$.
+Thus $\xi_0\le T(\tau^{\mathsf T}\otimes\tau)$,
+with domination restricted to $\Pi$. The same product
+commutes with $\Pi$ and is faithful. It dominates
+$\xi_X$ up to some fixed factor $TC_3$ on $\Id-\Pi$.
+The resulting product projections are pairwise orthogonal
+for distinct subsets. This gives the full binomial
+divisor in \eqref{flatdom}.
+
+\paragraph{Correcting the marginal.}
+The reference marginal of $W_k$ is $\mu$ times the
+uniform average of products over $k$ distinct sites of
+the commuting effects $(X^*X)^{\mathsf T}$ on those
+sites. It may differ from $\mu$. In a joint eigenbasis
+cut to the projection $U$ on which the average of all
+$n$ effects is at most $1+\delta$. The probability lost
+under $\mu$ is at most $e^{-c\delta^2 n}$ for
+$0<\delta<1$ by independence, boundedness and
+$\tr\tau X^*X=1$. Under $W_k$ it is at most
+$\|X\|_{\op}^{2k}$ times this bound. On $U$ the average
+product without replacement is at most
+\[
+                 \ell_k=(1+\delta)^k\,\frac{n^k}{(n)_k}
+\]
+by retaining only distinct tuples in the nonnegative
+sum with replacement. Here $(n)_k=n(n-1)\cdots(n-k+1)$.
+Define $Y=U W_k U/\ell_k$ and the density
+\[
+               \xi=Y+(\mu-Y_{R'})\otimes\sigma .
+\]
+The second term is positive and the reference marginal
+is exact. Since $U$ commutes with $\mu$, the bound
+\eqref{flatdom} for $\xi$ holds with one added to its
+scalar factor.
+
+Take $k=\lceil b\rceil$ and $\delta=n^{-1/4}$ for fixed
+$b$. Then $\ell_k\to1$ and the domination constant
+divided by $D$ tends to zero as
+$n^{b-k+o(1)}+1/D$. Lemma~\ref{place} with $W'=\xi$
+therefore allows simulation with $o(1)$ error.
+For growing deficits take
+$k=\lceil(1+\epsilon)na\rceil$ and small fixed
+$\delta>0$. Then $k\to\infty$, $k=o(m)$ and
+$\llg\binom nk=(1+\epsilon+o(1))m$ by
+\eqref{volscale}. The simulation costs
+$2^{-\Omega_\epsilon(m)}$ in trace error and
+$\ln\ell_k\le\delta k+O(k^2/n)$. In both cases the
+removal of $U$ when evaluating $Y$ costs at most
+$2\|X\|_{\op}^k e^{-c\delta^2 n/2}$ in trace norm
+by the purification estimate.
+
+\paragraph{Joint fidelity.}
+The channel from $R'$ to the physical reference sends
+the product terms of $W_k$ to the corresponding
+products with $\omega$ on ordinary sites and
+$X\omega X^*$ on exceptional ones. This holds since
+the pinching fixes $\omega$ and the reference channel
+commutes with applying signal matrices. Compressing
+onto $P^{\otimes n}$ leaves comparison to the target
+unchanged. The result is $\eta^k$ times the uniform
+$k$-subset replacement mixture with one-site replacement
+$\omega'=PX\omega X^*P/\eta$. The argument following
+\eqref{comparemix}, with $c_n=1$, lower bounds the
+squared fidelity of the normalized mixture by
+\[
+     \exp\left[-\left(\tr\omega'\omega^{-1}\omega'-1\right)
+                                                     k^2/n\right].
+\]
+The inverse uses the support of $\omega$. The positive
+filler in $\xi$ cannot hurt. Restoring the factor
+$\eta^k/\ell_k$ and accounting for the negligible
+projection and simulation errors gives limit inferior
+$\eta^k$ for fixed $k$. For growing $k$ it gives
+$-\ln F_n^*\le(-\ln\eta+\delta+o(1))k$.
+Let $\delta,\epsilon$ decrease to zero. This proves
+Theorem~\ref{hardlaw}.
+
+\subsection{How much prior entanglement is needed?}\label{qfinite}
+
+The placement construction may require a separate
+receiver system for each classical message. For the
+quadratic regime it can be replaced by a single split
+of the typical output space. We give the dimension
+estimate explicitly, using the decoupling method
+\cite{decouple,redistribute}. No shared random seed
+is needed for it.
+
+\begin{lemma}[Splitting the output]\label{splitout}
+Use the simulation setting of Lemma~\ref{place}.
+Suppose a positive matrix $W'$ of trace at most one
+approximates $\xi$ in trace norm within $e$. Its
+support lies in a product of an $r$-dimensional reference
+space and a signal space of dimension at most $q l$.
+There is a protocol sending $q$ quantum levels and
+using a maximally entangled prior of rank $l$, with
+output trace norm error at most
+\[
+           3e+2\left(3e+
+                    \sqrt{\frac{rl}{q}\tr (W')^2}\right)^{1/2}
+\]
+for $e<1/2$.
+\end{lemma}
+
+\begin{proof}
+Normalize $W'$ to $Z$ and embed its output in $LQ$
+with dimensions $l,q$. Let $\pi_L=\Id_L/l$. Apply a
+Haar unitary $U$ on $LQ$, and write $Z^U$ for the
+result. Then
+\begin{equation}\label{haarsplit}
+ \E_U\left\|\tr_Q Z^U-Z_{R'}\otimes\pi_L\right\|_{\hs}^2
+                             \le q^{-1}\tr Z^2 .
+\end{equation}
+For $lq>1$, conjugate the swap on the two $L$ copies
+tensored with identity on the $Q$ copies by two copies
+of $U$. Its average is $\alpha\Id+\beta\,\mathrm{Swap}_{LQ}$
+by the two-copy unitary commutant. The trace and the
+trace against the full swap give
+\[
+        \alpha=\frac{l(q^2-1)}{l^2q^2-1}\le\frac1l,
+    \qquad
+        \beta=\frac{q(l^2-1)}{l^2q^2-1}\le\frac1q .
+\]
+Contract with two copies of $Z$ and the reference
+swap, then subtract $\tr Z_{R'}^2/l$. This proves
+\eqref{haarsplit}; the one-dimensional case is immediate.
+
+Equivalently apply the same bound to the unnormalized
+$W'$. By the trace norm inequality on dimension $rl$,
+there is a deterministic $U$ whose unnormalized
+deviation is at most $\sqrt{(rl/q)\tr (W')^2}$ in
+trace norm. Changing the marginal of $W'$ to $\mu$
+costs at most $e$, and normalizing the output costs
+at most $e$. The desired purification of $Z^U$ thus
+has marginal on $R'L$ within
+$2e+\sqrt{(rl/q)\tr(W')^2}$ of $\mu\otimes\pi_L$.
+Initially the receiver holds $L$ and the sender purifies
+that product. Apply the local isometry given by Uhlmann's
+theorem, send $Q$, undo $U$ at the receiver and undo
+the embedding by a channel. Returning from $Z$ to
+$\xi$ costs at most $2e$. The slightly looser displayed
+bound follows.
+\end{proof}
+
+\begin{corollary}[Finite entanglement on the assisted face]\label{finiteface}
+Under the hypotheses of Theorem~\ref{assistedlaw}
+in the regime \eqref{fullrate}, its sharp result holds
+also for finite $E$ provided
+\begin{equation}\label{MEsufficient}
+                      \llg(ME)-n S(\tau)\gg n a .
+\end{equation}
+At $m\sim b\sqrt n\llg n$ with $b>0$, this requires
+only a surplus over $nS(\tau)$ growing faster than
+$\sqrt n$. The same condition at this scale suffices
+for Theorem~\ref{angletheorem}.
+\end{corollary}
+
+\begin{proof}
+Use the same joint eigenvalue cut as in
+Section~\ref{qach}. Replace each marginal slack there
+by $z$ with
+$na\ll z\ll m$ and $z+4\le\llg(ME)-nS(\tau)$,
+possible by \eqref{MEsufficient}. The marginal errors
+are now $e^{-\Omega(z^2/n)}$, still negligible on
+the fidelity scale. Denote the retained matrix by
+$W'$. Each of its two support dimensions is bounded by
+$B'=2^{nS(\tau)+z}$. The purity satisfies
+\[
+       \tr(W')^2\le\|W'\|_{\op}
+               \le 2^{-n H_{\rm c}-(1+\epsilon/2)m}.
+\]
+Take $q_0=\lfloor\sqrt J\rfloor$, $q=M q_0$ and
+$l=\lceil B'/q\rceil$. A $q$-dimensional quantum
+message can be sent by sending its $M$ factor directly
+and teleporting the $q_0$ factor with $q_0^2\le J$
+classical values. Here $q\le B'$ since
+$2\llg q\le 2nS(\tau)-nH_{\rm c}-m$. Thus
+$l q_0\le 2B'/M\le E$. In Lemma~\ref{splitout},
+\[
+    \frac{rl}{q}\tr(W')^2
+      \le\frac{8(B')^2}{JM^2}\,
+                 2^{-n H_{\rm c}-(1+\epsilon/2)m}
+                =8\cdot 2^{\,2z-\epsilon m/2}.
+\]
+This proves the same fidelity bound as before. In
+Theorem~\ref{angletheorem} the joint spectral margin
+is a fixed positive multiple of $\sqrt n\llg n$ and
+$H_{\rm c}=0$. Take $\sqrt n\ll z\ll\sqrt n\llg n$
+under the stated prior condition. The identical
+estimate applies with the margin there. Only finite
+$y$ needs this construction.
+\end{proof}
+
+\paragraph{A converse with finite resources.}
+The estimates \eqref{qc} and \eqref{mixedct} of
+Theorem~\ref{mixed} also hold for the arbitrary
+bipartite source of Section~\ref{qref}. In fact we
+have an alternative proof of the required overlap
+estimate. If an allowed change exists, take
+$\epsilon=\Gamma/2$ in \eqref{qoverlap} so that
+$v_u\le e^{-c u}$ for all sufficiently small $u$.
+Otherwise \eqref{qhard} gives the same estimate with
+the unperturbed marginal and $\eta\le e^{-c u}$.
+The proofs of both dimension bounds in
+Section~\ref{free} apply directly, because only
+the spectral bounds, entropy shift and overlap
+estimate were used. This second route avoids assuming
+the imported Lemma 5.
+
+In particular when $H_{\rm c}=0$, $J=1$, and the
+positive saving $nQ-\llg M$ is of order $\sqrt n\llg n$,
+a shortfall
+$nQ-\llg M-\llg E\gg\sqrt n$ forces fidelity to zero
+even with shared classical information. By contrast
+a surplus $\llg E-(nQ-\llg M)\gg\sqrt n$ attains the
+assisted curve when a change exists. To leading order
+one ebit of available maximally entangled resource
+per qubit saved suffices, and fewer by a fixed
+fraction cannot suffice. This statement concerns a
+fixed source. It leaves the inner window of order
+$\sqrt n$ open.
+
+\subsection{An extension to antipodal qubits}\label{antipodal}
+
+There is an additional application to the constraint
+with free classical messages. The following extension
+of the six-state example and its proof strategy were
+suggested by GPT-6.3 Astra in a separate reading.
+
+\begin{corollary}[Antipodal qubit sources]\label{antipodalresult}
+Let a finite ensemble consist of the pairs
+\[
+  \rho_{j,\pm}=(\Id\pm r_j\cdot\vec\sigma)/2,\qquad
+                  p_{j,\pm}=p_j/2 ,
+\]
+where $\vec\sigma$ is the Pauli triple, $|r_j|<1$,
+$p_j>0$, and two nonzero vectors are nonparallel.
+Both limiting curves and both moderate decay laws
+of Theorem~\ref{sixcurve} hold with $\Delta^2/V$
+replaced by $\Gamma$ from \eqref{Gamma}. For computing
+$\Gamma$ it suffices to take the jump term
+\[
+      \mathcal J_U(\rho)=\sum_{a,b=1}^3 U_{ab}
+                                 \sigma_a\rho\sigma_b,\qquad
+           U=U^{\mathsf T}\ge0\text{ real},\qquad \tr U=1 .
+\]
+In particular $B=\Id$ for this choice.
+\end{corollary}
+
+\begin{proof}
+The average is $\Id/2$. Two noncommuting states rule
+out a classical decomposition and a redundant qubit.
+The joint state with classical reference is faithful.
+All centered jump operators are complex linear
+combinations of the Pauli matrices, so the general
+covariance is Hermitian positive of trace one.
+Applying the antiunitary spin flip (complex conjugation
+followed by $\sigma_y$) interchanges the members of
+each pair and sends each Pauli matrix to its negative.
+It preserves the cost under conjugating the covariance
+and transforming $H$ to the negative of its spin flip.
+Average the two choices by convexity. This gives
+a real minimizer and $B=\Id$ by Pauli anticommutation.
+The mean tangent is zero, since
+$\mathcal J_U(\Id)=\Id$. Thus in \eqref{pertavg}
+the perturbation vanishes.
+
+The assisted curve follows from
+Theorem~\ref{assistedlaw}. For the free-classical
+converse apply \eqref{qoverlap} at $l=\epsilon=0$.
+Here $\Pi$ projects onto the normalized identity,
+and each nonidentity Pauli counts as one exception.
+The hypercontractive inequality used in
+Theorem~\ref{sixcurve} gives, with $m=(n-\llg K)_+$,
+\[
+   \ln F_n\le n\Gamma u^2+O(nu^{5/2})
+             -m(\ln2)(\Gamma u/2+O(u^{3/2})).
+\]
+Choose $u=m(\ln2)/(4n)$.
+
+To attain the bound diagonalize
+$U=\sum_j w_j a_j a_j^{\mathsf T}$ with orthonormal
+real unit vectors $a_j$. Use the diagonal filters of
+Theorem~\ref{sixcurve} in independently sampled axes
+$a_j$ of probabilities $w_j$. For each chosen local
+axis average over the two sign choices interchanging
+its eigenvectors. For either the retained or the
+untruncated seed this makes the mean squared diagonal
+entries uniform, hence the channel is trace preserving.
+In this basis the seed has only identity and diagonal
+Pauli factors in its expansion. The sign average kills
+every cross term between distinct strings. Thus the
+same Parseval estimate controls truncation for each
+choice of axes. Append the unitary $e^{-\mathrm ipH}$
+on each site, where $p$ is the one-site error probability
+in Theorem~\ref{sixcurve}. The untruncated averaged
+channel is now
+\[
+            \rho\longmapsto
+     e^{-\mathrm ipH}\big[(1-p)\rho+p\,\mathcal J_U(\rho)\big]
+                                                      e^{\mathrm ipH}.
+\]
+It has squared-fidelity exponent $\Gamma p^2/4+O(p^3)$
+by \eqref{rankdef}, proving the free-classical claim.
+
+If desired the assisted construction here also uses
+receiving dimension at most $2^nM$. Teleport in
+the rotated Pauli basis of the $a_j$, orienting the
+eigenbasis to be a rotation. In the covering proof
+use independent errors with probabilities $p w_j$
+on the three letters and append the same unitary.
+The number of nonzero errors remains binomial and
+each nonzero probability is at most $p$, which leaves
+the leading covering estimate unchanged. Zero weight
+letters are never used as errors. This proves the
+corollary.
+\end{proof}
+
+At the pure endpoint of the six-state ensemble the
+support criterion changes. The six projective lines
+permit only a scalar endomorphism. The one-letter
+retention on a centered matrix $X=\sum a_j\sigma_j$
+is $\sum_j|a_j|^2/3$, whereas its squared weighted
+norm is $\sum_j|a_j|^2$. Hence $\eta=1/3$ and the
+assisted curve of Theorem~\ref{hardlaw} is a staircase.
+This comparison holds with fixed source parameters
+at each endpoint.
+
+\section{How many labels determine the compression law?}\label{chain}
+
+We now use the support test to compare two quantum
+experiments. An experiment here provides a state for
+each preparation label. We ask whether inspecting small
+lists of labels determines what it costs to compress
+a long independent sequence. Every list can include
+arbitrarily many repetitions. The priors and even the
+entire average density will be public.
+
+There are two distinct uses of the same families.
+For \emph{comparison}, an observer can call for labels
+but lacks a common calibrated basis. For \emph{compression},
+the code knows the ensemble and its basis but does
+not receive the labels. We connect a property of the
+former experiment to a fidelity separation in the latter.
+We do not require a compressor to infer its own code
+from the comparisons.
+
+\subsection{Two notions of connectedness}
+
+Consider pure signals $v_a\in\C^d$ spanning the space,
+with positive label probabilities and a classical
+reference retaining the labels. Assume their graph
+of nonzero pairwise overlaps is connected. Then there
+is a single nonredundant quantum block. In fact a
+preserving isometry sends each $v_a$ to $v_a\otimes e_a$
+for a unit environment vector $e_a$. Taking inner
+products forces the $e_a$ to agree on every edge and
+therefore everywhere. Every preserving channel is
+the identity on the span.
+
+A \emph{circuit} of the vector family is a minimal
+linearly dependent sublist of distinct labels. Join
+two labels when they share a circuit, retaining isolated
+vertices. This second graph describes connectivity in
+the represented matroid. It can be disconnected even
+when the nonorthogonality graph is connected.
+
+\begin{proposition}[Circuit criterion]\label{matroid}
+A nontrivial support-preserving change exists if and
+only if the circuit graph is disconnected. In dimension
+$d\ge2$ the existence of such a change is decided by
+ordered traces of products of at most $d$ signal
+projectors.
+\end{proposition}
+
+\begin{proof}
+For these signals \eqref{supportcond} says exactly
+$X v_a=\lambda_a v_a$. A circuit has a unique relation
+up to a scalar with every coefficient nonzero. Applying
+$X$ forces the eigenvalues on this circuit to be equal.
+Conversely all relations are generated by circuit
+relations: select a circuit in the support of a
+nonzero relation, subtract a multiple to eliminate
+one entry and induct on the support size. Hence
+eigenvalues constant on circuit components extend
+to a well-defined linear map. It is scalar exactly
+when those values all agree.
+
+Independence of at most $d$ vectors is tested by their
+Gram determinant. Its permutation expansion uses only
+products along cycles, which are the ordered traces
+of the rank-one projectors. Every set of size $d+1$
+is dependent, so even the circuits of size $d+1$ can
+be recognized from tests on $d$ or fewer labels.
+There are no larger circuits.
+\end{proof}
+
+The use of cycles to characterize projective families
+is established in \cite{cw,obg}. Here the question
+is narrower than determining the whole family up to
+unitary equivalence. The two graphs distinguish the
+exact memory requirement of a pure list from the
+possibility of a change at the assisted entropy boundary.
+
+For example, consider the two equally likely vectors
+$(\sqrt{1-p},\pm\sqrt p)$ with $0<p<1/2$. They are
+independent and nonorthogonal. The only possible
+centered jump direction up to a scalar is
+\[
+           L=\begin{pmatrix}
+                    0&\sqrt{(1-p)/p}\\
+                    \sqrt{p/(1-p)}&0
+              \end{pmatrix}.
+\]
+It has eigenvalues $\pm1$ on the two vectors and
+$\tr\tau L^*L=1$. The minimum over $H$ is attained
+at zero: conjugating all entries changes $H$ to
+$-\overline H$ and interchanging the labels by
+$\diag(1,-1)$ changes $L$ only by sign. Average these
+symmetries using convexity. The cost is then
+$\tr\tau(L^*L-\Id)^2=(1-2p)^2/[p(1-p)]$, by
+\eqref{rankdef} or the off-support derivative of
+each projector. A third distinct ray in this plane
+forces the operator to be scalar, however small the
+positive prior of that ray.
+
+\subsection{Two possible phases on a chain}\label{family}
+
+Let $d\ge3$ and write $e_0,\dots,e_{d-1}$ for
+orthonormal modes. The $d+1$ preparation labels are
+the $d-1$ bonds of a chain and two ways to join its ends:
+\begin{equation}\label{chainstates}
+    v_j=(e_j-e_{j+1})/\sqrt2\quad(0\le j<d-1),
+          \qquad v_\pm=(e_0\pm z e_{d-1})/\sqrt2 ,
+            \quad z\in\{1,\mathrm i\}.
+\end{equation}
+Use probability $1/[2(d-1)]$ on each bond and $1/4$
+on each end label. The average density is the same
+operator for both values of $z$:
+\begin{equation}\label{sameoperator}
+        \tau=\frac{\ket{e_0}\bra{e_0}+\ket{e_{d-1}}\bra{e_{d-1}}}4+
+            \frac{1}{2(d-1)}\sum_{j=0}^{d-2}\ket{v_j}\bra{v_j}.
+\end{equation}
+
+\begin{theorem}[Agreement on every smaller list]\label{chaintheorem}
+For the two families \eqref{chainstates} the following
+statements hold.
+\begin{enumerate}
+\item Every choice of at most $d-1$ distinct labels is
+related between the families by a single diagonal
+unitary, even with unlimited repetitions on that list.
+All ordered product traces through length $d-1$ agree.
+If $e_j$ is one excitation at site $j$ among $d$ qubits,
+the equivalence is by a product of local unitaries.
+All corresponding pure states have identical Schmidt
+spectra across every cut.
+\item At exactly $d$ labels the ordered product tests
+separate the two families. Both require quantum dimension
+$d$ for exact recovery with free classical data. Their
+assisted first-order costs and information variances
+agree. Yet for fixed $d$ the sharp scale below
+$2n S(\tau)$ is $\sqrt n\llg n$ for $z=1$ and
+$\sqrt n$ for $z=\mathrm i$.
+\item There is also a simultaneous growing-size
+separation. Let $d\to\infty$ and $n\ge d^6$.
+With unlimited entanglement and the identical
+classical message capacity
+\begin{equation}\label{chainbudget}
+              D=\left\lfloor
+                     2^{\,2n S(\tau)-\sqrt{nd}}
+                 \right\rfloor ,
+\end{equation}
+the optimal squared fidelity tends to one for $z=1$
+and to zero for $z=\mathrm i$.
+\end{enumerate}
+\end{theorem}
+
+Taking $d=\lfloor n^{1/6}\rfloor$ makes the saving
+asymptotic to $n^{7/12}$ bits. No fixed-source
+asymptotic is applied to a changing dimension in this
+claim. The assistance used for the high fidelity can
+be very large.
+
+\begin{proof}[Proof of the first two parts]
+If a list omits a bond, apply phase $\mathrm i$ to
+all modes to its right. This preserves the chosen
+bond projectors and changes the two end projectors
+as required. If it contains only bonds there is
+nothing to do. Each mode phase is a one-qubit phase
+in the single-excitation realization. In contrast,
+with $P_a=\ket{v_a}\bra{v_a}$ the trace
+\[
+           \tr(P_0 P_1\cdots P_{d-2} P_+)
+                            =(-1)^{d-1}z\,2^{-d}
+\]
+depends on the phase. This proves sharpness of the
+length in Proposition~\ref{matroid}. In particular
+all smaller comparisons also agree after a common
+unknown frame is averaged with Haar law at every site.
+The unitary realizing equality can depend on the list.
+
+The nonorthogonality graph is connected, and the span
+is all of $\C^d$. Thus exact recovery requires all
+$d$ levels by the isometry argument and the Kraus
+rank bound. The common density \eqref{sameoperator}
+is faithful and nonflat. Its two endpoint contributions
+also imply eigenvalues bounded below by $1/4$ on a
+two-dimensional variational subspace, so the bit
+budget is positive for large $n$. The only linear
+relation up to scaling is
+\begin{equation}\label{onlyrelation}
+ \sum_{j=0}^{d-2} v_j
+     =\tfrac12(1-\overline z)v_+
+                   +\tfrac12(1+\overline z)v_- .
+\end{equation}
+For $z=1$ the plus label is outside the circuit.
+For $z=\mathrm i$ the circuit contains every label.
+Proposition~\ref{matroid} and
+Theorems~\ref{assistedlaw} and~\ref{hardlaw} give
+the fixed-size assertions.
+\end{proof}
+
+\subsection{Uniform bounds for the chain}\label{qgrowth}
+
+We prove the third part of Theorem~\ref{chaintheorem}.
+All constants below are independent of $d,n$. Put
+$m_0=\sqrt{nd}$. The one-site surprisal of $\tau$ is
+bounded by $C\llg d$. Indeed for any coordinate vector
+$x$, writing $x_i$ as $x_0$ plus successive differences
+gives
+\[
+  \|x\|^2\le 2d |x_0|^2+2d^2\sum_{j=0}^{d-2}|x_j-x_{j+1}|^2
+                      \le C d^3\langle x,\tau x\rangle .
+\]
+Thus a marginal surprisal cut at distance $m_0/8$ from
+its mean costs at most $2e^{-c d/\ln^2 d}$ in probability.
+
+\paragraph{The phase $\mathrm i$.}
+We show
+\begin{equation}\label{chaingap}
+                     1-\eta\ge c/d^3 .
+\end{equation}
+For a signal matrix $X$ write
+$X v_a=\lambda_a v_a+r_a$ with $r_a\perp v_a$.
+Here $a$ runs over all labels including the two ends.
+Put $\delta=\sum_a p_a\|r_a\|^2$. The support test
+loses exactly $\delta$. Apply $X$ to \eqref{onlyrelation}.
+By Cauchy--Schwarz the residual vector obtained by
+using just the $\lambda_a v_a$ terms has norm at most
+$\sum_a\|r_a\|\le C d\sqrt\delta$. Its interior
+coordinates are successive differences of the bond
+eigenvalue estimates divided by $\sqrt2$. Telescoping
+and Cauchy--Schwarz show that all bond estimates differ
+from $\lambda_0$ by at most $C d^{3/2}\sqrt\delta$.
+In the two endpoint coordinates subtract the common
+relation times $\lambda_0$. The two remaining end
+vectors are orthogonal with coefficients in the
+relation of modulus $1/\sqrt2$. Hence their two
+estimates obey the same bound. It follows that
+$W(X)\le\|X-\lambda_0\Id\|_\tau^2\le C d^3\delta$,
+which proves \eqref{chaingap}.
+
+Take $k=\lceil d^{13/4}\rceil$. Use \eqref{qhard}
+and the cut of \eqref{assistant} at third information
+sum at least $2nS(\tau)-m_0/4$. The probability
+estimate above gives
+\[
+   F_n\le \eta^{k+1}+4e^{-c d/\ln^2d}
+       +2\binom nk\,2^{-3m_0/4+C k\llg d}.
+\]
+Here each omitted site in the product bound costs
+at most $C\llg d$ bits by the eigenvalue estimate.
+The first term vanishes by \eqref{chaingap}, and
+$k\llg n=o(\sqrt{nd})$ uniformly for $n\ge d^6$.
+This proves vanishing fidelity.
+
+\paragraph{The phase $1$.}
+The jump must be chosen so that an entire long chain
+can tolerate it. Write $a$ for the column of all ones
+and $h=e_0+e_{d-1}$. Then $J_0=h a^*/2$ is the
+oblique projection onto $v_+$ along all the other
+signals. Put $p=1/4$, $c_0=1/[p(1-p)]$ and
+\[
+  L=\sqrt{c_0}(J_0-p\Id),\qquad B=L^*L,\qquad
+  E_0=L^2 .
+\]
+The action of $L$ on the signals gives
+$\tr\tau L=0$ and $\tr\tau B=1$. Both $E_0$ and
+$L$ preserve all their lines. We will choose $H$
+so that $Y=B+2\mathrm iH-E_0$ acts very weakly on
+average. The required Hermitian part is
+\begin{equation}\label{Ypart}
+ Y+Y^*=c_0\big[aa^*-(ah^*+ha^*)/2\big].
+\end{equation}
+This follows by expanding $2B-E_0-E_0^*$ using
+$J_0^2=J_0$.
+
+Let $f_j=\min(j,d-1-j)$. Set the two endpoint columns
+of $Y$ to zero. On interior columns put
+\[
+     Y_{ij}=\begin{cases}
+              c_0/2,& i=0\text{ or }d-1,\\
+              c_0 f_j/(f_i+f_j),&0<i<d-1 .
+             \end{cases}
+\]
+Equation \eqref{Ypart} holds entrywise, so $H$ exists
+and is Hermitian. All entries of $Y,B,E_0$ are bounded
+by absolute constants, giving $\|H\|_{\op}+\|B\|_{\op}
+=O(d)$. Moreover
+\begin{equation}\label{energychain}
+   \sum_a p_a\|Yv_a\|^2\le C\frac{\ln d}{d}.
+\end{equation}
+Here $a$ again denotes a label. The endpoint vectors
+are killed. For the bonds, sum the squared differences
+of adjacent columns. The two endpoint rows cost
+$O(1)$ in total. In an interior row the difference in
+absolute value is at most
+$c_0/(f_i+\min(f_j,f_{j+1}))$, including the two
+boundary steps. Each distance occurs a bounded number
+of times. Summing the squares costs at most
+$C\sum_{r=1}^d\sum_{s=0}^d (r+s)^{-2}=O(\ln d)$.
+The bond probabilities now give \eqref{energychain}.
+
+Choose
+\[
+      t=\frac{8\sqrt{d/n}}{\llg n},\qquad
+   K_0=e^{-\mathrm itH}\sqrt{\Id-tB},\qquad K_1=\sqrt t L .
+\]
+These are trace-preserving Kraus operators as a pair.
+The unitary is used only on the first branch. Uniformly
+as $td\to0$,
+\[
+   K_0=\Id-\tfrac12 t(Y+E_0)+O_{\op}(t^2 d^2).
+\]
+Since $K_1$ and $E_0$ preserve the rays, the average
+probability of leaving the prepared ray is bounded by
+\[
+                    C(t^2 \ln d/d+t^4 d^4) .
+\]
+It is the sum of squared perpendicular components of
+the two Kraus outputs, averaged over the labels.
+The product of this bound with $n$ tends to zero
+since $d^6\le n$. For a pure target the ray success
+is the squared fidelity. The averaged root fidelity
+is at least the averaged success, so the joint
+$n$-letter fidelity tends to one. In particular the
+product output marginal approaches $\tau^{\otimes n}$
+in trace norm.
+
+It remains to show that this high-fidelity channel
+can actually be simulated at the smaller message size.
+The output on a one-site canonical purification has
+the nonzero spectrum of the two-vector Gram matrix
+of $K_j\sqrt\tau$. Its diagonal is $1-t,t$ and the
+off-diagonal has modulus at most $Ct^{3/2}d$ by
+centering and $\|K_0-\Id\|_{\op}=O(td)$. Thus the
+smaller eigenvalue is $t(1+o(1))$. In the product
+retain strings with at least $2nt/3$ small eigenvalues.
+The discarded mass vanishes by binomial concentration,
+and the retained surprisal is at least
+\[
+   (2nt/3)\llg(1/(2t))\ \ge\ 2m_0
+\]
+for all sufficiently large $d$, since
+$\llg(1/(2t))\ge (5/12)\llg n-O(1)$.
+Project both margins using the original $\tau$ spectra
+and upper cut $nS(\tau)+m_0/8$. The marginal bounds
+and trace norm closeness above make the additional
+cost $o(1)$. As in Section~\ref{qach}, the retained
+joint matrix is dominated by the independent product
+of the original marginals times
+$2^{2nS(\tau)-7m_0/4}$. Relative to \eqref{chainbudget}
+this factor tends to zero exponentially in $m_0$.
+Lemma~\ref{place} gives a physical protocol with
+$o(1)$ error. This proves the claimed separation.
+\hfill$\square$
+
+\paragraph{One common finite supply for both families.}
+The same separation holds when sending a quantum
+register with
+\[
+        M=\left\lfloor 2^{\,n S(\tau)-m_0/2}\right\rfloor,
+     \qquad J=1,\qquad
+                  \llg E\le m_0/2+o(m_0)
+\]
+for a suitable prior of finite rank. To see this,
+repeat the marginal cuts with $z=\sqrt n\, d^{1/4}$
+in place of $m_0/8$. The omitted probability still
+vanishes, since $z/(\sqrt n\llg d)\to\infty$.
+Both support dimensions are bounded by
+$B'=2^{n S(\tau)+z}$ and $\tr(W')^2\le2^{-2m_0}$
+for the retained joint matrix. In Lemma~\ref{splitout}
+use $q=M$ and $l=\lceil B'/M\rceil$. Then
+$\llg l\le m_0/2+z+2$ and
+$(rl/q)\tr(W')^2\le8\cdot 2^{-m_0+2z}$.
+The converse for the other phase allowed even
+unlimited assistance. Thus the growing example
+can use a sublinear number of preshared entangled
+qubit pairs. We have not proved optimality of the
+prior dimension uniformly in $d$.
+
+\subsection{How many preparations reveal which family was used?}\label{qread}
+
+The first distinguishing ordered trace is exponentially
+small in $d$. It might therefore seem that recognizing
+the two possible compression laws from experimental
+data requires exponentially many preparations.
+We can give a tight polynomial answer even for noisy
+comparisons. The physical noise in this subsection
+is in the observation procedure. The two compression
+laws refer to the original pure sources.
+
+Use the single-excitation qubit realization of
+\eqref{chainstates}. In each preparation a requested
+classical label is supplied as its quantum state.
+Apply the same unknown local rotations throughout
+the experiment and independent local depolarization
+with retention $0<\lambda\le1$ at every qubit,
+$X\mapsto\lambda X+(1-\lambda)\tr(X)\Id/2$.
+The unknown rotations are independent Haar for the
+average converse. The upper construction works for
+every fixed choice of rotations. A request may be
+chosen adaptively, with any quantum memory between
+requests, but no coherent superposition of labels
+is supplied. The two hypotheses have equal priors.
+
+\begin{theorem}[Labels and repetitions]\label{chainread}
+Under this access model the first possible distinction
+occurs at $d$ distinct labels. For any fixed success
+target strictly between $1/2$ and one the required
+number of preparations is $\Theta_{\lambda,\mathrm{target}}(d^2)$.
+The upper bound uses only $d$ labels and individual
+Pauli measurements.
+\end{theorem}
+
+\begin{proof}
+Any fixed transcript of requests and decisions using
+fewer distinct labels has the same averaged probability
+in both families. The change of local frames in
+Theorem~\ref{chaintheorem} is a Haar-measure-preserving
+change of variables for that transcript. Equivalently
+the joint averaged inputs for every such sequence agree,
+and each adaptive branch is a common linear operation
+on those inputs. At $d$ labels the ordered trace is
+invariant under common conjugation and is the expectation
+of a cyclic permutation with the appropriate orientation
+\cite{obg}. Its real or imaginary part separates the
+two averaged input states. Product depolarization
+commutes with frame averaging and is invertible as a
+linear map at $\lambda>0$, so the distinction survives.
+
+For the quantitative lower bound couple the Haar frames
+by additional mode phases $-\pi j/[2(d-1)]$ under
+$z=\mathrm i$. Both end projectors then agree exactly.
+Each bond has root overlap
+$\cos(\pi/[4(d-1)])$ with its counterpart, also a
+lower bound after depolarization. With the coupled
+frame as a common auxiliary variable, each new
+classical request reduces the existing root fidelity
+by at most this factor in the multiplicative sense.
+Indeed after choosing the label the state is block
+diagonal in it, and each summand of the root fidelity
+is multiplied by the corresponding overlap. Other
+common processing can only increase fidelity. This
+argument also follows by conditioning on each coupled
+frame and averaging by joint concavity. Thus after
+$N$ requests the trace distance is at most
+\[
+           \sqrt{1-\cos^{2N}(\pi/[4(d-1)])}.
+\]
+This gives the lower bound even for a collective test.
+
+For the upper bound orient the bonds from $j$ to $j+1$
+and the plus edge from $d-1$ to $0$. In the local
+rotated bases each selected pair has the ideal form
+$(\ket{10}+u_e\ket{01})/\sqrt2$ up to a global phase.
+The product of these coefficients is
+$(-1)^{d-1}\overline z$. Rephasing the excited
+ket at each site preserves that product.
+
+Use $k=\lceil A d\rceil$ extra preparations per
+vertex of any one of these $d$ labels missing that
+vertex, in order to estimate the local ground-state
+ray. Such a label exists even at $d=3$. The qubit
+there is a rotated depolarized ground state. Use
+independent uniform Pauli settings and normalize the
+estimated Bloch direction. The expected squared sine
+error $e_j^2$ of the ground-state ray is at most
+$C_\lambda/k$. Indeed three times the signed observed
+coordinate vector divided by $\lambda$ has the true
+unit Bloch vector as its expectation and bounded second
+moment. Nearest-unit-vector projection at most doubles
+the distance to that true vector. Choose any orthogonal
+excited ket to complete the estimated basis.
+
+Condition now on those basis estimates. Choose phases
+of the true local kets so each matches its estimated
+counterpart with nonnegative real overlap. In these
+true bases the coefficients still have the same
+product. In the estimated bases write $m_e$ for twice
+the ideal matrix element with row $01$ and column $10$.
+Then for an edge from $i$ to $j$,
+\[
+       |m_e|\le1,\qquad
+       |m_e-u_e|\le C(e_i^2+e_j^2).
+\]
+In each one-excitation amplitude the matching term
+has factor $\sqrt{1-e_i^2}\sqrt{1-e_j^2}$ and the
+swapped term has modulus $e_i e_j$. These estimates
+give the claim by expansion. Hence the expected
+absolute error in the product of the $m_e$ is bounded
+by $C_\lambda d/k$.
+
+Use $k$ new independent preparations per edge to
+estimate $m_e$. Twice this off-diagonal matrix element
+is a linear combination of four equatorial Pauli
+correlations, each attenuated by $\lambda^2$.
+Independent product measurements in the estimated
+bases therefore give conditionally independent unbiased
+estimates $\widehat m_e$ with complex mean square
+error at most $C_\lambda/k$. Expanding the second
+moment of the product gives
+\[
+   \E\left[\left|\prod_e\widehat m_e-\prod_e m_e\right|^2
+               \ \middle|\ \text{basis estimates}\right]
+                  \le(1+C_\lambda/k)^d-1 .
+\]
+This uses $|m_e|\le1$ on every unperturbed factor.
+Choose the closer of the two predicted products,
+which have distance $\sqrt2$. The error can be made
+arbitrarily small by choosing $A$ large, by Markov's
+inequality for the basis error and the last bound
+for the statistical error. At most $2dk$ preparations
+are used.
+\end{proof}
+
+The phase on the closing edge has now been related
+to three resources for the same pair of families.
+Exact invisibility is governed by the number of
+distinct labels. Stable inference also requires
+repetitions. The payoff in the compression problem
+is a separation of the two optimal fidelities at
+one identical budget. The implication uses the
+circuit relation \eqref{onlyrelation} and the
+particular channel in Section~\ref{qgrowth}. It
+does not identify the cost of learning a generic
+phase with the cost of storing the resulting source.
+
+\subsection{How small a phase change matters?}\label{qangle}
+
+Keep $d$ fixed and let $z=e^{\mathrm i\phi}$ approach
+one. The average density \eqref{sameoperator} still
+does not change. At every sufficiently small nonzero
+\emph{fixed} angle the circuit contains all labels.
+The next result describes what happens when the
+angle shrinks with the block length.
+
+\begin{theorem}[A shrinking phase at the entropy boundary]\label{angletheorem}
+Let $\Gamma_d$ be \eqref{Gamma} for the chain at $z=1$
+and put
+\[
+                        \kappa_d=\frac{4}{3d((d-1)^2+2)} .
+\]
+Under unlimited prior entanglement, suppose
+\[
+    2n S(\tau)-\llg D\sim b\sqrt n\llg n,\qquad
+    b>0,\quad\phi_n\to0,\quad n^{1/4}\phi_n\to y .
+\]
+Then the optimum for the source at $z=e^{\mathrm i\phi_n}$
+satisfies
+\begin{equation}\label{anglecurve}
+          F_n^*\ \longrightarrow\
+                       \exp(-\Gamma_d b^2-2b\kappa_d y^2)
+\end{equation}
+with limit zero also for $|y|=\infty$.
+For $0<|y|<\infty$ the phase change responsible for
+this constant loss requires order $\sqrt n$ preparations
+to detect in the comparison model of
+Theorem~\ref{chainread}. Every list of fewer than $d$
+distinct labels remains exactly uninformative.
+\end{theorem}
+
+For example, at $d=3$ we obtain
+$\Gamma_3=32/15$, $\kappa_3=2/27$.
+For $b=1/2$ and $y=3$ the limiting fidelity is
+$e^{-6/5}$, compared with $e^{-8/15}$ at $y=0$.
+Here the comparison task means distinguishing
+the two specified sources, and the code is optimized
+separately for the true source in each case.
+
+\begin{proof}
+For current vectors $v_a=v_a(\phi)$ write
+$P_a=\ket{v_a}\bra{v_a}$. The one-site support loss is
+\[
+  \mathcal Q_\phi(X)=
+       \sum_a p_a\|(\Id-P_a)Xv_a\|^2,\qquad
+  \delta_\phi=\min_{\tr\tau X=0,\ \|X\|_\tau=1}\mathcal Q_\phi(X).
+\]
+At zero the minimum is a simple eigenvalue zero on the
+centered space, by the circuit description. Its unit
+eigenmatrix is the $L$ from Section~\ref{qgrowth} up
+to phase. There is a smooth choice $L_\phi$ tending to
+$L$, with a uniform positive lower bound for the form
+on the orthogonal complement of $\Id,L_\phi$ in the
+$\tau$ inner product. Indeed isolate the simple
+eigenvalue by a fixed circle, integrate the resolvent
+of the form on the centered space, project $L$ and
+normalize.
+
+\paragraph{The coefficient of the support loss.}
+We show
+\begin{equation}\label{kappacalc}
+                      \delta_\phi=\kappa_d\phi^2+o(\phi^2).
+\end{equation}
+Let $c_a$ be the coefficients of \eqref{onlyrelation}
+with all terms moved to the left. Write
+$L_\phi v_a=\lambda_a v_a+r_a$ with $r_a\perp v_a$.
+At zero all $r_a$ vanish. The eigenvalues there have
+common value $\beta$ except on the plus label, whose
+value exceeds $\beta$ by
+$\Delta=1/\sqrt{p(1-p)}=4/\sqrt3$. Differentiate
+$\sum_a c_a[(\lambda_a-\beta)v_a+r_a]=0$ at zero:
+\[
+      \sum_a c_a(0)\big(\lambda'_a v_a(0)+r'_a\big)
+                           =-c'_+(0)\Delta v_+(0) .
+\]
+Take the component along $w=(1,\ldots,1)^{\mathsf T}/\sqrt d$,
+orthogonal to all vectors except $v_+(0)$. Its squared
+modulus on the right is
+$\tfrac14\cdot\tfrac{16}3\cdot\tfrac2d=8/(3d)$.
+The weighted Cauchy--Schwarz denominator is
+$\sum_{a\ne+}|c_a(0)|^2/p_a=2(d-1)^2+4$.
+Consequently $\sum p_a\|r'_a\|^2\ge\kappa_d$.
+
+Equality is feasible at the derivative level. Set
+$r'_+=0$ and take $r'_a$ for the other labels proportional
+to $\overline{c_a(0)}w/p_a$ with the required component
+along $w$. They are perpendicular to their respective
+vectors. Choose $\lambda'_a$ to supply the remaining
+component in $w^\perp$, spanned by the bonds. These
+derivatives arise from a smooth matrix family: prescribe
+outputs $(\lambda_a(0)+\phi\lambda'_a)v_a(\phi)+\phi r'_a$
+on all labels except one fixed bond. The remaining
+$d$ inputs are a basis near zero. The excluded output
+is forced by the relation with coefficient one and
+has the required derivative by the displayed equation.
+Center and normalize the resulting matrices. Subtracting
+a scalar has no effect on residuals, and normalization
+tends to one. This proves \eqref{kappacalc}.
+
+\paragraph{The coefficient at zero angle.}
+The normalized centered jumps at zero together give
+a single jump $L$, since their space is a line.
+Write $B_0=L^*L$. For pure signals \eqref{Gamma}
+therefore reads
+\begin{equation}\label{chainGamma}
+    \Gamma_d=\min_{H=H^*}\sum_a p_a
+           \|(\Id-P_a(0))(B_0+2\mathrm iH)v_a(0)\|^2 .
+\end{equation}
+Indeed the diagonal change within each ray is zero,
+and the off-support block of the symmetric derivative
+is the negative of the vector in this expression.
+Fix a minimizer $H_0$ and denote these vectors without
+the minus sign by $g_a$. Then
+\[
+ C=\sum_a p_a\ket{g_a}\bra{v_a(0)},\qquad C=C^*,\qquad
+      \tr C=\tr CL=0,\qquad \tr CB_0=\Gamma_d .
+\]
+Hermiticity follows by varying $H$ in \eqref{chainGamma}.
+The two zero traces follow by perpendicularity and the
+last identity by taking real parts against $B_0+2\mathrm iH_0$.
+In particular
+\begin{equation}\label{dualchain}
+                    |\tr CX|^2\le\Gamma_d\mathcal Q_0(X)
+\end{equation}
+by Cauchy--Schwarz.
+
+One way to compute the numbers without optimizing over
+complex matrices is to choose $2\mathrm iH$ real
+skew-symmetric, by averaging with complex conjugation
+at these real signals. Then
+$Y=B_0+2\mathrm iH-L^2$ satisfies \eqref{Ypart} and
+$Yv_a(0)=g_a$, since the removed parallel coefficient
+is the squared eigenvalue of $L$. Thus $C=Y\tau$ and
+\[
+              \tau C+C\tau=\tau (Y+Y^*)\tau .
+\]
+This Sylvester equation determines $C$ directly.
+For $d=3$, for instance, $\tau$ has diagonal
+$(3/8,1/4,3/8)$ and adjacent entries $-1/8$.
+Using \eqref{Ypart} and taking $\tr CB_0$ gives $32/15$.
+
+\paragraph{Why the two costs add.}
+For each small angle take $C_\phi$ Hermitian tending
+to $C$ with $\tr C_\phi=\tr C_\phi L_\phi=0$.
+This is possible by orthogonally projecting $C$ away
+from the real span of identity and the two Hermitian
+parts of $L_\phi$, meaning the real and imaginary
+matrix parts $(L_\phi+L_\phi^*)/2$ and
+$(L_\phi-L_\phi^*)/(2\mathrm i)$. They are independent
+at zero since $L$ is nonnormal. On
+$Y\perp_\tau\{\Id,L_\phi\}$, compactness, the uniform
+gap and \eqref{dualchain} imply
+\[
+        |\tr C_\phi Y|^2\le(\Gamma_d+o(1))\mathcal Q_\phi(Y).
+\]
+
+For small $u>0$ define $R_u,W_u$ using
+$\tau(u)=\tau+u C_\phi$ and the scalar subspace.
+The success form is
+$\mathcal L_\phi(X)=\|X\|_\tau^2-\mathcal Q_\phi(X)$.
+Write $X=s\Id+hL_\phi+Y$ in the original orthogonal
+coordinates. Expanding gives
+\begin{align*}
+ R_u(X)-\mathcal L_\phi(X)
+  &=\delta_\phi|h|^2+\mathcal Q_\phi(Y)\\
+  &\quad+u\big[(\Gamma_d+o(1))|h|^2
+       +2\operatorname{Re}(\overline s\,\tr C_\phi Y)
+       +O(|h|\|Y\|_\tau+\|Y\|_\tau^2)\big].
+\end{align*}
+Reserve a fraction $\sqrt{u+\delta_\phi}$ of the
+gapped form $\mathcal Q_\phi(Y)$. It covers the last
+two error estimates at a cost $O(u^{3/2})|h|^2$ and
+leaves room for $(\delta_\phi+\Gamma_d u)\|Y\|_\tau^2$.
+Complete the square in the remaining fraction against
+$s$, at cost at most $(\Gamma_d+o(1))u^2|s|^2$.
+Equivalence of the norms and distances now gives
+\begin{equation}\label{angletilt}
+ \mathcal L_\phi
+ \le (1+(\Gamma_d+o(1))u^2)
+        \left[R_u-
+         \big(\delta_\phi+\Gamma_d u-o(\delta_\phi+u)\big)W_u\right].
+\end{equation}
+All the small remainders tend to zero in the indicated
+relative orders as $u,|\phi|\to0$.
+It is important that the reference perturbation is
+orthogonal to the moving minimizing direction. This
+retains the support penalty while paying for the
+quadratic correction.
+
+The $n$-fold support test bounds squared fidelity.
+Apply the tensor comparison \eqref{angletilt} to it.
+Set $r=\lfloor(2b-\epsilon)\sqrt n\rfloor$ with
+$0<\epsilon<2b$, and $u=r/(2n)$. The weight on at
+most $r$ exceptional factors tends to zero by the
+argument following \eqref{qoverlap}. In detail use
+the third information cutoff with slack
+$\epsilon\sqrt n\llg n/8$. The marginal spectra
+stay bounded away from zero at fixed $d$ and the
+entropy shift costs only $O(nu)$, whereas the volume
+cost is $(b-\epsilon/2+o(1))\sqrt n\llg n$ bits.
+The prefactor in \eqref{angletilt} raised to $n$ is
+bounded. The higher factors give
+\[
+ F_n\le o(1)+
+ \exp\left((\Gamma_d+o(1))nu^2-
+              [\delta_\phi+\Gamma_d u-o(\delta_\phi+u)]r\right).
+\]
+Use \eqref{kappacalc} and send $\epsilon\downarrow0$.
+For $|y|=\infty$ the same conclusion follows already
+from $u=0$.
+
+\paragraph{Attainment for finite $y$.}
+Set $t=(2b+\epsilon)/\sqrt n$ and use the two Kraus
+operators
+\[
+       e^{-\mathrm itH_0}\sqrt{\Id-t L_\phi^*L_\phi},
+                            \qquad \sqrt t L_\phi .
+\]
+The averaged probability of leaving the prepared
+ray is
+\[
+                t\delta_\phi+\tfrac14 t^2(\Gamma_d+o(1)).
+\]
+The first term comes exactly from the second branch.
+For the first branch expand the perpendicular amplitude
+to order $t$ and use \eqref{chainGamma}. Each individual
+loss is $O(1/n)$ because there are fixed positive
+priors. Thus the negative log of the joint product
+fidelity is $n$ times the displayed loss plus $o(1)$.
+This fidelity is attainable up to $o(1)$ error by
+Lemma~\ref{place}. Indeed the small eigenvalue on the
+one-copy canonical purification is $t+O(t^2)$ by
+centering and the two-vector Gram calculation, the
+other marginal changes by $O(t)$ and both marginal
+spectra stay uniformly faithful. The joint eigenstrings
+with at least $(2b+3\epsilon/4)\sqrt n$ small indices
+have probability tending to one and surprisal at least
+$(b+\epsilon/4)\sqrt n\llg n$ for large $n$. Cut each
+marginal at $nS(\tau)+\epsilon\sqrt n\llg n/16$ as in
+Section~\ref{qach}. The domination constant divided by
+$D$ vanishes. Letting $\epsilon\downarrow0$ proves
+\eqref{anglecurve}.
+
+Finally, the proof of Theorem~\ref{chainread} gives
+order $d^2/\phi^2$ preparations for small nonzero
+$|\phi|$. Distribute phase $-\phi$ along the bonds
+for the converse. In the construction compare products
+at distance $|1-e^{\mathrm i\phi}|$ and use
+$k=\lceil A d/\phi^2\rceil$ per vertex and per edge.
+Then the mean product bias is $O_\lambda(\phi^2/A)$
+and the mean square fluctuation is $O_\lambda(\phi^2/A)$.
+This proves the last assertion.
+\end{proof}
+
+\section{How far does the link to observation extend?}\label{qexperiment}
+
+Can knowing how well \emph{every} experiment on a phase
+works determine the effect of that phase on storage?
+We first derive a quantitative relation for the chain.
+Then we disprove such a conclusion in general, even
+among connected sets of pure states.
+
+\subsection{One effective experiment for all choices of labels}\label{qoracle}
+
+In the comparison model of Theorem~\ref{chainread},
+take $\lambda=1$ and let $z=e^{\mathrm i\phi}$ with
+arbitrary $\phi$ on the circle. The local site frames
+are independent Haar rotations, stable across all $N$
+requested preparations. The labels can be chosen
+adaptively as classical requests. A final output can
+include any quantum memory and the full transcript.
+Put
+\begin{equation}\label{rootexp}
+ \Xi_{N,d}(\phi)=\frac1d\sum_{h=0}^{d-1}
+       \big(\ket{u_{\alpha_h}}\bra{u_{\alpha_h}}\big)^{\otimes N},
+ \qquad
+ u_\alpha=\frac{\ket0+e^{\mathrm i\alpha}\ket1}{\sqrt2},
+       \quad \alpha_h=\frac{2\pi h-\phi}{d}.
+\end{equation}
+The same root is used in all $N$ copies. All simulations
+below are independent of $\phi$.
+
+\begin{theorem}[Uniform comparison of phase experiments]\label{rootlaw}
+Every $N$-request protocol on the chain can be simulated
+exactly from \eqref{rootexp}. Conversely, there is a
+fixed nonadaptive list of at most $N$ requests and a
+channel producing \eqref{rootexp} up to trace distance
+$o(1)$, uniformly in $\phi$, as $N\to\infty$ with
+arbitrary $d\ge3$.
+
+The same assertions hold for a graph of two-mode
+preparations on single-excitation sites. Orient each
+edge and give it the ray
+\[
+     \big(e_{\rm tail}+
+       e^{\mathrm i(\theta_e+w_e\phi)}e_{\rm head}\big)/\sqrt2
+\]
+with $\theta_e$ known and $w_e$ an integer. For a cycle
+$C$ let $w(C)$ be the sum of the $w_e$ with the signs
+of traversal. Suppose a cycle of length $d\ge3$ has
+$|w(C)|=1$, and every simple cycle obeys
+\begin{equation}\label{winding}
+                              d|w(C)|\le |C|.
+\end{equation}
+Allow parallel edges and include their two-edge cycles.
+\end{theorem}
+
+This is a statement about simulation of the whole
+experiment. The simulation accuracy applies at once
+to decisions between many possible angles, arbitrary
+priors and quantum outputs. It requires the specified
+state preparation access. Other models in distributed
+sensing, including those allowing a probe to be chosen
+and entangled by the observer, have different resources
+\cite{network}.
+
+\begin{proof}
+\emph{Providing the requested states.}
+Given the root qubit in one summand of \eqref{rootexp},
+an isometry maps it to the bond
+$(e_j-e^{\mathrm i\alpha_h}e_{j+1})/\sqrt2$ or to
+$(e_{d-1}\pm e^{\mathrm i\alpha_h}e_0)/\sqrt2$ for
+the two end labels. These rays are the desired states
+up to the common diagonal phases $j\alpha_h$ on the
+modes. This follows from $d\alpha_h=-\phi$ modulo
+$2\pi$. Apply independent random site rotations fixed
+throughout the protocol. Haar invariance absorbs those
+phases. Neither the isometries nor the rotation
+sampling requires knowledge of the root. Conditional
+on a root, unused qubits are a product supply.
+The procedure therefore simulates adaptive classical
+requests as well.
+
+For the graph, find integer potentials $g_v$ with
+$|g_{\rm head}-g_{\rm tail}-d w_e|\le1$ on every edge.
+Use the two directed lengths $1+d w_e,1-d w_e$ in
+the forward and reverse directions. There is no
+negative cycle by \eqref{winding}, since closed walks
+split into simple cycles and backtracks. Shortest
+distances from an extra vertex with a zero edge to
+every site give the required integers. Applying phases
+$g_v\alpha_h$ changes the unknown part of every edge
+phase to $0,\alpha_h$ or $-\alpha_h$ modulo $2\pi$.
+Prepare a constant ray, use one root qubit, or interchange
+its basis vectors before use, respectively. Again
+the gauge is absorbed by the random frames. In both
+models this upper simulation permits subsequent
+depolarization as well.
+
+\emph{Removing the unknown local bases.}
+For the opposite direction use only a cycle of $d$
+labels with winding of modulus one. Use the bonds
+and the plus label for the chain. Orient it to have
+total unknown phase $-\phi$, reversing individual
+edge descriptions as necessary. Ignoring unused sites
+leaves the same comparison problem on this cycle.
+
+If $N/d^2\to0$, a fixed preparation of $\Xi_{N,d}(0)$
+suffices, by coupling roots and using
+$\cos^N(\phi/(2d))$ as a lower bound for root fidelity
+with $|\phi|\le\pi$. Otherwise it suffices to treat
+$N/d^2$ bounded below by a positive constant, by
+subsequences. More explicitly one may choose the
+better of the two uniform error bounds at each $N,d$.
+Thus $d=O(\sqrt N)$. Use $m=\lceil N^{4/5}\rceil$
+separate preparations of each of three distinct
+cycle labels to estimate all local ground rays. Each
+vertex is absent from at least one of the three edges,
+and can be measured there in every such preparation.
+The Pauli estimate of Theorem~\ref{chainread} gives
+maximum sine error $e=O(\sqrt{\ln N/m})$ except with
+vanishing probability, by bounded concentration.
+
+For each edge request $\lfloor(N-3m)/d\rfloor$
+additional states. Discard other sites and project the
+two active qubits onto the one-excitation subspace
+in the estimated bases. After aligning true ket phases
+as in Theorem~\ref{chainread}, a success has normalized
+amplitude error $O(e^2)$ relative to the ideal
+two-term vector in those coordinates. A failure has
+probability $O(e^2)$. The expected number of failures
+on good calibration is $O(N^{1/5}\ln N)$. With
+probability tending to one every edge supplies at least
+\[
+                        k=\lfloor(N-6m)/d\rfloor
+\]
+successes, by Markov's inequality already on the
+total count, since $3m/d-1$ is of order at least
+$N^{3/10}$. Use a default on failure. Conditional on
+the actual frames, estimates and success pattern, the
+first $k$ successes per edge have joint trace distance
+$O(\sqrt N\,e^2)=o(1)$ from the ideal product, by
+multiplying the squared pure overlaps. The remaining
+unknown phases are a common site gauge. Cancel known
+edge factors in the estimated coordinates and average
+over fresh independent diagonal phases at the vertices.
+It suffices to analyze the ideal product after this
+averaging.
+
+\emph{Which amplitudes survive.}
+For edge $j$ write $r_j$ for the number of copies
+using its head, in the normalized symmetric count
+basis. Before averaging the squared coefficients are
+those of independent $\operatorname{Bin}(k,1/2)$
+variables. Site charges are $k+r_{j-1}-r_j$.
+Thus averaging leaves coherent exactly the count
+vectors differing by integer translations
+$r\mapsto r+l\mathbf1$. Measure their common vector
+of adjacent differences $A$. With $T=\sum_j r_j$,
+the residue $s=T\bmod d$ is determined by $A$.
+Within a fixed $A$ there is exactly one vector for
+each feasible $T$. Isometrically record $T$ in
+that sector. Its amplitude after ignoring a common
+phase is
+\[
+               \sqrt{\Pr(T\mid A)}\ e^{-\mathrm i\phi(T-s)/d}.
+\]
+In the symmetric count basis of $\Xi_{kd,d}(\phi)$
+the identical formula holds with $\Pr(T\mid s)$ in
+place of $\Pr(T\mid A)$, because the root sum kills
+precisely the cross terms of different residues.
+Here $T\sim\operatorname{Bin}(kd,1/2)$ in both cases.
+
+\emph{Extra differences become uninformative.}
+We claim that the expected total variation distance
+between these two conditional count laws tends to
+zero. Draw $r$ under the original independent law
+and write $x_j=r_j-k/2$. Center the two lists of
+weights at the draw $T$. For $|l|\le K\sqrt{k/d}$
+with $K$ fixed, the log ratios between the weights
+at $T+dl$ and $T$ for both laws are
+\begin{equation}\label{commonexp}
+           -4l\sum_j x_j/k-2dl^2/k+o_{\Pr}(1),
+\end{equation}
+uniformly over that window. To verify this for
+$\Pr(T\mid A)$, at $k/2+x$ the one-step binomial
+log ratio is
+\[
+     -(4x+2)/k+
+        O\big((1+|x|)/k^2+(1+|x|)^3/k^3\big)
+\]
+for $|x|\le k/4$. This follows by expanding the two
+logarithms, whose quadratic terms cancel up to
+$O((1+|x|)/k^2)$. With high probability all starting
+points have $|x_j|\le k/8$, by a union bound and
+$d=O(k)$. Telescope forward or backward. The total
+absolute remainder on this event has expectation
+$O_K(\sqrt d/k)=o(1)$, using
+$\E |x_j|^3=O(k^{3/2})$ and the largest allowed shift.
+For $\Pr(T\mid s)$ the same calculation with sample
+size $kd$ and displacement $dl$ gives
+\eqref{commonexp}, with remainder $O_K(1/\sqrt{kd})$
+in mean on the corresponding event.
+
+The conditional tails can be discarded in mean.
+Redraw $T'$ given either $A$ or $s$ under its
+respective conditional law. The unconditional laws
+of $T'$ and $T$ are both binomial, so
+\[
+             \Pr(|T'-T|>K\sqrt{kd})\le4e^{-c K^2}.
+\]
+Normalize the two lists within the window. Their
+uniform log ratio difference up to a common constant
+tends to zero in probability by \eqref{commonexp},
+hence their bounded total variation tends to zero
+in mean. Send $K$ to infinity. This proves the claim.
+The squared Euclidean distance of the square-root
+amplitudes is at most twice the total variation.
+Their phase factors agree exactly. Forget $A$ after
+recording $T$ to obtain $\Xi_{kd,d}(\phi)$ up to
+vanishing uniform trace error.
+
+\emph{The omitted calls.}
+Embed the symmetric count basis by adding the nearest
+integer to $(N-kd)/2$ to each count. This maps
+residue blocks to residue blocks, with the same phase
+differences within each block. The shifted binomial
+probabilities have total variation $o(1)$ from those
+for $N$ trials since $kd/N\to1$. Indeed on any fixed
+multiple of the central standard deviation Stirling's
+formula gives matching normal densities times the
+mesh, with uniform relative error $o(1)$, and the tails
+can be made uniformly small. Take square-root amplitudes
+with common phases and dephase between residues.
+The trace error is again $o(1)$ uniformly in $\phi$.
+This completes the comparison.
+\end{proof}
+
+\subsection{The optimal discrimination curve}\label{qexactdecision}
+
+Let $D_{N,d}(\phi)$ be the largest trace distance
+between final outputs under angles $0,\phi$ over all
+allowed ideal comparison protocols. For two equal
+priors the smallest error probability is
+$(1-D_{N,d}(\phi))/2$. As before the rotations are
+averaged, the graph is given and $d$ is the length
+in Theorem~\ref{rootlaw}. Write $T\sim\operatorname{Bin}(N,1/2)$
+and $s=T\bmod d$. Then
+\begin{equation}\label{exactdecision}
+  D_{N,d}(\phi)=
+    \E_s\sqrt{1-\left|
+       \E\big[e^{-\mathrm i\phi(T-s)/d}\mid s\big]\right|^2}
+                                   +o(1).
+\end{equation}
+The expression without the remainder is a finite
+upper bound. This follows from Theorem~\ref{rootlaw}
+and the pure vectors in the orthogonal residue blocks
+of \eqref{rootexp}. In particular:
+\begin{enumerate}
+\item For $N/d^2\to c\in(0,\infty)$ and a fixed angle,
+the limit is
+\begin{equation}\label{thetaerror}
+  \E_{U\sim\mathcal N(0,c/4)}
+     \sqrt{1-
+       \left|\frac{\sum_{l\in\mathbb Z}
+                         e^{-2(U+l)^2/c-\mathrm i\phi l}}
+                       {\sum_{l\in\mathbb Z} e^{-2(U+l)^2/c}}
+                                                        \right|^2}.
+\end{equation}
+\item For $|\phi|\to0$ and $N\phi^2/d^2\to x$
+in $[0,\infty]$, the limit is
+\begin{equation}\label{rootcurve}
+                          \sqrt{1-e^{-x/4}} .
+\end{equation}
+\end{enumerate}
+
+For the first limit center each residue at the actual
+draw $T$. Then $(T-N/2)/d$ converges in law to $U$.
+The binomial log ratios on each fixed set of shifts
+$l$ agree with those of the displayed Gaussian weights
+up to $o_{\Pr}(1)$ by the one-step expansion above.
+The tails can be discarded in mean by the same
+conditional redraw bound. The Gaussian tails also
+vanish uniformly on compact sets of $U$. This yields
+\eqref{thetaerror} since the expression is invariant
+under integer shifts of the center.
+
+In the second case with $0<x<\infty$ the residue mesh
+$d/\sqrt N$ tends to zero. On a bounded interval of
+$(T-N/2)/\sqrt N$, Stirling's formula and Riemann
+sums on this mesh give the characteristic function
+of $\mathcal N(0,1/4)$ at frequency of modulus
+$\sqrt x$, up to a common phase. The approximation
+on the bounded interval is uniform over the offsets
+of the mesh, and the discarded conditional probabilities
+vanish in mean as the interval grows. Thus the modulus
+tends in mean to $e^{-x/8}$ and \eqref{rootcurve}
+follows. At zero use the coupling of roots. At
+infinity one can use only a subset of the calls with
+any fixed large finite value of $x$ in the limit.
+
+\begin{corollary}[From detection error to storage loss on the chain]\label{transfer}
+For fixed $d$ in Theorem~\ref{angletheorem}, suppose
+$N/\sqrt n\to\gamma\in(0,\infty)$ and let $p_{\rm err}$
+be the limiting optimal equal-prior error in comparing
+the sources at $0,\phi_n$ with $N$ requests. With the
+same assisted coding budget for the two sources,
+\begin{equation}\label{transferidentity}
+      \lim_{n\to\infty}\frac{F_n^*(\phi_n)}{F_n^*(0)}
+       =\big[4p_{\rm err}(1-p_{\rm err})\big]^{
+                                     8 b d^2\kappa_d/\gamma}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use \eqref{rootcurve} with $x=\gamma y^2/d^2$.
+Then $4p_{\rm err}(1-p_{\rm err})=e^{-x/4}$, which
+gives the claimed ratio by \eqref{anglecurve}.
+\end{proof}
+
+All costs in this formula are operational optima in
+their specified experiments. $N$ counts requested
+preparations for comparison, while $n$ counts
+independent hidden labels for compression. In
+particular the code is optimized for the given source,
+and the observer comparing angles need not compress
+anything. The fixed positive noise result is the order
+bound in Theorem~\ref{chainread}. Formula
+\eqref{transferidentity} is for the noiseless comparison.
+
+\subsection{A connected counterexample to a universal prediction}\label{fork}
+
+The entire phase experiment can be the same in
+the simulation sense while the optimal storage
+fidelities have opposite limits. We give an example
+with a single irreducible quantum space and no
+orthogonal classical sectors.
+
+Use $3d-2$ modes, $d\ge3$. On one disjoint set of
+modes use chain A from \eqref{chainstates}.
+On the remaining modes make two paths B of length
+$d-1$ with common endpoints $B_0,B_{d-1}$ and distinct
+internal vertices $B_j,B'_j$ at layer $j$ for
+$1\le j\le d-2$. Use every difference bond on
+these paths and just one pair of end labels on their
+common endpoints. Add one more ray
+\begin{equation}\label{connector}
+             v_*=(e_{A_1}+e_{B_1}-e_{B'_1})/\sqrt3 .
+\end{equation}
+All $3d+2$ labels have equal prior probability in
+the compression problem.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Design & End phase on A & End phase on B\\
+\midrule
+Both vary & $e^{\mathrm i\phi}$ & $e^{\mathrm i\phi}$\\
+Only A varies & $e^{\mathrm i\phi}$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(418,146)
+  \linethickness{.8pt}
+  \color{secondary}
+  \put(13,66){\line(1,0){136}}
+  \put(232,66){\line(2,1){84}}
+  \put(316,108){\line(2,-1){84}}
+  \put(232,66){\line(2,-1){84}}
+  \put(316,24){\line(2,1){84}}
+  \color{accent}\linethickness{1.15pt}
+  \qbezier(13,66)(81,150)(149,66)
+  \qbezier(13,66)(81,-18)(149,66)
+  \qbezier(232,66)(316,92)(400,66)
+  \qbezier(232,66)(316,40)(400,66)
+  \put(81,117){\makebox(0,0){\small$+$}}
+  \put(81,14){\makebox(0,0){\small$-$}}
+  \put(316,89){\makebox(0,0){\small$+$}}
+  \put(316,43){\makebox(0,0){\small$-$}}
+  \color{navy}
+  \put(13,66){\circle*{7}}\put(149,66){\circle*{7}}
+  \put(232,66){\circle*{7}}\put(400,66){\circle*{7}}
+  \put(13,51){\makebox(0,0){\small$A_0$}}
+  \put(149,51){\makebox(0,0){\small$A_2$}}
+  \put(229,51){\makebox(0,0){\small$B_0$}}
+  \put(403,51){\makebox(0,0){\small$B_2$}}
+  \put(81,66){\circle*{7}}\put(316,108){\circle*{7}}\put(316,24){\circle*{7}}
+  \put(81,66){\circle{14}}\put(316,108){\circle{14}}\put(316,24){\circle{14}}
+  \put(81,84){\makebox(0,0){\small$A_1$}}
+  \put(316,124){\makebox(0,0){\small$B_1$}}
+  \put(316,7){\makebox(0,0){\small$B'_1$}}
+  \put(81,140){\makebox(0,0){\small\sffamily A\quad One path}}
+  \put(316,140){\makebox(0,0){\small\sffamily B\quad Two paths}}
+\end{picture}\par
+\small\color{secondary}
+For $d=3$ each straight bond and each signed curve represents
+a preparation. The three circled modes form the eleventh
+preparation \eqref{connector}. Its minus sign is on $B'_1$.
+\end{center}
+
+\begin{theorem}[Same available phase information, opposite fidelity]\label{forklaw}
+The two designs coincide at $\phi=0$. They have
+identical priors and identical mean density $\tau$
+at all angles. Each has a connected nonorthogonality
+graph and spans the whole space.
+\begin{enumerate}
+\item For fixed $\phi$ any list of fewer than $d$
+distinct labels is related between designs by one
+product of local site phases. At a nonzero angle
+modulo $2\pi$, $d$ distinct labels can distinguish
+the designs by an ordered product trace.
+\item With the design known and $\phi$ unknown,
+both ideal comparison experiments are asymptotically
+equivalent to \eqref{rootexp}, uniformly in $\phi$.
+Every adaptive $N$-request protocol for either design
+can therefore be simulated with $N$ requests to the
+other and vanishing trace error as $N\to\infty$.
+\item For fixed $d$ and $\phi=\pi/2$, compress the
+two sources under a common assisted budget with
+\[
+        \sqrt n\ll 2n S(\tau)-\llg D\ll\sqrt n\llg n .
+\]
+Then the optimal joint fidelity tends to zero when
+both phases vary and to one when only A varies.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The two equally weighted end projectors in each part
+sum to the projection on their endpoint plane at
+every phase. The other projectors are unchanged.
+The ordinary bonds span the zero-sum subspace of
+each connected part, and the two end vectors span
+both endpoint modes. The full span follows. The
+connector meets bonds of both parts with nonzero
+inner products. Within each part adjacent bonds
+overlap and each end label meets its incident bonds.
+Thus the overlap graph is connected and there is a
+single irreducible quantum block. The mean is nonflat,
+for example by the nonzero off-diagonal entry on
+the first bond of A.
+
+For the first assertion it suffices to adjust B.
+If an end label of B occurs in the list, there are
+at most $d-2$ other labels. Some step between successive
+layers has neither path's bond in the list. Rephase
+the two sides of this step with a relative phase
+matching the B end labels. Set the phase on the side
+containing layer 1 to zero so \eqref{connector} stays
+unchanged. If neither end label occurs, take identity.
+One B path together with its plus label gives the
+ordered trace of Theorem~\ref{chaintheorem}.
+
+For either design the observer can use A alone to
+simulate \eqref{rootexp} by Theorem~\ref{rootlaw}.
+Conversely use the same root qubits to provide any
+adaptive list. Assign the gauge $j\alpha_h$ to all
+sites of layer $j$ in A. When both phases vary, use
+this gauge on both paths of B as well. In the other
+design assign the constant $\alpha_h$ everywhere in B.
+The connector always receives one global phase.
+Thus every requested label can be prepared from
+at most one root qubit. In particular the connector
+and all fixed B labels in the second design are
+constant rays in these coordinates. Averaging the
+site frames gives the desired outputs. Composing
+the simulations proves the second assertion.
+
+Finally, when both phases are $\mathrm i$, a matrix
+preserving every ray is scalar on A by \eqref{onlyrelation}.
+The same relation applies separately to each B path
+together with its two end labels. These two circuits
+share both end labels and jointly span B, so the
+matrix is scalar there as well. The connector forces
+the two scalar values to coincide. This proves the
+vanishing limit by Theorem~\ref{hardlaw}, since
+$V_*>0$. When B instead has phase one, project
+obliquely onto its plus ray along its zero-sum space,
+extending by zero on A. This nonzero nonscalar map
+preserves all rays, killing the connector because
+its two B coefficients sum to zero. The fidelity
+tends to one by Theorem~\ref{assistedlaw}.
+\end{proof}
+
+There is no contradiction between the first and
+second parts. In the first the task can be to learn
+the \emph{design}. In the second the experimenter
+knows the design and can replace a request by a
+different request when simulating the information
+about $\phi$. Equivalence of that information does
+not imply equivalence of the labeled ensembles.
+In particular it need not preserve which rays can
+be separated by a linear endomorphism. The smallest
+example here has seven modes and eleven labels.
+
 \section{Independent checks and the remaining questions}\label{end}
 
 \paragraph{Finite calculations.}
@@ -1706,9 +4102,12 @@ fixed seed.
 \item Directly count 146,745 ordered four-cycles across
 17 radii for binary and ternary strings, checking the
 two opposite maxima and the actual number of possible
-missing vertices. Twelve rectangular block calculations
-test both path splittings, the rank factor and the
+missing vertices. Twelve square real and twelve rectangular
+Gaussian-integer block calculations test both path splittings, the rank factor and the
 fourth-power trace identity.
+A further 36 checks use a two-level message, a nonuniform
+four-level receiving marginal, spectral pinching and
+explicit Bell measurements.
 \item The binary kernels give 36 exact compositions.
 For a noncommuting reference take the two densities
 \[
@@ -1729,6 +4128,32 @@ diagonal filters by a Walsh transform, including
 the rank inequality at one tilt. A further 81 examples
 use centered matrix bases on two sites with nonuniform
 weights among the cases.
+\item The chain calculation covers 32,642 sublists and
+198 maximal minors in dimensions 3 through 13. It
+compares the two mean matrices and the two cyclic
+traces by Gaussian-integer arithmetic. In dimensions
+3 through 8 it solves the normal equations for both
+$\Gamma_d$ and the derivative loss $\kappa_d$. An
+independent positive-order calculation in dimensions
+3 through 5 bounds $\delta_\phi$ between $0.99$ and
+$1.01$ times $4\kappa_d x^2$ at the rational-circle
+points $\phi=2\arctan x$, $x=1/100,1/1000$. Here the
+full complex matrix space is tested by rational
+Schur complements in real coordinates.
+\item For $3\le d\le7$ and $1\le k\le4$ enumerate
+122,964 edge-count vectors. Compare the finer and
+coarser phase sums, binomial laws and distance bounds
+in Theorem~\ref{rootlaw}, with integer square-root
+enclosures at angle $\pi/2$. For the connected
+counterexample check the phase change on 170,950
+sublists and 910 individual preparations from the
+root experiment. To bound the dimensions of maps
+preserving all rays at $\pi/2$, reduce the linear
+equations modulo 97, mapping $\mathrm i$ to 22.
+The ten modular ranks lower-bound the complex ranks
+by nonzero minors. Identity and, where applicable,
+the B projection witness equality of the resulting
+bounds on nullity.
 \end{itemize}
 The checks do not certify the imported inequality,
 asymptotic bounds, or arbitrary optimization over
@@ -1736,7 +4161,7 @@ protocols.
 
 \paragraph{Scope and attribution.}
 The Koashi--Imoto structure and first-order compression
-laws have substantial precedents \cite{ki,signals,bhjw,bk}.
+laws have substantial precedents \cite{ki,signals,bhjw,bk,kw}.
 The comparison of a communication cost with a soft
 covering threshold builds on channel synthesis and
 covering methods \cite{cuff,he}. There are earlier
@@ -1747,14 +4172,28 @@ different from fidelity on the specified joint density.
 Likewise an average of local distortions \cite{rate}
 does not impose a common global accuracy.
 
-The general bound in Section~\ref{free} depends on
-\cite[Lemma 5]{kuroiwa}. The contribution proposed
+For the fixed-rate question see also the independent
+proof candidate of Zhang \cite{zhang} for the unassisted
+model. Our assisted construction uses convex splitting
+\cite{adjj}, with a direct proof of the bound needed
+here. Cyclic tests and projective equivalence of lists
+are established background \cite{cw,obg}. The role of
+the circuit in the compression problem, the simultaneous
+separation in Theorem~\ref{chaintheorem} and the angle
+law \eqref{anglecurve} are proposed connections.
+The effective phase experiment of Theorem~\ref{rootlaw}
+and the counterexample of Theorem~\ref{forklaw} delimit
+the prediction that is possible from phase comparisons.
+
+The proof in Section~\ref{free} uses
+\cite[Lemma 5]{kuroiwa}. Section~\ref{qfinite}
+gives a second derivation for general joint states. The contribution proposed
 there is the quantitative dependence on the three
 shrinking deficits, including a fourth-moment estimate
 that avoids counting all exceptional sets in the
-quantum constraint. The classical and six-state proofs
-do not depend on that lemma. The latter uses established
-qubit hypercontractivity \cite{mo,king}. We do not give
+quantum constraint. The classical-register proofs and
+Sections~\ref{six}--\ref{chain} do not use that lemma.
+Section~\ref{six} uses established qubit hypercontractivity \cite{mo,king}. We do not give
 the sharp limiting fidelity for general noncommuting
 ensembles at an arbitrary point of the resource boundary.
 Other open cases include the full interpolation with
@@ -1765,6 +4204,12 @@ uniform limits as distinct posterior states coalesce.
 Willy Nilsson directed and coordinated the research.
 ChatGPT/Codex developed the mathematical arguments,
 wrote the text and implemented the finite checks.
+A separate GPT-6.3 Astra reading of the earlier
+classical, mixed and six-state results suggested the
+antipodal statement and argument in
+Section~\ref{antipodal}, which led to the one-copy
+comparison developed here. That reading did not cover
+the new general proof or the chain results.
 The calculation was motivated by the distinction between
 recovering a whole experiment and answering individual
 questions about it in the
@@ -1774,7 +4219,7 @@ independent inputs. These are written research results
 with finite controls. Scientific priority, independent
 expert review and formal verification remain open.
 
-\Needspace{29\baselineskip}
+\clearpage
 \begin{thebibliography}{99}
 \small\raggedright
 \setlength{\itemsep}{2pt}
@@ -1821,5 +4266,37 @@ arXiv 0810.2435.
 \bibitem{king} C. King.
 \href{https://arxiv.org/abs/1210.8412}{\emph{Hypercontractivity for semigroups of unital qubit channels}}.
 arXiv 1210.8412, Corollary 2.
+
+\bibitem{kw} Z. Baghali Khanian and A. Winter.
+\href{https://arxiv.org/abs/1912.08506}{\emph{General mixed state quantum data compression with and without entanglement assistance}}.
+IEEE Trans. Inf. Theory 68, 3130--3138 (2022).
+
+\bibitem{adjj} A. Anshu, V. K. Devabathini and R. Jain.
+\href{https://arxiv.org/abs/1410.3031}{\emph{Quantum message compression with applications}}.
+Phys. Rev. Lett. 119, 120506 (2017).
+
+\bibitem{zhang} Y. Zhang.
+\href{https://yuxuanzhang1995.github.io/agentic-research/mixed-source-strong-converse/}{\emph{An exponential strong converse for general mixed-state quantum compression}}.
+Author's proof candidate, version 1.0, September 2026.
+
+\bibitem{cw} T.-Y. Chien and S. Waldron.
+\href{https://arxiv.org/abs/1312.5393}{\emph{A characterisation of projective unitary equivalence of finite frames}}.
+arXiv 1312.5393.
+
+\bibitem{obg} M. Oszmaniec, D. J. Brod and E. F. Galv\~ao.
+\href{https://arxiv.org/abs/2109.10006}{\emph{Measuring relational information between quantum states, and applications}}.
+arXiv 2109.10006.
+
+\bibitem{decouple} F. Dupuis, M. Berta, J. Wullschleger and R. Renner.
+\href{https://arxiv.org/abs/1012.6044}{\emph{One-shot decoupling}}.
+arXiv 1012.6044.
+
+\bibitem{redistribute} M. Berta, M. Christandl and D. Touchette.
+\href{https://arxiv.org/abs/1409.4338}{\emph{Smooth entropy bounds on one-shot quantum state redistribution}}.
+arXiv 1409.4338.
+
+\bibitem{network} T. J. Proctor, P. A. Knott and J. A. Dunningham.
+\href{https://arxiv.org/abs/1707.06252}{\emph{Multi-parameter estimation in networked quantum sensors}}.
+Phys. Rev. Lett. 120, 080501 (2018).
 \end{thebibliography}
 \end{document}

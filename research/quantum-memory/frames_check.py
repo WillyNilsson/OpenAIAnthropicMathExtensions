@@ -364,6 +364,108 @@ def test_hidden_clock():
     print(f"Renewals: {cases} exact stable-window comparisons.")
 
 
+def test_grid():
+    # The actual unperturbed grids at the three endpoint/interior
+    # rotations. Angles are rational multiples of pi. Center modulo 2
+    # before summing the cosines of half angles. Their two sine terms
+    # telescope. The last bounds certify the continuous perturbation.
+    trials = harmonics = 0
+    for m in range(9,102,2):
+        alpha,beta = Q(1,50),Q(1,50*m)
+        r,eps = Q(2,m**4),Q(1,m**6)
+        check((m-1)*(m*eps+m*r*r)<r and (m-1)*m*r<1)
+        margin = beta/(6*m*m)*((1-alpha-beta)/4-3*Q(22,7)*alpha/8)
+        check(margin>alpha*eps+beta*r)
+        check(Q(3,4*m)-2*r-eps>eps)
+        for t in (Q(1,4),Q(1,3),Q(1,2)):
+            for a in (0,1):
+                y = sorted(((2*j+t)/m-a+1)%2-1 for j in range(m))
+                check(y[0]>-1 and y[-1]<1)
+                check(all(z-x==Q(2,m) for x,z in zip(y,y[1:])))
+                center = t if not a else t-1
+                check(y[0]-Q(1,m)==center/m-1 and y[-1]+Q(1,m)==center/m+1)
+                trials += 1
+        for ell in range(1,(m+1)//2):
+            # Multiplying the grid by the ell-th character visits
+            # every element of a nontrivial cyclic subgroup equally.
+            v = Counter(j*ell%m for j in range(m))
+            check(len(v)>1 and len(set(v.values()))==1)
+            harmonics += 1
+    print(f"Regular grid: {trials} centered sums and {harmonics} vanishing characters, all odd m from 9 to 101 pass the perturbation margins.")
+
+
+def test_product_readout():
+    # Independent evaluation of the calibrated one-shot second moment
+    # in the physical state, including overlapping edges. The complex
+    # transverse directions are Pythagorean pairs of rational numbers.
+    def conj(x):
+        return x[0],-x[1]
+    def mul(x,y):
+        return x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]
+    def unit(t):
+        return ((1-t*t)/(1+t*t),2*t/(1+t*t))
+    totals = pairs = 0
+    for L,sgn in product((8,10,12,16,24),(1,-1)):
+        mask = [(1<<i)|(1<<((i+1)%L)) for i in range(L)]
+        signs = [sgn]+[1]*(L-1)
+        amp = dict(zip(mask,signs))
+        for setting in (0,1):
+            u = [unit(Q(1,2) if not setting else Q((3*i+5)%11-5,7)) for i in range(L)]
+            # exp(i epsilon) = i * sign * conjugate of the two axes.
+            a = [mul((0,signs[i]),conj(mul(u[i],u[(i+1)%L]))) for i in range(L)]
+            for lam in (Q(1),Q(2,3),Q(1,2)):
+                second = Q(0)
+                for i,j in product(range(L),repeat=2):
+                    flip = mask[i]^mask[j]
+                    if i==j:
+                        direct = target = L/lam**4
+                    else:
+                        # Two or four flips never take vacuum to a member
+                        # of the support here. Each edge ket has amplitude
+                        # sign/sqrt(2L). Repeated measured sites cancel.
+                        real = imag = Q(0)
+                        for x,c in amp.items():
+                            y = x^flip
+                            if y not in amp:
+                                continue
+                            z = (c*amp[y],0)
+                            for k in range(L):
+                                if flip>>k&1:
+                                    z = mul(z,conj(u[k]) if x>>k&1 else u[k])
+                            real += z[0]
+                            imag += z[1]
+                        check(imag==0)
+                        direct = real*lam**(flip.bit_count()-4)/2
+                        target = mul(a[i],conj(a[j]))[0]
+                        if mask[i]&mask[j]:
+                            target /= lam**2
+                    check(direct==target,L,i,j)
+                    second += (-1)**(i+j)*direct
+                    pairs += 1
+                mean = sum((-1)**i*v[1] for i,v in enumerate(a))
+                offset = sum((-1)**i*v[0] for i,v in enumerate(a))
+                near = sum(mul(a[i],conj(a[i-1]))[0] for i in range(L))
+                check(second-mean**2==L**2/lam**4-L+offset**2-2*(1/lam**2-1)*near)
+                totals += 1
+    print(f"Calibrated product readout: {totals} variances from {pairs} ordered pairs at two settings, both signs and three retentions.")
+
+
+def test_link_cost():
+    cases = 0
+    for L,B in product((8,10,16,32),range(2,11)):
+        law = Counter()
+        for word in product((-1,1),repeat=B):
+            score = sum(x*y for x,y in zip(word,word[1:]))
+            law[score] += (L-1)**word.count(1)
+        r = 1-Q(2,L)
+        mean = Q(sum(x*w for x,w in law.items()),L**B)
+        var = sum((x-mean)**2*w for x,w in law.items())/L**B
+        check(mean==(B-1)*r*r)
+        check(var==(B-1)*(1-r**4)+2*(B-2)*r*r*(1-r*r) and var<=Q(16*B,L))
+        cases += 1
+    print(f"Spatial links: {cases} exact phase-generator variances by weighted sign enumeration.")
+
+
 if __name__ == "__main__":
     test_counts()
     test_flags()
@@ -371,5 +473,8 @@ if __name__ == "__main__":
     test_calibration()
     test_flag_xor()
     test_matching()
+    test_grid()
+    test_product_readout()
+    test_link_cost()
     test_hidden_clock()
     rate_interval()

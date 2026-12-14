@@ -3172,6 +3172,666 @@ $\Lambda_k(1)\ge e^{-x_k}$. The two matrix operations,
 compressing the exponential and exponentiating a
 compression, need not agree.
 
+\section{How far below the ceiling are deterministic channels?}\label{stability}
+
+The shortfall of $P_*$ measures a failure probability
+\emph{at} the conditional fidelity ceiling. A deterministic
+channel can instead change the successful operators and
+absorb a much smaller loss in fidelity. We first give a
+comparison valid at every prescribed success probability
+and then find the broad-prior order of the deterministic
+gap. The stability and asymptotic arguments in this
+section arose from a further GPT-6.3 Astra reading of
+the optical proof.
+
+Keep $k\ge2$ and $s>0$ fixed. Write $\Lambda=\Lambda_k(s)$.
+Let $\mathcal V$ consist of the probability sequences
+\[
+        v_j=\int\bra j R_z\ket j\,\dd\mu(z)
+\]
+for arbitrary probability measures $\mu$ on the plane.
+Phase averaging the measures preserves these sequences
+and removes all off-diagonal entries. For $0<P\le1$ let
+\[
+     \mathcal B_P=\{r:\ r_j\ge0,\ \sum r_j=1,\ P r_j\le\tau_j\},
+   \quad
+     d_P^2=\inf_{r\in\mathcal B_P,\ v\in\mathcal V}
+                               \sum_j(\sqrt{r_j}-\sqrt{v_j})^2 .
+\]
+In this section $F_{\max}(P)$ has the meaning of
+\eqref{finiteobjective}, including its equivalent
+supremum over countable lists.
+
+\begin{theorem}[Uniform comparison for the success curve]\label{hellinger}
+With constants independent of $N=1/\lambda$ and $P$,
+\begin{equation}\label{frontier}
+    c_{k,s}\,d_P^2\le\Lambda-F_{\max}(P)
+                               \le\Lambda\,d_P^2 .
+\end{equation}
+For a fixed $v$ positive throughout, the minimizing $r$
+for $P<1$ has entries $\min(\tau_j/P,c v_j)$, where
+$c$ is chosen to give total mass one. At $P=1$ the only
+choice is the thermal law.
+\end{theorem}
+
+\subsection{Quadratic stability on the right singular flag}
+
+\begin{lemma}\label{rigid}
+For every Hilbert--Schmidt unit $B$ of rank at most $k$,
+\begin{equation}\label{stabbound}
+     \inf_z\big\||B|-D(z)B_*D(z)^*\big\|_{\hs}^2
+                           \le C_{k,s}\big(\Lambda-I_s(B)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, every maximizing sequence is precompact up to
+displacements, in the sense that it has a strongly
+convergent translated subsequence. Indeed for
+$h_B(z)=\bra{\sqrt s z}B\ket z$, singular expansion
+and the coherent-state resolution give
+$\int |h_B|\,\dd m\le\sqrt{k/s}$. For a single singular
+term use Cauchy--Schwarz on the two scalar functions,
+then sum its singular value. Since the squared integral
+approaches $\Lambda>0$ there is a point where $|h_B|$
+is bounded below. Translate that point to zero with
+the paired displacements of Theorem~\ref{threshold}
+and extract a weak Hilbert--Schmidt limit $B_0\ne0$
+after a subsequence and phase choices.
+
+Let $E,F$ be its range and initial projections of rank
+$l\in[1,k]$. The corner $E B_n F$ tends strongly to
+$B_0$. Each of the two off-diagonal corners has
+$I_s\to0$: the coherent matrix elements tend pointwise
+to zero and either $Q_E(\sqrt s z)$ or $Q_F(z)$
+dominates their square. The complementary corner
+$C_n=(1-E)B_n(1-F)$ is weakly null. Its cross term
+with $B_0$ in the bounded quadratic form tends to zero.
+Thus
+\[
+             I_s(B_n)=I_s(B_0)+I_s(C_n)+o(1).
+\]
+Since both terms obey the rank-$k$ bound, their squared
+norms must sum to $1+o(1)$. The off-diagonal corners
+therefore tend to zero in Hilbert--Schmidt norm. Only
+now take the Schur complement of $E B_n F$ between
+the fixed $l$-dimensional spaces. That corner has bounded
+inverse for large $n$. Elimination shows that $C_n$
+is within $o(1)$ of rank at most $k-l$. The strict
+increase of the Perron values with rank, taking
+$\Lambda_0=0$, forces $\|C_n\|_{\hs}\to0$.
+This proves strong convergence to a maximizer.
+
+By Proposition~\ref{integral} and Theorem~\ref{threshold}
+we need only prove a local quadratic estimate near
+$B_*$, up to paired displacements and phase. Indeed
+failure of \eqref{stabbound} would give a maximizing
+sequence since the left side is bounded. The positive
+singular values near the limit are simple. Write them
+as $b_i'$ and the right singular vectors as $v_i$.
+Use $c=S^{-1}b'$ and $d=S b'$ from the proof of
+Proposition~\ref{integral}. These lists remain strictly
+decreasing in a neighborhood by their strict order at
+the limit. Thus
+\[
+        I_s(B)\le (b')^{\mathsf T}G_k(s)b'\le\Lambda,
+      \qquad
+       \|b'-b\|^2\le C_{k,s}(\Lambda-I_s(B))
+\]
+by the spectral gap. In what follows write $C,D$ for
+the two positive factors with eigenvalue lists $c,d$
+as in that proof.
+
+Displace so that the overlap of $v_0$ with coherent
+vectors is maximized at the vacuum. This further
+displacement tends to zero along a sequence converging
+to $B_*$: the overlaps converge uniformly in modulus
+to $e^{-|z|^2/2}$. Existence of a maximum follows from
+decay at infinity. Differentiate in both real directions
+at zero to obtain $\langle1|v_0\rangle=0$.
+Choose phases so $\langle i|v_i\rangle\ge0$ and put
+\[
+                    \theta^2=\sum_{i<k}(1-|\langle i|v_i\rangle|^2).
+\]
+It suffices to show $\theta^2\le C_{k,s}(\Lambda-I_s(B))$,
+by expanding the right density square root into its
+spectral projections. Suppose to the contrary that
+$\theta>0$ and the deficit is $o(\theta^2)$ along a
+sequence with $\theta\to0$. Write
+\[
+    v_i=\sqrt{1-\theta^2\alpha_i^2}\ket i+\theta h_i,
+           \quad h_i\perp\ket i,\quad
+      \alpha_i=\|h_i\|,\quad \sum_i\alpha_i^2=1 .
+\]
+Pass to limits of the scalar norms and weak limits of
+all $h_i$. Denote those limits by $\alpha_i^0,h_i^0$
+and the limiting eigenvalues by $d_i^0$. Let $j$
+be the first index with $\alpha_j^0>0$.
+
+For $t=|z|^2$ put $f(z)=Q_D(z)$,
+$f_0(t)=Q_{D^\downarrow}(\sqrt t)$. Expansion gives
+$f=f_0+\theta U+\theta^2 V$, where $U$ is the sum
+of the cross terms
+\[
+  2\sum_i d_i\sqrt{1-\theta^2\alpha_i^2}\,
+          \Re(\langle z|i\rangle\langle h_i|z\rangle),
+ \qquad
+  V=\sum_i d_i\big(|\langle h_i|z\rangle|^2-
+                                  \alpha_i^2|\langle i|z\rangle|^2\big).
+\]
+The angular average of $U$ is exactly zero. On any
+fixed compact disk both functions converge uniformly
+to their limiting expressions since the coherent vectors
+on that disk form a norm compact set. With a bar for
+angular mean, the limits obey as $t\downarrow0$
+\begin{align}
+  \overline{V^0}(t)&\le
+       -(d_j^0-d_{j+1}^0)(\alpha_j^0)^2 t^j/j!
+                                                +O(t^{j+1}),\notag\\
+  \overline{|U^0|^2}(t)&=O(t^{j+2}),\qquad d_k^0=0 .
+                                                       \label{flaglocal}
+\end{align}
+Indeed orthogonality divided by $\theta$ gives
+$\langle l|h_i^0\rangle=-\langle h_l^0|i\rangle$
+at distinct indices below $k$. All components below
+$j$ vanish. At $j$ the total positive coefficient
+before division by $j!$ is at most
+$d_{j+1}^0\sum_{i>j}|\langle h_j^0|i\rangle|^2
+\le d_{j+1}^0(\alpha_j^0)^2$.
+For the cross terms the least possible total degree
+in $z,\bar z$ is $2j+1$. Its square gives the required
+order for $j\ge1$. At $j=0$ the two potential degree-one
+terms vanish by vacuum centering and orthogonality.
+
+Fix a sufficiently small $r>0$. Use a smooth convex
+function $\Psi$ vanishing on low values, with derivative
+rising from zero to one over the interval from the
+\emph{limiting} $f_0(2r)$ to the limiting $f_0(r)$.
+Choose $\|\Psi''\|_\infty\le C/r$ since the passive
+slope at zero is strictly negative. The nonnegative
+decreasing weight $w(t)=Q_{C^\downarrow}(\sqrt{s t})$
+also has slope bounded strictly below zero on $[0,3r]$
+for the sequence tail. For some fixed $\epsilon_r>0$
+the difference $w-\epsilon_r\Psi'(f_0)$ is nonnegative
+and decreasing: its change of slope is supported in
+$[0,3r]$ with size bounded by $C\epsilon_r/r$.
+In the last replacement of \eqref{product}, the
+available deficit is at least
+\[
+  \int_0^\infty w(t)(f_0(t)-f^*(t))\,\dd t
+       \ge\epsilon_r\int\big(\Psi(f_0)-\Psi(f)\big)\,\dd m ,
+\]
+where $f^*$ denotes decreasing rearrangement.
+Apply the integrated comparison to the difference
+weight, then the tangent inequality for $\Psi$ and
+equimeasurability. The total deficit $\Lambda-I_s(B)$
+dominates this last replacement deficit.
+
+For large indices both functions give zero after $\Psi$
+outside $t\le3r$, since $f-f_0$ tends to zero uniformly
+and $f_0$ decreases strictly. Taylor expand at $f_0$,
+integrate in angle and divide by $\theta^2$. The
+linear cross term vanishes. In the limit
+\eqref{flaglocal} gives a lower bound
+$c r^{j+1}-C r^{j+2}$: the first term comes from
+$-\Psi'(f_0)V^0$ on $[0,r]$ and the cost of the
+quadratic term in $U^0$ is bounded by the second.
+The constants can depend on the limiting sequence
+but not on small $r$. Fixing $r$ small gives a
+contradiction. This proves \eqref{stabbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hellinger}]
+First use countable Kraus lists at success $P$, which
+suffice for the supremum by Theorem~\ref{threshold}
+and its subsequent approximation. Normalize each
+nonzero branch $B=A\sqrt\tau$ by its Hilbert--Schmidt
+norm, and mix with weights equal to the original
+squared norms divided by $P$. The right densities
+have mixture bounded above by $\tau/P$.
+For any measurement with effects $E_j$ the classical
+squared Hellinger distance on the resulting probabilities
+of two right densities $R,S$ is at most
+$\|\sqrt R-\sqrt S\|_{\hs}^2$. Indeed compare the
+norms of $\sqrt{E_j}\sqrt R$ and $\sqrt{E_j}\sqrt S$
+and sum the squared differences. The same holds for
+measurement densities. Apply Lemma~\ref{rigid}, measure
+in the number basis, and use convexity under a common
+mixing law. We obtain the first inequality in
+\eqref{frontier}. In particular at $P=1$, using the
+coherent-state measurement instead gives
+\begin{equation}\label{husimierror}
+  \inf_{\mu}\int\left(\sqrt{G_{N+1}}-
+                  \sqrt{Q_{R_*}*\mu}\right)^2\dd m
+               \le C_{k,s}(\Lambda-F_{\max}(1))
+\end{equation}
+over probability measures $\mu$.
+
+Conversely, take $v\in\mathcal V$ positive throughout
+and let $\mu$ be a phase-averaged representing measure.
+The maximizers $B_z=D(\sqrt s z)B_*D(z)^*$ have mean
+right density $\operatorname{diag}(v)$. For any $r\in\mathcal B_P$
+multiply each $B_z$ on the right by the diagonal factor
+$C$ with entries $\sqrt{r_j/v_j}$. The products are
+well defined as Hilbert--Schmidt matrices almost
+everywhere by summing the mean squared column norms.
+They still have rank at most $k$ since their ranges
+remain in the same finite-dimensional spans. The mean
+right density becomes $\operatorname{diag}(r)$. Weighting by $P$
+gives a feasible operation by the vectorized formulation
+of Theorem~\ref{threshold}, even when $C$ is unbounded.
+
+Write $L(B)=\Lambda\|B\|_{\hs}^2-I_s(B)$.
+For $U=B_z(C-\Id)$ the quadratic polynomial
+$L(B_z+tU)$ is nonnegative for every real $t$ by
+the common range and equals zero at zero. Thus
+$L(B_z C)=L(U)\le\Lambda\|U\|_{\hs}^2$. Its integrated
+upper bound is exactly $\Lambda\sum_j(\sqrt{r_j}-\sqrt{v_j})^2$.
+A vanishing admixture of a full Gaussian displacement
+law makes any $v$ positive throughout and changes
+the square-root vector by $o(1)$. This proves the
+upper bound. Finally, to maximize $\sum_j\sqrt{v_j r_j}$
+under the coordinate bounds, the vector
+$r_j=\min(\tau_j/P,c v_j)$ has constant marginal
+derivative on unsaturated entries and at least that
+derivative on the saturated ones. The concave tangent
+inequality proves optimality. For $P<1$ a finite
+normalizing $c$ exists by continuity and monotone
+convergence. For $P=1$ the coordinate bounds force
+equality everywhere.
+\end{proof}
+
+\paragraph{Strict monotonicity of the success threshold.}
+In fact the increase with $N$ proved for two levels
+in Theorem~\ref{discrete} holds for any normalized
+finite diagonal seed other than the vacuum. A radial
+optimal mixture exists by tightness: for a seed
+displaced outside a disk at least half the Husimi mass
+lies outside that disk by symmetry, so feasibility
+bounds the displacement tails by twice the thermal
+Husimi tails. The constraint passes to a weak limit
+by testing matrix elements. Its diagonal residual
+is nonzero by the polynomial Gaussian obstruction in
+Section~\ref{thermalfilter}. Under additional Gaussian
+displacement noise every diagonal entry of the residual
+becomes positive. Indeed each number-to-number displacement
+amplitude is a nonzero polynomial times a Gaussian in
+the two real coordinates, by normal ordering. A fixed
+positive multiple of the finite seed now fits into the
+residual, giving strict increase.
+
+\subsection{The deterministic gap at a broad prior}\label{detrate}
+
+\begin{theorem}\label{detlaw}
+Keep $k\ge2$ and $s>0$ fixed as $N\to\infty$.
+For each zero $a$ of the \emph{Perron seed} polynomial
+$Q$ in Theorem~\ref{exponent}, use the same notation
+$m,u,v,d_a$. Then
+\begin{equation}\label{detformula}
+    \Lambda-F_{\max}(1)\asymp_{k,s}
+                      \max_a E_a(N),\qquad
+ E_a(N)=\begin{cases}
+     N^{m-1/2} e^{-2|a|N},&0\le v\le u,\\
+     N^{(m-1/2)d_a/u}e^{-d_a^2 N},&v>u .
+ \end{cases}
+\end{equation}
+In particular the two-level gap is of order
+$\sqrt N e^{-2 N/b_1^2}$. At $s=1$, the exponential
+rate is $5+\sqrt5$.
+\end{theorem}
+
+Thus even the order of the deterministic deficit may
+differ from the failure probability in \eqref{polyfail}.
+The constants here need not be uniform when roots move
+or coalesce. We do not obtain the optimal numerical
+multipliers in \eqref{detformula}.
+
+\subsubsection*{Lower bound by truncated tests}
+
+Write $M=N+1$, $f=G_M$, and take any
+$g=Q_{R_*}*\mu$ as in \eqref{husimierror}, with squared
+Hellinger distance $D$ from $f$. It suffices to show
+$D\gtrsim E_a(N)$ for each zero. There is no exponential
+moment assumption on $\mu$.
+
+Restrict its centers to the disk of radius $L\asymp M$
+without renormalizing and call the resulting convolution
+$g_L$. A center of radius at least $r$ sends at least half
+of its mass outside radius $r$. Since $g\le2f+
+2(\sqrt g-\sqrt f)^2$, we have
+\[
+     \mu\{|z|\ge r\}\le4(D+e^{-r^2/M}),\qquad
+     \|\sqrt{g_L}-\sqrt f\|_2^2\le C D_L,
+                \qquad D_L=D+e^{-L^2/M}.
+\]
+The second bound follows by the triangle inequality and
+the lost mass. Put $q=m-1$ and choose a real number
+$R_0=O(M)$. Use the radial function
+\[
+    \phi(r)=
+        \left.(\partial_z+2\mathrm i R_0)^q
+                    J_0(2r z)\right|_{z=u+\mathrm i v}.
+\]
+Its integral against $g_L$ is zero: average the transform
+over real directions, analytically continue and use the
+factor $Q(z^2)$ of order $m$. The bounded centers justify
+this calculation. Its integral against $f$ has modulus
+at least $c M^q e^{-M\Re a}$ by the Gaussian derivative
+used in Theorem~\ref{exponent}.
+
+For $v>0$ we will take $L/M$ bounded away from $v$
+on the larger side, and $0\le R_0\le L$. As in the
+proof for failure,
+\[
+   |\phi(r)|\le C e^{2v r}(1+|r-R_0|)^q/\sqrt{1+r}.
+\]
+On $r\le L$ the supremum is at most
+$C e^{2vL}(1+|L-R_0|)^q/\sqrt M$ by exponential growth
+and the polynomial comparison
+$1+|r-R_0|\le(1+|L-R_0|)(1+L-r)$.
+Use $g_L-f=2\sqrt f(\sqrt{g_L}-\sqrt f)+
+(\sqrt{g_L}-\sqrt f)^2$ there. We claim the resulting
+bound including the tails is
+\begin{equation}\label{testlower}
+    M^q e^{-M\Re a}
+        \le C\left(\sqrt{D_L}\,\|\phi\,\mathbf1_{r\le L}\|_{L^2(f)}
+             + D_L e^{2vL}(1+|L-R_0|)^q/\sqrt M\right).
+\end{equation}
+For $f$ above $L$ the tail exponent
+$-r^2/M+2vr$ decreases with slope bounded away from
+zero. For $g_L$ divide the centers into unit shells
+at depths $j\le L$ below $L$, including the last
+short shell. Each mass is bounded by
+$C(D+e^{-L^2/M+C'j})$ using the preceding tail
+estimate, adjusting the constant for the shell width.
+For radii greater than $L$ the displacement from such
+a center must have modulus at least $j$. Under the
+seed Husimi law the integral on this tail of
+$e^{2v|z|}(1+|z|)^q$ is bounded by $C e^{-c j^2}$
+since this law is a fixed polynomial times a Gaussian.
+Using $r-L\le |z|$ here and summing proves
+\eqref{testlower}. For $v=0$ take $R_0=0$.
+The corresponding second term is bounded by
+$C D_L(1+M)^q$ by the same argument with the real
+Bessel derivative bound.
+
+\paragraph{Real zero.}
+For $v=0$ take $L/M>\sqrt2 u$ fixed.
+The real derivative bound
+$|\phi(r)|\le C(1+r)^{q-1/2}$ at large radius gives
+$\|\phi\|_{L^2(f)}^2\le C M^{q-1/2}$ by radial integration.
+If $D$ is at most a small constant times
+$M^{q+1/2}e^{-2Mu^2}$ then $e^{-L^2/M}$ is negligible,
+the second term is exponentially smaller than the left
+side, and the first would be too small. This gives
+the stated lower order.
+
+\paragraph{Nonreal zero with $v\le u$.}
+For $0<v<u$ take $R_0=2vM$ and fix
+\[
+       \sqrt{2|a|}< L/M <(u^2+3v^2)/(2v).
+\]
+The interval is nonempty since the difference of the
+squared endpoints is $(u^2-v^2)^2/(4v^2)$, and
+$2v<\sqrt{2|a|}$. Completing the square at $2vM$
+in the radial integral gives
+\[
+               \|\phi\|_{L^2(f)}^2
+                         \le C M^{q-1/2}e^{4v^2M}.
+\]
+At the proposed scale $M^{q+1/2}e^{-2M|a|}$ the first
+strict inequality on $L$ makes the discarded Gaussian
+tail negligible relative to that scale. The second
+makes the last term of \eqref{testlower} negligible
+relative to its left side. Substitution proves the bound.
+At $v=u$ instead take $L=R_0=2vM$. The same norm
+estimate applies. If $D\le c M^{q+1/2}e^{-2M|a|}$,
+the two terms on the right, divided by the left side,
+are at most $C(\sqrt c+c)+o(1)$ together. This gives
+the lower bound by choosing $c$ small.
+
+\paragraph{Nonreal zero with $v>u$.}
+Take
+\[
+             L=R_0=d_a M-\frac{q+1/2}{2u}\ln M+K
+\]
+with a large fixed $K>0$. Now $L/M$ is strictly between
+$v$ and $2v$ with fixed margins for large $M$. In the
+squared integral the exponent $4vr-r^2/M$ increases
+on $[0,L]$ with slope bounded below, giving
+\[
+        \|\phi\,\mathbf1_{r\le L}\|_{L^2(f)}^2
+                            \le C M^{-1}e^{4vL-L^2/M}.
+\]
+Set $E=M^{(q+1/2)d_a/u}e^{-Md_a^2}$. The cutoff tail
+is $(1+o(1))E e^{-2d_a K}$. If $D\le c E$, divide
+\eqref{testlower} by its left side. The two terms
+on the right are bounded in total by
+\[
+       C\left[(\sqrt c+2e^{-d_a K})e^{(v-u)K}
+               +(c+2e^{-2d_a K})e^{2vK}\right].
+\]
+The constants are uniform in this order of choices
+since $L/M\to d_a$. First take $K$ large and then $c$
+small, obtaining a contradiction. This proves all
+the lower bounds by \eqref{husimierror}.
+
+\subsubsection*{Upper bound by correcting the marginal}
+
+We modify the interpolation in \eqref{decon}.
+As before $T=N-1$, and $q=m-1$ is local to each root.
+Let $\sigma_j$ be the diagonal of the positive residual
+constructed from the circle terms. For this application
+we want a small value of
+\[
+                        \sum_j\sigma_j^2/\tau_j .
+\]
+Indeed, if the main positive mixture has marginal
+$\tau-\sigma$, use the diagonal correction in the proof
+of Theorem~\ref{hellinger} on this unnormalized mixture.
+Its mean squared column change is
+\[
+      \sum_j(\sqrt{\tau_j}-\sqrt{\tau_j-\sigma_j})^2
+                          \le\sum_j\sigma_j^2/\tau_j .
+\]
+The main density will be positive everywhere so the
+original diagonal entries are positive. As before the
+total corrected squared norm is one and the deficit
+is at most $\Lambda$ times the squared change.
+Normalization of the mixture before this construction
+is unnecessary: the maximal-branch quadratic-form
+identity is homogeneous.
+
+Choose the following radii $R$ and coefficient bounds
+$w_R$ for the polynomials multiplying $e^{-t}F_R(t)$
+in \eqref{decon}. For each of the first two rows there
+will be order $\sqrt T$ radii per root group, separated
+by a fixed positive distance within that group. The
+parameters $c_l$ range in fixed small disjoint intervals
+about distinct positive constants.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Radius & Bound per polynomial up to constants\\
+\midrule
+$v=0$ & $c_l\sqrt T+O(1)$ &
+                 $T^{q/2-1/4} e^{-T a}$\\
+$0<v\le u$ & $2vT-c_l\sqrt T+O(1)$ &
+                 $T^{q/2} e^{-T\Re a-2vR}$\\
+$v>u$ & \eqref{radius} & \eqref{coeffbound}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Interpolation with many radii.}
+At a real zero take groups of $m$ radii. In each
+of $m$ disjoint intervals scaled by $\sqrt T$ select
+the arithmetic progression of radii satisfying the
+phase choice from the repeated-real-root calculation
+of Section~\ref{broad}. Retain equally many in each,
+of order $\sqrt T$, and group one from each interval.
+Use multiples of $Q(t)/(t-a)^m$ and divide the target
+by this factor near $a$. Split that target equally
+between groups. At $z=u$ with $t=z^2$ multiply
+derivative row $j$ by $T^{1/4-j/2}$. The Bessel
+expansion used there gives a scaled Vandermonde
+system with uniformly bounded inverse. Indeed all
+limiting node choices are positive and separated,
+and all row factors from the phase choice are nonzero.
+The largest scaled derivative on the right before
+splitting is $O(T^{1/4+q/2}e^{-T a})$. Dividing by
+the number of groups proves the first row.
+
+For a nonreal pair with $0<v\le u$, use multiples
+of $Q(t)/[(t-a)(t-\bar a)]^m$ and again divide the
+target locally by this factor. At $\zeta=u+\mathrm i v$
+use rows $(\partial_z+4\mathrm i v T)^j$ for $0\le j<m$.
+These are an invertible triangular change of derivative
+conditions. For $R=2vT-c_l\sqrt T+O(1)$ the same
+rescaled angular integral as in Section~\ref{broad} gives
+\begin{equation}\label{vandermonde}
+ \sqrt T e^{-2vR} T^{-j/2}
+ \left.(\partial_z+4\mathrm i v T)^j J_0(2R z)\right|_{z=\zeta}
+       =C_\zeta e^{-2\mathrm i uR}(2\mathrm i c_l)^j+o(1),
+\end{equation}
+where $C_\zeta\ne0$ does not depend on $l,j$. To see
+uniformity, put $\theta=\pi+x/\sqrt R$ in the angular
+integral. The derivative factor after division by
+$\sqrt T$ at each order is
+$\mathrm i(2R\cos\theta+4vT)/\sqrt T=2\mathrm i c_l+
+O((1+x^2)/\sqrt T)$. A fixed polynomial times a
+decaying Gaussian dominates the scaled integrand uniformly,
+and $\sqrt{T/R}\to1/\sqrt{2v}$.
+
+For each of $m$ disjoint intervals take two radii
+differing by $\pi/(4u)$ so that $e^{-2\mathrm i uR}$
+is respectively one and $-\mathrm i$; use their
+arithmetic progressions to obtain order $\sqrt T$
+separated groups of $2m$ radii. The real system in
+each group after the indicated row and column scaling
+has uniformly bounded inverse. Indeed its limiting
+columns are the complex Vandermonde columns and
+their multiples by $-\mathrm i$, a real basis.
+After division by $\sqrt T$ groups up to constants,
+the row-scaled target derivatives are at most
+$C T^{q/2}e^{-T\Re a}$, since the original derivatives
+are $O(T^j e^{-T\Re a})$. Restoring the column scaling
+$e^{-2vR}$ gives the second row of the table.
+All coefficients are real and conjugate conditions
+hold automatically. The third row is unchanged.
+Adding multiples of $Q$ to make Laguerre coefficients
+nonnegative costs at most fixed factors as before.
+
+\paragraph{Positivity and the cost of the residual.}
+In the proof following \eqref{offpole}, the first row
+has exponential slack. The second row after maximizing
+over $b$ has exponential factor
+\[
+     \exp(-T\Re a-2vR+R^2/T)
+           =\exp(-(u^2-v^2)T-2vc_l\sqrt T+O(1)).
+\]
+This absorbs every fixed polynomial in $T$, including
+when $v=u$. The pole-disk estimates are unchanged
+since the number of terms is polynomial in $T$
+and the factors $e^{2vR}$ cancel there up to
+$e^{O(\sigma T)}$ for disk radius $\sigma$.
+Thus the positivity proof applies to this modified
+mixture as well.
+
+Adding displacement noise of variance one to a number
+mixture makes it a mixture of coherent states with
+mixing density its original Husimi function. Indeed
+the Husimi density of the noisy state and that of the
+coherent mixture are both the original Husimi function
+convolved with $G_1$. Thus the residual term at
+radius $R$ has a positive coherent mixing density
+$h_R(x)$ satisfying, with $r=|x|$,
+\begin{equation}\label{ringtail}
+             h_R(x)\le\frac{C w_R}{1+R} e^{-c(r-R)^2}.
+\end{equation}
+Before averaging over the circle the bounded-degree
+polynomial times a Gaussian is bounded by a constant
+times a wider Gaussian. Integrating in angle gives
+a factor $C/\sqrt{1+rR}$ by quadratic decay in the
+angle near the closest point. For $r<R/2$ absorb the
+missing factor into the radial exponential with a
+smaller $c>0$.
+
+The thermal mixing density is $G_N$. Cauchy--Schwarz
+through the number measurement of these coherent
+mixtures gives
+\begin{equation}\label{ringcost}
+   \sum_j\frac{\sigma_j^2}{\tau_j}
+     \le\int\frac{(\sum_R h_R)^2}{G_N}\,\dd m
+     \le C\sum_R\frac{N}{1+R}\,w_R^2 e^{R^2/N}.
+\end{equation}
+For the second inequality, the sum of
+$e^{-c(r-R)^2}$ over separated radii is uniformly
+bounded. Apply Cauchy--Schwarz using half the exponential
+in \eqref{ringtail}, then integrate each remaining
+Gaussian with $e^{r^2/N}2r\,\dd r$. Since $R=O(N)$,
+the result after removing $e^{R^2/N}$ is at most
+$C(1+R)$. There are only finitely many root groups.
+
+For the first row the right side of \eqref{ringcost}
+is $O(T^{q+1/2} e^{-2T a})$ by counting the radii.
+For the second use
+\[
+     -2T\Re a-4vR+R^2/T
+             =-2T|a|+(R-2vT)^2/T
+\]
+to get $O(T^{q+1/2}e^{-2T|a|})$.
+For the third row, $N/(1+R)=O(1)$ and the bound in
+\eqref{coeffbound} times $e^{R^2/N}$ is bounded by
+\eqref{absorb} at $b=R/T$. Thus the quadratic cost is
+at most a constant times the bound on $w_R$ itself,
+of order $E_a(N)$ in this case. Since $T=N-1$ and
+there are finitely many zeros, \eqref{ringcost}
+proves the upper half of Theorem~\ref{detlaw}.
+\hfill$\square$
+
+\paragraph{A finite deterministic bracket.}
+Take again $k=2$, $\lambda=1$, $\eta=2$. The comparison
+also gives a finite lower bound
+\begin{equation}\label{finitelower}
+              0.6544617<F_{\max}(1)<(3+\sqrt5)/8 .
+\end{equation}
+The strict upper inequality is Theorem~\ref{namiki}.
+For the lower one use a different five-ring mixture
+from that in Theorem~\ref{bracketprob}. Take unnormalized
+masses $p_i$ at squared radii $t_i$, uniformly spread
+in phase, as follows:
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$10^6 t_i$ & 157083 & 941451 & 2534567 & 5305502 & 11762134\\
+$10^8 p_i$ & 51841584 & 37404505 & 10044553 & 698448 & 3379\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $v_j=\sum_i p_i q_j(t_i)$ with \eqref{qphoton}.
+Before applying the correction in Theorem~\ref{hellinger}
+we may scale all the original branch vectors by the
+same positive scalar $a$. Their fixed corrected marginal
+still has weights $\tau_j$. The same rank-preserving
+quadratic argument bounds the loss by
+$\Lambda\sum_j(\sqrt{\tau_j}-a\sqrt{v_j})^2$.
+Minimize this quadratic in $a$. Consequently
+\[
+       F_{\max}(1)\ge\Lambda\,
+              \frac{(\sum_{j=0}^{54}\sqrt{\tau_j v_j})^2}
+                   {\sum_i p_i} .
+\]
+The replay \texttt{deterministic\_witness} bounds each
+exponential $e^{-t_i}$ from below by its degree-99
+Taylor polynomial at zero, positive on the listed
+points. Use both endpoints of a rational enclosure
+for $b_1^2$ and round every square root down by integer
+square root. The resulting rational proves the left
+inequality of \eqref{finitelower}. This is a lower
+bound on a deterministic optimum, distinct from the
+probability of attaining the larger conditional ceiling.
+
 
 \section{Finite checks, scope and open questions}\label{tests}
 
@@ -3367,9 +4027,9 @@ strict gap for deterministic channels.
 The constants and the threshold for small error can depend
 on the local dimension. The full mixed-state proof gives no optimal additive
 constant in bits, circuit complexity guarantee or uniform
-law for growing dimension. The strict deterministic gap
-in Theorem~\ref{namiki} does not give its magnitude or
-the exact deterministic optimum at finite prior width. It would be useful to determine
+law for growing dimension. Theorem~\ref{detlaw} gives a broad-prior order at fixed
+$k,s$. It does not evaluate the exact deterministic
+optimum at finite prior width. It would be useful to determine
 the best tradeoff constants already for qubits, and to find
 the finite-error law on a fixed spectrum with a specified
 degeneracy pattern. A fixed spectrum and a rank upper bound
@@ -3407,6 +4067,15 @@ the Laguerre description and the leading Bessel constant,
 and conjectured the sharp commutator constant.
 ChatGPT/Codex supplied the proof and equality cases of
 Theorem~\ref{lagrank}.
+
+In a third optical reading GPT-6.3 Astra proposed the
+quantitative right-flag stability proof, strict monotonicity
+at all finite seeds and the deterministic asymptotic
+\eqref{detformula}, including the truncation and
+interpolation arguments. ChatGPT/Codex checked and
+expanded these arguments, derived the all-probability
+comparison \eqref{frontier} and supplied the finite
+corrected-filter bound \eqref{finitelower}.
 Neither AI review nor the
 finite replay is a certificate of the general results.
 

@@ -118,9 +118,10 @@ For growing rank we construct two families with matching
 pairwise fidelities and many identical traces of products
 but different asymptotic memory rates. We also obtain
 a matching order for reading a noisy cycle with unknown
-local Haar frames. A separate limit for diagonal phases
-turns the law of the surviving sectors into an explicit
-quantum storage rate.
+local Haar frames. For noiseless qubits even full
+unknown site rotations give a sharp Poisson transition.
+In the diagonal model the law of the surviving sectors
+also gives an explicit quantum storage rate.
 \end{abstract}
 
 \section{Three questions}
@@ -171,8 +172,10 @@ the source model with permission. The separate
 a sign-code idea and a general matrix identity criterion.
 The results below connect these two lines. In particular
 the cycle calculation for full noisy Haar frames is a
-decision result. The Poisson and storage calculations
-for that cycle use ideal diagonal frames.
+decision result. In the absence of physical noise the
+Poisson experiment transfers from diagonal to full
+Haar frames. The many-sign coding theorem is for the
+diagonal model.
 
 \section{How many levels must survive?}\label{Gram}
 
@@ -633,8 +636,9 @@ $q$ more. A given cell has at most $C_r(R/\eta)^r$
 net centers, by dividing its coordinate intervals into
 boxes of diameter at most $\eta$. Apply the list code
 from Theorem~\ref{tree} in that cell, using a fixed
-output for empty cells. Send shift, cell and list label
-classically. At each center contractivity bounds the
+output for empty cells. Send the shift, the cell and the classical
+branch data of the list compression code. This uses no
+knowledge of the unknown alternative. At each center contractivity bounds the
 effect of the disturbance by the preceding estimate,
 and averaging uses Jensen. At any other point the
 nearest-center comparison costs at most $2C_r\eta$.
@@ -951,7 +955,8 @@ odd $m\to\infty$, with the following properties.
 \begin{enumerate}
 \item All pure inputs in both families have the same
 Schmidt spectra across every cut of the $2t$ labeled
-parties. The two calibrated Gram matrices are equal.
+parties, counting the entire row register as one party
+in each pair. The two calibrated Gram matrices are equal.
 In either family all alternatives agree after one-copy
 averaging and every distinct pair differs at two copies.
 \item The spectra of the two $\rho_x^{[k]}$ agree for
@@ -1005,7 +1010,7 @@ and of
 \end{equation}
 
 \begin{lemma}
-For all sufficiently large odd $m$ such a list B exists.
+For every odd $m\ge9$ such a list B exists.
 In list A the only antipodal angles are zero and $\pi$.
 In list B every pair has half-angle cosine of modulus
 at least $c m^{-6}$ for an absolute $c>0$.
@@ -1050,20 +1055,38 @@ Indeed $G_m$ is the grid average of the absolute
 half-angle cosine against zero. Center the grid in
 $[-\pi,\pi]$ and sum the geometric series. The formula
 against $\pi$ uses oddness of $m$ and the even periodic
-extension of $G_m$ with period $2\pi$. The derivative
-of the varying terms is negative with magnitude at
-least $c m^{-3}$ throughout the chosen interval, by
-the sine expansion and $\alpha=1/50$. Moving the
-second atom and making the grid corrections changes
-the expression by $O(\epsilon+\beta m^{-4})=O(m^{-5})$
-uniformly. The endpoint values therefore bracket the
-value of list A, and the intermediate value theorem
-gives exact equality. All original grid pairs are at
-least $\pi/m$ from being antipodal. For a grid point
-and an atom the corresponding distance is at least
-$c/m$ throughout the interval. These bounds survive
-the small perturbations. The two atoms in list B
-are $\epsilon$ from being antipodal, as claimed.
+extension of $G_m$ with period $2\pi$. Denote the
+displayed varying part by $D_m(\tau)$. Direct
+differentiation gives
+\[
+ -D'_m(\tau)\ge\frac{2\beta}{\pi m^2}
+       \left[\frac{1-\alpha-\beta}4-\frac{3\pi\alpha}{8}\right],
+\]
+using $2x/\pi\le\sin x\le x$ on $[0,\pi/2]$. Thus
+at either endpoint the margin from the value at
+$\tau=\pi/3$ is at least
+\[
+     \frac{\beta}{6m^2}
+      \left[\frac{1-\alpha-\beta}4-\frac{3(22/7)\alpha}{8}\right]
+                      >\alpha m^{-6}+2\beta m^{-4}.
+\]
+After multiplication by $m^3$ the left side increases
+with $m$ and the right decreases, so it suffices to
+check $m=9$. Moving the two groups of angles changes
+\eqref{halfangle} by at most the right hand side,
+by the $1/2$-Lipschitz bound in each variable and
+the two identical marginal laws. The perturbed values
+still bracket the target. Continuity now gives exact
+equality at some $\tau$.
+
+All original grid pairs are at least $\pi/m$ from
+being antipodal. For a grid point and an atom the
+corresponding distance is at least $\pi/(4m)$ over
+the whole interval. Even subtracting $4m^{-4}+m^{-6}$
+leaves more than $m^{-6}$ for $m\ge9$. The two
+atoms in list B are exactly $\epsilon$ from being
+antipodal. Thus the claimed lower bound holds with
+$c=1/\pi$.
 \end{proof}
 
 \subsection{Realizing the lists by a two-copy experiment}
@@ -1450,6 +1473,165 @@ classical calculation in real arithmetic. This proves
 Theorem~\ref{noisy}.
 \end{proof}
 
+\subsection{An explicit constant with two preliminary measurements}\label{adaptive}
+
+The preceding proof uses settings fixed before seeing
+any outcomes. Allowing a preliminary estimate gives
+a simpler final statistic and an explicit leading
+constant for that procedure. Put $B\sim c L^3$ for
+any fixed $c>0$, including the choice in
+Theorem~\ref{noisy}.
+
+\begin{proposition}[A calibrated product measurement]\label{adaptcurve}
+Use two batches of $m_0=\lceil L^{7/4}\rceil$ copies
+and then $m=\lceil A L^2/\ln L\rceil$ copies. A
+scheme using only single-site measurements has
+success probability tending to
+\[
+   \begin{cases}
+     1/2,& A<1/(3\lambda^4),\\
+     \Phi(\sqrt{2c}),& A=1/(3\lambda^4),\\
+     1,& A>1/(3\lambda^4),
+   \end{cases}
+\]
+where $\Phi$ is the standard normal distribution
+function. These are limits for the specified scheme.
+We do not claim that its constant is optimal.
+\end{proposition}
+
+\begin{proof}
+\emph{Cost of the links.}
+In fact the linked and unlinked $k$-copy models are
+within trace distance
+\begin{equation}\label{linkprice}
+                              O\big(\sqrt{k/(BL)}\big).
+\end{equation}
+Before noise the one-copy overlap is the characteristic
+function at $\eta$ of $S=\sum_{i<B} Z_i Z_{i+1}$ for
+independent signs with $\Pr(Z_i=-1)=1/L$, obtained
+by measuring the designated qubits in the source
+basis. This holds also for arbitrary edge phases.
+Each summand has variance $O(1/L)$ and only adjacent
+summands can correlate, so $\Var S=O(B/L)$.
+An independent copy of $S$ and $1-\cos x\le x^2/2$
+give $1-|\E e^{\mathrm i\eta S}|^2\le\eta^2\Var S$.
+Take tensor powers and apply contractivity. Hence
+we may compute the limiting success on \emph{all}
+$B$ independent blocks of the unlinked model.
+
+Use the first batch for polar calibration exactly
+as before. Conditional on good calibration, compare
+the estimated transverse coordinates with the aligned
+true coordinates given by minimal rotation. Let
+$\alpha_j$ be the phase of the true edge coherence
+in the latter coordinates, with no alternating
+conjugation. Then
+\[
+                 \exp\left(\mathrm i\sum_j(-1)^j\alpha_j\right)=b .
+\]
+With the second batch use the same normalized complex
+edge measurements as before, again without alternating
+conjugation, and take their empirical arguments
+$\widehat\alpha_j$. With failure probability at most
+$O(L^{-D})$ in each block for any fixed $D$ and
+suitable constants, uniformly in frames,
+\[
+   \theta\le C\sqrt{\ln L/m_0},\qquad
+   |\widehat\alpha_j-\alpha_j|_{2\pi}
+          \le\delta=C\sqrt{L\ln L/m_0} .
+\]
+Here $|\cdot|_{2\pi}$ is distance to $2\pi\mathbb Z$.
+The phase assertion follows by bounded concentration
+at range $O_\lambda(\sqrt L)$, including the mean
+error $O_\lambda(\sqrt L\,\theta^2)$.
+
+Take $r\in[-\pi,\pi]$ representing the alternating sum
+of the estimated phases. Set
+$t_j=\widehat\alpha_j-(-1)^j r/L$. Solve the linear
+equations
+\[
+                 s_j+s_{j+1}=t_j+\pi/2\pmod{2\pi}.
+\]
+Successive substitution works because the alternating
+sum of the right side is zero modulo $2\pi$ on the even
+cycle. Thus all edges are measured in nearly the phase
+quadrature at once. In the last batch measure site $j$
+in the transverse direction at angle $s_j$ relative to
+the estimated axes. Given outcomes $a_j\in\{-1,1\}$ on
+one copy form the real variables
+\[
+                R_j=\frac{\sqrt L}{\lambda^2}a_j a_{j+1},
+                       \qquad V=\sum_j(-1)^j R_j .
+\]
+For $\epsilon_j$ the small representative of
+$\alpha_j-t_j$, $|\epsilon_j|\le\delta+\pi/L$,
+and
+\[
+             \E R_j=\sin\epsilon_j+O_\lambda(\sqrt L\,\theta^2).
+\]
+Indeed two transverse flips on this edge connect
+the vacuum to the corresponding edge string. Their
+expectation in the true axes before rescaling is
+$\lambda^2\cos(\alpha_j-s_j-s_{j+1})/\sqrt L$.
+The rotation error has no first-order contribution
+by parity. Consequently
+\begin{equation}\label{Vmean}
+       e^{\mathrm i\E V}=b+O_\lambda(L\delta^3+L^{3/2}\theta^2)
+                                      =b+o(1).
+\end{equation}
+
+The variance has a uniform leading term
+\begin{equation}\label{Vvar}
+       \Var V=\frac{L^2}{\lambda^4}
+              \big[1+O_\lambda(L^{-1}+\delta^2+L\theta^2)\big].
+\end{equation}
+Each diagonal second moment is $L/\lambda^4$. On
+neighboring edges the common outcome squares to one,
+leaving an exchange coherence of order $1/L$ before
+rescaling, so the cost is $O_\lambda(1+L\theta^2)$.
+On disjoint edges their four vertices have a unique
+covering by two cycle edges at $L\ge8$. Only exchange
+of these edge strings contributes. Its two conjugate
+matrix entries give
+\[
+              \E R_j R_l=\cos(\epsilon_j-\epsilon_l)
+                                             +O_\lambda(L\theta^2).
+\]
+Thus the constant one in the disjoint terms cancels
+up to $O(L)$ under alternating summation. The other
+terms and the squared mean are covered by
+\eqref{Vvar}.
+
+Use $H=\exp(\mathrm i\overline V)$, with the empirical
+mean over the $m$ final copies. For $h=1,2$ the
+log characteristic function of the centered variable
+at $h/m$, multiplied by $m$, is
+\[
+       -\frac{h^2\Var V}{2m}
+          +O_\lambda(L^{7/2}/m^2+L^4/m^3).
+\]
+Indeed the third absolute centered moment is
+$O_\lambda(L^{7/2})$ from the variance and the range
+$O_\lambda(L^{3/2})$. The log expansion adds the
+squared second-moment term. Both remainders vanish,
+as does the relative variance error in \eqref{Vvar}
+multiplied by $\ln L$. Equations \eqref{Vmean} and
+\eqref{Vvar} give, also after averaging over preliminary
+data by choosing $D$ sufficiently large,
+\[
+    \E H^h=b^h\exp\left(-\frac{h^2 L^2}{2\lambda^4 m}\right)
+                                                (1+o(1)).
+\]
+Thus $\Var(\Re H)\to1/2$ uniformly. Take the sign
+of the sum of the $B$ real parts. The normalized
+signed mean is
+$\sqrt{2c}\,L^{3/2-1/(2\lambda^4 A)}(1+o(1))$.
+Use boundedness and independence for the central limit
+theorem at finite normalized mean, and the variance
+bound when it diverges. Equation \eqref{linkprice}
+restores the original linked model.
+\end{proof}
+
 \subsection{Unannounced common renewals}\label{renew}
 
 Now suppose that at each boundary between successive
@@ -1587,8 +1769,9 @@ This is a distributional transition on the scale of
 Theorem~\ref{noisy} for polynomial $B$ of fixed positive
 degree. The center in the ideal experiment is
 $L^2/(4k)=\ln B-\tfrac12\ln\ln B+O(1)$.
-No such sharp centering is asserted for the noisy
-full-Haar experiment.
+Section~\ref{fullpoisson} will transfer this centering
+to the noiseless full-Haar experiment. We do not
+assert it at fixed nonzero depolarization.
 
 \subsection{The conditional count calculation}
 
@@ -1934,6 +2117,187 @@ agrees, but the entropy sees its fluctuations. The
 strict inequality also follows from strict concavity
 since $\E A^2=e^{-4\pi\alpha}>(\E A)^2$.
 
+\subsection{The same limit under full unknown rotations}\label{fullpoisson}
+
+We can remove the assumption of a known polar axis
+from the critical experiment when the physical qubits
+are noiseless.
+
+\begin{theorem}[Full local Haar frames at the transition]\label{haarpoisson}
+In the setting of Theorem~\ref{poisson}, use full
+stable local Haar frames and $\lambda=1$. If links are
+present assume $k=o(BL)$. Then the same marked Poisson
+experiment simulates the physical experiment, and
+conversely, with the same successive vanishing errors.
+In particular at $\alpha_L\to\alpha\in(0,\infty)$ the
+two signs have limiting root fidelity $e^{-8\alpha}$
+and limiting trace distance $\E\sqrt{1-A^2}$ with
+$A$ the product of $|\tanh(u/2)|$ for the Poisson
+process on the line.
+
+For $B\sim cL^3$ with fixed $c>0$, any fixed success
+target strictly between $1/2$ and one has optimal
+sample size
+\begin{equation}\label{haarcenter}
+      k_{\rm target}
+          =\frac{L^2}{4(\ln B-\tfrac12\ln\ln B+O_{c,\rm target}(1))}
+          \sim\frac{L^2}{12\ln L}.
+\end{equation}
+This holds under arbitrary collective measurements.
+\end{theorem}
+
+\begin{proof}
+The diagonal experiment can produce the full Haar
+experiment exactly by applying independent local Haar
+frames common across copies. The links commute with
+the diagonal frames and may be inserted before this
+last operation. This proves one direction from
+Theorem~\ref{poisson}.
+
+For the other direction drop the links by
+\eqref{linkprice}. Use $m_0=\lceil L^{7/4}\rceil$
+copies to estimate all local polar axes as in
+Section~\ref{readout}. We use $\theta$ for the phase
+parameter here. With probability $1-o(1)$ over all
+sites and blocks the off-diagonal entries of the
+local basis changes have modulus at most
+\[
+                        e=C\sqrt{\ln L/m_0}.
+\]
+This bound is uniform in $\theta$ and in the true
+frames. The one-site polarization used for calibration
+is independent of the edge phases. Choose the constant
+for the polynomial growth bound on $B$.
+
+\paragraph{Projection without reading the edge.}
+Use the estimated bases on the remaining copies.
+In each block project separately on each copy onto
+the span of the vacuum and the $L$ edge strings,
+without distinguishing them. For the calculation
+choose phases of the true basis kets so their matching
+overlaps with the estimated kets are real nonnegative.
+The resulting site phases on edge amplitudes are a
+gauge. They cancel in the alternating phase. Factor
+out the product of the matching overlaps, which is
+$1-O(Le^2)$. The diagonal entries in the remaining
+basis changes are one and their off-diagonal entries
+are $O(e)$.
+
+The vacuum amplitude has relative error $O(\sqrt L\,e^2)$
+from all edge strings. Each edge amplitude has
+relative error $O(\sqrt L\,e^2+Le^4)$: the vacuum
+and two adjacent edges differ there in two bits,
+and all other edges in four. Consequently failure
+probability is $O(Le^2)$. On success the normalized
+pure state has probabilities $p'_i$ and alternating
+phase $\theta'$ satisfying
+\begin{equation}\label{pertphase}
+    p'_i=p_i(1+O(\delta)),\qquad
+    |\theta'-\theta|_{2\pi}=O(L\delta)=o(1),\qquad
+                 \delta=\sqrt L\, e^2+Le^4 .
+\end{equation}
+Here $p_i$ are the original vacuum and edge probabilities.
+By the binomial tail bound we may keep
+$k'=k-2m_0$ successes in every block with probability
+$1-o(1)$: the expected failures per block are
+$O(kLe^2)=o(m_0)$, and $B$ is polynomial. Use a
+default if any block fails. Conditional on the fixed
+frames, calibration and success pattern, the selected
+copies are products of these pure states. Replacing
+$k$ by $k'$ changes $\ln\alpha_L$ by
+$O(m_0/k+L^2m_0/k^2)=o(1)$.
+
+\paragraph{Transfer of rare counts.}
+Apply a fresh independent diagonal phase average
+with the same phases across the kept copies. It is
+insufficient here to know only that a \emph{single}
+block is close in trace distance to its ideal form.
+We compare the subnormalized output on a bounded
+mark interval before taking products.
+
+For any fixed $D>0$, outside counts of probability
+$O(L^{-D})$ under both $p$ and $p'$, the count likelihoods
+at $k'$ obey
+\begin{equation}\label{goodtransfer}
+      \left|\ln\frac{P'(C)}{P(C)}\right|
+         \le C_D\big(k'\delta^2+\delta\sqrt{k'\ln L}\big)=o(1).
+\end{equation}
+Indeed this log ratio is a sum of independent terms
+bounded by $O(\delta)$, with expectation per draw
+$O(\delta^2)$ under either law by normalization of the
+probabilities and Taylor expansion. Apply Hoeffding,
+using $k'\delta^2\ln L=o(1)$. Choose $D$ larger than
+the polynomial degree for $B$. The same estimate
+transfers the negligible mass outside the two central
+positions and the exceptional probabilities from
+\eqref{goodcounts}. For likelihood ratios between
+adjacent positions the additional log change is at
+most $O(L\delta)$ directly from \eqref{pertphase}.
+
+Fix $H$. Measure the sector and on $|u|\le H$
+project onto the available central pair, identifying
+it with a qubit. Output only its grid mark and qubit
+on success and a single empty symbol otherwise.
+Singleton exceptional pairs may be discarded. The
+subnormalized output on the interval differs from
+the one with ideal counts and \eqref{markstate} by
+$o(1/B)$ in trace norm, uniformly over good calibration.
+Indeed the ideal mass there is $O_H(1/B)$, the
+relative count errors in \eqref{goodtransfer} are
+$o(1)$ off an exceptional mass $o(1/B)$, and the
+normalized qubit error is $o(1)$ by the adjacent
+ratios and alternating phase estimate. The empty
+probability then agrees to the same absolute precision.
+Thus the entire product incurs only $o(1)$ error.
+The point process conversion in Theorem~\ref{poisson}
+finishes the forward simulation. These arguments
+were uniform conditionally, so averaging over the
+preliminary data is valid.
+
+The two-sided simulations give the same limiting
+trace distance and root fidelity by contractivity
+and continuity. The one-way construction on every
+fixed interval also works with $\alpha_L$ converging
+to any fixed positive constant. The sign distance
+can be made arbitrarily close to either endpoint
+by choosing that constant small or large, by the
+root fidelity formula. At
+$L^2/(4k)=\ln B-\tfrac12\ln\ln B+x$ the limiting
+$\alpha$ is $e^{-x}/(4\sqrt\pi)$ by substitution.
+Monotonicity in the number of copies and bracketing
+by two fixed choices of $x$ prove \eqref{haarcenter}.
+\end{proof}
+
+Together with Proposition~\ref{adaptcurve}, for
+$B\sim c L^3$ and every fixed $0<\lambda\le1$ this gives
+\[
+  \frac1{12}\ \le\
+   \liminf \frac{k_{\rm target}\ln L}{L^2}
+       \ \le\ \limsup\frac{k_{\rm target}\ln L}{L^2}
+       \ \le\ \frac{1}{3\lambda^4}.
+\]
+For the lower bound apply depolarization to the
+noiseless model. The exact transition under nonzero
+depolarization is left open.
+
+\paragraph{Memory.}
+The conclusions of Corollary~\ref{ppmemory} for
+\emph{vanishing error} transfer to the full Haar
+experiment here. Compose the two simulations with a
+code on either experiment and let $H$ grow sufficiently
+slowly. Composing with an input channel does not
+increase the quantum dimension retained by any branch.
+For the necessity statement the distributions of the
+branches on the approximately simulated inputs are
+within vanishing total variation of the original
+ones. For a finite list the diagonal experiment can
+therefore be used to achieve vanishing error with
+$l$ levels. This argument gives neither exact finite
+recovery at $l$ levels for full Haar frames nor
+uniformity under arbitrarily long tensor products.
+In particular the coded rate \eqref{entropyrate}
+uses the actual diagonal experiment.
+
 \section{Checks, related work and scope}\label{record}
 
 \paragraph{Finite replay.}
@@ -1965,6 +2329,20 @@ $(-1)^{i+j}$, summing to $L$. The code also tests 72
 tilted products, three reset detector means and 165
 renewal bounds. It does not simulate the entire linked
 chain at the asymptotic sample size.
+\item For the calibrated protocol, 13,680 ordered
+pairs give 60 exact variances on unlinked inputs with
+aligned polar axes. Writing $\epsilon_j$ as in
+Proposition~\ref{adaptcurve}, the one-copy variance is
+\[
+ \frac{L^2}{\lambda^4}-L+
+      \left(\sum_j(-1)^j\cos\epsilon_j\right)^2
+         -2(\lambda^{-2}-1)\sum_j\cos(\epsilon_j-\epsilon_{j+1}).
+\]
+This follows by summing the disjoint cosine, replacing
+neighboring terms by the same cosine divided by $\lambda^2$,
+and using the exact diagonal and mean. Separately,
+36 weighted sign enumerations check the variance in
+\eqref{linkprice}.
 \item The signed average in \eqref{coded} is compared
 with 15 direct sums on all 2,048 words of a binary
 $[15,11,3]$ code, using different input and output flag
@@ -1984,6 +2362,11 @@ absolute cosine moments agree, although the masses of
 orthogonal pairs differ. The script tests 20 moments
 across five examples. This rational control is independent
 of the perturbed regular grid used in Theorem~\ref{twins}.
+For that grid, 282 centered angle sums, 1,269 character
+sums and the rational perturbation margins are checked
+for every odd $m$ from 9 to 101. The existence proof
+uses contraction and continuity. The script does not
+represent the limiting angles exactly.
 \item For \eqref{entropyrate} at $1/256$ the script
 uses 45,000 terms, rational arctangent and logarithm
 bounds and directed integer rounding. The exponential
@@ -2024,9 +2407,14 @@ calibration protocol and the persistence obstruction.
 ChatGPT/Codex developed the sector recovery argument,
 the bounded-rank localization, the code rate with moving
 flags, the two matched families, the accumulated-phase
-upper bound, the unannounced reset detector, and the
-Poisson and entropy calculations presented here. It
-also wrote the manuscript and replay. The sources and
+upper bound, the unannounced reset detector, the calibrated
+measurement, and the Poisson, frame comparison and
+entropy calculations presented here. It
+also wrote the manuscript and replay. A separate
+GPT-6.3 Astra reading of an earlier draft prompted a
+clarification of the list-code branch data and stronger
+finite controls. That reading predates the calibrated
+constant and full Haar transition. The sources and
 results are supplied for independent scrutiny. Finite
 checks do not establish the general implications and
 no Lean or human certification is claimed.
