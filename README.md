@@ -1,5 +1,7 @@
 # OpenAI Anthropic Math Extensions
 
+**Research workstreams:** read [AGENTS.md](AGENTS.md) before editing and consult the [shared research overview](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f3f8cf89ef31518e7fd1097fd69a02aa77ffb97a/docs/RESEARCH_RADAR.md). Publish current work and completion summaries through isolated branches and PRs.
+
 [![Research checks](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml/badge.svg)](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/verify.yml) · [Theorem registry](docs/theorems.md) · [Numerical results](research/expected.json) · [Release manifest](papers/manifest.json) · [Reading list](docs/reading.md) · [Reviewer inputs](docs/referee.md)
 
 Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
