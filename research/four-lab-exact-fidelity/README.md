@@ -42,6 +42,14 @@ fresh hosted environment. No full verification receipt or completed result is
 claimed by this checkpoint. The full strict rebuild, fresh kernel replay, raw
 body audit and source-bound evidence are acceptance requirements below.
 
+The first hosted attempt, run `49408220122` at source `cc9e633b5fc0b30f85490e019c7415caa6a5b348`,
+passed its first 50 strict module builds and then rejected a redundant simp
+argument in `ObservationExactCoreOptimum`. The redundant argument was removed;
+the theorem and checking settings are unchanged. The original failed receipt,
+specific error log, and artifact identity are retained under
+`verification/failed-hosted-cc9e633/`. Later modules and replay were not reached
+by that attempt. The repaired complete source requires another full check.
+
 ## Acceptance
 
 - Derive the actual decoder output and exact type-one Bell overlap.

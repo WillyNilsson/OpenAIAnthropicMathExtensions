@@ -280,10 +280,30 @@ closure.
 | `research/four-lab-exact-fidelity/Extensions/ObservationExactFourLab.lean` | `630df7c1bd056e35354a35e96572844cedd4d26854f438a87b57303a1d907e80` |
 | `research/four-lab-exact-fidelity/Extensions/ObservationExactCoreOptimum.lean` | `c30ee435640751d15adeedf5cf9e002aceb62be3f070221ff9b2bc0be9938aa2` |
 | `research/four-lab-exact-fidelity/Extensions/ObservationErasureAlgebra.lean` | `b170dcc8c4cc2402440214757da5a7191161d73070ab521d9f66b88144b90fab` |
-| `research/four-lab-exact-fidelity/Extensions/ObservationErasureProfile.lean` | `87e585b30781e27871368e55b5e0c5890df807b939334199df57ae08e89d13fb` |
+| `research/four-lab-exact-fidelity/Extensions/ObservationErasureProfile.lean` | `2933a2674b37d3f964ced3b5a8b42b360769d557f851171949ae694dd23908e6` |
 | `research/four-lab-exact-fidelity/Extensions/ObservationExactFidelityAudit.lean` (completed signature list) | `855219b4c7218cb789f9247d01e0561ddd7acf7fcb28fe97b2edc2326ce23f1b` |
 | `research/four-lab-exact-fidelity/verify.py` | `4e7e2d7b3095a1d03dca7d54d94156f5b72c5732bb1d8771f9ea405fcbd92765` |
 | `research/four-lab-exact-fidelity/UPSTREAM.json` | `3e74e25bbf6d183141f2a71713b97bc00e6c8b75b5d1e665db8c4fa4fa319dd0` |
 | `research/four-lab-exact-fidelity/verification-extra/RawAxiomAudit.lean` | `df4241a68df8439da0b28019e155643af05ee4e489de04a588f3bd042ef45286` |
 | `research/four-lab-exact-fidelity/verification-extra/run_raw_audit.py` | `009cd099ec45bd9e5117aa972d5ac22ef53ce0fba12fb61dbde79c6b5833ab4c` |
 | `.github/workflows/four-lab-exact-fidelity.yml` | `2d5e5aae99ca1eb1e5733a3200ba776048a2acc11eb04c99d4f55797f2ba1f3b` |
+
+## Addendum: strict-compiler repair after the first hosted attempt
+
+Root reported that hosted run `49408220122`, on draft source
+`cc9e633b5fc0b30f85490e019c7415caa6a5b348`, reached the literal core-optimum
+module and rejected its unused `Fintype.card_ne_zero` simp argument under
+warnings-as-errors. That run did **not** complete the combined verification.
+
+The reviewer compared the current core module with that exact source commit.
+The only change is `simp [Fintype.card_ne_zero]` to `simp` in the type-zero
+branch of `codedCore_ppt_bound`. No theorem statement, hypothesis, definition,
+checking option, or workflow input changes. The source-level review found no
+mathematical or scope change. The repaired core source has SHA-256
+`d4de78f679ff248b71b6b178ede1afad277509a20c0867d5a8816dba297bcd7f`.
+
+The earlier table remains a record of the first reviewed checkpoint. This
+addendum reviews the exact compiler repair without rewriting that history.
+A subsequent complete strict hosted run, both audits, and fresh replay remain
+pending; neither the failure diagnosis nor this small repair is evidence that
+those later gates passed.

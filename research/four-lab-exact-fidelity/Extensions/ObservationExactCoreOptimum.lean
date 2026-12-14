@@ -130,7 +130,7 @@ theorem codedCore_ppt_bound (H : Matrix I J Bit) (t : Bool)
       change (Matrix.trace (coreCut (typedCover H t))).re / _ = _
       rw [coreCut_trace, typedCover_trace_re]
       cases t
-      · simp [Fintype.card_ne_zero]
+      · simp
       · rfl
 
 /-- Actual attainable unconditional Bell values on the unlabelled core. -/
