@@ -26,12 +26,12 @@ A central claim can remain written while many supporting declarations compile. A
 
 | Task | Owner | State | Scope |
 |---|---|---|---|
-| [2026-12-14-channel-zero](../research/tasks/2026-12-14-channel-zero.json) | ChatGPT: channel formalization | ready | Prove actual channel capacity attainment, optimal-output uniqueness and the zero-capacity endpoint. |
+| [2026-12-14-channel-zero](../research/tasks/2026-12-14-channel-zero.json) | ChatGPT: channel formalization | completed | Prove actual channel capacity attainment, optimal-output uniqueness and the zero-capacity endpoint. |
 | [2026-12-14-coordination-review](../research/tasks/2026-12-14-coordination-review.json) | ChatGPT: independent coordination reviewer | completed | Test the coordination controls against concrete failure cases and review their stated limits. |
-| [2026-12-14-editorial-repair](../research/tasks/2026-12-14-editorial-repair.json) | ChatGPT: scientific editor | ready | Correct the denominator-dependent remainder and the fixed-capacity proof reference. |
-| [2026-12-14-helper-measurement](../research/tasks/2026-12-14-helper-measurement.json) | ChatGPT: helper formalization | ready | Realize finite diagonal ensembles by concrete helper Kraus measurements, including zero support. |
-| [2026-12-14-positive-channel-optimality](../research/tasks/2026-12-14-positive-channel-optimality.json) | ChatGPT: channel formalization | ready | Prove the actual optimal-row certificate for strictly positive finite channels using a directional derivative. |
-| [2026-12-14-supervisor-coordination](../research/tasks/2026-12-14-supervisor-coordination.json) | ChatGPT: research supervisor | active | Integrate a current portfolio catalog, contribution gates, reviewed fixes and audited formalization work. |
+| [2026-12-14-editorial-repair](../research/tasks/2026-12-14-editorial-repair.json) | ChatGPT: scientific editor | completed | Correct the denominator-dependent remainder and the fixed-capacity proof reference. |
+| [2026-12-14-helper-measurement](../research/tasks/2026-12-14-helper-measurement.json) | ChatGPT: helper formalization | completed | Realize finite diagonal ensembles by concrete helper Kraus measurements, including zero support. |
+| [2026-12-14-positive-channel-optimality](../research/tasks/2026-12-14-positive-channel-optimality.json) | ChatGPT: channel formalization | completed | Prove the actual optimal-row certificate for strictly positive finite channels using a directional derivative. |
+| [2026-12-14-supervisor-coordination](../research/tasks/2026-12-14-supervisor-coordination.json) | ChatGPT: research supervisor | completed | Integrate a current portfolio catalog, contribution gates, reviewed fixes and audited formalization work. |
 
 Reservations are advisory. Run `python3 tools/coordination.py preflight --fetch` to inspect fresh remote refs and published reservations. A dated local table cannot establish current ownership in another chat.
 

@@ -71,7 +71,9 @@ optimal price produces a doubly stochastic matrix and an
 attaining ensemble. This proves two values suggested by
 numerical optimization in the original work on entanglement
 of assistance. Lean verifies the general equality in finite
-Schmidt coordinates and the two examples. If every copy has
+Schmidt coordinates and the two examples, and constructs the
+corresponding helper instrument on the canonical purification.
+If every copy has
 a separate helper, the same quantity is the reliable rate
 even under adaptive local operations and classical communication.
 We give its fluctuations, the fidelity exponent and the change
@@ -437,10 +439,25 @@ checks that the transcribed expression with the original
 amplitudes and weights is the greatest score, after changing
 both sides to natural logs. The transcription and the
 interpretation of the authors' amplitude list were checked
-against the preprint by reading it. The usual finite-dimensional Schmidt
-representation, padding unequal alphabets, the operational
-measurement interpretation and the asymptotic results are
-outside these formal statements. Padding cannot add nonzero
+against the preprint by reading it.
+
+\texttt{HelperMeasurement} now constructs the helper instrument
+on the canonical purification. Its scalar-output Kraus operators
+are complete on the full helper space, including zero-support
+coordinates; additional completion outcomes have zero probability.
+The actual branch vectors and Born probabilities equal those of
+the supplied ensemble. For every finite ancillary register, the
+explicit density update preserves positivity and total trace.
+The theorem
+\texttt{HelperMeasurement.\allowbreak graph\_entropy\_assistance}
+then identifies the attained physical score, still with supplied
+finite Schmidt data, with the same stable-set graph entropy.
+
+The usual finite-dimensional Schmidt representation, padding
+unequal alphabets, equivalence of arbitrary purifications to the
+canonical one, refinement of higher-rank helper outcomes, adaptive
+LOCC and the asymptotic results remain outside these formal
+statements. Padding cannot add nonzero
 outcomes on a zero row or column because the mean squared
 coefficients there vanish.
 
@@ -2271,6 +2288,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-star-graph}{\textbf{Stable set formulation on the occupied cells.}} \texttt{StarGraph.\allowbreak{}graph\_\allowbreak{}entropy\_\allowbreak{}assistance}. The optimum over the convex hull of stable set indicators for the edge-disjointness graph equals the greatest finite ensemble score on the given diagonal density matrix. Zero cells are excluded from the graph.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-star-values}{\textbf{The two 1998 entropy values.}} \texttt{StarExamples.\allowbreak{}two\_\allowbreak{}copies}, \texttt{StarExamples.\allowbreak{}all\_\allowbreak{}qubits}, \texttt{StarExamples.\allowbreak{}appendix\_\allowbreak{}optimum}. All diagonal two-qubit distributions and two grouped copies of the uniform three-cell law are covered. The formalized entropy expression from the 1998 Appendix A, Eq. (29), equals the greatest score. The transcription and log convention are described in the paper.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-edge-law}{\textbf{Uniform edge flow separation at every length.}} \texttt{EdgeLaw.\allowbreak{}contrast}. The three degree lists agree. For all positive tensor powers the first table can transmit at least half the input. The other optimum fractions are exactly two to the negative block length and zero. The passage from classical flows to quantum protocols is written.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-helper-measurement}{\textbf{Concrete helper measurement and finite physical assistance.}} \texttt{HelperMeasurement.\allowbreak{}graph\_\allowbreak{}entropy\_\allowbreak{}assistance}. For finite nonnegative normalized diagonal inputs and finite normalized complex pure ensembles matching the diagonal density at every entry, an explicit scalar-output Kraus family on the canonical purification realizes the prescribed subnormalized branches and Born weights. Null outcomes complete the full helper identity on zero-support coordinates. The actual density update is positive for every finite ancilla and preserves total trace. For supplied complex Schmidt data on a common finite nonempty alphabet, the physical score set equals StarMeasure.scores and its greatest value equals the least graph-price cost and the stable-set graph entropy on the occupied cells, with both extrema attained. General Schmidt existence, unequal-alphabet padding, arbitrary-purification equivalence, higher-rank-outcome refinement, adaptive LOCC and asymptotic rates are not claimed.
 \par\textbf{Written proof.} Graph entropy is the rate with separate helpers. Powers of the Schmidt probabilities and finite fidelity. A single-table strong converse exponent. The three-cell success exponent with restricted feedback. Exact success and fidelity with an orthogonal purifier. When a pure terminal pair suffices for every ensemble. Three states indistinguishable by any one laboratory. Unbounded rate gap at identical spectra. The correction for large helper blocks.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.

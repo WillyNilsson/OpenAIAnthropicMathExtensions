@@ -13,7 +13,7 @@ Independent research directed by Willy Nilsson, with mathematical development, f
 | Start work without colliding with another thread | [Agent instructions](AGENTS.md), [contribution checklist](CONTRIBUTING.md) and [task reservations](research/tasks) |
 | Check what Lean actually proves | [Compiled theorem types and axiom scope](docs/theorems.md) |
 | Identify a previously submitted edition | [Immutable publication ledger](research/publications.json) and [release checklist](docs/RELEASE_CHECKLIST.md) |
-| Inspect criticisms and current corrections | [Supervisor findings](supervision/2026-12-14/OVERVIEW.md) and [editorial changes](supervision/2026-12-14/omega/EDITORIAL_REVIEW.md) |
+| Inspect criticisms and current corrections | [Current supervisor integration](supervision/2026-12-14/omega/INTEGRATION.md), [initial survey](supervision/2026-12-14/OVERVIEW.md) and [editorial changes](supervision/2026-12-14/omega/EDITORIAL_REVIEW.md) |
 
 The manuscripts below are working research editions. A newer working proof or PDF does not retroactively change the source submitted to a venue. Claim groups labelled `lean`, `partial`, `written` and `conditional` remain separate, and their counts are not percentages of a paper's mathematical completeness.
 

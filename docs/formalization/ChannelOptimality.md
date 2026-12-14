@@ -112,3 +112,7 @@ Evidence logs:
 Mathematical formalization and technical implementation: OpenAI ChatGPT.
 Research direction and orchestration: Willy Nilsson. Independent AI review,
 machine verification and independent human review must remain distinct.
+
+## Reproduce the integrated result
+
+Use the [repository reproduction commands](../../README.md#reproduce-the-results) on the final supervisor source. They build the whole project, audit every compiled declaration and perform the fresh combined kernel replay. The individual worktree paths and commit IDs above record the local implementation history; the integrated public proof-source checkpoint is `f4d69b3f452b3076ad7751a4fef406797318388c`. The final release receipt records the exact source hashes and combined validation.

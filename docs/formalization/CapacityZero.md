@@ -110,3 +110,7 @@ continuity/compactness route, nonempty alphabets, ordered interval hypothesis,
 actual one-entry converse and stated remaining gaps. This is independent AI
 conceptual review, not independent human expert review and not machine
 verification. Compilation and the axiom audit are reported separately above.
+
+## Reproduce the integrated result
+
+Use the [repository reproduction commands](../../README.md#reproduce-the-results) on the final supervisor source. They build the whole project, audit every compiled declaration and perform the fresh combined kernel replay. The individual worktree paths and commit IDs above record the local implementation history; the integrated public proof-source checkpoint is `f4d69b3f452b3076ad7751a4fef406797318388c`. The final release receipt records the exact source hashes and combined validation.

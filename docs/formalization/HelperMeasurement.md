@@ -33,3 +33,7 @@ The conceptual review by the separate ChatGPT reviewer is AI review. It is not i
 Local implementation commit: `f9c2c0df4c07443c686acf879daa33ac1b59f21c`. Integrated source hash: `e6cb285a292b464a9a215dc8f8d69cfee349deda7f2b74734bde2a74c9e7e99f`. The implementation contains 27 authored public theorems. The audit inspected all 80 imported project declarations and found only `Classical.choice`, `Quot.sound` and `propext`. This count includes inherited dependencies and does not attribute those dependencies to the new module.
 
 The strict build used Lean 4.33.1 with the unchanged repository dependency pins. The aggregate workflow publishes the exact statement types, proof-input hashes and fresh replay separately. See the [theorem index](../theorems.md) and graph paper claim map for the final integrated evidence.
+
+## Reproduce the integrated result
+
+Use the [repository reproduction commands](../../README.md#reproduce-the-results) on the final supervisor source. They build the whole project, audit every compiled declaration and perform the fresh combined kernel replay. The individual worktree paths and commit IDs above record the local implementation history; the integrated public proof-source checkpoint is `f4d69b3f452b3076ad7751a4fef406797318388c`. The final release receipt records the exact source hashes and combined validation.

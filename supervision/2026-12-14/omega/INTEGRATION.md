@@ -4,9 +4,9 @@
 
 ## Release status
 
-**Integration validation is in progress.** The new helper and channel-endpoint modules have individually passed strict compilation and axiom inspection. The complete combined source is being rebuilt before the release evidence, generated manuscripts and final task states are recorded. This paragraph must be replaced with the completed outcome before this integration is presented as a verified release.
+**Local integrated verification passed:** 467 exported theorem declarations in 56 proof modules, a complete compiled axiom audit and a fresh combined kernel replay. The 109-test suite passed, all thirteen numerical suites matched their tables, and all thirteen PDFs were freshly typeset with their references and release hashes checked. This pass adds 41 public theorems across three modules. The [formalization receipt](FORMALIZATION_EVIDENCE.json) records exact inputs, hashes and scope; the PR records the separate hosted clean-checkout run on the published head.
 
-This pass extends supervisor PR #2. It preserves current main through `234f86f39e462611e107a285548735833094d173`, including the concurrent graph-entropy theorem and original-appendix optimum. That baseline contains 426 exported theorem declarations in 53 local proof modules. Its additions belong to the concurrent research work; they are not counted as new supervisor proofs.
+This pass extends [supervisor PR #2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/2). The public proof-source checkpoint is [`f4d69b3f452b3076ad7751a4fef406797318388c`](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/f4d69b3f452b3076ad7751a4fef406797318388c); its proof inputs match the local combined build exactly. Generated release artifacts and final status records are committed afterward. It preserves current main through `234f86f39e462611e107a285548735833094d173`, including the concurrent graph-entropy theorem and original-appendix optimum. That baseline contains 426 exported theorem declarations in 53 local proof modules. Its additions belong to the concurrent research work; they are not counted as new supervisor proofs.
 
 The dated files outside this `omega/` directory describe the earlier survey. Their historical source identities and observations remain intact. The current dashboards and this report describe the later integrated source.
 
@@ -41,7 +41,7 @@ The coherent-tensor abstract now gives the actual remainder `O(1 + log K_N)`. Bo
 
 The dispersion paper now cites the refined fixed-capacity theorem in the step that requires the inverse-logarithmic coefficient. The previous cited estimate had insufficient precision. Its abstract also identifies Holevo capacity for classical-input/quantum-output ensembles and states the variance-gap claim as asymptotic.
 
-The graph, laws and fields manuscripts now describe the added formal results and their remaining interfaces. Their regenerated evidence appendices must use the exact corresponding claim groups. A separate review found that the fields prose initially mentioned two results missing from its own claim map; both groups were added before release.
+The graph, laws and fields manuscripts now describe the added formal results and their remaining interfaces. Their regenerated evidence appendices use the exact corresponding claim groups. Nineteen selected pages across the five changed PDFs were rendered and visually inspected; all thirteen PDFs passed compiler-log inspection and the release-manifest check. A separate review found that the fields prose initially mentioned two results missing from its own claim map; both groups were added before release.
 
 The [editorial review](EDITORIAL_REVIEW.md) records the source comparison and external criticisms. It distinguishes the older finite critical-demand example from the newer separate-helper reliable-rate theorem, which has a different operation class and remains a written operational argument. The exact previously submitted editions are preserved.
 
@@ -73,7 +73,7 @@ The argument reuses the graph development's generic one-sided derivative lemma, 
 
 ## Evidence and independent scrutiny
 
-Every exported public theorem must occur exactly once in the registry. The existing strict compilation and axiom audit remain authoritative. The new exporter writes a separate `build/claim-maps/<paper-key>.json` for every manuscript, containing its direct and dependent claims, exact compiled theorem types, hypotheses, axiom lists and source hashes. A written or partial parent retains its original status when a component becomes formal.
+The final claim inventory contains 214 groups: 105 Lean, 26 partial, 78 written and 5 conditional. These groups are not weighted measures of mathematical completeness. Every exported public theorem must occur exactly once in the registry. The existing strict compilation and axiom audit remain authoritative. The new exporter writes a separate `build/claim-maps/<paper-key>.json` for every manuscript, containing its direct and dependent claims, exact compiled theorem types, hypotheses, axiom lists and source hashes. A written or partial parent retains its original status when a component becomes formal.
 
 The release checklist requires preserving the selected map and completed build evidence with a scientific submission before the temporary Actions artifact expires. Separate upstream builds remain separately identified and do not silently discharge a hypothesis in the portable theorem type.
 
@@ -86,7 +86,7 @@ The release checklist requires preserving the selected map and completed build e
 
 The [independent coordination review](COORDINATION_REVIEW.md) reproduced and helped repair concrete weaknesses in the first control implementation: Unicode history paths, symlink destinations, incomplete status accounting, stale remote reservations and admission bypasses. Its original receipt covers thirty-seven tests and eleven focused checks. A later bounded review inspected the final branch-reservation requirement and passed its additional regression test. The final tool and test hashes from that review are `41c6584995a752b6848ecacd96e36f2b7e14c7736502dc3d9fa7776308e7888d` and `709d07837e25a62a38ad33e34b1f5894809c17c0becf03188f885d0f7f486c0f` respectively.
 
-The proof modules also received a separate conceptual review. That review found no scope mismatch in the channel endpoint or finite helper composition. Compiled evidence and AI review are recorded separately.
+All three proof modules received a separate conceptual review. The reviewer found no scope mismatch in the channel endpoint, finite helper composition or positive-output certificate. The review specifically checked that the sufficient certificate derives actual capacity, that point-prior mixtures are legal, and that the uniquely characterized object is the output distribution. The new claim key was standardized as `channel-positive-optimality` in the registry, paper lists and formalization target. Compiled evidence and AI review are recorded separately.
 
 ## Recovery and concurrent-work preservation
 
@@ -98,7 +98,7 @@ The supervisor integrated current main into its own branch twice, preserving the
 
 ## Next scientifically useful work
 
-The formalization queue keeps eighteen bounded targets with explicit intended outputs and limits. The next physical targets are the missing Schmidt/purification/refinement interfaces and the finite operational flow theorem. Only after those are connected should the adaptive and asymptotic graph claims be promoted. For classical channels, the general zero-transition boundary and the rational-polytope and positive-capacity field constructions remain distinct projects.
+The formalization queue keeps eighteen bounded targets with explicit intended outputs and limits. Three targets are closed by this pass; fifteen retain their own remaining proof or handoff obligations. The next physical targets are the missing Schmidt/purification/refinement interfaces and the finite operational flow theorem. Only after those are connected should the adaptive and asymptotic graph claims be promoted. For classical channels, the general zero-transition boundary and the rational-polytope and positive-capacity field constructions remain distinct projects.
 
 Existing owner handoffs cover the seven-site capacity problem and the separate packing developments. The unrestricted vanishing-error seven-site capacity question remains open. This pass does not duplicate that exploratory work or convert a finite obstruction into an asymptotic impossibility claim.
 

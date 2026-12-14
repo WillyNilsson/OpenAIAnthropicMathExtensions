@@ -6,13 +6,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 | Priority / target | State | Exact intended result | Remaining boundary |
 |---|---|---|---|
-| P1 · `channel-capacity-endpoint` | active | Capacity attainment, uniqueness of the actual optimal output and the zero-capacity endpoint. | The general positive-capacity number-field prescription remains a separate written construction. |
+| P1 · `channel-capacity-endpoint` | completed | Capacity attainment, uniqueness of the actual optimal output and the zero-capacity endpoint. | The general positive-capacity number-field prescription remains a separate written construction. |
 | P1 · `general-helper-one-shot` | available | The simultaneous physical one-helper and iterated many-helper one-shot theorem. | The existing spectral estimate is a component; asymptotic conclusions need additional proofs. |
 | P1 · `graph-operational-rates` | available | Adaptive separate-helper converse and the resulting reliable-rate separation. | The finite ensemble equality and classical flow contrast do not close this first-order operational result. |
-| P1 · `helper-measurement` | active | Concrete helper measurement realizing the finite ensemble optimum. | Does not itself formalize general Schmidt representation, arbitrary adaptive LOCC or asymptotic rates. |
+| P1 · `helper-measurement` | completed | Concrete helper measurement realizing the finite ensemble optimum. | Does not itself formalize general Schmidt representation, arbitrary adaptive LOCC or asymptotic rates. |
 | P1 · `network-capacity-converses` | handoff | Connect the network component proofs to their claimed operational capacities. | Do not reinterpret an exact or stabilizer obstruction as an unrestricted vanishing-error rate gap. |
 | P1 · `orthogonal-purifier-optima` | available | Exact finite LOCC success and squared fidelity for an orthogonally purified probability table. | Flow inequalities alone do not establish the operational optimum. |
-| P1 · `positive-channel-optimality` | active | The optimal-row divergence certificate for actual strictly positive finite channels. | This strictly positive subclass does not establish the general zero-transition/reachable-output boundary or the entire likelihood-polytope converse. |
+| P1 · `positive-channel-optimality` | completed | The optimal-row divergence certificate for actual strictly positive finite channels. | This strictly positive subclass does not establish the general zero-transition/reachable-output boundary or the entire likelihood-polytope converse. |
 | P2 · `arithmetic-rank-completion` | available | Sharp denominator thresholds and limiting rank approximation sets. | An exact finite minor bound is not a proof of the whole equidistribution limit. |
 | P2 · `channel-field-prescription` | available | General positive rational-channel capacity and number-field prescription. | The existing nine-input example and zero-capacity endpoint do not prove the general construction. |
 | P2 · `helper-limit-theorems` | available | Direct exponents, joint Gaussian thresholds and qualified endpoint laws. | No generic scalar CLT or finite fluctuation count closes the quantum operational limit. |
@@ -31,11 +31,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `channel-zero-information`, `channel-optimal-output`, `rational-zero-capacity`, `zero-capacity-interval`
 
-**Missing:** The source module and separate audit are complete. Integration awaits the combined fresh kernel replay and manuscript regeneration.
+**Missing:** This bounded target is closed by the registered declarations and the integrated fresh replay. The remaining broader obligations are stated in scope_limit and in their separate targets.
 
 **Acceptance:** Use the real channel definitions; prove every support/normalization premise and B=1 boundary; audit exact theorem types.
 
 **Reservation:** [2026-12-14-channel-zero](../research/tasks/2026-12-14-channel-zero.json)
+
+**Evidence:** supervision/2026-12-14/omega/FORMALIZATION_EVIDENCE.json · docs/theorems.md
 
 ## general-helper-one-shot
 
@@ -65,11 +67,13 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `helper-measurement`
 
-**Missing:** Connect diagonal density matching to a normalized local Kraus family, its outcomes and score.
+**Missing:** This bounded target is closed by the registered declarations and the integrated fresh replay. The remaining broader obligations are stated in scope_limit and in their separate targets.
 
 **Acceptance:** Compile completeness including zero-support outcomes, branch vectors and Born probabilities; connect to StarFactor.diagonal_assistance.
 
 **Reservation:** [2026-12-14-helper-measurement](../research/tasks/2026-12-14-helper-measurement.json)
+
+**Evidence:** supervision/2026-12-14/omega/FORMALIZATION_EVIDENCE.json · docs/theorems.md
 
 ## network-capacity-converses
 
@@ -99,13 +103,15 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 **Intended result claims:** `channel-positive-optimality`
 
-**Missing:** The sufficient certificate, positive-output optimizer characterization and strictly positive-channel existence theorem are compiled and audited. Combined replay and manuscript regeneration remain pending.
+**Missing:** This bounded target is closed by the registered declarations and the integrated fresh replay. The remaining broader obligations are stated in scope_limit and in their separate targets.
 
 **Acceptance:** Prove every row divergence is at most capacity and equality on positive input support; connect the result to the common optimal output.
 
 **Depends on:** channel-capacity-endpoint
 
 **Reservation:** [2026-12-14-positive-channel-optimality](../research/tasks/2026-12-14-positive-channel-optimality.json)
+
+**Evidence:** supervision/2026-12-14/omega/FORMALIZATION_EVIDENCE.json · docs/theorems.md
 
 ## arithmetic-rank-completion
 

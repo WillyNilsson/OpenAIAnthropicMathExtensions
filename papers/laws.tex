@@ -74,7 +74,11 @@ are finite sums of squared logarithms of positive rationals with
 nonnegative rational coefficients. If every channel entry must be
 positive, exactly the intervals with positive lower endpoint remain.
 Lean checks both directions of the variance interval classification,
-including the strictly positive variant. The general likelihood
+including the strictly positive variant, and the zero-capacity
+endpoint. It also checks capacity attainment and uniqueness of
+the output at capacity for general finite channels, and the complete
+optimality certificate when the output is positive. Positivity is
+derived for strictly positive channels. The general likelihood
 polytope converse is a written argument.
 A sharp bound quantifies the cost of excluding tiny likelihood
 ratios. We also give a conditional decision procedure for polynomial
@@ -160,6 +164,20 @@ optimal input. Mixing toward any row thus gives
 $D(W_x\Vert q_*)-C\le0$. Equality in the bound on $I$ requires
 both conditions in the display, and these suffice.
 \end{proof}
+
+Capacity attainment and uniqueness of the actual optimal output
+in Lemma~\ref{center} are formalized without removing unused
+columns. At zero capacity Lean also proves that all channel rows
+coincide, every input is optimal and every information variance
+vanishes. These support-sensitive results allow zero transition
+entries. Lean now also derives the row-divergence bound and the
+complete optimizer characterization from an actual optimum with
+positive output. A sufficient certificate proves the actual
+capacity value from row bounds and one attaining prior. For a
+strictly positive channel the output positivity is derived, giving
+the full analytic lemma end to end. For general channels with zero
+entries, positivity on every reachable column remains a written
+step, as do the rational-vertex and polytope arguments below.
 
 Represent a probability law on a finite set of ratios by its vector
 of masses, adding zero coordinates as necessary. A rational law on
@@ -658,6 +676,10 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-interval-iff}{\textbf{Complete variance interval classification.}} \texttt{Endpoints.classification}. For each rational B greater than one and ordered pair of real endpoints, existence of a rational matrix at capacity ln B with common positive rational output and exactly that interval is equivalent to membership of both endpoints in the log-square cone. Requiring a positive matrix adds exactly a positive lower endpoint.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-input-tilt}{\textbf{The smaller alphabet in the second moment bound.}} \texttt{Dispersion.\allowbreak{}input\_\allowbreak{}moment}, \texttt{Dispersion.\allowbreak{}smaller\_\allowbreak{}alphabet}. For balanced rows the tilted first moment and variance bounds use the smaller alphabet.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-normalize}{\textbf{Algebraically independent coordinates after division by one of them.}} \texttt{Entropy.\allowbreak{}normalize}, \texttt{Entropy.\allowbreak{}relation\_\allowbreak{}test}. Clear powers of a common denominator and drop its coordinate. Polynomial relations in derived observables then reduce to polynomial substitution.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-channel-optimal-output}{\textbf{Capacity attainment and unique optimal output.}} \texttt{CapacityZero.\allowbreak{}optimal\_\allowbreak{}output\_\allowbreak{}unique}, \texttt{CapacityZero.\allowbreak{}capacity\_\allowbreak{}attained}, \texttt{CapacityZero.\allowbreak{}optimal\_\allowbreak{}output\_\allowbreak{}exists\_\allowbreak{}unique}. For every finite stochastic channel with nonempty alphabets, the actual supremum over all probability priors is attained and all optimizers induce exactly one output distribution. This does not assert uniqueness of the input, strict positivity on all reachable output columns, the all-row divergence bound or the full active-row optimizer characterization.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-channel-zero-information}{\textbf{Zero information and zero capacity for actual finite channels.}} \texttt{CapacityZero.\allowbreak{}information\_\allowbreak{}nonneg}, \texttt{CapacityZero.\allowbreak{}information\_\allowbreak{}zero\_\allowbreak{}iff}, \texttt{CapacityZero.\allowbreak{}capacity\_\allowbreak{}zero\_\allowbreak{}iff}, \texttt{CapacityZero.\allowbreak{}zero\_\allowbreak{}capacity\_\allowbreak{}priors}, \texttt{CapacityZero.\allowbreak{}zero\_\allowbreak{}information\_\allowbreak{}variance}, \texttt{CapacityZero.\allowbreak{}zero\_\allowbreak{}capacity\_\allowbreak{}possible\_\allowbreak{}iff}. For probability rows and priors, actual mutual information is nonnegative and vanishes exactly when every positive-prior row equals the output; the actual joint information variance then vanishes. On nonempty finite alphabets, capacity is zero exactly when all rows coincide. Every prior is then optimal and the complete set of optimal information variances is the singleton zero. Zero transition entries and unused output columns are included; support inclusion is proved rather than assumed away.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-zero-capacity-interval}{\textbf{Exact variance interval endpoint at exponentiated capacity one.}} \texttt{CapacityZero.zero\_capacity\_interval}. For ordered real endpoints u <= v and either transition-positivity flag, the existing rational-channel Realizes 1 u v predicate holds exactly when u = v = 0. The converse is witnessed by the one-entry rational channel. This complements, and does not alter, the B > 1 hypotheses in Endpoints.classification.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-channel-positive-optimality}{\textbf{Actual-capacity optimality certificates at a positive output.}} \texttt{ChannelOptimality.\allowbreak{}capacity\_\allowbreak{}certificate}, \texttt{ChannelOptimality.\allowbreak{}optimality\_\allowbreak{}of\_\allowbreak{}positive\_\allowbreak{}output}, \texttt{ChannelOptimality.\allowbreak{}positive\_\allowbreak{}channel\_\allowbreak{}certificate}. A positive normalized reference output, upper row-divergence bounds and one supported attaining prior determine the actual supremum capacity and every optimizer. Conversely, an actual optimal prior with positive output supplies the row bounds and the complete active-row output-fiber characterization. Every strictly positive finite stochastic channel on nonempty alphabets has exactly one positive output with this complete certificate, with attainment and output positivity derived. This does not prove reachable-column positivity for channels with zero entries, the full likelihood-polytope converse, input uniqueness, a coding theorem or a quantum-channel result.
 \par\textbf{Partially formalized.} Converse on rational channels with rational optimal output. Dimension needed for a wide interval of variances.
 \par\textbf{Written proof.} Sharp variance floor for bounded likelihood losses.
 \par\textbf{Conditional.} Exact arithmetic of optimal variances.
