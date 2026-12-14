@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-12-14T03:32:08Z",
+  "base_commit": "f4c3bd92bc0b62f16d55f2d44f14b2ae79898b22",
+  "scope": "Strict source compilation and complete recursive axiom audit of all imported Extensions declarations, including private and generated declarations; six new authored public theorem statements. No full-converse or fresh combined-project replay claim.",
+  "compile_exit": 0,
+  "audit_exit": 0,
+  "autoImplicit": false,
+  "warningAsError": true,
+  "threads": 1,
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "imported_public_theorems": 101,
+  "new_public_theorems": 6,
+  "statements": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafTransfers",
+      "name": "Extensions.NonleafTransfers.maximal_helper_resources_are_spokes",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick} {a : Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    (\u2200 (Q : Finset Extensions.NonleafPacking.Pick),\n        Extensions.NonleafPacking.Selection I K H Q \u2192\n          Extensions.NonleafPacking.totalHelperDegree I H Q \u2264\n            Extensions.NonleafPacking.totalHelperDegree I H Z) \u2192\n      a \u2208 Z \u2192 a.2.1 \u2208 H \u2192 I.spoke a.1 = true \u2192 a.2.2.1 = I.h \u2228 a.2.2.2 = I.h"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafTransfers",
+      "name": "Extensions.NonleafTransfers.replace_selection",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick} {a b : Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    a \u2208 Z \u2192\n      b \u2208 I.choices K H \u2192\n        b.1 = a.1 \u2192\n          b.2.1 = a.2.1 \u2192\n            Extensions.TreeExchange.Tree (I.view H a.2.1)\n                (insert b ((Extensions.NonleafPacking.slot Z a.2.1).erase a)) \u2192\n              Extensions.NonleafPacking.Selection I K H (insert b (Z.erase a))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafTransfers",
+      "name": "Extensions.NonleafTransfers.exchange_selection",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick} {a b : Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    a \u2208 Z \u2192\n      b \u2208 Z \u2192\n        a.2.1 \u2260 b.2.1 \u2192\n          Extensions.NonleafTransfers.retag b.2.1 a \u2208 I.choices K H \u2192\n            Extensions.NonleafTransfers.retag a.2.1 b \u2208 I.choices K H \u2192\n              Extensions.TreeExchange.Tree (I.view H a.2.1)\n                  (insert (Extensions.NonleafTransfers.retag a.2.1 b)\n                    ((Extensions.NonleafPacking.slot Z a.2.1).erase a)) \u2192\n                Extensions.TreeExchange.Tree (I.view H b.2.1)\n                    (insert (Extensions.NonleafTransfers.retag b.2.1 a)\n                      ((Extensions.NonleafPacking.slot Z b.2.1).erase b)) \u2192\n                  Extensions.NonleafPacking.Selection I K H\n                      (Finset.image (Extensions.NonleafTransfers.swapSlots a b) Z) \u2227\n                    Finset.image Prod.fst\n                          (Finset.image (Extensions.NonleafTransfers.swapSlots a b) Z) =\n                        Finset.image Prod.fst Z \u2227\n                      \u2200 (j : J),\n                        j \u2260 a.2.1 \u2192\n                          j \u2260 b.2.1 \u2192\n                            Extensions.NonleafPacking.slot\n                                (Finset.image (Extensions.NonleafTransfers.swapSlots a b) Z) j =\n                              Extensions.NonleafPacking.slot Z j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafTransfers",
+      "name": "Extensions.NonleafTransfers.redirect_selected",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick} {a : Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    a \u2208 Z \u2192\n      a.2.1 \u2208 H \u2192\n        I.spoke a.1 = true \u2192\n          a.2.2.1 \u2260 I.h \u2227 a.2.2.2 \u2260 I.h \u2192\n            \u2203 v,\n              (v = a.2.2.1 \u2228 v = a.2.2.2) \u2227\n                have Q := insert (a.1, a.2.1, I.h, v) (Z.erase a);\n                Extensions.NonleafPacking.Selection I K H Q \u2227\n                  Finset.image Prod.fst Q = Finset.image Prod.fst Z \u2227\n                    (\u2200 (j : J),\n                        Extensions.NonleafPacking.helperDegree I Q j =\n                          Extensions.NonleafPacking.helperDegree I Z j +\n                            if j = a.2.1 then 1 else 0) \u2227\n                      Extensions.NonleafPacking.totalHelperDegree I H Q =\n                        Extensions.NonleafPacking.totalHelperDegree I H Z + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafTransfers",
+      "name": "Extensions.NonleafTransfers.redirect_from_avoiding_slot",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick} {b : Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    \u2200 {j : J},\n      j \u2208 H \u2192\n        Extensions.NonleafPacking.helperDegree I Z j = 1 \u2192\n          b \u2208 Z \u2192\n            b.2.1 \u2209 H \u2192\n              I.spoke b.1 = true \u2192\n                \u2203 Q,\n                  Extensions.NonleafPacking.Selection I K H Q \u2227\n                    Finset.image Prod.fst Q = Finset.image Prod.fst Z \u2227\n                      Extensions.NonleafPacking.totalHelperDegree I H Q =\n                        Extensions.NonleafPacking.totalHelperDegree I H Z + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.NonleafTransfers",
+      "name": "Extensions.NonleafTransfers.maximal_used_helper_resources_are_spokes",
+      "statement": "\u2200 {E : Type u_1} {V : Type u_2} {J : Type u_3} [inst : DecidableEq E] [inst_1 : DecidableEq V]\n  [inst_2 : DecidableEq J] {I : Extensions.Choice.Inventory E V} {K H : Finset J}\n  {Z : Finset Extensions.NonleafPacking.Pick} {a : Extensions.NonleafPacking.Pick},\n  Extensions.NonleafPacking.Selection I K H Z \u2192\n    (\u2200 (Q : Finset Extensions.NonleafPacking.Pick),\n        Extensions.NonleafPacking.Selection I K H Q \u2192\n          Extensions.NonleafPacking.totalHelperDegree I H Q \u2264\n            Extensions.NonleafPacking.totalHelperDegree I H Z) \u2192\n      \u2200 {j : J},\n        j \u2208 H \u2192\n          Extensions.NonleafPacking.helperDegree I Z j = 1 \u2192\n            a \u2208 Z \u2192 I.spoke a.1 = true \u2192 a.2.1 \u2208 H \u2227 (a.2.2.1 = I.h \u2228 a.2.2.2 = I.h)"
+    }
+  ],
+  "sha256": {
+    "Extensions/NonleafTransfers.lean": "6054a9161ca462f3bec04a04ec6dac2abb956837dc914a2bc0e647aad7024b40",
+    "Extensions/TreeExchange.lean": "c541cc64309f7ccacec84ce06bb116302b2850a3a30750bc15887a5039fcca43",
+    "Extensions/NonleafPacking.lean": "6f7fef27fef9a6c82e290bfb49c02ebaf2c580612a848e9832efd7ffd196f304",
+    "build/NonleafTransfersAudit.lean": "4718c61bb4f7e91ce5bb28812354f6495586ee3b736bb44275fa6c4dc983cbf2",
+    "build/nonleaf-transfers-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/nonleaf-transfers-audit.log": "69427ba7d895ee97406f00d9ae77a42102f85ad983bb8b5b3754853773214876"
+  },
+  "compile_arguments": [
+    "lean",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/Extensions/NonleafTransfers.olean",
+    "-i",
+    ".lake/build/lib/lean/Extensions/NonleafTransfers.ilean",
+    "Extensions/NonleafTransfers.lean"
+  ],
+  "audit_arguments": [
+    "lean",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true",
+    "build/NonleafTransfersAudit.lean"
+  ],
+  "dependency_environment": "LEAN_NUM_THREADS=1; LEAN_PATH consists of this isolated worktree copied root build/lib/lean followed by the unchanged pinned package build/lib/lean directories.",
+  "audit_program": "import Lean\nimport Extensions.NonleafTransfers\n\n/-! Inspect the environment loaded from the compiled project. Run separately\nfrom the proofs. No status is inferred by searching the log for proof names. -/\n\nopen Lean Elab Command\n\nrun_cmd do\n  let env \u2190 getEnv\n  let mut count := 0\n  for mod in env.header.moduleNames, data in env.header.moduleData do\n    if !(`Extensions).isPrefixOf mod then continue\n    for name in data.constNames do\n      let some info := env.find? name | throwError \"Cannot inspect {name}\"\n      if let .axiomInfo _ := info then throwError \"Local axiom {name}\"\n      let axs \u2190 collectAxioms name\n      for ax in axs do\n        unless [`propext, `Classical.choice, `Quot.sound].contains ax do\n          throwError \"Disallowed dependency {ax} in {name}\"\n      unless info.isTheorem do continue\n      -- All projections and generated simplification lemmas were audited\n      -- above. They do not count as authored theorem statements.\n      if env.isProjectionFn name || name.isInternal || isPrivateName name then continue\n      if isReservedName env name then continue\n      -- A Prop-valued inductive can export a recursor as a theorem.\n      -- Its dependencies have already passed the same audit above.\n      if let .str parent \"brecOn\" := name then\n        if let some (.inductInfo _) := env.find? parent then continue\n      if let .str parent \"congr_simp\" := name then\n        if env.contains parent then continue\n      -- Lean generates constructor injectivity and size lemmas for data\n      -- structures. Keep the dependency audit, omit only those derived rows.\n      if let .str parent suffix := name then\n        if suffix \u2208 [\"inj\", \"injEq\", \"sizeOf_spec\"] then\n          if let some (.ctorInfo _) := env.find? parent then continue\n      let typ \u2190 liftTermElabM do\n        let fmt \u2190 Meta.ppExpr info.type\n        return fmt.pretty 100\n      let row := Json.mkObj [\n        (\"module\", toJson mod.toString),\n        (\"name\", toJson name.toString),\n        (\"statement\", toJson typ),\n        (\"axioms\", toJson ((axs.map Name.toString).qsort (\u00b7 < \u00b7)))]\n      IO.println (\"AUDIT \" ++ row.compress)\n      count := count + 1\n  if count == 0 then throwError \"No public theorem found\"\n  IO.println s!\"TOTAL {count}\"\n",
+  "remaining": [
+    "The >=3-spoke helper-containing comparison and minimal-leaf tie-break contradiction.",
+    "The unused and forced-resource contradiction and full nonleaf equivalence.",
+    "Combined registration and fresh combined-project replay.",
+    "Physical GHZ/key realization and operational/asymptotic claims."
+  ],
+  "local_source_commit": "c864e3c65464e014e954854af9e4da493576d72f",
+  "publication_status": "Local checked source checkpoint; no push or merge by this workstream. Separate combined registration and fresh replay remain pending.",
+  "ai_source_review": {
+    "reviewer": "ChatGPT channel-completion workstream",
+    "reviewed_source_sha256": "590537d2a0c8c7ab0095e0ee9d68ca2e3243cdee567f25525b1f332b113a09b6",
+    "finding": "No conceptual defect found in Selection reassembly or helper-free transfer. Clarify that preserved resources are originally selected resources, not all inventory resources.",
+    "resolution": "Only that Lean docstring was changed after review; the corrected exact source then strictly recompiled and passed the full imported-project axiom audit.",
+    "independent_human_review": false
+  }
+}

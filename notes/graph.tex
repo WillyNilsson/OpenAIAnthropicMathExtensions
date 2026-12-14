@@ -2711,7 +2711,9 @@ A word flow aggregates to such a flow. In the reverse direction
 distribute each assigned mass proportionally to the original
 weights between those types. Simultaneous permutations of
 positions make the resulting row sums equal within a type,
-and likewise the column sums. Thus an optimizing rectangle
+and likewise the column sums. This preserves feasibility for
+each proposed success weight, hence the maximum weight.
+Thus an optimizing rectangle
 in \eqref{flow} can be taken to be a union of types on each
 side, by max-flow min-cut on this smaller graph.
 
@@ -2866,6 +2868,37 @@ case cannot give a gain at full dimension by \eqref{ptr}.
 The small corner in a three by three table was suggested
 by Claude Fable 5.2. The exact ratio \eqref{gain} and the
 construction for arbitrary $m$ use just that geometry.
+
+\paragraph{Which patterns give an unbounded ratio?}
+GPT-6.3 Astra suggested a sharp test for any fixed pattern
+of weights $1,q$. Suppose the $q$-cells have no perfect
+matching. Then $p_1$ is between positive constant multiples
+of $1/Z$, where $Z$ is the total weight, by uniform flow
+and the Hall rectangle. For fixed dimension $d$ and integer $n\ge1$, $p_n/p_1^n$ remains
+bounded as $q\to\infty$ exactly when the original table
+has an all-one rectangle of sizes $a,b$ with
+\[
+                            a^n+b^n>d^n.
+\]
+Indeed such a rectangle powers to a cut certificate.
+Conversely call a word cell rich if some coordinate has
+weight $q$. A perfect matching of rich cells gives
+$p_n Z^n\ge d^n q$. Without such a matching, Hall's
+condition supplies a rich-free rectangle $L\times R$
+with $|L|+|R|>d^n$. Its coordinate projections give
+all-one rectangles of sizes $a_i,b_i$. By the
+arithmetic-geometric mean inequality
+\[
+   |L|+|R|\le\prod_i a_i+\prod_i b_i
+                         \le\frac1n\sum_i(a_i^n+b_i^n).
+\]
+Thus some coordinate gives the required rectangle.
+At the first unbounded ratio every proper partition still
+has bounded ratio to $p_1^n$. A whole row or column of ones
+prevents an unbounded gain at every size. Otherwise both
+sides of each all-one rectangle are at most $d-1$, so the
+corner of side $d-1$, for $d\ge3$, delays the first such gain as far as
+possible among patterns of this kind.
 
 \subsection{The geometric mean for arbitrary dimension}
 

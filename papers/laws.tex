@@ -82,8 +82,9 @@ entries and unused output columns. The rational likelihood-law
 hypothesis retains an explicitly rational optimal output.
 Inverting a classical moment bound quantifies the cost of excluding tiny
 likelihood ratios. Lean proves its analytic bound and exact equality law for the
-actual channel distribution; rational approximation and arithmetic
-attainment retain separate written proofs. We also give a conditional decision procedure for polynomial
+actual channel distribution, constructs rational channels approaching
+the bound to every positive tolerance, and proves the exact arithmetic
+attainment criterion with real optimizing priors. We also give a conditional decision procedure for polynomial
 relations between the extremal variances of rational channels.
 \end{abstract}
 
@@ -128,6 +129,21 @@ of channels. The algebra and computation of maximizing distributions
 have a substantial literature, including Liang \cite{liang}. Our
 question is inverse. We prescribe the possible laws or their moments
 and construct a channel with exactly that set.
+
+Several ingredients of this inverse question are classical. Shannon's
+equal-row and equal-column symmetry argument gives the capacity and
+uniform optimal output of the cyclic construction \cite[\S16]{shannon}.
+Finite channel realization of balanced posterior laws is characterized
+by Nasser \cite[Proposition~1]{nasser}. The exponential change of measure
+for the full log-likelihood law also appears explicitly in the privacy-loss
+formulation of Gopi, Lee and Wutschitz
+\cite[Definition~3.1 and Theorem~3.2]{privacy}.
+Here the specified object is the entire likelihood-law polytope over
+capacity-achieving inputs, with rational transitions and a rational
+optimal output. The cutoff result additionally imposes exact capacity
+while separating rational approximation from arithmetic attainment.
+These additional constraints require the arguments below; this comparison
+does not establish a priority claim for the combined statements.
 
 \Needspace{6\baselineskip}
 \section{Which likelihood laws are possible?}
@@ -371,7 +387,7 @@ support is positive, $\mathbb E e^{-X}=B$ and $\mathbb E X=0$.
 A lower bound on $X$ therefore constrains how small $V_e$ can be.
 The scalar envelope and its two-point equality law are classical:
 they are Bennett's moment bound, explicitly stated in
-Seneta and Weber \cite[Corollary~1(i), Eq.~(5), p.~415]{senetaweber}.
+Seneta and Weber \cite[Corollary~1(ii), Eq.~(6), p.~415]{senetaweber}.
 The proposition applies its inverse to channel information and combines
 it with rational likelihood-law realization and arithmetic attainment.
 
@@ -433,28 +449,44 @@ is $u_k w$. Find two consecutive grid points bracketing the
 solution of $F_{u_k}(w)=B$. Mix the two laws to achieve $B$
 exactly. The grid probabilities and exponential moments are
 rational, so the mixture weights are rational too. Thus $R=B e^X$
-has rational values and masses, mean log $\log B$ and reciprocal
+has rational values and masses, mean log $\ln B$ and reciprocal
 moment one. Theorem~\ref{laws} gives a strictly positive rational
 channel with this law at capacity. The grid spacing tends to zero
 and the roots converge to $v$ by strict monotonicity and continuity.
 The variances therefore tend to $Lv$.
 
-At exact equality, both values of $R$ are rational in the specified
-class. The law also has rational masses. Indeed every optimal input
-is a mixture of a finite rational generating family and every
-contributing generator must have the same two-point law, since its support is
-contained in the two points and the mean is fixed. This forces
-$v/L$ rational. Conversely the three arithmetic conditions make the
-law realizable by Theorem~\ref{laws}.
+At exact equality choose any active input row. Its likelihood ratios
+have log mean $\ln B$ by the optimality certificate, so its centered
+variable $X$ has mean zero and is supported on $\{-L,v\}$.
+Let $\alpha$ be that row's mass at $-L$. It is a sum of rational
+channel entries, hence rational, and
+\[
+       -\alpha L+(1-\alpha)v=0,
+       \qquad \frac vL=\frac{\alpha}{1-\alpha}.
+\]
+Since $L,v>0$, both nodes occur and $0<\alpha<1$. Their likelihood
+ratios $B e^{-L}$ and $B e^v$ are rational because the channel entries
+and the actual optimal output are rational. Thus $e^L$, $e^v$ and
+$v/L$ are rational. The optimizing prior itself need not be rational.
+Conversely put $t=v/L$. The rational masses $t/(1+t)$ and $1/(1+t)$
+on the rational ratios $B e^{-L}$ and $B e^v$ have mean log $\ln B$.
+The envelope equation gives reciprocal moment one, so
+Theorem~\ref{laws} realizes the exact law by a strictly positive
+rational channel with rational uniform optimal output.
 \end{proof}
 
-The three declarations in \texttt{PositiveFloor} prove the analytic
-moment envelope, unique root, strict comparison and complete equality
-law against every real test function. The actual-channel theorem
-derives output positivity, centering and the exponential moment from
-the joint channel law, allowing zero prior rows. Positivity is required
-on every active row. The rational-grid approximation and arithmetic
-characterization of exact attainment remain written arguments.
+The declarations in \texttt{PositiveFloor} prove the analytic moment
+envelope, unique root, strict comparison and complete equality law
+against every real test function. The actual-channel theorem derives
+output positivity, centering and the exponential moment from the joint
+channel law, allowing zero prior rows. Positivity is required on every
+active row. \texttt{PositiveFloorRealization} gives an actual strictly
+positive rational channel for every positive approximation tolerance,
+with rational uniform optimal output and the exact prescribed cutoff.
+\texttt{PositiveFloorAttainment} proves the stated arithmetic equivalence
+for actual channels and real optimizing priors. Composing the root,
+lower-bound, approximation and attainment interfaces establishes every
+part of Proposition~\ref{sharp} in natural logarithmic units.
 
 For instance, take $B=5/4$ and $L=\ln2$. Then $v=\ln2$ and the
 second row type of the five-output witness, used alone with its
@@ -664,9 +696,11 @@ function, and the converse realization, including strict positivity.
 They do not require arbitrary optimal inputs to be rational and do
 not identify the chosen generators as vertices. \texttt{PositiveFloor}
 proves the sharp analytic variance floor for actual channels and its
-full equality law. The rational approximation and arithmetic attainment
-parts of that proposition, the dimension construction and the later
-arithmetic applications retain their separate written arguments.
+full equality law. Its rational approximation and arithmetic attainment
+are checked by \texttt{PositiveFloorRealization} and
+\texttt{PositiveFloorAttainment}, with actual capacity, output and
+joint variance in every constructed channel. The dimension construction
+and the later arithmetic applications retain their separate written arguments.
 
 The diagnostic reconstructs both small channel matrices and checks
 26 mixtures of their input laws. Independently of \eqref{balance},
@@ -708,6 +742,7 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-fiber}{\textbf{Replacing extreme inputs by rational ones.}} \texttt{Endpoints.\allowbreak{}positive\_\allowbreak{}projection}, \texttt{Endpoints.\allowbreak{}rational\_\allowbreak{}input}, \texttt{Endpoints.\allowbreak{}information\_\allowbreak{}le}, \texttt{Endpoints.\allowbreak{}stationary}, \texttt{Endpoints.\allowbreak{}necessary}. A rational linear projection preserves signs on finitely many positive coordinates. Inside a rational output fiber, extrapolation preserves the variance at an extreme optimizer.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-interval-iff}{\textbf{Complete variance interval classification.}} \texttt{Endpoints.classification}. For each rational B greater than one and ordered pair of real endpoints, existence of a rational matrix at capacity ln B with common positive rational output and exactly that interval is equivalent to membership of both endpoints in the log-square cone. Requiring a positive matrix adds exactly a positive lower endpoint.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-all-polytopes}{\textbf{Complete rational likelihood-law polytope classification.}} \texttt{ChannelPolytope.\allowbreak{}rational\_\allowbreak{}generators}, \texttt{ChannelPolytope.\allowbreak{}likelihood\_\allowbreak{}laws}, \texttt{ChannelPolytope.\allowbreak{}realize\_\allowbreak{}likelihood\_\allowbreak{}laws}. For finite nonempty rational stochastic channels with an explicitly rational capacity-achieving output, every real optimal prior is a mixture of a finite rational generating family indexed by support subsets. Their rational likelihood laws have common logarithmic mean equal to actual capacity and reciprocal moment at most one; exact equality against every real test function proves both directions of the full-law convex-mixture statement. The cyclic rational construction realizes every admissible finite family; reciprocal equality gives the strictly positive variant. No rationality of arbitrary optimal inputs or of every rational channel output is assumed or inferred; no assertion that the chosen generators are vertices is needed. The sharp variance-floor and field-prescription theorems remain separate.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-positive-floor}{\textbf{Sharp variance floor for bounded likelihood losses.}} \texttt{PositiveFloorRealization.\allowbreak{}sharp\_\allowbreak{}rational\_\allowbreak{}approximation}, \texttt{PositiveFloorAttainment.\allowbreak{}attained\_\allowbreak{}iff}. For rational B>1 and L>log B, the analytic root interface supplies the unique v>0 with (v exp L+L exp(-v))/(L+v)=B. Actual strictly positive finite rational channels at capacity log B with explicitly rational optimal output and arbitrary real capacity-achieving prior, satisfying log B - log(W(x,y)/q(y)) <= L on every active row, obey the sharp natural-log variance floor L*v. Every positive tolerance has an actual rational-channel witness satisfying the same cutoff with variance in [L*v,L*v+epsilon), and equality is achievable exactly when exp L, exp v and v/L are rational. Alphabet sizes may vary with the tolerance. The scalar inequality is classical Bennett; originality of the rational-channel formulation is not certified by formalization.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-input-tilt}{\textbf{The smaller alphabet in the second moment bound.}} \texttt{Dispersion.\allowbreak{}input\_\allowbreak{}moment}, \texttt{Dispersion.\allowbreak{}smaller\_\allowbreak{}alphabet}. For balanced rows the tilted first moment and variance bounds use the smaller alphabet.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-normalize}{\textbf{Algebraically independent coordinates after division by one of them.}} \texttt{Entropy.\allowbreak{}normalize}, \texttt{Entropy.\allowbreak{}relation\_\allowbreak{}test}. Clear powers of a common denominator and drop its coordinate. Polynomial relations in derived observables then reduce to polynomial substitution.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-channel-optimal-output}{\textbf{Capacity attainment and unique optimal output.}} \texttt{CapacityZero.\allowbreak{}optimal\_\allowbreak{}output\_\allowbreak{}unique}, \texttt{CapacityZero.\allowbreak{}capacity\_\allowbreak{}attained}, \texttt{CapacityZero.\allowbreak{}optimal\_\allowbreak{}output\_\allowbreak{}exists\_\allowbreak{}unique}. For every finite stochastic channel with nonempty alphabets, the actual supremum over all probability priors is attained and all optimizers induce exactly one output distribution. This does not assert uniqueness of the input, strict positivity on all reachable output columns, the all-row divergence bound or the full active-row optimizer characterization.
@@ -715,9 +750,10 @@ The following parts have been checked in Lean. Links lead to the exact types pri
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-zero-capacity-interval}{\textbf{Exact variance interval endpoint at exponentiated capacity one.}} \texttt{CapacityZero.zero\_capacity\_interval}. For ordered real endpoints u <= v and either transition-positivity flag, the existing rational-channel Realizes 1 u v predicate holds exactly when u = v = 0. The converse is witnessed by the one-entry rational channel. This complements, and does not alter, the B > 1 hypotheses in Endpoints.classification.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-channel-positive-optimality}{\textbf{Actual-capacity optimality certificates at a positive output.}} \texttt{ChannelOptimality.\allowbreak{}capacity\_\allowbreak{}certificate}, \texttt{ChannelOptimality.\allowbreak{}optimality\_\allowbreak{}of\_\allowbreak{}positive\_\allowbreak{}output}, \texttt{ChannelOptimality.\allowbreak{}positive\_\allowbreak{}channel\_\allowbreak{}certificate}. A positive normalized reference output, upper row-divergence bounds and one supported attaining prior determine the actual supremum capacity and every optimizer. Conversely, an actual optimal prior with positive output supplies the row bounds and the complete active-row output-fiber characterization. Every strictly positive finite stochastic channel on nonempty alphabets has exactly one positive output with this complete certificate, with attainment and output positivity derived. This does not prove reachable-column positivity for channels with zero entries, the full likelihood-polytope converse, input uniqueness, a coding theorem or a quantum-channel result.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-channel-general-optimality}{\textbf{General finite-channel support and complete optimality certificate.}} \texttt{ChannelBoundary.\allowbreak{}channel\_\allowbreak{}certificate}, \texttt{ChannelBoundary.\allowbreak{}optimal\_\allowbreak{}output\_\allowbreak{}support}, \texttt{ChannelBoundary.\allowbreak{}optimality}. For finite stochastic channels, actual optimal output is positive exactly on reachable columns. Full row-divergence upper bounds and the complete active-row/output-fiber characterization hold without strict channel positivity; unused columns remain zero. A unique output with this complete certificate exists on nonempty alphabets. Input uniqueness, rational output and coding theorems are not asserted.
-\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-positive-floor-analytic}{\textbf{Sharp analytic variance floor for actual finite channels.}} \texttt{PositiveFloor.\allowbreak{}channel\_\allowbreak{}floor}, \texttt{PositiveFloor.\allowbreak{}moment\_\allowbreak{}envelope}, \texttt{PositiveFloor.\allowbreak{}sharp\_\allowbreak{}floor}. For an actual capacity-achieving finite-channel input at positive capacity, with strictly positive active rows and an upper bound on the negative centered information density, prove the unique positive envelope root, the sharp variance lower bound, a strictly stronger comparison to the simpler quadratic bound, and the complete two-point equality law against every real test function. Output positivity, centering and the exponential moment identity are proved from the actual joint channel law. Finite-law versions allow zero-mass atoms outside the support bound. Rational-channel density and arithmetic attainment are not asserted. The scalar envelope and its two-point equality law are classical Bennett results, explicitly stated by Seneta and Weber (1982), Corollary 1(i); this is a formalization and an actual-channel transfer, not a scalar novelty claim.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-positive-floor-analytic}{\textbf{Sharp analytic variance floor for actual finite channels.}} \texttt{PositiveFloor.\allowbreak{}channel\_\allowbreak{}floor}, \texttt{PositiveFloor.\allowbreak{}moment\_\allowbreak{}envelope}, \texttt{PositiveFloor.\allowbreak{}sharp\_\allowbreak{}floor}, \texttt{PositiveFloor.\allowbreak{}envelope\_\allowbreak{}strictMono}, \texttt{PositiveFloor.\allowbreak{}root\_\allowbreak{}exists\_\allowbreak{}unique}. For an actual capacity-achieving finite-channel input at positive capacity, with strictly positive active rows and an upper bound on the negative centered information density, prove the unique positive envelope root, the sharp variance lower bound, a strictly stronger comparison to the simpler quadratic bound, and the complete two-point equality law against every real test function. Output positivity, centering and the exponential moment identity are proved from the actual joint channel law. Finite-law versions allow zero-mass atoms outside the support bound. Rational-channel density and arithmetic attainment are not asserted. The scalar envelope and its two-point equality law are classical Bennett results, explicitly stated by Seneta and Weber (1982), Corollary 1(ii); this is a formalization and an actual-channel transfer, not a scalar novelty claim.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-positive-floor-grid-construction}{\textbf{Exact rational grid laws and positive-channel realization.}} \texttt{PositiveFloorRealization.\allowbreak{}grid\_\allowbreak{}channel}, \texttt{PositiveFloorRealization.\allowbreak{}grid\_\allowbreak{}law}, \texttt{PositiveFloorRealization.\allowbreak{}realize\_\allowbreak{}full\_\allowbreak{}law}. Construct exact rational logarithmic-grid laws with mean, reciprocal normalization, support and variance bounds from adjacent rational bracketing inequalities, including the zero lower index and endpoint mixture weights. An actual strictly positive rational finite channel with capacity log B, an optimal real prior and rational uniform output realizes every real test function of the supplied law. Support is transferred by an indicator test. Existence of suitable arbitrarily fine brackets and the separate arithmetic attainment equivalence are registered under the central floor claim.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-positive-floor-attainment}{\textbf{Arithmetic necessity and exact positive-channel construction.}} \texttt{PositiveFloorAttainment.\allowbreak{}channel\_\allowbreak{}necessity}, \texttt{PositiveFloorAttainment.\allowbreak{}two\_\allowbreak{}atom\_\allowbreak{}law}, \texttt{PositiveFloorAttainment.\allowbreak{}channel\_\allowbreak{}sufficiency}. For the explicitly specified actual strictly positive rational-channel class with a real optimizing prior and rational actual output, equality forces exp L, exp v and v/L to be rational by one active row's zero mean. Conversely these arithmetic conditions construct an exact rational two-atom law and an actual positive cyclic channel at capacity log B with joint variance L*v and cutoff L. The final equivalence is registered under positive-floor. The prior need not be rational; zero transitions and irrational optimal outputs are outside this criterion.
 \par\textbf{Partially formalized.} Dimension needed for a wide interval of variances.
-\par\textbf{Written proof.} Sharp variance floor for bounded likelihood losses.
 \par\textbf{Conditional.} Exact arithmetic of optimal variances.
 \par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
 \par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
@@ -734,7 +770,19 @@ in the finite blocklength regime}, IEEE Trans. Inform. Theory 56
 \bibitem{senetaweber} E. Seneta and N. C. Weber,
 \href{https://doi.org/10.1017/S144678870001884X}{Attainable bounds
 for expectations}, J. Austral. Math. Soc. Ser. A 33 (1982), 411--420.
-Corollary~1(i) states the moment bound and attributes it to Bennett (1962).
+Corollary~1(ii) gives the lower-support convention used here;
+the paper attributes the moment bound to Bennett (1962).
+\bibitem{shannon} C. E. Shannon,
+\href{https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf}
+{A mathematical theory of communication}, Bell System Technical Journal
+27 (1948), 379--423 and 623--656, \S16.
+\bibitem{nasser} R. Nasser,
+\href{https://doi.org/10.3390/e20050343}{Topological structures on DMC spaces},
+Entropy 20 (2018), 343, Proposition~1.
+\bibitem{privacy} S. Gopi, Y. T. Lee and L. Wutschitz,
+\href{https://proceedings.neurips.cc/paper/2021/file/6097d8f3714205740f30debe1166744e-Paper.pdf}
+{Numerical composition of differential privacy}, Advances in Neural
+Information Processing Systems 34 (2021), Definition~3.1 and Theorem~3.2.
 \bibitem{liang} X.-B. Liang,
 \href{https://doi.org/10.1109/TIT.2007.915703}{An algebraic, analytic,
 and algorithmic investigation on the capacity and capacity-achieving

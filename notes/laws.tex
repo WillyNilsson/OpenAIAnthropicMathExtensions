@@ -19,8 +19,9 @@ entries and unused output columns. The rational likelihood-law
 hypothesis retains an explicitly rational optimal output.
 Inverting a classical moment bound quantifies the cost of excluding tiny
 likelihood ratios. Lean proves its analytic bound and exact equality law for the
-actual channel distribution; rational approximation and arithmetic
-attainment retain separate written proofs. We also give a conditional decision procedure for polynomial
+actual channel distribution, constructs rational channels approaching
+the bound to every positive tolerance, and proves the exact arithmetic
+attainment criterion with real optimizing priors. We also give a conditional decision procedure for polynomial
 relations between the extremal variances of rational channels.
 \end{abstract}
 
@@ -64,6 +65,21 @@ of channels. The algebra and computation of maximizing distributions
 have a substantial literature, including Liang \cite{liang}. Our
 question is inverse. We prescribe the possible laws or their moments
 and construct a channel with exactly that set.
+
+Several ingredients of this inverse question are classical. Shannon's
+equal-row and equal-column symmetry argument gives the capacity and
+uniform optimal output of the cyclic construction \cite[\S16]{shannon}.
+Finite channel realization of balanced posterior laws is characterized
+by Nasser \cite[Proposition~1]{nasser}. The exponential change of measure
+for the full log-likelihood law also appears explicitly in the privacy-loss
+formulation of Gopi, Lee and Wutschitz
+\cite[Definition~3.1 and Theorem~3.2]{privacy}.
+Here the specified object is the entire likelihood-law polytope over
+capacity-achieving inputs, with rational transitions and a rational
+optimal output. The cutoff result additionally imposes exact capacity
+while separating rational approximation from arithmetic attainment.
+These additional constraints require the arguments below; this comparison
+does not establish a priority claim for the combined statements.
 
 \section{Which likelihood laws are possible?}
 
@@ -302,7 +318,7 @@ support is positive, $\mathbb E e^{-X}=B$ and $\mathbb E X=0$.
 A lower bound on $X$ therefore constrains how small $V_e$ can be.
 The scalar envelope and its two-point equality law are classical:
 they are Bennett's moment bound, explicitly stated in
-Seneta and Weber \cite[Corollary~1(i), Eq.~(5), p.~415]{senetaweber}.
+Seneta and Weber \cite[Corollary~1(ii), Eq.~(6), p.~415]{senetaweber}.
 The proposition applies its inverse to channel information and combines
 it with rational likelihood-law realization and arithmetic attainment.
 
@@ -364,28 +380,44 @@ is $u_k w$. Find two consecutive grid points bracketing the
 solution of $F_{u_k}(w)=B$. Mix the two laws to achieve $B$
 exactly. The grid probabilities and exponential moments are
 rational, so the mixture weights are rational too. Thus $R=B e^X$
-has rational values and masses, mean log $\log B$ and reciprocal
+has rational values and masses, mean log $\ln B$ and reciprocal
 moment one. Theorem~\ref{laws} gives a strictly positive rational
 channel with this law at capacity. The grid spacing tends to zero
 and the roots converge to $v$ by strict monotonicity and continuity.
 The variances therefore tend to $Lv$.
 
-At exact equality, both values of $R$ are rational in the specified
-class. The law also has rational masses. Indeed every optimal input
-is a mixture of a finite rational generating family and every
-contributing generator must have the same two-point law, since its support is
-contained in the two points and the mean is fixed. This forces
-$v/L$ rational. Conversely the three arithmetic conditions make the
-law realizable by Theorem~\ref{laws}.
+At exact equality choose any active input row. Its likelihood ratios
+have log mean $\ln B$ by the optimality certificate, so its centered
+variable $X$ has mean zero and is supported on $\{-L,v\}$.
+Let $\alpha$ be that row's mass at $-L$. It is a sum of rational
+channel entries, hence rational, and
+\[
+       -\alpha L+(1-\alpha)v=0,
+       \qquad \frac vL=\frac{\alpha}{1-\alpha}.
+\]
+Since $L,v>0$, both nodes occur and $0<\alpha<1$. Their likelihood
+ratios $B e^{-L}$ and $B e^v$ are rational because the channel entries
+and the actual optimal output are rational. Thus $e^L$, $e^v$ and
+$v/L$ are rational. The optimizing prior itself need not be rational.
+Conversely put $t=v/L$. The rational masses $t/(1+t)$ and $1/(1+t)$
+on the rational ratios $B e^{-L}$ and $B e^v$ have mean log $\ln B$.
+The envelope equation gives reciprocal moment one, so
+Theorem~\ref{laws} realizes the exact law by a strictly positive
+rational channel with rational uniform optimal output.
 \end{proof}
 
-The three declarations in \texttt{PositiveFloor} prove the analytic
-moment envelope, unique root, strict comparison and complete equality
-law against every real test function. The actual-channel theorem
-derives output positivity, centering and the exponential moment from
-the joint channel law, allowing zero prior rows. Positivity is required
-on every active row. The rational-grid approximation and arithmetic
-characterization of exact attainment remain written arguments.
+The declarations in \texttt{PositiveFloor} prove the analytic moment
+envelope, unique root, strict comparison and complete equality law
+against every real test function. The actual-channel theorem derives
+output positivity, centering and the exponential moment from the joint
+channel law, allowing zero prior rows. Positivity is required on every
+active row. \texttt{PositiveFloorRealization} gives an actual strictly
+positive rational channel for every positive approximation tolerance,
+with rational uniform optimal output and the exact prescribed cutoff.
+\texttt{PositiveFloorAttainment} proves the stated arithmetic equivalence
+for actual channels and real optimizing priors. Composing the root,
+lower-bound, approximation and attainment interfaces establishes every
+part of Proposition~\ref{sharp} in natural logarithmic units.
 
 For instance, take $B=5/4$ and $L=\ln2$. Then $v=\ln2$ and the
 second row type of the five-output witness, used alone with its
@@ -591,9 +623,11 @@ function, and the converse realization, including strict positivity.
 They do not require arbitrary optimal inputs to be rational and do
 not identify the chosen generators as vertices. \texttt{PositiveFloor}
 proves the sharp analytic variance floor for actual channels and its
-full equality law. The rational approximation and arithmetic attainment
-parts of that proposition, the dimension construction and the later
-arithmetic applications retain their separate written arguments.
+full equality law. Its rational approximation and arithmetic attainment
+are checked by \texttt{PositiveFloorRealization} and
+\texttt{PositiveFloorAttainment}, with actual capacity, output and
+joint variance in every constructed channel. The dimension construction
+and the later arithmetic applications retain their separate written arguments.
 
 The diagnostic reconstructs both small channel matrices and checks
 26 mixtures of their input laws. Independently of \eqref{balance},
@@ -630,7 +664,19 @@ in the finite blocklength regime}, IEEE Trans. Inform. Theory 56
 \bibitem{senetaweber} E. Seneta and N. C. Weber,
 \href{https://doi.org/10.1017/S144678870001884X}{Attainable bounds
 for expectations}, J. Austral. Math. Soc. Ser. A 33 (1982), 411--420.
-Corollary~1(i) states the moment bound and attributes it to Bennett (1962).
+Corollary~1(ii) gives the lower-support convention used here;
+the paper attributes the moment bound to Bennett (1962).
+\bibitem{shannon} C. E. Shannon,
+\href{https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf}
+{A mathematical theory of communication}, Bell System Technical Journal
+27 (1948), 379--423 and 623--656, \S16.
+\bibitem{nasser} R. Nasser,
+\href{https://doi.org/10.3390/e20050343}{Topological structures on DMC spaces},
+Entropy 20 (2018), 343, Proposition~1.
+\bibitem{privacy} S. Gopi, Y. T. Lee and L. Wutschitz,
+\href{https://proceedings.neurips.cc/paper/2021/file/6097d8f3714205740f30debe1166744e-Paper.pdf}
+{Numerical composition of differential privacy}, Advances in Neural
+Information Processing Systems 34 (2021), Definition~3.1 and Theorem~3.2.
 \bibitem{liang} X.-B. Liang,
 \href{https://doi.org/10.1109/TIT.2007.915703}{An algebraic, analytic,
 and algorithmic investigation on the capacity and capacity-achieving
