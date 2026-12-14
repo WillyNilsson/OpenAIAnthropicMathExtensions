@@ -1,0 +1,103 @@
+Extensions.BellBlockLaws.plusCount_add_hammingWeight {n : ℕ} (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.plusCount s + Extensions.BellSymmetry.hammingWeight s = n
+'Extensions.BellBlockLaws.plusCount_add_hammingWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusCount_eq_sub_hammingWeight {n : ℕ} (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.plusCount s = n - Extensions.BellSymmetry.hammingWeight s
+'Extensions.BellBlockLaws.plusCount_eq_sub_hammingWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusCount_le {n : ℕ} (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.plusCount s ≤ n
+'Extensions.BellBlockLaws.plusCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusLevel_eq_rev_level {n : ℕ} (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellBlockLaws.plusLevel s = (Extensions.BellSymmetry.level s).rev
+'Extensions.BellBlockLaws.plusLevel_eq_rev_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusMass_eq_sum_plusLevel {n : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ) (j : Fin (n + 1)) :
+  Extensions.BellSymmetry.plusMass μ j = ∑ s, if Extensions.BellBlockLaws.plusLevel s = j then μ s else 0
+'Extensions.BellBlockLaws.plusMass_eq_sum_plusLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusMass_expectation {n : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ) (f : Fin (n + 1) → ℝ) :
+  ∑ j, Extensions.BellSymmetry.plusMass μ j * f j = ∑ s, μ s * f (Extensions.BellBlockLaws.plusLevel s)
+'Extensions.BellBlockLaws.plusMass_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.joinLaw_symm {n m : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ)
+  (ν : Extensions.BellWalsh.Word m → ℝ) (ab : Extensions.BellWalsh.Word n × Extensions.BellWalsh.Word m) :
+  Extensions.BellBlockLaws.joinLaw μ ν ((Extensions.BellBlockLaws.joinEquiv n m).symm ab) = μ ab.1 * ν ab.2
+'Extensions.BellBlockLaws.joinLaw_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.joinLaw_nonneg {n m : ℕ} {μ : Extensions.BellWalsh.Word n → ℝ}
+  {ν : Extensions.BellWalsh.Word m → ℝ} (hμ : ∀ (s : Extensions.BellWalsh.Word n), 0 ≤ μ s)
+  (hν : ∀ (s : Extensions.BellWalsh.Word m), 0 ≤ ν s) (s : Extensions.BellWalsh.Word (n + m)) :
+  0 ≤ Extensions.BellBlockLaws.joinLaw μ ν s
+'Extensions.BellBlockLaws.joinLaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.joinLaw_mass {n m : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ)
+  (ν : Extensions.BellWalsh.Word m → ℝ) : ∑ s, Extensions.BellBlockLaws.joinLaw μ ν s = (∑ s, μ s) * ∑ t, ν t
+'Extensions.BellBlockLaws.joinLaw_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.joinLaw_normalized {n m : ℕ} {μ : Extensions.BellWalsh.Word n → ℝ}
+  {ν : Extensions.BellWalsh.Word m → ℝ} (hμ : ∑ s, μ s = 1) (hν : ∑ t, ν t = 1) :
+  ∑ s, Extensions.BellBlockLaws.joinLaw μ ν s = 1
+'Extensions.BellBlockLaws.joinLaw_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.character_join {n m : ℕ} (s u : Extensions.BellWalsh.Word (n + m)) :
+  Extensions.BellWalsh.character s u =
+    Extensions.BellWalsh.character ((Extensions.BellBlockLaws.joinEquiv n m) s).1
+        ((Extensions.BellBlockLaws.joinEquiv n m) u).1 *
+      Extensions.BellWalsh.character ((Extensions.BellBlockLaws.joinEquiv n m) s).2
+        ((Extensions.BellBlockLaws.joinEquiv n m) u).2
+'Extensions.BellBlockLaws.character_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusCount_join {n m : ℕ} (s : Extensions.BellWalsh.Word (n + m)) :
+  Extensions.BellFourierFilter.plusCount s =
+    Extensions.BellFourierFilter.plusCount ((Extensions.BellBlockLaws.joinEquiv n m) s).1 +
+      Extensions.BellFourierFilter.plusCount ((Extensions.BellBlockLaws.joinEquiv n m) s).2
+'Extensions.BellBlockLaws.plusCount_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusCount_join_symm {n m : ℕ}
+  (ab : Extensions.BellWalsh.Word n × Extensions.BellWalsh.Word m) :
+  Extensions.BellFourierFilter.plusCount ((Extensions.BellBlockLaws.joinEquiv n m).symm ab) =
+    Extensions.BellFourierFilter.plusCount ab.1 + Extensions.BellFourierFilter.plusCount ab.2
+'Extensions.BellBlockLaws.plusCount_join_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.transform_joinLaw {n m : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ)
+  (ν : Extensions.BellWalsh.Word m → ℝ) (u : Extensions.BellWalsh.Word (n + m)) :
+  Extensions.BellWalsh.transform (Extensions.BellBlockLaws.joinLaw μ ν) u =
+    Extensions.BellWalsh.transform μ ((Extensions.BellBlockLaws.joinEquiv n m) u).1 *
+      Extensions.BellWalsh.transform ν ((Extensions.BellBlockLaws.joinEquiv n m) u).2
+'Extensions.BellBlockLaws.transform_joinLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.budget_joinLaw {n m : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ)
+  (ν : Extensions.BellWalsh.Word m → ℝ) :
+  Extensions.BellWalsh.fourierBudget (Extensions.BellBlockLaws.joinLaw μ ν) =
+    Extensions.BellWalsh.fourierBudget μ * Extensions.BellWalsh.fourierBudget ν
+'Extensions.BellBlockLaws.budget_joinLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.repeatLaw_symm {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (a : Fin k → Extensions.BellWalsh.Word m) :
+  Extensions.BellBlockLaws.repeatLaw μ k ((Extensions.BellBlockLaws.blockEquiv k m).symm a) = ∏ i, μ (a i)
+'Extensions.BellBlockLaws.repeatLaw_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.repeatLaw_product_expectation {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (f : Fin k → Extensions.BellWalsh.Word m → ℝ) :
+  ∑ s, Extensions.BellBlockLaws.repeatLaw μ k s * ∏ i, f i ((Extensions.BellBlockLaws.blockEquiv k m) s i) =
+    ∏ i, ∑ t, μ t * f i t
+'Extensions.BellBlockLaws.repeatLaw_product_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.repeatLaw_nonneg {m : ℕ} {μ : Extensions.BellWalsh.Word m → ℝ}
+  (hμ : ∀ (s : Extensions.BellWalsh.Word m), 0 ≤ μ s) (k : ℕ) (s : Extensions.BellWalsh.Word (k * m)) :
+  0 ≤ Extensions.BellBlockLaws.repeatLaw μ k s
+'Extensions.BellBlockLaws.repeatLaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.repeatLaw_mass {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ) :
+  ∑ s, Extensions.BellBlockLaws.repeatLaw μ k s = (∑ t, μ t) ^ k
+'Extensions.BellBlockLaws.repeatLaw_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.repeatLaw_normalized {m : ℕ} {μ : Extensions.BellWalsh.Word m → ℝ} (hμ : ∑ t, μ t = 1)
+  (k : ℕ) : ∑ s, Extensions.BellBlockLaws.repeatLaw μ k s = 1
+'Extensions.BellBlockLaws.repeatLaw_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.character_block {k m : ℕ} (s u : Extensions.BellWalsh.Word (k * m)) :
+  Extensions.BellWalsh.character s u =
+    ∏ i,
+      Extensions.BellWalsh.character ((Extensions.BellBlockLaws.blockEquiv k m) s i)
+        ((Extensions.BellBlockLaws.blockEquiv k m) u i)
+'Extensions.BellBlockLaws.character_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusCount_block {k m : ℕ} (s : Extensions.BellWalsh.Word (k * m)) :
+  Extensions.BellFourierFilter.plusCount s =
+    ∑ i, Extensions.BellFourierFilter.plusCount ((Extensions.BellBlockLaws.blockEquiv k m) s i)
+'Extensions.BellBlockLaws.plusCount_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.plusCount_block_symm {k m : ℕ} (a : Fin k → Extensions.BellWalsh.Word m) :
+  Extensions.BellFourierFilter.plusCount ((Extensions.BellBlockLaws.blockEquiv k m).symm a) =
+    ∑ i, Extensions.BellFourierFilter.plusCount (a i)
+'Extensions.BellBlockLaws.plusCount_block_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.transform_repeatLaw {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (u : Extensions.BellWalsh.Word (k * m)) :
+  Extensions.BellWalsh.transform (Extensions.BellBlockLaws.repeatLaw μ k) u =
+    ∏ i, Extensions.BellWalsh.transform μ ((Extensions.BellBlockLaws.blockEquiv k m) u i)
+'Extensions.BellBlockLaws.transform_repeatLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockLaws.budget_repeatLaw {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ) :
+  Extensions.BellWalsh.fourierBudget (Extensions.BellBlockLaws.repeatLaw μ k) = Extensions.BellWalsh.fourierBudget μ ^ k
+'Extensions.BellBlockLaws.budget_repeatLaw' depends on axioms: [propext, Classical.choice, Quot.sound]

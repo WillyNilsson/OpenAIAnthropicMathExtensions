@@ -1,0 +1,141 @@
+diff --git a/.github/workflows/repetition-foundations.yml b/.github/workflows/repetition-foundations.yml
+index 8b5330c..60a05bf 100644
+--- a/.github/workflows/repetition-foundations.yml
++++ b/.github/workflows/repetition-foundations.yml
+@@ -4,7 +4,9 @@ on:
+     branches: [formalize/2026-12-14-repetition-tensor]
+   pull_request:
+     paths:
++      - 'Extensions.lean'
+       - 'Extensions/Repetition*.lean'
++      - 'tools/RepetitionAudit.lean'
+       - 'research/repetition-formalization/**'
+       - 'lean-toolchain'
+       - 'lakefile.toml'
+diff --git a/Extensions.lean b/Extensions.lean
+index 71aa798..cda4e55 100644
+--- a/Extensions.lean
++++ b/Extensions.lean
+@@ -97,3 +97,9 @@ import Extensions.BellCoefficient
+ import Extensions.BellChannelCore
+ import Extensions.BellChannelInput
+ import Extensions.BellPPTChannel
++import Extensions.RepetitionPolar
++import Extensions.RepetitionGram
++import Extensions.RepetitionContraction
++import Extensions.RepetitionCovariance
++import Extensions.RepetitionMarginal
++import Extensions.RepetitionFinite
+diff --git a/research/repetition-formalization/README.md b/research/repetition-formalization/README.md
+index ebde03b..62f207c 100644
+--- a/research/repetition-formalization/README.md
++++ b/research/repetition-formalization/README.md
+@@ -46,7 +46,9 @@ python3 research/repetition-formalization/seal.py --verification build/repetitio
+ 
+ The verifier copies all local root modules and these modules into a fresh source directory, builds the combined root from source, audits every local declaration including private/generated declarations and recursive axiom dependencies, and runs `leanchecker --fresh` on their combined import. It accepts only `propext`, `Classical.choice` and `Quot.sound` as recursive axioms.
+ 
+-Locked compiled external dependencies are reused. The fresh replay checks proof declarations in the combined import closure through the Lean kernel, starting from an empty environment. LeanChecker intentionally skips unsafe and partial implementation constants. This is a separate kernel process, not an independently implemented verifier; external dependency sources are not all recompiled, and cached external objects are not authenticated against those source revisions. The new proof files stay outside `Extensions.lean`; `Extensions/RepetitionAudit.lean` imports both the complete inherited root and the new packet. This preserves existing release counts/manuscripts while checking the actual union.
++Locked compiled external dependencies are reused. The fresh replay checks proof declarations in the combined import closure through the Lean kernel, starting from an empty environment. LeanChecker intentionally skips unsafe and partial implementation constants. This is a separate kernel process, not an independently implemented verifier; external dependency sources are not all recompiled, and cached external objects are not authenticated against those source revisions. The six scientific modules are imported by `Extensions.lean`, so the default build and theorem census include them. The executable auditor is `tools/RepetitionAudit.lean`; it imports the complete root and runs separately from the proof modules. The verifier builds and freshly replays `Extensions` and hashes the auditor as an additional input.
++
++The original checkpoint below used a separate `Extensions/RepetitionAudit.lean` union, before default-root integration. Its source, logs and receipts remain historical evidence for that exact checkpoint. The integrated tree needs a new complete root gate and regenerated claim, theorem and working-release metadata; the old successful component gate alone does not establish that this integration passes.
+ 
+ The supplemental seal rechecks the original and compiled source copies, all dependency revisions and tracked-source cleanliness, verification log hashes, and exact theorem names, statements and axioms against `claims.json`. It writes a separate `seal.json` without changing the original verification receipt. Source binding to the public commit is recorded separately using the observed GitHub tree and all input blob identifiers.
+ 
+diff --git a/research/repetition-formalization/seal.py b/research/repetition-formalization/seal.py
+index 39e554f..5a49327 100644
+--- a/research/repetition-formalization/seal.py
++++ b/research/repetition-formalization/seal.py
+@@ -20,11 +20,11 @@ HERE = Path(__file__).resolve().parent
+ ROOT = HERE.parents[1]
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ STAGES = {
+-    "compile": ["lake", "build", "Extensions.RepetitionAudit"],
++    "compile": ["lake", "build", "Extensions"],
+     "axioms": ["lake", "env", "lean", "-DautoImplicit=false",
+-               "-DwarningAsError=true", "Extensions/RepetitionAudit.lean"],
++               "-DwarningAsError=true", "tools/RepetitionAudit.lean"],
+     "fresh-kernel": ["lake", "env", "leanchecker", "--fresh", "-v",
+-                     "Extensions.RepetitionAudit"],
++                     "Extensions"],
+ }
+ 
+ 
+@@ -103,7 +103,7 @@ def main() -> None:
+         require(sha(path) == stage["log_sha256"], f"Changed verification log: {name}")
+         watched[path] = stage["log_sha256"]
+         logs.append({"path": stage["log"], "sha256": stage["log_sha256"]})
+-    require("replaying Extensions.RepetitionAudit with --fresh" in
++    require("replaying Extensions with --fresh" in
+             (verification / "fresh-kernel.txt").read_text(), "Missing fresh-replay marker")
+ 
+     source = verification / "source"
+@@ -116,7 +116,8 @@ def main() -> None:
+     require(bool(names) and len(names) == len(set(names)), "Invalid input inventory")
+     input_checks = []
+     for base in (ROOT, source):
+-        expected = {"Extensions.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json"}
++        expected = {"Extensions.lean", "tools/RepetitionAudit.lean", "lean-toolchain",
++                    "lakefile.toml", "lake-manifest.json"}
+         expected.update(path.relative_to(base).as_posix()
+                         for path in (base / "Extensions").rglob("*.lean"))
+         require(set(names) == expected, f"Input inventory differs from source tree: {base}")
+diff --git a/research/repetition-formalization/verify.py b/research/repetition-formalization/verify.py
+index bc2c8fd..0e586dd 100644
+--- a/research/repetition-formalization/verify.py
++++ b/research/repetition-formalization/verify.py
+@@ -95,7 +95,8 @@ def main() -> None:
+                                              "actual": actual, "tracked_sources_clean": True})
+         originals = {}
+         inputs = [ROOT / "Extensions.lean", *sorted((ROOT / "Extensions").glob("*.lean")),
+-                  ROOT / "lean-toolchain", ROOT / "lakefile.toml", ROOT / "lake-manifest.json"]
++                  ROOT / "tools/RepetitionAudit.lean", ROOT / "lean-toolchain",
++                  ROOT / "lakefile.toml", ROOT / "lake-manifest.json"]
+         blocked = re.compile(r"\b(?:sorry|admit|sorryAx)\b|(?m:^\s*(?:(?:private|protected)\s+)?axiom\s)")
+         for path in inputs:
+             relative = path.relative_to(ROOT)
+@@ -137,9 +138,9 @@ def main() -> None:
+                 raise RuntimeError(f"{name} exited {result.returncode}; see {log}")
+             print(f"Passed {name} ({receipt['stages'][-1]['seconds']} s)", flush=True)
+ 
+-        run("compile", ["lake", "build", "Extensions.RepetitionAudit"])
++        run("compile", ["lake", "build", "Extensions"])
+         run("axioms", ["lake", "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true",
+-                       "Extensions/RepetitionAudit.lean"])
++                       "tools/RepetitionAudit.lean"])
+         audit = (out / "axioms.txt").read_text()
+         rows = [json.loads(line[6:]) for line in audit.splitlines() if line.startswith("AUDIT ")]
+         total = re.search(r"^TOTAL (\d+)$", audit, re.MULTILINE)
+@@ -152,8 +153,8 @@ def main() -> None:
+         receipt["combined_exported_theorems"] = len(rows)
+         receipt["new_exported_theorems"] = len(new_rows)
+         receipt["inspected_project_declarations"] = int(re.search(r"^INSPECTED (\d+)$", audit, re.MULTILINE)[1])
+-        run("fresh-kernel", ["lake", "env", "leanchecker", "--fresh", "-v", "Extensions.RepetitionAudit"], threads=1)
+-        assert "replaying Extensions.RepetitionAudit with --fresh" in (out / "fresh-kernel.txt").read_text()
++        run("fresh-kernel", ["lake", "env", "leanchecker", "--fresh", "-v", "Extensions"], threads=1)
++        assert "replaying Extensions with --fresh" in (out / "fresh-kernel.txt").read_text()
+         for path, digest in originals.items():
+             assert sha(path) == digest, f"Source changed during verification: {path}"
+         receipt["result"] = "passed"
+diff --git a/Extensions/RepetitionAudit.lean b/tools/RepetitionAudit.lean
+similarity index 87%
+rename from Extensions/RepetitionAudit.lean
+rename to tools/RepetitionAudit.lean
+index 2b5537b..418d989 100644
+--- a/Extensions/RepetitionAudit.lean
++++ b/tools/RepetitionAudit.lean
+@@ -1,14 +1,8 @@
+ import Lean
+ import Extensions
+-import Extensions.RepetitionPolar
+-import Extensions.RepetitionGram
+-import Extensions.RepetitionContraction
+-import Extensions.RepetitionCovariance
+-import Extensions.RepetitionMarginal
+-import Extensions.RepetitionFinite
+ 
+ /-!
+-Audit the compiled union of the existing root and the repetition foundations.
++Audit the compiled root, including the repetition foundations.
+ Every project declaration, including private and generated declarations, is
+ checked for recursive axiom dependencies. Public theorem statements are
+ reported from the actual environment, not inferred from source-name searches.

@@ -1,0 +1,11 @@
+# Verification records for the quantum completion
+
+The [root receipt](ROOT_VERIFICATION.json) describes the actual completed local checks, source hashes and scope. The strict build starts from a removed project build cache and retains the pinned dependency cache. Ordinary replay, compiled axiom audit and the fresh imported-environment replay all returned zero. `root_ordinary_replay.txt` is empty because a successful ordinary run is silent; its outcome is recorded by the successful fail-fast wrapper and the receipt.
+
+The compiled theorem types are preserved in `root_axiom_audit.txt` and in the two paper claim maps. `root_lean_inputs.json` identifies every checked Lean source, toolchain and lockfile. `root_evidence.json.gz` is the complete machine-produced evidence export, compressed without altering its contents. The `focused/` records are earlier component checks; they retain their narrower imported-environment boundary and do not replace the combined replay.
+
+`root_unit_tests.txt`, `root_diagnostics.txt`, `root_pdf_build.txt`, `root_release_check.txt` and `root_references.txt` preserve the final successful release checks. The first bibliography mismatch and resulting stale-release unit failures are retained separately. The repair added the two missing BibTeX records and regenerated the current release; it changed no mathematical source or verification requirement.
+
+These records were produced on the working sources based on the reservation commit. The publication handoff attaches a later public source commit after verifying that its proof-input and manuscript hashes match. This avoids pretending that an earlier committed reservation contained the new proofs. A hosted CI run on the subsequent PR provides a separate committed-checkout observation and is reported separately.
+
+The formal statements concern the complete finite Bell-sign formation optimum and the known finite Rains distillation optimum. The analytic filtering, potential theory, inverse approximation, probability booster and general asymptotic computability remain written proofs. AI semantic review, numerical diagnostics, kernel verification and independent human review are distinct evidence categories.

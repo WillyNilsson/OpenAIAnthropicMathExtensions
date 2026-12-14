@@ -1,0 +1,64 @@
+Extensions.BellMeanAttainment.continuous_countMean (m : ℕ) : Continuous Extensions.BellMeanCorrection.countMean
+'Extensions.BellMeanAttainment.continuous_countMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.meanFiber_closed (p : ℝ) (m : ℕ) : IsClosed (Extensions.BellMeanAttainment.meanFiber p m)
+'Extensions.BellMeanAttainment.meanFiber_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.meanFiber_bounded (p : ℝ) (m : ℕ) :
+  Extensions.BellMeanAttainment.meanFiber p m ⊆ Set.Icc 0 1
+'Extensions.BellMeanAttainment.meanFiber_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.meanFiber_compact (p : ℝ) (m : ℕ) :
+  IsCompact (Extensions.BellMeanAttainment.meanFiber p m)
+'Extensions.BellMeanAttainment.meanFiber_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.meanFiber_nonempty {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (m : ℕ) :
+  (Extensions.BellMeanAttainment.meanFiber p m).Nonempty
+'Extensions.BellMeanAttainment.meanFiber_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.exists_budget_minimizer {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (m : ℕ) :
+  ∃ μ,
+    Extensions.BellAsymptotic.IsLaw μ ∧
+      Extensions.BellMeanCorrection.countMean μ = ↑m * p ∧
+        ∀ (ν : Extensions.BellWalsh.Word m → ℝ),
+          Extensions.BellAsymptotic.IsLaw ν →
+            Extensions.BellMeanCorrection.countMean ν = ↑m * p →
+              Extensions.BellWalsh.fourierBudget μ ≤ Extensions.BellWalsh.fourierBudget ν
+'Extensions.BellMeanAttainment.exists_budget_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.exists_rate_minimizer {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) {m : ℕ} (hm : 1 ≤ m) :
+  ∃ μ,
+    Extensions.BellAsymptotic.IsLaw μ ∧
+      Extensions.BellMeanCorrection.countMean μ = ↑m * p ∧
+        ∀ (ν : Extensions.BellWalsh.Word m → ℝ),
+          Extensions.BellAsymptotic.IsLaw ν →
+            Extensions.BellMeanCorrection.countMean ν = ↑m * p →
+              Real.log (Extensions.BellWalsh.fourierBudget μ) / ↑m ≤
+                Real.log (Extensions.BellWalsh.fourierBudget ν) / ↑m
+'Extensions.BellMeanAttainment.exists_rate_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.exists_minimumBudget {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (m : ℕ) :
+  ∃ μ,
+    Extensions.BellAsymptotic.IsLaw μ ∧
+      Extensions.BellMeanCorrection.countMean μ = ↑m * p ∧
+        Extensions.BellWalsh.fourierBudget μ = Extensions.BellMeanAttainment.minimumBudget p m
+'Extensions.BellMeanAttainment.exists_minimumBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.minimumBudget_ge_one {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (m : ℕ) :
+  1 ≤ Extensions.BellMeanAttainment.minimumBudget p m
+'Extensions.BellMeanAttainment.minimumBudget_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.minimumBudget_le {m : ℕ} {p : ℝ} (μ : Extensions.BellWalsh.Word m → ℝ)
+  (hμ : Extensions.BellAsymptotic.IsLaw μ) (hmean : Extensions.BellMeanCorrection.countMean μ = ↑m * p) :
+  Extensions.BellMeanAttainment.minimumBudget p m ≤ Extensions.BellWalsh.fourierBudget μ
+'Extensions.BellMeanAttainment.minimumBudget_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.minimumRate_le {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) {m : ℕ}
+  (μ : Extensions.BellWalsh.Word m → ℝ) (hμ : Extensions.BellAsymptotic.IsLaw μ)
+  (hmean : Extensions.BellMeanCorrection.countMean μ = ↑m * p) :
+  Extensions.BellMeanAttainment.minimumRate p m ≤ ↑(Real.log (Extensions.BellWalsh.fourierBudget μ) / ↑m)
+'Extensions.BellMeanAttainment.minimumRate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.meanCost_eq_iInf_minimumRate {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  Extensions.BellMeanCorrection.meanCost p = ⨅ m, Extensions.BellMeanAttainment.minimumRate p ↑m
+'Extensions.BellMeanAttainment.meanCost_eq_iInf_minimumRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellMeanAttainment.meanCost_eq_iInf_successor_minimumRate {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  Extensions.BellMeanCorrection.meanCost p = ⨅ n, Extensions.BellMeanAttainment.minimumRate p (n + 1)
+'Extensions.BellMeanAttainment.meanCost_eq_iInf_successor_minimumRate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellMeanAttainment.iid_quantumCost_eq_iInf_finite_minimum {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  (Extensions.BellAsymptotic.quantumCost fun n => Extensions.BellTensorPower.groupedTensor p (n + 1)) =
+    ⨅ n, ↑(Real.log (Extensions.BellMeanAttainment.minimumBudget p (n + 1)) / ↑(n + 1))
+'Extensions.BellMeanAttainment.iid_quantumCost_eq_iInf_finite_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

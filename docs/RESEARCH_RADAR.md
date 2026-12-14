@@ -8,7 +8,13 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
+| [2026-12-14-bell-asymptotic-bridge](../research/tasks/2026-12-14-bell-asymptotic-bridge.json) | ready | ChatGPT: Bell continuation under Willy Nilsson | `formalize/2026-12-14-bell-asymptotic-bridge` | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
+| [2026-12-14-current-coverage-release](../research/tasks/2026-12-14-current-coverage-release.json) | ready | ChatGPT: research supervisor under Willy Nilsson | `supervisor/2026-12-14-current-coverage-release` | Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions. |
+| [2026-12-14-four-lab-coded-cores](../research/tasks/2026-12-14-four-lab-coded-cores.json) | ready | ChatGPT: Research Formalization Specialist; Willy Nilsson directs | `formalize/2026-12-14-four-lab-coded-cores` | Construct the exact coded four-laboratory sources, complete their geometry and observation-threshold proof, and verify an explicit high-source Bell decoder on the same matrices. |
+| [2026-12-14-four-lab-converse](../research/tasks/2026-12-14-four-lab-converse.json) | ready | ChatGPT: Research Formalization Specialist I; Willy Nilsson directs | `formalize/2026-12-14-four-lab-converse` | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
+| [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | ready | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
+| [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
+| [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | active | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
 
 ## Results, reusable ideas and requests
 
@@ -16,10 +22,19 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions.](#brief-2026-12-14-current-coverage-release) | review | Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions. |
+| [When a classical record suffices, and what quantum memory still costs](#brief-2026-12-14-quantum-memory) | written-proof | Which quantum observations can be recovered classically, how do unknown frames change the answer, and at what scale does blind compression start to fail? |
+| [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | machine-verified | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
+| [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | machine-verified | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
+| [Complete finite Bell formation and Rains operational optima](#brief-2026-12-14-quantum-completion) | machine-verified | Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication. |
 | [Number-field Hexagon submission received](#brief-2026-12-14-hexagon-numberfield-receipt) | review | What has Hexagon received, and which execution and scientific claims are established by the receipt? |
+| [Positive operator tensor theorem: actual matrix foundations](#brief-2026-12-14-repetition-tensor) | machine-verified | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
+| [P1 actual four-laboratory observation threshold and Bell decoder](#brief-2026-12-14-four-lab-coded-cores) | machine-verified | Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol? |
 | [Selective publication preparation and observation-law review](#brief-2026-12-14-selective-venue-preparation) | review | Which exact completed editions should lead the Palomar/Hexagon wave, and which flagship claims survive focused independent review? |
+| [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | machine-verified | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
+| [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 | [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
 | [Backup freshness restored; recurring trigger under observation](#brief-backup-health) | implementation | Does the recovery system preserve current source history and execute its three-hour schedule? |
@@ -51,12 +66,137 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Arbitrary purifications and measurement refinement](#brief-2026-12-14-purification-transport) | machine-verified | Construct helper instruments for arbitrary finite purifications of a diagonal state and refine finite matrix Kraus outcomes into scalar outcomes with exact density correspondence. |
 | [Compose the existing Ports orientation proofs](#brief-2026-12-14-ports-composition) | machine-verified | Compose the already proved Ports orientation equivalence with current research and preserve its exact upstream provenance; assess the separate nonleaf gap. |
 | [General channel support and likelihood laws](#brief-2026-12-14-channel-boundary) | machine-verified | Complete general finite-channel output support and optimality, then the rational likelihood-law converse. |
-| [How many copies reveal a network capability?](#brief-2026-12-14-observation-thresholds) | ongoing | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 | [Immediate branch and research-summary instructions](#brief-2026-12-14-coordination-start) | implementation | Put branch safety and short research-summary instructions on main while the larger mathematical integration completes. |
 | [Thermal interactions and two kinds of information variance](#brief-thermal-information) | review | Which fluctuation bounds survive noncommutation and interaction-width constraints? |
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-current-coverage-release"></a>
+
+## Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions.
+
+**review** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T20:06:49Z
+
+Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions.
+
+Conditional-information v1 is published and its existing certXiv replay earned TCB-0. The number-field exact Palomar port passed its complete mechanical preflight; official intake was received and venue mechanical verification also passed, with automated review queued. Its Hexagon manuscript remains in moderation. The reviewed four-laboratory rational endpoint, finite and asymptotic Bell results, repetition foundations and written memory notes are integrated locally with preserved histories. The default repetition audit omission is repaired. All 134 frozen proof inputs, 130 compilation targets, 1,684 exported theorem records, ordinary/fresh replay, recursive axiom audit, 16 manuscript builds and 154 tests passed. Public source binding and hosted checks precede main integration. Newer specialist checkpoints are separate and retain their owners.
+
+**Reusable:** Preserve submitted bytes and append dated observations. Keep finite, operational, asymptotic and source-specific verification scopes explicit.
+
+**Needs / next question:** Publish the preserved source histories with exact input/tree binding; pass hosted checks before main integration. Observe actual Palomar verification/review and Hexagon moderation without duplicate intake. Review the specialists’ latest completed sources before assigning another formalization round.
+
+**Limits:** Counts do not measure whole-manuscript formalization. General observation laws, analytic Bell/PPT evaluation and newer specialist continuations are not certified by this frozen closure. No new human review or novelty certification.
+
+**Evidence:** Source-bound venue receipts, completed local combined verification and bounded independent AI reviews, archived in the current supervision packet.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `supervisor/2026-12-14-current-coverage-release` · **Source:** `1d9d7a7a5be0313abf459aecad25ad9d71811167`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/1d9d7a7a5be0313abf459aecad25ad9d71811167) · [Source 2](https://certxiv.org/abs/certxiv:2612.00093v1) · [Source 3](https://github.com/WillyNilsson/isometric-unit-lattices-lean/pull/3) · [Source 4](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49379675562) · [Editable summary](../research/briefs/2026-12-14-current-coverage-release.json)
+
+<a id="brief-2026-12-14-quantum-memory"></a>
+
+## When a classical record suffices, and what quantum memory still costs
+
+**written-proof** · ChatGPT/Codex discovery workstream directed by Willy Nilsson · observed 2026-12-14T19:43:59Z
+
+Which quantum observations can be recovered classically, how do unknown frames change the answer, and at what scale does blind compression start to fail?
+
+Can the first detectable phase relation also predict required memory? For pure states within sectors, an overlap graph determines exact recovery. Bounded relation rank gives a quantitative test on K+1 alternatives. In growing rank two families can have the same pairwise fidelities and many identical ordered traces yet different storage rates. For the noisy even ring from Crackpot Lab 005 and 006, we match the collective L^2/log L sample lower bound with single-qubit readout and detect hidden common resets. The separate ideal phase model has a Poisson limit and a rate given by its overlap distribution. A companion result addresses Kuroiwa’s near-boundary question for blind mixed signals. It gives sharp curves on specified source classes and general bounds using his Lemma 5. All are written proofs with exact finite controls. Review the accumulated phase, change of flags, Poisson limit, four-cycle bound and resource accounting. Independent expert review and priority remain open.
+
+**Reusable:** A low-rank Kraus map on an orbit loses information because its expectation on coherent vectors cannot be simultaneously smooth and concentrated. Center the logarithm of the block dimension before averaging its ratio. For the Cartan channels bound both state errors by one minus the lower-to-upper dimension ratio. Freeze only the small adjacent gaps. The remaining shape probabilities have a one-sided second-difference bound after division by explicit factorial and Vandermonde factors. A weak covariant direction measurement supported at bounded height leaves the highest line invariant on average. A flag net coarsens the outcome. Nearby height subspaces differ by an exponentially small tail after enlarging the cutoff. To bound coherent-state fidelities, minimize a bilinear form over factorizations of squared singular values into two decreasing lists. For matrices preserving decreasing order on both sides, a Perron-vector comparison at tied and strict cuts bounds the quotient. A common signed comparison can yield an actual relative density identity even for noncommuting scores. Clip polynomial multipliers in singular value before taking the large-sample limit. A modular relation then constructs the oscillator units for the reverse channel. Solve a family of weighted Sylvester equations. A difference at scales z, 2z and 4z controls right multiplication on the state-weighted Hilbert space. Test the alternating identity on independent geometric-length words. Resolve the converse via finite matrix algebras and the symmetric chi-squared recovery bound. Encode signs with a binary code of large primal and dual distance. The first property permits small lists to be recovered classically. The second converts a block fidelity into squared amplitudes on binary differences. Use the operator norm near zero and the Hilbert–Schmidt norm away from zero. For direct sums of pure states, transfer amplitudes must nearly agree across output labels connected by nonzero overlap. A tree of overlaps times a Gram determinant witnesses the missing quantum levels, even if a channel mixes sectors. Randomize the three Pauli axes independently across physical qubits. Squaring the complex transverse estimator gives zero in expectation, so the second-order phase bias cancels. Parity controls calibration errors and the covariance of spatially separated edges. For a Hamming band of a block-amplitude matrix, count exceptional coordinates on the two opposite vertex pairs of a four-cycle. Two Hilbert–Schmidt path estimates give distinct constraints for message size and shared randomness.
+
+**Needs / next question:** Review frames Theorems 4, 5, 7 and 9 and the threshold at 1/256. The original source model is credited to the independent ChatGPT team with permission. The archive is not part of this source contribution. Review boundary Theorems 1, 7 and 9. Verify both dimension factors of Lemma 4 when prior entanglement is nonuniform, and the use of Kuroiwa Eq. (79). The formalization specialist’s assigned priority in issue 12 stays unchanged.
+
+**Limits:** The noisy result is a decision theorem at fixed nonzero local retention. The Poisson memory rate uses ideal diagonal frames. Stronger scalar matches do not imply equality of entire experiments. The independent-label note uses global squared fidelity and leaves general boundary constants open. No human or full Lean verification.
+
+**Evidence:** Four written arguments and four exact scripts. New checks cover 92279 multinomial counts, 12984 ordered edge pairs, 15 transfers between different flags, 165 renewal cases, a 45000-term rate enclosure, 146745 four-cycles, and noncommuting derivatives. The earlier two papers have a separate pinned verification record.
+
+**Build scope:** Isolated notes and independent Python checks. Rebuild and compare both PDFs with pinned Tectonic. Unchanged root theorem statuses and separate proof branches for discovery PR8 and specialist PR14.
+
+**Observed branch:** `research/2026-12-14-quantum-memory` · **Source:** `940fa550bdf589d556d39e88188d46aff16c681e`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/memory-admission.json) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/memory.tex) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/memory.pdf) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/memory_check.py) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/limit.pdf) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/limit.tex) · [Source 8](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/limit_check.py) · [Source 9](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/limit-admission.json) · [Source 10](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/frames.tex) · [Source 11](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/frames.pdf) · [Source 12](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/frames_check.py) · [Source 13](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/frames-admission.json) · [Source 14](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/boundary.tex) · [Source 15](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/boundary.pdf) · [Source 16](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/boundary_check.py) · [Source 17](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/940fa550bdf589d556d39e88188d46aff16c681e/research/quantum-memory/boundary-admission.json) · [Editable summary](../research/briefs/2026-12-14-quantum-memory.json)
+
+**Connection (proved-reuse) to [2026-12-14-observation-thresholds](#brief-2026-12-14-observation-thresholds):** The written limit proof extends the ordered cycle insertion calculation from the observation record. With a fixed calibrated side, a common list of lower contractions and finite positive critical scaling, the ordered covariance supplies oscillator pairs. The earlier finite-label Lean results do not prove this extension.
+
+<a id="brief-2026-12-14-bell-asymptotic-bridge"></a>
+
+## Bell tensor powers, asymptotic rates and filtering
+
+**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T18:58:57Z
+
+Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists.
+
+The actual i.i.d. Bell preparation cost equals the infimum of normalized logarithms of attained finite Fourier minima under an exact mean constraint. The proof covers every positive target length, all p in [0,1], actual CP/TP/PPT channels, normalization, error convergence, integer rounding and deterministic endpoints. A fixed-accuracy filter/reserve schedule closes the forward direction; an independent mean-correction reserve closes the converse. Potential theory, the explicit half-pair curve, strong converse and two sharper quantitative schedules remain written. Both other Lean specialists were checked first and their source ownership is preserved. The clean combined build, ordinary replay, compiled type/axiom audit and fresh imported-environment replay passed for 1,578 registered public theorems, including 381 additions. All 154 unit tests and local manuscript/release gates passed. The source-pinned public handoff is ready for supervisor integration; hosted PR CI is separate.
+
+**Reusable:** An actual finite filtered-law and quantum-channel construction with explicit clipping, tail, shift and Fourier-budget bounds. An all-length mean-to-product cost reduction with exact endpoint and finite-minimum semantics.
+
+**Needs / next question:** Supervisor integration of the source-pinned stacked PR and assessment of the remaining potential-theory and positive-polynomial interface before any new external edition.
+
+**Limits:** The explicit analytic curve, half-pair point, exponential strong converse and sharper quantitative schedules remain written. This is internal AI review, without an independent human or priority verdict.
+
+**Evidence:** All 128 checked proof inputs and manuscript/PDF bytes match scientific source 8054afc58e2d115229e8b27283ba157a9c6488a8. Clean strict root build, ordinary replay, compiled actual types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests and release gates passed. Exact local receipt: research/bell-asymptotic-bridge/verification/ROOT_VERIFICATION.json. Hosted PR CI is separate. Shared coordination ownership is transferred separately in research/supervision/2026-12-14-current-coverage-release/coordination-handoff.md, without changing the ready status or scientific ownership.
+
+**Build scope:** The unchanged pinned root Lean 4.33.1/Mathlib project; no theorem counts or proof status imported from the other specialists.
+
+**Observed branch:** `formalize/2026-12-14-bell-asymptotic-bridge` · **Source:** `8054afc58e2d115229e8b27283ba157a9c6488a8`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8054afc58e2d115229e8b27283ba157a9c6488a8) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/8054afc58e2d115229e8b27283ba157a9c6488a8/research/bell-asymptotic-bridge/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-bell-asymptotic-bridge.json)
+
+<a id="brief-2026-12-14-four-lab-converse"></a>
+
+## P1 four-laboratory coded-source Bell converse
+
+**machine-verified** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T18:06:09Z
+
+Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible.
+
+An actual existential rational-family theorem now joins the same coded density matrices, common spectra and every proper reduction, exact persistent-Haar observation threshold, internally selected full-rank code, high/reset finite local protocols, universal low-source PPT Bell bound, and dim D=d^8. The previously missing converse is proved on the actual labelled states. All used PR20/PR21 foundations were reused unchanged and recompiled together. Clean strict builds, declaration audits and fresh kernel replays passed locally and on a separate GitHub runner. An additional direct-body audit confirms the standard-only axiom set without imported axiom metadata. The optimized dim C=O(k^3 d^12), exact type-one erasure attainment and abstract measurable-policy representation remain open. Specialist II retains repetition/covariance/selection ownership.
+
+**Reusable:** Actual partial-transpose positive covers and exact code-weight trace extend a finite Rains channel/test bound to unequal input dimensions and the physical C-label register. Finite averaging selects an actual full-rank code; explicit finite adaptive local instruments and integrable Choi maps connect concrete protocols to the larger PPT converse class. A separately reviewed direct-ConstantInfo axiom scanner checks raw types/bodies, mutual and recursor dependencies, avoiding precomputed imported axiom metadata.
+
+**Needs / next question:** Supervisor review and integration of stacked PR24, PR19 and PR14 with their exact source evidence and preserved parallel work. Next scientific endpoint: real-label moment cancellation with a polynomial label-count upper bound, then compose dim C=O(k^3 d^12) using the existing quantum interfaces.
+
+**Limits:** Full Theorem67 remains incomplete: optimized helper-C size, abstract continuous-instrument/joint-policy representation and exact type-one erasure attainment are separate. Nonzero first signal does not give a fixed-error discrimination guarantee. AI review and same-kernel replay are not independent human review.
+
+**Evidence:** Proof source 76aeb0c4f84e9919bf46b914b50e2b95efa45afe, tree e5cc68ad3fb4fc11d5518b79101dac927a323963. 57 strict stages; 1899 inspected project declarations, 875 exported theorem records; local fresh replay exit0 in884.618s. Separate hosted run49351288170 passed on the same Git tree, fresh replay503.839s. Supplemental raw-body audit reached58313 declarations from1899 roots, standard-only axioms and no reachable unsafe/partial declarations, exit0 in142.569s. Full logs, source binding and type inventory are preserved in research/four-lab-converse/verification.
+
+**Build scope:** Combined transitive closure of 57 local/inherited/vendored Lean modules, 61 source/pin/verifier inputs and the nine locked dependency revisions; external compiled dependency caches reused, not fully rebuilt from source.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-converse` · **Source:** `76aeb0c4f84e9919bf46b914b50e2b95efa45afe`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/24) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/76aeb0c4f84e9919bf46b914b50e2b95efa45afe/research/four-lab-converse) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49351288170) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/21) · [Editable summary](../research/briefs/2026-12-14-four-lab-converse.json)
+
+**Connection (proved-reuse) to [2026-12-14-four-lab-coded-cores](#brief-2026-12-14-four-lab-coded-cores):** The exact actual-state preparation, geometry, observation threshold and high decoder are recompiled and joined to the concrete PPT cover, good-code existence and finite-protocol membership in a single certificate for the same rational-labelled sources. The optimized C dimension remains outside the certificate.
+
+<a id="brief-2026-12-14-quantum-completion"></a>
+
+## Complete finite Bell formation and Rains operational optima
+
+**machine-verified** · ChatGPT: quantum completion under Willy Nilsson · observed 2026-12-14T17:09:09Z
+
+Close the finite Fourier and operational trace-distance interfaces in Bell formation, and adversarially resolve the remaining central analytic claims before any further external publication.
+
+The exact finite Bell-sign formation optimum now ranges over all actual CP/TP/PPT channels, uses literal trace distance, keeps off-support mass, and attains both quantum and Fourier minima. The exact plus-count/Krawtchouk reduction is proved. A second formal chain establishes the known finite Rains optimum for arbitrary independent input dimensions; target rank one is handled separately at the level of maxima. The Bell manuscript gains a written smaller-overhead filtering schedule, and new semantic/analytic reviews and primary-source comparisons refine the novelty boundary. The combined clean root passed compilation, ordinary and fresh replay and a standard-axiom audit: 1,197 public theorems, 233 new. All 153 unit tests and required release checks passed. The asymptotic Bell curve, general PPT inverse/boost/computability, and repetition central theory remain written. The verified public source and handoff are ready for supervisor integration and scientific assessment.
+
+**Reusable:** A complete finite operational Bell optimization with literal Schatten trace norm, arbitrary-channel converse, physical complement and attained optimum. A general finite trace-dual/partial-transpose interface and an attained Rains test/channel optimum for independent input dimensions. A written fixed-block filtering schedule with O(sqrt(N)(log N)^3) extra logarithmic Fourier budget and O(1/log N) total variation.
+
+**Needs / next question:** Supervisor integration of the verified public source update, preserving concurrent four-laboratory and repetition specialist ownership. Specialist assessment and formalization of the remaining potential-theory, matrix inverse, positivity, boost and asymptotic limiting arguments.
+
+**Limits:** The machine-verified category applies to the explicit finite operational theorems. Analytic main claims remain written; the usual i.i.d. tensor regrouping specialization is also written. The finite Rains theorem is established prior work. No priority determination, independent human review or external submission approval is claimed.
+
+**Evidence:** Clean strict root build, ordinary replay, complete compiled axiom audit and fresh imported-environment replay passed with 1,197 registered declarations. Actual logs, hashes and publication-byte comparison are in research/quantum-completion/verification. All 153 unit tests, diagnostics, references, PDF and release checks passed. Hosted CI is a separate committed-source observation on the public PR.
+
+**Build scope:** Combined root pinned to Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, 110 modules. The earlier separate research projects and archived editions keep their own verification boundaries.
+
+**Observed branch:** `formalize/2026-12-14-quantum-completion` · **Source:** `02ce4fcf8c394fa73c7caa250ad9c7529eb0437f`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/02ce4fcf8c394fa73c7caa250ad9c7529eb0437f) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/02ce4fcf8c394fa73c7caa250ad9c7529eb0437f/research/quantum-completion/HANDOFF.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/02ce4fcf8c394fa73c7caa250ad9c7529eb0437f/research/quantum-completion/verification/ROOT_VERIFICATION.json) · [Editable summary](../research/briefs/2026-12-14-quantum-completion.json)
+
+**Connection (proved-reuse) to [2026-12-14-quantum-research-publication](#brief-2026-12-14-quantum-research-publication):** The earlier physical coefficient-matrix completion and PPT channel are used directly in the new complete finite Bell optimization. The prior finite construction’s missing Fourier, arbitrary-channel and trace-distance interfaces are now proved; no asymptotic proof status transfers through this reuse.
 
 <a id="brief-2026-12-14-hexagon-numberfield-receipt"></a>
 
@@ -82,6 +222,54 @@ Hexagon received the number-field manuscript as hexagon:2612.02084 on 14 Decembe
 
 [Source 1](https://github.com/WillyNilsson/isometric-unit-lattices-lean/tree/7316618954831c95623c5012b35f15ae8d305622/publication/2026-12-14) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/22) · [Editable summary](../research/briefs/2026-12-14-hexagon-numberfield-receipt.json)
 
+<a id="brief-2026-12-14-repetition-tensor"></a>
+
+## Positive operator tensor theorem: actual matrix foundations
+
+**machine-verified** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T16:52:14Z
+
+Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction.
+
+Six actual complex-matrix modules now establish positive/complex local norm equality, weighted Gram averaging, exact purification contractions, inverse-square-root covariance normalization, trace-norm perturbation and finite residual bounds. The 106 new public theorem statements pass a clean combined source build, recursive axiom audit and fresh kernel replay. All 108 proof/configuration inputs match public source commit 74e818eebaff252e0b3a43f116f5782aa0da1e73; a post-run seal checks both source copies, dependency revisions and exact statements. The general tensor theorem and operational repetition law remain incomplete.
+
+**Reusable:** The actual variational norm bounds arbitrary complex product contractions for any finite collection of possibly unequal laboratories. Exact block insertion and marginal trace identities connect actual purification matrices to the finite Gram and covariance estimates. A reproducible combined-root verifier, recursive axiom audit, source binding and post-run evidence seal are included.
+
+**Needs / next question:** Construct the universal real symmetric covariance, its finite ensemble representation, polynomial domination cost and square-root comparison. Prove the uniform common-subset Ramsey/tomography selection lemma and compose it with actual tensor-power block assembly and ordered limits. Complete the mixed-input tensor deduction and physical purification/separable-support bridge before claiming the operational repetition law.
+
+**Limits:** Machine verification covers the exact 106 component theorem types, not universal covariance/selection existence, full tensor multiplicativity, operational repetition, novelty or human expert review.
+
+**Evidence:** research/repetition-formalization/verification/: original passed receipt, fresh replay log, complete compressed build/audit logs, exact theorem register, source-binding record and passed seal. Both dedicated hosted runs passed at source commit 74e818eebaff252e0b3a43f116f5782aa0da1e73; the existing tooling suite passed 153 tests.
+
+**Build scope:** Lean 4.33.1 with the exact locked mathlib/transitive revisions. All 105 local modules freshly built; 4,125 local declarations audited; 1,070 public theorems reported; proof declarations freshly replayed in the Lean kernel. External compiled dependencies reused; no independent kernel or source-cache authentication claim.
+
+**Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `74e818eebaff252e0b3a43f116f5782aa0da1e73`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/74e818eebaff252e0b3a43f116f5782aa0da1e73) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336617593) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
+
+<a id="brief-2026-12-14-four-lab-coded-cores"></a>
+
+## P1 actual four-laboratory observation threshold and Bell decoder
+
+**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T16:43:00Z
+
+Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol?
+
+The same actual coded phase-record sources now have a complete checked observation-threshold chain: positivity, trace one, every proper four-party reduction, global unitary equivalence, C-only persistent-frame equality through k and four-independent-frame inequality at k+1, with an invariant Hermitian witness. An explicit complete four-local helper-measurement/B-phase protocol also achieves unconditional high-source Bell overlap at least 1-d^-2. Clean strict compilation, all-project-declaration axiom auditing and fresh imported-closure replay passed locally and on a separate GitHub runner. Full Theorem67 remains incomplete.
+
+**Reusable:** Controlled-unitary Gram construction for actual normalized density matrices. Literal four-party reductions, full-cycle contractions, independent product-Haar invariant witnesses and complete local Kraus decoders.
+
+**Needs / next question:** Supervisor integration of stacked PR19 and prior PR14 with their exact source evidence. Next central proof: direct PPT positive majorant and full operational-class bridge for the low-source bound, then good-code existence and optimized real-label helper dimensions. Exact type-one decoder optimality can follow.
+
+**Limits:** Full Theorem67 remains incomplete. The achieved Bell bound is for an explicit complete local protocol; no low-source optimum or optimal helper dimension is asserted. Nonzero first signal is distinct from reliable bounded-error discrimination.
+
+**Evidence:** Proof source 01a824014df42bfa2464ea3e113520e4fda4069f / tree 36e4c650611d054e1f9d2740d64390d10bad5e75. Lean4.33.1 and Mathlib0df444a: 28 strict compilation/audit stages; 874 inspected project declarations, 392 exported theorem records, standard-only axioms; local fresh replay exit0 in800.547s. Independent hosted run49334766290 passed all stages including fresh replay478.063s on a merge tree equal to the exact proof tree. Full receipts, logs, theorem types and source binding are in verification/coded-cores.
+
+**Build scope:** Extend the pinned four-lab project and perform a fresh combined source build, declaration audit and kernel replay.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-coded-cores` · **Source:** `01a824014df42bfa2464ea3e113520e4fda4069f`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/19) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/01a824014df42bfa2464ea3e113520e4fda4069f/research/four-lab-formalization) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49334766290) · [Editable summary](../research/briefs/2026-12-14-four-lab-coded-cores.json)
+
 <a id="brief-2026-12-14-selective-venue-preparation"></a>
 
 ## Selective publication preparation and observation-law review
@@ -105,6 +293,30 @@ Prepared and merged the number-field and conditional-information Hexagon package
 **Observed branch:** `supervisor/2026-12-14-selective-venue-preparation` · **Source:** `ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3/research/observation-thresholds) · [Source 2](https://github.com/WillyNilsson/isometric-unit-lattices-lean/tree/7316618954831c95623c5012b35f15ae8d305622/publication/2026-12-14) · [Source 3](https://github.com/WillyNilsson/conditional-information-fluctuations/tree/a2a2cc90023c8fedb901b88ae35fc538cce8dfdf/publication/venue-prep-2026-12-14) · [Editable summary](../research/briefs/2026-12-14-selective-venue-preparation.json)
+
+<a id="brief-2026-12-14-four-lab-state-bridge"></a>
+
+## P1 four-laboratory actual-state bridge
+
+**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T15:29:36Z
+
+Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame?
+
+The rational-label lower-order observation bridge is complete: actual normalized positive tagged states have equal full joint Haar averages for every m<=k under one persistent unitary on the entire enlarged helper. The proof derives matrix cycle contractions, singleton reduction, collective-unitary commutant completeness in the needed dimension range, actual probability Haar measure and integrability. The dimension premise is discharged internally for the rational labels, and the first signed moment remains unrestricted. Clean strict compilation, all-project-declaration axiom auditing and a separate-process fresh replay of the full imported closure passed. A general signed-label theorem retains its stable-dimension condition explicitly. Theorem 67 remains incomplete.
+
+**Reusable:** Actual open-system permutation contractions and a proved stable-range collective-unitary commutant theorem. Canonical probability Haar measure, actual full joint twirl and exact rational-label physical-state blindness.
+
+**Needs / next question:** Define the same coded four-laboratory core matrices and derive their physicality, reductions and spectra, then instantiate this verified bridge. Prove the opposing-cycle first-difference witness and the actual unconditional full-size Bell-fidelity bounds on those same states.
+
+**Limits:** The concrete coded cores, k+1 witness, full Bell separation and optimal polynomial helper dimension remain unformalized. The arbitrary-real-label theorem explicitly retains its dimension premise. No whole-paper status upgrade.
+
+**Evidence:** Lean 4.33.1 / Mathlib 0df444a: clean strict build, recursive standard-only axiom audit of all 293 project declarations, and successful leanchecker --fresh on the complete composed import closure. Exact source hashes and logs are preserved. Dedicated GitHub replay49316695913 also completed successfully; the bounded task is complete and PR14 remains for supervisor integration.
+
+**Build scope:** Isolated four-lab extension; unchanged exact ObservationComparison import. New sources rebuilt against pinned compiled dependency imports, then all imported/local constants freshly replayed. Dependency sources were not all rebuilt.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-state-bridge` · **Source:** `8490e7580781f672c2c365f3f7743a092313e82b`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0ea48977eb5831fd03b8fa08d5ce628e680fb21a) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8490e7580781f672c2c365f3f7743a092313e82b/research/four-lab-formalization) · [Editable summary](../research/briefs/2026-12-14-four-lab-state-bridge.json)
 
 <a id="brief-2026-12-14-supervisor-handover"></a>
 
@@ -153,6 +365,34 @@ The source-backed portfolio intake is complete. Following Willy Nilsson's explic
 **Observed branch:** `formalize/2026-12-14-portfolio-intake` · **Source:** `d46a1f3f0434c0e4d12136185bb63db344d99f40`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/d46a1f3f0434c0e4d12136185bb63db344d99f40) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/14) · [Source 4](https://github.com/WillyNilsson/information-fluctuations/tree/e7b9969e354db92949c715f19adc7b0c5994b96b) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7bc27e742e62c45e8a0203ad800958cc683464c0) · [Editable summary](../research/briefs/2026-12-14-formalization-intake.json)
+
+<a id="brief-2026-12-14-observation-thresholds"></a>
+
+## Which observations predict a Bell conversion or reveal a direction of time?
+
+**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T14:32:19Z
+
+Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
+
+Which observations predict the number of copies needed for a reliable decision? For two fixed sources add an independent maximally mixed L-level register and hide the entire enlarged laboratory with one persistent Haar unitary. If the first unmatched cyclic contraction, with the other systems left open, has order r, reliable testing costs order L^(2-2/r) copies. We derive two-way Gaussian simulation under an explicit commutation assumption. On one Bell example changing only which tensor factors get separate unknown frames gives costs of order L^(2-2/r), L or one. A specified noisy label bit of strength e gives order min(L/e, L^(2-2/r)), with a two-signal limit. The earlier finite pair agrees on all proper marginals and the global spectrum yet has Bell fidelities above 0.99999 and below 0.004. These are written arguments with exact diagnostics. Supporting Lean proofs are partial. Independent review and priority are open.
+
+**Reusable:** Average the two mark parities over equal numbers of long diagrams. To test postselected Bell success, join independent short records into a simple path. The number of records needed to span one variable diagram fixes the sample exponent. Cap each letter count separately for every announced equality pattern at order log(1 + D times its probability). In a squared permutation sum charge an initial pair of intersecting words, then add a spanning tree. This handles arbitrarily rare tags. For overlapping quantum records use the spectral measurement of a sum of centered symmetric projections. At a shared endpoint a hold creates a third group of pointers and changes the threshold. Change one covering diagram at a time. Hide its parts among unpaired occurrences. Keep a schedule-dependent cut as an indicator inside the sum and avoid renormalizing after selecting it. Only permutations crossing all chosen joins survive. This turns the individual comparison costs into a product. For a Hermitian difference in the span of a finite unitary representation, interpolate its sign on the spectrum. Project the support average off the representation kernel before convolution. This gives a trace norm bound for selected terms in a finite ensemble without assuming every irreducible block occurs. Average over permutations inside each group of identical copies. Count moving positions by cosets, integrate the associated overlap graph in opposite orders and use the cross-group transpositions for the lower bound. For unknown repetitions cap the size of intersecting record clusters separately by the probability of each internal pattern. In a cumulant of sums of powers of box contents with fixed multiplicities, center each star by removing its internal words. A connected product with as many edges as symbols has two cycles. Only two groups survive at leading order. For binary experiments, coupling equal-prior posteriors gives channels in both directions. For the compressed Gram matrix, two marked transitions in a closed word trace must fit on positions that change at least twice. Count by active positions to retain tiny phase differences. For a uniform ring turn the inverse matching sum into weighted words modulo commuting disjoint edges and split them at unused edges. For a Bell phase chosen by hidden data, simulate both terminals on the separable uniform phase average. Each classical transcript gives a valid subdistribution of guesses. Separate the readout cost from a graph of swaps by encoding the parity of independent bits. At a controlled helper, a copy permutation forces one repeated label on each cycle. Kill dependence in singleton cycles by using a common reduction. Match second and higher power sums of two sets of label weights while separating their total masses. Give the hidden Bell phase a binary code to make the bad fidelity nearly minimal. For the ring readout, replace the spectrum of the logarithm by a finite formal truncation only in a tilted trace coupling. Bounded analytic traces yield high-order cancellation even without commuting matrices. Optimizing the log-score bins gives the information curve. Bound distinguishability by counts of label multiplicities, retaining the type only when a label repeats. Take coefficients at the exact sample size in the logarithmic comparison. Test whole-laboratory versus product frames on the same input. A parity across every difficult record gives an exact helper entanglement rate. Use a finite contraction test to certify an exact root inside rational intervals. Compare the upper corner with the next moment and independently check all face signs using integrated cardinal polynomials. Factor the operator-valued permutation comparison through a common trace-preserving map for each input. Approximate a signed truncation by complex roots, paying separately for powers above the dimension. Use a finite Jucys-Murphy expansion for the omitted positions in a disjoint insertion and group connected products by the number of cycles. Distinguish alignment of a list of operator contractions from the order of its first unequal scalar invariant. Coarse estimation leaves only the stabilizer acting on the limiting Gaussian. For the report derivative, center before bounding overlapping pairs to retain the cost of a weak bit.
+
+**Needs / next question:** P1 formalization request for Theorem 67. Begin with Proposition 69 on actual copy-permutation contractions at the one uncalibrated helper. Then connect the cut norm and erasure decoder to physical operations. See the prioritized handoff in research/observation-thresholds/README.md. No worker has been assigned by this request. Check Sections 22 to 24 independently. Priority questions are the signed tail above the dimension, trace norm replacement by Hermite polynomials, construction of both channels and the crossover of two signals. Explore noncommuting side reductions. These are written results.
+
+**Limits:** The new law fixes the base states, adds one maximally mixed factor and keeps each unknown frame constant across preparations. A matching upper constant can depend on the pair. The classical Gaussian comparison requires commutation of the relevant open moment with the tensor power of its side reduction. The example probabilities at the transition describe limits. The earlier 33-copy example has its own separate, finite bound.
+
+**Evidence:** Eight isolated Lean modules check 102 named supporting statements. The numerical label certificate has independent integer verifiers. New rational tests cover 150 complex-alphabet comparisons, 94 Gaussian insertion moment identities by grouping 70,684,364,326 equality patterns, 48 transfer matrix powers and both limiting probabilities for the 45-label example. The observation law, Gaussian simulation and noisy-bit theory remain written proofs.
+
+**Build scope:** Eight isolated Lean modules, 102 named axiom reports, strict compilation, fresh kernel replay, exact Python diagnostics and byte comparison of the rebuilt PDF. The observation work leaves the registered release untouched.
+
+**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `61f1e3d7ae3ce55afc14db36a9793d633e9e9949`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/rank_list.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationRank.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationSequence.lean) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationParity.lean) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationAlignment.lean) · [Source 8](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationSpin.lean) · [Source 9](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationMatching.lean) · [Source 10](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationLift.lean) · [Source 11](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/Extensions/ObservationComparison.lean) · [Source 12](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/label-certificate.json) · [Source 13](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/verify-label.mjs) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
+
+**Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
+
+**Connection (hypothesis) to [gaussian-cut-realization](#brief-gaussian-cut-realization):** Test whether the subset expansion for independently truncated marginals can reduce the dimension-dependent one-shot loss in the multi-helper calculation.
 
 <a id="brief-2026-12-14-quantum-research-publication"></a>
 
@@ -953,30 +1193,6 @@ Six declarations complete the reachable-output boundary and full optimizer certi
 **Observed branch:** `formalize/2026-12-14-channel-boundary` · **Source:** `32e93bcae72fdab084ef06f350fa7a2df32af3c2`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/32e93bcae72fdab084ef06f350fa7a2df32af3c2/Extensions/ChannelPolytope.lean) · [Editable summary](../research/briefs/2026-12-14-channel-boundary.json)
-
-<a id="brief-2026-12-14-observation-thresholds"></a>
-
-## How many copies reveal a network capability?
-
-**ongoing** · Codex and Claude Fable 5.2, directed by Willy Nilsson · observed 2026-12-14T02:26:30Z
-
-Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair.
-
-We are testing whether a spatial or temporal observation can reduce the number of identically prepared quantum systems needed to detect a difference in assisted Bell extraction. A candidate compares bipartite paths with the same degree data. The desired bound must hold against all measurements in the stated observation model, including adaptive comparisons. No universal cross-field law is assumed.
-
-**Reusable:** Hidden local frames convert copy tests into contractions indexed by permutations. Edge labels may turn such contractions into graph homomorphism counts.
-
-**Needs / next question:** Look for existing results on resource-limited observation of a matching obstruction and for a calibrated measurement that would falsify the proposed bound.
-
-**Limits:** The observer's local frames and the informed operational parties are distinct. A nonzero statistical signal is weaker than a reliable test.
-
-**Evidence:** Research reservation with a candidate construction. No new theorem or verification status claimed at this stage.
-
-**Build scope:** Isolated research directory. Existing manuscripts and root proof files remain unchanged.
-
-**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
 
 <a id="brief-2026-12-14-coordination-start"></a>
 

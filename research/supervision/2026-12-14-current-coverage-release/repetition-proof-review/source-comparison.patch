@@ -1,0 +1,58 @@
+diff --git apr20/notes/repetition.tex bcurrent/notes/repetition.tex
+index fec3b5d..c7292ac 100644
+--- apr20/notes/repetition.tex
++++ bcurrent/notes/repetition.tex
+@@ -31,7 +31,8 @@ spectral pinching, bounds the loss of mutual information by an arbitrary
+ global score. It yields dimension-independent trace-norm faithfulness of
+ conditional entanglement of mutual information and its comparison with
+ regularized relative entropy of entanglement. Specific algebraic and
+-sequence components are checked in Lean; the full mathematical
++sequence components, together with actual finite complex-matrix
++foundations, are checked in Lean; the full mathematical
+ arguments have not been independently reviewed or fully formalized.
+ \end{abstract}
+ \tableofcontents
+@@ -1957,6 +1958,30 @@ operator $(A I-BF)\otimes(A I-BF)$, and for the tilted Werner score
+ in Lemma~\ref{werner:two}. No scalar contraction constraint is
+ assumed in the final physical theorem.
+ 
++The additional finite matrix development proves the complex polar
++trace inequality, equality of the actual positive and unrestricted
++complex local norms, weighted Hilbert--Schmidt Gram estimates, and
++the concrete purification insertion and contraction identities.
++It also proves inverse-square-root whitening for supplied real
++symmetric positive-definite trace-one covariances, actual marginal
++trace-norm perturbation estimates, and their finite residual
++composition for any fixed number of possibly unequal laboratories.
++These are the statements in
++\texttt{Extensions.\allowbreak{}RepetitionPolar},
++\texttt{RepetitionGram}, \texttt{RepetitionContraction},
++\texttt{RepetitionCovariance}, \texttt{RepetitionMarginal}, and
++\texttt{RepetitionFinite}.
++
++The composed off-diagonal bound assumes the explicit covariance
++domination and selected-marginal approximation hypotheses. It
++propagates the approximation error through each local contraction
++before multiplication by the remaining-score norm. It does not
++construct the universal covariance, its polynomial cost and
++square-root comparison, or a common selected subset uniformly over
++all input states. The arbitrary tensor-block assembly and the
++asymptotic upper bound used by the rigidity implication therefore
++remain separate written steps.
++
+ These modules use Lean 4.33.1 and the
+ \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{pinned Mathlib revision}.
+ The root project has a strict compilation, transitive axiom audit
+@@ -1990,9 +2015,9 @@ even length but does not generally determine odd finite
+ lengths. The Ramsey proof provides an exact multiplicativity
+ result through asymptotic rigidity, without a practical
+ finite-size selection threshold. Sharper constructive
+-thresholds and a full formalization of the covariance
+-and Gram argument would strengthen the verification of
+-the main theorem.
++thresholds, a formal construction of the universal covariance,
++uniform common-subset selection, and their tensor-power assembly
++would strengthen the verification of the main theorem.
+ 
+ \paragraph{Attribution.}
+ Willy Nilsson directed the research questions and the

@@ -1,0 +1,2072 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex},pdftitle={Hidden phases and quantum memory}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Hidden phases and quantum memory}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lablink}{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\TL}{\operatorname{Tr}}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\sy}{\mathfrak S}
+\newcommand{\rev}{\mathcal R}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\dagger}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\DL}[2]{\tfrac12\|#1-#2\|_1}
+\newcommand{\obs}{\lablink/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/observation.pdf}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\tx}{\mathsf T}
+\newcommand{\llg}{\log_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rF}{\mathsf f}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\opn}{\mathrm{op}}
+\newcommand{\Dtr}{D_{\rm tr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\Torus}{\mathbb T}
+\newcommand{\ph}{\operatorname{ph}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\limitnote}{\lablink/blob/4d98a47a8492990beff3746230465c6a8e09c3c2/research/quantum-memory/limit.pdf}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}QUANTUM INFORMATION\hfill RESEARCH NOTE\par}
+\vspace{4pt}
+{\color{rulegray}\hrule height 1.15pt}
+\vspace{13pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright
+Hidden phases and quantum memory\par}
+\vspace{5pt}
+{\sffamily\large\color{secondary}\raggedright
+From the first observable relation to the cost of recovery\par}
+\vspace{13pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and checks\par}
+\vspace{7pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+A phase can be observable in a few copies yet require
+many more copies to read reliably. A further question
+is how much quantum memory is needed to preserve the
+observation for later use. For states pure in each of
+a common set of sectors we give an exact Gram matrix
+criterion, including a converse for channels mixing the
+sectors. Bounded rank of the integer relation lattice
+extends the approximate test to arbitrary phase families.
+For growing rank we construct two families with matching
+pairwise fidelities and many identical traces of products
+but different asymptotic memory rates. We also obtain
+a matching order for reading a noisy cycle with unknown
+local Haar frames. A separate limit for diagonal phases
+turns the law of the surviving sectors into an explicit
+quantum storage rate.
+\end{abstract}
+
+\section{Three questions}
+
+Suppose the same unknown frame is used on successive
+preparations. One can ask when two averaged density matrices
+first differ, when a decision can succeed with prescribed
+confidence, and whether the observation can be kept as a
+classical record for every later use. We find that these
+questions need different features of the same count law.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}Xr@{}}
+\toprule
+Setting & What determines the answer & Page\\
+\midrule
+A finite register & Connected sets of nonorthogonal alternatives within a sector &
+ \pageref{Gram}\\
+Diagonal phases & A weighted lattice length and the phase angles on a reduced basis &
+ \pageref{lattice}\\
+Growing families & The entropy of a random two-level spectrum, with a special role for exact orthogonality &
+ \pageref{codes}\\
+Noisy cycle & The variance of an accumulated phase across all edges &
+ \pageref{cycle}\\
+Ideal cycle & The random number and strengths of nearly ambiguous sectors &
+ \pageref{critical}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+We use trace distance $\Dtr(\rho,\sigma)=\|\rho-\sigma\|_1/2$
+and root fidelity $\rF(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$.
+Recovery is by one encoder and decoder, neither told the
+label, with an arbitrary classical record and a quantum
+register of at most $K$ levels. Error is worst-case trace
+distance on the recovered density, with no outside purification
+or shared entanglement. Write $e_K$ for its infimum.
+A binary decision after seeing the state can always be
+recorded in a bit. This need not recover the experiment.
+
+\paragraph{Origins.}
+Willy Nilsson's independent ChatGPT research team in
+Crackpot Lab rounds 005 and 006 supplied the cycle, the
+charge-fiber calculation and the statistical lower bounds
+\cite{lab}. We give the arguments used here, including
+the source model with permission. The separate
+\href{\limitnote}{memory study} in this project supplied
+a sign-code idea and a general matrix identity criterion.
+The results below connect these two lines. In particular
+the cycle calculation for full noisy Haar frames is a
+decision result. The Poisson and storage calculations
+for that cycle use ideal diagonal frames.
+
+\section{How many levels must survive?}\label{Gram}
+
+Let $\mathcal A$ be any set of alternatives. For now
+the Hilbert space and set of sectors are finite. Consider
+\begin{equation}\label{sector}
+ \rho_a=\bigoplus_F w_F\ket{u_{a,F}}\bra{u_{a,F}},\qquad
+       w_F>0,\quad\sum_F w_F=1,\quad \|u_{a,F}\|=1 ,
+\end{equation}
+where the weights do not depend on $a$. Write
+$g_F(a,b)=\langle u_{a,F},u_{b,F}\rangle$.
+In a given sector join $a,b$ by an edge if $g_F(a,b)\ne0$.
+A connected component is understood via finite paths.
+For a tuple $I$ of $K+1$ alternatives let $G_F[I]$
+be its Gram matrix, and for a tree $T$ on those positions
+let
+\begin{equation}\label{treedef}
+ Z_K=\sup_{I,T}\sum_F w_F\det G_F[I]\!
+                     \prod_{\{i,j\}\in T}|g_F(a_i,a_j)|.
+\end{equation}
+Repetitions are permitted. All summands are nonnegative.
+
+\begin{theorem}[Sector criterion]\label{tree}
+The minimum quantum dimension for exact recovery is the
+largest dimension of the span of a connected component
+in any one sector. For arbitrary recovery channels,
+\[
+                 Z_K\le C_K\sqrt{e_K}.
+\]
+For a list of $m$ alternatives in any dimension, with
+any number of sectors,
+\begin{equation}\label{finetree}
+             e_K\le C_K m^{K+1} Z_K^{1/(K(K+5)+2)} .
+\end{equation}
+Here and below constants indicated by subscripts are
+independent of the states and sector weights. We make
+no optimality claim for the powers in the upper estimates.
+\end{theorem}
+
+The exact statement is related to nondisturbance and
+sufficient quantum algebras \cite{ki,kur}. In particular
+one cannot simply lower-bound memory by the rank of a
+whole sector. A sector of a hundred orthogonal states
+requires one quantum level, whereas two nonorthogonal
+distinct pure states require two. The proof allows
+transfer of probability between any input and output
+sectors.
+
+\begin{proof}
+Every such channel has a decomposition into Kraus
+operators of rank at most $K$, by resolving each classical
+branch of the encoder and decoder. One can use finite
+branches in finite dimension: the normalized Choi matrix
+belongs to the convex hull of pure densities of Schmidt
+rank at most $K$, which is compact, and therefore has
+a finite decomposition. Conversely the Kraus index
+can be sent classically with the state in its image.
+For a protocol with a variable size bound, one can retain
+the classification of branches by size throughout the
+argument, by resolving each group separately.
+
+Pinch input and output to the sectors. This fixes the
+target and cannot increase the error. A branch $b$ now
+maps one input sector $F$ to one output sector $G$, by a
+matrix $B_b$. For alternative $a$ put
+\[
+     v_{a,b}=\sqrt{w_F}\,B_b u_{a,F},\qquad
+             x_{a,b}=\|v_{a,b}\|,\qquad
+             P_{a,G}=\ket{u_{a,G}}\bra{u_{a,G}} .
+\]
+The following estimates hold for error at most $\epsilon$:
+\begin{align}
+  &\sum_b x_{a,b}^2=1,\qquad
+   \sum_G\left|\sum_{b\to G} x_{a,b}^2-w_G\right|
+                                                      \le 2\epsilon,\notag\\
+  &\sum_b\|(\Id-P_{a,G})v_{a,b}\|^2\le\epsilon .
+                                                           \label{deficits}
+\end{align}
+The second estimate is the sector measurement, the last
+is its refinement by the target lines.
+
+For two alternatives $a,c$, trace preservation on each
+input sector and the triangle inequality give
+\begin{align*}
+ \sum_F w_F |g_F(a,c)|
+   &\le\sum_b |\langle v_{a,b},v_{c,b}\rangle|\\
+   &\le\sum_b x_{a,b}x_{c,b}|g_G(a,c)|+2\sqrt\epsilon .
+\end{align*}
+In the last line insert the two target projections and
+use \eqref{deficits} and Cauchy--Schwarz on the changes.
+Comparing the same weighted overlaps at the two ends yields
+\begin{equation}\label{edgecost}
+   \sum_b |g_G(a,c)| (x_{a,b}-x_{c,b})^2
+                         \le 4\sqrt\epsilon+4\epsilon .
+\end{equation}
+In particular the application of the graph is on the
+\emph{output} sector. No branch is presumed to return
+to its own sector.
+
+At zero error, every branch into $G$ has constant
+$x_{a,b}$ on each connected component there. For any one
+component some branch has positive amplitude on it,
+since the output weight is $w_G$. Its range contains
+every line in that component by \eqref{deficits}. This
+proves the exact lower bound. Conversely the components
+are mutually orthogonal in each sector. Measure sector
+and component without disturbance, store the coordinates
+in that span, then invert. Even for infinitely many
+alternatives there are only finitely many orthogonal
+components in each finite-dimensional sector.
+
+\paragraph{Quantitative obstruction.}
+Fix $I,T$ and a root position $1$. Set
+$c_G=\prod_{\{i,j\}\in T}|g_G(a_i,a_j)|$ and denote by
+$d_{i,b}$ the distance of $u_{a_i,G}$ from
+$\operatorname{ran} B_b$. On branches of rank at most
+$K$ we have
+\[
+       D_G:=\frac{\det G_G[I]}{(K+1)^K}
+            \le\lambda_{\min}(G_G[I])
+            \le\sum_{i=1}^{K+1} d_{i,b}^2 .
+\]
+The other eigenvalues are at most $K+1$ and projection
+to rank $K$ loses at least the last eigenvalue. Write
+$x_i=x_{a_i,b}$. By the tree paths,
+\[
+ c_G D_G x_1^2\le
+        2\sum_i x_i^2 d_{i,b}^2+
+        C_K\sum_{\{i,j\}\in T}|g_G(a_i,a_j)|(x_i-x_j)^2.
+\]
+Use $x_1^2\le2x_i^2+2(x_i-x_1)^2$, Cauchy--Schwarz
+along the path and $c_G$ no larger than any edge factor.
+The first sum over all branches is at most $(K+1)\epsilon$
+by \eqref{deficits}, since $v_{a_i,b}$ lies in the branch
+range. The second is bounded by \eqref{edgecost}. Thus
+\begin{equation}\label{variable}
+ \sum_{b:\,\rank B_b\le K} x_{a_1,b}^2
+                  c_G\det G_G[I]\le C_K\sqrt\epsilon .
+\end{equation}
+For a fixed size bound this applies to every branch.
+Replace the sector probabilities by $w_G$ at cost
+$2\epsilon$, proving the lower estimate. We retain
+\eqref{variable} for a later variable-memory assertion.
+
+\paragraph{Approximation on a finite list.}
+Take $0<h<1/2$. Within each sector join vertices
+at overlap modulus at least $2h$. In each component
+select one vector and keep adding vectors at distance
+at least $h$ from the current span when possible.
+They can be chosen with controlled overlaps. If there
+are $j$ selected and another is needed, follow a graph
+path to the first point at such distance. Its predecessor
+is within $h$ of the span, hence the new point has
+projection onto the span of norm at least $h$. The
+selected Gram determinant is at least $h^{2(j-1)}$
+by successive orthogonalization, so its least eigenvalue
+is at least $h^{2(j-1)}/j^{j-1}$. It follows that
+one selected vector has overlap with the new one at
+least $h^j j^{-j/2}$, by summing the squared overlaps.
+The edge so obtained need not be a threshold edge.
+
+If $K+1$ vectors are selected this gives a tree and
+determinant with product at least
+$c_K h^q$, $q=2K+K(K+1)/2$. The total probability of
+all sectors requiring this many choices in some component
+is at most $C_K m^{K+1} Z_K h^{-q}$ by summing over
+tuples and trees. Ignore those sectors at this error cost.
+
+In the rest, set all cross-component entries of the
+sector Gram matrix $G$ to zero to obtain $G'$. These
+are still Gram matrices and
+$\|G-G'\|_1\le2m^{3/2}h$ by Hilbert--Schmidt comparison.
+The columns of their positive square roots give
+realizations within $\sqrt2 m^{3/4}\sqrt h$ per vector
+by the Powers--St{\o}rmer inequality
+$\|\sqrt G-\sqrt{G'}\|_{\hs}^2\le\|G-G'\|_1$.
+Within each orthogonal component of the new realization
+every vector is within distance $h$ of a span of dimension
+at most $K$. Project there and normalize. The resulting
+states can be stored exactly. Embed the original span by
+the Gram isometry and after decoding return by its
+inverse with a fixed replacement on the complement.
+Contractivity and two triangle inequalities cost at most
+$C m^{3/4}\sqrt h$ in the good sectors.
+For $Z_K>0$ take $h=Z_K^{1/(q+1)}$ using the trivial
+error bound when $h\ge1/2$. For $Z_K=0$ let $h$
+decrease to zero. This proves \eqref{finetree}.
+\end{proof}
+
+For $K=1$ the statistic is the average, maximized
+over pairs, of $|g|(1-|g|^2)$. It is between one
+and two times the maximum gap of root fidelity and
+affinity $\tr\sqrt{\rho_a}\sqrt{\rho_b}$. The appearance
+of both endpoints matters. Zero and unit overlap both
+permit classical storage.
+
+\section{Phase families and the geometry of the count law}\label{lattice}
+
+In a labeled basis let $p_i>0$ sum to one. The candidate
+pure vectors are
+\[
+          v_a=\sum_{i=1}^{s}\sqrt{p_i}\,
+                            e^{\mathrm i\delta_{a,i}}\ket i .
+\]
+An unknown diagonal torus rotates basis vector $i$ by
+$e^{\mathrm i\langle \theta,A_i\rangle}$ with integer
+columns $A_i$. Take $k$ copies with the \emph{same}
+uniform $\theta$ and average. Add a row of ones to
+the charge matrix $A$, which only adds a global phase.
+Let $\Lambda=\ker_{\mathbb Z} A$ be its integer kernel,
+of rank $r$. Neither $s$ nor the sizes of the charge
+entries need be bounded.
+
+Write $C$ for the random count vector of $k$ independent
+draws with probabilities $p_i$ and put
+\[
+     P(C)=k!\prod_i p_i^{C_i}/C_i! .
+\]
+Use zero for infeasible counts. Group ordered strings
+of identical counts in their normalized uniform
+superposition $\ket C$. The torus integral keeps an
+entry exactly when its two counts have the same total
+charge. Thus the averaged state has form \eqref{sector}
+on the count fibers $F$ of $C\mapsto AC$ with
+\begin{equation}\label{fiber}
+ w_F=\sum_{C\in F}P(C),\qquad
+   u_{a,F}=\sum_{C\in F}\sqrt{P(C)/w_F}\,
+                           e^{\mathrm i\delta_a\cdot C}\ket C .
+\end{equation}
+In particular the law is multinomial, not uniform
+over the possible counts. For two phase lists put
+$\delta=\delta_b-\delta_a$ and $\chi(z)=e^{\mathrm i\delta\cdot z}$.
+The exact trace distance and first nonzero order from
+\cite{lab} follow immediately:
+\begin{align}
+  \Dtr(\rho_a,\rho_b)&=\sum_F w_F\sqrt{1-|g_F(a,b)|^2},
+   &g_F(a,b)&=\frac1{w_F}\sum_{C\in F}P(C)e^{\mathrm i\delta\cdot C},
+                    \label{pair}\\
+ k_{\rm first}&=\min_{\substack{z\in\Lambda\\\chi(z)\ne1}}
+                  \|z_+\|_1 .\label{first}
+\end{align}
+For the latter any changed entry requires a translated
+pair of counts. Conversely the positive and negative
+parts of $z$ supply such a pair, and can be padded
+equally at higher orders. An empty minimum is infinity.
+
+Define the weighted Euclidean norm and length
+\[
+    \|z\|_p^2=\sum_i z_i^2/p_i,\qquad
+    R=\min_{0\ne z\in\Lambda}\|z\|_p,\qquad
+                   \sigma=\sqrt k/R .
+\]
+Take $R=\infty$ at rank zero. For positive rank
+use a basis $z_1,\ldots,z_r$ of $\Lambda$ as specified
+below, $z_1$ shortest, and put
+\begin{equation}\label{scaled}
+   \sigma_j=\sqrt k/\|z_j\|_p,\qquad
+   d_k(a,b)^2=\sum_{j=1}^r\sigma_j^2
+             \operatorname{dist}(\delta\cdot z_j,2\pi\mathbb Z)^2 .
+\end{equation}
+Two labels with $d_k=0$ give the same states at every order.
+
+\begin{theorem}[Uniform phase tests]\label{toruslaw}
+For $r$ bounded, $k\to\infty$ and all the other data
+allowed to vary, the following conclusions hold.
+\begin{enumerate}
+\item For a pair, trace distance tends to zero if and
+only if $d_k(a,b)\to0$. It tends to one if and only
+if $d_k(a,b)\to\infty$.
+\item For arbitrary nonempty sets of phases and fixed
+$K$, recovery error tends to zero if and only if $Z_K$
+in \eqref{treedef} tends to zero. More precisely
+\begin{equation}\label{uniformZ}
+       e_K\le C_{r,K}\,Z_K^{\,1/[(K(K+5)+2)(1+3r(K+1))]} .
+\end{equation}
+Any sequence of quantum dimensions tending to infinity
+suffices uniformly over the phase family.
+\item If all characters of $\Lambda$ occur, a sequence
+$K=K_k$ permits vanishing error if and only if
+\begin{equation}\label{whole}
+                           \min(1,\sigma)/K\to0 .
+\end{equation}
+At each finite $k$ the exact minimum dimension in this
+full family is $\max_F |F|$.
+\end{enumerate}
+\end{theorem}
+
+For example, the first distinction uses the length
+in \eqref{first}, while significant changes in a fixed
+primitive phase of a rank-one lattice require order
+$\|z_1\|_p^2$ preparations. Changing the probabilities
+can change the latter by an arbitrary factor without
+changing the former. The approximate test uses only
+$K+1$ alternatives at a time even when the parameter
+set is continuous. The phenomenon in Section~\ref{codes}
+shows why a rank restriction matters.
+
+\subsection{Basis and estimates}
+
+In the weighted inner product choose a lattice basis
+with dual basis $z_j^*$ in its real span satisfying
+\[
+                \|z_j\|_p\|z_j^*\|_p\le C_r .
+\]
+For a construction take a shortest nonzero vector
+$z_1$. It is primitive, so it extends to an integer basis
+by the Euclidean algorithm in any initial lattice basis.
+Project orthogonally to its complement in the span.
+The projected remaining basis is a lattice basis there.
+Choose the projected basis inductively, then lift each
+vector with component along $z_1$ of norm at most
+$\|z_1\|_p/2$. Every nonzero projected vector has norm
+at least $\sqrt3\|z_1\|_p/2$, by applying the same
+reduction to a lift and using shortest length. Thus
+each lift has norm at most $2/\sqrt3$ times its projected
+norm. The projected duals remain the duals for
+$j>1$. The first dual is $z_1/\|z_1\|_p^2$ minus a
+combination of these duals with coefficients of modulus
+at most $1/2$, proving the claim by induction.
+
+For each $j$ write
+$X_j(C)=\langle z_j^*,C-kp\rangle_p$.
+Its variance under the full law is
+$k\|z_j^*\|_p^2\le C_r\sigma_j^2$
+since every vector in the lattice span has sum zero.
+Within a fiber $X_j$ differs from an integer coordinate
+by a fixed offset. If $\theta_j$ denotes the wrapped
+angle in \eqref{scaled} with its sign, then
+$\delta\cdot C$ agrees modulo $2\pi$ with
+$\sum_j\theta_j X_j(C)$ up to a constant on that fiber.
+By \eqref{fiber}, Cauchy--Schwarz and $1-\cos t\le t^2/2$,
+\begin{equation}\label{metricbound}
+     \Dtr(\rho_a,\rho_b)\le C_r d_k(a,b),\qquad
+     \rF(\rho_a,\rho_b)\ge
+            (1-C_r d_k(a,b)^2/k)_+^k .
+\end{equation}
+Indeed use the squared difference of the vectors with
+the fiber constants removed for the first bound.
+For the second, the sum of absolute overlaps is at
+least the modulus of the characteristic function of
+the centered linear combination. It is the product
+of $k$ identical characteristic functions; the one-draw
+variance is at most $C_r d_k^2/k$.
+
+\begin{lemma}[Translated count mass]\label{translate}
+For $z\in\Lambda$ let $A_z=\sum_C\sqrt{P(C)P(C+z)}$.
+There is an absolute constant such that
+\[
+              1-A_z\le C\min(1,\|z\|_p^2/k).
+\]
+Also, for each fixed $l$ and $H$, uniformly over
+$\|z\|_p\le H\sqrt k$ and all sufficiently large $k$,
+\begin{equation}\label{segment}
+        \sum_C\min_{0\le j\le l}P(C+jz)\ge c_{l,H}>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $d=\|z_+\|_1=\|z\|_1/2\le\|z\|_p/2$.
+Put $b_j=(l-j)z_-+jz_+$, $L=ld$, and let $C_0$ have
+the count law $P_0$ of $k-L$ draws. We use $L\le k/2$.
+The ratio of factorials and $\ln x\le x-1$ give
+\begin{align}
+ \ln\frac{P_0(C_0)}{P(C_0+b_j)}
+ &\le C L^2/k+
+    \sum_i\frac{b_{j,i}(C_{0,i}-kp_i)}{kp_i}
+            +\sum_i\frac{b_{j,i}(b_{j,i}+1)}{2kp_i}.
+                                                        \label{shiftKL}
+\end{align}
+For the constant term use
+$\ln(k^L/(k)_L)\le C L^2/k$ with falling factorial.
+The middle term has nonpositive mean and variance at most
+$l^2\|z\|_p^2/k$. The last is at most this same bound
+since the entries of $b_j$ are nonnegative integers.
+
+At $l=1$ and $\|z\|_p^2\le k$, both translated shorter
+laws have relative entropy to $P$ at most
+$C\|z\|_p^2/k$. The squared distance of square-root
+probabilities is at most relative entropy by
+$-\ln u\ge1-u$ applied to the square-root ratio. Translate
+the laws back on the full integer grid and use the triangle
+inequality through $\sqrt{P_0}$. This proves the affinity
+bound, the other range being trivial. For \eqref{segment}
+the mean and variance bounds and a union bound give
+probability at least $1/2$ under $P_0$ on which all
+$l+1$ log ratios are bounded above by a constant depending
+only on $l,H$. On this event take $C=C_0+b_0$ and sum
+the common lower bound. This proves the assertion.
+\end{proof}
+
+\subsection{One observation that localizes all the phases}
+
+On a fiber write $n(C)\in\mathbb Z^r$ for the coordinates
+after removing its offsets from the $X_j(C)$. These
+coordinates distinguish all the counts in that fiber.
+Measure the positive operator density of the vector
+\[
+             \sum_{C\in F} e^{\mathrm i n(C)\cdot u}\ket C ,
+                  \qquad u\in\Torus^r ,
+\]
+against normalized Haar measure, in direct sum over
+the fibers. Its integral is identity by character
+orthogonality. Supply a fixed outcome on any unused
+complement. If the true vector of character angles
+is $\theta$, the unconditional output satisfies
+\[
+    \E_\theta e^{\mathrm i(u_j-\theta_j)}=A_{z_j},\qquad
+                   \E_\theta d_k(u,\theta)^2\le C_r .
+\]
+The first identity is the adjacent-coordinate Fourier
+coefficient of the squared vector overlap. The second
+follows from Lemma~\ref{translate} and comparison of
+chord and arc distances on the circle. It also covers
+very short scaled circles. The statistic is a measurement
+of one $k$-copy observation, not $k$ independent observations
+of the already averaged state.
+
+\begin{proof}[Proof of Theorem~\ref{toruslaw}, parts 1 and 2]
+If $d_k\to\infty$, classify by the closer of the two
+parameter points, with error $O_r(d_k^{-2})$ by the
+last estimate. Conversely on a subsequence of bounded
+$d_k$ the fidelity lower bound in \eqref{metricbound}
+is bounded away from zero, so trace distance cannot tend
+to one. Vanishing $d_k$ implies vanishing trace distance
+directly. If $d_k$ stays bounded below along a subsequence,
+some $j$ has $\sigma_j|\theta_j|\ge c>0$ for the angle
+difference. Choose the integer
+$l=\lceil 1/|\theta_j|\rceil$ when $0<|\theta_j|<1$,
+and $l=1$ otherwise. Then $|1-e^{\mathrm i l\theta_j}|$
+is bounded below and $\|l z_j\|_p\le C_c\sqrt k$.
+The partial shift on counts by $l z_j$ has operator
+norm at most one. The modulus of the
+difference of its expectations is $A_{l z_j}|1-e^{\mathrm i l\theta_j}|$.
+This is bounded below using \eqref{segment} with a
+segment of two points. This proves part 1.
+
+For localization, view the parameter space as a product
+of circles of circumferences $2\pi\sigma_j$. Fix a net
+of spacing $\eta\in(0,1)$, maximal with centers in the
+given family. In each coordinate use one cell if the
+circumference is below $R\ge1$, otherwise divide it
+into equal arcs of lengths between $R$ and $2R$.
+Independently shift the grids by uniform choices among
+$\lceil R\rceil$ equal subdivisions of a period. For
+two points the chance of lying in different cells is
+at most $C_r(d_k/R+1/R)$ by counting crossed boundaries.
+The cell measurement obtained by integrating the displayed
+density therefore puts any center in the wrong cell with
+probability $O_r(1/R)$ averaged over the shifts.
+
+Use the square-root instrument of this finite cell
+measurement. At a given center, if the correct effect
+has probability $1-q$, the unnormalized density on the
+correct branch differs from the original in trace norm
+by at most $2\sqrt q$, by applying the square root to
+a purification. The remaining branches cost at most
+$q$ more. A given cell has at most $C_r(R/\eta)^r$
+net centers, by dividing its coordinate intervals into
+boxes of diameter at most $\eta$. Apply the list code
+from Theorem~\ref{tree} in that cell, using a fixed
+output for empty cells. Send shift, cell and list label
+classically. At each center contractivity bounds the
+effect of the disturbance by the preceding estimate,
+and averaging uses Jensen. At any other point the
+nearest-center comparison costs at most $2C_r\eta$.
+Taking $R=\eta^{-2}$ gives
+\[
+         e_K\le C_{r,K}\left(\eta+
+             \eta^{-3r(K+1)} Z_K^{1/(K(K+5)+2)}\right).
+\]
+Optimizing $\eta$ proves \eqref{uniformZ}, including
+the limit at zero. Alternatively use exact sector
+storage for any list of at most $K$ centers, which
+costs at most $K$ levels by its span. At fixed $\eta$
+the list size is uniformly bounded, so any diverging
+dimension suffices. Rank zero is immediate throughout.
+\end{proof}
+
+\subsection{A full torus forces a lower bound}
+
+\begin{proof}[Proof of Theorem~\ref{toruslaw}, part 3]
+The full character torus is connected, and locally
+nearby vectors have nonzero overlap. Every graph is
+therefore connected. The characters of the distinct
+integer coordinates are linearly independent on the
+torus, so the sector span has dimension $|F|$.
+Theorem~\ref{tree} gives the exact answer.
+
+If $\sigma\to0$, then every scaled diameter is $O_r(\sigma)$
+so a single substitute state works by \eqref{metricbound}.
+Together with part 2 this gives sufficiency of
+\eqref{whole} by passing to subsequences. For necessity
+suppose $K$ is fixed and $\sigma\ge c>0$ along a subsequence.
+Let $z$ be shortest, $b=\max(1,\lfloor\sigma\rfloor)$
+and
+\[
+              X(C)=\sum_i C_i z_i/(p_i R^2).
+\]
+A shift by $b z$ adds $b$ to $X$, and $\Var X=\sigma^2$.
+Use $K+1$ phases with factors $e^{\mathrm i j u X(C)/b}$,
+$0\le j\le K$, for a small fixed $u>0$ to be chosen.
+These are legitimate one-copy phases raised to the
+given count powers.
+
+By \eqref{segment} with direction $bz$, the sum of
+the minima of the masses along the segments
+$C,C+bz,\ldots,C+Kbz$ is bounded below uniformly.
+Within each sector let $m_F$ be this sum divided by
+$w_F$, so $0\le m_F\le1$. With probability bounded
+below over $F$ we have both $m_F\ge c'>0$ and
+$\Var(X\mid F)/b^2\le C'$: use the lower expectation
+of $m_F$, then Markov's inequality and $\sigma/b\le2$.
+On these sectors every pairwise overlap has modulus at least
+$1/2$ for $u$ small, by centering $X$ and using the second
+moment bound. At the same time the Gram eigenvalues are
+bounded below by a positive constant. Indeed for any
+coefficient vector, sum the squared absolute values
+of its phase polynomial at the $K+1$ points of each
+segment. The matrix of that evaluation is the Vandermonde
+matrix $(e^{\mathrm i hj u})_{0\le h,j\le K}$ times
+a diagonal unitary. Take $0<Ku<2\pi$, so its least
+singular value is positive. Multiply each segment sum
+by its minimum mass and add. Each count is used at most
+$K+1$ times. The lower bound on $m_F$ proves the claim.
+Thus $Z_K$ is bounded below on this subsequence, which
+excludes vanishing error.
+\end{proof}
+
+\paragraph{A two-dimensional lattice check.}
+For charges $0,1,2,3$ with probabilities $(1,2,3,4)/10$
+and a sign on the last letter, the nontrivial fibers
+at order two have even and odd weights $(12,8)/100$
+and $(9,16)/100$ as in \cite{lab}. Thus
+$\Dtr=(24+8\sqrt6)/100$ and the two normalized
+overlap moduli are $1/5$ and $7/25$. Exact recovery
+of the pair needs two levels. In contrast, if just
+two equally likely labels have the same charge and
+a relative sign flip and a third label has a different
+charge, the number of draws of those two labels is
+known from the charge. Conditional on a positive
+number of such draws the two states are orthogonal,
+and at zero they are identical. Classical storage is
+then exact even if the decision has nonzero error.
+
+\section{A quantum rate from a random overlap}\label{codes}
+
+The rank assumption will now be removed. Use two alternatives
+of \eqref{sector} at one coordinate. Conditional on $F$
+they can be represented, up to phases and an isometry,
+as the two vectors
+\begin{equation}\label{bit}
+       \sqrt{1-p_F}\ket0+(-1)^x\sqrt{p_F}\ket1,\qquad
+              p_F=(1-|g_F(0,1)|)/2,\quad x=0,1 .
+\end{equation}
+This is Gram equivalence of a pair after rephasing. The
+isometry is chosen using $F$ alone. The flag law
+and vectors may depend on the block length $t$ below.
+Use $t$ independent copies of this \emph{channel from
+a bit to a state}, with input the individual bits of a
+codeword. The unknown codeword is supplied neither to
+the encoder nor the decoder. In the frame application,
+the observation at each coordinate is already an
+averaged state, and the unknown frames of different
+coordinates are independent.
+
+Let $\mathcal C_t$ be a binary linear code of length $t$
+and dimension $\lfloor t/2\rfloor$ with both its distance
+and dual distance greater than $2t/25$. Such codes exist
+for all large $t$. A uniform subspace of that dimension
+and its dual each contain a fixed nonzero word with
+probability at most $2^{-\lfloor t/2\rfloor}$. The
+number of nonzero short words is at most $2^{t h(2/25)}$
+where $h$ is binary entropy in bits, and $h(2/25)<1/2$.
+A union bound proves existence. This is the distance
+choice of \href{\limitnote}{the earlier sign-code argument}.
+
+\begin{theorem}[Independent flags]\label{signrate}
+Suppose $\mu_t=\E p_F$ has positive limit inferior
+and limit superior less than $1/50$. Assume that for each
+fixed $\delta>0$ there is $0<\gamma_t\le1$ with
+$t\gamma_t^2\to\infty$ and
+\begin{equation}\label{nearly}
+           \Pr(0<1-2p_F<\gamma_t)<\delta
+                      \qquad\text{for all sufficiently large }t .
+\end{equation}
+Define
+\[
+               R_t=\E h(p_F)-\Pr(p_F=1/2) .
+\]
+For every fixed $\epsilon>0$ the optimal worst-case
+recovery error tends to one if $\llg K\le t(R_t-\epsilon)$
+and to zero if $\llg K\ge t(R_t+\epsilon)$.
+The decay of the respective success or error bounds is
+exponential in $t$ if the $\gamma_t$ in \eqref{nearly}
+can be chosen independent of $t$. There is a constant
+$c>0$ for which every sublist of size at most $e^{ct}$
+admits a classical scheme with exponentially small error.
+If some sector has $0<p_F<1/2$ then exact recovery of
+the full code family requires $|\mathcal C_t|$ levels.
+\end{theorem}
+
+The correction for $p_F=1/2$ is intentional. The two
+signals in that sector are perfectly distinguishable
+and can be read without loss. Condition \eqref{nearly}
+controls how quickly other sectors can approach this
+case. The law of $p_F$ is computed from \eqref{fiber}
+in the torus model. In particular this is a rate from
+a count distribution and its characters.
+
+\begin{proof}
+The overlap of any two code states in root fidelity
+is $(1-2\mu_t)^{d_H(x,y)}$ by the direct sum formula and
+tensor products, where $d_H$ is Hamming distance.
+For a list of $l$ states of maximum pairwise root fidelity
+$f$, there is a measurement with worst-case identification
+error at most $(l-1)f$. For example under prior $q_i$
+the pretty-good measurement has average error at most
+$\sum_{i\ne j}\sqrt{q_i q_j} f$. To see this take the
+Gram matrix with blocks $\sqrt{q_i\rho_i}\sqrt{q_j\rho_j}$.
+Its positive square root has blocks
+$\sqrt{q_i\rho_i}(\sum q_i\rho_i)^{-1/2}\sqrt{q_j\rho_j}$
+by squaring. Error is the sum of squared Hilbert--Schmidt
+norms of its off-diagonal blocks. Use Powers--St{\o}rmer
+on the Gram matrix and its block diagonal part, then
+the block triangle inequality. Minimax over priors
+and measurements gives the stated uniform bound.
+Identification and preparation prove the sublist claim.
+If one sector has two distinct nonorthogonal vectors,
+take it at every coordinate. All code vectors in the
+resulting sector have nonzero mutual overlaps and are
+linearly independent, as a subset of a product basis
+obtained by an invertible linear change at each coordinate.
+The exact result follows from Theorem~\ref{tree} and
+the trivial span upper bound.
+
+\paragraph{Typical input and output sectors.}
+A flag string $H=(F_1,\ldots,F_t)$ gives the product
+vector
+\[
+           v_{x,H}=\sum_{S\in\mathbb F_2^t}
+               \sqrt{P_H(S)}\,(-1)^{x\cdot S}\ket S,\qquad
+     P_H(S)=\prod_i p_{F_i}^{S_i}(1-p_{F_i})^{1-S_i}.
+\]
+Let $H_t=\E h(p_F)$, $o_t=\Pr(p_F=1/2)$ and let
+$O_H$ be the set of exactly orthogonal positions.
+Fix a small $\xi>0$. Except with exponentially small
+probability,
+\[
+            \big||O_H|-to_t\big|\le\xi t,\qquad
+            \left|\sum_i h(p_{F_i})-tH_t\right|\le\xi t .
+\]
+Conditional on the flags, the surprisal $-\llg P_H(S)$
+of a draw has exponentially small probability of differing
+from its mean by more than $\xi t$, uniformly in the
+parameters. For one Bernoulli coordinate its natural-log
+surprisal $Z$ obeys $\E e^{Z/2}\le\sqrt2$. Uniformly
+bounded second derivatives of $\E e^{u(Z-\E Z)}$ for
+$|u|\le1/4$ follow since $z^2 e^{z/4}\le C e^{z/2}$
+for $z\ge0$. Taylor's formula and the exponential bound
+give the assertion including deterministic bits.
+
+For the upper scheme read all flags and read the exactly
+orthogonal bits in their known basis. On the other
+positions project onto strings of surprisal at most
+$t(R_t+3\xi)$ for their own conditional product law.
+Their number is at most $2^{t(R_t+3\xi)}$. The omitted
+probability is exponentially small, and replacing
+projection failure by a fixed state costs at most a
+constant times the square root of that probability
+in trace distance. The known orthogonal bits can be
+prepared again. This proves achievability.
+
+\paragraph{Converse with unrestricted movement of the flags.}
+Fix small $\eta>0$ and use \eqref{nearly} with
+$\delta=\eta/4$. In addition to the typical flag
+conditions impose that at most $\eta t/2$ positions
+have overlap strictly between zero and $\gamma_t$.
+By Hoeffding this fails only exponentially often.
+Put $\nu_t=\eta\gamma_t/10$, decreasing it by a fixed
+factor if needed so that $4(\mu_t+\nu_t)<2/25$ eventually.
+Require also
+$|\sum_i p_{F_i}-t\mu_t|\le\nu_t t/2$.
+This last failure probability is at most
+$2\exp(-c t\nu_t^2)$. In each retained sector restrict
+the vector to the shell
+\[
+   B_H=\{S:\ \big||S|-t\mu_t\big|\le\nu_t t,\quad
+               0<P_H(S)\le2^{-t(H_t-2\xi)}\}.
+\]
+The conditional probability excluded is
+$O(\exp(-c t\nu_t^2)+\exp(-c_\xi t))$ by the same
+two concentration estimates. This shell is used only
+for the lower bound. Let $w_{x,H}$ be the restricted
+vector, with zero used in omitted sectors.
+
+Test the output by the effect
+$\bigoplus_G\ket{w_{x,G}}\bra{w_{x,G}}$ for the
+given $x$. Its true acceptance tends to one uniformly.
+Replacing the channel input by the corresponding
+subnormalized truncation costs $o(1)$ in trace norm
+by the pure-vector bound. We will show that average
+acceptance after the channel tends to zero.
+Pinch both ends and take any Kraus branch from $H$ to
+$G$ of rank at most $K$. Write $A$ for its shell
+compression and $D=A\diag(\sqrt{P_H(S')}:S'\in B_H)$.
+At each input flag string the sum of $\|D\|_{\hs}^2$
+over all output strings and branches is at most one.
+
+Distinct binary sums $U=S+S'$ in these shells give
+orthogonal characters on the code since the weight
+of their difference is at most $4(\mu_t+\nu_t)t$.
+As a result
+\begin{align}
+  \E_{x\in\mathcal C_t}
+       |\langle w_{x,G}, A w_{x,H}\rangle|^2
+       &=\sum_U\left|\sum_{\substack{S\in B_G\\S+U\in B_H}}
+                        \sqrt{P_G(S)}D_{S,S+U}\right|^2\notag\\
+       &=\sup_{\|a\|_2=1}|\tr M_a^*D|^2,
+          \quad (M_a)_{S,S'}=\sqrt{P_G(S)}\, a_{S+S'} .
+                                                     \label{coded}
+\end{align}
+Only the output law appears in $M_a$. This permits
+arbitrary mixing of the sectors.
+
+For $U$ with at most $\eta t$ ones outside $O_G$ there
+are at most $2^{|O_G|+t h(\eta)}$ choices. Each is a
+partial translation, so the part $M_{\rm near}$ of
+$M_a$ with those sums has
+\[
+       \|M_{\rm near}\|_{\op}^2
+            \le 2^{-t(H_t-2\xi)+|O_G|+t h(\eta)}
+            \le 2^{-t(R_t-3\xi-h(\eta))}
+\]
+by Cauchy--Schwarz on the coefficients $a_U$.
+The remaining part has
+\[
+       \|M_{\rm far}\|_{\hs}^2
+       \le \sup_{U\ {\rm far}}
+                  \Pr_{S\sim P_G}(S+U\in B_H)
+                            \le e^{-c t\nu_t^2}.
+\]
+Indeed the mean weight after translation increases
+by $\sum_{i:U_i=1}(1-2p_{F_i})$ using the \emph{output}
+parameters, at least $\eta\gamma_t t/2$. The mean is
+above the input shell's upper weight. Use the lower-tail
+form of Hoeffding's inequality.
+Use $\|D\|_1\le\sqrt K\|D\|_{\hs}$ only on the near
+part, and Hilbert--Schmidt Cauchy--Schwarz on the far
+part. Thus \eqref{coded} is at most
+\[
+       2\big(K2^{-t(R_t-3\xi-h(\eta))}
+                         + e^{-c t\nu_t^2}\big)\,\|D\|_{\hs}^2 .
+\]
+Choose $3\xi+h(\eta)<\epsilon$ and sum the branches
+and the input flag probabilities. This proves the
+claimed converse and the exponential statement.
+\end{proof}
+
+\section{Matching many invariants with different memory rates}\label{match}
+
+The correction for perfectly orthogonal signals has a
+consequence for invariant-based descriptions. We use the
+same block length $t$ in both families below. A copy
+before averaging consists of $t$ labeled pairs, each a
+row system and a qubit. A $k$-copy observation uses one
+unknown diagonal frame on each party, fixed across those
+$k$ preparations and independent between parties. Write
+$\rho_x^{[k]}$ for this averaged state. Throughout this
+section it is the observation at $k=2$ that the memory
+must preserve.
+
+\begin{theorem}[Same fidelities, different rates]\label{twins}
+There are two sequences of families indexed by the
+same codewords $x\in\mathcal C_t$, for $t=m^{14}$ and
+odd $m\to\infty$, with the following properties.
+\begin{enumerate}
+\item All pure inputs in both families have the same
+Schmidt spectra across every cut of the $2t$ labeled
+parties. The two calibrated Gram matrices are equal.
+In either family all alternatives agree after one-copy
+averaging and every distinct pair differs at two copies.
+\item The spectra of the two $\rho_x^{[k]}$ agree for
+every $k,x$. At $k=2$ all pairwise root fidelities
+agree exactly between the families. For every $k,l$
+with $2kl\le(m-1)/2$ the numbers
+\[
+           \tr\big(\rho_{x_1}^{[k]}\cdots\rho_{x_l}^{[k]}\big)
+\]
+agree for every ordered list of labels, repetitions
+included.
+\item In both families all sublists of size at most
+$2^{t/512}$ admit classical recovery with exponentially
+small error. In both families exact recovery of the
+full list requires $\lfloor t/2\rfloor$ qubits.
+\item At vanishing error the first full family can be
+recovered with $o(t)$ qubits and classical data. The
+second has the sharp rate $49/2500$ qubits per coordinate.
+At any rate strictly below it the best worst-case error
+tends to one; strictly above it the error tends to zero.
+\end{enumerate}
+\end{theorem}
+
+In particular the matched product lengths and copy
+orders can both grow on the order of $t^{1/28}$.
+The product traces are scalar invariants. We do not
+assert equality of the two experiments as operators
+or equality on unrestricted measurements.
+
+\subsection{Two lists of angles}\label{gridadjust}
+
+Let $h_0=(m-1)/2$, $N=50m^2$, $\alpha=1/50$ and
+$\beta=1/(50m)$. We construct multisets of $N$ angles,
+with uniform counting weights. List A puts mass $\alpha$
+at $\pi$, mass $1-\alpha-\beta$ at zero, and mass $\beta$
+on the uniform grid
+\[
+       x_j(\tau)=(2\pi j+\tau)/m,\qquad
+       0\le j<m,\qquad \tau=\pi/3 .
+\]
+Each grid point occurs once. List B moves $\pi$ to
+$\pi-\epsilon$ with $\epsilon=m^{-6}$ and uses
+$x_j(\tau)+u_j$ instead, where
+$\pi/4\le\tau\le\pi/2$ and $\|u\|_\infty\le 2m^{-4}$.
+We require exact agreement of the power sums
+$\sum_i e^{\mathrm i l\delta_i}$ for $1\le l\le h_0$
+and of
+\begin{equation}\label{halfangle}
+        \frac1{N^2}\sum_{i,j}
+                 \left|\cos\frac{\delta_i-\delta_j}{2}\right|.
+\end{equation}
+
+\begin{lemma}
+For all sufficiently large odd $m$ such a list B exists.
+In list A the only antipodal angles are zero and $\pi$.
+In list B every pair has half-angle cosine of modulus
+at least $c m^{-6}$ for an absolute $c>0$.
+\end{lemma}
+
+\begin{proof}
+At any $\tau$ in the given interval the unperturbed
+grid moments through $h_0$ vanish. For $1\le l\le h_0$
+require
+\[
+  \frac1m\sum_{j=0}^{m-1} e^{\mathrm i l x_j(\tau)}
+                \frac{e^{\mathrm i l u_j}-1}{\mathrm i l}
+       =\frac{\alpha}{\beta}(-1)^l
+                         \frac{1-e^{-\mathrm i l\epsilon}}{\mathrm i l}.
+\]
+The right sides have modulus at most $m\epsilon$.
+The linear part on real mean-zero $u$ is a discrete
+Fourier transform followed by phase factors. Since $m$
+is odd its inverse from these complex coordinates to
+real mean-zero vectors has supremum norm at most
+$2h_0$, by including the conjugate negative frequencies.
+The nonlinear remainder on the ball of radius $r_0$
+is at most $m r_0^2$ in supremum norm and is Lipschitz
+with constant at most $m r_0$ by differentiation.
+At $r_0=2m^{-4}$, moving this remainder to the right
+and applying the linear inverse is a contraction of
+the ball to itself for large $m$. Its fixed point
+depends continuously on $\tau$ by uniform contraction.
+
+It remains to match \eqref{halfangle}. First use
+the original two atoms and the unperturbed grid at a
+variable $\tau$. The only terms varying with $\tau$
+are
+\[
+  2\beta\big((1-\alpha-\beta)G_m(\tau)+
+                              \alpha G_m(\pi-\tau)\big),
+ \qquad
+      G_m(x)=\frac{\cos(x/(2m))}{m\sin(\pi/(2m))}
+                     \quad(|x|\le\pi).
+\]
+Indeed $G_m$ is the grid average of the absolute
+half-angle cosine against zero. Center the grid in
+$[-\pi,\pi]$ and sum the geometric series. The formula
+against $\pi$ uses oddness of $m$ and the even periodic
+extension of $G_m$ with period $2\pi$. The derivative
+of the varying terms is negative with magnitude at
+least $c m^{-3}$ throughout the chosen interval, by
+the sine expansion and $\alpha=1/50$. Moving the
+second atom and making the grid corrections changes
+the expression by $O(\epsilon+\beta m^{-4})=O(m^{-5})$
+uniformly. The endpoint values therefore bracket the
+value of list A, and the intermediate value theorem
+gives exact equality. All original grid pairs are at
+least $\pi/m$ from being antipodal. For a grid point
+and an atom the corresponding distance is at least
+$c/m$ throughout the interval. These bounds survive
+the small perturbations. The two atoms in list B
+are $\epsilon$ from being antipodal, as claimed.
+\end{proof}
+
+\subsection{Realizing the lists by a two-copy experiment}
+
+\begin{proof}[Proof of Theorem~\ref{twins}]
+Use a row space of dimension $D=2N$ with indices
+$a=(i,s)$, $1\le i\le N$, $s\in\{-1,1\}$. In either
+list define the calibrated states at one coordinate by
+\[
+   \psi_b=\frac1{\sqrt{2D}}\sum_{a=(i,s)}
+              \ket a\otimes\left(\ket0+s e^{\mathrm i b\delta_i}\ket1\right),
+                                      \qquad b=0,1 .
+\]
+Take their products according to each codeword. The
+column reduction is $\Id/2$ by the duplicate signs, so
+the product has the stated cut spectra. The calibrated
+overlap is determined by the first power sum. Each row
+is treated as one labeled party in the cut assertion.
+Encoding a row as a single excitation on many sites
+would permit the same phase action, but would introduce
+additional cuts outside this assertion.
+
+The row and column counts give the sectors. At order
+one every basis pair has a different charge. At order
+two the only possibly informative sectors consist of
+two distinct rows and opposite columns. For each
+unordered row pair the weight is $1/D^2$, since there
+are four ordered strings. The two assignments of columns
+to rows occur equally often. The conditional overlap
+has modulus $|\cos((\delta_i-\delta_j)/2)|$ for row
+labels $i,j$, including the case that only the duplicate
+signs differ. Every other sector has unit modulus.
+Hence \eqref{halfangle} gives identical root fidelity
+at a single coordinate: its value is one half plus
+one half of \eqref{halfangle}. It multiplies over
+differing bits. In each list an informative sector
+exists, giving the first distinction at order two.
+The spectra at every order are just the common sector
+weights with zeros added.
+
+For the product traces, at one coordinate remove the
+common signs by the same diagonal unitary for both bits,
+which commutes with the twirl. Each entry at $k$ copies
+is a Laurent polynomial in $e^{\mathrm i\delta_i}$ of
+total absolute degree at most $2k$ and coefficients
+independent of the angle list. The trace of a word is
+symmetric under permuting $i$ and of total absolute
+degree at most $2kl$. Any such symmetric Laurent
+polynomial is determined by the power sums of integer
+orders from $-2kl$ through $2kl$. To see this sum a
+monomial over distinct indices, removing equalities
+by inclusion--exclusion. Each equality class then
+gives one power sum with exponent the sum of its
+exponents. Negative power sums here are conjugates,
+and order zero gives $N$. Tensor products preserve
+the equalities for all codeword lists.
+
+For the memory cost, sectors involving grid rows have
+total probability at most $2\beta$. The mass of two-copy
+sectors using one row of each atom is
+$\alpha(1-\alpha-\beta)$ in both lists. In A they
+are exactly orthogonal. In B their overlap is
+$\sin(\epsilon/2)$ and they contribute almost one bit
+of entropy each. All other sectors outside the grid
+are uninformative. Consequently in both lists
+$\mu_t\to\alpha(1-\alpha)/2$, while
+\[
+       R_t^{\rm A}\to0,\qquad
+       R_t^{\rm B}\to\alpha(1-\alpha)=49/2500 .
+\]
+The lower bound on nonzero overlap gives
+$t\gamma_t^2\ge c m^2$ in both lists. Theorem~\ref{signrate}
+applies, and the sublist bound follows since
+$-(2/25)\ln(1-\alpha(1-\alpha))>(\ln2)/512$.
+For the $o(t)$ conclusion one can simply retain one
+qubit on each grid sector and measure the rest exactly,
+truncating the number of grid sectors at $4\beta t$
+by a binomial tail. Both lists have at least one
+partially overlapping sector, giving the exact cost.
+\end{proof}
+
+\section{A noisy cycle with unknown local frames}\label{cycle}
+
+We turn to an experiment where the measurement is on
+individual physical qubits. First we study reliable
+binary decisions. We will return to memory in a related
+ideal phase experiment in Section~\ref{critical}.
+
+\subsection{Source and sample cost}
+
+Use the construction of \cite{lab}. Let $L\ge8$ be even.
+On a ring of $L$ qubits write $e_j$ for the string with
+ones at $j,j+1$ modulo $L$, and zeros elsewhere. Put
+\[
+  \chi_s=2^{-1/2}\left(\ket{0^L}
+                  +L^{-1/2}\sum_{j=0}^{L-1}s_j\ket{e_j}\right).
+\]
+In the two states all signs are positive, or only $s_0$
+is negative. Denote the unknown sign product by $b$.
+Use $B=\lceil 400(\ln2)L^3/\lambda^6\rceil$ identical
+spatial blocks for fixed $0<\lambda\le1$ and apply the
+same linking gates to the pure inputs,
+\[
+           W=\prod_{i=1}^{B-1}
+             \exp(\mathrm i\eta Z_{i,0} Z_{i+1,0}),\qquad
+                  \eta=1/(16B).
+\]
+Here the first subscript is the block and the second
+a vertex. Independently depolarize each physical qubit
+by $X\mapsto\lambda X+(1-\lambda)\tr(X)\Id/2$.
+The retention $\lambda$ is fixed, not a probability
+of erasure. We allow omission of the links as well.
+There are $N=LB$ labeled sites.
+
+Draw independent local Haar frames at the sites and
+keep the same frames for $k$ preparations. The averaging
+is over the entire $k$-copy state. The answer must be
+obtained without being told the rotations. Priors on
+the signs are equal.
+
+\begin{theorem}[Matching order with single-qubit readout]\label{noisy}
+For any fixed success target strictly between $1/2$
+and one, the minimum number of copies is
+\[
+            \Theta_{\lambda,\mathrm{target}}
+                  (L^2/\ln L)
+             =\Theta_{\lambda,\mathrm{target}}
+                  (\sqrt N/\ln N).
+\]
+The lower bound allows any collective measurement.
+The upper bound uses independent random Pauli settings
+at individual sites, and classical processing with a
+number of arithmetic operations linear in the number
+of site outcomes. Its error tends to zero uniformly
+over the stable frames for a sufficiently large
+constant in the sample bound.
+\end{theorem}
+
+The earlier construction gives first distinction at
+$L/2$, the lower bound here and an upper bound
+$O_\lambda(L^3\ln L)$ at fixed confidence \cite{lab}.
+The new step is to bound the accumulated phase of
+the whole ring statistically. Estimating each edge
+to enough accuracy that arbitrary errors could be
+added in absolute value would cost more.
+
+\paragraph{First distinction and the lower bound.}
+For a single block the probabilities are $1/2$ on the
+vacuum and $1/(2L)$ on each edge. In the diagonal
+phase model the integer kernel is generated by the
+vector $z$ with vacuum entry zero and edge entries
+$(-1)^j$: each vertex forces the two neighboring
+differences to sum to zero. Thus first distinction
+is at $L/2$ and the exact distance there is
+$2(L/2)!/(2L)^{L/2}$ by the two perfect matchings
+and \eqref{pair}.
+
+Full local Haar averaging is a further channel and
+the noise is covariant. The common links commute with
+the diagonal frames, so before noise the phase-averaged
+distance for the linked model is unchanged from the
+unlinked product. No commutation of $W$ with the
+noise is needed. To see the first difference also
+survives full averaging use the loop on the odd vertices,
+which avoids every linked site. With $T_{ij}$ the real
+$3$ by $3$ matrix of two-site Pauli correlations, the
+trace of the product around this loop is invariant
+under all local rotations \cite{loop}. For $i$ odd
+the matrix from $i$ to $i+2$ in the source axes is
+\[
+    \lambda^2 \diag(s_i s_{i+1}/L,\ s_i s_{i+1}/L,\ 1-4/L).
+\]
+Indeed the two matching transverse flips exchange the
+two edges through the intermediate vertex. Each of the
+two endpoint bits is one with probability $1/L$ and
+they are never both one. The loop difference is
+$4(\lambda^2/L)^{L/2}$, a degree-$L/2$ expectation
+on distinct copies. This proves first distinction.
+
+For general $k$ bound the trace norm by the sum of
+absolute entries of the difference from \eqref{fiber}.
+Only odd translates matter. With $A_z$ as in
+Lemma~\ref{translate} the resulting trace distance is
+at most $\sum_{l\ {\rm odd}} A_{lz}$ including both
+signs. Put $D(C)=\sum_j(-1)^j C_j$ over edges. Each
+draw contributes $-1,0,1$ with probabilities $1/4,1/2,1/4$.
+Since $\E e^{t D}=\cosh^{2k}(t/2)\le e^{kt^2/4}$, inserting
+opposite exponential weights into Cauchy--Schwarz gives
+\[
+    A_{lz}\le\inf_t e^{-t l L/2+kt^2/4}
+                       = e^{-l^2 L^2/(4k)} .
+\]
+Telescope the tensor product over the $B$ blocks before
+the common linking unitary and sum the two geometric
+tails. Thus for the physical experiment
+\begin{equation}\label{cyclelower}
+     \Dtr(\rho_+^{[k]},\rho_-^{[k]})
+            \le\min\left(1,\frac{2B e^{-L^2/(4k)}}
+                                   {1-e^{-2L^2/k}}\right).
+\end{equation}
+This proves the lower half of Theorem~\ref{noisy} since
+the optimal success is $(1+\Dtr)/2$.
+
+\subsection{Estimating the accumulated phase}\label{readout}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{noisy}]
+Select blocks with mutual distance at least three
+along the chain, retaining a constant fraction.
+The reduced state on these blocks factors exactly,
+even with the links. In the Heisenberg picture an
+observable of a selected block is affected only by
+the at most two incident gates, since all the gates
+commute. The enlarged supports for the selected blocks
+are disjoint. The initial state is a product over
+blocks, and subsequent noise and frame changes are
+local. This proves the factorization also for every
+fixed choice of frames.
+
+Set $m=\lceil A L^2/\ln L\rceil$ with $A$ sufficiently
+large depending on $\lambda$. Measure every site in
+each of $2m$ preparations independently along one of
+the three laboratory Pauli axes with uniform probability.
+The first $m$ preparations calibrate the polar directions.
+The single-site Bloch vectors have length
+$\lambda(1-2/L)$ and point along the unknown positive
+$Z$ axes. Indeed each vertex is excited with probability
+$1/L$, links are diagonal, and odd numbers of transverse
+flips give zero expectation by block parity.
+
+Use three times the signed measurement direction as the
+single-sample Bloch estimate. Normalize its sample mean
+at each site, choosing arbitrary axes on a zero estimate.
+By Hoeffding, a union bound and the lower bound on
+polarization, except on an event of probability $O(L^{-8})$
+all angular errors are at most
+\[
+             \theta=C_\lambda\sqrt{\ln L/m}
+                         =O_\lambda(\ln L/L).
+\]
+Constants here may be chosen for $A\ge1$. Condition on
+any such good calibration and on the true frames.
+Choose right-handed transverse unit vectors $x_i,y_i$
+at each estimated axis. For comparison only, apply
+the minimal rotation taking its estimated axis to the
+true one. This produces a true transverse pair in some
+gauge. Its in-plane components change by $O(\theta^2)$
+and the component outside the plane by $O(\theta)$,
+by the rotation formula around an axis in the true plane.
+
+\paragraph{One-copy statistics in the second half.}
+Within a selected block, given the chosen laboratory
+unit direction $D_i$ and outcome $a_i=\pm1$, form
+\[
+   z_i=\tfrac32 a_i (x_i+\mathrm i y_i)\cdot D_i,
+       \qquad
+   X_j=\frac{2\sqrt L}{\lambda^2}
+       \begin{cases}
+           z_j z_{j+1},&j\ \text{even},\\
+           \overline{z_j z_{j+1}},&j\ \text{odd}.
+       \end{cases}
+\]
+The mean observable at site $i$ is the transverse ladder
+operator $(X+\mathrm i Y)/2$ in the estimated axes.
+Products at distinct sites have as their expectation
+the corresponding product observable, even for an
+entangled input. Also $\E X_j^2=0$ \emph{exactly}.
+The outcomes disappear on squaring, and independently
+at each endpoint the three settings give a sum
+proportional to $(x_i+\mathrm i y_i)\cdot(x_i+\mathrm i y_i)=0$
+in the bilinear convention.
+
+Write $\mu_j=\E X_j$. With perfect calibration and no
+links the means have unit modulus. In true transverse
+axes the unnormalized edge coherence is
+$s_j\lambda^2/(2\sqrt L)$ up to the product of the
+endpoint phase factors. The alternating conjugations
+cancel every gauge factor. Replacing the axes by
+the estimated ones changes each unnormalized expectation
+by $O(\theta^2)$: every potential first-order term has
+an odd number of true transverse factors and vanishes.
+The links change the expectation by $O(1/B)$ by their
+incident operator norm bound. Hence, writing
+$\ph(z)=z/|z|$ for $z\ne0$ and $\ph(0)=1$,
+\begin{equation}\label{means}
+ |\mu_j|=1+O_\lambda\big(\sqrt L(\theta^2+B^{-1})\big),
+ \qquad
+ \prod_j\ph(\mu_j)=b+
+             O_\lambda\big(L^{3/2}(\theta^2+B^{-1})\big).
+\end{equation}
+The second estimate follows by telescoping the phase
+factors. Only large $L$, with $|\mu_j|\ge1/2$, is used.
+
+For the proof put $Y_j=X_j/\mu_j-1$. The implementable
+statistic below does not need these unknown means.
+We have
+\begin{equation}\label{cov}
+     \E Y_j=0,\quad \E Y_j^2=-1,\quad
+      \max_j |Y_j|\le C_\lambda\sqrt L,\qquad
+      \|\Sigma\|_{\op}\le C_\lambda L,\quad
+                     \Sigma=\E Y Y^* .
+\end{equation}
+For the last estimate overlapping edges, including a
+diagonal entry, cost at most $C_\lambda L$ each, with
+at most three per row. On disjoint edges the unnormalized
+four-site transverse expectation in the unlinked source
+is $O(1/L)$. Four flips can only exchange two edge
+strings covering those vertices, and at most a constant
+number of such ordered pairs exist. Depolarization
+multiplies the relevant four-site Pauli terms by
+$\lambda^4$. Calibration and links again cost
+$O(\theta^2+B^{-1})$ before scaling, by parity and
+the incident gate bound. The scaled entries are therefore
+$O_\lambda(1)$ on disjoint edges. Bound the operator
+norm by maximum absolute row sum.
+
+\paragraph{Why a product of empirical phases works.}
+Use bars here for empirical means over the second $m$
+copies. The statistic is
+$H=\prod_j\ph(\overline X_j)$, of modulus one.
+With conditional failure probability $O(L^{-8})$,
+\[
+       \max_j|\overline Y_j|
+             \le C_\lambda\sqrt{L\ln L/m}
+             =O_\lambda(\ln L/\sqrt L).
+\]
+For $|z|\le1/2$,
+$\ph(1+z)=\exp(\mathrm i\Im(z-z^2/2)+O_{\mathrm i}(|z|^3))$,
+where the error in the exponent is purely imaginary
+and bounded in modulus by a constant times $|z|^3$.
+Thus the summed cubic cost is $O_\lambda((\ln L)^3/\sqrt L)$.
+We next show
+\begin{equation}\label{quadraticerror}
+    \E\left|\Im\sum_j \overline Y_j^{\,2}\right|^2
+       \le C_\lambda\big(L^4/m^3+L^3/m^2\big) .
+\end{equation}
+Use independent vectors $Y^{(a)}$ across copies.
+The terms with the same sample index on both factors
+have mean imaginary part zero by \eqref{cov}, and each
+sum over $j$ has modulus at most $C_\lambda L^2$.
+The $m$ independent diagonal terms, divided by $m^2$,
+give the first bound on the second moment. For distinct
+indices $a,d$ the bilinear sum
+$(Y^{(a)})^{\mathsf T}Y^{(d)}$ has squared mean modulus at
+most $\sum_{i,j}|\Sigma_{ij}|^2\le C_\lambda L^3$ by
+independence and \eqref{cov}. When squaring the sum over
+sample pairs, any pair of terms with a singleton index
+has zero expectation, leaving only identical or reversed
+pairs. This proves \eqref{quadraticerror}.
+
+The expected absolute price of dropping the quadratic
+term is at most the square root of \eqref{quadraticerror}.
+With $V=\sum_j\Im Y_j$ for one copy, the phase estimate
+therefore satisfies
+\[
+        \E H=b\left(\E e^{\mathrm i V/m}\right)^m
+                              +O_\lambda((\ln L)^3/\sqrt L).
+\]
+Here we used \eqref{means} and bounded the exceptional
+events by twice their probabilities. The variable $V$
+is centered with $\E V^2\le C_\lambda L^2$ by \eqref{cov}
+and $|V|\le C_\lambda L^{3/2}$. Taylor expansion through
+second order and telescoping the powers of two numbers
+of modulus at most one give
+\[
+ \left|\left(\E e^{\mathrm i V/m}\right)^m
+             -e^{-\E V^2/(2m)}\right|
+ \le C_\lambda\left(L^{7/2}/m^2+L^4/m^3\right).
+\]
+Indeed $\E|V|^3\le C_\lambda L^{3/2}\E V^2$.
+This estimate controls a small mean, which an unquantified
+central limit approximation would not do.
+
+Choose $A$ so large that $e^{-\E V^2/(2m)}\ge L^{-1/4}$.
+Uniformly on the good calibrations,
+$b\Re\E H\ge L^{-1/4}/2$ for all large $L$.
+Take the sign of the sum of $\Re H$ over the selected
+blocks. The conditional error is at most
+$\exp(-c B/\sqrt L)$ by independence and boundedness.
+Add the calibration failure probability. All quantum
+measurements used fixed single-site settings selected
+before seeing the data. Two sweeps over the outcomes
+and a linear number of products suffice for the
+classical calculation in real arithmetic. This proves
+Theorem~\ref{noisy}.
+\end{proof}
+
+\subsection{Unannounced common renewals}\label{renew}
+
+Now suppose that at each boundary between successive
+arrivals the entire set of frames is retained with
+probability $e^{-1/\tau}$ and otherwise replaced by
+independent Haar frames. The decisions are independent
+of each other and of the source. Time here is counted
+in preparations. The clock is common to the sites,
+but the individual new frames are independent.
+
+\begin{theorem}\label{renewal}
+In the noisy model of Theorem~\ref{noisy}, a polynomial
+number of arrivals suffices for fixed positive advantage
+over chance if and only if
+\[
+                        \tau=\Omega(L^2/(\ln L)^2).
+\]
+In the sufficient direction the error can tend to zero.
+No renewal times need be supplied to the observer.
+The polynomial degree can depend on the lower constant
+in the persistence assumption and on $\lambda$.
+\end{theorem}
+\begin{proof}
+For necessity even reveal the clock, as in \cite{lab}.
+For $T$ arrivals the probability of a run of length
+at least $l$ is bounded by $T e^{-(l-1)/\tau}$.
+Conditional on the clock, the state factors over its
+runs. If all runs have fewer than $l$ arrivals, telescope
+the run states and use \eqref{cyclelower} with $k=l$.
+For any polynomial budget $T\le L^d$ take
+$l=\lceil L^2/(C\ln L)\rceil$ with $C$ sufficiently
+large depending on $d$. Both bounds vanish on a
+subsequence with $\tau(\ln L)^2/L^2\to0$. This
+precludes a fixed advantage there.
+
+For sufficiency let $2m$ be the window size in
+Theorem~\ref{noisy}. A prescribed window contains no
+renewal with probability
+$\exp(-(2m-1)/\tau)\ge L^{-C'}$ for some constant $C'$.
+Use polynomially many disjoint windows, for example
+$\lceil L^{C'+2}\rceil$. Their internal clock events are
+independent, so at least one is stable with probability
+tending to one. If the clock were known, the first
+stable window would suffice.
+
+To find it, reserve a constant fraction of the spatial
+blocks and at vertex two of each reserved block measure
+a fixed laboratory Pauli axis at every arrival. These
+vertices never meet a link. The joint reduced state on
+all monitored vertices is a product for each preparation,
+since all link gates act on the discarded systems. Write
+$r=\lambda(1-2/L)$. Conditional on the clock, the product
+of consecutive outcomes at a monitored vertex has mean
+$r^2/3$ at a stable boundary and zero at a reset.
+Indeed a fixed laboratory coordinate of a uniform unit
+vector has second moment $1/3$ and mean zero. Across
+the reserved blocks the products are independent at
+each prescribed boundary. Threshold their average at
+$r^2/6$. By Hoeffding and a union bound the probability
+of any wrong boundary is at most
+$2T\exp(-c B r^4)$.
+
+Use a separate set of blocks for the phase decision.
+One can bound the error by that of the protocol using
+the true first stable window plus the clock failure
+probability, without conditioning the phase observations
+on correct clock estimation. All settings can be chosen
+in advance. This proves sufficiency.
+\end{proof}
+
+This theorem concerns the lifetime of the frame at the
+source. A larger receiver register cannot undo an average
+that has already removed all dependence on the sign.
+The argument does not cover independent renewal clocks
+at different sites or continuous rotations between arrivals.
+
+\section{Rare ambiguities in the ideal phase experiment}\label{critical}
+
+We now specialize to the \emph{noiseless diagonal} frames
+on the cycle, allowing the phase $e^{\mathrm i\theta}$
+on edge zero in place of its sign. The $B$ blocks have
+independent frames and the same $\theta$. The common
+link, if present, can be undone after averaging since it
+commutes with these frames. We no longer set $B$ by
+the noisy orbit-distance construction.
+
+Let $B\to\infty$ grow at most polynomially in $L$, and put
+\[
+  \sigma^2=\frac{k}{2L^2},\qquad
+  \sigma\to0,\qquad \sigma^{-2}=O(\ln L),\qquad
+  \alpha_L=\frac{B\sigma}{\sqrt{2\pi}}\exp[-1/(8\sigma^2)] .
+\]
+In this regime one block is almost blind. At the transition
+a typical informative block has exactly two relevant
+counts in its charge fiber.
+
+\begin{theorem}[A marked Poisson experiment]\label{poisson}
+Suppose $\alpha_L\to\alpha\in(0,\infty)$. On a bounded
+interval $[-H,H]$ draw a Poisson point process of
+intensity
+\[
+           2\alpha\cosh(u/2)\,\dd u .
+\]
+Retain its points as a classical record and receive,
+independently conditional on the record, one qubit per
+point in the state
+\begin{equation}\label{markstate}
+     v_\theta(u)=\frac{e^{u/4}\ket0+
+                    e^{-u/4-\mathrm i\theta}\ket1}
+                           {\sqrt{2\cosh(u/2)}}.
+\end{equation}
+There are channels in both directions between the
+original experiment and this one with worst-case
+trace distance satisfying
+\[
+        \limsup_{L\to\infty}\ \sup_\theta\text{error}
+                                    \le C_\alpha e^{-H/4}
+                       \qquad(H\ge1).
+\]
+Thus one may let $H$ increase sufficiently slowly.
+For the signs $0,\pi$, if $a_L$ is the random modulus
+of their overlap conditional on the full sector record,
+then for every $q>0$,
+\begin{align}
+    \lim_{L\to\infty}\E a_L^q
+       &=\exp[-\alpha I_q],&
+ I_q&=4q\,\mathrm B\big((q+1)/2,1/2\big) .\label{momentlimit}
+\end{align}
+Here $\mathrm B$ is the beta integral. In particular
+root fidelity tends to $e^{-8\alpha}$ and affinity to
+$e^{-4\pi\alpha}$.
+\end{theorem}
+
+This is a distributional transition on the scale of
+Theorem~\ref{noisy} for polynomial $B$ of fixed positive
+degree. The center in the ideal experiment is
+$L^2/(4k)=\ln B-\tfrac12\ln\ln B+O(1)$.
+No such sharp centering is asserted for the noisy
+full-Haar experiment.
+
+\subsection{The conditional count calculation}
+
+\begin{proof}
+For one block write $D=\sum_j(-1)^j C_j$ on the edges,
+$X=D/L$ and $t=X\bmod1$ in $[0,1)$. The fiber fixes $t$.
+Translation by the generator $z$ increases $X$ by one
+and increments the count of edge zero by one. Thus in
+each fiber there is at most one count at either central
+position $X=t$ and $X=t-1$, with the phase on the latter
+relative to the former equal to $e^{-\mathrm i\theta}$.
+The total mass outside these two positions is at most
+$2e^{-1/(2\sigma^2)}$ by the exponential estimate for
+$D$ in Section~\ref{cycle}. Multiplication by $B$
+still gives $o(1)$.
+
+The law of $D$ is exactly that of
+$\operatorname{Bin}(2k,1/2)-k$ by its one-step generating
+function. Uniformly for $|d|\le L$,
+\begin{equation}\label{locallaw}
+      \Pr(D=d)=\frac{1+o(1)}{L\sigma\sqrt{2\pi}}
+                  \exp[-(d/L)^2/(2\sigma^2)] .
+\end{equation}
+Indeed Stirling expansion at the center gives error
+$O(1/k+d^2/k^2+d^4/k^3)=o(1)$ in the log because
+$k\gtrsim L^2/\ln L$. For a fiber put
+$u=(1/2-t)/\sigma^2$. The $u$ grid has spacing
+$\Delta=1/(L\sigma^2)\to0$. On $|u|\le H$, adding the
+two probabilities in \eqref{locallaw} gives
+\begin{equation}\label{intensity}
+      B\Pr\{t,\ X\in\{t,t-1\}\}
+         =(1+o(1))\,2\alpha_L\cosh(u/2)
+                                e^{-\sigma^2 u^2/2}\Delta .
+\end{equation}
+This only fixes the mass summed over fibers having
+that $t$. We must also compare the two amplitudes
+\emph{within} each individual fiber.
+
+Write $\mu=k/(2L)=L\sigma^2$ and $d_j=C_j-\mu$.
+Outside an exceptional set of count probability smaller
+than every inverse polynomial in $L$,
+\begin{equation}\label{goodcounts}
+  \max_j |d_j|\le\sqrt\mu\ln L,\qquad
+    \left|\sum_j(-1)^j d_j^2\right|
+                   \le\sqrt L\,\mu(\ln L)^3 .
+\end{equation}
+For a proof replace all counts by independent Poissons
+of the appropriate means, including the vacuum, then
+condition their sum to be $k$. The cost of conditioning
+is $O(\sqrt k)$ by Stirling. The Poisson exponential
+bound gives the first estimate with superpolynomial
+accuracy. Truncate each squared edge deviation at
+$\mu(\ln L)^2$ and apply Hoeffding to the alternating
+sum of independent bounded terms. Its mean is zero by
+equal edge means and even $L$. This proves the second
+estimate, also after conditioning.
+
+For either orientation of the generator, at a good
+count the relevant neighboring counts are feasible
+and
+\begin{equation}\label{localratio}
+       \ln\frac{P(C+z)}{P(C)}
+                =-\frac{X+1/2}{\sigma^2}+o(1).
+\end{equation}
+Here the formula is for the orientation increasing
+$X$. For the reverse replace $X$ by $-X$.
+In fact the ratio is the product of $C_j$ on negative
+edges divided by the product of $C_j+1$ on positive
+edges. In the log expansion about $\mu$ the linear
+terms give $-(D+L/2)/\mu$. The second-order cost is
+bounded by
+\[
+   C\mu^{-2}\big(\sqrt L\mu(\ln L)^3+
+                            L\sqrt\mu\ln L+L\big)=o(1)
+\]
+using \eqref{goodcounts}. The summed third-order error
+is $O(L(\ln L)^3/\mu^{3/2})=o(1)$. This proves the
+uniform absolute error in log ratio, even on the
+moderate-deviation events in \eqref{intensity}.
+If either central count is good, this comparison gives
+relative mass $e^{-u+o(1)}$ of the lower position
+to the upper. If neither is good, the sum of the
+central masses of all such fibers is bounded by the
+exceptional probability. This proves the claimed
+two-level representation on bounded intervals.
+
+\paragraph{Discarding weak sectors.}
+For $|u|>H$ substitute the central position closer
+to zero, with arbitrary replacement when unavailable.
+Its phase is immaterial as a density. The total
+one-block mass sacrificed, apart from the noncentral
+tail already bounded, is at most
+$\Pr(1/2+H\sigma^2\le |X|\le1)$.
+The limsup of $B$ times this probability is at most
+$C\alpha e^{-H/2}$. Indeed sum \eqref{locallaw} from
+the endpoint using
+$(1/2+x)^2\ge 1/4+x$ and the geometric sum with
+spacing $1/L$. The two central roles can be interchanged
+at the endpoints of the grid without affecting this
+bound.
+
+\paragraph{Channels in both directions.}
+Measure all sectors. On retained sectors identify the
+two central positions with the qubit basis. Compression
+outside their span uses a fixed replacement on failure;
+in the opposite direction use the inverse embedding.
+When a central position is unavailable on an exceptional
+fiber both maps may use a fixed state. Replacing a pure
+vector by its normalized restriction to mass $1-\eta$
+costs trace distance $\sqrt\eta$. The omitted mass on
+a product is at most the sum of omitted masses. Thus
+Jensen's inequality and the preceding estimates cost
+at most $C_\alpha e^{-H/4}+o(1)$ on the whole experiment.
+For fixed $H$, replacing all good central qubits by
+\eqref{markstate} costs $o(1)$ uniformly, since the
+expected retained count is bounded and \eqref{localratio}
+is uniform there.
+
+For the classical part the retained total has a binomial
+law with probability of retention $O_H(1/B)$ in each
+block. Its distance in total variation to the Poisson
+law of the same mean is $O_H(1/B)$ by coupling each
+Bernoulli variable to a Poisson of that mean. Given
+the count the marks are independent with the normalized
+grid law. Jitter uniformly within grid cells, treating
+the two boundary slivers as exceptional. By
+\eqref{intensity} the resulting intensity densities
+converge in $L^1$ on the interval. This also supplies
+a reverse simulation by rounding. The state vector in
+\eqref{markstate} varies uniformly continuously there,
+uniformly in $\theta$. The original positions of
+retained blocks, all additional fiber labels given
+the grid marks, and the discarded sectors can be
+sampled from their parameter-independent conditional
+laws. If the simulated count exceeds $B$ use a fixed
+output. Its probability vanishes. These prescriptions
+give the asserted channels. If a finite classical
+alphabet is desired, perform the simulation on an
+arbitrarily fine finite grid at each size.
+
+\paragraph{Overlap law.}
+In the same coupling the modulus of the conditional
+overlap for the two signs is approximated by the
+product of $|\tanh(u/2)|$ over retained marks: formula
+\eqref{markstate} gives this factor directly. To see the
+error on overlaps, use the same normalized restrictions
+for both vectors. After phase choices their vector-norm
+errors are at most $\sqrt{2\eta}$ per product with
+discarded mass $\eta$. Therefore the absolute overlap
+error tends to zero in mean in the successive limits
+$L\to\infty$, $H\to\infty$. The Poisson product formula
+from conditioning on the count gives \eqref{momentlimit}
+since
+\[
+   I_q=\int_{\rr}2\cosh(u/2)
+                      (1-|\tanh(u/2)|^q)\,\dd u
+       =8\int_0^1 \frac{1-x^q}{(1-x^2)^{3/2}}\,\dd x
+       =4q\,\mathrm B((q+1)/2,1/2).
+\]
+Use $x=\tanh(u/2)$ on the positive half and integrate
+by parts. The infinite product exists and is strictly
+between zero and one almost surely. There are finitely
+many points near zero and almost surely none at zero;
+in the tails the absolute logarithms of the factors
+are integrable against the intensity. Almost surely
+there are infinitely many points in total. This
+proves the overlap assertions.
+\end{proof}
+
+\subsection{How much memory is needed at the transition?}
+
+\begin{corollary}\label{ppmemory}
+In Theorem~\ref{poisson}, retain any $l\ge2$ fixed
+distinct phases. Then $l$ levels suffice exactly at
+each finite size. Under any variable-size scheme
+with vanishing error the probability of retaining
+fewer than $l$ levels tends to zero at each phase.
+For the whole circle the dimension must diverge
+in probability, and any prescribed diverging upper
+bound suffices for vanishing error.
+\end{corollary}
+
+\begin{proof}
+The conditional span of any list of $l$ vectors has
+dimension at most $l$. For the converse use
+\eqref{variable} on this list with $K=l-1$.
+For any spanning tree, the determinant times the
+tree product computed on the full random flag record
+converges in distribution to a strictly positive
+random variable. Here are the details.
+
+For bounded mark intervals, the Gram matrix of the
+list is obtained from the products of the inner
+products in \eqref{markstate}, up to conjugation by
+a diagonal phase matrix. The same coupling as in
+the overlap proof controls every entry simultaneously
+after phase choices. For the tails rephase the
+conditional vectors to make their dominant coefficient
+positive. Then the changes of the inner products
+from one are $O(e^{-|u|})$, summable over the Poisson
+points almost surely. All limiting off-diagonal
+moduli are nonzero: a factor can vanish only at zero
+for opposite phases. Thus the product of the moduli
+is positive. Also the product Gram matrix is strictly
+positive definite. For any $l-1$ marks, keep one
+coordinate of the product vector with each Hamming
+weight $0,\ldots,l-1$. All amplitudes at those
+coordinates are positive multiples of the corresponding
+powers of $e^{-\mathrm i\theta}$. This is an invertible
+Vandermonde system on the $l$ phases. Taking the entrywise
+product with the Gram matrix of all remaining factors
+cannot lower the least eigenvalue, since entrywise
+multiplication by a correlation matrix is positive
+and unital. This proves the convergence assertion.
+
+Under the actual output the sector probabilities differ
+from the desired ones by vanishing total variation. On
+the event that the tree statistic exceeds a fixed
+$\delta>0$, \eqref{variable} bounds the probability
+of low-rank branches by $C_l\sqrt\epsilon/\delta$ for
+error $\epsilon$, rooting the tree at the chosen phase.
+Take the limits in that order, then $\delta\downarrow0$.
+Every branch using fewer than $l$ levels is included.
+For the whole circle take arbitrary finite translated
+lists, giving the same Gram statistics for each chosen
+root phase. For sufficiency first use a fixed mark
+interval and truncate its Poisson count to a sufficiently
+large number. This has a bounded quantum cost at each
+fixed accuracy. Increase both cutoffs sufficiently
+slowly for the given diverging bound.
+\end{proof}
+
+This is a distinct mechanism from a Poisson number
+of \emph{equally} informative sites with finite total
+intensity, where the empty sector can have positive
+probability. Here infinitely many weak contributions
+can force a large register even though any desired
+positive accuracy needs only finitely many of them.
+
+\paragraph{Below and above the ideal sign transition.}
+The same calculation gives vanishing sign distance
+when $\alpha_L\to0$ and distance tending to one
+when $\alpha_L\to\infty$ within the stated range of
+$\sigma$. For one block its mean overlap loss is
+asymptotic to
+$8\sigma e^{-1/(8\sigma^2)}/\sqrt{2\pi}$.
+Indeed apply \eqref{intensity} and \eqref{localratio}
+at fixed $H$ before taking products. In comparing mass
+times overlap, removing terms of total mass $b$ changes
+the absolute signed sum by at most $b$ and its total
+mass by $b$. Thus the weak-sector error in this loss
+is at most twice the discarded mass, including the
+lesser central position in weak sectors. Divide by the
+one-block scale, then let $H$ grow. Use $I_1=8$.
+The block fidelities multiply. The bounds
+$1-\rF\le\Dtr\le\sqrt{1-\rF^2}$ give the claim.
+At the critical value the actual limiting trace distance
+is $\E\sqrt{1-A^2}$ for
+$A=\prod|\tanh(u/2)|$ by \eqref{pair}, so the two signs
+are partially distinguishable and require two levels.
+
+\subsection{An explicit rate for many cycle signs}
+
+At each of $t$ coordinates use an independent copy of the
+whole $B$-block phase experiment carrying one code bit
+$0$ or $\pi$. The total number of supplied preparations
+of the enlarged spatial system is still $k$. The phase
+frames are independent at different sites. First
+distinction is at $L/2$ for every distinct codeword pair.
+At the critical scaling the rate is dictated by
+\eqref{momentlimit}.
+
+\begin{corollary}\label{rateformula}
+Suppose $(1-e^{-8\alpha})/2<1/50$ and $\alpha>0$.
+Along any joint limit $t,L\to\infty$ satisfying
+Theorem~\ref{poisson}, the independent coded cycle
+experiment has sharp quantum rate in qubits per coordinate
+\begin{equation}\label{entropyrate}
+ R(\alpha)=1-\frac1{\ln2}
+         \sum_{j\ge1}
+         \frac{\exp[-8\pi\alpha j\,4^{-j}\binom{2j}{j}]}
+                   {2j(2j-1)} .
+\end{equation}
+Below and above this rate by any fixed positive amount
+the optimal errors tend respectively to one and zero
+exponentially in $t$. As $\alpha\downarrow0$,
+\begin{equation}\label{smallalpha}
+  R(\alpha)=\frac{4\pi}{\ln2}\alpha-
+        \frac{16\pi}{\ln2}\alpha^2\ln(1/\alpha)+O(\alpha^2).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use the true finite record as the flag in
+Theorem~\ref{signrate}, with $p_F=(1-a_L)/2$.
+The random modulus converges in law to $A$, which
+has no mass at zero. Thus \eqref{nearly} holds with
+a fixed cutoff at each requested tolerance, and the
+probability of exact orthogonality tends to zero.
+Also $\mu_t\to(1-e^{-8\alpha})/2$. Consequently the
+rate tends to $\E h((1-A)/2)$. This argument does
+not tensor a limit approximation over a growing number
+of coordinates. The exponential bounds apply to the
+actual finite laws once they meet the fixed slack
+conditions.
+
+The entropy expansion
+\[
+ h((1-x)/2)=1-\frac1{\ln2}
+            \sum_{j\ge1}\frac{x^{2j}}{2j(2j-1)}
+\]
+follows by differentiation on $(-1,1)$ and absolute
+convergence at the endpoints. Write
+$c_j=4^{-j}\binom{2j}{j}$. Substituting
+$I_{2j}=8\pi j c_j$ gives \eqref{entropyrate}.
+For the first-order term use
+$\sum_{j\ge1}c_j/(2j-1)=1$ by the series for
+$1-\sqrt{1-x}$ at $x=1$.
+For the next term expand $1-e^{-\alpha I_{2j}}$ through
+second order up to $j\le\alpha^{-2}$. Stirling gives
+$I_{2j}^2=64\pi j+O(1)$. The quadratic sum with the
+factor $1/2$ is therefore $16\pi\alpha^2\ln(1/\alpha)
++O(\alpha^2)$ before division by $\ln2$. The cubic
+remainder is bounded by
+$C\alpha^3\sum_{j\le\alpha^{-2}}j^{-1/2}=O(\alpha^2)$.
+The constant and linear tails beyond this cutoff have
+the same $O(\alpha^2)$ bound.
+\end{proof}
+
+At $\alpha=1/256$ the single-coordinate root fidelity
+tends to $e^{-1/32}$. This equals the limiting one-bit
+overlap in the earlier unflagged sign example of
+\href{\limitnote}{the memory study}. Its rate was
+$h((1-e^{-1/32})/2)\simeq0.114668$. Here
+\[
+                    0.06584033<R(1/256)<0.06584035.
+\]
+At either rate every sublist of size at most $2^{t/512}$
+admits exponentially accurate classical recovery.
+The difference in rates is caused by the conditional
+distribution of overlaps. Indeed the averaged overlap
+agrees, but the entropy sees its fluctuations. The
+strict inequality also follows from strict concavity
+since $\E A^2=e^{-4\pi\alpha}>(\E A)^2$.
+
+\section{Checks, related work and scope}\label{record}
+
+\paragraph{Finite replay.}
+Run \texttt{python3 -I -S -B frames\_check.py} with
+Python 3.11 or later. It uses standard-library integer
+and rational arithmetic. The following are controls on
+the formulas, not statistical observations of a device.
+\begin{itemize}
+\item On 25 cycle laws, enumerate 92,279 count vectors
+and compare selected cases with 116,428 ordered strings.
+Check the first relation, adjacent translates, the
+binomial identity and the rank-two example. A separate
+three-vector example has two exactly orthogonal endpoints,
+yet its tree determinant is $4/81$ and three levels are
+needed. The equal-or-orthogonal test checks 119 fibers.
+\item In the unlinked, exactly aligned case, direct
+evaluation of 12,984 ordered edge pairs at 36 combinations
+of length, sign and retention checks
+\[
+             \E V^2=\frac{9L^2}{2\lambda^4}
+                              -\frac{3L}{\lambda^2}+L .
+\]
+Indeed each diagonal contribution is $9L/(2\lambda^4)$
+by $\E |z_i|^2=3/2$. Each ordered adjacent pair contributes
+$-3/(2\lambda^2)$ since one site cancels to $3/2$ and
+the two endpoints have exchange coherence
+$\lambda^2 s_j s_{j+1}/(2L)$. Nonadjacent pairs contribute
+$(-1)^{i+j}$, summing to $L$. The code also tests 72
+tilted products, three reset detector means and 165
+renewal bounds. It does not simulate the entire linked
+chain at the asymptotic sample size.
+\item The signed average in \eqref{coded} is compared
+with 15 direct sums on all 2,048 words of a binary
+$[15,11,3]$ code, using different input and output flag
+laws. The shell uses weights zero and one and the dual
+distance is eight. This tests the finite character step.
+\item As a separate control on \eqref{halfangle}, take
+$2h+2$ distinct rational nodes $u$ equally spaced from
+zero to one. The signed weights
+$(1+u^2)^h/\prod_{v\ne u}(u-v)$ annihilate the first
+$h$ powers of $(1+\mathrm i u)^2/(1+u^2)$, including
+order zero. This follows by the leading coefficient of
+Lagrange interpolation through degree $2h+1$. Normalize
+the positive and negative lists separately, and mix
+both with a common atom at zero. The half angles
+$2\arctan u$ lie in $[0,\pi/2]$. Thus the first $h$
+absolute cosine moments agree, although the masses of
+orthogonal pairs differ. The script tests 20 moments
+across five examples. This rational control is independent
+of the perturbed regular grid used in Theorem~\ref{twins}.
+\item For \eqref{entropyrate} at $1/256$ the script
+uses 45,000 terms, rational arctangent and logarithm
+bounds and directed integer rounding. The exponential
+is enclosed by $(1-x/l)^l\le e^{-x}\le(1+x/l)^{-l}$
+at $l=2^{43}$, using repeated squaring.
+The series tail before division by $\ln2$ is at most
+$e^{-\alpha I_{2J}}/(4J)$ after term $J$, since
+$jc_j$ increases. It gives
+$658403389<10^{10} R(1/256)<658403390$.
+\end{itemize}
+
+\paragraph{Prior work and delimited claims.}
+Group-symmetric testing and reference frames are established
+subjects \cite{hiai,frame}. For classical orbit recovery
+with independent actions see \cite{orbit}. In contrast,
+the unknown frame used for \eqref{fiber} persists on a
+block. Zhou and Leditzky \cite[Theorem 6]{zhou} give an
+abelian-walk formula for a mixing parameter used in
+discriminating geometrically uniform pure phase ensembles.
+Their walk sums independent feature characters on a
+finite dual group. Here the nuisance average leaves
+conditional vectors on integer fibers, and the task
+can be recovery through a given register for all later
+uses. We make no priority claim for the use of Fourier
+analysis, multinomial counts or Gram matrices in
+discrimination. Our finite-list test concerns recovery
+in the special class \eqref{sector}. The full-Haar
+upper bound concerns the specified cycle source. General
+nonabelian frame laws do not follow from the torus proof.
+
+\paragraph{Research record.}
+Willy Nilsson directed and coordinated the research.
+The independent ChatGPT team and collaborating research
+agents in \cite{lab} developed the physical source, its
+first-order distinction, the count-fiber and likelihood
+methods, the noisy sample lower bound, a polynomial
+calibration protocol and the persistence obstruction.
+ChatGPT/Codex developed the sector recovery argument,
+the bounded-rank localization, the code rate with moving
+flags, the two matched families, the accumulated-phase
+upper bound, the unannounced reset detector, and the
+Poisson and entropy calculations presented here. It
+also wrote the manuscript and replay. The sources and
+results are supplied for independent scrutiny. Finite
+checks do not establish the general implications and
+no Lean or human certification is claimed.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{lab} ChatGPT and collaborating research agents,
+directed by W. Nilsson.
+\emph{Crackpot Lab 005 and 006}, 14 December 2026.
+Research records on the noisy even cycle, common reference
+frames and integer relations. The source definitions
+and the arguments needed here are included in this note.
+
+\bibitem{ki} M. Koashi and N. Imoto.
+\href{https://doi.org/10.1103/PhysRevA.66.022318}{\emph{Operations that do not disturb partially known quantum states}}.
+Phys. Rev. A 66, 022318 (2002).
+
+\bibitem{kur} Y. Kuramochi.
+\href{https://arxiv.org/abs/1701.03394}{\emph{Minimal sufficient statistical experiments on von Neumann algebras}}.
+arXiv 1701.03394.
+
+\bibitem{hiai} F. Hiai, M. Mosonyi and M. Hayashi.
+\href{https://arxiv.org/abs/0904.0704}{\emph{Quantum hypothesis testing with group symmetry}}.
+arXiv 0904.0704.
+
+\bibitem{frame} S. D. Bartlett, T. Rudolph and R. W. Spekkens.
+\href{https://arxiv.org/abs/quant-ph/0610030}{\emph{Reference frames, superselection rules, and quantum information}}.
+arXiv quant-ph/0610030.
+
+\bibitem{loop} M. S. Williamson et al.
+\href{https://arxiv.org/abs/1102.4222}{\emph{Geometric local invariants and pure three-qubit states}}.
+arXiv 1102.4222.
+
+\bibitem{orbit} A. S. Bandeira et al.
+\href{https://arxiv.org/abs/1712.10163}{\emph{Estimation under group actions: recovering orbits from invariants}}.
+arXiv 1712.10163.
+
+\bibitem{zhou} J. Zhou and F. Leditzky.
+\href{https://arxiv.org/abs/2609.40182}{\emph{A mixing time method for estimating the sample complexity of quantum state discrimination}}.
+arXiv 2609.40182.
+\end{thebibliography}
+\end{document}

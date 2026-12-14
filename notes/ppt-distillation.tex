@@ -19,6 +19,10 @@ dovetailing it with finite achievable lower bounds gives a stopping
 algorithm. No useful complexity or convergence-rate bound is claimed. We
 state all new analytic and operational lemmas explicitly and separate
 their hypotheses from the published results used in the proof.
+The finite Rains optimization is formalized in Lean, including actual
+channels, arbitrary separate input dimensions, the rank-one endpoint
+and attainment of the optimum. The new asymptotic analytic claims
+remain written proofs.
 
 \end{abstract}
 
@@ -146,9 +150,22 @@ adjoint channel and use that its transpose is swap divided by M.
 Conversely test T and prepare the maximally entangled projector or its
 normalized orthogonal complement. After conjugation by partial transpose
 the two swap sectors give positive operators precisely under the signed
-constraints above. This also covers arbitrary input and output
-dimensions in the different laboratories. At \(M=1\) set \(f_n=1\), as
+constraints above. The two input laboratories may have arbitrary
+separate dimensions; the target is the rank-\(M\) Bell projector on
+\(\mathbb C^M\otimes\mathbb C^M\). At \(M=1\) set \(f_n=1\), as
 also given by the program.
+
+This finite operational equality is now proved in Lean. For arbitrary
+finite input spaces $\mathcal H_A,\mathcal H_B$ and $M\ge2$, the
+formal development identifies every attainable test objective with
+an actual completely PPT-preserving CPTP channel overlap, and proves
+the converse by pulling the Bell projector through the channel's
+trace-dual map. Compactness gives a maximizing test and hence a
+maximizing channel. At $M=1$, the separate formal theorem proves that
+both maxima are one; equality of all attainable test values with
+channel overlaps is not asserted at that endpoint. This is a
+formalization of Rains's known finite theorem, not an additional
+novelty claim.
 
 Average T simultaneously over permutations of the n input sites. Its
 degree-n homogeneous polynomial is \[
@@ -1166,11 +1183,22 @@ review found no definite logical gap or counterexample in these steps.
 That finding is evidence for further specialist review, not a
 certificate that the new theorem is correct.
 
-The research kit also contains executable finite checks and separate
-Lean proofs. Neither finite numerical agreement nor formal proofs of
-individual algebraic components establish the analytic approximation,
-Gaussian operator positivity, or probability-boosting argument end to
-end. This manuscript makes no such claim. The auxiliary
+The finite Rains program now has an end-to-end Lean proof of its
+operational meaning and attained optimum, with arbitrary independent
+finite input dimensions and the output-rank-one boundary included.
+The formal channel class uses actual complex-linear maps, complete
+positivity on every finite ancillary space, trace preservation on all
+matrices, and complete positivity after the actual partial-transpose
+conjugation. The generated evidence appendix identifies the precise
+statements. Further exact Schur-sector tests stress the distinction
+between scalar and operator positivity and the need for strictness;
+finite filtering tests include controls omitting either the filter
+or the random reserve.
+
+Neither these finite checks nor the formal finite foundation establish
+the analytic approximation, Gaussian operator positivity, or
+probability-boosting argument end to end. Those claims remain written
+proofs. The auxiliary
 general-formation programme is not proved by the distillation argument
 and is retained separately.
 

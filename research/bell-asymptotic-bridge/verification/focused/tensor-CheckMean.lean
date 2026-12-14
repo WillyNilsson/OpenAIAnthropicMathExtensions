@@ -1,0 +1,14 @@
+import Extensions.BellTensorPower
+import Extensions.BellCountCoupling
+#check Fin.sum_univ_eq_sum_range
+#check Finsupp.finsetSum_apply
+#check Finsupp.sum_apply
+#check Finset.sum_apply
+#check Finset.sum_ite_eq'
+#check Real.le_sqrt
+#check Real.sq_sqrt
+#check Finset.sum_range_sub
+#check Finset.sum_range_sub'
+#check Finset.sum_range_add_sum_Ico
+#check Finset.sum_Ico_eq_sub
+#check Finset.sum_image

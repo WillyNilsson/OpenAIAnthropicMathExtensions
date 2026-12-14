@@ -1,0 +1,156 @@
+Extensions.BellBlockConcentration.sum_split {ι : Type} [Fintype ι] (k : ℕ) (f : (Fin (k + 1) → ι) → ℝ) :
+  ∑ x, f x = ∑ a, ∑ x, f (Fin.cons a x)
+'Extensions.BellBlockConcentration.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.independentWeight_nonneg {ι : Type} [Fintype ι] (w : ι → ℝ) (k : ℕ)
+  (hw : ∀ (i : ι), 0 ≤ w i) (x : Fin k → ι) : 0 ≤ Extensions.BellBlockConcentration.independentWeight w k x
+'Extensions.BellBlockConcentration.independentWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.independentWeight_sum {ι : Type} [Fintype ι] (w : ι → ℝ) (k : ℕ) (mw : ∑ i, w i = 1) :
+  ∑ x, Extensions.BellBlockConcentration.independentWeight w k x = 1
+'Extensions.BellBlockConcentration.independentWeight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.independentWeight_cons {ι : Type} [Fintype ι] (w : ι → ℝ) (k : ℕ) (a : ι)
+  (x : Fin k → ι) :
+  Extensions.BellBlockConcentration.independentWeight w (k + 1) (Fin.cons a x) =
+    w a * Extensions.BellBlockConcentration.independentWeight w k x
+'Extensions.BellBlockConcentration.independentWeight_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.countSum_cons {ι : Type} (X : ι → ℝ) (k : ℕ) (a : ι) (x : Fin k → ι) :
+  Extensions.BellBlockConcentration.countSum X (k + 1) (Fin.cons a x) =
+    X a + Extensions.BellBlockConcentration.countSum X k x
+'Extensions.BellBlockConcentration.countSum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.mean_product_add {ι κ : Type} [Fintype ι] [Fintype κ] (u X : ι → ℝ) (v Y : κ → ℝ)
+  (mu : ∑ i, u i = 1) (mv : ∑ j, v j = 1) :
+  ∑ i, ∑ j, u i * v j * (X i + Y j) =
+    Extensions.BellBlockConcentration.mean u X + Extensions.BellBlockConcentration.mean v Y
+'Extensions.BellBlockConcentration.mean_product_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.centered_mean {ι : Type} [Fintype ι] (w X : ι → ℝ) (c : ℝ) (mw : ∑ i, w i = 1) :
+  ∑ i, w i * (X i - c) = Extensions.BellBlockConcentration.mean w X - c
+'Extensions.BellBlockConcentration.centered_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.mean_independent {ι : Type} [Fintype ι] (w X : ι → ℝ) (mw : ∑ i, w i = 1) (k : ℕ) :
+  Extensions.BellBlockConcentration.mean (Extensions.BellBlockConcentration.independentWeight w k)
+      (Extensions.BellBlockConcentration.countSum X k) =
+    ↑k * Extensions.BellBlockConcentration.mean w X
+'Extensions.BellBlockConcentration.mean_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.product_secondMoment {ι κ : Type} [Fintype ι] [Fintype κ] (u X : ι → ℝ) (v Y : κ → ℝ)
+  (c d : ℝ) (mu : ∑ i, u i = 1) (mv : ∑ j, v j = 1) (cu : Extensions.BellBlockConcentration.mean u X = c)
+  (cv : Extensions.BellBlockConcentration.mean v Y = d) :
+  ∑ i, ∑ j, u i * v j * (X i + Y j - (c + d)) ^ 2 =
+    Extensions.BellCountCoupling.secondMoment u X c + Extensions.BellCountCoupling.secondMoment v Y d
+'Extensions.BellBlockConcentration.product_secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.variance_independent {ι : Type} [Fintype ι] (w X : ι → ℝ) (mw : ∑ i, w i = 1)
+  (k : ℕ) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellBlockConcentration.independentWeight w k)
+      (Extensions.BellBlockConcentration.countSum X k) (↑k * Extensions.BellBlockConcentration.mean w X) =
+    ↑k * Extensions.BellCountCoupling.secondMoment w X (Extensions.BellBlockConcentration.mean w X)
+'Extensions.BellBlockConcentration.variance_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.secondMoment_at_mean {ι : Type} [Fintype ι] (w X : ι → ℝ) (mw : ∑ i, w i = 1) :
+  Extensions.BellCountCoupling.secondMoment w X (Extensions.BellBlockConcentration.mean w X) =
+    ∑ i, w i * X i ^ 2 - Extensions.BellBlockConcentration.mean w X ^ 2
+'Extensions.BellBlockConcentration.secondMoment_at_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.variance_le_quarter {ι : Type} [Fintype ι] (w X : ι → ℝ) (m : ℝ)
+  (hw : ∀ (i : ι), 0 ≤ w i) (mw : ∑ i, w i = 1) (hX : ∀ (i : ι), 0 ≤ X i ∧ X i ≤ m) :
+  Extensions.BellCountCoupling.secondMoment w X (Extensions.BellBlockConcentration.mean w X) ≤ m ^ 2 / 4
+'Extensions.BellBlockConcentration.variance_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.independent_variance_bound {ι : Type} [Fintype ι] (w X : ι → ℝ) (m : ℝ)
+  (hw : ∀ (i : ι), 0 ≤ w i) (mw : ∑ i, w i = 1) (hX : ∀ (i : ι), 0 ≤ X i ∧ X i ≤ m) (k : ℕ) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellBlockConcentration.independentWeight w k)
+      (Extensions.BellBlockConcentration.countSum X k) (↑k * Extensions.BellBlockConcentration.mean w X) ≤
+    ↑k * m ^ 2 / 4
+'Extensions.BellBlockConcentration.independent_variance_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellBlockConcentration.exists_good_atom (n : ℕ) (v : Fin (n + 1) → ℝ) (E : Fin (n + 1) → Prop)
+  [DecidablePred E] (hE : 1 / 2 ≤ ∑ j, if E j then v j else 0) : ∃ j, E j ∧ 1 / (2 * (↑n + 1)) ≤ v j
+'Extensions.BellBlockConcentration.exists_good_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.exists_center_atom (n : ℕ) (v : Fin (n + 1) → ℝ) (c d : ℝ)
+  (hv : ∀ (j : Fin (n + 1)), 0 ≤ v j) (mv : ∑ j, v j = 1) (hd : 0 < d)
+  (hvar : Extensions.BellCountCoupling.secondMoment v (fun j => ↑↑j) c ≤ d ^ 2 / 2) :
+  ∃ j, |↑↑j - c| < d ∧ 1 / (2 * (↑n + 1)) ≤ v j
+'Extensions.BellBlockConcentration.exists_center_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.plusCount_eq_countSum {k m : ℕ} (s : Extensions.BellWalsh.Word (k * m)) :
+  ↑(Extensions.BellFourierFilter.plusCount s) =
+    Extensions.BellBlockConcentration.countSum (fun t => ↑(Extensions.BellFourierFilter.plusCount t)) k
+      ((Extensions.BellBlockLaws.blockEquiv k m) s)
+'Extensions.BellBlockConcentration.plusCount_eq_countSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.repeatLaw_count_expectation {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (f : ℝ → ℝ) :
+  ∑ s, Extensions.BellBlockLaws.repeatLaw μ k s * f ↑(Extensions.BellFourierFilter.plusCount s) =
+    ∑ a,
+      Extensions.BellBlockConcentration.independentWeight μ k a *
+        f (Extensions.BellBlockConcentration.countSum (fun t => ↑(Extensions.BellFourierFilter.plusCount t)) k a)
+'Extensions.BellBlockConcentration.repeatLaw_count_expectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellBlockConcentration.mean_repeatLaw {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (mμ : ∑ s, μ s = 1) :
+  (Extensions.BellBlockConcentration.mean (Extensions.BellBlockLaws.repeatLaw μ k) fun s =>
+      ↑(Extensions.BellFourierFilter.plusCount s)) =
+    ↑k * Extensions.BellBlockConcentration.mean μ fun s => ↑(Extensions.BellFourierFilter.plusCount s)
+'Extensions.BellBlockConcentration.mean_repeatLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.variance_repeatLaw {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (mμ : ∑ s, μ s = 1) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellBlockLaws.repeatLaw μ k)
+      (fun s => ↑(Extensions.BellFourierFilter.plusCount s))
+      (↑k * Extensions.BellBlockConcentration.mean μ fun s => ↑(Extensions.BellFourierFilter.plusCount s)) =
+    ↑k *
+      Extensions.BellCountCoupling.secondMoment μ (fun s => ↑(Extensions.BellFourierFilter.plusCount s))
+        (Extensions.BellBlockConcentration.mean μ fun s => ↑(Extensions.BellFourierFilter.plusCount s))
+'Extensions.BellBlockConcentration.variance_repeatLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.repeatLaw_variance_bound {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (hμ : ∀ (s : Extensions.BellWalsh.Word m), 0 ≤ μ s) (mμ : ∑ s, μ s = 1) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellBlockLaws.repeatLaw μ k)
+      (fun s => ↑(Extensions.BellFourierFilter.plusCount s))
+      (↑k * Extensions.BellBlockConcentration.mean μ fun s => ↑(Extensions.BellFourierFilter.plusCount s)) ≤
+    ↑k * ↑m ^ 2 / 4
+'Extensions.BellBlockConcentration.repeatLaw_variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.repeatLaw_mean_of_mean {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ) (p : ℝ)
+  (mμ : ∑ s, μ s = 1) (hmean : ∑ s, μ s * ↑(Extensions.BellFourierFilter.plusCount s) = ↑m * p) :
+  ∑ s, Extensions.BellBlockLaws.repeatLaw μ k s * ↑(Extensions.BellFourierFilter.plusCount s) = ↑k * ↑m * p
+'Extensions.BellBlockConcentration.repeatLaw_mean_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.repeatLaw_variance_bound_of_mean {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (p : ℝ) (hμ : ∀ (s : Extensions.BellWalsh.Word m), 0 ≤ μ s) (mμ : ∑ s, μ s = 1)
+  (hmean : ∑ s, μ s * ↑(Extensions.BellFourierFilter.plusCount s) = ↑m * p) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellBlockLaws.repeatLaw μ k)
+      (fun s => ↑(Extensions.BellFourierFilter.plusCount s)) (↑k * ↑m * p) ≤
+    ↑k * ↑m ^ 2 / 4
+'Extensions.BellBlockConcentration.repeatLaw_variance_bound_of_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellBlockConcentration.plusMass_secondMoment {n : ℕ} (μ : Extensions.BellWalsh.Word n → ℝ) (c : ℝ) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellSymmetry.plusMass μ) (fun j => ↑↑j) c =
+    Extensions.BellCountCoupling.secondMoment μ (fun s => ↑(Extensions.BellFourierFilter.plusCount s)) c
+'Extensions.BellBlockConcentration.plusMass_secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.plusMass_repeatLaw_mean {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ) (p : ℝ)
+  (mμ : ∑ s, μ s = 1) (hmean : ∑ s, μ s * ↑(Extensions.BellFourierFilter.plusCount s) = ↑m * p) :
+  ∑ j, Extensions.BellSymmetry.plusMass (Extensions.BellBlockLaws.repeatLaw μ k) j * ↑↑j = ↑k * ↑m * p
+'Extensions.BellBlockConcentration.plusMass_repeatLaw_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellBlockConcentration.plusMass_repeatLaw_variance_bound {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ)
+  (k : ℕ) (p : ℝ) (hμ : ∀ (s : Extensions.BellWalsh.Word m), 0 ≤ μ s) (mμ : ∑ s, μ s = 1)
+  (hmean : ∑ s, μ s * ↑(Extensions.BellFourierFilter.plusCount s) = ↑m * p) :
+  Extensions.BellCountCoupling.secondMoment (Extensions.BellSymmetry.plusMass (Extensions.BellBlockLaws.repeatLaw μ k))
+      (fun j => ↑↑j) (↑k * ↑m * p) ≤
+    ↑k * ↑m ^ 2 / 4
+'Extensions.BellBlockConcentration.plusMass_repeatLaw_variance_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellBlockConcentration.exists_repeatLaw_center_atom_of_secondMoment {m : ℕ}
+  (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ) (c d : ℝ) (hμ : ∀ (s : Extensions.BellWalsh.Word m), 0 ≤ μ s)
+  (mμ : ∑ s, μ s = 1) (hd : 0 < d)
+  (hvar :
+    Extensions.BellCountCoupling.secondMoment (Extensions.BellBlockLaws.repeatLaw μ k)
+        (fun s => ↑(Extensions.BellFourierFilter.plusCount s)) c ≤
+      d ^ 2 / 2) :
+  ∃ j,
+    |↑↑j - c| < d ∧
+      1 / (2 * (↑(k * m) + 1)) ≤ Extensions.BellSymmetry.plusMass (Extensions.BellBlockLaws.repeatLaw μ k) j
+'Extensions.BellBlockConcentration.exists_repeatLaw_center_atom_of_secondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellBlockConcentration.exists_repeatLaw_center_atom {m : ℕ} (μ : Extensions.BellWalsh.Word m → ℝ) (k : ℕ)
+  (p d : ℝ) (hμ : ∀ (s : Extensions.BellWalsh.Word m), 0 ≤ μ s) (mμ : ∑ s, μ s = 1)
+  (hmean : ∑ s, μ s * ↑(Extensions.BellFourierFilter.plusCount s) = ↑m * p) (hd : 0 < d)
+  (hscale : ↑k * ↑m ^ 2 / 4 ≤ d ^ 2 / 2) :
+  ∃ j,
+    |↑↑j - ↑k * ↑m * p| < d ∧
+      1 / (2 * (↑(k * m) + 1)) ≤ Extensions.BellSymmetry.plusMass (Extensions.BellBlockLaws.repeatLaw μ k) j
+'Extensions.BellBlockConcentration.exists_repeatLaw_center_atom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,16 @@
+import Extensions.BellAsymptotic
+open Filter
+#check squeeze_zero'
+#check le_of_tendsto'
+#check ge_of_tendsto'
+#check le_of_tendsto_of_tendsto'
+#check Filter.Eventually
+#check Filter.Tendsto.const_nhds
+#check EReal.coe_le_coe_iff
+#check EReal.coe_add
+#check continuous_coe_real_ereal
+#check Real.log_nonneg
+#check le_of_forall_pos_le_add
+#check le_of_tendsto
+#check ge_of_tendsto
+#check Nat.le_of_dvd

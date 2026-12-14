@@ -1,0 +1,156 @@
+Extensions.BellTensorPower.bitLaw_nonneg {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (s : Bool) :
+  0 ≤ Extensions.BellTensorPower.bitLaw p s
+'Extensions.BellTensorPower.bitLaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.bitLaw_sum (p : ℝ) : ∑ s, Extensions.BellTensorPower.bitLaw p s = 1
+'Extensions.BellTensorPower.bitLaw_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.productLaw_nonneg {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (n : ℕ)
+  (s : Extensions.BellWalsh.Word n) : 0 ≤ Extensions.BellTensorPower.productLaw p n s
+'Extensions.BellTensorPower.productLaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.productLaw_sum (p : ℝ) (n : ℕ) : ∑ s, Extensions.BellTensorPower.productLaw p n s = 1
+'Extensions.BellTensorPower.productLaw_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.productLaw_exchangeable (p : ℝ) (n : ℕ) :
+  Extensions.BellSymmetry.exchangeable (Extensions.BellTensorPower.productLaw p n)
+'Extensions.BellTensorPower.productLaw_exchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.productLaw_weight (p : ℝ) (n : ℕ) (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellTensorPower.productLaw p n s =
+    p ^ (n - Extensions.BellSymmetry.hammingWeight s) * (1 - p) ^ Extensions.BellSymmetry.hammingWeight s
+'Extensions.BellTensorPower.productLaw_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.productLaw_transform (p : ℝ) (n : ℕ) (u : Extensions.BellWalsh.Word n) :
+  Extensions.BellWalsh.transform (Extensions.BellTensorPower.productLaw p n) u =
+    ∏ i, if u i = true then 2 * p - 1 else 1
+'Extensions.BellTensorPower.productLaw_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.productLaw_budget (p : ℝ) (n : ℕ) :
+  Extensions.BellWalsh.fourierBudget (Extensions.BellTensorPower.productLaw p n) = (1 + |2 * p - 1|) ^ n
+'Extensions.BellTensorPower.productLaw_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.productLaw_plusMass (p : ℝ) (n : ℕ) (j : Fin (n + 1)) :
+  Extensions.BellSymmetry.plusMass (Extensions.BellTensorPower.productLaw p n) j =
+    ↑(n.choose ↑j) * p ^ ↑j * (1 - p) ^ (n - ↑j)
+'Extensions.BellTensorPower.productLaw_plusMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.tensorPower_zero (p : ℝ) : Extensions.BellTensorPower.tensorPower p 0 = 1
+'Extensions.BellTensorPower.tensorPower_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.tensorPower_succ (p : ℝ) (n : ℕ) :
+  Extensions.BellTensorPower.tensorPower p (n + 1) =
+    ((Extensions.BellTensorPower.oneCopy p).kronecker (Extensions.BellTensorPower.tensorPower p n)).submatrix
+      ⇑(Extensions.BellTensorPower.splitCopy n) ⇑(Extensions.BellTensorPower.splitCopy n)
+'Extensions.BellTensorPower.tensorPower_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.bitBell_apply (s : Bool) (x y : Bool × Bool) :
+  Extensions.BellTensorPower.bitBell s x y =
+    if x.1 = x.2 ∧ y.1 = y.2 then
+      ↑(Extensions.BellWalsh.bitCharacter s x.1 * Extensions.BellWalsh.bitCharacter s y.1 / 2)
+    else 0
+'Extensions.BellTensorPower.bitBell_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.bitBell_nonneg (s : Bool) : 0 ≤ Extensions.BellTensorPower.bitBell s
+'Extensions.BellTensorPower.bitBell_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.bitBell_trace (s : Bool) : (Extensions.BellTensorPower.bitBell s).trace = 1
+'Extensions.BellTensorPower.bitBell_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.oneCopy_nonneg {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) : 0 ≤ Extensions.BellTensorPower.oneCopy p
+'Extensions.BellTensorPower.oneCopy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.oneCopy_trace (p : ℝ) : (Extensions.BellTensorPower.oneCopy p).trace = 1
+'Extensions.BellTensorPower.oneCopy_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.oneCopy_sum (p : ℝ) (x y : Bool × Bool) :
+  ∑ s, ↑(Extensions.BellTensorPower.bitLaw p s) * Extensions.BellTensorPower.bitBell s x y =
+    Extensions.BellTensorPower.oneCopy p x y
+'Extensions.BellTensorPower.oneCopy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.bellProjector_tensor (n : ℕ) (s : Extensions.BellWalsh.Word n)
+  (x y : Extensions.BellWalsh.Word n × Extensions.BellWalsh.Word n) :
+  Extensions.BellWalsh.bellProjector s x y = ∏ i, Extensions.BellTensorPower.bitBell (s i) (x.1 i, x.2 i) (y.1 i, y.2 i)
+'Extensions.BellTensorPower.bellProjector_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.groupedTensor_eq_mixture (p : ℝ) (n : ℕ) :
+  Extensions.BellTensorPower.groupedTensor p n =
+    Extensions.BellWalsh.mixture (Extensions.BellTensorPower.productLaw p n)
+'Extensions.BellTensorPower.groupedTensor_eq_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.groupedTensor_nonneg {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (n : ℕ) :
+  0 ≤ Extensions.BellTensorPower.groupedTensor p n
+'Extensions.BellTensorPower.groupedTensor_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.groupedTensor_rt (p : ℝ) (n : ℕ) :
+  Extensions.Third.rt (Extensions.BellTensorPower.groupedTensor p n) = 1
+'Extensions.BellTensorPower.groupedTensor_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.tensor_operational_error_iff (n : ℕ) (hn : 0 < n) (M : ℕ) (hM : 1 ≤ M) (p : ℝ) (hp : 0 ≤ p)
+  (hp1 : p ≤ 1) (eps : ℝ) :
+  (∃ F,
+      Extensions.BellChannelRepresentation.CompletelyPositive F ∧
+        (∀ (rho : Extensions.BellCompletion.Mat (Fin M × Fin M)), Matrix.trace (F rho) = Matrix.trace rho) ∧
+          Extensions.BellChannelRepresentation.CompletelyPositive
+              (Extensions.BellChannelRepresentation.transposeConjugate F) ∧
+            Extensions.BellTraceNorm.traceDistance (Extensions.BellTensorPower.groupedTensor p n)
+                (F Extensions.BellChannelInput.bell) ≤
+              eps) ↔
+    ∃ q,
+      Extensions.BellProgramCompactness.feasible (↑M) q ∧
+        Extensions.BellProgramCompactness.error (Extensions.BellTensorPower.productLaw p n) q ≤ eps
+'Extensions.BellTensorPower.tensor_operational_error_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.tensor_operational_optimum (n : ℕ) (hn : 0 < n) (M : ℕ) (hM : 1 ≤ M) (p : ℝ) (hp : 0 ≤ p)
+  (hp1 : p ≤ 1) :
+  ∃ q F,
+    Extensions.BellProgramCompactness.feasible (↑M) q ∧
+      Extensions.BellChannelRepresentation.CompletelyPositive F ∧
+        (∀ (rho : Extensions.BellCompletion.Mat (Fin M × Fin M)), Matrix.trace (F rho) = Matrix.trace rho) ∧
+          Extensions.BellChannelRepresentation.CompletelyPositive
+              (Extensions.BellChannelRepresentation.transposeConjugate F) ∧
+            Extensions.BellTraceNorm.traceDistance (Extensions.BellTensorPower.groupedTensor p n)
+                  (F Extensions.BellChannelInput.bell) =
+                Extensions.BellProgramCompactness.error (Extensions.BellTensorPower.productLaw p n) q ∧
+              (∀ (r : Extensions.BellWalsh.Word n → ℝ),
+                  Extensions.BellProgramCompactness.feasible (↑M) r →
+                    Extensions.BellProgramCompactness.error (Extensions.BellTensorPower.productLaw p n) q ≤
+                      Extensions.BellProgramCompactness.error (Extensions.BellTensorPower.productLaw p n) r) ∧
+                ∀
+                  (G :
+                    Extensions.BellCompletion.Mat (Fin M × Fin M) →ₗ[ℂ]
+                      Extensions.BellCompletion.Mat (Extensions.BellWalsh.Word n × Extensions.BellWalsh.Word n)),
+                  Extensions.BellChannelRepresentation.CompletelyPositive G →
+                    (∀ (rho : Extensions.BellCompletion.Mat (Fin M × Fin M)), Matrix.trace (G rho) = Matrix.trace rho) →
+                      Extensions.BellChannelRepresentation.CompletelyPositive
+                          (Extensions.BellChannelRepresentation.transposeConjugate G) →
+                        Extensions.BellProgramCompactness.error (Extensions.BellTensorPower.productLaw p n) q ≤
+                          Extensions.BellTraceNorm.traceDistance (Extensions.BellTensorPower.groupedTensor p n)
+                            (G Extensions.BellChannelInput.bell)
+'Extensions.BellTensorPower.tensor_operational_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.tensor_operational_zero_error_iff (n : ℕ) (hn : 0 < n) (M : ℕ) (hM : 1 ≤ M) (p : ℝ)
+  (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  (∃ F,
+      Extensions.BellChannelRepresentation.CompletelyPositive F ∧
+        (∀ (rho : Extensions.BellCompletion.Mat (Fin M × Fin M)), Matrix.trace (F rho) = Matrix.trace rho) ∧
+          Extensions.BellChannelRepresentation.CompletelyPositive
+              (Extensions.BellChannelRepresentation.transposeConjugate F) ∧
+            Extensions.BellTraceNorm.traceDistance (Extensions.BellTensorPower.groupedTensor p n)
+                (F Extensions.BellChannelInput.bell) =
+              0) ↔
+    (1 + |2 * p - 1|) ^ n ≤ ↑M
+'Extensions.BellTensorPower.tensor_operational_zero_error_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellTensorPower.coherence_operational_zero_error_iff (n : ℕ) (hn : 0 < n) (M : ℕ) (hM : 1 ≤ M) (c : ℝ)
+  (hc : 0 ≤ c) (hc1 : c ≤ 1) :
+  (∃ F,
+      Extensions.BellChannelRepresentation.CompletelyPositive F ∧
+        (∀ (rho : Extensions.BellCompletion.Mat (Fin M × Fin M)), Matrix.trace (F rho) = Matrix.trace rho) ∧
+          Extensions.BellChannelRepresentation.CompletelyPositive
+              (Extensions.BellChannelRepresentation.transposeConjugate F) ∧
+            Extensions.BellTraceNorm.traceDistance (Extensions.BellTensorPower.groupedTensor ((1 + c) / 2) n)
+                (F Extensions.BellChannelInput.bell) =
+              0) ↔
+    (1 + c) ^ n ≤ ↑M
+'Extensions.BellTensorPower.coherence_operational_zero_error_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellTensorPower.plusMass_productLaw (p : ℝ) (n : ℕ) :
+  Extensions.BellSymmetry.plusMass (Extensions.BellTensorPower.productLaw p n) =
+    Extensions.BellTensorPower.binomialMass p n
+'Extensions.BellTensorPower.plusMass_productLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellTensorPower.tensor_operational_count_error_iff (n : ℕ) (hn : 0 < n) (M : ℕ) (hM : 1 ≤ M) (p : ℝ)
+  (hp : 0 ≤ p) (hp1 : p ≤ 1) (eps : ℝ) :
+  (∃ F,
+      Extensions.BellChannelRepresentation.CompletelyPositive F ∧
+        (∀ (rho : Extensions.BellCompletion.Mat (Fin M × Fin M)), Matrix.trace (F rho) = Matrix.trace rho) ∧
+          Extensions.BellChannelRepresentation.CompletelyPositive
+              (Extensions.BellChannelRepresentation.transposeConjugate F) ∧
+            Extensions.BellTraceNorm.traceDistance (Extensions.BellTensorPower.groupedTensor p n)
+                (F Extensions.BellChannelInput.bell) ≤
+              eps) ↔
+    ∃ m,
+      Extensions.BellSymmetry.countFeasible (↑M) m ∧
+        Extensions.BellSymmetry.shellError (Extensions.BellTensorPower.binomialMass p n) m ≤ eps
+'Extensions.BellTensorPower.tensor_operational_count_error_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,247 @@
+Extensions.BellFourierFilter.complexTransform_realLift {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ)
+  (u : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.complexTransform (Extensions.BellFourierFilter.realLift q) u =
+    ↑(Extensions.BellWalsh.transform q u)
+'Extensions.BellFourierFilter.complexTransform_realLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_realLift {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) :
+  Extensions.BellFourierFilter.complexBudget (Extensions.BellFourierFilter.realLift q) =
+    Extensions.BellWalsh.fourierBudget q
+'Extensions.BellFourierFilter.complexBudget_realLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_nonneg {n : ℕ} (q : Extensions.BellWalsh.Word n → ℂ) :
+  0 ≤ Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexTransform_add {n : ℕ} (q r : Extensions.BellWalsh.Word n → ℂ)
+  (u : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.complexTransform (fun s => q s + r s) u =
+    Extensions.BellFourierFilter.complexTransform q u + Extensions.BellFourierFilter.complexTransform r u
+'Extensions.BellFourierFilter.complexTransform_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexTransform_mul_const {n : ℕ} (c : ℂ) (q : Extensions.BellWalsh.Word n → ℂ)
+  (u : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.complexTransform (fun s => c * q s) u =
+    c * Extensions.BellFourierFilter.complexTransform q u
+'Extensions.BellFourierFilter.complexTransform_mul_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_add_le {n : ℕ} (q r : Extensions.BellWalsh.Word n → ℂ) :
+  (Extensions.BellFourierFilter.complexBudget fun s => q s + r s) ≤
+    Extensions.BellFourierFilter.complexBudget q + Extensions.BellFourierFilter.complexBudget r
+'Extensions.BellFourierFilter.complexBudget_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_mul_const {n : ℕ} (c : ℂ) (q : Extensions.BellWalsh.Word n → ℂ) :
+  (Extensions.BellFourierFilter.complexBudget fun s => c * q s) = ‖c‖ * Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_mul_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexTransform_sum.{u_1} {n : ℕ} {α : Type u_1} (S : Finset α)
+  (q : α → Extensions.BellWalsh.Word n → ℂ) (u : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.complexTransform (fun s => ∑ a ∈ S, q a s) u =
+    ∑ a ∈ S, Extensions.BellFourierFilter.complexTransform (q a) u
+'Extensions.BellFourierFilter.complexTransform_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_sum_le.{u_1} {n : ℕ} {α : Type u_1} (S : Finset α)
+  (q : α → Extensions.BellWalsh.Word n → ℂ) :
+  (Extensions.BellFourierFilter.complexBudget fun s => ∑ a ∈ S, q a s) ≤
+    ∑ a ∈ S, Extensions.BellFourierFilter.complexBudget (q a)
+'Extensions.BellFourierFilter.complexBudget_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexTransform_character_mul {n : ℕ} (v : Extensions.BellWalsh.Word n)
+  (q : Extensions.BellWalsh.Word n → ℂ) (u : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.complexTransform (fun s => ↑(Extensions.BellWalsh.character s v) * q s) u =
+    Extensions.BellFourierFilter.complexTransform q (Extensions.BellWalsh.xor v u)
+'Extensions.BellFourierFilter.complexTransform_character_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_character_mul {n : ℕ} (v : Extensions.BellWalsh.Word n)
+  (q : Extensions.BellWalsh.Word n → ℂ) :
+  (Extensions.BellFourierFilter.complexBudget fun s => ↑(Extensions.BellWalsh.character s v) * q s) =
+    Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_character_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_affine_character_le {n : ℕ} (a b : ℂ) (v : Extensions.BellWalsh.Word n)
+  (q : Extensions.BellWalsh.Word n → ℂ) :
+  (Extensions.BellFourierFilter.complexBudget fun s => (a + b * ↑(Extensions.BellWalsh.character s v)) * q s) ≤
+    (‖a‖ + ‖b‖) * Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_affine_character_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFourierFilter.complexBudget_affine_product_le.{u_1} {n : ℕ} {α : Type u_1} (S : Finset α) (a b : α → ℂ)
+  (v : α → Extensions.BellWalsh.Word n) (q : Extensions.BellWalsh.Word n → ℂ) :
+  (Extensions.BellFourierFilter.complexBudget fun s =>
+      (∏ i ∈ S, (a i + b i * ↑(Extensions.BellWalsh.character s (v i)))) * q s) ≤
+    (∏ i ∈ S, (‖a i‖ + ‖b i‖)) * Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_affine_product_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFourierFilter.character_singleBit {n : ℕ} (s : Extensions.BellWalsh.Word n) (i : Fin n) :
+  Extensions.BellWalsh.character s (Extensions.BellFourierFilter.singleBit i) =
+    Extensions.BellWalsh.bitCharacter (s i) true
+'Extensions.BellFourierFilter.character_singleBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.expPhase_zero : Extensions.BellFourierFilter.expPhase 0 = 1
+'Extensions.BellFourierFilter.expPhase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.expPhase_add (x y : ℝ) :
+  Extensions.BellFourierFilter.expPhase (x + y) =
+    Extensions.BellFourierFilter.expPhase x * Extensions.BellFourierFilter.expPhase y
+'Extensions.BellFourierFilter.expPhase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.norm_expPhase (t : ℝ) : ‖Extensions.BellFourierFilter.expPhase t‖ = 1
+'Extensions.BellFourierFilter.norm_expPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.bitPhase_exp (θ : ℝ) (b : Bool) :
+  Extensions.BellFourierFilter.bitPhase θ b = Extensions.BellFourierFilter.expPhase (θ * ↑(if b = true then 0 else 1))
+'Extensions.BellFourierFilter.bitPhase_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.countPhase_eq_prod {n : ℕ} (θ : ℝ) (s : Extensions.BellWalsh.Word n) :
+  Extensions.BellFourierFilter.expPhase (θ * ↑(Extensions.BellFourierFilter.plusCount s)) =
+    ∏ i, Extensions.BellFourierFilter.bitPhase θ (s i)
+'Extensions.BellFourierFilter.countPhase_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.bitPhase_affine (θ : ℝ) (b : Bool) :
+  Extensions.BellFourierFilter.bitPhase θ b =
+    Extensions.BellFourierFilter.phaseA θ +
+      Extensions.BellFourierFilter.phaseB θ * ↑(Extensions.BellWalsh.bitCharacter b true)
+'Extensions.BellFourierFilter.bitPhase_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.norm_phaseA (θ : ℝ) : ‖Extensions.BellFourierFilter.phaseA θ‖ = |Real.cos (θ / 2)|
+'Extensions.BellFourierFilter.norm_phaseA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.norm_phaseB (θ : ℝ) : ‖Extensions.BellFourierFilter.phaseB θ‖ = |Real.sin (θ / 2)|
+'Extensions.BellFourierFilter.norm_phaseB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_modulate_le {n : ℕ} (θ : ℝ) (q : Extensions.BellWalsh.Word n → ℂ) :
+  Extensions.BellFourierFilter.complexBudget (Extensions.BellFourierFilter.modulate θ q) ≤
+    (|Real.cos (θ / 2)| + |Real.sin (θ / 2)|) ^ n * Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_modulate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.trig_cost_le_exp (θ : ℝ) : |Real.cos (θ / 2)| + |Real.sin (θ / 2)| ≤ Real.exp (|θ| / 2)
+'Extensions.BellFourierFilter.trig_cost_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_modulate_exp_le {n : ℕ} (θ : ℝ) (q : Extensions.BellWalsh.Word n → ℂ) :
+  Extensions.BellFourierFilter.complexBudget (Extensions.BellFourierFilter.modulate θ q) ≤
+    Real.exp (↑n * |θ| / 2) * Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_modulate_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFourierFilter.complexBudget_finite_modulations_le.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] (c : α → ℂ)
+  (θ : α → ℝ) (q : Extensions.BellWalsh.Word n → ℂ) :
+  (Extensions.BellFourierFilter.complexBudget fun s =>
+      (∑ a, c a * Extensions.BellFourierFilter.expPhase (θ a * ↑(Extensions.BellFourierFilter.plusCount s))) * q s) ≤
+    (∑ a, ‖c a‖ * Real.exp (↑n * |θ a| / 2)) * Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_finite_modulations_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFourierFilter.complexBudget_bounded_frequencies_le.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] (c : α → ℂ)
+  (θ : α → ℝ) (q : Extensions.BellWalsh.Word n → ℂ) (C Ω : ℝ) (hc : ∑ a, ‖c a‖ ≤ C) (hθ : ∀ (a : α), |θ a| ≤ Ω) :
+  (Extensions.BellFourierFilter.complexBudget fun s =>
+      (∑ a, c a * Extensions.BellFourierFilter.expPhase (θ a * ↑(Extensions.BellFourierFilter.plusCount s))) * q s) ≤
+    C * Real.exp (↑n * Ω / 2) * Extensions.BellFourierFilter.complexBudget q
+'Extensions.BellFourierFilter.complexBudget_bounded_frequencies_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFourierFilter.fourierBudget_div_pos {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) {Z : ℝ} (hZ : 0 < Z) :
+  (Extensions.BellWalsh.fourierBudget fun s => q s / Z) = Extensions.BellWalsh.fourierBudget q / Z
+'Extensions.BellFourierFilter.fourierBudget_div_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.expPhase_sum.{u_1} {α : Type u_1} (S : Finset α) (f : α → ℝ) :
+  Extensions.BellFourierFilter.expPhase (∑ a ∈ S, f a) = ∏ a ∈ S, Extensions.BellFourierFilter.expPhase (f a)
+'Extensions.BellFilterConstruction.expPhase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.expPhase_nat_mul (k : ℕ) (x : ℝ) :
+  Extensions.BellFourierFilter.expPhase (↑k * x) = Extensions.BellFourierFilter.expPhase x ^ k
+'Extensions.BellFilterConstruction.expPhase_nat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.conj_expPhase (x : ℝ) :
+  (starRingEnd ℂ) (Extensions.BellFourierFilter.expPhase x) = Extensions.BellFourierFilter.expPhase (-x)
+'Extensions.BellFilterConstruction.conj_expPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.dirichletMean_zero {q : ℕ} (hq : 0 < q) :
+  Extensions.BellFilterConstruction.dirichletMean q 0 = 1
+'Extensions.BellFilterConstruction.dirichletMean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.norm_dirichletMean_le_one (q : ℕ) (x : ℝ) :
+  ‖Extensions.BellFilterConstruction.dirichletMean q x‖ ≤ 1
+'Extensions.BellFilterConstruction.norm_dirichletMean_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.conj_dirichletMean (q : ℕ) (x : ℝ) :
+  (starRingEnd ℂ) (Extensions.BellFilterConstruction.dirichletMean q x) =
+    Extensions.BellFilterConstruction.dirichletMean q (-x)
+'Extensions.BellFilterConstruction.conj_dirichletMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.countFilter_nonneg (q r : ℕ) (θ j₀ j : ℝ) :
+  0 ≤ Extensions.BellFilterConstruction.countFilter q r θ j₀ j
+'Extensions.BellFilterConstruction.countFilter_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.countFilter_le_one (q r : ℕ) (θ j₀ j : ℝ) :
+  Extensions.BellFilterConstruction.countFilter q r θ j₀ j ≤ 1
+'Extensions.BellFilterConstruction.countFilter_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.countFilter_center {q : ℕ} (hq : 0 < q) (r : ℕ) (θ j₀ : ℝ) :
+  Extensions.BellFilterConstruction.countFilter q r θ j₀ j₀ = 1
+'Extensions.BellFilterConstruction.countFilter_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.sampleSum_nonneg {q r : ℕ} (a : Extensions.BellFilterConstruction.Sample q r) :
+  0 ≤ Extensions.BellFilterConstruction.sampleSum a
+'Extensions.BellFilterConstruction.sampleSum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.sampleSum_le {q r : ℕ} (a : Extensions.BellFilterConstruction.Sample q r) :
+  Extensions.BellFilterConstruction.sampleSum a ≤ ↑r * ↑(q - 1)
+'Extensions.BellFilterConstruction.sampleSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.abs_sampleSum_sub_le {q r : ℕ} (a b : Extensions.BellFilterConstruction.Sample q r) :
+  |Extensions.BellFilterConstruction.sampleSum a - Extensions.BellFilterConstruction.sampleSum b| ≤ ↑r * ↑(q - 1)
+'Extensions.BellFilterConstruction.abs_sampleSum_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.sum_phase_pow (q r : ℕ) (x : ℝ) :
+  (∑ k, Extensions.BellFourierFilter.expPhase (↑↑k * x)) ^ r =
+    ∑ a, Extensions.BellFourierFilter.expPhase (Extensions.BellFilterConstruction.sampleSum a * x)
+'Extensions.BellFilterConstruction.sum_phase_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.dirichletMean_pow (q r : ℕ) (x : ℝ) :
+  Extensions.BellFilterConstruction.dirichletMean q x ^ r =
+    (↑q)⁻¹ ^ r * ∑ a, Extensions.BellFourierFilter.expPhase (Extensions.BellFilterConstruction.sampleSum a * x)
+'Extensions.BellFilterConstruction.dirichletMean_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.ofReal_norm_even_pow (z : ℂ) (r : ℕ) :
+  ↑(‖z‖ ^ (2 * r)) = z ^ r * (starRingEnd ℂ) z ^ r
+'Extensions.BellFilterConstruction.ofReal_norm_even_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.countFilter_expansion (q r : ℕ) (θ j₀ j : ℝ) :
+  ↑(Extensions.BellFilterConstruction.countFilter q r θ j₀ j) =
+    ∑ ab,
+      Extensions.BellFilterConstruction.filterCoefficient q r θ j₀ ab *
+        Extensions.BellFourierFilter.expPhase (Extensions.BellFilterConstruction.filterFrequency θ ab * j)
+'Extensions.BellFilterConstruction.countFilter_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.abs_filterFrequency_le {q r : ℕ} (θ : ℝ)
+  (ab : Extensions.BellFilterConstruction.Sample q r × Extensions.BellFilterConstruction.Sample q r) :
+  |Extensions.BellFilterConstruction.filterFrequency θ ab| ≤ |θ| * ↑r * ↑(q - 1)
+'Extensions.BellFilterConstruction.abs_filterFrequency_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.norm_filterCoefficient (q r : ℕ) (θ j₀ : ℝ)
+  (ab : Extensions.BellFilterConstruction.Sample q r × Extensions.BellFilterConstruction.Sample q r) :
+  ‖Extensions.BellFilterConstruction.filterCoefficient q r θ j₀ ab‖ = (↑q)⁻¹ ^ (2 * r)
+'Extensions.BellFilterConstruction.norm_filterCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.sum_norm_filterCoefficient {q : ℕ} (hq : 0 < q) (r : ℕ) (θ j₀ : ℝ) :
+  ∑ ab, ‖Extensions.BellFilterConstruction.filterCoefficient q r θ j₀ ab‖ = 1
+'Extensions.BellFilterConstruction.sum_norm_filterCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFilterConstruction.fourierBudget_filter_mul_le {n q : ℕ} (hq : 0 < q) (r : ℕ) (θ j₀ : ℝ)
+  (μ : Extensions.BellWalsh.Word n → ℝ) :
+  (Extensions.BellWalsh.fourierBudget fun s =>
+      Extensions.BellFilterConstruction.countFilter q r θ j₀ ↑(Extensions.BellFourierFilter.plusCount s) * μ s) ≤
+    Real.exp (↑n * (|θ| * ↑r * ↑(q - 1)) / 2) * Extensions.BellWalsh.fourierBudget μ
+'Extensions.BellFilterConstruction.fourierBudget_filter_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFilterConstruction.fourierBudget_normalized_filter_le {n q : ℕ} (hq : 0 < q) (r : ℕ) (θ j₀ : ℝ)
+  (μ : Extensions.BellWalsh.Word n → ℝ) {Z : ℝ} (hZ : 0 < Z) :
+  (Extensions.BellWalsh.fourierBudget fun s =>
+      Extensions.BellFilterConstruction.countFilter q r θ j₀ ↑(Extensions.BellFourierFilter.plusCount s) * μ s / Z) ≤
+    Real.exp (↑n * (|θ| * ↑r * ↑(q - 1)) / 2) * Extensions.BellWalsh.fourierBudget μ / Z
+'Extensions.BellFilterConstruction.fourierBudget_normalized_filter_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFilterConstruction.fourierBudget_filter_pi_le {n q : ℕ} (hq : 0 < q) (r : ℕ) (N j₀ : ℝ) (hN : 0 < N)
+  (hn : ↑n ≤ N) (μ : Extensions.BellWalsh.Word n → ℝ) :
+  (Extensions.BellWalsh.fourierBudget fun s =>
+      Extensions.BellFilterConstruction.countFilter q r (Real.pi / N) j₀ ↑(Extensions.BellFourierFilter.plusCount s) *
+        μ s) ≤
+    Real.exp (Real.pi * ↑r * ↑q / 2) * Extensions.BellWalsh.fourierBudget μ
+'Extensions.BellFilterConstruction.fourierBudget_filter_pi_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFilterConstruction.fourierBudget_normalized_filter_pi_le {n q : ℕ} (hq : 0 < q) (r : ℕ) (N j₀ : ℝ)
+  (hN : 0 < N) (hn : ↑n ≤ N) (μ : Extensions.BellWalsh.Word n → ℝ) {Z : ℝ} (hZ : 0 < Z) :
+  (Extensions.BellWalsh.fourierBudget fun s =>
+      Extensions.BellFilterConstruction.countFilter q r (Real.pi / N) j₀ ↑(Extensions.BellFourierFilter.plusCount s) *
+          μ s /
+        Z) ≤
+    Real.exp (Real.pi * ↑r * ↑q / 2) * Extensions.BellWalsh.fourierBudget μ / Z
+'Extensions.BellFilterConstruction.fourierBudget_normalized_filter_pi_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Extensions.BellFilterConstruction.norm_expPhase_sub_one (x : ℝ) :
+  ‖Extensions.BellFourierFilter.expPhase x - 1‖ = 2 * |Real.sin (x / 2)|
+'Extensions.BellFilterConstruction.norm_expPhase_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.phase_denominator_lower (x : ℝ) (hx : |x| ≤ Real.pi) :
+  2 * |x| / Real.pi ≤ ‖Extensions.BellFourierFilter.expPhase x - 1‖
+'Extensions.BellFilterConstruction.phase_denominator_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.phase_geometric_sum (q : ℕ) (x : ℝ) :
+  (∑ k, Extensions.BellFourierFilter.expPhase (↑↑k * x)) * (Extensions.BellFourierFilter.expPhase x - 1) =
+    Extensions.BellFourierFilter.expPhase (↑q * x) - 1
+'Extensions.BellFilterConstruction.phase_geometric_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.norm_phase_sum_le (q : ℕ) (x : ℝ) (hx : 0 < |x|) (hπ : |x| ≤ Real.pi) :
+  ‖∑ k, Extensions.BellFourierFilter.expPhase (↑↑k * x)‖ ≤ Real.pi / |x|
+'Extensions.BellFilterConstruction.norm_phase_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.norm_dirichletMean_tail {q : ℕ} (hq : 0 < q) (x : ℝ) (hx : 0 < |x|)
+  (hπ : |x| ≤ Real.pi) : ‖Extensions.BellFilterConstruction.dirichletMean q x‖ ≤ Real.pi / (↑q * |x|)
+'Extensions.BellFilterConstruction.norm_dirichletMean_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.countFilter_tail {q : ℕ} (hq : 0 < q) (r : ℕ) (N j₀ j : ℝ) (hN : 0 < N)
+  (hd : 0 < |j - j₀|) (hdN : |j - j₀| ≤ N) :
+  Extensions.BellFilterConstruction.countFilter q r (Real.pi / N) j₀ j ≤ (N / (↑q * |j - j₀|)) ^ (2 * r)
+'Extensions.BellFilterConstruction.countFilter_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extensions.BellFilterConstruction.countFilter_window_tail {q : ℕ} (hq : 0 < q) (r : ℕ) (N W j₀ j : ℝ) (hN : 0 < N)
+  (hW : 0 < W) (hWd : W ≤ |j - j₀|) (hdN : |j - j₀| ≤ N) :
+  Extensions.BellFilterConstruction.countFilter q r (Real.pi / N) j₀ j ≤ (N / (↑q * W)) ^ (2 * r)
+'Extensions.BellFilterConstruction.countFilter_window_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "proof_source": "02ce4fcf8c394fa73c7caa250ad9c7529eb0437f",
+  "handoff_head": "3127d504abc02b52dba5cd654d51ef3941842b35",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "declarations": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFormationOptimum",
+      "name": "Extensions.BellFormationOptimum.operational_finite_optimum",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (M : ℕ),\n      1 ≤ M →\n        ∀ (p : Extensions.BellWalsh.Word n → ℝ),\n          (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ p s) →\n            ∑ s, p s = 1 →\n              ∃ q F,\n                Extensions.BellProgramCompactness.feasible (↑M) q ∧\n                  Extensions.BellChannelRepresentation.CompletelyPositive F ∧\n                    (∀ (rho : Extensions.BellTraceNorm.Mat (Fin M × Fin M)),\n                        Matrix.trace (F rho) = Matrix.trace rho) ∧\n                      Extensions.BellChannelRepresentation.CompletelyPositive\n                          (Extensions.BellChannelRepresentation.transposeConjugate F) ∧\n                        Extensions.BellTraceNorm.traceDistance (Extensions.BellWalsh.mixture p)\n                              (F Extensions.BellChannelInput.bell) =\n                            Extensions.BellProgramCompactness.error p q ∧\n                          (∀ (r : Extensions.BellWalsh.Word n → ℝ),\n                              Extensions.BellProgramCompactness.feasible (↑M) r →\n                                Extensions.BellProgramCompactness.error p q ≤\n                                  Extensions.BellProgramCompactness.error p r) ∧\n                            ∀\n                              (G :\n                                Extensions.BellTraceNorm.Mat (Fin M × Fin M) →ₗ[ℂ]\n                                  Extensions.BellTraceNorm.Mat\n                                    (Extensions.BellWalsh.Word n × Extensions.BellWalsh.Word n)),\n                              Extensions.BellChannelRepresentation.CompletelyPositive G →\n                                (∀ (rho : Extensions.BellTraceNorm.Mat (Fin M × Fin M)),\n                                    Matrix.trace (G rho) = Matrix.trace rho) →\n                                  Extensions.BellChannelRepresentation.CompletelyPositive\n                                      (Extensions.BellChannelRepresentation.transposeConjugate G) →\n                                    Extensions.BellProgramCompactness.error p q ≤\n                                      Extensions.BellTraceNorm.traceDistance\n                                        (Extensions.BellWalsh.mixture p)\n                                        (G Extensions.BellChannelInput.bell)",
+      "source_path": "Extensions/BellFormationOptimum.lean",
+      "source_sha256": "0e4f366651907ccdedd38d5879c255b7255bb144dc953ed393aac8dd84babfd1",
+      "source_git_blob": "9e0a14eb5b3f7c44d4de13871978133bb92efe84",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/BellFormationOptimum.lean",
+      "direct_imports": [
+        "Extensions.BellTraceNorm",
+        "Extensions.BellChannelNegativity",
+        "Extensions.BellWalshChannel",
+        "Extensions.BellSwapWitness",
+        "Extensions.BellProgramCompactness",
+        "Extensions.BellChannelRepresentation"
+      ],
+      "compiled_statement_sha256": "970a2b7a0161601414f675fa3ea0229ea75309a5d058ad13e76c2b822bd73a47"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFormationOptimum",
+      "name": "Extensions.BellFormationOptimum.operational_finite_error_iff",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (M : ℕ),\n      1 ≤ M →\n        ∀ (p : Extensions.BellWalsh.Word n → ℝ),\n          (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ p s) →\n            ∑ s, p s = 1 →\n              ∀ (eps : ℝ),\n                (∃ F,\n                    Extensions.BellChannelRepresentation.CompletelyPositive F ∧\n                      (∀ (rho : Extensions.BellTraceNorm.Mat (Fin M × Fin M)),\n                          Matrix.trace (F rho) = Matrix.trace rho) ∧\n                        Extensions.BellChannelRepresentation.CompletelyPositive\n                            (Extensions.BellChannelRepresentation.transposeConjugate F) ∧\n                          Extensions.BellTraceNorm.traceDistance (Extensions.BellWalsh.mixture p)\n                              (F Extensions.BellChannelInput.bell) ≤\n                            eps) ↔\n                  ∃ q,\n                    Extensions.BellProgramCompactness.feasible (↑M) q ∧\n                      Extensions.BellProgramCompactness.error p q ≤ eps",
+      "source_path": "Extensions/BellFormationOptimum.lean",
+      "source_sha256": "0e4f366651907ccdedd38d5879c255b7255bb144dc953ed393aac8dd84babfd1",
+      "source_git_blob": "9e0a14eb5b3f7c44d4de13871978133bb92efe84",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/BellFormationOptimum.lean",
+      "direct_imports": [
+        "Extensions.BellTraceNorm",
+        "Extensions.BellChannelNegativity",
+        "Extensions.BellWalshChannel",
+        "Extensions.BellSwapWitness",
+        "Extensions.BellProgramCompactness",
+        "Extensions.BellChannelRepresentation"
+      ],
+      "compiled_statement_sha256": "cdbe8eb48ba3e4430560ec6f77bb0b4a1c91398ed64088d7e1b5faf35780c6a2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFormationOptimum",
+      "name": "Extensions.BellFormationOptimum.operational_zero_error_iff",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (M : ℕ),\n      1 ≤ M →\n        ∀ (p : Extensions.BellWalsh.Word n → ℝ),\n          (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ p s) →\n            ∑ s, p s = 1 →\n              ((∃ F,\n                  Extensions.BellChannelRepresentation.CompletelyPositive F ∧\n                    (∀ (rho : Extensions.BellTraceNorm.Mat (Fin M × Fin M)),\n                        Matrix.trace (F rho) = Matrix.trace rho) ∧\n                      Extensions.BellChannelRepresentation.CompletelyPositive\n                          (Extensions.BellChannelRepresentation.transposeConjugate F) ∧\n                        Extensions.BellTraceNorm.traceDistance (Extensions.BellWalsh.mixture p)\n                            (F Extensions.BellChannelInput.bell) =\n                          0) ↔\n                Extensions.BellWalsh.fourierBudget p ≤ ↑M)",
+      "source_path": "Extensions/BellFormationOptimum.lean",
+      "source_sha256": "0e4f366651907ccdedd38d5879c255b7255bb144dc953ed393aac8dd84babfd1",
+      "source_git_blob": "9e0a14eb5b3f7c44d4de13871978133bb92efe84",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/BellFormationOptimum.lean",
+      "direct_imports": [
+        "Extensions.BellTraceNorm",
+        "Extensions.BellChannelNegativity",
+        "Extensions.BellWalshChannel",
+        "Extensions.BellSwapWitness",
+        "Extensions.BellProgramCompactness",
+        "Extensions.BellChannelRepresentation"
+      ],
+      "compiled_statement_sha256": "7db72aa54c6794be1e3c18b20949e61077118a271716ed9bdcd37241e3eeded6"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFormationOptimum",
+      "name": "Extensions.BellFormationOptimum.channel_traceDistance_contracts",
+      "statement": "∀ {K I : Type} [inst : Fintype K] [inst_1 : DecidableEq K] [inst_2 : Fintype I]\n  [inst_3 : DecidableEq I] (L : Extensions.BellPPTChannel.PPTChannel)\n  (rho sigma : Extensions.BellTraceNorm.Mat (K × K)),\n  Matrix.IsHermitian rho →\n    Matrix.IsHermitian sigma →\n      Extensions.BellTraceNorm.traceDistance (L.map rho) (L.map sigma) ≤\n        Extensions.BellTraceNorm.traceDistance rho sigma",
+      "source_path": "Extensions/BellFormationOptimum.lean",
+      "source_sha256": "0e4f366651907ccdedd38d5879c255b7255bb144dc953ed393aac8dd84babfd1",
+      "source_git_blob": "9e0a14eb5b3f7c44d4de13871978133bb92efe84",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/BellFormationOptimum.lean",
+      "direct_imports": [
+        "Extensions.BellTraceNorm",
+        "Extensions.BellChannelNegativity",
+        "Extensions.BellWalshChannel",
+        "Extensions.BellSwapWitness",
+        "Extensions.BellProgramCompactness",
+        "Extensions.BellChannelRepresentation"
+      ],
+      "compiled_statement_sha256": "3b8fabf979676e21a8f6114696085f37902d478c4cc5b5053f80c0898b1e123e"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellTraceNorm",
+      "name": "Extensions.BellTraceNorm.positive_trace_preserving_contracts",
+      "statement": "∀ {I J : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J]\n  [inst_3 : DecidableEq J]\n  (L : Extensions.BellTraceNorm.Mat I →ₗ[ℂ] Extensions.BellTraceNorm.Mat J),\n  (∀ (A : Extensions.BellTraceNorm.Mat I), 0 ≤ A → 0 ≤ L A) →\n    (∀ (A : Extensions.BellTraceNorm.Mat I), Extensions.Third.rt (L A) = Extensions.Third.rt A) →\n      ∀ (A : Extensions.BellTraceNorm.Mat I),\n        Matrix.IsHermitian A →\n          Extensions.BellTraceNorm.traceNorm (L A) ≤ Extensions.BellTraceNorm.traceNorm A",
+      "source_path": "Extensions/BellTraceNorm.lean",
+      "source_sha256": "1b685a20b6045e1783095d233dfe5788286da67bc57b88624b930d4486efdbc9",
+      "source_git_blob": "8a8f337ed9dd845bc73295d79c9e6ad4d0157a34",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/BellTraceNorm.lean",
+      "direct_imports": [
+        "Extensions.BellPPTChannel"
+      ],
+      "compiled_statement_sha256": "d6d64cbf9c453fcb4fd8587ae7b2a61a4de4cffadfde77ab713c4db264451b65"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellSymmetry",
+      "name": "Extensions.BellSymmetry.exists_count_minimizer",
+      "statement": "∀ {n : ℕ} (P : Extensions.BellWalsh.Word n → ℝ),\n  Extensions.BellSymmetry.exchangeable P →\n    ∀ (M : ℝ),\n      0 ≤ M →\n        ∃ m,\n          Extensions.BellSymmetry.countFeasible M m ∧\n            (∀ (q : Extensions.BellWalsh.Word n → ℝ),\n                Extensions.BellProgramCompactness.feasible M q →\n                  Extensions.BellSymmetry.shellError (Extensions.BellSymmetry.plusMass P) m ≤\n                    Extensions.BellProgramCompactness.error P q) ∧\n              Extensions.BellProgramCompactness.feasible M\n                  (Extensions.BellSymmetry.lawFromPlusMass m) ∧\n                Extensions.BellProgramCompactness.error P\n                    (Extensions.BellSymmetry.lawFromPlusMass m) =\n                  Extensions.BellSymmetry.shellError (Extensions.BellSymmetry.plusMass P) m",
+      "source_path": "Extensions/BellSymmetry.lean",
+      "source_sha256": "f8fe141ba770ba4bf2d2db694416f2a00ee71b587213203e894b788f93da19ff",
+      "source_git_blob": "7c5b11ed390ff89cb3953e78b66f9a5d7fb51217",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/BellSymmetry.lean",
+      "direct_imports": [
+        "Extensions.BellProgramCompactness",
+        "Mathlib.Logic.Equiv.Fintype",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Algebra.Polynomial.Coeff",
+        "Mathlib.Algebra.Polynomial.Eval.Degree",
+        "Mathlib.Data.Fin.Rev"
+      ],
+      "compiled_statement_sha256": "c5d9a8f950dc6321a0f04237c3cc7c5a0d9bb621c1c6d0efcb2114a416b028ea"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PPTDistillationFinite",
+      "name": "Extensions.PPTDistillationFinite.test_of_channel",
+      "statement": "∀ {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq K] [Nonempty K]\n  (F : Extensions.BellCompletion.Mat (A × B) →ₗ[ℂ] Extensions.BellCompletion.Mat (K × K)),\n  Extensions.BellChannelRepresentation.CompletelyPositive F →\n    (∀ (rho : Extensions.BellCompletion.Mat (A × B)), Matrix.trace (F rho) = Matrix.trace rho) →\n      Extensions.BellChannelRepresentation.CompletelyPositive\n          (Extensions.PPTDistillationChannel.transposeConjugate F) →\n        Extensions.PPTDistillationChannel.testFeasible (↑(Fintype.card K))\n            ((Extensions.PPTChannelDual.dual F) Extensions.BellChannelInput.bell) ∧\n          ∀ (rho : Extensions.BellCompletion.Mat (A × B)),\n            Extensions.Third.rt\n                ((Extensions.PPTChannelDual.dual F) Extensions.BellChannelInput.bell * rho) =\n              Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho)",
+      "source_path": "Extensions/PPTDistillationFinite.lean",
+      "source_sha256": "cc1e37f732f4f693e98accf2dd68a1039f949d5428b5035695a2fa965d1b26c8",
+      "source_git_blob": "58ec4728e8005943cc226e29d986e2b42ea4e853",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/PPTDistillationFinite.lean",
+      "direct_imports": [
+        "Extensions.PPTDistillationChannel",
+        "Extensions.PPTChannelDual",
+        "Extensions.PPTTestCompactness"
+      ],
+      "compiled_statement_sha256": "9a83b158eef4a9ac455f6aedcedba7a58b302d6a953c3ddc74fdcfed655a8d4d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PPTDistillationFinite",
+      "name": "Extensions.PPTDistillationFinite.operational_fidelity_iff",
+      "statement": "∀ {A B K : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq K] [Nontrivial K]\n  (rho : Extensions.BellCompletion.Mat (A × B)) (f : ℝ),\n  (∃ F,\n      Extensions.BellChannelRepresentation.CompletelyPositive F ∧\n        (∀ (X : Extensions.BellCompletion.Mat (A × B)), Matrix.trace (F X) = Matrix.trace X) ∧\n          Extensions.BellChannelRepresentation.CompletelyPositive\n              (Extensions.PPTDistillationChannel.transposeConjugate F) ∧\n            Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho) = f) ↔\n    ∃ T,\n      Extensions.PPTDistillationChannel.testFeasible (↑(Fintype.card K)) T ∧\n        Extensions.Third.rt (T * rho) = f",
+      "source_path": "Extensions/PPTDistillationFinite.lean",
+      "source_sha256": "cc1e37f732f4f693e98accf2dd68a1039f949d5428b5035695a2fa965d1b26c8",
+      "source_git_blob": "58ec4728e8005943cc226e29d986e2b42ea4e853",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/PPTDistillationFinite.lean",
+      "direct_imports": [
+        "Extensions.PPTDistillationChannel",
+        "Extensions.PPTChannelDual",
+        "Extensions.PPTTestCompactness"
+      ],
+      "compiled_statement_sha256": "39d00c144e3a4a5b68c16eff7ede0bc5ea1a95832b77ff90f8c4640c42b6ba8d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PPTDistillationFinite",
+      "name": "Extensions.PPTDistillationFinite.rains_finite_optimum",
+      "statement": "∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (M : ℕ),\n  2 ≤ M →\n    ∀ (rho : Extensions.BellCompletion.Mat (A × B)),\n      0 ≤ rho →\n        Extensions.Third.rt rho = 1 →\n          ∃ T F,\n            Extensions.PPTDistillationChannel.testFeasible (↑M) T ∧\n              Extensions.BellChannelRepresentation.CompletelyPositive F ∧\n                (∀ (X : Extensions.BellCompletion.Mat (A × B)),\n                    Matrix.trace (F X) = Matrix.trace X) ∧\n                  Extensions.BellChannelRepresentation.CompletelyPositive\n                      (Extensions.PPTDistillationChannel.transposeConjugate F) ∧\n                    Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho) =\n                        Extensions.Third.rt (T * rho) ∧\n                      0 ≤ Extensions.Third.rt (T * rho) ∧\n                        Extensions.Third.rt (T * rho) ≤ 1 ∧\n                          (∀ (S : Extensions.BellCompletion.Mat (A × B)),\n                              Extensions.PPTDistillationChannel.testFeasible (↑M) S →\n                                Extensions.Third.rt (S * rho) ≤ Extensions.Third.rt (T * rho)) ∧\n                            ∀\n                              (G :\n                                Extensions.BellCompletion.Mat (A × B) →ₗ[ℂ]\n                                  Extensions.BellCompletion.Mat (Fin M × Fin M)),\n                              Extensions.BellChannelRepresentation.CompletelyPositive G →\n                                (∀ (X : Extensions.BellCompletion.Mat (A × B)),\n                                    Matrix.trace (G X) = Matrix.trace X) →\n                                  Extensions.BellChannelRepresentation.CompletelyPositive\n                                      (Extensions.PPTDistillationChannel.transposeConjugate G) →\n                                    Extensions.Third.rt (Extensions.BellChannelInput.bell * G rho) ≤\n                                      Extensions.Third.rt (T * rho)",
+      "source_path": "Extensions/PPTDistillationFinite.lean",
+      "source_sha256": "cc1e37f732f4f693e98accf2dd68a1039f949d5428b5035695a2fa965d1b26c8",
+      "source_git_blob": "58ec4728e8005943cc226e29d986e2b42ea4e853",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/PPTDistillationFinite.lean",
+      "direct_imports": [
+        "Extensions.PPTDistillationChannel",
+        "Extensions.PPTChannelDual",
+        "Extensions.PPTTestCompactness"
+      ],
+      "compiled_statement_sha256": "28fee4564bc1b6f7d8f2b632959dc26e9a9118cacbbdf45214644598fabf0078"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.PPTDistillationFinite",
+      "name": "Extensions.PPTDistillationFinite.rank_one_optimum",
+      "statement": "∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (rho : Extensions.BellCompletion.Mat (A × B)),\n  0 ≤ rho →\n    Extensions.Third.rt rho = 1 →\n      Extensions.PPTDistillationChannel.testFeasible 1 1 ∧\n        Extensions.Third.rt (1 * rho) = 1 ∧\n          (∀ (T : Extensions.BellCompletion.Mat (A × B)),\n              Extensions.PPTDistillationChannel.testFeasible 1 T →\n                Extensions.Third.rt (T * rho) ≤ 1) ∧\n            ∃ F,\n              Extensions.BellChannelRepresentation.CompletelyPositive F ∧\n                (∀ (X : Extensions.BellCompletion.Mat (A × B)),\n                    Matrix.trace (F X) = Matrix.trace X) ∧\n                  Extensions.BellChannelRepresentation.CompletelyPositive\n                      (Extensions.PPTDistillationChannel.transposeConjugate F) ∧\n                    Extensions.Third.rt (Extensions.BellChannelInput.bell * F rho) = 1 ∧\n                      ∀\n                        (G :\n                          Extensions.BellCompletion.Mat (A × B) →ₗ[ℂ]\n                            Extensions.BellCompletion.Mat (Fin 1 × Fin 1)),\n                        Extensions.BellChannelRepresentation.CompletelyPositive G →\n                          (∀ (X : Extensions.BellCompletion.Mat (A × B)),\n                              Matrix.trace (G X) = Matrix.trace X) →\n                            Extensions.BellChannelRepresentation.CompletelyPositive\n                                (Extensions.PPTDistillationChannel.transposeConjugate G) →\n                              Extensions.Third.rt (Extensions.BellChannelInput.bell * G rho) ≤ 1",
+      "source_path": "Extensions/PPTDistillationFinite.lean",
+      "source_sha256": "cc1e37f732f4f693e98accf2dd68a1039f949d5428b5035695a2fa965d1b26c8",
+      "source_git_blob": "58ec4728e8005943cc226e29d986e2b42ea4e853",
+      "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/3127d504abc02b52dba5cd654d51ef3941842b35/Extensions/PPTDistillationFinite.lean",
+      "direct_imports": [
+        "Extensions.PPTDistillationChannel",
+        "Extensions.PPTChannelDual",
+        "Extensions.PPTTestCompactness"
+      ],
+      "compiled_statement_sha256": "1763b75ecce168ac2dc2cf87104ed98c359a0cac576e6a1a9e7395f56c44fd07"
+    }
+  ],
+  "pr24_reuse": {
+    "head": "08f9402f9e7ddcdc691978c0353fa164b61276c7",
+    "source_path": "research/four-lab-converse/Extensions/ObservationPPTBound.lean",
+    "applied_declaration": "Extensions.PPTDistillationFinite.test_of_channel",
+    "derived_bound": "Actual Bell overlap <= Tr(Q)/card(K) under Q +/- partialTranspose(rho) >= 0",
+    "unequal_input_dimensions_allowed": true,
+    "signature_mismatch_identified": false,
+    "vendored_pr21_modules_verified_byte_identical": [
+      "BellChannelNegativity",
+      "BellChannelRepresentation",
+      "BellSwapWitness",
+      "BellWalsh",
+      "PPTChannelDual",
+      "PPTDistillationChannel",
+      "PPTDistillationFinite",
+      "PPTTestCompactness"
+    ],
+    "trace_norm_contraction_used_here": false,
+    "scope_boundary": "The separate four-lab reviewer owns the coded rational-to-complex construction and its final majorant application."
+  }
+}

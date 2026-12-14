@@ -1,0 +1,58 @@
+import Extensions.BellMeanEndpoints
+
+#check Extensions.BellMeanEndpoints.pointLaw_isLaw
+#print axioms Extensions.BellMeanEndpoints.pointLaw_isLaw
+#check Extensions.BellMeanEndpoints.transform_pointLaw
+#print axioms Extensions.BellMeanEndpoints.transform_pointLaw
+#check Extensions.BellMeanEndpoints.budget_pointLaw
+#print axioms Extensions.BellMeanEndpoints.budget_pointLaw
+#check Extensions.BellMeanEndpoints.plusCount_eq_zero_iff
+#print axioms Extensions.BellMeanEndpoints.plusCount_eq_zero_iff
+#check Extensions.BellMeanEndpoints.plusCount_eq_size_iff
+#print axioms Extensions.BellMeanEndpoints.plusCount_eq_size_iff
+#check Extensions.BellMeanEndpoints.law_eq_pointLaw_of_support
+#print axioms Extensions.BellMeanEndpoints.law_eq_pointLaw_of_support
+#check Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_zero
+#print axioms Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_zero
+#check Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_size
+#print axioms Extensions.BellMeanEndpoints.law_eq_pointLaw_of_mean_size
+#check Extensions.BellMeanEndpoints.productLaw_zero
+#print axioms Extensions.BellMeanEndpoints.productLaw_zero
+#check Extensions.BellMeanEndpoints.productLaw_one
+#print axioms Extensions.BellMeanEndpoints.productLaw_one
+#check Extensions.BellMeanEndpoints.transform_difference_le
+#print axioms Extensions.BellMeanEndpoints.transform_difference_le
+#check Extensions.BellMeanEndpoints.transform_abs_lower_of_pointLaw
+#print axioms Extensions.BellMeanEndpoints.transform_abs_lower_of_pointLaw
+#check Extensions.BellMeanEndpoints.budget_lower_of_pointLaw
+#print axioms Extensions.BellMeanEndpoints.budget_lower_of_pointLaw
+#check Extensions.BellMeanEndpoints.upperRate_pow_two
+#print axioms Extensions.BellMeanEndpoints.upperRate_pow_two
+#check Extensions.BellMeanEndpoints.pointLaw_approximation_rate
+#print axioms Extensions.BellMeanEndpoints.pointLaw_approximation_rate
+#check Extensions.BellMeanEndpoints.pointLaw_fourierCost
+#print axioms Extensions.BellMeanEndpoints.pointLaw_fourierCost
+#check Extensions.BellMeanEndpoints.fourierCost_zero
+#print axioms Extensions.BellMeanEndpoints.fourierCost_zero
+#check Extensions.BellMeanEndpoints.fourierCost_one
+#print axioms Extensions.BellMeanEndpoints.fourierCost_one
+#check Extensions.BellMeanEndpoints.meanBlock_zero_law
+#print axioms Extensions.BellMeanEndpoints.meanBlock_zero_law
+#check Extensions.BellMeanEndpoints.meanBlock_one_law
+#print axioms Extensions.BellMeanEndpoints.meanBlock_one_law
+#check Extensions.BellMeanEndpoints.meanBlock_zero_rate
+#print axioms Extensions.BellMeanEndpoints.meanBlock_zero_rate
+#check Extensions.BellMeanEndpoints.meanBlock_one_rate
+#print axioms Extensions.BellMeanEndpoints.meanBlock_one_rate
+#check Extensions.BellMeanEndpoints.meanCost_zero
+#print axioms Extensions.BellMeanEndpoints.meanCost_zero
+#check Extensions.BellMeanEndpoints.meanCost_one
+#print axioms Extensions.BellMeanEndpoints.meanCost_one
+#check Extensions.BellMeanEndpoints.meanCost_zero_eq_fourierCost
+#print axioms Extensions.BellMeanEndpoints.meanCost_zero_eq_fourierCost
+#check Extensions.BellMeanEndpoints.meanCost_one_eq_fourierCost
+#print axioms Extensions.BellMeanEndpoints.meanCost_one_eq_fourierCost
+#check Extensions.BellMeanEndpoints.meanCost_eq_fourierCost
+#print axioms Extensions.BellMeanEndpoints.meanCost_eq_fourierCost
+#check Extensions.BellMeanEndpoints.iid_quantumCost_eq_meanCost
+#print axioms Extensions.BellMeanEndpoints.iid_quantumCost_eq_meanCost
