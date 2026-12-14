@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
+| [2026-12-14-repetition-entropy](../research/tasks/2026-12-14-repetition-entropy.json) | active | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-entropy` | Complete binary-threshold and unsupported-target statistics, and the full physical Werner quantum relative-entropy curve. |
 
 ## Results, reusable ideas and requests
 
@@ -18,6 +18,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Two-column record statistics and all-copy Werner support](#brief-2026-12-14-repetition-types) | machine-verified | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
+| [Exact binary tails and the quantum Werner entropy curve](#brief-2026-12-14-repetition-entropy) | ongoing | Complete binary-threshold and unsupported-target statistics, and the full physical Werner quantum relative-entropy curve. |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
 | [Number-field Hexagon submission received](#brief-2026-12-14-hexagon-numberfield-receipt) | review | What has Hexagon received, and which execution and scientific claims are established by the receipt? |
 | [Selective publication preparation and observation-law review](#brief-2026-12-14-selective-venue-preparation) | review | Which exact completed editions should lead the Palomar/Hexagon wave, and which flagship claims survive focused independent review? |
@@ -65,7 +66,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Two-column record statistics and all-copy Werner support
 
-**machine-verified** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T21:30:27Z
+**machine-verified** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T22:19:20Z
 
 Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences.
 
@@ -77,13 +78,37 @@ The finite supported statistical theorem is fully formalized for actual complex 
 
 **Limits:** The finite supported stat:main and stat:pairvar claims are complete. Unsupported-target infinite-rate conventions, the standalone irrational binary-threshold corollary, memory/recovery/CEMI, full quantum Werner entropy, prescribed-threshold random-projector sharpness and other second-order appendix claims remain separate. No scientific novelty certification or independent human review is claimed.
 
-**Evidence:** Exact source and all completed local receipts: research/repetition-formalization/round3/verification/. The primary audit inspected 6372 local declarations and 2286 combined public theorem records; the scoped packet has 1251 records including 498 new. Raw audit traversed 71606 reachable declarations from 6366 unique roots. Only propext, Classical.choice and Quot.sound appeared. Hosted execution is a later separate observation in the PR.
+**Evidence:** Exact source and all completed local receipts: research/repetition-formalization/round3/verification/. The primary audit inspected 6372 local declarations and 2286 combined public theorem records; the scoped packet has 1251 records including 498 new. Raw audit traversed 71606 reachable declarations from 6366 unique roots. Only propext, Classical.choice and Quot.sound appeared. Hosted execution is a later separate observation in the PR. All four final hosted workflows passed at public279971c810e91aea769d315ab3f360cc32d7f276; downloaded artifact comparisons passed. Final observation: PR29#issuecomment-7715321429.
 
 **Build scope:** Pinned Lean4.33.1/mathlib0df444 and all nine dependency revisions retained. All 182 combined Lean sources were rebuilt; the complete imported environment was replayed from an empty Lean environment. Compiled external caches were reused, not independently rebuilt. The exact source union predates later main and does not include other specialists' subsequent modules.
 
 **Observed branch:** `formalize/2026-12-14-repetition-types` · **Source:** `8982b76e3b2a03fbbd4a1190c58167ebd1cba105`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8982b76e3b2a03fbbd4a1190c58167ebd1cba105) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Editable summary](../research/briefs/2026-12-14-repetition-types.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8982b76e3b2a03fbbd4a1190c58167ebd1cba105) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/29#issuecomment-7715321429) · [Editable summary](../research/briefs/2026-12-14-repetition-types.json)
+
+<a id="brief-2026-12-14-repetition-entropy"></a>
+
+## Exact binary tails and the quantum Werner entropy curve
+
+**ongoing** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T22:19:20Z
+
+Complete binary-threshold and unsupported-target statistics, and the full physical Werner quantum relative-entropy curve.
+
+The previous round completed the actual finite supported type/entropy law and physical Werner support limits. This continuation targets arbitrary real binary thresholds and impossible-outcome infinite-rate cases, then the actual quantum relative-entropy interpretation and full explicit Werner curve. The proof plan reuses the already vendored support-aware QICLean entropy foundations, constructs a genuine local-unitary twirl, and compares actual separable quantum costs with the completed physical-record optimization. The four-laboratory exact-fidelity continuation, Bell strong converse and supervisor canonical integration retain their current owners. This reservation asserts no new theorem completion.
+
+**Reusable:** Completed physical two-copy variational minimum and bounded all-n classical KL remainder. Completed local count estimate at a fixed real target, including bounded histogram rounding errors. Existing compact Haar-orbit finite-mixture construction and pinned support-aware quantum entropy foundations.
+
+**Needs / next question:** Complete the actual binary upper-tail rate for arbitrary real thresholds, retaining an explicit zero-test/infinite-rate convention. Construct the actual all-copy Werner twirl, prove separability and the support-aware quantum/classical relative-entropy optimization identity, then derive the bounded finite-copy remainder and full explicit Werner curve. Compile all inherited/new local proof sources and the exact imported vendored quantum foundations, audit all actual declaration bodies and statements, replay the full imported closure, and preserve the preceding sealed evidence.
+
+**Limits:** The full quantum/Werner and binary endpoints remain new proof obligations. The alternative memory/pinching route is an investigation, with no machine-verification status claimed. External publication remains with the supervisor.
+
+**Evidence:** Completed base PR29, public head279971c810e91aea769d315ab3f360cc32d7f276. New proofs and combined imported-vendor verification are pending.
+
+**Build scope:** Retain Lean4.33.1/mathlib0df444 and all nine external pins. The existing vendored QICLean source is local proof input, not an unchecked external dependency.
+
+**Observed branch:** `formalize/2026-12-14-repetition-entropy` · **Source:** `279971c810e91aea769d315ab3f360cc32d7f276`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/29) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/279971c810e91aea769d315ab3f360cc32d7f276) · [Editable summary](../research/briefs/2026-12-14-repetition-entropy.json)
 
 <a id="brief-2026-12-14-repetition-tensor"></a>
 
