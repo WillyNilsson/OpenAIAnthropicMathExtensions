@@ -1,0 +1,47 @@
+name: Recheck seven-site research certificates
+on:
+  push:
+    branches:
+      - main
+      - 'research/seven-site-reliable-*'
+    paths:
+      - 'research/seven-site-reliable-closure/**'
+      - '.github/workflows/seven-site-reliable.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seven-site-reliable-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  finite-certificates:
+    name: Exact certificates and finite construction checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - name: Verify the recorded checkpoint contents
+        working-directory: research/seven-site-reliable-closure
+        run: sha256sum --check MANIFEST.sha256
+      - name: Check the rational converse-cone certificate
+        run: python3 research/seven-site-reliable-closure/verify_converse_certificates.py
+      - name: Check the rational scalar-multiplier counterexample
+        run: python3 research/seven-site-reliable-closure/verify_scalar_multiplier_certificate.py
+      - name: Check the exact small-rotation obstruction coefficients
+        run: python3 research/seven-site-reliable-closure/verify_rotation_limit.py
+      - name: Check the independent rational radial construction
+        run: python3 research/seven-site-reliable-closure/audit_resolvent_radial.py
+      - name: Install the numerical diagnostic dependencies
+        run: python3 -m pip install -r research/seven-site-reliable-closure/requirements.txt
+      - name: Check the finite dephasing realization and resolvent construction
+        run: python3 research/seven-site-reliable-closure/resolvent_counterexample.py
+      - name: Check the restricted compatible-vector construction
+        run: python3 research/seven-site-reliable-closure/compatible_dephasing_check.py
