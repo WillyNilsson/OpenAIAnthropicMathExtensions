@@ -76,11 +76,11 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions.
 
-**review** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T20:06:49Z
+**review** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T20:17:14Z
 
 Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions.
 
-Conditional-information v1 is published and its existing certXiv replay earned TCB-0. The number-field exact Palomar port passed its complete mechanical preflight; official intake was received and venue mechanical verification also passed, with automated review queued. Its Hexagon manuscript remains in moderation. The reviewed four-laboratory rational endpoint, finite and asymptotic Bell results, repetition foundations and written memory notes are integrated locally with preserved histories. The default repetition audit omission is repaired. All 134 frozen proof inputs, 130 compilation targets, 1,684 exported theorem records, ordinary/fresh replay, recursive axiom audit, 16 manuscript builds and 154 tests passed. Public source binding and hosted checks precede main integration. Newer specialist checkpoints are separate and retain their owners.
+Conditional-information v1 is published and its existing certXiv replay earned TCB-0. The number-field exact Palomar port passed its complete mechanical preflight; official intake was received and venue mechanical verification also passed, with automated review queued. Its Hexagon manuscript remains in moderation. The reviewed four-laboratory rational endpoint, finite and asymptotic Bell results, repetition foundations and written memory notes are integrated locally with preserved histories. The default repetition audit omission is repaired. All 134 frozen proof inputs, 130 compilation targets, 1,684 exported theorem records, ordinary/fresh replay, recursive axiom audit, 16 manuscript builds and 154 tests passed. The public tree matches all checked inputs; hosted checks precede main integration. Newer specialist checkpoints are separate and retain their owners.
 
 **Reusable:** Preserve submitted bytes and append dated observations. Keep finite, operational, asymptotic and source-specific verification scopes explicit.
 
@@ -92,9 +92,9 @@ Conditional-information v1 is published and its existing certXiv replay earned T
 
 **Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
 
-**Observed branch:** `supervisor/2026-12-14-current-coverage-release` · **Source:** `1d9d7a7a5be0313abf459aecad25ad9d71811167`
+**Observed branch:** `supervisor/2026-12-14-current-coverage-release` · **Source:** `92407ba4b3ca7ab0b00e3d4e0fa0e10bb1bbace7`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/1d9d7a7a5be0313abf459aecad25ad9d71811167) · [Source 2](https://certxiv.org/abs/certxiv:2612.00093v1) · [Source 3](https://github.com/WillyNilsson/isometric-unit-lattices-lean/pull/3) · [Source 4](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49379675562) · [Editable summary](../research/briefs/2026-12-14-current-coverage-release.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/1d9d7a7a5be0313abf459aecad25ad9d71811167) · [Source 2](https://certxiv.org/abs/certxiv:2612.00093v1) · [Source 3](https://github.com/WillyNilsson/isometric-unit-lattices-lean/pull/3) · [Source 4](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49379675562) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/92407ba4b3ca7ab0b00e3d4e0fa0e10bb1bbace7) · [Editable summary](../research/briefs/2026-12-14-current-coverage-release.json)
 
 <a id="brief-2026-12-14-quantum-memory"></a>
 
