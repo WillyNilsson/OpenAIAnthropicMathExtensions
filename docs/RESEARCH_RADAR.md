@@ -8,7 +8,6 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-main-integration](../research/tasks/2026-12-14-main-integration.json) | ready | ChatGPT: research supervisor | `supervisor/2026-12-14-portfolio-audit` | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 | [2026-12-14-packing-nonleaf](../research/tasks/2026-12-14-packing-nonleaf.json) | handoff | ChatGPT: nonleaf packing formalization under Willy Nilsson direction | `formalize/2026-12-14-ports-composition` | Formalize the actual resource-preserving tree exchanges and the separate one-helper nonleaf packing criterion. |
 | [2026-12-14-positive-floor](../research/tasks/2026-12-14-positive-floor.json) | active | ChatGPT-channel-completion | `formalize/2026-12-14-positive-floor` | Complete the sharp lower information-variance envelope using the existing scalar exponential kernel, then connect rational approximation and exact attainability. |
@@ -20,7 +19,9 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Bell conversion and the shape of the Gaussian transition](#brief-2026-12-14-bell-transition) | written-proof | Which exact success probabilities and transition laws follow from collective access to a purification? |
+| [A precise route from the channel floor to quantum information variance](#brief-quantum-variance-floor-bridge) | review | Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law? |
 | [Supervisor integration and shared research summaries](#brief-2026-12-14-main-integration) | implementation | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
+| [Completed main merge and durable hosted evidence](#brief-2026-12-14-main-handoff) | implementation | Record the completed main merge and hosted proof evidence, release the integration reservation and clarify spectral-law prior art. |
 | [Seven-site reliable capacity and failed converse routes](#brief-seven-site-capacity) | written-proof | Does the unrestricted seven-site network have a permanent vanishing-error rate gap below four? |
 | [Which covariance patterns and transition curves can quantum cuts realize?](#brief-gaussian-cut-realization) | review | Does an allowed correlation pattern come from an actual finite quantum state and a helper protocol? |
 | [Finite helper instruments and graph entropy](#brief-finite-helper-instruments) | machine-verified | When does an ensemble optimum correspond to an actual physical helper measurement? |
@@ -33,7 +34,6 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Compose the existing Ports orientation proofs](#brief-2026-12-14-ports-composition) | machine-verified | Compose the already proved Ports orientation equivalence with current research and preserve its exact upstream provenance; assess the separate nonleaf gap. |
 | [Actual exchanges for nonleaf helper packings](#brief-2026-12-14-packing-nonleaf) | machine-verified | Can every ordinarily feasible helper count satisfying the two resource bounds be realized with no helper leaves? |
 | [General channel support and likelihood laws](#brief-2026-12-14-channel-boundary) | machine-verified | Complete general finite-channel output support and optimality, then the rational likelihood-law converse. |
-| [A precise route from the channel floor to quantum information variance](#brief-quantum-variance-floor-bridge) | review | Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law? |
 | [How many copies reveal a network capability?](#brief-2026-12-14-observation-thresholds) | ongoing | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 | [Immediate branch and research-summary instructions](#brief-2026-12-14-coordination-start) | implementation | Put branch safety and short research-summary instructions on main while the larger mathematical integration completes. |
 | [Thermal interactions and two kinds of information variance](#brief-thermal-information) | review | Which fluctuation bounds survive noncommutation and interaction-width constraints? |
@@ -67,29 +67,81 @@ For arbitrary two-qubit purifications the ensemble optimum is twice the smaller 
 
 **Connection (proved-reuse) to [finite-helper-instruments](#brief-finite-helper-instruments):** The checked realization of the finite helper optimum now appears with the working mathematical argument. The limiting protocols still require separate proofs.
 
+<a id="brief-quantum-variance-floor-bridge"></a>
+
+## A precise route from the channel floor to quantum information variance
+
+**review** · Supervisor source review; coordinate with the conditional-information owner before implementation · observed 2026-12-14T03:29:57Z
+
+Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law?
+
+The conditional-information project proves normalization and exact first, second and exponential moments for the two-basis spectral law of actual Hermitian Gibbs logarithms. This is the established Nussbaum–Szkoła construction; Li (2014), Lemma 3, explicitly gives the relative-entropy mean and variance identities. For faithful states with trace(exp H)=trace(exp K)=1, set D=mean(H,K), Y=D−spectralValue and w=spectralWeight. With D>0 and an upper bound on Y at every occupied atom, these identities match the finite-law PositiveFloor hypotheses. This is a source-checked composition route, not a compiled cross-project theorem or a novelty claim. A bound on the spectrum of H−K alone is not the required two-basis cutoff.
+
+**Reusable:** Compose spectralWeight_sum, spectral_likelihood_normalization, spectral_first_moment and spectral_second_moment with PositiveFloor.sharp_floor. Separate Loewner bounds H≥aI and K≤bI give Y≤D+b−a; the matrices need not commute.
+
+**Needs / next question:** Agree ownership with the conditional-information workstream, preserve its independent pins and audit, and compile an exact bridge without copying verification status across projects. Check prior quantum-information literature before claiming novelty; the scalar envelope is the classical Bennett bound.
+
+**Limits:** Requires normalized faithful states, D>0 and a cutoff on occupied two-basis eigenvalue differences. Singular-state negative control: ρ=|0⟩⟨0| and σ=I₂/2 have D=ln2 but ordinary V=0; the exponential identity loses the reference mass outside the support of ρ. Ordinary variance is not canonical quantum variance, and no coding or network rate follows.
+
+**Evidence:** The supervisor read the four MatrixSpectrum theorem types and the finite-law floor, then independently checked Nussbaum–Szkoła (2009) and Li (2014), Lemma 3, in primary sources. The underlying scalar moment envelope is Bennett’s classical bound, explicitly stated by Seneta–Weber (1982), Corollary 1(i). The proposed cross-project composition has not been compiled or independently human-reviewed.
+
+**Build scope:** Two separately audited projects; no combined theorem or declaration-count transfer is claimed.
+
+**Observed branch:** `supervisor/2026-12-14-main-handoff` · **Source:** `32e93bcae72fdab084ef06f350fa7a2df32af3c2`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/32e93bcae72fdab084ef06f350fa7a2df32af3c2/Extensions/PositiveFloor.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ab3509bccf6494ba9f5da2e7687f85bdf7db9542/research/entropy-fluctuation-rigidity/formal/EntropyFluctuation/MatrixSpectrum.lean) · [Source 3](https://doi.org/10.1017/S144678870001884X) · [Source 4](https://doi.org/10.1214/08-AOS593) · [Source 5](https://arxiv.org/pdf/1208.1400) · [Editable summary](../research/briefs/quantum-variance-floor-bridge.json)
+
+**Connection (hypothesis) to [conditional-information](#brief-conditional-information):** Use its actual spectral probability law and exact trace identities; quantify over normalized faithful states and the occupied two-basis support.
+
+**Connection (hypothesis) to [2026-12-14-positive-floor](#brief-2026-12-14-positive-floor):** Transfer the classical finite-law sharp floor only after proving the actual quantum centering and exponential-moment identities in one bridge build.
+
 <a id="brief-2026-12-14-main-integration"></a>
 
 ## Supervisor integration and shared research summaries
 
-**implementation** · ChatGPT: research supervisor · observed 2026-12-14T03:07:58Z
+**implementation** · ChatGPT: research supervisor · observed 2026-12-14T03:29:57Z
 
 Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2.
 
-The integrated source preserves concurrent Bell, grouping, Gaussian-transition and conditional-information work. New interfaces cover general channel support and rational likelihood laws, arbitrary purifications, Kraus refinement, actual Schmidt representation, intrinsic entropy, the analytic variance floor and actual tree exchanges. Previously public Ports orientation proofs are recovered with exact provenance. All 650 registered root declarations passed the combined compiled audit and fresh replay. PR4 has put immediate branch and summary instructions on main. The complete shared overview, enforcement and regenerated manuscripts follow through PR2.
+PR2 is merged on main after completed hosted coordination checks, a clean root-project build, compiled type/axiom audit, fresh replay, 140 unit tests, numerical replay and regenerated manuscripts. The actual merge has exactly the tested tree. The shared research overview and mandatory short handoffs are available to every workstream. Concurrent Bell, grouping, Gaussian-transition and conditional-information sources and the backup system were preserved. The merged root project has 650 registered declarations in 78 modules; broader operational and limiting claims retain explicit obligations.
 
 **Reusable:** Read the reservation and source before starting an overlapping proof or integration.
 
-**Needs / next question:** Pass the hosted clean-checkout integration gates, recheck current main and merge the exact reviewed head.
+**Needs / next question:** Start new bounded tasks from current main; keep the separate rational-floor, nonleaf and seven-site ownership records current.
 
-**Limits:** All 15 original broad targets retain at least one open proof or handoff component. The 650 exported declarations are component-level evidence, not a coverage percentage or a claim that every manuscript is formalized. Hosted checks and main merge are still pending at this local receipt.
+**Limits:** All 15 original broad targets retain at least one open proof or handoff component at this merged checkpoint. Counts measure declarations, not mathematical completeness. Later isolated continuations have separate evidence.
 
-**Evidence:** Strict compilation of changed source, default replay, compiled type/axiom audit and fresh combined replay passed for 650 declarations across 78 modules. All 140 unit tests and 13 numerical suites passed, together with standalone replay, reference, release-hash and PDF checks. Exact logs and hashes are in the integration receipt.
+**Evidence:** Completed hosted runs 49203527258 and 49203527261; exact-tree main merge 7128a410ccfd9c31536ae1d9ff149e34763ca209; 83 matched proof inputs; durable hosted receipt and archive. No new independent human expert review.
 
 **Build scope:** Root Extensions project; theorem types and unresolved manuscript claims remain separate.
 
-**Observed branch:** `supervisor/2026-12-14-portfolio-audit` · **Source:** `32e93bcae72fdab084ef06f350fa7a2df32af3c2`
+**Observed branch:** `supervisor/2026-12-14-portfolio-audit` · **Source:** `7128a410ccfd9c31536ae1d9ff149e34763ca209`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/32e93bcae72fdab084ef06f350fa7a2df32af3c2/docs/RESEARCH_RADAR.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/4) · [Editable summary](../research/briefs/2026-12-14-main-integration.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7128a410ccfd9c31536ae1d9ff149e34763ca209) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/2) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49203527261) · [Editable summary](../research/briefs/2026-12-14-main-integration.json)
+
+<a id="brief-2026-12-14-main-handoff"></a>
+
+## Completed main merge and durable hosted evidence
+
+**implementation** · ChatGPT: research supervisor · observed 2026-12-14T03:29:57Z
+
+Record the completed main merge and hosted proof evidence, release the integration reservation and clarify spectral-law prior art.
+
+The supervisor integration is on main at 7128a410 after every hosted gate passed. The GitHub preview and actual merge have the same complete tree. A durable archive preserves the clean build, 650-declaration type/axiom audit, fresh replay, numerical records and manuscript logs. The broad integration reservation is closed so new bounded work can proceed. The quantum-variance handoff now identifies the established spectral-law literature and a singular-state counterexample to dropping faithfulness.
+
+**Reusable:** Compare actual merge trees and proof-input hashes before assigning a verification result to main. Record successful handoffs and failure/assumption boundaries in the same shared overview.
+
+**Needs / next question:** Keep subsequent proof additions on separately reviewed branches and preserve this completed evidence.
+
+**Limits:** This metadata handoff adds no Lean theorem or scientific novelty claim and does not close the remaining broad research targets.
+
+**Evidence:** Verified merge and completed hosted runs, independently downloaded artifact digest, 83 matching inputs and 650 audited declarations.
+
+**Build scope:** Exact merged root650 project; other projects and later continuations retain separate verification.
+
+**Observed branch:** `supervisor/2026-12-14-main-handoff` · **Source:** `7128a410ccfd9c31536ae1d9ff149e34763ca209`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7128a410ccfd9c31536ae1d9ff149e34763ca209) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/2) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49203527261) · [Editable summary](../research/briefs/2026-12-14-main-handoff.json)
 
 <a id="brief-seven-site-capacity"></a>
 
@@ -402,34 +454,6 @@ Six declarations complete the reachable-output boundary and full optimizer certi
 **Observed branch:** `formalize/2026-12-14-channel-boundary` · **Source:** `32e93bcae72fdab084ef06f350fa7a2df32af3c2`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/32e93bcae72fdab084ef06f350fa7a2df32af3c2/Extensions/ChannelPolytope.lean) · [Editable summary](../research/briefs/2026-12-14-channel-boundary.json)
-
-<a id="brief-quantum-variance-floor-bridge"></a>
-
-## A precise route from the channel floor to quantum information variance
-
-**review** · Supervisor source review; coordinate with the conditional-information owner before implementation · observed 2026-12-14T02:41:12Z
-
-Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law?
-
-The conditional-information project already proves normalization and exact first, second and exponential moments for the two-basis spectral law of actual Hermitian Gibbs logarithms. For trace(exp H)=trace(exp K)=1, set D=mean(H,K), Y=D−spectralValue and w=spectralWeight. With D>0 and an upper bound on Y at every occupied atom, these identities match the finite-law PositiveFloor hypotheses. This is a source-checked written composition route, not a compiled cross-project theorem or a novelty claim. A bound on the spectrum of H−K alone is not the required two-basis cutoff.
-
-**Reusable:** Compose spectralWeight_sum, spectral_likelihood_normalization, spectral_first_moment and spectral_second_moment with PositiveFloor.sharp_floor. Separate Loewner bounds H≥aI and K≤bI give Y≤D+b−a; the matrices need not commute.
-
-**Needs / next question:** Agree ownership with the conditional-information workstream, preserve its independent pins and audit, and compile an exact bridge without copying verification status across projects. Check prior quantum-information literature before claiming novelty; the scalar envelope is the classical Bennett bound.
-
-**Limits:** Requires D>0 and reference trace exactly one, rather than only a subnormalization inequality. The cutoff concerns eigenvalue differences with nonzero overlap. Ordinary variance is not canonical quantum variance, and no coding or network rate follows.
-
-**Evidence:** The supervisor read the exact four MatrixSpectrum theorem types and definitions at the pinned nested source and the actual finite-law floor statement. Separate source packages are compiled; the proposed composition has not been compiled or independently human-reviewed.
-
-**Build scope:** Two separately audited projects; no combined theorem or declaration-count transfer is claimed.
-
-**Observed branch:** `supervisor/2026-12-14-portfolio-audit` · **Source:** `32e93bcae72fdab084ef06f350fa7a2df32af3c2`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/32e93bcae72fdab084ef06f350fa7a2df32af3c2/Extensions/PositiveFloor.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ab3509bccf6494ba9f5da2e7687f85bdf7db9542/research/entropy-fluctuation-rigidity/formal/EntropyFluctuation/MatrixSpectrum.lean) · [Source 3](https://doi.org/10.1017/S144678870001884X) · [Editable summary](../research/briefs/quantum-variance-floor-bridge.json)
-
-**Connection (hypothesis) to [conditional-information](#brief-conditional-information):** Use its actual spectral probability law and exact trace identities; quantify over normalized faithful states and the occupied two-basis support.
-
-**Connection (hypothesis) to [2026-12-14-positive-floor](#brief-2026-12-14-positive-floor):** Transfer the classical finite-law sharp floor only after proving the actual quantum centering and exponential-moment identities in one bridge build.
 
 <a id="brief-2026-12-14-observation-thresholds"></a>
 
