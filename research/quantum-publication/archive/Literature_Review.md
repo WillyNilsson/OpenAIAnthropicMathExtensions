@@ -1,0 +1,89 @@
+# Literature review and novelty boundaries
+
+**Search and source-check date: 14 December 2026.** This is a targeted research review, not a systematic-review claim or a guarantee of priority. The repetition and Bell-formation papers received the deepest comparison; the general-distillation manuscript also received a focused primary-source and analytic review. Other research families received source and scope checks identified below. Primary papers, official preprint records, and the explicitly identified author-hosted manuscript were used for mathematical comparisons.
+
+The search covered positive-operator tensor norms, injective Hilbert–Schmidt norms, weak multiplicativity, separable-input repetition, QMA(2), antisymmetric regularization, CEMI faithfulness, Werner relative entropy, dephased-Bell PPT formation, smoothing and zero-error cost, positive-coefficient polynomials, PPT distillation computability, and private-capacity dimension bounds. Both older foundational papers and the recent preprints named in the supplied kit were checked. Terminology was varied because several nearest results are phrased as maximum-output norms or channel statements.
+
+## 1. Positive tensors, repetition, and Werner states
+
+| Primary source | Relevant previous result | Boundary for the proposed contribution |
+|---|---|---|
+| Werner and Holevo, *Counterexample to an additivity conjecture for output purity of quantum channels*, J. Math. Phys. 43, 4353–4357 (2002), [quant-ph/0203003](https://arxiv.org/abs/quant-ph/0203003) | Ordinary output-norm/injective-norm multiplicativity can fail. | The candidate theorem uses a different, positive-operator Hilbert–Schmidt tensor optimization. State the positivity and grouping precisely. |
+| Montanaro, *Weak multiplicativity for random quantum channels*, Commun. Math. Phys. 319, 535–555 (2013), [1112.5271](https://arxiv.org/abs/1112.5271) | Discusses a universal half-exponent possibility; proves a half-minus-small-error exponent with high probability for random channels under rank/dimension conditions. | The universal all-input half-exponent claim would be a substantive extension. This is the closest previously omitted reference. |
+| Harrow and Montanaro, *Testing product states, quantum Merlin-Arthur games and tensor optimisation*, J. ACM 60(1) (2013), [1001.0017](https://arxiv.org/abs/1001.0017) | Product testing and amplification using a separable accepting operator. | The proposed repetition theorem applies directly to the given possibly entangled accepting effect; it does not first insert a product test. |
+| Lancien and Winter, *Flexible constrained de Finetti reductions and applications*, [1605.09013](https://arxiv.org/abs/1605.09013), especially Remarks 4.7 and 4.9 | Dimension-dependent bounds and an explicit dimension-independent trace-norm CEMI question, with a concentration consequence. | A direct benchmark for the stated dimension-free result. The covariance construction also uses standard symmetric-subspace facts. |
+| Zhu, Chen and Hayashi, *Additivity and non-additivity of multipartite entanglement measures*, New J. Phys. 12, 083002 (2010), [1002.2511](https://arxiv.org/abs/1002.2511), especially Proposition 21 | One- and two-copy antisymmetric quantities, including the two-copy relative entropy. | The finite antisymmetric example itself is prior work. The proposed all-copy regularization and general theorem are the candidate advance. |
+| Audenaert, Eisert, Jané, Plenio, Virmani and De Moor, *The asymptotic relative entropy of entanglement*, Phys. Rev. Lett. 87, 217902 (2001), [quant-ph/0103096](https://arxiv.org/abs/quant-ph/0103096) | The Werner-state theorem uses PPT comparison states, explicitly defined in the paper. | It does not already give the proposed separable comparison curve. The first branches agree; the last curved branch differs. |
+| Lami, *On PPT entanglement distillation*, [2610.12454v2](https://arxiv.org/abs/2610.12454v2), Theorem 3 and Section VII | The qutrit point at antisymmetric weight 25/27 already occurs where half the mutual information meets the regularized Rains expression. | Credit the existing special point. The proposed full separable-relative-entropy curve concerns a different comparison set and operational question. |
+| Christandl, Schuch and Winter, *Entanglement of the Antisymmetric State*, Commun. Math. Phys. 311, 397–422 (2012), [0910.4151](https://arxiv.org/abs/0910.4151) | Antisymmetric entanglement bounds, including the squashed-entanglement upper bound used in the example. | Retain attribution. No new LOCC cost or distillability formula follows merely from the proposed separable regularization. |
+| Ximing Wang, *Exact tensor powers of the qutrit determinant and the Werner–Holevo output operator norm*, 7 December 2026, [author's tagged source](https://github.com/vexpaer/justsomepaper/blob/qutrit-werner-holevo-all-tensor-powers-v1.0.0/papers/qutrit-werner-holevo-all-tensor-powers/paper.tex) | AI-assisted manuscript claims exact qutrit all-copy values, including odd lengths. | A narrower direct precursor and acknowledged source of an idea. It is not independent verification of this paper and does not state the arbitrary-dimension positive-operator theorem. |
+
+The complete Wang TeX source was inspected at tag `qutrit-werner-holevo-all-tensor-powers-v1.0.0`, Git blob `3b05699c7c1e669170e39f49ad093f1e156c964d`. It is cited as an unreviewed mathematical claim with its provenance visible.
+
+The interaction model matters. A quantum game that sends additional quantum questions to the players is not automatically equivalent to applying a fixed effect to an initially separable submitted state. Any comparison with interactive-game superactivation must check that distinction. The candidate theorem also permits arbitrary complex laboratory states when its measurement matrix is real; it is not a theorem restricted to real quantum mechanics.
+
+**Search conclusion:** no retrieved source states the full positive-operator multiplicativity theorem together with the proposed universal repetition consequence. The novelty hypothesis is strongest at that general statement. It is weaker or absent for several finite examples and tools already established by the sources above.
+
+## 2. Memory and conditional entanglement
+
+The recovery channel and multivariate trace inequality are imported mathematical tools. The proposed addition is the positive resolvent, the polynomial-size pinching defect, and the resulting inequality for arbitrary positive global scores.
+
+| Primary source | Role and precise comparison |
+|---|---|
+| Sutter, Berta and Tomamichel, *Multivariate Trace Inequalities*, Commun. Math. Phys. 352, 37–58 (2017), [1604.03023](https://arxiv.org/abs/1604.03023) | Corollary 3.3 and the rotated recovery expressions provide the trace bound. The revised proof checks the order of the four factors and uses the exact integral. Numerical quadrature is only a diagnostic. |
+| Berta and Tomamichel, *Entanglement Monogamy via Multivariate Trace Inequalities*, Commun. Math. Phys. 405, 29 (2024), [published article](https://doi.org/10.1007/s00220-023-04920-5) | Theorem 9 lower bounds CEMI using regularized **separably measured** relative entropy of entanglement. The measurement restriction is part of the result. It cannot be silently replaced by arbitrary global measurements. The candidate memory inequality instead pays for the global score through its regularized separable support function. |
+| Lancien and Winter, [1605.09013](https://arxiv.org/abs/1605.09013) | Their explicit dimension-free trace-norm question is the appropriate comparison for the new faithfulness constant. |
+| Wilde, *Squashed entanglement and conditional entanglement of mutual information under separable instruments*, [Hexagon 2611.01503v1](https://hexagonmath.org/pdf/2611.01503v1) | Recent author-contributed work on monotonicity under separable instruments. It concerns a different assertion from the score inequality and faithfulness constant. It is not used as a certificate of the new argument. |
+
+**Search conclusion:** the older faithful/monogamous CEMI results are substantial prior work. The proposed unrestricted-score comparison and its dimension-independent trace-norm consequence require their own proofs. Their difference from the measured-relative-entropy theorem is now stated explicitly.
+
+## 3. Noisy Bell-pair formation
+
+| Primary source | Established or claimed result | Consequence for the revised manuscript |
+|---|---|---|
+| Audenaert, Plenio and Eisert, *Entanglement cost under positive-partial-transpose-preserving operations*, Phys. Rev. Lett. 90, 027901 (2003), [quant-ph/0207146](https://arxiv.org/abs/quant-ph/0207146) | Distinguishes exact from asymptotically approximate PPT formation; relates exact cost to negativity under a positivity condition. | Cite the dilution framework and exact benchmark. The vanishing-error formula is a different target. |
+| Vidal, Dür and Cirac, *Entanglement cost of bipartite mixed states*, Phys. Rev. Lett. 89, 027901 (2002), [quant-ph/0112131](https://arxiv.org/abs/quant-ph/0112131) | LOCC cost for arbitrary mixtures of two Bell states. | This is the direct known benchmark for this exact family. |
+| Zhu, Hayashi and Chen, *Axiomatic and operational connections between the l1-norm of coherence and negativity*, Phys. Rev. A 97, 022342 (2018), [1704.02896](https://arxiv.org/abs/1704.02896) | Coherence/negativity relations and exact PPT-cost results for pairing states. | Closely related finite structure; it does not supply the stated smoothed-cost evaluation. |
+| Wang and Duan, *Irreversibility of Asymptotic Entanglement Manipulation Under Quantum Operations Completely Preserving Positivity of Partial Transpose*, Phys. Rev. Lett. 119, 180506 (2017), [1606.09421](https://arxiv.org/abs/1606.09421) | PPT irreversibility for rank-two states in a 3×3 antisymmetric subspace. | General PPT irreversibility is already known. |
+| Wang, Jing and Zhu, Phys. Rev. Lett. 134, 190202 (2025), [2311.10649v4](https://arxiv.org/abs/2311.10649v4) | Faithful computable lower bounds on PPT cost and full-rank irreversibility examples. | Add this previously omitted close literature. The claim here is an exact evaluation for the specified dephased family, not the discovery of faithful bounds. |
+| Lami, Mele and Regula, *Computable entanglement cost*, Phys. Rev. Lett. 134, 090202 (2025), [2405.09613v2](https://arxiv.org/abs/2405.09613v2) | A convergent computable hierarchy for zero-error PPT cost. | Its error convention differs from vanishing trace distance of the whole block. |
+| Mele, Sen and Lami, *Cost of entanglement simplified: a single-letter formula (after all)*, [2611.41528](https://arxiv.org/abs/2611.41528) | Recent finite-level result for exact PPT cost. | Also zero-error. The official text's scope was checked; it is background, not a dependency of the Bell proof. |
+| Bergweiler and Eremenko, *Distribution of zeros of polynomials with positive coefficients*, Ann. Acad. Sci. Fenn. Math. 40, 375–383 (2015), [1409.4640](https://arxiv.org/abs/1409.4640) | Characterization of limiting zero measures for positive-coefficient polynomials. | Essential external analytic theorem. The new paper must still prove its normalization, Fourier estimate, mean adjustment, and product-law construction. |
+| Rains, *A semidefinite program for distillable entanglement*, IEEE Trans. Inf. Theory 47, 2921–2933 (2001), [quant-ph/0008047](https://arxiv.org/abs/quant-ph/0008047) | Finite PPT test program and maximally correlated distillation benchmarks. | Attribute the known distillation comparison and the operational SDP. |
+| Barber and Pirandola, *When does a noisy Bell pair attain the Rains bound?*, [2611.33317](https://arxiv.org/abs/2611.33317) | Recent scalar-polynomial/harmonic converse work for Bell-diagonal distillation. | A relevant methodological predecessor. Its distillation question and full-rank examples differ from the formation-cost curve here. |
+
+**Search conclusion:** no matching evaluation of the same dephased-Bell vanishing-global-error cost curve was found. The proposed finite off-support optimization and filtering argument should be assessed independently of any general claim about the novelty of PPT irreversibility. The familiar exact cost, LOCC cost, and distillation rate remain attributed benchmarks.
+
+## 4. General PPT distillation computability
+
+Lami's *On PPT entanglement distillation*, [2610.12454v2](https://arxiv.org/abs/2610.12454v2), explicitly leaves general computability open in Section VIII. The supplied proof proposes computable decreasing envelope bounds and an inverse construction connecting their limit to attainable rates. The additional audit inspected the official paper, the inverse construction, and the subexponential-success booster. It found no definite gap in the reviewed passages, while identifying the delicate hypotheses explicitly.
+
+The complex-analysis dependencies were checked against the following primary sources:
+
+| Source | Imported theorem and application boundary |
+|---|---|
+| Hörmander, *An Introduction to Complex Analysis in Several Variables*, Theorem 4.4.2, [authoritative text scan](https://www.math.ens.psl.eu/~benoist/refs/Hormander.pdf) | Weighted \(\bar\partial\) estimate on a pseudoconvex domain with a plurisubharmonic weight. The actual theorem allows the nonsmooth weight used in the notes. The new almost-analytic extension, degree cutoff, and norm comparison must still be proved. |
+| Varolin, *Geometry of Hermitian algebraic functions. Quotients of squared norms*, [math/0504229](https://arxiv.org/abs/math/0504229), Definition 2.10 and Theorem 2.11 | Positive diagonal, strict global Cauchy–Schwarz, and positive projective curvature imply the relevant high-power sum-of-squares property. Scalar diagonal positivity alone would be insufficient. |
+| Tan and To, *Eventual positivity of Hermitian algebraic functions and associated integral operators*, [1607.06989](https://arxiv.org/abs/1607.06989), Theorems 1 and 2 | Quantitative integral-operator positivity and eventual sum-of-squares conclusion. Curvature sign conventions were checked. The archive's direct Gaussian proof supplies an internal alternative for this final step. |
+
+**Search conclusion:** the proposed general theorem addresses an explicit current question. The reviewed analytic bridges are detailed proposed proofs, not established results merely because their external ingredients are published. Computability means eventual termination of a search for a requested accuracy; no useful runtime or convergence modulus is asserted by this review.
+
+## 5. Other research families
+
+These comparisons help classify the retained archive. They do not constitute a fresh complete novelty audit of every theorem in those families.
+
+| Family | Closest checked primary reference or source | What remains to compare |
+|---|---|---|
+| Privacy versus quantum capacity | Leung, Li, Smith and Smolin, *Maximal Privacy Without Coherence*, Phys. Rev. Lett. 113, 030502 (2014), [1312.4989](https://arxiv.org/abs/1312.4989) | The known half-log relation and constant-capacity example do not directly evaluate the claimed one-use perfect-alphabet infimum. Preserve the one-use exact-code hypothesis. |
+| Page-deficit law | Page, [gr-qc/9305007](https://arxiv.org/abs/gr-qc/9305007), and Sen, [hep-th/9601132](https://arxiv.org/abs/hep-th/9601132) | The random-subsystem entropy formula is prior work. The candidate novelty is its appearance as an extremum over the specified channels/private states, with a uniform many-use converse. |
+| PPT private-state distance | Rutkowski et al., Phys. Rev. A 91, 012335 (2015), [1410.0378](https://arxiv.org/abs/1410.0378) | The archive gives a precise finite objection to one displayed substitution. A broader assertion about the whole paper or all its conclusions would be unwarranted. Journal-version/correction comparison remains separate. |
+| Recent PPT key-breaking claims | Das, Bäuml and Horodecki, *The composition of any two PPT channels is key breaking*, [2612.02372](https://arxiv.org/abs/2612.02372) | Its rank-based/private-state statements must be compared with the archive's smaller-local-dimension formulation. The preprint describes itself as preliminary. |
+| Spectral examples using an NPT source | Faisal, [2611.34921v2](https://arxiv.org/abs/2611.34921v2), and Blakaj et al., [2611.37775](https://arxiv.org/abs/2611.37775) | The exact external state, version, coefficients, and operational premise matter. Local finite positivity tests do not establish all-copy undistillability or zero key. The Lean transfer keeps its premise explicit. |
+
+Several other old notes already contain their own reference lists and qualifications. They are preserved in the source archive. A future focused publication from those notes should repeat the same model-by-model comparison undertaken for the leading papers, rather than inheriting their novelty assessment from this document.
+
+## Recommended claim language
+
+For the revised manuscripts: “We give a proof of [precisely stated theorem]” can be used in the mathematical text, with the accompanying research-status disclosure and complete proof. In a project announcement before external assessment, describe the result as a proposed theorem with a complete written argument and specified formal components. For the literature search, say “we found no prior result with the same statement and assumptions in the sources reviewed.”
+
+For the general rate proposal, retain the difference between computability and efficiency. For the Werner result, retain “relative to separable states.” For the Bell curve, retain “completely PPT-preserving operations” and “vanishing global trace-distance error.” For the formal work, name the compiled theorem or module and its assumptions. These details carry the scientific claim.

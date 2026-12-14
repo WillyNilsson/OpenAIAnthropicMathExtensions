@@ -6,6 +6,8 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 
 | Priority / target | State | Exact intended result | Remaining boundary |
 |---|---|---|---|
+| P1 · `bell-finite-ppt-construction` | completed | An actual complex-linear trace-preserving channel, completely positive before and after the specified input/output partial transposes, from the explicit finite coefficient hypotheses. | Fourier instantiation, arbitrary-channel necessity, exact error optimum and all asymptotic claims remain separate written interfaces. |
+| P1 · `bell-formation-analytic-closure` | available | Compose the proved coefficient-to-PPT-channel construction with the full finite Bell optimal-error equality and the asymptotic formation law. | Candidate vanishing-error result. Exact zero-error formulas and noisy-Bell distillation are not presented as new. The asymptotic curve and half-pair identity remain proposed written results requiring specialist review. |
 | P1 · `bell-operational-realization` | handoff | Connect the finite Bell ensemble optimum to actual helper instruments, local filters and the general LOCC terminal upper bound. | The existing60-declaration ensemble theorem does not prove every physical conversion step. |
 | P1 · `channel-capacity-endpoint` | completed | Capacity attainment, uniqueness of the actual optimal output and the zero-capacity endpoint. | The general positive-capacity number-field prescription remains a separate written construction. |
 | P1 · `cut-covariance-realization` | handoff | Construct actual finite quantum states realizing every stated positive definite cut covariance, with exactly the prescribed minimizing-cut lattice. | The scalar Quantile module does not prove this construction. Exact rank-one restrictions and the positive semidefinite closure must remain distinct. |
@@ -15,6 +17,9 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P1 · `network-capacity-converses` | handoff | Connect the network component proofs to their claimed operational capacities. | Do not reinterpret an exact or stabilizer obstruction as an unrestricted vanishing-error rate gap. |
 | P1 · `orthogonal-purifier-optima` | available | Exact finite LOCC success and squared fidelity for an orthogonally purified probability table. | The checked construction realizes any supplied feasible flow. It does not identify the optimum or discharge the adaptive converse, fidelity equality or asymptotic limits. |
 | P1 · `positive-channel-optimality` | completed | The optimal-row divergence certificate for actual strictly positive finite channels. | This strictly positive subclass does not establish the general zero-transition/reachable-output boundary or the entire likelihood-polytope converse. |
+| P1 · `ppt-distillation-analytic-closure` | available | Actual finite PPT test semantics followed by the analytic inverse and probability booster; finite scalar convergence or an unrelated kernel replay cannot discharge these analytic obligations. | Candidate solution of the cited computability question. The novel inverse, Gaussian positivity and boosting steps are written proofs, not imported standard theorems or end-to-end formal results. No human expert audit or priority determination is claimed. |
+| P1 · `repetition-analytic-closure` | available | The general positive-operator Hilbert--Schmidt tensor theorem, arbitrary-copy repetition, type/entropy limit, memory inequality and separable Werner relative-entropy formula. | Candidate extension. The search did not identify the general positive-operator norm theorem. Finite antisymmetric values, recovery inequalities and the PPT Werner relative-entropy formula are prior results. Internal review and failed counterexample searches do not establish priority or correctness. |
+| P1 · `werner-two-copy-physical-optimum` | completed | The exact actual-state complex two-copy separable Werner score optimum, including explicit attaining product and maximally-entangled local vectors. | No all-copy, tensor/Ramsey, memory, type/entropy or relative-entropy theorem is closed by this finite result. |
 | P2 · `arithmetic-rank-completion` | available | Sharp denominator thresholds and limiting rank approximation sets. | An exact finite minor bound is not a proof of the whole equidistribution limit. |
 | P2 · `channel-field-prescription` | available | General positive rational-channel capacity and number-field prescription. | The existing nine-input example and zero-capacity endpoint do not prove the general construction. |
 | P2 · `gaussian-transition-closure` | handoff | Prove the Gaussian transition-law weak closure and compose it with the stated quantum operational limits. | No automatic conclusion at atoms; no claim that finite covariance matching or nine scalar declarations establish an operational rate theorem. |
@@ -30,6 +35,30 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 | P3 · `array-arithmetic-coverage` | available | Arbitrary-array sharpness and density consequences. | Check the two existing upstream builds before duplicating their completed dependencies. |
 | P3 · `conditional-logarithm-classification` | available | General algebraic Z-channel classification with explicit transcendence assumptions. | Keep the exact assumptions visible until the local classification is proved and both upstream inputs are discharged by pinned application builds. Independent upstream machine reports are separate evidence. |
 | P3 · `packing-nonleaf-extension` | completed | Packing counts with excluded helper leaves. | Finite single-helper indexed-resource packings. Physical GHZ/key realization, multi-helper nonleaf extensions and adaptive/asymptotic performance remain separate. |
+
+## bell-finite-ppt-construction
+
+**Claims:** `bell-formation-quantum-channel`
+
+**Intended result claims:** `bell-formation-quantum-channel`
+
+**Missing:** No remaining obligation within this explicitly bounded finite theorem; see scope_limit for broader claims.
+
+**Acceptance:** Compile the actual complex-state and channel statements, audit exact types and standard axioms, and replay the combined root from fresh imported environments.
+
+**Reservation:** [2026-12-14-quantum-research-publication](../research/tasks/2026-12-14-quantum-research-publication.json)
+
+**Evidence:** research/quantum-publication/verification/ROOT_VERIFICATION.json · docs/theorems.md
+
+## bell-formation-analytic-closure
+
+**Claims:** `bell-formation-finite`, `bell-formation-asymptotic`
+
+**Intended result claims:** `bell-formation-finite`, `bell-formation-asymptotic`
+
+**Missing:** Boolean-character/Fourier instantiation from arbitrary sign laws, the arbitrary-channel necessity direction, exact trace-distance objective, radial reduction and asymptotic potential-theoretic/strong-converse arguments. The actual finite CPTP/PPT construction is already proved in bell-formation-quantum-channel.
+
+**Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
 
 ## bell-operational-realization
 
@@ -144,6 +173,40 @@ Generated from `research/formalization.json` and the current claim registry. Pri
 **Reservation:** [2026-12-14-positive-channel-optimality](../research/tasks/2026-12-14-positive-channel-optimality.json)
 
 **Evidence:** supervision/2026-12-14/omega/FORMALIZATION_EVIDENCE.json · docs/theorems.md
+
+## ppt-distillation-analytic-closure
+
+**Claims:** `ppt-matrix-envelope`, `ppt-probability-boost`, `ppt-distillation-computability`
+
+**Intended result claims:** `ppt-matrix-envelope`, `ppt-probability-boost`, `ppt-distillation-computability`
+
+**Missing:** The central analytic and operational claims remain written; finite components have their own exact theorem registrations and do not close this full target.
+
+**Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
+
+## repetition-analytic-closure
+
+**Claims:** `positive-hs-tensor`, `real-test-pair-law`, `repetition-type-law`, `repetition-memory`, `werner-separable-entropy`
+
+**Intended result claims:** `positive-hs-tensor`, `real-test-pair-law`, `repetition-type-law`, `repetition-memory`, `werner-separable-entropy`
+
+**Missing:** Ramsey extraction, covariance/Gram analytic limit, real-test pair-law implication, the type and entropy limits, recovery/resolvent/pinching memory argument and the all-copy Werner bridge. The actual finite two-copy separable optimum is already proved in werner-physical-two-copy.
+
+**Acceptance:** Formalize the actual objects and each missing dependency, compile under the pinned project, audit the types and axioms, and replay the combined root before upgrading the claim status.
+
+## werner-two-copy-physical-optimum
+
+**Claims:** `werner-physical-two-copy`
+
+**Intended result claims:** `werner-physical-two-copy`
+
+**Missing:** No remaining obligation within this explicitly bounded finite theorem; see scope_limit for broader claims.
+
+**Acceptance:** Compile the actual complex-state and channel statements, audit exact types and standard axioms, and replay the combined root from fresh imported environments.
+
+**Reservation:** [2026-12-14-quantum-research-publication](../research/tasks/2026-12-14-quantum-research-publication.json)
+
+**Evidence:** research/quantum-publication/verification/ROOT_VERIFICATION.json · docs/theorems.md
 
 ## arithmetic-rank-completion
 
@@ -471,5 +534,24 @@ This is the complete current non-Lean claim list, including conditional results.
 - `volume` (written): With one helper per copy, G-concurrence of assistance determines the success root when both the demand and its deficit have full exponential size. A two-copy alternating example gives a strict change on grouping. For diagonal tables the root agrees for every grouping.
 - `bell-operational` (partial): The ensemble optimum and square helper isometry are formal. The actual local Bell filter, physical instrument composition and general LOCC terminal upper bound remain written.
 - `group-gain` (partial): The flow estimates and choice of dimensions are formal. Combining them with full-size multiplicativity for separate groups gives the unbounded probability ratio. The exact two-copy formula for the three-letter table is a written proof.
+
+### Two tests at a time: positive tensor norms and separable quantum tests
+
+- `positive-hs-tensor` (partial): Arbitrary positive operators on any fixed finite number of finite-dimensional complex laboratories, regrouped by laboratory. The full common-subset Ramsey selection, covariance and Gram contraction proof is written; the final supermultiplicative rigidity implication has a separate Lean component.
+- `real-test-pair-law` (written): For any finite multipartite effect, unmodified repetition against states separable between laboratories allows arbitrary entanglement within each laboratory. The universal exponent is one half. Exact even-copy equality requires an effect real in a product basis and still optimizes over complex local inputs; arbitrary complex effects receive only the conjugate-pair bound.
+- `repetition-type-law` (written): Fixed finite real measurement, actual attainable pair-law set, exact histogram/parity handling with a bounded number of singleton columns, bounded total relative-entropy remainder and logarithmic exact-type correction. The result is a written asymptotic proof, not a consequence of finite optimizer agreement.
+- `repetition-memory` (written): Fixed finite extensions with explicit support restrictions and regularization, rotated recovery, a positive-map resolvent, invariant spectral pinching and the four-factor trace inequality. Written global-score and limiting arguments imply the stated full-trace-norm faithfulness and regularized separable-state relative-entropy comparison. Separable measurement relative entropy is a distinct prior quantity.
+- `werner-separable-entropy` (partial): Werner states in every finite local dimension d at least two, with the separable comparison set and the stated branch-switch and antisymmetric endpoints. Actual two-copy optimization has a finite Lean component; the full regularization, symmetry, convex duality and entropy correspondence remain written. This is distinct from the known PPT comparison-set formula.
+
+### PPT formation of dephased Bell states through a Fourier-norm extremal problem
+
+- `bell-formation-finite` (partial): Dephased Bell tensor powers, arbitrary target distribution on the signs, subnormalized nonnegative q, Walsh-Fourier l1 budget at most input Schmidt rank, and full global trace-distance error including mass outside equal-word support. The actual coefficient-matrix completion, CPTP completely PPT-preserving sufficiency channel and scalar dual certificate are formalized. Boolean-character/Fourier instantiation, necessity for arbitrary channels, the trace-norm computation and exact finite optimal-error equality remain written.
+- `bell-formation-asymptotic` (written): Completely PPT-preserving CPTP operations, i.i.d. dephased Bell family, fixed coherence 0 to 1, vanishing global trace-distance error and nats for analytic rates. The explicit potential-theory/Fourier curve yields half a Bell pair at c=2/pi and the stated strict comparisons. Mean-to-product filtering, potential theory and asymptotic limit arguments remain written; exact zero-error PPT cost is a different task.
+
+### A matrix envelope for PPT entanglement distillation
+
+- `ppt-matrix-envelope` (written): Fixed finite bipartite dimensions and all complex matrices, trace-norm cap, circular submean and positive-corner constraints. Completeness uses the new written inverse approximation, weighted d-bar estimate and Gaussian positivity proof. Pointwise positivity is not treated as operator positivity. No end-to-end Lean theorem is claimed.
+- `ppt-probability-boost` (written): Actual positive test operators for PPT distillation. Subexponential overlap is converted to overlap tending to one at any fixed positive rate loss, with explicit partial-transpose norm costs, rank-deficient boundary handling and all sufficiently large block lengths. This difficult operational argument remains a proposed written proof.
+- `ppt-distillation-computability` (written): Known fixed finite dimensions, a density-matrix promise and an algorithm returning certified approximations to its entries. Effective upper iterates are dovetailed with achievable lower certificates until the requested positive accuracy is reached. Termination relies on the written inverse and boost results; no useful runtime, dimension-uniform convergence rate or general LOCC claim is made.
 
 A completed dependency must be registered with its actual type and source. Only then may its status change. Full operational and asymptotic claims keep their own remaining obligations.

@@ -75,6 +75,9 @@ def appendix(data, note):
         body.append(r"Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, " +
                     safe(item["claude_contribution"]) + r" See the \href{" +
                     URL + "/blob/main/reviews/" + note + ".md}{reading record}.")
+    elif review.is_file() and item.get("internal_review_only"):
+        body.append(r"See the \href{" + URL + "/blob/main/reviews/" + note +
+                    ".md}{reading record} for internal AI review and its limitations.")
     elif review.is_file() and not item.get("astra_contribution"):
         body.append(r"See the \href{" + URL + "/blob/main/reviews/" + note +
                     ".md}{reading record} for Claude feedback and our assessment.")
@@ -110,6 +113,26 @@ def valid_pdf(path):
             len(body) > 12000, f"Invalid PDF {path.name}")
 
 
+def copy_assets(item, folder, write=True):
+    """Keep cited figure bytes with both assembled and published sources."""
+    records = {}
+    for target, relative in item.get("assets", {}).items():
+        require(re.fullmatch(r"figures/[A-Za-z0-9_-]+\.pdf", target) is not None,
+                "Unexpected manuscript asset name")
+        source = ROOT / relative
+        require(source.is_file() and not source.is_symlink() and
+                source.resolve().is_relative_to(ROOT.resolve()), "Missing or external manuscript asset")
+        destination = folder / target
+        digest = sha(source)
+        if write and (not destination.is_file() or sha(destination) != digest):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, destination)
+        require(destination.is_file() and not destination.is_symlink() and
+                sha(destination) == digest, "Stale manuscript asset: " + target)
+        records[target] = {"source": relative, "sha256": digest}
+    return records
+
+
 def assemble(data):
     DEST.mkdir(parents=True, exist_ok=True)
     records = {}
@@ -134,6 +157,9 @@ def assemble(data):
         records[key] = {"assembled_tex_sha256": sha(doc), "note_sha256": data["sources"][key],
                         "modules": {path: data["lean"]["inputs"][path] for path in sorted(modules)},
                         "diagnostics": {k: sha(ROOT/"diagnostics"/(k + ".py")) for k in item["checks"]}}
+        assets = copy_assets(item, DEST)
+        if assets:
+            records[key]["assets"] = assets
         review = ROOT/"reviews"/(key + ".md")
         if review.is_file():
             records[key]["reading_record_sha256"] = sha(review)
@@ -178,6 +204,8 @@ def main():
         inspect(records, PUBLISHED)
         require({p.stem for p in PUBLISHED.glob("*.pdf")} == set(records), "Unregistered release PDF")
         for key in records:
+            assets = copy_assets(data["registry"]["papers"][key], PUBLISHED, args.publish)
+            require(assets == records[key].get("assets", {}), "Manuscript assets changed during release")
             records[key]["pdf_sha256"] = sha(PUBLISHED / (key + ".pdf"))
             records[key].update(submission.track(key, data["registry"]["papers"][key],
                                                 DEST/(key+".tex"), args.publish))
