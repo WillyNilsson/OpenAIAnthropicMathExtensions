@@ -60,7 +60,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## P1 four-laboratory actual-state bridge
 
-**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T14:53:53Z
+**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T15:02:48Z
 
 Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame?
 
@@ -76,9 +76,9 @@ The rational-label lower-order observation bridge is complete: actual normalized
 
 **Build scope:** Isolated four-lab extension; unchanged exact ObservationComparison import. New sources rebuilt against pinned compiled dependency imports, then all imported/local constants freshly replayed. Dependency sources were not all rebuilt.
 
-**Observed branch:** `formalize/2026-12-14-four-lab-state-bridge` · **Source:** `0ea48977eb5831fd03b8fa08d5ce628e680fb21a`
+**Observed branch:** `formalize/2026-12-14-four-lab-state-bridge` · **Source:** `8490e7580781f672c2c365f3f7743a092313e82b`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0ea48977eb5831fd03b8fa08d5ce628e680fb21a) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Editable summary](../research/briefs/2026-12-14-four-lab-state-bridge.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0ea48977eb5831fd03b8fa08d5ce628e680fb21a) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8490e7580781f672c2c365f3f7743a092313e82b/research/four-lab-formalization) · [Editable summary](../research/briefs/2026-12-14-four-lab-state-bridge.json)
 
 <a id="brief-2026-12-14-observation-thresholds"></a>
 

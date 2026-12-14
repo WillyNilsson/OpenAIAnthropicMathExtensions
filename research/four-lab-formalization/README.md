@@ -8,6 +8,8 @@ Research direction and orchestration: Willy Nilsson. Mathematical and technical 
 
 ## Exact source and ownership
 
+Checked proof-source commit: **`8490e7580781f672c2c365f3f7743a092313e82b`**. The [source binding](verification/source-binding.json) records the exact source/tree identity and the successful pre-commit verification run.
+
 Discovery source: `0ea48977eb5831fd03b8fa08d5ce628e680fb21a` on `research/2026-12-14-observation-thresholds`. The relevant statements are Proposition 69 (`powercriterion`) and Theorem 67 (`allorders`) in `research/observation-thresholds/observation.tex`. The [specialist handoff](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/0ea48977eb5831fd03b8fa08d5ce628e680fb21a/research/observation-thresholds/README.md#p1-request-for-the-formalization-specialist) specifies the actual-state lifting target.
 
 Implementation branch: `formalize/2026-12-14-four-lab-state-bridge`; [PR #14](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/14). This branch owns its new proof directory, task, brief and dedicated verification workflow. The discovery manuscript and existing proof files remain unchanged. The imported `ObservationComparison.lean` is checked against exact Git blob `4bcd2e3a7e1b792a6cebd0c95a4d4693a6bb1fb5`.
