@@ -114,7 +114,11 @@ separate wrapper, not silently encoded by Lean's total real logarithm.
 
 The optimizer and exact pair variational formula over the compact positive
 Gram family are complete components. The broader formula over every actual
-two-copy output is handled separately in `RepetitionPOVMOptima`. The bounded
+two-copy output is also strictly compiled in `RepetitionPOVMOptima`:
+`physical_pair_variational_minimum` proves the attained minimum,
+`rate_eq_sInf_full_physical_pairCosts` identifies its infimum, and
+`rate_eq_physical_support_dual` identifies the rate with the manuscript's
+same-POVM two-copy physical-support formula. The bounded
 total relative-entropy and type-probability conclusions now import and apply
 the other agents' completed count construction, local lower estimate,
 symmetrization, entropy averaging and physical output interfaces.

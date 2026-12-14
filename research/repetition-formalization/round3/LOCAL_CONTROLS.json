@@ -1,0 +1,105 @@
+{
+  "schema": "repetition-round3-local-controls-v1",
+  "recorded_utc": "2026-12-14T21:12:32+00:00",
+  "local_source_freeze": "b3cbf8c33efd8517d0ff895ed010707eb30ad179",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 153,
+      "seconds": 2.834
+    },
+    {
+      "command": [
+        "python3",
+        "tools/references.py"
+      ],
+      "exit_code": 0,
+      "scope": "Local manuscript files and bibliography keys; no external send."
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "scope": "Existing deterministic numerical examples and all embedded tables. Separate from new Lean proofs.",
+      "numerical_record_sha256": "f2f2c896af2e7e67e81222258ac77ad274fcfb53c89d83932406a74311a7ebcd"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "check",
+        "--branch",
+        "formalize/2026-12-14-repetition-types"
+      ],
+      "exit_code": 0,
+      "scope": "Snapshot-only coordination check; final history check recorded separately."
+    }
+  ],
+  "incomplete_attempts": [
+    {
+      "command": [
+        "python3",
+        "tools/diagnostics.py"
+      ],
+      "exit_code": 130,
+      "reason": "Stopped a concurrent duplicate numerical replay; the isolated full replay completed successfully. No Lean proof/config input was changed."
+    }
+  ],
+  "lean_gate": "Separate verification receipt; not asserted by this controls record.",
+  "final_coordination": {
+    "observed_utc": "2026-12-14T21:31:13+00:00",
+    "commands": [
+      {
+        "argv": [
+          "python3",
+          "tools/coordination.py",
+          "dashboard",
+          "--write"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "python3",
+          "tools/coordination.py",
+          "check",
+          "--base",
+          "86418c8d9dd298d41d55d4f017e68a2e391e4c32",
+          "--branch",
+          "formalize/2026-12-14-repetition-types"
+        ],
+        "exit_code": 0,
+        "papers": 16,
+        "proof_targets": 29,
+        "task_records": 36
+      },
+      {
+        "argv": [
+          "python3",
+          "tools/coordination.py",
+          "dashboard",
+          "--check"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "local_base": "86418c8d9dd298d41d55d4f017e68a2e391e4c32",
+    "matching_public_base": "a48eff648186edf222e1e59e0f755e69595140fe",
+    "base_tree": "993e829d4d231232c25483bf99d9514ee9b4d994",
+    "ancestry_note": "The local history check uses an exact-tree local base; it does not assert public ancestry. Hosted PR coordination checks use the actual public PR base."
+  }
+}

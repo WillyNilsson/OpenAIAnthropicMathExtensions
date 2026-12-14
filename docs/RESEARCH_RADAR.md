@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | active | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
+| [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
 
 ## Results, reusable ideas and requests
 
@@ -17,8 +17,8 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Two-column record statistics and all-copy Werner support](#brief-2026-12-14-repetition-types) | machine-verified | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
-| [Two-column record statistics and all-copy Werner support](#brief-2026-12-14-repetition-types) | ongoing | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
 | [Number-field Hexagon submission received](#brief-2026-12-14-hexagon-numberfield-receipt) | review | What has Hexagon received, and which execution and scientific claims are established by the receipt? |
 | [Selective publication preparation and observation-law review](#brief-2026-12-14-selective-venue-preparation) | review | Which exact completed editions should lead the Palomar/Hexagon wave, and which flagship claims survive focused independent review? |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
@@ -61,6 +61,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-repetition-types"></a>
+
+## Two-column record statistics and all-copy Werner support
+
+**machine-verified** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T21:30:27Z
+
+Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences.
+
+The finite supported statistical theorem is fully formalized for actual complex grouped-separable inputs and finite measurement effects real in a common product basis. The all-n KL infimum differs from nJ(r) by a uniformly bounded constant; exact integral target types have matching exponential rates and the support-size logarithmic correction, including zero target coordinates. The rate is an attained variational minimum over the entire physical two-copy output set. Actual Werner tests have exact even-copy optima, all-copy limiting rates and a dimension-uniform half-exponent sharpness counterexample. Forty new modules add 498 public theorem records. The clean combined build, recursive axiom audit, full fresh kernel replay, unchanged seal, raw declaration-body audit and explicit statement/definition export passed. All 185 proof inputs match public source 8982b76e3b2a03fbbd4a1190c58167ebd1cba105. Both other specialists were checked before implementation and again before publication. Their work remains separate; supervisor integration and scientific assessment follow.
+
+**Reusable:** Constructed positive tilted pair optimizers and exact support-face transport for actual finite measurement laws. A finite latent-mixture and multinomial count argument yielding both a local type lower bound and a uniform total KL remainder. Actual block, permutation and faithful-mixture state constructions linking the classical comparison law to physical inputs. Exact even-copy Werner support and full-sequence rates, with an actual antisymmetric sharpness witness.
+
+**Needs / next question:** Supervisor reconciliation of the six root/scoped Repetition foundation destinations introduced by merged PR27, followed by a combined integration replay. Separate completion of memory/CEMI and the full quantum Werner entropy interpretation before any whole-paper status upgrade.
+
+**Limits:** The finite supported stat:main and stat:pairvar claims are complete. Unsupported-target infinite-rate conventions, the standalone irrational binary-threshold corollary, memory/recovery/CEMI, full quantum Werner entropy, prescribed-threshold random-projector sharpness and other second-order appendix claims remain separate. No scientific novelty certification or independent human review is claimed.
+
+**Evidence:** Exact source and all completed local receipts: research/repetition-formalization/round3/verification/. The primary audit inspected 6372 local declarations and 2286 combined public theorem records; the scoped packet has 1251 records including 498 new. Raw audit traversed 71606 reachable declarations from 6366 unique roots. Only propext, Classical.choice and Quot.sound appeared. Hosted execution is a later separate observation in the PR.
+
+**Build scope:** Pinned Lean4.33.1/mathlib0df444 and all nine dependency revisions retained. All 182 combined Lean sources were rebuilt; the complete imported environment was replayed from an empty Lean environment. Compiled external caches were reused, not independently rebuilt. The exact source union predates later main and does not include other specialists' subsequent modules.
+
+**Observed branch:** `formalize/2026-12-14-repetition-types` · **Source:** `8982b76e3b2a03fbbd4a1190c58167ebd1cba105`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8982b76e3b2a03fbbd4a1190c58167ebd1cba105) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Editable summary](../research/briefs/2026-12-14-repetition-types.json)
+
 <a id="brief-2026-12-14-repetition-tensor"></a>
 
 ## Complete positive tensor theorem and physical parallel repetition
@@ -84,30 +108,6 @@ The central positive-operator tensor theorem and actual physical parallel-repeti
 **Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `19d94001873ab44b8525d5d090843b60299c9afa`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/19d94001873ab44b8525d5d090843b60299c9afa) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49370517945) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
-
-<a id="brief-2026-12-14-repetition-types"></a>
-
-## Two-column record statistics and all-copy Werner support
-
-**ongoing** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T20:06:47Z
-
-Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences.
-
-The central tensor and physical repetition proofs are complete in PR20. This continuation targets actual finite-alphabet measurement statistics: positive tilted pair optimizers, bounded relative-entropy remainders and exact type exponents. A separate coordinate bridge will derive actual all-copy Werner support and tilted moments from the verified finite optimum. The four-laboratory label bounds and Bell strong converse remain with their current researchers. This record reserves work and claims no new theorem completion.
-
-**Reusable:** Completed real-score two-copy repetition theorem and finite Werner physical optimizer.
-
-**Needs / next question:** Complete analytic optimizer, classical count estimate and physical measurement bridges.
-
-**Limits:** The memory/recovery/CEMI theorem and full quantum Werner entropy interpretation remain separate obligations; no new formal status is claimed by this reservation.
-
-**Evidence:** Source base a48eff648186edf222e1e59e0f755e69595140fe; current coordination recorded under round3.
-
-**Build scope:** Pinned Lean4.33.1/mathlib retained; prior round2 evidence preserved.
-
-**Observed branch:** `formalize/2026-12-14-repetition-types` · **Source:** `a48eff648186edf222e1e59e0f755e69595140fe`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/a48eff648186edf222e1e59e0f755e69595140fe) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Editable summary](../research/briefs/2026-12-14-repetition-types.json)
 
 <a id="brief-2026-12-14-hexagon-numberfield-receipt"></a>
 

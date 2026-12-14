@@ -3,9 +3,12 @@
 Recorded on 14 December 2026. This note describes the ten count modules owned by
 the coordination/classical agent. Each module has passed strict development
 compilation with the repository's pinned Lean toolchain and
-`-DautoImplicit=false -DwarningAsError=true`. The new combined source rebuild,
-complete axiom audit and fresh kernel replay remain separate required evidence;
-this note does not claim that those checks have passed.
+`-DautoImplicit=false -DwarningAsError=true`. The subsequent combined source
+rebuild, complete axiom audit and fresh kernel replay passed at 21:25:57 UTC,
+followed by the guarded explicit display and separate raw-body audit. Those
+receipts, their source bindings and the exact output review are recorded in
+`REGISTRY_INTEGRATION.json` and `EXPLICIT_DISPLAY.md`; the earlier individual
+development checks are not substituted for that combined evidence.
 
 ## Main endpoint
 

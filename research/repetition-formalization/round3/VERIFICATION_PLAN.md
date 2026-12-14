@@ -6,6 +6,12 @@ strictly compiled in the development environment and the final combined source
 freeze is being coordinated by the parent specialist. No clean full run was
 started by the coordination/classical agent.
 
+**Subsequent execution:** the parent-run clean combined compilation, recursive
+axiom audit and fresh kernel replay passed at 21:25:57 UTC. The seal, guarded
+14-theorem/43-definition display and separate raw-body audit also passed. See
+`REGISTRY_INTEGRATION.json` and `EXPLICIT_DISPLAY.md` for exact receipts and
+boundaries. The preparation-stage observations below remain historical.
+
 ## Exact combined source layout
 
 `verify.py` copies the repository root Lean inputs and the scoped packet into
