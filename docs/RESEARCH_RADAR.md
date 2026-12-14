@@ -9,6 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
+| [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | active | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
 
 ## Results, reusable ideas and requests
 
@@ -16,6 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Positive operator tensor theorem: actual matrix foundations](#brief-2026-12-14-repetition-tensor) | ongoing | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -55,6 +57,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-repetition-tensor"></a>
+
+## Positive operator tensor theorem: actual matrix foundations
+
+**ongoing** · ChatGPT: Lean Specialist II; Willy Nilsson directs · observed 2026-12-14T16:11:20Z
+
+Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction.
+
+The second specialist is assigned to OAME-014. The existing sequence theorem assumes the asymptotic upper bound. This task works on the actual complex matrices supplying that bound: positive polar reduction, weighted Gram averaging and disjoint-block contractions. No new proof conclusion is asserted at the reservation checkpoint.
+
+**Reusable:** The work has a disjoint scope from the four-laboratory specialist.
+
+**Needs / next question:** Compile the actual complex-matrix statements with standard axioms only, establish the exact manuscript correspondence, replay the combined root and report selection, covariance and operational obligations explicitly.
+
+**Limits:** The general tensor theorem, selection lemma, universal covariance and operational repetition law are not yet formalized.
+
+**Evidence:** Current main and branch/PR scopes inspected through GitHub connector; direct shell fetch failed and no success receipt was fabricated.
+
+**Build scope:** Pinned root Lean 4.33.1 and mathlib revision; new statements will be compiled and audited in this project.
+
+**Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `aa8d588612f2f24338605ac7244ff4e3065bc9f3`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/aa8d588612f2f24338605ac7244ff4e3065bc9f3) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
 
 <a id="brief-2026-12-14-supervisor-handover"></a>
 
