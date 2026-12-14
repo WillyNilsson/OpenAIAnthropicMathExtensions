@@ -63,13 +63,13 @@ The reservation resolver now retires an older remote copy when canonical main ha
 
 **Limits:** Advisory reservation retirement only, not full remote-schema validation or a distributed lock. No mathematical source or proof claim changes; the final hosted release gate remains separate.
 
-**Evidence:** Source checkpoint e043869fb4ddc76a511dc09595117d6cfae58bf9. The 61-test coordination suite exited 0, and the exact supplied preflight reproduced active 3/retired 0 before versus active 0/retired 3 after. The parent independently reviewed the bounded source diff. Source hashes: {"tests/test_coordination.py": "b65dd9a25247670dcf1e2d73dd0ff22492a0d20628e3e7561eb1bcf83982fbd6", "tools/coordination.py": "ca9269c3a90bfbe76d126cbc04cbcfdeb71367ca0638385d9e058f8c2f4e1483"}.
+**Evidence:** Source checkpoint e043869fb4ddc76a511dc09595117d6cfae58bf9. The 61-test coordination suite exited 0, and the exact supplied preflight reproduced active 3/retired 0 before versus active 0/retired 3 after. The parent independently reviewed the bounded source diff. Source hashes: {"tests/test_coordination.py": "b65dd9a25247670dcf1e2d73dd0ff22492a0d20628e3e7561eb1bcf83982fbd6", "tools/coordination.py": "ca9269c3a90bfbe76d126cbc04cbcfdeb71367ca0638385d9e058f8c2f4e1483"}. The exact integrated implementation is publicly pinned at 541a743b3f9d58a6625316fd867a72f1c60e1efe.
 
 **Build scope:** Python coordination tooling: 61 focused tests and 146 integrated tests passed. The unchanged 88 Lean proof inputs retain their recorded combined verification; no new mathematical result is inferred.
 
-**Observed branch:** `fix/2026-12-14-reservation-retirement` · **Source:** `e043869fb4ddc76a511dc09595117d6cfae58bf9`
+**Observed branch:** `fix/2026-12-14-reservation-retirement` · **Source:** `541a743b3f9d58a6625316fd867a72f1c60e1efe`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e043869fb4ddc76a511dc09595117d6cfae58bf9/tools/coordination.py) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e043869fb4ddc76a511dc09595117d6cfae58bf9/tests/test_coordination.py) · [Editable summary](../research/briefs/2026-12-14-reservation-retirement.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tools/coordination.py) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/541a743b3f9d58a6625316fd867a72f1c60e1efe/tests/test_coordination.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/10) · [Editable summary](../research/briefs/2026-12-14-reservation-retirement.json)
 
 <a id="brief-finite-flow-handoff"></a>
 
