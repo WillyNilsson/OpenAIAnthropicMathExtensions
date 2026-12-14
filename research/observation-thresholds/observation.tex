@@ -110,8 +110,9 @@ versus exponential costs of detecting the direction of time. Moving
 weak crossings can change a quantum decision from near perfect to
 near chance. We also give chains using just three positive transition
 probabilities. The direction determines Bell success. We compute
-the repetition threshold to recover the readable order at every
-fixed path length in one family. A bound for classical words shows when
+the repetition threshold at each fixed path length in one family.
+Reallocating the same number of pointers can save a factor of order
+$D^{1/6}$ at terminal dimension $D$. A bound for classical words shows when
 a shared unknown quantum basis is statistically indistinguishable
 from independently reset bases.
 \end{abstract}
@@ -7370,12 +7371,470 @@ gives the stated repetition threshold.
 \end{proof}
 
 The value of the weakest join is attained by balancing the
-overlaps in the construction. At the threshold the number of
-records needed to span a diagram can be arbitrary but fixed.
-The lower bound does not resolve every rate below that threshold.
-For example, when several joins are short the upper bound can
-involve more than one small comparison factor, while the
-disclosure above hides just one cut.
+overlaps in the construction. The number of records needed to span
+a diagram can be arbitrary but fixed. Hiding one cut proves the
+threshold. When several joins are short, a better lower bound is
+possible by hiding them simultaneously.
+
+\subsection{The cost before one more record can join}\label{packet}
+
+The last two lower bounds discard diagrams hit by more than the
+minimum number $q$ of records needed for a cover. Can we recover the
+whole sample curve while those larger configurations remain rare?
+The answer is yes. This refinement will also let us compare two
+ways to distribute exactly the same number of quantum pointers.
+
+Fix $J=\{b\}$, $\theta_b=1$, $L<b$ and $q=\lceil b/L\rceil\ge2$.
+Use $r$ pointers per position as before. Assign $q-1$ numbers
+$Q_i$ to the joins.
+\begin{itemize}
+\item For $q=2$ take $Q_1=R_{b,L}(r)$ of Theorem~\ref{overlapcost}.
+\item For $q\ge3$ and $L\ge2$ take $Q_i=B_r^{a_i}$ with the balanced
+overlaps of Theorem~\ref{multijoin}.
+\item For $L=1$ take $Q_i=B_r$ except that the first and last
+joins have $Q_i=T_r$ for the stationary records. For the conditional
+edge data all joins retain $B_r$.
+\end{itemize}
+
+\begin{theorem}[Several imperfect comparisons]\label{packetlaw}
+Put
+\[
+  \mathcal P=\prod_{i=1}^{q-1}\max(1,D/Q_i),\qquad
+  V=(D^{q-1}\mathcal P)^{1/q},\qquad
+  U=D^{1-1/(q+1)}.
+\]
+Then $N\ge c_b\min(U,V)$, and $N\le C_b V$ whenever $V\le D$.
+In particular $N=\Theta_b(V)$ throughout $V\le U$.
+\end{theorem}
+
+For example, at $b=9,L=3$ we have two joins, each of strength
+$B_r$. If $1\le D/B_r\le D^{1/8}$, the sample count is of order
+$D^{2/3}(D/B_r)^{2/3}$. Accounting for a single join in the converse
+would give only the exponent $1/3$ on the second factor.
+
+\begin{proof}[Upper bound]
+For $q=2$ use Theorem~\ref{overlapcost}. For $q\ge3$ use the
+upper bound of Theorem~\ref{multijoin} with the $Q_i$ just defined.
+The only new case is stationary records of length one. Use the
+joined walk $(1,1,2,\ldots,b-1,b-1)$, testing its colors in order.
+At each end compare the $2r$ pointers from the hold with $r$
+pointers at the adjacent step, centering by $1/T_r$. All other
+joins use $r$ against $r$. These tests have disjoint positions
+within a tuple and the same conditional eigenvector property.
+The two holds force the endpoints on track one in any full
+traversal. The signed difference in track units is again
+$2^{-(b-2)}$, by the same sign product as in \eqref{jointprob}.
+All estimates for shared indices therefore apply with the
+stated $Q_i$. For a subset of $s$ indices in the upper bound,
+replacing $1+D/Q_i$ by $\max(1,D/Q_i)$ costs a constant depending
+only on $b$. The resulting expression is at most
+$D(\mathcal P/D)^{1/s}$, maximized at $s=q$ when $V\le D$.
+\end{proof}
+
+\paragraph{A general comparison for the converse.}
+We give the argument in a form that also allows different, publicly
+known pointer counts at different positions and record indices.
+The schedule can be fixed in advance or specified as a deterministic
+function of the observed colors and record indices. These are known
+after the disclosure below. The full location words are used in
+the proof even if some positions have no pointer. For a minimal
+cover of $q$ records the intervals are ordered
+as in the proof of Theorem~\ref{multijoin}, also when $q=2$.
+Only neighbors can share a label. For interface $i$ let $C_i$ be
+any upper bound depending on shapes and schedules alone on
+\[
+          \prod_z \binom{n_{i,z}+n_{i+1,z}}{n_{i,z}},
+\]
+where $n_{i,z}$ counts all pointers to physical label $z$ in
+record $i$ of the ordered cover. In particular $C_i=1$ suffices when the positions with pointers
+cannot share a layer.
+
+Suppose that, for every such cover and every assignment of the
+record indices, some set $I$ of interfaces satisfies
+\begin{equation}\label{deficit}
+            \prod_{i\in I}\frac{D}{C_i}\ge c_b P_0,\qquad
+            1\le P_0\le D^{1/(q+1)}.
+\end{equation}
+The selection rule may use the shapes and the indices of the actual
+cover, but no track labels. We claim the lower bound
+\begin{equation}\label{hybridcost}
+                         N\ge c'_b(D^{q-1}P_0)^{1/q}.
+\end{equation}
+
+\begin{proof}[Changing one diagram at a time]
+As before, the readable lower bound lets us assume that
+$k\ge c_b D^{1-1/q}$. We need only consider
+$k\le c'_b U$. Put $\mu=k^q/D^{q-1}$, keep the initial piece
+forward, and use the isolation and occupancy discards from
+Section~\ref{several}, of total cost
+$O_b(k/D+k^{q+1}/D^q)$. The same argument applies for $q=2$ since
+a bad cover requires three records visiting one bounded neighborhood.
+Without revealing the local sample indices, fix the occupied
+diagram indices and the multiset of local record shapes at each,
+as well as the exterior histories with their indices. These data
+have a common law. Conditional on them, assignments of the remaining
+sample indices to the shape slots are uniform. Equal slots can
+be ordered by independent randomization. The tracks of the records
+are independent conditional on their shapes and assignments.
+These assertions follow by multiplying the individual path weights
+and summing over tracks, using the missed-column exchanges one
+record at a time. The schedules do not affect the draw.
+
+Align all noncovering diagrams by a common exchange within each.
+For a fixed configuration of the disclosed data compare the two
+averaged quantum states by changing the covering diagrams from
+forward to reverse one at a time, in a fixed order. The intermediate
+laws are used only in the comparison. They keep the same index
+assignment and shape law. Each triangle inequality term may use
+its own extra disclosure.
+
+Fix the target diagram of one such comparison. Split the signed
+difference as a sum over possible sets $I$ selected by the rule
+in \eqref{deficit}, using the same indicator in the two alternatives.
+This gives at most $2^{q-1}$ subnormalized differences. In each
+term the set of cuts is now fixed. Do \emph{not} condition the
+index assignment on satisfying the indicator. We will retain the
+indicator in the coefficients as a weight of zero or one.
+If the empty set is ever used then $P_0$ is bounded and the
+readable lower bound already suffices.
+
+Cut the target into $t+1$ consecutive parts of sizes $s_j$ at
+the $t=|I|\ge1$ selected interfaces. For each part use as decoys
+all isolated diagrams of its type bearing exactly that list of
+shapes, with no other local record. Distinct parts have disjoint
+decoy collections because all the interval shapes in a minimal
+cover are distinct. As in \eqref{partcounts}, with probability
+$1-o(1)$ for the original configuration the numbers $l_j$ of
+candidates, including the actual part, satisfy simultaneously
+\[
+        l_j\ge c_b k^{s_j}/D^{s_j-1},\qquad
+                  \prod_j l_j\ge c_b D^t\mu .
+\]
+This holds for all required lists since their number is bounded
+in terms of $b$. Discard deficient configurations once before
+the triangle inequality.
+
+Disclose all records outside the target and these collections.
+In each collection give the groups of sample indices with the
+ordered shapes of the part and its \emph{internal equality pattern}
+among physical labels. Keep the track coordinates and assignment
+to diagram indices hidden. The true part is uniform among its
+$l_j$ candidates independently for each $j$, before the indicator
+is applied. Indeed the index assignment is uniform, and the law
+of each internal equality pattern depends only on the type and
+shape list. Every part is a proper subcover so a missed-column
+exchange preserves that pattern across the two directions.
+Independence of the draws conditional on shapes proves the claim
+even for parts actually in the same diagram. This disclosure gives
+identical laws in the two adjacent comparisons. In particular it
+does not give the tracks in a common coordinate system.
+
+
+Take the internal permutation subgroup separately on every
+candidate and on the entire disclosed remainder. An additional
+compatibility can only join neighboring true parts, by isolation
+and the interval ordering. Fix the assignment for a moment.
+If a permutation fails to link across one of the selected
+interfaces, apply two independent missed-column exchanges, one
+to all records on each side of that cut. Both sides are proper
+subcovers. The exchanges preserve the conditional weights, the
+indicator, the internal patterns and all equality constraints
+imposed by the permutation. Thus such contributions cancel.
+Only permutations linking across \emph{every} selected interface
+can distinguish.
+
+Every surviving permutation identifies the true candidate in
+each collection, since every part is incident to a link. Its
+coefficient from surviving assignments in either law is thus
+at most $1/\prod_j l_j$. This uses the unrestricted uniform
+assignment and an indicator bounded by one. For each fixed
+assignment retained by the indicator, the number of compatible
+permutations divided by the internal group size is bounded by
+$\prod_{i\in I} C_i\le C_b D^t/P_0$. Indeed a common physical
+label cannot cross two different interfaces. The regular bound
+and maximum times sum give a squared trace norm at most
+\[
+             \frac{C_b D^t}{P_0\prod_j l_j}
+                         \le \frac{C'_b}{P_0\mu}.
+\]
+This bound applies after the extra disclosure, so it bounds the
+original subnormalized difference as well. Sum the bounded number
+of terms over $I$. The expected number of target diagrams is
+$O_b(\mu)$, so after averaging the triangle inequality the
+distance is at most
+\[
+       C_b\left(\sqrt{\mu/P_0}+k^{q+1}/D^q+k/D\right)+o(1).
+\]
+Taking $k$ a sufficiently small multiple of the right-hand scale in
+\eqref{hybridcost} proves the claim.
+\end{proof}
+
+\begin{proof}[Application to equal repetitions]
+Take $P_0=\min(\mathcal P,D^{1/(q+1)})$.
+For $q=2$ the result follows from Theorem~\ref{overlapcost}.
+For $q\ge3$ first consider the ordinary case in the proof of
+\eqref{minjoin}. There are simultaneous bounds
+$C_i=B_r^{1+v_i+w_i}$ with $\sum_i(v_i+w_i)\le u$.
+The function $x\mapsto\max(0,\log D-(1+x)\log B_r)$ is convex
+and nonincreasing. The sum over these integer arguments is
+therefore minimized by using all $u$ units and balancing them. In fact,
+transferring one unit from a larger to a smaller argument when
+they differ by at least two cannot increase the sum. Taking
+$I=\{i:C_i<D\}$ proves \eqref{deficit}.
+
+For a shared duplicated end with $L\ge2$ there are at least
+$q-2$ interfaces with $C_i\le B_r$, and $u=L-1\ge1$.
+If $B_r^2<D$ even one such interface exceeds the required
+deficit scale. Otherwise only balanced overlaps of size one
+contribute factors above one to $\mathcal P$ and there are at
+most $q-2$ of these. Finally, at $L=1$ the first and last
+interfaces have bounds $T_r$ because a hold can duplicate the
+outer comparison. All interior bounds are $B_r$. Conditional edges
+have no holds. This verifies \eqref{deficit} in every case and
+proves Theorem~\ref{packetlaw} by \eqref{hybridcost}.
+\end{proof}
+
+\paragraph{The value of a repeated observation.}
+Take $b=5,L=1$. Consider an observer who receives the same colors
+but, only on holds, receives $r$ rather than $2r$ copies of the
+unchanged vertex pointer. The two classical experiments with
+readable labels are equivalent for every sample count. A single
+label on a hold determines both. For the reduced quantum experiment
+every interface bound is now $B_r$, attained by the ordinary
+moving traversal. The same proof applies with these bounds.
+Choose
+\[
+         r=\frac{(23/24)\log D+\tfrac12\log\log D}{\log4}+O(1).
+\]
+Then $B_r=\Theta(D^{23/24})$ and $T_r/D\to\infty$.
+For the reduced supply $\mathcal P=\Theta(D^{1/6})$ and
+$V=\Theta(D^{5/6})=\Theta(U)$. With both positions supplied on
+holds, $\mathcal P=\Theta(D^{1/12})$ and $V=\Theta(D^{49/60})$.
+The bounds therefore give a ratio $\Theta(D^{1/60})$ in the
+required sample counts. The larger supply has at most twice as
+many pointers per record. These are source-provided copies.
+
+\subsection{An optimal allocation of a fixed total supply}\label{allocate}
+
+Allow the source to distribute $K\ge2$ pointers per record over
+its $L+1$ positions, possibly leaving some positions empty. Each
+record gives its colors. The public schedule is fixed before sampling
+and may differ between records. The converse even permits schedules
+based on the observed colors as in \eqref{hybridcost}.
+
+Keep the single active length $b$ and $q=\lceil b/L\rceil\ge2$.
+For integers $x_1=K$, $x_q=0$, $1\le x_i\le K-1$ at interior
+indices define
+\[
+  G_i(x)=\binom{x_i+K-x_{i+1}}{x_i},\qquad
+  P_K=\min_x\prod_{i=1}^{q-1}\max(1,D/G_i(x)),\qquad
+  W_K=\max_x\min_{i<q}G_i(x).
+\]
+Here $x_i$ pointers go to the right join of record $i$ and
+$K-x_i$ to its left join. Both optimizations involve only the
+number of required records and the resource parameters.
+
+\begin{theorem}[Placement of the pointers]\label{allocationlaw}
+Write $N_*$ for the minimum direction cost over all such schedules.
+Put $V_K=(D^{q-1}P_K)^{1/q}$. Then
+\[
+       N_*\ge c_b\min(D^{1-1/(q+1)},V_K),\qquad
+       N_*\le C_b V_K\quad\text{if }V_K\le D.
+\]
+Consequently the readable order is attained if and only if
+$W_K=\Omega(D)$. This also holds for conditional edges with $L=1$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound pick a minimizing vector for $P_K$. Use $q$
+batches with the corresponding schedules. Choose positive lengths
+$\ell_i\le L$ summing to $b$. Record $i$ uses its prefix of length
+$\ell_i$ and puts $K-x_i$ pointers at its start and $x_i$ at
+its end. Ignore the remaining positions. Consecutive prefixes
+share just one vertex in the proposed traversal. Compare the
+supplied pointers there by the symmetric projection minus
+$\Id/G_i$. The trace calculation uses both multiplicities, each
+positive, so the exact agreement factor is at least $1/2$ at
+each join. The mean gap and covariance argument of
+Theorem~\ref{multijoin} apply with these $G_i$. There are no
+doubled edges. For $q=2$ the same argument just uses one join.
+In conditional samples, the two positions of even-numbered
+edges are read in reverse order. The subset estimate in
+Theorem~\ref{packetlaw} gives the stated upper bound.
+
+For the converse use the general comparison \eqref{hybridcost}.
+In any minimal cover, a record can share layers only with its
+immediate neighbors. The layers shared to its left and right are
+disjoint. Allocate each supplied pointer on these layers to that
+side, putting all remaining pointers on arbitrary available sides.
+Use the whole budget, filling any slack. This gives right counts
+$x_i$ with the two required endpoint values. Vandermonde's identity
+bounds the interface compatibility by $G_i(x)$ because merging labels into
+one comparison can only increase the count. The allocation can
+use layer walks alone and the known schedules. If an interior
+side has zero pointers, some join has bound one, sufficient alone
+for \eqref{deficit}. Otherwise the product of the deficits is at
+least $P_K$ by minimization. Take the joins with $G_i<D$.
+This proves the claim with $P_0=\min(P_K,D^{1/(q+1)})$.
+For the final equivalence $P_K$ stays bounded exactly when all
+the joins can simultaneously be given strength at least a
+positive constant times $D$.
+\end{proof}
+
+\paragraph{Equal budgets, different sample counts.}
+In the five-step example take $L=3$ and $K=4r$, where
+\[
+         r=\frac{\tfrac13\log D+\tfrac12\log\log D}{\log4}
+                  +O(1).
+\]
+With $r$ copies at each of the four positions, $B_r^2=\Theta(D^{2/3})$.
+Theorem~\ref{overlapcost} gives sample cost $\Theta(D^{2/3})$.
+Instead keep one pointer at each position. Put all $K-4$ remaining
+pointers at time two in the first batch and time zero in the second.
+Use prefixes of lengths two and three and compare their common
+vertex. That comparison has strength $\binom{2(K-3)}{K-3}\gg D$,
+with ratio to $D$ tending to infinity. The same measurement
+argument gives $\Theta(\sqrt D)$ records, which is optimal even
+with readable names.
+
+Redistribution alone saves a factor of order $D^{1/6}$. The
+classical path laws, total pointers per record and direction-dependent
+Bell probabilities are unchanged. Both designs supply every position.
+
+\begin{minipage}{\linewidth}
+\begin{center}
+\begingroup\setlength{\unitlength}{1pt}
+\newcommand{\slotdot}[3]{\put(#1,#2){\color{white}\circle*{18}}\put(#1,#2){\color{secondary}\circle{18}}\put(#1,#2){\makebox(0,0){\sffamily\small #3}}}
+\newcommand{\matchdot}[3]{\put(#1,#2){\color{accent}\circle*{19}}\put(#1,#2){\makebox(0,0){\color{white}\sffamily\small\bfseries #3}}}
+\begin{picture}(418,127)
+  \put(100,119){\makebox(0,0){\sffamily\bfseries\color{navy} Uniform supply}}
+  \put(318,119){\makebox(0,0){\sffamily\bfseries\color{navy} Concentrated supply}}
+  \put(100,103){\makebox(0,0){\sffamily\footnotesize Two compared positions}}
+  \put(318,103){\makebox(0,0){\sffamily\footnotesize One compared position}}
+  \color{rulegray}\linethickness{0.8pt}
+  \put(20,80){\line(1,0){96}}\put(84,39){\line(1,0){96}}
+  \put(238,80){\line(1,0){96}}\put(302,39){\line(1,0){96}}
+  \color{accent}\linethickness{1.4pt}
+  \put(84,39){\line(0,1){41}}\put(116,39){\line(0,1){41}}
+  \put(302,39){\line(0,1){41}}
+  \color{navy}
+  \slotdot{20}{80}{2}\slotdot{52}{80}{2}\matchdot{84}{80}{2}\matchdot{116}{80}{2}
+  \matchdot{84}{39}{2}\matchdot{116}{39}{2}\slotdot{148}{39}{2}\slotdot{180}{39}{2}
+  \slotdot{238}{80}{1}\slotdot{270}{80}{1}\matchdot{302}{80}{5}\slotdot{334}{80}{1}
+  \matchdot{302}{39}{5}\slotdot{334}{39}{1}\slotdot{366}{39}{1}\slotdot{398}{39}{1}
+  \put(100,12){\makebox(0,0){\sffamily\small Pass probability \ $1/36$}}
+  \put(318,12){\makebox(0,0){\sffamily\small Pass probability \ $1/252$}}
+\end{picture}
+\endgroup
+\end{center}
+{\small\color{secondary}Numbers are copies per position, eight per
+record. A vertical line marks a comparison. The probabilities are
+for passing all comparisons given the required colors and a mismatch
+at every compared position. The final decision uses many records.}
+\end{minipage}
+
+
+\subsection{The coefficient for an arbitrary number of joins}\label{coefficient}
+
+For $x,y\ge0$ put
+\[
+  f(x,y)=(x+y)\log(x+y)-x\log x-y\log y
+\]
+using $0\log0=0$. Define
+\[
+   \gamma_q=\max_{\substack{p_1=1,\ p_q=0\\0\le p_i\le1}}
+                               \min_{i<q} f(p_i,1-p_{i+1}) .
+\]
+This is a finite-dimensional optimization with no observation
+parameters. The maximizing allocation is unique.
+
+\begin{corollary}\label{entropylaw}
+For fixed $q\ge2$,
+\[
+ W_K=\Theta_q\!\left(\frac{\exp(K\gamma_q)}{\sqrt K}\right).
+\]
+Thus in Theorem~\ref{allocationlaw} the total pointer threshold
+per record is
+\[
+                \frac{\log D+\tfrac12\log\log D}{\gamma_q}+O_b(1).
+\]
+The optimum has all interface values equal. In particular
+$\gamma_2=\log4$, $\gamma_3=\log(3\sqrt3/2)$ and
+\[
+      \gamma_q=\log2+\frac{\pi^2(\log2)^2}{2(q-1)^2}
+                         +o(q^{-2})\qquad(q\to\infty).
+\]
+The last limit concerns the coefficients. The sample bounds
+above are for fixed $b$.
+\end{corollary}
+
+\begin{proof}
+A maximum exists by continuity. Setting all interior $p_i=1/2$
+gives a minimum at least $\log2$, so both arguments at every
+interface are positive at an optimum. The function $f$ is strictly
+increasing in either argument when the other is positive. If an
+interface is above the minimum, use a small decrease of its left
+variable to increase the preceding interface and a small increase
+of its right variable to increase the next one, omitting missing
+neighbors. Keep the original interface above the minimum. Continue
+outward, taking changes small enough to preserve each strict gain.
+This would improve the minimum. Thus all interfaces agree.
+For fixed $p_1=1$ the successive equalities determine all $p_i$
+uniquely. Reflection gives $p_{q+1-i}=1-p_i$.
+The two displayed small cases follow. In fact $\gamma_q>\log2$
+since the trial vector with interior entries $1/2$ either gives
+a strict improvement already or has slack. Hence $p_i>p_{i+1}$
+by $f(p_i,1-p_i)\le\log2$.
+
+Round $Kp_i$ to the nearest integers, respecting the endpoints.
+All proportions used in the binomial coefficients stay bounded
+away from zero for fixed $q$ and large $K$. Stirling's formula and
+bounded derivatives there give the lower bound on $W_K$. For the
+upper bound, any allocation with an interface entropy below
+$\gamma_q/2$ has a binomial there of at most
+$\exp(K\gamma_q/2)$ by the binomial theorem. Otherwise all
+proportions at joins are uniformly positive by compactness, and
+Stirling at a minimizing interface gives the upper bound.
+Taking logs and using Theorem~\ref{allocationlaw} gives the threshold.
+
+It remains to compute the limiting coefficient. Write
+$h=\log2$, $\delta=\gamma_q-h$. Since $f(x,y)\le h(x+y)$,
+summing over the interfaces gives $\delta\le h/(q-1)$.
+Set $z_i=p_i-1/2$, $w_i=z_i-z_{i+1}>0$ and
+$m_i=(z_i+z_{i+1})/2$. Then
+\[
+ \delta=h w_i-(1+w_i)
+       \varphi\!\left(\frac{2m_i}{1+w_i}\right),\qquad
+ \varphi(t)=\frac{(1+t)\log(1+t)+(1-t)\log(1-t)}2.
+\]
+We have $\varphi(t)\ge t^2/2$ by its second derivative and
+$\varphi(t)=t^2/2+O(t^4)$ near zero. Therefore
+$h w_i\ge\delta+m_i^2$, and for $|m_i|\le\eta$ with $\eta$
+small we have first $w_i=O(\delta+m_i^2)$ and then
+\[
+           h w_i=(\delta+2m_i^2)(1+O(\delta+m_i^2)).
+\]
+Throughout the corresponding interval,
+$|z^2-m_i^2|\le |m_i|w_i+w_i^2/4$. Consequently
+\[
+        \int_{z_{i+1}}^{z_i}\frac{dz}{\delta+2z^2}
+                     =\frac{1+O(\eta+\delta)}h .
+\]
+There are only $O(\eta^{-2})$ remaining intervals, by the lower
+bound on $w_i$ and $\sum_i w_i=1$. They stay away from zero for
+fixed $\eta$ as $q$ grows. Indeed if $m_i\ge\eta$ then $p_i\ge
+1/2+\eta$ and $f(p_i,1-p_{i+1})\to h$ forces $p_{i+1}$ to
+stay strictly above $1/2$, by monotonicity and continuity.
+Reflect for $m_i\le-\eta$. These intervals contribute $O_\eta(1)$.
+Sum the integrals and let first $q$ grow and then $\eta$ decrease.
+This gives
+\[
+      \frac{q-1}{h}\sim
+          \int_{-1/2}^{1/2}\frac{dz}{\delta+2z^2}
+                       \sim\frac{\pi}{\sqrt{2\delta}},
+\]
+as required.
+\end{proof}
 
 \section{Scope, competing explanations and checks}
 
@@ -7492,6 +7951,13 @@ comparison with independently redrawn bases, the two-record
 repetition threshold and the hidden matching argument for several
 records. Astra audited the initial two-record argument and supplied
 the exact compatibility maximum via Vandermonde's identity.
+ChatGPT/Codex and Astra independently derived the product of
+the comparison deficits in Theorem~\ref{packetlaw} and the endpoint
+improvement for one-step records. The proof here uses Astra's
+comparison one diagram at a time. ChatGPT/Codex extended that
+argument to cuts selected using the record indices, and developed
+the fixed-budget theorem, optimal allocation coefficient and its
+large-$q$ asymptotic.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -7524,7 +7990,11 @@ counts, 54 extremal comparisons for the pointer multiplicities and
 18 weighted tests of the two overlapping records. For several joins
 they also cover 45,176 layer profiles of minimal covers, 108 tests
 of the weakest join, 7,670 partial matchings and 18 weighted gates.
-The general claims of both sections remain written arguments.
+The allocation tests compare 10,316 placements and 160 optima.
+For two short families of shapes they compare an expansion over
+87,904 pairs of histories with the surviving terms under six
+index-dependent masks. The general claims of both sections
+remain written arguments.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves

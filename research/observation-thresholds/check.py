@@ -1436,6 +1436,99 @@ def multi_word(t, b, length):
     return sum(a.values())
 
 
+def budget_checks():
+    """Compare every split with dynamic programming for Theorem 46."""
+    plans = totals = 0
+    for q in range(2,7):
+        for k in range(2,10):
+            choices = [[k]]+[list(range(1,k)) for _ in range(q-2)]+[[0]]
+            gain = lambda x,y: comb(x+k-y,x)
+            all_gains = [tuple(gain(x,y) for x,y in zip(xs,xs[1:]))
+                         for xs in product(*choices)]
+            plans += len(all_gains)
+            strongest = max(map(min,all_gains))
+            for d in (5,19,997,10**5):
+                penalty = lambda x: max(Q(1),Q(d,x))
+                best = min(prod(map(penalty,w)) for w in all_gains)
+                prev = {k:(Q(1),4**k)}
+                for allowed in choices[1:]:
+                    nxt = {}
+                    for y in allowed:
+                        cost = min(c*penalty(gain(x,y)) for x,(c,_) in prev.items())
+                        low = max(min(b,gain(x,y)) for x,(_,b) in prev.items())
+                        nxt[y] = cost,low
+                    prev = nxt
+                check(prev[0] == (best,strongest),q,k,d)
+                totals += 1
+            if q == 2:
+                check(strongest == comb(2*k,k))
+            if q == 3:
+                check(strongest == comb(k+k//2,k))
+    return plans,totals
+
+
+def packet_checks():
+    """Explicit signed matching contractions with two candidates per part.
+
+    Use a length-five diagram marked at the first inner column. Condition
+    on a specified layer walk in each record. A spare step enters a guard.
+    """
+    pairs = trials = 0
+    for length in (1,2):
+        q = (5+length-1)//length
+        full = (1 << (q-1))-1
+        def weights(reverse):
+            # For each inner crossing keep its actual departure and arrival tracks.
+            counter = Counter()
+            for word in product((0,1), repeat=q+2):
+                tracks = iter(word)
+                previous_end = None
+                mask = 0
+                w = 1
+                for j in range(q):
+                    start = j*length
+                    v = 0 if not j else next(tracks)
+                    if j and v == previous_end:
+                        mask |= 1 << (j-1)
+                    for i in range(start,min(5,start+length)):
+                        if i == 0:
+                            v = 0
+                        elif i == 4:
+                            if v != 0:
+                                w = 0
+                            v = 0
+                        else:
+                            previous,v = v,next(tracks)
+                            w *= 3 if (previous != v) == (i == 1 and not reverse) else 1
+                    previous_end = v
+                counter[mask] += w
+            # Normalize the signed law after gating on the specified layer walks.
+            return {i:Q(counter[i],sum(counter.values())) for i in range(full+1)}
+        pos,neg = weights(False),weights(True)
+        delta = [pos[i]-neg[i] for i in range(full+1)]
+        check(delta[full] and all(sum(delta[j] for j in range(full+1) if j&i == i) == 0
+                                  for i in range(full)))
+        for residue in range(3):
+            # Keep only assignments satisfying an index-dependent indicator.
+            jobs = [x for x in product((0,1),repeat=q) if sum(x)%3 == residue]
+            def size(x,i):
+                l,h = 1+x[i],2+x[i+1]
+                return comb(l+h,l)
+            # Directly enumerate pairs of histories. A common match
+            # contributes its full permutation count, including no links.
+            direct = Q(0)
+            for x,y in product(jobs,repeat=2):
+                counts = [size(x,i) if x[i:i+2] == y[i:i+2] else 1 for i in range(q-1)]
+                for u,v in product(range(full+1),repeat=2):
+                    mult = prod(c for i,c in enumerate(counts) if (u&v) & (1<<i))
+                    direct += delta[u]*delta[v]*mult
+                    pairs += 1
+            surviving = sum(prod(size(x,i)-1 for i in range(q-1)) for x in jobs)*delta[full]**2
+            check(direct == surviving)
+            trials += 1
+    return pairs,trials
+
+
 def persistent_checks():
     """Check normalized permutation sums for bounded words with a rare flag."""
     # One color. A squared contraction asks for both histories to be
@@ -1573,6 +1666,9 @@ def fixed_checks():
                     check(pat == original)
                     patterns = len(pat)
     pairs, levels = overlap_checks()
+    plans,totals = budget_checks()
+    comparisons,groups = packet_checks()
+    print(f"Allocation: {plans} placements, {totals} optima, {comparisons} history pairs, {groups} masked tests.")
     reg = persistent_checks()
     covers, scores, matchings = several_checks()
     print(f"Several records: {covers} covers, {scores} weakest joins, {matchings} partial matchings, {longer} gates.")
