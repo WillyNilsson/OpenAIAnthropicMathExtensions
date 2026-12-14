@@ -18,11 +18,11 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [How much Bell extraction can remain hidden from every finite-copy test?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Exact arithmetic attainment of the sharp rational-channel variance floor](#brief-2026-12-14-positive-floor-attainment) | machine-verified | When does a strictly positive finite rational channel with rational optimal output attain the sharp variance L*v exactly? |
 | [Sharp variance floor, rational epsilon realization and exact equality law](#brief-2026-12-14-positive-floor) | machine-verified | Can the bounded-likelihood variance floor be proved from an actual channel law, and can rational channels attain or approximate its sharp envelope? |
 | [Legal resource transfers for nonleaf helper packings](#brief-2026-12-14-nonleaf-transfers) | machine-verified | Can the checked tree exchanges be implemented as actual legal Inventory selections while increasing helper degree or eliminating a helper leaf? |
 | [Rational-floor closure and reviewed network manuscript integration](#brief-2026-12-14-formalization-continuation) | machine-verified | Integrate checked rational-floor and nonleaf handoffs with the reviewed network manuscript release; validate the full union and close only the exact achieved target. |
-| [How much Bell extraction can remain hidden from every finite-copy test?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Bell conversion and the shape of the Gaussian transition](#brief-2026-12-14-bell-transition) | written-proof | Which exact success probabilities and transition laws follow from collective access to a purification? |
 | [A precise route from the channel floor to quantum information variance](#brief-quantum-variance-floor-bridge) | review | Can the checked finite-law floor be transferred to ordinary quantum information variance using the actual two-basis spectral law? |
 | [Supervisor integration and shared research summaries](#brief-2026-12-14-main-integration) | implementation | Safely integrate the reviewed supervisor pass with current Bell and conditional-information work; add shared research summaries and merge through PR2. |
@@ -43,6 +43,34 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-observation-thresholds"></a>
+
+## How much Bell extraction can remain hidden from every finite-copy test?
+
+**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T04:42:14Z
+
+Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
+
+At fixed copy budget and h separate helpers, we derive a worst-case squared fidelity of 2^(-h) plus a term of order 1/log d for terminal dimensions at most d. One known pure source gives the full Bell state deterministically. Its counterpart has matching flat spectra on every cut and the same twirled state for the whole copy budget, yet approaches this bound even after arbitrary postselection. Our dimension argument also gives a rank ratio of 2 minus a term of order 1/log d. A scalar probe list gives an explicit witness. With one helper and flat marginals, any fixed observation advantage costs at least linearly many copies in terminal dimension. Path prefixes show an exact exchange between range and first detection. Priority remains open.
+
+**Reusable:** A Fourier coefficient on marked entries of disjoint permutation matrices isolates a prescribed colored contraction graph while keeping every helper outcome maximally entangled. Near saturation of the fidelity bound yields binary projections. An independent partial isometry balances their outcomes and a dephasing estimate gives a low-error random access code.
+
+**Needs / next question:** Try to break the uniform sample lower bound, the integer probe guarantee and the finite-rank refinements. What is the optimal simultaneous dependence on the helper rank and observation order?
+
+**Limits:** Finite dimensions can grow rapidly with the chosen copy order. Bases are shared across preparations. Protocols know the state. Helpers are separate. Pooling them changes the conclusion. A first signal can be statistically weak.
+
+**Evidence:** Written arguments. Exact small examples and 56 simple graph types tested. Two isolated Lean modules passed strict compilation, standard-only audit and fresh local kernel replay. The tracial entropy and LOCC arguments remain written. Two model readings preceded the statistical and integer-list extensions.
+
+**Build scope:** Isolated observation project with Extensions.ObservationRank and Extensions.ObservationSequence on the repository lock. No change to registered releases.
+
+**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `400ea88932c8ddaca138b9c37b0c9cf5e1fcf7d2`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/400ea88932c8ddaca138b9c37b0c9cf5e1fcf7d2/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/400ea88932c8ddaca138b9c37b0c9cf5e1fcf7d2/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/400ea88932c8ddaca138b9c37b0c9cf5e1fcf7d2/research/observation-thresholds/rank_list.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/400ea88932c8ddaca138b9c37b0c9cf5e1fcf7d2/research/observation-thresholds/Extensions/ObservationRank.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/400ea88932c8ddaca138b9c37b0c9cf5e1fcf7d2/research/observation-thresholds/Extensions/ObservationSequence.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
+
+**Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
+
+**Connection (hypothesis) to [gaussian-cut-realization](#brief-gaussian-cut-realization):** Test whether the subset expansion for independently truncated marginals can reduce the dimension-dependent one-shot loss in the multi-helper calculation.
 
 <a id="brief-2026-12-14-positive-floor-attainment"></a>
 
@@ -145,34 +173,6 @@ The integrated root project passed strict compilation, recursive axiom/type audi
 **Observed branch:** `supervisor/2026-12-14-formalization-continuation` · **Source:** `b93176a77a76f0a52ed78c1bb05bb43e1f081ba7`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b93176a77a76f0a52ed78c1bb05bb43e1f081ba7) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8fab81d8070089c49a783f769dcf9c8e55c8fcde) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/5) · [Editable summary](../research/briefs/2026-12-14-formalization-continuation.json)
-
-<a id="brief-2026-12-14-observation-thresholds"></a>
-
-## How much Bell extraction can remain hidden from every finite-copy test?
-
-**written-proof** · ChatGPT/Codex and Claude Fable 5.2, with GPT-6.3 Astra, directed by Willy Nilsson · observed 2026-12-14T04:04:25Z
-
-Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers.
-
-At fixed copy budget and h separate helpers, we derive a worst-case squared fidelity of 2^(-h) plus a term of order 1/log d for terminal dimensions at most d. One known pure source gives the full Bell state deterministically. Its counterpart has matching flat spectra on every cut and the same twirled state for the whole copy budget, yet approaches this bound even after arbitrary postselection. A three-dimensional helper already gives a four-copy first difference for terminals of dimension eight. The dimension argument would also show that the largest ratio of noncommutative rank to scalar rank for noncommutative rank at most d is 2 minus a term of order 1/log d. Priority and independent review remain open.
-
-**Reusable:** A Fourier coefficient on marked entries of disjoint permutation matrices isolates a prescribed colored contraction graph while keeping every helper outcome maximally entangled. Near saturation of the fidelity bound yields binary projections. An independent partial isometry balances their outcomes and a dephasing estimate gives a low-error random access code.
-
-**Needs / next question:** Audit the dimension argument, especially the conditioned Gaussian calculation, the two-draw commutator and the entropy chain rule. Seek sharp constants, smaller examples and exact finite-copy discrimination rates.
-
-**Limits:** Finite dimensions can grow rapidly with the chosen copy order. Bases are shared across preparations. Protocols know the state. Helpers are separate. Pooling them changes the conclusion. A first signal can be statistically weak.
-
-**Evidence:** Written arguments. Exact small examples and all 56 simple graph types modulo reversal through six copies tested. The normalized rank inequality alone has passed strict Lean compilation, axiom audit and fresh GitHub replay. The stronger graph and dimension proofs postdate the first AI reading.
-
-**Build scope:** Isolated observation project with its own Extensions.ObservationRank on the repository lock. No change to registered release statements.
-
-**Observed branch:** `research/2026-12-14-observation-thresholds` · **Source:** `1bb3001f53d3430a25530dad4753e9118739a4bf`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1bb3001f53d3430a25530dad4753e9118739a4bf/research/observation-thresholds/observation.tex) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1bb3001f53d3430a25530dad4753e9118739a4bf/research/observation-thresholds/check.py) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1bb3001f53d3430a25530dad4753e9118739a4bf/research/observation-thresholds/Extensions/ObservationRank.lean) · [Editable summary](../research/briefs/2026-12-14-observation-thresholds.json)
-
-**Connection (proved-reuse) to [bell-assistance](#brief-bell-assistance):** Use a product of local bras and the terminal rank bound to cap conditional fidelity on every successful branch. Distinct helper laboratories are essential.
-
-**Connection (hypothesis) to [gaussian-cut-realization](#brief-gaussian-cut-realization):** Test whether the subset expansion for independently truncated marginals can reduce the dimension-dependent one-shot loss in the multi-helper calculation.
 
 <a id="brief-2026-12-14-bell-transition"></a>
 
