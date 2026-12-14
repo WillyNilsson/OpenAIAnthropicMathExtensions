@@ -20,7 +20,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [P1 matching cubic label-count lower bound](#brief-2026-12-14-four-lab-label-lower) | ongoing | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
+| [Cubic label optimality and the actual four-laboratory threshold](#brief-2026-12-14-four-lab-label-lower) | ongoing | Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work. |
 | [P1 optimized real labels and helper-C dimension](#brief-2026-12-14-four-lab-labelsize) | machine-verified | Prove uniform exact real-label existence with polynomial cardinality and compose the optimized helper-C dimension with the same actual four-laboratory quantum states, preserving the other specialists workstreams. |
 | [P1 four-laboratory coded-source Bell converse](#brief-2026-12-14-four-lab-converse) | machine-verified | Prove the actual coded-source partial-transpose majorant and low-source Bell upper bound by reusing the immutable PR21 PPT-channel foundation; establish the precise operational bridge and good-code estimate where possible. |
 | [P1 actual four-laboratory observation threshold and Bell decoder](#brief-2026-12-14-four-lab-coded-cores) | machine-verified | Do the same actual coded states realize the exact arbitrary observation threshold, common full geometry and an unconditional high-fidelity local Bell protocol? |
@@ -65,23 +65,23 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-14-four-lab-label-lower"></a>
 
-## P1 matching cubic label-count lower bound
+## Cubic label optimality and the actual four-laboratory threshold
 
-**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T19:48:15Z
+**ongoing** · ChatGPT: Research Formalization Specialist I; Willy Nilsson directs · observed 2026-12-14T20:28:08Z
 
 Complete the uniform cubic label-count lower bound with an internally constructed polynomial witness, join it to the exact upper construction, and audit the physical sharpness interpretation without duplicating repetition or Bell work.
 
-The exact real-label upper construction is complete in PR26. This disjoint continuation targets the matching uniform lower bound by constructing the actual Chebyshev cutoff polynomial, deriving the finite moment comparison and joining both bounds for the same label problem. Other-chat handoffs and current fetched reservations were reviewed: Specialist II retains repetition, and the Bell continuation retains filtering and asymptotic cost. The reverse bridge from physical four-frame blindness to all required moments is being audited separately; no new result is claimed at reservation.
+The actual Chebyshev cutoff and full lower argument compile, giving k^3/(2048 delta^2) <= L and joining the prior 131072 k^3/delta^2 upper construction. Both algebraic minima are attained for k>=3. Actual four- and five-copy crossings now force moments two and three; higher cycles and a derived stable-dimension bound give four-frame blindness iff moment cancellation for the nontrivial full-rank complementary coded sources when k>=5 and false mass <= delta <= 1/4. Both physical minima, with and without a first signal at k+1, have matching bounds. The same constructed quantum pair retains k>=3 and its complete prior operational certificate. All endpoints strictly compile; clean combined local/hosted replay is pending. Repetition-types and Bell strong-converse remain with the other researchers.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** An explicit Chebyshev cutoff with proved weighted square bound and a complete finite-moment lower argument. Actual four-/five-copy contraction tests, computed state marginal and nonzero coded contrast recovering low moments. C-only to four-frame Haar reduction and a label-polynomial proof that moment matching supplies its own stable range.
 
-**Needs / next question:** For every positive normalized finite label family with negative mass at most delta and signed moments two through k equal to zero, prove a uniform absolute-constant lower bound of order k^3/delta^2 with no polynomial-witness premise. Combine with the exact upper construction, compile and audit all statements, replay the combined closure, and distinguish algebraic optimality from any unproved reverse observation bridge.
+**Needs / next question:** Complete clean rebuild, full imported-proof kernel replay, raw declaration-body audit and independent evidence review on the frozen source.
 
-**Limits:** All new proof and checking obligations remain open. Algebraic label optimality must not be presented as unrestricted quantum dimension optimality or as a completed converse from actual four-frame blindness.
+**Limits:** Physical optimality is within the stated complementary coded-label construction, for k>=5 and false mass <= delta <=1/4. Algebraic bounds and the quantum construction hold from k>=3. No unrestricted quantum dimension optimum, fixed-error distinguishability, general jointly measurable adaptive-policy representation or exact type-one erasure attainment is claimed.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Strict development compilation and independent source reviews; no completed combined verification is claimed at this checkpoint.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** Final audit imports 93 project modules, including 23 new modules and exactly 70 source-pinned inherited modules. Lean4.33.1/mathlib0df444 retained; 75 direct Mathlib roots. Full clean checking remains pending.
 
 **Observed branch:** `formalize/2026-12-14-four-lab-label-lower` · **Source:** `e0c9fee2894bab389770d179f208c4fb07064a35`
 
