@@ -4745,11 +4745,15 @@ observation mechanisms. For detection at fixed error, Theorem~\ref{power}
 prevents the readable-label order from holding in general in Haar
 bases. We next give a regime where even the leading constant \emph{does}
 survive. Here a sample is one pure preparation with one helper in a
-persistent unknown basis. By Section~\ref{positive}, the same optimal
+persistent unknown basis. For the explicit pilot use one helper label
+per occupied edge, so its dimension is $O(d)$. By
+Section~\ref{positive}, the same optimal
 binary test is available using just the two terminal registers.
 Compression gives existence of a two-terminal binary effect. It does
 not implement each step of the explicit three-register procedure
-on the terminals. No efficient implementation is claimed.
+on the terminals. It does show that adding unused helper dimensions
+cannot change the optimal binary testing distance. No efficient
+implementation is claimed.
 
 In the upper bounds below, \emph{fix the true local frames first}.
 Every estimate is uniform over these fixed frames. Whenever a fit
@@ -5009,8 +5013,9 @@ the qubit in the projected subspace.
 All the following postselections are part of the testing procedure
 on fresh samples. To learn a layer of one terminal, project the other
 terminal onto a rough neighboring subspace $R$ of bounded rank.
-Keep its register in the projected subspace and retain the other
-terminal and helper. The resulting \emph{pure} vector has a flattening
+Use one coherent projection onto $R$, without resolving the
+constituent layers. Keep the projected register, the other terminal
+and the helper. The resulting \emph{pure} vector has a flattening
 $X$ from a space of dimension $O(d)$ into the terminal being learned,
 and $XX^*$ is diagonal in its true vertex basis. Indeed the helper
 has an orthogonal label per edge. Its diagonal before normalization,
@@ -5036,9 +5041,11 @@ normalized densities from layers zero and four. With exact neighboring
 layers its diagonal value on track one is $1/4$. On track zero it
 is $1/4-1$, on layer three it is zero, and all other entries are
 nonpositive. The opposite end is the reflection of this calculation.
-Each leading eigenspace remains exactly the same coordinate subspace
-with a constant gap for small rough errors because the densities
-remain diagonal.
+Because the densities remain diagonal, each leading spectral
+subspace of the specified rank stays exactly the intended coordinate
+subspace for small rough errors. Its gap to the remaining eigenvalues
+stays bounded below. The two leading eigenvalues of an interior
+target need no longer coincide.
 
 These requests use $O(dn)$ samples in total. Color the requests
 for each terminal into a bounded number of groups so the conditioning
@@ -5054,15 +5061,17 @@ to locate track zero. The same applies at the other end.
 A large constant times $dn$ samples per group provides $n$ successes
 for each request except with probability $O(d e^{-c n})$. Conditional
 on the true frames, rough fit and outcome labels, the samples are
-independent products of
-the corresponding pure states. Equivalently use independent infinite
+independent products of the corresponding pure states. Equivalently use independent infinite
 stacks per request and charge insufficient counts separately.
 
 \paragraph{Spectral perturbations.}
 On the first $n$ copies of each conditional vector apply
 Lemma~\ref{estimate}, viewing the output as a rectangular matrix $Y$.
-Compute $YY^*$ and form the indicated sums or differences, taking their
-leading projectors of the specified ranks. For a single request
+Use the unnormalized $YY^*$ in the indicated sums or differences
+and take the leading projectors of the specified ranks. Dividing by
+its observed trace would change the relative weights in the endpoint
+subtraction. The operator norm control below does not require that
+trace to be close to one. For a single request
 \[
    Y=\sqrt{G/n}\,X+n^{-1/2}\big(Z-\langle X,Z\rangle_{\hs}X\big)
 \]
@@ -5105,7 +5114,8 @@ $Y$'s are bounded there. Use the projector estimate just proved and
 the convergent power series for inverse square root near the identity,
 and convert to Hilbert--Schmidt norm using the bounded target rank.
 The event can be taken to be the operator perturbation conditions
-on the individual $Y$'s in the preceding paragraph.
+on the matrices for this target alone. Truncation on a joint event
+for all targets could introduce dependence.
 
 The real part of any unit linear functional of $F_P$ is then
 subgaussian at scale $C_4/\sqrt n$, defining $F_P=0$ on a failed
@@ -5138,8 +5148,9 @@ This proves the claim without conditioning on a successful fit.
 Taking entries in the fixed true bases and a union bound gives
 $O(\sqrt{\log d/n})$ for all entries of the off-target matrices.
 We also need a bound on the matrix $F$ obtained by concatenating
-the $F_P$ horizontally. Conditional on the rough fit they are
-independent in the stack construction. For unit $u,v$ write
+the $F_P$ horizontally. Given the true frames and rough fit, the
+separate stacks and the target-specific truncations make them
+independent. For unit $u,v$ write
 $u^*Fv=\sum_P u^*F_P v_P$, where $v_P$ are the subvectors.
 The real and imaginary parts have the same subgaussian estimate
 since $\sum_P\|v_P\|^2=1$. Constant nets in dimension $O(d)$ and
@@ -5157,10 +5168,11 @@ The actual lines can have arbitrary phases and the two corresponding
 axes are unaffected by them. We conclude that the sum of all the
 computed layer projections on one terminal has norm at most
 $1+C_5\sqrt{d/n}$, by squaring the norm of the concatenation.
-Take $\gamma=(1+C_5\sqrt{d/n})^{-1}$ and complete by a failure
+Take $\gamma$ to be the reciprocal of the maximum of one and
+the observed norms of the two projection sums. Complete by a failure
 effect, using operations $\sqrt\gamma\,\widehat P_i$ on the retained
-outcomes. The algorithm can check the positive remainder before use
-and abort if it fails. The off-target entry estimates on each of the
+outcomes. If a necessary end pair is dependent, abort before this
+step. This cannot happen on the good event. The off-target entry estimates on each of the
 two columns prove the second assertion of the lemma. The isometries
 used to prove these estimates need not be known to the observer.
 \end{proof}
@@ -5351,9 +5363,10 @@ of Lemma~\ref{paulimeasure} for this $\epsilon$. All are fixed
 before $d$ tends to infinity.
 
 Since $H/d\to\infty$ and $u_{(1)}^{-1}\le\sqrt{H/\log2}$, we have
-$d+(\log d)/u_{(1)}=o(H)$. Choose $n$ strictly between these scales
-so the ratios of the smaller to the larger at each comparison tend
-to zero. The initial fit and refinement then cost $o(t)$ copies with
+$d+(\log d)/u_{(1)}=o(H)$. Take $n=\lceil\sqrt{dH}\rceil$. Then
+$n/H\to0$, $d/n\to0$ and $(\log d)/(n u_{(1)})\le
+(\log d)/\sqrt{d\log2}\to0$. The initial fit and refinement
+therefore cost $o(t)$ copies with
 $\rho=o(1)$ and $\nu=o(u_{(1)})$.
 After the layer measurements on the remaining copies each column has
 at least
