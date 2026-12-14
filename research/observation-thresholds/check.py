@@ -1185,6 +1185,7 @@ def bridge_checks():
 def fixed_alphabet(lengths, m, active):
     """Integer stationary kernel (units of 1/8), with a common marked end."""
     ops = [(3, (1,))]
+    variables = set()
     check(set(active) <= set(lengths) and len(lengths) == len(set(lengths)))
     for b in lengths:
         slots = range(1, b-1, 2)
@@ -1195,6 +1196,7 @@ def fixed_alphabet(lengths, m, active):
         check(len(choices) * 2 == 2**h)
         ops.append((b, ()))
         for j in range(m):
+            variables.add(len(ops))
             ops.extend(((b, choices[j % len(choices)]), (b, ())))
         s = (b-5)*(2*m+1)//2
         q = s+2*m+1-m*h//2
@@ -1234,7 +1236,34 @@ def fixed_alphabet(lengths, m, active):
         both(x,y,4)
         both(x,x,4)
         both(y,y,3)
-    return k
+    return k, ops, variables
+
+
+def aligned_exterior(k, ops, variables):
+    """Keep the initial piece forward. Apply one fixed relabeling before disclosure."""
+    def fixed_coordinate(x):
+        j,i,t = x
+        if j <= 0 or j in variables:
+            return x
+        length, marks = ops[j]
+        check(len(marks) % 2 == 0)
+        flip = sum(v < i for v in marks) % 2
+        check(not flip or i not in (0,length))
+        return (j,i,t ^ flip)
+    def exterior(edge):
+        x,y = edge
+        return x[0] != y[0] or x[0] not in variables
+    physical = {(x,y): w if x[0] == y[0] == 0 else k[y,x]
+                for (x,y),w in k.items()}
+    # Negative control. Forgetting the alignment must change the disclosed law.
+    changed = sum(1 for e in k if exterior(e) and physical[e] != k[e])
+    check(changed > 0)
+    mapping = {x:fixed_coordinate(x) for x,y in k}
+    check(all(mapping[mapping[x]] == x for x in mapping))
+    aligned = {(mapping[x],mapping[y]):w for (x,y),w in physical.items()}
+    check(set(aligned) == set(k))
+    check(all(aligned[e] == (k[e] if exterior(e) else physical[e]) for e in k))
+    return changed, sum(exterior(e) for e in k)
 
 
 def simple_weight(k, n, conditional):
@@ -1633,12 +1662,16 @@ def persistent_checks():
 
 
 def fixed_checks():
+    changed = tested = 0
     cases = flows = joined = patterns = gates = longer = 0
     for lengths,m in (((5,),2), ((5,),4), ((7,),4), ((5,7),4), ((9,),8)):
         common = spectra = reference = None
         for bits in product(range(2),repeat=len(lengths)):
             active = [b for b,i in zip(lengths,bits) if i]
-            k = fixed_alphabet(lengths,m,active)
+            k, ops, variables = fixed_alphabet(lengths,m,active)
+            diff, amount = aligned_exterior(k,ops,variables)
+            changed += diff
+            tested += amount
             rev = {(y,x):w for (x,y),w in k.items()}
             vs = {x for x,y in k}
             d = len(vs)//2
@@ -1734,6 +1767,7 @@ def fixed_checks():
     print(f"Several records: {covers} covers, {scores} weakest joins, {matchings} partial matchings, {longer} gates.")
     print(f"Persistent bases: {reg} permutation tests, {pairs} layer pairs, {levels} maxima, {gates} gates.")
     print(f"Fixed transitions: {cases} chains, {flows} flow bounds, {joined} path gaps, {patterns} colored patterns.")
+    print(f"Exterior coordinates: {changed} differences before alignment, zero after on {tested} entries.")
 
 
 def resistance_checks():
