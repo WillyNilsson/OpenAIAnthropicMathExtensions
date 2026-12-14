@@ -16,6 +16,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [P1 four-laboratory actual-state bridge](#brief-2026-12-14-four-lab-state-bridge) | machine-verified | Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame? |
 | [Which observations predict a Bell conversion or reveal a direction of time?](#brief-2026-12-14-observation-thresholds) | written-proof | Determine how many copies and how much path access reveal an ability to produce a full-rank Bell pair. Quantify the largest hidden operational gap and the role of separate helpers. |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 | [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
@@ -53,6 +54,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-14-four-lab-state-bridge"></a>
+
+## P1 four-laboratory actual-state bridge
+
+**machine-verified** · ChatGPT: Research Formalization Specialist; Willy Nilsson directs · observed 2026-12-14T15:29:36Z
+
+Do the exact finite label cancellations imply equality of the full joint quantum states under one persistent whole-helper Haar frame?
+
+The rational-label lower-order observation bridge is complete: actual normalized positive tagged states have equal full joint Haar averages for every m<=k under one persistent unitary on the entire enlarged helper. The proof derives matrix cycle contractions, singleton reduction, collective-unitary commutant completeness in the needed dimension range, actual probability Haar measure and integrability. The dimension premise is discharged internally for the rational labels, and the first signed moment remains unrestricted. Clean strict compilation, all-project-declaration axiom auditing and a separate-process fresh replay of the full imported closure passed. A general signed-label theorem retains its stable-dimension condition explicitly. Theorem 67 remains incomplete.
+
+**Reusable:** Actual open-system permutation contractions and a proved stable-range collective-unitary commutant theorem. Canonical probability Haar measure, actual full joint twirl and exact rational-label physical-state blindness.
+
+**Needs / next question:** Define the same coded four-laboratory core matrices and derive their physicality, reductions and spectra, then instantiate this verified bridge. Prove the opposing-cycle first-difference witness and the actual unconditional full-size Bell-fidelity bounds on those same states.
+
+**Limits:** The concrete coded cores, k+1 witness, full Bell separation and optimal polynomial helper dimension remain unformalized. The arbitrary-real-label theorem explicitly retains its dimension premise. No whole-paper status upgrade.
+
+**Evidence:** Lean 4.33.1 / Mathlib 0df444a: clean strict build, recursive standard-only axiom audit of all 293 project declarations, and successful leanchecker --fresh on the complete composed import closure. Exact source hashes and logs are preserved. Dedicated GitHub replay49316695913 also completed successfully; the bounded task is complete and PR14 remains for supervisor integration.
+
+**Build scope:** Isolated four-lab extension; unchanged exact ObservationComparison import. New sources rebuilt against pinned compiled dependency imports, then all imported/local constants freshly replayed. Dependency sources were not all rebuilt.
+
+**Observed branch:** `formalize/2026-12-14-four-lab-state-bridge` · **Source:** `8490e7580781f672c2c365f3f7743a092313e82b`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0ea48977eb5831fd03b8fa08d5ce628e680fb21a) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/issues/12) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8490e7580781f672c2c365f3f7743a092313e82b/research/four-lab-formalization) · [Editable summary](../research/briefs/2026-12-14-four-lab-state-bridge.json)
 
 <a id="brief-2026-12-14-observation-thresholds"></a>
 
