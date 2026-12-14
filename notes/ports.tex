@@ -12,7 +12,8 @@ and forbidding a leaf, and compute the endpoints with quadratically
 many minimum cuts. For $r$ optional vertices a mixed-integer
 formulation uses at most $2^r$ integer variables. Lean checks the ordinary partition criterion in both cases,
 including construction of disjoint choices and pruning to trees.
-It also checks the rounding of the two-vertex component inequalities.
+It also checks the complete nonleaf count interval for one optional
+vertex and rounding of the two-vertex component inequalities.
 \end{abstract}
 
 \section{Selecting pairs}
@@ -408,8 +409,13 @@ tree, so this also describes the convention of counting only
 nonleaf occurrences.
 
 \begin{theorem}[A stricter use convention]\label{proper}
-For any feasible demand $k$ with one optional vertex, the possible
-nonleaf counts are all integers from $L$ through
+Fix a feasible demand $k$ with one optional vertex. A nonnegative
+integer $p$ is feasible without helper leaves if and only if it is
+feasible when helper leaves are allowed and
+\[
+       2p\le Y,\qquad p\le Y-y(\{t\})\quad(t\in T).
+\]
+Consequently the possible nonleaf counts are all integers from $L$ through
 \[
        \min\left(U,\lfloor Y/2\rfloor,
                     Y-\max_{t\in T}y(\{t\})\right).
@@ -423,8 +429,9 @@ $L$ has no helper leaf, since pruning it would contradict minimality.
 These necessary conditions and the unchanged lower endpoint were
 suggested in the ordinary graph case by Claude Fable.
 
-For sufficiency fix $p$ in the stated range. Among packings with
-exactly $p$ trees containing $h$ maximize the total degree of $h$,
+For sufficiency fix an ordinarily feasible $p$ satisfying the two
+resource bounds. Among packings with exactly $p$ trees containing
+$h$ maximize the total degree of $h$,
 then minimize the number of times it is a leaf. Call an edge incident with $h$ a spoke. In every
 tree containing $h$, each used resource that offers $h$ supplies
 a spoke. Otherwise root at $h$ and join the child of the chosen
@@ -444,7 +451,10 @@ $B$ defines two components. Take an edge on the $u$--$v$ path
 in $A$ crossing those components. Transfer this edge to $B$.
 Its removal splits $A$ with $u,v$ on opposite sides, so use the
 freed resource to join $h$ to whichever endpoint is on the other
-side from $h$. This increases the total degree.
+side from $h$. This increases the total degree. Each transfer
+reassigns existing resource indices with permitted endpoints. Only
+a terminal edge enters a tree avoiding $h$, and every originally
+selected resource is still spent exactly once.
 
 Thus all used helper resources are spokes, and there are at most
 $2p-1$ of them. At least one helper resource is unused. Every
@@ -453,9 +463,13 @@ any other terminal would let $A$ delete a terminal edge on the
 resulting cycle. Every tree containing $h$ must already have an
 $ht$ spoke, since otherwise it could add one and delete a terminal
 edge on the cycle. All $p$ such spokes must use resources forced
-to $t$. Indeed a flexible one could be replaced by an unused forced
-resource, freeing the flexible resource for a new spoke in $A$.
-Consequently at most $p-1$ helper resources are not forced to $t$,
+to $t$. Indeed replace any such spoke by the unused forced resource,
+keeping its slot and endpoints. The replacement preserves all helper
+degrees and spoke neighbors, while freeing the old resource. If that
+old resource had another terminal port, it would now supply a new
+spoke in $A$ and increase the total degree. Thus its support must
+also be $\{t\}$. Consequently at most $p-1$ helper resources are not
+forced to $t$,
 contrary to $p\le Y-y(\{t\})$. This excludes a leaf and proves
 sufficiency.
 \end{proof}
@@ -1057,11 +1071,22 @@ the least ordinarily feasible helper count is attained without leaves.
 The \texttt{NonleafTransfers} module now proves legal slot/resource
 reassembly and endpoint redirection, preserving exactly the originally
 selected resources. It also handles a helper-free comparison slot using
-the existing leaf spoke as a temporary graph edge. The sufficient
-upper-endpoint criterion still needs the helper-containing degree-transfer
-argument and the unused/forced-resource counting contradiction.
-Physical quantum protocols and operational limits retain separate
-written obligations.
+the existing leaf spoke as a temporary graph edge, removed before
+reassembling the actual resource selection.
+The declaration
+\texttt{NonleafSufficiency.\allowbreak proper\_iff} now proves the
+complete criterion in Theorem~\ref{proper}. Its construction includes
+the helper-containing degree transfer, an actual insertion using a
+resource proved to be unused, and the forced-resource replacement
+and counting contradiction. No exchange operation or fresh-resource
+supply is assumed. The declaration
+\texttt{NonleafSufficiency.\allowbreak nonleaf\_interval} composes
+this criterion with the ordinary interval and leaf pruning, preserving
+its lower endpoint and giving the stated upper endpoint. The formal
+statements also cover zero demand and singleton terminal sets.
+These are finite indexed-resource results. Physical quantum protocols,
+adaptive LOCC converses and asymptotic rate statements retain separate
+proof obligations.
 
 \begin{thebibliography}{10}
 \bibitem{nn} S. Nitinawarat and P. Narayan,

@@ -241,13 +241,91 @@ class CoordinationTests(unittest.TestCase):
         self.assertEqual(retired[0]["id"], active["id"])
 
     def test_main_completion_does_not_retire_a_different_identity(self):
+        for change in ({"id": "2026-12-14-other"}, {"owner": "A different owner entirely"},
+                       {"branch": "formalize/2026-12-14-other"}, {"base_commit": "b" * 40},
+                       {"papers": ["other"]}):
+            with self.subTest(change=change):
+                active = self.task()
+                done = dict(active, status="completed", **change)
+                rows = [{"ref": "origin/formalize/2026-12-14-example", "task": active},
+                        {"ref": "origin/main", "task": done}]
+                remaining, retired = c.resolve_reservations(rows)
+                self.assertEqual(remaining, rows[:1])
+                self.assertEqual(retired, [])
+
+    def test_expanded_main_scope_retires_all_older_copies(self):
         active = self.task()
-        done = dict(active, status="completed", owner="A different owner entirely")
-        rows = [{"ref": "origin/formalize/2026-12-14-example", "task": active},
-                {"ref": "origin/main", "task": done}]
+        active["paths"].append("docs/formalization/Example.md")
+        done = dict(active, status="completed", paths=[*active["paths"],
+                    "docs/formalization/ExampleEvidence.json", "docs/formalization/ExampleReplay.json"])
+        rows = [{"ref": f"origin/research/copy-{i}", "task": copy.deepcopy(active)} for i in range(3)]
+        rows.append({"ref": "origin/main", "task": done})
+        before = copy.deepcopy(rows)
         remaining, retired = c.resolve_reservations(rows)
-        self.assertEqual(len(remaining), 1)
-        self.assertEqual(retired, [])
+        self.assertEqual(remaining, [])
+        self.assertEqual({r["ref"] for r in retired}, {r["ref"] for r in rows[:3]})
+        self.assertEqual(rows, before)
+
+    def test_completed_directory_scopes_cover_original_descendants(self):
+        active = self.task()
+        active["paths"].append("docs/formalization/Example.md")
+        done = dict(active, status="completed", paths=["docs/formalization/", "Extensions/"])
+        remaining, retired = c.resolve_reservations([
+            {"ref": "origin/research/copy", "task": active}, {"ref": "origin/main", "task": done}])
+        self.assertEqual(remaining, [])
+        self.assertEqual(len(retired), 1)
+
+    def test_narrowed_disjoint_and_prefix_scopes_stay_active(self):
+        cases = [(["Extensions"], ["Extensions/NewProof.lean"]),
+                 (["Extensions/NewProof.lean", "docs/formalization/Example.md"], ["Extensions/NewProof.lean"]),
+                 (["Extensions/NewProof.lean"], ["Extensions/OtherProof.lean"]),
+                 (["Extensions/Foobar/Proof.lean"], ["Extensions/Foo"])]
+        for original, completed in cases:
+            with self.subTest(original=original, completed=completed):
+                active = dict(self.task(), paths=original)
+                done = dict(active, status="completed", paths=completed)
+                row = {"ref": "origin/research/copy", "task": active}
+                remaining, retired = c.resolve_reservations([row, {"ref": "origin/main", "task": done}])
+                self.assertEqual(remaining, [row])
+                self.assertEqual(retired, [])
+
+    def test_retirement_includes_implicit_summary_scope(self):
+        active = self.task()
+        active["brief"] = active["id"]
+        summary = "research/briefs/" + active["id"] + ".json"
+        for explicit in (True, False):
+            with self.subTest(explicit=explicit):
+                done = dict(active, status="completed", paths=[*active["paths"], *([summary] if explicit else [])])
+                del done["brief"]
+                row = {"ref": "origin/research/copy", "task": active}
+                remaining, retired = c.resolve_reservations([row, {"ref": "origin/main", "task": done}])
+                self.assertEqual(remaining, [] if explicit else [row])
+                self.assertEqual(len(retired), int(explicit))
+
+    def test_only_unambiguous_terminal_main_retires_copies(self):
+        active = self.task()
+        done = dict(active, status="completed")
+        row = {"ref": "origin/research/copy", "task": active}
+        cases = [[{"ref": "origin/research/finished", "task": done}],
+                 [{"ref": "origin/main", "task": dict(active, status="ready")}],
+                 [{"ref": "origin/main", "task": done}, {"ref": "origin/main", "task": dict(done)}],
+                 [{"ref": "origin/main", "task": done}, {"ref": "origin/main", "task": active}]]
+        for canonical in cases:
+            with self.subTest(canonical=canonical):
+                remaining, retired = c.resolve_reservations([row, *canonical])
+                self.assertIn(row, remaining)
+                self.assertEqual(retired, [])
+
+    def test_malformed_completed_scope_cannot_release_a_reservation(self):
+        active = self.task()
+        for change in ({"paths": ["../Extensions"]}, {"paths": []},
+                       {"paths": {"Extensions": True}}, {"branch": None}, {"updated_utc": "yesterday"}):
+            with self.subTest(change=change):
+                done = dict(active, status="completed", **change)
+                row = {"ref": "origin/research/copy", "task": active}
+                remaining, retired = c.resolve_reservations([row, {"ref": "origin/main", "task": done}])
+                self.assertEqual(remaining, [row])
+                self.assertEqual(retired, [])
 
     def test_old_main_completion_does_not_retire_newer_active_work(self):
         active = self.task()
