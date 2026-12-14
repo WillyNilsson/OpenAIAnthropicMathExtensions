@@ -1,14 +1,51 @@
 import Lean
 import Extensions
-import Extensions.RepetitionPolar
-import Extensions.RepetitionGram
+import Extensions.ObservationUnitaryHaar
+import Extensions.ObservationTensorInvariant
+import Extensions.ObservationPermutation
+import Extensions.ObservationTensorBlocks
+import Extensions.ObservationTensorHaar
+import Extensions.RepetitionBlockContraction
+import Extensions.RepetitionClassical
+import Extensions.RepetitionComplexRate
+import Extensions.RepetitionConditioning
 import Extensions.RepetitionContraction
+import Extensions.RepetitionConvex
 import Extensions.RepetitionCovariance
-import Extensions.RepetitionMarginal
+import Extensions.RepetitionDeFinetti
+import Extensions.RepetitionEffectBound
 import Extensions.RepetitionFinite
+import Extensions.RepetitionFiniteAssembly
+import Extensions.RepetitionGram
+import Extensions.RepetitionHaarMoment
+import Extensions.RepetitionInsertion
+import Extensions.RepetitionLaw
+import Extensions.RepetitionLimit
+import Extensions.RepetitionMarginal
+import Extensions.RepetitionMeasurement
+import Extensions.RepetitionMixed
+import Extensions.RepetitionOperational
+import Extensions.RepetitionOperationalProduct
+import Extensions.RepetitionPolar
+import Extensions.RepetitionPrefactor
+import Extensions.RepetitionPurification
+import Extensions.RepetitionQuantumMixture
+import Extensions.RepetitionRamsey
+import Extensions.RepetitionRate
+import Extensions.RepetitionSelection
+import Extensions.RepetitionSquareRoot
+import Extensions.RepetitionStateSpace
+import Extensions.RepetitionSymmetric
+import Extensions.RepetitionTail
+import Extensions.RepetitionTensorPower
+import Extensions.RepetitionTensorTheorem
+import Extensions.RepetitionTomography
+import Extensions.RepetitionTraceNorm
+import Extensions.RepetitionUniversal
+import Extensions.RepetitionVectorized
 
 /-!
-Audit the compiled union of the existing root and the repetition foundations.
+Audit the compiled union of the existing root and the complete repetition packet.
 Every project declaration, including private and generated declarations, is
 checked for recursive axiom dependencies. Public theorem statements are
 reported from the actual environment, not inferred from source-name searches.
@@ -24,6 +61,7 @@ run_cmd do
   let mut inspected := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
     if !(`Extensions).isPrefixOf mod then continue
+    IO.println ("MODULE " ++ mod.toString)
     for name in data.constNames do
       let some info := env.find? name | throwError "Cannot inspect {name}"
       if let .axiomInfo _ := info then throwError "Local axiom {name}"

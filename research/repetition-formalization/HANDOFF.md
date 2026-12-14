@@ -1,200 +1,77 @@
-# Lean specialist II handoff: OAME-014
+# Specialist II handoff: central OAME-014 formalization
 
-## Checkpoint and ownership
+## Current checkpoint
 
-The central target remains the positive-operator Hilbert–Schmidt tensor
-multiplicativity theorem in *Two Tests at a Time* and its resulting
-parallel-repetition law. **Neither full theorem is formalized at this
-checkpoint.** This packet establishes substantive finite-matrix
-components and their composition under explicit remaining hypotheses.
+The complete second-round source now proves the general positive-operator Hilbert–Schmidt tensor theorem and its physical repetition consequences. The exact actual matrix, probability and limit endpoints are listed in [README.md](README.md). Every new module has passed a strict individual build. The final isolated-source combined build and complete declaration audit have passed. Full imported-closure kernel replay is in progress. This checkpoint must not be presented as a completed combined verification until its receipt records success and its seal passes.
 
-- Repository: `WillyNilsson/OpenAIAnthropicMathExtensions`.
-- Starting main commit: `aa8d588612f2f24338605ac7244ff4e3065bc9f3`.
-- Published proof-source snapshot: [`74e818eebaff252e0b3a43f116f5782aa0da1e73`](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/74e818eebaff252e0b3a43f116f5782aa0da1e73).
-- Branch: `formalize/2026-12-14-repetition-tensor`.
-- Integration vehicle: [PR #20](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20).
-- Manuscript: `notes/repetition.tex`, Section 2; principally `tn:polar`,
-  `tn:gram`, `tn:cross`, `tn:offdiagbound` and `tn:diagbound`.
+The integration vehicle remains [PR20](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20), on branch `formalize/2026-12-14-repetition-tensor`, based on `aa8d588612f2f24338605ac7244ff4e3065bc9f3`. The earlier published proof source, `74e818eebaff252e0b3a43f116f5782aa0da1e73`, is the completed round-one foundations checkpoint. Its [verification records](verification/README.md) and [claims register](claims.json) are preserved unchanged. The new round has its own `round2/claims.json` and `round2/verification/` evidence records.
 
-Specialist I retains the four-laboratory theorem and observation theory
-work in PR14/PR19. Preserve that ownership and its proof files. Specialist
-II owns this separate repetition portfolio. Follow `AGENTS.md`, perform
-the current coordination preflight, and reserve the next bounded task
-before resuming. The supervisor controls integration and external
-scientific publication; a source PR does not approve a submission.
+## Ownership checked before continuation
 
-## Verification state at handoff
+The user's instruction to inspect the two other Lean chats was carried out through their published GitHub work. The observed four-laboratory/observation work is now PR24, with its own complete operational converse and separate remaining optimized-dimension work. Bell/PPT work is in PR21 and its separate asymptotic continuation PR25. Their modules and research ownership were preserved. The check covers published branches, task records and PR discussions; it does not claim access to unposted private chat work.
 
-The exact frozen proof sources passed the clean snapshot source build,
-recursive axiom audit and fresh kernel replay. The run completed on
-14 December 2026 at 16:51:02 UTC. Its three stages took 222.870, 11.139
-and 845.793 seconds respectively. The subsequent seal also passed:
-108 proof/configuration inputs, nine dependency revisions and all
-106 new theorem statements match their recorded evidence. The combined
-audit inspected 4,125 declarations and reported 1,070 public theorems.
+Five observation modules were reused byte-for-byte from source `4310383dbd33a9ddf228bd6396debe6e27d4cad2`. Their original source paths and blobs are in [round2/coordination.json](round2/coordination.json). They are counted as reuse. The all-copy Haar proof in this packet does not silently extend the original stable-range commutant-span result beyond its dimension restriction.
 
-Both dedicated hosted runs at the proof-source commit passed as well:
-[PR run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336617593)
-and [branch run](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336603354).
-The added workflow sealing step postdates those runs; the seal reported
-here was run locally after the completed replay. The existing repository
-suite passed 153 tests. The full scientific theorem remains incomplete.
+The supervisor controls the root release integration, external scientific publication and venue selection. This is an ordinary research source contribution and evidence handoff. No external submission is authorized by the existence of this PR alone.
 
-Documentation, sealing tooling and diagnostics added after the published
-proof-source commit do not alter any checked proof/configuration input.
-The evidence below binds the exact input hashes to that public source:
+## Completed central proof path
 
-| Record | Purpose |
-| --- | --- |
-| [verification.json](verification/verification.json) and [seal.json](verification/seal.json) | Actual stage outcomes, input hashes, dependency checks and the post-run seal. |
-| [source-binding.json](verification/source-binding.json) | Binds the verified source hashes to the published proof-source commit. |
-| [theorems.json](verification/theorems.json) | Exact compiled theorem statements, modules and recursive axioms. |
-| [fresh-kernel.txt](verification/fresh-kernel.txt) | Raw fresh-kernel replay log. |
-| [compile.txt.gz](verification/compile.txt.gz), [axioms.txt.gz](verification/axioms.txt.gz) and [log-archive.json](verification/log-archive.json) | Archived compilation/audit logs and their archive metadata. |
-| [repository-tests.txt](verification/repository-tests.txt) | Repository validation output, separate from mathematical proof coverage. |
+1. `RepetitionPolar` defines the actual positive and complex local variational norms and proves their equality for positive scores. `RepetitionGram`, `Contraction`, `Covariance`, `Marginal` and `Finite` provide the exact finite complex-matrix algebra.
+2. `Symmetric`, `HaarMoment`, `Convex`, `SquareRoot`, `Universal` and `Prefactor` construct the universal covariance, its genuine finite ensemble, exact binomial domination cost, square-root comparison and actual insertion prefactor. The dimension polynomial is proved.
+3. `Ramsey`, `StateSpace`, `Selection`, `Tomography`, `Classical`, `Conditioning`, `QuantumMixture`, `TraceNorm` and `DeFinetti` prove the uniform common-subset mixture theorem for arbitrary input states. The threshold is chosen before the input length and states. The common selection is increasing and shared by all laboratories. The selected approximation is a mixture of literal identical density powers.
+4. `TensorPower`, `Insertion`, `FiniteAssembly`, `BlockContraction` and `Vectorized` connect that selection to actual arbitrary-coordinate tensor powers, disjoint ordered blocks, cross-marginals, insertions and Gram estimates. `Limit` carries out the ordered limiting argument and finite polynomial rigidity. `Mixed` supplies the positive rectangular polar reduction. `TensorTheorem` discharges the intermediate hypotheses and proves unconditional identical and mixed tensor multiplicativity.
+5. `Operational` and `Purification` connect the genuine product-state support to the norm through actual square-root purifications. `Law`, `OperationalProduct`, `Rate` and `ComplexRate` prove the finite repetition bounds, mixed g product law, exact real-score even-copy law, real rate formula and general complex root-limit identification.
+6. `EffectBound`, `Measurement` and `Tail` establish the actual repeated binary POVM, normalized Born distribution, exact moment identity, all-success event, Chernoff bound and optimized binary-divergence half-exponent bound.
 
-## Completed mathematical components
+All laboratory vectors remain complex. Entanglement among copies within one laboratory is allowed. Across laboratories, the operational state class is the convex hull of pure product density matrices. There is no assumption of independence between copy outcomes, no supplied scalar moment bound and no supplied tensor multiplicativity conclusion in the final endpoints.
 
-The detailed theorem register is [claims.json](claims.json); the source
-map and trust boundary are in [README.md](README.md). Every listed result
-concerns actual finite complex matrices, with dimensions, positivity,
-normalization and approximation hypotheses visible in its type.
+## Exact scope and boundary cases
 
-| Component | Established interface |
-| --- | --- |
-| Positive and complex local norms | `RepetitionPolar` proves the polar trace inequality, including singular matrices, identifies the genuine positive and complex local suprema for arbitrary laboratories, and bounds unnormalized complex product contractions. |
-| Weighted Gram averaging | `RepetitionGram` proves the actual inverse-weight Hilbert–Schmidt estimate and the finite-family average with the exact diagonal and off-diagonal coefficients. |
-| Purification insertions | `RepetitionContraction` constructs the two actual insertion maps, proves their common image, and derives both the disjoint-block trace and the same-block trace with its auxiliary-dimension factor. Both contractions factor over arbitrary finite dependent families of laboratories. |
-| Covariance algebra | `RepetitionCovariance` proves product and finite-mixture domination, actual inverse-square-root whitening, and the normalization for a supplied real symmetric positive-definite trace-one covariance. |
-| Marginal and error estimates | `RepetitionMarginal` proves the actual selected-coordinate partial traces, squared contraction norm identity, trace-norm perturbation bound, covariance specialization, finite-mixture endpoint and diagonal Hilbert–Schmidt bound. |
-| Finite composition | `RepetitionFinite.offDiagonal_residual_bound` and `diagonal_residual_bound` compose the actual local estimates with the actual variational norm for arbitrarily many, possibly unequal laboratories. |
+For general positive complex Y, the formalized sequence h(Y^⊗n)^(1/n) converges to the supremum of its positive-copy roots. The upper control quantity g(Y)=sqrt h(Y⊗conj(Y)) is multiplicative and bounds the rate. Equality of the rate to g, and exact even-copy repetition in terms of h(Y^⊗2), require Yᵀ=Y. That is a condition on the score, not a restriction to real input vectors.
 
-In particular, the off-diagonal approximation error is proved to enter
-the squared local contraction norms before multiplication by the
-remaining-score norm. It is not treated as an additive error compared
-directly with an exponentially small acceptance value.
+The binary divergence endpoint assumes 0<s<t≤1, where s=h(M), and uses natural logarithms. Its exponent is a real division by two. The zero-support endpoint is a separate exact-zero probability theorem for positive copy count and positive threshold. Zero copies give the empty outcome word and are included in the nonzero-support Chernoff formula. No extended-real claim is attached to Lean's totalized real log formula at s=0.
 
-## Next target: construct the universal covariance
+Zero and singular scores, unequal dimensions, finite empty index types and zero-copy identities are handled in the source. The physically standard case has nonempty local dimensions. The local norm and support use an inserted zero to make empty optimization domains total. Norm attainment is unnecessary; the proof bounds every normalized test uniformly before taking its actual supremum.
 
-Resume from [NEXT_TARGET.md](NEXT_TARGET.md). The next complete target is
-the actual covariance in `tn:covariance`, including its square-root
-mixture comparison and polynomial cost. Existing whitening and
-domination lemmas accept a supplied covariance; they do not prove that
-the required universal covariance exists.
+The final central endpoints have no covariance-existence, de Finetti-selection, Gram-bound or asymptotic-convergence premise. Lower-level conditional lemmas remain useful, but the claim register must cite the unconditional endpoints rather than promote those conditional lemmas alone.
 
-For `d,k >= 1`, construct `D` on `W = Fin k → Fin d` and prove positive
-definiteness, real symmetry, trace one, universal domination of every
-one-site density's literal tensor power, and commutation with those
-powers. Produce an actual probability ensemble whose tensor-power
-barycenter is `D`, then prove the square-root comparison for that same
-ensemble. The proposed finite-ensemble interface remains a written
-alternative to the paper's Haar integral. The exact barycenter identity
-must be proved, not introduced as an axiom or left as an undischarged
-premise in a claim of completed covariance construction.
+## Alternative arguments and review findings
 
-The manuscript cost is `choose(k+d²-1,d²-1)`. A proved larger polynomial
-is sufficient for the central rigidity argument, as explained in
-`NEXT_TARGET.md`; keep any change of the finite constant explicit.
+The finite covariance ensemble is extracted from the exact Haar barycenter. The proof does not separately claim that the manuscript's fixed Haar-induced measure satisfies every square-root integral identity. Full-helper-word conditioning replaces the manuscript's smaller conditioning variable and proves actual conditional-state physicality, including zero-probability fibers. The mixed tensor step uses a positive rectangular polar block. Direct finite supermultiplicativity and polynomial rigidity replace a residue-class/log-limsup argument.
 
-## Full-theorem gaps that remain
+An internal cross-review found a real coverage omission before release: the existing complex-score theorem controlled the regularized supremum, while full convergence was only proved for real scores. `RepetitionComplexRate` now proves the general root limit through the actual Fekete theorem, with a separate zero case and two-way supremum identification. The earlier combined verification attempt was intentionally interrupted, preserved unchanged, and labelled incomplete. A new complete run includes the additional module.
 
-The uniform common-subset selection lemma is still required. Its order
-of quantifiers is fixed dimensions, block size and positive error;
-then one uniform threshold; then all sufficiently large input lengths
-and all input states; then a single increasing selection shared by
-every laboratory. The selected marginals must approximate actual
-mixtures of identical one-site density powers. There is no permutation
-symmetry premise. Informationally complete measurements, genuine
-conditional states, finite Ramsey selection, tomography and trace-norm
-control under the relevant partial trace must all be connected.
+Internal semantic reviews are [OPERATIONAL_REVIEW.md](round2/OPERATIONAL_REVIEW.md), [RATE_PRODUCT_REVIEW.md](round2/RATE_PRODUCT_REVIEW.md) and [TAIL_REVIEW.md](round2/TAIL_REVIEW.md). Their dated addenda preserve what each review covered at the time. The review authors are AI agents; these records do not represent independent human review. Further construction and failed-approach notes are in the same folder and in the historical round-one notes.
 
-After the covariance and selection constructions, the proof still needs
-their application to arbitrary selected blocks of actual tensor
-powers, assembly of the full insertion family and prefactor, the finite
-bound, ordered limits, identical finite-power rigidity, and the
-mixed-input deduction. Norm attainment can be avoided by proving a
-uniform estimate for every normalized test and taking the supremum;
-strict positivity of the norm of a nonzero positive operator still
-needs its actual proof.
+## Isolated source layout
 
-The physical purification/separable-support bridge and operational
-repetition law are separate remaining claims. The memory inequality,
-type/entropy limit, Werner relative entropy and other papers in the
-portfolio are unchanged by this packet.
+All 38 packet proof modules, the five unchanged Observation modules and the audit module live under `research/repetition-formalization/Extensions/`. Their Lean text is unchanged by relocation. The verifier combines these sources with the inherited root in a fresh source directory and records both repository and compiled paths. It rejects duplicate destinations, including a future conflicting Observation module introduced at root. The seal checks the canonical mapping, both inventories and every hash.
 
-## Reusable alternatives and failed routes
+This layout repairs the earlier PR20 generic release-check failure, which correctly rejected unregistered packet modules under the root `Extensions` directory. The ordinary release checker is unchanged; the isolated packet retains its separate exhaustive combined audit. The original root release sources remain byte-identical to the base. The pre-relocation run was intentionally stopped and retained as incomplete in `round2/interrupted-layout/`.
 
-Two written simplifications received separate AI algebra checks. They
-are recorded in [DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md) and
-`NEXT_TARGET.md`; neither is represented as a new completed Lean theorem.
-Supermultiplicativity turns the eventual ratio estimate directly into
-the finite polynomial-overhead bound, avoiding residue-class iteration
-and logarithmic limsup calculus. A positive direct-sum construction
-followed by a local-sector compression can reduce mixed-input
-multiplicativity to the identical-square result for at least two
-laboratories, avoiding Schmidt expansions and real Hermitian coefficient
-bases. One laboratory, empty laboratory families and zero inputs need
-separate cases.
+## Verification contract
 
-Preserve these implementation lessons:
-
-- The pinned `PiTensorProduct.injectiveSeminorm` is deprecated because
-  its former definition was extensionally the projective seminorm.
-  Continue with the explicitly defined local variational norm used by
-  `RepetitionPolar`.
-- Expanding all three insertion-matrix products in one simplification
-  caused tactic-step exhaustion. The completed proof first evaluates
-  the physical action, then the insertion kernel, and finally the trace.
-- Deep tuple-pattern reindexing caused a definitional-equality timeout.
-  The completed trace proofs use explicit projection-based equivalences.
-- Numerical comparisons do not provide global norm certificates. The
-  preserved searches found no reported increase beyond their numerical
-  tolerance, but they cannot prove the theorem or exclude another
-  example. See [diagnostics/README.md](diagnostics/README.md).
-
-## Reproduction: verify, then seal
-
-Use the reviewed PR branch containing this packet and its verification
-tooling, an isolated checkout, and the pinned dependency cache. Lean is
-`4.33.1`; mathlib is
-`0df444a360eaa60ab8c11dca51a86af692955474`; all other package revisions
-come from `lake-manifest.json`. From the repository root, with a new or
-empty output directory:
+Lean is pinned to `4.33.1` (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), with mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and all nine package revisions locked by `lake-manifest.json`.
 
 ```sh
 python3 research/repetition-formalization/verify.py --output build/repetition-verified
-```
-
-Only after that command succeeds and records `result: passed`, run:
-
-```sh
 python3 research/repetition-formalization/seal.py --verification build/repetition-verified
 ```
 
-If the locked cache is elsewhere, pass the same `--deps-root` to both
-commands. The verifier recompiles the combined inherited root and the
-new packet from copied local sources, audits every local declaration
-and recursive axiom dependency, and freshly replays the safe proof
-declarations in the combined imported closure in a separate Lean-kernel
-process. Unsafe and partial implementation constants are outside that
-replay claim. The seal then checks
-both source copies, dependency revisions, log hashes and the exact
-compiled theorem register without changing the verification receipt.
-It does not rerun Lean and is not an independent mathematical verifier.
+The first command must succeed before the second. Both accept the same optional `--deps-root`. Python optimization is rejected because the verifier's gates use assertions. Do not edit any Lean/configuration input or the verifier while a run is in progress. The output directory must be new or empty.
 
-Compiled external dependencies are reused, rather than all rebuilt from
-their sources. Their pinned source revisions and tracked-source
-cleanliness do not authenticate the precompiled cache; this packet does
-not claim source-to-cache authentication. The fresh checker uses the
-Lean kernel, not an independently implemented kernel. Preserve these
-limits in any later
-submission or status report. Consult the finalized receipt and seal for
-the exact edition and outcome; a theorem count is not a measure of
-scientific completeness.
+The verifier copies every local root source, recompiles the entire root/packet union, compares the actual imported module list to that inventory, recursively audits every local declaration and freshly replays the combined imported closure from an empty Lean environment. Private and generated declarations are included in the axiom audit. Only `propext`, `Classical.choice` and `Quot.sound` are accepted.
 
-## Attribution
+The post-run seal checks both source copies, dependency pins, raw-log hashes and exact names, statements and axiom lists. Its v2 mode reparses actual MODULE and AUDIT rows from the hashed audit log. A separately generated source-binding record compares every verified input against the observed published Git tree, including exact Git blob identifiers. It does not rewrite the original run receipt.
 
-Willy Nilsson directed and orchestrated the work. ChatGPT performed the
-mathematical analysis, Lean development, numerical exploration and
-internal AI reviews in this packet. No independent human expert review,
-novelty determination or external publication approval is claimed.
+Compiled external dependencies are reused, their sources are not all rebuilt, and the cache is not authenticated against those source revisions. LeanChecker's fresh mode omits unsafe/partial implementation constants. The kernel process is separate, but the kernel implementation is Lean's. Repository Python tests validate tooling and record conventions; they do not prove the mathematical theorem.
+
+## Supervisor integration and successor actions
+
+Use [round2/REGISTRY_INTEGRATION.json](round2/REGISTRY_INTEGRATION.json) and [round2/MANUSCRIPT_UPDATE.md](round2/MANUSCRIPT_UPDATE.md) for the concrete central claim and verification-section updates. This packet imports the inherited release root plus its new modules through `RepetitionAudit`. It deliberately preserves the separately coordinated `Extensions.lean`, central release artifacts and existing published manuscript editions. Their promotion should use a combined supervisor integration build and exact-source evidence.
+
+The broader `repetition-analytic-closure` queue entry remains active because the exact type/histogram and entropy-remainder theorem, the memory/recovery/resolvent/pinching argument, and the all-copy Werner separable-relative-entropy characterization still have separate obligations. They are outside this completed central target. Existing finite Werner results are not enlarged by naming them here.
+
+For venue work, the supervisor must assess novelty and scientific scope, apply the current Palomar-compatible toolchain/module pipeline if that venue is chosen, and make the external publication decision. The completed proof packet itself is ready for that assessment after its evidence seals. A future researcher should read this handoff, the live GitHub ownership records and the exact theorem register before reserving any further work.
+
+Willy Nilsson directed and orchestrated this research. ChatGPT performed the proof development, Lean implementation, technical verification and internal AI cross-reviews.

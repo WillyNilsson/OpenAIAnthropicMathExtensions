@@ -1,10 +1,11 @@
-name: Repetition tensor foundations
+name: Positive tensor theorem and repetition
 on:
   push:
     branches: [formalize/2026-12-14-repetition-tensor]
   pull_request:
     paths:
-      - 'Extensions/Repetition*.lean'
+      - 'Extensions.lean'
+      - 'Extensions/**/*.lean'
       - 'research/repetition-formalization/**'
       - 'lean-toolchain'
       - 'lakefile.toml'
@@ -19,11 +20,12 @@ concurrency:
 jobs:
   formal:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.14'
@@ -41,7 +43,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean | sort -u)
+          mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean research/repetition-formalization/Extensions/*.lean | sort -u)
           lake exe cache get "${roots[@]}"
           git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
       - name: Rebuild the root union, audit every local declaration and replay proof declarations
@@ -51,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: repetition-foundations-evidence
+          name: repetition-tensor-evidence
           path: |
             build/repetition-verified/*.json
             build/repetition-verified/*.txt

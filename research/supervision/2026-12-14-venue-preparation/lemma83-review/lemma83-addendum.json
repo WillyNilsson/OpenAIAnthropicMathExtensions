@@ -1,0 +1,84 @@
+{
+  "source_commit": "ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3",
+  "review_type": "bounded additional AI derivation and finite diagnostics",
+  "reviewer": "Supervisor successor publication-audit agent",
+  "finding": "No noncommutativity defect found. Exact weighted monomial identities establish the reviewed K* K norm bound, disjoint covariance cancellation, connected-pattern scaling, and centered order-two insertion estimate.",
+  "changes_to_prior_audit": "Original audit files and original artifact manifest unchanged. This addendum narrows O3 at the explicitly checked steps.",
+  "source_ranges": [
+    {
+      "path": "research/observation-thresholds/observation.tex",
+      "lines": [
+        13138,
+        13233
+      ],
+      "role": "Lemma 83 and weak-bit path"
+    },
+    {
+      "path": "research/observation-thresholds/observation.tex",
+      "lines": [
+        13309,
+        13352
+      ],
+      "role": "Centered order-two insertion and crossover derivative"
+    }
+  ],
+  "exact_identities": [
+    "E_Omega[(V D(alpha))* (W D(beta))] = L^(-|alpha^-1 beta|) tr(R^tensor_m V* W)",
+    "E_Omega[V D(alpha)] = L^(-|alpha|) tr(R^tensor_m V)",
+    "tr(R^tensor_m K_i* K_j) = tr(R K* K) if i=j, and |tr(R K)|^2 otherwise"
+  ],
+  "no_required_assumptions": [
+    "No [R,K]=0 assumption",
+    "No invertibility or condition-number bound on R",
+    "No [R,T]=0 assumption for the bounded two-slot covariance estimate"
+  ],
+  "checked_bounds": [
+    {
+      "step": "Lemma 83 connected covariance",
+      "bound": "C_(j,H) ||dot psi||^2 m^j/L^(2(j-1))",
+      "scope": "m<=L^2; constants independent of side dimension, rank and conditioning"
+    },
+    {
+      "step": "Lemma 83 relative inverse remainder",
+      "bound": "m^(j/2) (sqrt(m)/L)^H -> 0",
+      "scope": "m<=C L^(2-2/r), fixed r,j,C, H>j(r-1)"
+    },
+    {
+      "step": "Centered two-slot insertion variance",
+      "bound": "C_H ||T||^2 (m/L^2 + L^-2) -> 0",
+      "scope": "Fixed H; uniformly bounded two-slot T; m/L^2->0"
+    },
+    {
+      "step": "Centered insertion inverse remainder",
+      "bound": "O_H(||T|| m (sqrt(m)/L)^H) -> 0",
+      "scope": "H>2(r-1), m<=C L^(2-2/r)"
+    },
+    {
+      "step": "Weak-bit path derivative",
+      "bound": "||dot psi_s||^2 = sum_i p_i z_i^2/[4(1-s^2 z_i^2)] <= 1/3",
+      "scope": "Specified binary label report; 0<=s<=1/4"
+    },
+    {
+      "step": "Higher-cycle crossover derivative",
+      "bound": "O(sqrt(m)/L) -> 0",
+      "scope": "Derivative conversion s=uL/m and j=3 path estimate"
+    }
+  ],
+  "diagnostics": {
+    "script": "lemma83_diagnostics.py",
+    "results": "lemma83-diagnostics.json",
+    "one_slot_gram_entries": 2916,
+    "two_slot_gram_entries": 2916,
+    "disjoint_covariances": 9,
+    "max_one_slot_error": 1.7787645458367358e-15,
+    "max_two_slot_error": 2.222884165575997e-16,
+    "max_disjoint_covariance": 3.925231146709438e-17
+  },
+  "limitations": [
+    "Numerical diagnostics are supplementary, not a universal proof",
+    "General higher-order Lemma 80 not independently rederived here",
+    "The full two-way channel theorem not independently verified here",
+    "No independent human expert review",
+    "No source, remote or published artifact changed"
+  ]
+}

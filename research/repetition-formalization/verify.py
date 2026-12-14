@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cleanly rebuild and audit the root plus repetition foundations, then replay.
+"""Cleanly rebuild and audit the root plus complete repetition packet, then replay.
 
 The source snapshot contains no project object files. Locked compiled external
 dependencies are reused and identified; the final Lean-kernel process freshly
@@ -23,14 +23,61 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+SCOPED_SOURCE = HERE / "Extensions"
 LEAN_VERSION = "4.33.1"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB_COMMIT = "0df444a360eaa60ab8c11dca51a86af692955474"
-NEW_MODULES = {
-    "Extensions.RepetitionPolar", "Extensions.RepetitionGram",
-    "Extensions.RepetitionContraction", "Extensions.RepetitionCovariance",
-    "Extensions.RepetitionMarginal", "Extensions.RepetitionFinite",
+FOUNDATION_MODULES = {
+    'Extensions.RepetitionPolar',
+    'Extensions.RepetitionGram',
+    'Extensions.RepetitionContraction',
+    'Extensions.RepetitionCovariance',
+    'Extensions.RepetitionMarginal',
+    'Extensions.RepetitionFinite',
 }
+ROUND2_MODULES = {
+    'Extensions.RepetitionBlockContraction',
+    'Extensions.RepetitionClassical',
+    'Extensions.RepetitionComplexRate',
+    'Extensions.RepetitionConditioning',
+    'Extensions.RepetitionConvex',
+    'Extensions.RepetitionDeFinetti',
+    'Extensions.RepetitionEffectBound',
+    'Extensions.RepetitionFiniteAssembly',
+    'Extensions.RepetitionHaarMoment',
+    'Extensions.RepetitionInsertion',
+    'Extensions.RepetitionLaw',
+    'Extensions.RepetitionLimit',
+    'Extensions.RepetitionMeasurement',
+    'Extensions.RepetitionMixed',
+    'Extensions.RepetitionOperational',
+    'Extensions.RepetitionOperationalProduct',
+    'Extensions.RepetitionPrefactor',
+    'Extensions.RepetitionPurification',
+    'Extensions.RepetitionQuantumMixture',
+    'Extensions.RepetitionRamsey',
+    'Extensions.RepetitionRate',
+    'Extensions.RepetitionSelection',
+    'Extensions.RepetitionSquareRoot',
+    'Extensions.RepetitionStateSpace',
+    'Extensions.RepetitionSymmetric',
+    'Extensions.RepetitionTail',
+    'Extensions.RepetitionTensorPower',
+    'Extensions.RepetitionTensorTheorem',
+    'Extensions.RepetitionTomography',
+    'Extensions.RepetitionTraceNorm',
+    'Extensions.RepetitionUniversal',
+    'Extensions.RepetitionVectorized',
+}
+REUSED_MODULES = {
+    'Extensions.ObservationUnitaryHaar',
+    'Extensions.ObservationTensorInvariant',
+    'Extensions.ObservationPermutation',
+    'Extensions.ObservationTensorBlocks',
+    'Extensions.ObservationTensorHaar',
+}
+NEW_MODULES = FOUNDATION_MODULES | ROUND2_MODULES
+
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -51,6 +98,8 @@ def save(path: Path, value: object) -> None:
 
 
 def main() -> None:
+    if not __debug__:
+        raise SystemExit("Verification requires Python assertions enabled; unset PYTHONOPTIMIZE and do not use -O.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--deps-root", type=Path, default=ROOT / ".lake/packages")
     parser.add_argument("--output", type=Path, default=HERE / "build/verified")
@@ -62,7 +111,7 @@ def main() -> None:
     source = out / "source"
     (source / "Extensions").mkdir(parents=True)
     receipt = {
-        "schema": "repetition-foundations-verification-v1", "started_utc": utc(),
+        "schema": "repetition-tensor-verification-v2", "started_utc": utc(),
         "checkout_head": capture(["git", "rev-parse", "HEAD"]),
         "checkout_branch": capture(["git", "branch", "--show-current"]),
         "result": "running", "stages": [], "inputs": [], "dependencies": [],
@@ -74,7 +123,7 @@ def main() -> None:
             "all_external_dependency_sources_recompiled": False,
             "fresh_replay": "Entire combined import closure replayed from an empty environment by the Lean kernel in a separate process.",
             "independently_implemented_verifier": False,
-            "scientific_scope": "Exact reported theorem types. Full tensor multiplicativity, Ramsey selection, universal covariance construction and operational repetition are not inferred from these foundations.",
+            "scientific_scope": "Exact reported theorem types and explicit imported-module coverage. Central tensor and operational results must appear as unconditional statements in the audited register; this receipt does not certify novelty, external peer review or unrelated manuscript claims.",
         },
     }
     save(out / "verification.json", receipt)
@@ -94,21 +143,29 @@ def main() -> None:
             receipt["dependencies"].append({"name": package["name"], "expected": package["rev"],
                                              "actual": actual, "tracked_sources_clean": True})
         originals = {}
-        inputs = [ROOT / "Extensions.lean", *sorted((ROOT / "Extensions").glob("*.lean")),
+        inputs = [ROOT / "Extensions.lean", *sorted((ROOT / "Extensions").rglob("*.lean")),
+                  *sorted(SCOPED_SOURCE.rglob("*.lean")),
                   ROOT / "lean-toolchain", ROOT / "lakefile.toml", ROOT / "lake-manifest.json"]
+        assert SCOPED_SOURCE.is_dir(), "Missing isolated repetition source directory"
+        compiled_paths = set()
         blocked = re.compile(r"\b(?:sorry|admit|sorryAx)\b|(?m:^\s*(?:(?:private|protected)\s+)?axiom\s)")
         for path in inputs:
             relative = path.relative_to(ROOT)
+            compiled_relative = (Path("Extensions") / path.relative_to(SCOPED_SOURCE)
+                                 if path.is_relative_to(SCOPED_SOURCE) else relative)
+            assert compiled_relative not in compiled_paths, f"Duplicate combined module path: {compiled_relative}"
+            compiled_paths.add(compiled_relative)
             if path.suffix == ".lean":
                 assert not blocked.search(path.read_text()), f"Prohibited proof placeholder or axiom in {path}"
                 assert not re.search(r"set_option\s+(?:debug\.skipKernelTC|kernel\.trustLevel)", path.read_text())
-            destination = source / relative
+            destination = source / compiled_relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, destination)
             digest = sha(path)
             assert sha(destination) == digest
             originals[path] = digest
-            receipt["inputs"].append({"path": relative.as_posix(), "sha256": digest,
+            receipt["inputs"].append({"path": relative.as_posix(),
+                                      "snapshot_path": compiled_relative.as_posix(), "sha256": digest,
                                       "git_blob": capture(["git", "hash-object", str(path)])})
         originals[Path(__file__).resolve()] = sha(Path(__file__).resolve())
         receipt["verifier_sha256"] = sha(Path(__file__).resolve())
@@ -146,11 +203,26 @@ def main() -> None:
         assert total and len(rows) == int(total[1]) and rows
         assert len({row["name"] for row in rows}) == len(rows)
         assert all(set(row["axioms"]) <= ALLOWED_AXIOMS for row in rows)
+        imported = {line[7:] for line in audit.splitlines() if line.startswith("MODULE ")}
+        expected = {entry["snapshot_path"][:-5].replace("/", ".") for entry in receipt["inputs"]
+                    if entry["snapshot_path"].endswith(".lean")}
+        expected.remove("Extensions.RepetitionAudit")
+        assert imported == expected, {"missing": sorted(expected - imported),
+                                      "unexpected": sorted(imported - expected)}
+        receipt["imported_local_modules"] = sorted(imported)
+        receipt["audit_module_compiled_separately"] = "Extensions.RepetitionAudit"
+        receipt["local_module_coverage_complete"] = True
+        receipt["source_module_groups"] = {
+            "foundation": sorted(FOUNDATION_MODULES),
+            "round2": sorted(ROUND2_MODULES), "reused": sorted(REUSED_MODULES)}
         new_rows = [row for row in rows if row["module"] in NEW_MODULES]
         assert {row["module"] for row in new_rows} == NEW_MODULES
         save(out / "theorems.json", new_rows)
         receipt["combined_exported_theorems"] = len(rows)
         receipt["new_exported_theorems"] = len(new_rows)
+        receipt["round2_exported_theorems"] = sum(row["module"] in ROUND2_MODULES for row in rows)
+        receipt["foundation_exported_theorems"] = sum(row["module"] in FOUNDATION_MODULES for row in rows)
+        receipt["reused_exported_theorems"] = sum(row["module"] in REUSED_MODULES for row in rows)
         receipt["inspected_project_declarations"] = int(re.search(r"^INSPECTED (\d+)$", audit, re.MULTILINE)[1])
         run("fresh-kernel", ["lake", "env", "leanchecker", "--fresh", "-v", "Extensions.RepetitionAudit"], threads=1)
         assert "replaying Extensions.RepetitionAudit with --fresh" in (out / "fresh-kernel.txt").read_text()
@@ -160,7 +232,7 @@ def main() -> None:
         receipt["finished_utc"] = utc()
         receipt["theorems_sha256"] = sha(out / "theorems.json")
         save(out / "verification.json", receipt)
-        (out / "SUCCESS.txt").write_text("Clean root-union source build, recursive axiom audit and full-closure fresh Lean-kernel replay passed.\n")
+        (out / "SUCCESS.txt").write_text("Clean root-union source build, complete local import coverage, recursive axiom audit and full-closure fresh Lean-kernel replay passed.\n")
         print("Combined verification passed.", flush=True)
     except BaseException as error:
         receipt["result"] = "failed_or_interrupted"

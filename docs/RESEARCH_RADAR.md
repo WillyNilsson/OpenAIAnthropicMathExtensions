@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | active | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
+| [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | active | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
 
 ## Results, reusable ideas and requests
 
@@ -17,7 +17,9 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Number-field Hexagon submission received](#brief-2026-12-14-hexagon-numberfield-receipt) | review | What has Hexagon received, and which execution and scientific claims are established by the receipt? |
 | [Positive operator tensor theorem: actual matrix foundations](#brief-2026-12-14-repetition-tensor) | machine-verified | Formalize the actual positive-operator tensor theorem, beginning with polar reduction, weighted Gram estimates and concrete disjoint-block contraction. |
+| [Selective publication preparation and observation-law review](#brief-2026-12-14-selective-venue-preparation) | review | Which exact completed editions should lead the Palomar/Hexagon wave, and which flagship claims survive focused independent review? |
 | [Successor supervision, publication authority and cross-repository recovery](#brief-2026-12-14-supervisor-handover) | implementation | Can a successor recover the current portfolio and finish the interrupted publication-governance rollout without changing scientific work or exposing restricted sources? |
 | [Formalization portfolio intake and four-laboratory P1](#brief-2026-12-14-formalization-intake) | review | Which central scientific claims most need actual-state end-to-end formalization, and which work should the specialist take first? |
 | [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
@@ -58,6 +60,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
 
+<a id="brief-2026-12-14-hexagon-numberfield-receipt"></a>
+
+## Number-field Hexagon submission received
+
+**review** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T17:08:12Z
+
+What has Hexagon received, and which execution and scientific claims are established by the receipt?
+
+Hexagon received the number-field manuscript as hexagon:2612.02084 on 14 December at 18:04 Stockholm. The source archive expanded to main.tex and its private preview compiled successfully. The final metadata disclosed the prior certXiv article, AI contributions and absence of human mathematical checking. Automated screening was in progress at the last observation; moderator approval and public publication are unconfirmed. The later receipt is the current execution record, while the pre-deposit assessment remains historical. The server-defined package digest is separate from the prepared ZIP digest; individual server file hashes were still pending. No published edition or scientific-status upgrade was added.
+
+**Reusable:** A dated execution receipt preserves the distinction between submission, processing and publication.
+
+**Needs / next question:** Observe processing and moderation against the existing identifier; do not resubmit. Compare individual server file hashes when available and record any confirmed public edition separately.
+
+**Limits:** The receipt does not establish moderation approval, public publication, additional formal proof coverage or independent human review. Server-rendered PDF bytes were not independently inspected.
+
+**Evidence:** Authenticated live receipt and processing status, pinned prepared source manifest, and previously reviewed local manuscript.
+
+**Build scope:** Metadata-only follow-up; no scientific source, proof or manuscript change.
+
+**Observed branch:** `supervisor/2026-12-14-hexagon-numberfield-receipt` · **Source:** `7316618954831c95623c5012b35f15ae8d305622`
+
+[Source 1](https://github.com/WillyNilsson/isometric-unit-lattices-lean/tree/7316618954831c95623c5012b35f15ae8d305622/publication/2026-12-14) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/22) · [Editable summary](../research/briefs/2026-12-14-hexagon-numberfield-receipt.json)
+
 <a id="brief-2026-12-14-repetition-tensor"></a>
 
 ## Positive operator tensor theorem: actual matrix foundations
@@ -81,6 +107,30 @@ Six actual complex-matrix modules now establish positive/complex local norm equa
 **Observed branch:** `formalize/2026-12-14-repetition-tensor` · **Source:** `74e818eebaff252e0b3a43f116f5782aa0da1e73`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/74e818eebaff252e0b3a43f116f5782aa0da1e73) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/20) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49336617593) · [Editable summary](../research/briefs/2026-12-14-repetition-tensor.json)
+
+<a id="brief-2026-12-14-selective-venue-preparation"></a>
+
+## Selective publication preparation and observation-law review
+
+**review** · ChatGPT: research supervisor under Willy Nilsson · observed 2026-12-14T16:32:03Z
+
+Which exact completed editions should lead the Palomar/Hexagon wave, and which flagship claims survive focused independent review?
+
+Prepared and merged the number-field and conditional-information Hexagon packages, with exact claim maps, source archives, manuscript builds and prior-publication records. Their principal formal theorems concern the intended mathematical objects. Conditional-information post-merge hosted rebuild/audit/replay passed. Palomar intake requires genuine toolchain/module migrations and independent Challenge/Solution comparison. At observation source ac6d56b, an initial adversarial review and three focused derivation-based AI reviews found no established defect in the examined insertion, two-way Gaussian and weak-readout steps. The noisy bit is supplied per preparation. Primary literature supplies direct scalar precedents for the dilution construction and exponent; attribution changes and precise comparisons are required before a flagship novelty pitch. Priority remains unresolved. Hexagon contact is verified and the first intake populated; no external submission receipt is yet recorded.
+
+**Reusable:** Exact edition manifests and manuscript-to-theorem maps distinguish actual formal claims from remaining written arguments. The separate operator-order, covariance and channel derivations can be reused by the research owners when revising the flagship.
+
+**Needs / next question:** Attach and process the number-field source in the prepared live intake, then record the actual submission outcome. Integrate the flagged literature attributions and prepare a coherent exact flagship edition; preserve the specialist four-laboratory priority. Migrate the first-wave formal sources on isolated branches before a full Palomar pipeline run.
+
+**Limits:** Bounded AI reviews and computations are not full-paper or human expert verification. Growing-order label-size review and originality remain separate. Prepared source publication does not establish an external deposit.
+
+**Evidence:** Exact source/package manifests; source-preservation audits; independent observation derivations and diagnostics; primary-literature comparison; post-merge hosted CI observation.
+
+**Build scope:** Separate number-field Lean4.34.1 and conditional-information Lean4.33.1 historical projects are preserved. No new local Lean replay or general-law Lean proof is claimed.
+
+**Observed branch:** `supervisor/2026-12-14-selective-venue-preparation` · **Source:** `ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/ac6d56bef016fb011afe745dc5c7b6ccbfbc4cf3/research/observation-thresholds) · [Source 2](https://github.com/WillyNilsson/isometric-unit-lattices-lean/tree/7316618954831c95623c5012b35f15ae8d305622/publication/2026-12-14) · [Source 3](https://github.com/WillyNilsson/conditional-information-fluctuations/tree/a2a2cc90023c8fedb901b88ae35fc538cce8dfdf/publication/venue-prep-2026-12-14) · [Editable summary](../research/briefs/2026-12-14-selective-venue-preparation.json)
 
 <a id="brief-2026-12-14-supervisor-handover"></a>
 
