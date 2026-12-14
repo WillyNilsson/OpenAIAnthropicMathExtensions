@@ -46,6 +46,7 @@ theorem optimized_exact_gap_bounds {n k : ℕ} (H : Matrix I J Bit)
     have hcard : 2 ≤ Fintype.card (Bits I) := by
       rw [hc.terminalDimension, hc.terminalBits]
       exact hpow
+    change (2 : ℝ) ≤ (Fintype.card (Bits I) : ℝ)
     exact_mod_cast hcard
   have hd0 : 0 < d := by linarith
   have hA : 0 < 1 - 2 / d^2 := by
@@ -113,12 +114,13 @@ theorem exists_fourLab_exact_fidelity (n k : ℕ) (hn : 1 ≤ n) (hk : 3 ≤ k) 
     toOptimizedFourLabCertificate := hc
     fourFrameBlindThrough := hblind
     labelLower := ?_
-    helperCLower := hhelper
+    helperCLower := ?_
     highOptimum := hhigh
     lowOptimum := hlow
     strictGap := ?_
     quantitativeGap := ?_ }⟩
   · simpa only [Fintype.card_fin] using hlabel
+  · simpa only [Fintype.card_prod, Fintype.card_fun] using hhelper
   · rw [hhigh.decoderValue, hlow.decoderValue]
     exact sub_pos.mp (hgap.1.trans_le hgap.2)
   · rw [hhigh.decoderValue, hlow.decoderValue]

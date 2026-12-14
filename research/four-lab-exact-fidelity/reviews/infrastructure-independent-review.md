@@ -307,3 +307,39 @@ addendum reviews the exact compiler repair without rewriting that history.
 A subsequent complete strict hosted run, both audits, and fresh replay remain
 pending; neither the failure diagnosis nor this small repair is evidence that
 those later gates passed.
+
+## Addendum: final-family elaboration repairs and audit import order
+
+Root reported that hosted run `49409545941`, on source
+`b328bc1fcddda4a0af1f345a7981463701c19e74`, successfully compiled 96 project
+modules, including the literal core and labelled optimum modules, before
+failing in `ObservationExactFourLab`. That partial progress is not a successful
+combined verification, axiom audit, or fresh replay.
+
+The reviewer compared the latest source directly against that exact commit.
+The family module has only two proof changes. First, an explicit `change`
+expresses `2 ≤ d` as the real cast of the terminal cardinality before
+`exact_mod_cast` uses the already proved natural-number inequality. This only
+unfolds the local abbreviation `d`; it adds no hypothesis. Second, the helper
+dimension field is filled using
+`simpa only [Fintype.card_prod, Fintype.card_fun] using hhelper`.
+This rewrites actual finite product/function cardinalities so different
+enumeration instances agree on the same dimension. The inherited lower bound,
+actual helper type, and certificate fields are unchanged. No theorem statement,
+scientific premise, or operational class changes. The final family module has
+SHA-256 `6e52e6c9c98b171769ebd5a72c068b0276e5b48e2297730a01ea801b33dd7bb1`.
+
+The audit change only moves the `ObservationErasureProfile` import before
+`ObservationExactCoreOptimum` and `ObservationExactFourLab`, so the strict
+topological build reaches the previously unchecked erasure source sooner.
+The imported module set, declaration-inspection code, axiom allowlist, and
+every explicit printed/checked endpoint are unchanged. The reordered audit
+has SHA-256
+`b7b9a01f80b3a31303a959316e5adf9267080a5201be03f4364f20ec767d93a9`.
+An independent import walk again found exactly 100 project modules, exactly
+the 92 inherited module/path pins, and 77 Mathlib roots.
+
+No mathematical or scope issue was found in these proof-only repairs or the
+audit reorder. The reviewer performed no local compile. The next complete
+hosted strict build, both audits, and fresh replay remain pending; this
+addendum preserves the earlier hash-specific review history.

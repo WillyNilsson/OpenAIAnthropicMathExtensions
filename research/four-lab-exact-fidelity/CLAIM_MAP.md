@@ -5,7 +5,8 @@
 **This is a draft source-to-statement map; full packet verification is pending.**
 The exact decoder, the concrete finite-to-integral decoder bridge, and the
 exact labelled optima passed targeted strict development compilation. The
-standalone core optimum, complete erasure algebra/profile, final family
+standalone core optimum passed strict hosted compilation on the second
+attempt. The complete erasure algebra/profile, final family
 composition and combined audit still require completed checking of their
 current sources. A partial erasure development pass does not certify the
 complete current erasure modules.

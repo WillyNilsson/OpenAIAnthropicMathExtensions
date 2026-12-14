@@ -30,8 +30,9 @@ physical measurement records and conditional distributions.
 
 The exact decoder matrix calculation, finite-to-integral decoder bridge, and
 exact labelled optima passed targeted strict development compilation. The
-new standalone core optimum, full erasure algebra/profile, final family
-composition and combined audit still require successful compilation and replay.
+standalone core optimum also passed strict hosted compilation after the
+redundant simp argument was removed. The full erasure algebra/profile, final
+family composition and combined audit still require successful compilation and replay.
 An initial rank/fiber subset compiled, which does not certify the full current
 erasure files. Independent source reviews are retained under `reviews/`.
 
@@ -49,6 +50,16 @@ the theorem and checking settings are unchanged. The original failed receipt,
 specific error log, and artifact identity are retained under
 `verification/failed-hosted-cc9e633/`. Later modules and replay were not reached
 by that attempt. The repaired complete source requires another full check.
+
+The second hosted attempt, run `49409545941` at source `b328bc1fcddda4a0af1f345a7981463701c19e74`,
+passed 96 strict module builds, including the direct core optimum. The final
+composition exposed two elaboration issues: a local real-cardinality
+abbreviation and equivalent function-space cardinalities using different
+enumeration instances. The next revision repairs those conversions while
+preserving all statements. Its original failure evidence is retained under
+`verification/failed-hosted-b328bc1/`. The audit imports are reordered to check
+the remaining erasure calculation earlier; the full 100-module closure,
+92 inherited source pins, and all strict gates are unchanged.
 
 ## Acceptance
 

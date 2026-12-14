@@ -1,7 +1,7 @@
 import Lean
+import Extensions.ObservationErasureProfile
 import Extensions.ObservationExactCoreOptimum
 import Extensions.ObservationExactFourLab
-import Extensions.ObservationErasureProfile
 
 /-! Inspect every imported project declaration, including private and generated
 ones, then report actual public theorem types and their recursive axioms.
