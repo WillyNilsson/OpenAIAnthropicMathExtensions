@@ -1,0 +1,1422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson},pdftitle={A matrix envelope for PPT entanglement distillation}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}A matrix envelope for PPT distillation}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 16\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}RESEARCH NOTE \enspace 16\hfill
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/notes/ppt-distillation.tex}{Source and verification}\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{12pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright A matrix envelope for PPT entanglement distillation\par}
+\vspace{4pt}
+{\sffamily\large\color{secondary}\raggedright Computability, fidelity exponents and a probability-boosting theorem\par}
+\vspace{10pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
+\vspace{5pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+
+We propose a computable characterization of asymptotic entanglement
+distillation under completely positive-partial-transpose-preserving
+channels in every fixed finite dimension. A decreasing sequence of
+functions on single-copy complex matrices imposes two constraints on a
+trace-norm cap: circular submean inequalities and positive-corner
+Cauchy--Schwarz inequalities. Its limit is claimed to give the optimal
+fidelity exponent at every rate. The operational rate is the largest
+rate at which the limiting exponent is zero. Two lemmas supply the
+difficult reverse direction. First, an almost-analytic extension and a
+weighted \(\bar\partial\) estimate construct holomorphic polynomials
+with the desired norm bounds. A local Gaussian integral proves
+positivity of their coefficient operators. Second, a smoothing and
+localization argument converts subexponentially small overlap into
+overlap tending to one with any fixed positive rate loss, including for
+rank-deficient inputs. The finite upper iteration is effective;
+dovetailing it with finite achievable lower bounds gives a stopping
+algorithm. No useful complexity or convergence-rate bound is claimed. We
+state all new analytic and operational lemmas explicitly and separate
+their hypotheses from the published results used in the proof.
+
+\end{abstract}
+
+\section*{Context and contribution}\label{context-and-contribution}
+
+Rains formulated the finite PPT distillation semidefinite program and
+developed its symmetry and polynomial reductions \cite{R01}. Lami's
+\emph{On PPT entanglement distillation}, particularly §VIII of
+\cite{L26}, asks whether the asymptotic PPT distillable entanglement of
+an arbitrary finite-dimensional state is computable. Its regularized
+measured characterization provides converging lower bounds. The proposed
+contribution here is a complementary, effective family of upper bounds
+together with a proof that it is complete.
+
+Scalar test polynomials and analytic norm estimates are precedents, not
+new ingredients by themselves. Barber and Pirandola use them with
+harmonic measure to obtain distillation converses for Bell-diagonal and
+isotropic states \cite{BP26}. The matrix construction below also enforces
+a positive-corner inequality. This retains positivity of the operator
+represented by the polynomial, a condition that a general scalar
+plurisubharmonic envelope would not encode.
+
+The main proof uses Hörmander's weighted solution theorem \cite{H}, whose
+exact form and hypotheses are stated in §6. Positivity is proved
+directly in §7 by a Gaussian integral. Appendix A gives an alternate
+proof of positive powers using the Hermitian positivity theorem of
+Catlin and D'Angelo~\cite{CD99} in Varolin's formulation \cite{V05}, also discussed
+and quantified by Tan and To \cite{TT16}. That alternate route is not
+required by the direct proof.
+
+This manuscript concerns \textbf{distillation} only. The supplied
+research programme's separate claims about general PPT formation,
+Gaussian fluctuation limits, tensor multiplicativity, channel
+activation, and noisy-Bell formation are not assumed here.
+
+\subsection*{Logical dependencies}\label{logical-dependencies}
+
+\begin{center}
+\small\begin{tabularx}{\linewidth}{@{}XXX@{}}
+\toprule Result & Main inputs & What it supplies\\\midrule
+
+Finite test and upper envelope (§§2--3) & Rains's finite test, trace
+duality, submean and corner inequalities & Effective upper bounds and an
+exponential converse whenever a finite iterate is below one \\
+Symmetric purification (§4) & Polarization and the symmetric-power frame
+& Conversion of scalar norm bounds and kernel positivity to physical
+operator bounds \\
+Inverse approximation, Theorem 2 (§§5--7) & Real smoothing,
+almost-analytic extension, Hörmander's theorem, direct Gaussian
+positivity & Positive test polynomials approximating the matrix
+envelope \\
+Fidelity exponent (§8) & Theorem 2 and tensor powers of a fixed
+polynomial & The exact proposed exponential rate at every target rate \\
+Probability boost, Theorem 4 (§9) & Positive matrices, a frame smoothing
+estimate, localization, explicit transpose-norm costs & Vanishing-error
+distillation from subexponential overlap with arbitrarily small rate
+loss \\
+Computability (§10) & Effective upper iterates plus finite achievable
+lower bounds & A finite stopping procedure for each positive accuracy \\
+\bottomrule\end{tabularx}
+\end{center}
+
+The asymptotic order of choices is collected in §11. Positivity of a
+scalar polynomial on density matrices is never substituted for
+positivity of its coefficient operator.
+
+\Needspace{6\baselineskip}
+\section{Main characterization}\label{main-characterization}
+
+Let \(\rho\) be a density matrix on
+\(\mathbb C^{d_A}\otimes\mathbb C^{d_B}\), \(d=d_A d_B\). Let \(\Gamma\)
+be partial transpose in one fixed local basis. All rates are in nats.
+Write \(\Phi_M=|\phi_M\rangle\langle\phi_M|\), where
+\(|\phi_M\rangle=M^{-1/2}\sum_{j=1}^M|j,j\rangle\). The transformations
+are completely positive trace-preserving channels \(\Lambda\) for which
+\(\Gamma_{\rm out}\Lambda\Gamma_{\rm in}\) is completely positive. Write
+\(D_{\rm PPT}(\rho)\) for the asymptotic rate of maximally entangled
+target log dimension at vanishing error. We use squared overlap fidelity
+with the pure target.
+
+For \(R\ge0\), on \textbf{all complex} \(d\times d\) matrices start with
+\[
+           F^{(0)}_R(Z)=\min\{\|Z\|_1,e^{-R}\|Z^\Gamma\|_1\}.
+\] The norm is the sum of singular values. Replace any current
+nonnegative function F by the minimum of the following three
+expressions: \[
+ \begin{split}
+       & F(Z),\\
+       & \inf_Y \frac1{2\pi}\int_0^{2\pi} F(Z+e^{\mathrm i\theta}Y)\,d\theta,\\
+       & \inf_{\left(\begin{smallmatrix}P&Z\\ Z^*&Q\end{smallmatrix}\right)\succeq0}
+                                    \sqrt{F(P)F(Q)} .
+ \end{split}                                                          \tag{1}
+\] Denote the pointwise decreasing limit by \(F_R\).
+
+\textbf{Theorem 1 (matrix-envelope characterization; proposed).} For
+every finite-dimensional bipartite state, \[
+   \boxed{\quad D_{\rm PPT}(\rho)=\sup\{R\ge0:F_R(\rho)=1\}.\quad}        \tag{2}
+\] Moreover, if \(M_n\) are positive integers with
+\(n^{-1}\ln M_n\to R\) and \(f_n(M)\) is the highest squared target
+fidelity at rank M from \(\rho^{\otimes n}\), the claimed fidelity
+exponent is \[
+             \lim_{n\to\infty}\frac1n\ln f_n(M_n)=\ln F_R(\rho).        \tag{3}
+\] For a computable state (given by a certified approximation procedure
+for its entries), the value in (2) is computable to any positive
+accuracy. Every rate strictly larger than it has an exponentially
+decaying optimal fidelity. A strict deficit at any finite iteration
+certifies such decay. The algorithm for (2) dovetails these certificates
+with increasing achievable rates. It need not know when to truncate an
+unconstrained regularization and makes no complexity claim.
+
+The two conditions imposed in (1) have concrete meanings. The circular
+average tests whether the number could be the modulus of a holomorphic
+polynomial raised to the reciprocal of its degree. The positive corner
+imposes Cauchy--Schwarz on pairs of purifications. Dropping the latter
+condition would ignore positivity of the operator representing that
+polynomial.
+
+\Needspace{6\baselineskip}
+\section{Why these are upper
+bounds}\label{why-these-are-upper-bounds}
+
+For \(M\ge2\) Rains's PPT distillation test {[}R01, Theorem 3.1{]} is \[
+ f_n(M)=\max\left\{\operatorname{Tr}T\rho^{\otimes n}:
+        0\preceq T\preceq I,\quad -I/M\preceq T^\Gamma\preceq I/M\right\}. \tag{4}
+\] Indeed pull the maximally entangled projector back through the
+adjoint channel and use that its transpose is swap divided by M.
+Conversely test T and prepare the maximally entangled projector or its
+normalized orthogonal complement. After conjugation by partial transpose
+the two swap sectors give positive operators precisely under the signed
+constraints above. This also covers arbitrary input and output
+dimensions in the different laboratories. At \(M=1\) set \(f_n=1\), as
+also given by the program.
+
+Average T simultaneously over permutations of the n input sites. Its
+degree-n homogeneous polynomial is \[
+                       P_T(Z)=\operatorname{Tr}(T Z^{\otimes n}).
+\] For \(R=(\ln M)/n\), the function \(|P_T|^{1/n}\) is bounded by
+\(F^{(0)}_R\), is subharmonic on every complex line, and obeys the third
+bound in (1). For the last statement, the corner is a Gram matrix with
+rows X,Y, so \(P=XX^*,Q=YY^*,Z=XY^*\). Apply ordinary Cauchy--Schwarz to
+\(T^{1/2} X^{\otimes n}\) and \(T^{1/2}Y^{\otimes n}\). Equivalently,
+tensor the corner and retain just the all-first and all-second rows.
+Thus \[
+                     f_n(M)\le F_{(\ln M)/n}(\rho)^n.                  \tag{5}
+\] The two initial bounds and both updates respect order and
+multiplication by a nonnegative constant. Consequently for \(r\ge R\)
+one has \(e^{R-r}F_R\le F_r\le F_R\), which also handles rounding M. The
+right side in (2) is an upper bound and yields the upper direction in
+(3).
+
+\Needspace{6\baselineskip}
+\section{Properties and effective evaluation of the upper
+sequence}\label{properties-and-effective-evaluation-of-the-upper-sequence}
+
+Write \(a=e^{-R}/d\). Throughout, \(a\|Z\|_1\le F(Z)\le\|Z\|_1\). This
+follows initially from norm comparison, for example
+\(\|Z\|_1\le\sqrt d\|Z\|_2=\sqrt d\|Z^\Gamma\|_2\), with 2 denoting the
+Hilbert--Schmidt norm. The smaller function survives the updates by
+convexity and trace Cauchy--Schwarz. Also \(F(Z^*)=F(Z)\) and
+\(F(\lambda Z)=|\lambda|F(Z)\).
+
+Every finite iteration is continuous and computable when d and R are.
+Here are details so the certificate need not rely on exact real
+comparisons.
+
+\begin{itemize}
+
+\item
+  For the average it suffices to take \(\|Y\|_1\le(1+2/a)\|Z\|_1\), by
+  the reverse triangle inequality. If F is Lipschitz with constant C in
+  trace norm, that infimum has the same constant by considering all Y
+  before truncating.
+\item
+  At \(Z\ne0\), balance the corner so
+  \(\operatorname{Tr}P=\operatorname{Tr}Q=t\) by reciprocal positive
+  rescaling. This does not change the geometric mean. Then
+  \(\|Z\|_1\le t\), and \(t>\|Z\|_1/a\) cannot lower the current value.
+  For continuity transport any balanced corner to \(Z'\) by adding
+  \(\delta I\) to both diagonals, \(\delta=\|Z'-Z\|_1\). This gives a
+  positive corner. The two values of F on each balanced pair have ratio
+  in \([a,1/a]\). On that convex sector the geometric mean is Lipschitz,
+  with each partial derivative bounded by \(1/(2\sqrt a)\). Thus the
+  corner infimum is Lipschitz with constant at most \(d C/\sqrt a\),
+  also at zero by limits. The starting function has a computable
+  Lipschitz bound.
+\item
+  On rational complex input choose rational upper cutoffs using any
+  smaller rational positive lower bound for a. All the minimizations can
+  use finite nets in compact semialgebraic sets with computable points
+  and a known modulus of continuity. For example subdivide bounded boxes
+  into rational cubes and use real closed field decision and
+  sample-point algorithms on the polynomial corner constraints. Use
+  trace upper bounds rather than a norm equality with irrational data.
+  Circular averages have effective Riemann sums by the same Lipschitz
+  bound. General computable input follows by rational approximation.
+  These procedures need only finite recursive evaluation at each fixed
+  iteration.
+\end{itemize}
+
+The decreasing limit \(F_R\) is upper semicontinuous. It satisfies both
+new bounds by dominated convergence on each circle and pointwise
+comparison on each fixed corner. Conversely it dominates every function
+below the two initial caps satisfying the two bounds. In particular it
+is plurisubharmonic, meaning upper semicontinuous and subharmonic on
+complex lines.
+
+The log \(U=\ln F_R\), with \(U(0)=-\infty\), is also plurisubharmonic.
+For a disk of an affine complex line avoiding the origin on its
+boundary, multiply the disk map by a scalar holomorphic function whose
+log modulus on the boundary approximates \(-\ln F_R\) there. More
+precisely, majorize the bounded upper semicontinuous boundary log by
+continuous functions with integrals decreasing to its integral, then
+approximate each from above by a real trigonometric polynomial g. Use
+the exponential of a holomorphic polynomial with boundary real part
+\(-g\). Absolute homogeneity and the submean inequality for \(F_R\) on
+this holomorphic disk give the required logarithmic submean inequality
+at its center. Lines passing through the origin reduce directly to log
+homogeneity, including circles meeting zero. Thus \[
+ \begin{split}
+  \ln(a\|Z\|_1)\le U(Z)&\le
+                \min(\ln\|Z\|_1,\ln\|Z^\Gamma\|_1-R),\\
+  2U(Z)&\le U(P)+U(Q)
+     \quad\text{if}\quad \begin{pmatrix}P&Z\\Z^*&Q\end{pmatrix}\succeq0 .
+ \end{split}                                                          \tag{6}
+\] In particular U is increasing on positive matrices in the positive
+order. If \(0\preceq X\preceq Y\), use the corner with both diagonal
+entries Y and off-diagonal X.
+
+\Needspace{6\baselineskip}
+\section{How scalar bounds control a symmetric
+operator}\label{how-scalar-bounds-control-a-symmetric-operator}
+
+Every homogeneous polynomial P of degree n on matrices has a unique
+permutation-invariant coefficient operator T with \(P=P_T\), by
+polarization in the trace pairing. The reality condition
+\(P(Z^*)=\overline{P(Z)}\) gives \(T=T^*\). Partial transpose on all Bob
+factors commutes with the common permutation symmetry and corresponds to
+\(P(Z^\Gamma)\).
+
+Let \(\mathcal K\) be the space of \(d\times d\) matrices with
+Hilbert--Schmidt inner product, viewed as the physical register together
+with a purifying copy. Identify the tensor powers by regrouping. For
+\(x,y\in\mathcal K\), \[
+             P(xy^*)=\langle y^{\otimes n},(T\otimes I)x^{\otimes n}\rangle.
+\] Thus positivity of the polynomial kernel \(P(xy^*)\), in the sense of
+a positive semidefinite coefficient matrix in holomorphic monomials,
+means positivity of \(T\otimes I\) compressed to the symmetric subspace
+of \(\mathcal K^{\otimes n}\). This implies \(T\succeq0\). In fact
+average any input density over permutations, then take the vectorized
+positive square root of that invariant density. It is a symmetric
+purification and has exactly the desired T expectation. The same
+argument bounds \(\|T\|_\infty\) by the norm of the compression for a
+Hermitian T.
+
+Write \(D_n=\binom{n+d^2-1}{d^2-1}\), the dimension of this symmetric
+subspace. The uniform probability measure on the unit sphere of
+\(\mathcal K\) satisfies \(D_n\int [x^{\otimes n}]\,dx=I_{\rm sym}\), by
+the ordinary symmetric-power resolution of identity. A double insertion
+and Cauchy--Schwarz give \[
+       \|T\|_\infty\le D_n \max_{\|Z\|_1\le1}|P(Z)|,\qquad
+       \|T^\Gamma\|_\infty\le D_n \max_{\|Z^\Gamma\|_1\le1}|P(Z)| .       \tag{7}
+\] Here \(\|xy^*\|_1\le1\) for unit x,y. In particular there is only
+polynomial loss, also for the transposed operator which may have both
+signs. The next step is to realize a function satisfying (6) by
+polynomials giving \textbf{positive} operators.
+
+\Needspace{6\baselineskip}
+\section{Inverse approximation by positive test
+polynomials}\label{inverse-approximation-by-positive-test-polynomials}
+
+\textbf{Theorem 2 (positive inverse approximation).} Fix the finite
+bipartite dimensions and \(R\ge0\). Let \(U(0)=-\infty\) and suppose
+that U is plurisubharmonic, \(U(Z^*)=U(Z)\),
+\(U(\lambda Z)=U(Z)+\log|\lambda|\) for \(\lambda\ne0\), and that both
+bounds and the positive-corner inequality in (6) hold for some fixed
+\(a>0\). For every \(\epsilon>0\), there is a homogeneous polynomial P
+of a positive degree n, real under adjoint, satisfying \[
+ \begin{split}
+        |P(Z)|^{1/n}&\le e^\epsilon
+                   \min\{\|Z\|_1,e^{-R}\|Z^\Gamma\|_1\},\\
+        P(\rho)^{1/n}&\ge\exp(U(\rho)-\epsilon),                        \\
+        P(xy^*)&\text{ is a positive semidefinite kernel on }\mathcal K .
+ \end{split} \tag{8}
+\] The lower bound actually holds simultaneously at all density
+matrices. There is no assumption of full rank. The last line means that
+the Hermitian coefficient matrix in holomorphic monomials is positive
+semidefinite. It therefore gives a positive physical coefficient
+operator by §4, and every positive integer power remains a positive
+kernel. This is stronger than pointwise nonnegativity on the state
+space. The direct proof in §7 gives this conclusion for every
+sufficiently large degree after the smoothing parameters have been
+fixed. Appendix A gives a separate route to the weaker positive-power
+conclusion, which would already suffice for Theorem 1.
+
+We give details in several steps. All dimensions in the lemma are fixed.
+Estimates depending on fixed smoothing parameters need not be uniform as
+they decrease. For \(d=1\) distillation is trivial, so take \(d\ge2\).
+
+\Needspace{6\baselineskip}
+\subsection{Smooth in real directions while retaining the corner
+bound}\label{smooth-in-real-directions-while-retaining-the-corner-bound}
+
+Take a smooth compactly supported probability density on the real vector
+space of complex-linear Hermiticity-preserving maps, supported on a
+bounded open set of completely positive maps with strictly positive Choi
+matrices. For a small positive parameter \(\eta\) write
+\(\Psi=I+\eta\mathcal L\) for the identity \textbf{map} plus such a
+random map times \(\eta\). Set \[
+                V_0(Z)=\mathbb E U(\Psi Z).
+\] Choose \(\eta\) small so all these maps are invertible as linear
+maps. The function is plurisubharmonic, is adjoint symmetric and log
+homogeneous. The corner bound persists since \(\Psi\) is completely
+positive. On positive Z it is at least \(U(Z)\) by monotonicity. On all
+Z its upper caps in (6) hold up to an additive \(O(\eta)\), by the
+uniform induced norm bounds for \(\Psi\) and for \(\Gamma\Psi\Gamma\).
+
+In the affine chart \(\operatorname{Tr}Z=1\) write \(Z=X+\mathrm iY\),
+with X Hermitian of trace one and Y traceless Hermitian. On a tube about
+any compact subset of the real positive definite part, the
+real-direction derivatives in X of \(V_0\) exist and are uniformly
+bounded to all fixed orders. For a small traceless Hermitian
+displacement D, evaluation at \(Z+D\) equals evaluation at Z after
+replacing \(\Psi\) by \(\Psi\circ(I+D\operatorname{Tr})\). This is an
+invertible linear change of variables on the space of maps. Its Jacobian
+and the transported smooth density can be differentiated in D to any
+order. The integrands U are uniformly bounded on the relevant compact
+sets away from zero. The same argument applies uniformly for Y small. In
+particular \(v_0(X)=V_0(X)\) is smooth on that real locus.
+
+We need a one-sided second-order estimate on this tube: \[
+         V_0(X+\mathrm iY)
+            \ge v_0(X)-\tfrac12 D^2v_0(X)[Y,Y]-o(\|Y\|^2).            \tag{9}
+\] Here and below the small error is uniform on smaller compact subsets.
+To see it fix a real unit direction L in the traceless chart. The
+function \(f(s,t)=V_0(X+(s+\mathrm i t)L)\) is subharmonic and even in
+t. Its second s-derivative is uniformly bounded. Thus
+\(f_{tt}\ge-f_{ss}\ge-C\) in distributions, and
+\(f(0,t)\ge f(0,0)-Ct^2/2\). For clarity convolve in the \(s,t\) plane
+by a smooth nonnegative radial mollifier, integrate the resulting
+inequality using evenness, and let the radius decrease to zero.
+Subharmonicity gives pointwise convergence of the mollifications,
+including on the central line.
+
+This crude lower bound and upper semicontinuity, with continuity on the
+real locus and compactness, imply uniform convergence to the real
+restriction as \(t\to0\). The uniform higher real derivative bounds then
+give uniform convergence of the second s-derivatives as well, by finite
+differences on slightly smaller intervals. Apply the same integrated
+inequality with \(f_{ss}(s,t)=D^2v_0(X)[L,L]+o(1)\) near the center.
+This proves (9). It does not presume smoothness in the imaginary
+directions.
+
+\Needspace{6\baselineskip}
+\subsection{Create strict
+inequalities}\label{create-strict-inequalities}
+
+Let \[
+     W(Z)=\tfrac12\ln(\|Z\|_2^2+|\operatorname{Tr} Z|^2),\qquad
+             V=(1-\delta)V_0+\delta W
+\] with a small fixed \(0<\delta<1\). This W is a log Hermitian norm and
+is strictly plurisubharmonic in the trace-one chart. It satisfies the
+corner bound. Indeed a positive corner gives \(Z=P^{1/2}K Q^{1/2}\) with
+a contraction K, so \(\|Z\|_2^2\le\|P\|_2\|Q\|_2\), and
+\(|\operatorname{Tr} Z|^2\le\operatorname{Tr}P\operatorname{Tr}Q\).
+Apply ordinary scalar Cauchy--Schwarz. The first estimate also follows
+by factoring the corner into two block rows. The strict curvature adds a
+uniform positive quadratic term in (9) on a fixed compact tube. In real
+coordinates it is half the sum of the real and imaginary Hessians of W,
+positive by the Levi form.
+
+Write \(v(X)=V(X)\) and, for a real smooth function g on the chart, set
+\[
+       \widetilde g(X+\mathrm iY)=
+            \sum_{j=0}^{k_0}\frac{\mathrm i^j}{j!}D^jg(X)[Y,\ldots,Y] .
+\] This finite extension satisfies
+\(\bar\partial\widetilde g=O(\|Y\|^{k_0})\), by cancellation of
+successive terms. From (9), evenness and the strict term just noted, for
+a sufficiently small tube and \(k_0\ge4\), \[
+                \operatorname{Re}\widetilde v(X+\mathrm iY)
+                    \le V(X+\mathrm iY)-c\|Y\|^2                     \tag{10}
+\] for a constant \(c>0\). No analyticity of the real restriction was
+assumed.
+
+Finally choose \(\Xi Z=(1-\tau)Z+\tau(\operatorname{Tr}Z)I/d\) with
+\(0<\tau<1\) small. This is a fixed completely positive,
+trace-preserving map commuting with partial transpose. The set
+\(\mathcal A=\{\Xi\sigma:\sigma\ \text{a density}\}\) is compact in the
+strictly positive part of the trace-one chart. Choose the tube above on
+a larger compact neighborhood in that part. We shall evaluate the
+polynomial after composition with \(\Xi\).
+
+For unit Hilbert--Schmidt matrices \(x,y\), put \(P_x=\Xi(xx^*)\),
+\(P_y=\Xi(yy^*)\), \(Z=\Xi(xy^*)\), and \(s=|\langle x,y\rangle|\). The
+three matrices form a positive corner. In the estimate for W the trace
+term in its squared norm is exactly \(s^2\), instead of the upper bound
+1. Since \(e^{W(P_x)+W(P_y)}\le2\), we have the quantitative loss \[
+ V(Z)\le \tfrac12[v(P_x)+v(P_y)]-\tfrac{\delta}{4}(1-s^2).             \tag{11}
+\] The smoothed part \(V_0\) obeys the non-strict corner inequality.
+Also \(V(\Xi\sigma)\ge U(\sigma)-O(\delta+\tau)\) uniformly on
+densities, since \(\Xi\sigma\succeq(1-\tau)\sigma\) and each W value on
+densities is bounded. The upper caps for \(V(\Xi Z)\) lose at most
+\(O(\eta+\delta+\tau)\), since the underlying norms on a fixed finite
+space are equivalent.
+
+\Needspace{6\baselineskip}
+\section{Holomorphic approximation near the positive
+cone}\label{holomorphic-approximation-near-the-positive-cone}
+
+We use the following standard form of
+\href{https://www.math.ens.psl.eu/~benoist/refs/Hormander.pdf\#page=103}{Hörmander's
+weighted solution theorem, Theorem 4.4.2}. On \(\mathbb C^m\) with a
+plurisubharmonic weight \(\phi\), a closed \((0,1)\)-form g of finite
+weighted squared norm has a solution \(\bar\partial u=g\) with \[
+     \int |u|^2 e^{-\phi}(1+|z|^2)^{-2} dz
+                   \le C\int |g|^2 e^{-\phi} dz .
+\] The cited theorem applies to an arbitrary plurisubharmonic weight on
+a pseudoconvex domain; it does not require the weight to be smooth or
+strictly plurisubharmonic. Here the domain is all of \(\mathbb C^m\).
+The datum below is closed because it is \(\bar\partial B_n\), and
+compact support with the displayed estimates gives its finite weighted
+norm. Only a fixed dimension-dependent constant matters. We work on the
+trace-one chart, identified by affine real Hermitian coordinates and
+their complexification with \(\mathbb C^m,\ m=d^2-1\). Matrix norms and
+the chart quantity \(\sqrt{1+|z|^2}\) are comparable there.
+
+Choose a real smooth cutoff \(\chi\) compactly supported in the positive
+definite part, equal to one on a neighborhood of \(\mathcal A\). Choose
+its support inside the real region of (10). Extend \textbf{both} the
+exponent and this real cutoff by the finite Taylor construction. With a
+smooth even transverse cutoff \(\vartheta(Y)\) equal to one near zero
+and supported in the tube of (10), put \[
+               B_n(X+\mathrm iY)=
+            \vartheta(Y)\,\widetilde\chi(X+\mathrm iY)\exp(n\widetilde v(X+\mathrm iY)).
+\] It is extended by zero off this compact set. Use the same high Taylor
+order for both functions. In particular derivatives of the cutoff do not
+leave an unsuppressed error on the real locus. For any prescribed large
+L, by choosing \(k_0\) sufficiently large once, \[
+      |B_n|e^{-nV}\le C,\qquad
+      |\bar\partial B_n|e^{-nV}\le C_L n^{-L}.                        \tag{12}
+\] Indeed the derivative has at worst a factor
+\(C(1+n)\|Y\|^{k_0}\exp(-cn\|Y\|^2)\), apart from transverse cutoff
+derivatives supported away from zero and exponentially small.
+
+Apply the weighted theorem with \(\phi=2nV+(m-1)\ln(1+|z|^2)\). The
+output \(u_n\) satisfies \(\bar\partial u_n=\bar\partial B_n\) and \[
+       \int |u_n|^2e^{-2nV}\frac{dz}{(1+|z|^2)^{m+1}}
+                                      \le C_L n^{-2L}.                 \tag{13}
+\] The difference \(p_n=B_n-u_n\) is entire holomorphic and has bounded
+squared norm with the same weight. It is a polynomial of degree at most
+n: the upper growth \(V\le\frac12\ln(1+|z|^2)+C\) implies that each
+homogeneous Taylor term of degree above n gives divergent squared norm
+at infinity. Indeed a degree-j term contributes at least a positive
+constant times \(\int_1^\infty r^{2(j-n)-3}dr\), already infinite for
+\(j=n+1\). Use orthogonality on spheres. Replace \(p_n(z)\) by
+\((p_n(z)+\overline{p_n(\bar z)})/2\). All estimates persist by
+symmetry.
+
+Homogenize using the trace, writing
+\(P_n(Z)=(\operatorname{Tr}Z)^n p_n(Z/\operatorname{Tr} Z)\) with
+polynomial extension to trace zero. The bounded weighted integral
+becomes a uniform bound for \(|P_n|^2 e^{-2nV}\) integrated against a
+fixed smooth positive projective volume. Indeed the integrand is
+independent of the representative by log homogeneity, and the density in
+(13) is an affine version of projective volume. In particular, for unit
+representatives tending to any nonzero Z, \[
+             \limsup_n \tfrac1n\ln|P_n(Z_n)|\le V(Z)
+                           \quad\text{if } Z_n\longrightarrow Z.       \tag{14}
+\] To see this use a local holomorphic chart with a nonzero coordinate
+fixed, apply the holomorphic mean-value inequality on a small ball using
+the supremum of V there, let n grow, then shrink the ball and use upper
+semicontinuity. Homogeneity extends the assertion to arbitrary nonzero
+limits. The same argument gives a uniform exponential bound on the unit
+sphere, so the normalized log tends to minus infinity along sequences
+tending to zero.
+
+In particular compactness and (14) imply the upper bounds in (8) for
+\(P_n\circ\Xi\) at all large n, provided the three fixed small
+parameters first use less than half the desired tolerance. To obtain the
+lower bound and verify positivity, a sharper local estimate is required.
+
+\Needspace{6\baselineskip}
+\section{Direct Gaussian
+positivity}\label{direct-gaussian-positivity}
+
+\textbf{Lemma 3 (positivity of the approximating kernel).} Fix the
+dimensions, smoothing parameters, compact neighborhoods, and a
+sufficiently high almost-analytic Taylor order used in §§5--6. For every
+sufficiently large n, the kernel \[
+K_n(x,y)=P_n(\Xi(xy^*))
+\] has a positive definite coefficient matrix on the degree-n
+holomorphic homogeneous polynomials on \(\mathcal K\). In particular the
+physical coefficient operator is positive. The estimates below prove
+this for the actual sequence of approximants, rather than only for high
+powers of one polynomial.
+
+\Needspace{6\baselineskip}
+\subsection{Relative local accuracy}\label{relative-local-accuracy}
+
+For unit x,y put \(D(x,y)=\sqrt{1-|\langle x,y\rangle|^2}\). Set
+\(L(x,y)=[v(P_x)+v(P_y)]/2-\delta D(x,y)^2/4\). For any prescribed
+\(J>0\), take the order in (12) sufficiently high. On the diagonal \[
+                         K_n(x,x)=e^{nv(P_x)}(1+O(n^{-J})).            \tag{15}
+\] Uniformly for \(D(x,y)\) below a small fixed threshold we have \[
+                  |K_n(x,y)|\le e^{n L(x,y)}(1+O(n^{-J})).             \tag{16}
+\] Here is a justification of the small relative errors on the shrinking
+scales where they matter.
+
+Multiply y by a phase so \(\operatorname{Tr}Z=s\) is real and near one.
+The chart center \(Z/s\) lies in a fixed tube about \(\mathcal A\) where
+the cutoffs, including the almost analytic one, equal one. On a ball of
+radius \(r=n^{-2}\) about this center, \[
+                 V(Z/s+D')\le L(x,y)-\ln s+O(r)
+                       \qquad(\|D'\|_2\le r).
+\] Indeed enlarge both diagonals in the positive corner by \(rI\) to
+accommodate the perturbation \(sD'\). Apply the corner bound for \(V_0\)
+and its real smoothness on the compact positive diagonals. Smoothness
+there for matrices with trace near one follows by log homogeneity. For W
+apply ordinary smoothness at the nonzero center and retain its original
+loss in (11).
+
+For a smooth function u on such a ball the elementary estimate at its
+center is \[
+             |u(0)|\le C_m(r^{-m}\|u\|_{L^2}+r\|\bar\partial u\|_\infty).
+\] For example, integrate the one-variable Cauchy--Pompeiu formula over
+complex lines through the center and over radii between \(r/2\) and r.
+The boundary contribution is bounded by the shell average of \(|u|\)
+times a fixed constant. The interior kernel is integrable with mass
+\(O(r)\) on each line. Apply the estimate to \(u_n=B_n-p_n\), smooth
+after taking the holomorphic representative. By (12)--(13) its value at
+the center, multiplied by \(s^n\), is at most
+\(C n^{2m-L}e^{n L(x,y)}\), where the integer L in the exponent \(2m-L\)
+is the order of smallness in (12). Choose that integer greater than
+\(2m+J\). The leading term \(s^nB_n(Z/s)\) has modulus at most
+\(e^{n V(Z)}\) by (10), and equals \(e^{nv(P_x)}\) on the diagonal. This
+proves (15)--(16).
+
+\Needspace{6\baselineskip}
+\subsection{Local phase and global
+decay}\label{local-phase-and-global-decay}
+
+Write \(m=d^2-1\), \(\mathcal K=\mathbb C^{d\times d}\),
+\(X=\mathbb P(\mathcal K)\), and let \(D(x,y)\) be the sine of the angle
+between the lines represented by \(x,y\ne0\). Put \[
+ q(x)=V(\Xi(xx^*)),\qquad K_n(x,y)=P_n(\Xi(xy^*)).
+\] The restriction of \(V\) to strictly positive matrices is smooth, by
+Section 5.1 and homogeneity. Thus \(q\) is real smooth off zero and
+\(q(\lambda x)=q(x)+2\log|\lambda|\). The kernels \(K_n\) are Hermitian,
+of degree \(n\) in \(x\) and \(\bar y\). For sufficiently close lines
+and local representatives chosen so \(s=\operatorname{Tr}(xy^*)\) is
+near a positive number, define \[
+ b(x,y)=\log s+\widetilde v\left(\frac{\Xi(xy^*)}{s}\right).
+\] Choose the logarithm real on the positive axis. In a common chart
+this is a smooth Hermitian function satisfying \(b(x,x)=q(x)\). Changing
+representatives by nonzero scalars adds the corresponding logarithms,
+modulo \(2\pi i\). The estimate in (10), followed by (11), gives \[
+ \operatorname{Re} b(x,y)\le\frac{q(x)+q(y)}2-\frac\delta4 D(x,y)^2 .       \tag{G1}
+\] In fact, Section 7.1 proves the following bound before taking
+absolute values of the leading term, with any fixed \(J\ge1\) if the
+almost analytic Taylor order is sufficiently high. \[
+ |K_n(x,y)-e^{n b(x,y)}|\,e^{-n(q(x)+q(y))/2}
+       \le C n^{-J} e^{-n\delta D(x,y)^2/4}.                            \tag{G2}
+\] To see this, first take unit representatives and rotate to \(s>0\).
+The cutoffs equal one on the centers in that argument, so the difference
+is exactly \(-s^n u_n(\Xi(xy^*)/s)\), with \(u_n=B_n-p_n\) after the
+reality symmetrization. Its estimate there gives (G2). Both sides are
+invariant under arbitrary choices of representatives, taking the modulus
+on the left. At all distances bounded below by a fixed constant
+\(\epsilon>0\), (11), (14) and compactness give \[
+ |K_n(x,y)|e^{-n(q(x)+q(y))/2}\le e^{-c_\epsilon n}
+ \quad\text{for all sufficiently large }n.                           \tag{G3}
+\] This includes sequences where \(\Xi(xy^*)\) tends to zero.
+
+\Needspace{6\baselineskip}
+\subsection{Quadratic Taylor expansion and
+curvature}\label{quadratic-taylor-expansion-and-curvature}
+
+Take a holomorphic local lift \(u(z)\) of projective coordinates around
+any chosen line, with \(z\in\mathbb C^m\) and \(u(0)=x\). The matrix
+inside \(\widetilde v\) in \(b(u(z),u(w))\) is holomorphic in
+\(z,\bar w\) and is Hermitian at \(z=w\). Its imaginary part in the
+Hermitian trace-one coordinates is \(O(|z-w|)\). Consequently the
+derivatives of \(b(u(z),u(w))\) in \(\bar z,w\) vanish to order at least
+\(k_0\) on the diagonal, by the finite Taylor construction. All terms up
+to degree two in its Taylor expansion at \((0,0)\) therefore involve
+only \(z,\bar w\). Hermitian symmetry gives \[
+ b(u(z),u(w))=q(x)+L(z)+\overline{L(w)}+H(z)+\overline{H(w)}
+          +G(z,\bar w)+O((|z|+|w|)^3)
+\] with homogeneous holomorphic \(L,H\) of degrees one and two, and
+Hermitian form \(G\). Setting \(w=z\) identifies \(G\) as the Levi form
+of \(q(u(z))\) at zero. Setting \(w=0\) instead gives \[
+ \operatorname{Re}b(u(z),x)-\tfrac12(q(u(z))+q(x))
+           =-\tfrac12 G(z,\bar z)+O(|z|^3).
+\] By (G1) the form \(G\) is positive definite. In the initial chart
+\(u(z)=x+z\) for unit \(x\) and \(z\perp x\), the lower bound is
+\(G(z,\bar z)\ge(\delta/2)|z|^2\).
+
+Changing the lift adds a pluriharmonic term to \(q\). Thus
+\(\omega=(i/2)\partial\bar\partial q\) in local lifts defines a positive
+form globally, and \(d\mu=\omega^m/m!\) is a smooth positive volume.
+Normalize the linear coordinates to make \(G\) the identity, and
+multiply the lift by \(\exp(-q(x)/2-L(z)-H(z))\) using the transformed
+\(L,H\). Renaming the normalized center \(x\) and the lift \(y_x(z)\),
+we obtain \[
+ q(x)=0,\quad Q(z)=q(y_x(z))=|z|^2+O(|z|^3),\quad
+ b(x,y_x(z))=O(|z|^3),\quad d\mu=(1+O(|z|))dV(z).                      \tag{G4}
+\] Here \(dV\) is ordinary Euclidean volume. There is a common small
+radius \(r>0\) and uniform constants, since one can start with unit
+lifts and orthonormal tangent bases, a compact family, and \(G\) has a
+uniform positive lower bound. On this ball \(D(x,y_x(z))\) is comparable
+to \(|z|\), and its complement in \(X\) has \(D\) uniformly bounded away
+from zero.
+
+\Needspace{6\baselineskip}
+\subsection{The Gaussian integral
+operator}\label{the-gaussian-integral-operator}
+
+On the space of holomorphic homogeneous polynomials of degree \(n\) on
+\(\mathcal K\) use the squared norm \[
+ \|f\|_n^2=\int_X |f(y)|^2 e^{-nq(y)}\,d\mu(y)
+\] and define \[
+ (A_n f)(x)=\int_X K_n(x,y) f(y)e^{-nq(y)}\,d\mu(y).
+\] The integrands descend to projective space in the integrated
+variable. In an orthonormal basis the matrix of \(A_n\) is exactly the
+coefficient matrix of \(K_n\), hence Hermitian.
+
+In the chart (G4), the radial mean of the holomorphic function
+\(f(y_x(z))\) on each sphere equals \(f(x)\). Therefore \[
+ \int_{|z|<r} e^{-n|z|^2} f(y_x(z))\,dV(z)=c_n f(x),\qquad
+ c_n=\int_{|z|<r}e^{-n|z|^2}\,dV(z)\sim(\pi/n)^m .
+\] Subtract this identity from the integral for \(A_n f(x)\). Outside
+the ball, (G3) bounds the error kernel in the pointwise norms
+\(|f|_n(y)=|f(y)|e^{-nq(y)/2}\) by \(e^{-c n}\). Inside the ball, write
+\(j=d\mu/dV\) and \(B(z)=b(x,y_x(z))\). The absolute kernel error with
+respect to \(dV\), acting on \(|f|_n\), is at most \[
+ \begin{split}
+ &j\, |K_n(x,y_x(z))-e^{nB(z)}|e^{-nQ(z)/2}\\
+ &\quad +j\,|e^{n(B(z)-Q(z))}-e^{-n|z|^2}|e^{nQ(z)/2}
+             +|j-1|e^{n(Q(z)/2-|z|^2)}\\
+ &\hspace{15mm}\le C(n^{-J}+n|z|^3+|z|)e^{-c n |z|^2}.
+ \end{split} \tag{G5}
+\] For the first term use (G2). For the second, the two exponents differ
+by \(O(n|z|^3)\). The elementary inequality
+\(|e^u-e^v|\le |u-v|\exp(\max(\operatorname{Re}u,\operatorname{Re}v))\),
+(G1) and (G4) give its bound after decreasing \(r\) once. The last term
+follows from (G4).
+
+Since \(j\) is bounded above and below, the same estimate holds up to
+constants for \(d\mu\) with \(|z|\) replaced by \(D(x,y)\). Thus the
+error at each center is bounded by an integral of \(|f|_n\) against a
+symmetric nonnegative majorant in \(D\), so no global choice of lifts is
+required. Its integrals in either variable are \(O(n^{-m-1/2})\) by
+scaling \(z\mapsto\sqrt n\,z\) in real dimension \(2m\). The Schur test
+shows \[
+ \|A_n-c_n I\|_{\mathrm{op}}\le C n^{-m-1/2}=o(c_n).
+\] The Hermitian \(A_n\) is positive definite for all sufficiently large
+\(n\). This property of its coefficient matrix is unchanged by passing
+to the monomial basis, since the change is a congruence. Section 4 now
+gives positivity of the permutation-invariant physical operator.
+Products of such kernels remain positive semidefinite by multiplying
+their sums of Hermitian squares.
+
+The proof uses the same local Gaussian mechanism as geometric positivity
+results, including
+\href{https://arxiv.org/pdf/math/0504229\#page=11}{Varolin's account of
+Catlin and D'Angelo, Theorem 2.11}. Its additional ingredient is
+estimate (G2) for the actual sequence of approximants.
+
+Taking \(P=P_n\circ\Xi\), the upper bounds follow from (14), the lower
+bound follows uniformly from (15), and coefficient positivity follows
+from Lemma 3. With the fixed smoothing losses smaller than \(\epsilon\),
+this completes Theorem 2.
+
+\Needspace{6\baselineskip}
+\section{The fidelity exponent}\label{the-fidelity-exponent}
+
+Fix \(\epsilon>0\) and choose a single polynomial P of degree m
+satisfying (8). Fix any large input length \(N=km+l,\ 0\le l<m\). For
+every positive k the coefficient operator \(T_N\) of \[
+                         P(Z)^k(\operatorname{Tr} Z)^l
+\] is positive. It is the permutation average of the positive operator
+for \(P^k\) tensored with l identities. By (7) for the length km and the
+two scalar caps, \[
+      \|T_N\|_\infty\le D_{km}e^{km\epsilon},\qquad
+      \|T_N^\Gamma\|_\infty\le D_{km}e^{km(\epsilon-R)} .
+\] The expectation on the target is \(P(\rho)^k\). Divide the operator
+by \(D_{km}e^{km\epsilon}\max(1,M_N e^{-kmR})\). The result is a
+feasible test in (4), with normalized log success at least
+\(U(\rho)-2\epsilon-o(1)\). Let \(\epsilon\downarrow0\) and use (5).
+This proves (3) for all R, including the case of vanishing success.
+
+Equation (3) also gives exponential strong converse wherever
+\(F_R(\rho)<1\). There is a further issue at the other rates. A sequence
+of tests of success \(\exp(-o(N))\) might still have success tending to
+zero. To justify (2) we must increase this probability to \(1-o(1)\). We
+address that issue next.
+
+\Needspace{6\baselineskip}
+\section{Probability boost with arbitrarily small rate
+loss}\label{probability-boost-with-arbitrarily-small-rate-loss}
+
+\textbf{Theorem 4 (subexponential success implies reliable PPT
+distillation).}
+
+Let \(H=A\otimes B\) have dimension \(d\), let \(\rho\) be any state on
+\(H\), and write \(\Gamma\) for partial transpose on \(B\). On some
+unbounded sequence of block lengths, suppose \[
+  0\preceq A_n\preceq I,\qquad
+  \|A_n^{\Gamma^{\otimes n}}\|_\infty\le e^{-nr+o(n)},\qquad
+  \operatorname{Tr}A_n\rho^{\otimes n}\ge e^{-o(n)} .                 \tag{B1}
+\] Then every rate strictly below \(r\) is achievable by PPT
+distillation with vanishing error. There is no full-rank assumption on
+\(\rho\). Consequently all rates strictly above PPT distillable
+entanglement have an exponentially small optimal Bell overlap. This
+implication by itself supplies no effective convergence rate for
+arbitrary tests.
+
+The same statement holds if the input is a positive,
+permutation-invariant polynomial representation, with
+\(\sup_{\tau\text{ state}}P_n(\tau)\le e^{o(n)}\) in place of
+\(A_n\preceq I\), and
+\(\sup_{\|X\|_1\le1}|P_n(X^\Gamma)|\le e^{-nr+o(n)}\) in place of the
+transpose norm condition. Positivity means the representing matrix
+\(A_n\) is positive semidefinite. Nonnegativity of the scalar polynomial
+just on states is not assumed to imply this matrix condition.
+
+For clarity, the operational test is elementary. A channel producing
+Bell overlap \(\operatorname{Tr}A\omega\) at rank \(M\ge2\) must give an
+effect \(0\le A\le I\) satisfying \(\|A^\Gamma\|_\infty\le1/M\), by
+pulling the Bell projection back and using that its partial transpose is
+swap divided by \(M\). Conversely the channel \[
+   X\ \longmapsto\ \operatorname{Tr}(AX)\Phi_M+
+       \operatorname{Tr}((I-A)X)\frac{I-\Phi_M}{M^2-1}
+\] is completely PPT-preserving for every such effect. Here \(\Phi_M\)
+denotes the rank-one maximally entangled projector. In each swap
+eigenspace of sign \(\pm1\), the conjugated channel uses the positive
+functional with matrix \((I\pm M A^\Gamma)/(M(M\pm1))\). This verifies
+both directions without any independence assumptions on the tests.
+
+\Needspace{6\baselineskip}
+\subsection{Symmetric purifications and the frame
+estimate}\label{symmetric-purifications-and-the-frame-estimate}
+
+Average any test over simultaneous permutations of the input copies.
+Positivity, its success on \(\rho^{\otimes n}\), and both norm bounds
+are preserved, with norms possibly decreasing. For a
+permutation-invariant Hermitian operator \(A\) write \[
+    P(X)=\operatorname{Tr} A X^{\otimes n},\qquad
+    \widetilde A=\Pi_{\rm sym}(A\otimes I_{\bar H^{\otimes n}})\Pi_{\rm sym}
+            \big|_{\operatorname{Sym}^n(H\otimes\bar H)} .
+\] Tensor reorderings are implicit. The dimension of this symmetric
+space is \(D_n=\binom{n+d^2-1}{d^2-1}\). One has
+\(\|\widetilde A\|_\infty=\|A\|_\infty\). For the nontrivial inequality
+take the normalized projector onto an eigenspace attaining the absolute
+norm of \(A\). It commutes with permutations. The vectorization of its
+positive square root is a unit purification invariant under simultaneous
+permutations of the paired factors, with expectation equal to that
+eigenvalue.
+
+For \(x,y\) unit vectors in \(H\otimes\bar H\), write
+\(X_{yx}=\operatorname{Tr}_{\bar H}|y\rangle\langle x|\) and
+\(\rho_x=X_{xx}\). The kernel between coherent vectors is \[
+    \langle x^{\otimes n},\widetilde A y^{\otimes n}\rangle
+                            =P(X_{yx}),\qquad\|X_{yx}\|_1\le1 .
+\] The normalized unit-sphere measure \(\nu\) satisfies
+\(D_n\int [x^{\otimes n}]\,d\nu(x)=I_{\rm sym}\), by the
+unitary-invariant symmetric tensor identity. Equivalently compare
+monomial inner products in an orthonormal basis by integration of the
+independent phases and the uniform simplex distribution of squared
+moduli. Thus the frame map
+\(\psi\mapsto\sqrt{D_n}\langle x^{\otimes n},\psi\rangle\) is an
+isometry into \(L^2(\nu)\). The framed operator has kernel
+\(D_n P(X_{yx})\) and vanishes on the orthogonal complement of the frame
+image. This proves \[
+ \sup_{\|X\|_1\le1}|P(X)|\le\|A\|_\infty
+                  \le D_n\sup_{\|X\|_1\le1}|P(X)| .                  \tag{B2}
+\] The left bound is trace duality. The right bound follows by the
+integral kernel norm estimate. The same proof applies to
+\(A^{\Gamma^{\otimes n}}\), whose polynomial is \(P(X^\Gamma)\).
+
+For positive \(A\) there is the further exact identity \[
+             \sup_{\|X\|_1\le1}|P(X)|
+                        =\max_{\tau\text{ state}}P(\tau).
+                                                                   \tag{B3}
+\] Indeed a singular value decomposition expresses \(X\) as
+\(\operatorname{Tr}_{\bar H}|y\rangle\langle x|\) with
+\(\|x\|^2=\|y\|^2=\|X\|_1\). Cauchy--Schwarz against \(A\otimes I\)
+proves the upper bound. In particular if \(P\le1\) on states, then
+\(|P(X)|\le\|X\|_1^n\) for all complex matrices. The polynomial version
+of (B1) now reduces to (B1) by dividing by at most a subexponential
+factor.
+
+\Needspace{6\baselineskip}
+\subsection{A smoothing lemma for arbitrary positive
+tests}\label{a-smoothing-lemma-for-arbitrary-positive-tests}
+
+Assume \(d\ge2\), since the scalar case of (B1) is immediate. Write
+\(\mathcal S\) for the density matrices and \(m=d^2-1\) for their real
+affine dimension. Use Lebesgue measure \(d\tau\) on the trace-one
+Hermitian affine space, normalized to give \(\mathcal S\) volume one.
+Fix \(0<\delta<1\), \(a=1-\delta\), and a nonnegative \(C^\infty\)
+density \(w\) of integral one compactly supported in the interior of
+\(\mathcal S\). Extend it by zero to the entire affine space. For any
+permutation-invariant \(A_N\succeq0\) whose polynomial \(P_N\) obeys
+\(\max_{\mathcal S}P_N\le1\), define \[
+ \begin{split}
+   J_N&=\int_{\mathcal S}P_N(\tau)\,d\tau,\\
+   \Lambda_\omega(Z)&=aZ+\delta\operatorname{Tr}(Z)\omega,\\
+   B_N&=\int w(\omega)(\Lambda_\omega^*)^{\otimes N}(A_N)\,d\omega,\\
+   F_N(Z)&=\int w(\omega)P_N(a Z+\delta\omega)\,d\omega
+                                       \qquad(\operatorname{Tr}Z=1).
+ \end{split}
+\] The physical map uses the same \(\omega\) on all \(N\) factors before
+integration. The last expression is its polynomial on the trace-one
+complex affine space. We claim, for any fixed integer \(h\ge1\), \[
+   \|B_N\|_\infty\le
+     \max_{\mathcal S}F_N
+         +O_{d,\delta,w,h}\!\left(J_N N^{-1/2}+N^{-(h+1)/2}\right).
+                                                                   \tag{B4}
+\] Only positivity and permutation invariance enter. No control of the
+unaveraged operator on individual irreducible sectors is needed.
+
+\textbf{Kernel comparison.} Let
+\(c=\langle x,y\rangle=\operatorname{Tr}X_{yx}\), \(r=|c|\), and
+suppress \(N\) in \(P,F\). The unscaled kernel is \[
+    K(x,y)=\int w(\omega)P(a X_{yx}+\delta c\omega)\,d\omega .
+\] Equation (B3) gives
+\(|K(x,y)|\le(a+\delta r)^N\le e^{-\delta N(1-r)}\). Compare this with
+\(c^N F(\rho_x)\). When \(r<1/2\), both kernels are exponentially small.
+For \(r\ge1/2\) write \[
+   X_{yx}/c=\rho_x+D,\qquad \operatorname{Tr}D=0,\qquad
+   \|D\|_1\le\sqrt{1-r^2}/r\le 2\sqrt{2(1-r)} .
+\] This follows by applying partial trace to \(|y-cx\rangle\langle x|\).
+Now \(K=c^N F(\rho_x+D)\).
+
+For a traceless complex matrix \(D\) use the complex-linear extension of
+directional differentiation from the real traceless Hermitian space.
+Since \(P\) is a holomorphic polynomial in matrix entries and \(w\) has
+compact support, integration by parts for real directions and
+multilinearity give \[
+  \partial_D^j F(Z)
+      =(-a/\delta)^j\int(\partial_D^j w)(\omega)
+                                   P(aZ+\delta\omega)\,d\omega .     \tag{B5}
+\] This holds at complex \(Z\) as well. The derivatives of \(w\) are
+evaluated only at real points. At \(Z=\rho_x\), the argument of \(P\) is
+a state. The change of variable \(\tau=a\rho_x+\delta\omega\) has
+Jacobian \(\delta^m\) and the image of the support lies inside
+\(\mathcal S\). By positivity, \[
+                 |\partial_D^j F(\rho_x)|\le C_j\|D\|_1^j J_N .
+\] Here and below the constants depend on the displayed fixed choices
+but not on the tests, directions or block length. At
+\(Z=\rho_x+tD,\ 0\le t\le1\), use instead \[
+  r\|a(\rho_x+tD)+\delta\omega\|_1
+      \le r+a t(1-r)\le1-\delta(1-r).
+\] It follows from (B3) and (B5) that \[
+        r^N|\partial_D^{h+1} F(\rho_x+tD)|
+          \le C_{h+1}\|D\|_1^{h+1}e^{-\delta N(1-r)} .
+\] Taylor's formula along the real parameter \(t\) now bounds the kernel
+difference for \(r\ge1/2\) by \[
+ |K-c^N F(\rho_x)|\le C
+   \big[J_N\sqrt{1-r}+(1-r)^{(h+1)/2}\big]e^{-\delta N(1-r)} .
+                                                                   \tag{B6}
+\] In particular there is no complex shift of the density and no
+assumption that a nonzero compactly supported function is analytic.
+
+\textbf{From the kernel to the operator.} For either variable held
+fixed, the law of \(r\) under \(\nu\) has density \(2m r(1-r^2)^{m-1}\).
+For every \(\beta\ge0\), \[
+   D_N\int (1-r)^\beta e^{-\delta N(1-r)}\,d\nu
+                                      \le C_{d,\delta,\beta}N^{-\beta}
+\] by \(D_N=O_d(N^m)\) and the elementary gamma integral. Thus the Schur
+test applied to (B6), and the exponentially small part \(r<1/2\), gives
+the remainder in (B4). The leading framed kernel \(D_N c^N F(\rho_x)\)
+is multiplication by \(F(\rho_x)\) \textbf{after} the orthogonal
+projection onto the frame image. Its norm is at most
+\(\max_{\mathcal S}F\), without a constant loss. Isometry of the lift
+and frame proves (B4).
+
+If \(\max_{\mathcal S}P_N\ge1/2\), the integral \(J_N\) is at least
+\(c_d N^{-m}\). Indeed around a maximizer \(\tau_*\) use the region
+\((1-1/N)\tau_*+\mathcal S/N\) of volume \(N^{-m}\). On this region
+tensor positivity bounds the integrand below by
+\((1-1/N)^N P_N(\tau_*)\) for \(N\ge2\). Taking \(h=2m+1\) in (B4) makes
+the norm error \(o(J_N)\) uniformly over all these tests.
+
+\Needspace{6\baselineskip}
+\subsection{The transpose-norm cost of
+smoothing}\label{the-transpose-norm-cost-of-smoothing}
+
+For a single-site channel
+\(\Theta(Z)=(1-\delta)UZU^*+\delta\operatorname{Tr}(Z)\omega\) with
+\(\|U-I\|_\infty\le\delta\), one has for all auxiliary spaces and all
+operators \(X\) \[
+   \|[(\Gamma\Theta^*\Gamma)\otimes{\rm id}](X)\|_\infty
+                  \le(1+C_d\delta)\|X\|_\infty .                    \tag{B7}
+\] For example any single-site partial transpose on the amplified space
+has norm at most \((\dim B)^2\) by expanding its matrix blocks and
+bounding each by \(\|X\|_\infty\). The difference between adjoint
+unitary conjugation and identity has amplified norm at most
+\(2\|U-I\|_\infty\). The adjoint replacement is unital completely
+positive, hence a contraction under amplification. Compose these bounds
+on the \textbf{difference from identity} to get (B7) with, for example,
+\(C_d=4d^4\). Consequently applying \(N\) adjoints, or averaging such
+products, costs at most \((1+C_d\delta)^N\) in transpose norm. This cost
+can be made arbitrarily small in rate. For the smoothing lemma take
+\(U=I\).
+
+\Needspace{6\baselineskip}
+\subsection{A full-rank maximizer near the
+input}\label{a-full-rank-maximizer-near-the-input}
+
+Choose a finite product informationally complete POVM on \(A,B\). One
+construction measures a random local basis among a fixed spanning list
+and keeps both its index and outcome. The induced map from states to
+classical distributions is injective, with bounded inverse on its image
+in finite dimensions. For a fixed central state \(\theta\) and radius
+\(\xi>0\), a typicality effect \(T_\ell\) on \(\ell\) copies accepts
+when the empirical distribution is sufficiently close to that for
+\(\theta\). By finite-alphabet concentration \[
+ \operatorname{Tr}T_\ell\theta^{\otimes\ell}\to1,\qquad
+ \sup_{\|\tau-\theta\|_1\ge\xi}
+              \operatorname{Tr}T_\ell\tau^{\otimes\ell}\le C e^{-c\ell}.
+                                                                   \tag{B8}
+\] Both the effect and its complement are sums of product outcomes with
+nonnegative coefficients. Consequently
+\(0\preceq T_\ell^{\Gamma^{\otimes\ell}}\preceq I\).
+
+Fix a target \(0<R<r\). Choose a small \(\eta>0\) for which
+\(r/(1+\eta)>R\). Choose \(\delta>0\) small enough that \[
+                   r/(1+\eta)-2\log(1+C_d\delta)>R .
+\] Choose \(\xi>0\) small enough that every full-rank \(\sigma\) within
+\(\xi\) of \(\rho\) admits a unitary \(U\) with \[
+          \|U-I\|_\infty\le\delta,\qquad
+                    \sigma-(1-\delta)U\rho U^*\succeq0 .             \tag{B9}
+\] For the latter assertion let \(P\) be the support of \(\rho\), of
+rank \(q\), and \(\lambda>0\) its smallest nonzero eigenvalue. The
+top-\(q\) spectral projection \(Q\) of \(\sigma\) tends to \(P\) as
+\(\sigma\to\rho\) because of the spectral gap. At full rank take
+\(P=Q=I\). Otherwise the unitary polar factor of \(QP+(I-Q)(I-P)\) sends
+\(P\) to \(Q\) and tends to \(I\). On \(Q\), the difference in (B9) is
+bounded below by \((\delta\lambda-\|\sigma-U\rho U^*\|_\infty)I_Q\),
+positive for sufficiently small \(\xi\). On \(I-Q\) only \(\sigma\)
+remains, and both matrices are block diagonal. This proves (B9). In
+particular there is a channel of the form (B7) sending \(\rho\) to
+\(\sigma\), by taking the residual density to be the difference in (B9)
+divided by \(\delta\).
+
+For each sufficiently large candidate in (B1), tensor it with
+\(T_{\lfloor\eta n\rfloor}\) centered at \(\rho\) with radius \(\xi\),
+then with \textbf{one} orthogonal projection \(P_{\wedge^d}\) onto the
+fully antisymmetric subspace of \(H^{\otimes d}\). Its value on
+\(\tau^{\otimes d}\) is \(\det\tau\), and its partial-transpose norm is
+a constant depending on \(d\). Average over permutations. Let the
+resulting length be \(m_0=n+\lfloor\eta n\rfloor+d\). The maximum
+\(\alpha_n\) of its polynomial on \(\mathcal S\) is at least
+\(e^{-o(n)}\). Indeed at \(\tau_n=(1-1/n)\rho+I/(dn)\), the determinant
+is at least \((dn)^{-d}\) and the other factors together give at least
+\((1-1/n)^{n+\lfloor\eta n\rfloor}e^{-o(n)}(1-o(B1))\) by tensor
+positivity. By (B8) the maximum outside the \(\xi\) neighborhood is
+exponentially small. Every maximizer is full rank because of the
+determinant.
+
+Divide the new positive matrix by \(\alpha_n\) and call it \(C\). Its
+scalar polynomial \(P\) has maximum one, attained at a full-rank
+\(\sigma\) obeying (B9). Its normalized transpose log cost obeys \[
+          -m_0^{-1}\log\|C^{\Gamma^{\otimes m_0}}\|_\infty
+                             \ge r/(1+\eta)-o(B1).
+\] Now \textbf{fix} one sufficiently good finite \(m_0,C,\sigma\) so
+that this last bound, after subtracting \(2\log(1+C_d\delta)\), is still
+strictly above \(R\). No uniqueness of the maximizing state, rational
+choice of that state or uniform lower bound on its least eigenvalue is
+needed.
+
+\Needspace{6\baselineskip}
+\subsection{Reliable success after
+averaging}\label{reliable-success-after-averaging}
+
+Take a smooth density \(w\) as in §9.2 that is constant at its maximum
+\(w_*>0\) on an open ball around \(\sigma\). Such a density exists since
+\(\sigma\) is interior. Choose a smaller fixed radius \(\zeta>0\) so
+that every \(\tau\) within \(\zeta\) of \(\sigma\) satisfies
+\(w((\tau-a\sigma)/\delta)=w_*\).
+
+Repeat the fixed matrix \(C\) on \(k\) independent blocks, append a
+second typicality effect (B8) on \(\ell=\lfloor\sqrt k\rfloor\) copies
+centered at \(\sigma\) with radius \(\zeta\), and average over
+permutations. Call the resulting positive matrix \(A_N\) with
+\(N=km_0+\ell\). Its polynomial on states is exactly \[
+              P_N(\tau)=P(\tau)^k\operatorname{Tr}T_\ell\tau^{\otimes\ell}.
+\] It is bounded by one, and its value at \(\sigma\) tends to one. The
+second typicality effect ensures that the integral outside the
+\(\zeta\)-ball is \(O(e^{-c\sqrt k})=o(J_N)\), since
+\(J_N\ge c_d N^{-m}\). Thus the smoothing lemma gives \[
+\begin{split}
+  \operatorname{Tr}B_N\sigma^{\otimes N}
+  &=\delta^{-m}\int_{\mathcal S}
+          w\!\left((\tau-a\sigma)/\delta\right)P_N(\tau)\,d\tau\\
+  &=(1-o(B1))\delta^{-m}w_* J_N ,\\
+  \|B_N\|_\infty&\le\max_{\mathcal S}F_N+o(J_N)
+                  \le\delta^{-m}w_*J_N+o(J_N).
+\end{split}
+\] The preimage of a state outside the support of \(w\) contributes
+zero. The same Jacobian formula at any other central input gives the
+last bound. Dividing \(B_N\) by its norm makes a positive contraction
+\(B_N'\) of success tending to one at \(\sigma\). This division
+increases the transpose norm by at most \(O(N^m)\) since the numerator
+of the first line is bounded below by a fixed constant times \(J_N\).
+
+Finally pull the normalized test back through the \(N\)-fold product of
+the fixed channel in (B9) sending \(\rho\) to \(\sigma\). This is a
+mathematical construction of an effect. The near-identity channel itself
+need not be a free operation. The pulled-back effect \(D_N'\) is
+positive contractive and succeeds on \(\rho^{\otimes N}\) with
+probability tending to one. By (B7) twice and (B8) on the second
+typicality effect, \[
+   \|(D_N')^{\Gamma^{\otimes N}}\|_\infty
+      \le O(N^m)\,(1+C_d\delta)^{2N}
+                          \|C^{\Gamma^{\otimes m_0}}\|_\infty^k .
+\] Permutation averaging commutes with the total partial transpose and
+is a norm contraction. The fixed choice of \(C\) therefore leaves a
+strictly positive rate margin above \(R\). Consecutive lengths
+\(km_0+\lfloor\sqrt k\rfloor\) differ by at most \(m_0+1\), so unused
+copies can be ignored to cover every sufficiently large input length.
+Rounding the requested Schmidt rank upward consumes no rate margin
+asymptotically. The operational test at the start proves the assertion.
+
+If at some rate strictly above PPT distillable entanglement the best
+success had zero lower exponential decay rate, select a subsequence
+attaining \(e^{-o(n)}\). Its Bell-test pullbacks would satisfy (B1),
+contradicting the result just proved. Thus a positive strong-converse
+exponent follows.
+
+\Needspace{6\baselineskip}
+\subsection{Scope of the lemma and completion of the operational
+characterization}\label{scope-of-the-lemma-and-completion-of-the-operational-characterization}
+
+Matrix positivity is used both in (B3) and in the polynomial volume
+lower bound for \(J_N\). Pointwise nonnegativity on density matrices
+alone would not justify either use. The intermediate smoothing and
+transfer channels construct the final effect; their complete
+partial-transpose norm costs have been paid explicitly. The permitted
+final channel is the PPT measurement-and-preparation channel associated
+with that effect.
+
+To finish Theorem 1, suppose \(F_R(\rho)=1\). By §8, a sequence of
+feasible tests at rate R has success \(e^{-o(n)}\). Theorem 4 makes
+every rate strictly below R achievable, so \(D_{\rm PPT}(\rho)\ge R\).
+The reverse inclusion follows from (5). This proves (2). If a rate
+strictly larger than \(D_{\rm PPT}(\rho)\) had zero lower exponential
+decay, a subsequence would satisfy the hypothesis of Theorem 4, a
+contradiction. This proves the claimed strict strong converse, and (3)
+identifies its exact proposed exponent.
+
+\Needspace{6\baselineskip}
+\section{Computability and the precise
+claim}\label{computability-and-the-precise-claim}
+
+Test rational rates R in parallel. For the upper sequence evaluate the
+finite functions of Section 3 with converging error control at the
+specified computable matrix. A strict deficit below one proves an upper
+bound R by (5). For every \(R>D_{\rm PPT}(\rho)\) a strict deficit
+occurs at some finite step by (2). The bound need not be recognized when
+equality holds.
+
+For the other direction the established lower semicomputability in
+\href{https://arxiv.org/pdf/2610.12454v2\#page=6}{Lami, Theorem 1 and
+discussion} suffices. One can also enumerate fixed block lengths, ranks
+M and rational feasible effects in (4), using strict feasibility to
+approximate optimal tests. A test of overlap p gives the isotropic
+output with hashing rate at least \[
+            \ln M-h(p)-(1-p)\ln(M^2-1)
+\] per block, where h is binary entropy in nats. The hashing procedure
+uses only LOCC and is allowed \cite{BDSW96,DW05}. Use a certified lower
+enclosure of its rate, with a strict positive margin, when enumerating
+witnesses. As p tends to one these per-input lower bounds approach every
+achievable positive rate. Include zero. To compute the rate within any
+prescribed positive accuracy, stop the combined search when a certified
+upper and lower value are sufficiently close. The promise needed is an
+algorithm for approximating the entries of the state with certified
+errors, and its finite dimensions. One need not decide whether the state
+is exactly singular, PPT, or of any particular algebraic rank.
+
+For (3) at a fixed computable rate the finite iteration gives upper
+bounds. The matching lower sequence follows directly from optimizing (4)
+at finite lengths with transposed norm budget \(e^{-nR}\) in place of
+\(1/M\). The maximum success under this constraint is
+supermultiplicative by tensoring tests. Its log rate is the same limit
+by the proof of (3) and is lower semicomputable by rational
+approximation with a strict margin. This avoids any rounding decision
+about \(e^{nR}\).
+
+The formula is a proposal for a computable characterization. It is not a
+polynomial-time algorithm. The matrix space has fixed one-copy size in
+the upper recursion, but the number of evaluations, integration accuracy
+and cost of lower witnesses are uncontrolled. The implication for strong
+converse does not cover LOCC distillation in general. Nor does it
+compute the unassisted quantum capacity of an arbitrary channel.
+
+\Needspace{6\baselineskip}
+\section{Order of limits and effective versus qualitative
+steps}\label{order-of-limits-and-effective-versus-qualitative-steps}
+
+The following order is part of the proof. A bound that depends on a
+fixed earlier choice is not asserted to remain uniform when that choice
+subsequently changes.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+
+\item
+  \textbf{Fixed problem.} Fix \(d_A,d_B\), the state, and the rate or
+  strict rate margin. All polynomial frame dimensions and constants
+  depend on these fixed local dimensions.
+\item
+  \textbf{Inverse approximation tolerance.} Given \(\epsilon>0\), choose
+  the map-smoothing parameter \(\eta\), strictification weight
+  \(\delta\), and interior shift \(\tau\) small enough that their
+  combined cap and target losses use less than the chosen tolerance.
+  These parameters are fixed before the polynomial degree grows.
+\item
+  \textbf{Compact sets and Taylor order.} Fix the real compact
+  neighborhoods, a transverse tube, cutoffs, and a sufficiently high
+  almost-analytic Taylor order. For an error order J, choose the
+  weighted error order larger than \(2m+J\). Then let the polynomial
+  degree n grow. The tube and Taylor order do not depend on n.
+\item
+  \textbf{From one polynomial to all input lengths.} For the fidelity
+  exponent, fix one sufficiently large polynomial degree and its
+  polynomial. Only then take powers and append fewer than one block's
+  worth of identity factors. Finally send the tolerance \(\epsilon\) to
+  zero. The alternate positivity proof fixes the polynomial before
+  sending its power to infinity.
+\item
+  \textbf{Boosting at a strict target rate.} Fix \(0<R<r\). Choose
+  \(\eta\) so that \(r/(1+\eta)>R\), then \(\delta\) so that the two
+  near-identity norm payments fit inside that margin. Choose the first
+  localization radius from the support spectral gap, then fix one
+  sufficiently good finite positive block and one full-rank maximizer.
+\item
+  \textbf{Reliable repetition.} With that block fixed, choose the
+  smoothing density and its plateau, then the second localization
+  neighborhood. Repeat the block k times and use
+  \(\lfloor\sqrt k\rfloor\) extra localization sites. Let k tend to
+  infinity. The bounded gaps in the resulting lengths are filled by
+  ignoring unused inputs. No parameter that ensured the norm margin
+  changes during this limit.
+\item
+  \textbf{Computable stopping.} The stopping algorithm does not have to
+  compute the qualitative thresholds in the inverse or boosting proof.
+  It enumerates finite upper and lower certificates independently. The
+  analysis proves that certificates arbitrarily close to the answer must
+  eventually occur; the algorithm stops when their certified gap is
+  small enough.
+\end{enumerate}
+
+The last distinction is essential. An existence proof of a quantitative
+threshold can establish termination without supplying a useful bound on
+how long the search will run. Nothing here gives a polynomial-time
+algorithm or a dimension-uniform convergence rate.
+
+\Needspace{6\baselineskip}
+\section{Verification status and
+limitations}\label{verification-status-and-limitations}
+
+This revision consolidates the full inverse and boost proofs into one
+document. The weighted solution theorem's hypotheses were checked
+against Hörmander's original statement; the alternate positivity
+hypotheses were checked against Varolin and Tan--To. A focused internal
+review found no definite logical gap or counterexample in these steps.
+That finding is evidence for further specialist review, not a
+certificate that the new theorem is correct.
+
+The research kit also contains executable finite checks and separate
+Lean proofs. Neither finite numerical agreement nor formal proofs of
+individual algebraic components establish the analytic approximation,
+Gaussian operator positivity, or probability-boosting argument end to
+end. This manuscript makes no such claim. The auxiliary
+general-formation programme is not proved by the distillation argument
+and is retained separately.
+
+The operational class is completely PPT-preserving channels. The result
+does not establish a general computability theorem or a strong converse
+for LOCC distillation, and it does not compute the unassisted quantum
+capacity of an arbitrary channel.
+
+\appendix
+\Needspace{6\baselineskip}
+\section{Alternate positivity through the Hermitian
+Positivstellensatz}\label{appendix-a.-alternate-positivity-through-the-hermitian-positivstellensatz}
+
+The main proof uses the actual local approximation to show positivity
+directly. This appendix gives another route that needs only the local
+magnitude estimates (15)--(16). Its conclusion is weaker but sufficient:
+for one fixed sufficiently large degree, all sufficiently high powers
+are positive kernels.
+
+\Needspace{6\baselineskip}
+\subsection{Strictness arbitrarily close to
+proportionality}\label{a.1.-strictness-arbitrarily-close-to-proportionality}
+
+Choose \(J=30\) in these estimates. At distances \(n^{-5}\le D(x,y)\) up
+to the fixed threshold, (15)--(16) give \[
+         \ln|K_n(x,y)|-\tfrac12\ln K_n(x,x)-\tfrac12\ln K_n(y,y)
+                             \le -n\delta D(x,y)^2/8.                 \tag{A1}
+\] At larger distances the same conclusion for large n follows by
+compactness, (11), (14) and (15). A possible zero of \(\Xi(xy^*)\)
+causes no problem, by the zero-limit statement after (14).
+
+To remove the remaining tiny gap, use a projective chart \(x+\zeta\)
+about any unit x with \(\zeta\perp x\). On the complex ball of radius
+\(1/n\) in the two independent variables of the polarized kernel the
+ratio to \(K_n(x,x)\) is bounded by a fixed constant. To check this,
+regard the variables as \(x+\zeta\) and \(\overline{x+\xi}\), normalize
+each vector, and use (15)--(16), the bounded first derivatives of v, and
+the degree n homogeneity. Cauchy estimates then make the ratio
+nonvanishing and within \(1/2\) of one on a ball of radius \(c_0/n\)
+with a fixed small \(c_0>0\). Its local logarithm has third derivatives
+of order at most \(O(n^3)\) on half that ball.
+
+For any unit direction \(e\perp x\) take \(y=x+t e\) with t real. The
+logarithmic gap on the left of (A1) is unchanged by normalization. Its
+value and first derivative at zero vanish, the latter by Hermitian
+symmetry. Evaluate at \(t=2 n^{-5}\), where (A1) applies after
+normalization. Since the Taylor remainder is \(O(n^3 |t|^3)\), the
+second derivative at zero is bounded above by \(-c_1 n\) with \(c_1>0\)
+independent of the direction and x. The same Taylor estimate gives a
+strict negative gap for every \(0<|t|\le2 n^{-5}\), covering all
+remaining distances. In the complex coordinate along e the degree-two
+part of the gap is
+\(-\tfrac12\partial\bar\partial\ln K_n(x,x)[e,\bar e]|t|^2\): the pure
+holomorphic and antiholomorphic terms cancel by polarization. This
+proves strict positivity of the projective Levi form.
+
+\Needspace{6\baselineskip}
+\subsection{Published positivity theorem and hypothesis
+check}\label{a.2.-published-positivity-theorem-and-hypothesis-check}
+
+Use the geometric Hermitian Positivstellensatz of Catlin and D'Angelo,
+in the precise form of
+\href{https://arxiv.org/pdf/math/0504229\#page=11}{Varolin, Definition
+2.10, Theorem 2.11 and the remark below it}. On projective space a
+Hermitian bihomogeneous kernel of bidegree \((n,n)\) with positive
+diagonal off zero, strict global Cauchy--Schwarz off proportional pairs
+and strictly positive curvature has all sufficiently high powers sums of
+Hermitian squares of holomorphic homogeneous polynomials. Here the
+bundle is \(\mathcal O(n)\). Its metric weight in a chart is
+\(\ln K_n(x,x)\), with the sign as in the positive Fubini--Study metric.
+The three hypotheses have just been proved. Compare also
+\href{https://arxiv.org/pdf/1607.06989\#page=3}{Tan and To, Theorem 1
+and Corollary 1}, with trivial auxiliary bundle, and the direct Gaussian
+proof in §7. The published hypotheses are positive diagonal, strict
+global Cauchy--Schwarz for distinct projective points, and strictly
+positive curvature of the weight. With the dual-bundle convention used
+by Tan and To, the corresponding curvature is negative; these are the
+same condition with opposite bundle conventions. A sum of Hermitian
+squares on the diagonal polarizes to a positive semidefinite kernel.
+
+It follows from Section 4 that the invariant coefficient operators of
+\((P_n\circ\Xi)^k\) are positive for every sufficiently large k. By (15)
+the remaining lower requirement in (8) holds. This proves the
+positive-power version of Theorem 2 independently of the direct Gaussian
+step. It shares the smoothing and polynomial construction of §§5--7.1
+with the main route.
+
+\Needspace{29\baselineskip}
+\section*{Evidence and scope}
+\begingroup\small\raggedright
+The arguments in this note are written proofs. No theorem in this note has been checked end to end by a proof assistant.
+\par\textbf{Written proof.} Complete matrix-envelope characterization of the PPT fidelity exponent. Probability boosting with arbitrarily small rate loss. Computability of finite-dimensional PPT distillable entanglement.
+\par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
+See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/ppt-distillation.md}{reading record} for internal AI review and its limitations.
+This research note makes no claim of peer review or priority.
+\par\endgroup
+\Needspace{12\baselineskip}
+
+\begin{thebibliography}{99}
+
+\bibitem{R01} E. M. Rains, \emph{A semidefinite program for
+distillable entanglement}, IEEE Transactions on Information Theory
+\textbf{47}, 2921--2933 (2001).
+\href{https://doi.org/10.1109/18.959270}{DOI};
+\href{https://arxiv.org/abs/quant-ph/0008047v2}{arXiv:quant-ph/0008047v2}.
+Theorem 3.1 is the finite PPT fidelity program; the symmetry and
+polynomial reductions are developed later in that paper.
+
+\bibitem{L26} L. Lami, \emph{On PPT entanglement distillation},
+\href{https://arxiv.org/abs/2610.12454v2}{arXiv:2610.12454v2} (2026).
+Theorem 1 provides the measured regularized characterization; §VIII
+states the general computability question. Version 2 is the version used
+here.
+
+\bibitem{BP26} M. Barber and S. Pirandola, \emph{When does a noisy
+Bell pair attain the Rains bound?},
+\href{https://arxiv.org/abs/2611.33317}{arXiv:2611.33317} (2026).
+Appendix D develops the scalar polynomial and harmonic-measure converse.
+Its operational problem is distillation, and its treatment does not
+provide the general matrix inverse or boost proved here.
+
+\bibitem{H} L. Hörmander, \emph{An Introduction to Complex Analysis
+in Several Variables}, Theorem 4.4.2.
+\href{https://www.math.ens.psl.eu/~benoist/refs/Hormander.pdf\#page=103}{Source
+scan, printed p.~94 / PDF p.~103}. The theorem permits arbitrary
+plurisubharmonic weights on pseudoconvex domains and gives the weighted
+solution estimate used in §6.
+
+\bibitem{V05} D. Varolin, \emph{Geometry of Hermitian algebraic
+functions. Quotients of squared norms},
+\href{https://arxiv.org/abs/math/0504229}{arXiv:math/0504229}.
+Definition 2.10, Theorem 2.11, and the following remark state the
+Catlin--D'Angelo positivity theorem in the form used in Appendix A.
+
+\bibitem{CD99} D. Catlin and J. P. D'Angelo, \emph{An isometric
+imbedding theorem for holomorphic bundles}, Mathematical Research
+Letters \textbf{6}, 43--60 (1999).
+\href{https://doi.org/10.4310/mrl.1999.v6.n1.a4}{DOI}.
+The main positivity result is
+restated in the two accessible primary accounts \cite{V05} and
+\cite{TT16}; the exact applied hypotheses are spelled out in Appendix A.
+
+\bibitem{TT16} C. Tan and W.-K. To, \emph{Eventual positivity of
+Hermitian algebraic functions and associated integral operators},
+\href{https://arxiv.org/abs/1607.06989}{arXiv:1607.06989} (2016).
+Theorem 1 gives an operator asymptotic estimate, and §2/Theorem 2 state
+the relevant Hermitian positivity theorem and curvature convention.
+
+\bibitem{BDSW96} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin, and
+W. K. Wootters, \emph{Mixed-state entanglement and quantum error
+correction}, Physical Review A \textbf{54}, 3824--3851 (1996).
+\href{https://doi.org/10.1103/PhysRevA.54.3824}{DOI};
+\href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+
+\bibitem{DW05} I. Devetak and A. Winter, \emph{Distillation of
+secret key and entanglement from quantum states}, Proceedings of the
+Royal Society A \textbf{461}, 207--235 (2005).
+\href{https://doi.org/10.1098/rspa.2004.1372}{DOI};
+\href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+
+\end{thebibliography}
+\end{document}

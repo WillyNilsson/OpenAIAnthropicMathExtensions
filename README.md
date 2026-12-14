@@ -24,6 +24,18 @@ Before a new task, run `python3 tools/coordination.py preflight --fetch`. Before
 
 ## Current research
 
+### Positive tensors, noisy Bell formation and general PPT distillation
+
+Three connected but separately proved research manuscripts have been integrated under [OAME-014–016](docs/PORTFOLIO.md). Their [source archive, proof boundaries and internal reviews](research/quantum-publication/README.md) preserve the complete preceding research package.
+
+| Manuscript | Main proposed contribution | Formal and computational boundary |
+|---|---|---|
+| [Two tests at a time](papers/repetition.pdf) | Positive-operator Hilbert–Schmidt tensor multiplicativity, an exact even-copy law for real tests, memory and Werner-entropy consequences | Lean proves the actual finite two-copy separable Werner optimum and a conditional sequence-rigidity step; the tensor and asymptotic arguments remain written |
+| [PPT formation of dephased Bell states](papers/bell-formation.pdf) | Vanishing-error formation curve, including exactly half a Bell pair at coherence 2/pi | Actual finite matrix/channel components and 40 rational certificates; the Fourier and analytic limit arguments retain their stated proof boundaries |
+| [A matrix envelope for PPT distillation](papers/ppt-distillation.pdf) | A proposed computable characterization and fidelity exponent in fixed finite dimension | Complete written inverse and probability-boost arguments; no end-to-end Lean claim |
+
+These are working research editions with explicit candidate-novelty assessments. Internal AI review found no definite blocker in its examined arguments; independent human expert review remains outstanding. The finite theorem types, hypotheses and dependency boundaries are in the [generated registry](docs/theorems.md).
+
 ### A Bell-pair conjecture for arbitrary helper dimension
 
 [Section 8 of the graph paper](papers/graph.pdf) proves the conjecture stated by [Pollock, Wang and Chitambar on p. 8](https://arxiv.org/pdf/2010.11431#page=8). Two recipients each hold one qubit. A helper holds any purification. The maximum probability of one perfect Bell pair is **twice the smaller of the two least marginal eigenvalues**. The helper needs just one projective measurement. The proof uses four real equations to separate a Bell outcome whenever there are at least three remaining helper dimensions.
@@ -140,6 +152,9 @@ The [article files](papers/README.md) include complete TeX, PDFs, BibTeX, propos
 | 11 · [When Bell pairs beat private bits](papers/advantage.pdf) | Can joint measurements make a longer conference key with trusted helpers? | [TeX](notes/advantage.tex) · [Lean](Extensions/Advantage.lean) · [Checks](diagnostics/advantage.py) |
 | 12 · [Reliability of entanglement distillation with many helpers](papers/assistance.pdf) | How do tied minimum cuts change the probability of getting Bell pairs? | [TeX](notes/assistance.tex) · [Lean](Extensions/Assistance.lean) · [Checks](diagnostics/assistance.py) |
 | 13 · [Graph entropy and entanglement of assistance](papers/graph.pdf) | Can a classical graph formula determine an optimum over all pure-state ensembles? | [TeX](notes/graph.tex) · [Lean](Extensions/StarGraph.lean) · [Checks](diagnostics/graph.py) |
+| 14 · [Two tests at a time](papers/repetition.pdf) | Can a positive tensor theorem determine repeated separable acceptance from two copies? | [TeX](notes/repetition.tex) · [Finite quantum Lean theorem](Extensions/WernerQuantum.lean) · [Reading record](reviews/repetition.md) |
+| 15 · [PPT formation of dephased Bell states](papers/bell-formation.pdf) | What is the vanishing-error cost, and when is it exactly half a Bell pair? | [TeX](notes/bell-formation.tex) · [Finite channel Lean theorem](Extensions/BellPPTChannel.lean) · [Checks](diagnostics/bell-formation.py) · [Reading record](reviews/bell-formation.md) |
+| 16 · [A matrix envelope for PPT distillation](papers/ppt-distillation.pdf) | Can upper envelopes and a probability booster compute distillable entanglement in fixed finite dimension? | [TeX](notes/ppt-distillation.tex) · [Reading record](reviews/ppt-distillation.md) · [Formalization obligations](docs/FORMALIZATION.md) |
 
 **When arithmetic corrections help.** In [the matrix paper](notes/rectangles.tex), the integral optimum is restored once the modulus reaches a sharp cutoff depending only on the rank budget and denominator. [The tensor companion](notes/coherent.tex) uses one common loss across cuts to derive a logarithmic cost correction. Its four-site example fails commutation at every root. The full spectral and asymptotic arguments are written proofs.
 

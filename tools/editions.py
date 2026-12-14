@@ -40,6 +40,9 @@ MAX_COST = r.WINDOW*r.INPUT_PRICE + REVIEW_OUTPUT*r.OUTPUT_PRICE
 # model, token limits, actual-usage checks, receipts and financial caps stay fixed.
 MAX_MATERIAL_BYTES = 544_000
 MAX_REQUEST_BYTES = 600_000
+# Local, hash-pinned index of all papers; only selected claim sections enter a
+# packet. This does not enlarge the material, transport or spending limits.
+MAX_PROOF_INDEX_BYTES = 750_000
 # Each known request is rounded up to whole cents with a further ten-cent margin.
 BUFFER = 100_000
 MAX_HOLD = ((MAX_COST+9999)//10000)*10000 + BUFFER
@@ -236,7 +239,8 @@ def check_packet_bounds(payload):
 def packet_list(spec):
     manifest = json.loads(checked_text(ROOT/"papers/manifest.json"))
     def get(path):
-        return checked_text(ROOT/path,manifest["inputs"][path],500_000)
+        limit = MAX_PROOF_INDEX_BYTES if path == "docs/theorems.md" else 500_000
+        return checked_text(ROOT/path,manifest["inputs"][path],limit)
     book = json.loads(get("research/registry.json"))
     numbers = json.loads(get("research/expected.json"))
     index = get("docs/theorems.md")
@@ -267,7 +271,7 @@ def packet_list(spec):
             evidence.append(index.split(section,1)[1].split('<a id="claim-',1)[0].strip())
         checks = {}
         for module in item["checks"]:
-            require(re.fullmatch(r"[a-z0-9_]+",module), "Unexpected diagnostic")
+            require(re.fullmatch(r"[a-z][a-z0-9_-]{0,40}",module), "Unexpected diagnostic")
             checks[module] = {"observed": numbers[module],
                               "source": checked_text(ROOT/"diagnostics"/(module+".py"),record["diagnostics"][module],limit=40000)}
         data = {"article":item["title"], "source":body, "claims":evidence,

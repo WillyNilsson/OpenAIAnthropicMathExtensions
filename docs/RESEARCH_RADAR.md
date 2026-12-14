@@ -9,7 +9,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
-| [2026-12-14-quantum-research-publication](../research/tasks/2026-12-14-quantum-research-publication.json) | active | ChatGPT: quantum research publication under Willy Nilsson | `release/2026-12-14-quantum-research-publication` | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
+| [2026-12-14-quantum-research-publication](../research/tasks/2026-12-14-quantum-research-publication.json) | ready | ChatGPT: quantum research publication under Willy Nilsson | `release/2026-12-14-quantum-research-publication` | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 
 ## Results, reusable ideas and requests
 
@@ -17,7 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | ongoing | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
+| [Publication integration for repetition, PPT formation and distillation](#brief-2026-12-14-quantum-research-publication) | machine-verified | Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance. |
 | [Finite-flow protocols accepted into the combined proof release](#brief-2026-12-14-flow-integration) | machine-verified | Do the handed-off matching, decoder and physical-flow constructions pass a combined root replay and match the manuscript? |
 | [Backup freshness restored; recurring trigger under observation](#brief-backup-health) | implementation | Does the recovery system preserve current source history and execute its three-hour schedule? |
 | [Actual finite flows now compose into quantum Bell protocols](#brief-finite-flow-handoff) | machine-verified | Can an admissible numerical flow be implemented by actual complete finite operations? |
@@ -59,25 +59,25 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Publication integration for repetition, PPT formation and distillation
 
-**ongoing** · ChatGPT: quantum research publication under Willy Nilsson · observed 2026-12-14T12:53:57Z
+**machine-verified** · ChatGPT: quantum research publication under Willy Nilsson · observed 2026-12-14T13:46:53Z
 
 Complete finite quantum formalization bridges and integrate the supplied repetition, noisy-Bell formation and general PPT-distillation manuscripts with precise evidence and preserved provenance.
 
-The supplied research kit has three revised proposed-proof manuscripts and a separately verified Lean project. This task will integrate their distinct questions under repository admission and claim conventions while closing finite Werner and noisy-Bell quantum matrix bridges. The existing external package has 16 added named results, 72 passing original replay jobs and separate finite diagnostics; those counts are not combined-root evidence. A fresh adversarial review is checking the repetition argument before publication. Shared registries and generated files will be updated once the new source is stable.
+The finite physical two-copy Werner optimum is proved for all normalized complex local vectors and all separable states. A second construction gives an actual complex-linear, trace-preserving, completely PPT-preserving formation channel from explicit coefficient assumptions, including resource dimension one. Three supplied manuscripts now have repository identities, admission and literature records, generated evidence appendices and preserved source archives. The combined root has 964 public theorems (233 additions, including 138 newly exported quantum declarations); strict compilation, ordinary replay, axiom audit and fresh replay passed. The full tensor, memory, type/entropy, asymptotic formation and general PPT-computability claims remain written. No human expert audit is claimed. Next priorities are the Bell Fourier/optimal-error correspondence and the central analytic proofs; extra helper counts alone are not progress.
 
-**Reusable:** Finite positive-operator and matrix tools, rational Fourier certificate verification, and explicit proof-scope records.
+**Reusable:** A convex-hull proof of the actual complex two-copy separable optimum with explicit physical maximizers. A finite square-root Kraus construction and PPT completion theorem, including the degenerate resource endpoint.
 
-**Needs / next question:** Complete the actual quantum contraction and PPT completion theorems; then run the combined root release gates.
+**Needs / next question:** Formalize the Bell Fourier instantiation, arbitrary-channel converse and trace-distance equality. Independently scrutinize and then formalize the central tensor, memory, type and asymptotic analytic arguments.
 
-**Limits:** Main asymptotic statements remain proposed written proofs. No status is inherited from an unrelated or separately scoped build.
+**Limits:** The machine-verified evidence category applies to the explicit finite components. Central analytic claims remain written/partial; finite counts and successful diagnostics do not establish priority or full-paper correctness.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Combined actual strict root build and both replays passed; 964 registered theorem types and standard-only axiom audit; exact logs and inputs in research/quantum-publication/verification. The initial resource-limited replay failure and successful retry are disclosed.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** Pinned combined root: Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. The archived earlier separate project retains its own counts and build boundary.
 
 **Observed branch:** `release/2026-12-14-quantum-research-publication` · **Source:** `d46a1f3f0434c0e4d12136185bb63db344d99f40`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/d46a1f3f0434c0e4d12136185bb63db344d99f40) · [Editable summary](../research/briefs/2026-12-14-quantum-research-publication.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/d46a1f3f0434c0e4d12136185bb63db344d99f40) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/release/2026-12-14-quantum-research-publication) · [Editable summary](../research/briefs/2026-12-14-quantum-research-publication.json)
 
 <a id="brief-2026-12-14-flow-integration"></a>
 

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-14T13:54:27Z",
+  "status": "All local source, proof and release gates passed; hosted CI is a separate subsequent gate.",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "tests": 153
+    },
+    {
+      "command": "python3 -I -S -B verify.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/coordination.py dashboard --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/coordination.py check --base d46a1f3f0434c0e4d12136185bb63db344d99f40",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/papers.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/references.py",
+      "exit_code": 0
+    },
+    {
+      "command": "bash tools/pdf-ci.sh",
+      "exit_code": 0,
+      "tectonic": "0.17.0"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "pdfs": {
+    "repetition": {
+      "sha256": "f99bb641a78f10808ebe6b411bc8ca11fc5e656ddfc1becb6108c8b5858647a0",
+      "bytes": 277267,
+      "pages": 30
+    },
+    "bell-formation": {
+      "sha256": "8c2411d05a0a6e8a92dbea25b3416e16763a1ed1625997b4448ddba4a045b2cd",
+      "bytes": 186577,
+      "pages": 16
+    },
+    "ppt-distillation": {
+      "sha256": "8ff147437313bce8bbf18f8e5675c5736db61023162473de6e84731da9c50f3c",
+      "bytes": 191250,
+      "pages": 20
+    }
+  },
+  "historical_artifacts": "All PDF, TeX, JSON and BibTeX files for the previous 13 current manuscripts are byte-identical to base d46a1f3f0434c0e4d12136185bb63db344d99f40.",
+  "packaging_fix": "The initial full suite exposed a theorem-index cap exceeded by the new 613563-byte index. A path-specific 750000-byte bound preserves every hash/path/transport/financial check. New regression tests and safe hyphenated diagnostic-name handling pass. Source briefs for the three new articles were added; no external model review was sent.",
+  "proof_evidence": "ROOT_VERIFICATION.json"
+}

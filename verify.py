@@ -15,7 +15,10 @@ def verify(report):
     if (ROOT / "research/expected.json").read_bytes() != encoded:
         raise ValueError("A recomputed result differs from the published numerical record")
     registry = json.loads((ROOT / "research/registry.json").read_bytes())["papers"]
-    if set(report) != set(registry):
+    # A written or formally checked paper need not advertise a numerical table.
+    # Every advertised diagnostic still has to be replayed and have its own note.
+    declared = {check for paper in registry.values() for check in paper["checks"]}
+    if set(report) != declared or not set(report) <= set(registry):
         raise ValueError("Mismatch between papers and diagnostics")
     for topic in sorted(report, key=lambda x: registry[x]["issue"]):
         data = report[topic]
