@@ -3,13 +3,13 @@
 ## Checking status
 
 **This is a draft source-to-statement map; full packet verification is pending.**
-The exact decoder, the concrete finite-to-integral decoder bridge, and the
-exact labelled optima passed targeted strict development compilation. The
-standalone core optimum passed strict hosted compilation on the second
-attempt. The complete erasure algebra/profile, final family
-composition and combined audit still require completed checking of their
-current sources. A partial erasure development pass does not certify the
-complete current erasure modules.
+All seven current mathematical modules and the combined declaration audit
+passed targeted strict development compilation. The audit reports 1,176 public
+theorem statements, including 52 new statements, with only the three standard
+axioms. The complete clean source rebuild, fresh kernel replay and raw-body
+audit still require completed checking of this exact source. Targeted passes
+using the previously verified inherited objects do not substitute for those
+full gates.
 
 The final composition received a serialized 45-second development attempt
 without compiler output and was stopped at the timeout. The source hash was

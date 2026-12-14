@@ -50,7 +50,11 @@ private theorem character_survival_sum (z : Bits J) :
         ∏ j ∈ S, (if z j = 0 then (1 : ℝ) else 0) := by
       apply Finset.sum_congr rfl
       intro S _
-      rw [Finset.prod_boole] <;> split_ifs <;> rfl
+      by_cases h : ∀ j ∈ S, z j = 0
+      · simpa only [if_pos h] using
+          (Finset.prod_boole (M₀ := ℝ) (s := S) (p := fun j => z j = 0)).symm
+      · simpa only [if_neg h] using
+          (Finset.prod_boole (M₀ := ℝ) (s := S) (p := fun j => z j = 0)).symm
     _ = ∏ j : J, (1 + if z j = 0 then (1 : ℝ) else 0) :=
       (Finset.prod_one_add (Finset.univ : Finset J)).symm
     _ = ∏ j : J, 2 * bitWeight (z j) := by
@@ -67,15 +71,43 @@ theorem halfErasureSuccess_eq_totalWeight (H : Matrix I J Bit) :
         if ∀ j ∈ S, codeWord H u j = 0 then (1 : ℝ) else 0) =
           (2 : ℝ) ^ Fintype.card J * wordWeight H u :=
     character_survival_sum (codeWord H u)
-  unfold halfErasureSuccess
-  simp_rw [erasureSuccess_eq_character_sum]
-  rw [← Finset.sum_div, Finset.sum_comm]
-  simp_rw [he]
-  change ((∑ u : Bits I, (2 : ℝ) ^ Fintype.card J * wordWeight H u) /
-      (Fintype.card (Bits I) : ℝ)) / (2 : ℝ) ^ Fintype.card J = _
-  rw [← Finset.mul_sum]
-  unfold totalWeight
-  rw [mul_div_assoc, mul_div_cancel_left₀ _ (pow_ne_zero _ (by norm_num))]
+  have hs :
+      (∑ S ∈ (Finset.univ : Finset J).powerset,
+        ∑ u : Bits I, if ∀ j ∈ S, codeWord H u j = 0 then (1 : ℝ) else 0) =
+          (2 : ℝ) ^ Fintype.card J * totalWeight H := by
+    calc
+      _ = ∑ u : Bits I, ∑ S ∈ (Finset.univ : Finset J).powerset,
+          if ∀ j ∈ S, codeWord H u j = 0 then (1 : ℝ) else 0 :=
+        Finset.sum_comm
+      _ = ∑ u : Bits I, (2 : ℝ) ^ Fintype.card J * wordWeight H u :=
+        Finset.sum_congr rfl (fun u _ => he u)
+      _ = _ := (Finset.mul_sum _ _ _).symm
+  calc
+    halfErasureSuccess H =
+        (∑ S ∈ (Finset.univ : Finset J).powerset,
+          (∑ u : Bits I, if ∀ j ∈ S, codeWord H u j = 0 then (1 : ℝ) else 0) /
+            (Fintype.card (Bits I) : ℝ)) / (2 : ℝ) ^ Fintype.card J := by
+      unfold halfErasureSuccess
+      congr 1
+      apply Finset.sum_congr rfl
+      intro S _
+      convert erasureSuccess_eq_character_sum H S using 1
+      congr 1
+      apply Finset.sum_congr rfl
+      intro u _
+      by_cases h : ∀ j ∈ S, codeWord H u j = 0
+      · simp only [if_pos h]
+      · simp only [if_neg h]
+    _ = ((∑ S ∈ (Finset.univ : Finset J).powerset,
+          ∑ u : Bits I, if ∀ j ∈ S, codeWord H u j = 0 then (1 : ℝ) else 0) /
+            (Fintype.card (Bits I) : ℝ)) / (2 : ℝ) ^ Fintype.card J := by
+      congr 1
+      exact (Finset.sum_div _ _ _).symm
+    _ = (((2 : ℝ) ^ Fintype.card J * totalWeight H) /
+            (Fintype.card (Bits I) : ℝ)) / (2 : ℝ) ^ Fintype.card J := by
+      rw [hs]
+    _ = _ := by
+      rw [mul_div_assoc, mul_div_cancel_left₀ _ (pow_ne_zero _ (by norm_num))]
 
 /-- Direct bridge to the actual unconditional quantum decoder: its full-Bell
 squared fidelity is the independently defined half-erasure optimum.  Its scope
@@ -85,7 +117,7 @@ theorem bellOverlap_decode_type_one_eq_halfErasure (H : Matrix I J Bit) :
     ObservationCodedFidelity.bellOverlap
       (ObservationCodedDecoder.decode H (ObservationCodedStates.codedCore H true)) =
         halfErasureSuccess H := by
-  rw [ObservationExactDecoder.bellOverlap_decode_codedCore,
-    halfErasureSuccess_eq_totalWeight] <;> rfl
+  rw [ObservationExactDecoder.bellOverlap_decode_type_one_core,
+    halfErasureSuccess_eq_totalWeight]
 
 end Extensions.ObservationErasureProfile

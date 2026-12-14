@@ -28,13 +28,14 @@ physical measurement records and conditional distributions.
 
 ## Current checking status
 
-The exact decoder matrix calculation, finite-to-integral decoder bridge, and
-exact labelled optima passed targeted strict development compilation. The
-standalone core optimum also passed strict hosted compilation after the
-redundant simp argument was removed. The full erasure algebra/profile, final
-family composition and combined audit still require successful compilation and replay.
-An initial rank/fiber subset compiled, which does not certify the full current
-erasure files. Independent source reviews are retained under `reviews/`.
+All seven current mathematical modules and the combined declaration audit
+passed strict targeted development compilation. The audit reports 1,176 public
+theorems, including 52 new statements and 1,124 inherited statements, and
+inspects 2,760 imported project declarations. Only `propext`, `Classical.choice`
+and `Quot.sound` occur in the reported theorem axiom lists. These development
+checks reuse previously verified inherited objects; the complete clean source
+rebuild, fresh kernel replay and raw-body audit remain pending. Independent
+source reviews are retained under `reviews/`.
 
 The shared local environment developed severe mapped-import paging pressure;
 even import-only files timed out. Interrupted and timed-out runs are not
@@ -60,6 +61,16 @@ preserving all statements. Its original failure evidence is retained under
 `verification/failed-hosted-b328bc1/`. The audit imports are reordered to check
 the remaining erasure calculation earlier; the full 100-module closure,
 92 inherited source pins, and all strict gates are unchanged.
+
+The third hosted attempt, run `49411678017` at source `35f02769bd67423d52fbed89f8e620245b431b33`,
+strictly compiled the full conditional erasure algebra. Its averaging module
+then exposed two tactic sequencing lints and an indicator rewrite affected by
+two equivalent decision procedures for finite universal quantification. The
+repaired proof evaluates both decisions by their true/false cases and states
+the finite sum interchange explicitly. All statements and definitions are
+preserved. The repaired profile passed local strict compilation after the
+shared environment recovered. Original failure evidence is retained under
+`verification/failed-hosted-35f0276/`.
 
 ## Acceptance
 
