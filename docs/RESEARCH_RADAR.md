@@ -8,7 +8,7 @@ Read this before choosing a direction or importing another workstream's result. 
 
 | Task | State | Owner | Branch | Current question |
 |---|---|---|---|---|
-| [2026-12-14-bell-log-potential](../research/tasks/2026-12-14-bell-log-potential.json) | active | ChatGPT: Bell analytic continuation under Willy Nilsson | `formalize/2026-12-14-bell-log-potential` | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
+| [2026-12-14-bell-log-potential](../research/tasks/2026-12-14-bell-log-potential.json) | ready | ChatGPT: Bell analytic continuation under Willy Nilsson | `formalize/2026-12-14-bell-log-potential` | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
 | [2026-12-14-observation-thresholds](../research/tasks/2026-12-14-observation-thresholds.json) | active | Codex and Claude Fable 5.2, directed by Willy Nilsson | `research/2026-12-14-observation-thresholds` | Determine whether the number of copies and the length of an accessible path trade off sharply when deciding a known pure source's ability to produce a full-rank Bell pair. |
 
 ## Results, reusable ideas and requests
@@ -17,7 +17,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Normalized logarithmic-potential convergence for Bell approximation](#brief-2026-12-14-bell-log-potential) | ongoing | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
+| [Normalized logarithmic-potential convergence for Bell approximation](#brief-2026-12-14-bell-log-potential) | machine-verified | Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it. |
 | [Bell exponential strong converse from the operational cost](#brief-2026-12-14-bell-strong-converse) | machine-verified | Complete an operational exponential strong converse directly from the verified mean-constrained Bell formation cost, separating it from the remaining potential-theory curve. |
 | [Completed Bell strong-converse publication package](#brief-2026-12-14-bell-converse-handoff) | review | Complete the interrupted Bell strong-converse publication package with exact public-source binding, independent recovery review and hosted verification. |
 | [Completed Bell hosted verification and analytic handoff](#brief-2026-12-14-bell-converse-evidence) | review | Archive actual hosted Bell strong-converse verification without changing the checked PR head. |
@@ -67,25 +67,25 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Normalized logarithmic-potential convergence for Bell approximation
 
-**ongoing** · ChatGPT: Bell analytic continuation under Willy Nilsson · observed 2026-12-14T22:39:40Z
+**machine-verified** · ChatGPT: Bell analytic continuation under Willy Nilsson · observed 2026-12-14T23:36:52Z
 
 Formalize the normalized logarithmic-potential convergence interface under quantitative local mass control, preserving singular values and deriving the convergence rather than assuming it.
 
-This continuation targets the analytic passage from weak zero-measure convergence to normalized logarithmic potentials. It will derive quantitative tail control, finite anchor convergence and the extended-real moving-point upper bound from actual probability measures and local small-ball estimates. Three disjoint modules cover the kernel, tail and final convergence arguments. The previously completed Bell strong converse and public evidence stay fixed. The two other Lean specialists are continuing four-laboratory exact-fidelity and repetition-entropy work on separate paths. This reservation asserts no new formal theorem.
+Formalized actual logarithmic-potential convergence on compact metric probability spaces. Local ball-mass bounds yield the exact exponential tail error, finite anchors, normalized moving-point upper limits including minus infinity, compact envelopes and uniform convergence on controlled sets. A separate diameter-bounded theorem derives ordinary logarithmic integrability and identifies the actual integral. The 51 new declarations in five modules passed combined strict compilation, ordinary replay, compiled axiom/type audit and fresh imported-environment replay; all 1,676 predecessor rows are unchanged. All local release gates and 154 tests passed, and the updated 29-page Bell paper was inspected. Chordal coordinates, empirical polynomial-root identities, external approximation and sector theorems, obstacle construction and explicit cost evaluation remain written. The next bounded bridge is the actual chordal root-measure representation, including roots, infinity and degree normalization. Four-laboratory and repetition work stays separate.
 
-**Reusable:** A reviewed written logarithmic-potential limit derivation with explicit constants and endpoint counterexamples.
+**Reusable:** Actual metric-ball mass control gives a quantitative logarithmic truncation error and finite normalization, with no assumed desired convergence. The compact-envelope theorem preserves empty sets and negative-infinite limits; controlled-set uniform convergence uses one common eventual bound. The ordinary logarithm identity derives zero atom and integrability before taking real values.
 
-**Needs / next question:** Strictly compile actual compact-kernel probability-measure definitions, truncated-log continuity and weak convergence, the quantitative small-ball tail bound, finite anchor convergence and the normalized moving-point upper theorem including negative infinity; audit and replay the actual combined source and record polynomial/obstacle obligations separately.
+**Needs / next question:** Complete hosted source-pinned checks and supervisor integration of the research contribution. Reserve the concrete chordal geometry and multiplicity-weighted polynomial-root representation before attempting the remaining analytic Bell evaluation.
 
-**Limits:** The measure-theoretic interface is not yet compiled. Actual chordal geometry, polynomial-root identities, external approximation results and the explicit Bell curve remain separate obligations.
+**Limits:** The general analytic interface is complete under its explicit hypotheses. The compact envelope is sequence-based; uniform convergence needs simultaneous local control; the ordinary-integral identification uses distance at most one. Actual polynomial and geometry interfaces and the explicit cost curve remain written. No novelty verdict or independent human review is claimed.
 
-**Evidence:** Fetched predecessor source f58a109 and the current specialist briefs; no new successful proof compilation yet.
+**Evidence:** Exact public scientific source be15a623302aa4eb348a74965cbf5e762896d5dc; local root receipt binds 1,727 compiled declarations, 134 modules and 139 inputs, with all 51 new statements and every old row checked. All proof, numeric, manuscript, visual, release and 154-test gates passed. Hosted CI is separate.
 
-**Build scope:** Pinned root Lean4.33.1/Mathlib0df444; shared dependency cache read-only, own project build and source branch.
+**Build scope:** Pinned root Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. The interrupted clean-start local build was resumed; the completed full audit/replay is preserved. Other specialist builds and counts are separate.
 
-**Observed branch:** `formalize/2026-12-14-bell-log-potential` · **Source:** `f58a1092ea73ea26cd52dec13f4262abf61ef4fc`
+**Observed branch:** `formalize/2026-12-14-bell-log-potential` · **Source:** `be15a623302aa4eb348a74965cbf5e762896d5dc`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f58a1092ea73ea26cd52dec13f4262abf61ef4fc) · [Editable summary](../research/briefs/2026-12-14-bell-log-potential.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/be15a623302aa4eb348a74965cbf5e762896d5dc) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/be15a623302aa4eb348a74965cbf5e762896d5dc/research/bell-log-potential/verification/ROOT_VERIFICATION.json) · [Editable summary](../research/briefs/2026-12-14-bell-log-potential.json)
 
 <a id="brief-2026-12-14-bell-strong-converse"></a>
 

@@ -47,3 +47,7 @@ This is an authorized ordinary public source contribution to the existing Bell p
 ## Completed local release checks
 
 All 13 recorded evidence, dashboard, history, manuscript, typesetting and working-edition release gates passed. The unit suite passed all 154 tests. The numerical diagnostics and independent isolated Python replay reproduced the recorded tables. The final Bell PDF has 29 pages; pages 1, 11, 12, 18, 27 and 28 were inspected directly, covering the changed theorem, scope and generated evidence. The manuscript source, assembled TeX and PDF hashes are recorded in the root receipt. The full existing 16-paper typesetting inspection passed; only the Bell manuscript and its working edition changed in this round. [release-gates.json](release-gates.json) records actual command outcomes and compressed logs, with hashes of both compressed and decoded bytes.
+
+## Immutable scientific source
+
+The verified scientific source is [be15a623302aa4eb348a74965cbf5e762896d5dc](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/be15a623302aa4eb348a74965cbf5e762896d5dc), with tree 4091deead3afb3dfbf0a45e9090cb5a9dfc982e4. The source-pinning metadata changes no proof, manuscript or PDF bytes. The local root receipt retains its actual pre-commit checkout qualification; the public source binding resolves it through the frozen input and manuscript hashes. Hosted checks are recorded as a separate observation when complete.
