@@ -46,9 +46,12 @@ def appendix(data, note):
             # Keep full signatures one click away and name the key targets here.
             if note == "ports" and k not in ("port-packing", "local-bonus", "prescribed"):
                 items = ""
-            if note == "assistance" and k in ("signed-matrices","signed-tails"):
+            if (note == "assistance" and k in ("signed-matrices","signed-tails")) or note == "graph":
                 # Link the full dependency list above and name the end result in print.
-                items = desc[-1].replace(".", r".\allowbreak{}").replace(r"\_", r"\_\allowbreak{}")
+                excerpt = [desc[-1]]
+                if k == "star-values":
+                    excerpt = [s for s in desc if "copies" in s or "qubits" in s or "appendix" in s]
+                items = ", ".join(excerpt).replace(".", r".\allowbreak{}").replace(r"\_", r"\_\allowbreak{}")
             body += [r"\par\href{" + URL + "/blob/main/docs/theorems.md#claim-" + k + r"}{\textbf{" +
                      safe(c["title"]) + r".}} " + (items + ". " if items else "") + safe(c["scope"])]
     else:

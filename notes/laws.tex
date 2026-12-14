@@ -11,7 +11,11 @@ are finite sums of squared logarithms of positive rationals with
 nonnegative rational coefficients. If every channel entry must be
 positive, exactly the intervals with positive lower endpoint remain.
 Lean checks both directions of the variance interval classification,
-including the strictly positive variant. The general likelihood
+including the strictly positive variant, and the zero-capacity
+endpoint. It also checks capacity attainment and uniqueness of
+the output at capacity for general finite channels, and the complete
+optimality certificate when the output is positive. Positivity is
+derived for strictly positive channels. The general likelihood
 polytope converse is a written argument.
 A sharp bound quantifies the cost of excluding tiny likelihood
 ratios. We also give a conditional decision procedure for polynomial
@@ -95,6 +99,20 @@ optimal input. Mixing toward any row thus gives
 $D(W_x\Vert q_*)-C\le0$. Equality in the bound on $I$ requires
 both conditions in the display, and these suffice.
 \end{proof}
+
+Capacity attainment and uniqueness of the actual optimal output
+in Lemma~\ref{center} are formalized without removing unused
+columns. At zero capacity Lean also proves that all channel rows
+coincide, every input is optimal and every information variance
+vanishes. These support-sensitive results allow zero transition
+entries. Lean now also derives the row-divergence bound and the
+complete optimizer characterization from an actual optimum with
+positive output. A sufficient certificate proves the actual
+capacity value from row bounds and one attaining prior. For a
+strictly positive channel the output positivity is derived, giving
+the full analytic lemma end to end. For general channels with zero
+entries, positivity on every reachable column remains a written
+step, as do the rational-vertex and polytope arguments below.
 
 Represent a probability law on a finite set of ratios by its vector
 of masses, adding zero coordinates as necessary. A rational law on

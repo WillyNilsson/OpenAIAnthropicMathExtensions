@@ -11,7 +11,10 @@ probabilities at capacity. The construction uses positive rational
 Laurent interpolation with a prescribed derivative. We also relate
 the arithmetic of the output to the variance of the information
 density, conditionally on a logarithm independence statement. Lean
-checks a nine-input example, including uniqueness and variance.
+checks a nine-input example, including uniqueness and variance,
+and the general finite-channel capacity attainment, optimal-output
+uniqueness and zero-capacity endpoint. The positive-capacity
+field prescription remains a written theorem.
 \end{abstract}
 
 \section{A channel with an irrational output}
@@ -98,6 +101,14 @@ inequality on the sum matters too. If the prescribed coordinates
 exhaust the output, the choice of alphabet is lost. For instance,
 a positive two-output channel has capacity strictly below one bit.
 
+The zero-capacity assertion is now formalized for actual finite
+stochastic channels, including zero transition entries and unused
+output columns. At that endpoint every input law is optimal and
+has zero information variance. For rational channels the common
+output is rational. The formal theorem also proves the exact
+variance interval $[0,0]$ at $B=1$; it does not establish the
+positive-capacity field construction in Theorem~\ref{main}.
+
 Liang \cite{liang} studies the algebra, analysis and computation of
 capacity and its optimizers. The input here consists of exact rational
 entries, or exact algebraic numbers for the inverse problem. Issues of
@@ -125,6 +136,15 @@ The directional inequalities and their average give
 Conversely these conditions and $pW=q$ imply optimality by
 \eqref{decomp}. In particular when all rows are tight, every input
 giving $q$ is optimal and any other input is strictly suboptimal.
+
+Lean now proves the directional row bounds and the full optimizer
+characterization under a positive-output premise, and derives that
+premise for strictly positive channels. It also proves a sufficient
+certificate that determines the actual capacity from row bounds
+and one attaining prior. Positivity on reachable columns for
+general channels with zero entries remains a written step. The
+arithmetic and field-prescription arguments below are not upgraded
+by these analytic component results.
 
 Let $D$ clear the denominators of the entries of a rational
 channel. Exponentiating \eqref{tight} gives polynomial tests

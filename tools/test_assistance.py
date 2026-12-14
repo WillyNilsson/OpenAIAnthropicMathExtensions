@@ -64,7 +64,7 @@ def compare(v,t,counts):
         good = np.tensordot(S,N,axes=(1,0))
         op = np.linalg.svd(good,compute_uv=False)[:,0]**2
         for m in range(1,6):
-            check(np.mean(op**m)<=2*(np.pi*m)**m*t**(m-1)+1e-9,"moment")
+            check(np.mean(op**m)<=2*(2*m*t)**(m-1)+1e-9,"moment")
         tau = 4*max(t,op.max())
         witnessed = []
         costs = []
@@ -467,12 +467,73 @@ def atom_checks():
     print("Signed Gram variance tests",tests)
 
 
+def feedback_check():
+    """Quadratic witness and product contractions for the three occupied cells."""
+    rng=np.random.default_rng(116318)
+    def draw(rows,cols):
+        return rng.standard_normal((rows,cols))+1j*rng.standard_normal((rows,cols))
+    def val(M,r):
+        return np.sum(np.linalg.svd(M,compute_uv=False)**(2/(1+r)))**(1+r)
+    def tensor(seq):
+        out=np.array([[1.]])
+        for a in seq:
+            out=np.kron(out,a)
+        return out
+    def check_le(a,b):
+        check(a<=b+1e-8*max(1.,a,b),"one-sided tensor bound")
+    count=0
+    for r in (1,1.1,2,4,8):
+        alpha=1/(1+r)
+        for x,y in ((1.,1.),(.55,.45),(.74,.26)):
+            def mat(h):
+                return np.diag([x**-.5,y**-.5])@np.array([[h[0],h[1]],[h[2],0]])/np.sqrt(3)
+            M=mat([1.,1.,1.])
+            u=np.linalg.norm(M)**2
+            c=2*abs(np.linalg.det(M))/u
+            z=np.arccosh(1/c)
+            f=val(M,r)/u
+            # Differentiate log f with respect to z and divide by dc/dz.
+            B=f*(1-np.tanh(alpha*z)/np.tanh(z))/c
+            A=f-c*B
+            check(A>=0 and B>=-1e-12,"positive tangent")
+            def witness(h):
+                N=mat(h)
+                return A*(N.conj().T@N)+B*sum(abs(v)**2 for v in h[1:])/(6*np.sqrt(x*y))*np.eye(2)
+            rho=np.zeros((2,2,3))
+            rho[0,0,0]=rho[0,1,1]=1/np.sqrt(3*x)
+            rho[1,0,2]=1/np.sqrt(3*y)
+            Z=rho.reshape(2,-1)
+            W=A*Z.T@Z+B*np.kron(np.eye(2),np.diag([0,1,1]))/(6*np.sqrt(x*y))
+            check(abs(np.trace(W)-val(M,r))<1e-10,"witness trace")
+            for m in (1,2,3):
+                for which in range(10):
+                    hs=[draw(1,3)[0] for _ in range(m)]
+                    if which==0:
+                        hs[0]=np.array([1.,0.,0.])
+                    if which==1:
+                        hs[-1]=np.ones(3)
+                    for h in hs:
+                        C=np.kron(np.eye(2),h.reshape(1,3))
+                        check(np.allclose(C@W@C.conj().T,witness(h).T),"contraction orientation")
+                    N=tensor([mat(h) for h in hs])
+                    Q=tensor([witness(h) for h in hs])
+                    D=2**m
+                    Y=draw(D,D-which%D)
+                    T=draw(1+which%D,D)
+                    bound=np.trace(Y.conj().T@Q@Y).real
+                    check_le(val(N@Y,r),bound)
+                    check_le(val(T@N@Y,r+1),np.linalg.norm(T)**2*bound)
+                    count+=1
+    print("Feedback product checks",count)
+
+
 def main():
     rng = np.random.default_rng(479171)
     counts = [0,0,0]
     w = w_example()
     derivative_check()
     atom_checks()
+    feedback_check()
     fidelity_curve()
     pure_helper_control()
     four_site_sector()

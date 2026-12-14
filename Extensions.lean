@@ -4,6 +4,8 @@ import Extensions.Arrays
 import Extensions.Assistance
 import Extensions.Binary
 import Extensions.Certificate
+import Extensions.CapacityZero
+import Extensions.ChannelOptimality
 import Extensions.Circuit
 import Extensions.Completion
 import Extensions.Components
@@ -14,6 +16,7 @@ import Extensions.Descent
 import Extensions.Design
 import Extensions.Dispersion
 import Extensions.Duo
+import Extensions.EdgeLaw
 import Extensions.Elementary
 import Extensions.Endpoints
 import Extensions.Entropy
@@ -23,6 +26,7 @@ import Extensions.Fields
 import Extensions.Filter
 import Extensions.Frame
 import Extensions.Gap
+import Extensions.HelperMeasurement
 import Extensions.Laws
 import Extensions.Lift
 import Extensions.Mesh
@@ -40,6 +44,11 @@ import Extensions.Representatives
 import Extensions.Shorten
 import Extensions.SignTrace
 import Extensions.Six
+import Extensions.StarEntropy
+import Extensions.StarExamples
+import Extensions.StarFactor
+import Extensions.StarGraph
+import Extensions.StarMeasure
 import Extensions.Tree
 import Extensions.Twin
 import Extensions.TwoHelpers

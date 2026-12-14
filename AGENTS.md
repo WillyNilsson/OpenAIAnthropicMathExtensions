@@ -1,0 +1,45 @@
+# Research collaboration instructions
+
+This repository contains active research and previously published results. Read this file before changing it. Willy Nilsson directs and orchestrates the research; credit the AI systems that perform the mathematical and technical work. Follow the user's existing authorization. These instructions do not create an additional permission requirement for authorized, reversible work.
+
+## Start here
+
+1. Read [the portfolio](docs/PORTFOLIO.md), [the formalization queue](docs/FORMALIZATION.md), and the relevant entries in `research/registry.json`. Read the current manuscript and recent `reviews/<paper>.md`; a saved chat summary may describe an older version.
+2. Run `python3 tools/coordination.py preflight --fetch`. Inspect the current main commit, remote branches and active reservations. Use an isolated checkout or worktree. Record the exact base commit.
+3. Reserve a bounded task in `research/tasks/` with an owner, paper/claim IDs, paths, acceptance criteria and handoff. Use `python3 tools/coordination.py new-task --help`. Reservations are advisory coordination records, not an atomic lock across chats. Check recent remote work before starting and again before publishing.
+4. Use a branch named `<role>/YYYY-MM-DD-<topic>`, where role is `research`, `formalize`, `fix`, `supervisor` or `release`. Existing branches listed in `research/coordination.json` are grandfathered. Never rename another thread's branch.
+
+## Preserve concurrent and published work
+
+- Never force-push, delete existing branches, reset another thread's checkout, or merge into another thread's working branch. Do not write directly to `main` from an agent task. Submit a documented PR. Integrating a reviewed change into main requires the existing owner's authorized integration process.
+- Fetch before publishing. If a target ref changed, inspect the new commits and preserve their intent. Use an expected-head check for updates to your own remote branch; do not retry an obsolete write blindly.
+- Do not move or rename existing paper slugs, proof namespaces, published files or archives merely to tidy the tree. Extend existing work unless a distinct research question justifies a new paper.
+- Preserve the exact submitted source, manuscript bytes, version, commit and verification records. `research/publications.json` is append-only. Later observations belong in a new observation, not an edited historical edition.
+- Preserve `WillyNilsson/OpenAIAnthropicMathExtensions-Backup` and its three-hour archive schedule. Verify a recent completed backup before substantial restructuring. The local checks do not replace server-side branch protection or an independent restore test.
+- If a task overlaps active work, prepare a handoff or agree a disjoint scope. Shared registries and generated files should be integrated once after the source work is ready.
+
+## Names and sources of truth
+
+- Paper keys are the existing lowercase slugs in `research/registry.json`; stable IDs are in `research/catalog.json`. Keep `notes/<key>.tex`, `papers/<key>.*`, `reviews/<key>.md` and diagnostic names aligned.
+- New Lean modules use `Extensions/UpperCamelCase.lean` and the matching `Extensions.UpperCamelCase` namespace. Register every exported theorem by its fully qualified name. Do not use a bare name such as `mixture` as publication evidence.
+- Edit manuscripts in `notes/`. Generate `papers/` through the documented build. Do not hand-edit a generated proof appendix or a receipt to make a check pass.
+- `research/registry.json` is the source of claim status and dependencies. `research/catalog.json` records paper identity and the central claims. `research/formalization.json` records prioritized gaps. `research/tasks/` records work ownership. The generated dashboards must agree with these sources.
+
+## Mathematical and formalization standard
+
+- State the actual object, quantifiers, normalization, support assumptions, dimensions, allowed operations, approximation/error criterion and parameter regime. Check boundary cases before strengthening a claim.
+- A proof of an inequality about supplied numbers or matrices does not by itself prove a theorem about a physical protocol. Formalize the connection or label it as a remaining written step.
+- No `sorry`, `admit`, `sorryAx`, custom axioms, disabled proof checks, or fabricated audit logs. Preserve the pinned toolchain and dependencies. Dependency changes need their own explicit rationale and clean replay.
+- Standard-only axioms do not discharge hypotheses in a theorem type. Keep conditional assumptions visible. An imported bridge must be tied to its exact source/build; a successful unrelated build does not close it.
+- Increase meaningful end-to-end coverage. Prefer a central missing dependency or operational bridge over many easy supporting lemmas. Counts of declarations or claim groups are not percentages of mathematical completeness.
+- Before upgrading status, compile the actual statements, audit axioms, replay the combined project and compare the theorem types with the manuscript. A newly formalized component does not upgrade the whole paper.
+
+## Before a PR or scientific release
+
+Follow the [contribution checklist](CONTRIBUTING.md). Run `python3 tools/coordination.py check` and regenerate/check the dashboards. Run the existing tests, diagnostics and the relevant formal/release gates. Review the diff for accidental source, metadata or PDF changes.
+
+For a new paper, first add an admission record with the exact question, its relation to existing papers, closest primary sources, claimed novelty, falsification attempts and the intended main claim. Exploration may produce no paper. Do not create a new article merely to split off incremental lemmas.
+
+Distinguish written proof, finite computation, Lean component, full formal theorem, AI review and completed independent human expert review. Record unresolved objections prominently. Never turn an AI score, a venue label or a checker's acceptance of a smaller statement into a claim of independent scientific validation.
+
+Close a task only with a precise handoff: source changes, tested statements, exact evidence, remaining gaps and ownership. Record speculative ideas and failed approaches as research notes, without representing them as established findings.

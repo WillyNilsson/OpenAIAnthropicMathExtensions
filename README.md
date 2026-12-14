@@ -4,25 +4,55 @@
 
 Independent research directed by Willy Nilsson, with mathematical development, formalization, implementation and drafting by ChatGPT/Codex. This project is unaffiliated with the named labs and researchers. Our aim is to take a precise mathematical result, ask what it implies in another setting and build reusable proofs and tests. The papers credit the specific sources used. No priority claim or independent human review is implied.
 
+## Start here
+
+| Purpose | Current source of truth |
+|---|---|
+| Find a paper and its central claims | [Portfolio and stable paper IDs](docs/PORTFOLIO.md) |
+| Choose a valuable missing proof | [Prioritized formalization queue and remaining claims](docs/FORMALIZATION.md) |
+| Start work without colliding with another thread | [Agent instructions](AGENTS.md), [contribution checklist](CONTRIBUTING.md) and [task reservations](research/tasks) |
+| Check what Lean actually proves | [Compiled theorem types and axiom scope](docs/theorems.md) |
+| Identify a previously submitted edition | [Immutable publication ledger](research/publications.json) and [release checklist](docs/RELEASE_CHECKLIST.md) |
+| Inspect criticisms and current corrections | [Supervisor findings](supervision/2026-12-14/OVERVIEW.md) and [editorial changes](supervision/2026-12-14/omega/EDITORIAL_REVIEW.md) |
+
+The manuscripts below are working research editions. A newer working proof or PDF does not retroactively change the source submitted to a venue. Claim groups labelled `lean`, `partial`, `written` and `conditional` remain separate, and their counts are not percentages of a paper's mathematical completeness.
+
+Before a new task, run `python3 tools/coordination.py preflight --fetch`. Before a PR, run `python3 tools/coordination.py check --base <full-base-commit>` and `python3 tools/coordination.py dashboard --check`, followed by the relevant proof and release gates below. The base comparison checks publication history; a plain `check` checks the current snapshot only. Reservations are advisory records; inspect current remote work before taking over a topic.
+
 ## Current research
+
+### What a purifying helper can do
+
+[**Graph entropy and entanglement of assistance**](papers/graph.pdf) gives a formula for the largest average entanglement obtainable from a classical joint distribution held in a pure quantum state with a helper. Regard each occupied cell as an edge between its row and column. Distribute a total budget of one among the rows and columns. A cell of combined price `x` costs `−log₂(x)` bits. The smallest mean cost is the entropy of the graph connecting **disjoint** edges.
+
+Two numerical predictions in [DiVincenzo et al. (1998), Eq. 20 and Appendix A](https://arxiv.org/pdf/quant-ph/9803033#page=6) follow from the formula. For their uniform three-cell example the one-copy answer is **2/3 of a bit**. The two-copy optimum with one helper is **1.5506102952… bits**. The proof gives the upper bound as well as an optimal ensemble. The [Lean theorem](docs/theorems.md#claim-star-values) checks the symbolic entropy in [their Eq. 29](https://arxiv.org/pdf/quant-ph/9803033#page=10) against the optimum. The transcription was checked by reading the original. We make no priority claim.
+
+- [Formal graph entropy equality](Extensions/StarGraph.lean) and [the price formula](Extensions/StarFactor.lean) for a probability table on any finite nonempty square, with [the domain of finite complex ensembles](Extensions/StarMeasure.lean) and [the two earlier examples](Extensions/StarExamples.lean). The formal expressions use natural logarithms. Divide by the natural logarithm of two for bits.
+- [Concrete helper instruments](Extensions/HelperMeasurement.lean) realize these finite ensembles on the canonical purification, including zero-support outcomes, Born probabilities and the density update with an arbitrary finite ancillary register. The physical score equals the graph entropy for supplied Schmidt data. General Schmidt existence, arbitrary-purification equivalence, higher-rank refinement and asymptotic protocols remain separate obligations; see the [scope correspondence](docs/formalization/HelperMeasurement.md).
+- [Price bounds](diagnostics/graph.py) for numerical work. For a table of nonnegative weights, `solve(table)` returns rational lower and upper bounds in bits. The interval stays valid without assuming convergence of the optimizer.
+- The operational proofs show how the answer changes as each helper gains access to a larger block. One separate helper per copy gives the same rate as the single-copy formula even with adaptive LOCC. Grouping all copies at one helper gives the minimum terminal entropy.
+
+### Identical marginals, different rates
+
+In Section 6 the same three individual density matrices occur in three experiments. Every bipartition has the same spectrum. At three requested Bell pairs per copy, the following are the optimal values when a single helper holds all n copies. The last column changes the setup to **one separate helper per copy** and gives the reliable rate in bits per copy.
+
+| Rows with two heavy neighbors | Exact success on n copies | Squared fidelity on one copy | Limiting squared fidelity | Separate-helper rate |
+|:--|:--|--:|--:|--:|
+| 0 | Tends to 1/2 | 93.3013% | 1/2 | 2.79248 |
+| 2 | 2⁻ⁿ | 85.0689% | 4/9 | 2.65564 |
+| 4 | Always zero | 72.8553% | 1/4 | 2.50000 |
+
+The [finite checks](diagnostics/graph.py) include a sparse flow solver through four copies and rational bounds of width 10⁻¹¹ on the single-copy fidelities. [Lean checks the flow separation](Extensions/EdgeLaw.lean) at all positive lengths. A further family has an unbounded additive gap in the reliable rates as the alphabet grows. Its all-cut spectra still agree. These operational statements have written proofs.
+
+### General pure states
 
 [How reliably can helpers distill Bell pairs?](papers/assistance.pdf) The direct error rate for a general pure input with several separate helpers was left as a difficulty in [Vrana’s discussion](https://arxiv.org/pdf/2507.13778#page=29). Our proposed solution keeps each physical measurement local and uses a different hypothetical truncation for each cut. At the entropy threshold, even cuts whose operators fail to commute enter a joint Gaussian limit. For two W states with separate helpers the predicted limit is **8.04%**, compared with **50%** from each individual cut. The [exact counts](diagnostics/assistance.py) check the corresponding fluctuation events. The [operator tests](tools/test_assistance.py) are optional and use NumPy. Lean checks the [matrix concentration argument](Extensions/SignTrace.lean) and [one-helper spectral tail estimate](Extensions/CutStep.lean). The operational results have written proofs.
 
-The helpers can use one sequence of simultaneous local basis measurements for the entire second-order profile. Above capacity, a decomposition by locally observed sectors gives both the exact-success and fidelity exponents for networks of independent pure pairs and triples, with a qualification at the largest rank. At the maximum nominal rate for two W states the fidelity exponent is about **0.13334**, while the exponent for exact success is about **1.16993**. A separate four-party example has a parity effect. For the target in Section 11, positive success occurs precisely at even block lengths from 188 onward.
+The helpers can use one sequence of simultaneous local basis measurements for the entire second-order profile. Above capacity, a decomposition by locally observed sectors gives both the exact-success and fidelity exponents for networks of independent pure pairs and triples, with a qualification at the largest rank. At the maximum nominal rate for two W states the fidelity exponent is about **0.13334**, while the exponent for exact success is about **1.16993**. A separate four-party example has a parity effect. For the target in Section 10, positive success occurs precisely at even block lengths from 188 onward.
 
 The [many-group theorem](notes/assistance.tex) lets the number of copies per group and the number of separate helper groups diverge at arbitrary relative speeds. Alice and Bob can each act jointly across all groups. For one W path per helper, targeting the entropy rate gives a single-cut limit of one half. With m separate helpers the mth root of optimal success tends to **0.59650807028…**. The exponent is derived analytically. The numerical interval is checked by rational arithmetic.
 
-### Three identical sets of local observations
-
-Section 3 of [the many-helper paper](papers/assistance.pdf) gives three pure states. Alice, Bob and the helper have exactly the same individual density matrices in the three experiments, and **every bipartition has the same spectrum**. Yet at the full target of three Bell pairs per copy, what the parties can accomplish together differs.
-
-| Rows with two heavy neighbors | Exact success on n copies | Squared fidelity on one copy | Limiting squared fidelity |
-|:--|:--|--:|--:|
-| 0 | Tends to 1/2 | 93.3013% | 1/2 |
-| 2 | 2⁻ⁿ | 85.0689% | 4/9 |
-| 4 | Always zero | 72.8553% | 1/4 |
-
-The two finite optimizations work for any joint probability table with one helper holding a purification. The [exact checks](diagnostics/assistance.py) include a sparse flow solver through four copies and rational bounds of width 10⁻¹¹ on the single-copy fidelities. Section 13 identifies a distribution that the spectra miss when exactly one minimizing cut is flat. Varying the target dimension recovers this distribution, which also determines the fidelity cost per group.
+Section 12 determines what information is missing at a discontinuity with exactly one flat minimizing cut. The optimal fidelity curve recovers a conditional probability distribution. In an example of flat dimension three, rounding the demand to a whole number of Bell pairs makes the limiting fidelity oscillate across an interval.
 
 ### Joint processing and conference keys
 
@@ -74,12 +104,15 @@ The [article files](papers/README.md) include complete TeX, PDFs, BibTeX, propos
 | 10 · [Simultaneous tensor cuts through logarithmic order](papers/coherent.pdf) | How much can the common error across every cut save? | [TeX](notes/coherent.tex) · [Lean](Extensions/Windows.lean) · [Checks](diagnostics/coherent.py) |
 | 11 · [When Bell pairs beat private bits](papers/advantage.pdf) | Can joint measurements make a longer conference key with trusted helpers? | [TeX](notes/advantage.tex) · [Lean](Extensions/Advantage.lean) · [Checks](diagnostics/advantage.py) |
 | 12 · [Reliability of entanglement distillation with many helpers](papers/assistance.pdf) | How do tied minimum cuts change the probability of getting Bell pairs? | [TeX](notes/assistance.tex) · [Lean](Extensions/Assistance.lean) · [Checks](diagnostics/assistance.py) |
+| 13 · [Graph entropy and entanglement of assistance](papers/graph.pdf) | Can a classical graph formula determine an optimum over all pure-state ensembles? | [TeX](notes/graph.tex) · [Lean](Extensions/StarGraph.lean) · [Checks](diagnostics/graph.py) |
 
 **When arithmetic corrections help.** In [the matrix paper](notes/rectangles.tex), the integral optimum is restored once the modulus reaches a sharp cutoff depending only on the rank budget and denominator. [The tensor companion](notes/coherent.tex) uses one common loss across cuts to derive a logarithmic cost correction. Its four-site example fails commutation at every root. The full spectral and asymptotic arguments are written proofs.
 
-**An irrational output at a rational channel.** A question from [Fable’s reading](reviews/laws.md) led to a [nine-input example](Extensions/Fields.lean) with capacity log₂ 3 and a unique optimum. The [general construction](notes/fields.tex) prescribes the capacity, number field and individual optimal output entries. The small example has a full Lean proof. The general construction is a written argument. See the [reading record](reviews/fields.md) for attribution.
+**An irrational output at a rational channel.** A question from [Fable’s reading](reviews/laws.md) led to a [nine-input example](Extensions/Fields.lean) with capacity log₂ 3 and a unique optimum. The [general construction](notes/fields.tex) prescribes the capacity, number field and individual optimal output entries. The small example has a full Lean proof. [CapacityZero](Extensions/CapacityZero.lean) additionally proves general finite-channel capacity attainment, uniqueness of the output at capacity, and the zero-capacity rational-output and zero-variance endpoint. The positive-capacity field construction is a written argument. See the [reading record](reviews/fields.md) for attribution and the [formal correspondence](docs/formalization/CapacityZero.md) for exact scope.
 
 **Prescribing a variance interval.** [The eighth note](notes/laws.tex) has a [two-way Lean classification](Extensions/Endpoints.lean), including strictly positive rational channels. It estimates the number of letters needed for a family of wide variance intervals. [The article on matrices](notes/rectangles.tex) characterizes the limiting approximation sets for arbitrary real targets using the Hecke equidistribution theorem. Both size estimates and the matrix limit are written arguments.
+
+[ChannelOptimality](Extensions/ChannelOptimality.lean) proves the actual row-divergence certificate and complete optimizer characterization at a positive output. For strictly positive finite channels it derives attainment and positivity, so this analytic foundation is established end to end. The general zero-transition boundary and full rational likelihood-polytope converse remain separate obligations; see the [scope correspondence](docs/formalization/ChannelOptimality.md).
 
 **The integral matrix theorem.** For a zero-one matrix made of rectangles disjoint in both rows and columns, adding unrestricted multiples of an integer modulus does not improve the optimal squared error of a rank-constrained integer approximation. Lean checks the optimum for every largest-area selection, including ties and arbitrary input order, and the same Hamming formula over any field. See [the precise Lean statement](docs/theorems.md#claim-top). This extends a matrix question in OpenAI’s [Arithmetic tensor geometry](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L518). The denominator bound and the joint limit are partly formalized. The written part gives an exact [Smith normal form test](docs/theorems.md#claim-smith-lift) for a low-rank lift and finds the sharp modulus threshold at corank one.
 
