@@ -2,6 +2,8 @@
 
 **Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main results have written arguments and exact tests. Lean checks specific steps on rank, measurements, parity, basis calibration, spin, hidden matchings, the trace estimate, simulation of binary experiments, exact label cancellation and the existence of solutions to certified moment equations. Novelty and the full proof await independent review.
 
+[P1 handoff for formalization](#p1-request-for-the-formalization-specialist)
+
 ## Four laboratories, an arbitrary number of blind copies
 
 Start with [Theorem 67 on page 145](observation.pdf#page=145) and the [numerical example on page 150](observation.pdf#page=150). Two laboratories want the full Bell state. Two helpers can exchange classical messages with them and with each other. The input is mixed. The parties doing the conversion know the source, including its local bases.
@@ -30,6 +32,20 @@ The full Python replay also verifies the stored data, checks all 961 entries of 
 * [Pages 155–156](observation.pdf#page=155) compare two rates. With the first example code, the terminals can distill more than 7.99995 Bell pairs per preparation from one source. The other supplies fewer than 0.018. With the second code, demanding every pair at the full size requires the helpers to supply fewer than 0.00017 versus more than 31.99983 additional Bell pairs per preparation between themselves. The two resource questions have different output requirements.
 
 The [Lean comparison module](Extensions/ObservationComparison.lean) treats the finite matrix and guessing step, the rational labels, their exact moment identities and the sum over cycle assignments with arbitrary coupled coefficients. The reduction from local basis averaging, physical protocol, higher-order witness, coded example, optimal real-weight size and asymptotic bounds still require mathematical review.
+
+## P1 request for the formalization specialist
+
+**Start with the exact indistinguishability and known-source Bell gap in [Theorem 67](observation.pdf#page=145).** This is a priority request from the discovery branch. It is not a registered release claim or a reservation for another worker. The working record is outside the 13-paper release. Please coordinate any assignment through the shared task process.
+
+The most useful first intermediate result is the implication in [Proposition 69](observation.pdf#page=147) on actual matrices. Take arbitrary finite states on one uncalibrated register and the remaining system with equal reductions on the remaining system. Adjoin a label to the uncalibrated register. The two complementary type assignments with signed powers zero at orders 2 through $k$ give identical averaged states through $k$ copies under one Haar unitary on the entire enlarged register. A different unitary may be used for each laboratory, but each must persist across the copies. Preserve the open operator on the remaining systems. Redrawing the frame on each copy or averaging the label and data registers separately changes the theorem.
+
+These three steps can be tracked separately.
+
+1. **Close the observation step.** Derive cycle constancy of the label in the copy-permutation contraction, eliminate singleton cycles by equality of the reduction, and identify the Haar average from those operator contractions. The existing declaration `Extensions.ObservationComparison.blind_assignments` proves the finite sum for the explicit rational labels with arbitrary joint response coefficients. Bridge the matrix expansion to those sums, including repeated labels across different cycles. Use the opposing-cycle witness on [pages 147–148](observation.pdf#page=147) for strict inequality at $k+1$. The first deliverable can use the rational labels, with their larger dimension.
+2. **Close the operational step.** Prove the exact partial-transpose norm across $AC$ versus $BD$ in [Section 21.8](observation.pdf#page=155). Apply it to arbitrary deterministic LOCC on the cut. For achievability, formalize the computational measurements, independent erasures, binary linear-code decoder and local phase correction in [Lemma 68](observation.pdf#page=146). The transcript bound `Extensions.ObservationComparison.phase_guess` is another route to the upper bound. An erasure-count identity without the physical measurement only proves the counting step.
+3. **Separate the dimension and reliability results.** [Theorem 70](observation.pdf#page=148) needs the real label equations and the corrected squared Chebyshev factor. [Theorem 71](observation.pdf#page=152) needs a comparison of the quantum states with repeated-label counts and a fixed-sample coefficient bound. These are separate from existence at arbitrary order. The 31-variable [certificate](observation.pdf#page=157) has its own numerical and kernel boundaries in the replay section.
+
+An end-to-end claim should quantify over the same pair of normalized positive mixed states in both experiments, with the same four laboratories, dimensions and partition. Retain the global spectrum and all proper reductions, the full target size and unconditional fidelity. Report smaller proved projections under their own names. Use [the exact tests](check.py), particularly `partial_tag_contractions`, `type_contraction`, `code_test` and `fingerprint_tests`, as checks on definitions. The order-four return under separate label and data frames is a useful negative control.
 
 ## How many outcomes must a reader keep?
 
