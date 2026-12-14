@@ -37,3 +37,7 @@ class AssistanceTests(unittest.TestCase):
         self.assertEqual(row["minimum_positive"],"3/16")
         self.assertEqual(row["forms"],2**10)
         self.assertLess(Q(1,128),Q(1,108))
+
+    def test_all_three_helper_lattices(self):
+        self.assertEqual(a.lattice_flags(),{"closed_families":73,"covariances":916})
+        self.assertEqual(a.affine_ideals(),7**3)

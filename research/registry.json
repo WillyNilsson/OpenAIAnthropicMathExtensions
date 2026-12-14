@@ -473,7 +473,7 @@
       "issue": 12,
       "title": "Reliability of entanglement distillation with many helpers",
       "short": "Entanglement distillation with many helpers",
-      "subtitle": "Error exponents and the joint fluctuations of minimum cuts",
+      "subtitle": "Error exponents, quantum cuts and the possible shapes of a transition",
       "area": "Quantum information",
       "checks": [
         "assistance"
@@ -503,7 +503,10 @@
         "assist-collection",
         "assist-parallel",
         "assist-flat",
-        "assist-curve"
+        "assist-curve",
+        "quantile",
+        "cut-inverse",
+        "shape"
       ],
       "astra_contribution": "proposed the sign frame, covariance identity, two-W exponent, opposite-fluctuation and four-site tests, odd endpoint argument, flagged example, two-sided compression test and nonbinary rounding example. Codex derived the direct law, ordered limits, common bases, general targets, sector and network formulas, parity, group and endpoint laws, recovery curve and formal proofs.",
       "astra_reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
@@ -517,7 +520,7 @@
           "entanglement distillation",
           "second-order asymptotics"
         ],
-        "plain_summary": "Two parties want Bell pairs from a known pure state shared with separate helpers. We derive how fast failure can vanish. With two W paths the limiting success probability at the entropy point is about 8 percent even though each cut allows 50 percent. At a boundary, identical spectra on all separating cuts can give three different fidelities. We show how varying the target recovers the missing distribution. Lean checks the matrix bound and the change in spectral tails at one helper. The operational results have written proofs."
+        "plain_summary": "Two parties want Bell pairs from a known pure state shared with helpers. With two independent W states the success probability at the entropy point tends to about 8 percent even though every individual cut allows 50 percent. We also ask which transition curves one can build. We characterize their weak closure, give a physical construction of every nonsingular covariance on a chain of cuts, and find an arithmetic obstruction at rank one. The finite matrix bounds and the scalar shape criterion are checked in Lean. The Gaussian limits and quantum constructions have written proofs."
       },
       "reviewed_commit": "eb1facf817a080494f8f3664497a9b78714f9cf0",
       "claude_contribution": "suggested the finite converse refinement, single-cut relaxation, sign and detached-helper checks, rational parity bound, parallel W rank example, fixed-group Chernoff calculation, mean offset, prefactor and nested-range simplification. Focused readings checked the endpoint argument under the earlier lemmas and clarified rank control."
@@ -2711,6 +2714,40 @@
       "uses": [
         "star-feedback",
         "spin-flip"
+      ]
+    },
+    "quantile": {
+      "title": "The scalar shape criterion",
+      "kind": "lean",
+      "scope": "For a real function the three conditions are equivalent to approximation on compact intervals by finitely many global affine minorants with nonnegative slopes and intercepts. Also checked are the ray-limit implication, pointwise closure, the excluded example and uniqueness of the signed tilt.",
+      "formal": [
+        "Extensions.Quantile.supporting",
+        "Extensions.Quantile.approx",
+        "Extensions.Quantile.compare",
+        "Extensions.Quantile.of_approx",
+        "Extensions.Quantile.excluded",
+        "Extensions.Quantile.shape_of_ray_limits",
+        "Extensions.Quantile.pointwise_limit",
+        "Extensions.Quantile.tilt_unique",
+        "Extensions.Quantile.shape_iff_finite"
+      ]
+    },
+    "cut-inverse": {
+      "title": "Realization of positive definite cut covariance data",
+      "kind": "written",
+      "scope": "For any prescribed nonempty lattice of separating cuts every real positive definite covariance on the base and increments is attained. The full positive semidefinite cone is the closure. A two-cut arithmetic obstruction is classified.",
+      "uses": [
+        "assist-joint"
+      ]
+    },
+    "shape": {
+      "title": "Which Gaussian transition laws are possible",
+      "kind": "written",
+      "scope": "A law occurs in the weak closure precisely when its normal quantile is nondecreasing, convex and subhomogeneous for factors at least one. We also bound the number of helpers needed to approximate a constant and give the sharp infimum when all cuts are active. Fixed-source asymptotics precede variation of the source.",
+      "uses": [
+        "assist-window",
+        "cut-inverse",
+        "quantile"
       ]
     }
   }

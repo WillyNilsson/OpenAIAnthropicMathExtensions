@@ -38,6 +38,7 @@ import Extensions.Partition
 import Extensions.Potential
 import Extensions.Prescribe
 import Extensions.Pruning
+import Extensions.Quantile
 import Extensions.Qubit
 import Extensions.Rectangle
 import Extensions.RefinedAlphabet

@@ -44,6 +44,14 @@ In Section 6 the same three individual density matrices occur in three experimen
 
 The [finite checks](diagnostics/graph.py) include a sparse flow solver through four copies and rational bounds of width 10⁻¹¹ on the single-copy fidelities. [Lean checks the flow separation](Extensions/EdgeLaw.lean) at all positive lengths. A further family has an unbounded additive gap in the reliable rates as the alphabet grows. Its all-cut spectra still agree. These operational statements have written proofs.
 
+### Which success curves can a quantum network produce?
+
+The last theoretical section of [Reliability of entanglement distillation with many helpers](papers/assistance.pdf) works backwards from the shape of the curve. Ask how many bits below the leading rate to target, in units of √n, to hit a given probability of success. Label that probability by the standard normal percentile Φ(t), and write Q(t) for the corresponding quantile of the shortfall.
+
+The proposed characterization in weak closure is that Q is nondecreasing and convex, with **Q(λt) ≤ λQ(t)** for all λ ≥ 1. For example, max(0, t + 1) is approximable and max(0, t − 1) is excluded. We take the limit in block length separately for each network before allowing the network to change. The theorem describes the curve at continuity points. Atoms need additional analysis.
+
+The construction realizes any positive definite covariance on a chain of m minimizing cuts with m − 1 helpers. Even for a single helper, however, some rank-one boundary data can only be approximated. The [Lean module](Extensions/Quantile.lean) checks the scalar shape criterion, pointwise closure and an arithmetic uniqueness step. The Gaussian and physical arguments are written proofs. The [finite diagnostics](diagnostics/assistance.py) exhaust all 73 nonempty closed cut families on three helpers.
+
 ### General pure states
 
 [How reliably can helpers distill Bell pairs?](papers/assistance.pdf) The direct error rate for a general pure input with several separate helpers was left as a difficulty in [Vrana’s discussion](https://arxiv.org/pdf/2507.13778#page=29). Our proposed solution keeps each physical measurement local and uses a different hypothetical truncation for each cut. At the entropy threshold, even cuts whose operators fail to commute enter a joint Gaussian limit. For two W states with separate helpers the predicted limit is **8.04%**, compared with **50%** from each individual cut. The [exact counts](diagnostics/assistance.py) check the corresponding fluctuation events. The [operator tests](tools/test_assistance.py) are optional and use NumPy. Lean checks the [matrix concentration argument](Extensions/SignTrace.lean) and [one-helper spectral tail estimate](Extensions/CutStep.lean). The operational results have written proofs.
