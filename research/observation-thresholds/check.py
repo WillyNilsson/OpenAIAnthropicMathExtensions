@@ -1892,6 +1892,319 @@ def column_checks():
     contents_and_hooks.cache_clear()
 
 
+def loop_edges(n, mask, phases):
+    """Integer phases in quarter turns. Missing edges have entry None."""
+    z = [[None]*n for _ in range(n)]
+    for i in range(n):
+        z[i][i] = 0
+    for bit,(i,j) in enumerate(combinations(range(n),2)):
+        if mask>>bit&1:
+            z[i][j] = phases[bit]%4
+            z[j][i] = -phases[bit]%4
+    return z
+
+
+def cycle_terms(z,sizes):
+    """Coefficients of I by length, ignoring all words and permutations of copies."""
+    terms = Counter()
+    for length in range(3,len(z)+1):
+        for c in permutations(range(len(z)),length):
+            if c[0]!=min(c) or c[1]>c[-1]:
+                continue
+            entries = [z[i][j] for i,j in zip(c,c[1:]+c[:1])]
+            if None not in entries and sum(entries)%2:
+                terms[length] += 2*prod(sizes[i] for i in c)
+    return terms
+
+
+def word_entry(z,x,y):
+    degree = phase = 0
+    for i,j in zip(x,y):
+        if i!=j:
+            if z[i][j] is None:
+                return None,0
+            degree += 1
+            phase -= z[i][j]  # conjugate Gram matrix
+    return degree,phase%4
+
+
+def simple_move(x,y):
+    changed = [(a,b) for a,b in zip(x,y) if a!=b]
+    successor = dict(changed)
+    if not changed or len(successor)!=len(changed):
+        return False
+    start = v = changed[0][0]
+    k = 0
+    while k<len(changed):
+        k += 1
+        v = successor[v]
+        if v==start:
+            return k==len(changed)
+    return False
+
+
+def rational_inverse(a):
+    n = len(a)
+    out = [list(row)+[Q(i==j) for j in range(n)] for i,row in enumerate(a)]
+    for j in range(n):
+        den = out[j][j]
+        check(den>0)
+        out[j] = [x/den for x in out[j]]
+        for k,r in enumerate(out):
+            if k!=j and r[j]:
+                c = r[j]
+                out[k] = [x-c*y for x,y in zip(r,out[j])]
+    check(all(out[i][j]==(i==j) for i in range(n) for j in range(n)))
+    return [r[n:] for r in out]
+
+
+def cycle_moments(z,words,q,terms):
+    """A is real symmetric and E is i times a real skew matrix."""
+    n = len(words)
+    vals = [[word_entry(z,x,y) for y in words] for x in words]
+    a = [[Q((1,0,-1,0)[p],q**k) if k is not None else Q(0)
+          for k,p in row] for row in vals]
+    b = [[Q((0,1,0,-1)[p],q**k) if k is not None else Q(0)
+          for k,p in row] for row in vals]
+    check(all(a[i][j]==a[j][i] and b[i][j]==-b[j][i] for i in range(n) for j in range(n)))
+    def mm(x,y):
+        cols = list(zip(*y))
+        return [[sum(u*v for u,v in zip(row,col) if u and v) for col in cols] for row in x]
+    def trace(x):
+        return sum(row[i] for i,row in enumerate(x))/n
+    def inner(x,y):
+        return sum(u*v for r,s in zip(x,y) for u,v in zip(r,s) if u and v)/n
+    e2 = mm(b,list(zip(*b)))
+    j = sum(Q(x,q**(2*k)) for k,x in terms.items())
+    t = trace(e2)
+    ae2 = inner(a,e2)
+    ae4 = inner(a,mm(e2,e2))
+    rev = inner(rational_inverse(a),e2)
+    check(j>0 and t>=j and ae2>0 and rev*ae2>=t*t)
+    check(rev-2*t+ae2>=0 and ae4>=ae2**2)
+    check(max(abs(t-j),abs(ae2-j),abs(rev-j))<=100*j/q**2)
+    return mm(a,b)!=mm(b,a)
+
+
+def cycle_checks():
+    cases = transitions = blind = higher = matrices = noncommute = 0
+    for n in (3,4,5):
+        edge_count = n*(n-1)//2
+        for mask in range(1<<edge_count):
+            for option in (0,1):
+                phases = [(j*j+option*j+1+mask//(j+1))%4 for j in range(edge_count)]
+                z = loop_edges(n,mask,phases)
+                sizes = (1,)*n if not option else (2,)+(1,)*(n-1)
+                x = tuple(i for i,t in enumerate(sizes) for _ in range(t))
+                got = Counter()
+                extra = Counter()
+                for y in sorted_words(sizes):
+                    k,p = word_entry(z,x,y)
+                    if p%2:
+                        (got if simple_move(x,y) else extra)[k] += 1
+                    transitions += 1
+                want = cycle_terms(z,sizes)
+                check(got==want and (not extra or (want and min(extra)>=min(want)+2)))
+                cases += 1
+                blind += not want
+                higher += bool(extra)
+    for n in (3,4):
+        k = n*(n-1)//2
+        for sizes in (((1,1,1),(2,1,1),(2,2,1)) if n==3 else ((1,1,1,1),)):
+            for mask,phases in [((1<<k)-1,[1]*k),((1<<k)-1,[1]+[0]*(k-1)),
+                                (sum(1<<i for i,(l,r) in enumerate(combinations(range(n),2))
+                                     if r==l+1 or (l,r)==(0,n-1)),[1]+[0]*(k-1))]:
+                z = loop_edges(n,mask,phases)
+                terms = cycle_terms(z,sizes)
+                for q in (10,31):
+                    noncommute += cycle_moments(z,sorted_words(sizes),q,terms)
+                    matrices += 1
+    check(noncommute and blind and higher)
+    print(f"Cycle weights: {cases} graphs and phases, {transitions} word transitions, {blind} blind, {higher} with higher terms.")
+    print(f"Cycle matrices: {matrices} exact score comparisons, {noncommute} noncommuting.")
+
+
+@cache
+def sorted_words(sizes):
+    counts = tuple(i for i,m in enumerate(sizes) for _ in range(m))
+    return sorted(set(permutations(counts)))
+
+
+def swap_graph_checks():
+    tested = outcomes = 0
+    for g in range(3,8):
+        total = count = 0
+        for xs in product((0,1),repeat=g):
+            # Real Pauli matrices have entries W[a,b]=(-1)^(z*a) if b=a XOR x.
+            rows = []
+            for a in product((0,1),repeat=g):
+                b = tuple(i^x for i,x in zip(a,xs))
+                if all(b[i-1]^xs[i]==a[(i+1)%g] for i in range(g)):
+                    rows.append(tuple(a[i]^b[i-1] for i in range(g)))
+            for zs in product((0,1),repeat=g):
+                value = sum((-1)**sum(x*z for x,z in zip(row,zs)) for row in rows)
+                if g%2:
+                    check(abs(value)==2)
+                total += abs(value)
+                count += 1
+        check(Q(total,count*2**g)==Q(1,2**(g-g%2)))
+        outcomes += count
+        tested += 1
+    subspaces = 0
+    for d in range(2,12):
+        for r in range(1,d+1):
+            weights = Counter()
+            value = 0
+            for sub in combinations(range(d),r):
+                weights.update(sub)
+                value += len(sub)**2
+                subspaces += 1
+            normal = comb(d-1,r-1)
+            check(all(weights[i]==normal for i in range(d)))
+            check(Q(value,normal*d*d)==Q(r,d))
+    print(f"Swap networks: {tested} rings, {outcomes} Pauli outcomes and {subspaces} subspace choices.")
+
+
+def combined_checks():
+    """AB, record holder, and two helpers. Keep both terminals as separate indices."""
+    count = marginals = 0
+    for r in (2,3,4):
+        L = 4*r*r
+        def entry(flags,a,b):
+            return flags[0]*r+a,flags[1]*r+b
+
+        def state(swapped,delta):
+            z = Counter()
+            for flags in product((0,1), repeat=2):
+                for i,j in product(range(r),repeat=2):
+                    for k,u in product((0,1),repeat=2):
+                        v = (u,u,k)+entry(flags,i,j)
+                        w = (1-u,1-u,k)+entry(flags,j,i) if swapped else (1-u,1-u,k)+entry(flags,i,j)
+                        z[v,v] += 1
+                        z[v,w] += (-1)**(sum(flags)+k)*delta
+            return z
+
+        def reduced(z,j):
+            out = Counter()
+            for (v,w),x in z.items():
+                if v[j]==w[j]:
+                    out[v[:j]+v[j+1:],w[:j]+w[j+1:]] += x
+            return out
+
+        for delta in (Q(0),Q(1,4),Q(1,2),Q(1)):
+            a,b = state(False,delta),state(True,delta)
+            check((a==b)==(not delta))
+            for z in (a,b):
+                # Before division by 4L, every active row lies in a disjoint
+                # 2-by-2 block with diagonal 1 and off-diagonal +/- delta.
+                check(sum(x for (v,w),x in z.items() if v==w)==4*L)
+                check(len(z)==8*L)
+                for (v,w),x in z.items():
+                    check(z[w,v]==x and z[v,v]==1 and (v==w or abs(x)==delta))
+                check(Counter(v for v,w in z)==Counter({v:2 for v,w in z if v==w}))
+            for j in range(5):
+                check(reduced(a,j)==reduced(b,j))
+                marginals += 1
+            count += 1
+    print(f"Phase records: {count} matched block spectra and {marginals} exact four-laboratory reductions.")
+
+
+def heap_series(vertices,edges,depth):
+    """Enumerate the lexicographically least word in each commutation class."""
+    count = [Counter() for _ in range(depth+1)]
+    full = [0]*(depth+1)
+    idx = tuple(range(vertices))
+    n = len(edges)
+    all_edges = (1<<n)-1
+    disjoint = [sum(1<<j for j,f in enumerate(edges) if set(t).isdisjoint(f)) for t in edges]
+    def visit(perm,forbidden,support,k):
+        count[k][perm] += 1
+        if perm==idx and support==all_edges:
+            full[k] += 1
+        if k==depth:
+            return
+        for l,(i,j) in enumerate(edges):
+            if (forbidden>>l)&1:
+                continue
+            p = list(perm)
+            p[i],p[j] = p[j],p[i]
+            bad = disjoint[l] & (forbidden | ((1<<l)-1))
+            visit(tuple(p),bad,support|(1<<l),k+1)
+    visit(idx,0,0,0)
+    return count,full
+
+
+def ring_checks():
+    depth = 8
+    unit = [1]+[0]*depth
+    zero = [0]*(depth+1)
+    b = [unit]
+    for k in range(1,8):
+        if 2*k>depth:
+            b.append(zero)
+            continue
+        _,full = heap_series(k+1,[(i,i+1) for i in range(k)],depth)
+        check(not any(full[:2*k]))
+        b.append(full)
+    check(b[1]==[0,0,1,0,1,0,1,0,1] and b[2][4]==4)
+    gamma = [zero]
+    for g in range(1,8):
+        values = [g*t for t in b[g-1]]
+        for k in range(1,g):
+            for i,x in enumerate(b[k-1]):
+                for j,y in enumerate(gamma[g-k][:depth+1-i]):
+                    values[i+j] += x*y
+        gamma.append(values)
+    classes = tests = exact = 0
+    for g in range(3,8):
+        edges = [(i,(i+1)%g) for i in range(g)]
+        count,full = heap_series(g,edges,depth)
+        identity = tuple(range(g))
+        shift2 = tuple((i+2)%g for i in identity)
+        matchings = []
+        for mask in range(1<<g):
+            if any((mask>>i)&(mask>>j)&1 for i,j in edges):
+                continue
+            p = list(identity)
+            for i,j in edges:
+                if mask>>i&1:
+                    p[i],p[j] = p[j],p[i]
+            matchings.append((mask.bit_count(),tuple(p)))
+        for k,row in enumerate(count):
+            classes += sum(row.values())
+            # Full group-algebra product, with the sign factored by degree.
+            terms = Counter(row)
+            for length,t in matchings:
+                if 0<length<=k:
+                    sign = (-1)**length
+                    for p,v in count[k-length].items():
+                        terms[tuple(p[j] for j in t)] += sign*v
+            check(terms==(Counter() if k else Counter({identity:1})))
+            check(row[identity]-full[k]==gamma[g][k])
+            if g==3:
+                check(row[identity]-row[shift2]==(k==0))
+            if g>=4 and k==4:
+                check(row[identity]==g*(g+7)//2)
+            tests += 1
+        if g in (3,4):
+            words = sorted_words((1,)*g)
+            pos = {w:i for i,w in enumerate(words)}
+            for q in (Q(1,16),Q(1,100)):
+                a = [[Q(0)]*len(words) for _ in words]
+                for i,w in enumerate(words):
+                    for length,t in matchings:
+                        a[i][pos[tuple(t[x] for x in w)]] += q**length
+                inv = rational_inverse(a)
+                gain = inv[0][0]-inv[0][pos[shift2]]
+                check((gain==1 if g==3 else gain>1))
+                for i,w in enumerate(words):
+                    rot = pos[tuple((x+1)%g for x in w)]
+                    check(all(a[i][j]==a[rot][pos[tuple((x+1)%g for x in v)]] for j,v in enumerate(words)))
+                    check(inv[i][i]-inv[i][pos[tuple((x+2)%g for x in w)]]==gain)
+                exact += 1
+    print(f"Long circles: {classes} commutation classes, {tests} group-algebra and renewal identities, {exact} rational inversions.")
+
+
 def budget_checks():
     """Compare every split with dynamic programming for Theorem 46."""
     plans = totals = 0
@@ -2601,6 +2914,10 @@ def main():
     fixed_checks()
     rotated_inputs()
     column_checks()
+    cycle_checks()
+    swap_graph_checks()
+    combined_checks()
+    ring_checks()
     resistance_checks()
     skeleton_checks()
     window_checks()

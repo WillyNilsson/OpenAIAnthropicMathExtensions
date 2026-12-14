@@ -102,21 +102,20 @@ ratio of noncommutative rank to scalar rank at noncommutative rank
 at most $d$ is $2-\Theta(1/\log d)$. A separate generator bound is
 sharp for every odd number of generators. We give an eight-level
 example whose first distinguishing test takes four copies.
-For two path forests, matching the readable
-sample order with $L$ edges and $r$ pointers per position has leading
-threshold $r(L+1)=\log d/\log\log d$. In stationary chains even an
-identical forward source and identical first signal allow polynomial
-versus exponential costs of detecting the direction of time. Moving
-weak crossings can change a quantum decision from near perfect to
-near chance. We also give chains using just three positive transition
-probabilities. The direction determines Bell success. We compute
-the repetition threshold at each fixed path length in one family.
-Reallocating the same number of pointers can save a factor of order
-$D^{1/6}$ at terminal dimension $D$. A bound for classical words shows when
-a shared unknown quantum basis is statistically indistinguishable
-from independently reset bases. For distinct orthogonal columns
-versus independent vectors, the distance is of order the total
-copies outside the largest group divided by dimension, capped at one.
+For path forests, matching the readable sample order has leading
+threshold $r(L+1)=\log d/\log\log d$ with $L$ edges and $r$
+pointers per position. In stationary chains one forward source
+allows polynomial or exponential costs of detecting direction.
+With just three positive transition probabilities, reallocating
+a fixed supply can save a factor of order $D^{1/6}$ at terminal
+dimension $D$. For distinguishing orthogonal columns from
+independent Haar vectors we prove asymptotic equivalence to
+fresh comparisons of every pair. Reversing a loop
+of states can leave every pair unchanged. We compute the decision
+curve for weak cycle signals and an exponential loss from
+discarding part of a measurement outcome. We give mixed states
+with identical global spectra and identical proper reductions
+whose optimal Bell fidelities approach one and zero.
 \end{abstract}
 
 \section{The operational question}
@@ -9374,6 +9373,920 @@ extra first-row letters. Of these, 6,438 have positive
 displacement. The sums recover the original shape multiplicities
 and the shifted likelihoods including their rising products.
 
+\section{When pairs give no information at any supply}\label{loops}
+
+The preceding equivalence has a boundary. If the hypotheses
+change phases while preserving all overlap magnitudes, even
+complete information about each pair in isolation may be
+useless. We ask how many copies and which positions it takes
+to see the difference, and what it buys in a conversion task.
+Here the input to conversion can be mixed. This changes the
+model of Theorem~\ref{main}.
+
+\subsection{From an observation problem to deterministic Bell fidelity}\label{guessing}
+
+Let $d\ge2$ and let $x$ take values in $\{0,\ldots,d-1\}$
+with probabilities $p_x$. Put
+\[
+  \ket{\phi_x}=\frac1{\sqrt d}\sum_{a=0}^{d-1}
+         \exp(2\pi\mathrm i ax/d)\ket{a,a},\qquad
+  B_x=\ket{\phi_x}\bra{\phi_x},\qquad
+  \Omega=\sum_x p_x B_x\otimes \sigma_x .
+\]
+The two terminals hold $B_x$. The remaining laboratories
+share the record $\sigma_x$ in a specified partition. All
+states and probabilities are known, but $x$ is hidden. Compare
+the key-correlated states and swap example of Christandl and
+Ferrara \cite{private}. A feature of the present question is
+that the helpers can be separate even from both terminals.
+
+\begin{theorem}[A phase record]\label{phaserecord}
+The supremal unconditional squared fidelity with $\ket{\phi_0}$
+at the terminals under finite-round LOCC among all laboratories
+equals the supremal probability of guessing $x$ by finite-round
+LOCC among the record holders alone, with the same partition.
+\end{theorem}
+
+\begin{proof}
+A guess gives a phase correction, with fidelity one if correct
+and zero otherwise. For the converse fix a protocol and resolve
+its classical transcripts $t$. At a fixed transcript the local
+operations factor. Denote the terminals' product map by $L_t$
+and the effect on the record by $R_t$, including the probability
+of the local outcomes and tracing out unused outputs. Let
+$\bar B=d^{-1}\sum_x B_x=d^{-1}\sum_a\ket{a,a}\bra{a,a}$.
+Set
+\[
+    w_t=\tr L_t(\bar B),\qquad f_{t,x}=\tr B_0 L_t(B_x).
+\]
+Since $L_t(\bar B)$ is separable, its overlap with $B_0$
+is at most $w_t/d$, by Cauchy--Schwarz on product vectors.
+Consequently $\sum_x f_{t,x}\le w_t$ transcript by transcript.
+
+The record holders can run the entire classical interaction with
+dummy terminals in state $\bar B$. One holder can simulate both
+dummy laboratories locally, since their preparation and rules
+are known. The probability of $t$ given $x$ is now
+$w_t\tr(R_t\sigma_x)$. At $t$ guess each $x$ with probability
+$f_{t,x}/w_t$, assigning any leftover mass arbitrarily and
+omitting zero weights. The probability of a correct guess is
+at least $\sum_{t,x}p_x f_{t,x}\tr(R_t\sigma_x)$, the original
+fidelity. The same proof integrates over outcomes if instruments
+with continuous outcomes are allowed. Take suprema.
+\end{proof}
+
+For a fair bit and one joint record holder this fidelity is
+$(1+\Delta)/2$ for the record trace distance $\Delta$.
+This is also the best probability of deciding direction in a
+binary experiment with that record. For several qubit pairs
+one may use a string of phase bits instead of $x$ and replace
+the Fourier phases by $(-1)^{a\cdot x}$. The proof uses just
+orthogonality and the separable uniform average. The conclusion
+concerns an unconditional output of the full size. It does not
+identify a distillation rate at a smaller output size or a
+best rare branch.
+
+\subsection{A reversal that requires a whole cycle}\label{reversalexperiment}
+
+There are labeled positions $i$. The reader receives $m_i\ge1$
+copies of a unit vector $v_i$ at each accessible position.
+Delete the other positions. A single common complex Haar unitary
+acts on all the vectors. A binary hypothesis specifies their
+Gram matrix $G^\pm$, with entries $\langle v_i,v_j\rangle$.
+Take ambient dimension at least the number of positions.
+Both matrices are block diagonal on the same components, and
+$|G^+_{ij}|=|G^-_{ij}|$ everywhere. The unitary is drawn once
+for the entire experiment, even across components.
+
+For a simple cycle $C$ in the common support graph, let
+$z_C^\pm$ be the product of successive Gram entries around it,
+including the closing edge. Choose either orientation once.
+These are Bargmann invariants. Their role in relational information,
+including an example with three qubit states, is known
+\cite{relational}. See also \cite{multitraces} on measurement.
+Changing individual vector phases cancels around any cycle.
+Conversely if all cycle products agree, adjust vertex phases
+to agree on a spanning forest. Every remaining edge closes a
+cycle and must then agree as well. Equal Gram matrices are
+related by a common unitary on the vectors, so the averaged
+states coincide. In particular every forest is blind at
+\emph{every} supply. A nonzero cycle difference can be tested
+using the real or imaginary part of a cyclic permutation on
+one copy per vertex. We seek the optimal collective error
+when each such difference is small.
+
+Use a separate bound $s$ on the number of vertices of each
+component. Allow arbitrarily many components. For each component
+$b$ let $M_b=\max_{i\in b}m_i$ and let $\epsilon_b$ be its
+largest off-diagonal magnitude, zero for singletons. Put
+\begin{equation}\label{cycleinformation}
+ a=\max_b M_b\epsilon_b^2,\qquad
+ I=\frac12\sum_C |z_C^+-z_C^-|^2\prod_{i\in C}m_i .
+\end{equation}
+The sum runs over unoriented simple cycles of length at least
+three, each counted once, including cycles with chords. Let
+$\Delta$ be the trace distance between the two averaged inputs.
+
+\begin{theorem}[Weak cycle signals]\label{cyclelaw}
+There are positive constants $a_s,C_s$, depending only on $s$,
+such that for $a\le a_s$,
+\begin{equation}\label{cycleerror}
+ \left|\log\frac{1-\Delta}{2\Phi(-\sqrt I)}\right|
+                                  \le C_s a(1+I).
+\end{equation}
+Thus along any such experiments with $a\to0$, the optimal
+equal-prior success probability is $\Phi(\sqrt I)+o(1)$.
+If also $I\to\infty$ then $-\log(1-\Delta)\sim I/2$.
+The same success and overlap formulas govern the deterministic
+Bell fidelity and twice its infidelity in Theorem~\ref{phaserecord}
+with the entire record at one helper.
+\end{theorem}
+
+The constants are independent of dimension, number of components,
+sizes of the integer supplies and the phases, including phases
+tending to agreement. The estimate gives asymptotic absolute
+accuracy for success. For $I\to0$ it does not assert an
+equivalent for the small advantage over chance.
+
+\paragraph{Example.}
+Use $K$ disjoint circles of fixed length $g\ge3$. At consecutive
+vertices put clockwise Gram entries
+$\epsilon\exp(\mathrm i\pi/(2g))$, conjugate entries in the
+opposite direction and zero elsewhere off the diagonal.
+This is positive definite for $0<\epsilon<1/2$ by diagonal
+dominance. Reverse the order around every circle for the second
+hypothesis. This conjugates all entries and changes the cycle
+products from $\mathrm i\epsilon^g$ to $-\mathrm i\epsilon^g$.
+With $m$ copies at each vertex,
+\[
+                     I=2K(m\epsilon^2)^g .
+\]
+For $m\epsilon^2=K^{-1/3}$, triangles have limiting success
+$\Phi(\sqrt2)$, about $0.921$. Squares tend to chance.
+Losing one vertex of every circle gives exactly chance for all
+$K$ and $m$. In particular no number of separate fresh pair
+experiments can replace the joint one here. Combining pairs in
+a \emph{persistent} frame can restore the full record, so frame
+persistence is essential to the distinction. Within a single
+circle a fixed total number of supplied copies maximizes the
+product when distributed as evenly as possible. This differs
+from the repeated-join geometry of Section~\ref{pointertest}.
+
+There is also a statement about reductions of actual mixed
+states. Group the record into $g$ registers, one per position
+around the circle, each containing that position from all $K$
+circles. Compare $\Omega$ for this fair bit with the state
+$\bar B\otimes(\sigma_++\sigma_-)/2$. Every proper marginal
+of the $g+2$ registers is identical. Removing a terminal removes
+the Bell phase, and removing a record register leaves a forest
+in each component. The second state has Bell fidelity exactly
+$1/2$ even with a joint reader. The first can approach one.
+Access here allows the reader to process all surviving record
+registers together. We do not assert identical global spectra
+for this comparison.
+
+\subsection{An exact change of experiment}\label{wordcompression}
+
+We record the reduction also for families of more than two
+Gram matrices, which need not give commuting averaged states.
+For fixed counts let $N=\sum_i m_i$ and take $P$ to project
+onto the span of the $L=N!/\prod_i m_i!$ words of that content
+in the tensor power of the label space. Write $\tau$ for
+normalized trace on this subspace.
+
+\begin{lemma}\label{compressionlemma}
+For every Gram matrix $G$ above the physical averaged state
+is exactly interconvertible with the density
+\[
+             C_G=P\,\overline G^{\otimes N}P
+\]
+relative to $\tau$. The two channels are fixed for the family.
+For a common block decomposition of the Gram matrices, the
+experiment is equivalent to the product of the compressed
+experiments for the blocks, even when the physical rotation is
+shared.
+\end{lemma}
+
+\begin{proof}
+Map each label word to the tensor of its prescribed vectors
+in that order. This map $B$ intertwines position permutations,
+and $B^*B=P G^{\otimes N}P$. Decompose the word space under
+the symmetric group as $\bigoplus_\lambda V_\lambda\otimes
+M_\lambda$, and the physical space as $\bigoplus_\lambda
+V_\lambda\otimes U_\lambda$ by Schur--Weyl duality, ignoring
+unused blocks. Then $B$ acts by $1\otimes B_\lambda$ in each
+block. A reference word has permutation average of its projector
+equal to $P/L$. Tracing out $V_\lambda$ in that identity shows
+that the reference word in the block has the form
+\[
+        \sqrt{\dim V_\lambda/L}\sum_j e_j\otimes f_j
+\]
+for a basis $(f_j)$ of $M_\lambda$ and an orthonormal family
+$(e_j)$ in $V_\lambda$, all independent of $G$.
+
+Apply $B$ and average the common physical unitary. By
+Schur--Weyl duality the $U_\lambda$ are inequivalent irreducible
+representations. Averaging discards the off-block terms and
+replaces this factor by its normalized identity after taking
+its partial trace. The matrix left on $(e_j)$ is
+\[
+            \frac{\dim V_\lambda}{L}
+                   (B_\lambda^* B_\lambda)^{\mathsf T}.
+\]
+In the conjugate word decomposition this is exactly what remains
+of $C_G/L$ after tracing out $\overline V_\lambda$. In either
+direction read the block, discard the fixed maximally mixed
+factor, identify the displayed bases unitarily and prepare the
+other maximally mixed factor. Outside the indicated supports
+complete the channels arbitrarily. The conjugation in the
+formula for $C_G$ accounts for the transpose. The channels
+themselves perform no transposition.
+
+For block diagonal $G$ an entry between words is zero if any
+position changes component. The partition of positions among
+components is thus a classical label with the same uniform
+distribution in both hypotheses. For every such label, reorder
+the positions. The remaining matrix is the tensor product of
+the corresponding compressions. One may discard or generate
+the label independently.
+\end{proof}
+
+\subsection{How a cycle enters the statistical distance}\label{wordcount}
+
+Work within one component and abbreviate $a_b=M\epsilon^2$ by
+$u$ and its contribution to $I$ by $J$. Suppress zero components.
+Let $C_+,C_-$ be the densities from Lemma~\ref{compressionlemma}.
+Put
+\[
+              A=\tfrac12(C_++C_-),\qquad E=\tfrac12(C_+-C_-).
+\]
+Here $\tau A=1$, $\tau E=0$. All inverses below exist by diagonal
+dominance of the Gram matrices for sufficiently small $a_s$.
+We prove the following estimates uniformly in the multiplicities.
+\begin{align}
+  \tau E^2 &= J(1+O_s(u)), &
+  \tau A E^2 &=J(1+O_s(u)), \label{wordmass}\\
+  \tau E A^{-1} E &\le J(1+O_s(u)),&
+  \tau A E^4 &\le O_s(u^3 J). \label{wordreverse}
+\end{align}
+
+\paragraph{Counting the affected positions.}
+In an entry between words, record the changes of symbol as a
+directed multigraph, ignoring unchanged positions. Incoming and
+outgoing counts agree at each symbol. Decompose the edges into
+simple directed cycles, choosing one decomposition by a fixed
+rule. Write $\delta_C=|z_C^+-z_C^-|$. An entry of $E$ at
+Hamming distance $r$ is bounded in absolute value by
+\[
+           \tfrac12\sum_C\delta_C\,\epsilon^{r-|C|},
+\]
+where the sum uses cycle occurrences of this decomposition.
+Indeed telescope the difference of the two products. Cycles
+of length two cancel by equality of the magnitudes. Thus an
+entry of $E$ requires at least three changes. An entry of $A$
+is bounded by $\epsilon^r$, with diagonal one. A nondiagonal
+entry requires at least two changes.
+
+In $\tau E^2$ a transition consisting of just one simple cycle
+has exactly $\delta_C^2/4$ as its squared absolute entry.
+For each initial word there are two orientations and
+$\prod_{i\in C}m_i$ ways to select the positions. This gives
+exactly $J$. To bound all remaining terms, consider a closed
+sequence of words for a trace with a bounded number of factors,
+at most five. Mark a cycle of length $g$ in one $E$ and a
+cycle of length $h$ in another $E$, as allowed by the telescoping
+bound. Let $l$ be the total number of changes, counting each
+transition separately, and $v$ the number of active physical
+positions. Then $2v\le l$, since each active position must
+return to its initial symbol.
+
+For a fixed initial word, the counts of each symbol on active
+positions stay fixed throughout the sequence. In particular
+each symbol of either marked cycle occurs there initially.
+If $k_i$ positions initially carry symbol $i$ among the active
+positions, the choices of this set are bounded by
+\[
+ \prod_i m_i^{k_i}
+     \le \sqrt{\prod_{i\in C}m_i\prod_{i\in C'}m_i}\,
+                        M^{v-(g+h)/2}.
+\]
+All further choices, including the $k_i$, intermediate letters,
+change patterns and marked occurrences, are bounded by $c_s^l$
+for a constant $c_s$. Indeed there are at most $s^{4v}$
+intermediate strings for the chosen positions, at most
+$(v+1)^s$ choices of counts and at most $l^2$ marked choices.
+No ordering of the cycles in a decomposition is summed over.
+
+Bound every factor other than the two marked entries by
+$c_s^r\epsilon^r$ for $r$ changes, allowing also a bounded
+constant on the diagonal. After multiplying the entry bounds,
+the two marked cycle weights are bounded by $2J$ in geometric
+mean form, using \eqref{cycleinformation}. The remaining power
+satisfies
+\[
+     M^{v-(g+h)/2}\epsilon^{l-g-h}
+                        \le u^{(l-g-h)/2}.
+\]
+There are only boundedly many cycle types. Summing this geometric
+bound, terms with $l-g-h\ge k$ for any fixed $k$ cost
+$O_{s,k}(u^{k/2}J)$, taking $a_s$ small enough. If the transition
+in $\tau E^2$ is not a single cycle, there are at least two
+extra changes. A factor $A-1$ requires two more changes. In
+$\tau AE^4$, the two further factors $E$ require at least six.
+This proves \eqref{wordmass} and the last bound in
+\eqref{wordreverse}.
+
+\paragraph{The inverse in the upper bound.}
+For a positive definite matrix $H$, the quadratic form of its
+inverse at $x$ is $\sup_y(2\Re\langle x,y\rangle-\langle y,Hy\rangle)$.
+This gives convexity of inversion, and bounding the supremum
+on a subspace by the full supremum gives the compression inequality.
+Hence
+\[
+ A^{-1}\ \le\ \tfrac12(C_+^{-1}+C_-^{-1})
+ \ \le\ \tfrac12 P\big((\overline{G^+}^{\,-1})^{\otimes N}
+                   +(\overline{G^-}^{\,-1})^{\otimes N}\big)P .
+\]
+In each inverse Gram matrix the diagonal entries are
+$1+O_s(\epsilon^2)$ and the off-diagonal entries $O_s(\epsilon)$
+by the geometric series. The diagonal of either tensor compression
+is $1+O_s(u)$ since $N\le sM$. Its remaining entries are bounded
+by a constant times $(c_s\epsilon)^r$ with $r\ge2$. Apply the
+same count after multiplication on both sides by $E$ and taking
+the trace. This proves \eqref{wordreverse}.
+
+\subsection{Two classical comparisons for the quantum inputs}
+
+Diagonalize $A^{-1/2}EA^{-1/2}=\sum_v vP_v$. Since $A\pm E$
+are positive definite, $|v|<1$. Use baseline probabilities
+$\tau(AP_v)$ and let $V$ take the value $v$. The classical
+alternatives have these probabilities multiplied by $1\pm V$.
+They can prepare the quantum alternatives exactly. Conditional
+on $v$, prepare the state proportional to $A^{1/2}P_v A^{1/2}$.
+This is the reverse-test construction, compare Matsumoto
+\cite{reverse}. The score $V$ has mean zero and
+\[
+           \E V^2=\tau E A^{-1}E .
+\]
+
+For a comparison in the other direction, measure $E$ spectrally,
+writing $e$ for its eigenvalue outcome. Couple this observation
+to $V$ by the preparation just described. Under the baseline
+law,
+\[
+ \E Ve=\tau E^2,\qquad \E e^2=\tau A E^2,\qquad
+                   \E e^4=\tau A E^4 .
+\]
+The two outcome laws relative to baseline have densities
+$1\pm\E[V\mid e]$. From \eqref{wordmass}--\eqref{wordreverse}
+we have $\E(V-e)^2=O_s(uJ)$, and both $V$ and $\E[V\mid e]$
+have second moment $J(1+O_s(u))$. For the lower bound use
+$\E(Ve)=\E(e\,\E[V\mid e])$ and Cauchy--Schwarz. Also
+$\E|V|^3=O_s(uJ)$. On $|V|\le2|e|$ use
+$\E|e|^3\le(\E e^2\,\E e^4)^{1/2}$, and elsewhere use
+$|V|^3\le4(V-e)^2$. Conditional Jensen gives the same bound
+for the measured score.
+
+Thus the quantum experiment is between two classical products
+of independent experiments. For either classical product the
+score $X_b$ in component $b$, relative to its baseline law,
+satisfies
+\begin{equation}\label{sandwichscores}
+ |X_b|<1,\quad \E X_b=0,\quad
+ \E X_b^2=J_b(1+O_s(a)),\quad
+ \E|X_b|^3=O_s(a J_b),\quad J_b=O_s(a^3).
+\end{equation}
+The last bound follows from the minimum cycle length three.
+A single joint rotation in the original problem is compatible
+with this independence by Lemma~\ref{compressionlemma}.
+
+\subsection{Uniform comparison of the two error probabilities}
+
+\begin{proof}[Conclusion of Theorem~\ref{cyclelaw}]
+The case $I=0$ follows from the forest phase adjustment, so
+assume $I>0$. We prove \eqref{cycleerror} for either classical
+product. For each component set $r_b=\E\sqrt{1-X_b^2}$ and
+tilt its baseline distribution by $\sqrt{1-X_b^2}/r_b$.
+Under the tilted product write $Y_b=\operatorname{arctanh}X_b$,
+$S=\sum_b Y_b$ and use a subscript $*$ for expectations.
+The sum of the two optimal conditional errors is exactly
+\begin{equation}\label{hellingerproduct}
+       \E\min\left(\prod_b(1+X_b),\prod_b(1-X_b)\right)
+                   =\left(\prod_b r_b\right)\E_* e^{-|S|}.
+\end{equation}
+The expectation on the left uses the original baseline.
+
+Uniformly on $(-1,1)$, the functions
+$\sqrt{1-x^2}(\operatorname{arctanh}x)^j$, $j=0,1,2$,
+equal $1-x^2/2,x,x^2$ respectively up to $O(|x|^3)$.
+For $j=3$ the whole expression is $O(|x|^3)$.
+Use Taylor expansion near zero and boundedness at the endpoints.
+It follows from \eqref{sandwichscores} that
+\begin{align*}
+ \sum_b\log r_b &=-I/2+O_s(aI),&
+ |\E_* S|&=O_s(aI),\\
+ v_b=\operatorname{Var}_*Y_b &=J_b(1+O_s(a)),&
+ \E_*|Y_b-\E_*Y_b|^3&=O_s(a v_b).
+\end{align*}
+Let $V_0=\sum_b v_b=I(1+O_s(a))$ and
+$H(v)=\E\exp(-\sqrt v\,|Z|)$ for a standard normal $Z$.
+
+We justify the absolute comparison
+\begin{equation}\label{fouriererror}
+              \big|\E_* e^{-|S-\E_*S|}-H(V_0)\big|=O_s(a).
+\end{equation}
+For $|t|\le c_s/a$, Taylor expansion of the centered characteristic
+function in each component and the logarithm about one give
+\[
+   \log\E_* e^{\mathrm i t(Y_b-\E_*Y_b)}
+                    =-\tfrac12 v_b t^2+O_s(a v_b |t|^3).
+\]
+Indeed $v_b=O_s(a^3)$ implies $v_bt^2=O_s(c_s^2 a)$ and
+$v_b^2t^4=O_s(a v_b |t|^3)$. Choose $c_s$ small so that the
+sum of the errors is at most $V_0t^2/4$ in absolute value.
+The product characteristic function then differs from the
+normal one by at most
+$C_s aV_0|t|^3\exp(-V_0t^2/4)$. Use the elementary Fourier formula
+\[
+         e^{-|x|}=\frac2\pi\int_0^\infty
+                                  \frac{\cos(tx)}{1+t^2}\,\dd t .
+\]
+The low-frequency error is bounded by a constant times
+$aV_0\int_0^\infty t\exp(-V_0t^2/4)\,\dd t=2a$.
+Bounding both characteristic functions by one gives tail
+error $O_s(a)$, proving \eqref{fouriererror}.
+
+The Gaussian integral gives
+$H(v)=2\exp(v/2)\Phi(-\sqrt v)$ and
+$H(v)\asymp(1+\sqrt v)^{-1}$. These last bounds also follow
+by restricting to $|Z|\le 1/(1+\sqrt v)$ for the lower bound
+and bounding the normal density for the upper bound.
+Moreover $\log H(V_0)-\log H(I)=O_s(a)$. For a scale change
+by $h\ge1$ in the argument $\sqrt v$, the integral decreases
+by a factor between $1/h$ and one by changing variables.
+If $a(1+\sqrt{V_0})$ is sufficiently small, the logarithmic
+error in \eqref{fouriererror} is $O_s(a(1+\sqrt{V_0}))$.
+Otherwise, taking $a_s$ small enough, $\sqrt{V_0}$ is at least
+a fixed multiple of $1/a$. Jensen bounds both logarithms between
+$-\sqrt{V_0}$ and zero. The difference is then $O_s(a I)$.
+Removing the centering costs at most $|\E_*S|$ in the logarithm.
+Substituting in \eqref{hellingerproduct} proves
+\eqref{cycleerror}. The actual quantum overlap lies between
+the two classical overlaps. Finally
+$\log(2\Phi(-\sqrt I))=-I/2+O(\log(2+I))$, giving the conclusions.
+\end{proof}
+
+
+\subsection{Separate helpers with identical reductions and global spectrum}\label{swapgraph}
+
+We next keep even the global spectrum fixed. This is a second
+construction, using the swap private state \cite[Example~33]{private}
+and multipartite data hiding \cite{hiding}. We resolve a finite
+fidelity problem with a specified laboratory at each graph vertex.
+In particular the two terminal systems and the record holders
+are distinct laboratories.
+
+Take a finite loopless graph with at least two vertices, one
+helper at each vertex. Give each endpoint of an edge a register
+of dimension $r\ge2$ for that edge. Add a qubit at each helper.
+On the helper space of dimension $L$ put
+\[
+  X=\bigotimes_v Z_v\otimes\bigotimes_e F_e,\qquad
+  X_0=\bigotimes_v Z_v\otimes\bigotimes_e 1_e ,
+\]
+where $Z=\operatorname{diag}(1,-1)$ and $F_e$ swaps the two
+ends of edge $e$. For $Y=X$ or $X_0$ let the fair bit record
+in Theorem~\ref{phaserecord} be $\sigma_\pm^Y=(1\pm Y)/L$,
+using $B_0,B_1$ in that order. Write $\Omega_Y$ for the
+resulting state. These are mixed states. For both, the global
+spectrum is flat of rank $L$ since $Y$ is a traceless Hermitian
+involution. In fact every proper marginal is identical between
+the two states. Tracing out any helper kills the term containing
+$Y$ by its flag $Z_v$. Tracing out either terminal kills
+$B_0-B_1$. All the corresponding cut spectra agree exactly.
+
+Write $\beta$ for twice the optimal guessing probability minus
+one for $X$, and let $c$ be the maximum number of edges crossing
+a bipartition of the vertices. Let $p$ be the size of any
+collection of edge-disjoint odd cycles, and $e$ the number of
+edges. With $X_0$ the helpers can recover the bit perfectly
+by reading their flags.
+
+\begin{theorem}[A graph of swaps]\label{cutloops}
+For $r$ a power of two,
+\[
+                 r^{-(e-p)}\le \beta\le r^{-c}.
+\]
+In particular there is equality when deleting one edge of each
+listed odd cycle makes the graph bipartite. This covers all
+bipartite graphs and every single cycle. The upper bound and
+the lower bound for $p=0$ hold for every $r$. In the equality
+cases, on $n$ independent copies the optimal unconditional
+squared fidelity at full terminal dimension $2^n$ is exactly
+\[
+                \left(\frac{1+r^{-c}}2\right)^n
+                    \quad\text{for }\Omega_X,\qquad
+                1\quad\text{for }\Omega_{X_0}.
+\]
+This allows collective operations within each helper laboratory
+across the $n$ copies.
+\end{theorem}
+
+\begin{proof}
+A binary LOCC measurement has effects with positive partial
+transpose across every cut of the helpers. The same is true
+of their complements, so its signed observable stays a
+contraction after that transpose. The bias is at most
+$\|X^\Gamma\|_1/L$. Each crossing swap transposes to $r$ times
+a rank-one maximally entangled projector, of trace norm $r$
+instead of $r^2$. The normalized bound is therefore $r^{-c}$
+at a maximum cut. Reading the flags and measuring every end
+in the computational basis gives bias $r^{-e}$. Indeed a swap
+has expectation one on matching basis labels and zero otherwise.
+
+To gain a factor $r$ on an odd cycle of length $g$, pair the
+two incident ends at each of its vertices locally. Measure in
+the real orthonormal basis of matrices $W/\sqrt r$, viewed as
+vectors, where the $W$ are tensor products of $1,X_{\rm bit},Z,
+X_{\rm bit}Z$ and $X_{\rm bit}$ flips the two basis labels.
+These matrices are orthogonal, each squares to $\pm1$, and
+they commute up to signs. For a list of outcomes $W_i$, with
+indices modulo $g$, the expectation of the product of swaps is
+\[
+ r^{-g}\sum_{a_i,b_i}
+       \prod_i W_i(a_i,b_i)W_i(b_{i-1},a_{i+1})
+  =r^{-g}\sum_{b_i}\prod_i (W_{i-1}W_i)(b_{i-2},b_i).
+\]
+Since adding two visits every index, the last sum is one trace
+of a product containing each $W_i$ twice. Its absolute value is
+$r$. The resulting absolute diagonal entries all equal $r^{1-g}$.
+Take the sign of the global diagonal entry as the decision.
+The bias is the average of its absolute values in the product
+basis. Distinct listed cycles use disjoint registers even
+at shared vertices, so the gains multiply. A cut misses at
+least one edge per odd cycle, giving the asserted equality
+under the deletion hypothesis.
+
+For several copies, label a helper measurement outcome by the
+guess $x\in\{0,1\}^n$ with effect $M_x$. Expand the product
+of the signed records. For each subset $S$ of copies the
+observable $\sum_x(-1)^{\sum_{j\in S}x_j} M_x$ is a contraction
+after transposition on the same cut. Its term in the guessing
+probability is bounded by $2^{-n}r^{-c|S|}$, using $X$ on
+copies in $S$ and identities on the others. Sum over $S$.
+Independent decisions attain the bound when the one-copy bias
+is sharp. Apply the string version of Theorem~\ref{phaserecord}.
+\end{proof}
+
+For a single edge with arbitrary $r$, suppose the two helpers
+also share a maximally entangled vector of rank $R$. The exact
+bias is $\min(1,R/r)$. Its projector has partial transpose of
+trace norm $R$, giving the upper bound. For $R\le r$ the first
+helper measures with effects
+$P_S/\binom{r-1}{R-1}$ over coordinate subsets $S$ of size
+$R$. The second checks membership in the announced $S$. On
+success teleport the first projected register and measure
+the swap inside $S$. On failure use a fair coin. The signed
+swap contribution is
+$\sum_S R^2/(\binom{r-1}{R-1}r^2)=R/r$ by restricting both
+ends to $S$ and squaring the restricted swap. Include the
+observed flag signs. If $R\ge r$ teleport the whole register
+after an isometric embedding.
+
+\paragraph{One combined decision.}
+An additional helper receives a whole record from the cycle
+experiment of Theorem~\ref{cyclelaw}, encoding a fair bit $x$.
+Two further helpers get the single-edge record for an independent
+fair bit $y$ with rank-$R$ assistance as above. Use $x\oplus y$
+as the terminal Bell phase. The optimal unconditional fidelity
+is exactly
+\begin{equation}\label{combinedlaw}
+          \frac12\left(1+\Delta\min(1,R/r)\right).
+\end{equation}
+Separate optimal guesses give the lower bound. For the upper
+bound the difference of the two conditional records divided
+by two is the tensor product of the two individual half
+differences, together with the assistance projector. Transpose
+at one of the edge helpers to obtain the factor $R/r$. Without
+the transpose the trace norm gives the cap of one on that
+factor. Use Theorem~\ref{phaserecord}. Thus the sensitivity to
+copy placement, the need to close a loop, and the loss from
+separating the edge helpers enter the same fidelity formula.
+It is specific to independent bits and the given access model.
+
+\begin{corollary}[Identical reductions at a prescribed observation cost]\label{fullphase}
+Let $\rho_x$ be any fair-bit record held by a single additional
+reader. Take any equality case of Theorem~\ref{cutloops}, without
+extra assistance, and form
+\[
+  \Theta_Y=\tfrac14\sum_{x,y=0}^1 B_{x\oplus y}\otimes
+                  \rho_x\otimes\sigma_y^Y,\qquad Y=X_0,X .
+\]
+The two states have identical global spectra and identical
+density matrices on \emph{every proper subset of the laboratories}.
+On $n$ independent copies, with full terminal dimension $2^n$,
+the optimal unconditional squared fidelities are
+\[
+             \left(\frac{1+\Delta}{2}\right)^n,\qquad
+             \left(\frac{1+\Delta r^{-c}}2\right)^n,\qquad
+             \Delta=\tfrac12\|\rho_0-\rho_1\|_1 .
+\]
+Here the extra reader can process its own entire record jointly.
+The graph helpers stay separate. Each laboratory holds its registers
+across the $n$ copies.
+\end{corollary}
+
+\begin{proof}
+A unitary on the combined graph registers takes $X$ to $X_0$,
+since the two involutions have the same eigenvalue multiplicities.
+This preserves the global spectrum. In the expansion of the state,
+the only term depending on $Y$ is proportional to
+$(B_0-B_1)\otimes(\rho_0-\rho_1)\otimes Y$. Removing any
+laboratory kills that term. Both properties persist under powers.
+
+For the conditional records given the terminal phase, the mean
+is $(\rho_0+\rho_1)/2\otimes 1/L$ and the half difference is
+$(\rho_0-\rho_1)/2\otimes Y/L$. Transpose the graph registers
+on one side of the maximum cut. The mean keeps norm one and
+the half difference has trace norm $\Delta$ or $\Delta r^{-c}$.
+Apply the subset expansion in Theorem~\ref{cutloops} to these
+two operators. Independent optimal guesses of the two bits on
+each copy attain both bounds.
+\end{proof}
+
+For the circles group the record as in Section~\ref{reversalexperiment}.
+Even if one traces out just one position register from the extra
+reader, the two states agree on all remaining registers. The
+formulas specify the result after any choice of accessible positions
+and their supplies. For example fix triangles and take $K=n^2$,
+$m=1$, $\epsilon=n^{-1/6}$ and one swap edge with $r=n^2$,
+for $n\to\infty$. Now $I=2n$, $a=n^{-1/3}$ and
+$1-\Delta=\exp(-(1+o(1))n)$. The two fidelities tend to one
+and $(1+o(1))2^{-n}$ respectively, the latter asymptotic to
+the value from preparing a product output alone.
+The same separation is possible more simply with the swap flags
+alone. The role of the circles here is that losing one position
+in each circle puts \emph{both} fidelities at exactly $2^{-n}$.
+
+\paragraph{Finite checks.}
+Enumerating the word transitions independently of the simple
+cycle list gives the same simple terms in 2,192 small graph and
+phase settings, including 1,164 blind settings. In 564 settings
+the squared coefficient sum contains additional terms. The code
+also uses rational matrices to check the second moments and
+inverse comparison on 24 small instances, including 14 in
+which the alternatives do not commute. For the graph argument
+it directly contracts all 21,824 lists of real Pauli outcomes
+on rings of lengths three through seven with qubit ends. It
+also enumerates 4,082 subspace choices in the assisted edge test.
+For Corollary~\ref{fullphase} it checks 12 pairs of block spectra
+and 60 exact four-laboratory reductions of five-laboratory inputs.
+These are finite examples. They do not prove the uniform
+approximation, optimize a general LOCC protocol by computation,
+or establish equality of the cut bound on an arbitrary graph.
+
+\subsection{One long cycle. When an optimal readout loses information}\label{longcycle}
+
+The bound on component size in Theorem~\ref{cyclelaw} matters.
+Fable found an exact commuting problem for growing cycles, and
+an inverse expansion that shows why the proposed formula cannot
+extend uniformly. We derive the exponential rate of the correction
+and give an example where a readout optimal on one cycle becomes
+asymptotically useless, even with optimal classical processing of
+all its outcomes.
+
+Use the circle example of Section~\ref{reversalexperiment},
+one copy at each vertex, $g\ge3$, $0<\epsilon\le1/4$. Measure
+the cyclic shift of the $g$ physical registers spectrally and
+retain its eigenvalue. Write $\Delta_{\rm shift}$ for the
+distance after retaining these outcomes, and $\Delta_{\rm full}$
+for the unrestricted distance. In either case there are $K$
+mutually orthogonal circles in a common unknown frame, and the
+reader knows their grouping and order.
+
+\begin{theorem}[Growing circles]\label{ringlaw}
+For $K=1$ the shift measurement is optimal, with
+\[
+  \Delta_{\rm shift}=\Delta_{\rm full}
+          =\frac{2\epsilon^g}{g}\sum_{j=0}^{g-1}
+                           |\sin(2\pi j/g)|.
+\]
+For $g\to\infty$, uniformly in $K$ and $0<\epsilon\le1/4$,
+the two optimal equal-prior success probabilities are
+$\Phi(\sqrt{J})+o(1)$ with respective parameters
+\begin{align*}
+        J_{\rm shift}&=2K\epsilon^{2g},\\
+        J_{\rm full}&=2K\epsilon^{2g}\Lambda_g,\qquad
+                  \Lambda_g=\lambda(\epsilon)^g+O(2^{-g}).
+\end{align*}
+Here $\lambda(\epsilon)>1$ is specified below and
+\begin{equation}\label{ringrate}
+   \log\lambda(\epsilon)
+      =\epsilon^4+\tfrac72\epsilon^8+O(\epsilon^{12})
+                             \qquad(\epsilon\downarrow0).
+\end{equation}
+For any fixed target success strictly between $1/2$ and one,
+the ratio of the minimum circle counts is asymptotic to
+$\lambda(\epsilon)^g$.
+\end{theorem}
+
+For example, set $\epsilon=g^{-1/8}$ and take $K$ nearest to
+$\epsilon^{-2g}\exp(-\sqrt g/2)$, for sufficiently large $g$.
+The shift outcomes together give success tending to $1/2$,
+while unrestricted success tends to one. The loss is from
+discarding a second variable within each circle. A more
+informative measurement can still be applied to each compressed
+component separately. In particular this is not a separation
+between joint and separate measurements on independent classical
+cells.
+
+\begin{proof}[The two statistics]
+With one copy the words are bijections. On them the symbol
+permutations act by the regular representation, so $\tau$
+extracts the identity coefficient. Use $c$ for a rotation by
+one and $t_j$ for the swap on edge $j$, indexing edges cyclically.
+In a nonzero matrix entry each permutation cycle of length
+at least three must traverse the whole circle. All other
+nontrivial cycles are disjoint neighboring swaps. Thus, writing
+$q=\epsilon^2$ and choosing the orientation of $c$,
+\begin{equation}\label{matchrotation}
+ A=\sum_{\mu} q^{|\mu|}\prod_{j\in\mu}t_j,\qquad
+ E=\mathrm i\epsilon^g(c-c^{-1}),
+\end{equation}
+where $\mu$ runs over matchings, including the empty matching.
+Conjugating by $c$ permutes the matchings. Therefore $A,E$
+commute, and measuring their common eigenbasis is sufficient
+for both states.
+
+For the eigenvalue $\exp(-2\pi\mathrm i j/g)$ of $c$ write
+$e_j=2\epsilon^g\sin(2\pi j/g)$. Its projection $P_j$ satisfies
+$\tau P_j=\tau(AP_j)=1/g$, since no nontrivial power of $c$ is
+a matching. The physical cyclic shift likewise has probabilities
+$(1\pm e_j)/g$, up to ordering. Indeed its powers have
+expectations given by the corresponding products of Gram
+entries, zero outside $0,1,-1$ modulo $g$. They are independent
+across circles, since for fixed common rotation the inputs are
+products and these probabilities do not depend on the rotation.
+As $E$ has eigenvalue $e_j$ throughout that sector, the shift
+readout attains the full distance $\tau |E|$ on one circle.
+
+The shift score has second moment $2\epsilon^{2g}$.
+On reading also the eigenvalue $a'$ of $A$, the score is
+$e_j/a'$ with baseline weighted by $a'$. Its second moment is
+\[
+ \tau(E^2 A^{-1})=2\epsilon^{2g}\Lambda_g,\qquad
+ \Lambda_g=\alpha_0-\alpha_2,\qquad
+ \alpha_k=\tau(A^{-1}c^k).
+\]
+Here inversion of permutations gives $\alpha_2=\alpha_{-2}$.
+The two inputs have eigenvalues relative to normalized trace
+at least $(1-2\epsilon)^g$ by the Gram matrix bound and
+compression. The absolute scores are at most
+$2(\epsilon/(1-2\epsilon))^g\le 2^{1-g}=b_g$. Apply the
+classical comparison in Section~\ref{wordcount} and the proof
+of \eqref{fouriererror} with the actual variances. More
+explicitly, the third absolute moment is at most $b_g$ times
+the variance, and that variance is at most $b_g^2$.
+The expansion there only needs the second power in this
+last bound, since $v_b t^2=O(c_s^2)$ and
+$v_b^2t^4=O(b_g v_b|t|^3)$ on $|t|\le c_s/b_g$.
+Consequently in each case
+\[
+       \left|\log\frac{1-\Delta}{2\Phi(-\sqrt J)}\right|
+                                          =O(b_g(1+J)).
+\]
+This gives the stated uniform absolute error by considering
+bounded and unbounded $J$. The variance per circle tends to
+zero. For target success $p$, the least $K$ times this variance
+tends to $(\Phi^{-1}(p))^2$, by monotonicity and comparison
+with any two fixed positive parameters straddling this value.
+It remains to evaluate $\Lambda_g$.
+\end{proof}
+
+\begin{proof}[Inverting the sum over matchings]
+Use words in edge symbols modulo interchanging consecutive
+disjoint edges, with no other identifications. Call an
+equivalence class a heap and write $t_H$ for its product of
+swaps. Cartier--Foata inversion \cite{foata} gives
+\[
+                    A^{-1}=\sum_H(-q)^{|H|}t_H .
+\]
+Indeed the occurrences of a word are partially ordered by the
+order of every pair of equal or incident edges, taking transitive
+closure. Linear extensions give exactly its allowed reorderings.
+The possible initial matchings of a heap are precisely the subsets
+of its minimal occurrences. Their signed contributions cancel
+except for the empty heap. This proves the formal identity.
+On replacing each generator by the scalar one, the counting
+series for heaps is therefore
+\[
+ \sum_H y^{|H|}=\frac1{M_g(-y)},\qquad
+ M_g(x)=\sum_{\mu} x^{|\mu|}
+       =\left(\frac{1+\sqrt{1+4x}}2\right)^g+
+         \left(\frac{1-\sqrt{1+4x}}2\right)^g .
+\]
+The last formula follows from the trace of the $g$th power
+of the two-state transfer matrix with rows $(1,x),(1,0)$,
+excluding consecutive chosen edges. For $|y|<1/4$ the two roots
+at $-y$ have distinct absolute values, so the series converges
+there. In particular the matrix inversion is absolutely convergent.
+
+Every heap contributing to $\alpha_0$ or $\alpha_2$ has even
+length, by the sign of a permutation. Both are positive series.
+A product equal to $c^{-2}$ uses at least $g-2$ transpositions
+since the final permutation has at most two cycles.
+At $y=3/16$, $M_g(-y)\ge (3/4)^g$. Thus
+\[
+  0\le\alpha_2\le \frac{16}{9}(4/9)^{g-2}.
+\]
+The same calculation bounds the part of $\alpha_0$ using
+every generator by $(4/9)^g$, since it has length at least $g$.
+\end{proof}
+
+\begin{proof}[The growth rate]
+On a path of $k$ consecutive edges, let $b_k(q)$ be the sum of
+$q^{|H|}$ over heaps with identity product using all $k$ edges.
+Every edge occurs at least twice. After a single use, the two
+tokens moved across the cut of that edge could not return
+without a further use. If the multiplicities are $n_i$, a heap
+is determined by their values and the projections onto the
+neighboring pairs of letters. Indeed these determine all
+relations in the partial order used above. So their number
+at these multiplicities is at most
+$\prod_{i<k}\binom{n_i+n_{i+1}}{n_i}\le4^{\sum_i n_i}$.
+Consequently for $0\le q\le 1/16$,
+\[
+ b_k(q)\le\left(\frac{(4q)^2}{1-4q}\right)^k\le12^{-k}.
+\]
+Set $b_0(q)=1$ and define
+\[
+           F(z)=z+\sum_{k\ge1} b_k(q)z^{k+1}.
+\]
+With any edge unused, the support consists of runs of consecutive
+used edges, separated by vacant edges. Distinct runs act on
+disjoint sets, and a product is the identity exactly when it
+is the identity on every run. Thus the corresponding part
+of $\alpha_0$ is
+\[
+               [z^g]\,\frac{zF'(z)}{1-F(z)} .
+\]
+For a direct count, with $l$ vacant edges, mark one as the
+start. There are $g$ locations for the mark, and each vacant
+edge followed by a run of possibly zero length contributes
+$F(z)$. Divide by $l$ and sum $g[z^g]F(z)^l/l$ over $l\ge1$.
+This also covers the empty heap.
+
+On $|z|=2$, $|F(z)-z|\le2/5$. By Rouch\'e's theorem $1-F$
+has a unique simple zero inside the circle, the positive real
+solution $\rho$ of $F(\rho)=1$. For $q>0$ we have $\rho<1$.
+Subtract $\frac{z}{\rho-z}$ from $\frac{zF'(z)}{1-F(z)}$.
+The difference is analytic through the disk and uniformly
+bounded on its boundary by the geometric estimate, including
+the derivative bound. Cauchy's estimate gives
+\[
+ \Lambda_g=\rho^{-g}+O(2^{-g}),\qquad
+ \lambda(\epsilon)=1/\rho
+     =1+\sum_{k\ge1} b_k(q)\lambda(\epsilon)^{-k}.
+\]
+Finally $b_1=q^2/(1-q^2)$, and $b_2=4q^4+O(q^6)$, from
+the four length-four words with two occurrences of each
+neighboring swap that give the identity. Higher runs cost
+$O(q^6)$ in total. Substitution gives
+$\lambda=1+q^2+4q^4+O(q^6)$, proving \eqref{ringrate}.
+\end{proof}
+
+\paragraph{Even the best single-circle binary decisions can lose the signal.}
+In the separation above, suppose one goes through the independent
+compressed components, keeping only a binary decision at each
+step. At each history allow any choice of measurement that is
+optimal for a single circle at a fair prior. Every such protocol
+has success tending to $1/2$. Indeed an optimal effect must be
+one on the strictly positive spectral subspace of $E$ and zero
+on the strictly negative one, by equality in the trace norm test.
+The zero eigenspace has baseline probability at most $2/g$, and
+the two nonzero signs have equal baseline probabilities.
+Consequently the binary outcome probabilities under the baseline
+are $1/2+O(1/g)$. Their deviations under either hypothesis are
+$O(\epsilon^g)$. At every history each conditional likelihood
+relative to the baseline has second moment at most
+$1+C\epsilon^{2g}$. Iterating conditional expectations bounds
+the second moment of the whole likelihood by
+$(1+C\epsilon^{2g})^K=1+o(1)$ in the example. Cauchy--Schwarz
+gives the claim. This statement concerns classical adaptation
+on the independent compressed components. It imposes no claim
+about arbitrary operations on the original common frame.
+
+\paragraph{Checks on the inverse expansion.}
+We enumerated 426,985 commutation classes through length eight
+on circles with three through seven vertices. Multiplying the
+truncated inverse by the matching sum in the full group algebra
+gives the identity to this order. The 45 size and degree
+comparisons also check the run decomposition after subtracting
+the heaps with full support. Four exact rational matrix inversions
+check commutation and the inverse coefficients. For a triangle
+$\Lambda_3=1$ exactly. Indeed $A=1+q\sum_j t_j$ and
+$(\sum_j t_j)(c-c^{-1})=0$ in the three-letter group algebra.
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -9531,7 +10444,19 @@ every pair in Theorem~\ref{equivalence}. Astra proposed the
 stronger relative simulation error of Corollary~\ref{relsim}
 and its proof by controlling rare first-row displacements.
 ChatGPT/Codex developed the finite grid construction and its
-Lean proof.
+Lean proof. ChatGPT/Codex developed the phase-record reduction,
+the word-space comparison, the weak cycle signal law, and the
+graph and parity applications in Section~\ref{loops}. These are
+written arguments. The use of Bargmann invariants, reverse tests,
+the swap private state and data hiding has specific precedents
+cited there. We do not claim priority for these ingredients.
+In Section~\ref{longcycle} Fable found the commuting reduction,
+the exact inverse coefficient, its heap interpretation, the
+failure of unbounded component size and bounds on the growth
+of the correction. ChatGPT/Codex derived the generating function
+for runs with an unused edge, the uniform pole estimate and
+the expansion in \eqref{ringrate}, and the adaptive binary
+decision consequence.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -9672,6 +10597,31 @@ review is claimed.
 
 \begin{thebibliography}{99}
 \small
+\setlength{\itemsep}{1.5pt}
+\bibitem{foata} P. Cartier and D. Foata.
+\href{https://irma.math.unistra.fr/~foata/paper/pub11.html}{\emph{Probl\`emes combinatoires de commutation et r\'earrangements}}.
+Lecture Notes in Mathematics 85 (1969).
+
+\bibitem{private} M. Christandl and R. Ferrara.
+\href{https://arxiv.org/abs/1609.04696}{\emph{Private states, quantum data hiding and the swapping of perfect secrecy}}.
+arXiv 1609.04696.
+
+\bibitem{hiding} T. Eggeling and R. F. Werner.
+\href{https://arxiv.org/abs/quant-ph/0203004}{\emph{Hiding classical data in multi-partite quantum states}}.
+arXiv quant-ph/0203004.
+
+\bibitem{relational} M. Oszmaniec, D. J. Brod and E. F. Galv\~ao.
+\href{https://arxiv.org/abs/2109.10006}{\emph{Measuring relational information between quantum states, and applications}}.
+arXiv 2109.10006.
+
+\bibitem{multitraces} K. Simonov, R. Wagner and E. Galv\~ao.
+\href{https://arxiv.org/abs/2505.20208}{\emph{Estimation of multivariate traces of states given partial classical information}}.
+arXiv 2505.20208.
+
+\bibitem{reverse} K. Matsumoto.
+\href{https://arxiv.org/abs/1311.4722}{\emph{A new quantum version of f-divergence}}.
+arXiv 1311.4722.
+
 \bibitem{jencova} A. Jen\v{c}ov\'a.
 \href{https://arxiv.org/abs/1110.4792}{\emph{Comparison of quantum binary experiments}}.
 arXiv 1110.4792.
