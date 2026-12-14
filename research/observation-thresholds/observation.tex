@@ -111,8 +111,9 @@ production and identical cut spectra we exhibit a finite detection
 threshold in one process and complete invisibility in the other.
 In a connected example even an identical forward source and identical
 first signal allow polynomial versus exponential statistical costs.
-For paths we also find how many extra pointers per visit can
-replace greater path length at the readable-label sample order.
+For paths of maximum observed length $L$ with $r$ copies of the
+vertex pointer per position, the leading threshold in $r(L+1)$ for
+matching the readable-label sample order is $\log d/\log\log d$.
 \end{abstract}
 
 \section{The operational question}
@@ -3020,98 +3021,44 @@ Here $p$ counts the maximum number of pointers in a record. Early
 termination is allowed as before. We take $d$ sufficiently large.
 
 \begin{theorem}[Trading access for repetition]\label{exchangeThm}
-There are absolute constants $c,C>0$ with the following properties
-for $1\le L\le d$.
-\begin{enumerate}
-\item The first difference is at exactly $kL\ge d$, for every $r$.
-\item When $p\ge C A_d$, the required number of records at error
-$1/3$ is $\Theta(K_{d,L})$, the same order as for readable labels.
-\item When $p\le c A_d$, even $k\le d^{1+1/(2p)}$ records give
-trace distance $o(1)$ uniformly, so no constant multiple of $K_{d,L}$
-suffices.
-\end{enumerate}
+For $1\le L\le d$ the first difference is at exactly $kL\ge d$
+for every $r$. The number of records at error at most $1/3$ obeys
+\begin{equation}\label{lowertrade}
+          k_{\rm Haar}=\Omega\left(
+            \frac dL(\log(2+d/L)+d^{1/p})\right)
+\end{equation}
+with an absolute constant. If $s_0=d^{1/p}\ge\log d$, then even
+$k\le c d s_0/L$ records give trace distance $o(1)$ for some
+absolute $c>0$. For any fixed $\epsilon>0$,
+\begin{align*}
+    p\ge(1+\epsilon) A_d
+       &\quad\Longrightarrow\quad k_{\rm Haar}=\Theta_\epsilon(K_{d,L}),\\
+    p\le(1-\epsilon) A_d
+       &\quad\Longrightarrow\quad k_{\rm Haar}/K_{d,L}\longrightarrow\infty .
+\end{align*}
 \end{theorem}
 
 Thus either a path of order $\log d/\log\log d$ with a single
 pointer per position, or that order of repetitions at the endpoints
 of a single edge, suffices to attain the readable-label sample order.
-The threshold in the product is sharp up to absolute factors. This
+The leading coefficient of the threshold in the product is one. This
 does not determine the entire sample curve below it. The comparison
 is to the readable-label cost at the \emph{same} path length.
 
-\begin{proof}[Achievability]
-The untouched-column bijection still preserves all pointers. Discarding
-extra pointers gives the same positive witness, and the readable-label
-lower bound continues to apply. For $L\ge C_0\log(2d)$ use the
-pairwise window test of Theorem~\ref{pathcost}. For smaller $L$ take
-$k=\lceil C_1 K_{d,L}\rceil$, so $k L/d$ is between positive constant
-multiples of $\log d$. The constant $C_1$ is fixed sufficiently large.
-
-Use windows of length $a=\lfloor L/2\rfloor$ edges for $L\ge2$,
-and use individual vertices ($a=0$) when $L=1$. Include both
-orientations when $a>0$. By the coverage estimate of
-Theorem~\ref{pathcost}, each ordered window is available with
-probability at least $c_1 L/d$ per trial and at most $C_2 L/d$,
-by counting the possible starting edges. For $a=0$ every vertex
-is incident to one or two edges. Each window occurs at most once
-per trial in its specified orientation. Also every interval of
-$a+1$ edges has probability at least $c_2 L/d$ of being recorded:
-for $L\ge2$ use the same two-direction count with $u=a+1$,
-$p_{\rm path}\ge d-2$ and $L-u+1\ge L/2$.
-Hence by binomial concentration and a union bound the following hold
-with probability $1-o(1)$. Every ordered window occurs between
-$s=\lceil\log d\rceil$ and $C_3\log d$ times, and every interval
-needed to witness two consecutive windows is covered. For $L=1$
-the latter asks only for every edge.
-
-Test all subsets of $s$ color-compatible windows from distinct
-trials for equality. Each test is one yes/no projection: at each
-of the $a+1$ positions symmetrize the $rs$ pointers there, then
-take the product of those projections. Identical windows always pass.
-Condition on a good classical history as above. If at a position the
-$s$ occurrences use $h$ distinct vertices with counts
-$n_1,\ldots,n_h$, the passing probability there is
-\[
-   \frac{\prod_i(r n_i)!}{(rs)!}
-        \le \left(\frac{\prod_i n_i!}{s!}\right)^r
-        \le (\mathrm e/s)^{r(h-1)} .
-\]
-For the first inequality concatenate $r$ independent words of
-the given counts. For the second, the factorial product is maximized
-at $(s-h+1,1,\ldots,1)$, and the geometric mean of the largest
-$h-1$ factors in $s!$ is at least $s/\mathrm e$.
-
-If the set contains $j\ge2$ different ordered windows, then
-$\sum_{\rm positions}(h-1)\ge(a+1)(j-1)/4$. For $a=0$ this is
-immediate. For $a>0$ at most two different ordered windows can
-pass through a given vertex at a fixed position, one for each
-orientation on its path. This gives the bound for $j\ge3$.
-For $j=2$ two different windows can agree at at most one position.
-Thus on the original conditional product vector the total false
-acceptance per test is at most $(\mathrm e/s)^{p(j-1)/8}$, since
-$a+1\ge(L+1)/2$.
-
-There are at most $4d$ different ordered windows and at most
-$(4d)^j 2^{C_3 j\log d}$ tested subsets using $j$ of them. For
-$p\ge C A_d$, choosing $C$ large makes the sum of all initial
-errors $o(1)$ by a geometric series in $j$. Lemma~\ref{disturb}
-therefore permits using the same registers for the entire sequence
-of tests with total error $o(1)$. Every ordered window has at least
-$s$ occurrences, so accepted sets identify all its occurrences.
-Forget orientation, pairing each window with its own reverse when
-$a>0$. Reconstruct the two lengths from adjacency as in
-Theorem~\ref{pathcost}. This is a sample bound, and the number of
-comparisons can be very large.
-\end{proof}
 
 \begin{proof}[Converse]
-Take $c=1/100$ and $p\le c A_d$. Put
-$m=\lceil d^{1/(2p)}\log d\rceil$. Use a hard cap of $m$ records
-per starting column. It fails with probability $o(1)$ by the binomial
-tail because each mean is at most $2d^{1/(2p)}$. Also discard histories
-with more than $h_0=\lfloor d/(10L)\rfloor$ records ending before
-length $L$. The probability of a short record is $O(L/d)$, so by
-Markov the discarded mass is $O(k L^2/d^2)=o(1)$ uniformly.
+Put $s_0=d^{1/p}$. It suffices to treat $s_0\ge\log d$, since
+otherwise the second term of \eqref{lowertrade} is absorbed by
+coverage: for $L\le\sqrt d$ use $\log(2+d/L)\ge\tfrac12\log d$,
+and for $L>\sqrt d$ use $s_0=O(1)$. Now $p\le A_d$.
+Take $k\le c d s_0/L$ and $B=\lfloor\kappa s_0\rfloor$ with small
+absolute constants. Cap the number of records visiting any individual
+layer at $B$. Each directed trial visits that layer at most once,
+with probability $O(L/d)$ by the uniform starts. After fixing $\kappa$,
+choose $c$ small so the binomial tail at $B$ is at most $d^{-3}$.
+Also discard histories with more than $d^{2/3}$ early terminations.
+Their expected count is $O(k L/d)=O(\sqrt d)$. Both restrictions
+are preserved by the switch and both cost $o(1)$ mass in total.
 
 Fix the classical flags specifying each start color and recorded
 length. For full-length records, factor out their joint per-record
@@ -3124,12 +3071,13 @@ most $C_4/d$ and its total weight at each slot is at most one.
 
 Repeat the compressed regular-representation estimate of
 Theorem~\ref{power}, using one permutation per color on \emph{all}
-its pointer positions. The supporting projection averages permutations
-of the $r$ pointers at each recorded position separately, including
-on shorter records. In a block with $\ell$ records, at most $\ell L$
+its pointer positions. For recorded edge lengths $l_j$, the supporting
+projection averages permutations of the $r$ pointers at each position
+separately. The factor in the squared bound is therefore
+$(r!)^{-\sum_j(l_j+1)}$, also for shorter records. In a block with $\ell$ records, at most $\ell L$
 columns are queried, counting failed continuations. If $\ell L<d$,
 the switch of Theorem~\ref{firstpath} within the block preserves
-its flags, its starting columns and its permutation constraints.
+its flags, layer counts and permutation constraints.
 Thus a contributing pair of permutations has a block of size at
 least $\lceil d/L\rceil$. A singleton block costs at most one after
 compression since a path never repeats a vertex.
@@ -3145,41 +3093,426 @@ size at most $\ell$, with positive multiplicities summing to $\ell$,
 has at most $d^2(C_5(L+1)^6)^\ell$ possibilities, by traversing
 a doubled spanning tree and choosing a composition.
 
-If a list has multiplicity $b_e$, it contributes to at most $L+1$
-distinct incidences. At each vertex pair use the multinomial estimate
-of \eqref{capcount}, with degree at most $4(L+1)^2$. After the ordering
-divisor $\prod_e b_e!$ this leaves at most $\prod_e(b_e!)^{p-1}$,
-besides the degree and exponential factors. Since $b_e\le\min(m,\ell)$,
-the same labeled-block summation gives the squared-distance bound
+Let $n_v$ count incidences at a paired vertex within a block of
+size $\ell$, $q=\min(\ell,B)$, and $b_e$ the multiplicities of the
+distinct lists. We have $n_v\le q$ by the layer cap. Designate the
+first paired vertex $v(e)$ of every list. The permutation and ordering
+estimate uses
+\[
+  \frac{\prod_v (rn_v)!/(r!)^{n_v}}{\prod_e b_e!}
+       \le q^{(p-1)\ell}\prod_e\frac{n_{v(e)}^{b_e}}{b_e!}.
+\]
+Indeed $(rn)!/(r!)^n\le n^{rn}$ by the multinomial theorem, and
+we reserved one power per slot at its designated vertex. If $b(v)$
+lists start at $v$ counted with multiplicity, at most
+$\Delta=4(L+1)^2$ distinct types can occur there. Thus
+\[
+      \prod_{e:v(e)=v}\frac{n_v^{b_e}}{b_e!}
+        \le \Delta^{b(v)}\frac{n_v^{b(v)}}{b(v)!}
+        \le \Delta^{b(v)}\exp(n_v).
+\]
+Since $\sum n_v\le(L+1)\ell$, all these factors and the
+connected-support count besides its $d^2$ fit into $C^{p\ell}$
+for an absolute $C$. Here polynomial factors in $L+1$ per list
+cost only a constant to the power $p$, since $p\ge L+1$.
+
+The $\ell!$ ordering factor cancels the denominator in the block
+label count. The squared distance for the fixed flags after removing
+the full-length factors is therefore bounded by
 \[
  \exp\left(\sum_{\ell=2}^k a_\ell\right)
        \sum_{\ell\ge\lceil d/L\rceil}^k a_\ell,\qquad
  a_\ell=d^2\left(
-  \frac{(C_6(L+1)^5)^p k \min(\ell,m)^{p-1}}{d^2}
-                   \right)^\ell .
+  \frac{C^p k \min(\ell,B)^{p-1}}{d^2}\right)^\ell ,
 \]
-The exponent five absorbs $2p+6$ powers of $L+1$ since $p\ge2$.
-The bound is on the block of fixed flags after removing the common
-full-length factors. Restrictions on the total number of short records
-and on column counts have already been used before relaxing the sums.
-
-Consecutive ratios are bounded by
-\[
-       (C_7(L+1)^5)^p(\log d)^{p-1}d^{-1/2}
-                  \le d^{-2/5}
-\]
-for sufficiently large $d$, and
-$a_2\le(C_8(L+1)^5)^{2p}d^{1/p}\le d^{2/3}$.
-Here $L+1\le p\le(\log d)/(100\log\log d)$. Thus the distance per
-flag pattern, without the factored weights, is at most
-$\exp(-(1/5-o(1))d\log d/L)$, since $\lceil d/L\rceil$ is large.
-The full-length factors sum to at most one over their possible color
-assignments. The remaining flags cost at most
-$\sum_{h\le h_0}\binom kh (2L)^h\le
-\exp((1/8+o(1))d\log d/L)$ by $k\le d^{5/4}$, even using
-$\binom kh\le k^h$. Summing trace norms over the classical flags
-and restoring the discarded mass proves the assertion.
+where one large block has been marked. Consecutive ratios are at most
+$(Cc/L)(C\mathrm e\kappa)^{p-1}$ since $s_0^p=d$. Choose $\kappa$
+and then $c$ small enough to make this at most $1/2$. Also
+$a_2\le c^2(2C)^{2p}s_0^2/L^2$. For $p=2$ this is an arbitrarily
+small constant times $d$ and $L=1$. For $p\ge3$ it is at most
+$d^{2/3+o(1)}=o(d/L)$. Hence the bound on distance is
+$\exp(-\Omega(d/L))$. The full-length factors sum to at most one
+over their possible color assignments. The remaining flags cost at
+most $\sum_{h\le d^{2/3}}\binom kh (2L)^h=
+\exp(O(d^{2/3}\log d))=\exp(o(d/L))$.
+Summing over the flags and restoring the discarded mass proves
+the distance statement and \eqref{lowertrade}. For
+$p\le(1-\epsilon)A_d$ with $0<\epsilon<1$ we have
+$s_0\ge(\log d)^{1/(1-\epsilon)}$, which proves the final claim.
 \end{proof}
+
+
+\subsection{Reconstruction above the threshold}\label{refineexchange}
+
+We prove the upper half of Theorem~\ref{exchangeThm}. The difficulty
+at leading coefficient one is that exact grouping of all the sample
+positions is more than we need. Testing all small groups for equality
+and summing their error bounds would pay for both an arbitrary first
+window and a mistaken partner. Instead we will estimate the partners
+of a \emph{specified occurrence}. A single measurement has nearly
+optimal average performance on every such question. It can still
+make mistakes. We spread the risk of missing any given physical
+window using gaps in a deliberately sparse sample. Independent
+batches and a final comparison on reserved registers then recover
+the path lengths.
+
+The first-signal claim follows immediately from Theorem~\ref{firstpath}
+by the switch and by discarding extra pointers. For the upper bound
+take $p\ge(1+\epsilon) A_d$ and $L<C_0\log(2d)$, since the larger
+lengths were proved in Theorem~\ref{pathcost}. All constants here may
+depend on $\epsilon$. We can take $0<\epsilon<1$.
+Fix a sufficiently small $\delta>0$ with
+$(1-40\delta)(1+\epsilon)>1+\epsilon/2$ and $\delta<1/100$.
+
+\paragraph{Batch and reserved registers.}
+A batch consists of
+$k_0=\lfloor\zeta d\log d/L\rfloor$ independent records of the
+full length $L$, for a small fixed $\zeta>0$ to be chosen.
+To obtain it take $2k_0$ trials and keep the first $k_0$ full ones.
+Failure has probability $o(1)$ since a record ends early with
+probability $O(L/d)$. Conditional on success, the full records
+are independent uniform directed segments among $4(d-L)$ choices,
+in either alternative. Importantly, no end flag is present on a full
+record. Short records set aside here play no role in the batch.
+
+We consider both orientations of every window of length $a$ edges
+in a record, indexed by trial number, offset and orientation.
+An ordered window type is the actual ordered list of its $a+1$
+physical vertices. Each type occurs at most once in a trial. Use
+the following fixed division of the physical registers.
+\begin{itemize}
+\item If $h=\lfloor\delta L\rfloor\ge1$, take $a=L-h$, $b=16h$.
+In each trial reserve its first and last $b+h$ positions, keeping
+all their pointers for validation. For an ordered window use as
+its signature its central positions after deleting $b+h$ positions
+at either end of the window, with all $r$ pointers each. These
+are in the unreserved part of the trial for every offset and either
+orientation. The first and last $b$ positions of the window are
+always in the reserved part.
+\item If $h=0$, take $a=L$ and reserve
+$r_0=\lfloor\delta r\rfloor$ copies at every position. Here $L$
+is bounded, $r\to\infty$ and all $a+1$ positions with $r-r_0$
+copies form the signature.
+\end{itemize}
+In both cases a signature occupies $p'\ge(1+\epsilon/2)A_d$ pointers
+for large $d$. It uses at least two consecutive vertices. Two ordered
+windows have the same type if and only if their physical signatures
+agree, since an ordered edge in a path determines its continuation
+in both directions.
+
+\paragraph{One occurrence at a time.}
+Set $s=\lfloor\log d/(\log\log d)^2\rfloor$. For a specified occurrence
+$i$, define $f_i$ of the classical batch history to be the set of all
+occurrence indices with the same ordered window type as $i$. Use the
+empty answer if there are fewer than $s$ such occurrences.
+We first construct a test for this one question on the unreserved
+registers only. Except with probability $O(d^{-4})$, no type occurs
+more than $C_1\log d$ times. Indeed its probability in one trial is
+at most $2(h+1)/(4(d-L))$ and there are at most $4d$ types. We take
+$0<\zeta\le1$, so $C_1$ can be chosen independently of $\zeta$.
+
+Test every subset of $s$ color-compatible occurrences containing $i$
+from distinct trials. Each test is one yes/no projection: at each
+signature position symmetrize all its pointers from the $s$ windows,
+then take the product of those projections. These positions are
+disjoint within the test. Identical windows always pass. Return the
+union of accepted sets, or the empty answer if none pass.
+Fix the true bases and classical history satisfying the cap.
+If at one position there are $q$ different labels with counts
+$n_1,\ldots,n_q$ and $u$ copies per position, the passing probability
+on the initial vector there is
+\[
+  \frac{\prod_j(u n_j)!}{(us)!}
+       \le \left(\frac{\prod_j n_j!}{s!}\right)^u
+       \le (\mathrm e/s)^{u(q-1)} .
+\]
+Indeed concatenate $u$ independent words of the given counts for
+the first inequality. For the second maximize the factorial product
+at $(s-q+1,1,\ldots,1)$ and use the geometric mean of the largest
+$q-1$ factors in $s!$.
+
+For $j\ge2$ distinct ordered types in the subset, join two when
+their signatures agree at any corresponding vertex position.
+Write $g$ for the number of components and $R$ for the mean of
+$q-1$ over the signature positions. Then $R\ge g-1$. Also
+$R\ge(j-1)/4$. Indeed at most two ordered types can put a fixed
+vertex at a fixed position, one for each orientation. This gives
+the latter bound for $j\ge3$. For $j=2$ distinct ordered signatures
+agree in at most one position by the two slopes on a path.
+Thus the false acceptance probability is at most
+$(\mathrm e/s)^{p'R}$.
+
+Given the type of $i$, the $j$ types can be specified in
+$d^{g-1}\exp(o(j\log d))$ ways. Root one component at that type
+and choose one root from at most $4d$ possibilities for each
+remaining component. In a spanning forest each further type is
+specified by an earlier type, an agreement position and an orientation.
+All ordering and forest choices cost at most $(C_2 j(L+1))^{O(j)}$.
+Choosing occurrences among the indicated types costs at most
+$(C_1 j\log d)^s=\exp(o(\log d))$. Since
+$\log(s/\mathrm e)=(1-o(1))\log\log d$, the total initial error
+for each $j,g$ is bounded by
+\[
+       d^{g-1+o(j)-(1+\epsilon/3)R_{\min}}\le d^{-c_\epsilon j}
+\]
+where $R_{\min}$ is the least possible mean for these parameters.
+Summing gives a negative power of $d$. Along the branch of correct
+answers apply Lemma~\ref{disturb} to the full ordered sequence of
+projections. This proves a bound $O(d^{-\alpha})$ on the error for
+$f_i$, including the cap failure, for some $0<\alpha<1$ independent of
+$\zeta$. It proves no simultaneous recovery claim by itself.
+
+\paragraph{One measurement for all the questions.}
+Give the two forests equal prior probability and each full batch its
+correct conditional law. For each history $x$, including its choice
+of forest, let $A_x$ be its Haar-averaged state on the unreserved
+pointers and classical color flags, multiplied by its prior. Put
+$S=\sum_x A_x$. Measure the effects $S^{-1/2}A_x S^{-1/2}$ on the
+support, completing arbitrarily on its complement. This is the pretty
+good measurement \cite{barnum}. Its output is a proposed history.
+For each function $f_i$, grouping its outputs gives the pretty good
+measurement on the grouped ensemble $B_y=\sum_{x:f_i(x)=y}A_x$.
+
+For completeness, for any measurement $M_y$ the squared success
+$(\sum_y\tr M_y B_y)^2$ is at most the success of this grouped
+measurement. Apply Hilbert--Schmidt Cauchy--Schwarz to
+$S^{1/4}M_y S^{1/4}$ and $S^{-1/4}B_y S^{-1/4}$, summing over $y$.
+The sum of squared norms of the first matrices is at most one
+since each is bounded by $S^{1/2}$ and they sum to $S^{1/2}$.
+The second sum is the grouped success. Therefore the proposed history
+gets each $f_i$ wrong with probability $O(d^{-\alpha})$ on average.
+The same bound with a factor two holds under either forest. The
+effects on the support are invariant under the common local bases.
+Each actual input at fixed bases belongs to the support by continuity
+and positivity of the prior of its history. Thus the output probabilities
+given a history are independent of the true bases. They are also unchanged
+by any common color-preserving renaming of its vertices. These facts
+will allow independent batches even with the same latent frames.
+
+
+\paragraph{From a specified index to a specified physical window.}
+The preceding average bound need not be uniform over hidden types.
+This distinction is essential because a single missing region could
+break the reconstruction. We now prove uniformity using the unused
+edges of a sparse batch. Fix either forest. For an ordered type $w$
+let $E_w(x)\in[0,1]$ be the conditional probability of \emph{any}
+wrong answer $f_i$ among its occurrences in history $x$.
+If there are no occurrences, set this to zero. Since there are
+$2(h+1)k_0$ occurrences,
+\begin{equation}\label{risk}
+                 \sum_w\E E_w=O(d^{1-\alpha}\log d).
+\end{equation}
+
+Take $\gamma=\alpha/10$ and $D=\lfloor d^\gamma\rfloor$.
+A cut between two consecutive vertices is clean if no full trial
+crosses the cut. Allow a clean boundary for free at either end of
+the path. For any one or two fixed cuts the probability that all are
+clean is at least $d^{-C_3\zeta}$, because a single cut excludes
+at most $2L$ directed starts out of $4(d-L)$. Choose the fixed
+$\zeta>0$ small enough that $C_3\zeta<\gamma/4$. For disjoint
+sets of forbidden starts the indicators of their being empty have
+nonpositive covariance by
+$(1-p-q)^{k_0}\le (1-p)^{k_0}(1-q)^{k_0}$.
+
+With probability $1-O(d^{-c_3})$ for some $c_3>0$, there are clean
+cuts on both sides of $w$ within $D$ edges of its ends. Use a free
+boundary if available. Otherwise take $\Omega(D/L)$ possible cuts
+at spacings at least $L$. The forbidden starts are disjoint, so
+the variance of the count of clean choices is at most its mean,
+which is at least a constant times $(D/L)d^{-C_3\zeta}$. Chebyshev
+proves the assertion. Thus an interval of at most $3D$ vertices
+containing $w$ can be cut out with no trial straddling its boundaries.
+
+For each of the $O(D^2)$ possible such intervals $I$, separately,
+choose $M\ge c_4 d/D$ other intervals $I_j$ in the same path
+of equal length and starting color. Take them pairwise disjoint
+and disjoint from $I$, with gaps exceeding $L$. This is possible
+since the path has $d+O(1)$ vertices. Let $G,G_j$ denote cleanness
+at both boundaries of $I,I_j$, respectively. By the same variance
+bound, except with probability $O(d^{-1+\gamma+C_3\zeta})$ at least
+$M d^{-C_3\zeta}/2$ of the $G_j$ occur.
+
+On $G\cap G_j$, exchange the intervals by translation in both
+directions, fixing other vertices. This preserves the uniform law
+of directed full starts on that event and is an involution: a trial
+is entirely inside one interval or avoids both. Endpoints of the
+original paths cause no exception because all trials have full length
+and no end flag. The starting colors and all equalities of observed
+vertices are unchanged. Thus the conditional risk $E_w$ becomes
+$E_{w_j}$ for the translated type $w_j$. The latter types are
+distinct for different $j$. Consequently
+\begin{align*}
+ \E[\mathbf1_G E_w]
+ &\le O(d^{-1+\gamma+C_3\zeta})+
+   \frac{2d^{C_3\zeta}}M\sum_j\E[\mathbf1_G\mathbf1_{G_j} E_w]\\
+ &\le O(d^{-1+\gamma+C_3\zeta})+
+               O(d^{-\alpha+\gamma+C_3\zeta}\log d)
+\end{align*}
+by \eqref{risk}. Sum over all $O(D^2)$ choices of $I$ and add
+the probability of no suitable clean interval. This gives
+$\E E_w\le d^{-c_5}$ for some $c_5>0$, uniformly in $w$ for
+large $d$. No independence between a label error and the cuts
+was assumed. The truncation of the question to the empty answer
+for low counts was used so $\alpha$ could be fixed before $\zeta$.
+
+\paragraph{Obtaining true groups with disjoint reserved registers.}
+In each \emph{proposed} history give each path coordinates
+$0,\ldots,P$ in one of its two orders. Select the length-$a$ windows
+whose lower coordinate is a multiple of $h+1$. As the possible
+offsets in one trial span only $h$, at most one unoriented selected
+window occurs per trial. Orient occurrences in the proposed positive
+order. Keep groups with at least
+$n=\lfloor c_6\log d\rfloor$ occurrences, for a sufficiently small
+fixed $c_6>0$, using their first $n$. Eventually $n>s$.
+When $h>0$, make two groups of reserved strips, the initial $b$
+vertices and the final $b$ vertices read in reverse. These use disjoint
+registers. When $h=0$ make one group of all $a+1$ positions on the
+reserved copies. All register choices use only the proposed history.
+No test has touched those registers.
+
+We show why there are enough exact groups even though some proposed
+groups may be erroneous. For $h>0$, fix true path coordinates and any
+$h+1$ successive starting positions inside $[h,P-a-h]$. In a batch,
+except with probability at most $d^{-c_7}$, all the following hold
+on this run:
+\begin{enumerate}
+\item each ordered type in either orientation there occurs at least
+$n$ times,
+\item each consecutive pair of windows there occurs together in
+a trial,
+\item all their questions $f_i$ are answered correctly.
+\end{enumerate}
+For the first two claims there are at least $2h$ possible full
+directed starts for each requirement, by the margins of $h$ on
+both sides. Since $h/L\ge\delta/2$, the expected counts are at
+least a positive constant times $\log d$. Use a binomial lower
+tail with small enough $c_6$. The last claim is the uniform type
+bound. Only $O(\log d)$ events enter the union here.
+
+On this event the proposed history places the run at consecutive
+starts of one proposed path, in one order or the other. Indeed,
+the question at any one occurrence of a frequent type fixes its
+entire proposed occurrence class, without extra indices. The trial
+showing two successive windows fixes their common orientation and
+offset by one. Their two orientations are paired within the same
+trial. Induct along the run, using that an oriented edge fixes the
+order on a path. Hence the selected grid contains at least one of
+these windows. Both its strip groups are genuinely constant in
+the true history, possibly with the two strips exchanged.
+
+For $h=0$ every full type has probability $2/(4(d-L))$ per trial.
+Since $L$ is bounded, the same count and type estimates give an
+exact group for any specified length-$L$ window except with probability
+$d^{-c_8}$, and the proposed grid selects every start.
+
+Use a sufficiently large \emph{constant} number of independent
+batches, depending on these positive exponents. By a union bound,
+with probability $1-o(1)$ each required run (or each full type
+if $h=0$) succeeds in at least one batch. This uses independence
+under fixed true bases. The experiments do not require a change
+of bases between batches.
+
+
+\paragraph{Validating groups without assuming their accuracy.}
+Work conditional on the true histories, fixed bases and proposed
+histories. All reserved registers are still the original product
+vectors. Each candidate group contains $n$ words on $B$ consecutive
+vertices, each position supplying $u$ copies. Here $(B,u)=(b,r)$
+if $h>0$, and $(B,u)=(L+1,r_0)$ otherwise. In either case
+$uB\ge c_9 p$ for large $d$. Reject any group with inconsistent
+color patterns. On each other group measure the product of the
+$B$ projections symmetrizing the $M=nu$ pointers at each position,
+accepting on success. This is a separate measurement on each
+disjoint group. Exact groups always pass.
+
+Fix $\tau=10^{-3}$. Except with probability $o(1)$ every accepted
+group has a single ordered word of frequency at least $1-\tau$.
+To prove this, if there is no such word then two independent
+uniform members disagree as words with probability at least $\tau$.
+Different ordered words disagree at at least $B-1$ positions.
+If $m_i$ is the greatest label fraction at position $i$, the
+disagreement probability there is at most $2(1-m_i)$, so
+$\sum_i(1-m_i)\ge\tau(B-1)/2$. At each position the passing
+probability is the reciprocal of the multinomial coefficient,
+at most $2^{-M(1-m_i)}$. Indeed add the groups of equal labels
+in decreasing order of size. After the largest, adding $q$ items
+to at least $q$ already present multiplies the coefficient by at
+least $2^q$. Thus acceptance costs $\exp(-\Omega(MB))$, which
+beats every inverse polynomial since $MB\gtrsim p\log d$.
+There are only polynomially many candidates. Condition on the
+accepted groups with this majority property. At each position the
+symmetric output is in the span of basis words with at most $\tau M$
+exceptions to its majority vertex. We do not regard those outputs
+as $M$ clean copies.
+
+\paragraph{Comparing the validated groups.}
+Use subwords of $J=B/2=8h$ vertices when $h>0$, and single
+vertices ($J=1$) otherwise. Include both orientations. Equality
+within a single majority word is known from the indices by
+simplicity. Between different groups compare any color-compatible
+subwords by the $MJ$ disjoint swaps matching the two arrays of
+pointers position by position. Use one coarse projection accepting
+if at most $MJ/10$ antisymmetric outcomes occur. Formally this is
+a sum of joint spectral projections. Do not measure the individual
+outcomes. We claim initial error $\exp(-\Omega(MJ))$ or zero,
+uniformly on the indicated spans.
+
+For equal majority words on these positions, every basis array
+in the span has at most $2\tau MJ$ potentially unequal pairs.
+The rejection projection annihilates each such basis array.
+For different majority subwords the underlying vertices differ at
+least at $J/2$ positions, also for $J=1$. Put $N=MJ$. Split a
+unit vector in the two spans orthogonally according to the sets of
+exceptional pointer indices on each side. There are at most
+$\exp(2N H_2(\tau))$ choices with
+$H_2(x)=-x\log x-(1-x)\log(1-x)$, by the binomial bound.
+On a fixed summand at least $(1/2-2\tau)N$ pairs are fixed orthogonal
+labels. The corresponding antisymmetric outcomes are independent
+fair bits, regardless of the vector on the other registers.
+By Hoeffding the squared norm fraction accepted is at most
+$\exp(-0.04N)$, using $2(0.249-0.1)^2>0.04$.
+Cauchy--Schwarz on the orthogonal sum multiplies this bound by at
+most the number of choices. Since $2H_2(\tau)<0.016$, it remains
+exponentially small. This argument also allows entanglement with
+registers not being compared. As $MJ\gtrsim_\delta p\log d$, the
+sum over all polynomially many comparisons is $o(1)$.
+
+\paragraph{Filling the ends and reading the lengths.}
+When $h>0$, take an additional independent batch of order
+$(d/L)\log d$ ordinary trials. Keep records ending early which
+contain at least $B$ vertices. Their last $B$ positions in reverse
+order give four types, one at each endpoint. Each endpoint has
+$L-B+1$ such directed starts. With probability $1-o(1)$ every
+type has at least $n$ occurrences and their total is $O(\log d)$,
+by binomial tails and the choice of constants. Identify the four
+groups by testing each pair with the product of symmetric projections
+on the corresponding individual pointers. Different endpoint words
+are disjoint for large $d$ and pass with probability $2^{-rB}$.
+This beats the $O((\log d)^2)$ tests. Use $n$ occurrences per type
+as additional exact groups. For the whole sequence of endpoint
+tests and subword comparisons, apply Lemma~\ref{disturb} on the
+correct branch after validation. The endpoint registers are still
+in their original states at the start of this sequence. The sum of
+initial errors is $o(1)$, including comparisons using those registers.
+
+For $h=0$ the accepted majority words now expose every edge and
+the single-vertex comparisons recover their union. For $h>0$ the
+exact groups cover all intervals of $J+1$ vertices. Indeed in a
+path of $P$ edges, the successful starts in $[h,P-a-h]$ have gaps
+at most $h+1$, first start at most $2h$ and last at least
+$P-a-2h$. Their initial strips of $16h$ vertices overlap by at
+least $J$ vertices, and so do their final strips. The two ranges
+overlap because $P\gg L$. The four endpoint strips cover the
+remaining ends with the same margin. All other accepted groups
+supply genuine majority words from the same forest. Identify equal
+unoriented $J$-vertex windows using the comparisons, then join
+successive ones in each word. This gives the two paths of lengths
+$P-J+1$ as in Theorem~\ref{pathcost}. It recovers the original
+two lengths.
+
+All failure probabilities tend to zero uniformly in the true bases
+and the forest, and the total sample cost is $O_\epsilon(K_{d,L})$.
+This completes the proof of Theorem~\ref{exchangeThm}.
 
 \section{When the hidden distinction is the direction of time}\label{time}
 
@@ -4161,6 +4494,42 @@ union bound, paying for just one weak column in Y. The favored graph
 of the active side has a perfect matching only forward.
 \end{proof}
 
+\paragraph{Finite example with an explicit guarantee.}
+For a check at ordinary dimensions take $d=45$, so there are
+$180$ states in each chain. Both have first difference at $45$
+one-step samples and full Bell success $30/59$. Write $N_X,N_Y$
+for the minimum numbers of independent stationary one-step records
+with readable anonymous names at error $1/3$ under each direction.
+We have
+\[
+  N_X\le218\,880,\qquad
+  N_Y\ge290\,516\,296\,026,\qquad
+  N_Y/N_X\ge1\,327\,285 .
+\]
+These are bounds on the optimal tests, not fitted sample counts.
+
+For the lower bound use the aligned one-step relative entropy above,
+Pinsker and $f(x)\le 2x^2/(1-x^2)$, the latter by integrating
+$2/(1-x^2)$ from zero to $x$ and bounding by the final integrand.
+For the upper bound count $A$-to-$B$ edges directly in $N$ unconditioned
+stationary draws. For $9\le d\le57$ in the family,
+\begin{equation}\label{finitebridge}
+ N_Y\ge\left\lceil\frac{2d(1-\epsilon^2)}{9\epsilon^2}\right\rceil,
+                  \qquad N_X\le4864d .
+\end{equation}
+Indeed a positive edge of capacity $a$ has probability $a/(8d)$,
+with $1/4\le a\le1$. The probability of missing any support edge
+is at most $(8d-11)e^{-N/(32d)}$. On the active side of X each
+positive edge has margin at least $1/(48d)$ from the threshold
+$1/(16d)$. The binomial Bernstein bound using variance at most
+$1/(8d)$ per draw gives total error at most
+$2(4d-6)e^{-N/(76\cdot8d)}$ for these decisions.
+With $N=4864d$ the sum of the failure bounds is below
+$16d e^{-8}<1/3$. The announced numbers follow by rational arithmetic
+at $\epsilon=(2/3)^{28}/2$. They concern the readable anonymous
+experiment. The upper bound on $N_X$ is not asserted for the
+unknown Haar experiment.
+
 
 \begin{proof}[Quantum cost for X]
 The proof of Theorem~\ref{power} applies with absolute changes of
@@ -4295,7 +4664,16 @@ bases. We next give a regime where even the leading constant \emph{does}
 survive. Here a sample is one pure preparation with one helper in a
 persistent unknown basis. By Section~\ref{positive}, the same optimal
 binary test is available using just the two terminal registers.
-No efficient implementation is claimed.
+Compression gives existence of a two-terminal binary effect. It does
+not implement each step of the explicit three-register procedure
+on the terminals. No efficient implementation is claimed.
+
+In the upper bounds below, \emph{fix the true local frames first}.
+Every estimate is uniform over these fixed frames. Whenever a fit
+or earlier outcomes are also conditioned upon, the true frames remain
+fixed. Only at the end do we average the success bounds over the
+common Haar rotations. Conditioning just on an estimated frame could
+leave correlations between later records.
 
 \subsection{Estimating product amplitudes}\label{inject}
 
@@ -4386,10 +4764,12 @@ If a coordinate is heavy in two $u$ vectors, their corresponding
 rows of $Q$ agree in the comparison by taking one heavy coordinate
 of each $v_b$. Thus different row classes have disjoint heavy sets.
 Every class has size at most eight by the column mass bound.
-By orthogonality the union of heavy sets for a class of size $j$
-contains at least $j$ coordinates since it receives mass above
-$9j/10>j-1$. We can therefore assign distinct heavy coordinates
-to all the rows, and likewise to the columns. This yields permutations
+For every subset of $j$ rows in one class, orthogonality implies
+that their heavy sets together have at least $j$ coordinates,
+since they receive mass above $9j/10>j-1$ and each coordinate
+receives at most one. Across classes the sets are disjoint.
+Hall's theorem therefore assigns distinct heavy coordinates to
+all the rows, and likewise to the columns. This yields permutations
 identifying the two tables in the chosen comparison.
 
 Moreover each $u_a$ has squared mass $1-O(\eta^2)$ on the corresponding
@@ -4435,11 +4815,18 @@ the number $t$ of samples at error at most $1/3$ satisfies
 \]
 In particular the order is $\Theta(dH)$ for $H\ge d$.
 
-If $u_i=\lambda$ at all inner columns and
-$d\lambda^2/\log d\to0$, then for each fixed $0<\delta<1$ the
-trace distance tends to zero at
-$t\le(1-\delta)\,2d\log d/\lambda^2$ and to one at
-$t\ge(1+\delta)\,2d\log d/\lambda^2$.
+When $H/d\to\infty$ the following condition suffices and is
+necessary for the sharp transition at $2dH$:
+\begin{equation}\label{diffuse}
+                       H u_{(1)}^2\longrightarrow\infty .
+\end{equation}
+Precisely, under this condition the trace distance tends to zero at
+$t\le(1-\delta)\,2dH$ and to one at $t\ge(1+\delta)\,2dH$ for
+each fixed $0<\delta<1$. If the condition fails, on some subsequence
+the distance stays bounded away from one at every fixed multiple of
+$dH$, with a bound depending on that multiple. For common strength
+$\lambda$ the sharp transition is at $2d\log d/\lambda^2$ whenever
+$d\lambda^2/\log d\to0$.
 \end{theorem}
 
 The stronger assertion gives the same leading constant as for
@@ -4453,11 +4840,33 @@ edge lower bound also holds by the helper reduction. In the randomized
 track convention the sign proof of Theorem~\ref{manythm} works with
 one crossing per independent sample and inner probability $1/(d-1)$.
 Only the odds for $A$-to-$B$ samples are needed. This gives
-$\Omega(dH)$. With common strength, reversal negates an odd number
-of signs and thus changes their product. The stack lower bound
-\eqref{stack} with $d-2$ stacks applies unchanged: the signs are
-independent uniform under the prior regardless of which odd set
-reverses. This proves that the trace distance tends to zero below the threshold.
+$\Omega(dH)$.
+For the sharp lower bound choose a maximizing index $j$ in $H$.
+Then $\log(1+j)=H u_{(j)}^2\to\infty$ under \eqref{diffuse} and
+$u_{(j)}^2\le\log d/H\to0$. Reveal all signs except the $j$ weakest.
+Make these $j$ stacks more informative by increasing their strengths
+to $u_{(j)}$. We can simulate each weaker coin by independently
+negating a stronger one with the probability that gives the designated
+mean. All choices of column and of a starting track within a column
+are independent of these coins in the conditional experiment.
+At $t$ just below $(1-\delta)2dH$ the counts are at most
+$(1-\delta/2)2H$ with probability $1-o(1)$ simultaneously by the
+binomial tail and $H\gg\log d$. In the easier experiment with that
+many coins per stack (rounded up), $j\epsilon_{\lceil(1-\delta/2)2H\rceil}$
+tends to infinity by the fair-coin tilt in Theorem~\ref{cutoff}
+with bias $u_{(j)}$. Thus the product posterior has vanishing
+advantage. The stack coupling and monotonicity finish this case.
+
+If \eqref{diffuse} fails, pass to a subsequence where $H u_{(1)}^2$
+is bounded and reveal every other effective sign. In one draw the
+two remaining laws have affinity (sum of square roots of paired
+probabilities)
+$1-(1-\sqrt{1-u_{(1)}^2})/(d-1)$. Their product affinity stays
+bounded below at $O(dH)$ samples, since
+$1-\sqrt{1-u^2}\le u^2$. Total variation is at most the square
+root of one minus squared affinity, by Cauchy--Schwarz on the
+sum and difference of the square roots. The upper side of the
+sharp transition is therefore impossible on this subsequence.
 \end{proof}
 
 We describe the upper bound in detail. It uses three independent
@@ -4556,9 +4965,13 @@ each of bounded size. Use orthogonal rough layers from the single
 initial fit. Within each group project simultaneously, keeping the
 outcome label. Use separate groups for the two terminals, for the
 boundedly many exceptional requests and for any repeated requests.
+In particular the density at layer zero used in the subtraction
+is estimated afresh, independently of the layer-zero estimate used
+to locate track zero. The same applies at the other end.
 A large constant times $dn$ samples per group provides $n$ successes
 for each request except with probability $O(d e^{-c n})$. Conditional
-on outcome labels the resulting samples are independent products of
+on the true frames, rough fit and outcome labels, the samples are
+independent products of
 the corresponding pure states. Equivalently use independent infinite
 stacks per request and charge insufficient counts separately.
 
@@ -4846,52 +5259,78 @@ bounded third remainder gives the claim.
 \end{proof}
 
 \begin{proof}[Sharp upper bound in Theorem~\ref{haarlaw}]
-It suffices by monotonicity to consider $t$ just above the proposed
-threshold with a fixed relative excess $\delta>0$. Now
-$\lambda\to0$ and $d+\log d/\lambda=o(\log d/\lambda^2)$.
-Choose $n$ strictly between these scales, so both relevant ratios
-tend to zero. The initial fit and refinement then cost $o(t)$ copies
-with $\rho=o(1)$ and $\nu=o(\lambda)$.
+It suffices by monotonicity to consider $t$ just above $2dH$
+with a fixed relative excess $\delta>0$. First choose
+$\beta,\epsilon>0$ small enough that
+$(1+\delta/2)(1-3\beta)/(1+\epsilon)>1$. Then fix
+$K=\lceil4/\beta^2\rceil$ and the measurement parameters $h,b$
+of Lemma~\ref{paulimeasure} for this $\epsilon$. All are fixed
+before $d$ tends to infinity.
+
+Since $H/d\to\infty$ and $u_{(1)}^{-1}\le\sqrt{H/\log2}$, we have
+$d+(\log d)/u_{(1)}=o(H)$. Choose $n$ strictly between these scales
+so the ratios of the smaller to the larger at each comparison tend
+to zero. The initial fit and refinement then cost $o(t)$ copies with
+$\rho=o(1)$ and $\nu=o(u_{(1)})$.
 After the layer measurements on the remaining copies each column has
 at least
 \[
-          M=\left\lfloor(1+\delta/2)\,2\log d/\lambda^2\right\rfloor
+           M=\lfloor(1+\delta/2)2H\rfloor
 \]
-retained samples with probability $1-o(1)$ simultaneously. Use the
-first $b\lfloor M/b\rfloor$ samples per column, with independent
-stacks conditional on the fitted frames. The retained two-qubit states
-converge uniformly to the maximally mixed state by the projection
-bounds. Apply Lemma~\ref{paulimeasure} independently in blocks and
-average within each column.
+retained samples with probability $1-o(1)$ simultaneously.
+Use independent stacks conditional on the true frames and the fitted
+measurements. The observer knows the diagram, but a heterogeneous
+list requires assigning its strengths to the correct layers. These
+are known by their positions after the initial support identification.
 
-Choose $\beta>0$ small and set $K=\lceil4/\beta^2\rceil$ as above.
-Consider a fixed interval of at most $K$ consecutive columns and
-concatenate the errors of all the fifteen-coordinate averages on it.
-For any unit direction the upper tail at level $a\lambda$, with
-fixed $0<a<1$, is at most
+Call a column weak if $u_i\le a_d=(\log d/H)^{1/4}$. At all other
+columns estimate the Pauli means by the ordinary split measurement,
+with error $o(u_i)$ simultaneously by Hoeffding, since
+$H a_d^2=\sqrt{H\log d}\gg\log d$. At the weak columns the retained
+states approach the maximally mixed state uniformly by the projection
+bounds. Use the first $b\lfloor M/b\rfloor$ samples there, applying
+Lemma~\ref{paulimeasure} in independent blocks and averaging.
+
+Fix an interval of at most $K$ consecutive columns containing at
+least one weak column. Concatenate the errors of all the fifteen
+coordinates on its weak columns, dividing each error by its respective
+$u_i$. Let $u_*$ be the smallest strength on that interval.
+For any unit direction the upper tail at fixed $0<a<1$ is at most
 \[
-          \exp\left(-\frac{b\lfloor M/b\rfloor a^2\lambda^2}
+          \exp\left(-\frac{b\lfloor M/b\rfloor a^2 u_*^2}
                                {2(1+\epsilon)}\right).
 \]
 Indeed multiply the bounds in Lemma~\ref{paulimeasure} over the
-independent blocks, using the squared subvectors of the chosen unit
-direction. The optimizing parameter per unaveraged block is at most
-$b a\lambda/(1+\epsilon)$, which tends to zero. A fixed sufficiently
-fine net on the sphere of dimension at most $15K$ now bounds the
-Euclidean norm. More explicitly take $\beta,\epsilon$ small enough
-that $(1+\delta/2)(1-3\beta)/(1+\epsilon)>1$ and choose the net so
-a norm greater than $\lambda\sqrt{1-2\beta}$ gives a projection above
-$\lambda\sqrt{1-3\beta}$. Union over the net and $O(Kd)$ intervals
-then has probability $o(1)$ of any such error.
+independent blocks. The sum of squared lengths of the scaled
+subvectors of the chosen unit direction is at most $u_*^{-2}$.
+The parameter at a single unaveraged block has magnitude at most
+$b a u_*^2/((1+\epsilon)u_i)\le b a a_d/(1+\epsilon)$, which tends
+to zero. A fixed sufficiently fine net in dimension at most $15K$
+ensures that norm greater than $\sqrt{1-2\beta}$ gives a projection
+above $\sqrt{1-3\beta}$. The probability of such an error on the
+interval is therefore at most $C_K\exp(-(1+c_\delta)H u_*^2)$
+for some $c_\delta>0$.
 
-The true one-qubit means are $o(1)$, so subtracting the empirical
-products of means instead of their exact products adds $o(\lambda)$
-to the error per column. By \eqref{paulicentered}, the centered matrices
-divided by $\lambda$ thus have squared errors summing to at most
-$1-\beta$ on every such interval, since $K$ is fixed.
+Each individual column is assigned as a minimizing index to at most
+$K^2$ intervals, breaking ties deterministically. Thus the sum of
+these probabilities is bounded by a constant times
+$\sum_j\exp(-(1+c_\delta)H u_{(j)}^2)$, which tends to zero.
+Each fixed summand vanishes by \eqref{diffuse}, and
+$(1+j)^{-1-c_\delta}$ dominates the summands by definition of $H$.
+
+The true one-qubit means are $o(1)$ uniformly, so subtracting the
+empirical products instead of their exact products adds $o(u_i)$
+to the error per column. For a weak column use $u_i\le a_d=o(1)$
+and the already bounded relative error. For the other columns the
+relative error itself tends to zero. By \eqref{paulicentered},
+the centered matrices divided by $u_i$ thus have squared errors
+summing to at most $1-\beta$ on every such interval, since $K$ is
+fixed. This also holds on intervals of strong columns alone.
 The end axis errors tend to zero. The stability observation proves
 that the product sign is correct with probability $1-o(1)$ under
-either hypothesis. This completes the proof.
+either hypothesis. For common strength
+$H=\log(d-1)/\lambda^2$ and $H u_{(1)}^2=\log(d-1)$, giving the
+stated specialization.
 \end{proof}
 
 These scales have an operational consequence. With one pointer per
@@ -4988,7 +5427,13 @@ and the product-amplitude argument improving the upper bound to
 $O(d^2)$. ChatGPT/Codex developed the repeated-pointer bounds, the
 access tradeoff of Section~\ref{exchange}, the conditional layer
 refinement, the qubit measurement and the sharp weak-signal result
-of Theorem~\ref{haarlaw}.
+of Theorem~\ref{haarlaw}. A subsequent reading by Astra proposed
+the layer cap, the overlapping-window count and the heterogeneous
+extension of the sharp transition. ChatGPT/Codex checked and developed
+those bounds and the necessity of the weak-coordinate condition.
+The anchored measurement, the clean interval exchange, validation
+with reserved quantum registers and the resulting leading coefficient
+one in Theorem~\ref{exchangeThm} were developed by ChatGPT/Codex.
 
 The two earlier manuscripts in this project on \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} describe the underlying operating model.
@@ -5002,7 +5447,10 @@ the energy equations on small nonreversible examples, recover pruned
 supports, and check the connected example by an independent residual
 flow calculation and signed counts of joined walks. The later tests
 cover ordered windows, multinomial comparisons, conditional layer gaps,
-Pauli signs and a finite recurrence for propagation errors.
+Pauli signs and a finite recurrence for propagation errors. The
+reconstruction checks exercise clean interval swaps, physical reserve
+masks, coverage in the presence of arbitrary grid offsets and the
+word-to-position disagreement estimate.
 
 In Lean 4, \texttt{ObservationRank.lean} proves the generator bound for
 complex square matrices with both sums of squares normalized. It proves
@@ -5022,6 +5470,12 @@ Hilbert--Schmidt mismatch. Lean proves the corresponding separation
 and quadratic score bound for tables with a supplied gap and
 symmetry-preserving response. The identification of those hypotheses
 and the statistical protocols remain written.
+The same module proves the deterministic propagation bound for
+an arbitrary chain of real matrices, unit vectors and normalized
+matrix steps with the true signs absorbed into the reference axes.
+Its input budget uses the squared entrywise residual from each
+specified rank-one map on every short consecutive interval.
+The probabilistic argument supplying these hypotheses is written.
 
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction
@@ -5035,6 +5489,10 @@ review is claimed.
 \bibitem{overlap} R. Chao, B. W. Reichardt, C. Sutherland and T. Vidick.
 \href{https://arxiv.org/abs/1701.01062}{\emph{Overlapping qubits}}.
 arXiv 1701.01062.
+
+\bibitem{barnum} H. Barnum and E. Knill.
+\href{https://arxiv.org/abs/quant-ph/0004088}{\emph{Reversing quantum dynamics with near-optimal quantum and classical fidelity}}.
+arXiv quant-ph/0004088.
 
 \bibitem{chen} K. Chen, Q. Wang and Z. Zhang.
 \href{https://arxiv.org/abs/2404.04599}{\emph{Local Test for Unitarily Invariant Properties of Bipartite Quantum States}}.

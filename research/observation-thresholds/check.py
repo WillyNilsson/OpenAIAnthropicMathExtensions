@@ -1056,6 +1056,20 @@ def fractional_match(table):
 
 
 def bridge_checks():
+    # Explicit bounds use unconditioned one-step records, denominators 8d.
+    # Check the exponential bound from below with a finite positive series.
+    check(sum(Q(8**j,factorial(j)) for j in range(32))>48*57)
+    for d,lower in zip(range(21,58,6),(314233,10354552,324348408,9824094217,
+                                      290516296026,8438363570525,241709091070637),strict=True):
+        eps=Q(1,2)*Q(2,3)**(2*(d//3)-2)
+        bound=2*d*(1-eps**2)/(9*eps**2)
+        check(lower-1<bound<=lower)
+        margin=Q(1,48*d)
+        rate=margin**2/(2*(Q(1,8*d)+margin/3))
+        check(rate*4864*d==8)
+        if d==45:
+            check(4864*d==218880 and lower//(4864*d)==1327285)
+            check(Q(2*d,4*d-3)==Q(30,59))
     joins=flows=switches=0
     for m in (3,5,7,9):
         d=3*m
@@ -1321,6 +1335,77 @@ def block_observations():
         frontier=nxt
     print(f"Qubit calibration: 225 Pauli products, {local_steps} stability steps.")
 
+def reconstruction_checks():
+    """Deterministic geometry of clean cuts and validation in Theorem 23."""
+    cuts=coverage=grids=0
+    for p in range(3,19):
+        for L in range(1,p+1):
+            trials=[tuple(range(i,i+L+1)) for i in range(p-L+1)]
+            trials+= [w[::-1] for w in trials]
+            for length in range(L+1,(p+1)//2+1):
+                for i in range(p+2-2*length):
+                    for j in range(i+length+(length%2),p+2-length,2):
+                        def block(x):
+                            return 1 if i<=x<i+length else 2 if j<=x<j+length else 0
+                        def moved(x):
+                            return x+(j-i)*(1 if block(x)==1 else -1 if block(x)==2 else 0)
+                        kept={t for t in trials if len(set(map(block,t)))==1}
+                        check({tuple(map(moved,t)) for t in kept}==kept)
+                        check(all(v%2==moved(v)%2 and moved(moved(v))==v for v in range(p+1)))
+                        cuts+=1
+    for h in range(1,9):
+        for L in (101*h,101*h+1,105*h+3):
+            a=L-h
+            b=16*h
+            J=b//2
+            # Trial offsets in increasing and decreasing orientation.
+            for off in range(h+1):
+                for direction in (1,-1):
+                    pos=[off+i for i in range(a+1)][::direction]
+                    reserved=set(range(b+h))|set(range(L+1-b-h,L+1))
+                    check(set(pos[:b]+pos[-b:])<=reserved)
+                    check(not set(pos[b+h:-b-h]) & reserved)
+                    check(len(pos[b+h:-b-h])>=2)
+                    check(not set(pos[:b]) & set(pos[-b:]))
+                    grids+=1
+            for p in (3*L-2,4*L+1):
+                # Multiple adjacent starts are always witnessed in both orders.
+                for j in range(h,p-a-h):
+                    low=max(0,j+a+1-L)
+                    high=min(j,p-L)
+                    check(high-low+1>=h)
+                # A successful run offers at least one group, whichever grid residue
+                # is selected. Verify coverage of each J+1 vertex interval without
+                # supposing the different successful runs share a grid.
+                for t in range(p-J+1):
+                    end=t+J
+                    endpoint=end<b or t>=p-b+1
+                    ok1=min(t,p-a-h)-max(h,end-b+1)+1>=h+1
+                    ok2=min(t+b-1-a,p-a-h)-max(h,end-a)+1>=h+1
+                    check(endpoint or ok1 or ok2,h,p,t)
+                    coverage+=1
+    # The loss of word agreement lower-bounds the loss of positional agreement.
+    mixtures=0
+    for b in range(2,7):
+        words=[tuple(range(i,i+b)) for i in range(5)]
+        words+=[w[::-1] for w in words]
+        for c in combinations(words,3):
+            for mult in product(range(1,5),repeat=3):
+                n=sum(mult)
+                loss=0
+                for j in range(b):
+                    counts=Counter()
+                    for w,x in zip(c,mult):
+                        counts[w[j]]+=x
+                    loss+=n-max(counts.values())
+                check(2*loss>=(b-1)*(n-max(mult)))
+                mixtures+=1
+    # A rational check of the binary entropy margin at tau = 1/1000.
+    # H(tau) <= tau*(1+log(1000)) < 8*tau.
+    check(sum(Q(7**j,factorial(j)) for j in range(35))>1000)
+    check(2*Q(149,1000)**2>Q(4,100)>Q(16,1000))
+    print(f"Pilot groups: {cuts} interval swaps, {grids} masks, {coverage} covers, {mixtures} mixtures.")
+
 
 def verify_interpolation(k):
     nodes = tuple(range(3, 4*k + 2, 2))
@@ -1398,6 +1483,7 @@ def main():
     window_checks()
     conditional_layers()
     block_observations()
+    reconstruction_checks()
     import sys
     check(sys.argv[1:] in ([], ['--deep']), 'optional --deep only')
     flat_corrections(5)

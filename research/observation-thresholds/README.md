@@ -6,17 +6,21 @@
 
 In [Section 12.7](observation.pdf#page=41), one recording can follow a path for at most $L$ steps. At each position it carries $r$ copies of the pointer for that vertex. Pointers for different vertices of the same color are orthogonal. Their bases are unknown but stay fixed throughout the experiment.
 
-For the two path forests, a first signal requires exactly $kL\ge d$, regardless of $r$. Reliable detection at the **same order of sample count as readable labels** requires a different resource. Up to constant factors the threshold is
+For the two path forests, a first signal requires exactly $kL\ge d$, regardless of $r$. Reliable detection at the **same order of sample count as readable labels** has the following leading threshold. Put $p=r(L+1)$ and compare it with
 
-$r(L+1)\asymp \frac{\log d}{\log\log d}.$
+$A_d=\frac{\log d}{\log\log d}.$
 
-Above a sufficiently large multiple of that scale, testing groups of windows achieves the label cost. Below a sufficiently small multiple even $d^{1+1/(2r(L+1))}$ trials give vanishing advantage. The proof uses large collective measurements. It gives no efficient implementation.
+For every fixed $\eta>0$, $p\ge(1+\eta)A_d$ suffices. At $p\le(1-\eta)A_d$ the ratio of the required sample counts diverges. More generally we derive the lower bound
 
-[Section 14](observation.pdf#page=58) returns to one pointer per endpoint in a fully mixed diagram with an odd number of reversing columns. For a common strength $\lambda$ and $d\lambda^2/\log d\to0$, the Haar and readable experiments have the same leading threshold of $2d\log d/\lambda^2$ independent conditional edge samples. At $\lambda=d^{-1/10}$ this fails. The calibration cost can dominate when the signal is stronger. In the intermediate regime there is still a gap between the general lower and upper bounds.
+$\Omega\left(\frac dL\left[\log(2+d/L)+d^{1/p}\right]\right).$
+
+[The reconstruction proof](observation.pdf#page=43) uses a common measurement to group likely partners, gaps in sampled paths to bound the risk for each physical window and fresh registers to validate the proposed groups. It uses large collective measurements. The critical window and efficient implementation remain open.
+
+[Section 14](observation.pdf#page=63) returns to one pointer per endpoint in a fully mixed diagram with an odd number of reversing columns. For a common strength $\lambda$ and $d\lambda^2/\log d\to0$, the Haar and readable experiments have the same leading threshold of $2d\log d/\lambda^2$ independent conditional edge samples. At $\lambda=d^{-1/10}$ this fails. The calibration cost can dominate when the signal is stronger. Theorem 34 also gives a necessary and sufficient condition for the sharp transition at $2dH$ in heterogeneous diagrams with $H/d$ tending to infinity. Here $H$ is the maximum over sorted strengths below. When $H$ is much smaller than $d$ the general bounds still leave a gap.
 
 ## The same first signal can cost exponentially more to use
 
-[Section 13.9](observation.pdf#page=54) gives two connected stationary processes with the same entropy production per step, $(\log 3)/12$ nats. They have the same forward quantum source, all the same cut spectra and the same optimal Bell success. Even the **entire first difference** between forward and reverse averaged states agrees. For both, a one-step observer first sees a difference at exactly $d$ samples.
+[Section 13.9](observation.pdf#page=59) gives two connected stationary processes with the same entropy production per step, $(\log 3)/12$ nats. They have the same forward quantum source, all the same cut spectra and the same optimal Bell success. Even the **entire first difference** between forward and reverse averaged states agrees. For both, a one-step observer first sees a difference at exactly $d$ samples.
 
 How many independent samples let an observer tell the time direction with error at most one third? Let $d=3m$ for odd $m\ge3$ and $\epsilon=\tfrac12(2/3)^{2m-2}$.
 
@@ -26,7 +30,7 @@ How many independent samples let an observer tell the time direction with error 
 | Conditional edges, anonymous readable labels | $\Theta(d\log d)$ | $\Theta(d/\epsilon^2)$ |
 | Quantum sources, unknown bases, arbitrary collective tests | Between orders $d^{3/2}$ and $d^2$ | $\Theta(d/\epsilon^2)$ |
 
-Every nonzero transition has probability at least $1/8$. The exponential cost comes from an exponentially small **difference** between two probabilities on a symmetric crossing. The transition weights therefore require increasing precision. The reader knows which process is being tested. The unknown is whether the data run forward or backward. A classical record does not itself supply entanglement.
+Every nonzero transition has probability at least $1/8$. The exponential cost comes from an exponentially small **difference** between two probabilities on a symmetric crossing. The transition weights therefore require increasing precision. For [**180 states**](observation.pdf#page=61) and one-step anonymous records at error at most one third, X needs at most 218,880 and Y at least 290,516,296,026 records. This is a lower bound of 1,327,285 on the ratio of their optimal sample counts. The finite upper bound is for readable labels. The reader knows which process is being tested. The unknown is whether the data run forward or backward. A classical record does not itself supply entanglement.
 
 ### When is detection even possible?
 
@@ -98,7 +102,7 @@ From this directory, in Python 3.11 or later, run
 python3 -I -S -B check.py --deep
 ```
 
-This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). The later checks cover 46 capped contraction arrays, 2,446 small-block equalities, 69,680 martingale step identities, 1,329 pruned supports and four connected examples up to 108 vertices. An independent residual network checks the Bell capacities. The window and calibration checks include 192,712 ordered window pairs, 105,764 multinomial estimates, 240 conditional spectra and all 225 ordered products of nonidentity two-qubit Pauli matrices. An executable test at fixed order cannot replace the proof for all orders.
+This uses only the standard library. The direct computation of both 64 by 64 density matrices uses quadratic integers. A second calculation contracts permutation cycles. The deep run also checks the triangular correction on all 56 connected simple types through six copies, identifying reversed types, with no floating-point comparisons. The seed parameter of a billion plus one is evaluated symbolically using label partitions. No matrix of that enormous size is built. The script checks exact identities on small examples, including 82 contractions against a separate expansion in matrix entries and the single-cycle interpolation coordinates through five copies. The single-cycle interpolation test also preserves a check on the [initial nonuniform construction](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f15c0f9243d3f16ae6f71eae33c40ab027ed65a0/research/observation-thresholds/observation.pdf). The later checks cover 46 capped contraction arrays, 2,446 small-block equalities, 69,680 martingale step identities, 1,329 pruned supports and four connected examples up to 108 vertices. An independent residual network checks the Bell capacities. The reconstruction checks cover 2,518 interval swaps, 264 reserved-register layouts, 75,884 interval coverage tests and 38,400 mixtures. The window and calibration checks also include 192,712 ordered window pairs, 105,764 multinomial estimates, 240 conditional spectra and all 225 ordered products of nonidentity two-qubit Pauli matrices. An executable test at fixed order cannot replace the proof for all orders.
 
 The PDF can be rebuilt with Tectonic and its standard TeX bundle from this directory. The supplied PDF is a working document outside the project's registered manuscript set. No article has been submitted from this work.
 
@@ -120,7 +124,7 @@ The proof uses the actual Hermitian spectrum and a finite fourth-moment calculat
 
 [ObservationParity.lean](Extensions/ObservationParity.lean) treats the finite sums over signs, the formula for the posterior bias, the even-route weight, and the exact minimum over singleton cuts. The graph correspondence, trajectory estimates and quantum protocol remain written arguments.
 
-[ObservationAlignment.lean](Extensions/ObservationAlignment.lean) starts with two actual local unitaries. It shows that one distribution on pairs of permutations represents both the measured diagonals and the squared Hilbert–Schmidt distances. It proves separation and a quadratic bound on the error in a score given hypotheses on the nominal table. The construction of the statistical tests and the application to the specific connected chain remain written arguments.
+[ObservationAlignment.lean](Extensions/ObservationAlignment.lean) starts with two actual local unitaries. It shows that one distribution on pairs of permutations represents both the measured diagonals and the squared Hilbert–Schmidt distances. It proves separation and a quadratic bound on the error in a score given hypotheses on the nominal table. It also proves that a bound on the squared errors on every short interval suffices for a normalized real matrix chain to retain its orientation at arbitrary length. The construction of the statistical tests and the application to the specific connected chain remain written arguments.
 
 The [separate check](../../.github/workflows/observation-thresholds.yml) uses the repository's locked toolchain. From the repository root with its mathlib cache available, run
 
@@ -128,4 +132,4 @@ The [separate check](../../.github/workflows/observation-thresholds.yml) uses th
 lake env bash research/observation-thresholds/lean.sh
 ```
 
-This compiles with warnings treated as errors, checks the thirty named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.
+This compiles with warnings treated as errors, checks all 33 named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.

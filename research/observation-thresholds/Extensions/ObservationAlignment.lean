@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Convex.Birkhoff
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Data.Complex.BigOperators
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -218,6 +220,160 @@ theorem quadratic_score
   rw [abs_mul, abs_of_nonneg (hn s), mul_left_comm (d^2), mul_left_comm L]
   exact mul_le_mul_of_nonneg_left (hp s) (hn s)
 
+
+/-! Robust transmission of an oriented axis by a chain of real matrices. -/
+
+variable {ι : Type} [Fintype ι]
+
+def corr (x y : ι → ℝ) : ℝ := ∑ i, x i * y i
+
+def residual (B : Matrix ι ι ℝ) (x y : ι → ℝ) : ℝ :=
+  ∑ j, ∑ i, (B i j - x i * y j)^2
+
+/-- Abstract one-step angular estimate. If the error budget is
+    below the squared input correlation, the output faces forward. -/
+theorem one_angle (a b c e : ℝ) (ha : 0 < a) (hc : 0 ≤ c)
+    (hu : a^2 ≤ 1) (he : e < a^2)
+    (hr : c^2 + a^2 - 2*a*c*b ≤ e) :
+    0 < b ∧ (1-b^2)*a^2 ≤ e ∧ 1-b^2 ≤ 1-a^2+e := by
+  have hp : 0 < b := by
+    by_contra! h
+    have hm : 2*a*c*b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by linarith) hc) h
+    nlinarith only [hm, sq_nonneg c, hr, he]
+  have hb : (1-b^2)*a^2 ≤ e := by nlinarith only [hr,sq_nonneg (c-a*b)]
+  refine ⟨hp,hb,?_⟩
+  apply (mul_le_mul_iff_left₀ (pow_pos ha 2)).mp
+  have he' := mul_nonneg (sub_nonneg.mpr (le_of_lt he)) (sub_nonneg.mpr hu)
+  nlinarith only [he',hb]
+
+/-- The error of a normalized matrix step is controlled by its actual
+    entrywise squared distance from the prescribed rank-one map. -/
+theorem step_error (x y v w : ι → ℝ) (B : Matrix ι ι ℝ) (c : ℝ)
+    (hv : (∑ i, v i ^ 2) = 1) (hw : (∑ j, w j ^ 2) = 1)
+    (hy : (∑ j, y j ^ 2) = 1)
+    (step : Bᵀ *ᵥ v = c • w) :
+    c^2+(corr v x)^2-2*(corr v x)*c*(corr w y) ≤ residual B x y := by
+  have he (j : ι) :
+      c * w j - corr v x * y j = ∑ i, v i * (B i j - x i * y j) := by
+    have e := congrFun step j
+    change (∑ i, B i j * v i) = c * w j at e
+    rw [← e, corr, Finset.sum_mul, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  calc
+    _ = ∑ j, (c * w j - corr v x * y j)^2 := by
+      calc
+        _ = c^2 * (∑ j, w j ^ 2) + (corr v x)^2 * (∑ j, y j ^ 2)
+              - 2*(corr v x)*c*(corr w y) := by rw [hw,hy]; ring
+        _ = _ := by
+          simp only [show corr w y = ∑ i, w i * y i from rfl, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+          apply Finset.sum_congr rfl
+          intro j _
+          ring
+    _ ≤ _ := by
+      apply Finset.sum_le_sum
+      intro j _
+      rw [he]
+      have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ v (fun i => B i j - x i * y j)
+      rw [hv, one_mul] at h
+      exact h
+
+private theorem recent (a e : ℕ → ℝ) (n K : ℕ) (β : ℝ)
+    (hβ : 0 < β) (hK : 4 ≤ (K : ℝ)*β^2)
+    (hinit : 1 - (a 0)^2 ≤ β/2)
+    (hprev : ∀ i < n, β/2 ≤ (a i)^2 ∧
+        (1 - (a (i+1))^2) * (a i)^2 ≤ e i ∧
+        1 - (a (i+1))^2 ≤ 1 - (a i)^2 + e i)
+    (budget : ∀ i j, i ≤ j → j ≤ n+1 → j-i ≤ K →
+                   ∑ t ∈ Ico i j, e t ≤ 1-β) :
+    1 - (a n)^2 + e n ≤ 1-β/2 := by
+  obtain ⟨k,hkn,hspan,hreset⟩ :
+      ∃ k ≤ n, n+1-k ≤ K ∧ 1-(a k)^2 ≤ β/2 := by
+    by_cases hn : n < K
+    · exact ⟨0,Nat.zero_le _,by omega,hinit⟩
+    have hh : ∃ t ∈ Ico (n-K) n, e t ≤ β^2/4 := by
+      by_contra! h
+      have hl := Finset.sum_le_sum (s := Ico (n-K) n)
+        (f := fun _ => β^2/4) (g := e) (fun i hi => (h i hi).le)
+      rw [Finset.sum_const,Nat.card_Ico,show n-(n-K)=K by omega,nsmul_eq_mul] at hl
+      have hb := budget (n-K) n (by omega) (by omega) (by omega)
+      linarith
+    obtain ⟨j,hj,hsmall⟩ := hh
+    rw [Finset.mem_Ico] at hj
+    obtain ⟨hpos,hstep,_⟩ := hprev j hj.2
+    refine ⟨j+1,by omega,by omega,?_⟩
+    have hpos' : 0 < a j ^ 2 := by linarith
+    apply (mul_le_mul_iff_left₀ hpos').mp
+    nlinarith only [hstep,hsmall,mul_nonneg hβ.le (sub_nonneg.mpr hpos)]
+  have tel : ∀ i, k ≤ i → i ≤ n →
+      1-(a i)^2 ≤ 1-(a k)^2 + ∑ t ∈ Ico k i, e t := by
+    intro i hi
+    induction i, hi using Nat.le_induction with
+    | base => simp
+    | succ i hi ih =>
+      intro hin
+      rw [Finset.sum_Ico_succ_top hi]
+      linarith only [ih (by omega), (hprev i (by omega)).2.2]
+  have last := budget k (n+1) (by omega) le_rfl hspan
+  rw [Finset.sum_Ico_succ_top hkn] at last
+  linarith only [last,hreset,tel n hkn le_rfl]
+
+/-- An arbitrary finite chain, with true signs absorbed into the axes.
+    A budget on short consecutive intervals suffices, even if the
+    global squared Frobenius error is arbitrarily large. -/
+theorem oriented_chain (x v : ℕ → ι → ℝ) (B : ℕ → Matrix ι ι ℝ)
+    (c : ℕ → ℝ) (N K : ℕ) (β : ℝ)
+    (hβ : 0 < β) (hK : 4 ≤ (K : ℝ)*β^2)
+    (hx : ∀ i ≤ N, (∑ j, (x i j)^2) = 1)
+    (hv : ∀ i ≤ N, (∑ j, (v i j)^2) = 1)
+    (hc : ∀ i < N, 0 ≤ c i)
+    (step : ∀ i < N, (B i)ᵀ *ᵥ v i = (c i) • v (i+1))
+    (hstart : 0 < corr (v 0) (x 0))
+    (hinit : 1 - (corr (v 0) (x 0))^2 ≤ β/2)
+    (budget : ∀ i j, i ≤ j → j ≤ N → j-i ≤ K →
+         ∑ t ∈ Ico i j, residual (B t) (x t) (x (t+1)) ≤ 1-β) :
+    ∀ i ≤ N, 0 < corr (v i) (x i) ∧ β/2 ≤ (corr (v i) (x i))^2 := by
+  let a := fun i => corr (v i) (x i)
+  let e := fun i => residual (B i) (x i) (x (i+1))
+  have step_good : ∀ n < N,
+      0 < a n ∧ β/2 ≤ (a n)^2 ∧
+        (1 - (a (n+1))^2) * (a n)^2 ≤ e n ∧
+        1 - (a (n+1))^2 ≤ 1 - (a n)^2 + e n ∧
+        0 < a (n+1) ∧ β/2 ≤ (a (n+1))^2 := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro hn
+      have hqa := recent a e n K β hβ hK hinit
+        (fun i hi => by
+          have r := ih i hi (by omega)
+          exact ⟨r.2.1,r.2.2.1,r.2.2.2.1⟩)
+        (fun i j hij hj hs => budget i j hij (by omega) hs)
+      have hp : 0 < a n ∧ β/2 ≤ (a n)^2 := by
+        cases n with
+        | zero =>
+          refine ⟨hstart,?_⟩
+          change 1-(a 0)^2 ≤ β/2 at hinit
+          have hn0 := budget 0 0 le_rfl (Nat.zero_le _) (Nat.zero_le _)
+          simp at hn0
+          linarith
+        | succ i => exact (ih i (by omega) (by omega)).2.2.2.2
+      have hu : a n ^ 2 ≤ 1 := by
+        have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (v n) (x n)
+        rw [hv n hn.le,hx n hn.le, mul_one] at h
+        exact h
+      have hr := step_error (x n) (x (n+1)) (v n) (v (n+1)) (B n) (c n) (hv n hn.le) (hv (n+1) hn)
+        (hx (n+1) hn) (step n hn)
+      have ha := one_angle (a n) (a (n+1)) (c n) (e n)
+        hp.1 (hc n hn) hu (by linarith) hr
+      exact ⟨hp.1,hp.2,ha.2.1,ha.2.2,ha.1,by linarith only [hqa,ha.2.2]⟩
+  rintro (_|i) hi
+  · have hb := budget 0 0 le_rfl (Nat.zero_le _) (Nat.zero_le _)
+    simp at hb
+    exact ⟨hstart,by linarith⟩
+  · exact (step_good i hi).2.2.2.2
+
 #print axioms Extensions.ObservationAlignment.row_conj
 #print axioms Extensions.ObservationAlignment.mass_bistochastic
 #print axioms Extensions.ObservationAlignment.transport
@@ -228,5 +384,8 @@ theorem quadratic_score
 #print axioms Extensions.ObservationAlignment.calibration
 #print axioms Extensions.ObservationAlignment.permutation_lower
 #print axioms Extensions.ObservationAlignment.quadratic_score
+#print axioms Extensions.ObservationAlignment.one_angle
+#print axioms Extensions.ObservationAlignment.step_error
+#print axioms Extensions.ObservationAlignment.oriented_chain
 
 end Extensions.ObservationAlignment
