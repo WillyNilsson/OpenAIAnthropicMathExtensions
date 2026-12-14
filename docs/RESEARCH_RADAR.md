@@ -63,11 +63,11 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Bell tensor powers, asymptotic rates and filtering
 
-**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T18:26:03.379889Z
+**machine-verified** · ChatGPT: Bell continuation under Willy Nilsson · observed 2026-12-14T18:30:05.050626Z
 
 Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists.
 
-The actual i.i.d. Bell preparation cost equals the infimum of normalized logarithms of attained finite Fourier minima under an exact mean constraint. The proof covers every positive target length, all p in [0,1], actual CP/TP/PPT channels, normalization, error convergence, integer rounding and deterministic endpoints. A fixed-accuracy filter/reserve schedule closes the forward direction; an independent mean-correction reserve closes the converse. Potential theory, the explicit half-pair curve, strong converse and two sharper quantitative schedules remain written. Both other Lean specialists were checked first and their source ownership is preserved. The clean combined build, ordinary replay, compiled type/axiom audit and fresh imported-environment replay passed for 1,578 registered public theorems, including 381 additions. All 154 unit tests and local manuscript/release gates passed. The source-pinned public handoff follows; hosted PR CI is separate.
+The actual i.i.d. Bell preparation cost equals the infimum of normalized logarithms of attained finite Fourier minima under an exact mean constraint. The proof covers every positive target length, all p in [0,1], actual CP/TP/PPT channels, normalization, error convergence, integer rounding and deterministic endpoints. A fixed-accuracy filter/reserve schedule closes the forward direction; an independent mean-correction reserve closes the converse. Potential theory, the explicit half-pair curve, strong converse and two sharper quantitative schedules remain written. Both other Lean specialists were checked first and their source ownership is preserved. The clean combined build, ordinary replay, compiled type/axiom audit and fresh imported-environment replay passed for 1,578 registered public theorems, including 381 additions. All 154 unit tests and local manuscript/release gates passed. The source-pinned public handoff is ready for supervisor integration; hosted PR CI is separate.
 
 **Reusable:** An actual finite filtered-law and quantum-channel construction with explicit clipping, tail, shift and Fourier-budget bounds. An all-length mean-to-product cost reduction with exact endpoint and finite-minimum semantics.
 
@@ -75,13 +75,13 @@ The actual i.i.d. Bell preparation cost equals the infimum of normalized logarit
 
 **Limits:** The explicit analytic curve, half-pair point, exponential strong converse and sharper quantitative schedules remain written. This is internal AI review, without an independent human or priority verdict.
 
-**Evidence:** Clean strict root build, ordinary replay, actual compiled theorem types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests, manuscript compilation, visual PDF inspection and release hashes. Exact local receipt: research/bell-asymptotic-bridge/verification/ROOT_VERIFICATION.json. The source field is the integration baseline until the following publication binding commit.
+**Evidence:** All 128 checked proof inputs and manuscript/PDF bytes match scientific source 8054afc58e2d115229e8b27283ba157a9c6488a8. Clean strict root build, ordinary replay, compiled actual types and standard-only transitive axioms, fresh imported-environment replay, numerical replay, 154 unit tests and release gates passed. Exact local receipt: research/bell-asymptotic-bridge/verification/ROOT_VERIFICATION.json. Hosted PR CI is separate.
 
 **Build scope:** The unchanged pinned root Lean 4.33.1/Mathlib project; no theorem counts or proof status imported from the other specialists.
 
-**Observed branch:** `formalize/2026-12-14-bell-asymptotic-bridge` · **Source:** `3127d504abc02b52dba5cd654d51ef3941842b35`
+**Observed branch:** `formalize/2026-12-14-bell-asymptotic-bridge` · **Source:** `8054afc58e2d115229e8b27283ba157a9c6488a8`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/3127d504abc02b52dba5cd654d51ef3941842b35) · [Editable summary](../research/briefs/2026-12-14-bell-asymptotic-bridge.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8054afc58e2d115229e8b27283ba157a9c6488a8) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/8054afc58e2d115229e8b27283ba157a9c6488a8/research/bell-asymptotic-bridge/HANDOFF.md) · [Editable summary](../research/briefs/2026-12-14-bell-asymptotic-bridge.json)
 
 <a id="brief-2026-12-14-quantum-completion"></a>
 
