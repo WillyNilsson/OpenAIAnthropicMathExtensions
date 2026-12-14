@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-14T18:27:20.866965Z",
+  "status": "All local proof, diagnostic, manuscript, release, coordination and unit-test gates passed.",
+  "checked_checkout_head": "4d076619bf0e15bbe233b60985a68dfc4c84092d",
+  "release_checkout_head": "b096dd5a3f330158fed3f5fef90eeb276cf5d891",
+  "checked_checkout_qualification": "The complete proof sources were uncommitted at the observed reservation HEAD. Exact input hashes identify the checked bytes. A later source-pinning metadata commit identifies the public scientific source without changing any proof, manuscript or PDF bytes. Hosted CI is separate.",
+  "integration_base": "3127d504abc02b52dba5cd654d51ef3941842b35",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependency_revisions": {
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "clean_build": "Removed only this isolated worktree project .lake/build before tools/lean-ci.sh; retained the pinned dependency cache. Strict compilation, ordinary replay, compiled axiom/type audit and fresh imported-environment replay completed. No proof input changed afterward.",
+  "counts": {
+    "public_registered_theorems": 1578,
+    "baseline_public_theorems": 1197,
+    "new_public_theorems": 381,
+    "root_modules": 123,
+    "new_modules": 13,
+    "claim_groups": 287,
+    "manuscripts": 16,
+    "unit_tests": 154
+  },
+  "count_qualification": "Declaration inventory, not a percentage of mathematical coverage. No theorem counts from the two other specialists were imported.",
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "gates": [
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "log": "root_compile.txt"
+    },
+    {
+      "command": "LEAN_NUM_THREADS=1 lake env leanchecker",
+      "exit_code": 0,
+      "log": "root_ordinary_replay.txt"
+    },
+    {
+      "command": "lake env lean -DwarningAsError=true tools/Audit.lean",
+      "exit_code": 0,
+      "log": "root_axiom_audit.txt"
+    },
+    {
+      "command": "LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Extensions",
+      "exit_code": 0,
+      "log": "root_fresh_replay.txt"
+    },
+    {
+      "command": "python3 tools/diagnostics.py",
+      "exit_code": 0,
+      "log": "root_diagnostics.txt"
+    },
+    {
+      "command": "python3 -I -S -B verify.py",
+      "exit_code": 0,
+      "log": "root_numeric_verify.txt"
+    },
+    {
+      "command": "bash tools/pdf-ci.sh",
+      "exit_code": 0,
+      "log": "root_pdf_build.txt"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "log": "root_unit_tests.txt"
+    },
+    {
+      "command": "python3 tools/coordination.py dashboard --check",
+      "exit_code": 0,
+      "log": "root_dashboard_check.txt"
+    },
+    {
+      "command": "python3 tools/coordination.py check --base 3127d504abc02b52dba5cd654d51ef3941842b35",
+      "exit_code": 0,
+      "log": "root_coordination.txt"
+    },
+    {
+      "command": "python3 tools/papers.py --check",
+      "exit_code": 0,
+      "log": "root_release_check.txt"
+    },
+    {
+      "command": "python3 tools/references.py",
+      "exit_code": 0,
+      "log": "root_references.txt"
+    },
+    {
+      "command": "python3 tools/evidence.py",
+      "exit_code": 0,
+      "log": "root_evidence_check.txt"
+    }
+  ],
+  "proof_inputs_aggregate_sha256": "44c026be957d4cea5fbcbb71569641663e4aedcaf146a33ce817b06cd44800b4",
+  "proof_inputs_manifest": "root_lean_inputs.json",
+  "manuscript_source_sha256": {
+    "bell-formation": "143b37e3f9b4a71d77e9e4870730412486ebe11dc27bb300957d5d3f1b1a0ec7"
+  },
+  "pdf_sha256": {
+    "bell-formation": "907c34cb1b098bbd17f3c8df4a8123eb45103ce173eac6972d53e33071a07f1a"
+  },
+  "assembled_source_sha256": {
+    "bell-formation": "5461da349f71b33490a52089aca800d55913ac27c337a4f345a1966308451478"
+  },
+  "proof_scope": "Actual i.i.d. Bell tensor-state cost under CP/TP/PPT channels equals the infimum over positive block lengths of normalized logarithms of attained finite exact-mean Fourier minima for every p in [0,1]. Global trace-distance convergence, every target length, forward construction, converse mean correction, integer rounding, deterministic endpoints and finite-size attainment are proved.",
+  "direct_theorem": "Extensions.BellMeanAttainment.iid_quantumCost_eq_iInf_finite_minimum",
+  "remaining_written": [
+    "Potential-theory evaluation and explicit half-pair curve",
+    "Positive-polynomial approximation interface",
+    "Exponential strong converse",
+    "Polynomial-error and square-root/logarithmic quantitative refinements"
+  ],
+  "visual_pdf_review": {
+    "pages": 22,
+    "inspected_pages": [
+      1,
+      6,
+      14,
+      15,
+      21
+    ],
+    "observed": "Readable abstract, displayed equations and fixed-accuracy proposition, proof scope and generated evidence appendix; no clipping or overlapping text observed. PDF compilation/reference/layout checks passed."
+  },
+  "reviews": [
+    "../semantic-literature-review.md",
+    "../release-scope-review.md",
+    "../release-tooling-review.md"
+  ],
+  "unit_test_repair": {
+    "initial_result": "153 tests, 23 errors from the grown local theorem index; the original failure log is retained.",
+    "initial_log": "root_unit_tests_before_index_repair.txt",
+    "final_result": "154 tests passed. Local hash-pinned index cap enlarged; single-packet, model, token and spending caps unchanged. Oversized complete Bell packets explicitly reject before any reservation or network activity."
+  },
+  "separate_scope": "Internal AI mathematical and tooling review; no independent human review, complete novelty search, external venue approval or main integration is asserted.",
+  "file_sha256": {
+    "bell-formation_claim_map.json": "ae4d08e3f7cadfc641cc3d8160a6c2196540f3fb742f4b2871f99338d2aae25e",
+    "focused/attainment-AttainmentAudit.lean": "933e14bd3a6b8151c811686e5a673863eb671acccd05849bd9de85c3dd20e5b4",
+    "focused/attainment-source.json": "fa20a648362dddbcf4522ab252b5c78687ff5f96a5aec37dbecdabd096cc2791",
+    "focused/attainment-type-axiom-audit.txt": "2da8285049f0fe52ef612c14c165359c9e563449aa6cbc6f7e7c7f0c84a61d6b",
+    "focused/attainment-verification.json": "53aed70fc94d5690e6d60e62e566b494c4d71129e7d767d8a3e48c1065479c26",
+    "focused/binomial-CheckAttain.lean": "07b609e04a02f276164962849ff0c12f67eacbb6b781b31a5c1ce3f385eab9d6",
+    "focused/binomial-CheckSuff.lean": "c68564c354558c9dca6880663fbd4ecd8cd361001fc69d57cd7d9a910412cd30",
+    "focused/binomial-CheckSuff2.lean": "db4c5cb529b90cc9694fd19eb325cd17285cd1b3b16f37dae717bc933dd01113",
+    "focused/binomial-MeanAudit.lean": "805ae5134a4603b5491bf7e7d38c36a417fbce63e8ee2af51f40813ac5f51b3c",
+    "focused/binomial-source.json": "449e3ee8c3c3fa771b12c49c88ba3c4ffe301858fd2aa3b51dca7192ecae3794",
+    "focused/binomial-type-axiom-audit.txt": "88fb6cdd89beb92108a00245d55c4fad827e00661e5eedaca8c28401329b10d9",
+    "focused/binomial-verification.json": "88f95546d37128126f48414dd4e9a59cf6a8ceaf5459045d69f72ed0ec43d915",
+    "focused/sufficiency-SufficiencyAudit.lean": "8f43edcb582ec81ab06404ee8de1e2fa03ae3c6927992fa262560c11f19a063b",
+    "focused/sufficiency-source.json": "fd97c2ba3bddfb5591975e42935c351e41ca99cd08ee5814651fc449a497be20",
+    "focused/sufficiency-type-axiom-audit.txt": "200c499ba25a268cf68c5697c09a644bec0cd70e48c142d071200aa1f6f9a584",
+    "focused/sufficiency-verification.json": "114c445c6e3185ef79b480705a6be1d3fd3aa0ee3b6dc5dae1edbddae57ea894",
+    "focused/tensor-CheckMean.lean": "2c2842a2364e051e193f5a00ddd62f1c046fa2d94232f2ec22e7ec0f2d741d67",
+    "focused/tensor-TensorAudit.lean": "10301496417a83e15fa65f50405580603d7da8cad42ae12f67e766a92ac14d49",
+    "focused/tensor-source.json": "90b1efa777bdd924c5c33ef4ecadf77b259bcbc61e6b2ed2e72c171d724a5f18",
+    "focused/tensor-type-axiom-audit.txt": "2c359ccfb2502eb06a22ae02f48b10154a9aa5a633f8ea8d3c3b8e314fc54e2b",
+    "focused/tensor-verification.json": "f7c15bd0b31436751d33c6505667545aa16a4573911e00b40841630df8e33404",
+    "root_axiom_audit.txt": "f9b8f9cabeb47b80c244d97f45fd8010fcbdb30b4406c57a2ce55fd19d7f053a",
+    "root_compile.txt": "45d9bc59a16280fe8e205c2fad519796125a11e2be27adf5403434f99faef055",
+    "root_coordination.txt": "8e16b3573eb14b4019825581ab10c2c1c06a02a9786b1e8855be548dd49083ee",
+    "root_dashboard_check.txt": "5bfe4a5ff52b133a8458d22451d8b4b8af81e1eea344f8bd4d9f0105ffec01df",
+    "root_dashboard_write.txt": "5ca6850a5d9c1d1126bc4c70fcf001bbe98392d8b796d223b04394507b31e0b4",
+    "root_diagnostics.txt": "b4b0a6353517f38f74f99cb12ea2ab4dc2c01ec72a18304cae45d609091f01ea",
+    "root_evidence.json.gz": "0524ae7ee8c57da2dd2c6422a973175d6ed7bcaf38265a9679e02bedfd6a540a",
+    "root_evidence_check.txt": "b4fbd1d3893f1252fb81f2a60b0fe8fc19f307fda4d3db98c2905b2eb7a6a18d",
+    "root_fresh_replay.txt": "b1e151a90e2bc2510f7d2e8422986c47c4bc093f47831b4824b2cc5faced3cbb",
+    "root_lean_inputs.json": "bdadbcd0ee7417200fec41030c0d305e1a850d7ffb53a5d4c0da05a7868ee8b7",
+    "root_numeric_verify.txt": "8f69ecca349d7854c011f576591ddb9e2e64076ee68f7eaf3050212b3ba1bc7f",
+    "root_ordinary_replay.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root_pdf_build.txt": "ad52a342f81f358e81da169785d193a72439b0847c50efbfaa0d3e75929c850a",
+    "root_references.txt": "2fb18c48efe8a24527db9ac41dabda4203d84966a7e6301ca02bd99e6aa7f005",
+    "root_release_check.txt": "e433af2b796b5bcb08761e5ffc61f8b817c1adb17efc13f8ed6a9a68d01b3c1d",
+    "root_toolchain.txt": "8174093bc8425cca709711f82d7f6e2cfa1222e19e0bd1bad1229349ccbb473c",
+    "root_unit_tests.txt": "a59035cce04ef7f96cac6161cd171cf2c3bfae528f179e5d186d6c3992f0221b",
+    "root_unit_tests_before_index_repair.txt": "d2b97f8941675e16ded45063fa2039fd701a12ee699168824a35329d3bcd8384"
+  },
+  "public_source_observation": {
+    "observed_utc": "2026-12-14T18:30:05.050626Z",
+    "scientific_source_commit": "8054afc58e2d115229e8b27283ba157a9c6488a8",
+    "scientific_source_tree": "1a57beda900f3d49b99f1dac7b142f5db742cab0",
+    "source_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8054afc58e2d115229e8b27283ba157a9c6488a8",
+    "all_128_checked_proof_inputs_match": true,
+    "exact_source_hashes": {
+      "notes/bell-formation.tex": "143b37e3f9b4a71d77e9e4870730412486ebe11dc27bb300957d5d3f1b1a0ec7",
+      "papers/bell-formation.pdf": "907c34cb1b098bbd17f3c8df4a8123eb45103ce173eac6972d53e33071a07f1a",
+      "papers/bell-formation.tex": "5461da349f71b33490a52089aca800d55913ac27c337a4f345a1966308451478",
+      "papers/bell-formation.json": "ab0bcefe7d67a18ab5065c66ca2ad666a8df430211274c75956e2b4e7bf6481d",
+      "papers/manifest.json": "3c25ab91e2a2655ff2963361b26a7ba4d4f47f929bb534b75c284aae8e340cf0",
+      "research/registry.json": "74ce6355e1e0faf8efe3c1bfd857385755a172c51f9f2cb51ed3ad4ca4580b2d",
+      "docs/theorems.md": "17769648380d084bc554c3ecd9888662106ad045184b01d75174a7deefa216a0",
+      "tools/editions.py": "f71eb7c8be4db9858aacb8d6581e5722411018008f20bb2e4963136a932aeba4",
+      "tests/test_referee_editions.py": "f48cfbce208acf4d69f8160dfc7ab5d100726b51b648c5f77b585f91a6ccc4d1"
+    },
+    "qualification": "The following metadata-only binding identifies this immutable scientific source. Proof/manuscript/PDF bytes are unchanged. Hosted PR verification remains separate."
+  }
+}

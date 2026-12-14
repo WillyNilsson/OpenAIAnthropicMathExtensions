@@ -1,0 +1,61 @@
+name: Repetition tensor foundations
+on:
+  push:
+    branches: [formalize/2026-12-14-repetition-tensor]
+  pull_request:
+    paths:
+      - 'Extensions.lean'
+      - 'Extensions/Repetition*.lean'
+      - 'tools/RepetitionAudit.lean'
+      - 'research/repetition-formalization/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/repetition-foundations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repetition-foundations-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - name: Install the pinned Lean manager
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$(mktemp -d)"
+          curl -fsSL --retry 3 'https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz' -o "$installer/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $installer/elan.tar.gz" | sha256sum --check
+          tar xzf "$installer/elan.tar.gz" -C "$installer"
+          "$installer/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch locked external proof imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean | sort -u)
+          lake exe cache get "${roots[@]}"
+          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
+      - name: Rebuild the root union, audit every local declaration and replay proof declarations
+        run: python3 research/repetition-formalization/verify.py --output build/repetition-verified
+      - name: Seal source copies, dependency pins and theorem statements
+        run: python3 research/repetition-formalization/seal.py --verification build/repetition-verified
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: repetition-foundations-evidence
+          path: |
+            build/repetition-verified/*.json
+            build/repetition-verified/*.txt
+          retention-days: 30
+          if-no-files-found: warn

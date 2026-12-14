@@ -1,0 +1,56 @@
+import Extensions.BellMeanConstraint
+
+#check Extensions.BellMeanConstraint.binomialAtom_nonneg
+#print axioms Extensions.BellMeanConstraint.binomialAtom_nonneg
+#check Extensions.BellMeanConstraint.binomialAtom_eq_zero
+#print axioms Extensions.BellMeanConstraint.binomialAtom_eq_zero
+#check Extensions.BellMeanConstraint.binomialAverage_succ
+#print axioms Extensions.BellMeanConstraint.binomialAverage_succ
+#check Extensions.BellMeanConstraint.binomialAverage_add
+#print axioms Extensions.BellMeanConstraint.binomialAverage_add
+#check Extensions.BellMeanConstraint.binomialAverage_mul
+#print axioms Extensions.BellMeanConstraint.binomialAverage_mul
+#check Extensions.BellMeanConstraint.binomialAverage_one
+#print axioms Extensions.BellMeanConstraint.binomialAverage_one
+#check Extensions.BellMeanConstraint.binomialAverage_const
+#print axioms Extensions.BellMeanConstraint.binomialAverage_const
+#check Extensions.BellMeanConstraint.binomialAverage_mean
+#print axioms Extensions.BellMeanConstraint.binomialAverage_mean
+#check Extensions.BellMeanConstraint.binomialAverage_factorialMoment
+#print axioms Extensions.BellMeanConstraint.binomialAverage_factorialMoment
+#check Extensions.BellMeanConstraint.binomialAverage_variance
+#print axioms Extensions.BellMeanConstraint.binomialAverage_variance
+#check Extensions.BellMeanConstraint.binomialHistogram_sum
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_sum
+#check Extensions.BellMeanConstraint.binomialHistogram_apply_nat
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_apply_nat
+#check Extensions.BellMeanConstraint.binomialHistogram_apply_neg
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_apply_neg
+#check Extensions.BellMeanConstraint.binomialHistogram_nonneg
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_nonneg
+#check Extensions.BellMeanConstraint.binomialHistogram_mass
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_mass
+#check Extensions.BellMeanConstraint.binomialMass_nonneg
+#print axioms Extensions.BellMeanConstraint.binomialMass_nonneg
+#check Extensions.BellMeanConstraint.binomialMass_sum
+#print axioms Extensions.BellMeanConstraint.binomialMass_sum
+#check Extensions.BellMeanConstraint.binomialMass_mean
+#print axioms Extensions.BellMeanConstraint.binomialMass_mean
+#check Extensions.BellMeanConstraint.binomialMass_variance
+#print axioms Extensions.BellMeanConstraint.binomialMass_variance
+#check Extensions.BellMeanConstraint.binomialAtom_raise_success
+#print axioms Extensions.BellMeanConstraint.binomialAtom_raise_success
+#check Extensions.BellMeanConstraint.binomialAtom_raise_failure
+#print axioms Extensions.BellMeanConstraint.binomialAtom_raise_failure
+#check Extensions.BellMeanConstraint.binomialAtom_difference
+#print axioms Extensions.BellMeanConstraint.binomialAtom_difference
+#check Extensions.BellMeanConstraint.binomialHistogram_derivative
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_derivative
+#check Extensions.BellMeanConstraint.binomialAverage_abs_centered_le
+#print axioms Extensions.BellMeanConstraint.binomialAverage_abs_centered_le
+#check Extensions.BellMeanConstraint.binomialHistogram_adjacentVariation_le
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_adjacentVariation_le
+#check Extensions.BellMeanConstraint.binomialHistogram_shift_bound
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_shift_bound
+#check Extensions.BellMeanConstraint.binomialHistogram_window_bound
+#print axioms Extensions.BellMeanConstraint.binomialHistogram_window_bound

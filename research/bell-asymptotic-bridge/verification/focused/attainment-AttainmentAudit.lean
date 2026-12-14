@@ -1,0 +1,30 @@
+import Extensions.BellMeanAttainment
+
+#check Extensions.BellMeanAttainment.continuous_countMean
+#print axioms Extensions.BellMeanAttainment.continuous_countMean
+#check Extensions.BellMeanAttainment.meanFiber_closed
+#print axioms Extensions.BellMeanAttainment.meanFiber_closed
+#check Extensions.BellMeanAttainment.meanFiber_bounded
+#print axioms Extensions.BellMeanAttainment.meanFiber_bounded
+#check Extensions.BellMeanAttainment.meanFiber_compact
+#print axioms Extensions.BellMeanAttainment.meanFiber_compact
+#check Extensions.BellMeanAttainment.meanFiber_nonempty
+#print axioms Extensions.BellMeanAttainment.meanFiber_nonempty
+#check Extensions.BellMeanAttainment.exists_budget_minimizer
+#print axioms Extensions.BellMeanAttainment.exists_budget_minimizer
+#check Extensions.BellMeanAttainment.exists_rate_minimizer
+#print axioms Extensions.BellMeanAttainment.exists_rate_minimizer
+#check Extensions.BellMeanAttainment.exists_minimumBudget
+#print axioms Extensions.BellMeanAttainment.exists_minimumBudget
+#check Extensions.BellMeanAttainment.minimumBudget_ge_one
+#print axioms Extensions.BellMeanAttainment.minimumBudget_ge_one
+#check Extensions.BellMeanAttainment.minimumBudget_le
+#print axioms Extensions.BellMeanAttainment.minimumBudget_le
+#check Extensions.BellMeanAttainment.minimumRate_le
+#print axioms Extensions.BellMeanAttainment.minimumRate_le
+#check Extensions.BellMeanAttainment.meanCost_eq_iInf_minimumRate
+#print axioms Extensions.BellMeanAttainment.meanCost_eq_iInf_minimumRate
+#check Extensions.BellMeanAttainment.meanCost_eq_iInf_successor_minimumRate
+#print axioms Extensions.BellMeanAttainment.meanCost_eq_iInf_successor_minimumRate
+#check Extensions.BellMeanAttainment.iid_quantumCost_eq_iInf_finite_minimum
+#print axioms Extensions.BellMeanAttainment.iid_quantumCost_eq_iInf_finite_minimum

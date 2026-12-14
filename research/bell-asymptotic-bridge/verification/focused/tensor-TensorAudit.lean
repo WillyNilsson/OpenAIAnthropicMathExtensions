@@ -1,0 +1,56 @@
+import Extensions.BellTensorPower
+
+#check Extensions.BellTensorPower.bitLaw_nonneg
+#print axioms Extensions.BellTensorPower.bitLaw_nonneg
+#check Extensions.BellTensorPower.bitLaw_sum
+#print axioms Extensions.BellTensorPower.bitLaw_sum
+#check Extensions.BellTensorPower.productLaw_nonneg
+#print axioms Extensions.BellTensorPower.productLaw_nonneg
+#check Extensions.BellTensorPower.productLaw_sum
+#print axioms Extensions.BellTensorPower.productLaw_sum
+#check Extensions.BellTensorPower.productLaw_exchangeable
+#print axioms Extensions.BellTensorPower.productLaw_exchangeable
+#check Extensions.BellTensorPower.productLaw_weight
+#print axioms Extensions.BellTensorPower.productLaw_weight
+#check Extensions.BellTensorPower.productLaw_transform
+#print axioms Extensions.BellTensorPower.productLaw_transform
+#check Extensions.BellTensorPower.productLaw_budget
+#print axioms Extensions.BellTensorPower.productLaw_budget
+#check Extensions.BellTensorPower.productLaw_plusMass
+#print axioms Extensions.BellTensorPower.productLaw_plusMass
+#check Extensions.BellTensorPower.tensorPower_zero
+#print axioms Extensions.BellTensorPower.tensorPower_zero
+#check Extensions.BellTensorPower.tensorPower_succ
+#print axioms Extensions.BellTensorPower.tensorPower_succ
+#check Extensions.BellTensorPower.bitBell_apply
+#print axioms Extensions.BellTensorPower.bitBell_apply
+#check Extensions.BellTensorPower.bitBell_nonneg
+#print axioms Extensions.BellTensorPower.bitBell_nonneg
+#check Extensions.BellTensorPower.bitBell_trace
+#print axioms Extensions.BellTensorPower.bitBell_trace
+#check Extensions.BellTensorPower.oneCopy_nonneg
+#print axioms Extensions.BellTensorPower.oneCopy_nonneg
+#check Extensions.BellTensorPower.oneCopy_trace
+#print axioms Extensions.BellTensorPower.oneCopy_trace
+#check Extensions.BellTensorPower.oneCopy_sum
+#print axioms Extensions.BellTensorPower.oneCopy_sum
+#check Extensions.BellTensorPower.bellProjector_tensor
+#print axioms Extensions.BellTensorPower.bellProjector_tensor
+#check Extensions.BellTensorPower.groupedTensor_eq_mixture
+#print axioms Extensions.BellTensorPower.groupedTensor_eq_mixture
+#check Extensions.BellTensorPower.groupedTensor_nonneg
+#print axioms Extensions.BellTensorPower.groupedTensor_nonneg
+#check Extensions.BellTensorPower.groupedTensor_rt
+#print axioms Extensions.BellTensorPower.groupedTensor_rt
+#check Extensions.BellTensorPower.tensor_operational_error_iff
+#print axioms Extensions.BellTensorPower.tensor_operational_error_iff
+#check Extensions.BellTensorPower.tensor_operational_optimum
+#print axioms Extensions.BellTensorPower.tensor_operational_optimum
+#check Extensions.BellTensorPower.tensor_operational_zero_error_iff
+#print axioms Extensions.BellTensorPower.tensor_operational_zero_error_iff
+#check Extensions.BellTensorPower.coherence_operational_zero_error_iff
+#print axioms Extensions.BellTensorPower.coherence_operational_zero_error_iff
+#check Extensions.BellTensorPower.plusMass_productLaw
+#print axioms Extensions.BellTensorPower.plusMass_productLaw
+#check Extensions.BellTensorPower.tensor_operational_count_error_iff
+#print axioms Extensions.BellTensorPower.tensor_operational_count_error_iff

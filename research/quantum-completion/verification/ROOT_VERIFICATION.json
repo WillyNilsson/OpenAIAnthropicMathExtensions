@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-14T16:16:32.809861Z",
+  "status": "All local proof, diagnostic, manuscript, bibliography, release and unit-test gates passed.",
+  "checked_checkout_head": "8d5f80ba0a41dad7210025764b77349a00d7f411",
+  "checked_checkout_qualification": "The checked new sources were uncommitted at the observed reservation HEAD. Exact proof-input and manuscript hashes identify the bytes; the subsequent public source commit is attached by the publication handoff without changing these proof inputs.",
+  "integration_base": "aa8d588612f2f24338605ac7244ff4e3065bc9f3",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependency_revisions": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "clean_build": "Removed only this isolated worktree project .lake/build before tools/lean-ci.sh. Pinned dependency object cache retained. Ordinary replay, compiled axiom audit and fresh imported-environment replay all completed.",
+  "counts": {
+    "public_registered_theorems": 1197,
+    "baseline_public_theorems": 964,
+    "new_public_theorems": 233,
+    "root_modules": 110,
+    "new_modules": 13,
+    "claim_groups": 274,
+    "manuscripts": 16,
+    "unit_tests": 153
+  },
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "gates": [
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "log": "root_compile.txt"
+    },
+    {
+      "command": "LEAN_NUM_THREADS=1 lake env leanchecker",
+      "exit_code": 0,
+      "log": "root_ordinary_replay.txt"
+    },
+    {
+      "command": "lake env lean -DwarningAsError=true tools/Audit.lean",
+      "exit_code": 0,
+      "log": "root_axiom_audit.txt"
+    },
+    {
+      "command": "LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Extensions",
+      "exit_code": 0,
+      "log": "root_fresh_replay.txt"
+    },
+    {
+      "command": "python3 tools/diagnostics.py",
+      "exit_code": 0,
+      "log": "root_diagnostics.txt"
+    },
+    {
+      "command": "bash tools/pdf-ci.sh",
+      "exit_code": 0,
+      "log": "root_pdf_build.txt"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "log": "root_unit_tests.txt"
+    },
+    {
+      "command": "python3 tools/papers.py --check",
+      "exit_code": 0,
+      "log": "root_release_check.txt"
+    },
+    {
+      "command": "python3 tools/references.py",
+      "exit_code": 0,
+      "log": "root_references.txt"
+    },
+    {
+      "command": "python3 -B research/quantum-completion/analytic-checks/spin_smoothing.py",
+      "exit_code": 0,
+      "log": "analytic_spin_replay.txt"
+    },
+    {
+      "command": "python3 -B research/quantum-completion/analytic-checks/bell_filtering.py",
+      "exit_code": 0,
+      "log": "analytic_filtering_replay.txt"
+    }
+  ],
+  "proof_inputs_aggregate_sha256": "dbd1f6efa0ae51a44f16c24ed931026d968f98af90fd47d85b8e86626c701abc",
+  "manuscript_source_sha256": {
+    "bell-formation": "74827191183c493161d2fb1b65d56f12d0bc4c468238ffd3d53ee4c0817be185",
+    "ppt-distillation": "2ccfdc68f788fb9ba463831b2701bae6c98d92f67cdbc39f31fe62c8288f8695"
+  },
+  "pdf_sha256": {
+    "bell-formation": "f8407103c393076a4fdf76f24979a17ae0a425cc4ec340d78b2ced7893233064",
+    "ppt-distillation": "175c7677258c6db82b29f18fa75da2e1353804596c0eab928e10062cd50d2662"
+  },
+  "unchanged_other_pdfs": [
+    "tree",
+    "relay",
+    "ports",
+    "rectangles",
+    "arrays",
+    "entropy",
+    "dispersion",
+    "laws",
+    "fields",
+    "coherent",
+    "advantage",
+    "assistance",
+    "graph",
+    "repetition"
+  ],
+  "visual_inspection": "Rendered and inspected revised first pages, Bell filtering corollary and generated evidence appendices. No clipping, overlap or unresolved reference was found. Pinned compiler layout checks passed.",
+  "initial_failure": {
+    "cause": "The two new manuscript references WW20 and HOH02 were missing from the separate BibTeX input. Publication correctly stopped, leaving derivative metadata stale and causing downstream release unit-test errors.",
+    "repair": "Added the matching ordered BibTeX entries, regenerated current submission files and manifest, and reran all 153 unit tests plus release/reference checks successfully. No proof input or check was weakened.",
+    "logs": [
+      "initial_bibliography_failure.txt",
+      "initial_unit_tests.txt"
+    ]
+  },
+  "formal_scope": "Full attained finite Bell-sign formation optimum over all actual CP/TP/PPT channels for n≥1,M≥1, literal trace distance and exact count reduction; known finite Rains optimum for arbitrary independent input dimensions and Bell target rank M≥1, with separate maximum-only endpoint at M=1.",
+  "remaining_written_scope": [
+    "I.i.d. tensor-power regrouping specialization and asymptotic Bell filtering/potential-theory/limit arguments",
+    "PPT matrix inverse, Gaussian positivity, probability boost, fidelity exponent and computable stopping",
+    "Repetition general tensor/Ramsey, memory, type/entropy and all-copy regularization claims"
+  ],
+  "review_boundary": "Internal AI semantic and analytic reviews only. Passing formal gates does not decide novelty, certify the full asymptotic papers or constitute independent human expert review.",
+  "hosted_ci_boundary": "The subsequent public PR has its own committed clean-build observation. It is not inferred from these local logs.",
+  "evidence_files": {
+    "analytic_filtering_replay.txt": {
+      "bytes": 209,
+      "sha256": "54907c4dca8770b8861676eec8fcf1de9d4bc0390a3fea34abd36e49f3817271"
+    },
+    "analytic_spin_replay.txt": {
+      "bytes": 196,
+      "sha256": "78870ff678f2068f14b8574ae625c885483aa7c2bfcf1c3ec3150606f0ac278b"
+    },
+    "bell-formation_claim_map.json": {
+      "bytes": 46935,
+      "sha256": "cc31b48aa51fc1aa21a315557a9c15b4c807c70c5b6ea6172b2473f4f59057ab"
+    },
+    "focused/bell_norm_operational_audit.txt": {
+      "bytes": 20003,
+      "sha256": "214f68625a2218bb326609242d5bc4bc1797755154aa8eaf5523e2d1cb507659"
+    },
+    "focused/bell_norm_operational_kernel.txt": {
+      "bytes": 77,
+      "sha256": "55f6d6b22f0f11c3af93b4a9d0d42fb7a9c609a4250eb8ce8fc94d03631c551d"
+    },
+    "focused/bell_norm_operational_registry.json": {
+      "bytes": 22430,
+      "sha256": "c93cadd596fa9f0cd3625c3f4cb88f8c3f08f4c9c6b5a1f9ca02359f8d19ee4d"
+    },
+    "focused/bell_norm_operational_verification.json": {
+      "bytes": 1156,
+      "sha256": "0e5e6c67d77b3fefc4ed96c5ea1ac4f256e7be959bfb96b4c503cf85b704df61"
+    },
+    "focused/ppt_distillation_audit.txt": {
+      "bytes": 14806,
+      "sha256": "b4fed867d249521ce5ee3bb504dfd12ec5430874b7e2fd3ec58beb07e9553c14"
+    },
+    "focused/ppt_distillation_kernel.txt": {
+      "bytes": 87,
+      "sha256": "24fff2f6295de875b5423eedca5e75177796042ea0ccf118c3249c83c826d7cb"
+    },
+    "focused/ppt_distillation_registry.json": {
+      "bytes": 16321,
+      "sha256": "73c7269e56daea7738f35e41260b0d885c99cadcc508138576cbb3d729f9f36a"
+    },
+    "focused/ppt_distillation_verification.json": {
+      "bytes": 1185,
+      "sha256": "e82e0be1a7d339661196bdb3d48e6127633f457cc91c4f9a45721911ba661061"
+    },
+    "initial_bibliography_failure.txt": {
+      "bytes": 1536,
+      "sha256": "f6ada1ff42977935098855455ea781b2b052c1c07138118fc6ae02ca59209d2d"
+    },
+    "initial_unit_tests.txt": {
+      "bytes": 50484,
+      "sha256": "dce8b0b6b70f9187f7576da6a17c7e30ce26655f252f6878844c43f1f44ee4a7"
+    },
+    "ppt-distillation_claim_map.json": {
+      "bytes": 34695,
+      "sha256": "d851a9f43283e54a1d0ec48db33372cac35c8bf524a49299f81229118e91fb83"
+    },
+    "root_axiom_audit.txt": {
+      "bytes": 579963,
+      "sha256": "fa9abd1f8f65a05f650f29edacd82f90290b0868eb33a586f5bd7c84e0590fb2"
+    },
+    "root_compile.txt": {
+      "bytes": 7862,
+      "sha256": "0b7e1953b6151959c7490a8da03725dce45a27fa2a458f55093468bb393004b9"
+    },
+    "root_diagnostics.txt": {
+      "bytes": 301,
+      "sha256": "b4b0a6353517f38f74f99cb12ea2ab4dc2c01ec72a18304cae45d609091f01ea"
+    },
+    "root_evidence.json.gz": {
+      "bytes": 131554,
+      "sha256": "1a6f31fb8a8e4c794abf1955a81056bb36e8615647a731d72132986955f01147"
+    },
+    "root_fresh_replay.txt": {
+      "bytes": 54,
+      "sha256": "b1e151a90e2bc2510f7d2e8422986c47c4bc093f47831b4824b2cc5faced3cbb"
+    },
+    "root_lean_inputs.json": {
+      "bytes": 11982,
+      "sha256": "e0db5e82d89975eb8b3aec07df8d56726c4b09ad518203e4e2f0273cacb807a3"
+    },
+    "root_ordinary_replay.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "root_pdf_build.txt": {
+      "bytes": 8249,
+      "sha256": "1773ac7771b7d226b6d6605a7e5bc5dd2ae2d524241b751aeb2931ee69a4c1ed"
+    },
+    "root_references.txt": {
+      "bytes": 355,
+      "sha256": "2fb18c48efe8a24527db9ac41dabda4203d84966a7e6301ca02bd99e6aa7f005"
+    },
+    "root_release_check.txt": {
+      "bytes": 535,
+      "sha256": "63e38c5b86ca74cfb820799d228b992eb205f49b28841362ba917916ea545340"
+    },
+    "root_toolchain.txt": {
+      "bytes": 147,
+      "sha256": "b933e2c918ba856dd87619a389c5b91d3dcf6985e7faa352dd0a1ade94e0d2ac"
+    },
+    "root_unit_tests.txt": {
+      "bytes": 17990,
+      "sha256": "60d85e7dbe63ea676dddd89fe734260e3c7b90924b54cee42a0f7162c7c5f72f"
+    }
+  },
+  "public_source_observation": {
+    "observed_utc": "2026-12-14T16:24:44.253914Z",
+    "scientific_source_commit": "02ce4fcf8c394fa73c7caa250ad9c7529eb0437f",
+    "scientific_source_tree": "f279efc26fe2f4efd82e5d357cf92687c2298084",
+    "all_recorded_proof_manuscript_and_pdf_hashes_match": true,
+    "qualification": "This publication observation was added after the scientific source was committed. It preserves the original checkout identity and check outcomes above. Subsequent handoff metadata changes no verified Lean source or manuscript/PDF byte."
+  }
+}

@@ -38,8 +38,14 @@ $(\ln2)/2$, or half a Bell pair per output. The proof includes an
 exponential strong converse. An explicit filtering lemma turns a
 finite sign law with the correct mean into a sequence approaching the
 product law, with a sublinear additional logarithmic Fourier budget.
-The central analytic argument is a written proof; the finite arithmetic
-checks do not constitute an end-to-end formal verification.
+Lean formalizes the exact finite operational formula, the actual
+i.i.d.\ tensor target, the equivalence of operational and normalized-law
+asymptotic rates, and the identity between this cost and the
+mean-constrained finite-block infimum, including both endpoint laws
+and attainment of every finite-block minimum.
+The potential-theoretic evaluation, the exponential strong converse
+and the two sharper quantitative filtering schedules remain written
+proofs.
 \end{abstract}
 
 \section{Operational setting and results}
@@ -133,8 +139,13 @@ to logarithmic negativity under a positivity condition
 states used here; related pairing-state results appear in
 \cite{ZHC18}. The measure-and-prepare dilution channel in
 Section~\ref{sec:quantum} is a specialization of this framework.
-The stronger finite statement here includes an explicit completion
-of a subnormalized Bell law outside the target support.
+Wang and Wilde's one-shot criterion \cite[Proposition~1]{WW20}
+expresses exact preparation through a normalized reject state and two
+partial-transpose inequalities. The criterion and the general
+measure-and-prepare construction are prior work. Our finite reduction
+eliminates the auxiliary quantum state for this Bell-sign family and
+keeps the mass outside the target support in the trace-distance objective.
+It includes an explicit completion of every feasible subnormalized law.
 
 Vidal, D\"ur, and Cirac computed the LOCC cost of mixtures of two Bell
 states \cite{VDC02}. Thus the LOCC benchmark for this precise family
@@ -163,6 +174,15 @@ of these more recent theorems. Its main external analytic input is
 the positive-polynomial theorem of Bergweiler and Eremenko
 \cite{BE15}. No priority claim is inferred from the absence of a
 matching formula in the literature search.
+
+An earlier conditional treatment of this same two-Bell family
+\cite{HOH02} identifies a regularized PPT entanglement-of-formation
+quantity with operational cost only under additional monotonicity and
+asymptotic-continuity assumptions. Those assumptions are not a proved
+cost formula for the operation class used here. We also do not invoke
+the general additivity claim for $E_\kappa$ in \cite{WW20};
+\cite{LMR25} gives a counterexample to that claim while establishing
+the corrected zero-error computation framework.
 
 \section{Quantum reduction and the finite linear program}
 \label{sec:quantum}
@@ -272,6 +292,9 @@ the construction for every feasible $q$.
 The objective and $B$ are convex and permutation invariant. Averaging
 over permutations therefore preserves feasibility and cannot increase
 the objective when the target is exchangeable.
+The feasible set contains the zero law and is closed in the compact
+cube $[0,1]^{2^n}$. The continuous objective therefore attains its
+minimum, so both sides of \eqref{eq:finite-error} are attained.
 \end{proof}
 
 \begin{corollary}[Asymptotic Fourier formulation]
@@ -375,17 +398,24 @@ at most
 \]
 for all sufficiently large $N$. Without clipping the total count is
 $T+J-j_0$, where the filtered $J$ is independent of $T$.
-For a unimodal integer law the total variation from its shift by one
-equals its largest atom. A shift by $d$ thus costs at most $|d|$
-times the largest atom. Consequently the distance of the resulting
+Writing $b_N(t)=\PP\{T=t\}$, with zero values outside $0,\ldots,N$,
+the exact discrete derivative is
+\[
+ b_N(t-1)-b_N(t)
+ =\frac{t-(N+1)p}{(N+1)p(1-p)}\,b_{N+1}(t).
+\]
+Summing its absolute value and applying Cauchy--Schwarz with the
+variance of $\bin(N+1,p)$ bounds the variation from a shift by one by
+$1/(2\sqrt{(N+1)p(1-p)})$. A shift by $d$ costs at most $|d|$
+times this bound. Consequently the distance of the resulting
 count from $\bin(N,p)$ is bounded by
 \[
  \frac{4Np(1-p)}{l^2\min(p,1-p)^2}
-  +\frac{2N+2}{N^2}+N^{3/8}\max_j\PP\{T=j\}
+  +\frac{2N+2}{N^2}
+  +\frac{N^{3/8}}{2\sqrt{(N+1)p(1-p)}}
  =O_p(N^{-1/8}).
 \]
-The last equality uses the elementary binomial maximal-atom estimate
-$\max_j\PP\{T=j\}=O_p(N^{-1/2})$. A final uniform permutation makes
+A final uniform permutation makes
 the full laws exchangeable; their total variation equals the variation
 of their counts. Fourier budgets multiply on independent blocks,
 the reserve costs at most $2^l$, and permutation averaging cannot
@@ -416,6 +446,115 @@ also specifies the order of limits: first fix a block and increase
 $N$, then choose blocks with rates approaching the infimum. A
 diagonal sequence works at all lengths, not merely a subsequence.
 \end{remark}
+
+\begin{proposition}[A fixed-accuracy construction]
+\label{prop:formal-mean}
+Fix a normalized law $\nu$ on $m\ge1$ signs with mean count $mp$,
+where $0<p<1$, and an integer $a\ge2$. Put $p_*=\min(p,1-p)$ and
+\[
+ q=\lfloor N/a\rfloor+1,\qquad
+ k=\lfloor(N-q)/m\rfloor,\qquad l=N-km.
+\]
+At every sufficiently large integer $N$, a normalized sign law
+$\nu_N$ satisfies
+\[
+ \operatorname{TV}(\nu_N,P_p^{\otimes N})
+ \le
+ \frac{4a^2p(1-p)}{p_*^2N}
+ +2a^8\left(\frac1N+\frac1{N^2}\right)
+ +\frac1{2\sqrt{p(1-p)}\,N^{1/4}},
+\]
+and
+\[
+ \frac1N\ln B(\nu_N)
+ \le \frac1m\ln B(\nu)
+ +\frac{\ln2+2\pi}{a}
+ +\frac{(m+1)\ln2+2\pi+\ln(2(N+1))}{N}.
+\]
+The threshold may depend on $a,m,p$. Both statements and their
+all-length asymptotic consequences are formalized in Lean.
+\end{proposition}
+\begin{proof}
+Repeat the block $k$ times. Its count variance is at most $km^2/4$.
+For all sufficiently large $N$, Chebyshev's inequality selects a
+count $j_0$ within $p_*N/(4a)$ of $kmp$ with mass at least
+$1/(2(N+1))$. Use the filter in \eqref{eq:filter} with power eight
+instead of sixteen and window $W=N^{1/4}$. The exact rounding bounds
+give $N/a\le q\le N/a+1$ and $q\le l<q+m$.
+The clipping safety margin is $p_*N/(2a)$, so the binomial variance
+gives the first error term. The normalized filter tail is at most
+$2a^8(1/N+1/N^2)$, and the adjacent-shift bound proved above gives
+the third term. The filter budget is at most
+$2(N+1)e^{2\pi q}$ times the repeated-block budget. The reserve
+contributes at most $2^l$, and coordinate averaging cannot increase
+the budget. These estimates give the displayed rate bound.
+
+First let $N$ tend to infinity with $a$ and the block fixed. Then
+let $a$ tend to infinity. This proves that the asymptotic cost is at
+most $\ln B(\nu)/m$ for every feasible block, without a subsequence
+restriction or a supplied convergence hypothesis. The independent
+mean-correction reserve proves the reverse inequality. The Lean
+proof uses one extra reserve sign even at zero defect; its additional
+rate vanishes. Endpoint laws and the compactness that attains the
+fixed-size minima are also formalized. Thus this construction proves
+the cost identity in Theorem~\ref{thm:mean}, independently of the
+specific polynomial-error schedule stated there.
+\end{proof}
+
+\begin{corollary}[A smaller-overhead filtering schedule]
+\label{cor:sqrt-filter}
+Fix a law $\nu$ on $m$ signs with mean count $mp$, where $0<p<1$.
+For every sufficiently large $N$ there is a law $\nu_N$ on $N$ signs
+with
+\[
+ \|\nu_N-P_p^{\otimes N}\|_{\TV}=O_p(1/\ln N),\qquad
+ \ln B(\nu_N)\le\frac Nm\ln B(\nu)
+                      +O_m(\sqrt N(\ln N)^3).
+\]
+An explicit bound on the added logarithmic budget is
+\begin{equation}
+ \ell\ln2+\frac\pi2rq+\ln(2N+2),
+ \label{eq:sqrt-filter-budget}
+\end{equation}
+where $L=q=\lceil\sqrt N(\ln N)^2\rceil$,
+$r=\lceil\ln N\rceil$, $k=\lfloor(N-L)/m\rfloor$,
+and $\ell=N-km\in[L,L+m)$. The large-$N$ threshold may depend on
+$m,p$ and the chosen law.
+\end{corollary}
+\begin{proof}
+Repeat the chosen block $k$ times and put $n=km$. The variance of its
+count is at most $nm/4$. For sufficiently large $N$, at least half the
+mass lies in $|J-np|\le\sqrt N\ln N$. Choose an integer $j_0$ in this
+window of probability at least $1/(2N+2)$. Replace the exponent $16$
+in \eqref{eq:filter} by $2r$. On
+$|j-j_0|>\sqrt N/\ln N$ the filter is at most $(\ln N)^{-2r}$.
+After normalization, the probability outside this window is at most
+$(2N+2)(\ln N)^{-2r}$.
+
+The filter's trigonometric coefficient absolute sum is one and its
+largest frequency is $r\pi(q-1)/N$. The modulation estimate from the
+preceding proof therefore gives the middle term of
+\eqref{eq:sqrt-filter-budget}. The other terms pay for the reserve
+and normalization. Since $B(\nu)\ge1$ and $k\le N/m$, this proves
+the budget bound.
+
+Use the same independent $T\sim\bin(N,p)$ and clipped reserve
+$\max(0,\min(\ell,T-j_0))$. Write $p_*:=\min(p,1-p)$.
+For large $N$ the center displacement is at most $\ell p_*/2$, so
+the clipping probability is at most
+$4p(1-p)/(p_*^2(\ln N)^4)$. On the retained window, the shift cost
+is at most $(\sqrt N/\ln N)\max_j\PP\{T=j\}=O_p(1/\ln N)$.
+The normalized filter tail is smaller than every fixed negative power
+of $N$ eventually. Uniformly permuting the final signs converts the
+count estimate to total variation of the full laws. All constructions
+apply at every sufficiently large integer $N$.
+\end{proof}
+
+The two schedules give different quantitative choices. Theorem~\ref{thm:mean}
+has polynomially decreasing error and $O_m(N^{3/4})$ added logarithmic
+budget; Corollary~\ref{cor:sqrt-filter} reduces that budget to
+$O_m(\sqrt N(\ln N)^3)$ with logarithmically decreasing error.
+Neither statement supplies the block length needed to approach $L(p)$.
 
 \section{The subharmonic extremal bound}
 \label{sec:analytic}
@@ -940,25 +1079,48 @@ construction has been made part of the central theorem.
 The half-pair normalization has the additional explicit
 calculation \eqref{eq:critical-explicit}.
 
-The new finite Lean development formalizes the coefficient-matrix
-completion and an actual completely PPT-preserving CPTP preparation
-channel. Its inputs are real symmetric coefficient matrices with
-positive semidefinite complexification, constant diagonal, uniform
-absolute row sums, and the stated subnormalization and budget bounds.
-A Gershgorin argument derives the spectral bound. The explicit Choi
-matrix has a square-root Kraus factorization, proving complete
-positivity on every finite ancillary space; trace preservation holds
-for every input matrix. The partially transposed Choi map is proved
-to be the actual partial-transpose-conjugated channel. The resource
-is the normalized maximally entangled projector, including its
-one-dimensional endpoint, which uses a separate constant channel.
-The output preserves the equal-word core and adds positive diagonal
-mass outside it. The generated evidence appendix names the exact
-compiled statements. Instantiating the Boolean-character transform
-from arbitrary $q$, necessity for arbitrary channels, and the exact
-trace-distance objective in Theorem~\ref{thm:finite} remain written
-interfaces. The finite rational checker supplies separate evidence
-for its displayed examples.
+The finite Lean development now proves Theorem~\ref{thm:finite}
+end to end for every $n\ge1$, every integer resource rank $M\ge1$
+and every normalized nonnegative sign law. Its operational quantifier
+ranges over all complex-linear channels that are completely positive
+on every finite ancillary space, preserve the trace on every matrix,
+and remain completely positive after the actual input/output partial
+transposes. The Choi correspondence is proved in both directions.
+The sufficiency construction supplies physical off-support mass;
+the universal converse uses an explicit weighted-swap witness.
+The error is the literal matrix norm $\tfrac12\operatorname{Tr}
+\sqrt{A^*A}$, including the complement of the Bell-sign subspace.
+The classical and quantum minima are attained. Resource rank one
+uses a separate constant channel and is included in the theorem.
+
+Permutation averaging, the $n+1$ plus-count reduction and the explicit
+Krawtchouk coefficients in \eqref{eq:krawtchouk} are also formalized.
+The actual tensor product is defined independently from its matrix
+entries and is proved equal to the product-law mixture after the
+explicit Alice/Bob coordinate regrouping. The asymptotic rate
+definitions use the extended-real limsup of the normalized natural
+logarithm. Normalization of measured laws and integer rounding of
+the resource rank are proved to have vanishing overhead, closing
+Corollary~\ref{cor:fourier}.
+
+The cost identity in Theorem~\ref{thm:mean} is now formalized on
+$0\le p\le1$. The proof constructs the filter, independent clipped
+reserve, coordinate average and actual CP/TP/PPT preparation map,
+then supplies every rounding and limit step in
+Proposition~\ref{prop:formal-mean}. It also proves the converse
+mean correction, the deterministic endpoint costs and attainment
+of each finite mean-constrained minimum. One exported statement
+equates the operational tensor-state cost directly with
+$\inf_{m\ge1}m^{-1}\ln\min_{\EE J=mp}B(\nu)$.
+The specific $O_p(N^{-1/8})$ schedule in Theorem~\ref{thm:mean} and
+the smaller-overhead schedule in Corollary~\ref{cor:sqrt-filter}
+remain written quantitative refinements; their generic finite
+filter, budget and error inequalities are formalized.
+
+The generated evidence appendix gives the exact compiled statements.
+The finite rational checker supplies separate evidence for its
+displayed examples. These results do not formalize the remaining
+potential-theoretic evaluation or exponential strong converse.
 
 The proof depends on the classical maximum principle and
 boundary point lemma, elementary potential theory, and
@@ -1039,6 +1201,21 @@ W.~Bergweiler and A.~Eremenko,
 \emph{Ann. Acad. Sci. Fenn. Math.} \textbf{40}, 375--383 (2015).
 \href{https://doi.org/10.5186/aasfm.2015.4022}{doi:10.5186/aasfm.2015.4022};
 \href{https://arxiv.org/abs/1409.4640}{arXiv:1409.4640}.
+
+\bibitem{WW20}
+X.~Wang and M.~M.~Wilde,
+``Cost of quantum entanglement simplified,''
+\emph{Phys. Rev. Lett.} \textbf{125}, 040502 (2020).
+\href{https://doi.org/10.1103/PhysRevLett.125.040502}{doi:10.1103/PhysRevLett.125.040502};
+\href{https://arxiv.org/abs/2007.14270}{arXiv:2007.14270}.
+We use the one-shot criterion, not its general additivity claim.
+
+\bibitem{HOH02}
+M.~Horodecki, J.~Oppenheim, and R.~Horodecki,
+``Are the laws of entanglement theory thermodynamical?,''
+\emph{Phys. Rev. Lett.} \textbf{89}, 240403 (2002).
+\href{https://doi.org/10.1103/PhysRevLett.89.240403}{doi:10.1103/PhysRevLett.89.240403};
+\href{https://arxiv.org/abs/quant-ph/0207177}{arXiv:quant-ph/0207177}.
 
 \bibitem{BDSW96}
 C.~H.~Bennett, D.~P.~DiVincenzo, J.~A.~Smolin, and W.~K.~Wootters,

@@ -1,0 +1,1172 @@
+[
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.risk_optimum",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (d p : ι → ℝ) (u : ℝ),\n  (∃ test,\n      (∀ (i : ι), test i ∈ Set.Icc 0 1) ∧\n        ObservationComparison.loss d p u test = ObservationComparison.risk d p u) ∧\n    ∀ (test : ι → ℝ),\n      (∀ (i : ι), test i ∈ Set.Icc 0 1) →\n        ObservationComparison.risk d p u ≤ ObservationComparison.loss d p u test"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.quadrant",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (j : ι), 0 ≤ q j) →\n      ∀ (k l : ι),\n        ∑ i with k ≤ i, ∑ j with l ≤ j, ObservationComparison.joint p q i j =\n          min (ObservationComparison.upper p k) (ObservationComparison.upper q l)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.joint_nonneg",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) → (∀ (j : ι), 0 ≤ q j) → ∀ (i j : ι), 0 ≤ ObservationComparison.joint p q i j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.stochastic",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (j : ι), 0 ≤ q j) →\n      ∑ i, p i = 1 →\n        ∑ j, q j = 1 →\n          ∀ (i : ι),\n            (∀ (j : ι), 0 ≤ ObservationComparison.channel p q i j) ∧\n              ∑ j, ObservationComparison.channel p q i j = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.power_linearization",
+    "statement": "∀ (n : ℕ) {x y c r : ℝ},\n  0 ≤ c →\n    0 ≤ r →\n      |x - c| ≤ r →\n        |y - c| ≤ r →\n          |x ^ (n + 1) - y ^ (n + 1) - (↑n + 1) * c ^ n * (x - y)| ≤\n            (↑n + 1) * ObservationComparison.variation n c r * |x - y|"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.joint_cost",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {d p q : ι → ℝ},\n  (∀ (k : ι), 0 ≤ d k) →\n    (∀ (i : ι), 0 ≤ p i) →\n      (∀ (j : ι), 0 ≤ q j) →\n        ∑ i, p i = ∑ j, q j →\n          ObservationComparison.transport d (ObservationComparison.joint p q) =\n            ∑ k, d k * |ObservationComparison.upper p k - ObservationComparison.upper q k|"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.joint_flip",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (p q : ι → ℝ) (i j : ι),\n  ObservationComparison.joint p q i j = ObservationComparison.joint q p j i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.experiment_laws",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {d p : ι → ℝ},\n  (∀ (i : ι), 0 ≤ d i) →\n    ∑ i, d i ≤ 1 →\n      (∀ (i : ι), 0 ≤ p i) →\n        ∑ i, p i = 1 →\n          ∑ i, p i * ObservationComparison.point d i = 1 / 2 →\n            ∀ (b : Bool),\n              (∀ (i : ι), 0 ≤ ObservationComparison.experiment d p b i) ∧\n                ∑ i, ObservationComparison.experiment d p b i = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.first_higher",
+    "statement": "∀ {R k : ℕ},\n  1 < R →\n    2 ≤ k → ∑ a, ObservationComparison.tagSign a * ObservationComparison.tagProb a ^ (k + 1) ≠ 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.phase_parseval",
+    "statement": "∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] {P : α → α → ℂ},\n  ObservationComparison.orthogonalPhases P →\n    ∀ (w : α → ℂ), ∑ x, ‖∑ i, P x i * w i‖ ^ 2 = ↑(Fintype.card α) * ∑ i, ‖w i‖ ^ 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.row_sum",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i = ∑ j, q j → ∀ (i : ι), ∑ j, ObservationComparison.joint p q i j = p i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.simulation_error",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (d : ι → ℝ) {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (j : ι), 0 ≤ q j) →\n      ∑ i, p i = ∑ j, q j →\n        ∀ (b : Bool),\n          ObservationComparison.tvError d p q b ≤\n            ObservationComparison.transport d (ObservationComparison.joint p q)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.vanish_through",
+    "statement": "∀ {k n : ℕ} (R : ℕ),\n  2 ≤ n → n ≤ k → ∑ a, ObservationComparison.tagSign a * ObservationComparison.tagProb a ^ n = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.amplitude_bound",
+    "statement": "∀ {α : Type} [inst : Fintype α] (A B : α → α → ℂ) (i : α),\n  ‖ObservationComparison.amplitude A B i‖ ^ 2 ≤ (∑ j, ‖A j i‖ ^ 2) * ∑ j, ‖B j i‖ ^ 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.matched_unmatched",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ι → ℕ} {w c b : ι → ℝ},\n  (∀ (l : ι), 0 ≤ w l) →\n    ∀ {r : ℝ},\n      0 ≤ r →\n        (∀ (l : ι), r < c l) →\n          ∀ {B : Matrix ι ι ℝ},\n            B * ObservationComparison.jac n w c = 1 →\n              (∀ (i : ι), |B.mulVec (ObservationComparison.system n w b c) i| ≤ r / 4) →\n                (∀ (i : ι), ∑ j, |B i j| * ObservationComparison.rowVariation n w c r j ≤ 1 / 4) →\n                  ∀ {p : ℕ} {t : ℝ},\n                    ∑ l, w l * (c l + r) ^ p < t →\n                      ∃! x,\n                        x ∈ Metric.closedBall c r ∧\n                          (∀ (l : ι), 0 < x l) ∧\n                            ObservationComparison.system n w b x = 0 ∧ ∑ l, w l * x l ^ p < t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.tag_sign",
+    "statement": "∀ {R k : ℕ} (a : ObservationComparison.Tag R k), |ObservationComparison.tagSign a| = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.binary_simulation",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {d p q : ι → ℝ},\n  (∀ (k : ι), 0 ≤ d k) →\n    ∑ k, d k ≤ 1 →\n      (∀ (i : ι), 0 ≤ p i) →\n        (∀ (i : ι), 0 ≤ q i) →\n          ∑ i, p i = 1 →\n            ∑ i, q i = 1 →\n              ∑ i, p i * ObservationComparison.point d i = 1 / 2 →\n                ∑ i, q i * ObservationComparison.point d i = 1 / 2 →\n                  ∀ {ε : ℝ},\n                    (∀ (i : ι),\n                        |ObservationComparison.risk d p (1 - ObservationComparison.point d i) -\n                              ObservationComparison.risk d q\n                                (1 - ObservationComparison.point d i)| ≤\n                          ε) →\n                      (∀ (i : ι),\n                          (∀ (j : ι), 0 ≤ ObservationComparison.channel p q i j) ∧\n                            ∑ j, ObservationComparison.channel p q i j = 1) ∧\n                        (∀ (i : ι),\n                            (∀ (j : ι), 0 ≤ ObservationComparison.channel q p i j) ∧\n                              ∑ j, ObservationComparison.channel q p i j = 1) ∧\n                          ∀ (b : Bool),\n                            ObservationComparison.tvError d p q b ^ 2 ≤ ε ∧\n                              ObservationComparison.tvError d q p b ^ 2 ≤ ε"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.tag_distribution",
+    "statement": "∀ {R k : ℕ},\n  1 < R →\n    (∀ (a : ObservationComparison.Tag R k), 0 < ObservationComparison.tagProb a) ∧\n      ∑ a, ObservationComparison.tagProb a = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.phase_guess",
+    "statement": "∀ {α τ : Type} [inst : Fintype α] [inst_1 : DecidableEq α] [Nonempty α] [inst_3 : Fintype τ]\n  {P : α → α → ℂ},\n  ObservationComparison.orthogonalPhases P →\n    ∀ (A B : τ → α → α → ℂ),\n      ∃ g,\n        (∀ (t : τ), (∀ (x : α), 0 ≤ g t x) ∧ ∑ x, g t x = 1) ∧\n          ∀ (r : τ → α → ℝ),\n            (∀ (t : τ) (x : α), 0 ≤ r t x) →\n              ∑ t, ∑ x, r t x * ObservationComparison.fidelityTerm P (A t) (B t) x ≤\n                ∑ t, ∑ x, r t x * ObservationComparison.dummy (A t) (B t) * g t x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.signed_moments",
+    "statement": "∀ (R k n : ℕ),\n  ∑ a, ObservationComparison.tagSign a * ObservationComparison.tagProb a ^ n =\n    (∏ j, (↑R ^ (↑j + 2) - ↑R ^ n)) / ObservationComparison.tagTotal R k ^ n"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.risk_formula",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {d p : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∑ i, p i * ObservationComparison.point d i = 1 / 2 →\n        ∀ (i : ι),\n          ObservationComparison.risk d p (1 - ObservationComparison.point d i) =\n            1 / 2 - ObservationComparison.payoff d p i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.blind_assignments",
+    "statement": "∀ {β : Type} [inst : Fintype β] [inst_1 : DecidableEq β] {k : ℕ} (R : ℕ) (n : β → ℕ),\n  (∀ (i : β), 2 ≤ n i) →\n    (∀ (i : β), n i ≤ k) →\n      ∀ (F : (β → Bool) → ℝ),\n        (∑ a,\n            (∏ i, ObservationComparison.tagProb (a i) ^ n i) *\n              F fun i => ObservationComparison.choice (a i)) =\n          ∑ a,\n            (∏ i, ObservationComparison.tagProb (a i) ^ n i) *\n              F fun i => !ObservationComparison.choice (a i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.cancel_choice",
+    "statement": "∀ {R k n : ℕ},\n  2 ≤ n →\n    n ≤ k →\n      ∀ (p q : ℝ),\n        (∑ a,\n            ObservationComparison.tagProb a ^ n *\n              if ObservationComparison.tagSign a = 1 then p else q) =\n          ∑ a,\n            ObservationComparison.tagProb a ^ n *\n              if ObservationComparison.tagSign a = 1 then q else p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.power_residual",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] (n : ι → ℕ) (w b : ι → ℝ) {c : ι → ℝ},\n  (∀ (l : ι), 0 ≤ c l) →\n    ∀ {r : ℝ},\n      0 ≤ r →\n        ∀ {x y : ι → ℝ},\n          x ∈ Metric.closedBall c r →\n            y ∈ Metric.closedBall c r →\n              ∀ (j : ι),\n                |(ObservationComparison.system n w b x - ObservationComparison.system n w b y -\n                        (ObservationComparison.jac n w c).mulVec (x - y))\n                      j| ≤\n                  ObservationComparison.rowVariation n w c r j * dist x y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.squared_cost",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {d p q : ι → ℝ},\n  (∀ (k : ι), 0 ≤ d k) →\n    ∑ k, d k ≤ 1 →\n      (∀ (i : ι), 0 ≤ p i) →\n        (∀ (j : ι), 0 ≤ q j) →\n          ∑ i, p i = 1 →\n            ∑ j, q j = 1 →\n              ∀ {ε : ℝ},\n                (∀ (i : ι),\n                    |ObservationComparison.payoff d p i - ObservationComparison.payoff d q i| ≤ ε) →\n                  ObservationComparison.transport d (ObservationComparison.joint p q) ^ 2 ≤ ε"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.phase_transcript_bound",
+    "statement": "∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] [Nonempty α] {P : α → α → ℂ},\n  ObservationComparison.orthogonalPhases P →\n    ∀ (A B : α → α → ℂ),\n      ∑ x, ObservationComparison.fidelityTerm P A B x ≤ ObservationComparison.dummy A B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.label_bias",
+    "statement": "∀ {R k : ℕ},\n  1 < R → 1 - 2 / (↑R - 1) ≤ ∑ a, ObservationComparison.tagSign a * ObservationComparison.tagProb a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationComparison",
+    "name": "Extensions.ObservationComparison.certified_root",
+    "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ι → ℕ} {w c b : ι → ℝ},\n  (∀ (l : ι), 0 ≤ c l) →\n    ∀ {r : ℝ},\n      0 ≤ r →\n        ∀ {B : Matrix ι ι ℝ},\n          B * ObservationComparison.jac n w c = 1 →\n            (∀ (i : ι), |B.mulVec (ObservationComparison.system n w b c) i| ≤ r / 4) →\n              (∀ (i : ι), ∑ j, |B i j| * ObservationComparison.rowVariation n w c r j ≤ 1 / 4) →\n                ∃! x, x ∈ Metric.closedBall c r ∧ ObservationComparison.system n w b x = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.openContraction_subsingleton",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {I : Type u_4} [inst : Fintype I] [inst_1 : DecidableEq I]\n  [Subsingleton I] [inst_3 : Fintype H] (W : Matrix (E × H) (E × H) ℂ) (π : Equiv.Perm I)\n  (x y : I → E) (i : I),\n  ObservationPermutation.openContraction W π x y = ObservationPermutation.partialTrace W (x i) (y i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.cycleFiber_nonempty",
+    "statement": "∀ {I : Type u_4} (π : Equiv.Perm I) (a : ObservationPermutation.Cycles π),\n  Nonempty (ObservationPermutation.CycleFiber π a)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.openContraction_cycles",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {I : Type u_4} [inst : Fintype I] [inst_1 : DecidableEq I]\n  [inst_2 : Fintype H] (W : Matrix (E × H) (E × H) ℂ) (π : Equiv.Perm I) (x y : I → E),\n  ObservationPermutation.openContraction W π x y =\n    ∏ a,\n      ObservationPermutation.openContraction W (ObservationPermutation.cyclePerm π a)\n        (fun i => x ↑i) fun i => y ↑i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.openContraction_fiberwise",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {I : Type u_4} {Q : Type u_5} [inst : Fintype I]\n  [inst_1 : DecidableEq I] [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] [inst_4 : Fintype H]\n  (W : Matrix (E × H) (E × H) ℂ) (π : Equiv.Perm I) (q : I → Q) (hq : ∀ (i : I), q (π i) = q i)\n  (x y : I → E),\n  ObservationPermutation.openContraction W π x y =\n    ∏ a,\n      ObservationPermutation.openContraction W (ObservationPermutation.fiberPerm π q hq a)\n        (fun i => x ↑i) fun i => y ↑i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.labelState_cycle",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {L : Type u_3} {I : Type u_4} [inst : Fintype I]\n  [inst_1 : DecidableEq I] [Nonempty I] [inst_3 : Fintype L] [inst_4 : Fintype H] (p : L → ℂ)\n  (c : L → Bool) (W : Bool → Matrix (E × H) (E × H) ℂ) (π : Equiv.Perm I),\n  (∀ (i j : I), π.SameCycle i j) →\n    ∀ (x y : I → E),\n      ObservationPermutation.openContraction (ObservationPermutation.labelState p c W) π x y =\n        ∑ l, p l ^ Fintype.card I * ObservationPermutation.openContraction (W (c l)) π x y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.cycleClass_apply",
+    "statement": "∀ {I : Type u_4} (π : Equiv.Perm I) (i : I),\n  ObservationPermutation.cycleClass π (π i) = ObservationPermutation.cycleClass π i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.constant_of_cycle",
+    "statement": "∀ {L : Type u_3} {I : Type u_4} [Finite I] (π : Equiv.Perm I),\n  (∀ (i j : I), π.SameCycle i j) →\n    ∀ (a : I → L), (∀ (i : I), a i = a (π i)) → ∀ (i j : I), a i = a j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationPermutation",
+    "name": "Extensions.ObservationPermutation.cyclePerm_transitive",
+    "statement": "∀ {I : Type u_4} [Finite I] (π : Equiv.Perm I) (a : ObservationPermutation.Cycles π)\n  (i j : ObservationPermutation.CycleFiber π a),\n  (ObservationPermutation.cyclePerm π a).SameCycle i j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelStates",
+    "name": "Extensions.ObservationLabelStates.blind_single_complex",
+    "statement": "∀ {R k n : ℕ},\n  2 ≤ n →\n    n ≤ k →\n      ∀ (F : Bool → ℂ),\n        ∑ a, ↑(ObservationComparison.tagProb a) ^ n * F (ObservationComparison.choice a) =\n          ∑ a, ↑(ObservationComparison.tagProb a) ^ n * F !ObservationComparison.choice a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelStates",
+    "name": "Extensions.ObservationLabelStates.tag_card_ge",
+    "statement": "∀ {R k : ℕ}, 0 < R → k ≤ Fintype.card (ObservationComparison.Tag R k)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelStates",
+    "name": "Extensions.ObservationLabelStates.label_reversal_openContractions",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {L : Type u_3} {I : Type u_4} [inst : Fintype I]\n  [inst_1 : DecidableEq I] [inst_2 : Fintype H] [inst_3 : Fintype L] {k : ℕ} (p : L → ℂ)\n  (c : L → Bool) (W : Bool → Matrix (E × H) (E × H) ℂ),\n  ObservationPermutation.partialTrace (W false) = ObservationPermutation.partialTrace (W true) →\n    (∀ (n : ℕ), 2 ≤ n → n ≤ k → ∀ (F : Bool → ℂ), ∑ l, p l ^ n * F (c l) = ∑ l, p l ^ n * F !c l) →\n      ∀ (π : Equiv.Perm I),\n        Fintype.card I ≤ k →\n          ObservationPermutation.openContraction (ObservationPermutation.labelState p c W) π =\n            ObservationPermutation.openContraction\n              (ObservationPermutation.labelState p (fun l => !c l) W) π"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelStates",
+    "name": "Extensions.ObservationLabelStates.tagged_reversal_openContractions",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {I : Type u_4} [inst : Fintype I] [inst_1 : DecidableEq I]\n  [inst_2 : Fintype H] (R k : ℕ) (W : Bool → Matrix (E × H) (E × H) ℂ),\n  ObservationPermutation.partialTrace (W false) = ObservationPermutation.partialTrace (W true) →\n    ∀ (π : Equiv.Perm I),\n      Fintype.card I ≤ k →\n        ObservationPermutation.openContraction (ObservationLabelStates.taggedPlus R k W) π =\n          ObservationPermutation.openContraction (ObservationLabelStates.taggedMinus R k W) π"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelStates",
+    "name": "Extensions.ObservationLabelStates.tagged_helper_card_ge",
+    "statement": "∀ {H : Type u_2} [inst : Fintype H] [Nonempty H] {R k : ℕ},\n  0 < R → k ≤ Fintype.card (ObservationComparison.Tag R k × H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelStates",
+    "name": "Extensions.ObservationLabelStates.blind_assignments_complex",
+    "statement": "∀ {β : Type} [inst : Fintype β] [inst_1 : DecidableEq β] {k : ℕ} (R : ℕ) (n : β → ℕ),\n  (∀ (i : β), 2 ≤ n i) →\n    (∀ (i : β), n i ≤ k) →\n      ∀ (F : (β → Bool) → ℂ),\n        (∑ a,\n            ↑(∏ i, ObservationComparison.tagProb (a i) ^ n i) *\n              F fun i => ObservationComparison.choice (a i)) =\n          ∑ a,\n            ↑(∏ i, ObservationComparison.tagProb (a i) ^ n i) *\n              F fun i => !ObservationComparison.choice (a i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.labelState_posSemidef",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {L : Type u_3} [Fintype E] [Fintype H] [Fintype L] (p : L → ℝ),\n  (∀ (l : L), 0 ≤ p l) →\n    ∀ (c : L → Bool) (W : Bool → Matrix (E × H) (E × H) ℂ),\n      (∀ (b : Bool), (W b).PosSemidef) →\n        (ObservationPermutation.labelState (fun l => ↑(p l)) c W).PosSemidef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.tagged_common_reduction",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} [inst : Fintype H] {R k : ℕ},\n  1 < R →\n    ∀ (W : Bool → Matrix (E × H) (E × H) ℂ),\n      ObservationPermutation.partialTrace (W false) = ObservationPermutation.partialTrace (W true) →\n        ObservationPermutation.partialTrace (ObservationLabelStates.taggedPlus R k W) =\n            ObservationPermutation.partialTrace (W false) ∧\n          ObservationPermutation.partialTrace (ObservationLabelStates.taggedMinus R k W) =\n            ObservationPermutation.partialTrace (W false)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.labelState_trace",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {L : Type u_3} [inst : Fintype E] [inst_1 : Fintype H]\n  [inst_2 : Fintype L] (p : L → ℂ) (c : L → Bool) (W : Bool → Matrix (E × H) (E × H) ℂ),\n  (ObservationPermutation.labelState p c W).trace = ∑ l, p l * (W (c l)).trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.tagged_density",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} [inst : Fintype E] [inst_1 : Fintype H] {R k : ℕ},\n  1 < R →\n    ∀ (W : Bool → Matrix (E × H) (E × H) ℂ),\n      (∀ (b : Bool), (W b).PosSemidef) →\n        (∀ (b : Bool), (W b).trace = 1) →\n          (ObservationLabelStates.taggedPlus R k W).PosSemidef ∧\n            (ObservationLabelStates.taggedPlus R k W).trace = 1 ∧\n              (ObservationLabelStates.taggedMinus R k W).PosSemidef ∧\n                (ObservationLabelStates.taggedMinus R k W).trace = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.helper_nonempty_of_trace_one",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} [inst : Fintype E] [inst_1 : Fintype H]\n  (W : Matrix (E × H) (E × H) ℂ), W.trace = 1 → Nonempty H"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.tagged_reversal_physical",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} [inst : Fintype E] [inst_1 : Fintype H] {R k : ℕ},\n  1 < R →\n    ∀ (W : Bool → Matrix (E × H) (E × H) ℂ),\n      (∀ (b : Bool), (W b).PosSemidef) →\n        (∀ (b : Bool), (W b).trace = 1) →\n          ObservationPermutation.partialTrace (W false) =\n              ObservationPermutation.partialTrace (W true) →\n            (ObservationLabelStates.taggedPlus R k W).PosSemidef ∧\n              (ObservationLabelStates.taggedPlus R k W).trace = 1 ∧\n                (ObservationLabelStates.taggedMinus R k W).PosSemidef ∧\n                  (ObservationLabelStates.taggedMinus R k W).trace = 1 ∧\n                    ObservationPermutation.partialTrace (ObservationLabelStates.taggedPlus R k W) =\n                        ObservationPermutation.partialTrace\n                          (ObservationLabelStates.taggedMinus R k W) ∧\n                      ∀ m ≤ k,\n                        ∀ (π : Equiv.Perm (Fin m)),\n                          ObservationPermutation.openContraction\n                              (ObservationLabelStates.taggedPlus R k W) π =\n                            ObservationPermutation.openContraction\n                              (ObservationLabelStates.taggedMinus R k W) π"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.labelState_partialTrace",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {L : Type u_3} [inst : Fintype H] [inst_1 : Fintype L] (p : L → ℂ)\n  (c : L → Bool) (W : Bool → Matrix (E × H) (E × H) ℂ) (x y : E),\n  ObservationPermutation.partialTrace (ObservationPermutation.labelState p c W) x y =\n    ∑ l, p l * ObservationPermutation.partialTrace (W (c l)) x y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelDensity",
+    "name": "Extensions.ObservationLabelDensity.tagged_helper_card_ge_of_trace_one",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} [inst : Fintype E] [inst_1 : Fintype H] {R k : ℕ},\n  0 < R →\n    ∀ (W : Matrix (E × H) (E × H) ℂ),\n      W.trace = 1 → k ≤ Fintype.card (ObservationComparison.Tag R k × H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelMoments",
+    "name": "Extensions.ObservationLabelMoments.openContractions_of_signed_moments",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {L : Type u_3} {I : Type u_4} [inst : Fintype I]\n  [inst_1 : DecidableEq I] [inst_2 : Fintype H] [inst_3 : Fintype L] {k : ℕ} (p : L → ℝ)\n  (c : L → Bool) (W : Bool → Matrix (E × H) (E × H) ℂ),\n  ObservationPermutation.partialTrace (W false) = ObservationPermutation.partialTrace (W true) →\n    (∀ (n : ℕ), 2 ≤ n → n ≤ k → ∑ l, (if c l = true then 1 else -1) * p l ^ n = 0) →\n      ∀ (π : Equiv.Perm I),\n        Fintype.card I ≤ k →\n          ObservationPermutation.openContraction\n              (ObservationPermutation.labelState (fun l => ↑(p l)) c W) π =\n            ObservationPermutation.openContraction\n              (ObservationPermutation.labelState (fun l => ↑(p l)) (fun l => !c l) W) π"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationLabelMoments",
+    "name": "Extensions.ObservationLabelMoments.response_of_signed_moment",
+    "statement": "∀ {L : Type u_3} [inst : Fintype L] (p : L → ℝ) (c : L → Bool) (n : ℕ),\n  ∑ l, (if c l = true then 1 else -1) * p l ^ n = 0 →\n    ∀ (F : Bool → ℂ), ∑ l, ↑(p l) ^ n * F (c l) = ∑ l, ↑(p l) ^ n * F !c l"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.tensorPower_diagonal",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (a : H → ℂ),\n  ObservationTensorInvariant.tensorPower (Matrix.diagonal a) = Matrix.diagonal fun x => ∏ i, a (x i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.copyPerm_commute_tensorPower",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] (π : Equiv.Perm I)\n  (A : Matrix H H ℂ),\n  Commute (ObservationTensorInvariant.copyPerm π) (ObservationTensorInvariant.tensorPower A)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.tensorPower_phaseMatrix",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (a : H) (ζ : ℂ),\n  ObservationTensorInvariant.tensorPower (ObservationTensorInvariant.phaseMatrix a ζ) =\n    Matrix.diagonal fun x => ζ ^ ObservationTensorInvariant.occupation x a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.prod_eq_prod_occupation",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] (a : H → ℂ) (x : I → H),\n  ∏ i, a (x i) = ∏ h, a h ^ ObservationTensorInvariant.occupation x h"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.copyPerm_mul",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] (π : Equiv.Perm I)\n  (A : Matrix (I → H) (I → H) ℂ) (x y : I → H),\n  (ObservationTensorInvariant.copyPerm π * A) x y = A (fun i => x ((Equiv.symm π) i)) y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.occupation_le",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (x : I → H) (a : H),\n  ObservationTensorInvariant.occupation x a ≤ Fintype.card I"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.occupation_pos_iff",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (x : I → H) (a : H),\n  0 < ObservationTensorInvariant.occupation x a ↔ ∃ i, x i = a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.tensorPower_one",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I], ObservationTensorInvariant.tensorPower 1 = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.conjTranspose_mem_span_copyPerm",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I],\n  ∀ T ∈ Submodule.span ℂ (Set.range ObservationTensorInvariant.copyPerm),\n    T.conjTranspose ∈ Submodule.span ℂ (Set.range ObservationTensorInvariant.copyPerm)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.mul_columnMap",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H]\n  (T : Matrix (I → H) (I → H) ℂ) (b : I ↪ H) (y z : I → H),\n  (T * ObservationTensorInvariant.tensorPower (ObservationTensorInvariant.columnMap b y)) z ⇑b =\n    T z y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.mem_span_copyPerm_of_commute_all",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] (b : I ↪ H)\n  (T : Matrix (I → H) (I → H) ℂ),\n  (∀ (A : Matrix H H ℂ), Commute T (ObservationTensorInvariant.tensorPower A)) →\n    T ∈ Submodule.span ℂ (Set.range ObservationTensorInvariant.copyPerm)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.occupation_eq_of_commute_phases",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H]\n  (T : Matrix (I → H) (I → H) ℂ) (ζ : ℂ),\n  IsPrimitiveRoot ζ (Fintype.card I + 1) →\n    (∀ (a : H),\n        Commute T\n          (ObservationTensorInvariant.tensorPower (ObservationTensorInvariant.phaseMatrix a ζ))) →\n      ∀ {x y : I → H},\n        T x y ≠ 0 →\n          ∀ (a : H),\n            ObservationTensorInvariant.occupation x a = ObservationTensorInvariant.occupation y a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.tensorPower_mul",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] (A B : Matrix H H ℂ),\n  ObservationTensorInvariant.tensorPower (A * B) =\n    ObservationTensorInvariant.tensorPower A * ObservationTensorInvariant.tensorPower B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.copyPerm_conjTranspose",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (π : Equiv.Perm I),\n  (ObservationTensorInvariant.copyPerm π).conjTranspose =\n    ObservationTensorInvariant.copyPerm (Equiv.symm π)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.mem_span_copyPerm_of_commute_unitary",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] (b : I ↪ H)\n  (T : Matrix (I → H) (I → H) ℂ),\n  (∀ (U : ↥(Matrix.unitaryGroup H ℂ)), Commute T (ObservationTensorInvariant.tensorPower ↑U)) →\n    T ∈ Submodule.span ℂ (Set.range ObservationTensorInvariant.copyPerm)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.commute_hermitian_of_commute_unitary",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H]\n  (T : Matrix (I → H) (I → H) ℂ),\n  (∀ (U : ↥(Matrix.unitaryGroup H ℂ)), Commute T (ObservationTensorInvariant.tensorPower ↑U)) →\n    ∀ (A : Matrix H H ℂ), A.IsHermitian → Commute T (ObservationTensorInvariant.tensorPower A)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.trace_mul_eq_zero_of_mem_span_copyPerm",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H]\n  (T : Matrix (I → H) (I → H) ℂ),\n  (∀ (π : Equiv.Perm I), (ObservationTensorInvariant.copyPerm π * T).trace = 0) →\n    ∀ S ∈ Submodule.span ℂ (Set.range ObservationTensorInvariant.copyPerm), (S * T).trace = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.mul_copyPerm",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] (π : Equiv.Perm I)\n  (A : Matrix (I → H) (I → H) ℂ) (x y : I → H),\n  (A * ObservationTensorInvariant.copyPerm π) x y = A x fun i => y (π i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.commute_unitary_iff_mem_span_copyPerm",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H],\n  Fintype.card I ≤ Fintype.card H →\n    ∀ (T : Matrix (I → H) (I → H) ℂ),\n      (∀ (U : ↥(Matrix.unitaryGroup H ℂ)), Commute T (ObservationTensorInvariant.tensorPower ↑U)) ↔\n        T ∈ Submodule.span ℂ (Set.range ObservationTensorInvariant.copyPerm)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.tensorPower_columnMap",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (b : I ↪ H) (y z : I → H),\n  ObservationTensorInvariant.tensorPower (ObservationTensorInvariant.columnMap b y) z ⇑b =\n    if z = y then 1 else 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.phaseMatrix_mem_unitary",
+    "statement": "∀ {H : Type u_2} [inst : Fintype H] (a : H) (ζ : ℂ),\n  ‖ζ‖ = 1 → ObservationTensorInvariant.phaseMatrix a ζ ∈ Matrix.unitaryGroup H ℂ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.commute_diagonal_of_commute_unitary",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H]\n  (T : Matrix (I → H) (I → H) ℂ),\n  (∀ (U : ↥(Matrix.unitaryGroup H ℂ)), Commute T (ObservationTensorInvariant.tensorPower ↑U)) →\n    ∀ (a : H → ℂ), Commute T (ObservationTensorInvariant.tensorPower (Matrix.diagonal a))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.commute_of_mem_span_copyPerm",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H],\n  ∀ T ∈ Submodule.span ℂ (Set.range ObservationTensorInvariant.copyPerm),\n    ∀ (A : Matrix H H ℂ), Commute T (ObservationTensorInvariant.tensorPower A)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.occupation_injective",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (b : I ↪ H) (i : I),\n  ObservationTensorInvariant.occupation (⇑b) (b i) = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.exists_perm_of_occupation",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (b : I ↪ H) (x : I → H),\n  (∀ (a : H),\n      ObservationTensorInvariant.occupation x a = ObservationTensorInvariant.occupation (⇑b) a) →\n    ∃ π, x = fun i => b (π i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.eq_zero_of_commute_unitary_of_perm_trace_zero",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H],\n  Fintype.card I ≤ Fintype.card H →\n    ∀ (T : Matrix (I → H) (I → H) ℂ),\n      (∀ (U : ↥(Matrix.unitaryGroup H ℂ)), Commute T (ObservationTensorInvariant.tensorPower ↑U)) →\n        (∀ (π : Equiv.Perm I), (ObservationTensorInvariant.copyPerm π * T).trace = 0) → T = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.columnMap_apply",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] (b : I ↪ H) (y : I → H) (a : H) (i : I),\n  ObservationTensorInvariant.columnMap b y a (b i) = if y i = a then 1 else 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.commute_complex_pencil_of_real",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H]\n  (T : Matrix (I → H) (I → H) ℂ) (A B : Matrix H H ℂ),\n  (∀ (t : ℝ), Commute T (ObservationTensorInvariant.tensorPower (A + ↑t • B))) →\n    ∀ (z : ℂ), Commute T (ObservationTensorInvariant.tensorPower (A + z • B))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorInvariant",
+    "name": "Extensions.ObservationTensorInvariant.commute_all_of_commute_unitary",
+    "statement": "∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H]\n  (T : Matrix (I → H) (I → H) ℂ),\n  (∀ (U : ↥(Matrix.unitaryGroup H ℂ)), Commute T (ObservationTensorInvariant.tensorPower ↑U)) →\n    ∀ (A : Matrix H H ℂ), Commute T (ObservationTensorInvariant.tensorPower A)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.matrixBlock_helper_conj",
+    "statement": "∀ {E : Type u_2} {H : Type u_3} [inst : Fintype E] [inst_1 : Fintype H] (U : Matrix H H ℂ)\n  (X : Matrix (E × H) (E × H) ℂ) (x y : E),\n  ObservationTensorBlocks.matrixBlock\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 U * X *\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 U).conjTranspose)\n      x y =\n    U * ObservationTensorBlocks.matrixBlock X x y * U.conjTranspose"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.matrix_eq_of_blocks_eq",
+    "statement": "∀ {E : Type u_2} {H : Type u_3} (X Y : Matrix (E × H) (E × H) ℂ),\n  (∀ (x y : E),\n      ObservationTensorBlocks.matrixBlock X x y = ObservationTensorBlocks.matrixBlock Y x y) →\n    X = Y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.matrixBlock_jointCopyMatrix",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] (W : Matrix (E × H) (E × H) ℂ)\n  (x y : I → E),\n  ObservationTensorBlocks.matrixBlock (ObservationTensorBlocks.jointCopyMatrix W) x y =\n    ObservationTensorBlocks.copyBlock W x y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.tensorPower_conjTranspose",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] (A : Matrix H H ℂ),\n  (ObservationTensorInvariant.tensorPower A).conjTranspose =\n    ObservationTensorInvariant.tensorPower A.conjTranspose"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.tensorUnitary_val",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (U : ↥(Matrix.unitaryGroup H ℂ)),\n  ↑(ObservationTensorBlocks.tensorUnitary U) = ObservationTensorInvariant.tensorPower ↑U"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.trace_copyPerm_copyBlock",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (W : Matrix (E × H) (E × H) ℂ) (π : Equiv.Perm I) (x y : I → E),\n  (ObservationTensorInvariant.copyPerm π * ObservationTensorBlocks.copyBlock W x y).trace =\n    ObservationPermutation.openContraction W π x y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.matrixBlock_helper_mul",
+    "statement": "∀ {E : Type u_2} {H : Type u_3} [inst : Fintype E] [inst_1 : Fintype H] (A B : Matrix H H ℂ)\n  (X : Matrix (E × H) (E × H) ℂ) (x y : E),\n  ObservationTensorBlocks.matrixBlock\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 A * X *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 B)\n      x y =\n    A * ObservationTensorBlocks.matrixBlock X x y * B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorBlocks",
+    "name": "Extensions.ObservationTensorBlocks.jointCopyMatrix_eq_reindex",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] (W : Matrix (E × H) (E × H) ℂ),\n  ObservationTensorBlocks.jointCopyMatrix W =\n    (Matrix.reindex ObservationTensorBlocks.regroupCopies ObservationTensorBlocks.regroupCopies)\n      (ObservationTensorInvariant.tensorPower W)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.integrable_of_continuous",
+    "statement": "∀ {H : Type u_1} [inst : Fintype H] {V : Type u_2} [inst_1 : NormedAddCommGroup V]\n  {f : ↥(Matrix.unitaryGroup H ℂ) → V},\n  Continuous f → MeasureTheory.Integrable f (ObservationUnitaryHaar.unitaryHaar H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.map_mul_left",
+    "statement": "∀ {H : Type u_1} [inst : Fintype H] (U : ↥(Matrix.unitaryGroup H ℂ)),\n  MeasureTheory.Measure.map (fun V => U * V) (ObservationUnitaryHaar.unitaryHaar H) =\n    ObservationUnitaryHaar.unitaryHaar H"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.continuous_entry",
+    "statement": "∀ {H : Type u_1} [inst : Fintype H] (i j : H), Continuous fun U => ↑U i j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.instCompactSpaceUnitaryGroup",
+    "statement": "∀ (H : Type u_1) [inst : Fintype H], CompactSpace ↥(Matrix.unitaryGroup H ℂ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.instIsProbabilityMeasureUnitaryHaar",
+    "statement": "∀ (H : Type u_1) [inst : Fintype H],\n  MeasureTheory.IsProbabilityMeasure (ObservationUnitaryHaar.unitaryHaar H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.instIsMulLeftInvariantUnitaryHaar",
+    "statement": "∀ (H : Type u_1) [inst : Fintype H], (ObservationUnitaryHaar.unitaryHaar H).IsMulLeftInvariant"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.unitaryHaar_univ",
+    "statement": "∀ (H : Type u_1) [inst : Fintype H], (ObservationUnitaryHaar.unitaryHaar H) Set.univ = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.instIsHaarMeasureUnitaryHaar",
+    "statement": "∀ (H : Type u_1) [inst : Fintype H], (ObservationUnitaryHaar.unitaryHaar H).IsHaarMeasure"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.instBorelSpaceUnitaryGroup",
+    "statement": "∀ (H : Type u_1) [inst : Fintype H], BorelSpace ↥(Matrix.unitaryGroup H ℂ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.continuous_matrix",
+    "statement": "∀ {H : Type u_1} [inst : Fintype H], Continuous fun U => ↑U"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.integral_mul_left",
+    "statement": "∀ {H : Type u_1} [inst : Fintype H] {V : Type u_2} [inst_1 : NormedAddCommGroup V]\n  [inst_2 : NormedSpace ℝ V] (f : ↥(Matrix.unitaryGroup H ℂ) → V) (U : ↥(Matrix.unitaryGroup H ℂ)),\n  ∫ (W : ↥(Matrix.unitaryGroup H ℂ)), f (U * W) ∂ObservationUnitaryHaar.unitaryHaar H =\n    ∫ (W : ↥(Matrix.unitaryGroup H ℂ)), f W ∂ObservationUnitaryHaar.unitaryHaar H"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationUnitaryHaar",
+    "name": "Extensions.ObservationUnitaryHaar.isCompact_unitaryGroup",
+    "statement": "∀ (H : Type u_1) [inst : Fintype H], IsCompact ↑(Matrix.unitaryGroup H ℂ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.matrixBlock_jointTwirl",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype E]\n  [inst_2 : Fintype H] (W : Matrix (E × H) (E × H) ℂ) (x y : I → E),\n  ObservationTensorBlocks.matrixBlock (ObservationTensorHaar.jointTwirl W) x y =\n    ObservationTensorHaar.average (ObservationTensorBlocks.copyBlock W x y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.continuous_conjugate",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (X : Matrix (I → H) (I → H) ℂ), Continuous fun U => ObservationTensorHaar.conjugate U X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.trace_copyPerm_average",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H] (π : Equiv.Perm I)\n  (X : Matrix (I → H) (I → H) ℂ),\n  (ObservationTensorInvariant.copyPerm π * ObservationTensorHaar.average X).trace =\n    (ObservationTensorInvariant.copyPerm π * X).trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.integrable_jointConjugate",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype E]\n  [inst_2 : Fintype H] (W : Matrix (E × H) (E × H) ℂ),\n  MeasureTheory.Integrable (fun U => ObservationTensorHaar.jointConjugate U W)\n    (ObservationUnitaryHaar.unitaryHaar H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.average_commute",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (X : Matrix (I → H) (I → H) ℂ) (U : ↥(Matrix.unitaryGroup H ℂ)),\n  Commute (ObservationTensorHaar.average X) (ObservationTensorInvariant.tensorPower ↑U)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.continuous_collective",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H],\n  Continuous fun U => ObservationTensorInvariant.tensorPower ↑U"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.average_invariant",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (V : ↥(Matrix.unitaryGroup H ℂ)) (X : Matrix (I → H) (I → H) ℂ),\n  ObservationTensorHaar.conjugate V (ObservationTensorHaar.average X) =\n    ObservationTensorHaar.average X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.conjugate_mul",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (V U : ↥(Matrix.unitaryGroup H ℂ)) (X : Matrix (I → H) (I → H) ℂ),\n  ObservationTensorHaar.conjugate (V * U) X =\n    ObservationTensorHaar.conjugate V (ObservationTensorHaar.conjugate U X)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.jointTwirl_eq_of_openContractions",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype E]\n  [inst_2 : Fintype H] (W0 W1 : Matrix (E × H) (E × H) ℂ),\n  Fintype.card I ≤ Fintype.card H →\n    (∀ (π : Equiv.Perm I),\n        ObservationPermutation.openContraction W0 π = ObservationPermutation.openContraction W1 π) →\n      ObservationTensorHaar.jointTwirl W0 = ObservationTensorHaar.jointTwirl W1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.trace_copyPerm_conjugate",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H] (π : Equiv.Perm I)\n  (U : ↥(Matrix.unitaryGroup H ℂ)) (X : Matrix (I → H) (I → H) ℂ),\n  (ObservationTensorInvariant.copyPerm π * ObservationTensorHaar.conjugate U X).trace =\n    (ObservationTensorInvariant.copyPerm π * X).trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.integrable_conjugate",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (X : Matrix (I → H) (I → H) ℂ),\n  MeasureTheory.Integrable (fun U => ObservationTensorHaar.conjugate U X)\n    (ObservationUnitaryHaar.unitaryHaar H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.continuous_jointConjugate",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype E]\n  [inst_2 : Fintype H] (W : Matrix (E × H) (E × H) ℂ),\n  Continuous fun U => ObservationTensorHaar.jointConjugate U W"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.average_eq_of_permTraces",
+    "statement": "∀ {I : Type u_1} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype H]\n  (X Y : Matrix (I → H) (I → H) ℂ),\n  Fintype.card I ≤ Fintype.card H →\n    (∀ (π : Equiv.Perm I),\n        (ObservationTensorInvariant.copyPerm π * X).trace =\n          (ObservationTensorInvariant.copyPerm π * Y).trace) →\n      ObservationTensorHaar.average X = ObservationTensorHaar.average Y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationTensorHaar",
+    "name": "Extensions.ObservationTensorHaar.matrixBlock_jointConjugate",
+    "statement": "∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : Fintype E]\n  [inst_2 : Fintype H] (U : ↥(Matrix.unitaryGroup H ℂ)) (W : Matrix (E × H) (E × H) ℂ)\n  (x y : I → E),\n  ObservationTensorBlocks.matrixBlock (ObservationTensorHaar.jointConjugate U W) x y =\n    ObservationTensorHaar.conjugate U (ObservationTensorBlocks.copyBlock W x y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationFourLabBlindness",
+    "name": "Extensions.ObservationFourLabBlindness.jointTwirl_labelled_eq_of_signed_moments",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} {L : Type u_3} {I : Type u_4} [inst : Fintype I]\n  [inst_1 : Fintype E] [inst_2 : Fintype H] [inst_3 : Fintype L] {k : ℕ} (p : L → ℝ) (c : L → Bool)\n  (W : Bool → Matrix (E × H) (E × H) ℂ),\n  ObservationPermutation.partialTrace (W false) = ObservationPermutation.partialTrace (W true) →\n    (∀ (n : ℕ), 2 ≤ n → n ≤ k → ∑ l, (if c l = true then 1 else -1) * p l ^ n = 0) →\n      Fintype.card I ≤ k →\n        Fintype.card I ≤ Fintype.card (L × H) →\n          ObservationTensorHaar.jointTwirl\n              (ObservationPermutation.labelState (fun l => ↑(p l)) c W) =\n            ObservationTensorHaar.jointTwirl\n              (ObservationPermutation.labelState (fun l => ↑(p l)) (fun l => !c l) W)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.ObservationFourLabBlindness",
+    "name": "Extensions.ObservationFourLabBlindness.tagged_haar_blindness",
+    "statement": "∀ {E : Type u_1} {H : Type u_2} [inst : Fintype E] [inst_1 : Fintype H] {R k : ℕ},\n  1 < R →\n    ∀ (W : Bool → Matrix (E × H) (E × H) ℂ),\n      (∀ (b : Bool), (W b).PosSemidef) →\n        (∀ (b : Bool), (W b).trace = 1) →\n          ObservationPermutation.partialTrace (W false) =\n              ObservationPermutation.partialTrace (W true) →\n            (ObservationLabelStates.taggedPlus R k W).PosSemidef ∧\n              (ObservationLabelStates.taggedPlus R k W).trace = 1 ∧\n                (ObservationLabelStates.taggedMinus R k W).PosSemidef ∧\n                  (ObservationLabelStates.taggedMinus R k W).trace = 1 ∧\n                    ObservationPermutation.partialTrace (ObservationLabelStates.taggedPlus R k W) =\n                        ObservationPermutation.partialTrace\n                          (ObservationLabelStates.taggedMinus R k W) ∧\n                      ∀ m ≤ k,\n                        ObservationTensorHaar.jointTwirl (ObservationLabelStates.taggedPlus R k W) =\n                          ObservationTensorHaar.jointTwirl\n                            (ObservationLabelStates.taggedMinus R k W)"
+  }
+]
