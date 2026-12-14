@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-14T22:30:12Z",
+  "base_commit": "2ccf5198eadbabfc7d170d11504700508098895c",
+  "status": "passed",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "dashboard",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Dashboards match the current registry and plan.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/coordination.py",
+        "check",
+        "--base",
+        "2ccf5198eadbabfc7d170d11504700508098895c",
+        "--branch",
+        "release/2026-12-14-bell-converse-evidence"
+      ],
+      "exit_code": 0,
+      "output": "Coordination checks passed: 16 papers, 33 proof targets, 37 task records.\nThis gate does not replace kernel replay, semantic proof review, or server-side branch protection.\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "2ccf5198eadbabfc7d170d11504700508098895c"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "unit_tests": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests": 154,
+    "log": "archive-unit-tests.txt",
+    "sha256": "857361edebe9fa56396918942e9c0f599f055d8e960c756f59aafaa2ce70f52c"
+  },
+  "analytic_note_and_review_hashes_match_provenance": true,
+  "scope": "Local evidence/archive validation. Hosted proof checks apply to the separately fixed PR31 publication head; no proof/manuscript/PDF source is changed by this archive.",
+  "independent_review_sha256": "65823a93c6f5d7e92fa141237485b6a0b5925c9048f4797afbbd2a2107704efd",
+  "raw_job_log_whitespace_preserved_inside_gzip": true
+}
