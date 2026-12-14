@@ -543,6 +543,216 @@ def flat_corrections(k):
     bound = -((-ceiling.numerator*10**6)//ceiling.denominator)
     print(f"Ceiling at most {bound}/1000000 before adding an optional sign-fixing block.")
 
+def time_chain(d, num, den):
+    """Integer transition weights, with each row sum 2*den.
+
+    Each entry records its charged column. Holds at the two outside
+    vertices are uncharged. Colors are determined by layer parity.
+    """
+    return layered_chain(d, {d//2:num}, {d//2}, den)
+
+
+def layered_chain(d,straight,biased,den):
+    check(d>=3 and d%2==1 and den>0 and biased <= set(straight))
+    check(all(1<=i<=d-2 and 0<=num<=den for i,num in straight.items()))
+    vertices=[(i,u) for i in range(d+1) for u in range(1 if i in (0,d) else 2)]
+    out={}
+    for x in vertices:
+        i,u=x
+        for sign in (-1,1):
+            j=i+sign
+            col=min(i,j)
+            if col in straight:
+                stay = den-straight[col] if (i%2 and col in biased) else straight[col]
+                for v in (0,1):
+                    out[x,(j,v)]=(stay if v==u else den-stay,col)
+            elif (j,u) in vertices:
+                out[x,(j,u)]=(den,col)
+            else:
+                out[x,x]=(den,col if 0<=col<d else None)
+    return vertices,out
+
+
+def rectangle_capacity(vertices,table,den):
+    """Dual min over all overloaded rectangles, minimizing columns by sorting."""
+    A=[x for x in vertices if x[0]%2==0]
+    B=[x for x in vertices if x[0]%2]
+    d=len(A)
+    costs=[]
+    for mask in range(1,1<<d):
+        j=mask.bit_count()
+        sums=sorted(sum(table.get((a,b),(0,None))[0] for i,a in enumerate(A)
+                        if (mask>>i)&1) for b in B)
+        total=sum(sums[:d-j])
+        for z,add in enumerate(sums[d-j:],1):
+            total+=add
+            costs.append(Q(total,den*z))
+    return min(costs)
+
+
+def time_law(d,u,limit,n):
+    """Complete anonymous law on independent short records for p=u/4."""
+    vs,edges=time_chain(d,u,4)
+    partial=[((x,),1) for x in vs]
+    for _ in range(limit):
+        partial=[(p+(y,),w*t) for p,w in partial
+                 for (x,y),(t,_) in edges.items() if p[-1]==x and t]
+    out=Counter()
+    for trial in product(partial,repeat=n):
+        paths=[row[0] for row in trial]
+        colors=tuple(tuple(v[0]%2 for v in path) for path in paths)
+        out[colors,pattern(paths)]+=prod(x[1] for x in trial)
+    check(sum(out.values())==(2*d*8**limit)**n)
+    return out
+
+
+def verify_time():
+    seams=potential=0
+    curves=0
+    for d in range(3,36,2):
+        r=d//2
+        for num,den in ((1,2),(4,7),(3,4),(1,1)):
+            vs,k=time_chain(d,num,den)
+            _,rev=time_chain(d,den-num,den)
+            check(k=={(y,x): v for (x,y),v in rev.items()})
+            check(all(sum(z for (x,y),(z,_) in k.items() if x==v)==2*den for v in vs))
+            # Symbolic entropy: sum the coefficients of log(p/q).
+            if 2*num>den and num<den:
+                coeff=sum(z if z==num else -z for (x,y),(z,c) in k.items() if c==r)
+                check(Q(coeff,4*d*den)==Q(2*num-den,d*den))
+            if d<=11:
+                for ker,expect in ((k,num),(rev,den-num)):
+                    check(rectangle_capacity(vs,ker,den)==Q(expect,den))
+                    curves+=1
+            for cut in range(d):
+                def reflect(x):
+                    i,a=x
+                    return i,a^int(min(r,cut)<i<=max(r,cut))
+                mapped={(reflect(x),reflect(y)):(z,c) for (x,y),(z,c) in k.items() if c!=cut}
+                check(mapped=={(x,y):(z,c) for (x,y),(z,c) in rev.items() if c!=cut})
+                seams+=1
+            def joined(kernel):
+                mass={x:int(x[0]%2==0) for x in vs}
+                for _ in range(d):
+                    after=Counter()
+                    for (x,y),(z,c) in kernel.items():
+                        if x!=y:
+                            after[y]+=z*mass[x]
+                    mass=after
+                return sum(mass.values())
+            check(joined(k)-joined(rev)==(-1)**r*(2*num-den)*den**(d-1))
+            for b in range(1,r):
+                # 2b times the potential in the note, before dividing rows.
+                def f(v):
+                    x=min(b,max(r-v[0],v[0]-r-1,0))
+                    return 2*b*x-x*x
+                for v in vs:
+                    drift=sum(w*(f(y)-f(x)) for (x,y),(w,c) in k.items() if x==v)
+                    check(drift>=(b*den if v[0] in (r,r+1) else -2*den))
+                    potential+=1
+    laws=0
+    for d,L,n in [(3,1,2),(3,1,3),(3,2,1),(3,2,2),(3,3,1),
+                  (5,1,3),(5,2,2),(5,3,2),(5,4,1),(5,5,1),(7,6,1),(7,7,1)]:
+        check((time_law(d,3,L,n)==time_law(d,1,L,n))==(n*L<d),d,L,n)
+        laws+=1
+    print(f"Arrow: {seams} weighted switches, {curves} rectangle tests,",
+          f"{potential} drift tests and {laws} exact anonymous laws.")
+
+
+def multi_verify():
+    """Compare every claimed formula to direct matrix or matching calculations."""
+    from itertools import combinations as choose
+    cases=0
+    switches=0
+
+    def permanent(vertices,edges,den):
+        rows=[x for x in vertices if x[0]%2==0]
+        cols=[y for y in vertices if y[0]%2]
+        dp={0:1}
+        for v in rows:
+            nxt=Counter()
+            for mask,total in dp.items():
+                for j,u in enumerate(cols):
+                    cost=edges.get((v,u),(0,None))[0]
+                    if cost and not (mask>>j)&1:
+                        nxt[mask | (1<<j)]+=cost*total
+            dp=nxt
+        return Q(sum(dp.values()),den**len(rows))
+
+    def power(vertices,edges,den,d):
+        mass={x:int(not x[0]%2) for x in vertices}
+        for _ in range(d):
+            nxt=Counter()
+            for (x,y),(w,c) in edges.items():
+                if x!=y:
+                    nxt[y]+=w*mass[x]
+            mass=nxt
+        return Q(sum(mass.values()),den**d)
+
+    def verify_case(d,vals,active):
+        nonlocal cases,switches
+        den=8
+        vs,f=layered_chain(d,dict(enumerate(vals,1)),active,den)
+        rev={(y,x):v for (x,y),v in f.items()}
+        for z in (f,rev):
+            check(all(sum(w for (x,y),(w,c) in z.items() if x==v)==2*den for v in vs))
+        u=[Q(2*x-den,den) for x in vals]
+        odd=len(active)%2
+        C=sum((1-t)/2 for t in u)
+        T=prod(u)
+        check(rectangle_capacity(vs,f,den)==min(1,C+min(u)))
+        check(rectangle_capacity(vs,rev,den)==min(1,C+(0 if odd else min(u))))
+        check(permanent(vs,f,den)==(1+T)/2)
+        check(permanent(vs,rev,den)==(1+(-1)**odd*T)/2)
+        check(abs(power(vs,f,den,d)-power(vs,rev,den,d))==odd*T)
+        for omit in (range(d) if odd else [None]):
+            toggle=active ^ ({omit} if odd else set())
+            def reflect(v):
+                layer,track=v
+                return layer,track^(sum(col<layer for col in toggle)%2)
+            transformed={(reflect(x),reflect(y)):(w,c) for (x,y),(w,c) in f.items() if c!=omit}
+            other={e:v for e,v in rev.items() if v[1]!=omit}
+            check(transformed==other,d,active,omit)
+            switches+=1
+        cases+=1
+
+    for d in (3,5,7):
+        family=list(product((5,7),repeat=d-2)) if d<7 else [(5,6,7,5,7),(8,)*5,(6,)*5]
+        for vals in family:
+            for n in range(d-1):
+                for cols in choose(range(1,d-1),n):
+                    verify_case(d,vals,set(cols))
+        for v in (4,5,6,7,8):
+            verify_case(d,(v,)*(d-2),set(range(1,d-1)))
+    print("Multiple crossings:",cases,"weighted models and",switches,"parity switches.")
+
+    # Explicit Bayesian parity posterior, evaluated by enumerating the
+    # entire direction/track prior as well as by local likelihood factors.
+    # A layer-known reader observes a start followed by two transitions.
+    d=5
+    inner=range(1,d-1)
+    paths={}
+    for signs in product((-1,1),repeat=d-2):
+        vs,t=layered_chain(d,{j:4+2*signs[j-1] for j in inner},set(inner),8)
+        for (x,y),(u,i) in t.items():
+            for (z,w),(v,j) in t.items():
+                if y==z:
+                    paths.setdefault((x,y,w),{})[signs]=u*v
+    probes=0
+    for p,r in product(paths,repeat=2):
+        weights=[(prod(key),val*paths[r][key]) for key,val in paths[p].items()]
+        est=Q(sum(sign*val for sign,val in weights), sum(val for sign,val in weights))
+        hits=Counter()
+        for word in (p,r):
+            for x,y in zip(word,word[1:]):
+                j=min(x[0],y[0])
+                if x[0]!=y[0] and j in inner:
+                    hits[j]+=1 if (x[1]==y[1])==(x[0]%2==0) else -1
+        separate=prod((Q(3)**hits[j]-1)/(Q(3)**hits[j]+1) for j in inner)
+        check(est==separate,p,r)
+        probes+=1
+    print("Paired anonymous-sign posteriors:",probes)
+
 def records(d,side,limit):
     """Vertices are (layer, track). Both outer layers use the dummy track 0."""
     edges = [((0,0),(1,0)), ((d-1,side),(d,0))]
@@ -761,6 +971,8 @@ def main():
     direct_eight()
     small_terminal_pair()
     verify_small()
+    verify_time()
+    multi_verify()
     verify_paths()
     regular_matrix_three()
     spectral_checks()

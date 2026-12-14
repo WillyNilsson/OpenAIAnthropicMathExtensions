@@ -1,6 +1,14 @@
 # What can observers infer about Bell extraction?
 
-**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and exact tests. Lean checks the normalized matrix-rank bound and specific steps on measurement disturbance separately. Its novelty and the full proof await independent review.
+**Working research record.** [Read the proof](observation.pdf) or inspect the [TeX source](observation.tex). The main theorem has a written argument and exact tests. Lean checks specific steps on matrix rank, measurement disturbance and parity. Its novelty and the full proof await independent review.
+
+## A link to the arrow of time
+
+Section 13 gives a concrete link and a counterexample. In a stationary two-track walk, a single biased crossing determines the per-step entropy production, the difference between the two known-source Bell success probabilities, and the first observation that can distinguish the forward direction. The quantum source is a specified encoding of one-step transition weights. Reading a classical trajectory does not supply entanglement.
+
+With several biased crossings the conclusion changes. Two processes can have the same stationary law, the same entropy production, identical forward operating tables and the same cut spectra in both directions. In one, an observer who lacks the vertex names can recover the direction. In the other, no number of observations under that restriction ever works. The deciding feature in this model is the parity of the track changes.
+
+A further comparison holds when the **first** signal also occurs at exactly the same order. At one step per observation, two chains with equal entropy production require orders $d\log d$ and $d^2\log d$ records for a reliable decision. The gap in Bell success stays positive for the first family and vanishes in the second.
 
 ## The claim to test
 
@@ -44,9 +52,9 @@ The work extends the questions in [graph entropy](../../notes/graph.tex) and [se
 
 ## A link to matrix substitutions
 
-Section 10 takes up a question suggested by [OpenAI's matrix substitution list](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026/build/sections/rank.tex). How much of that rank must appear when substituting ordinary integers? The proposed bound uses a list depending only on the number of generators and holds for arbitrary rectangular sizes. It is unconditional. Any use of the separate OpenAI algorithm to supply an exact noncommutative rank depends on its own hypotheses. The comparison with [earlier work on rank approximation](https://eccc.weizmann.ac.il/report/2026/185/) matters because a constant-factor witness from a short list was already known.
+Section 10 takes up a question suggested by [OpenAI's matrix substitution list](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026/build/sections/rank.tex). How much of that rank must appear when substituting ordinary integers? The proposed bound uses a list of $O(m^4)$ tuples with entries of size $O(\sqrt m)$, depending only on the number of generators $m$, and holds for arbitrary rectangular sizes. It is unconditional. Any use of the separate OpenAI algorithm to supply an exact noncommutative rank depends on its own hypotheses. The comparison with [earlier work on rank approximation](https://eccc.weizmann.ac.il/report/2026/185/) matters because a constant-factor witness from a short list was already known.
 
-[The generator](rank_list.py) tests the moment identities and a three-generator example where 11,704 scalar probes reach rank two and a two-dimensional matrix substitution reaches normalized rank three. Substituting integers in the whole scalar pencil cannot give rank three in this example. The example is classical. Our question concerns the uniform quantitative guarantee and the worst-case approach to rank ratio two. The list grows quickly, so inspect its count before streaming larger cases.
+[The generator](rank_list.py) tests the moment identities and a three-generator example where 2,488 scalar probes reach rank two and a two-dimensional matrix substitution reaches normalized rank three. Substituting integers in the whole scalar pencil cannot give rank three in this example. The example is classical. Our question concerns the uniform quantitative guarantee and the worst-case approach to rank ratio two. The list grows quickly, so inspect its count before streaming larger cases.
 
 ```sh
 python3 -I -S -B rank_list.py --check
@@ -81,10 +89,12 @@ The proof uses the actual Hermitian spectrum and a finite fourth-moment calculat
 
 [ObservationSequence.lean](Extensions/ObservationSequence.lean) treats an arbitrary list of binary measurements by orthogonal projections on complex matrices. The results include an exact sum over ordered outcomes, a reread-error bound, and the commutator estimate for a product of two partial isometries. These are parts of the proof of the dimension inequality. The random matrix argument and entropy encoding remain written proofs.
 
+[ObservationParity.lean](Extensions/ObservationParity.lean) treats the finite sums over signs, the formula for the posterior bias, the even-route weight, and the exact minimum over singleton cuts. The graph correspondence, trajectory estimates and quantum protocol remain written arguments.
+
 The [separate check](../../.github/workflows/observation-thresholds.yml) uses the repository's locked toolchain. From the repository root with its mathlib cache available, run
 
 ```sh
 lake env bash research/observation-thresholds/lean.sh
 ```
 
-This compiles with warnings treated as errors, checks the eight named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.
+This compiles with warnings treated as errors, checks the twenty named axiom reports and runs fresh kernel replay. These modules stay isolated from the registered release audit.

@@ -102,8 +102,13 @@ ratio of noncommutative rank to scalar rank at noncommutative rank
 at most $d$ is $2-\Theta(1/\log d)$. A separate generator bound is
 sharp for every odd number of generators. We give an eight-level
 example whose first distinguishing test takes four copies. For the
-three-laboratory model with flat marginals, any fixed testing advantage
-costs at least linearly many copies in the terminal dimension.
+three-laboratory model with maximally mixed one-party marginals, any
+fixed testing advantage costs at least linearly many copies in the terminal
+dimension. In a separate stationary process we relate the probability
+of Bell extraction to entropy production and determine the sample cost
+of recognizing the direction of time from anonymously labeled paths. At equal entropy
+production and identical cut spectra we exhibit a finite detection
+threshold in one process and complete invisibility in the other.
 \end{abstract}
 
 \section{The operational question}
@@ -175,7 +180,8 @@ on helper size, including a failure of a proposed small-value bound.
 For the terminal dimension argument start at Section~\ref{loggap}.
 Section~\ref{algebra} gives the matrix-space consequences.
 Sections~\ref{stat} and~\ref{paths} distinguish first signals,
-reliable decisions and access to a longer record.
+reliable decisions and access to a longer record. For the stationary
+example and its test of time reversal see Section~\ref{time}.
 
 \subsection{Ranks and successful branches}
 
@@ -1909,7 +1915,7 @@ no assumption about the correctness of a hitting-list algorithm.
 
 \begin{theorem}\label{list}
 There is a deterministically generated list $\mathcal L_m\subseteq
-\mathbb Z^m$ of length $O(m^5)$ with entries of size $O(m^{3/2})$,
+\mathbb Z^m$ of length $O(m^4)$ with entries of size $O(\sqrt m)$,
 independent of the row and column dimensions, such that every nonzero
 complex rectangular tuple of length $m$ and noncommutative rank $n$
 satisfies
@@ -1940,25 +1946,31 @@ a basis in the second coordinate. Any $m$ distinct points $(x,0)$
 form a Sidon set, including sums of identical elements. A pair sum
 gives both the sum and the product of the two field elements.
 
-Let $T$ contain all $q^2$ character vectors evaluated on these $m$
-points, and also the $m$ axes $a e_j$ in coefficient space, where
-$a=\lceil\sqrt m\rceil$. Use a random vector $w$ uniform on the
-character list with probability $p=a^4/(a^4+m)$, otherwise uniform
-on the axes. Put $z=w/\sqrt{b_0}$, $b_0=p+(1-p)a^2/m$.
-Character orthogonality and the Sidon property give
+Partition the $q^2$ characters into $q$ classes by restriction to
+$H=\{(0,v):v\in\mathbb F_q\}$. Within each class use the vectors of
+character values at the selected $m$ points. Each class separately
+has second moment matrix $\Id_m$. Indeed its characters differ by
+all characters of the quotient by $H$, and the selected points have
+distinct images in that quotient. Add an axis class with vectors
+$\sqrt m\, e_i$, $1\le i\le m$, also isotropic.
+
+Choose a character class uniformly with total probability $m/(m+1)$,
+and the axis class otherwise. Within the selected class $\xi$ choose
+a uniform vector $z$. Character orthogonality and the Sidon property give
 \begin{align*}
- \E z_i\bar z_j &= \delta_{ij},\\
+ \E[z_i\bar z_j\mid\xi] &= \delta_{ij},\\
  \E z_i\bar z_j z_k\bar z_l
     &=\kappa(\delta_{ij}\delta_{kl}+\delta_{il}\delta_{jk}),\qquad
-       \kappa=\frac{a^4+m}{(a^2+1)^2}\le1 .
+       \kappa=\frac m{m+1}.
 \end{align*}
 The extra axis term contributes exactly the second copy of the
-all-equal case. Use the list of Gaussian integer vectors
-\[
-             \mathcal B=T\ \cup\
-             \{v+\omega w:v,w\in T,\quad\omega\in\{1,-1,\mathrm i,-\mathrm i\}\}.
-\]
-It has size $O(m^4)$.
+all-equal case. Use the list of vectors from all classes and
+also $v+\omega w$ for every \emph{within-class} pair $v,w$ and
+$\omega\in\{1,-1,\mathrm i,-\mathrm i\}$. Drop the common scalar
+$\sqrt m$ from the axis class and its pairs, which preserves rank.
+This gives a list of Gaussian integer vectors of length
+$q^2+m+4(q^3+m^2)=O(m^3)$ with real and imaginary parts bounded by two.
+This use of conditional sampling was suggested by GPT-6.3 Astra.
 
 Let $R$ be its maximum observed rank. The rank bound $R$ at every
 specified vector survives restriction to the full noncommutative
@@ -1973,12 +1985,13 @@ $\E\tau|X|^4=\kappa/2$.
 
 Now put $\delta=R/n-1/2$. We verify exactly what replaces the
 Gaussian inputs of Section~\ref{loggap}. We have
-$\E X^*X=\E XX^*=\Id/2$. For two independent samples let
-$Z=(X_1+\omega X_2)/\sqrt2$ with an independent uniform fourth root.
+$\E X^*X=\E XX^*=\Id/2$. For two samples drawn independently conditional on the same $\xi$,
+let $Z=(X_1+\omega X_2)/\sqrt2$ with an independent uniform fourth root.
 Then $\E\tau|Z|^2=1/2$ and $\E\tau|Z|^4=(\kappa+1)/4\le1/2$.
 To see the last formula, the phase average retains both unmixed
 fourth powers and four mixed terms of expected normalized trace
-$1/4$ before division by four. Both $X$ and $Z$ have rank at most $R$.
+$1/4$ before division by four. For the latter use conditional independence
+and $\E[X^*X\mid\xi]=\E[XX^*\mid\xi]=\Id/2$. Both $X$ and $Z$ have rank at most $R$.
 
 Use the polar partial isometry $V$ of $X$, retaining every positive
 singular value as a one, and similarly for $Z$. With $P=V^*V$,
@@ -1991,15 +2004,19 @@ needed for the two-draw proof. In detail the average squared error
 between $(V_1+\omega V_2)/\sqrt2$ and the polar part of $Z$ is at
 most $4\delta$. The four modes $-1,0,1,2$ of the cubic defect remain
 distinct modulo four. Thus Lemma~\ref{pairdef} holds with the same
-constant. The conditional variable $\xi$ is absent, and the half-moment
-bound is $\tau[(\E X^*X)^2]=1/4$. Equations~\eqref{spread}
+constant. The half-moment bound holds with equality in each class, since
+$\tau[(\E[X^*X\mid\xi])^2]=1/4$. Equations~\eqref{spread}
 through \eqref{dimensionbits} now apply with $a$ there equal to $1/2$.
 Consequently $R/n$ exceeds $1/2$ by at least the maximum in
 \eqref{listbound}.
 
-Finally, for each $u+\mathrm i v\in\mathcal B$ with $u,v$ integral,
-take $u+t v$ at $t=0,\ldots,2m+1$. For a vector attaining $R$,
-an $R$-square minor nonzero at $t=\mathrm i$ is a polynomial of
+Finally, for each Gaussian integer vector $u+\mathrm i v$ take
+$a u+b v$ at $2m+2$ distinct slopes $t=b/a$ with $a,b$ positive
+coprime integers at most $H_0=\lceil\sqrt{8(m+1)}\rceil$. There are
+at least $H_0^2/4$ such pairs, since the fraction excluded by a
+common divisor is at most $\sum_{j\ge2}j^{-2}\le3/4$ by comparison
+with an integral after the first term. For a vector attaining $R$,
+an $R$-square minor at $u+t v$ nonzero at $t=\mathrm i$ is a polynomial of
 degree at most $R$. At each test value its vanishing order is at
 least the rank deficit from $R$, taken positive. Indeed constant row
 operations can make that many rows vanish at the point. Thus some
@@ -2214,6 +2231,30 @@ Apply the triangle inequality in the array of all overlaps to take
 the difference of the two sources. Substituting in \eqref{derange}
 leaves at most $(8t/D)^s$ at this support size. Together with the
 large-support estimate this proves Theorem~\ref{linear}.
+
+\paragraph{The spectral scale matters.}
+The same proof, with a refinement from GPT-6.3 Astra, works with
+nonuniform terminal marginals satisfying
+$\rho_A\le\Id/d_A$, $\rho_B\le\Id/d_B$ on both sources, retaining
+the joint helper marginal $\Id/M$. Replace $D^2$ in
+\eqref{knownC} by $d_A d_B$ and $D$ in \eqref{uniformlinear} by
+$\min(d_A,d_B)$, imposing the desired initial moment equality
+separately. For the cycle calculation use the unscaled coefficient
+matrices $A_i$ of the actual vector. They have Hilbert--Schmidt
+squared norm $1/M$ and are orthogonal. For $\ell\ge2$ the first
+pair costs at most $1/(M d_B)$ by Bessel and
+$\sum A_i^* A_i\le\Id/d_B$. Removing the remaining factors alternately
+costs $d_A^{1-\ell} d_B^{2-\ell}$, ending at
+$\sum\|A_i\|_{\hs}^2=1$. The length-one case is the common helper
+marginal. In the ordering argument each singleton terminal leg has
+the corresponding operator norm bound. The rest of the proof is
+unchanged.
+
+Flat spectra on proper supports alone would not justify using the
+ambient dimension. Embedding the example of Section~\ref{small}
+in larger terminals by adding unused basis states preserves its
+nonzero fourth-moment difference, so a fixed number of repetitions
+suffices at any such ambient dimension.
 
 
 \subsection{An upper bound using the unknown bases}
@@ -2706,6 +2747,709 @@ for Haar bases and $3/16$ for unknown permutations, the latter by
 enumerating all $4^3$ ordered tuples of edges. Neither number is
 the probability of a successful conversion.
 
+\section{When the hidden distinction is the direction of time}\label{time}
+
+The straight records in Section~\ref{paths} were chosen to maximize
+range. Here the records come from a single stationary Markov chain,
+observed either forward or backward. The same transition weights
+determine a Bell-extraction probability. In this example the first
+signal depends on the maximum possible range, while reliable detection
+depends on the diffusive range and the entropy production rate.
+The two tests of distinguishability have different costs even at a
+fixed nonzero bias.
+
+\subsection{One chain, two operating tables}
+
+Take the common drawing of Section~\ref{paths} with odd $d=2r+1\ge3$.
+Both outer vertices attach to track zero. At each step choose left or
+right with probability $1/2$. If the edge slot is missing, stay put.
+Away from column $r$, take the indicated edge when present.
+At the middle column the walker has two possible destinations on the
+other layer. Write $p=(1+\lambda)/2$, $q=(1-\lambda)/2$ for
+$0<\lambda\le1$. When crossing that column from color $A$ stay on
+the same track with probability $p$ and change tracks with probability
+$q$. When crossing from $B$ interchange these two probabilities.
+Let the transition matrix be $K_\lambda$.
+
+The matrix is doubly stochastic, since the crossings in either
+direction use a bistochastic two by two matrix, multiplied by $1/2$.
+All other transitions are symmetric. Use the uniform stationary law
+on the $2d$ vertices. Then $K_{-\lambda}=K_\lambda^{\mathsf T}$ is its
+stationary time reverse, with the sign interpreted as interchanging
+$p$ and $q$. Define the entropy production per step in nats as the
+relative entropy of the stationary one-step law to its reversal.
+This standard information measure of irreversibility
+\cite{roldan,parrondo} has no asserted conversion factor to work or heat.
+
+Condition a single stationary transition on going from $A$ to $B$.
+For its conditional law $w_{ab}$ use the pure source
+\[
+             \psi=\sum_{ab}\sqrt{w_{ab}}\ket a\ket b\ket{ab}.
+\]
+This is a specified encoding of transition data into amplitudes.
+An unknown classical trajectory by itself is not a supply of
+entanglement. Keep the entropy production of the unconditioned chain
+distinct from this conditional encoding.
+
+\begin{theorem}[A common parameter]\label{commonlaw}
+Let $E=2d-2$. Denote by $P_+,P_-$ the known-source probabilities
+of exact full Bell extraction for the forward and reverse encodings,
+and by $\Sigma$ the entropy production rate. Every cut spectrum
+of the encodings agrees. Nevertheless
+\begin{equation}\label{timelaw}
+ P_+=\frac{d}{E}p,\qquad P_-=\frac{d}{E}q,\qquad
+ \Sigma=\frac{z}{d}\log\frac{1+z}{1-z},
+                   \qquad z=\frac{E}{d}(P_+-P_-)=\lambda .
+\end{equation}
+Use $\Sigma=+\infty$ at $\lambda=1$.
+With full independent local Haar bases, the two \emph{pure} sources
+first differ at exactly $d$ copies.
+\end{theorem}
+
+\begin{proof}
+The conditional table has weights $1/E$ on the $E-2$ ordinary
+edges. In the middle square it has two entries $p/E$ and two
+entries $q/E$. Their positions interchange under reversal.
+All row and column sums and the entire multiset of entries agree.
+These give the three marginal spectra because the helper labels
+are orthogonal.
+
+Delete the middle edges temporarily. In both half diagrams the
+two arms, including their vertices in the middle square, have
+$r+1$ and $r$ vertices. In a perfect matching, a root next to the
+middle square must be matched across it exactly when the corresponding
+arm has odd order. This follows by stripping forced matches from
+the outer leaf, including the case of an arm of order one.
+Exactly one root on each side must cross, and they are on the
+same track. Thus a single specified straight edge is necessary
+for every perfect matching. There is a matching using that edge
+and only ordinary edges elsewhere.
+
+If its probability mass is $v$, selecting the matching, filtering
+its weights down to $v$ and measuring Fourier labels gives success
+$dv$. For the reverse inequality split off the amplitude on that
+one edge, writing $\psi=\sqrt v\,e+\chi$. The vector $\chi$ has
+no support matching, so in any refined successful branch with
+operator $L$ the vector $L\chi$ has rank below $d$.
+The squared distance from $L\psi$ to such vectors is at least
+$\|L\psi\|^2/d$. This follows by restricting the corresponding
+matrix to a unit vector in the kernel of the low-rank matrix.
+Consequently $\|L\psi\|^2/d\le v\|Le\|^2$. Summing over the
+successful branches proves the claim without any restriction to
+helper-first protocols.
+
+Only the middle column contributes to the relative entropy.
+A stationary step crosses it with probability $1/d$, since there
+are four incident vertices and each crosses with probability $1/2$.
+Conditional on crossing, the expected log likelihood ratio is
+$(p-q)\log(p/q)$ in either starting color. This gives
+\eqref{timelaw}.
+
+For the copy threshold on the pure sources use the one-helper
+reduction of Section~\ref{positive}. The resulting records are
+independent directed edges from $A$ to $B$ with the conditional
+weights above. The untouched-column switch in the proof just below
+works on this conditional event, with equal normalizing constants.
+It gives equality for $k<d$. The matching identified above is
+unique, so on $d$ copies the double alternating acceptance differs
+by $\lambda/(d! E^d)$, by the same ordered-matching count as in
+Section~\ref{positive}.
+\end{proof}
+
+\subsection{A sharp first signal}
+
+Give the observer $k$ independent records of $L$ consecutive steps
+each, starting independently in stationarity. Every time position
+returns its color and one vertex pointer in the same unknown
+orthonormal basis for that color throughout all records.
+The bases may be uniform permutations of known labels or full
+Haar rotations. In the former model the observer can simply read
+the labels. We compare the two source directions with the same
+time ordering of the returned registers.
+
+\begin{theorem}\label{timefirst}
+The averaged record states agree exactly if and only if $kL<d$.
+For $kL\ge d$ put $b=\lceil d/L\rceil$. One gated observable of
+norm at most one has forward-minus-backward expectation
+\[
+                   \frac{(-1)^r\lambda}{(2d)^b2^d}.
+\]
+\end{theorem}
+\begin{proof}
+Charge the crossed column for every moving step. A holding step
+from a one-track endpoint on an inner layer is charged to its missing
+column. A hold beyond the whole diagram has no charge. Every step
+touches at most one column.
+
+If a column is untouched, take the least such $i$. Exchange the two
+tracks on precisely the inner layers
+$\min(i,r)+1,\ldots,\max(i,r)$. For $i=r$ this is the identity.
+When $i\ne r$ the interchange affects possible transitions only
+at columns $r$ and $i$, and interchanges straight and crossed moves
+at $r$. Outside the untouched column it therefore turns every
+observed forward transition probability into the corresponding
+reverse probability. A charge for a hold is essential here. The
+initial weights agree by uniformity. This is a color-preserving,
+weight-preserving bijection and the touched columns remain the same.
+Thus the paired histories have the same averaged observation for
+either basis model. This proves equality below the threshold.
+
+Above it, use $b$ positive prefix lengths at most $L$ summing to
+$d$. Require alternating colors throughout the concatenation
+starting from $A$, which excludes holds. Match the successive
+endpoints by the product of swaps as in Theorem~\ref{firstpath}.
+This counts joined walks with a factor $(2d)^{-b}$ for the starts.
+All terms missing any column cancel by the same interchange applied
+to the prefixes. A walk of $d$ steps touching all $d$ columns must
+be monotone through the whole diagram. Since $d$ is odd, starting
+from $A$ forces it to begin on layer zero. Only the straight crossing
+connects the two outer vertices in this walk. Its middle step starts
+at $A$ for even $r$ and $B$ for odd $r$. Its contribution differs
+by exactly the displayed amount.
+\end{proof}
+
+
+\subsection{The reliable time-direction test}\label{timetrials}
+
+\begin{theorem}\label{timethm}
+With readable labels up to a common relabeling within colors, the
+number of independent length-$L$ records required for error at most
+$1/3$ under each direction is, with absolute implied constants,
+\begin{equation}\label{timetrade}
+    \Theta\left(1+\frac{d}{\sqrt L}\log\left(2+\frac{d}{\sqrt L}\right)
+                        +\frac{d}{\lambda^2 L}\right)
+     =\Theta\left(1+\frac{d}{\sqrt L}\log\left(2+\frac{d}{\sqrt L}\right)
+                        +\frac{1}{L\Sigma}\right).
+\end{equation}
+This holds for all odd $d\ge3$, integers $L\ge1$ and $0<\lambda\le1$,
+with $1/\infty=0$. The lower bound holds for arbitrary collective tests
+in the unknown Haar bases as well. If each occurrence supplies at least
+$C\log(2+kL)$ identical pointers to the visited vertex for a sufficiently
+large absolute $C$, the same upper bound holds in those bases.
+\end{theorem}
+
+\begin{proof}
+Put $T=d/\sqrt L$. One trial is necessary. For $0<\lambda\le1/2$ the
+relative entropy between the two fully labeled experiments is $kL\Sigma$
+by stationarity and the Markov factorization. The distributions have
+the same initial law. Forgetting the labels or preparing the quantum
+pointers cannot improve discrimination. Pinsker's inequality thus requires
+$kL\Sigma\ge2/9$. In this range $\Sigma$ is between absolute positive
+multiples of $\lambda^2/d$. For $\lambda>1/2$ both last terms in
+\eqref{timetrade} are $O(T)$, since $L\ge1$ and $\Sigma\ge2\lambda^2/d$.
+It remains to show the coverage lower bound and a matching test.
+
+\paragraph{How many columns can a random path probe?}
+Drive the attempted directions in a single trial by independent
+fair signs with partial sums $S_t$ starting at zero. Put
+$B=2+2\max_{t\le L}|S_t|$. The range of visited layers is at most
+$B$. To see this take a passage between the extreme layers, in either
+direction. If the range is at least three, discard one layer at each
+end and take the portion from the last visit to the nearer inner
+boundary before the first arrival at the farther inner boundary.
+Its interior avoids layers $0,1,d-1,d$. There are no holds on this
+portion, and the change is at least the range minus two.
+Thus the touched columns, including the two possible failed edge
+probes, lie in an interval of length at most $B+2$.
+
+The starting layer has point masses at most $1/d$, independently of
+the signs. A fixed column is therefore touched with probability at most
+$C_0/T$ for an absolute $C_0$, since its distance from the start is
+at most $B+1$ and $\E\max|S_t|\le2\sqrt L$. We also use
+$\Pr(\max|S_t|\ge u)\le2\exp(-u^2/(2L))$, from the exponential
+supermartingale for a simple random walk, applied with both signs.
+
+For large $T$ choose columns spaced
+$\lceil 8+8\sqrt{L\log T}\rceil$ apart. There are at least
+$c_0 T/\sqrt{\log T}$ such columns. Ignore trials with
+$\max|S_t|\ge4\sqrt{L\log T}$ temporarily. Each remaining trial
+can hit at most one chosen column. Turn each ignored trial into a
+null draw. These independent categories obey the disjoint-occupancy
+bound used in \eqref{coverage}. By a union bound, the probability of
+hitting every chosen column is at most
+\[
+  2kT^{-8}
+      +\left(1-(1-C_0/T)^k\right)^{c_0T/\sqrt{\log T}}.
+\]
+For $k$ at most a sufficiently small constant times $T\log T$ this
+tends to zero. The bijection in Theorem~\ref{timefirst} cancels all
+histories missing a column. This proves the claimed lower bound
+uniformly for sufficiently large $T$. When $T$ is bounded the coverage
+term is bounded. The argument also allows extra identical pointer
+registers because the bijection preserves every equality.
+
+\paragraph{Reconstructing the undirected graph.}
+Ignore self-loops. The graph of positive transitions in either
+direction has a unique four-cycle, formed by the middle square.
+Removing its four edges leaves four arms. The two rooted at the same
+color have lengths $r$ and $r-1$. Thus a complete undirected record
+identifies the longer arm of each color even though the track names
+were hidden. The middle edge between their roots is straight. At
+$\lambda=1$ all four middle edges are still present as undirected edges,
+each with a positive direction.
+
+We show that the arm edges can all be learned with probability
+at least $11/12$ for $k\ge C_1(1+T\log(2+T))$. It suffices to use
+the first $L_0=\min(L,d^2)$ steps of each record. For bounded $L_0$
+one-step sampling covers every arm edge at cost $O(d\log(2d))$ by
+a union bound, which suffices with an absolute constant in that range.
+Otherwise put $b=\lfloor\sqrt{L_0}/64\rfloor\ge1$. Partition each
+arm into intervals of at most $b$ edges. Every arm has at least $5b$
+edges in this regime. For each interval, on at least one side there
+are $2b$ more arm edges. Take starting points at distances $b$ through
+$2b-1$ on that side. These $b$ points have total stationary probability
+$b/(2d)$. From one of them the opposite end of the interval is at
+distance at most $3b$. Stop on reaching it or going $b$ steps in
+distance in the other direction. Until this stopping time the walk is
+an ordinary symmetric walk. Neither boundary of the arm is passed.
+The probability of first reaching the desired end is at least $1/4$,
+and the mean stopping time is at most $3b^2$, by the elementary
+two-boundary ruin formulas. Thus by Markov's inequality the chance
+of covering the interval within $L_0$ conditional on such a start is
+at least $1/4-3b^2/L_0$. There are $O(1+T)$ intervals and the
+per-trial probability is at least a constant times $1/(1+T)$.
+This proves the claim by a union bound, with any fixed smaller
+failure probability available by increasing $C_1$.
+
+\paragraph{Counting visits to the four middle vertices.}
+Let $J$ be the set of these vertices. From any initial state the
+expected number of visits to $J$ at times $0,\ldots,L-1$ is at most
+$C_2(\sqrt L+L/d)$. Here is an explicit proof. For $d\ge5$ put
+$b=\min(\lceil\sqrt L\rceil,r-1)$ and use distance $x$ from $J$.
+Take $f(x)=x-x^2/(2b)$ up to $b$, constant $b/2$ thereafter.
+At $J$ its expected one-step increase is at least $1/4$.
+Everywhere else it is at least $-1/(2b)$, including a holding
+endpoint. Telescope to bound the expected visits by $2b+2L/b$.
+For $d=3$ the trivial bound $L$ suffices.
+
+In a stationary trial each given vertex $v\in J$ has visit count
+$N_v$ at departure times with mean $L/(2d)$. Expanding its square
+and using the previous bound from $v$ gives
+\[
+        \E N_v^2\le\frac L{2d}
+             \left[1+2 C_2(\sqrt L+L/d)\right].
+\]
+Chebyshev for $k$ independent trials and a union bound over the
+four vertices show that all four have at least $kL/(4d)$ departures
+except with probability at most $1/12$ when $k\ge C_3(1+T)$.
+This bound applies whether or not a trial spans the full diagram.
+
+\paragraph{Reading the bias.}
+Generate transitions by independent stacks of destinations at each
+vertex, consuming one entry at each departure, across all records.
+This has exactly the desired path law. For $k\ge C_4 d/(\lambda^2 L)$
+the preceding visit event provides at least $\lceil C_5/\lambda^2\rceil$
+departures per middle vertex. In the first that many stack entries,
+each middle edge is seen from at least one side with high probability,
+because one of its directions has probability at least $1/4$.
+At the longer-arm root of color $A$, the probability of moving to
+the longer-arm root of color $B$ is $(1+\lambda)/4$ or
+$(1-\lambda)/4$. Compare its empirical frequency with $1/4$.
+Hoeffding's inequality makes the probability of a classification
+error at most $1/12$ for sufficiently large $C_5$. Choose the same
+constant large enough that missing any middle edge has probability
+at most $1/12$. The stack estimates are unconditional. We take a
+union bound with coverage and sufficient visits, avoiding any claim
+of independence after conditioning on them.
+
+This gives a decoder from the records. Reconstruct the union,
+identify the four-cycle and the longer arms, then inspect the first
+specified number of departures at the identified root. If identification
+fails, return either answer. Increasing the constants makes the total
+error at most $1/4$.
+
+Finally with repeated quantum pointers use the product symmetric
+comparison of Section~\ref{pathcost} on each pair of same-color
+positions. Identical states always pass and distinct labels pass with
+probability $2^{-b'}$ for $b'$ supplied pointers. There are at most
+$(k(L+1))^2$ comparisons. Lemma~\ref{disturb}'s telescoping argument
+applied to the conditional product state ensures total comparison
+error at most $1/12$ for the stated logarithmic redundancy.
+\end{proof}
+
+\paragraph{A limitation of the link.}
+At $\lambda=0$ the two directions coincide even with full labels.
+For $\lambda>0$ the calibrated one-step experiment can see the
+asymmetry as soon as it sees the relevant edge. The exact threshold
+concerns persistent unknown labels or bases. At fixed $d$ the
+identity \eqref{timelaw} holds because the same biased crossing is
+both the only site of time asymmetry and the forced matching edge.
+One can add an independent biased three-state ring to a recorded
+process, while encoding only the original transition, to change
+entropy production by an arbitrary positive amount without changing
+the Bell probabilities. Thus no universal function of entropy
+production alone can predict this operation.
+
+
+\subsection{Which part of irreversibility survives anonymous observation?}\label{multiple}
+
+The single crossing might suggest that a large entropy production
+always reveals the direction quickly or signals an operational gap.
+We now break both extrapolations within the same two-track model,
+including an example where the forward operating tables are identical.
+
+Allow any of the inner columns $i=1,\ldots,d-2$ to mix the tracks.
+Write $u_i\in(0,1]$ for the strength. From $A$ the conditional
+probability of a straight crossing is $(1+u_i)/2$. At columns in
+a set $\mathcal B$ of \emph{biased} crossings use $(1-u_i)/2$
+from color $B$, the color of odd layers. At every
+other column use $(1+u_i)/2$ from both colors. In particular
+$u_i=1$ off the biased set gives an ordinary edge. Put
+\[
+ b=|\mathcal B|,\quad
+ W=\prod_i u_i,\quad u=\min_i u_i,\quad
+ C=\sum_i\frac{1-u_i}{2},\qquad
+ f(x)=x\log\frac{1+x}{1-x}.
+\]
+
+\begin{theorem}[Track parity]\label{parity}
+The entropy production rate is
+$\Sigma=d^{-1}\sum_{i\in\mathcal B} f(u_i)$.
+The conditional Bell encodings of the two directions have equal spectra
+on every cut. Their optimal probabilities are
+\[
+   P_+=\frac dE\min(1,C+u),\qquad
+   P_-=\frac dE
+     \begin{cases}
+       \min(1,C+u)& b\ \text{even},\\
+       \min(1,C)& b\ \text{odd}.
+     \end{cases}
+\]
+If $b$ is even the two directions have identical anonymous record
+laws for \emph{all} lengths and copy counts, and their pure encodings
+are locally unitarily equivalent. If $b$ is odd, the first different
+orders are exactly those in Theorems~\ref{commonlaw} and~\ref{timefirst}.
+The absolute gaps of the alternating test at $d$ copies and of the
+joined walk test at $a=\lceil d/L\rceil$ trials are respectively
+$W/(d!E^d)$ and $W/((2d)^a 2^d)$.
+\end{theorem}
+
+\begin{proof}
+Time reversal interchanges the straight and crossed weights exactly
+on $\mathcal B$. The entropy production adds over the biased columns
+and all conditional row sums, column sums and entry multisets agree.
+Relabel tracks independently at each inner layer. A column sees its
+two weights exchanged just when the relabeling changes across it.
+The single outer vertices fix the track convention at both ends.
+Any even set of inner changes can be implemented by the cumulative
+parity of preceding changes, starting and ending at zero.
+This explains the even case, including a permutation of the purifying
+edge labels. For odd $b$ use the same cumulative relabeling with an
+extra change at the least untouched column. If that column is an
+outer edge, allow the track adjacent to that edge to be exchanged.
+More formally, prescribe differences modulo two across the $d$ columns
+at $\mathcal B$ with the one unobserved index toggled. The resulting
+even set has a unique cumulative assignment zero at both outside layers.
+This works also when the unobserved column is itself biased.
+The proof of Theorem~\ref{timefirst} gives equality below the threshold.
+In the monotone traversal the expectation of the sign for retaining
+the current track multiplies across the columns, changing sign between
+directions for odd $b$. For independent Bernoulli switches with
+signed means $v_i$, the probability of an even number of switches
+is $(1+\prod_i v_i)/2$. Here $v_i=\pm u_i$, with the sign determined
+by the color of departure and the source direction. This gives
+the stated absolute gap in the joined walk test.
+
+\paragraph{Matchings as paths.}
+There is exactly one matched edge through every column in a perfect
+matching. This follows from the first forced edge and the two
+vertices in every inner layer. If the track used by the incoming
+matched edge at layer $i$ is $x_i$, the outgoing one must use
+$1-x_i$. Put $y_i=x_i+(i-1)\bmod 2$. The constraints at the two
+ends are $y_1=y_{d-1}=0$ since $d$ is odd. A straight physical edge
+in column $i$ corresponds to $y_{i+1}=y_i$.
+Thus perfect matchings are paths in a directed layered network with
+two states per inner layer, starting and ending at zero. Each step
+has capacities
+\[
+      \frac12\begin{pmatrix}1+v_i&1-v_i\\1-v_i&1+v_i\end{pmatrix},
+\]
+where $v_i=u_i$ for the forward table and $v_i=-u_i$ just on
+$\mathcal B$ for the reversed table. Zero-capacity paths contribute
+nothing. Summing products of these entries shows that the total
+matching weight before normalization is $(1+\prod_i v_i)/2$.
+The double alternating test has probability that quantity divided by
+$d!\,E^d$, proving the pure-state assertion.
+
+\paragraph{The bottleneck.}
+Put unit-capacity entrance and exit arcs on the forced end edges.
+Let $t$ be the maximum flow value. A flow decomposes into weighted
+paths, hence into matchings using no more than the given capacities.
+The helper can split its edge amplitudes among these matchings by
+a local isometry and a residual outcome, then erase the edge within
+each matching by Fourier measurement. More explicitly, on an edge
+of capacity $c_e>0$ the squared isometry coefficient for a matching
+of flow $a$ using it is $a/c_e$. Residual squared mass completes
+the sum to one. The matching branch has probability $da/E$ and
+gives the exact Bell vector. This attains $dt/E$.
+Conversely deleting all arcs in any directed separating cut kills
+all perfect matchings. The discarded part of the source has squared
+norm equal to the cut capacity divided by $E$. Use this entire
+vector in place of $\sqrt v\,e$ in the branch-distance argument
+of Theorem~\ref{commonlaw}. The upper bound follows by max-flow
+min-cut, including for adaptive protocols.
+
+A cut cheaper than one must leave the starting node on the source
+side and the final one outside. The number of nodes on the source
+side in a layer cannot decrease, because every step matrix has
+unit row and column sums and a decrease would cost at least one.
+Consequently a cheap cut uses exactly one node in each layer.
+The selected nodes must start at zero and end at one. Following
+the locally favored transition costs $(1-u_i)/2$ at step $i$.
+Disagreeing costs an additional $u_i$. Thus the minimum cost of
+these singleton choices is $C$ if the favored transitions end at
+one, and otherwise $C+u$. Taking the lesser of this and one proves
+the formulas.
+\end{proof}
+
+If any $u_i=0$, a relabeling change at that column costs no change
+in law. It can absorb an odd parity as well. If all $u_i>0$ and $b$
+is odd, the scaled success gap is
+\[
+                 \frac Ed(P_+-P_-)=\min(u,(1-C)_+).
+\]
+Thus for $b$ identical biased crossings of strength $x$ and all
+other columns ordinary, with odd $b\ge3$, the gap is zero for
+$0<x\le1-2/b$ even though the direction is detectable. More generally
+if there are at most $a\ge3$ columns with $u_i<1$, then at odd
+parity a product $W>(1-2/a)^a$ forces a nonzero success gap. Indeed
+$C\le a(1-W^{1/a})/2$ by arithmetic-geometric mean after padding
+the list by ones. Equality in the product threshold is attained by
+equal strengths. The threshold tends to $\mathrm e^{-2}$.
+
+\paragraph{Equal rates with finite versus infinite hiding.}
+Fix any odd $d\ge5$ and choose three inner columns. Set their strengths
+to $t,1/2,1/2$, all others to one, with $f(t)=2 f(1/2)=\log3$.
+There is a unique $1/2<t<1$ by strict monotonicity.
+Bias only the first of the three in process I and only the other two
+in process II. The forward $A$-to-$B$ tables coincide exactly.
+The stationary laws are uniform, all row probability multisets at
+each vertex agree between processes, all four operating spectra on
+each cut agree, and both entropy production rates are $\log(3)/d$.
+But in process I the first signal occurs at $kL\ge d$ and the
+Bell success gap is $dt/(2E)$. In process II the direction remains
+invisible at every order and the gap vanishes. These facts use the
+same observer restrictions on both processes. Even the entropy
+production rate together with the cut spectra therefore fails to
+determine the required observation budget.
+
+
+\subsection{The statistical cost of many hidden signs}\label{manycost}
+
+For a second solvable regime, bias \emph{every} inner column with the
+same strength $0<\lambda\le1/2$. Here $b=d-2$ is odd.
+The data model remains that of Theorem~\ref{timethm}.
+Write $T=d/\sqrt L$.
+
+\begin{theorem}\label{manythm}
+The number of records for error at most $1/3$ under each direction,
+using readable labels up to a common relabeling, is
+\begin{equation}\label{manyrate}
+     \Theta\left(1+T\log(2+T)
+                       +\frac{d\log(2+d)}{L\lambda^2}\right).
+\end{equation}
+The last term has order $b\log(2+b)/(L\Sigma)$.
+The lower bound again holds for unknown Haar pointers. All constants
+are absolute.
+\end{theorem}
+
+Consider the consequence at one step per record. Put a fixed strength
+$\lambda_0\in(0,1/2]$ at the middle column of the first model. In
+the second model choose $\lambda$ by $(d-2)f(\lambda)=f(\lambda_0)$.
+The entropy production rates are identical and the first signal takes
+exactly $d$ records in both models. Nevertheless the reliable costs
+are of orders $d\log d$ and $d^2\log d$, respectively, since
+$\lambda^2$ has order $1/d$. The Bell success gap in the first
+model stays bounded away from zero. In the second it is zero for
+all sufficiently large $d$. This is a joint prediction about
+observation and operation at a fixed information rate for the pair
+of chains at each size.
+
+\begin{proof}[Lower bound]
+The coverage proof of Theorem~\ref{timethm} applies verbatim because
+the attempted directions and range bound have not changed. For the
+remaining term give the reader the layer of every vertex, with the
+track convention known at layers $1,d-1$ and independently swapped
+or retained with equal probability at each intermediate layer. It
+can simulate the less informed experiment by random relabeling
+within colors. Take equal prior probabilities for the two directions.
+The effective signs $\theta_i$ of the $b$ middle transition matrices
+are now independent uniform signs. Indeed the adjacent relabeling
+differences range uniformly over the even patterns, and the change
+of time direction complements all $b$ bits. The direction to be
+recovered is their product.
+
+Given the entire observed record in these coordinates, the likelihood
+as a function of $\theta$ is a common factor times a product of $b$
+terms. Each crossing of column $i$ contributes $(1+\theta_i\lambda z)/2$
+with $z=1$ for a straight move from $A$ or a switch from color $B$,
+and $z=-1$ otherwise. Holds do not depend on these signs. Thus the
+posterior factors even though the visitation counts are dependent.
+With $R_i$ the signed count $\sum z$ over crossings of that column
+times $\log((1+\lambda)/(1-\lambda))$, the absolute posterior mean
+of the product is $U=\prod_i|\tanh(R_i/2)|$.
+
+Success at least $2/3$ implies $\E U\ge1/3$, hence
+$\Pr(U\ge1/6)\ge1/5$. On this event
+$\sum_i \exp(-|R_i|)\le\log 6$ by the scalar bound
+$-\log\tanh(x/2)\ge\exp(-x)$ for $x>0$. Jensen now requires
+$\sum_i |R_i|\ge b\log(b/\log6)$. On the other hand
+\[
+  \E |R_i|\le \E[\theta_i R_i]+2/\mathrm e
+          = kL f(\lambda)/d+2/\mathrm e .
+\]
+For the inequality use the conditional posterior mean and
+$x(1-\tanh(x/2))\le2x\exp(-x)$. For the equality use the stationary
+crossing probability $1/d$ and the mean of the signed increment
+on crossing. Consequently $kL f(\lambda)/d$ is at least a constant
+times $\log b$ for all sufficiently large $b$. For bounded $b$ the
+simple fully labeled relative entropy bound already suffices.
+Since $f(\lambda)$ has order $\lambda^2$ here, this proves the result.
+\end{proof}
+
+We give details of the occupation estimate for the upper bound.
+A union bound over independent visits to individual vertices would
+incorrectly charge a full $\log d$ even when $L$ is comparable to $d^2$.
+
+\begin{lemma}[Simultaneous visits]\label{visitlem}
+In the all-biased model of Theorem~\ref{manythm}, for
+$k\ge C(1+T\log(2+T))$, with probability at least $11/12$
+every vertex has at least $c kL/d$ departures in the combined records,
+for absolute constants $c,C>0$.
+\end{lemma}
+
+\begin{proof}
+Delete visits to the two outer vertices from the walk on layers.
+The embedded chain on $1,\ldots,d-1$ attempts independent fair
+$\pm1$ moves, clamped to this interval. At either boundary an
+outgoing attempt is a stay in the embedded chain. In physical time
+it is either a hold or an excursion to an outer vertex until the first
+return. Conditional on the embedded directions and track choices,
+the mean physical duration per attempted step is at most three,
+because an outer vertex returns with probability $1/2$ each step.
+An initial outer start costs at most two more steps in expectation.
+
+First suppose $L\le d^2$ and let $w=\lfloor\sqrt L/A\rfloor$ with
+a sufficiently large absolute $A$. We may take $w$ larger than an
+absolute constant. The bounded-$L$ case follows from the uniform
+starting points by the usual binomial tail bound over $2d$ vertices.
+Cover the inner layers by at most $1+d/w$ intervals of $w$ edges,
+allowing overlap at the end. Consider one interval $[a,a+w]$.
+With probability at least $c_1w/d$ a trial gets to $a$ within
+$O(w^2)$ embedded steps. For example start at one of the $w$ layers
+from $a+w$ through $a+2w-1$, if available with a further $w$ layers
+to spare, or at their reflections to the left. One side always has
+room. Stop when reaching $a$ or moving distance $w$ farther away.
+The chance of reaching $a$ first is at least $1/3$ and the mean
+time to this exit at most $2w^2$. Apply Markov's inequality.
+
+From $a$ consider the next $128w$ excursions back to $a$ in the
+embedded chain, counting a stay as one excursion. With probability
+at least $7/8$ these take at most $C_2 w^2$ embedded steps for an
+absolute $C_2$. In fact each duration $V$ has
+$\Pr(V>u)\le C_3/\sqrt u$ for $u\ge1$. Starting one step away,
+reflection helps the return relative to the half-line walk, by using
+the same proposed increments in distance. On the half-line stop
+at zero or at $\lceil\sqrt u\rceil$. The chance of escaping through
+the upper end is its reciprocal, and the mean exit time is at most
+$\lceil\sqrt u\rceil$. Adjust constants at small $u$.
+The tail gives $\E\min(V,t)\le C_4\sqrt t$.
+Apply Markov's inequality to the sum of durations each truncated
+at $t=C_2w^2$, choosing $C_2$ large enough.
+
+The number $Z_1$ of excursions starting to the right is binomial
+with mean $64w$. With probability at least $7/8$ it exceeds $32w$.
+For $1\le j\le w$ let $Z_j$ count upcrossings of edge
+$(a+j-1,a+j)$ in those excursions. Until the last edge the next
+count is a sum of $Z_j$ independent geometric counts of mean one
+and variance two, counting moves up before the first move down.
+Indeed at level $a+j$ each upward excursion returns there before
+a later downward move. Independent stacks of fair directions per
+level yield the stated conditional law, even on a finite reflected
+interval. Thus given $Z_1$ the sequence is a martingale with
+$\operatorname{Var}(Z_w\mid Z_1)=2(w-1)Z_1$.
+The squared maximal inequality gives
+\[
+ \Pr\{\min_{j\le w} Z_j<Z_1/2\mid Z_1\}\le8(w-1)/Z_1 .
+\]
+This is at most $1/4$ on the indicated event for $Z_1$. These bounds
+were taken on the infinite continuation of the walk. Intersect them
+with the time bound by a union bound, without conditioning the
+branching process on its duration.
+
+At every one of the counted arrivals, either track has conditional
+probability at least $1/4$ given past tracks and the embedded directions,
+because all these crossings are biased with $\lambda\le1/2$.
+Use the downcrossings back to $a$ for that layer.
+A binomial lower-tail comparison gives at least $w$ visits to each
+track at each covered layer except with probability
+$O((w+1)\exp(-c_2w))$. To see the comparison for a specified track,
+use a new independent uniform variable on each arrival and assign
+that track an interval starting at zero of the requisite conditional
+probability. The event that the uniform variable is below $1/4$
+already suffices. Apply a union bound. Allow one further embedded
+step for the last departure. Conditional on any such bounded
+embedded history, the extra physical duration fails to fit within
+$L$ with arbitrarily small constant probability by Markov's inequality
+if $A$ was chosen large enough. This reasoning uses only a lower
+bound on the conditional track probabilities, including at the
+start of the excursions.
+
+We have proved that for each interval an independent trial has
+probability at least $c_3 w/d$ of supplying at least $w$ departures
+at every inner vertex there. A binomial lower tail and a union
+bound over $O(1+T)$ intervals give at least a constant times
+$k w^2/d$ departures simultaneously, with arbitrarily small fixed
+failure probability at the stated order of $k$.
+
+For $d^2<L<C_5d^2$ restrict to the first $d^2$ steps, at a constant
+loss. For $L\ge C_5d^2$ divide each record into pieces of length
+$\lfloor C_5d^2\rfloor$, ignoring a final remainder. In each piece,
+from an arbitrary start the embedded walk hits a specified anchor
+in mean at most $2d^2$ steps. For example the expected hitting time at
+distance $i$ from the target on a side of length $s$ is $i(2s+1-i)$
+by the first-step equations. Use the same excursions with
+$w=\lfloor d/A\rfloor$. For large $C_5$ this supplies at least $w$
+departures per inner vertex of the interval with constant probability
+given the past. The number of intervals is now bounded. The same
+binomial comparison over successive pieces gives the claimed order
+$kL/d$. For bounded $d$ one may instead use fixed length pieces of
+$2d+2$ steps. From every start there is a path to any chosen vertex
+with a subsequent departure, with each required transition having
+probability at least $1/8$. The bounded-length case again uses
+independent uniform starts.
+
+Finally consider a specified outer vertex. From any start its
+expected visits in $L$ steps are $O(\sqrt L+L/d)$. Indeed apply the
+capped quadratic potential from Theorem~\ref{timethm} on the embedded
+interval to distance from the adjacent boundary, with
+$b=\min(\lceil\sqrt L\rceil,d-2)$. There are at most $L$ embedded
+steps in the record. Each such boundary visit produces at most two
+outer visits in expectation, plus the possible initial excursion.
+The stationary second-moment argument for the four middle vertices
+therefore applies to these two outer vertices as well. Choose
+the absolute constants to give total failure probability at most
+$1/12$.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{manythm}]
+At the stated number of records Lemma~\ref{visitlem} supplies at
+least $C_6\lambda^{-2}\log(2d)$ departures per vertex with high
+probability. From each vertex of color $A$, inspect that many
+departures and retain a neighboring $B$ vertex if its empirical
+frequency exceeds $1/4$. The true probabilities are $1/2$ on the
+ordinary outer edges, $(1\pm\lambda)/4$ on the inner edges or zero.
+A union bound and Hoeffding on the independent destination stacks
+give the correct threshold decisions simultaneously with failure
+probability at most $1/12$ for suitable constants. This uses the
+first specified number of entries whether or not they all appear in
+the data, together with a separate failure event for not seeing them.
+The retained bipartite graph has a perfect matching exactly when the
+favored transitions have even parity, by the path description in
+Theorem~\ref{parity}. Thus one can decide the direction from the
+anonymous data, without knowing any layer indices.
+\end{proof}
+
 \section{Scope, competing explanations and checks}
 
 Entanglement of assistance and its asymptotic versions have a substantial
@@ -2756,7 +3500,8 @@ rank arguments, and the calculations in this record. Claude Fable 5.2
 collaborated on the motivating problem of path networks, emphasizing
 the distinction between exact equality and reliable discrimination,
 the irrelevance of the helper frame in the single-helper test,
-the switch argument and a repeated-cell obstruction at fixed error.
+the switch argument, the diffusive reach of a random trajectory and
+a repeated-cell obstruction at fixed error.
 Fable proposed the Christoffel and Clifford calculations and the
 log-determinant estimate. Its proposed stronger small-value bound led
 to the counterexample in Section~\ref{atom}. GPT-6.3 Astra read the initial proof,
@@ -2769,7 +3514,10 @@ a quantitative even-generator estimate of order $m^{-3}$, and the
 cycle estimate for statistical distance. ChatGPT/Codex developed the polarized three-copy estimate, the
 random-order improvement to $m^{-2}$, the integer list, the regular
 representation bound, the uniform linear lower bound and the
-decision protocol. The underlying operating model
+decision protocol. In the next reading Astra proposed the shorter
+integer list by conditioning on character classes and the extension
+to nonuniform terminal marginals. ChatGPT/Codex developed the
+stationary crossing model and its time-direction theorem. The underlying operating model
 also appears in the project's \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/graph.tex}{graph}
 and \href{\lablink/blob/c1cc4ed2175f0a132aceaeaaf729dcab3da87dc0/notes/assistance.tex}{assistance} manuscripts.
 
@@ -2783,7 +3531,12 @@ complex square matrices with both sums of squares normalized. It proves
 the singular-spectrum bound and replaces Gaussian integration by a finite
 phase calculation. \texttt{ObservationSequence.lean} proves the disturbance,
 reread and trace switch estimates for ordered products of actual projections,
-using unnormalized trace.
+using unnormalized trace. In \texttt{ObservationParity.lean} the two
+parity masses are finite sums over Boolean assignments. Lean checks
+their sum and difference, the posterior product, the even-route weight
+and the optimal cost among all singleton choices with the entrance
+capacity bound. The graph-to-cut reduction and the laws of the
+stationary trajectories are written.
 
 The passage to a maximal noncommutative square subtuple, its scaling,
 the full fidelity analysis, information bound and indistinguishability construction
@@ -2869,6 +3622,14 @@ arXiv 1304.7044.
 \bibitem{smolin} J. A. Smolin, F. Verstraete and A. Winter.
 \href{https://arxiv.org/abs/quant-ph/0505038}{\emph{Entanglement of assistance and multipartite state distillation}}.
 arXiv quant-ph/0505038.
+
+\bibitem{parrondo} J. M. R. Parrondo, C. Van den Broeck and R. Kawai.
+\href{https://arxiv.org/abs/0904.1573}{\emph{Entropy production and the arrow of time}}.
+arXiv 0904.1573.
+
+\bibitem{roldan} \'E. Rold\'an and J. M. R. Parrondo.
+\href{https://arxiv.org/abs/1201.5613}{\emph{Entropy production and Kullback-Leibler divergence between stationary trajectories of discrete systems}}.
+arXiv 1201.5613.
 
 \bibitem{paths} H. Spinoza and D. B. West.
 \href{https://arxiv.org/abs/1609.00284}{\emph{Reconstruction from $k$-decks for graphs with maximum degree 2}}.

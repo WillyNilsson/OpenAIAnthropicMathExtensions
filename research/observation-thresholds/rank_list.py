@@ -65,23 +65,45 @@ def sidon_points(m):
 UNITS = ((1,0),(0,1),(-1,0),(0,-1))
 
 
-def base_points(m):
+def character_classes(m):
+    """Characters with the same restriction to the subgroup of doubles."""
     if m < 1:
         raise ValueError("the tuple must be nonempty")
     pts = sidon_points(m)
-    for h in product(range(4), repeat=len(pts[0])):
-        yield tuple(UNITS[sum(u*v for u,v in zip(h,x)) % 4] for x in pts)
-    a = 1 + isqrt(m-1)
-    for i in range(m):
-        yield tuple((a if j==i else 0,0) for j in range(m))
+    r = len(pts[0])
+    for low in product(range(2),repeat=r):
+        points = []
+        for high in product(range(2),repeat=r):
+            h = tuple(i+2*j for i,j in zip(low,high))
+            points.append(tuple(UNITS[sum(u*v for u,v in zip(h,x)) % 4] for x in pts))
+        yield tuple(points)
+
+
+def directions(m):
+    # The theoretical axis class is sqrt(m) times these unit vectors.
+    # Within-class testing lets us drop that common factor.
+    yield from character_classes(m)
+    yield tuple(tuple((int(j==i),0) for j in range(m)) for i in range(m))
 
 
 def gaussian_list(m):
-    points = tuple(base_points(m))
-    yield from points
-    for x,y in product(points,repeat=2):
-        for a,b in UNITS:
-            yield tuple((u+a*p-b*q,v+b*p+a*q) for (u,v),(p,q) in zip(x,y))
+    for points in directions(m):
+        yield from points
+        for x,y in product(points,repeat=2):
+            for a,b in UNITS:
+                yield tuple((u+a*p-b*q,v+b*p+a*q) for (u,v),(p,q) in zip(x,y))
+
+
+def slopes(m):
+    """First 2m+2 distinct rational slopes of bounded height."""
+    height = isqrt(8*(m+1)-1)+1
+    pts = []
+    for a,b in product(range(1,height+1),repeat=2):
+        if gcd(a,b)==1:
+            pts.append((a,b))
+        if len(pts)==2*(m+1):
+            return pts
+    raise AssertionError("not enough slopes")
 
 
 def integer_list(m):
@@ -89,9 +111,10 @@ def integer_list(m):
     if m == 1:
         yield (1,)
         return
+    grid = slopes(m)
     for z in gaussian_list(m):
-        for t in range(2*(m+1)):
-            yield tuple(a + t*b for a,b in z)
+        for a,b in grid:
+            yield tuple(a*u+b*v for u,v in z)
 
 
 def count(m):
@@ -99,8 +122,8 @@ def count(m):
         raise ValueError("positive generator count required")
     if m == 1:
         return 1
-    length = 4**(m-1).bit_length() + m
-    return (length+4*length*length)*2*(m+1)
+    q = 1 << (m-1).bit_length()
+    return (q*q+m+4*(q*q*q + m*m))*2*(m+1)
 
 
 def rank(rows):
@@ -152,34 +175,37 @@ def verify():
         pts = sidon_points(m)
         pairs = {tuple((a+b)%4 for a,b in zip(u,v)) for u,v in combinations_with_replacement(pts,2)}
         require(len(pairs) == m*(m+1)//2, m)
+        grid = slopes(m)
+        require(len({Q(b,a) for a,b in grid})==2*(m+1))
         if m > 8:
             continue
-        chars = list(base_points(m))[:-m]
+        classes = list(character_classes(m))
+        chars = [row for group in classes for row in group]
         exps = [tuple(UNITS.index(z) for z in row) for row in chars]
-        a = 1+isqrt(m-1)
-        prob = Q(a**4,a**4+m)
-        norm2 = prob+(1-prob)*a*a/m
-        c = prob/norm2**2
-        require(0<c<=1)
+        for group in classes:
+            for i,j in product(range(m),repeat=2):
+                v=[UNITS[(UNITS.index(row[i])-UNITS.index(row[j]))%4] for row in group]
+                require(sum(z[0] for z in v)==len(group)*int(i==j) and sum(z[1] for z in v)==0)
+        prob = Q(m,m+1)
         for i,j in product(range(m), repeat=2):
             vals=[UNITS[(row[i]-row[j])%4] for row in exps]
             require(sum(r[1] for r in vals)==0)
-            mean = prob*sum(r[0] for r in vals)/len(chars) + (1-prob)*a*a*int(i==j)/m
-            require(mean==norm2*int(i==j))
+            mean = prob*sum(r[0] for r in vals)/len(chars) + (1-prob)*int(i==j)
+            require(mean==int(i==j))
         for i,j,k,l in product(range(m),repeat=4):
             vals=[UNITS[(z[i]-z[j]+z[k]-z[l])%4] for z in exps]
             require(sum(r[1] for r in vals)==0)
-            mean = prob*sum(r[0] for r in vals)/len(chars) + (1-prob)*a**4*int(i==j==k==l)/m
+            mean = prob*sum(r[0] for r in vals)/len(chars) + (1-prob)*m*int(i==j==k==l)
             require(mean==prob*(int(i==j and k==l)+int(i==l and k==j)))
             moments+=1
     for m in range(1,5):
         number = 0
         for z in integer_list(m):
-            require(len(z)==m and max(map(abs,z)) <= 4*(m+1)*(1+isqrt(m-1)))
+            require(len(z)==m and max(map(abs,z)) <= 4*(isqrt(8*(m+1)-1)+1))
             number += 1
         require(number==count(m),m,number,count(m))
-    print("Sidon property m=1..33. Second and fourth moment checks m=1..8.")
-    print("Fourth-order entries:",moments,". Exact integer stream counts m=1..4.")
+    print("Sidon points and slopes m=1..33. Isotropic classes and fourth moments m=1..8.")
+    print("Fourth-order entries:",moments,"Exact integer stream counts m=1..4.")
     skew = [
         [[0,0,0],[0,0,-1],[0,1,0]],
         [[0,0,1],[0,0,0],[-1,0,0]],

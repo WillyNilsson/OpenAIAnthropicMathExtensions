@@ -4,6 +4,10 @@ import sys
 from pathlib import Path
 
 TARGETS = {
+    "ObservationParity": {"parity_unit", "parity_one_or_neg", "sum_mass",
+                          "difference_mass", "blind_iff", "relative_bias",
+                          "route_weight", "route_direction", "cost_split",
+                          "least_cut", "capped_least", "capacity_difference"},
     "ObservationRank": {"rank_trace_bound", "balanced_rank"},
     "ObservationSequence": {"disturbance", "branches_apply", "sum_identity",
                             "sum_commutators", "reread_error", "switch_bound"},
