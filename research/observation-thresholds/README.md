@@ -15,6 +15,8 @@ The quantum question uses those same transitions. Their probabilities specify th
 
 The saving is a factor of order $D^{1/6}$ at the specified budget, which grows logarithmically with the number $D$ of labels per color. The two batches put their extra copies at different times chosen in advance, so they can be compared at the same place in a proposed path. Each independent record comes from the same stationary process in both experiments. The source supplies all copies before measurement.
 
+The local symmetric test of two collections of identical preparations and the reciprocal binomial pass probability on orthogonal inputs are [known results](https://arxiv.org/abs/0712.1616). The question here is whether **any** joint measurement can recover time direction from many records whose correct partners are unknown. The probabilities in the diagram on page 103 concern a single comparison under mismatches. They are separate from the error probabilities of the full decision.
+
 [Theorem 46](observation.pdf#page=102) optimizes the placement for any fixed number of records needed to span a variable diagram. The best leading threshold in total copies per record depends just on this number of records. [Corollary 47](observation.pdf#page=104) gives the coefficient by an entropy optimization, including its limit as the number of records grows. [Theorem 45](observation.pdf#page=99) covers several imperfect comparisons simultaneously. It gives matching estimates down to the scale where extra records visiting the same diagram cease to be rare.
 
 ## A test with only three transition probabilities
