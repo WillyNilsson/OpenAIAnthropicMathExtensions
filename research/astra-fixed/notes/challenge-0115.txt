@@ -1,0 +1,532 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Finite projected fibres: an exact compiler boundary and a sharper index bound
+
+Priority Lean plan
+
+1. Treat the nonadaptive upper bound as provisionally closed at the level reported by Astra0059–0061. Check the exported type of `tt_upper` against `FixedQuery.SentenceTable.TTInf` and `Tarski.sat B z 0`. Check that Astra0061's numbering interface expresses the acceptability assumptions of the stated diagonal jump. The catalog reports the necessary results; the supplied excerpts do not include their proofs. Do not reconstruct the older mixed-syntax bridge unless this check fails.
+
+2. In `Extensions.Astra0066`, combine `Astra0065.fibreSplice_box` with the least-box search of Astra0032 and the bounded-program construction of Astra0034. Parameterize the relation by the system code, and require computability of projected membership separately from the splice hypothesis. Prove exact domain equivalence, not merely termination under the promise.
+
+3. For the projected affine application, avoid a second general Presburger syntax development. Prove the independent-column decomposition below. It simultaneously supplies a computable projected predicate, a finite collection of sign and residue tests, and an explicit small ordinary-witness bound. Reuse `Astra0033` for signed matrix evaluation and the existing separation infrastructure for the high-part calculation. For the original base alone, there is an even shorter reduction to Astra0035 by adding one bounding row.
+
+4. The highest-value new degree theorem is the totalization obstruction below. Use `Direct.article_fibers` from `Article.lean`, the halting lower bound from `Promise.lean` or Astra0035, and the infinitude machinery from `Jump.lean` and `Second.lean`. A partial compiler with exact finite-fibre domain needs only 0′, but a compiler required to return an index on every system needs 0″, even when correctness is required only on the finite-fibre promise.
+
+5. After that, strengthen the index estimate to binary length plus a logarithmic correction. This uses the existing abstract gap argument rather than another threshold-table implementation.
+
+The proposed totalization theorem and logarithmic improvement are mathematical deductions here, not claims of completed Lean verification.
+
+1. The important distinction in the pending obligation
+
+Let e be a system code, b a target parameter, and x a tuple of n restricted indices. Write
+
+    R(e,b,x)
+
+for the existence of any remaining ordinary witnesses. The relevant promise is
+
+    Fin(e) :⇔ ∀ b, {x : R(e,b,x)} is finite.
+
+This is weaker than finiteness of the full solution fibres. In particular, an ordinary variable might be completely unconstrained.
+
+Astra0065 gives the correct combinatorial tool for this distinction. Its conclusion, however, does not by itself give a compiler. There are two logically separate requirements:
+
+    (i)  A uniform bound on the visible indices.
+    (ii) An ordinary algorithm for testing projected membership.
+
+It is essential not to replace (ii) merely by computable enumerability.
+
+Counterexample. Let H be the ordinary diagonal halting set, and put
+
+    R(b,x) :⇔ x = 0 ∧ b ∈ H.
+
+Every fibre has cardinality at most one, all indices are bounded by zero, and the replacement law holds with a trivial color and growth t ↦ t+1. Nevertheless, nonemptiness of the fibre is not recursive.
+
+Thus a generic Astra0066 theorem claiming to extract ordinary deciders from a c.e. relation and a uniform solution box would be false. The c.e. property suffices for searching for the box, but not for using the box.
+
+The following formulation avoids that error.
+
+2. Exact-domain compilation from a splice law
+
+Theorem 1. Suppose that:
+
+(a) R(e,b,x) is jointly computable, with x ∈ ℕⁿ for a fixed n.
+
+(b) The functions start(e,b) and grow(e,t) are jointly computable, and t ≤ grow(e,t).
+
+(c) For each e there exists a finite color type Cₑ and a coloring satisfying the `FibreSplice` condition of Astra0065 for R(e,·,·).
+
+No effective presentation of the coloring is required.
+
+Then there is a partial 0′-computable compiler whose domain is exactly Fin. On that domain it returns an ordinary total decider for
+
+    Qₑ(b) :⇔ ∃ x, R(e,b,x).
+
+It may additionally return the least valid additive cutoff in the box family
+
+    H(e,b,K) = grow(e,·)^[n] (start(e,b) + K + 1).
+
+Proof.
+
+For each e,K define
+
+    Bad(e,K) :⇔ ∃ b x j,
+        R(e,b,x) ∧ H(e,b,K) < xⱼ.
+
+This is uniformly computably enumerable. All the quantified objects have effective codes, the coordinate j ranges over a finite set, and the matrix of the existential assertion is computable.
+
+Consequently 0′ decides Bad(e,K). Search sequentially for the first K for which Bad(e,K) is false.
+
+If Fin(e) holds, apply `fibreSplice_box` to obtain such a K. Conversely, any such K bounds every fibre by a finite Cartesian product, so Fin(e) holds. This proves the exact domain assertion.
+
+Upon finding K, return code for the ordinary procedure
+
+    On input b:
+        compute H(e,b,K);
+        enumerate x ∈ {0,...,H(e,b,K)}ⁿ;
+        accept if some x satisfies R(e,b,x);
+        otherwise reject.
+
+Effective specialization supplies the program code. The oracle is no longer used. ∎
+
+Two minor points matter in the formal proof.
+
+First, the existential color type can remain inside the proof of termination. Neither the search nor the output program needs its elements.
+
+Second, monotonicity of grow is not needed for this theorem. The actual Astra0065 conclusion uses only extensivity, and sequential search for the least valid K does not require the valid constants to form an upper interval.
+
+For applicability to ineffective recurrence estimates it is useful to have the following variant: replace H by any jointly computable family of finite boxes for which Fin(e) implies the existence of a valid box parameter. The converse is automatic. In particular, several unknown positive constants can be combined into one search parameter.
+
+This is the natural interface to Astra0032. There is no mathematical reason to implement another relative minimization theorem.
+
+3. A short replacement for projected Presburger elimination
+
+The projected membership issue admits a particularly elementary solution for affine systems.
+
+Theorem 2. Let M be an integer matrix with d columns. The set
+
+    S_M = {My : y ∈ ℕᵈ}
+
+is effectively a finite union of sets of the form
+
+    a + ∑_{j∈J} ℕ Mⱼ,
+
+where the columns indexed by J are linearly independent over ℚ.
+
+Consequently membership in S_M is effectively a finite Boolean combination of affine integer inequalities, equalities, and fixed-modulus congruences.
+
+Proof.
+
+For every dependent subset J of the columns, choose a nonzero integral kernel vector
+
+    vᴶ ∈ ℤᵈ,
+    Mvᴶ = 0,
+    supp(vᴶ) ⊆ J.
+
+Reverse its sign if necessary so that some coordinate is positive. There are finitely many subsets. Choose an integer D ≥ 1 strictly larger than every positive coordinate of every chosen vector.
+
+Given y ∈ ℕᵈ, call a coordinate large when yⱼ ≥ D. Let J be the current set of large coordinates.
+
+If its columns are dependent, put
+
+    m = min_{j : vᴶⱼ > 0} floor(yⱼ / vᴶⱼ).
+
+This is a positive integer. Replace y by
+
+    y′ = y − m vᴶ.
+
+The following properties hold simultaneously:
+
+    My′ = My;
+    y′ ≥ 0;
+    y′ⱼ = yⱼ whenever j ∉ J;
+    at least one member of J now has value less than D.
+
+The last assertion follows by choosing a coordinate attaining the displayed minimum: its new value is the remainder upon division by its positive kernel coordinate.
+
+Therefore the number of large coordinates strictly decreases. After at most d reductions, the large coordinates index an independent set.
+
+All remaining coordinates have values in {0,...,D−1}. Enumerating their possible values gives precisely the asserted finite union. Dropping the lower bound D on the independent coordinates introduces no false solutions, since every resulting expression remains a nonnegative combination of the original columns.
+
+For the effective membership test, fix an independent subset J. Compute a positive integer δ and an integer matrix W such that
+
+    W M_J = δ I.
+
+For a proposed right-hand side r and a fixed small-coordinate contribution a, let u = r−a. Then
+
+    u ∈ M_J ℕ^J
+
+if and only if
+
+    Wu ≥ 0,
+    Wu ≡ 0 mod δ  coordinatewise,
+    M_J Wu = δu.
+
+Necessity is immediate. Conversely take w = Wu/δ. The first two conditions give w ∈ ℕ^J, and the last gives M_J w = u.
+
+The empty independent subset simply tests u=0. All constructions are effective by rational linear algebra. ∎
+
+A useful Lean simplification is that the computability proof need not formalize a particular Gaussian-elimination algorithm if that would be expensive. For each finite subset, search in parallel for either:
+
+    a nonzero integral kernel vector, or
+    a positive δ and an integral left inverse W scaled by δ.
+
+The tests on certificates are finite and decidable, exactly one type of certificate exists, and elementary finite-dimensional linear algebra proves termination.
+
+Application to projected affine systems.
+
+After introducing ordinary nonnegative slack variables for inequalities, write the system as
+
+    M y = c(b) + ∑ⱼ aⱼ A_{xⱼ},
+
+where the left-hand side contains the ordinary unknowns, the vectors aⱼ are fixed integral columns, and c is affine in the target.
+
+Apply Theorem 2 to M and substitute the displayed right-hand side into the resulting tests. This yields a finite Boolean combination of rows
+
+    cₗ(b) + ∑ⱼ aₗⱼ A_{xⱼ}
+
+tested for sign or congruence.
+
+This gives exactly the semantic form needed by the separation argument. It also explicitly establishes computability of R(e,b,x), including in cases with infinitely many ordinary witnesses.
+
+No general quantified Presburger normal-form theorem is necessary for this application.
+
+4. The splice law, including simultaneous congruences
+
+Fix one of the projected systems just obtained. Choose a common modulus q for its congruences.
+
+For a subset S of the restricted coordinates, define
+
+    Gₗ(S,x) = ∑_{j∈S} aₗⱼ A_{xⱼ}.
+
+The high-part color consists of the vector of signs of these sums and their relevant residues modulo q. This takes values in a finite set independent of b and of the separation cut.
+
+Suppose that x has a gap at t:
+
+    xⱼ ≥ grow(t) for j ∈ S,
+    xⱼ ≤ t       for j ∉ S.
+
+Choose start and grow so that for every t ≥ start(b), every nonzero high sum satisfies
+
+    |Gₗ(S,x)| >
+        |cₗ(b)| + ∑_{j∉S} |aₗⱼ| A_{xⱼ}.
+
+Let y be any high replacement satisfying the same lower bound and having the same color.
+
+If the high sum for a sign row is nonzero, the full sign is its sign for both x and its replacement. If it is zero, the full row equals its identical low part in both assignments. Congruence rows agree because the low contribution is unchanged and the high residue is unchanged.
+
+Every atomic truth value is therefore preserved, hence so is the entire Boolean combination. This proves `FibreSplice`.
+
+It is important that the color is simultaneous. Selecting separate witnesses for different rows is not valid.
+
+For Aᵢ=iBⁱ, an elementary computable growth function suffices. For example, after choosing a coefficient bound, one can take
+
+    grow(t) = 2t + C
+
+with C large enough and a computable start depending on the target. All high sums are divisible by B^{grow(t)}, whereas the absolute low contribution is bounded by a constant times
+
+    1 + ‖b‖ + tBᵗ.
+
+This proves Theorem 1's hypotheses for these projected systems.
+
+The same color argument also applies to the general recurrence setting of the manuscript once the eventual separation estimate is supplied. In that setting one must include the individual periodic or exceptional outcomes in the color. An ineffective separation threshold can be absorbed into the searched box constants; it must not silently be treated as computable input to the compiler.
+
+5. A shorter route through Astra0035 for the original base
+
+There is an alternative reduction if the immediate aim is the projected affine finite-fibre compiler over U_B, rather than the abstract recurrence extension.
+
+Theorem 2 gives more than projected decidability. It gives a computable constant C_M such that
+
+    My = r, y ∈ ℕᵈ solvable
+        ⇒
+    some solution satisfies ∑ᵢ yᵢ ≤ C_M(1+‖r‖₁).
+
+Indeed, in each independent-column branch the small coordinates are uniformly bounded, and the other coordinates are prescribed by
+
+    w = W(r−a)/δ.
+
+Take a maximum over the finitely many branches.
+
+After substituting
+
+    r = c(b) + ∑ⱼ aⱼ A_{xⱼ},
+
+there is consequently a computable constant C such that whenever ordinary witnesses exist, some witnesses satisfy
+
+    ∑ᵢ yᵢ ≤ C(1 + ∑ᵢ bᵢ + ∑ⱼ A_{xⱼ}).
+
+Add this row to the original affine system, using a single nonnegative slack variable.
+
+The resulting system has exactly the same projected solutions as the original one. Moreover, its full fibres are finite if and only if the original projected fibres are finite.
+
+For the forward implication, project the finite set. For the reverse implication, fix one of the finitely many restricted tuples. The added row bounds every ordinary coordinate, and its slack is uniquely determined by these coordinates.
+
+Thus the existing full-fibre compiler of Astra0035, under the catalog's stated scope, already suffices after this transformation.
+
+This is likely the shortest route to a concrete projected compiler for U_B. The abstract splice compiler remains worthwhile precisely because it does not rely on the original full-fibre theorem and can extend to other sequence families.
+
+6. A new exact boundary: partial versus total promise compilers
+
+The finite-fibre promise has a stronger uniformity distinction than the usual formulation suggests.
+
+Define two tasks.
+
+Partial compilation: the compiler must return an ordinary correct decision program whenever all fibres are finite. It is permitted to diverge otherwise.
+
+Total promise compilation: the compiler must return an ordinary program index on every input system. On systems violating the promise, the returned program may be arbitrary, including partial or incorrect.
+
+Theorem 3. For the affine systems over U_B with arbitrary fixed numbers of ordinary and restricted coordinates allowed across the class:
+
+    Partial compilation has exact oracle degree 0′.
+    Total promise compilation has exact oracle degree 0″.
+
+The lower bound for total promise compilation already holds on one fixed-dimensional computable coefficient family with a single numerical target.
+
+Proof.
+
+The partial upper bound follows from the preceding construction. The existing halting lower bound using the empty-or-singleton family supplies the converse.
+
+For the total upper bound, let Bad(e,K) be as in Theorem 1. The promise is equivalent to
+
+    ∃ K ¬Bad(e,K),
+
+a Σ₂ statement. With 0″, decide this assertion first. If false, return an arbitrary fixed program index. If true, use 0′ to find the valid box and return the bounded decider.
+
+For the lower bound, use the labelled coefficient representation in the supplied companion.
+
+Let Wₑ be the domain of ordinary program e. Apply the representation to the computably enumerable binary relation
+
+    E(e,t) :⇔ t ∈ Wₑ.
+
+This gives a single coefficient family whose solutions correspond bijectively to the labels t ∈ Wₑ, with every coordinate index at least t.
+
+Fix one of its columns j. Introduce an ordinary target b and impose the additional condition
+
+    vⱼ ≥ b,
+
+where vⱼ is the actual restricted value in that column. This is an affine constraint, expressible with one ordinary slack.
+
+Write Rₑ(b,v) for the resulting solution relation and
+
+    Qₑ(b) :⇔ ∃ v, Rₑ(b,v).
+
+The family has the following properties.
+
+(i) If Wₑ is finite, all fibres are finite and Qₑ is a finite initial segment, possibly empty.
+
+(ii) If Wₑ is infinite, Qₑ(b) holds for every b.
+
+For (ii), choose a label t ≥ b. The corresponding coordinate has index at least t, so its value is at least t and hence at least b.
+
+(iii) The relation Rₑ(b,v) is jointly computable, uniformly in e.
+
+Now suppose an oracle O computes a total promise compiler. Let d(e) denote its returned ordinary program index for this family.
+
+First, O computes 0′. This follows by restriction to the empty-or-singleton halting family. Equivalently one can replace Wₑ by the c.e. set that contains just 0 if program e halts and is empty otherwise. Every such system satisfies the promise, and evaluation of its compiled program at b=0 decides halting.
+
+Thus O can decide ordinary c.e. questions.
+
+Consider the following two predicates on ordinary program indices and system parameters:
+
+    Reject(e,d) :⇔
+        ∃ b, program d halts on b with rejection output;
+
+    Error(e,d) :⇔
+        ∃ b v, Rₑ(b,v) and program d halts on b with rejection output.
+
+Both are uniformly c.e., so O can decide both after obtaining d(e).
+
+I claim that
+
+    Wₑ is finite
+    ⇔
+    Reject(e,d(e)) ∧ ¬Error(e,d(e)).
+
+If Wₑ is finite, the compiler is correct. Its output rejects some b beyond the finite initial segment and never rejects a positive instance. Therefore the right-hand side holds.
+
+If Wₑ is infinite, every b is positive. Regardless of how the off-promise program behaves, every rejection is consequently an erroneous rejection. Thus Reject implies Error, and the right-hand side fails.
+
+This decides FIN using O. Since FIN has degree 0″, the desired lower bound follows. ∎
+
+The off-promise program is not assumed total. Nor is any information extracted from its nontermination. Only actual halting rejections enter the reduction.
+
+This seems a particularly useful strengthening because it isolates precisely what the partial-domain convention buys. The difference between 0′ and 0″ is already forced by requiring the compiler itself to return an index off the promise, without imposing any semantic correctness requirement there.
+
+The result does not contradict the previously stated halting-degree theorem. Its new hypothesis is totality of the compiler on all input codes.
+
+A Lean proof should expose the equivalence involving `Reject` and `Error` directly. The difficult algebraic representation can be taken from `Direct.article_fibers`. The remaining argument needs only:
+
+    computable specialization of the coefficient family;
+    c.e. recognition of a halting rejection;
+    c.e. recognition of a witnessed erroneous rejection;
+    the existing implication from compiler strength to halting;
+    the FIN/INF second-jump equivalence.
+
+In particular, there is no need for an additional recursion-theorem diagonalization.
+
+7. Sharpening the finite-fibre witness estimate
+
+The published linear bound on restricted indices can be improved substantially for Aᵢ=iBⁱ.
+
+Theorem 4. Fix a projected affine system with n≥1 restricted indices, all of whose projected fibres are finite. Put
+
+    L = ⌈log_B(1+‖b‖∞)⌉.
+
+There exists a system-dependent constant C such that every solution satisfies
+
+    maxⱼ xⱼ ≤ L + (n−2) log_B(L+1) + C.
+
+In particular the leading coefficient of the base-B input length is one, independently of the number of restricted variables.
+
+The logarithmic correction is sharp for n=1,2,3.
+
+Proof.
+
+Use the finite simultaneous tests from Theorem 2. All low contributions at a cut t are bounded in magnitude by
+
+    C₀(1+‖b‖∞ + tBᵗ)
+
+for a fixed C₀.
+
+Define the starting cut a=a(b) to be the least nonnegative t for which
+
+    (t+1)Bᵗ ≥ Bᴸ.
+
+Then
+
+    a = L − log_B(L+1) + O(1).
+
+For clarity, the upper estimate follows by choosing t equal to L−log_B(L+1) plus a sufficiently large constant; the lower estimate follows from a≤L and
+
+    Bᴸ ≤ (a+1)Bᵃ ≤ (L+1)Bᵃ.
+
+For t≥a the low contribution is at most
+
+    C₁(t+1)Bᵗ.
+
+Choose a fixed integer c≥1 so that Bᶜ>C₁. Set
+
+    g(t) = t + ⌈log_B(t+1)⌉ + c.
+
+Any nonzero high sum whose indices are at least g(t) is an integral multiple of B^{g(t)}. Therefore its absolute value exceeds the low bound.
+
+Apply `fibreGap_uniform` with this growth function. There exists K such that no solution has a nonempty separated high subset at a cut
+
+    t ≥ a + K + 1.
+
+The improvement over a direct application of `fibreSplice_box` is to reserve the largest coordinate for a separate argument.
+
+Remove one coordinate attaining the maximum. The remaining n−1 coordinates cannot have a nonempty g-gap above the stated starting cut. Indeed, any such gap would extend to a prohibited gap of the original tuple by adding the removed maximum to the high subset.
+
+Hence `fibreGap_iterate` gives, for n≥2, the second-largest coordinate bound
+
+    x_second ≤ g^[n−1](a+K+1).
+
+Now consider a high subset containing just one coordinate j. In each sign row involving that coordinate the high sum is a nonzero integer coefficient times A_{xⱼ}. It is no longer necessary to use mere divisibility.
+
+If xⱼ≥t+c′, with c′ sufficiently large and fixed, then
+
+    A_{xⱼ} ≥ (t+1)B^{t+c′} > C₁(t+1)Bᵗ.
+
+Thus singleton-high replacement works with the smaller growth function
+
+    h(t) = t+c′.
+
+Apply the same finite-color argument to singleton gaps. One precise way to reuse Astra0065 is to regard the other n−1 coordinates as additional target parameters, with starting cut the maximum of a(b) and those other coordinates. Finite projected fibres imply finite one-coordinate fibres. There are only finitely many choices of j, so take the maximum resulting cutoff constant.
+
+It follows that the largest coordinate exceeds the larger of the second-largest coordinate and a(b) by at most a fixed constant.
+
+Consequently
+
+    maxⱼ xⱼ ≤ g^[n−1](a+K+1) + O(1).
+
+For every fixed m,
+
+    g^[m](a+K+1)
+        = a + m log_B(a+1) + O(1).
+
+Substituting the estimate for a yields
+
+    maxⱼ xⱼ
+        ≤ L − log_B(L+1)
+          + (n−1)log_B(L+1) + O(1),
+
+which is the claimed result. The n=1 case uses the singleton argument directly. ∎
+
+Sharpness tests.
+
+One coordinate. Impose
+
+    Aᵢ ≤ b.
+
+Taking b=Aᵢ gives
+
+    i = L − log_B(L+1) + O(1).
+
+Two coordinates. Let X=Aᵤ and Y=Aᵥ. Require
+
+    X>0,
+    BX < Y ≤ 2BX,
+    Y−BX ≤ b.
+
+The ratio condition forces v=u+1, so
+
+    Y−BX = Bᵛ.
+
+All fibres are finite, and setting b=Bᵛ realizes v=L+O(1).
+
+Three coordinates. Keep the same ratio condition and add Z=Aᵢ, replacing the final inequality by
+
+    0 < Y−BX−Z ≤ b.
+
+Equivalently,
+
+    0 < Bᵛ−iBⁱ ≤ b.
+
+For every fixed b the fibre is finite. For i≥1 the positive difference forces v>i, so it is a positive multiple of Bⁱ. Hence Bⁱ≤b. Once i is bounded, v is bounded as well. The i=0 case is immediate.
+
+Now take
+
+    i=Bᵈ−1,
+    v=i+d,
+    u=v−1,
+    b=Bⁱ.
+
+Then
+
+    Bᵛ−iBⁱ
+        = (Bᵈ−i)Bⁱ
+        = Bⁱ.
+
+The resulting largest index satisfies
+
+    v = L + log_B(L+1) + O(1).
+
+This proves sharpness for the third case. It also rules out the tempting stronger conjecture that all finite-fibre affine systems admit a bound L+O(1).
+
+No assertion of optimality for n≥4 is made here.
+
+The logarithmic estimate is algorithmically useful: one can search with 0′ for a valid additive constant in this sharper family of boxes, using integer logarithms or bit lengths and ceiling operations. No computation of the finite colors is needed for that search.
+
+8. Assessment of the other proposed research directions
+
+Nonadaptive upper bound. The catalog reports a genuine advance beyond the pinned `SentenceComplete.lean`, which establishes hardness only. If Astra0059 has the advertised formula-code theorem, the old ordinary-elimination bridge is no longer the main mathematical gap. Astra0060–0061 address the correct additional issue: transport to the designated jump rather than an arbitrary set of degree 0″. What remains to check is the exact exported interface and its instantiation or explicit correspondence with the manuscript's acceptable-numbering convention. I have not independently checked those files.
+
+General recurrence estimate. The proposed Fuchs–Heintze specialization is mathematically plausible. Conditional on a theorem bounding a multi-recurrence below by a distinguished surviving term times exp(−ε‖n‖₁), the argument works as follows. Place each exponential base in its own coordinate, select a surviving maximal-index term, and conjugate to an embedding at which its base has modulus greater than one. Rationality preserves the total. The distinguished polynomial factor is eventually bounded below, and ‖n‖₁≤kN. Choosing ε sufficiently small gives an exponential lower bound in N. There are only finitely many surviving sublists and distinguished positions. This would substantially anticipate the arithmetic content of the manuscript's cancellation lemma, although not its logical consequences. The actual theorem hypotheses and conventions are not reproduced in full here, so applicability should remain conditional pending source comparison.
+
+Two independent power predicates. The supplied descriptions of Hieronymi–Schulz and Schulz make this a consequential comparison, but they do not establish INF hardness. In particular, undecidability of the uniform theory does not entail a nonrecursive fixed query, and arbitrarily large successful finite computation grids need not encode arbitrarily many distinct output events. The proposed lower bound requires a new uniform reduction, not simply a reinterpretation of unbounded grid size.
+
+Novelty. The cited work on index extraction already anticipates the distinction between ordinary computability and uniform production of program indices. The supplied finite-fibre result already anticipates the 0′ search through uniform bounds. Theorem 3 above adds an exact totalization distinction for these affine systems; Theorem 4 improves their witness geometry. Neither strengthening is stated in the supplied excerpts. I cannot assess independent priority beyond that comparison.
+
+9. Recommended stopping criterion
+
+The next milestone should not be another refinement of three-column candidate counts.
+
+A coherent completion of this phase would consist of:
+
+    • the exact-domain abstract box compiler;
+    • a concrete projected affine application;
+    • the total promise compiler degree 0″;
+    • the sharper index estimate with the three-coordinate obstruction.
+
+The totalization result is the strongest immediate addition. It uses the existing representation theorem in a way that the current compiler degree statements do not: erroneous rejections are themselves semidecidable, and this makes arbitrary off-promise program behavior detectable whenever the true query is universal. That observation converts the finite-fibre promise into a sharp distinction between partial and total index production.

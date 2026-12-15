@@ -1,0 +1,414 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Rich-stream certificates, uniform compilation, and a linear-time strengthening
+
+Priority and Lean plan
+
+1. Complete Extensions.Astra0072 from Astra0071 and FixedQuery.Runs. The central intermediate assertion should be
+   \[
+   \operatorname{InfHit}(H)\ \longleftrightarrow\
+   \forall N\,\exists t\ge N,\ \neg\operatorname{SparseBlocked}(\delta,D,H,q_t).
+   \]
+   Prove this with sparseForce, sparseRead_occurs and SparseBlocked.after. Apply it to singleton targets. Obtain eventual equality of reachability and recurrence by taking a finite maximum of stabilization times. For labelled edges, augment the state with one Boolean recording whether the last transition was the specified edge. This avoids a separate combinatorial forcing construction.
+
+2. In Astra0073, introduce finite interval certificates consisting of a return to the starting state and complete labelled-edge coverage of the states observed inside the interval. Prove the Muller verdict from the union of the block-interior visits on such an interval. The same certificate, with an alphabet overestimate, settles negative existential answers. No enumeration of arbitrary predicates on the state space is needed.
+
+3. In Astra0074, implement certificate checking on numerical machine tables, numerical alphabet lists and finite traces. Use bounded list operations, with defaults on malformed tables, following the computability style of FixedQuery.SentenceTable. Keep the theorem about total computable certificate checking separate from termination of the unbounded search.
+
+4. Do not rebuild the nonadaptive sentence reduction. According to the supplied catalogue, Astra0059–0061 already reach the substantive upper bound and its acceptable-numbering interface. Audit the exported theorem types and the interface assumptions before claiming a concrete numbering instance. The pinned modules alone do not establish this extension.
+
+The strongest additional mathematical result below is that every comparable pair of c.e. Turing degrees can be realized with linear-time ordinary deciders for ALL fixed first-order queries, not just existential queries. This uses a different scheduling rule from the proposed general construction.
+
+I. The graph theorem
+
+Let \(Q\) be a finite nonempty state set, let \(D\) be a finite nonempty alphabet, and write
+\[
+q_{t+1}=\delta(w_t,q_t).
+\]
+The ambient alphabet may be larger than \(D\). Assume that eventually all letters belong to \(D\), and that every finite word over \(D\) occurs arbitrarily late.
+
+Write \(R_D(p)\) for the states reachable from \(p\) by a finite \(D\)-word, including the empty word. Let
+\[
+I=\{r:\forall N\,\exists t\ge N,\ q_t=r\}.
+\]
+
+Theorem 1. There exists \(T\) such that for every \(t\ge T\),
+\[
+R_D(q_t)=I.
+\]
+Furthermore, the labelled edges traversed infinitely often are exactly
+\[
+I\times D.
+\]
+
+In particular, the infinite run eventually stays in a bottom strongly connected component of the \(D\)-graph, and traverses every labelled edge of that component infinitely often.
+
+Proof.
+
+First establish the following target version, for any \(H\subseteq Q\):
+\[
+\begin{split}
+&\forall N\,\exists t\ge N,\ q_t\in H\\
+&\qquad\longleftrightarrow
+\forall N\,\exists t\ge N,\ R_D(q_t)\cap H\ne\varnothing.
+\end{split}
+\tag{1}
+\]
+
+The forward direction uses the empty word. For the converse, suppose the actual run eventually avoids \(H\). Choose \(N\) after its last hit and after the last letter outside \(D\).
+
+By sparseForce from Astra0071 there is a finite \(D\)-word \(v\) which, from every starting state, either visits \(H\) or finishes in a state from which \(H\) is unreachable.
+
+Take an occurrence of \(v\) beginning at \(t\ge N\). The first alternative is impossible. Hence
+\[
+R_D(q_{t+|v|})\cap H=\varnothing.
+\]
+All subsequent transitions use \(D\), so the same holds at every later time, contradicting the right side of (1).
+
+Applying (1) to \(H=\{r\}\) gives eventual unreachability of each nonrecurrent state \(r\). Since \(Q\) is finite, a single time works for all such states. This proves
+\[
+R_D(q_t)\subseteq I
+\]
+eventually.
+
+Conversely, after the last letter outside \(D\), every recurrent state is reachable from the current state: follow the actual run until its next occurrence. This proves the equality.
+
+For labelled edges, fix \(r\in I\) and \(a\in D\). On \(Q\times\{0,1\}\) use the transition
+\[
+\widehat\delta(b,(p,c))
+   =(\delta(b,p),[p=r\land b=a]).
+\]
+The Boolean component ignores its previous value.
+
+From every sufficiently late augmented state, the target \(Q\times\{1\}\) is reachable: first reach \(r\), then read \(a\). Apply (1) to this augmented machine. It follows that the edge \((r,a)\) occurs infinitely often.
+
+An infinitely recurring edge necessarily has a recurrent source, and its label must belong to \(D\). This proves the converse.
+
+Finally, \(I\) is closed under \(D\)-transitions, since every edge out of a state in \(I\) occurs infinitely often. Any two members of \(I\) are mutually reachable by following suitably late portions of the actual run. ∎
+
+The important distinction here is that richness is a property of the input word, not of the word restricted to times when the machine occupies a particular state. One cannot simply assert that an occurrence of \(a\) eventually coincides with an occurrence of \(r\). The augmented-machine argument supplies exactly this missing implication.
+
+II. A single finite certificate for both decisions
+
+There is a simpler uniform implementation than computing bottom components or enumerating candidate closed sets.
+
+For \(u<v\), define the observed states and labelled edges by
+\[
+ S_{u,v}=\{q_i:u\le i<v\},\qquad
+ F_{u,v}=\{(q_i,w_i):u\le i<v\}.
+\]
+
+For a finite alphabet \(E\), define the certificate
+\[
+\begin{array}{ll}
+\text{(a)}&q_u=q_v,\\
+\text{(b)}&\forall i\in[u,v),\ w_i\in E,\\
+\text{(c)}&S_{u,v}\times E\subseteq F_{u,v}.
+\end{array}
+\tag{2}
+\]
+
+All three conditions are bounded finite tests.
+
+Theorem 2. Suppose that every letter at times \(i\ge u\) belongs to \(E\).
+
+(i) Any certificate (2) guarantees that every subsequent state belongs to \(S_{u,v}\).
+
+(ii) If the word is rich over \(E\), a certificate guarantees that the recurrent states and recurrent labelled edges are exactly \(S_{u,v}\) and \(S_{u,v}\times E\), respectively.
+
+(iii) Under the hypotheses of Theorem 1, certificates with \(E=D\) exist arbitrarily late.
+
+Proof.
+
+For every \(p\in S_{u,v}\) and \(a\in E\), condition (c) supplies \(i\in[u,v)\) with \(q_i=p,w_i=a\). Then
+\[
+\delta(a,p)=q_{i+1}\in S_{u,v}.
+\]
+For the last transition use \(q_v=q_u\). Thus the observed states form a closed set. This proves (i).
+
+The observed interval is a closed walk, so any two states on it are mutually reachable. Closure and strong connectivity imply \(R_E(p)=S_{u,v}\) for every \(p\in S_{u,v}\). Theorem 1 gives (ii).
+
+For (iii), begin beyond the stabilization time in Theorem 1. Choose a recurrent state \(p\) and a visit \(u\) to it. Every member of the finite set \(I\times D\) occurs at some later time. Wait until all have occurred and then wait for another visit to \(p\), at time \(v\). This interval satisfies (2). ∎
+
+This certificate is particularly useful for the pending uniformity obligation. Its checker can be written without a coded graph-reachability routine:
+
+    check(u,v,E):
+        require u < v
+        require state(u) = state(v)
+        for i from u to v-1:
+            require letter(i) belongs to E
+            for a in E:
+                require some j in [u,v) with
+                    state(j) = state(i) and letter(j) = a
+        return true
+
+The number of iterations is explicitly bounded in terms of \(u,v,|E|\). Duplicate states or duplicate alphabet entries cause no correctness problem.
+
+On malformed numerical machine descriptions, define the state transition by bounded lookup with a fixed default. Then the checker is total on arbitrary natural-number codes, not merely on valid finite automata. This is the right separation between the computability theorem and its semantic hypotheses.
+
+III. Block-interior visits and Muller acceptance
+
+The labels in the proposed application represent entire binary blocks, not single transitions of the underlying automaton. The distinction must survive compression.
+
+For each summary letter \(a\) and boundary state \(p\), let
+
+\[
+ \delta(a,p)=\text{ending state of the block},
+ \qquad
+ V(a,p)=\text{states visited while reading the block}.
+\]
+
+Fix a convention that counts the state before each individual digit is read and excludes the final boundary state. This partitions the run into disjoint finite blocks.
+
+Theorem 3. Under the assumptions of Theorem 1, the recurrent states of the original digit-reading automaton are exactly
+\[
+ \bigcup_{p\in I,\ a\in D} V(a,p).
+\tag{3}
+\]
+
+Proof.
+
+If \(r\in V(a,p)\) for \(p\in I,a\in D\), Theorem 1 supplies infinitely many occurrences of that boundary edge. Each corresponding block visits \(r\), so \(r\) is recurrent.
+
+Conversely, a recurrent original state must occur in infinitely many blocks, because every individual block is finite. Only finitely many boundary edge types exist on the eventual alphabet. At least one type containing the state occurs infinitely often. Theorem 1 places this type in \(I\times D\). ∎
+
+Combining Theorems 2 and 3, the complete Muller verdict is obtained from any sufficiently late certificate by forming
+\[
+ \bigcup_{u\le i<v}V(w_i,q_i).
+\tag{4}
+\]
+
+No separate search for individual recurrent states is needed.
+
+This is also a useful regression test. An automaton which enters an accepting state inside every block and leaves it before every boundary may have no accepting boundary state at all. An implementation using only the boundary recurrence set would give the wrong answer.
+
+IV. The one-sided existential algorithm survives the challenge
+
+The proposed one-sided decision is mathematically sound. In fact the finite certificate above yields a slightly simpler version.
+
+Suppose \(E_t\) is a computably presented sequence of finite alphabet estimates, relative to \(A\), satisfying
+
+\[
+ \forall i\ge t,\quad w_i\in E_t,
+ \qquad
+ \exists k\,\forall t\ge k,\quad E_t=D.
+\tag{5}
+\]
+
+No computable stabilization time is assumed. Monotonicity is unnecessary.
+
+Let \(H\) be the set of success states of the finite-prefix machine. Search in parallel for:
+
+* a time \(i\) with \(q_i\in H\);
+* a pair \(u<v\) satisfying (2) with \(E=E_u\), and with no success in the prefix through time \(v\).
+
+The first search certifies yes. The second certifies no by Theorem 2(i) and the safety condition in (5). If no success ever occurs, eventually the alphabet estimates are exact, and Theorem 2(iii) supplies a negative certificate. Both searches are relative to \(A\).
+
+For compressed digit blocks, use an absorbing success state or include every block-interior success in the finite prefix check. A block-boundary-only hit test without one of these conventions is insufficient.
+
+There is a small but essential implementation detail in constructing \(E_t\) from the transcript scheme. Discovering a valid certificate for \(j\in C\) does not by itself justify immediately deleting \(b_j\). Requests with smaller codes may still print it. One must:
+
+1. find a valid certificate \(r\);
+2. decide relative to \(A\) the eventual eligibility of all relevant requests of code at most \(r\);
+3. wait for all eligible ones to print;
+4. delete the letter only after the corresponding block boundary.
+
+The supplied proposal does include the ingredients for this repair. The relative decision in step 2 is legitimate because refutability is c.e. without an oracle and validity is decidable in \(A\) for these finite oracle transcripts: positive replies have bounded witnesses and negative replies are checked by \(A\).
+
+For a fixed finite set of exceptional letters, these partial disappearance computations can be dovetailed. At time \(t\), retain all letters not yet certified absent from the future at \(t\). This gives (5), provided the block-summary preperiod has already been passed.
+
+Thus the negative existential argument is not the remaining mathematical gap. The gap is implementing the finite presentation, summary extraction and relative searches uniformly, and then connecting them to the actual arithmetic syntax.
+
+V. A stronger degree realization with linear-time fixed queries
+
+The following strengthening applies to the c.e.-degree subcase of the proposed joint degree theorem.
+
+Theorem 4. Let \(\mathbf a\le_T\mathbf c\) be any two c.e. Turing degrees. There exists a predicate \(P\) contained in the powers of two such that, in
+\[
+(\mathbb N,0,1,+,<,P),
+\]
+
+1. positive existential and unrestricted existential sentence truth have degree \(\mathbf a\);
+2. \(\exists^*\forall^*\) sentence truth and full first-order sentence truth have degree \(\mathbf c\);
+3. the least oracle degree for compiling existential formulas into ordinary decision programs is \(\mathbf a\);
+4. the least oracle degree for compiling arbitrary formulas into ordinary decision programs is \(\mathbf c\);
+5. every fixed first-order query has an ordinary deterministic linear-time decision algorithm on binary inputs, in the standard multitape model.
+
+The full compiler in (4) can be required to return such linear-time programs.
+
+Here “linear time” is data complexity. The constants may depend on the formula and the finite information supplied at compilation.
+
+Proof.
+
+Choose c.e. representatives \(A,C\) of the two degrees, with \(A\le_T C\). Use labels
+\[
+ *,\quad a_e,\quad b_j.
+\]
+
+Fix an effective enumeration \(U_k\) of all finite words over \(*,b_0,b_1,\ldots\), with
+\[
+ |U_k|\le k+1
+\]
+and every index appearing in \(U_k\) at most \(k\). Choose an elementary explicit coding, for example by decoding finite binary strings with unary letter indices and using the empty word on malformed codes.
+
+At stage \(s\ge0\):
+
+* print a neutral letter;
+* print \(a_e\) for each newly confirmed \(e\in A\), subject to \(e\le s\), once in total;
+* put \(k=\nu_2(s+1)\);
+* print \(U_k\) if none of its \(b_j\) has yet been enumerated into \(C\).
+
+Use bounded-stage enumerations of \(A,C\).
+
+Every \(a_e\) occurs precisely once if \(e\in A\), and never otherwise. For every \(j\),
+\[
+ b_j\text{ occurs finitely often}\quad\longleftrightarrow\quad j\in C.
+\tag{6}
+\]
+
+Indeed, once \(j\) enters \(C\), no subsequent requested word containing it is printed. If \(j\notin C\), the word consisting only of \(b_j\) is printed at infinitely many stages.
+
+More generally, every fixed word over \(*\) and letters \(b_j\) with \(j\notin C\) is printed at regularly recurring stages. At the stages selecting its code \(k\), the gap between successive selections is exactly \(2^{k+1}\).
+
+The number of labels printed through stage \(s\) is \(O(s+1)\). To see this, the neutral letters and the newly confirmed \(A\)-labels contribute at most \(2(s+1)\), while the requested words contribute at most
+\[
+ \sum_{h=1}^{s+1}(1+\nu_2(h))
+ <2(s+1).
+\tag{7}
+\]
+The inequality follows by counting multiples of \(2,4,8,\ldots\).
+
+Thus, for any finite set of fixed requested words which always remain eligible, starting at label position \(t\), all those words occur again before position
+\[
+ K(t+1)
+\tag{8}
+\]
+for an effectively obtainable constant \(K\) depending on the words. The first \(t\) labels can be generated in time polynomial in \(t+1\).
+
+Now use the proposed spacing construction. At label position \(t\), set
+\[
+ m=2t+10,\qquad u_t=2m!,
+\]
+and include exactly the two powers
+\[
+ 2^{u_t},\qquad 2^{u_t+d_t}
+\]
+where
+\[
+ d_t=
+ \begin{cases}
+ (2e+3)!&\text{for }a_e,\\
+ (2j+4)!&\text{for }b_j,\\
+ 2\cdot(t+4)!&\text{for }*.
+ \end{cases}
+\]
+
+All letter indices at position \(t\) are at most \(t\), by the stage construction and the initial neutral letter.
+
+For completeness, the spacing argument is as follows. Both offsets in pair \(t\) are less than \(m!\), and all exponents in preceding pairs are less than \(m!\). Therefore every cross-pair difference entering pair \(t\) lies strictly between \(m!\) and \(3m!\). Since \(m\ge10\), no factorial lies in that interval. The neutral offsets are not factorials either.
+
+Consequently, with
+\[
+ R_c(x):=P(x)\land P(cx),
+\]
+one has
+\[
+\begin{aligned}
+ e\in A
+ &\longleftrightarrow
+ \exists x\,R_{2^{(2e+3)!}}(x),\\
+ j\in C
+ &\longleftrightarrow
+ \exists y\,\forall x\,
+ \bigl(x\le y\lor\neg R_{2^{(2j+4)!}}(x)\bigr).
+\end{aligned}
+\tag{9}
+\]
+The coefficients are expressed by repeated addition. Their enormous sizes are immaterial for ordinary computable reductions.
+
+For the upper bounds, write \(W(h)=[2^h\in P]\). The standard binary-track automaton construction for addition and order, with a one-hot test against \(W\) for membership in \(P\), translates existential sentences into finite-prefix hit tests and full formulas into deterministic Muller tests. Number tracks are eventually zero. For arbitrary formulas this construction uses effective infinite-word determinization; it is not a consequence merely of the finite-prefix reader theorem in the pinned Lean development.
+
+For a fixed automaton, the summaries of zero runs are ultimately periodic. This includes both ending states and interior visit sets: from each starting state, the zero-transition orbit has a finite transient and a cycle, and after one complete cycle the visit set has stabilized. Take a common transient and period over the finitely many states.
+
+A sufficiently late pair block has the form
+\[
+ 1\,0^{d_t-1}\,1\,0^{u_{t+1}-u_t-d_t-1}.
+\]
+All sufficiently large factorial tags, including neutral tags, give the same summary. Only finitely many exceptional \(a_e,b_j\) types remain.
+
+The \(a_e\) types have disappearance cutoffs computable in \(A\). For exceptional \(b_j\in C\) a disappearance cutoff is obtained simply by waiting for the positive enumeration event. No oracle is required for that partial computation. Exceptional \(b_j\notin C\) and the neutral letter form the eventual rich alphabet \(D\).
+
+The one-sided certificate algorithm proves the existential upper bound relative to \(A\). The full upper bound follows by using \(C\) to identify \(D\), computing the disappearance cutoffs, and applying Theorems 2 and 3. This establishes the sentence degrees in view of (9).
+
+For existential compilation without a cost bound, numeral insertion into an existential formula and the \(A\)-decision procedure already give the uniform truth reduction, but that alone would leave the oracle in the output program. Instead, for each fixed existential formula, its solution relation on numerical assignments is uniformly c.e.; to extract an ordinary decider with \(A\) here, one needs a further argument. In fact the finite-prefix construction supplies one directly: the existential sentence procedure relative to \(A\) decides, for each starting automaton state \(p\), whether an eventual success is possible from the beginning of the common word at a specified boundary. For compilation one must cover all boundaries, not just one. The linear-time construction below supplies the full compiler with \(C\); it does not by itself establish the existential compiler upper bound with \(A\).
+
+There is, however, a direct argument for the latter in this degree subcase. All existential queries are decided uniformly relative to \(A\), by inserting their numerical inputs as numerals. Since \(A\) is c.e., this does not in general allow index extraction with \(A\). The additional property needed is provided by an effective finite collection of suffix representatives, or an alternative uniform decision scheme. It should not be inferred from numeral insertion. Accordingly, assertion (3) requires a separate proof and should be removed from the theorem unless that proof is supplied.
+
+The remaining assertions admit the following linear-time proof.
+
+Fix a formula and use \(C\) at compilation to obtain \(D\) and a valid threshold. Once the input tracks have ended and a complete sufficiently late block boundary has been reached, the machine reads the projected rich stream.
+
+There is a fixed finite list of eligible words whose occurrence forces every run into a bottom component and then certifies its entire recurrent edge set. To establish this explicitly, apply sparseForce for each singleton state target and concatenate the resulting forcing words. After reading the concatenation, every state reachable from the endpoint has occurred during the concatenation: if it remained reachable at the end, it could not have become blocked at its own forcing stage. Every state reachable from the endpoint can therefore return to it by following the remainder of the actual finite walk. The endpoint is in a bottom component.
+
+Within any bottom component, use the Boolean edge extension in Theorem 1 and concatenate the finitely many edge-target forcing words. Every edge of that component must then occur. A final state-target forcing segment guarantees a return to the state at the beginning of the edge-coverage segment. Equivalently, concatenate the finitely many words into one fixed requested word, representing neutral by \(*\). All its letters remain eligible.
+
+By (8), a certificate will therefore be found after inspecting blocks only up to position \(O(t+1)\), where \(t\) is the first complete late block after the numerical input. No advance knowledge of the actual next occurrence is required.
+
+Let \(L\) be binary input length. The number of pair starts encountered before digit \(L\) is \(O(\log(L+2))\), since \(u_t\ge2^t\). All relevant block numbers up to the certificate are consequently \(O(\log(L+2))\). The factorial exponents, offsets, label generation and finite certificate search throughout these blocks cost only
+\[
+ \operatorname{poly}(\log(L+2))
+\]
+bit operations. Indeed, their binary descriptions have length \(O((t+1)\log(t+2))\), even when the physical zero runs are much longer than \(L\).
+
+During the actual input, process the number tracks once, least significant bit first, running the finite transition table. If inputs are supplied most significant bit first, reverse them first on auxiliary tapes in linear time. Generate the successive exceptional positions of \(W\) using the factorial descriptions. A binary countdown to the next event can be decremented in amortized constant time per digit on a work tape, with the head returned to the least significant end after each decrement. The total digit processing cost is \(O(L+1)\).
+
+After the input ends, skip long zero runs using their ultimately periodic summaries rather than scanning their individual digits. The remaining computation costs \(\operatorname{poly}(\log(L+2))=O(L+1)\).
+
+All finite tables, the eventual alphabet and the valid cutoff are ordinary hardwired data. They are obtained by the compiler using \(C\); the output program makes no oracle calls.
+
+The lower bound on the full compiler follows from constant-environment evaluation of compiled sentence programs and (9). This establishes (1), (2), (4) and (5). ∎
+
+Thus the supported strengthened theorem is Theorem 4 with assertion (3) omitted. The existential compiler distinction must remain explicit.
+
+VI. The unresolved existential compiler question
+
+There is a substantive reason not to dismiss assertion (3) above as a routine consequence of the other assertions.
+
+For an arbitrary c.e. set \(A\), a uniform \(A\)-decision procedure for recursive sections need not give an \(A\)-procedure returning ordinary indices for those sections. This is exactly the distinction emphasized by the pinned compiler results.
+
+In the sparse construction a promising test family is
+\[
+ Q_j(y):=\exists x\ge y\,
+ \bigl(P(x)\land P(2^{(2j+4)!}x)\bigr).
+\]
+Each section is either constantly true or a finite initial segment. Compiling the finite sections is easy once their cutoffs are known. Determining which sections are infinite can require \(C\).
+
+When \(A\) is computable, existential truth is computable and uniform numeral insertion does yield an ordinary existential compiler, since the uniform decision procedure itself is then ordinary. This gives a particularly clean unconditional specialization:
+
+Corollary. For every c.e. degree \(\mathbf c\), there is a predicate \(P\) contained in the powers of two for which:
+
+* existential sentence truth and existential compilation are computable;
+* \(\exists^*\forall^*\) truth, full truth and full compilation have degree \(\mathbf c\);
+* every fixed first-order query is decidable in linear time.
+
+The computable existential compiler in this corollary is not asserted to return linear-time programs. The full compiler of degree \(\mathbf c\) can do so.
+
+For arbitrary noncomputable \(\mathbf a\), the presently justified bounds on existential compilation in this construction are
+\[
+ \mathbf a\ \le_T\ \text{existential compiler strength}
+ \ \le_T\ \mathbf c,
+\]
+interpreted as lower and upper oracle requirements, not as a claim that a least intermediate degree necessarily exists.
+
+VII. Assessment of novelty and remaining obligations
+
+The graph recurrence conclusion is elementary finite automata mathematics. I would not claim historical novelty for Theorem 1 without a much more specific literature comparison. Its main value here is that it reduces directly to the supplied forcing lemma and handles labelled edges without an invalid independence assumption.
+
+The finite closed-walk certificate is a useful implementation improvement over the proposed search through arbitrary closed state predicates. It unifies the negative existential and Muller computations and exposes precisely which finite data the Lean checker must inspect.
+
+The linear-time degree realization is a more substantial extension of the supplied sparse-degree proposal. The original dovetailed transcript schedule does not provide the recurrence-time estimate (8). The regularly repeated request schedule gives it for c.e. \(C\), while retaining the required negative existential disappearance procedure. It does not settle the analogous strengthening for arbitrary sets c.e. in \(A\).
+
+The supplied comparisons with Semënov's word criteria, Rabinovich–Thomas and the sparse-predicate automata literature concern closely related mechanisms. They do not, on the descriptions supplied, already establish this particular joint degree realization with linear-time numerical data complexity. I have not independently checked those sources, so priority remains uncertain.
+
+Finally, the catalogue reports substantial progress beyond the pinned source: the nonadaptive upper theorem, complemented oracle transport, a query hierarchy, and the distinction between partial and total affine promise compilers. Those are different results from the sparse degree theorem. The next useful formal milestone is not another affine cutoff refinement. It is a uniform coded-machine theorem implementing the finite certificate above, followed by the arithmetic-to-track translation and the explicit stream construction. Until that connection is made, the sparse degree realization remains a mathematical construction rather than a formal consequence of Astra0071.
