@@ -169,7 +169,7 @@ def main() -> None:
         dependency_checks.append({"name": name, "expected": revision, "actual": actual,
                                   "tracked_sources_clean": True})
 
-    claims_path = args.claims.resolve() if args.claims else HERE / "integration/claims.json"
+    claims_path = args.claims.resolve() if args.claims else HERE / "round3/claims.json"
     theorem_path = verification / "theorems.json"
     if receipt["schema"] == "repetition-canonical-verification-v3":
         require(receipt.get("local_module_coverage_complete") is True, "Missing complete import coverage")

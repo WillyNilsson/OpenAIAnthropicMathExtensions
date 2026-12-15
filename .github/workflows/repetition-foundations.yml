@@ -1,7 +1,7 @@
-name: Positive tensor theorem and repetition
+name: Positive tensor theorem and finite type law
 on:
   push:
-    branches: [formalize/2026-12-14-repetition-tensor]
+    branches: [formalize/2026-12-14-repetition-tensor, formalize/2026-12-14-repetition-types]
   pull_request:
     paths:
       - 'Extensions.lean'
@@ -50,13 +50,41 @@ jobs:
       - name: Rebuild the canonical root, audit every local declaration and replay proof declarations
         run: python3 research/repetition-formalization/verify.py --output build/repetition-verified
       - name: Seal source copies, dependency pins and theorem statements
-        run: python3 research/repetition-formalization/seal.py --verification build/repetition-verified
+        run: python3 research/repetition-formalization/seal.py --verification build/repetition-verified --claims research/repetition-formalization/round3/claims.json
+      - name: Inspect the full compiled declaration bodies with a separate auditor
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPETITION_CHECKED_COMMIT="$(git rev-parse HEAD)"
+          python3 research/repetition-formalization/tools/run_raw_audit.py \
+            --proof-source-commit "$REPETITION_CHECKED_COMMIT" \
+            --source-kind published \
+            --receipt build/repetition-verified/verification.json \
+            --output build/repetition-raw-audit
+      - name: Export the full flagship statements and actual domain definitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPETITION_DISPLAY_COMMIT="$(git rev-parse HEAD)"
+          python3 research/repetition-formalization/tools/run_explicit_round3.py \
+            --verification build/repetition-verified \
+            --proof-source-commit "$REPETITION_DISPLAY_COMMIT" \
+            --source-kind published \
+            --output build/repetition-explicit-display
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: repetition-tensor-evidence
+          name: repetition-type-law-evidence
           path: |
             build/repetition-verified/*.json
             build/repetition-verified/*.txt
+            build/repetition-raw-audit/*.json
+            build/repetition-raw-audit/*.txt
+            build/repetition-raw-audit/*.log
+            build/repetition-raw-audit/source/RawAxiomAudit.lean
+            build/repetition-explicit-display/*.json
+            build/repetition-explicit-display/*.txt
+            build/repetition-explicit-display/source/*.lean
+            build/repetition-explicit-display/source/*.json
           retention-days: 30
           if-no-files-found: warn
