@@ -7169,5 +7169,200 @@
     "module": "Extensions.Astra0105",
     "name": "FixedQuery.Astra.echoTaggedCells_mem",
     "statement": "∀ {a b : ℕ},\n  2 ≤ a →\n    2 ≤ b →\n      ∀ (x y n : ℕ),\n        n ∈ FixedQuery.Astra.echoTaggedCells a b x y ↔\n          (Nat.unpair n).1 = 0 ∧ FixedQuery.Astra.EchoSlice a a x y (Nat.unpair n).2 ∨\n            (Nat.unpair n).1 = 1 ∧ FixedQuery.Astra.EchoSlice a b x y (Nat.unpair n).2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0106",
+    "name": "FixedQuery.Astra.EchoBlockCopy.patch_sums",
+    "statement": "∀ {I J : Type} {B : FixedQuery.Local.Blocks I} {a b H k D s t r h j w : ℕ} {p : ℕ → ℕ}\n  (copy : FixedQuery.Astra.EchoBlockCopy a b H k D p s t r h j) (ha : 2 ≤ a) (hb : 2 ≤ b),\n  StrictMono p →\n    ∀ (cells : FixedQuery.Astra.EchoBaseCells B a b p s) (S : Finset J) (c : J → ℤ)\n      (ρ σ : J → FixedQuery.Local.Point),\n      (∀ i ∈ S, (c i).natAbs ≤ H) →\n        (∀ i ∈ S, (copy.patch ha hb cells).Image w (ρ i) (σ i)) →\n          ∃ l z,\n            FixedQuery.Astra.EchoSlots a a H S.card (p s) (p t) l ∧\n              FixedQuery.Astra.EchoSlots a b H S.card (p s) (p t) z ∧\n                FixedQuery.Astra.echoLinear a b S c ρ =\n                    FixedQuery.Astra.echoSlotSum a l + FixedQuery.Astra.echoSlotSum b z ∧\n                  FixedQuery.Astra.echoLinear a b S c σ =\n                    FixedQuery.Astra.echoSlotSum a (FixedQuery.Astra.echoSlotShift h l) +\n                      FixedQuery.Astra.echoSlotSum b (FixedQuery.Astra.echoSlotShift j z)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0106",
+    "name": "FixedQuery.Astra.EchoPatch.core",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) (S : Finset J)\n  (hs : S.Nonempty) (v : J → V) (f : (J → FixedQuery.Local.Point) → Prop)\n  (dep : ∀ (ρ σ : J → FixedQuery.Local.Point), (∀ i ∈ S, (ρ i).index = (σ i).index) → (f ρ ↔ f σ)),\n  (∀ (ρ σ : J → FixedQuery.Local.Point), (∀ i ∈ S, E.Image 0 (ρ i) (σ i)) → (f ρ ↔ f σ)) →\n    E.Preserves (FixedQuery.Local.Formula.atom (FixedQuery.Astra.echoCoreAtom B S hs v f dep))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0106",
+    "name": "FixedQuery.Astra.echoLinear_dep",
+    "statement": "∀ {J : Type} (a b : ℕ) (S : Finset J) (c : J → ℤ) (d : Bool) (ρ σ : J → FixedQuery.Local.Point),\n  (∀ i ∈ S, (ρ i).index = (σ i).index) →\n    (FixedQuery.Separation.Row.side d (FixedQuery.Astra.echoLinear a b S c ρ) ↔\n      FixedQuery.Separation.Row.side d (FixedQuery.Astra.echoLinear a b S c σ))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0106",
+    "name": "FixedQuery.Astra.echoLinear_safe",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} {a b H k D s : ℕ} {p : ℕ → ℕ} (ha : 2 ≤ a)\n  (hb : 2 ≤ b),\n  StrictMono p →\n    ∀ (cells : FixedQuery.Astra.EchoBaseCells B a b p s) (S : Finset J) (hs : S.Nonempty)\n      (v : J → V) (c : J → ℤ) (d : Bool),\n      S.card ≤ k →\n        (∀ i ∈ S, (c i).natAbs ≤ H) →\n          FixedQuery.Astra.EchoPatchSafe H k D ha hb cells\n            (FixedQuery.Local.Formula.atom\n              (FixedQuery.Astra.echoCoreAtom B S hs v\n                (fun ρ => FixedQuery.Separation.Row.side d (FixedQuery.Astra.echoLinear a b S c ρ))\n                ⋯))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0106",
+    "name": "FixedQuery.Astra.echoRead_safe",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} {a b H k D s : ℕ} {p : ℕ → ℕ} (ha : 2 ≤ a)\n  (hb : 2 ≤ b) (cells : FixedQuery.Astra.EchoBaseCells B a b p s) (v : V) (g : ℕ → ℕ → Prop)\n  {d : ℕ},\n  0 < d →\n    d ≤ D →\n      FixedQuery.Astra.EchoPatchSafe H k D ha hb cells\n        (FixedQuery.Local.Formula.atom\n          (FixedQuery.Astra.echoCoreAtom B {()} ⋯ (fun x => v)\n            (fun ρ =>\n              g (Nat.unpair (ρ ()).index).1 (FixedQuery.Astra.echoTaggedPower a b (ρ ()).index % d))\n            ⋯))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0106",
+    "name": "FixedQuery.Astra.echoSpan_shift",
+    "statement": "∀ {J : Type} {S : Finset J} {ρ σ : J → FixedQuery.Local.Point} {x y : ℕ},\n  (∀ i ∈ S, x + (ρ i).block = y + (σ i).block) →\n    (FixedQuery.Astra.echoSpan S ρ ↔ FixedQuery.Astra.echoSpan S σ)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0107",
+    "name": "FixedQuery.Astra.EchoPatch.allRows",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) (l : List J)\n  (f : J → FixedQuery.Local.Formula B V),\n  (∀ i ∈ l, E.Preserves (f i)) → E.Preserves (FixedQuery.Astra.echoAllRows l f)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0107",
+    "name": "FixedQuery.Astra.EchoPatch.gapFormula",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) (v : J → V)\n  (L G : Finset J), E.Preserves (FixedQuery.Astra.echoGapFormula B v L G)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0107",
+    "name": "FixedQuery.Astra.EchoPatch.origin",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) (a b : ℕ)\n  (S : Finset J) (o : J) (ho : o ∈ S) (v : J → V) (c : J → ℤ) (z : I → ℤ) (d : Bool),\n  E.Preserves (FixedQuery.Local.Formula.atom (FixedQuery.Astra.echoOriginAtom B a b S o ho v c z d))"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0107",
+    "name": "FixedQuery.Astra.EchoPatch.rowCases",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  (q : FixedQuery.Local.Formula B V) (l : List J) (f : J → FixedQuery.Local.Formula B V),\n  E.Preserves q →\n    (∀ i ∈ l, E.Preserves (f i)) →\n      E.Preserves (q.disj (FixedQuery.Astra.echoAllRows l fun i => (f i).neg).neg)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0107",
+    "name": "FixedQuery.Astra.echoRowTree_safe",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} {a b H k D s : ℕ} {p : ℕ → ℕ} (ha : 2 ≤ a)\n  (hb : 2 ≤ b),\n  StrictMono p →\n    ∀ (cells : FixedQuery.Astra.EchoBaseCells B a b p s) (o : J) (v : J → V) (c : J → ℤ) (z : I → ℤ)\n      (n : ℕ) (S : Finset J) (d : Bool),\n      S.card ≤ k →\n        (∀ i ∈ S, (c i).natAbs ≤ H) →\n          FixedQuery.Astra.EchoPatchSafe H k D ha hb cells\n            (FixedQuery.Astra.echoRowTree B a b o v c z n S d)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.EchoGapDominates.mono",
+    "statement": "∀ {J : Type} {p : J → ℕ} {val : Finset J → ℤ} {S T : Finset J},\n  FixedQuery.Astra.EchoGapDominates p val S → T ⊆ S → FixedQuery.Astra.EchoGapDominates p val T"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoAllRows_sat",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (l : List J) (f : J → FixedQuery.Local.Formula B V)\n  (x : I) (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.Formula.sat x (FixedQuery.Astra.echoAllRows l f) ρ ↔\n    ∀ i ∈ l, FixedQuery.Local.Formula.sat x (f i) ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoGapFormula_sat",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (v : J → V) (L G : Finset J) (x : I)\n  (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.Formula.sat x (FixedQuery.Astra.echoGapFormula B v L G) ρ ↔\n    FixedQuery.Separation.Gap (fun i => (ρ (v i)).block) L G"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoLocalSign_sat",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (a b : ℕ) (S : Finset J) (hs : S.Nonempty) (o : J)\n  (v : J → V) (c : J → ℤ) (z : I → ℤ) (d : Bool) (x : I) (ρ : V → FixedQuery.Local.Point),\n  (ρ (v o)).block = 0 →\n    (FixedQuery.Local.Formula.sat x (FixedQuery.Astra.echoLocalSign B a b S hs o v c z d) ρ ↔\n      FixedQuery.Astra.echoSpan S (ρ ∘ v) ∧\n        FixedQuery.Separation.Row.side d (FixedQuery.Astra.echoRowValue a b o c (z x) (ρ ∘ v) S))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoRowCases_sat",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (q : FixedQuery.Local.Formula B V) (l : List J)\n  (f : J → FixedQuery.Local.Formula B V) (x : I) (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.Formula.sat x (q.disj (FixedQuery.Astra.echoAllRows l fun i => (f i).neg).neg)\n      ρ ↔\n    FixedQuery.Local.Formula.sat x q ρ ∨ ∃ i ∈ l, FixedQuery.Local.Formula.sat x (f i) ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoRowCover",
+    "statement": "∀ {J : Type} (ρ : J → FixedQuery.Local.Point) (S : Finset J) (P : Prop),\n  (FixedQuery.Astra.echoSpan S ρ ∧ P ∨\n      ∃ L ∈ FixedQuery.Astra.echoParts S,\n        FixedQuery.Separation.Gap (fun i => (ρ i).block) L (S \\ L) ∧ P) ↔\n    P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoRowLex",
+    "statement": "∀ (d : Bool) (u w : ℤ),\n  (w ≠ 0 → u.natAbs < w.natAbs) →\n    (FixedQuery.Separation.Row.side d w ∧\n        (¬FixedQuery.Separation.Row.side (!d) w ∨ FixedQuery.Separation.Row.side d u) ↔\n      FixedQuery.Separation.Row.side d (w + u))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoRowTree_sat",
+    "statement": "∀ {I V J : Type} {B : FixedQuery.Local.Blocks I} (a b : ℕ) (o : J) (v : J → V) (c : J → ℤ)\n  (z : I → ℤ) (x : I) (ρ : V → FixedQuery.Local.Point),\n  (ρ (v o)).block = 0 →\n    ∀ (n : ℕ) (S : Finset J) (d : Bool),\n      S.Nonempty →\n        S.card ≤ n →\n          FixedQuery.Astra.EchoGapDominates (fun i => (ρ (v i)).block)\n              (FixedQuery.Astra.echoRowValue a b o c (z x) (ρ ∘ v)) S →\n            (FixedQuery.Local.Formula.sat x (FixedQuery.Astra.echoRowTree B a b o v c z n S d) ρ ↔\n              FixedQuery.Separation.Row.side d\n                (FixedQuery.Astra.echoRowValue a b o c (z x) (ρ ∘ v) S))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0108",
+    "name": "FixedQuery.Astra.echoRowValue_split",
+    "statement": "∀ {J : Type} (a b : ℕ) (o : J) (c : J → ℤ) (z : ℤ) (ρ : J → FixedQuery.Local.Point)\n  {L S : Finset J},\n  L ⊆ S →\n    FixedQuery.Astra.echoRowValue a b o c z ρ (S \\ L) +\n        FixedQuery.Astra.echoRowValue a b o c z ρ L =\n      FixedQuery.Astra.echoRowValue a b o c z ρ S"
   }
 ]

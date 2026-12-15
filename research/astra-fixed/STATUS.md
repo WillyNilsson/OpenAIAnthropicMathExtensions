@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:44:09Z
+Work in progress · 2026-12-15T21:50:10Z
 
-105 new Lean modules compiled with warnings treated as errors. The axiom audit found 746 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+108 new Lean modules compiled with warnings treated as errors. The axiom audit found 766 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 75. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 77. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -115,6 +115,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0103](Extensions/Astra0103.lean) · Transport of simultaneous local projection under two-sort block copies
 - [Astra0104](Extensions/Astra0104.lean) · Patch invariance of normalization and numbered word colors
 - [Astra0105](Extensions/Astra0105.lean) · Recurrence of compiled two-power words under local test invariance
+- [Astra0106](Extensions/Astra0106.lean) · Patch-safe signed power rows and modular observations
+- [Astra0107](Extensions/Astra0107.lean) · Origin-guarded signed rows and patch-safe recursive gap decomposition
+- [Astra0108](Extensions/Astra0108.lean) · Semantic correctness of signed row trees under gap dominance
 
 ## Research leads
 
@@ -145,4 +148,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0106: establish patch invariance for the initial homogeneous signed-row atoms and modular atoms, matching the existing separation-to-points constructors; then instantiate the compiled recurrence theorem.
+    Astra0109: derive EchoGapDominates for tagged power assignments using spaced good cuts, explicit low-sum bounds and the two high power subtotals.
