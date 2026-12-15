@@ -1,0 +1,2014 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex},pdftitle={Two states and the cost of quantum memory}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Two states and the cost of quantum memory}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\dagger}
+\newcommand{\imag}{\mathrm i}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\trn}{\mathsf T}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dt}[2]{\tfrac12\|#1-#2\|_1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BL}{\mathcal B}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ranko}{\operatorname{rank}}
+\newcommand{\suc}{\operatorname{Succ}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\psl}{\operatorname{PSL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Com}{\operatorname{Comm}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Idd}{\mathrm{id}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}QUANTUM INFORMATION\hfill RESEARCH NOTE\par}
+\vspace{4pt}
+{\color{rulegray}\hrule height 1.15pt}
+\vspace{13pt}
+{\sffamily\bfseries\color{navy}\fontsize{24}{28}\selectfont\raggedright
+Two states and the cost\\of quantum memory\par}
+\vspace{5pt}
+{\sffamily\large\color{secondary}\raggedright
+Identical spectra and opposite storage costs\par}
+\vspace{13pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and checks\par}
+\vspace{7pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+A source emits one of two known states. Consider two possible
+designs of the source. How much does comparing their best
+decisions tell us about their storage requirements?
+We give full-rank binary experiments on $N$ qubits for which
+every real linear combination has the same spectrum across
+the designs. The equality extends to matrix coefficients
+of any prescribed fixed size. Even allowing unrestricted
+quantum side information and arbitrarily many guesses,
+the largest additive difference of success probabilities
+tends to zero. Yet neither experiment can simulate the
+other to small fixed error. One needs linearly more qubits
+with classical storage free. The other needs linearly
+more bits when all storage counts. Under one common
+unknown global basis, deciding which design was used
+takes $\Theta(4^N)$ preparations, with arbitrary collective
+measurements and adaptive classical choices of the label.
+We also answer a matrix-size question of Lawrence. A generating
+Hermitian pair can retain a square determinant for every size-two
+probe in dimension eight, and eight is minimal.
+\end{abstract}
+
+\section{What the comparison means}\label{intro}
+
+There are two distinct problems in the result. In the
+\emph{storage problem} the two possible states of one device
+are known in a calibrated basis, but the label of the
+one state received is unknown. A single encoder and decoder
+must recover either state. In the \emph{identification problem}
+the observer knows the two possible designs of the device
+and can request either label on each use. The outputs
+are in an unknown basis common to all uses. The task
+is to tell which design is present. The requested labels
+are known in this second problem.
+
+All spaces are finite-dimensional. States have trace one.
+A channel is completely positive and trace preserving.
+Write $d(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$.
+For two experiments $\EE=(\rho_0,\rho_1)$ and
+$\FF=(\sigma_0,\sigma_1)$ put
+\[
+  \Delta(\EE,\FF)=\min_{\Phi\ {\rm channel}}\max_{i=0,1}
+                         d(\Phi(\rho_i),\sigma_i).
+\]
+
+A memory has the form $\bigoplus_j M_{d_j}(\C)$,
+where the index $j$ is classical. Write $Q_\epsilon(\EE)$
+for the minimum $\log_2\max_j d_j$ over round trips
+through a memory at worst-label error at most $\epsilon$,
+and $T_\epsilon(\EE)$ for the minimum $\log_2\sum_j d_j$
+at that error. The minima are separate. No prior
+entanglement or other side resource is free, and a round
+trip only has to recover the density matrix.
+
+For a guessing game, take arbitrary positive semidefinite
+matrices $B_{ia}$ on an auxiliary space $R$, with
+$\sum_{i,a}\tr B_{ia}=1$. The referee chooses a label
+$i$ and an answer $a$ according to these traces and
+sends the corresponding normalized side state along
+with the output at $i$. The success probability is
+\begin{equation}\label{game}
+ V_\EE(B)=\max_{M_a\ge0,\ \sum M_a=\Id}
+             \sum_{i,a}\tr M_a(\rho_i\otimes B_{ia}).
+\end{equation}
+The number of possible answers and the side dimension
+can be arbitrary finite integers. We also write
+$\EE^{[k]}=(\rho_0^{\otimes k},\rho_1^{\otimes k})$
+for repetitions of the same label. The game asks for
+one answer, with score one for a correct guess.
+
+\begin{theorem}[Two experiments]\label{main}
+Fix an integer $h\ge1$ and $0<\alpha<1/12$.
+There are constants $\epsilon_0,c>0$ and, for
+unbounded $N$, binary experiments $\EE,\FF$ on
+$D=2^N$ dimensions with all four states between
+$\Id/(2D)$ and $2\Id/D$, with the following properties.
+\begin{enumerate}
+\item For every triple of Hermitian matrices $Z,X,Y$
+of common size at most $h$, the two matrices
+\begin{equation}\label{pencil}
+ Z\otimes\Id+X\otimes\rho_0+Y\otimes\rho_1,
+ \qquad
+ Z\otimes\Id+X\otimes\sigma_0+Y\otimes\sigma_1
+\end{equation}
+have identical spectra with multiplicities. Also
+the traces of every labelled word of length at
+most $cN$ agree.
+\item The following convergence is uniform in
+repetitions, side dimensions and answer counts.
+\begin{equation}\label{abs}
+             \sup_{k\ge1,\, B}
+             |V_{\EE^{[k]}}(B)-V_{\FF^{[k]}}(B)|=o(1).
+\end{equation}
+\item Both $\Delta(\EE,\FF)$ and $\Delta(\FF,\EE)$
+are at least $\epsilon_0$. For $0\le\epsilon\le\epsilon_0$,
+\begin{equation}\label{gaps}
+   Q_\epsilon(\FF)-Q_0(\EE)\ge\alpha N,\qquad
+   T_\epsilon(\EE)-T_0(\FF)\ge\alpha N .
+\end{equation}
+\item Draw one Haar unitary on $\C^D$ and apply it
+by conjugation to every requested state of the
+unknown experiment. With equal priors, at any fixed
+target error in $(0,1/2)$ the number of preparations
+needed to identify the design is $\Theta(D^2)$.
+This permits arbitrary collective operations, quantum
+memory and adaptive classical label requests. The same
+order holds for worst-case common basis and worst-case
+design. The first possible difference of Haar-averaged
+word states is at length $\Theta(N)$.
+\end{enumerate}
+\end{theorem}
+
+A real pencil already gives all one-copy binary
+hypothesis-test errors at all priors. For a known
+choice of a bounded ancillary dimension $h$, part 1
+also covers auxiliary states depending on the label.
+The construction may depend on $h$ and $\alpha$.
+In part 2 the supremum has no such dimension bound.
+Part 2 is additive. In Section~\ref{relative} we
+construct games whose success probabilities are of
+order $D^{-2}$ and whose \emph{relative} gaps remain
+large. This is consistent with the complete comparison
+criterion of Jen\v cov\'a \cite{jencova}.
+
+Part 4 concerns a classically addressed preparation
+device. It also covers inputs measured in a fixed
+classical label basis by the device. It gives no
+access to a coherent state preparation unitary, its
+inverse or a purification. In particular the
+basis is held fixed across the preparations.
+If a fresh global Haar unitary is drawn on every
+call, all outputs average independently to $\Id/D$.
+
+\paragraph{How the proof fits together.}
+The cost reversal follows from the irreducible
+representations of two finite groups. We store a
+matrix block once even when many identical copies
+of it occur in a representation. Fewer, larger
+blocks can require fewer total bits and more
+quantum storage. Expansion makes this distinction
+stable under approximation.
+
+To present the matrices using just two states, we
+put each of four generating operators on an edge
+of a larger matrix. The other edges use exterior
+multiplication and contraction. A matrix pencil
+of bounded size leaves one exterior direction
+unused. This makes its characteristic polynomial
+independent of all four generators. In contrast,
+the spectral projections from different likelihood
+tests recover the edges when taken \emph{together}.
+
+Two further estimates turn this algebra into a
+statistical statement. A uniform approximation
+of a guessing optimization by traces of words
+gives part 2. A separate comparison using complex
+matrices that cancel low-order traces gives the
+sample lower bound. Only the two original physical
+experiments are prepared.
+
+\paragraph{Relation to earlier work.}
+The construction is in the setting of Kippenhahn
+pencils, their counterexamples and their matrix
+extensions \cite{law,stessin}. Section~\ref{small}
+answers a size question from the final remarks
+of Lawrence with an explicit order-eight pair. The use of a
+\emph{fixed} maximum matrix size in part 1 matters.
+We use the principle of irreducible information
+in the Koashi--Imoto decomposition \cite{ki}.
+The recovery argument uses near equality in
+optimal binary tests, related to \cite{recover}.
+The finite-label construction in \cite{dynamics}
+instead matches arbitrary small sublists by varying
+a binary commutation matrix.
+
+Our Haar estimate adapts the complex power-sum
+comparison in \cite{obs} to noncommuting states
+and a fixed fraction of the full space. The
+discrimination task concerns a family up to
+simultaneous rotation. Results for one spectrum
+\cite{fow,wang,bst} concern a different estimation
+problem. Each individual spectrum here is exactly
+the same in the two hypotheses. The upper bound
+uses ordinary quantum tomography \cite{tomography}.
+
+\section{Two groups with different storage costs}\label{groups}
+
+Use the left regular representation $U$ on $\ell_2(G)$.
+Its normalized trace on $U_x$ is one for $x=1$ and
+zero otherwise. Write $d_\pi$ for the dimensions of
+the complex irreducible representations of $G$. Then
+\[
+             \ell_2(G)=\bigoplus_\pi V_\pi\otimes\C^{d_\pi},
+       \quad U_x=\bigoplus_\pi \pi(x)\otimes\Id_{d_\pi},
+       \quad \sum_\pi d_\pi^2=|G|.
+\]
+We need short-word agreement and a uniform spectral gap
+for two generators. All group ranks in the construction
+are fixed as the field sizes grow.
+
+\begin{lemma}[Choice of generators]\label{gaplemma}
+For fixed $j\ge2$ and every sufficiently large prime
+$p$, $G=\psl_j(\mathbb F_p)$ has generators $g_1,g_2$
+with the following properties. No nonempty reduced
+word of length at most $c_j\ln p$ represents the
+identity. For any unitary representation $V$ of
+$G$ and any vector $v$,
+\begin{equation}\label{gap}
+   \dist(v,V^G)^2\le C_j\sum_{b=1}^2
+                         \|V(g_b)v-v\|^2
+\end{equation}
+where $V^G$ denotes the invariant subspace.
+The constants $c_j>0$ and $C_j<\infty$ depend only
+on $j$. The word diameter is $O_j(\log |G|)$.
+\end{lemma}
+
+\begin{proof}
+Use Breuillard, Green, Guralnick and Tao
+\cite[Theorem 1.2]{bggt}. Two independent uniform
+elements give a symmetric Cayley walk with expansion
+bounded below in terms of $j$, with probability
+tending to one. The gap on the regular representation
+gives \eqref{gap} by splitting into irreducibles,
+since all irreducibles occur there. The lazy walk
+then contracts the orthogonal complement of
+constants by a factor bounded below one. Starting
+at a point mass, after $O_j(\log|G|)$ steps the
+$\ell_2$ error from uniform is less than $1/|G|$,
+so every point is reached.
+
+Here is a short check of the required relations.
+Draw independent uniform lifts to $\SL_j$.
+The chart with an invertible leading minor of
+every size is parametrized by a unit lower triangular
+matrix, a determinant-one invertible diagonal,
+and a unit upper triangular matrix, in that order.
+It has
+$p^{j(j-1)}(p-1)^{j-1}$ points. The group has size
+$p^{j^2-1}\prod_{i=2}^{j}(1-p^{-i})$ by counting
+ordered bases. The chart thus has probability
+$1-O_j(1/p)$.
+
+For any reduced nonempty word of length $l$,
+being scalar on the chart forces vanishing of
+all off-diagonal entries and diagonal differences.
+After clearing the nonzero diagonal denominators,
+these are polynomials of degree $O_j(l)$, since
+inverses can be taken by adjugates. At least one
+is nonzero when $2\cdot4^l<p$. To see this,
+specialize to the upper and lower unipotent two by
+two integer matrices with off-diagonal entry three,
+extended by the identity. Both lie on the chart.
+They freely generate in the projective action:
+each nonzero power of the upper generator sends
+$|x|<|y|$ into $|x|>|y|$, and each nonzero power
+of the lower one has the reverse property. The
+ping-pong argument applies since both cyclic
+groups have more than two elements. Explicitly
+a reduced word may be conjugated to one starting
+and ending with a power of the same generator,
+and such a word moves every vector in the opposite
+cone into the other cone. Entries of the original
+word are bounded by $4^l$ by the row sum norm.
+A nonzero witness to being nonscalar therefore
+survives reduction.
+
+On the chart the root bound for a multivariate
+polynomial on a product grid gives probability
+$O_j(l/(p-1))$ for each such relation. It follows
+by induction on the variable count using the
+leading coefficient in one variable. A union bound
+over at most $4\cdot 3^{l-1}$ words at each length
+proves the short-word property with probability
+tending to one for sufficiently small $c_j$.
+\end{proof}
+
+\begin{lemma}[Two elementary degree estimates]\label{degrees}
+For odd $p$, the largest irreducible dimension
+of $\psl_2(\mathbb F_p)$ is at most $p+1$.
+For fixed $j$ the sum of the irreducible dimensions
+of $\psl_j(\mathbb F_p)$ is
+$O_j(p^{(j^2+j-2)/2})$.
+\end{lemma}
+
+\begin{proof}
+For the first assertion inflate an irreducible
+representation to $\SL_2(\mathbb F_p)$. Write
+$U_+$ for the upper unipotent subgroup, with
+elements $u(t)$. A nonzero $U_+$-fixed space
+is invariant under the upper triangular subgroup,
+on which it contains a character line since the
+diagonal quotient is abelian. Translates of this
+line span, giving the index bound $p+1$.
+
+Every nontrivial character $\psi$ of $U_+$ occurs
+with multiplicity at most one. For clarity,
+let $e_\psi$ be its rank-one character idempotent
+in the complex group algebra of $U_+$. The corner
+$e_\psi\C[\SL_2]e_\psi$ is commutative. Indeed
+the anti-involution
+\[
+        \begin{pmatrix}a&b\\ c&d\end{pmatrix}
+          \longmapsto
+        \begin{pmatrix}d&b\\ c&a\end{pmatrix}
+\]
+fixes that corner pointwise. It fixes $U_+$, and
+when $c\ne0$ the decomposition
+\[
+          u(a/c)
+          \begin{pmatrix}0&-1/c\\ c&0\end{pmatrix}
+          u(d/c)
+\]
+shows that the two outer character factors are
+simply interchanged. When $c=0$, a nonzero
+sandwiched group element requires
+$\psi(u(t))=\psi(u(a^2t))$ for all $t$, whence
+$a^2=1$ and the element itself is fixed.
+In the irreducible decomposition the corner is
+the sum of full matrix algebras on the corresponding
+character spaces. Commutativity proves the
+multiplicity claim. Without any trivial character
+the dimension is therefore at most $p-1$.
+
+For the other assertion there are $p^{j-1}$
+possible characteristic polynomials in $\SL_j$.
+Each supports $O_j(1)$ conjugacy classes in
+$\GL_j$ by rational canonical form. Each such
+class in $\SL_j$ splits into at most $j$ classes
+under special linear conjugacy, since the determinant
+of the centralizer contains all $j$th powers via
+scalars. Quotienting by the center cannot increase
+the number of classes. Thus there are $O_j(p^{j-1})$
+irreducibles. Cauchy--Schwarz and the sum of squares
+give the result.
+\end{proof}
+
+Fix $j\ge3$ large enough that
+\begin{equation}\label{alpha}
+                    \frac{j-2}{12(j+1)}>\alpha .
+\end{equation}
+For an integer $x$ tending to infinity take primes
+$p\in[x^{j^2-1},2x^{j^2-1}]$ and $q\in[x^3,2x^3]$
+by Bertrand's postulate. Use two groups
+\[
+        G_A=\psl_2(\mathbb F_p),\qquad
+        G_B=\psl_j(\mathbb F_q).
+\]
+They have the same order of magnitude
+$x^{3(j^2-1)}$ by the preceding group size formula,
+up to the bounded center factors. Choose generators
+by Lemma~\ref{gaplemma}. Their normalized regular
+traces agree on every word through length $c'\log x$
+in the two generators and their inverses. A word
+at that length represents the identity exactly
+when it freely reduces to the empty word.
+
+\section{Encoding a representation in two states}\label{construct}
+
+For either group multiply the regular representation
+by the identity on a space of dimension equal to
+the order of the other group. The repeated permutation
+operators $U_1,U_2$ now act on the same dimension
+$M=|G_A||G_B|$ in both designs. The repetition will
+be used in the sample lower bound. On a qubit times
+this space use four Hermitian involutions
+\begin{equation}\label{involutions}
+ J_1=X\otimes\Id,\qquad J_2=Z\otimes\Id,\qquad
+ J_{2+b}=\begin{pmatrix}0&U_b\\U_b^\ad&0\end{pmatrix},
+                            \quad b=1,2.
+\end{equation}
+In this formula $X,Z$ denote the usual Pauli matrices.
+The qubit matrix units are polynomials in the
+first two involutions. The off-diagonal entries
+of the other two give the regular generators by
+multiplication with those matrix units.
+
+\subsection{An exterior space with an unused direction}
+
+Set $l=h+1$ and let $V=\bigwedge\C^l$ be the full
+exterior space with its standard orthonormal subset
+basis. Write $e_\emptyset$ and $e_{\rm all}$ for
+the vacuum and top wedge. If $b_i$ is left exterior
+multiplication by the $i$th basis vector, put
+\[
+          \Gamma_i=b_i+b_i^\ad,\qquad S_i=\Id+\Gamma_i/2.
+\]
+Then $\Gamma_i$ is a real symmetric involution
+and $S_i^2=5\Id/4+\Gamma_i$. In particular $S_i$
+is invertible. The creation operators anticommute,
+and $b_i^\ad b_j+b_j b_i^\ad=\delta_{ij}\Id$,
+directly on subsets. A real orthogonal change of
+basis acts unitarily on the exterior space, rotates
+the list of $\Gamma_i$ by that same change of
+basis and preserves each degree.
+
+Build an outer space $W$ as follows.
+\begin{itemize}
+\item Take one line with unit vector $o$.
+\item For each $b=1,\ldots,4$ take a copy $V_b$ of $V$,
+and $l$ additional copies $V_{bi}$, $1\le i\le l$.
+Call the former a base and the latter its satellites.
+\end{itemize}
+Thus $w=\dim W=1+4(l+1)2^l$. Tensor the outer space
+with the internal $2M$-dimensional space in
+\eqref{involutions}. The resulting signal space
+has dimension $S=2wM$. Put $s=2w$.
+Take $D$ to be the smallest power of two at least
+$3S$, and use the remaining $D-S$ dimensions as a
+common block. In particular
+\begin{equation}\label{dims}
+ \frac16<\frac{S}{D}\le\frac13,\qquad
+ N=\log_2 D=6(j^2-1)\log_2 x+O_{h,j}(1).
+\end{equation}
+
+On the outer space choose a diagonal $\Lambda$
+whose distinct levels are the line $o$, each
+degree of each separate base, and each whole
+satellite separately. Use nonzero distinct real
+values, with zero trace and norm at most $1/4$.
+For example choose distinct positive integers
+on all but the line $o$, take the negative of
+their dimension-weighted sum on that line,
+then rescale all values by a common rational factor.
+Tensor with the internal identity. Extend by zero
+on the common block. We use the same symbol
+$\Lambda$ for this full matrix.
+
+Define a Hermitian matrix $B$ by the following
+off-diagonal blocks and their adjoints, and take
+zero in all other positions.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Domain & Range & Map on the indicated blocks\\
+\midrule
+$V_{bi}$ & $V_b$ & $S_i\otimes\Id$\\
+$o$ & $V_b$ & $e_\emptyset\otimes\Id+e_{\rm all}\otimes J_b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $\|B\|_{\op}\le 8+6l$ by summing
+the norms of the self-adjoint edge pairs.
+All nonzero blocks join distinct levels of
+$\Lambda$. Let $\gamma$ be the least gap
+between any two of its distinct values, including
+the zero for the common block. Fix a positive
+rational $\theta$ with
+$2\theta(8+6l)<\min(\gamma/4,1/4)$.
+The binary list is
+\begin{equation}\label{states}
+             \rho_0=(\Id+\theta B)/D,\qquad
+             \rho_1=(\Id+\Lambda)/D .
+\end{equation}
+Use $\sigma_i$ for the second group. These are
+states with the claimed spectral bounds. Within
+each list measuring the projection onto the level
+$o$ separates the labels by a fixed positive
+probability gap, by \eqref{dims} and the nonzero
+diagonal value there.
+
+\begin{lemma}[Exact pencil agreement]\label{exterior}
+For every triple of Hermitian matrices $Z,X,Y$
+of common size at most $h$, the spectrum of
+\[
+             \Id\otimes Z+\Lambda\otimes X+B\otimes Y
+\]
+is independent of the four involutions, for fixed
+internal dimension. On the signal part the
+characteristic polynomial is the $2M$th power
+of the one obtained on $W$ with scalar involutions
+all equal to one.
+\end{lemma}
+
+\begin{proof}
+Subtract a real spectral parameter $\lambda$ and
+first take $|\lambda|$ large so that all block
+eliminations are permitted. Write $a_{bi}$ for the
+diagonal value on a satellite. Eliminating the
+satellites leaves in base $b$, apart from the
+internal identity, a term
+\begin{equation}\label{sat}
+       -\sum_i(5\Id/4+\Gamma_i)\otimes A_i,\qquad
+       A_i=Y(Z+a_{bi}X-\lambda\Id)^{-1}Y .
+\end{equation}
+All other terms on that base act by scalars on
+each exterior degree, with a matrix on the test
+space. For a test of size $k\le h$,
+$Y\operatorname{adj}(Z+tX-\lambda\Id)Y$ is a
+matrix polynomial in real $t$ of degree at most
+$k-1$ with Hermitian coefficients. Each $A_i$
+is a real scalar times one of its values.
+Thus they lie in a real span of dimension at
+most $k$, and there is a real unit vector $u$
+with $\sum_i u_i A_i=0$. Choose a real orthogonal
+change of basis with $u$ as one direction.
+After rotation this direction has no creation
+or annihilation term in \eqref{sat}. Occupation
+of that direction is therefore preserved by
+the base matrix and by its inverse. In particular
+the block of the inverse between the vacuum and
+the top wedge is zero, in both orientations.
+This argument can use a different direction in
+each base. The exterior change of basis fixes
+the vacuum and multiplies the top by a sign.
+
+Now eliminate the bases. The cross terms with
+one $J_b$ in the Schur complement at $o$ vanish
+by the zero inverse blocks. Those with two give
+$J_b^\ad J_b=\Id$. Thus every remaining
+determinant factor is the scalar-internal one
+raised to the internal dimension, including
+the factors already eliminated. The identity
+extends to all $\lambda$ by polynomial equality.
+\end{proof}
+
+Absorb the identity coefficients and scalar
+rescalings in \eqref{states} into $Z,X,Y$.
+This proves the pencil assertion of
+Theorem~\ref{main}. For any word in $\Lambda,B$
+expand its trace using the displayed blocks.
+Each term involves an internal word in the $J_b$
+of no greater length. Expansion of the qubit blocks
+reduces this to regular traces of generator words.
+The short relation property in Section~\ref{groups}
+and the equality of internal dimensions prove the
+word assertion, also for the states in \eqref{states}.
+
+\subsection{The same encoding exposes the generators jointly}
+
+The next lemma uses the spectral projections
+of several different binary tests, with their
+positions relative to one another.
+
+\begin{lemma}[Fixed polynomial extraction]\label{extract}
+There exists a finite set of positive ratios $c$,
+depending only on the chosen outer construction,
+such that
+\[
+  H(c)=D(\rho_1-c\rho_0),\qquad R(c)=\sign H(c)
+\]
+have $|H(c)|\ge b_0\Id$ for some $b_0>0$
+independent of $M$. From the $R(c)$ by fixed
+noncommutative polynomials one obtains
+\begin{enumerate}
+\item $\Lambda,B$ and the projection onto the signal space,
+\item all signal matrix units $E_{ab}$ of the outer
+space and qubit, tensored with the identity on the
+repeated regular representation, and
+\item $\Id_s\otimes U_1,\Id_s\otimes U_2$ on the
+signal space, extended by zero.
+\end{enumerate}
+The same coefficients and ratios work for both
+groups and all sizes.
+\end{lemma}
+
+\begin{proof}
+Use $L(c)=\Lambda-c\theta B$, $0\le c\le2$.
+Its spectrum stays within disjoint circles of
+radius $\gamma/3$ around the original levels,
+by the perturbation bound. For each cut between
+adjacent levels take $P(c)$ to be the spectral
+projection onto the upper clusters. Near the
+midpoint of the two levels plus one, the number
+$c-1$ separates the clusters at this cut, with
+a uniform margin on some open subinterval.
+There $P(c)=(\Id+R(c))/2$. The midpoint lies
+strictly between zero and two after the shift.
+
+Each $P(c)$ has a polynomial expression of
+bounded degree in $L(c)$ with real-analytic
+coefficients on a neighborhood of $[0,2]$.
+To see this without any simplicity assumption,
+let $p_c(z)$ be $z$ times the characteristic
+polynomial of the scalar-internal signal version
+of $L(c)$. It is independent of the actual
+involutions. By Lemma~\ref{exterior} and normality,
+$p_c(L(c))=0$. On a circle used for the projection
+the resolvent is obtained by substituting $T=L(c)$ in
+\[
+                  \frac{p_c(z)-p_c(T)}{(z-T)p_c(z)},
+\]
+where the numerator is first divided as a polynomial
+in $T$. Integrate over the fixed circles around
+the upper clusters. This gives the asserted analytic
+coefficients even when eigenvalues inside a
+cluster coincide.
+
+Expand these polynomials into the finite formal
+word space on $\Lambda,B$. The coefficient vectors
+at $0$ and their first derivatives there lie in
+the span of the vectors on the open test interval.
+Indeed every linear functional vanishing on that
+span vanishes along the whole analytic curve by
+the identity theorem. A finite sublist spans.
+Consequently $P(0)$ and $P'(0)$ are fixed linear
+combinations of the identity and the available
+sign tests. This gives the same combinations
+for both representations.
+
+Differences of the $P(0)$ give the individual
+level projections, say $D_a,D_b$. Differentiating
+$[L(c),P(c)]=0$ for a cut between values $a>b$
+gives
+\[
+              D_a P'(0) D_b=
+                     -\frac{\theta}{a-b}\,D_a B D_b .
+\]
+Thus all edges between distinct levels are
+available. There are no remaining diagonal terms.
+Sum the degree projections in one base to get
+its full projection. The product going to satellite
+$i$ and back gives $5\Id/4+\Gamma_i$ on that base.
+Hence every $\Gamma_i$ there is available. A product
+of distinct $\Gamma_i$ takes the vacuum to the
+corresponding subset basis vector up to a sign.
+Sandwiching the vacuum projection now gives all
+matrix units in the base. Since $S_i$ is invertible
+with inverse a linear combination of $\Id,\Gamma_i$,
+all matrix units to the satellites follow.
+The vacuum edges link all four bases to $o$.
+Using these units and the top edges gives each
+$J_b$ in the corner at $o$, and hence on all signal
+blocks. The observations after \eqref{involutions}
+give the final qubit units and regular generators.
+All operations used only the fixed finite outer
+data. Adjoints here can be written by reversing
+words and conjugating coefficients since the
+sign-test variables are self-adjoint.
+\end{proof}
+
+\begin{corollary}[The first different word]\label{first}
+The shortest unequal trace word in the two pairs
+of states has length $\Theta(N)$. This is also the
+first length at which some requested word gives
+different states after common Haar averaging.
+\end{corollary}
+
+\begin{proof}
+The groups are nonisomorphic for large $x$.
+Indeed a largest irreducible dimension for $G_B$
+is at least $|G_B|/\sum d_\pi\gtrsim_j q^{j(j-1)/2}$
+by Lemma~\ref{degrees}, larger than $p+1$.
+Choose words of length at most the diameter $d_A$
+of $G_A$ representing all its elements, including
+the empty word at the identity. If every relation
+of length at most $2d_A+1$ held also in $G_B$,
+the chosen representatives would give a map
+respecting multiplication by each generator and
+inverse. It would be a surjective homomorphism
+from the simple $G_A$ to the nonisomorphic
+nontrivial $G_B$, which is impossible. Thus an
+internal regular word of length $O(\log x)$ has
+different traces. The matrix-unit construction in
+Lemma~\ref{extract} uses bounded-degree polynomials
+in $\Lambda,B$ directly once the level projections
+are obtained by scalar interpolation in $\Lambda$.
+So the internal trace difference yields a trace
+difference in some word in the states of length
+$O(N)$ after expanding the affine substitutions.
+
+The expectation of a slot permutation on a product
+state is a product of the traces of its cycle words.
+Any oriented order is available by choosing the
+cycle and the labels, and one can test real and
+imaginary parts. Schur--Weyl duality says the
+permutation span is exactly the common-rotation
+invariant algebra. Hence these traces characterize
+the Haar averages. The lower bound was proved
+after Lemma~\ref{exterior}.
+\end{proof}
+
+\section{How accurate recovery constrains the Kraus operators}\label{recovery}
+
+Below $\|X\|_2^2=\tr X^\ad X$ is unnormalized.
+Constants in $O(\cdot)$ may depend on $h,j$
+and the fixed generators' gap bound. They are
+uniform in $D$ and in the number of Kraus operators.
+
+\begin{lemma}[From binary tests to intertwining]\label{near}
+Let a channel $T$ with Kraus matrices $K_\nu$
+take one of the pairs to either pair with
+worst error $\epsilon$. For the corresponding
+extracted operators $X,X'$ of
+Lemma~\ref{extract}, in source and target,
+\begin{equation}\label{hsdef}
+       \sum_\nu\|X'K_\nu-K_\nu X\|_2^2=O(D\epsilon).
+\end{equation}
+There is also a channel in the reverse direction
+with worst error $O(\epsilon^{1/4})$.
+\end{lemma}
+
+\begin{proof}
+Use a ratio from the lemma and write $H,R$ for
+its source test and sign, $H',R'$ for the target.
+Their spectra match by Lemma~\ref{exterior}.
+Consequently
+\[
+  0\le \tr |H|-\tr R' T(H)\le 2D(1+c)\epsilon .
+\]
+In an eigenbasis of $H$ the middle expression is
+a sum of $|\lambda_i|$ times
+$1-\sign(\lambda_i)(T^*R')_{ii}$. All these factors
+are nonnegative because $T^*$ is unital and positive.
+Since $|\lambda_i|\ge b_0$ it follows that
+$D-\tr R'T(R)=O(D\epsilon)$. Expanding the squared
+norms for $R,R'$ gives twice this last difference.
+This proves \eqref{hsdef} for the sign list.
+It passes to any fixed polynomial by linearity,
+telescoping products and the bounded operator norms.
+This includes the normalized markers
+$X_i=D\rho_i$, $X'_i=D\sigma_i$, with the
+obvious substitutions for other directions.
+
+Here are details on reversing the approximation.
+Put $H_0=T(\Id)=\sum K_\nu K_\nu^\ad$.
+For either input,
+\[
+ X'_i(H_0-\Id)=
+       \sum_\nu (X'_i K_\nu-K_\nu X_i)K_\nu^\ad
+           +T(X_i)-X'_i.
+\]
+Use the trace norm, Cauchy--Schwarz,
+$\sum_\nu\|K_\nu\|_2^2=D$, and the uniform inverse
+bound for $X'_i$. We get
+$\|H_0-\Id\|_1=O(D\sqrt\epsilon)$.
+Set $L_\nu=K_\nu^\ad H_0^{-1/2}$ using the inverse
+on the support, and add Kraus operators to send
+the nullspace trace to a fixed state. Append zero
+$K_\nu$ for these new indices. Then
+\[
+  \sum_\nu\|L_\nu-K_\nu^\ad\|_2^2
+       =\tr(\sqrt{H_0}-\Id)^2
+       \le\|H_0-\Id\|_1 .
+\]
+These $L_\nu$ give a channel. By \eqref{hsdef}
+and trace preservation of $T$,
+$\|\sum_\nu K_\nu^\ad X'_iK_\nu-X_i\|_1=O(D\sqrt\epsilon)$.
+Replacing $K_\nu^\ad$ by $L_\nu$ on both sides
+of the sandwich costs $O(D\epsilon^{1/4})$ in trace
+norm by the last display and Cauchy--Schwarz.
+Divide by $D$.
+\end{proof}
+
+The reverse bound is included to avoid assuming
+that unequal storage requirements by themselves
+forbid one-way simulation. The general recovery
+principle for approximately preserved hypothesis
+tests is developed in \cite{recover}.
+
+\begin{lemma}[Projection onto the commutant]\label{proj}
+If $T$ recovers one experiment from itself at error
+$\epsilon$, write $\mathcal P$ for Hilbert--Schmidt
+orthogonal projection onto the commutant of the
+signal matrix units and the repeated generators,
+extended by zero as operators off the signal block.
+Then
+\begin{equation}\label{commbound}
+               \sum_\nu\|K_\nu-\mathcal P K_\nu\|_2^2
+                          \le C D\epsilon .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Commuting with the signal projection eliminates
+both blocks between the signal space and its
+complement. The squared Hilbert--Schmidt norm of
+the commutator is the sum of their squared norms. On the signal
+block first project to the commutant of $M_s$ by
+averaging conjugation by the unitary group on its
+first factor. The squared distance to this commutant
+is bounded by the sum of squared commutators with
+the matrix units times a constant depending only
+on $s$. Indeed write any such unitary as a linear
+combination of $s^2$ matrix units with coefficients
+bounded by one and use Jensen's inequality.
+The averaging projection commutes with the internal
+group conjugation. On its range apply \eqref{gap}
+to that conjugation representation on matrices.
+The latter commutators are bounded by the original
+generator commutators because the first projection
+is a contraction. This gives distance to the joint
+commutant. The common block needs no restriction.
+Now sum and apply \eqref{hsdef}.
+\end{proof}
+
+\subsection{The two memory bounds}
+
+For a group $G$ on the signal, write $b$ for its
+extra repetition count, the order of the other group.
+The signal decomposes into logical spaces of
+dimensions $d'_\pi=s d_\pi$ with multiplicities
+$b d_\pi$. Within each block the two states
+act on the logical system tensored with a
+multiple of the identity on the multiplicity
+space. This immediately gives the upper bounds
+\begin{equation}\label{memupper}
+   2^{Q_0}\le s\max_\pi d_\pi,\qquad
+   2^{T_0}\le 1+s\sum_\pi d_\pi.
+\end{equation}
+Store the index, discard the multiplicity system,
+and restore it maximally mixed. Use one extra
+classical value for the entire common block.
+
+For a matching stability estimate, apply a channel
+giving approximate recovery to half of a normalized
+maximally entangled vector on $D$ dimensions.
+With the vectorization in which the first index
+is the reference, the output is
+$D^{-1}\sum_\nu |K_\nu\rangle\!\rangle
+\langle\!\langle K_\nu|$.
+By \eqref{commbound} its probability in the
+vectorized commutant is at least $1-C\epsilon$.
+On a reference signal block $\pi$ that subspace
+requires the same output block and the maximally
+entangled line on the two logical factors, with
+no constraint on the multiplicity factors.
+Indeed the commutant on the signal is exactly
+$\bigoplus_\pi\Id_{d'_\pi}\otimes M_{b d_\pi}$.
+The reference block has probability
+\[
+        \omega_\pi=\frac{s b d_\pi^2}{D}
+               =\frac{S}{D}\frac{d_\pi^2}{|G|}.
+\]
+Thus the success probability on signal blocks,
+counted unconditionally, is at least $S/D-C\epsilon$.
+The use of the entangled vector is a consequence
+of recovery on the two states proved in the
+previous lemmas. We have imposed no extra
+entanglement fidelity assumption.
+
+Suppose this channel factors through a memory of
+total dimension $m$ and largest quantum block $d$.
+Condition on a reference signal block and trace
+out its multiplicity. The input is then a
+maximally entangled logical pair with the input
+multiplicity maximally mixed. Every decoded branch
+has Schmidt number at most $d$ across the reference
+and output, by resolving the encoder and decoder
+Kraus operators and the classical block.
+Projection to the correct output block and
+discarding the output multiplicity cannot increase
+this bound. The overlap with the logical maximally
+entangled line is at most $d/d'_\pi$ times the
+branch weight, by Cauchy--Schwarz on the Schmidt
+coefficients.
+
+Independently, let $R_\pi$ be the decoding
+subchannel restricted to the indicated output
+block with its multiplicity traced out.
+The normalized reference-memory state conditional
+on $\pi$ is bounded above by the identity. Testing
+it against the adjoint image of the maximally
+entangled projector gives a probability at most
+$\tr R_\pi^*(\Id)/d'_\pi$, using the reference
+partial trace of that projector. Moreover
+$\sum_\pi\tr R_\pi^*(\Id)\le m$ with the ordinary
+direct-sum trace. The two estimates give
+\begin{equation}\label{memorylower}
+ \frac SD-C\epsilon
+ \le\frac{S}{D s |G|}
+             \min\left(d\sum_\pi d_\pi,\ m\max_\pi d_\pi\right).
+\end{equation}
+At zero error both upper bounds in
+\eqref{memupper} are exact. Indeed every reference
+signal block with positive weight must then
+succeed with conditional probability one, so
+$d\ge d'_\pi$ and $\tr R_\pi^*(\Id)\ge d'_\pi$
+for each block. Also the common reference block
+must go to the common output block with probability
+one. Its decoder effect therefore has trace at
+least one, in addition to the signal contributions.
+This proves the exact formulas.
+
+Take $\epsilon$ sufficiently small independently
+of $D$ using \eqref{dims}. By Lemma~\ref{degrees},
+\eqref{memupper} and \eqref{memorylower},
+\[
+\begin{array}{ll}
+ Q_0(\EE)\le \log_2 p+O(1),&
+ T_\epsilon(\EE)\ge 2\log_2 p-O(1),\\[2pt]
+ Q_\epsilon(\FF)\ge \tfrac{j(j-1)}2\log_2 q-O(1),&
+ T_0(\FF)\le \tfrac{j^2+j-2}2\log_2 q+O(1).
+\end{array}
+\]
+Both gaps are at least
+$(j-1)(j-2)(\log_2 x)/2-O(1)$.
+Equations~\eqref{alpha} and \eqref{dims} give
+\eqref{gaps}. If either direction of simulation
+had arbitrarily small error, Lemma~\ref{near}
+would give the reverse with vanishing error.
+Transporting an exact compression through those
+channels would violate \eqref{gaps} by trace
+distance contraction. This proves part 3 after
+decreasing $\epsilon_0$ and discarding a finite
+initial segment if necessary.
+
+\section{Why guessing can miss the distinction}\label{guessing}
+
+This section gives a general continuity estimate.
+It applies when the number of possible guesses and
+the dimension of the quantum side information are
+both unbounded. Trace norm estimation for a fixed
+pencil alone would not justify an assertion with
+these quantifiers.
+
+\begin{lemma}[Uniform trace approximation of guessing]\label{poly}
+Use normalized trace $\tau$ on the space in question.
+Given positive semidefinite $G_1,\ldots,G_m$ with
+$\sum_a G_a\le\Id$, define
+\[
+        v(G)=\max_{E_a\ge0,\ \sum E_a=\Id}
+                                \sum_a\tau E_a G_a.
+\]
+For every $\zeta>0$ there is an integer $r(\zeta)$
+independent of $m$ and the matrix size such that
+$v(G)$ can be approximated to additive $\zeta$
+by the normalized trace of a noncommutative
+polynomial of degree at most $r(\zeta)$.
+The polynomial may depend on $m$ and $\zeta$,
+but the same one works in every matrix size.
+\end{lemma}
+
+\begin{proof}
+We give details of the uniformity. The SDP dual
+minimizes $\tau Y$ over Hermitian $Y\ge G_a$ for
+all $a$. Both sides have strict feasible points,
+so optima exist and the values agree. For primal
+and dual optimizers $E_a,Y_*$, complementary
+slackness gives $Y_*=\sum_a G_a E_a$.
+The row and column operator Cauchy--Schwarz
+inequality gives
+\[
+ \|Y_*\|_{\op}\le
+ \Big\|\sum_a G_a^2\Big\|_{\op}^{1/2}
+ \Big\|\sum_a E_a^2\Big\|_{\op}^{1/2}\le1 .
+\]
+This bound has no factor $m$.
+
+\paragraph{Penalty.}
+Fix $0<\eta<1$, put $\lambda=1/\eta$ and
+restrict to $\eta\Id\le Y\le2\Id$. Write
+\[
+ K_a=G_a^{1/2}Y^{-1}G_a^{1/2},\qquad
+ F(Y)=\tau Y+\lambda\sum_a\tau (K_a-\Id)_+^2 ,
+\]
+where the positive part is taken spectrally.
+This is convex. Inversion is operator convex,
+as follows from the Schur complement of its
+epigraph. The function $K\mapsto\tau(K-\Id)_+^2$
+is convex and increasing in the positive semidefinite
+order, also seen by writing it as
+$\max_{U\ge0}\tau(2U(K-\Id)-U^2)$.
+At $Y_*+\eta\Id$ the penalty vanishes.
+
+Conversely, for any POVM put $C_a=Y^{1/2}E_aY^{1/2}$
+and $B_a=Y^{-1/2}G_aY^{-1/2}$. The latter has
+the same spectrum as $K_a$. Then
+\[
+ \sum_a\tau E_a G_a-\tau Y
+ \le\sum_a\tau C_a(B_a-\Id)_+
+ \le 2\left(\sum_a\tau(K_a-\Id)_+^2\right)^{1/2}.
+\]
+Indeed $\sum_a\tau C_a^2\le4\sum_a\tau E_a^2\le4$.
+Using $2\sqrt z\le\lambda z+1/\lambda$ shows
+\begin{equation}\label{penalty}
+                      |\min F-v(G)|\le\eta .
+\end{equation}
+
+\paragraph{Polynomial access to the gradient and cost.}
+Use the real Hilbert space of Hermitian matrices
+with inner product $\tau XY$. By differentiating
+the trace functional,
+\[
+   \nabla F(Y)=\Id-2\lambda Y^{-1}
+      \left(\sum_a G_a^{1/2}(K_a-\Id)_+G_a^{1/2}\right)Y^{-1}.
+\]
+For instance the variational formula above has a
+unique maximizer $(K-\Id)_+$, yielding the same
+derivative. Its norm in operator norm and in
+normalized Hilbert--Schmidt norm is at most
+$L=1+2\lambda/\eta^3$ since $\sum G_a\le\Id$.
+
+For fixed $\eta$ this gradient admits a polynomial
+approximation to any prescribed operator norm
+error, uniformly over all lists. Approximate
+$Y^{-1}$ by a polynomial $R(Y)$ on $[\eta,2]$
+with uniform error $\delta<1/4$. It is positive.
+Set $\widetilde K_a=G_a^{1/2}R(Y)G_a^{1/2}$.
+Both lists have spectra in $[0,2/\eta]$.
+The map $K\mapsto(K-\Id)_+$ is uniformly
+operator-norm continuous on this interval in
+all dimensions. Indeed first approximate the
+scalar function by a polynomial and then
+telescope that polynomial on matrices with
+bounded norm. We use no operator Lipschitz claim.
+Thus replacing $K_a$ by $\widetilde K_a$ and using
+a polynomial for the positive part gives errors
+tending uniformly to zero. A uniform bound $\delta'$
+inside the sandwich gives at most $\delta'$
+on the summed operator by
+$-\delta'\sum G_a\le\mathrm{error}\le\delta'\sum G_a$.
+Exterior inverse factors are uniformly bounded
+as well. The square roots disappear from the
+polynomial because
+\[
+ G_a^{1/2}\widetilde K_a^jG_a^{1/2}
+                     =G_a(R(Y)G_a)^j .
+\]
+
+Approximating the value itself requires care about
+the sum over $a$. For $f(x)=(x-1)_+^2$ take
+a polynomial $x p(x)$ by approximating the
+continuous $f(x)/x$ with its value zero at zero.
+An error $\delta'$ for the quotient costs at most
+$\delta'\sum_a\tau\widetilde K_a\le 2\delta'/\eta$
+before multiplying by $\lambda$. Also
+$K_a-\delta G_a\le\widetilde K_a\le K_a+\delta G_a$.
+Monotonicity and the scalar Lipschitz bound
+for $f$ on a slightly enlarged interval bound
+the difference of the two trace values by
+$O_\eta(\delta)\tau G_a$, by ordered eigenvalues
+and the trace of the positive increment.
+This too sums uniformly. Under the trace all
+remaining square roots disappear by cyclicity.
+
+\paragraph{A fixed number of polynomial steps.}
+For clarity, let $Y_1=\Id$ and use a gradient
+polynomial $G(Y)$ with operator norm error at most
+$\eta$. Take a step $a>0$ and project
+$Y_t-aG(Y_t)$ spectrally back onto
+$[\eta,2]$. Here and in this paragraph $a$
+is the step size. Spectral clipping is metric
+projection in normalized Hilbert--Schmidt norm,
+by diagonalizing the argument. Replace it with
+a polynomial mapping the entire possible spectral
+interval into $[\eta,2]$ and approximating clipping
+to accuracy $\rho$. Such polynomials follow from
+Bernstein approximation, since their values are
+convex combinations of the sampled clipped values.
+The interval can be chosen from $L,a,\eta$ alone.
+Use the polynomial output as $Y_{t+1}$. All the polynomial gradients are chosen Hermitian by symmetrizing if needed.
+
+Let $Y^\circ$ minimize $F$ in the box. Write
+$\|\cdot\|_\tau$ for its Hilbert norm.
+Nonexpansiveness of exact projection, followed
+by perturbation by at most $0<\rho\le1$, gives
+\begin{align*}
+ \|Y_{t+1}-Y^\circ\|_\tau^2
+ &\le\|Y_t-Y^\circ\|_\tau^2
+  -2a\big(F(Y_t)-F(Y^\circ)\big)\\
+ &\hspace{12mm} +4a\eta+a^2(L+1)^2+5\rho .
+\end{align*}
+We used the diameter at most two and convexity.
+Average for $t=1,\ldots,T$. Choose $a=\eta/(L+1)^2$,
+$\rho=a\eta/5$ and $T\ge 2/(a\eta)$.
+The average of $F(Y_t)$ is then within $5\eta$
+of its minimum. Approximate each value within
+$\eta$ as above. The resulting average is the
+normalized trace of a polynomial in the $G_i$.
+The number of steps and every scalar approximation
+degree depend only on $\eta$. Sums over $m$
+change the polynomial, without increasing its
+degree. With \eqref{penalty}, taking $7\eta<\zeta$
+proves the lemma.
+\end{proof}
+
+\begin{theorem}[Uniformity over the side register]\label{side}
+Let two lists of states on dimension $D$ have
+the same traces of all words through length $r$.
+Suppose each state is bounded above by
+$K\Id/D$. At fixed $K$, the difference of the
+two guessing values in \eqref{game} tends uniformly
+to zero as $r\to\infty$, independently of $D$,
+the number of labels, the number of answers
+and the side dimension.
+\end{theorem}
+
+\begin{proof}
+Let $S_R=\sum_{i,a} B_{ia}$ and remove its kernel.
+For the first experiment write
+$H_a=\sum_i\rho_i\otimes B_{ia}$. Then
+$\sum H_a\le(K/D)\Id\otimes S_R$ and
+$\tr_{\C^D}\sum H_a=S_R$.
+Let $P_j$ select the side eigenvalues in
+$(2^{-j-1},2^{-j}]$ for $j\ge0$, tensoring
+with the first identity when needed, and put
+$s_j=\tr(P_j S_R)$ on the side. Thus $\sum s_j=1$.
+
+For $j<k$, positivity and the preceding norm bound
+give, with the unnormalized Hilbert--Schmidt norm,
+\[
+ \sum_a\|P_jH_aP_k\|_2^2\le(K/D)2^{-k}s_j,\qquad
+ \sum_a\|P_k M_a P_j\|_2^2\le D2^{j+1}s_j.
+\]
+For the first bound, $H_aP_kH_a\le
+\|P_kH_aP_k\|_{\op}H_a$ by positive factorization.
+For the second use $M_a^2\le M_a$ and the rank
+of $P_j$. Thus the absolute contribution of both
+cross orientations to the score of any measurement
+is at most $2\sqrt{2K}\,s_j 2^{-(k-j)/2}$.
+
+Group adjacent levels into bands of $b$ with a
+uniform random starting offset, truncating at
+zero. Levels $j,k$ fall in different bands with
+probability at most $(k-j)/b$. The geometric sum
+therefore gives an offset for which discarding all
+cross-band blocks changes the optimum by at most
+$C\sqrt K/b$, simultaneously for both experiments.
+The bound used for the discarded pairs is common
+to both and independent of the measurement.
+
+The remaining optimizations split by bands.
+On a band of side rank $d$ starting at $j$, the
+compressed $H_a$, multiplied by $D2^j/K$, are
+positive and have sum at most the identity.
+Their traces of all words through degree $r$
+match across the two experiments by expansion:
+the side coefficients, including compressions,
+are identical. Lemma~\ref{poly} applies to give
+difference at most $2\zeta$ in the normalized
+optimization for $r\ge r(\zeta)$. Restoring
+normalization multiplies this bound by $K d\,2^{-j}$,
+at most $K2^b$ times the side trace mass of the
+band. Consequently the original difference is at
+most
+\begin{equation}\label{abserr}
+                   2C\sqrt K/b+2 K\,2^b\zeta.
+\end{equation}
+First choose $b$, then $\zeta$, then $r$.
+\end{proof}
+
+For each fixed $k$, the two lists of $k$-fold tensor
+powers have the same word traces through the
+\emph{same} length, since a trace word becomes the
+$k$th power of that trace. Their normalized size
+bound is $K^k$ in dimension $D^k$. For large $k$,
+measure the level $o$ on every preparation and
+use the fixed probability gap after \eqref{states}.
+The bit is learned with error at most
+$2\exp(-c_0 k)$ for some $c_0>0$ by Hoeffding's
+inequality. Preparing the other experiment
+conditionally on the estimated bit simulates its
+entire repeated output to this accuracy. Side
+information in \eqref{game} can be left untouched.
+Apply Theorem~\ref{side} to the remaining finite
+number of $k$ to conclude \eqref{abs}.
+
+\subsection{Where a comparison game can still succeed}\label{relative}
+
+To make the normalization precise, let
+$V_{\rm in}(B)$ be the success probability when
+the label itself is given alongside the side state.
+Jen\v cov\'a's complete comparison theorem
+\cite[Theorem 4]{jencova} uses a tolerance proportional
+to this success probability, rather than a fixed
+absolute error. Here is a direct separating family
+of games in our conventions.
+
+\begin{proposition}[A fixed relative advantage]\label{rare}
+For each of the two directions of simulation, there
+is a one-use game with $D^2$ answers and side
+dimension $D$ such that
+\[
+  V_{\rm target}(B)-V_{\rm source}(B)
+                \ge \epsilon_0 V_{\rm in}(B),\qquad
+                   V_{\rm in}(B)=\Theta(D^{-2}).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\rho_i$ for source and $\sigma_i$ for
+target and put $\delta=\Delta(\EE,\FF)$ in the
+chosen direction. By trace distance duality and
+finite-dimensional minimax there are probabilities
+$\pi_i$ and effects $0\le H_i\le\Id$ such that
+\[
+ \delta=\sum_i\pi_i\tr(H_i\sigma_i)-
+             \max_{T\ {\rm channel}}\sum_i\pi_i\tr(H_i T(\rho_i)).
+\]
+Indeed the maximizing variables can be taken as
+$\pi_i$ and $0\le A_i\le\pi_i\Id$ on a compact
+convex set, then written $A_i=\pi_i H_i$.
+Let $t=\sum_i\pi_i\tr H_i$. Since $\sigma_i\le2\Id/D$,
+we have $\delta D/2\le t\le D$.
+
+For a complete Weyl unitary family $W_a$ on
+dimension $D$, take
+\[
+       B_{ia}=\frac{\pi_i}{D^2 t}\,
+                   W_a H_i^{\mathsf T} W_a^\ad .
+\]
+The total trace is one. Averaging the POVM by
+Weyl translations, which act by conjugation and
+permutation of the answers, permits a seed $M\ge0$
+with all effects $(\Id\otimes W_a)M(\Id\otimes W_a^\ad)$.
+Completeness is exactly $D\,\tr_R M=\Id$,
+by the depolarizing average of the Weyl family.
+Thus $D M^{\mathsf T}$ is the unnormalized Choi
+matrix of a channel, in input-output order.
+The transpose here is the full transpose. Conversely
+every such channel gives a seed. Substituting,
+\[
+              V_\EE(B)=\frac{1}{Dt}
+                \max_{T\ {\rm channel}}
+                      \sum_i \pi_i\tr(H_i T(\rho_i)).
+\]
+The identity channel on the target gives a gap
+at least $\delta/(Dt)$. With the bit supplied,
+the same payoff formula has an upper bound
+$1/(Dt)$, since the optimizing channel can
+prepare any state conditioned on the bit.
+Equivalently bound each effect score using
+$W_a H_i^{\mathsf T} W_a^\ad\le\Id$ and sum
+the POVM for each bit. Uniform random guessing
+gives $V_{\rm in}\ge D^{-2}$. These bounds prove
+the assertion.
+\end{proof}
+
+In particular the unbounded side dimension in
+\eqref{abs} respects the exact comparison theory.
+For every fixed bound on the number of answers,
+$V_{\rm in}$ is bounded below by the reciprocal of
+that bound. Any sequence of games retaining a fixed
+relative advantage must therefore use a diverging
+number of answers.
+
+\paragraph{Another interpretation.}
+The additive conclusion also controls every
+Hermitian matrix-coefficient trace norm on the
+two-dimensional span, with trace-class normalization.
+For Hermitian $B_0,B_1$ with
+$\sum\|B_i\|_1=1$, split each into positive
+and negative parts as the two answer weights.
+The success probability of this game is
+$(1+\|\sum_i\rho_i\otimes B_i\|_1)/2$.
+Thus the two norms differ by $o(1)$ uniformly.
+The same is true for general complex coefficients
+by the Hermitian dilation with off-diagonal
+blocks $B_i/2,B_i^\ad/2$.
+
+Indeed these comparisons of norms are even
+multiplicative up to $1+o(1)$ on the spans.
+In each experiment partial trace recovers $B_0+B_1$.
+Testing the projection at $o$ and tracing out the
+system gives a linear combination with coefficients
+separated by the fixed probability gap after
+\eqref{states}. These two operations have trace
+norm at most one on the joint matrix, by duality.
+Inverting the two by two scalar system bounds
+$\sum\|B_i\|_1$ by a constant times the joint trace
+norm, uniformly in the side. It follows that
+the label-preserving linear bijection of spans
+and its inverse have induced trace norm $1+o(1)$
+even after tensoring with the identity in arbitrary
+finite dimension. Extending these identifications
+even approximately to channels is a different
+requirement, which part 3 rules out.
+
+\section{How many preparations reveal the design?}\label{sample}
+
+Let $\mathcal H_{d,m}$ be Haar averaging of the
+simultaneous conjugation by $U^{\otimes m}$ on
+$(\C^d)^{\otimes m}$. The following comparison
+uses complex matrices only inside the proof.
+We write $\|\cdot\|_1$ for the ordinary trace
+norm also on non-Hermitian matrices.
+
+\begin{lemma}[Vanishing short words]\label{centered}
+Let $Z_i$ be a list of complex $d$ by $d$ matrices
+of operator norm at most $R$. Suppose every trace
+word of positive length less than $r$ in the list
+is zero, with $r\ge2$. Words can repeat letters and
+use no adjoints. For any requested sequence
+$i_1,\ldots,i_m$ put $b=e m R^2/d^2$, where
+$e$ is the base of natural logarithms. For $b<1$,
+\begin{equation}\label{centbound}
+ \left\|\mathcal H_{d,m}
+       \left(\bigotimes_{a=1}^m\frac{\Id+Z_{i_a}}{d}\right)
+              -\frac{\Id}{d^m}\right\|_1^2
+       \le \exp\left(\frac{d^2 b^r}{r(1-b)}\right)-1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand in subsets of positions carrying $Z$.
+Different subsets are Hilbert--Schmidt orthogonal
+after averaging, since at a position in the
+symmetric difference one partial trace vanishes
+and the other operator is an identity factor.
+Cauchy--Schwarz bounds the left side by the sum
+over nonempty subsets $A$ of
+\[
+           d^{-|A|}\|\mathcal H_{d,|A|}(Z_A)\|_2^2,
+           \qquad Z_A=\bigotimes_{a\in A} Z_{i_a}.
+\]
+Take $j=|A|$. The averaging is orthogonal projection
+onto the span of permutation matrices $V_\pi$
+on the $j$ slots. Its Gram matrix in this list is
+$\mathsf G_{\pi,\sigma}=d^{\#\mathrm{cycles}(\pi^{-1}\sigma)}$.
+Writing $v_\pi=\tr V_\pi^\ad Z_A$ we have
+$\|\mathcal H_{d,j}(Z_A)\|_2^2=v^\ad \mathsf G^+ v$,
+where $+$ denotes the Moore--Penrose inverse.
+
+Here is the bound on that inverse including $j>d$.
+Schur--Weyl duality expands the class function
+$d^{\#\mathrm{cycles}}$ as
+$\sum_{\lambda\vdash j,\ \ell(\lambda)\le d}
+s_\lambda(1^d)\chi^\lambda$.
+The characters $\chi^\lambda$ have degrees
+$f^\lambda$, and $s_\lambda(1^d)$ is the dimension
+of the corresponding polynomial representation.
+By character orthogonality the nonzero eigenvalues
+of convolution are
+\[
+             \frac{j!\,s_\lambda(1^d)}{f^\lambda}
+              =\prod_{(u,v)\in\lambda}(d+v-u)
+              \ \ge (d/e)^j
+\]
+by the hook-length and hook-content formulas
+\cite{sagan,stanley}. Indeed every column of length
+$a\le d$ has geometric mean at least
+$(d!)^{1/d}\ge d/e$, by taking the top $a$ factors
+of $d,d-1,\ldots,1$ as a lower comparison.
+Zero eigenvalues do not enter the inverse bound.
+
+The vector $v_\pi$ is a product over cycles of
+traces of the corresponding ordered words.
+It vanishes if there is any cycle shorter than $r$.
+Otherwise $|v_\pi|\le R^j d^{\#\mathrm{cycles}(\pi)}$.
+Hence the bound on the squared norm is
+\[
+ \sum_{j=1}^m\binom mj (e R^2/d^2)^j
+          \sum_{\substack{\pi\in\mathfrak S_j\\
+                       \text{all cycles of length }\ge r}}
+                     d^{2\#\mathrm{cycles}(\pi)} .
+\]
+Use $\binom mj\le m^j/j!$ and sum the exponential
+generating series for permutations by cycle counts.
+This is at most $\exp(d^2\sum_{j\ge r}b^j/j)-1$,
+proving \eqref{centbound}.
+\end{proof}
+
+\subsection{Exchanging two noncommuting lists}
+
+The cancellation below is inspired by the complex
+alphabet in the uniform ancillary-register comparison
+of \cite{obs}. The purpose here is to compare
+noncommuting tuples with a common physical block,
+while keeping a nonvanishing fraction of the
+state on the marked space.
+
+\begin{lemma}[A common complex comparison]\label{swap}
+Let $D\ge3S$ and consider two lists of states of
+the form
+\[
+   \rho_i=\frac{\Id_D+(X_i\oplus0)}D,\qquad
+   \sigma_i=\frac{\Id_D+(Y_i\oplus0)}D ,
+\]
+where $X_i,Y_i$ are traceless on $S$ dimensions
+with norms at most $R_0$. Suppose their trace
+words agree through length $r-1$, and the
+first list has $X_i=\Id_a\otimes\widehat X_i$
+with integer $a\ge r-1$ and $r\ge2$.
+For any sequence of $m$ labels the trace distance
+between the two globally Haar-averaged products
+is at most
+\begin{equation}\label{swbound}
+  \left[\exp\left(\frac{d^2 b^r}{r(1-b)}\right)-1\right]^{1/2},
+   \quad d=2S,\qquad b=e m (16R_0)^2/d^2<1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+There exist complex numbers $z_1,\ldots,z_a$ of
+modulus at most $16$ with
+$\sum_j z_j^l=-a$ for $1\le l\le a$.
+Factor the degree-$a$ Taylor truncation of
+$(1-z)^{-a}$ as $\prod_j(1-z_j z)$.
+Formal logarithms give the power sums.
+On $|z|\le1/16$ the modulus of the untruncated
+function is at least $(16/17)^a$. By Cauchy's
+estimate on $|z|=1/2$ the omitted series has
+modulus at most $2^a(1/8)^{a+1}/(1-1/8)$,
+strictly smaller. This proves the claimed bound.
+
+Write $L_i=\diag(z_j)\otimes\widehat X_i$.
+On a $2S$-dimensional part of the unmarked space
+insert the following deviations from the identity,
+respectively.
+\[
+                  Z_i^{A}=Y_i\oplus L_i,\qquad
+                  Z_i^{B}=X_i\oplus L_i .
+\]
+Their norms are at most $16R_0$. In a word of
+length $1\le l<r$, the trace contribution of
+the $L_i$ equals minus the trace of the
+corresponding $X$ word. Thus both auxiliary lists
+have vanishing short traces. The full modified
+lists of deviations are
+\[
+   X_i\oplus Y_i\oplus L_i\oplus0,\qquad
+   Y_i\oplus X_i\oplus L_i\oplus0.
+\]
+They are exchanged exactly by one common block
+swap. Their full Haar averages therefore agree
+at every length.
+
+It remains to bound the change due to each
+insertion. Before the global Haar average,
+average over an independent common Haar unitary
+only on the $d=2S$ auxiliary dimensions. This
+does not change the final average by Haar
+invariance. Expand the products according to
+the subset of positions in that auxiliary space.
+The weights are those of independent draws with
+probability $d/D$. The other positions have
+positive normalized factors of trace norm one.
+On the selected subset the change in trace norm
+is bounded by the square root in \eqref{swbound}
+by Lemma~\ref{centered}, since the subset has
+size at most $m$. Summing the nonnegative weights
+and applying the final average cannot increase
+this bound. The triangle inequality for the
+two insertions and the factor $1/2$ in trace
+distance prove the result. The algebraic
+insertions need no positivity assumption.
+\end{proof}
+
+\subsection{Upper and lower bounds with an unknown common basis}
+
+Apply Lemma~\ref{swap} to \eqref{states}. The
+marker norm $R_0$ is bounded, $2S$ is a fixed
+positive fraction of $D$ up to constant factors,
+and the first design has the required simultaneous
+multiplicity $a=|G_B|$ after reordering the tensor
+factors. For a fixed $c_1>0$ we can take
+$r\ge c_1\ln D$ by Section~\ref{construct}.
+Take $m\le c_2 D^2$ with $c_2>0$ sufficiently
+small that $b\le\exp(-3/c_1)$. Then
+$d^2 b^r=O(1/D)$ and the trace distance tends
+to zero. This argument uses a constant auxiliary
+fraction of the physical dimension even as $r$
+grows.
+
+To cover adaptive choices with $n$ calls, supply
+in advance $n$ copies of label zero and $n$ of
+label one in the same unknown basis. For every
+fixed unitary the protocol can be simulated by
+taking the next available state in the requested
+list. Independent preparation conditional on
+the common unitary gives exactly the desired
+joint law. The whole protocol is a postprocessing
+of a fixed word of length $2n$. Hence the bound
+just proved for $m=2n$ implies a sample lower
+bound $\Omega(D^2)$ even for adaptive requests.
+A worst-case guarantee would imply the Haar
+guarantee as well.
+
+For the converse, part 3 implies that the
+minimum over all unitaries $U$ of
+$\max_i d(U\rho_i U^\ad,\sigma_i)$ is bounded
+below by $\epsilon_0$. Obtain tomography estimates
+of both output states with individual trace
+error below $\epsilon_0/4$ and sufficiently high
+constant confidence. This takes $O(D^2)$ samples
+by O'Donnell and Wright \cite{tomography}, with
+constant repetition for any fixed desired error.
+Choose the closer of the two compact simultaneous
+unitary orbits in maximum trace distance. The
+triangle inequality proves correctness on the
+joint good event for every basis. The minimization
+is a statistical decision rule. No efficient
+classical optimization over these orbits is
+claimed. With Corollary~\ref{first} this completes
+Theorem~\ref{main}.
+
+\section{How large must a matrix test be?}\label{small}
+
+There is an application of this construction to
+an independent question in matrix theory. Klep
+and Vol\v ci\v c \cite[Corollary 5.7]{kv} show
+that a Hermitian tuple generating the full
+complex matrix algebra admits a Hermitian matrix
+test producing a simple eigenvalue. For two
+matrices this asks for Hermitian $X,Y$ such
+that $A\otimes X+B\otimes Y$ has a simple
+eigenvalue. See \cite[Corollary 4.6]{ranks}
+for a linear upper bound on the test size.
+
+\begin{corollary}[No fixed test size suffices]\label{unbounded}
+For each $h\ge1$ there is a real symmetric pair
+$A,B$ generating $M_d(\C)$, with
+\[
+             d=2\big(1+2(h+2)2^{h+1}\big),
+\]
+for which $\Id\otimes Z+A\otimes X+B\otimes Y$
+has only even eigenvalue multiplicities for all
+Hermitian $X,Y,Z$ of common size at most $h$.
+Thus the worst required size is at least of order
+$\log d$ along this sequence.
+\end{corollary}
+
+\begin{proof}
+Use just two bases in Section~\ref{construct},
+with internal dimension two and involutions
+$X,Z$ of the ordinary Pauli pair. Omit the
+common block and take $A=\Lambda$. The proof
+of Lemma~\ref{exterior} gives a characteristic
+polynomial that is a square. The algebra of
+$A,B$ includes every level projection by
+interpolation in $A$, then every edge between
+distinct levels. The final matrix-unit argument
+of Lemma~\ref{extract} gives the whole algebra,
+since the two internal Pauli matrices generate
+$M_2(\C)$. The same exterior dimension
+$l=h+1$ suffices for both bases.
+\end{proof}
+
+\subsection{The exact obstruction at size two}
+
+In the final remarks of \cite[p.~1123]{law},
+Lawrence asks about the square of a determinant
+for generic two by two Hermitian variables and
+suggests that a smallest generating pair with
+this property would have size at least ten.
+Here is a size-eight example and a minimality
+argument. The coefficients in this example are
+\emph{complex Hermitian}. We address the
+square-determinant question for arbitrary such
+generating pairs. We make no assertion about
+the smallest example inside a particular
+parametrized family of counterexamples.
+
+\begin{theorem}[Size eight]\label{eight}
+Among $d\ge2$ and Hermitian pairs generating
+$M_d(\C)$, the least dimension for which
+\[
+             \det(\Id_{2d}+A\otimes X+B\otimes Y)
+\]
+is a square polynomial in the real coordinates
+of Hermitian two by two $X,Y$ is eight.
+In fact no smaller generating pair can avoid a
+simple nonzero eigenvalue for \emph{every}
+size-two Hermitian test. The displayed example
+below has a test of size three with simple spectrum.
+\end{theorem}
+
+\begin{proof}[Construction and polynomial identity]
+Use the two by two identity $I$, the usual
+$X_0=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+and $Z_0=\diag(1,-1)$. Take
+\begin{equation}\label{smallpair}
+ A=\diag(1,2,3,4)\otimes I,\qquad
+ B=\begin{pmatrix}
+ 0&I&I&I\\
+ I&0&\imag X_0&\imag Z_0\\
+ I&-\imag X_0&0&0\\
+ I&-\imag Z_0&0&0
+ \end{pmatrix}.
+\end{equation}
+The level projections of $A$ and the three identity
+edges of $B$ give all four by four matrix units
+tensored with $I$. The other two edges supply
+$X_0,Z_0$ in the first corner. This proves generation.
+
+Let $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+and $\mathcal J=\Id_4\otimes J$. Direct multiplication
+gives
+\[
+            \mathcal J A=A^{\mathsf T}\mathcal J,
+       \qquad \mathcal J B=B^{\mathsf T}\mathcal J .
+\]
+For a two by two variable $X$ put
+$r_X=(x_{12},x_{22}-x_{11},-x_{21})$.
+If $(u,v,w)=r_X\times r_Y$ then
+$F=\left(\begin{smallmatrix}u&v\\ v&w\end{smallmatrix}\right)$
+satisfies
+\[
+                 FX=X^{\mathsf T}F,\qquad
+                 FY=Y^{\mathsf T}F.
+\]
+Its determinant is not the zero polynomial, as
+seen at $X=\diag(1,2),Y=X_0$. Consequently
+\[
+ (\mathcal J\otimes F)
+       (\lambda\Id-A\otimes X-B\otimes Y)
+\]
+is skew-symmetric, as is $\mathcal J\otimes F$.
+Both determinants are Pfaffian squares.
+Division in the fraction field and unique
+factorization give a square characteristic
+polynomial in the polynomial ring, already
+over $\C$ with arbitrary independent matrix
+entries. The monic square root specializes to
+real coefficients on Hermitian variables by
+uniqueness. This proves the claimed determinant
+identity, including the singular specializations
+of $F$.
+
+There is also a spectral explanation. Two Hermitian
+two by two matrices can be simultaneously made
+real symmetric by diagonalizing the first and
+changing a phase in the other. In that basis the
+tested matrix commutes with the antiunitary given
+by complex conjugation followed by
+$\mathcal J\otimes I$. Its square is $-\Id$.
+Each eigenvector therefore has an orthogonal
+partner in the same eigenspace, and the argument
+continues on their orthogonal complement.
+
+Now take
+\[
+  X=\diag(1,2,3),\qquad
+  Y=\begin{pmatrix}4&1&-\imag\\1&5&1\\\imag&1&6\end{pmatrix}.
+\]
+Reduce over the Gaussian integers modulo 29
+with $\imag\mapsto12$. In descending order
+the characteristic polynomial of $A\otimes X+B\otimes Y$
+has coefficients
+\[
+\begin{gathered}
+  1,25,5,17,7,3,14,9,9,13,7,27,3,\\
+  0,23,28,4,16,27,0,12,6,8,2,25 .
+\end{gathered}
+\]
+The gcd with its derivative is one, as can be
+checked by the Euclidean algorithm. Since the
+polynomial is monic with nonzero constant term
+even after reduction, the original test has 24
+distinct nonzero eigenvalues. The accompanying
+program reproduces both computations.
+\end{proof}
+
+\begin{proof}[Minimality]
+Suppose $2\le d\le7$ and no Hermitian test of
+size two has a simple nonzero eigenvalue.
+The square identity implies this hypothesis:
+rescale both variables by one scalar and use
+the multiplicity of the corresponding nonzero
+root of the determinant. A polynomial square
+specified generically extends to every test.
+In the characteristic polynomial formulation
+this follows also by solving successively for
+the coefficients of the monic square root.
+
+The two coefficient matrices must be independent
+over the reals to generate. By an invertible real
+change of the two variables, choose $A$ of
+maximum rank and with the maximum number $k$
+of distinct eigenvalues in the real pencil.
+These two maxima hold simultaneously on a dense
+open set since the latter is the rank of the list
+$\Id,A,\dots,A^{d-1}$ for Hermitian $A$.
+Write $P_a$ for a level projection and $m_a$ for
+its dimension. Use $B_{ab}=P_a B P_b$ as a map
+from the $b$-space to the $a$-space.
+Each nonzero level has $m_a\ge2$ by the probe
+$A\oplus0$.
+
+For small real $t$ each cluster of $A+tB$ stays
+a single eigenvalue by maximality of $k$.
+The first-order shifts at level $a$ are the
+eigenvalues of $B_{aa}$, so $B_{aa}$ is scalar.
+If zero is a level, it stays zero by maximality of
+rank, and $B_{00}=0$. The stated first-order
+rule follows, for example, by eliminating the
+complement in $(a+tz)\Id-A-tB$, dividing the
+cluster block by $t$ and letting $t\to0$.
+With one level there is no generation, and with
+two levels a singular value decomposition of the
+one off-diagonal block decomposes the pair into
+pieces of size at most two. The possible exception
+of a single two-dimensional piece would require
+a nonzero simple level of $A$.
+
+For $a\ne0$ take real $s$ with $a\notin s\,
+\operatorname{spec}(A)$. The allowed test
+\[
+ \begin{pmatrix}A&tB\\tB&sA\end{pmatrix}
+\]
+has second-order shifts at $a$ governed by
+\[
+                  K_a(s)=\sum_b
+                      \frac{B_{ab}B_{ba}}{a-sb}.
+\]
+Indeed eliminate the second block at spectral
+parameter $a+t^2 z$. Its correction is
+$t^2 B((a+t^2 z)\Id-sA)^{-1}B$. Eliminate the
+rest of the first block away from $a$ as well.
+After division by $t^2$ the remaining block tends
+to $z\Id-K_a(s)$ locally uniformly in bounded
+complex $z$. A simple root of the limiting
+determinant gives exactly one root nearby with
+multiplicity one by continuity of roots, or
+Rouch\'e's theorem on a small circle. This would
+give a simple nonzero test eigenvalue. Thus
+$K_a(s)$ has no simple eigenvalue, even at zero.
+
+When $m_a=2$ or $3$, this forces $K_a(s)$ to be
+scalar. Uniqueness of partial fractions then
+makes every $B_{ab}B_{ba}$ scalar, using the
+constant part for $b=0$. Also, regardless of
+$m_a$, a one-dimensional zero level decouples:
+letting $s$ tend to infinity leaves
+$B_{a0}B_{0a}/a$, of rank at most one. A nonzero
+rank-one Hermitian matrix has a simple nonzero
+eigenvalue, which would persist for large $s$.
+
+We may now take $k\ge3$ with every level of
+dimension at least two. The only possible lists
+of dimensions are $(2,2,2)$ and $(3,2,2)$ up
+to permutation. A nonzero level of dimension
+three cannot couple to a smaller one, by the
+scalar product condition and rank. If the
+three-dimensional level is zero, eliminate its
+complement in $A+tB$ at zero. Since its nullity
+stays three, the Schur complement vanishes.
+Dividing by $t^2$ and taking the limit gives
+\[
+               B_{0a}B_{a0}/a+B_{0b}B_{b0}/b=0
+\]
+for the other levels $a,b$. The two products
+have the same range of dimension at most two,
+so a common orthogonal line in the zero space
+is invariant. Finally in dimension pattern
+$(2,2,2)$ every nonzero edge is a scalar times
+a unitary, since at least one endpoint is nonzero.
+A disconnected graph already reduces. Otherwise
+choose bases along a spanning tree to make those
+two edges scalar. At most one other unitary
+remains, and it can be diagonalized by the same
+change of basis in all three spaces. This again
+gives a proper invariant subspace, a contradiction.
+\end{proof}
+
+\section{Finite examples, verification and open questions}\label{examples}
+
+\paragraph{A small exact reversal.}
+For a finite illustration take $h=1$ and the regular
+representations of the cyclic group of order five
+and the permutation group $S_3$, with generator
+pairs $(1,2)$ in additive notation and $((12),(123))$.
+The construction of Section~\ref{construct} has
+$l=2,w=49,s=98,S=2940$ and $D=16384$.
+The irreducible dimensions are $(1,1,1,1,1)$
+and $(1,1,2)$. These follow from the class counts
+and sums of squares. The pairs generate, so
+\eqref{gap} holds with some finite constant by
+finite dimensionality. The exact formulas following
+\eqref{memorylower} give
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Minimum at zero error & Cyclic & $S_3$\\
+\midrule
+Largest quantum block, classical storage free &98&196\\
+Total dimension, including classical storage &491&393\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the first device can transmit its
+quantum part in a block of dimension 98 while the
+second requires a block of dimension 196. Counting
+every possible classical value instead favors the
+second. This small example does not have the
+growing relation length of Lemma~\ref{gaplemma}.
+It illustrates the exact dimension formulas only.
+
+\paragraph{Reproducible checks.}
+Run \texttt{python3 -I -S -B binary\_check.py} with
+Python 3.11 or later. The program uses standard
+library integer, rational and finite-field arithmetic.
+\begin{itemize}
+\item For \eqref{smallpair} it checks 64 independent
+words modulo 29, and the degree-24 simple-spectrum
+test with $\imag=12$ modulo 29. Independence in
+this reduction implies independence over $\C$ by
+a nonzero minor. It separately computes the full
+characteristic polynomial for diagonal $X$ and
+real symmetric $Y$ of size two with all five
+entries variable. Sparse integer polynomials
+and Newton identities give 2,101 nonzero terms
+across the coefficients. Computing the first
+eight coefficients of the monic square root
+and squaring all 159 of its terms reproduces
+the polynomial exactly. Simultaneous unitary
+reduction explains these five variables. The
+Pfaffian proof also covers independent entries.
+\item In the real examples of Corollary~\ref{unbounded},
+a direct commutator system has kernel of dimension
+one modulo 1009 at $d=50,130,322$. These ranks
+suffice for scalar commutants over $\C$ because
+the identity always commutes. For $h=1,2,3$ the
+program also computes 60 Schur complement inverses
+at test sizes through $h$ over that prime field.
+All have zero vacuum-to-top block. All 30 controls
+of size $h+1$ have a nonzero such block. A
+nonzero block alone need not give a simple
+eigenvalue.
+\item It checks the finite group data, 90 power sums,
+an exchange of noncommuting tuples through word
+length four, seven slot Gram ranks modulo 1009,
+63 exact cycle-count comparisons and 48 Weyl
+seed and score identities. The estimates for
+growing sizes and the external expansion theorem
+do not follow from these tests.
+\end{itemize}
+
+\paragraph{Scope.}
+The experiment can be chosen for any fixed $h$.
+The construction does not give a uniform tolerance
+for $h$ increasing with $N$. The uniform limit
+for guessing uses the absolute probability scale,
+and applies to \eqref{game}. A general payoff
+table with unbounded total weight is not covered.
+For repeated preparations the uniform assertion
+uses copies of the \emph{same} unknown input.
+The lower bound for identification relies on
+the inability to call a preparation unitary
+coherently. We do not give sharp constants at
+the tomography scale. We leave open the largest
+robust fraction in \eqref{gaps}, how small the
+example for general $h$ can be, and the optimal
+rate of decay in \eqref{abs}.
+
+\paragraph{Research record.}
+Willy Nilsson directed and coordinated the work.
+ChatGPT/Codex developed the construction, arguments,
+examples and replay code. The comparison with a
+complex spectrum is motivated by the joint
+observation project \cite{obs}, and the question
+about opposite resource costs arose from
+\cite{dynamics}. These are written research
+arguments. No independent human review, complete
+formal verification or determination of priority
+is claimed. In particular the size statement
+addresses the Hermitian question as formulated
+in Theorem~\ref{eight}.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{jencova} A. Jen\v cov\'a.
+\href{https://arxiv.org/abs/1512.07016}{Comparison of quantum channels
+and statistical experiments}. Theorem 4 of arXiv 1512.07016.
+\bibitem{law} B. Lawrence.
+\href{https://files.ele-math.com/articles/oam-13-74.pdf\#page=33}{Examples
+for the quantum Kippenhahn theorem}. Operators and Matrices 13 (2019),
+1091--1124, especially Section 6, p.~1123.
+\bibitem{stessin} M. Stessin and R. Yang.
+\href{https://arxiv.org/abs/2608.14194}{Reducibility of linear
+representations, free ideals, and Kippenhahn's conjecture}.
+\bibitem{ki} M. Koashi and N. Imoto.
+\href{https://arxiv.org/abs/quant-ph/0101144}{What is possible
+without disturbing partially known quantum states?}
+\bibitem{recover} A. Jen\v cov\'a.
+\href{https://arxiv.org/abs/2303.11707}{Recoverability of quantum
+channels via hypothesis testing}.
+\bibitem{dynamics} W. Nilsson with ChatGPT/Codex.
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/ecc88ba36b4fa353ef30cec38cbdfa30cdc6d271/research/quantum-memory/dynamics.pdf}{Recurrence
+zeros and exact quantum memory}. Research note in this collection,
+Sections 7--9.
+\bibitem{obs} W. Nilsson with ChatGPT/Codex,
+Claude Fable 5.2 and GPT-6.3 Astra.
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/observation.tex}{What cut spectra and
+finite copies miss}. Research record at \texttt{61f1e3d7ae3c},
+especially the section on the first difference and cost of a
+decision and its complex diagonal comparison.
+\bibitem{fow} M. Fanizza, R. O'Donnell and C. Wadhwa.
+\href{https://arxiv.org/abs/2607.29680}{Spectrum estimation
+is almost as hard as tomography}.
+\bibitem{wang} Q. Wang.
+\href{https://arxiv.org/abs/2608.02600}{A unified complexity framework
+for quantum property testing}.
+\bibitem{bst} A. Bakshi, A. V. Singh and X. Tan.
+\href{https://arxiv.org/abs/2609.30171}{Optimal spectrum estimation}.
+\bibitem{tomography} R. O'Donnell and J. Wright.
+\href{https://arxiv.org/abs/1508.01907}{Efficient quantum tomography}.
+\bibitem{bggt} E. Breuillard, B. Green, R. Guralnick and T. Tao.
+\href{https://arxiv.org/abs/1309.1975}{Expansion in finite simple
+groups of Lie type}. Theorem 1.2.
+\bibitem{kv} I. Klep and J. Vol\v ci\v c.
+\href{https://arxiv.org/abs/1512.02648}{Free loci of matrix pencils
+and domains of noncommutative rational functions}.
+\bibitem{ranks} H. Derksen, I. Klep, V. Makam and J. Vol\v ci\v c.
+\href{https://arxiv.org/abs/2109.09418}{Ranks of linear matrix
+pencils separate simultaneous similarity orbits}. Adv. Math. 415
+(2023), 108888, Corollary 4.6 in the published version.
+\bibitem{sagan} B. E. Sagan.
+\href{https://link.springer.com/book/10.1007/978-1-4757-6804-6}{The
+Symmetric Group}. Second edition, Springer, 2001.
+\bibitem{stanley} I. G. Macdonald.
+\href{https://academic.oup.com/book/52932}{Symmetric Functions
+and Hall Polynomials}. Second edition, Oxford University
+Press, 1995, Chapter I.
+\end{thebibliography}
+\end{document}
