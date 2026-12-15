@@ -10,6 +10,8 @@ The new point is to combine **several neighboring moduli**. Astra used two of th
 
 Sections 9 and 10 give a relative collision estimate to aim for, a proof that the global packing route would force density, and a metric theorem for almost every real rescaling. The specific multiplier one remains open.
 
+The [golden-ratio follow-up](Golden.md) gives an equivalent digit test for (1) at the canonical mesh, proves a restriction on how early collisions can occur, and investigates density separately. Its results on the actual powers still leave the residue requirement open.
+
 ## 1. Setting
 
 Take $\beta=(5+\sqrt5)/2$, $\gamma=(5-\sqrt5)/2$, and the matrix $A$ with rows $(0,1)$ and $(-5,5)$. Write
