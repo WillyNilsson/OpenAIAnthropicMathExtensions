@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T18:22:59Z
+Work in progress · 2026-12-15T18:29:32Z
 
-33 new Lean modules compiled with warnings treated as errors. The axiom audit found 293 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+36 new Lean modules compiled with warnings treated as errors. The axiom audit found 307 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 27. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 30. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -43,6 +43,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0031](Extensions/Astra0031.lean) · Uniform size bounds for finite fibres on arbitrary affine target lines
 - [Astra0032](Extensions/Astra0032.lean) · Halting-oracle search for the least uniform solution box
 - [Astra0033](Extensions/Astra0033.lean) · Jointly computable affine fibre membership with signed coefficients
+- [Astra0034](Extensions/Astra0034.lean) · Exact halting-relative affine box search and ordinary bounded deciders
+- [Astra0035](Extensions/Astra0035.lean) · Exact-domain affine finite-fibre compilation and halting degree
+- [Astra0036](Extensions/Astra0036.lean) · Simultaneous compression and pumping of exponential comparison grids
 
 ## Research leads
 
@@ -65,4 +68,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0034.lean: instantiate line_find_box with line_affine_member and computable lineBox sizes, and identify its exact domain with the finite-fibre promise via affine_fiber_bound. Then specialize bounded vector search into ordinary decider codes.
+    In Astra0037 convert grid transport to signed zero-slope leaves of Three.sorted; combine with explicit eventual periods for powers and sequence residues, then bound the gap scans and prove the threshold-table criterion. Machine cost remains separate.

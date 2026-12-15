@@ -2815,5 +2815,143 @@
     "module": "Extensions.Astra0033",
     "name": "FixedQuery.Astra.line_range_computable",
     "statement": "∀ {X : Type} [inst : Primcodable X] {B : ℕ},\n  2 ≤ B → ∀ {a : X → ℕ}, Computable a → ComputablePred fun x => ∃ t, a x = t * B ^ t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0034",
+    "name": "FixedQuery.Astra.AffineBoxData.factory",
+    "statement": "∀ {R J : Type} {n B : ℕ} [Fintype R] [Fintype J] (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    ∀ {size : ℕ → ℕ → ℕ},\n      Computable₂ size →\n        ∃ make,\n          Computable make ∧\n            ∀ (z C : ℕ),\n              FixedQuery.Astra.LineBoxFits (D.fiber B) size z C →\n                FixedQuery.Compiler.Decides (make (z, C)) fun b => (D.fiber B z b).Nonempty"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0034",
+    "name": "FixedQuery.Astra.AffineBoxData.find_box",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} [Fintype R] [inst : Fintype J]\n  (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n      ∀ {cost : ℕ → ℕ},\n        Computable cost →\n          (∀ (b : ℕ), b ≤ B ^ cost b) →\n            ∃ f,\n              Nat.RecursiveIn O f ∧\n                (∀ (z C : ℕ),\n                    C ∈ f z ↔\n                      FixedQuery.Astra.LineBoxFits (D.fiber B)\n                          (fun c b =>\n                            FixedQuery.Astra.lineBox B (Fintype.card (Option J)) c (cost b))\n                          z C ∧\n                        ∀ i < C,\n                          ¬FixedQuery.Astra.LineBoxFits (D.fiber B)\n                              (fun c b =>\n                                FixedQuery.Astra.lineBox B (Fintype.card (Option J)) c (cost b))\n                              z i) ∧\n                  ∀ (z : ℕ), (f z).Dom ↔ ∀ (b : ℕ), (D.fiber B z b).Finite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0034",
+    "name": "FixedQuery.Astra.AffineBoxData.member",
+    "statement": "∀ {R J X : Type} {n B : ℕ} [Fintype R] [Fintype J] [inst : Primcodable X]\n  (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    ∀ (z b : X → ℕ) (a : X → FixedQuery.Raw.Vec n),\n      Computable z →\n        Computable b →\n          (∀ (j : Fin n), Computable fun x => a x j) →\n            ComputablePred fun x => a x ∈ D.fiber B (z x) (b x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0034",
+    "name": "FixedQuery.Astra.line_box_finite",
+    "statement": "∀ {n : ℕ} {F : ℕ → ℕ → Set (FixedQuery.Raw.Vec n)} {size : ℕ → ℕ → ℕ} {z C : ℕ},\n  FixedQuery.Astra.LineBoxFits F size z C → ∀ (b : ℕ), (F z b).Finite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0034",
+    "name": "FixedQuery.Astra.line_lt_of_sum_lt",
+    "statement": "∀ {n : ℕ} {x : FixedQuery.Raw.Vec n} {k : ℕ}, ∑ i, x i < k → ∀ (j : Fin n), x j < k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0034",
+    "name": "FixedQuery.Astra.line_size_computable",
+    "statement": "∀ (B d : ℕ) {cost : ℕ → ℕ},\n  Computable cost → Computable₂ fun C b => FixedQuery.Astra.lineBox B d C (cost b)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0034",
+    "name": "FixedQuery.Astra.line_vector_exists",
+    "statement": "∀ {X : Type} [inst : Primcodable X] (n : ℕ) (P : X → FixedQuery.Raw.Vec n → Prop) {u : X → ℕ},\n  Computable u →\n    (∀ (Y : Type) [inst_1 : Primcodable Y] (f : Y → X) (a : Y → FixedQuery.Raw.Vec n),\n        Computable f →\n          (∀ (j : Fin n), Computable fun y => a y j) → ComputablePred fun y => P (f y) (a y)) →\n      ComputablePred fun x => ∃ a, (∀ (j : Fin n), a j < u x) ∧ P x a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0035",
+    "name": "FixedQuery.Astra.AffineBoxData.compile_exact",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} [Fintype R] [Fintype J]\n  (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n      ∃ p,\n        Nat.RecursiveIn O p ∧ D.Valid B p ∧ ∀ (z : ℕ), (p z).Dom ↔ ∀ (b : ℕ), (D.fiber B z b).Finite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0035",
+    "name": "FixedQuery.Astra.affine_partial_degree",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      (∀ (R J : Type) [Fintype R] [Fintype J] (n : ℕ) (D : FixedQuery.Astra.AffineBoxData R J n),\n          ∃ p, Nat.RecursiveIn O p ∧ D.Valid B p) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0035",
+    "name": "FixedQuery.Astra.boxOfTemplate_fiber",
+    "statement": "∀ {m n : ℕ} (T : FixedQuery.Promise.Template m n) (B z b : ℕ),\n  (FixedQuery.Astra.boxOfTemplate T).fiber B z b = T.fiber B z b"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0035",
+    "name": "FixedQuery.Astra.line_relative_factory",
+    "statement": "∀ {O : Set (ℕ →. ℕ)} {f : ℕ →. ℕ},\n  Nat.RecursiveIn O f →\n    ∀ {make : ℕ × ℕ → Nat.Partrec.Code},\n      Computable make →\n        Nat.RecursiveIn O fun z => Part.map (fun C => Encodable.encode (make (z, C))) (f z)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0036",
+    "name": "FixedQuery.Astra.three_grid_lift",
+    "statement": "∀ {L P m w : ℕ}, 0 < L → 0 < P → w % (L * P) = L * m % (L * P) → ∃ n, L * n = w ∧ n % P = m % P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0036",
+    "name": "FixedQuery.Astra.three_grid_transport",
+    "statement": "∀ {L P H T X Y m : ℕ},\n  0 < L →\n    0 < P →\n      0 < X →\n        0 < m →\n          L * (T + P) < Y →\n            X % (L * P) = Y % (L * P) →\n              ∃ n, T < n ∧ n < (H + 1) * Y ∧ n % P = m % P ∧ FixedQuery.Astra.ThreeGrid L H X Y m n"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0036",
+    "name": "FixedQuery.Astra.three_shift_residue",
+    "statement": "∀ {D : ℕ}, 0 < D → ∀ (t r : ℕ), ∃ s, s % D = r % D ∧ (s = 0 ↔ r = 0) ∧ (r ≠ 0 → t < s) ∧ s ≤ t + D"
   }
 ]
