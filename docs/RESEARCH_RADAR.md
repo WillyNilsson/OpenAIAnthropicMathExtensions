@@ -28,6 +28,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Every fixed query is computable, but the theory needs two jumps](#brief-2026-12-15-recurrence-decision) | written-proof | What happens if we vary a numerical target instead of a coefficient, or allow alternating quantifiers? |
 | [Canonical integration of four independently approved proof packets](#brief-2026-12-15-pr28-pr29-integration) | ongoing | Can the exact approved repetition, Bell converse and scoped four-laboratory packets be combined without changing mathematical sources or scientific ownership? |
 | [Encoding the halting problem in one matrix entry](#brief-2026-12-15-recurrence-universality) | written-proof | How much of a linear system must change to encode arbitrary computations when selected variables belong to the range of n times two to the n? |
 | [Recovering time and deciding the order-two recurrence case](#brief-2026-12-15-frontier) | written-proof | Can an unordered pool of nonnegative recurrence values encode arbitrary computation? Which other projections preserve arithmetic information? |
@@ -95,6 +96,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-recurrence-decision"></a>
+
+## Every fixed query is computable, but the theory needs two jumps
+
+**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T04:18:13Z
+
+What happens if we vary a numerical target instead of a coefficient, or allow alternating quantifiers?
+
+With the unary range of n times B to the n, every fixed first-order query has an algorithm. Sentence truth and compilation have second-jump degree. Existential queries take polynomial time. With one alternation no single computable time bound covers every fixed query. The proposed upper bound extends to finite families of integer recurrences when all roots of unity are simple. Adding n to the original sequence recovers the index and makes multiplication positive existentially definable. A new compiler handles three restricted columns. The manuscript also gives a unique-witness encoding and a separate four-term comparison result on named indices. Independent review of the finite-block argument is the priority.
+
+**Reusable:** Reduce quantified local relations on finite blocks to an ordered word. Synchronize deterministic runs on its common tail. Force every padding variable before counting solutions or using their growth.
+
+**Needs / next question:** Independent proof review and mechanization of the guarded square identity and index recovery.
+
+**Limits:** The compiler is effective for at most three restricted columns. No general ordinary compiler or explicit small halting matrix. The range language and named-index language differ.
+
+**Evidence:** Written proofs with AI scrutiny. Finite controls and journal replay at 729315dd9d. No independent human or formal verification.
+
+**Build scope:** Standalone research directory with pdfLaTeX and Python 3.10+. Canonical Lean sources and prior editions untouched.
+
+**Observed branch:** `research/2026-12-15-recurrence-decision` · **Source:** `68e6f6421290e94ae1a1d3587f59435ad94a011f`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/68e6f6421290e94ae1a1d3587f59435ad94a011f/research/frontier/decision) · [Source 2](https://certxiv.org/abs/certxiv:2612.00110v1) · [Source 3](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/729315dd9db1817355f30c0fe9f8f357e6c47d6b/frontier/decision) · [Source 4](https://certxiv.org/abs/certxiv:2612.00109v2) · [Source 5](https://www.mathnet.ru/eng/znsl3816) · [Source 6](https://www.numdam.org/item/CM_1984__53_2_225_0.pdf) · [Editable summary](../research/briefs/2026-12-15-recurrence-decision.json)
 
 <a id="brief-2026-12-15-pr28-pr29-integration"></a>
 
