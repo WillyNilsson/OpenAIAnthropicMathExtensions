@@ -1,8 +1,8 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T22:19:03Z
+Work in progress · 2026-12-15T22:25:06Z
 
-116 new Lean modules compiled with warnings treated as errors. The axiom audit found 799 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+119 new Lean modules compiled with warnings treated as errors. The axiom audit found 815 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
 Lean attempts with diagnostics sent back for repair or retained locally: 88. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
@@ -126,6 +126,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0114](Extensions/Astra0114.lean) · Second-jump totalization and exact degree of total affine promise compilation
 - [Astra0115](Extensions/Astra0115.lean) · One affine family with distinct partial and total promise compiler degrees
 - [Astra0116](Extensions/Astra0116.lean) · Three-column witness extraction without pumping flags
+- [Astra0117](Extensions/Astra0117.lean) · Binary index budgets and batched modular-power depth for the three-column scan
+- [Astra0118](Extensions/Astra0118.lean) · Shared modular readings and unconditional three-column scan budgets
+- [Astra0119](Extensions/Astra0119.lean) · Six-order witness scan for simultaneous three-column tests
 
 ## Research leads
 
@@ -158,4 +161,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0117: bound all sampled indices and modular-power recursion depths, including edge candidates, reusing any existing size estimates. Then identify the input encoding and cost model for the unsorted solver.
+    Astra0120: derive the common bit bound from original coefficients, combine the six measured scans with binary witness bounds and aggregate modular depth, then identify remaining arithmetic and tape-cost obligations.

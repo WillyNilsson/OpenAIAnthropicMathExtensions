@@ -7693,5 +7693,153 @@
     "module": "Extensions.Astra0116",
     "name": "FixedQuery.Astra.three_actual_window",
     "statement": "∀ {B q K E D U T : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n        K + q + q * q ≤ E →\n          (FixedQuery.Astra.threeLoad l).1 * E ≤ U →\n            K + q * q ≤ D →\n              ((FixedQuery.Astra.threeLoad l).1 + 1) * (U + q + T + q * q) < B ^ D →\n                (FixedQuery.Astra.threeLoad l).1 * (FixedQuery.Astra.threeLoad l).1 * (q * q) <\n                    B ^ D →\n                  (∃ m d e, T ≤ m ∧ FixedQuery.Astra.threeFits B q l m d e) →\n                    ∃ g ≤ E,\n                      (∃ n,\n                          ∃ f ≤ D + q * q * (q * q),\n                            T ≤ n ∧ FixedQuery.Astra.threeFits B q l n f g) ∨\n                        ∃ m < q,\n                          T ≤ m ∧\n                            ∃ i < q * q,\n                              FixedQuery.Astra.threeFits B q l m\n                                (max D (FixedQuery.Astra.threeGapFloor B m g l) + i) g"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0117",
+    "name": "FixedQuery.Astra.three_batch_depth",
+    "statement": "∀ (B q H r : ℕ) (s : List (ℕ × ℕ × ℕ)) (probe : ℕ × ℕ × ℕ → List ℕ),\n  (∀ p ∈ s, p.1 + p.2.1 + p.2.2 < 2 ^ H) →\n    (∀ p ∈ s, (probe p).length ≤ r) →\n      (∀ p ∈ s, ∀ i ∈ probe p, i ≤ p.1 + p.2.1 + p.2.2) →\n        (List.map\n              (fun p =>\n                (List.map (fun i => (FixedQuery.Astra.threePowTrace B q i).2) (probe p)).sum)\n              s).sum ≤\n          s.length * (r * H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0117",
+    "name": "FixedQuery.Astra.three_raw_depth_budget",
+    "statement": "∀ {B q K W J T : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    B ≤ 2 ^ J →\n      (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n        T < 2 ^ W →\n          have E := K + q + q * q;\n          have D := K + K + E + W;\n          have F := D + q * q * (q * q);\n          have M := FixedQuery.Astra.threeRay B (FixedQuery.Astra.threeLoad l).1 F E q;\n          have H := FixedQuery.Astra.threeIndexBits J K F;\n          have R := FixedQuery.Astra.threeRawScan B q K W l T;\n          (∀ m < q, ∀ e ≤ E, FixedQuery.Astra.threeGapFloor B m e l ≤ M + F) →\n            ∀ (r : ℕ) (probe : ℕ × ℕ × ℕ → List ℕ),\n              (∀ p ∈ R, (probe p).length ≤ r) →\n                (∀ p ∈ R, ∀ i ∈ probe p, i ≤ p.1 + p.2.1 + p.2.2) →\n                  (List.map\n                        (fun p =>\n                          (List.map (fun i => (FixedQuery.Astra.threePowTrace B q i).2)\n                              (probe p)).sum)\n                        R).sum ≤\n                    ((E + 1) * (F + 1) * (q + q * q) + (E + 1) * (q * (q * q))) * (r * H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0117",
+    "name": "FixedQuery.Astra.three_raw_index_budget",
+    "statement": "∀ {B q K W J T m d e : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    B ≤ 2 ^ J →\n      (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n        T < 2 ^ W →\n          (m, d, e) ∈ FixedQuery.Astra.threeRawScan B q K W l T →\n            have E := K + q + q * q;\n            have D := K + K + E + W;\n            have F := D + q * q * (q * q);\n            have M := FixedQuery.Astra.threeRay B (FixedQuery.Astra.threeLoad l).1 F E q;\n            have H := FixedQuery.Astra.threeIndexBits J K F;\n            e ≤ E ∧\n              m + min d F + e < 2 ^ H ∧\n                (m + d + e < 2 ^ H ∨ m < q ∧ F < d ∧ M + F < FixedQuery.Astra.threeGapFloor B m e l)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0117",
+    "name": "FixedQuery.Astra.three_raw_scan_length",
+    "statement": "∀ (B q K W : ℕ) (l : List FixedQuery.Astra.ThreeTest) (T : ℕ),\n  have E := K + q + q * q;\n  have D := K + K + E + W;\n  have F := D + q * q * (q * q);\n  (FixedQuery.Astra.threeRawScan B q K W l T).length ≤\n    (E + 1) * (F + 1) * (q + q * q) + (E + 1) * (q * (q * q))"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0117",
+    "name": "FixedQuery.Astra.three_ray_binary",
+    "statement": "∀ {B C T q E F J K W : ℕ},\n  B ≤ 2 ^ J →\n    C < 2 ^ K →\n      T < 2 ^ W →\n        W ≤ F →\n          q ≤ F →\n            q * q ≤ F →\n              E ≤ F →\n                max (FixedQuery.Astra.threeRay B C F E q) T + q + q * q + F + E <\n                  2 ^ FixedQuery.Astra.threeIndexBits J K F"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0117",
+    "name": "FixedQuery.Astra.three_scan_sum_le",
+    "statement": "∀ {α : Type} (l : List α) (f : α → ℕ) (k : ℕ),\n  (∀ x ∈ l, f x ≤ k) → (List.map f l).sum ≤ l.length * k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0118",
+    "name": "FixedQuery.Astra.three_gap_floor_ray",
+    "statement": "∀ {B q F E e : ℕ} (l : List FixedQuery.Astra.ThreeTest) (m : ℕ),\n  e ≤ E →\n    0 < F →\n      FixedQuery.Astra.threeGapFloor B m e l ≤\n        FixedQuery.Astra.threeRay B (FixedQuery.Astra.threeLoad l).1 F E q + F"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0118",
+    "name": "FixedQuery.Astra.three_measured_scan",
+    "statement": "∀ {B q K W J T : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      B ≤ 2 ^ J →\n        (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n          T < 2 ^ W →\n            have E := K + q + q * q;\n            have D := K + K + E + W;\n            have F := D + q * q * (q * q);\n            have H := FixedQuery.Astra.threeIndexBits J K F;\n            have R := FixedQuery.Astra.threeRawScan B q K W l T;\n            have S := FixedQuery.Astra.threeTally (FixedQuery.Astra.threeMeter B q K F T l) R;\n            S.1 = FixedQuery.Astra.threeActualHits B q K W l T ∧\n              (∀ p ∈ R,\n                  p.1 + p.2.1 + p.2.2 < 2 ^ H ∧\n                    p.2.2 ≤ E ∧ B ^ (min p.2.1 F + p.2.2) ≤ 2 ^ (J * (F + E))) ∧\n                S.2 ≤ ((E + 1) * (F + 1) * (q + q * q) + (E + 1) * (q * (q * q))) * (3 * H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0118",
+    "name": "FixedQuery.Astra.three_meter_check",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (q K F T : ℕ) (l : List FixedQuery.Astra.ThreeTest) (m d e : ℕ),\n      (FixedQuery.Astra.threeMeter B q K F T l (m, d, e)).1 =\n        (decide (T ≤ m) &&\n          if d ≤ F then FixedQuery.Astra.threeCheck B q l m d e\n          else FixedQuery.Astra.threeEdgeCheck B q K l m d e)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0118",
+    "name": "FixedQuery.Astra.three_tally_spec",
+    "statement": "∀ {α : Type} (run : α → Bool × ℕ) (s : List α),\n  FixedQuery.Astra.threeTally run s =\n    (List.filter (fun x => (run x).1) s, (List.map (fun x => (run x).2) s).sum)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0119",
+    "name": "FixedQuery.Astra.three_order_cover",
+    "statement": "∀ (p : ℕ × ℕ × ℕ), ∃ o m d e, o.expand (m, d, e) = p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0119",
+    "name": "FixedQuery.Astra.three_order_fits",
+    "statement": "∀ (B q T : ℕ) (l : List FixedQuery.Astra.ThreeTest) (o : FixedQuery.Astra.ThreeOrder) (m d e : ℕ),\n  FixedQuery.Astra.threeFeasibleAt B q T l (o.expand (m, d, e)) ↔\n    T ≤ m ∧ FixedQuery.Astra.threeFits B q (List.map o.relabel l) m d e"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0119",
+    "name": "FixedQuery.Astra.three_order_load_le",
+    "statement": "∀ (l : List FixedQuery.Astra.ThreeTest) (o : FixedQuery.Astra.ThreeOrder),\n  (FixedQuery.Astra.threeLoad (List.map o.relabel l)).1 ≤ FixedQuery.Astra.threeOrderLoad l"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0119",
+    "name": "FixedQuery.Astra.three_order_mem",
+    "statement": "∀ (o : FixedQuery.Astra.ThreeOrder), o ∈ FixedQuery.Astra.threeOrders"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0119",
+    "name": "FixedQuery.Astra.three_relabel_holds",
+    "statement": "∀ (B q m d e : ℕ) (o : FixedQuery.Astra.ThreeOrder) (t : FixedQuery.Astra.ThreeTest),\n  FixedQuery.Astra.ThreeTest.holds B q m d e (o.relabel t) ↔\n    FixedQuery.Astra.ThreeTest.atPoint B q (o.expand (m, d, e)) t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0119",
+    "name": "FixedQuery.Astra.three_unsorted_hits",
+    "statement": "∀ {B q K W T : ℕ},\n  2 ≤ B →\n    0 < q →\n      ∀ (l : List FixedQuery.Astra.ThreeTest),\n        FixedQuery.Astra.threeOrderLoad l < 2 ^ K →\n          T < 2 ^ W →\n            have E := K + q + q * q;\n            have F := K + K + E + W + q * q * (q * q);\n            have N := (E + 1) * (F + 1) * (q + q * q) + (E + 1) * (q * (q * q));\n            have S := FixedQuery.Astra.threeUnsortedHits B q K W l T;\n            S.length ≤ 6 * N ∧\n              (∀ p ∈ S, FixedQuery.Astra.threeFeasibleAt B q T l p) ∧\n                ((∃ p, FixedQuery.Astra.threeFeasibleAt B q T l p) ↔ ∃ p, p ∈ S)"
   }
 ]
