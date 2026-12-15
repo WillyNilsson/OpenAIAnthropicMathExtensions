@@ -8,6 +8,8 @@ Willy Nilsson posed the question. Claude Fable conjectured the one-jump answer a
 
 **Synchronized indices.** A [further proposal](Synchrony.md) examines what happens when different powers must use the same exponent, starting with the single range of $2^n+3^n$. Its proposed extension to simple recurrences requires a separate projection argument and should be assessed independently.
 
+**Classification project.** The [classification map and prototype](Classification.md) consider repeated roots, several branches hidden in one predicate, ordinary indexing and polynomial masks. Read that map first for the scope of the proposed case procedure and the exceptions still open. Separate notes contain the [Pisot tests](Pisot.md), [two-computation transfer](Frames.md) and [thin-observation obstruction](Thin.md).
+
 ## 1. Statement
 
 Let $2\le a<b$ be multiplicatively independent integers, so $a^i\ne b^j$ for all positive integers $i,j$. Throughout, $\mathbb N$ includes zero. Let

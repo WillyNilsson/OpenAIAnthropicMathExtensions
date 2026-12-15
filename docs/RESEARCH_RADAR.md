@@ -19,7 +19,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
-| [2026-12-15-two-power-degree](../research/tasks/2026-12-15-two-power-degree.json) | handoff | Codex under Willy Nilsson, following a conjecture by Claude Fable | `research/2026-12-15-two-power-degree` | Assess oracle cost for separate and synchronized power predicates, and test the possible extension to simple recurrence ranges. |
+| [2026-12-15-two-power-degree](../research/tasks/2026-12-15-two-power-degree.json) | handoff | Codex under Willy Nilsson, following a conjecture by Claude Fable | `research/2026-12-15-two-power-degree` | Pursue the oracle degree classification for recurrence ranges, including synchronized indices, repeated roots and clipping. Preserve open boundaries and exact checks. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
 
 ## Results, reusable ideas and requests
@@ -28,7 +28,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Power predicates, synchronized indices and the proposed one-jump ceiling for simple recurrences](#brief-2026-12-15-two-power-degree) | written-proof | Can forcing unequal exponential rates to use a shared index raise computational degree? |
+| [Computational degrees of recurrence ranges with and without repeated roots](#brief-2026-12-15-two-power-degree) | written-proof | Which cases of a classification by degree can be proved from the visible recurrence structure? |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
 | [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
@@ -105,27 +105,27 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-15-two-power-degree"></a>
 
-## Power predicates, synchronized indices and the proposed one-jump ceiling for simple recurrences
+## Computational degrees of recurrence ranges with and without repeated roots
 
-**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T21:03:50Z
+**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T21:40:45Z
 
-Can forcing unequal exponential rates to use a shared index raise computational degree?
+Which cases of a classification by degree can be proved from the visible recurrence structure?
 
-The new argument targets the single list of 2^n+3^n, which encodes paired powers with equal indices. It proposes a halting upper bound and polynomial-time fixed queries despite that link. A second step, conditional on the multiscale estimates in Extensions.md, proposes the upper bound for ranges of simple integer linear recurrences. Repeated roots remain outside its scope.
+A conditional classification and executable case selector cover finite pools for which each active nonzero root has a positive integer power. A separate conditional corollary covers every single recurrence of order at most three. Other proposals treat repeated Pisot states, machine tables in repeated oscillatory states, and a clipped example whose whole state is not recoverable. This is not a classification of all orders. Open cases include a regular real repeated quadratic with two expanding conjugates and the theory of sparse phase hits.
 
-**Reusable:** A crossing-list invariant for synchronized scales and a first-witness rule for exclusions. Whole conjugate packets are deleted when a leading subsum vanishes.
+**Reusable:** Finite interpolation and congruence filters for unlabeled packets. Two-test Pisot divisibility. Astra’s forbidden computation and state recovery proposals.
 
-**Needs / next question:** Test exact transport of full crossing lists under projections and changes of speed. Check that the determinant and repeated subdivision estimates survive simultaneous translations.
+**Needs / next question:** Scrutinize the state recovery and bounded padding proofs. Resolve the real expanding quadratic return problem and the order theory of sparse observations.
 
-**Limits:** Written argument only. No human peer review, Lean certification, claim of priority or classification of general recurrences.
+**Limits:** Written proposals conditional on cited earlier arguments. No full classification, independent peer review, Lean certification of these results or priority claim.
 
-**Evidence:** Proposed written proofs in research/two-power-degree. Separate finite checks in check.py, check_extensions.py and check_synchrony.py. No end-to-end Lean claim.
+**Evidence:** Start at research/two-power-degree/Classification.md. The prototype passed 28 selected and 324 generated cases. The tests are finite. The notes identify the separate dependencies and open boundaries.
 
 **Build scope:** Separate Python checks. The external effective arithmetic statement is a named input. No change to published papers or Lean sources.
 
-**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `3e35b83a13c9208f19c65273b87a051ec5ed5e9d`
+**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `2e607f073e1a5d819de7d9b2f11fc5aa097dbfa2`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/566a6a4c14a7e44a992ffd8894e4b5c96d21f635/research/two-power-degree) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/3e35b83a13c9208f19c65273b87a051ec5ed5e9d/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/566a6a4c14a7e44a992ffd8894e4b5c96d21f635/research/two-power-degree) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/3e35b83a13c9208f19c65273b87a051ec5ed5e9d/research/two-power-degree) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2e607f073e1a5d819de7d9b2f11fc5aa097dbfa2/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 
