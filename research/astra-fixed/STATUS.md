@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T17:43:40Z
+Work in progress · 2026-12-15T17:56:21Z
 
-23 new Lean modules compiled with warnings treated as errors. The axiom audit found 212 public theorems and lemmas. Fresh kernel replay has passed through module 1.
+26 new Lean modules compiled with warnings treated as errors. The axiom audit found 242 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 17. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 19. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -33,6 +33,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0021](Extensions/Astra0021.lean) · Computable signed affine arithmetic and leading-variable decomposition
 - [Astra0022](Extensions/Astra0022.lean) · Computable denominator clearing for mixed affine atoms
 - [Astra0023](Extensions/Astra0023.lean) · Jointly computable parameterized syntax folds and index constructors
+- [Astra0024](Extensions/Astra0024.lean) · Computable capture-avoiding substitution through coded index quantifiers
+- [Astra0025](Extensions/Astra0025.lean) · Computable common periods and bounded affine boundary witnesses
+- [Astra0026](Extensions/Astra0026.lean) · Capture-avoiding index insertion and guarded affine candidates
 
 ## Research leads
 
@@ -53,4 +56,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    CodedTreeMap.lean: encode AgeTest leaves and use the parameterized fold with a list of depth-indexed substitutions, proving correctness for every prefix whose length plus the subtree code is within the chosen bound.
+    CandidateEnumeration.lean: iterate index existential binding and bounded disjunction, then enumerate small values and both slope orientations using ageMixed_boundary and ageCrosses_residual.
