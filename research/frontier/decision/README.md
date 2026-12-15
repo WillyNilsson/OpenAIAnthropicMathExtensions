@@ -1,14 +1,35 @@
 # Every fixed query is computable, but the theory needs two jumps
 
-## Current proofs and articles
+[Current paper](v8/fixed-query-v8.pdf) · [LaTeX](v8/fixed-query-v8.tex) · [Response](v8/RESPONSE.md) · [Evidence](v8/Evidence.md) · [How to replay Lean](lean/README.md)
 
-[Seventh edition](v7/fixed-query-v7.pdf) · [LaTeX](v7/fixed-query-v7.tex) · [Review response](v7/RESPONSE.md) · [Evidence](v7/Evidence.md) · [Lean guide](lean/README.md)
+[One matrix entry on certXiv](https://certxiv.org/abs/certxiv:2612.00115v3) · [Paper](entry-v3/one-entry-v3.pdf) · [Full labeled statement](lean/FixedQuery/Article.lean) · [Response](entry-v3/RESPONSE-v3.md) · [Source crosswalk](entry-v3/Evidence.md) · [Release](https://github.com/WillyNilsson/one-entry-lean/tree/b31a99e4402af14846fa05932a445d2b21c4760e)
 
-[One matrix entry](https://certxiv.org/abs/certxiv:2612.00115v2) · [PDF](entry-v2/one-entry-v2.pdf) · [Exact fiber theorem](entry-v2/Article.lean) · [Response](entry-v2/RESPONSE.md) · [Release snapshot](https://github.com/WillyNilsson/one-entry-lean/tree/038999b0b33a050ed768d9f389f4af5eb0f948ff) · [First edition](one-entry.pdf) · [Admission](one-entry-admission.md)
+## What has changed
 
-[Every fixed query](lean/FixedQuery/FixedDecider.lean) proves recursiveness for all input arities over the range of $nB^n$. The [two-sorted strengthening](lean/FixedQuery/FreeIndex.lean) allows computable unary index predicates. The [classification](lean/FixedQuery/Classification.lean) and [time theorem](lean/FixedQuery/TapeCost.lean) now construct the marked systems, including unique leading tuples for either answer and the concrete multitape cost semantics. The full article remains partially formalized. The written uniform upper bounds, full sentence truth-table classification, general recurrence extension and polynomial-time bound require further work.
+Suppose someone gives you a question about addition, order and the list $0,2,8,24,64,\ldots$. The question may have numerical inputs and arbitrarily many alternating quantifiers. Once you fix the question, an ordinary program exists that will always give the right answer. If you ask for a program that takes the question itself and returns such a program, even an oracle for ordinary halting is insufficient. Exactly the second jump suffices.
 
-The separate coefficient paper allows the numeral itself, including zero, in a single equality of a homogeneous system with strict inequalities. All variables range over $nB^n$. The original proof archive has 92 local and 28 imported modules. The current formal project includes a further 19 local modules for the fixed-query upper bound. See the [journal ledger](../../publications.json) for exact publication versions and the separate checks of each.
+The proof of the upper bound uses a finite list of subquestions. There is some total program answering them all because each one has an algorithm. To test a candidate, check that its answers to the compound questions agree with its own answers on the children. A positive existential answer needs a finite run witnessing success. A negative answer must withstand every proposed finite run. This puts the whole test at the second level of the arithmetical hierarchy, even when the question has many alternating quantifiers. See [the satisfaction equations](lean/FixedQuery/TarskiUpper.lean) and [program selection](lean/FixedQuery/Tarski.lean).
+
+In the reverse direction, one coefficient codes a program. [The direct construction](lean/FixedQuery/DirectMarker.lean) represents the inputs on which it halts by complete solutions. A [query about a threshold](lean/FixedQuery/SentenceBind.lean) accepts every threshold exactly when that set is infinite. The lower bound exploits the requirement to output a solver. A single truth value at a single threshold does not reveal infinitude.
+
+| Question | Lean endpoint | Scope |
+| --- | --- | --- |
+| Can a fixed formula always be evaluated? | [every_fixed_query](lean/FixedQuery/FixedDecider.lean) | All bases at least two, arities and quantifier depths. |
+| What if the formula is input? | [compiler_degree and truth_degree](lean/FixedQuery/SentenceDegree.lean) | Turing equivalences on one explicit numbering. Even a compiler promised only positive formulas has this degree. No polynomial-time guarantee in the formal statement. |
+| What about asking only for the truth of a positive existential question? | [positive_complete](lean/FixedQuery/SentenceComplete.lean) | Computably enumerable and many-one complete for that class. The same file gives truth-table hardness for full truth. |
+| Can the winning tuple be unique on both answers? | [classification](lean/FixedQuery/Classification.lean) and [arbitrary_cost](lean/FixedQuery/TapeCost.lean) | Whole leading tuples, with no free unused coordinates. No uniqueness for the universal block. |
+| Can witnesses stay very large when the answer is always yes? | [uniform_long](lean/FixedQuery/AllTargetMatrix.lean) | Fixed dimensions before the computable bound. A shared coefficient occurs twice. One right-hand side varies. |
+| Is the marked coefficient literally the supplied number? | [marker_exact](lean/FixedQuery/Pivot.lean) and [article_fibers](lean/FixedQuery/Article.lean) | A forced duplicate eliminates any offset in the power-input family. The separate direct family uses the program number itself, including zero. |
+
+The nonadaptive upper reduction for sentence truth, the particular jump numbering, polynomial bit complexity, the general recurrence theorem, the finite-fiber upper bound and the complete three-column implementation remain partly or wholly outside Lean. [The proof guide](lean/README.md) records the exact boundary. Human review and priority questions remain open.
+
+## Edition history
+
+[Seventh edition](https://certxiv.org/abs/certxiv:2612.00110v7) · [Paper](v7/fixed-query-v7.pdf) · [LaTeX](v7/fixed-query-v7.tex) · [Review response](v7/RESPONSE.md) · [Evidence](v7/Evidence.md)
+
+[Matrix paper v2](https://certxiv.org/abs/certxiv:2612.00115v2) · [PDF](entry-v2/one-entry-v2.pdf) · [Earlier standalone declaration](entry-v2/Article.lean) · [Response](entry-v2/RESPONSE.md) · [First edition](one-entry.pdf) · [Admission](one-entry-admission.md)
+
+[Journal records](../../publications.json) pin the individual edition commits. The seventh fixed-query archive contains 111 local modules and the third matrix archive contains 112. The current proof development contains 134. All three include the same 28 imported OpenAI modules. Counts concern proof files, including supporting arguments.
 
 ## Supplement after the sixth edition
 

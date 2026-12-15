@@ -85,3 +85,11 @@ PY
   python3 -I -S -B table_excerpt.py | diff -u <(printf '16\n') -
   python3 -I -S -B verify.py | diff -u expected.txt -
 )
+(
+  cd "$fixed/../entry-v3"
+  sha256sum --check SHA256SUMS
+  cd ../v8
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B table_excerpt.py | diff -u <(printf '16\n') -
+  python3 -I -S -B verify.py | diff -u expected.txt -
+)
