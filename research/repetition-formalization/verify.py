@@ -76,7 +76,49 @@ REUSED_MODULES = {
     'Extensions.ObservationTensorBlocks',
     'Extensions.ObservationTensorHaar',
 }
-NEW_MODULES = FOUNDATION_MODULES | ROUND2_MODULES
+ROUND3_MODULES = {
+    'Extensions.RepetitionAttainment',
+    'Extensions.RepetitionCountBounds',
+    'Extensions.RepetitionCountConditional',
+    'Extensions.RepetitionCountDiagonal',
+    'Extensions.RepetitionCountEnvironment',
+    'Extensions.RepetitionCountLatent',
+    'Extensions.RepetitionCountLaw',
+    'Extensions.RepetitionCountLocal',
+    'Extensions.RepetitionCountMultinomial',
+    'Extensions.RepetitionCountParity',
+    'Extensions.RepetitionCountPushforward',
+    'Extensions.RepetitionCountRestriction',
+    'Extensions.RepetitionCountStirling',
+    'Extensions.RepetitionCountTilt',
+    'Extensions.RepetitionCountUniform',
+    'Extensions.RepetitionEntropyRemainder',
+    'Extensions.RepetitionIidMoments',
+    'Extensions.RepetitionPOVM',
+    'Extensions.RepetitionPOVMClosure',
+    'Extensions.RepetitionPOVMCompare',
+    'Extensions.RepetitionPOVMEntropy',
+    'Extensions.RepetitionPOVMFaithful',
+    'Extensions.RepetitionPOVMOptima',
+    'Extensions.RepetitionPOVMPair',
+    'Extensions.RepetitionPOVMProducts',
+    'Extensions.RepetitionPOVMRestriction',
+    'Extensions.RepetitionPOVMState',
+    'Extensions.RepetitionPairDuality',
+    'Extensions.RepetitionPairFace',
+    'Extensions.RepetitionPairFamily',
+    'Extensions.RepetitionPairOptimizer',
+    'Extensions.RepetitionPositivePair',
+    'Extensions.RepetitionRelativeEntropy',
+    'Extensions.RepetitionTypeLaw',
+    'Extensions.RepetitionTypeRemainder',
+    'Extensions.RepetitionTypeSites',
+    'Extensions.RepetitionWernerBridge',
+    'Extensions.RepetitionWernerRate',
+    'Extensions.RepetitionWernerSharpness',
+    'Extensions.RepetitionWernerValues',
+}
+NEW_MODULES = FOUNDATION_MODULES | ROUND2_MODULES | ROUND3_MODULES
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -150,6 +192,10 @@ def main() -> None:
         root_modules = {".".join(p.relative_to(ROOT).with_suffix("").parts)
                         for p in (ROOT / "Extensions").rglob("*.lean")}
         assert NEW_MODULES | REUSED_MODULES <= root_modules, "Incomplete canonical repetition/Observation source set"
+        canonical_packet = {name for name in root_modules
+                            if name.startswith("Extensions.Repetition") and
+                            name != "Extensions.RepetitionBridge"} | REUSED_MODULES
+        assert canonical_packet == NEW_MODULES | REUSED_MODULES, "Unregistered canonical repetition module"
         compiled_paths = set()
         blocked = re.compile(r"\b(?:sorry|admit|sorryAx)\b|(?m:^\s*(?:(?:private|protected)\s+)?axiom\s)")
         for path in inputs:
@@ -217,12 +263,14 @@ def main() -> None:
         receipt["local_module_coverage_complete"] = True
         receipt["source_module_groups"] = {
             "foundation": sorted(FOUNDATION_MODULES),
-            "round2": sorted(ROUND2_MODULES), "reused": sorted(REUSED_MODULES)}
+            "round2": sorted(ROUND2_MODULES), "round3": sorted(ROUND3_MODULES),
+            "reused": sorted(REUSED_MODULES)}
         new_rows = [row for row in rows if row["module"] in NEW_MODULES]
         assert {row["module"] for row in new_rows} == NEW_MODULES
         save(out / "theorems.json", new_rows)
         receipt["combined_exported_theorems"] = len(rows)
         receipt["new_exported_theorems"] = len(new_rows)
+        receipt["round3_exported_theorems"] = sum(row["module"] in ROUND3_MODULES for row in rows)
         receipt["round2_exported_theorems"] = sum(row["module"] in ROUND2_MODULES for row in rows)
         receipt["foundation_exported_theorems"] = sum(row["module"] in FOUNDATION_MODULES for row in rows)
         receipt["reused_exported_theorems"] = sum(row["module"] in REUSED_MODULES for row in rows)
