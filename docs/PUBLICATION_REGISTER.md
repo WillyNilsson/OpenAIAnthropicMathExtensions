@@ -198,3 +198,11 @@ The [separate software record](https://certxiv.org/lean/lean-e515174352561983dcb
 ### Fixed queries, fourth edition
 
 [certxiv:2612.00110@v4](https://certxiv.org/abs/certxiv:2612.00110v4) · [archived article, tests and Lean sources](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d11085e97984296c8e6ecaf252e0ffaeb1cbd927/frontier/fixed-v4) · [decision](../research/frontier/decision/v4/decision.json). TCB-2 finite sandbox replay at d11085e97984, job-9f5ae31651b7. The dedicated Lean audit and fresh kernel replay cover 34 modules. The [combined numerical statement](../research/frontier/decision/lean/FixedQuery/Numerical.lean) is conditional on the arithmetic realization. The main theorem is still only partially formalized.
+
+### Fixed queries, fifth edition
+
+[certxiv:2612.00110@v5](https://certxiv.org/abs/certxiv:2612.00110v5) · [single-edition review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/000a4c66ee078ba4b43a861b06d6ca786c7974d6) · [decision](../research/frontier/decision/v5/decision.json). TCB-2 finite sandbox replay at 000a4c66ee07, job-d23d3c4f6903. The changed statements are written. The 34 Lean modules, 40 input hashes, 510 public entries and recorded kernel replay are identical to the fourth edition. Version 4 had a third-edition label on the date line. All original files remain available.
+
+### Fixed queries, sixth edition
+
+[certxiv:2612.00110@v6](https://certxiv.org/abs/certxiv:2612.00110v6) · [single-edition review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/5bf37d40be65d583ad449b3fc6ffde152123fe7a) · [decision](../research/frontier/decision/v6/decision.json). TCB-2 finite sandbox replay at 5bf37d40be65, job-876367d66064. Page 23 gives explicit verification boundaries. The 34 Lean modules and their replay are identical to the fifth edition. Earlier records remain available.

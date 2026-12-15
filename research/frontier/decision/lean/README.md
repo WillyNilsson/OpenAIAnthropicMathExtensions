@@ -1,10 +1,10 @@
 # Lean results for Every fixed query is computable, but the theory needs two jumps
 
-[Manuscript](../v4/fixed-query-v4.pdf) · [Referee response](../v4/RESPONSE.md) · [Fully qualified declarations, types and axiom lists](theorems.json)
+[Manuscript](../v6/fixed-query-v6.pdf) · [Referee response](../v6/RESPONSE.md) · [Fully qualified declarations, types and axiom lists](theorems.json)
 
 Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical arguments, wrote the Lean code and ran the checks. This is a separate pinned project for the frontier paper. It has its own theorem registry and is outside the root Extensions count.
 
-## The fourth edition in one file
+## The combined result in one file
 
 Read [Numerical.lean](FixedQuery/Numerical.lean). It gives the combined implications on the very same numerical formulas. The structure `FixedQuery.Numerical.Realization` is an explicit **hypothesis**. It requires the common arithmetic representation in [Interface](FixedQuery/Interface.lean) and a link to the two input systems of fixed arities. Its conclusions include all of the following.
 
@@ -15,7 +15,7 @@ Read [Numerical.lean](FixedQuery/Numerical.lean). It gives the combined implicat
 | `hard_coefficient` | A self-input coefficient, a lower bound for an actual coordinate at every input and the diagonal contradiction for a computable bounded simulator. |
 | `sharp` | Real infimum over computable proposals of the supremum of limit superior error on the positive specialization equals one half. Every proposer has a witnessing specialized coefficient, and a total parity program attains the optimum. |
 
-The construction of a `Realization` for the recurrence is still open in Lean. In particular a pair of finite input formulas for each coefficient does not, by itself, establish a single fixed linear template. The growth statement in Interface.high_iff concerns the supplied list of raw values. The link to the numerical system does not prove that this list exhausts every active slot. The written marker argument must supply that fact. The size statement in hard_coefficient separately locates a genuine anchor coordinate. The scope of the unconditional drift result below is different.
+The fifth edition adds a written circuit allocation lemma. The construction of a `Realization` for the recurrence is still open in Lean. In particular a pair of finite input formulas for each coefficient does not, by itself, establish a single fixed linear template. The growth statement in Interface.high_iff concerns the supplied list of raw values. The link to the numerical system does not prove that this list exhausts every active slot. The written marker argument must supply that fact. The size statement in hard_coefficient separately locates a genuine anchor coordinate. The scope of the unconditional drift result below is different.
 
 ## What has been proved
 
