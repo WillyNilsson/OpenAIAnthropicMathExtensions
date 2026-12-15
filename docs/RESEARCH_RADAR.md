@@ -107,13 +107,13 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Computational degrees of recurrence ranges with and without repeated roots
 
-**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T22:01:58Z
+**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T22:06:01Z
 
 Which cases of a classification by degree can be proved from the visible recurrence structure?
 
-A conditional classification and executable case selector cover finite pools for which each active nonzero root has a positive integer power. A separate conditional corollary covers every single recurrence of order at most three. Other proposals treat repeated Pisot states, machine tables in repeated oscillatory states, and a clipped example whose whole state is not recoverable. This is not a classification of all orders. Open cases include a regular real repeated quadratic with two expanding conjugates and the theory of sparse phase hits. For the expanding quadratic we weaken a sufficient hypothesis to a positive lower density of successful return tests. Two alternative conditions use the ordinary orbit.
+A conditional classification and executable case selector cover finite pools for which each active nonzero root has a positive integer power. A separate conditional corollary covers every single recurrence of order at most three. Other proposals treat repeated Pisot states, machine tables in repeated oscillatory states, and a clipped example whose whole state is not recoverable. This is not a classification of all orders. Open cases include a regular real repeated quadratic with two expanding conjugates and the theory of sparse phase hits. For the expanding quadratic we weaken a sufficient hypothesis to a positive lower density of successful return tests. Two alternative conditions use the ordinary orbit. A collision estimate holds for almost every real rescaling of the expanding example. The exact starting point remains open.
 
-**Reusable:** Finite interpolation and congruence filters for unlabeled packets. Two-test Pisot divisibility. Astra’s forbidden computation and state recovery proposals. Combining short periods across nearby moduli, finite partial squares, and lifting a translated horizontal grid.
+**Reusable:** Finite interpolation and congruence filters for unlabeled packets. Two-test Pisot divisibility. Astra’s forbidden computation and state recovery proposals. Combining short periods across nearby moduli, finite partial squares, and lifting a translated horizontal grid. An energy ratio comparing ordinary and lifted collisions. A missing open set rules out near-full box counts.
 
 **Needs / next question:** Scrutinize the state recovery and bounded padding proofs. Resolve the real expanding quadratic return problem and the order theory of sparse observations.
 
@@ -123,9 +123,9 @@ A conditional classification and executable case selector cover finite pools for
 
 **Build scope:** Separate Python checks. The external effective arithmetic statement is a named input. No change to published papers or Lean sources.
 
-**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `f3bf8a53d2fcfe11be1fc37cf2cbc5cf4ac0aa17`
+**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `89d822b27cf52a89f8571c49983f499a46b08e5b`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/566a6a4c14a7e44a992ffd8894e4b5c96d21f635/research/two-power-degree) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/3e35b83a13c9208f19c65273b87a051ec5ed5e9d/research/two-power-degree) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2e607f073e1a5d819de7d9b2f11fc5aa097dbfa2/research/two-power-degree) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f3bf8a53d2fcfe11be1fc37cf2cbc5cf4ac0aa17/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/566a6a4c14a7e44a992ffd8894e4b5c96d21f635/research/two-power-degree) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/3e35b83a13c9208f19c65273b87a051ec5ed5e9d/research/two-power-degree) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2e607f073e1a5d819de7d9b2f11fc5aa097dbfa2/research/two-power-degree) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f3bf8a53d2fcfe11be1fc37cf2cbc5cf4ac0aa17/research/two-power-degree) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/89d822b27cf52a89f8571c49983f499a46b08e5b/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 

@@ -8,6 +8,8 @@ The [third Astra reading](astra-expanding.txt) asks for a very close return to a
 
 The new point is to combine **several neighboring moduli**. Astra used two of them and needed each certified period to be a fixed fraction of its modulus. Here any fixed positive power of that modulus suffices, even with missing moduli. Section 5 shows how to allow any set of positive lower density. All the tests below are conditional on Astra's finite-offset compilation lemma and the single-fold input specified in [the Pisot note](Pisot.md).
 
+Sections 9 and 10 give a relative collision estimate to aim for, a proof that the global packing route would force density, and a metric theorem for almost every real rescaling. The specific multiplier one remains open.
+
 ## 1. Setting
 
 Take $\beta=(5+\sqrt5)/2$, $\gamma=(5-\sqrt5)/2$, and the matrix $A$ with rows $(0,1)$ and $(-5,5)$. Write
@@ -219,3 +221,109 @@ Indeed $p=b-a^2+q(La-i+u)/L^2$ with an integral quotient $(La-i+u)/L^2$. The occ
 Run `python -I -S -B research/two-power-degree/check_returns.py` from the repository root. The script uses integer intervals for $\sqrt5$ and checks that both endpoints give the same rounding and mesh decisions. It tests the lcm bound, rescaling, equal-difference extraction, the finite group argument and the matrix identities. For $q=8$ and a $4096$-by-$4096$ mesh it finds 7,552 occupied boxes among 7,553 samples and uses 22,578 translations in a quarter-width square. It tests the packing computation on box centers, so the resulting accuracy for the actual orbit is at most two box widths per coordinate. This does **not** check the asymptotic precision in (5), the density of successful moduli or any jump classification. The script is linked [here](check_returns.py).
 
 The main open task in this approach is an orbit estimate. A collision bound at the scale of Section 4, a structured set of visits as in Section 6, or sufficiently many nonzero small lifts would each give a route. The reduction does not prove that the classification logically requires any of these estimates.
+
+
+## 9. Distinguishing two different counting problems
+
+Here are reasons to prioritize the lifted return over uniform coverage. There is a genuine obstruction to proving (5) without settling a qualitative distribution problem. There is also a way to ask for a **relative** estimate that allows large ordinary correlations.
+
+### The packing condition forces a dense orbit
+
+Suppose an orbit $A^k x$ on the two-dimensional torus avoids some open ball. Then its number of occupied boxes at resolution $1/m$ is $O(m^{2-\alpha})$ for some $\alpha>0$, even if we allow all times. Consequently (5) for arbitrarily large $q$ implies density, since $5^{-O(q)}=m^{-o(1)}$ for that mesh.
+
+To prove this choose a smaller ball with positive distance from the observed orbit. There exists a nonnegative trigonometric polynomial $P$ with $P\ge1$ outside the smaller ball and mean $\mu<1$. For example take a continuous function valued in $[1/2,1]$ equal to one outside the ball and smaller on a subball. Approximate uniformly by a real trigonometric polynomial and add the approximation error, chosen much smaller than the original deficit in the mean.
+
+There is a fixed stride $R$ such that for every $t$,
+
+$$
+ \int_{\mathbb T^2}\prod_{j=0}^{t-1} P(A^{jR}y)\,dy=\mu^t .
+$$
+
+Indeed if a frequency sum $\sum_j (A^\top)^{jR}h_j$ vanishes with frequencies of $P$, let $j_*$ be the largest index with nonzero frequency and apply $(A^\top)^{-j_* R}$. The lower terms have combined norm strictly less than one for sufficiently large $R$, since $\|(A^\top)^{-s}\|\ll\gamma^{-s}$ and the frequency set is finite. They cannot cancel a nonzero integer vector.
+
+Take $t=\lfloor\log_\beta(m)/(2R)\rfloor$. For large $m$ every point in an occupied box stays outside the smaller ball at the indicated $t$ times, by $\|A^s\|\ll\beta^s$ and the positive buffer. The integral bounds their union's measure from above. This proves the claimed power saving with $\alpha=-\log\mu/(2R\log\beta)>0$.
+
+### A relative collision test
+
+Return to $m=\lceil\beta^{20q^2}\rceil$, and let $n_Q$ count visits to the original centered cells in Section 1. Let $n_{Q,g}$ count the visits in cell $Q$ with rounded class $g\in G_q$. Directly,
+
+$$
+ M_C(q)\ \ge\ \frac{\sum_Q n_Q^2}{\sum_{Q,g} n_{Q,g}^2}
+ \tag{6}
+$$
+
+by Cauchy–Schwarz in each cell. This asks whether two visits in the same box usually have different lifts. For (1) it is sufficient that the conditional probability of an identical lift be at most $\exp(-c q^\epsilon)$, sampling uniformly and independently with replacement. This probability includes the diagonal.
+
+The following smoothed version makes the arithmetic target explicit. Use a segment of $n$ orbit points $X_k=x_k$ as above. Write $\rho=2/m$ and $J=|\det D_q|$. Put
+
+$$
+ W(y)=\prod_{a=1}^2 (1-|y_a|/\rho)_+,\qquad
+ E_\Lambda = n^{-2}\sum_{k,l}\sum_{b\in\Lambda} W(X_k-X_l-b).
+$$
+
+Write $E=E_{\mathbb Z^2}$ and $E_0=E_{D_q\mathbb Z^2}$. Pairs in the same box with the same lift contribute at least $1/4$ to the sum defining $n^2 E_0$. Ordinary pairs with positive weight come from cyclically neighboring cells with coordinate indices differing by at most three. Using $2ab\le a^2+b^2$,
+
+$$
+ E_0\ge \frac{\sum_{Q,g}n_{Q,g}^2}{4n^2},\qquad
+ E\le \frac{49\sum_Q n_Q^2}{n^2},\qquad
+ M_C(q)\ge \frac{E}{196 E_0}.
+ \tag{7}
+$$
+
+This allows periodic wraparound. It never assumes that the rounded differences of pairs crossing cell boundaries are their nearest integer vectors.
+
+For $F(t)=n^{-1}\sum_k \exp(2\pi i\,t\cdot X_k)$ and $w(t)=\rho^2\prod_{a=1}^2\operatorname{sinc}^2(\pi\rho t_a)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero, define
+
+$$
+ U=\sum_{t\in D_q^{-\top}\mathbb Z^2\setminus\mathbb Z^2} w(t)|F(t)|^2 .
+$$
+
+The periodization of the triangular kernel over $\Lambda$ has Fourier coefficients $w(t)/\operatorname{covol}(\Lambda)$ on the dual lattice, by integrating over a fundamental domain. The series converges absolutely by the product decay and the finitely many integer-lattice cosets. Substituting it into the energy gives
+
+$$
+ E=\sum_{h\in\mathbb Z^2}w(h)|F(h)|^2\ge\rho^2,\qquad
+ J E_0=E+U.
+ \tag{8}
+$$
+
+Thus it suffices to bound the nonintegral-frequency sum $U$ **relative to** the ordinary sum $E$. Even $U/E\le J\exp(-c q^\epsilon)$ suffices for (1) on the successful moduli, after decreasing $c$ if necessary and taking $0<\epsilon<1$. An estimate $U=O(E)$ would give a constant fraction of all possible classes. The test puts no standalone upper bound on $E$.
+
+
+## 10. A metric theorem and the precise missing specialization
+
+**Orbit theorem.** Replace $x_k$ in the definition of $M_C(q)$ by $X_k=\theta x_k$, including the rounding, and denote the resulting count by $M_{C,\theta}(q)$. For any fixed $C>40$, for Lebesgue almost every $\theta\in[0,1]$ one has
+
+$$
+ M_{C,\theta}(q)\ge J/392
+$$
+
+for all sufficiently large $q$. This is an assertion about points of a torus. It does not give a computational classification for real multipliers.
+
+**Proof.** In (8) average $U$ with respect to $\theta$. All frequencies lie in $J^{-1}\mathbb Z^2$. For any nonzero one with $\|t\|_\infty\le T=m^4$, put $\omega=t_1+\beta t_2$. The product $(Jt_1+\beta Jt_2)(Jt_1+\gamma Jt_2)$ is a nonzero integer, so
+
+$$
+ |\omega|\gg (J^2 T)^{-1}.
+$$
+
+Since $\beta^k-\beta^l\ge(1-1/\beta)\beta^k$ for $k>l$, integration of a single exponential gives
+
+$$
+ \int_0^1 |F(t)|^2\,d\theta
+ \le \frac1n+\frac{2}{n^2}\sum_{k\ge1} k\,\min(1,C_2 J^2 T\beta^{-k})
+ \ll \frac1n+\frac{q^4}{n^2}.
+$$
+
+In this line $F$ uses $X_k=\theta\beta^k v$. The sum up to $\log_\beta(C_2J^2 T)=O(q^2)$ is $O(q^4)$ and the rest is bounded by the geometric tail with its linear factor. The estimate holds uniformly over the indicated frequencies.
+
+In each translate of $\mathbb Z^2$ the weights $w$ sum to one. Indeed the one-dimensional factor $\rho\,\operatorname{sinc}^2(\pi\rho x)$ periodized with period one has Fourier coefficients $(1-|j|/\rho)_+$ at integer $j$, hence is identically one. Its sum over $|x|>T$ in any such translate is $O(1/(\rho T))$ by the inverse-square bound. The two-dimensional tail has the same order by the product formula. There are $J-1$ nonintegral cosets. Using $|F|\le1$ on the tail yields
+
+$$
+ \int_0^1 U\,d\theta
+ \ll J\left(n^{-1}+q^4 n^{-2}+(\rho T)^{-1}\right).
+$$
+
+Divide by $\rho^2$. The right side becomes summable in $q$, since $J\asymp5^q$, $n\asymp\beta^{Cq^2}$, $m\asymp\beta^{20q^2}$ and $C>40$. Markov's inequality and the first Borel–Cantelli lemma give $U\le\rho^2\le E$ eventually for almost every multiplier. Equations (7) and (8) conclude the proof. $\square$
+
+**Why this still leaves the problem open.** The exact original orbit requires $\theta=1$. The proof uses cancellation under integration over $\theta$ in its very first estimate of the exponential sum. It gives no such cancellation at that individual multiplier. A null exceptional set can contain every algebraic multiplier. Also, at $\theta=0$ the count is identically one, so even the metric statement has genuine exceptions. For $\theta=1$ the explicit remaining target is the relative estimate after (8), or directly the same-class probability in (6), on a positive lower density of moduli. Neither is proved here.
+
+The diagnostic prints the two exact collision counts in (6) on a coarse mesh and checks the Cauchy–Schwarz bound. No numerical invocation of a random multiplier or of an infinite Fourier series is needed.

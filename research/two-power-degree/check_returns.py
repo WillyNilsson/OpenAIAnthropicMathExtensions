@@ -1,7 +1,7 @@
 """Exact finite checks for Returns.md. Mesh sizes are deliberately much coarser than (1)."""
 from itertools import combinations
 from math import gcd,isqrt,lcm,prod
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 def points(N,levels):
     # beta=(5+sqrt(5))/2. Compute strict lower and upper dyadic endpoints.
@@ -37,7 +37,7 @@ def cover(q,data,levels,N):
     a-=1;d-=1
     det=a*d-b*c
     assert det>0
-    cells=[defaultdict(set) for B in levels]
+    cells=[defaultdict(Counter) for B in levels]
     samples=0
     for k in range(10*q*q,N+1):
         m,col=data[k-1]
@@ -45,7 +45,7 @@ def cover(q,data,levels,N):
         x=(d*m-b*n)%det
         y=(a*n-c*m)%det
         assert (a*x+b*y)%det==0 and (c*x+d*y)%det==0
-        for hist,k1,k2 in zip(cells,col,other):hist[k1,k2].add((x,y))
+        for hist,k1,k2 in zip(cells,col,other):hist[k1,k2][x,y]+=1
         samples+=1
     results=[]
     for hist in cells:
@@ -63,7 +63,10 @@ def cover(q,data,levels,N):
                 if (xx,yy)==(x,y):break
             assert (xx,yy)==(x,y) and q%period==0
             periods.add(period)
-        results.append((mult,collapsed,sorted(periods)))
+        all_pairs=sum(sum(counts.values())**2 for counts in hist.values())
+        same_pairs=sum(n*n for counts in hist.values() for n in counts.values())
+        assert samples<=same_pairs<=all_pairs<=same_pairs*mult
+        results.append((mult,collapsed,sorted(periods),all_pairs,same_pairs))
     return det,samples,results
 
 def packing_test():
@@ -193,7 +196,7 @@ if __name__=='__main__':
     N=8192
     levels=[16,32,64,4096]
     data=list(points(N,levels))
-    print('q, determinant, samples, (max distinct lifts, collapsed repeats, periods in a fullest cell) for',levels[:3])
+    print('q, determinant, samples, (max distinct lifts, collapsed repeats, periods in a fullest cell, all box pairs, same-class pairs) for',levels[:3])
     for q in (1,2,4,8,12,16,20,24):
         print(q,*cover(q,data,levels[:3],N))
     translated_boxes(data)
