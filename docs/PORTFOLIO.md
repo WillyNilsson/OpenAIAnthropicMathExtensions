@@ -74,6 +74,7 @@ A central claim can remain written while many supporting declarations compile. A
 | [2026-12-14-successor-coverage-release](../research/tasks/2026-12-14-successor-coverage-release.json) | ChatGPT: research supervisor integration reviewer under Willy Nilsson | ready | Integrate reviewed successor repetition and four-laboratory source with preserved histories and exact combined verification. |
 | [2026-12-14-supervisor-coordination](../research/tasks/2026-12-14-supervisor-coordination.json) | ChatGPT: research supervisor | completed | Integrate a current portfolio catalog, contribution gates, reviewed fixes and audited formalization work. |
 | [2026-12-14-supervisor-handover](../research/tasks/2026-12-14-supervisor-handover.json) | ChatGPT: successor research supervisor under Willy Nilsson | completed | Complete the prior supervisor publication-governance and portfolio-index handoff, preserving research ownership and source evidence. |
+| [2026-12-15-alpoge-resource-laws](../research/tasks/2026-12-15-alpoge-resource-laws.json) | ChatGPT: Alpoge research project under Willy Nilsson | active | Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research. |
 
 Reservations are advisory. Run `python3 tools/coordination.py preflight --fetch` to inspect fresh remote refs and published reservations. A dated local table cannot establish current ownership in another chat.
 

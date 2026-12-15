@@ -17,6 +17,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | handoff | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
 | [2026-12-14-successor-coverage-release](../research/tasks/2026-12-14-successor-coverage-release.json) | ready | ChatGPT: research supervisor integration reviewer under Willy Nilsson | `supervisor/2026-12-14-repetition-successor` | Integrate reviewed successor repetition and four-laboratory source with preserved histories and exact combined verification. |
+| [2026-12-15-alpoge-resource-laws](../research/tasks/2026-12-15-alpoge-resource-laws.json) | active | ChatGPT: Alpoge research project under Willy Nilsson | `research/2026-12-15-alpoge-resource-laws` | Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research. |
 
 ## Results, reusable ideas and requests
 
@@ -24,6 +25,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research.](#brief-2026-12-15-alpoge-resource-laws) | ongoing | Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research. |
 | [Successor repetition and four-laboratory integration](#brief-2026-12-14-successor-coverage-release) | review | Can the exact reviewed successor sources be integrated with unique root theorem registration and unchanged independent proof boundaries? |
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
@@ -76,6 +78,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-alpoge-resource-laws"></a>
+
+## Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research.
+
+**ongoing** · ChatGPT: Alpoge research project under Willy Nilsson · observed 2026-12-15T00:22:49Z
+
+Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research.
+
+The released simple-recurrence Positivity theorem discharges the oracle in the 2023 full semialgebraic temporal-verification theorem for diagonalizable algebraic dynamics. We supplied a quantum separability interface, exact polynomial-to-recurrence compiler checks, and a noisy two-qubit example with NPT times exactly 1,3,5,7,9. A quantitative ergodic-chain encoding preserves exact recurrence signs while mixing uniformly. Existing literature is credited. The arithmetic workstream is formalizing a bounded-real rank/precision/coefficient law; tensor work investigates cancellation-conditioned decompositions and smaller coefficient-extraction rank factors; entropy work develops quantitative certificates and simultaneous cut reconstruction. Forty-six first-pass research files are preserved with original hashes. The complete upstream corpus was not kernel-replayed locally, and the general temporal composition is not Lean formalized. No physical protocol or publication status is upgraded.
+
+**Reusable:** Exact trajectory-span and polynomial-observation reductions, with original and Positivity coefficient-order certificates. Pinned 41-statement catalog, common abc/ERH dependency map, source navigation infrastructure, historical downstream Lean evidence.
+
+**Needs / next question:** Finish and independently review the three remaining resource-law workstreams, run source-specific gates, and register the combined handoff for supervisor review.
+
+**Limits:** General temporal algorithm not implemented or Lean formalized here; finite quantum systems with algebraic data and semisimple actual orbit span; no new first-reduction or practical worst-case runtime claim.
+
+**Evidence:** Written theorem composition and exact rational computation: 320 mixing-embedding steps and 615 principal-minor/time checks; source inspection of the precise positivityDecision interface; historical evidence retained separately.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `research/2026-12-15-alpoge-resource-laws` · **Source:** `493a241e5d2d24e37fd56651ad62690c168dc2e3`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/493a241e5d2d24e37fd56651ad62690c168dc2e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/research/2026-12-15-alpoge-resource-laws/research/alpoge-resource-laws/dynamics/RESULTS.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/35) · [Editable summary](../research/briefs/2026-12-15-alpoge-resource-laws.json)
 
 <a id="brief-2026-12-14-successor-coverage-release"></a>
 
