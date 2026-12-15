@@ -2,11 +2,11 @@
 
 Research record for 15 December 2026. Willy Nilsson directed the work. ChatGPT developed the arguments, drafted the manuscripts and ran the computations. The claims here are proposed written proofs. AI review and the checks below leave mathematical correctness and priority open to independent assessment.
 
-The first editions are public on certXiv. The journal replayed the finite computations for [recurrence predicates](https://certxiv.org/abs/certxiv:2612.00109v1), [squares](https://certxiv.org/abs/certxiv:2612.00108v1) and [return times](https://certxiv.org/abs/certxiv:2612.00107v1) at TCB-2. The [publication decisions](decisions.json) record the source commits and submitted file digests, including the stronger prepublication update to the recurrence article. The exact publication records are in the [edition ledger](../publications.json).
+The [second edition of Recovering time](https://certxiv.org/abs/certxiv:2612.00109v2) includes the one-coefficient theorem on page 16. The [revision record](time/v2/decision.json) pins its submission files. All first editions remain public. The journal replayed the finite computations for [recurrence predicates](https://certxiv.org/abs/certxiv:2612.00109v1), [squares](https://certxiv.org/abs/certxiv:2612.00108v1) and [return times](https://certxiv.org/abs/certxiv:2612.00107v1) at TCB-2. The [publication decisions](decisions.json) record the source commits and submitted file digests, including the stronger prepublication update to the recurrence article. The exact publication records are in the [edition ledger](../publications.json).
 
 ## Main result
 
-The predicate in [Recovering time](time/time.pdf) answers just one question about a natural number. Does it occur in any of several integer linear recurrence sequences? Order, labels, multiplicities and all negative values have disappeared. For simple recurrences the proof recovers the full consecutive states of every branch that contributes infinitely many nonnegative terms. This includes negative entries from those same branches.
+The predicate in [Recovering time](time/v2/recovering-time-v2.pdf) answers just one question about a natural number. Does it occur in any of several integer linear recurrence sequences? Order, labels, multiplicities and all negative values have disappeared. For simple recurrences the proof recovers the full consecutive states of every branch that contributes infinitely many nonnegative terms. This includes negative entries from those same branches.
 
 The result gives an effective test of whether the fixed first-order theory with addition and this predicate is decidable. Split into progressions to kill torsion and ignore branches with only finitely many retained values. In each remaining irreducible factor of the nonconstant part, the largest root modulus must occur at just one root. Those positive dominant roots must generate a multiplicative group of rank at most one. A stronger structural comparison uses power classes and a group of ratios of logarithms. We have no general algorithm for the latter group inclusion.
 
@@ -14,15 +14,16 @@ A separate argument treats the repeated root in order two, including the open ex
 
 This is a different language from [the previous recurrence paper](https://certxiv.org/abs/certxiv:2612.00102v2). There is no named field or index sort. The new paper uses classical inputs, independently of the December height and zero statements. It gives no general solution for arbitrary higher-order repeated roots, for monadic second-order logic with order alone or for effective enumeration of all exceptional clipped terms.
 
-## After publication
+## Universality with one varying coefficient
 
-[One varying matrix entry](one-entry.md) sharpens the positive existential result. Fix the number of variables, all rows, the right-hand side and the list of variables required to be of the form $n2^n$. Only one matrix entry varies. For a suitable fixed system, setting that entry to $2^t$ makes feasibility equivalent to halting of machine $t$ on the chosen input convention. The coefficient is an external input. The corollary gives a reduction, without a small explicit universal matrix. The [finite check](check_one_entry.py) tests the combination of alternative equation systems. This addendum is outside the journal edition.
+[One varying matrix entry](one-entry.md) sharpens the positive existential result. Fix the number of variables, all rows, the right-hand side and the list of variables required to be of the form $n2^n$. Only one matrix entry varies. For a suitable fixed system, setting that entry to $2^t$ makes feasibility equivalent to halting of machine $t$ on the chosen input convention. The coefficient is an external input. The corollary gives a reduction, without a small explicit universal matrix. The [finite check](check_one_entry.py) tests the combination of alternative equation systems. The [full proof in version two](time/v2/recovering-time-v2.tex) is Theorem 7.5.
 
 ## Papers and computational evidence
 
 | Source and PDF | Main claim | Replay scope |
 | --- | --- | --- |
-| [Recurrence source](time/time.tex) · [PDF](time/time.pdf) | The classification, state recovery and order-two reduction above | [Program](time/verify.py) · [output](time/expected.txt). Four-conjugate traces, hidden signed states, word decoding, pooled projections, carries and least witnesses |
+| [Recurrence v2 source](time/v2/recovering-time-v2.tex) · [PDF](time/v2/recovering-time-v2.pdf) | Theorem 7.5, fuller arithmetic estimates and the distinction between equality rays and retained values | [Program](time/v2/verify.py) · [output](time/v2/expected.txt). Additional affine tails, pool and selector checks |
+| [Recurrence v1 source](time/time.tex) · [PDF](time/time.pdf) | The classification, state recovery and order-two reduction above | [Program](time/verify.py) · [output](time/expected.txt). Four-conjugate traces, hidden signed states, word decoding, pooled projections, carries and least witnesses |
 | [Rational squares source](rudin/rudin.tex) · [PDF](rudin/rudin.pdf) | For $n$ rationals with doubling at most $K$, the square count is $O_K(\sqrt{n\log(2n)})$ under the stated rational height and Dedekind zeta inputs. The weighted fourth moment has logarithmic loss. The height input alone gives an arbitrarily small exponent loss. | [Program](rudin/verify.py) · [output](rudin/expected.txt). Finite-field shifts and a rank-three transfer, including weighted energies |
 | [Return times source](orbits/orbits.tex) · [PDF](orbits/orbits.pdf) | Effective dynamical Mordell–Lang for split nonlinear rational maps with at most one postcritically finite wandering coordinate per degree, assuming effective rational truncated Vojta. Linear coordinates also use the stated Skolem algorithm. The polynomial extension names its own pair hypothesis. | [Program](orbits/verify.py) · [output](orbits/expected.txt). Specialized hits, forced primes, ramification, local inequalities and a finite cover |
 
@@ -44,7 +45,7 @@ The [admission record](admission.md) lists the closest comparisons and proof ris
 ```sh
 set -eu
 python3 check_one_entry.py
-for d in time rudin orbits
+for d in time time/v2 rudin orbits
 do
   (cd "$d" && sha256sum --check SHA256SUMS && python3 verify.py | diff -u expected.txt -)
 done

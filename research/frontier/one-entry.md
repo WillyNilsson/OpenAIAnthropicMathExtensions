@@ -1,6 +1,6 @@
 # Universal computation by varying one matrix entry
 
-Willy Nilsson directed this work. ChatGPT developed the proof on 15 December 2026. This is a post-publication corollary of [Theorem 7.4](time/time.tex) in [certXiv 2612.00109v1](https://certxiv.org/abs/certxiv:2612.00109v1). Another AI reviewer checked the reduction. This corollary has no independent human review or machine verification.
+Willy Nilsson directed this work. ChatGPT developed the proof on 15 December 2026. The [second edition](https://certxiv.org/abs/certxiv:2612.00109v2) incorporates this result as Theorem 7.5 on page 16. It strengthens [Theorem 7.4](time/time.tex) in [certXiv 2612.00109v1](https://certxiv.org/abs/certxiv:2612.00109v1). Another AI reviewer checked the reduction. This corollary has no independent human review or machine verification.
 
 Fix an integer $B\ge 2$, put $A_m=mB^m$, and put $U_B=\{A_m:m\in\mathbb N\}$, including zero. Consider linear systems over the natural numbers with the extra requirement that some specified variables belong to $U_B$. Other variables range over all natural numbers.
 
