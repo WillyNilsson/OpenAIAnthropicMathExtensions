@@ -3449,7 +3449,8 @@ that also determines how much memory is needed to
 preserve the observations. The location involves a
 Poisson entropy and a cost for the unknown site phases.
 
-For a fixed list of words as before, put
+Retain $m=6\lceil C_*N\ln N/6\rceil$ from
+Section~\ref{construct}. For a fixed list of words, put
 \[
   \ket{\psi(\vartheta)}
        =\sum_{j=0}^m\sqrt{p_j} e^{\imag\vartheta_j}\ket{x_j},
@@ -4071,11 +4072,12 @@ $\rr^m$. Since the last $s$ entries of
 $\sum_i z_i h_i$ are all $\|z\|^2$,
 \begin{align*}
  \frac1m\|(\Id-Q) A^{\mathsf T}z\|^2
-   &=\left(\sum_i z_i h_i\right)^{\mathsf T}
+   &=\frac1m\left(\sum_i z_i h_i\right)^{\mathsf T}
                     M^{-1}\left(\sum_i z_i h_i\right)\\
    &\ge (s-O(s^2\alpha))\|z\|^4/m .
 \end{align*}
-Use $\|M-\Id\|_{\op}\le(s+1)\alpha$.
+Indeed $\Id-Q=B M^{-1}B^{\mathsf T}/m$
+and $\|M-\Id\|_{\op}\le(s+1)\alpha$.
 Subtract this from $z^{\mathsf T}Gz$ using
 \eqref{variance}. A necessary condition is
 \begin{equation}\label{residual}
@@ -4932,7 +4934,10 @@ fibers and compare their differences with the
 simultaneously bounded kernel.
 \item Check both quadratic charge expectations on
 17,536 pairs of sign matrices and prescribed
-directions. Compute 80 derivatives of the two
+directions. For 528 sign vectors compare orthogonal
+projection by Gram--Schmidt with the normalized
+quadratic form in Lemma~\ref{weightedclt}.
+Compute 80 derivatives of the two
 small determinants by permutation expansion,
 and the five covariance and residual combinations
 through tuple size six.
@@ -5044,8 +5049,14 @@ moments. That reading concerned the coarser
 $o(N)$ storage law. ChatGPT/Codex developed
 the additional quadratic constraint and Fourier
 perturbation yielding the finer occupation
-correction. The coarser review does not certify
-this refinement.
+correction. In a separate
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/c2bdc636554a7d295dfc372db1ea7a45cd80bcb2}{focused reading}
+of the refined argument, Astra identified a
+missing $1/m$ in the middle projection expression
+in Lemma~\ref{weightedclt}. The residual bound
+already used that normalization. We corrected
+the identity and repeated the rounding convention
+for $m$ in Section~\ref{fulllaw}.
 Earlier work on the independent team's even-ring
 source is developed separately in \cite{frames}.
 These are proposed written results. Priority,

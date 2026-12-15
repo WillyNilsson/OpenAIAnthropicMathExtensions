@@ -659,6 +659,42 @@ def test_refined_exponent():
     print(f"Refined threshold: {count} determinant derivatives and five fluctuation cancellations.")
 
 
+def test_projection_normalization():
+    # Coefficients v stand for A^T z. Compare a Gram-Schmidt projection
+    # to the stated quadratic form via independent rational elimination.
+    def dot(u,v):
+        return sum(a*b for a,b in zip(u,v))
+
+    count = sensitive = 0
+    for root in (2,3):
+        m = root**2
+        B = [(1,)*m, tuple(int(i==1) for i in range(m)),
+             tuple(i%3-1 for i in range(m))]
+        M = [[Q(dot(u,v),m) for v in B] for u in B]
+        ortho = []
+        for v in B:
+            for u in ortho:
+                t = Q(dot(u,v),dot(u,u))
+                v = tuple(x-t*y for x,y in zip(v,u))
+            check(dot(v,v)>0)
+            ortho.append(v)
+        for v in product((-1,1), repeat=m):
+            lhs = sum(Q(dot(v,w)**2,dot(w,w)) for w in ortho)/m
+            b = [Q(dot(w,v),root) for w in B]
+            aug = [row+[z] for row,z in zip(M,b)]
+            for j in range(len(B)):
+                aug[j] = [x/aug[j][j] for x in aug[j]]
+                for i in range(len(B)):
+                    if i!=j:
+                        aug[i] = [x-aug[i][j]*y for x,y in zip(aug[i],aug[j])]
+            bare = dot(b,[row[-1] for row in aug])
+            check(lhs==bare/m and 0<=lhs<=1)
+            sensitive += int(lhs!=bare)
+            count += 1
+    check(count==sensitive==528)
+    print(f"Projection normalization: {count} Gram-Schmidt comparisons detect the missing factor.")
+
+
 if __name__ == "__main__":
     test_ring()
     test_charge()
@@ -681,3 +717,4 @@ if __name__ == "__main__":
     test_fiber_count()
     test_projected_charges()
     test_refined_exponent()
+    test_projection_normalization()
