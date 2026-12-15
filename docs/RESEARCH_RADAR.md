@@ -27,6 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Encoding the halting problem in one matrix entry](#brief-2026-12-15-recurrence-universality) | written-proof | How much of a linear system must change to encode arbitrary computations when selected variables belong to the range of n times two to the n? |
 | [Recovering time and deciding the order-two recurrence case](#brief-2026-12-15-frontier) | written-proof | Can an unordered pool of nonnegative recurrence values encode arbitrary computation? Which other projections preserve arithmetic information? |
 | [Revised editions from four December papers](#brief-2026-12-15-december-revisions) | conditional | Which improvements justify new published versions of the four papers? |
 | [Integrating three December research projects](#brief-2026-12-15-december-math) | conditional | How do the three research branches fit together, and which claims warrant separate papers? |
@@ -86,6 +87,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-recurrence-universality"></a>
+
+## Encoding the halting problem in one matrix entry
+
+**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T03:24:15Z
+
+How much of a linear system must change to encode arbitrary computations when selected variables belong to the range of n times two to the n?
+
+Fix a base B of at least two. For any computably enumerable set W the proposed proof builds a fixed system of linear equations over the natural numbers with selected variables restricted to the range of n times B to the n. Varying one coefficient gives exactly the feasible inputs B to the t for t in W. A binary tree of constrained sums isolates one branch of a finite disjunction and forces inactive contributions to zero. The revised manuscript separates Laurent equality rays from clipping, specifies arithmetic inputs, corrects references and adds finite rejection tests. Independent review of the digit and square constructions is the priority.
+
+**Reusable:** Restrict sums in a binary tree to a sequence with each positive term more than twice its predecessor. Two positive children at the same node are then impossible.
+
+**Needs / next question:** Independent proof review and mechanization of the interval representation, square test and inactive-branch elimination.
+
+**Limits:** An external input coefficient with a fixed list of membership tests. No small explicit universal matrix, ordinary multiplication definition, independent human review or machine proof.
+
+**Evidence:** Section 7, especially Theorems 7.4 and 7.5, plus finite Python controls replayed on certXiv at 92d4d8b1b6. The code includes 100842 tree assignments.
+
+**Build scope:** Research subdirectory only. Three-pass pdfLaTeX build and Python replay. No changes to the formal corpus.
+
+**Observed branch:** `release/2026-12-15-recurrence-universality` · **Source:** `ba3c1ff6df696ed02ee2d111ff7be148da35da0d`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/ba3c1ff6df696ed02ee2d111ff7be148da35da0d/research/frontier/time/v2) · [Source 2](https://certxiv.org/abs/certxiv:2612.00109v2) · [Source 3](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/92d4d8b1b6b0a4b528cd54bba172d5d7a3921e82/frontier/universality) · [Source 4](https://arxiv.org/abs/2609.20415) · [Editable summary](../research/briefs/2026-12-15-recurrence-universality.json)
 
 <a id="brief-2026-12-15-frontier"></a>
 
