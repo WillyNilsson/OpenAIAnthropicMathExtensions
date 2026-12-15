@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T20:52:54Z
+Work in progress · 2026-12-15T20:59:04Z
 
-85 new Lean modules compiled with warnings treated as errors. The axiom audit found 612 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+88 new Lean modules compiled with warnings treated as errors. The axiom audit found 626 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 66. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 68. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -95,6 +95,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0083](Extensions/Astra0083.lean) · Strict threshold transfer under simultaneous exponent returns
 - [Astra0084](Extensions/Astra0084.lean) · Rational separators and uniform transfer of good cuts
 - [Astra0085](Extensions/Astra0085.lean) · Transport of high signed power sums across simultaneous returns
+- [Astra0086](Extensions/Astra0086.lean) · Subtotal bins and conditional two-power good-cut transfer
+- [Astra0087](Extensions/Astra0087.lean) · Pure-power compression and a factor-or-peel dichotomy
+- [Astra0088](Extensions/Astra0088.lean) · Mixed power loss induction by relative-scale peeling
 
 ## Research leads
 
@@ -123,4 +126,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0086: use the maximum of the absolute subtotals as the scale, prove its bounded bin displacement under a near return, and derive EchoEnvelope from a single late nontrivial-pair loss estimate. The logarithmic-form estimate and exclusion of late mixed zeros remain arithmetic obligations.
+    Astra0089: close EchoLoss under the shifted maximum, iterate the slot induction from zero, and derive EchoPairLoss from a single explicit two-multiplier estimate. Separate the logarithmic-form and exact-zero obligations.

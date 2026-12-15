@@ -5903,5 +5903,142 @@
     "module": "Extensions.Astra0085",
     "name": "FixedQuery.Astra.echoSecondRay",
     "statement": "∀ {a b t h n j r : ℕ},\n  2 ≤ a →\n    2 ≤ b →\n      b ^ n < a ^ t →\n        a ^ t < b ^ (n + 1) →\n          b ^ (n + 1) < r →\n            r * (↑(b ^ j) - ↑(a ^ h)).natAbs ≤ a ^ h →\n              ∀ (i : ℕ), a ^ (t + h) ≤ b ^ i ↔ ∃ m, a ^ t ≤ b ^ m ∧ i = m + j"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0086",
+    "name": "FixedQuery.Astra.EchoBin.close",
+    "statement": "∀ {a i j X Y : ℕ},\n  FixedQuery.Astra.EchoBin a i X → FixedQuery.Astra.EchoBin a j Y → 2 ≤ a → X ≤ a * Y → i ≤ j + 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0086",
+    "name": "FixedQuery.Astra.EchoLoss.powerCutTransfer",
+    "statement": "∀ {L : ℕ → ℕ} {a b H k s : ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    2 ≤ a →\n      2 ≤ b →\n        (∀ (i : ℕ), 0 < i → ∀ (n : ℕ), a ^ i ≠ b ^ n) →\n          FixedQuery.Astra.EchoPairLoss L a b H k s →\n            ∀ (D K T R : ℕ),\n              ∃ N,\n                ∀ h ≥ N,\n                  ∀ (r j : ℕ),\n                    a ^ (T + R) * b < r →\n                      h ≤ r ^ D →\n                        r * (↑(b ^ j) - ↑(a ^ h)).natAbs ≤ a ^ h →\n                          ∀ t ≤ T,\n                            s ≤ t + R →\n                              0 < t + R →\n                                (FixedQuery.Astra.EchoPowerCut a b H k K R t ↔\n                                  FixedQuery.Astra.EchoPowerCut a b H k K R (t + h))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0086",
+    "name": "FixedQuery.Astra.EchoPairLoss.envelope",
+    "statement": "∀ {L : ℕ → ℕ} {a b H k s : ℕ},\n  FixedQuery.Astra.EchoPairLoss L a b H k s →\n    ∀ {t h r q : ℕ} {u v : ℤ},\n      2 ≤ a →\n        s ≤ t →\n          2 ≤ r →\n            r * (↑q - ↑(a ^ h)).natAbs ≤ a ^ h →\n              FixedQuery.Astra.EchoHigh a b H k t u v →\n                FixedQuery.Astra.EchoHigh a b H k (t + h) (↑(a ^ h) * u) (↑q * v) →\n                  FixedQuery.Astra.EchoEnvelope L a 1 1 h q u v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0086",
+    "name": "FixedQuery.Astra.echoBin_exists",
+    "statement": "∀ {a X : ℕ}, 2 ≤ a → 0 < X → ∃ m, FixedQuery.Astra.EchoBin a m X"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0086",
+    "name": "FixedQuery.Astra.echoBin_shift",
+    "statement": "∀ {a h r q m x y : ℕ},\n  2 ≤ a →\n    2 ≤ r →\n      r * (↑q - ↑(a ^ h)).natAbs ≤ a ^ h →\n        FixedQuery.Astra.EchoBin a m (max x y) →\n          ∃ M,\n            FixedQuery.Astra.EchoBin a M (max (a ^ h * x) (q * y)) ∧ h + m ≤ M + 1 ∧ M ≤ h + m + 1"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0087",
+    "name": "FixedQuery.Astra.EchoSums.factor",
+    "statement": "∀ {b X H k : ℕ} {z : ℤ},\n  FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPower b X H) z →\n    2 ≤ b → ∃ i d, X ≤ b ^ i ∧ z = d * ↑(b ^ i) ∧ d.natAbs * X ≤ z.natAbs"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0087",
+    "name": "FixedQuery.Astra.EchoSums.factorOrPeel",
+    "statement": "∀ {b X H k : ℕ} {z : ℤ},\n  FixedQuery.Astra.EchoSums (k + 1) (FixedQuery.Astra.EchoPower b X H) z →\n    2 ≤ b →\n      ∀ (Y : ℕ),\n        (∃ i d, Y ≤ b ^ i ∧ z = d * ↑(b ^ i) ∧ d.natAbs * Y ≤ z.natAbs) ∨\n          ∃ w,\n            FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPower b X H) w ∧\n              (z - w).natAbs ≤ H * Y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0087",
+    "name": "FixedQuery.Astra.EchoSums.powerCap",
+    "statement": "∀ {b X H k : ℕ} {z : ℤ},\n  FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPower b X H) z →\n    2 ≤ b →\n      FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPowerWindow b X H ((H + 1) ^ k * z.natAbs))\n        z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0087",
+    "name": "FixedQuery.Astra.EchoSums.raiseOrPeel",
+    "statement": "∀ {b X H k : ℕ} {z : ℤ},\n  FixedQuery.Astra.EchoSums (k + 1) (FixedQuery.Astra.EchoPower b X H) z →\n    ∀ (Y : ℕ),\n      FixedQuery.Astra.EchoSums (k + 1) (FixedQuery.Astra.EchoPower b Y H) z ∨\n        ∃ d i w,\n          d.natAbs ≤ H ∧\n            X ≤ b ^ i ∧\n              b ^ i < Y ∧\n                FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPower b X H) w ∧\n                  z = d * ↑(b ^ i) + w"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0087",
+    "name": "FixedQuery.Astra.echoList_without",
+    "statement": "∀ {l : List ℤ} {x : ℤ}, x ∈ l → ∃ s, s.length < l.length ∧ (∀ y ∈ s, y ∈ l) ∧ l.sum = x + s.sum"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0088",
+    "name": "FixedQuery.Astra.EchoSlotLoss.step",
+    "statement": "∀ {L F : ℕ → ℕ} {a b H k s t : ℕ},\n  FixedQuery.Astra.EchoSlotLoss L a b H k s →\n    FixedQuery.Astra.EchoLoss L →\n      2 ≤ a →\n        2 ≤ b →\n          FixedQuery.Astra.EchoFactorLoss (fun m => 4 * (H + 1) * a ^ L (m + 1)) F a b t →\n            FixedQuery.Astra.EchoSlotLoss (fun m => max (L (m + 1) + 1) (F m)) a b H (k + 1)\n              (max (s + 1) t)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0088",
+    "name": "FixedQuery.Astra.EchoSums.relativePeel",
+    "statement": "∀ {b X H k S R : ℕ} {z : ℤ},\n  FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPower b X H) z →\n    2 ≤ b →\n      0 < R →\n        z.natAbs ≤ S →\n          FixedQuery.Astra.EchoShortFactor b (4 * (H + 1) * R) z ∨\n            ∃ l w,\n              l + 1 = k ∧\n                FixedQuery.Astra.EchoSums l (FixedQuery.Astra.EchoPower b X H) w ∧\n                  4 * ((z - w).natAbs * R) ≤ S"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0088",
+    "name": "FixedQuery.Astra.echoPeelNear",
+    "statement": "∀ (x y w : ℤ),\n  max x.natAbs y.natAbs ≤ max w.natAbs y.natAbs + (x - w).natAbs ∧\n    max w.natAbs y.natAbs ≤ max x.natAbs y.natAbs + (x - w).natAbs ∧\n      (w + y).natAbs ≤ (x + y).natAbs + (x - w).natAbs"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0088",
+    "name": "FixedQuery.Astra.echoPeelRecover",
+    "statement": "∀ {L : ℕ → ℕ} {a s m S W U V e : ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    2 ≤ a →\n      s + 1 ≤ m →\n        FixedQuery.Astra.EchoBin a m S →\n          4 * (e * a ^ L (m + 1)) ≤ S →\n            S ≤ W + e ∧ W ≤ S + e ∧ V ≤ U + e →\n              (∀ n ≥ s, FixedQuery.Astra.EchoBin a n W → W ≤ V * a ^ L n) →\n                S ≤ U * a ^ (L (m + 1) + 1)"
   }
 ]
