@@ -9,6 +9,8 @@ Willy Nilsson directed the research. ChatGPT carried out the mathematical work, 
 | [What can an observation of a linear recurrence define?](clocks/clocks.pdf) | [TeX](clocks/clocks.tex), [references](clocks/refs.bib), [admission](admission/clocks.json) | [code](clocks/verify.py), [output](clocks/expected.txt) | [certxiv:2612.00102@v1](https://certxiv.org/abs/certxiv:2612.00102v1) |
 | [A two-window converse for completed Euler products](spectrum/spectrum.pdf) | [TeX](spectrum/spectrum.tex), [references](spectrum/refs.bib), [admission](admission/spectrum.json) | [code](spectrum/verify.py), [output](spectrum/expected.txt) | [certxiv:2612.00103@v1](https://certxiv.org/abs/certxiv:2612.00103v1) |
 
+See the [second editions](v2/README.md) for the later changes, evidence and publication records. The table above preserves version 1.
+
 ## What changed after the first drafts
 
 **[The logarithmic term for fixed projective covers over the rationals](../../uniform-specialization/README.md)**. Identifies the only two types of quadratic models with a logarithmic main term and derives the coefficient in the original coordinates. The general upper bound depends on uniform Mordell over Q and bounded-degree truncated Vojta. The coefficient calculation is unconditional.
