@@ -4,6 +4,24 @@
 
 Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical arguments, wrote the Lean code and ran the checks. This is a separate pinned project for the frontier paper. It has its own theorem registry and is outside the root Extensions count.
 
+## One compiler request and the oracle classification
+
+[Three-page supplement](../one-call.pdf) · [LaTeX](../one-call.tex) · [proof guide](../oracles.md) · [response and edition crosswalk](../review-v6.md)
+
+These additions postdate the [immutable sixth-edition snapshot](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/5bf37d40be65d583ad449b3fc6ffde152123fe7a/lean). That snapshot has 34 proof modules. The current directory includes 19 further modules. The original source and publication record are preserved.
+
+| Lean result | Precise scope |
+| --- | --- |
+| [One.one_tail, One.no_zero_calls, One.OneCall.transfer](FixedQuery/One.lean) | Unconditional. One computable request and one partial recursive procedure work for every correct reply. Zero requests cannot decide infinitude. Every computable Π₂ matrix reduces in one request. |
+| [Jump.tail_degree, Jump.strict_oracles](FixedQuery/JumpCanonical.lean) | Unconditional. Compiling tails of halting domains is equivalent to being able to decide infinitude. Ordinary halting is strictly weaker in Mathlib's Turing reducibility model. |
+| [Jump.initial_segments, Jump.line_degree, Jump.halting_insufficient](FixedQuery/Jump.lean) | The compiler upper bound works for every uniformly enumerable family of initial segments. Its application and the lower bounds for the arithmetic systems assume `Numerical.Realization`. |
+| [One.one_line and One.one_witness](FixedQuery/One.lean) | One compiler call even for arbitrary correct solver codes, conditional on that same realization. |
+| [Jump.geometric_degree](FixedQuery/JumpGeometry.lean) | Exact degree for the two-answer query given the realization and an index window for each active tuple. It uses [Jump.key_decidable](FixedQuery/JumpKey.lean) to obtain the occupied-key test in [Jump.witness_degree](FixedQuery/JumpWitness.lean). |
+| [Slots.high_iff](FixedQuery/Slots.lean) | Tests every coordinate of the right-hand numerical formula. Requires `Covers` on valid rows. |
+| [Clock.Numbering.hard_coefficient](FixedQuery/Clock.lean) | Under the realization, one coefficient gives both unique leading records and the size and time conclusions for a supplied computable numbering of deterministic transition systems. The simulator is constructed, including the first-halt convention. |
+
+The concrete infinitude oracle is proved complete for computable Π₂ matrices. Its conventional identification with the second jump uses a separate hierarchy theorem. The full arithmetic classification remains open in Lean.
+
 ## The combined result in one file
 
 Read [Numerical.lean](FixedQuery/Numerical.lean). It gives the combined implications on the very same numerical formulas. The structure `FixedQuery.Numerical.Realization` is an explicit **hypothesis**. It requires the common arithmetic representation in [Interface](FixedQuery/Interface.lean) and a link to the two input systems of fixed arities. Its conclusions include all of the following.
@@ -32,8 +50,8 @@ Start with [the statement and syntax](FixedQuery/DriftSyntax.lean), especially `
 | §4 | [Table](FixedQuery/Table.lean) proves the dyadic separation and empty-band inequalities, simultaneous reset, certificate bounds, Exact Cover equivalence and search correctness given a joint table. | [Refinement](FixedQuery/Refinement.lean) proves reduction by supremum over full keys, including empty and infinite fibers. A valid full table is an input. Complexity classes, a complete Presburger front end, and the Python implementation remain outside the proof. |
 | §§4, 9 | [Three](FixedQuery/Three.lean) and [ThreeFO](FixedQuery/ThreeFO.lean) prove the three-index comparison reduction and the source-to-target formula translation for all sign outcomes. | The target theory's decider is an input. Moving-endpoint periodicity of the direct solver has a written proof. |
 | §§5–6 | `FixedQuery.Square.guard_iff`, [Anchor](FixedQuery/Anchor.lean) including `FixedQuery.Anchor.frame_iff`, position and digit recovery, unique padding, path realizations, variable coefficient, remainder, product and square identities. | [Circuit](FixedQuery/Circuit.lean) proves `FixedQuery.Circuit.compile_iff` for arbitrary exponential expression pairs, preserving existence and unique existence with decoded wires and gate-local auxiliaries. The global flattening to homogeneous raw linear rows and the external single-fold theorem remain open. |
-| §§7–8 | [Compiler](FixedQuery/Compiler.lean) proves `FixedQuery.Compiler.arbitrary_matrix`. [Family](FixedQuery/Family.lean) proves `FixedQuery.First.family_reduction`. These use Mathlib partial recursive program codes and a primitive recursive transformation of the first compiled code. | [Interface](FixedQuery/Interface.lean) derives the marked data and the positive specialization from the common representation hypothesis. The result for arbitrary computable Π₂ matrices is an operational reduction. No formal equivalence to a separately defined oracle degree is asserted. |
-| §8 | [First](FixedQuery/First.lean), [Diagonal](FixedQuery/Diagonal.lean), [Family](FixedQuery/Family.lean) prove preservation of the answer, total unique selection with tag ties and absence, quantifier duality, `FixedQuery.First.Trace.winning_large` and `FixedQuery.First.Trace.no_bound`. | [Emission](FixedQuery/Emission.lean) derives search termination and a computable exhaustive trace from the presentation, a computable bound and the simulator. [Raw](FixedQuery/Raw.lean) translates optional records into quantifier-free syntax with exactly two numerical records, each having n+m+3 coordinates. Physical time semantics require a faithful bounded simulator. |
+| §§7–8 | [Compiler](FixedQuery/Compiler.lean) proves `FixedQuery.Compiler.arbitrary_matrix`. [Family](FixedQuery/Family.lean) proves `FixedQuery.First.family_reduction`. These use Mathlib partial recursive program codes and a primitive recursive transformation of the first compiled code. | [Interface](FixedQuery/Interface.lean) derives the marked data and the positive specialization from the common representation hypothesis. The oracle results above add formal equivalences to the concrete infinitude oracle for the stated families. |
+| §8 | [First](FixedQuery/First.lean), [Diagonal](FixedQuery/Diagonal.lean), [Family](FixedQuery/Family.lean) prove preservation of the answer, total unique selection with tag ties and absence, quantifier duality, `FixedQuery.First.Trace.winning_large` and `FixedQuery.First.Trace.no_bound`. | [Emission](FixedQuery/Emission.lean) derives search termination and a computable exhaustive trace from the presentation, a computable bound and the simulator. [Raw](FixedQuery/Raw.lean) translates optional records into quantifier-free syntax with exactly two numerical records, each having n+m+3 coordinates. The new Clock module derives faithfulness for abstract deterministic transitions. Specialization to the paper’s universal multitape model remains open. |
 | §9 | [Events](FixedQuery/Events.lean) and [Comparison](FixedQuery/Comparison.lean) prove `FixedQuery.Comparison.multiplication_existsUnique`. A typed conjunction counts 28 comparison occurrences and uniquely determines the output and all 24 auxiliaries. | Arguments are evaluated natural numbers. The syntactic restriction to affine terms is read directly from the definitions. |
 
 ## The sharp error bound in Section 8
@@ -52,7 +70,7 @@ lake exe cache get "${roots[@]}"
 python3 -I -S -B check.py
 ```
 
-The check compares dependency revisions to the lock, compiles all 34 modules and their umbrella into a fresh temporary directory, runs [Audit.lean](Audit.lean) over every local declaration, then calls `leanchecker --fresh -v FixedQuery`. The audit rejects local axioms and every dependency outside `propext`, `Classical.choice`, and `Quot.sound`. The replay uses the Lean distribution's kernel. It is not a second implementation. The [registry](theorems.json) records input hashes and 510 public theorem rows after filtering internal and generated declarations. This count includes supporting lemmas. To update the registry after proof changes, inspect the changes and use `check.py --write`.
+The check compares dependency revisions to the lock, compiles all 53 modules and their umbrella into a fresh temporary directory, runs [Audit.lean](Audit.lean) over every local declaration, then calls `leanchecker --fresh -v FixedQuery`. The audit rejects local axioms and every dependency outside `propext`, `Classical.choice`, and `Quot.sound`. The replay uses the Lean distribution's kernel. It is not a second implementation. The [registry](theorems.json) records input hashes and 612 public theorem rows after filtering internal and generated declarations. This count includes supporting lemmas. To update the registry after proof changes, inspect the changes and use `check.py --write`.
 
 The main repository runs this target in [tools/lean-ci.sh](../../../../tools/lean-ci.sh) with its pinned dependency cache and checks the edition transcripts and compares the combined script against its component sources. Standard Lake builds may be used for interactive development. The temporary proof directory for the audit has no earlier project objects.
 
@@ -60,7 +78,7 @@ The main repository runs this target in [tools/lean-ci.sh](../../../../tools/lea
 
 1. Complete the gate translation from decoded wires to homogeneous raw linear-system syntax, including the geometry of every auxiliary, and construct the common realization.
 2. Connect ordinary point elimination, block separation and finite colors to the formula input of the checked projection. Then discharge the automaton premise.
-3. Connect the computable simulator to a specific clocked machine model with its native cost function. Establish the exact coding conventions in the arithmetic representation.
+3. Instantiate the clock theorem with a universal multitape numbering, canonical binary inputs and the advertised unit transition cost. Establish the exact coding conventions in the arithmetic representation.
 4. Formalize the external number theory and computability inputs before claiming an end-to-end proof of the main result.
 
 The new mathematical proof sources for this article are distributed with it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External packages retain their own licences.
