@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T17:20:54Z
+Work in progress · 2026-12-15T17:27:09Z
 
-15 new Lean modules compiled with warnings treated as errors. The axiom audit found 128 public theorems and lemmas. Fresh kernel replay has passed through module 1.
+17 new Lean modules compiled with warnings treated as errors. The axiom audit found 142 public theorems and lemmas. Fresh kernel replay has passed through module 1.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 8. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 12. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -25,6 +25,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0013](Extensions/Astra0013.lean) · Finite computable child demands for ordered existential projection
 - [Astra0014](Extensions/Astra0014.lean) · Total program specialization for ordered existential projection
 - [Astra0015](Extensions/Astra0015.lean) · Total program specialization for ordered Boolean operations
+- [Astra0016](Extensions/Astra0016.lean) · Uniform ordered-reader compilation for unbounded index syntax
+- [Astra0017](Extensions/Astra0017.lean) · Signed radix carries have collapse capacity two
 
 ## Research leads
 
@@ -44,4 +46,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    OrderedSyntax.lean: iterate all three transformers by computable course-of-values recursion on codes. For arithmetic atoms consider bypassing block projection: at index t store the floor of the partial signed sum divided by B^t; update by floor((q + coefficient*t)/B). After marks stop every finite set of states collapses into {-1,0}, giving capacity two.
+    OrderedAffine.lean: instantiate carry digits with marked affine coefficient lists, prove the stabilized sum identity, and establish joint computability using natural-pair signed arithmetic. Add modular readers for congruences.

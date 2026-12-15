@@ -1230,5 +1230,140 @@
     "module": "Extensions.Astra0015",
     "name": "FixedQuery.Astra.ageNeg_specialize",
     "statement": "∃ g,\n  Computable g ∧\n    ∀ (p : (ℕ × ℕ × ℕ) × Nat.Partrec.Code) (A : FixedQuery.Astra.AgeReader ℕ),\n      FixedQuery.Astra.AgePresents p A → FixedQuery.Astra.AgePresents (g p) A.neg"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0016",
+    "name": "FixedQuery.Astra.ageByTable",
+    "statement": "∀ {Y : Type} [inst : Primcodable Y] {f : ℕ → Y} {step : ℕ → List Y → Y},\n  Computable₂ step →\n    (∀ (k : ℕ), f (k + 1) = step k (List.map f (List.range (k + 1)))) → Computable f"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0016",
+    "name": "FixedQuery.Astra.ageIndex_ttInf",
+    "statement": "∀ {A : ℕ → FixedQuery.Astra.AgeReader ℕ} {a : ℕ → List ℕ → Prop},\n  FixedQuery.Astra.AgeEffective A →\n    (∀ (z : ℕ), (A z).Bounded) →\n      (∀ (z : ℕ) (xs : List ℕ), a z xs ↔ (A z).Accepts (FixedQuery.Astra.ageMarks xs)) →\n        FixedQuery.Tarski.TTInf fun z => FixedQuery.Astra.ageIndexSat a z []"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0016",
+    "name": "FixedQuery.Astra.ageRangeLookup",
+    "statement": "∀ {Y : Type} (f : ℕ → Y) (d : Y) {i n : ℕ}, i < n → (List.map f (List.range n)).getD i d = f i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0016",
+    "name": "FixedQuery.Astra.ageTree_computable",
+    "statement": "∀ {Y : Type} [inst : Primcodable Y] {a : ℕ → Y} {n : Y → Y} {m : Y → Y → Y} {e : Y → Y},\n  Computable a →\n    Computable n → Computable₂ m → Computable e → Computable (FixedQuery.Astra.ageTree a n m e)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0016",
+    "name": "FixedQuery.Astra.ageTree_effective",
+    "statement": "∀ {A : ℕ → FixedQuery.Astra.AgeReader ℕ},\n  FixedQuery.Astra.AgeEffective A →\n    FixedQuery.Astra.AgeEffective\n      (FixedQuery.Astra.ageTree A FixedQuery.Astra.AgeReader.neg FixedQuery.Astra.AgeReader.meet\n        FixedQuery.Astra.AgeReader.bindMark)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0016",
+    "name": "FixedQuery.Astra.ageTree_sim",
+    "statement": "∀ {Y Z : Type} {a : ℕ → Y} {b : ℕ → Z} {n : Y → Y} {m : Y → Y → Y} {e : Y → Y} {n' : Z → Z}\n  {m' : Z → Z → Z} {e' : Z → Z} (R : Y → Z → Prop),\n  (∀ (i : ℕ), R (a i) (b i)) →\n    (∀ (x : Y) (y : Z), R x y → R (n x) (n' y)) →\n      (∀ (x : Y) (y : Z) (u : Y) (v : Z), R x y → R u v → R (m x u) (m' y v)) →\n        (∀ (x : Y) (y : Z), R x y → R (e x) (e' y)) →\n          ∀ (z : ℕ), R (FixedQuery.Astra.ageTree a n m e z) (FixedQuery.Astra.ageTree b n' m' e' z)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0016",
+    "name": "FixedQuery.Astra.ageTree_succ",
+    "statement": "∀ {Y : Type} (a : ℕ → Y) (n : Y → Y) (m : Y → Y → Y) (e : Y → Y) (k : ℕ),\n  FixedQuery.Astra.ageTree a n m e (k + 1) =\n    FixedQuery.Astra.ageNode a n m e k (FixedQuery.Astra.ageTree a n m e (Nat.unpair k).2)\n      (FixedQuery.Astra.ageTree a n m e (Nat.unpair (Nat.unpair k).2).1)\n      (FixedQuery.Astra.ageTree a n m e (Nat.unpair (Nat.unpair k).2).2)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0017",
+    "name": "FixedQuery.Astra.AgeReader.state_advance",
+    "statement": "∀ {Q : Type} (R : FixedQuery.Astra.AgeReader Q) (w : ℕ → List Bool) (n : ℕ),\n  R.state w n = FixedQuery.Astra.ageAdvance (fun t => R.step t (w t)) 0 n R.init"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0017",
+    "name": "FixedQuery.Astra.ageCarry_capacity",
+    "statement": "∀ {B : ℕ}, 2 ≤ B → ∀ (d : ℕ → ℤ), FixedQuery.Astra.AgeCapacity (FixedQuery.Astra.ageCarryStep B d) 2"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0017",
+    "name": "FixedQuery.Astra.ageCarry_div",
+    "statement": "∀ (a b k : ℤ), 0 < b → (k ≤ a / b ↔ k * b ≤ a)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0017",
+    "name": "FixedQuery.Astra.ageCarry_threshold",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (d : ℕ → ℤ) (s n : ℕ) (q k : ℤ),\n      k ≤ FixedQuery.Astra.ageAdvance (FixedQuery.Astra.ageCarryStep B d) s (s + n) q ↔\n        k * ↑B ^ n ≤ q + ∑ i ∈ Finset.range n, d (s + i) * ↑B ^ i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0017",
+    "name": "FixedQuery.Astra.ageSignReader_bounded",
+    "statement": "∀ {B : ℕ}, 2 ≤ B → ∀ (c : ℤ) (f : ℕ → List Bool → ℤ), (FixedQuery.Astra.ageSignReader B c f).Bounded"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0017",
+    "name": "FixedQuery.Astra.ageSignReader_iff",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (c : ℤ) (f : ℕ → List Bool → ℤ) (w : ℕ → List Bool) {N : ℕ} {z : ℤ},\n      (∀ n ≥ N, c + ∑ i ∈ Finset.range n, f i (w i) * ↑B ^ i = z) →\n        ((FixedQuery.Astra.ageSignReader B c f).Accepts w ↔ 0 ≤ z)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0017",
+    "name": "FixedQuery.Astra.ageSignReader_state",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (c : ℤ) (f : ℕ → List Bool → ℤ) (w : ℕ → List Bool) (n : ℕ),\n      0 ≤ (FixedQuery.Astra.ageSignReader B c f).state w n ↔\n        0 ≤ c + ∑ i ∈ Finset.range n, f i (w i) * ↑B ^ i"
   }
 ]
