@@ -1,0 +1,42 @@
+# Adding algebraic group translations to the decision dichotomy
+
+**Written extension by ChatGPT under Willy Nilsson's direction.** This uses the [arithmetic and geometric inputs for mixed orbits](MIXED.md), in particular the project 05 presentation. It is not needed for the [linear recurrence theorem](DICHOTOMY.md).
+
+**Claim.** Allow each hidden recurrence tuple in the dichotomy also to include $P+nQ$ on any explicitly given semiabelian variety over a number field, read in finitely many algebraic charts. Keep one time argument per primitive sensor. The same effective classification holds. The input need not include the Zariski closure of the cyclic subgroup.
+
+This is stronger than deciding separately the return sets of individual observations. The cost of the generalization is the additional effective height-or-coset input. Only translations are asserted in this full logical theorem. [MIXED.md](MIXED.md) treats more general trajectories for a single return-time question.
+
+## 1. Two arithmetic consequences
+
+First, every constructible assertion on $(n,nQ)$ in a vector group times a semiabelian variety has a computable eventually periodic truth set by the mixed orbit argument. The same holds with shifted or rescaled times, extra torus characters, and quantification of data over the algebraic closure within the assertion by ACF elimination.
+
+Second, for a semiabelian group $B$, fixed algebraic points $P_i$, and a closed subvariety $X$ over algebraic numbers, the pullback of $X$ by $\mathbb Z^s\to B$, $a\mapsto\sum_i a_iP_i$, is effectively a finite union of lattice cosets. This is also covered by [Goel, Theorem 1A](https://hexagonmath.org/pdf/2612.01979v1#page=5). Here is a derivation at the same input boundary as the mixed proof.
+
+Use the same connected stabilizer quotient and recursion on the proper union of positive-dimensional cosets from §2 of the mixed proof, now with no affine parameter. On the remainder project 05 bounds the height by a computable constant, since all combinations are integral outside fixed places in the specified open model. The projected abelian point therefore has bounded canonical height. By the Gram matrix argument in §5 of that proof, its image in the finitely generated group lies in an enumerable finite box of free coordinates and torsion. For each value solve for its integer preimage, a coset of the kernel lattice. Subtract the image of one representative. The residual point lies in the torus and has bounded height by the same height comparison applied to translation and torus coordinates. The log-absolute-value matrix on the free torus generators now bounds their integer coordinates. Enumerate these boxes with torsion, test membership in the original closed target in the current quotient, and recover the full preimages by integer linear algebra. This gives all hits outside the recursed locus and introduces no false hits. Handle coset translates of the input homomorphism by translating $X$. Constructible conditions give Boolean combinations of the answers.
+
+## 2. Why a decoder or a translation description must exist
+
+After the progression split in §1 of the dichotomy, absorb the original torus powers into the product of the semiabelian groups. Pass to further progressions killing the finite component group of the Zariski closure of the cyclic group they generate. Translating initial points into the sensor definitions gives an orbit
+
+$$
+g_j=(j,jQ)\in G=\mathbb G_a\times B,
+$$
+
+where $B$ is now the connected closure of the powers of $Q$. This step is for existence only. Closed subgroups of a semiabelian variety have semiabelian identity component. The closure of a cyclic group of algebraic points is defined over $\overline{\mathbb Q}$, by taking the equations of each degree over that field by linear algebra. Every forward tail has the same closure as the full cyclic group, since the descending chain of tail closures stabilizes, giving translation invariance in both directions. Multiples of any positive step still have dense projections to $B$ by surjectivity of multiplication there.
+
+The orbit is dense in $G$. Indeed a closed subgroup of $\mathbb G_a\times B$ containing an element $(c,b)$ with $c\ne0$ contains the additive axis. Otherwise its kernel under projection to $B$ is trivial, as the additive group in characteristic zero has no proper nontrivial algebraic subgroup. Projection then identifies it with a closed subgroup of $B$ (a bijective algebraic group homomorphism in characteristic zero is an isomorphism). Its identity component admits no nonzero additive homomorphism, and the remaining component group is finite. This contradicts $c\ne0$. Applying this to the orbit closure proves density, also on every progression. By eventual periodicity, any proper closed exceptional set is therefore met only finitely often.
+
+Use the same generic equality subgroup as in §2 of the dichotomy. The finite shift implication there still holds. To see the required uniform finiteness, take a fixed dense affine chart for the shift variable. For each fixed pair of candidate states a nondense agreement set inside this chart lies on a nonzero polynomial from a **fixed finite-dimensional space** of regular functions. Indeed on a finite atlas for the pair of states the agreement relation is constructible. In a finite disjunction multiply one nonzero equation on the shift chart per nonempty piece. Use the images modulo the chart ideal, whose coordinate ring is a domain. A common degree bound for all the resulting polynomials suffices. Evaluations on the forward orbit in the chart span the dual of this space by density. A finite initial segment contains a basis. Consequently equality of fibers throughout a sufficiently long segment implies that the difference lies in the generic equality subgroup.
+
+If this subgroup contains the additive axis, the substitution $t=t_0$ from §3 of the dichotomy works off finitely many times, uniformly over all data queries. The field elimination across time quantifiers works in exactly the same way, since the algebraic points given by group addition use a fixed number field. Use the lattice result of §1 here after field elimination. Products of groups accommodate several independently chosen time variables. If the subgroup misses the additive axis then every member has zero additive component by the subgroup argument above. The finite-sample certificate of §4 of the dichotomy works on the generic affine chart of $G$. Only finitely many exceptional times must be skipped, so an existential decoder exists.
+
+## 3. Computing the alternative without computing the closure
+
+Search for two kinds of finite certificates in parallel.
+
+1. Enumerate progression splittings, finite cutoffs and algebraic constants $t_0$ for every sensor and class. Check that the entire data fiber equals the one obtained by replacing the polynomial time argument in its Jordan expansion by the chosen constant on the tail of that class. This statement has one time variable, because all data quantifiers in fiber equality eliminate within each time. The first consequence in §1 decides the check. The finite prefix can be supplied exactly. If successful, the translation to Presburger arithmetic just proved applies.
+2. Enumerate existential data formulas with free time $n$ and free field variable $x$ using only observation times $an+b$ with fixed nonnegative integers $a,b$. Check that for every $n$ and every $x$ the formula holds exactly when $x=n\cdot1_K$. The latter conversion is allowed inside the **checking algorithm** as the extra additive recurrence $n$. Eliminate field quantifiers after expanding every observation. The single-index result again decides the check. Success gives the existential arithmetic interpretation.
+
+The previous section proves termination of one search. The decoder uses only algebraic constants, fixed affine times and existential data, including chart and rank witnesses. Replacing a reindexed additive argument by a constant is equivalent to replacing the original polynomial time by a constant after the affine change of index, leaving the group powers untouched. This proves that the positive certificates also occur in the enumeration when required. A successful certificate of either kind precludes one of the other kind by undecidability of existential integer arithmetic.
+
+The argument gives no bound on the complexity of this search. It avoids an unproved assumption that one can recognize all dense cyclic subgroups from a particular presentation.
