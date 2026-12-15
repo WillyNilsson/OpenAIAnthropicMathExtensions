@@ -6,6 +6,8 @@ Willy Nilsson posed the question. Claude Fable conjectured the one-jump answer a
 
 **Follow-up.** The [extension note](Extensions.md) proposes the Turing bound for any finite number of full power predicates, and an upper bound for algebraic exponential sums with equal growth within each branch. It treats polynomial weights separately and distinguishes the stronger effective conclusion from the classical argument. Its proof has its own open review obligations.
 
+**Synchronized indices.** A [further proposal](Synchrony.md) examines what happens when different powers must use the same exponent, starting with the single range of $2^n+3^n$. Its proposed extension to simple recurrences requires a separate projection argument and should be assessed independently.
+
 ## 1. Statement
 
 Let $2\le a<b$ be multiplicatively independent integers, so $a^i\ne b^j$ for all positive integers $i,j$. Throughout, $\mathbb N$ includes zero. Let
