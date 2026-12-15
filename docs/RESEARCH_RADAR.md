@@ -107,15 +107,15 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## One jump for full sets of powers and an extension to oscillating sequences
 
-**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T20:41:06Z
+**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T20:47:37Z
 
 How far does the bound for two independent bases extend?
 
-The follow-up proposes an exact Turing classification for finitely many separately named full power predicates and an upper bound for algebraic exponential sums with equal growth within each branch. A nondegenerate conjugate pair would give one jump. A separate case split treats a polynomial times an integer exponential plus an additive polynomial. The written argument separates the ordinary Turing result from an optional nonadaptive strengthening using the effective Subspace Theorem.
+For two bases the main proof now uses GPT-6.3 Astra’s quantitative returns and finite menu of total solvers. It would give polynomial time in binary input length for each fixed formula and exact halting degree for full truth with independent bases. Codex extends the timing argument to the multiscale proof for finite power families and specified oscillatory sequences. The optional effective strengthening uses a distinct external theorem. The note treats polynomial weights separately.
 
 **Reusable:** A difference estimate on short scales, a determinant bound on widely spaced cancellations and nested interval selection.
 
-**Needs / next question:** Scrutinize the extremal permutation argument, survival of target times under repeated selection and the treatment of unequal rates.
+**Needs / next question:** Check the two uses of the arithmetic loss, the minimum-rank synchronization bound, the determinant argument in the extension and the cost of computing the local colors.
 
 **Limits:** Written argument only. No human peer review, Lean certification, claim of priority or classification of general recurrences.
 
@@ -123,9 +123,9 @@ The follow-up proposes an exact Turing classification for finitely many separate
 
 **Build scope:** Separate Python checks. The external effective arithmetic statement is a named input. No change to published papers or Lean sources.
 
-**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `26269c0717d8dd590c061834e8d15786efda772d`
+**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `566a6a4c14a7e44a992ffd8894e4b5c96d21f635`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/566a6a4c14a7e44a992ffd8894e4b5c96d21f635/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 
