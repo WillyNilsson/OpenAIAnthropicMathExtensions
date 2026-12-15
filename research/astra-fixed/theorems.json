@@ -2431,5 +2431,210 @@
     "module": "Extensions.Astra0028",
     "name": "FixedQuery.Astra.line_term_split",
     "statement": "∀ {A I : Type} (p : FixedQuery.Eliminate.Term Empty A I) (ν : I → ℕ),\n  ∃ c,\n    (∀ (M : ℕ),\n        1 ≤ M →\n          ∀ (l : A → ℤ),\n            (∀ (i : A), (l i).natAbs ≤ M) → (FixedQuery.Astra.lineTermValue p l ν).natAbs ≤ c * M) ∧\n      ∃ H,\n        (∀ (l u : A → ℤ),\n            FixedQuery.Astra.lineTermValue p (l + u) ν =\n              FixedQuery.Astra.lineTermValue p l ν + H u) ∧\n          ∀ (d : ℤ) (u : A → ℤ), (∀ (i : A), d ∣ u i) → d ∣ H u"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_form_indices",
+    "statement": "∀ {A I : Type} (p : FixedQuery.Eliminate.Form Empty Empty A I) (ρ : A → ℤ) (ν μ : I → ℕ),\n  FixedQuery.Eliminate.Form.sat Empty.elim Empty.elim ρ ν p ↔\n    FixedQuery.Eliminate.Form.sat Empty.elim Empty.elim ρ μ p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_stable_and",
+    "statement": "∀ {A : Type} {B : ℕ} {P Q : (A → ℤ) → Prop},\n  FixedQuery.Astra.LineStable B P →\n    FixedQuery.Astra.LineStable B Q → FixedQuery.Astra.LineStable B fun ρ => P ρ ∧ Q ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_stable_form",
+    "statement": "∀ {A I : Type} {B : ℕ},\n  2 ≤ B →\n    ∀ (p : FixedQuery.Eliminate.Form Empty Empty A I) (ν : I → ℕ),\n      FixedQuery.Astra.LineStable B fun ρ =>\n        FixedQuery.Eliminate.Form.sat Empty.elim Empty.elim ρ ν p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_stable_index_bound",
+    "statement": "∀ {A ι β : Type} {B : ℕ} [inst : Fintype ι],\n  2 ≤ B →\n    ∀ {P : (A ⊕ ι → ℤ) → Prop},\n      FixedQuery.Astra.LineStable B P →\n        ∀ (a : β → A → ℤ) (cost : β → ℕ),\n          (∀ (b : β) (i : A), (a b i).natAbs ≤ B ^ cost b) →\n            (∀ (b : β), {x | P (FixedQuery.Astra.lineEnv B (a b) x)}.Finite) →\n              ∃ C,\n                ∀ (b : β) (x : ι → ℕ),\n                  P (FixedQuery.Astra.lineEnv B (a b) x) →\n                    ∀ (i : ι), x i < (cost b + C) * 2 ^ Fintype.card ι"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_stable_neg",
+    "statement": "∀ {A : Type} {B : ℕ} {P : (A → ℤ) → Prop},\n  FixedQuery.Astra.LineStable B P → FixedQuery.Astra.LineStable B fun ρ => ¬P ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_stable_query",
+    "statement": "∀ {A I : Type} {B : ℕ},\n  2 ≤ B →\n    ∀ (p : FixedQuery.Eliminate.Query Empty Empty A I) (ν : I → ℕ),\n      FixedQuery.Astra.LineStable B fun ρ =>\n        FixedQuery.Eliminate.Query.sat Empty.elim Empty.elim ρ ν p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_stable_transport",
+    "statement": "∀ {A ι β : Type} {B : ℕ},\n  2 ≤ B →\n    ∀ {P : (A ⊕ ι → ℤ) → Prop},\n      FixedQuery.Astra.LineStable B P →\n        ∀ (a : β → A → ℤ) (cost : β → ℕ),\n          (∀ (b : β) (i : A), (a b i).natAbs ≤ B ^ cost b) →\n            ∃ C,\n              FixedQuery.Astra.LineTransport (fun b x => P (FixedQuery.Astra.lineEnv B (a b) x))\n                fun b => cost b + C"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0029",
+    "name": "FixedQuery.Astra.line_term_indices",
+    "statement": "∀ {A I : Type} (p : FixedQuery.Eliminate.Term Empty A I) (ρ : A → ℤ) (ν μ : I → ℕ),\n  FixedQuery.Astra.lineTermValue p ρ ν = FixedQuery.Astra.lineTermValue p ρ μ"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_cons_map",
+    "statement": "∀ {n : ℕ} {X Y : Type} (f : X → Y) (u : X) (v : Fin n → X),\n  f ∘ FixedQuery.Astra.lineCons u v = FixedQuery.Astra.lineCons (f u) (f ∘ v)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_defines_all",
+    "statement": "∀ {A J : Type} [Fintype J] (P : J → (A → ℤ) → Prop),\n  (∀ (j : J), FixedQuery.Astra.LineDefines (P j)) →\n    FixedQuery.Astra.LineDefines fun ρ => ∀ (j : J), P j ρ"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_defines_and",
+    "statement": "∀ {A : Type} {P Q : (A → ℤ) → Prop},\n  FixedQuery.Astra.LineDefines P →\n    FixedQuery.Astra.LineDefines Q → FixedQuery.Astra.LineDefines fun ρ => P ρ ∧ Q ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_defines_eq",
+    "statement": "∀ {A : Type} {f g : (A → ℤ) → ℤ},\n  FixedQuery.Astra.LineNames f →\n    FixedQuery.Astra.LineNames g → FixedQuery.Astra.LineDefines fun ρ => f ρ = g ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_defines_le",
+    "statement": "∀ {A : Type} {f g : (A → ℤ) → ℤ},\n  FixedQuery.Astra.LineNames f →\n    FixedQuery.Astra.LineNames g → FixedQuery.Astra.LineDefines fun ρ => f ρ ≤ g ρ"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_defines_vector",
+    "statement": "∀ {A : Type} (n : ℕ) (P : (A → ℤ) → (Fin n → ℤ) → Prop),\n  (∀ (V : Type) (a : A → V) (x : Fin n → V),\n      FixedQuery.Astra.LineDefines fun ρ => P (ρ ∘ a) (ρ ∘ x)) →\n    FixedQuery.Astra.LineDefines fun ρ => ∃ x, P ρ fun i => ↑(x i)"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_names_scale",
+    "statement": "∀ {A : Type} (c : ℤ) {f : (A → ℤ) → ℤ},\n  FixedQuery.Astra.LineNames f → FixedQuery.Astra.LineNames fun ρ => c * f ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_names_sum",
+    "statement": "∀ {A J : Type} (s : Finset J) (f : J → (A → ℤ) → ℤ),\n  (∀ (j : J), FixedQuery.Astra.LineNames (f j)) → FixedQuery.Astra.LineNames fun ρ => ∑ j ∈ s, f j ρ"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_names_var",
+    "statement": "∀ {A : Type} (i : A), FixedQuery.Astra.LineNames fun ρ => ρ i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0030",
+    "name": "FixedQuery.Astra.line_stable_projection",
+    "statement": "∀ {R J : Type} {n B : ℕ} [Fintype R] [Fintype J],\n  2 ≤ B →\n    ∀ (M : R → Fin n → ℤ) (col : J → Fin n),\n      FixedQuery.Astra.LineStable B fun ρ =>\n        ∃ x, FixedQuery.Astra.lineSystem M col ρ fun i => ↑(x i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0031",
+    "name": "FixedQuery.Astra.affine_fiber_bound",
+    "statement": "∀ {R J : Type} {n B : ℕ} [Fintype R] [inst : Fintype J],\n  2 ≤ B →\n    ∀ (M : R → Fin n → ℤ) (col : J → Fin n) (u v : R → ℤ) (cost : ℕ → ℕ),\n      (∀ (b : ℕ), b ≤ B ^ cost b) →\n        (∀ (b : ℕ), (FixedQuery.Astra.lineFiber B M col fun i => u i + ↑b * v i).Finite) →\n          ∃ C,\n            ∀ (b : ℕ),\n              ∀ x ∈ FixedQuery.Astra.lineFiber B M col fun i => u i + ↑b * v i,\n                ∑ j, x j < FixedQuery.Astra.lineBox B (Fintype.card (Option J)) C (cost b)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0031",
+    "name": "FixedQuery.Astra.line_fiber_bound",
+    "statement": "∀ {R J β : Type} {n B : ℕ} [Fintype R] [inst : Fintype J],\n  2 ≤ B →\n    ∀ (M : R → Fin n → ℤ) (col : J → Fin n) (a : β → R → ℤ) (cost : β → ℕ),\n      (∀ (b : β) (i : R), (a b i).natAbs ≤ B ^ cost b) →\n        (∀ (b : β), (FixedQuery.Astra.lineFiber B M col (a b)).Finite) →\n          ∃ C,\n            ∀ (b : β),\n              ∀ x ∈ FixedQuery.Astra.lineFiber B M col (a b),\n                ∑ j, x j < FixedQuery.Astra.lineBox B (Fintype.card (Option J)) C (cost b)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0031",
+    "name": "FixedQuery.Astra.line_nat_le_power",
+    "statement": "∀ {B : ℕ}, 2 ≤ B → ∀ (k : ℕ), k + 1 ≤ B ^ k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0031",
+    "name": "FixedQuery.Astra.line_probe_finite",
+    "statement": "∀ {R J : Type} {n B : ℕ} [Fintype J],\n  2 ≤ B →\n    ∀ (M : R → Fin n → ℤ) (col : J → Fin n) (a : R → ℤ),\n      (FixedQuery.Astra.lineFiber B M col a).Finite →\n        {y |\n            ∃ x,\n              FixedQuery.Astra.lineSystem M col (FixedQuery.Astra.lineEnv B a y) fun j =>\n                ↑(x j)}.Finite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0031",
+    "name": "FixedQuery.Astra.line_system_readings",
+    "statement": "∀ {R J : Type} {n B : ℕ} (M : R → Fin n → ℤ) (col : J → Fin n) (a : R → ℤ) (y : Option J → ℕ)\n  (x : Fin n → ℕ),\n  (FixedQuery.Astra.lineSystem M col (FixedQuery.Astra.lineEnv B a y) fun j => ↑(x j)) ↔\n    (∀ (i : R), ∑ j, M i j * ↑(x j) = a i) ∧\n      (∀ (k : J), x (col k) = y (some k) * B ^ y (some k)) ∧ y none * B ^ y none ≤ ∑ j, x j"
   }
 ]
