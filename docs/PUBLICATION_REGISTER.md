@@ -202,3 +202,7 @@ The [separate software record](https://certxiv.org/lean/lean-e515174352561983dcb
 ### Fixed queries, fifth edition
 
 [certxiv:2612.00110@v5](https://certxiv.org/abs/certxiv:2612.00110v5) · [single-edition review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/000a4c66ee078ba4b43a861b06d6ca786c7974d6) · [decision](../research/frontier/decision/v5/decision.json). TCB-2 finite sandbox replay at 000a4c66ee07, job-d23d3c4f6903. The changed statements are written. The 34 Lean modules, 40 input hashes, 510 public entries and recorded kernel replay are identical to the fourth edition. Version 4 had a third-edition label on the date line. All original files remain available.
+
+### Fixed queries, sixth edition
+
+[certxiv:2612.00110@v6](https://certxiv.org/abs/certxiv:2612.00110v6) · [single-edition review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/5bf37d40be65d583ad449b3fc6ffde152123fe7a) · [decision](../research/frontier/decision/v6/decision.json). TCB-2 finite sandbox replay at 5bf37d40be65, job-876367d66064. Page 23 gives explicit verification boundaries. The 34 Lean modules and their replay are identical to the fifth edition. Earlier records remain available.

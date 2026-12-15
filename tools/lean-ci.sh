@@ -57,3 +57,22 @@ cat build/fixed-query.log >> build/compile.log
   sha256sum --check SHA256SUMS
   python3 -I -S -B verify.py | diff -u expected.txt -
 )
+(
+  cd "$fixed/.."
+  # Edition 6 prints its runnable threshold example and the preceding
+  # edition's replay. Compare both against the checked files.
+  cmp v5/verify.py v6/verify.py
+  cmp v5/expected.txt v6/expected.txt
+  cd v6
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B table_excerpt.py | diff -u <(printf '16\n') -
+  python3 -I -S -B - <<'PY'
+from pathlib import Path
+appendix = Path("fixed-query-v6.tex").read_text().split("Appendix B.")[1]
+_, code, output = appendix.split(r"\begin{verbatim}")
+if code.split(r"\end{verbatim}")[0].strip() != Path("table_excerpt.py").read_text().strip():
+    raise SystemExit("Printed program differs from the runnable threshold example")
+if output.split(r"\end{verbatim}")[0].split() != Path("expected.txt").read_text().split():
+    raise SystemExit("Printed transcript differs from the replay after reflow")
+PY
+)

@@ -27,7 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [The finite-fiber promise, raw-column allocation and isolated replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
+| [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
 | [Both answers, one numerical witness and an exact error limit](#brief-2026-12-15-numerical-witnesses) | written-proof | Can one prove the lower bounds for the same numerical formulas, including all unused fields and the actual emitted stream? |
 | [Fixed queries, unique first witnesses and a sharp error bound](#brief-2026-12-15-fixed-query-lean) | written-proof | Can one keep revising a decision procedure until its errors disappear, and which of the fixed-query proofs can be checked in Lean? |
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
@@ -101,15 +101,15 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-15-fixed-query-precision"></a>
 
-## The finite-fiber promise, raw-column allocation and isolated replay
+## The finite-fiber promise, allocation, branch-local ranges and replay
 
-**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T06:06:03Z
+**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T06:21:20Z
 
 What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns?
 
-With a matrix and restriction set fixed across requests, a decider for the entire target relation can be specialized to arbitrary affine lines. When the matrix is part of the compiler input, one varying entry already gives the one-jump lower bound on a single nonconstant line having at most one solution per fiber. The written allocation lemma gives the full extension and inverse for every circuit assignment, including square starts, zero moves, copied powers and all path steps. The fifth edition uses an isolated review tree containing the unchanged 34-module Lean project.
+With a matrix and restriction set fixed across requests, a decider for the entire target relation can be specialized to arbitrary affine lines. When the matrix is part of the compiler input, one varying entry already gives the one-jump lower bound on a single nonconstant line having at most one solution per fiber. The written allocation lemma gives the full extension and inverse for every circuit assignment, including square starts, zero moves, copied powers and all path steps. The sixth edition processes each conjunction separately to avoid populating unused empty range variables. It keeps the 34-module Lean project and shows the threshold program and its transcript in the article.
 
-**Reusable:** Allocate a fresh complete position block for each path step. Equal values and zero steps still have distinct slots and are forced by the same equations. Distinguish parameters fixed throughout a compilation problem from parameters fixed only in one output program.
+**Reusable:** Put the Boolean matrix in disjunctive normal form before introducing variables restricted to possibly empty ranges. Allocate a fresh complete position block for each path step. Equal values and zero steps still have distinct slots and are forced by the same equations. Distinguish parameters fixed throughout a compilation problem from parameters fixed only in one output program.
 
 **Needs / next question:** Formalize the full raw-column construction and its inverse using the written allocation lemma. Prove the arithmetic realization for both tagged systems and fill the remaining upper-bound and machine-cost dependencies.
 
@@ -119,9 +119,9 @@ With a matrix and restriction set fixed across requests, a decider for the entir
 
 **Build scope:** The source, combined transcript, selected declaration types, complete registry and Lean project are pinned in one isolated review tree. The main workflow checks the article scripts.
 
-**Observed branch:** `fix/2026-12-15-fixed-query-precision` · **Source:** `b278d4e16a96acd47856ac92cbfdab1cfddd05c9`
+**Observed branch:** `fix/2026-12-15-fixed-query-precision` · **Source:** `e6aa0a24c5cafd669d1e6f5aeef27880d9b335b4`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b278d4e16a96acd47856ac92cbfdab1cfddd05c9/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b278d4e16a96acd47856ac92cbfdab1cfddd05c9/research/frontier/decision/v5) · [Source 3](https://certxiv.org/abs/certxiv:2612.00110v5) · [Source 4](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/000a4c66ee078ba4b43a861b06d6ca786c7974d6) · [Source 5](https://www.numdam.org/item/CM_1984__53_2_225_0/) · [Source 6](https://doi.org/10.1070/IM1984v022n03ABEH001456) · [Source 7](https://www.mathnet.ru/eng/znsl3816) · [Source 8](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72) · [Source 9](https://arxiv.org/pdf/2609.20415#page=9) · [Editable summary](../research/briefs/2026-12-15-fixed-query-precision.json)
+[Source 1](https://certxiv.org/abs/certxiv:2612.00110v5) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/e6aa0a24c5cafd669d1e6f5aeef27880d9b335b4/research/frontier/decision) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/e6aa0a24c5cafd669d1e6f5aeef27880d9b335b4/research/frontier/decision/v6) · [Source 4](https://certxiv.org/abs/certxiv:2612.00110v6) · [Source 5](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/5bf37d40be65d583ad449b3fc6ffde152123fe7a) · [Source 6](https://www.numdam.org/item/CM_1984__53_2_225_0/) · [Source 7](https://doi.org/10.1070/IM1984v022n03ABEH001456) · [Source 8](https://www.mathnet.ru/eng/znsl3816) · [Source 9](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72) · [Source 10](https://arxiv.org/pdf/2609.20415#page=9) · [Editable summary](../research/briefs/2026-12-15-fixed-query-precision.json)
 
 **Connection (proved-reuse) to [2026-12-15-numerical-witnesses](#brief-2026-12-15-numerical-witnesses):** The written allocation lemma supplies an explicit coordinate list for the growth premise used by the marked-system interface. Formal construction of that interface remains open.
 
