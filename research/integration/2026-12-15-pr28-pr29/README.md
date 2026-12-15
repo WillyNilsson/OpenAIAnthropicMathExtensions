@@ -7,7 +7,9 @@ Willy Nilsson directs the research. The successor supervisor authorized local, r
 ## Exact inputs
 
 - Original base main: `493a241e5d2d24e37fd56651ad62690c168dc2e3`.
-- Current publication base: `7ae9ea04fb0aa2f25e316bdb6ba9f4573a5627a4`; its later research and immutable venue records are preserved by the dated reconciliation.
+- Current publication base: `3c9cd7022777b8e4982219980d54e34edde28cdb`; the earlier `7ae9ea04` reconciliation and all later PR43/PR44 research and immutable venue records are preserved.
+- First public hosted candidate: `2d770237c0c84fca597f44532457116fda295bae`, tree `fd9e916c2ebead0570285951cdecf3738580a24d`.
+- Public supervisor metadata parent: `f4094ecaf6dd713bf86f857d1d6333dbe6f504c9`.
 - PR28 accepted head: `7798edf53cd771b2f7e9a16eedace03331efe3b0`.
 - PR29 accepted head: `279971c810e91aea769d315ab3f360cc32d7f276`.
 - PR31 accepted publication source: `2ccf5198eadbabfc7d170d11504700508098895c`; accepted evidence handoff: `f58a1092ea73ea26cd52dec13f4262abf61ef4fc`.
@@ -25,22 +27,41 @@ Willy Nilsson directs the research. The successor supervisor authorized local, r
 
 ## Current evidence state
 
-The predecessor's individual PR28/PR29 source/artifact reviews were independently checked against Git objects and immutable archive hashes. This does not constitute a new combined-source pass. At this reservation checkpoint no integrated compilation, replay or release gate has been executed.
+The predecessor's individual source/artifact reviews remain historical evidence. The first public combined candidate has now completed genuine hosted canonical and scoped proof runs. The [combined authentication](HOSTED_AUTHENTICATION.json) binds their actual ZIPs, workflow/job IDs, checked commits, source hashes, theorem rows and logs. Its ordinary root proof and numerical stages passed; the original generated-index/release failures are preserved separately. The generated release is based on those actual proof artifacts, with final public-head CI still required.
 
 ## Expanded accepted scope
 
-The successor supervisor independently approved PR31 and PR32 on 15 December 2026 (Stockholm). PR31 adds exactly six canonical Bell modules and 98 public theorem records; its explicit analytic cost curve remains written. PR32 adds exactly seven scoped scientific modules and its separate auditor, with 52 new public theorem records over the 1,124 inherited PR28 records. `ObservationErasureAlgebra.lean` exports the `ObservationErasureProfile` namespace. The exact accepted packets and all historical evidence remain unchanged. The CI candidate registers the exact compiled PR29 and PR31 declarations from their accepted source-bound packet proofs. The expanded successor has no combined pass yet; its source integration remains conditional on clean hosted verification.
+The successor supervisor independently approved PR31 and PR32 on 15 December 2026 (Stockholm). PR31 adds exactly six canonical Bell modules and 98 public theorem records; its explicit analytic cost curve remains written. PR32 adds exactly seven scoped scientific modules and its separate auditor, with 52 new public theorem records over the 1,124 inherited PR28 records. `ObservationErasureAlgebra.lean` exports the `ObservationErasureProfile` namespace. The exact accepted packets and all historical evidence remain unchanged. The CI candidate registers the exact compiled PR29 and PR31 declarations from their accepted source-bound packet proofs. The expanded successor now has authenticated combined hosted proof evidence. Source integration still requires the complete CI gates on the final public release head.
 
 ## Verification environment and scope
 
-Reuse the exact pinned Lean 4.33.1 runtime and nine dependency revisions. Run Lake and Lean inside a private mount namespace whose dependency cache is read-only. This avoids copying the 7.6 GB cache and prevents any build from writing to another workstream's cache. All new snapshots, local project objects and logs are written below this isolated checkout or its own temporary verification directory. The kernel implementation and compiled external dependencies are reused; this is neither a full dependency rebuild nor an independently implemented verifier.
+The interrupted local attempts used the exact pinned Lean 4.33.1 runtime and nine dependency revisions, with a private read-only dependency-cache mount. Those attempts are not successful proof evidence. The accepted combined runs executed on clean GitHub runners, and their exact downloaded artifacts supplied the later local index/manuscript generation. No heavy local Lean run was repeated. The Lean kernel and pinned compiled external dependencies are reused; this is neither a full dependency rebuild nor an independently implemented verifier.
 
 The canonical v3 verification audits every root scientific module and runs `tools/RepetitionAudit.lean` separately. The adapted raw-body and explicit-display tools import `Extensions`; they hash-bind the separately executed auditor source but do not describe it as an imported scientific module. The raw body traversal itself is byte-identical to its reviewed upstream after reversing only the documented import, namespace and explanatory-comment substitutions. Historical v2 receipts retain their original meaning.
 
 PR29's exact accepted `RepetitionTypeRemainder.lean` contains one whitespace-only line. It is intentionally preserved to maintain the approved source bytes; the integration introduces no source cleanup.
 
-## Current validation and CI handoff
+## Current validation and release handoff
 
-The [validation status](VALIDATION_STATUS.json) records the actual outcomes. The isolated exact numerical replay passed, and the coordination gate passed. No new combined Lean pass or seal exists. The first verifier call stopped before compilation because an obsolete v2 inventory assertion survived the source merge; that assertion was corrected at local source freeze 29a719690d16e2fd220b689d93d5950858001c2d. The corrected run stalled before its first object and was interrupted. A one-thread direct diagnostic of the unchanged accepted Advantage module was then killed by the environment without a Lean error. All partial receipts and terminal observations are preserved.
+The [hosted authentication](HOSTED_AUTHENTICATION.json) and [release source binding](release-source-binding.json) record the actual outcomes. All 217 canonical proof/configuration inputs and seven verifier/helper inputs remain byte-identical to the first source candidate. The root audit contains exactly 2,998 distinct theorem records; all 98 new Bell records match the accepted compiled statements. The dedicated repetition audit and seal match all 1,251 accepted repetition statements, including 498 round-three additions, and cover all 213 imported project modules.
 
-The supervisor authorized an honest two-push hosted sequence within one combined PR. The initial candidate includes complete exact claim registration and current manuscript source; its generated theorem index and release papers still describe the earlier edition. The formal workflow performs genuine proof gates before checking those generated files and always uploads available evidence. Once its successful proof artifact is authenticated, the generated index and papers can be rebuilt from actual combined evidence and pushed in the second update. A stale-index or release-hash failure after proof success is expected in the first run; it is not represented as an all-green release. Local commit IDs here are local provenance, not public links.
+| Hosted check | Actual first-candidate result |
+| --- | --- |
+| Ordinary root | Strict build, ordinary replay, compiled axiom audit, fresh replay and numerical diagnostics passed. The stale theorem-index step then failed as planned; release/PDF steps were skipped. |
+| Canonical repetition v3 | Build/audit/fresh replay, 217-input/nine-pin/1,251-statement seal, raw-body audit and 14-theorem/43-definition display passed. |
+| Scoped PR28 | 1,124 theorem records, 98 source/configuration hashes and 94 successful stage/log bindings; raw-body audit passed. |
+| Scoped PR32 | 1,176 records, 105 source/configuration hashes and 101 successful stage/log bindings; all 1,124 PR28 rows and 92 inherited scientific bodies match exactly. |
+| Additional converse and real-label workflows | Both passed; their exact accepted 875- and 997-row registers and source/log hashes were authenticated. |
+| Coordination | Passed on the first public candidate; local history/dashboard checks also passed after preserving current main. |
+
+The canonical raw-body audit reports 73,162 reachable declarations from 7,696 project roots, with four partial implementation declarations and zero unsafe declarations. These actual counts are retained. Scoped counts overlap and are not added to the distinct root theorem count.
+
+The original local stalls and killed diagnostic remain in `verification-attempts/`. The first controls job's 24 stale-release errors and the ordinary root's stale-index error remain in `hosted/first-candidate/`; neither is relabeled an all-green run. The root artifact's original empty `evidence.json` is preserved in its ZIP. The new index and manuscript evidence were generated afterward from the authenticated unchanged proof inputs with an explicit [hosted origin](hosted/first-candidate/root/generation-origin.json).
+
+All 16 manuscript PDFs have been reassembled, inspected and published locally through the existing release tools. A long repetition module-name line was reflowed, and the Bell bibliography sidecar was restored exactly from accepted PR31. The [bounded manuscript review](reviews/MANUSCRIPT_REVIEW.md) found no blocker in its stated claim-alignment and selected-page scope; its [contact sheet](reviews/review-contact-sheet.png) uses the final reviewed PDFs. This is AI review, not independent human peer review.
+
+The [final local release validation](RELEASE_VALIDATION.json) records 154 passing offline tests, passing bibliography checks and the refreshed coordination/dashboard gates. The true 1,701,027-byte theorem index exceeded its former local 1.5 MB reader cap; only that hash-pinned local read cap was raised to 2 MB, with the existing boundary/rejection tests passing. Review material, serialized request, token and spending caps remain unchanged. The initial 23 local size-limit errors are preserved alongside the successful rerun.
+
+The [PR43 reconciliation](fresh-main-reconciliation-25102b88.json) preserved its six intake candidates and three immutable certXiv v1 records. The [last prepublication PR44 reconciliation](fresh-main-reconciliation-3c9cd702.json) preserves all 15 incoming changed paths, including 11 nonshared paths byte-identically, and advances the recurrence candidate to a separately retained v2 edition. The ledger now retains 38 editions and ten observations; all 16 intake candidates and later supervisor observations remain. That separate written/finite-Python research receives no new formal status from this integration.
+
+The supervisor should publish the final generated update using an expected-head check and public parents `2d770237`, `f4094eca`, and `3c9cd702`, then require all gates on that exact public head before deciding source integration. Active scientific follow-ons and external venue decisions retain their existing owners and boundaries.
