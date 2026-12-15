@@ -1,0 +1,92 @@
+[
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.infTable_of_ttInf",
+    "statement": "∀ {P : ℕ → Prop}, FixedQuery.Tarski.TTInf P → FixedQuery.Runs.InfTable P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.programQueries_answers",
+    "statement": "∀ {X : Type} (count : X → ℕ) (program : X × ℕ → Nat.Partrec.Code) (x : X),\n  List.map FixedQuery.Tarski.infBit (FixedQuery.Astra.programQueries count program x) =\n    FixedQuery.Runs.replies (count x) fun i => FixedQuery.Runs.InfDomain (program (x, i))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.programQueries_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {count : X → ℕ} {program : X × ℕ → Nat.Partrec.Code},\n  Computable count → Computable program → Computable (FixedQuery.Astra.programQueries count program)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.range_map_computable",
+    "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] {n : X → ℕ} {f : X → ℕ → Y},\n  Computable n → Computable₂ f → Computable fun x => List.map (f x) (List.range (n x))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.ttInf_iff_piTwoTable",
+    "statement": "∀ {P : ℕ → Prop}, FixedQuery.Tarski.TTInf P ↔ FixedQuery.Runs.PiTwoTable P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.ttInf_of_infTable",
+    "statement": "∀ {P : ℕ → Prop}, FixedQuery.Runs.InfTable P → FixedQuery.Tarski.TTInf P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.ttInf_of_infTable_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {P : X → Prop},\n  FixedQuery.Runs.InfTable P →\n    ∀ {f : ℕ → X}, Computable f → FixedQuery.Tarski.TTInf fun z => P (f z)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.ttInf_of_recurrent",
+    "statement": "∀ {P : ℕ → Prop} {count : ℕ → ℕ} {V : ℕ → ℕ → ℕ} {rule : ℕ → List Bool → Bool},\n  Computable count →\n    Computable₂ V →\n      Computable₂ rule →\n        (∀ (z : ℕ),\n            P z ↔\n              rule z (FixedQuery.Runs.replies (count z) (FixedQuery.Runs.recurrent (V z))) = true) →\n          FixedQuery.Tarski.TTInf P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0001",
+    "name": "FixedQuery.Astra.ttInf_of_uniform_state",
+    "statement": "∀ {A : Type} [inst : Primcodable A] {P : ℕ → Prop} {count init : ℕ → ℕ} {W : ℕ → ℕ → A}\n  {trans : ℕ × A → ℕ → ℕ} {rule : ℕ → List Bool → Bool},\n  Computable count →\n    Computable₂ W →\n      Computable init →\n        Computable₂ trans →\n          Computable₂ rule →\n            (∀ (z : ℕ),\n                P z ↔\n                  rule z\n                      (FixedQuery.Runs.replies (count z)\n                        (FixedQuery.Runs.recurrent\n                          (FixedQuery.Runs.state (fun a => trans (z, a)) (init z) (W z)))) =\n                    true) →\n              FixedQuery.Tarski.TTInf P"
+  }
+]
