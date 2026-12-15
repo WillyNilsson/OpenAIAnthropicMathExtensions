@@ -1,8 +1,8 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T22:25:06Z
+Paused for handoff · 2026-12-15T22:33:15Z
 
-119 new Lean modules compiled with warnings treated as errors. The axiom audit found 815 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+120 new Lean modules compiled with warnings treated as errors. The axiom audit found 820 public theorems and lemmas. Fresh kernel replay has passed through module 120.
 
 Lean attempts with diagnostics sent back for repair or retained locally: 88. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
@@ -129,6 +129,7 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0117](Extensions/Astra0117.lean) · Binary index budgets and batched modular-power depth for the three-column scan
 - [Astra0118](Extensions/Astra0118.lean) · Shared modular readings and unconditional three-column scan budgets
 - [Astra0119](Extensions/Astra0119.lean) · Six-order witness scan for simultaneous three-column tests
+- [Astra0120](Extensions/Astra0120.lean) · Six-order three-column witness and modular depth budgets
 
 ## Research leads
 
@@ -161,4 +162,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0120: derive the common bit bound from original coefficients, combine the six measured scans with binary witness bounds and aggregate modular depth, then identify remaining arithmetic and tape-cost obligations.
+    Astra0121: bound intermediate signed arithmetic in the regular and exceptional candidate checks and in candidate generation, including residue inputs; then account for arithmetic operations and tape simulation separately.
