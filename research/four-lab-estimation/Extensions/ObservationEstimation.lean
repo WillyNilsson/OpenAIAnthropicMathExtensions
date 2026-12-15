@@ -19,7 +19,8 @@ noncomputable section
 
 namespace Extensions.ObservationEstimation
 
-local instance : DecidableEq (Fin 1) := Classical.decEq (Fin 1)
+-- Match the abstract copy interfaces' enumeration of finite function spaces.
+local instance (m : ℕ) : DecidableEq (Fin m) := Classical.decEq (Fin m)
 
 open ObservationCodedOperators ObservationCodedStates ObservationCodedLabels
 open ObservationRealLabelQuantum ObservationOneBitSource

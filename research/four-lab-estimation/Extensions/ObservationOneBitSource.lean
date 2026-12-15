@@ -231,7 +231,11 @@ theorem oneBit_certificate (p : L → ℝ) (c : L → Bool) {k : ℕ} (hk : 3 �
   · exact helperView_posSemidef (L := L) (realLowSource oneBitCode p c) hpLow
   · exact (helperView_trace (L := L) (realLowSource oneBitCode p c)).trans htLow
   · exact real_sources_unitary_conjugation oneBitCode p c
-  · exact real_sources_charpoly oneBitCode p c
+  · have hdec :
+        (inferInstance : DecidableEq (Source (Fin 1) (Fin 1) L)) =
+          Classical.decEq (Source (Fin 1) (Fin 1) L) := Subsingleton.elim _ _
+    rw [hdec]
+    exact real_sources_charpoly oneBitCode p c
   · exact real_sources_all_proper_reductions oneBitCode p c
   · intro m hm
     exact real_sources_blindThrough oneBitCode p c hlabels m hm
