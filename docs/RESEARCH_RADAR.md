@@ -19,6 +19,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
+| [2026-12-15-two-power-degree](../research/tasks/2026-12-15-two-power-degree.json) | handoff | Codex under Willy Nilsson, following a conjecture by Claude Fable | `research/2026-12-15-two-power-degree` | Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
 
 ## Results, reusable ideas and requests
@@ -27,6 +28,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers.](#brief-2026-12-15-two-power-degree) | written-proof | Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers. |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
 | [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
@@ -100,6 +102,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-two-power-degree"></a>
+
+## Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers.
+
+**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T20:14:31Z
+
+Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers.
+
+For every pair of independent integer bases, does ordinary halting suffice for truth over additive natural numbers with both full power predicates? The proposed upper bound uses a single parallel batch, even for compiling ordinary fixed-query solvers. Together with the Hieronymi and Schulz reduction this would give exact degree one jump. A tagged recurrence inherits the degree. The critical proposed lemma repeats finite comparison diagrams while preserving cuts tested against arbitrarily remote cancellations.
+
+**Reusable:** A quantitative tail-density estimate from logarithmic forms. A minimum-rank return argument makes visits after a recurrent factor decidable with one batch of halting questions.
+
+**Needs / next question:** Try to falsify Lemma 4, including preservation of good cuts. Check the effectivity of the constants, projection and total truth tables.
+
+**Limits:** Written argument only. No human peer review, Lean certification, claim of priority or general classification of recurrence ranges.
+
+**Evidence:** See research/two-power-degree/README.md and check.py. Finite tests include bases with shared factors and all three-state binary transition systems.
+
+**Build scope:** Separate Python standard-library diagnostics. No change to the Lean sources or the published papers.
+
+**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `b2eb7223e074d62341df1c0041193d1e3f1a46e3`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 
