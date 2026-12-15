@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T17:04:40Z
+Work in progress · 2026-12-15T17:15:40Z
 
-11 new Lean modules compiled with warnings treated as errors. The axiom audit found 98 public theorems and lemmas. Fresh kernel replay has passed through module 1.
+13 new Lean modules compiled with warnings treated as errors. The axiom audit found 115 public theorems and lemmas. Fresh kernel replay has passed through module 1.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 3. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 5. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -21,6 +21,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0009](Extensions/Astra0009.lean) · Product capacity and Boolean operations on ordered readers
 - [Astra0010](Extensions/Astra0010.lean) · Total state recoding and uniform ordered-reader acceptance
 - [Astra0011](Extensions/Astra0011.lean) · Joint effectiveness of ordered conjunction and existential projection
+- [Astra0012](Extensions/Astra0012.lean) · Uniform program representation and bounded simulation of ordered readers
+- [Astra0013](Extensions/Astra0013.lean) · Finite computable child demands for ordered existential projection
 
 ## Research leads
 
@@ -30,6 +32,8 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [One varying coefficient and uniqueness](notes/literature-1.txt)
 - [Mathematical challenge 0003   Ordered histories with bounded eventual width  a direct route to TTInf](notes/challenge-0003.txt)
 - [Compilers under finite fibre promises](notes/literature-2.txt)
+- [Complexity of sparse matrix solvers](notes/literature-3.txt)
+- [Mathematical challenge 0017   First-witness growth at almost every solvable coefficient](notes/challenge-0017.txt)
 
 ## Handoff
 
@@ -37,4 +41,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    OrderedPrograms.lean: represent reader fields by program codes and build computable code transformers for these operations, with correctness conditional on valid child programs. This enables recursion over syntax without assuming a total universal evaluator.
+    OrderedSpecialize.lean: search for sufficient simultaneous simulation fuel using the demand list and specialize the resulting partial evaluator to a total computable bindMark program transformer on valid presentations. Then handle meet and negation.
