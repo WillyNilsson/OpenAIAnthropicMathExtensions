@@ -1,6 +1,10 @@
 # Every fixed query is computable, but the theory needs two jumps
 
-[Third edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v3) · [PDF](v3/fixed-query-v3.pdf) · [LaTeX](v3/fixed-query-v3.tex) · [six referee requests](v3/RESPONSE.md) · [publication decision](v3/decision.json) · [archived proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/dbf4312c905e79bab8789058fae28c33b407c665/frontier/fixed-v3) · [scope of the Lean proofs](lean/README.md)
+[Fourth edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v4) · [PDF](v4/fixed-query-v4.pdf) · [LaTeX](v4/fixed-query-v4.tex) · [six requests addressed](v4/RESPONSE.md) · [decision](v4/decision.json) · [edition-specific proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d11085e97984296c8e6ecaf252e0ffaeb1cbd927/frontier/fixed-v4)
+
+The fourth edition adds Corollary 6.2, the table projection and a primary-source appendix. Read [Numerical.lean](lean/FixedQuery/Numerical.lean) for the combined theorem under the missing arithmetic realization. The stage program and its exhaustive trace, the actual numerical record tests and the real infimum–supremum equality are now proved from explicit premises. The [coverage map](lean/README.md) specifies each premise. certXiv ran the [finite tests](v4/verify.py) under TCB-2. The Lean project has a separate local audit.
+
+[Third edition](https://certxiv.org/abs/certxiv:2612.00110v3) · [PDF](v3/fixed-query-v3.pdf) · [LaTeX](v3/fixed-query-v3.tex) · [six referee requests](v3/RESPONSE.md) · [publication decision](v3/decision.json) · [archived proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/dbf4312c905e79bab8789058fae28c33b407c665/frontier/fixed-v3) · [scope of the Lean proofs](lean/README.md)
 
 [First edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v1) · [PDF](fixed.pdf) · [LaTeX](fixed.tex) · [publication decision](decision.json) · [admission and audit](ADMISSION.md)
 
@@ -67,4 +71,4 @@ python3 -I -S -B -O verify.py | diff -u expected.txt -
 
 ## Handoff
 
-Independent review should start with Lemmas 2.2–2.3 and 3.1, then the uniqueness dependency in Theorem 6.1 and the self-input argument in Section 8. The square lemma and general polynomial perturbation theorem are now checked. The next formal target is the complete raw-system compiler in Section 6, followed by the effective input to the checked projection. See the [scope ledger](lean/README.md). The unrestricted four-column problem is a separate open direction. No claim in the existing formal corpus changes.
+Independent review should start with Lemmas 2.2–2.3 and 3.1, then the uniqueness dependency in Theorem 6.1 and the self-input argument in Section 8. The square lemma and general polynomial perturbation theorem are now checked. The next formal target is the passage from the decoded circuit to homogeneous raw rows in Section 6, followed by the effective input to the checked projection. See the [scope ledger](lean/README.md). The unrestricted four-column problem is a separate open direction. No claim in the existing formal corpus changes.

@@ -194,3 +194,7 @@ The incoming ledger records this first edition at **2026-12-15T04:18:13Z**, with
 | [certxiv:2612.00110@v3](https://certxiv.org/abs/certxiv:2612.00110v3) | [Sharp error bound, referee response and full Lean source archive](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/dbf4312c905e79bab8789058fae28c33b407c665/frontier/fixed-v3) · [decision](../research/frontier/decision/v3/decision.json) | TCB-2 finite Python checks, job-487a1f185778 |
 
 The [separate software record](https://certxiv.org/lean/lean-e515174352561983dcbcc0aav1) archives Theorem 1.3. Its external Lean check is unavailable. The [local project](../research/frontier/decision/lean/README.md) records a fresh check of 27 modules. The main theorem remains a written proof with checked components. The articles retain their earlier versions.
+
+### Fixed queries, fourth edition
+
+[certxiv:2612.00110@v4](https://certxiv.org/abs/certxiv:2612.00110v4) · [archived article, tests and Lean sources](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d11085e97984296c8e6ecaf252e0ffaeb1cbd927/frontier/fixed-v4) · [decision](../research/frontier/decision/v4/decision.json). TCB-2 finite sandbox replay at d11085e97984, job-9f5ae31651b7. The dedicated Lean audit and fresh kernel replay cover 34 modules. The [combined numerical statement](../research/frontier/decision/lean/FixedQuery/Numerical.lean) is conditional on the arithmetic realization. The main theorem is still only partially formalized.

@@ -27,6 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Both answers, one numerical witness and an exact error limit](#brief-2026-12-15-numerical-witnesses) | written-proof | Can one prove the lower bounds for the same numerical formulas, including all unused fields and the actual emitted stream? |
 | [Fixed queries, unique first witnesses and a sharp error bound](#brief-2026-12-15-fixed-query-lean) | written-proof | Can one keep revising a decision procedure until its errors disappear, and which of the fixed-query proofs can be checked in Lean? |
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [Every fixed query is computable, but the theory needs two jumps](#brief-2026-12-15-recurrence-decision) | written-proof | What happens if we vary a numerical target instead of a coefficient, or allow alternating quantifiers? |
@@ -96,6 +97,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-numerical-witnesses"></a>
+
+## Both answers, one numerical witness and an exact error limit
+
+**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T05:50:13Z
+
+Can one prove the lower bounds for the same numerical formulas, including all unused fields and the actual emitted stream?
+
+A single explicit arithmetic hypothesis now suffices in Lean for uniqueness of both numerical answer formulas, two adaptive compiler calls detecting infinitude, a coordinate-size bound on every winning tuple, the simulator contradiction and the sharp real minimax equality of one half. The proof constructs a self-input stage program and derives search termination. The coefficient is retained in the designated image. The new table proof also checks the projection from redundant fields to the mathematical cutoff. Theorem 1.3 is formalized unconditionally under its stated base and polynomial hypotheses. The main theorem still needs a construction of the arithmetic realization and a formal upper bound.
+
+**Reusable:** Compile two optional records as a single numerical matrix. Set every inactive slot to zero and prove that every satisfying tuple decodes. To emit at stage i complete only searches triggered by previous stages. The existence of the current witness then follows from the emission itself. Take the supremum of cutoffs over redundant fields of a joint signature, retaining every necessary shared coordinate.
+
+**Needs / next question:** Prove the realization from actual raw homogeneous marker rows and a formal single-fold input theorem. Finish the arithmetic translation and automata construction, and connect bounded outputs to a faithful timed machine model.
+
+**Limits:** Numerical.Realization is a hypothesis. The gate-level compilation uses decoded wires. The Python scan and asymptotic time interpretation are outside the kernel proof.
+
+**Evidence:** Lean 4.33.1 with pinned Mathlib, 34 modules and 510 public entries including supporting results. Fresh kernel replay and dependency audit. Journal TCB-2 for the combined finite controls. No independent human verification.
+
+**Build scope:** Standalone FixedQuery target in the main workflow with its own registry and edition scripts. Root Extensions counts unchanged.
+
+**Observed branch:** `formalize/2026-12-15-numerical-witnesses` · **Source:** `8628494f9eabaa6e7ca96dc741bcba3307447e80`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8628494f9eabaa6e7ca96dc741bcba3307447e80/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8628494f9eabaa6e7ca96dc741bcba3307447e80/research/frontier/decision/lean) · [Source 3](https://certxiv.org/abs/certxiv:2612.00110v4) · [Source 4](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d11085e97984296c8e6ecaf252e0ffaeb1cbd927/frontier/fixed-v4) · [Source 5](https://www.numdam.org/item/CM_1984__53_2_225_0/) · [Source 6](https://doi.org/10.1070/IM1984v022n03ABEH001456) · [Source 7](https://www.mathnet.ru/eng/znsl3816) · [Source 8](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72) · [Source 9](https://arxiv.org/pdf/2609.20415#page=9) · [Editable summary](../research/briefs/2026-12-15-numerical-witnesses.json)
+
+**Connection (proved-reuse) to [2026-12-15-fixed-query-lean](#brief-2026-12-15-fixed-query-lean):** The checked emission program supplies the trace used by the earlier diagonal proof. The two-record semantics then transfer to actual numerical arrays, conditional on the arithmetic presentation and its link to two systems.
 
 <a id="brief-2026-12-15-fixed-query-lean"></a>
 
