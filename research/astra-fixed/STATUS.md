@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:50:10Z
+Work in progress · 2026-12-15T21:59:40Z
 
-108 new Lean modules compiled with warnings treated as errors. The axiom audit found 766 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+110 new Lean modules compiled with warnings treated as errors. The axiom audit found 774 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 77. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 79. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -118,6 +118,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0106](Extensions/Astra0106.lean) · Patch-safe signed power rows and modular observations
 - [Astra0107](Extensions/Astra0107.lean) · Origin-guarded signed rows and patch-safe recursive gap decomposition
 - [Astra0108](Extensions/Astra0108.lean) · Semantic correctness of signed row trees under gap dominance
+- [Astra0109](Extensions/Astra0109.lean) · Computable duplicate-free enumeration of bounded solution vectors
+- [Astra0110](Extensions/Astra0110.lean) · Exact-domain affine listing compiler and its halting degree
 
 ## Research leads
 
@@ -141,6 +143,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0143   Quantitative recurrence of two-power diagrams and polynomial-time fixed queries](notes/challenge-0143.txt)
 - [Mathematical challenge 0157   Two-power loss  exact cancellation  and a seed for recurrent good cuts](notes/challenge-0157.txt)
 - [Mathematical challenge 0171   From two power predicates to finitely many  recurrent cuts and bounded threshold revisions](notes/challenge-0171.txt)
+- [Mathematical challenge 0185   Gap dominance and sharp witness bounds for pure power predicates](notes/challenge-0185.txt)
 
 ## Handoff
 
@@ -148,4 +151,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0109: derive EchoGapDominates for tagged power assignments using spaced good cuts, explicit low-sum bounds and the two high power subtotals.
+    Investigate totalization off promise using a fixed affine family whose fibres encode program domains. Given a total compiler and halting, test termination at target zero and search for solutions exceeding its reported count to recover infinitude. Suggested file Astra0111.

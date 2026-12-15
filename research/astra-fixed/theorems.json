@@ -7364,5 +7364,84 @@
     "module": "Extensions.Astra0108",
     "name": "FixedQuery.Astra.echoRowValue_split",
     "statement": "∀ {J : Type} (a b : ℕ) (o : J) (c : J → ℤ) (z : ℤ) (ρ : J → FixedQuery.Local.Point)\n  {L S : Finset J},\n  L ⊆ S →\n    FixedQuery.Astra.echoRowValue a b o c z ρ (S \\ L) +\n        FixedQuery.Astra.echoRowValue a b o c z ρ L =\n      FixedQuery.Astra.echoRowValue a b o c z ρ S"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0109",
+    "name": "FixedQuery.Astra.line_list_bounded",
+    "statement": "∀ {X A : Type} [inst : Primcodable X] [inst_1 : Primcodable A] {u : X → ℕ},\n  Computable u →\n    ∀ {g : X × ℕ → List A},\n      Computable g →\n        (∀ (p : X × ℕ), (g p).Nodup) →\n          (∀ (x : X) (i j : ℕ), ∀ y ∈ g (x, i), y ∈ g (x, j) → i = j) →\n            ∃ L,\n              Computable L ∧ ∀ (x : X), (L x).Nodup ∧ ∀ (y : A), y ∈ L x ↔ ∃ i < u x, y ∈ g (x, i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0109",
+    "name": "FixedQuery.Astra.line_vector_list",
+    "statement": "∀ {X A : Type} [inst : Primcodable X] [inst_1 : Primcodable A] (n : ℕ)\n  (P : X → FixedQuery.Raw.Vec n → Prop) (label : X → FixedQuery.Raw.Vec n → A),\n  (∀ (x : X) (a b : FixedQuery.Raw.Vec n), P x a → P x b → label x a = label x b → a = b) →\n    ∀ {u : X → ℕ},\n      Computable u →\n        (∀ (Y : Type) [inst_2 : Primcodable Y] (f : Y → X) (a : Y → FixedQuery.Raw.Vec n),\n            Computable f →\n              (∀ (j : Fin n), Computable fun y => a y j) →\n                (ComputablePred fun y => P (f y) (a y)) ∧ Computable fun y => label (f y) (a y)) →\n          ∃ L,\n            Computable L ∧\n              ∀ (x : X),\n                (L x).Nodup ∧\n                  ∀ (y : A), y ∈ L x ↔ ∃ a, (∀ (j : Fin n), a j < u x) ∧ P x a ∧ label x a = y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0110",
+    "name": "FixedQuery.Astra.AffineBoxData.list_exact",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} [Fintype R] [Fintype J]\n  (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n      ∃ p,\n        Nat.RecursiveIn O p ∧\n          D.ListValid B p ∧ ∀ (z : ℕ), (p z).Dom ↔ ∀ (b : ℕ), (D.fiber B z b).Finite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0110",
+    "name": "FixedQuery.Astra.AffineBoxData.list_factory",
+    "statement": "∀ {R J : Type} {n B : ℕ} [Fintype R] [Fintype J] (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    ∀ {size : ℕ → ℕ → ℕ},\n      Computable₂ size →\n        ∃ make,\n          Computable make ∧\n            ∀ (z C : ℕ),\n              FixedQuery.Astra.LineBoxFits (D.fiber B) size z C →\n                FixedQuery.Astra.LineLists (make (z, C)) (D.fiber B z)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0110",
+    "name": "FixedQuery.Astra.AffineBoxData.list_to_decision",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} (D : FixedQuery.Astra.AffineBoxData R J n) {p : ℕ →. ℕ},\n  Nat.RecursiveIn O p → D.ListValid B p → ∃ q, Nat.RecursiveIn O q ∧ D.Valid B q"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0110",
+    "name": "FixedQuery.Astra.affine_listing_degree",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      (∀ (R J : Type) [Fintype R] [Fintype J] (n : ℕ) (D : FixedQuery.Astra.AffineBoxData R J n),\n          ∃ p, Nat.RecursiveIn O p ∧ D.ListValid B p) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0110",
+    "name": "FixedQuery.Astra.line_row_computable",
+    "statement": "∀ {X : Type} {n : ℕ} [inst : Primcodable X] (a : X → FixedQuery.Raw.Vec n),\n  (∀ (j : Fin n), Computable fun x => a x j) → Computable fun x => List.ofFn (a x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0110",
+    "name": "FixedQuery.Astra.line_row_injective",
+    "statement": "∀ {n : ℕ} {x y : FixedQuery.Raw.Vec n}, List.ofFn x = List.ofFn y → x = y"
   }
 ]
