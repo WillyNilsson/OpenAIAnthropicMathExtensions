@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T17:27:09Z
+Work in progress · 2026-12-15T17:37:33Z
 
-17 new Lean modules compiled with warnings treated as errors. The axiom audit found 142 public theorems and lemmas. Fresh kernel replay has passed through module 1.
+20 new Lean modules compiled with warnings treated as errors. The axiom audit found 172 public theorems and lemmas. Fresh kernel replay has passed through module 1.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 12. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 14. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -27,6 +27,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0015](Extensions/Astra0015.lean) · Total program specialization for ordered Boolean operations
 - [Astra0016](Extensions/Astra0016.lean) · Uniform ordered-reader compilation for unbounded index syntax
 - [Astra0017](Extensions/Astra0017.lean) · Signed radix carries have collapse capacity two
+- [Astra0018](Extensions/Astra0018.lean) · Marked sparse affine rows and stabilized radix sums
+- [Astra0019](Extensions/Astra0019.lean) · Effective signed carry readers and truth tables for affine index inequalities
+- [Astra0020](Extensions/Astra0020.lean) · Uniform modular readers and mixed affine index truth tables
 
 ## Research leads
 
@@ -39,6 +42,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Complexity of sparse matrix solvers](notes/literature-3.txt)
 - [Mathematical challenge 0017   First-witness growth at almost every solvable coefficient](notes/challenge-0017.txt)
 - [Recurrences and effective separation](notes/literature-4.txt)
+- [Mathematical challenge 0031   Finite-fibre compilation  a one-jump promise  a two-jump totalization  and a finite test for all targets](notes/challenge-0031.txt)
 
 ## Handoff
 
@@ -46,4 +50,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    OrderedAffine.lean: instantiate carry digits with marked affine coefficient lists, prove the stabilized sum identity, and establish joint computability using natural-pair signed arithmetic. Add modular readers for congruences.
+    CodedAffine.lean: implement computable signed row operations, splitting off the leading ordinary variable and shifting index slots; then CodedClear.lean for substitution under index quantification with scaled moduli.

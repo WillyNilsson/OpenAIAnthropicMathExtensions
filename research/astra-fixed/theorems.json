@@ -1365,5 +1365,294 @@
     "module": "Extensions.Astra0017",
     "name": "FixedQuery.Astra.ageSignReader_state",
     "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (c : ℤ) (f : ℕ → List Bool → ℤ) (w : ℕ → List Bool) (n : ℕ),\n      0 ≤ (FixedQuery.Astra.ageSignReader B c f).state w n ↔\n        0 ≤ c + ∑ i ∈ Finset.range n, f i (w i) * ↑B ^ i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageAffineDigit_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {p : X → FixedQuery.Astra.AgeAffine} {t : X → ℕ}\n  {a : X → List Bool},\n  Computable p →\n    Computable t →\n      Computable a → Computable fun x => FixedQuery.Astra.ageAffineDigit (p x) (t x) (a x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageAffineReader_bounded",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B → ∀ (p : FixedQuery.Astra.AgeAffine), (FixedQuery.Astra.ageAffineReader B p).Bounded"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageAffineReader_iff",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (p : FixedQuery.Astra.AgeAffine) (xs : List ℕ),\n      (FixedQuery.Astra.ageAffineReader B p).Accepts (FixedQuery.Astra.ageMarks xs) ↔\n        0 ≤ FixedQuery.Astra.ageAffineEval B p xs"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageAffine_stable",
+    "statement": "∀ (B : ℕ) (p : FixedQuery.Astra.AgeAffine) (xs : List ℕ),\n  ∃ N,\n    ∀ n ≥ N,\n      FixedQuery.Astra.ageDiff p.1 +\n          ∑ i ∈ Finset.range n,\n            FixedQuery.Astra.ageDiff\n                (FixedQuery.Astra.ageAffineDigit p i (FixedQuery.Astra.ageMarks xs i)) *\n              ↑B ^ i =\n        FixedQuery.Astra.ageAffineEval B p xs"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageDot_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {L : X → FixedQuery.Astra.AgeCoeffs} {f : X → ℕ → ℕ},\n  Computable L → Computable₂ f → Computable fun x => FixedQuery.Astra.ageDot (L x) (f x)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageDot_cons",
+    "statement": "∀ (p : ℕ × ℕ) (L : FixedQuery.Astra.AgeCoeffs) (f : ℕ → ℕ),\n  FixedQuery.Astra.ageDot (p :: L) f = p.2 * f p.1 + FixedQuery.Astra.ageDot L f"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageDot_stable",
+    "statement": "∀ (B : ℕ) (xs : List ℕ) (L : FixedQuery.Astra.AgeCoeffs),\n  ∃ N,\n    ∀ n ≥ N,\n      ∑ i ∈ Finset.range n,\n          FixedQuery.Astra.ageDot L\n              (FixedQuery.Astra.ageSignal i (FixedQuery.Astra.ageMarks xs i)) *\n            B ^ i =\n        FixedQuery.Astra.ageDot L fun j => xs.getD j 0 * B ^ xs.getD j 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageNatListSum_computable",
+    "statement": "Computable fun L => L.sum"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0018",
+    "name": "FixedQuery.Astra.ageSignal_stable",
+    "statement": "∀ (B : ℕ) (xs : List ℕ) (j : ℕ),\n  ∃ N,\n    ∀ n ≥ N,\n      ∑ i ∈ Finset.range n,\n          FixedQuery.Astra.ageSignal i (FixedQuery.Astra.ageMarks xs i) j * B ^ i =\n        xs.getD j 0 * B ^ xs.getD j 0"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.AgeReader.Bounded.transport",
+    "statement": "∀ {Q S : Type} {put : Q → S} {get : S → Q} {R : FixedQuery.Astra.AgeReader Q},\n  R.Bounded → (∀ (q : Q), get (put q) = q) → (R.transport put get).Bounded"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.AgeReader.transport_iff",
+    "statement": "∀ {Q S : Type} {put : Q → S} {get : S → Q} (R : FixedQuery.Astra.AgeReader Q),\n  (∀ (q : Q), get (put q) = q) →\n    ∀ (w : ℕ → List Bool), (R.transport put get).Accepts w ↔ R.Accepts w"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageAdvance_transport",
+    "statement": "∀ {Q S : Type} {put : Q → S} {get : S → Q} (d : ℕ → Q → Q),\n  (∀ (q : Q), get (put q) = q) →\n    ∀ {s t : ℕ},\n      s < t →\n        ∀ (n : S),\n          FixedQuery.Astra.ageAdvance (fun i x => put (d i (get x))) s t n =\n            put (FixedQuery.Astra.ageAdvance d s t (get n))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageDiffTest_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {p : X → ℕ × ℕ},\n  Computable p → Computable fun x => decide (0 ≤ FixedQuery.Astra.ageDiff (p x))"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageDiff_split",
+    "statement": "∀ (z : ℤ), FixedQuery.Astra.ageDiff (FixedQuery.Astra.ageSplit z) = z"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageSignedDiv",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (x y : ℕ),\n      FixedQuery.Astra.ageDiff ((x + y * (B - 1)) / B, y) = FixedQuery.Astra.ageDiff (x, y) / ↑B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageSignedStep_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {B : ℕ},\n  2 ≤ B →\n    ∀ {p q : X → ℕ × ℕ},\n      Computable p →\n        Computable q →\n          Computable fun x =>\n            FixedQuery.Astra.ageSplit\n              ((FixedQuery.Astra.ageDiff (p x) + FixedQuery.Astra.ageDiff (q x)) / ↑B)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageSigned_effective",
+    "statement": "∀ {B : ℕ}, 2 ≤ B → FixedQuery.Astra.AgeEffective (FixedQuery.Astra.ageSignedReader B)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageSigned_ttInf",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ {p : ℕ → FixedQuery.Astra.AgeAffine},\n      Computable p →\n        FixedQuery.Tarski.TTInf fun z =>\n          FixedQuery.Astra.ageIndexSat (fun i xs => 0 ≤ FixedQuery.Astra.ageAffineEval B (p i) xs) z\n            []"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageSplitDiff_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {p : X → ℕ × ℕ},\n  Computable p → Computable fun x => FixedQuery.Astra.ageSplit (FixedQuery.Astra.ageDiff (p x))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0019",
+    "name": "FixedQuery.Astra.ageSplitDiv_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {B : ℕ},\n  2 ≤ B →\n    ∀ {p : X → ℕ × ℕ},\n      Computable p →\n        Computable fun x => FixedQuery.Astra.ageSplit (FixedQuery.Astra.ageDiff (p x) / ↑B)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.AgeEffective.branch",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {A D : X → FixedQuery.Astra.AgeReader ℕ} {b : X → Bool},\n  Computable b →\n    FixedQuery.Astra.AgeEffective A →\n      FixedQuery.Astra.AgeEffective D →\n        FixedQuery.Astra.AgeEffective fun x => bif b x then A x else D x"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageEmodAdd",
+    "statement": "∀ (x y m : ℤ), (x % m + y) % m = (x + y) % m"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageRadixPower_computable",
+    "statement": "∀ (B : ℕ), Computable fun n => B ^ n"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageRem_cast",
+    "statement": "∀ {m : ℕ}, 0 < m → ∀ (x y : ℕ), ↑(FixedQuery.Astra.ageRem m x y) = (↑x - ↑y) % ↑m"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageRem_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {m x y : X → ℕ},\n  Computable m →\n    Computable x → Computable y → Computable fun u => FixedQuery.Astra.ageRem (m u) (x u) (y u)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageResidue_bounded",
+    "statement": "∀ (B : ℕ) (p : FixedQuery.Astra.AgeRow), 0 < p.1 → (FixedQuery.Astra.ageResidueReader B p).Bounded"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageResidue_effective",
+    "statement": "∀ (B : ℕ), FixedQuery.Astra.AgeEffective (FixedQuery.Astra.ageResidueReader B)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageResidue_iff",
+    "statement": "∀ (B : ℕ) (p : FixedQuery.Astra.AgeRow),\n  0 < p.1 →\n    ∀ (xs : List ℕ),\n      (FixedQuery.Astra.ageResidueReader B p).Accepts (FixedQuery.Astra.ageMarks xs) ↔\n        ↑p.1 ∣ FixedQuery.Astra.ageAffineEval B p.2 xs"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageResidue_state",
+    "statement": "∀ (B : ℕ) (p : FixedQuery.Astra.AgeRow),\n  0 < p.1 →\n    ∀ (w : ℕ → List Bool) (n : ℕ),\n      ↑((FixedQuery.Astra.ageResidueReader B p).state w n) =\n        (FixedQuery.Astra.ageDiff p.2.1 +\n            ∑ i ∈ Finset.range n,\n              FixedQuery.Astra.ageDiff (FixedQuery.Astra.ageAffineDigit p.2 i (w i)) * ↑B ^ i) %\n          ↑p.1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0020",
+    "name": "FixedQuery.Astra.ageRow_ttInf",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ {p : ℕ → FixedQuery.Astra.AgeRow},\n      Computable p →\n        FixedQuery.Tarski.TTInf fun z =>\n          FixedQuery.Astra.ageIndexSat (fun i => FixedQuery.Astra.ageRowSat B (p i)) z []"
   }
 ]
