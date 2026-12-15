@@ -2337,5 +2337,99 @@
     "module": "Extensions.Astra0026",
     "name": "FixedQuery.Astra.ageSkipTest_computable",
     "statement": "∀ {X : Type} [inst : Primcodable X] {j n : X → ℕ} {p : X → FixedQuery.Astra.AgeTest},\n  Computable j →\n    Computable n → Computable p → Computable fun x => FixedQuery.Astra.ageSkipTest (j x) (n x) (p x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0027",
+    "name": "FixedQuery.Astra.line_empty_band",
+    "statement": "∀ {ι : Type} (x : ι → ℕ) (s : Finset ι) (a : ℕ),\n  ∃ t, a ≤ t ∧ t ≤ a * 2 ^ s.card ∧ ∀ j ∈ s, x j < t ∨ 2 * t ≤ x j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0027",
+    "name": "FixedQuery.Astra.line_finite_index_bound",
+    "statement": "∀ {ι β : Type} [inst : Fintype ι] (P : β → (ι → ℕ) → Prop) (cost : β → ℕ),\n  (∀ (b : β), {x | P b x}.Finite) →\n    FixedQuery.Astra.LineTransport P cost →\n      ∃ C, ∀ (b : β) (x : ι → ℕ), P b x → ∀ (i : ι), x i < (cost b + C) * 2 ^ Fintype.card ι"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0027",
+    "name": "FixedQuery.Astra.line_transport_cut",
+    "statement": "∀ {ι β : Type} (P : β → (ι → ℕ) → Prop) (cost : β → ℕ),\n  (∀ (b : β), {x | P b x}.Finite) →\n    FixedQuery.Astra.LineTransport P cost →\n      ∀ (S : Finset ι),\n        S.Nonempty →\n          ∃ C,\n            ∀ (b : β) (t : ℕ) (x : ι → ℕ),\n              cost b ≤ t → FixedQuery.Astra.LineGap S t x → P b x → t < C"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0027",
+    "name": "FixedQuery.Astra.line_uniform_cut",
+    "statement": "∀ {K : Type} [Finite K] (p : K → ℕ → Prop),\n  (∀ (k : K), ∃ c, ∀ (t : ℕ), p k t → t < c) → ∃ c, ∀ (k : K) (t : ℕ), p k t → t < c"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0028",
+    "name": "FixedQuery.Astra.line_high_size",
+    "statement": "∀ {m : ℕ} {a : ℤ}, ↑m ∣ a → a = 0 ∨ m ≤ a.natAbs"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0028",
+    "name": "FixedQuery.Astra.line_low_lt_power",
+    "statement": "∀ {B t c : ℕ}, 2 ≤ B → 2 * c + 4 ≤ t → c * ((t + 1) * B ^ t) < B ^ (2 * t)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0028",
+    "name": "FixedQuery.Astra.line_square_le_pow",
+    "statement": "∀ (t : ℕ), 4 ≤ t → t * t ≤ 2 ^ t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0028",
+    "name": "FixedQuery.Astra.line_stable_dvd",
+    "statement": "∀ {A I : Type} (B d : ℕ),\n  0 < d →\n    ∀ (p : FixedQuery.Eliminate.Term Empty A I) (ν : I → ℕ),\n      FixedQuery.Astra.LineStable B fun ρ => ↑d ∣ FixedQuery.Astra.lineTermValue p ρ ν"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0028",
+    "name": "FixedQuery.Astra.line_stable_pos",
+    "statement": "∀ {A I : Type} {B : ℕ},\n  2 ≤ B →\n    ∀ (p : FixedQuery.Eliminate.Term Empty A I) (ν : I → ℕ),\n      FixedQuery.Astra.LineStable B fun ρ => 0 ≤ FixedQuery.Astra.lineTermValue p ρ ν"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0028",
+    "name": "FixedQuery.Astra.line_term_split",
+    "statement": "∀ {A I : Type} (p : FixedQuery.Eliminate.Term Empty A I) (ν : I → ℕ),\n  ∃ c,\n    (∀ (M : ℕ),\n        1 ≤ M →\n          ∀ (l : A → ℤ),\n            (∀ (i : A), (l i).natAbs ≤ M) → (FixedQuery.Astra.lineTermValue p l ν).natAbs ≤ c * M) ∧\n      ∃ H,\n        (∀ (l u : A → ℤ),\n            FixedQuery.Astra.lineTermValue p (l + u) ν =\n              FixedQuery.Astra.lineTermValue p l ν + H u) ∧\n          ∀ (d : ℤ) (u : A → ℤ), (∀ (i : A), d ∣ u i) → d ∣ H u"
   }
 ]

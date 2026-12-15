@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T17:56:21Z
+Work in progress · 2026-12-15T18:07:32Z
 
-26 new Lean modules compiled with warnings treated as errors. The axiom audit found 242 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+28 new Lean modules compiled with warnings treated as errors. The axiom audit found 252 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 19. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 22. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -36,6 +36,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0024](Extensions/Astra0024.lean) · Computable capture-avoiding substitution through coded index quantifiers
 - [Astra0025](Extensions/Astra0025.lean) · Computable common periods and bounded affine boundary witnesses
 - [Astra0026](Extensions/Astra0026.lean) · Capture-avoiding index insertion and guarded affine candidates
+- [Astra0027](Extensions/Astra0027.lean) · Finite fibres force a uniform index bound under separated finite-color transport
+- [Astra0028](Extensions/Astra0028.lean) · Finite high-part colors for arbitrary affine comparisons and congruences
 
 ## Research leads
 
@@ -49,6 +51,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0017   First-witness growth at almost every solvable coefficient](notes/challenge-0017.txt)
 - [Recurrences and effective separation](notes/literature-4.txt)
 - [Mathematical challenge 0031   Finite-fibre compilation  a one-jump promise  a two-jump totalization  and a finite test for all targets](notes/challenge-0031.txt)
+- [Mathematical challenge 0045   A polynomial three-column solver and elimination of negative recurrence predicates](notes/challenge-0045.txt)
 
 ## Handoff
 
@@ -56,4 +59,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    CandidateEnumeration.lean: iterate index existential binding and bounded disjunction, then enumerate small values and both slope orientations using ageMixed_boundary and ageCrosses_residual.
+    In AffineTransport prove Boolean closure and stability of Eliminate.Form with empty sequence and test sorts, then instantiate LineTransport. In AffineProjection add an auxiliary restricted index with A_k bounded by the sum of ordinary coordinates before projection; finite fibres then bound this index too.

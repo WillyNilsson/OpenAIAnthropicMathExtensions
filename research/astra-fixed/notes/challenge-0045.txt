@@ -1,0 +1,960 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+A polynomial three-column solver and elimination of negative recurrence predicates
+
+Priority Lean plan
+
+1. Complete CandidateEnumeration.lean immediately after Extensions.Astra0026. Define ageManyEx by iteration of ageCodeEx and ageAny by bounded iteration of ageCodeOr, using ageCodeAnd 0 (ageCodeNeg 0) for false. Prove their computability with Computable.nat_rec, following Astra0023 and Astra0025. Prove the semantic statements for arbitrary existing index stacks, not just empty stacks.
+
+2. Define a candidate constructor indexed by a prefix length n, a positive denominator d, and a mixed numerator N. Its body is ageManyEx n (ageGuarded n d N z). Use ageMixedSat_guarded from Astra0026 to obtain its exact semantics. Enumerate n ≤ z, i ≤ z and both residual orientations from ageCrosses_residual in Astra0025. Retain the inclusive upper residual bound. The negative-slope case genuinely needs that endpoint.
+
+3. Prove ageEliminate_correct by choosing the least successful ordinary value and applying ageMixed_boundary. Preserve arbitrary ordinary environments x and index stacks xs. Then use ageTree_with from Astra0023 for the outer translation. The intended endpoint is TTInf for coded satisfaction, followed by specialization to the zero environment in FixedQuery.SentenceComplete. Do not route this through Tarski.upper: that would discard nonadaptivity.
+
+4. For the solver, introduce separate modules ThreeSmallBracket.lean and ThreeLargeBracket.lean before attempting an implementation equivalence theorem. The present large-gap scan has an exponential preprocessing obstruction. The replacement below gives polynomial combined complexity for three exclusively restricted columns, including a common unary modulus.
+
+5. For the recurrence extension, formalize an abstract tail-separation hypothesis first. The negative-literal argument below does not require formalizing the Subspace Theorem in order to verify the logical and algorithmic implications.
+
+The two substantive results of this note are a polynomial-size exact threshold-table construction for three columns and an extension of the fixed existential polynomial-time theorem to negative occurrences of general recurrence predicates.
+
+1. An exponential obstruction in the stated three-column scan
+
+Consider the detailed direct implementation in Section 4 of the supplied manuscript. Its large-gap threshold must satisfy
+
+    |A| G > |H| whenever AH < 0,
+
+where, after fixing the upper gap d,
+
+    A = a B^d + b,
+    H = a d B^d.
+
+This threshold need not be polynomial in the binary length of the coefficients.
+
+Take B = 2, d = 1, and the single sign row with coefficients
+
+    a = -2^t,
+    b = 2^(t+1) + 1,
+    c = 1.
+
+Then
+
+    A = 1,
+    H = -2^(t+1).
+
+The prescribed threshold satisfies G > 2^(t+1). The upper gap d = 1 is among the small gaps that must be examined. Thus the instruction to scan every g < G entails exponentially many gap iterations in the length of this input.
+
+This is not a counterexample to the manuscript's polynomial data-complexity theorem. That theorem fixes the coefficients before the numerical targets vary. Nor does it contradict an assertion of effective compilation. It does rule out obtaining polynomial combined complexity by directly analyzing this particular scan.
+
+The reason for the large threshold is that the scan waits until the sign of A(n+g)+H is uniform. Uniformity is unnecessary. Before that sign stabilizes, its dependence on n+g can be handled by an ordinary affine partition.
+
+2. Polynomial exact threshold tables for three restricted columns
+
+Theorem 1.
+
+Let B ≥ 2 be fixed or supplied in binary. Let a finite collection of homogeneous integer linear forms in at most three variables restricted to
+
+    U_B = {n B^n : n ≥ 0}
+
+be supplied in binary. Allow simultaneous sign tests and residue tests modulo a common positive integer q.
+
+The complete refined threshold table, listing every realizable joint sign/residue pattern and its exact maximum minimum index or infinity, can be constructed in time polynomial in the binary input length and the numerical value of q.
+
+In particular, without congruences, construction takes polynomial time in the binary input length. The same holds with a fixed modulus. Impossible patterns are represented by absence.
+
+The number of rows is unrestricted.
+
+Proof.
+
+Write C for the maximum of 1 and the absolute values of all row coefficients.
+
+It suffices to treat exactly three columns. Missing columns can be added with zero coefficients. This preserves the threshold of every realizable pattern: a dummy index can always be chosen at least as large as the minimum of the actual indices, and deleting dummy indices cannot decrease the minimum.
+
+Try the six possible orders of the indices. In a fixed order write them as
+
+    n+g+d, n+g, n,
+
+where n,g,d ≥ 0. The minimum is n.
+
+Let p and P respectively be a preperiod and positive period of
+
+    (B^i mod q, i B^i mod q).
+
+The update on these two residues is deterministic on a set of size q². We can therefore obtain p and P effectively with
+
+    p + P ≤ q².
+
+This includes q = 1.
+
+Step 1. Compress the upper gap.
+
+Choose D ≥ max(1,p) with B^D > 2C. For d ≥ D, every sign row with nonzero leading coefficient a has sign a.
+
+Indeed, if n+g > 0, the absolute combined contribution of the other two columns is at most
+
+    2C(n+g) B^(n+g),
+
+strictly less than the magnitude of the leading term. If n+g = 0, both other terms vanish and the leading term is nonzero.
+
+Rows with a = 0 ignore d. The leading index is beyond the preperiod, so reducing any d ≥ D to its representative in [D,D+P) preserves every residue as well.
+
+Consequently it suffices to examine
+
+    0 ≤ d < D+P.
+
+Fix one such d. A row has the sign of
+
+    F(n,g) = [A(n+g)+H] B^g + cn,
+
+where
+
+    A = a B^d + b,
+    H = a d B^d.
+
+For d ≥ D and a ≠ 0 one may instead record the already determined sign and omit that row from the remaining sign analysis. Residues are always evaluated from the original coefficients.
+
+Step 2. Choose a short lower-gap threshold.
+
+For all remaining sign rows set
+
+    M = max(1,p,2 max |H|).
+
+The value M can be exponentially large. We will not enumerate its elements.
+
+Put s = max(1,p). Let T be the binary length of C. Compute a preperiod p₀ and positive period P₀ for B^i modulo P. We may take p₀+P₀ ≤ P.
+
+Choose an integer G satisfying
+
+    G ≥ max(D,p,T+p₀),
+    B^G > C²(M+P+2),
+    B^G > 2C.
+
+Crucially, G is polynomially bounded in the binary lengths of the transformed coefficients and in q. This is because the large quantity M occurs inside the logarithmic growth condition rather than as a lower bound on G itself.
+
+Step 3. The region g < G.
+
+For each such g, every remaining row is affine in n:
+
+    F(n,g) = (A B^g+c)n + (Ag+H)B^g.
+
+Partition the nonnegative integers at all sign changes, including singleton integer roots. This can be done by taking each rational root's floor and its successor, with zero as an additional boundary.
+
+Rows with zero slope are constant and need no root partition.
+
+Examine n < s individually. On every bounded interval contained in n ≥ s, keep the largest representative of each residue class modulo P present in that interval. On the final ray keep one representative of every class and assign infinity to its pattern.
+
+This produces the exact table for the current d and g. All interval endpoints have polynomial binary length.
+
+Step 4. The region g ≥ G and n ≤ M.
+
+This is the region missed by the proposed polynomial preprocessing shortcut if one insists on waiting for the bracket to stabilize.
+
+Write
+
+    m = n+g.
+
+Since |cn| ≤ CM < B^g, the sign of F is determined as follows:
+
+    if Am+H ≠ 0, use sign(Am+H);
+    if Am+H = 0, use sign(cn).
+
+This is exact because Am+H is an integer.
+
+Partition the integer ray m ≥ G at the roots of all affine forms Am+H, retaining singleton roots when integral. There are only linearly many resulting intervals in the number of rows.
+
+On each interval J the sign vector is constant for n > 0, and also constant separately for n = 0. In particular, the tie case cn is fully accounted for.
+
+The remaining restrictions are
+
+    m ∈ J,
+    0 ≤ n ≤ M,
+    m ≥ n+G.
+
+For residues, the upper two indices m and m+d are beyond the preperiod. Their residue data depend only on m modulo P.
+
+Treat n < s individually. For n ≥ s, its residue data depend only on n modulo P. Thus enumerate the residue pair
+
+    m ≡ u mod P,
+    n ≡ v mod P.
+
+For a bounded interval J, let m* be its largest element congruent to u. If there is no such element, this case is empty.
+
+Otherwise the maximum feasible n in the prescribed class is exactly the largest integer congruent to v in
+
+    [s, min(M,m*-G)].
+
+If this interval contains no such integer, reject the case.
+
+For an unbounded interval J, the upper bound on n is simply M, since m may be taken arbitrarily large in its prescribed class.
+
+The exceptional cases n < s use the same feasibility calculation with n fixed.
+
+Every entry obtained in this way has its exact maximum n in the region under consideration. No loop of length M is used.
+
+Step 5. The region g ≥ G and n > M.
+
+If A ≠ 0, then
+
+    |A(n+g)+H| ≥ n-|H| > n/2.
+
+The bracket has sign A. Since B^g > 2C, the remaining term cn cannot change its sign.
+
+Hence all remaining nonconstant sign behavior comes from rows with A = 0:
+
+    H B^g + cn.
+
+Rows with c = 0 or H = 0 are immediate because n > M ≥ 1.
+
+Every positive root of a remaining row therefore has the form
+
+    n = (u/v) B^g,
+
+with u/v positive and reduced and v ≤ C.
+
+Sort the distinct positive fractions. Each is at least 1/C and any two distinct ones differ by at least 1/C².
+
+By construction of G:
+
+- The first positive root exceeds M+P.
+- Consecutive distinct positive roots differ by more than P.
+- The half-line following the last root is unbounded.
+
+Thus each open interval in the partition of n > M by these roots contains representatives of all residue classes modulo P.
+
+It remains to account for equality at a root.
+
+A root (u/v)B^g is integral exactly when v divides B^g. Since v ≤ C and T is the binary length of C, either such divisibility never occurs or v divides B^T.
+
+In the latter case, for all g ≥ G,
+
+    (u/v)B^g = (u B^T/v) B^(g-T).
+
+Its residue modulo P is periodic in g with period P₀, because g-T ≥ p₀.
+
+Consequently all the required information about g in this region is periodic with period
+
+    L = lcm(P,P₀).
+
+Examine exactly one period beginning at G.
+
+For each represented g:
+
+- For every open interval, take one n in each residue class modulo P.
+- For every integral root, take that root.
+
+Evaluate the complete original residue and sign vector at the resulting tuples. Mark every resulting pattern infinite.
+
+To justify the infinity assignment, replace g by g+jL as j tends to infinity.
+
+The signs of the rows with A ≠ 0 remain fixed. The ordered positive roots retain their rational ordering, and their integral endpoint residues remain fixed. Every open interval grows without bound, including the first interval above M. Accordingly any prescribed residue class of n can be realized with n tending to infinity while remaining in that same interval type. At an integral root, the root itself tends to infinity.
+
+The residues of all three raw indices are preserved, since g is unchanged modulo P and n is chosen in the same class modulo P.
+
+Conversely, every pattern realized in this region has the same interval or endpoint type in the representative period. This proves exactness in both directions.
+
+Step 6. Complexity and combination.
+
+Take the maximum over all enumerated regions, orders and upper-gap representatives, with infinity absorbing.
+
+The construction uses only polynomially many cases:
+
+- Six index orders.
+- At most D+P upper-gap representatives.
+- At most G individually examined lower gaps.
+- Linearly many root intervals per affine partition.
+- At most P² residue pairs per middle-region interval.
+- At most P² representative gaps for the final region.
+
+Binary powers and all rational endpoints used in these computations have polynomial bit length. For example, M may be large as an integer, but its binary length is bounded by a polynomial in the input length and q. The same applies to the products defining the endpoints.
+
+Each sampled tuple yields one joint key. Thus the number of stored keys is also polynomially bounded; no enumeration of all formally possible sign strings is needed.
+
+This establishes the theorem. ∎
+
+Corollary 1.
+
+Feasibility of an arbitrary Boolean combination of affine integer comparisons over at most three variables in U_B, with binary coefficients and binary targets, belongs to P. This continues to hold with residue tests modulo a fixed common modulus, or a common modulus supplied in unary.
+
+Proof.
+
+Use the manuscript's empty-band argument with k ≤ 3 and a width D' logarithmic in the coefficient and target magnitudes. For each cut and each choice of low coordinates, enumerate the low indices up to the cut. There are polynomially many choices because k is fixed.
+
+Use Theorem 1 on each high subset to obtain its simultaneous sign/residue table. A high pattern can be used exactly when its threshold exceeds the end of the intervening band.
+
+For sign rows, a nonzero high sum dominates the low contribution and the target. A zero high sum leaves the comparison to the low contribution. Residue rows combine by addition. The Boolean expression is then evaluated directly.
+
+Each accepted case has actual common high witnesses, and every solution supplies an empty band and a stored high pattern. ∎
+
+The restriction to exclusively restricted columns in this corollary matters. An arbitrary number of ordinary natural variables could already carry integer-programming hardness. No such variables are eliminated in this combined-complexity proof.
+
+3. Why the modulus qualification is real
+
+There is an unconditional output-size obstruction to a polynomial-in-log-q construction of the explicit refined table.
+
+Proposition 2.
+
+Even with B = 2 and a single restricted column, a binary modulus of length O(t) can require at least 3^t distinct realized residue keys, each with infinite threshold.
+
+Proof.
+
+Set q = 3^t. Consider n = 2m. Then
+
+    A_n = 2m 4^m.
+
+The map
+
+    m ↦ m4^m mod 3^t
+
+is a permutation of the residues modulo 3^t.
+
+Indeed, let m > l and write r = v₃(m-l). Since 4 ≡ 1 mod 3,
+
+    v₃(4^(m-l)-1) ≥ r+1.
+
+This follows by factoring successive cubes, starting from 4-1 divisible by 3.
+
+Now
+
+    m4^m - l4^l
+      = 4^l[(m-l)4^(m-l) + l(4^(m-l)-1)].
+
+The first bracketed summand has 3-adic valuation r, while the second has valuation at least r+1. Their sum therefore has valuation exactly r.
+
+Distinct m in [0,3^t) give distinct residues. Multiplication by 2 is invertible modulo 3^t, so all residues occur among A_{2m}.
+
+Moreover, replacing m by m+3^t preserves the residue, by the same valuation estimate. Every residue occurs at arbitrarily large indices.
+
+Thus the explicit table requires at least q entries. ∎
+
+This does not prove hardness of the decision problem with a binary modulus. It proves that an explicit listing of all refined keys cannot itself be the desired polynomial-size representation in that model. A genuinely compressed residue representation would be necessary.
+
+4. Negative occurrences of general recurrence predicates
+
+The broad recurrence theorem in the supplied source asserts polynomial data complexity only for existential formulas with positive range occurrences. The positivity restriction appears removable.
+
+The following argument uses the qualitative cancellation conclusion of the supplied exponential-sum lemma. It does not depend on an effective numerical version of the Subspace Theorem.
+
+Theorem 2.
+
+Let the expansion of Presburger arithmetic contain the nonnegative ranges of finitely many integer linear recurrence sequences satisfying the simple-root-of-unity hypothesis of the supplied general theorem.
+
+Then every fixed existential query, allowing arbitrary positive and negative occurrences of all these range predicates, is decidable in polynomial time in the binary input length.
+
+Moreover, under the same effective presentation assumptions, a 0″ oracle suffices to produce ordinary polynomial-time decision programs for this enlarged existential fragment.
+
+Proof.
+
+We separate the proof into two issues. First eliminate ordinary existential variables without converting negative range literals into index quantifier alternation. Then extend the high-index table to account for the remaining negative literals.
+
+4.1. The quantitative consequences actually needed
+
+After removing the bounded contributions as in Section 3 of the manuscript, fix a common positive integer D and write
+
+    D F_j(n) = R_j(n) + e_j(n),
+
+where R_j(n) is integral, e_j(n) ranges over an effectively given finite set, and the functions are computable.
+
+The cancellation lemma in the supplied source implies the following property for each fixed finite list of linear forms in the R_j.
+
+There exist constants α > 0 and N such that, for every form in that list and every tuple of indices all at least k ≥ N, its value is either zero or has absolute value at least
+
+    2^(αk).
+
+The finite list may include forms comparing two unrestrictedly chosen sequence terms, such as
+
+    R_j(n)-R_j(m),
+
+and forms comparing a linear combination with one extra sequence term.
+
+We also have an elementary upper bound
+
+    |R_j(n)| + |e_j(n)| ≤ 2^(C(n+1))
+
+for one fixed C.
+
+These two conclusions are sufficient for the remainder of the proof.
+
+4.2. A bounded avoidance lemma
+
+First consider a single range F and positive integers W and q. Suppose qD exceeds the diameter of the finite set of bounded contributions e(n).
+
+Then there is an index cutoff N such that two tail values F(n),F(m), with n,m ≥ N, cannot have a nonzero difference of absolute value between q and W.
+
+Indeed, choose N large enough that every nonzero difference R(n)-R(m) has absolute value greater than DW plus the diameter of the bounded contributions.
+
+If the R-difference vanishes, the F-difference has magnitude strictly less than q. If it does not vanish, the F-difference has magnitude greater than W.
+
+This proves the assertion.
+
+The important feature is that W is fixed before choosing N. We need no uniform claim about moving intervals whose lengths grow with the numerical inputs.
+
+4.3. Eliminate one ordinary existential variable
+
+Put the fixed existential matrix into a finite disjunction of conjunctions.
+
+In each conjunction replace the positive range literals by fresh coordinates restricted to their corresponding ranges, retaining the defining equalities. Keep all negative range literals in their original negative form.
+
+Temporarily regard the restricted coordinates, the free inputs and the other ordinary variables as parameters.
+
+Suppose the ordinary variable to be eliminated is y. The conjunction consists of:
+
+- Affine comparisons.
+- Fixed-modulus congruences or their negations.
+- Negative range conditions of the form
+
+      a_i y + b_i ∉ Range₊(F_{j_i}).
+
+Here a_i is fixed and b_i is affine in the remaining parameters.
+
+Let h be the number of negative range literals with a_i ≠ 0.
+
+Choose a common multiple q of the congruence moduli so large that qD exceeds every bounded-contribution diameter. Put
+
+    J = h+1,
+    W = Jq max(1,max |a_i|).
+
+For each participating range choose the avoidance cutoff from Section 4.2 for this W and q.
+
+Separate its finitely many nonnegative values at indices below the cutoff. For every negative literal, add the ordinary affine disequalities excluding these finitely many values.
+
+The negative predicate may harmlessly be retained as well. The added ordinary conditions are logically redundant in successful assignments, but ensure that the finite exceptions are visible to the forthcoming crossing argument.
+
+Rewrite all comparisons, including the added disequalities, as Boolean combinations of nonnegativity comparisons.
+
+Suppose y is the least successful value.
+
+If y < Jq, a finite list of candidates suffices.
+
+Otherwise consider
+
+    y-q, y-2q, ..., y-Jq.
+
+Assume first that none of the ordinary affine comparisons changes truth between y and any of these earlier values.
+
+All congruences keep their values. All the finite-exception exclusions remain true. Negative literals independent of y remain true.
+
+For a negative literal with a_i ≠ 0, two different candidates in this list give distinct arguments whose difference in absolute value lies between q and W.
+
+By the avoidance lemma, at most one of these candidates can fail that negative literal through a tail range value. The finite initial values have already been excluded.
+
+There are h such literals and J = h+1 candidates. Hence at least one earlier candidate satisfies every literal. This contradicts minimality of y.
+
+We conclude that some ordinary comparison changes truth between y and y-jq for some 1 ≤ j ≤ J.
+
+Write that comparison as
+
+    ay+b ≥ 0.
+
+If a > 0, the crossing forces
+
+    0 ≤ ay+b < aJq,
+
+so that
+
+    ay = r-b
+
+for some natural r ≤ aJq.
+
+If a < 0, put d = -a. The crossing forces
+
+    0 < dy-b ≤ dJq,
+
+so that
+
+    dy = r+b
+
+for some natural r ≤ dJq.
+
+Thus y belongs to a fixed finite list of affine rational candidates with fixed denominators.
+
+For each candidate require its numerator to be nonnegative and divisible by its positive denominator. Substitute it into the entire original conjunction, not merely the comparison that produced it.
+
+Ordinary comparisons and congruences are handled by clearing denominators.
+
+A substituted negative range condition
+
+    L/d ∉ Range₊(F_j)
+
+becomes
+
+    L ∉ Range₊(dF_j),
+
+under the integrality guard. Positive scaling preserves both the recurrence hypothesis and the characterization of its nonnegative range.
+
+The result is a finite Boolean combination of the same kinds of tests in one fewer ordinary variable.
+
+Iterating eliminates all ordinary existential variables.
+
+The candidate list may be enormous as a function of the fixed formula and recurrence presentations. Its size is independent of the numerical input. This is precisely what is required for polynomial data complexity.
+
+4.4. What remains after elimination
+
+There are now finitely many restricted coordinates with independently chosen indices, ordinary affine sign and congruence tests, and negative tests against fixed recurrence ranges.
+
+After scaling by a common denominator, every argument relevant to a negative test has the form
+
+    D L = G + λ,
+
+where, for a proposed high subset I,
+
+    G = Σ_{j∈I} a_j R_j(n_j),
+
+and λ consists of the numerical input contributions, the low R-terms and all bounded contributions.
+
+The unary bounded-contribution outcomes of the high indices will be included in the joint table key, just as in the manuscript.
+
+We must decide whether
+
+    G + λ = R_h(m) + e_h(m)
+
+for some m, subject to the nonnegativity of L.
+
+This is different from a sign or residue question. It requires an additional finite match field in the table.
+
+4.5. The match field
+
+For each negative range test against F_h define
+
+    Match_h(G) = {e_h(m) : R_h(m) = G}.
+
+This is always a subset of a fixed finite set.
+
+Include this entire subset in the joint high-pattern key.
+
+The field is computable from a concrete high tuple, with suitable fixed constants.
+
+If G ≠ 0, the singleton exponential lower bound on nonzero R_h(m), together with the upper bound on G, gives a fixed linear bound
+
+    m ≤ C'(1+max_{j∈I} n_j)
+
+for any matching m, after increasing C' to absorb the finitely many exceptional indices. Thus a finite search computes the field.
+
+For G = 0, the set
+
+    {e_h(m) : R_h(m)=0}
+
+is fixed finite information. It may be stored separately. No effective assertion about where all zero terms occur is required.
+
+Consequently the extended pattern map is a computable finite-valued function of the high tuple once these fixed data have been chosen.
+
+As before, store the supremum of the minimum high index for each joint key, using -1 and infinity as appropriate.
+
+4.6. Why the match field suffices
+
+Choose a cut scale v and a sufficiently large fixed scale ratio E. Low indices are at most v and high indices exceed Ev.
+
+Choose the initial scale v₀ proportional to one plus the binary input length, with a sufficiently large constant.
+
+Uniformly over low assignments and the finitely many bounded-contribution choices,
+
+    |λ| ≤ 2^(C₁v)
+
+for some fixed C₁.
+
+Choose an intermediate constant K so large that
+
+    αK > C₁+1.
+
+Then choose E > K sufficiently large that
+
+    αE > C(K+1)+C₁+2,
+
+enlarging the constants if required.
+
+Consider first G ≠ 0.
+
+By high separation,
+
+    |G| ≥ 2^(αEv).
+
+For all m ≤ Kv, the elementary upper bound on R_h(m)+e_h(m), together with the bound on λ, makes
+
+    G+λ = R_h(m)+e_h(m)
+
+impossible.
+
+For m > Kv, apply the exponential cancellation property to the enlarged form
+
+    G-R_h(m).
+
+Every participating index is greater than Kv. Hence this difference is either zero or has magnitude at least 2^(αKv).
+
+The nonzero alternative is too large to equal e_h(m)-λ.
+
+Therefore a match exists exactly when
+
+    λ ∈ Match_h(G).
+
+Now consider G = 0.
+
+Search directly through m ≤ Kv. For m > Kv, again the singleton exponential lower bound makes equality impossible unless R_h(m)=0.
+
+The remaining possibilities are accounted for by the fixed set Match_h(0).
+
+Thus membership for G = 0 holds exactly when either the finite search succeeds or
+
+    λ ∈ Match_h(0).
+
+A negative literal is evaluated by complementing this answer. If its original argument L is negative, nonnegative-range membership is automatically false. Its sign is already available from an additional sign row.
+
+All conditions are evaluated on the same joint key and the same low assignment.
+
+4.7. Polynomial data complexity
+
+With k restricted coordinates, take k+1 bands between successive scales
+
+    v₀, Ev₀, E²v₀, ..., E^(k+1)v₀.
+
+At least one band is empty for every tuple of k indices.
+
+For each cut enumerate:
+
+- The low/high subset.
+- The low indices.
+- The extended joint high patterns whose stored threshold exceeds the end of the band.
+
+All relevant low and intermediate index bounds are O(1+L), where L is the binary input length and the hidden constant depends only on the fixed query.
+
+There are O((1+L)^k) low tuples per cut. The additional negative-membership searches have O(1+L) indices and use fixed recurrences with O(1+L)-bit terms.
+
+Every accepted joint pattern has actual simultaneous high witnesses. Conversely the empty band of any successful tuple produces an accepted case.
+
+This establishes polynomial time.
+
+4.8. Uniform compilation
+
+The constants in the separation inequalities need not be computable without an oracle.
+
+For each finite collection of scaled forms, failure of a proposed rational exponential lower bound beyond a proposed threshold is computably enumerable. One can avoid questions about real-number comparisons by expressing the candidate lower bounds using integer powers of two and rational exponents with integer rounding.
+
+Search with 0′ for valid constants, whose existence follows from the cancellation lemma.
+
+The avoidance cutoffs in Section 4.2 can likewise be selected with 0′ by searching for violating pairs. The finite zero-match sets are recoverable with 0′ by asking, for each possible bounded contribution, whether a zero R-term with that contribution exists.
+
+After these finite constants have been obtained, all extended joint pattern maps are ordinary computable functions.
+
+For a joint key σ, unbounded realization is the statement
+
+    ∀T ∃ tuple n,
+      min n > T and Pattern(n) = σ.
+
+This is Π₂. A 0″ oracle decides it.
+
+For a bounded key, a 0′ oracle can test whether any realization exceeds a proposed threshold and thereby recover the exact finite maximum or establish emptiness.
+
+These data are finite and can be inserted into an ordinary polynomial-time program of the form just proved correct.
+
+This is a compiler construction, not a truth-table reduction. Its oracle calls may be adaptive. ∎
+
+5. Stress tests for Theorem 2
+
+The main vulnerability of a proposed negative-membership extension is the possibility that negative literals silently introduce another unbounded index quantifier. The match field avoids that problem, but several details are essential.
+
+First, one cannot simply use sparsity of the ranges below a global numerical bound. The arguments being tested may be near very large restricted values. The proof needs the pair-difference estimate, which is invariant under such translations up to the finite bounded contributions.
+
+Second, the high match cannot be stored as a Boolean flag saying that G is some recurrence value. It must remember which bounded contributions occur at matching indices.
+
+For example, suppose an illustrative decomposition has
+
+    R(m) = 2^m,
+    e(m) = (-1)^m.
+
+At G = 2^j, whether G+1 is a sequence value depends on the parity of j. A bare match flag would lose this information.
+
+Third, the G = 0 case cannot be treated by the high domination argument. A recurrence may have a bounded component on an infinite subsequence. The separate zero-match set is necessary.
+
+Fourth, the support of the enlarged cancellation estimates must include the additional term -R_h(m). The original sign-row estimate alone is insufficient. This enlargement is legitimate precisely because the exponential-sum lemma allows a fixed finite list of arbitrary terms and independently chosen indices.
+
+Fifth, the bounded avoidance argument applies before the remaining restricted indices are existentially projected, while their concrete values are regarded as parameters. It does not justify moving a least-witness argument unchanged through arbitrary alternating index quantifiers.
+
+These are useful distinctions for a formal proof.
+
+6. Exact specification for CandidateEnumeration.lean
+
+The remaining compiler work has an independent, comparatively local mathematical solution.
+
+Write
+
+    S(B,x,z,xs) := ageMixedSat B x z xs,
+    Q(z) := agePeriod (z+1).
+
+Define the following syntax constructors.
+
+The false code is
+
+    F := ageCodeAnd 0 (ageCodeNeg 0).
+
+Define
+
+    ManyEx(0,c) = c,
+    ManyEx(n+1,c) = ageCodeEx (ManyEx(n,c)).
+
+Define a bounded disjunction by
+
+    Any(0,f) = F,
+    Any(n+1,f) = ageCodeOr (Any(n,f)) (f(n)).
+
+Both constructors have direct computability proofs by primitive recursion using the computable syntax constructors of Astra0023.
+
+The parameterized computability statement for Any should be expressed as follows:
+
+    Given Computable b and Computable₂ f,
+    x ↦ Any(b(x), i ↦ f(x,i))
+    is computable.
+
+This prevents having to package arbitrary functions as coded data.
+
+The two semantic lemmas are
+
+    S(B,x,ManyEx(n,c),xs)
+    ↔ ∃ us : List ℕ,
+        us.length = n ∧ S(B,x,c,us ++ xs),
+
+and
+
+    S(B,x,Any(n,f),xs)
+    ↔ ∃ i < n, S(B,x,f(i),xs).
+
+The first proof uses induction on n. In the successor case the new outer witness k produces a stack
+
+    us ++ (k :: xs) = (us ++ [k]) ++ xs.
+
+For the reverse direction decompose a nonempty list by its last element. This is the natural orientation for the displayed definition of ManyEx.
+
+Alternatively, first prove that iterating the same unary syntax constructor commutes with one additional application. That permits a head-first list decomposition instead.
+
+Now define
+
+    Candidate(z,n,d,N)
+      := ManyEx(n,ageGuarded n d N z).
+
+For d > 0 the exact semantic theorem is
+
+    S(B,x,Candidate(z,n,d,N),xs)
+
+    ↔ ∃ us : List ℕ, ∃ y : ℕ,
+         us.length = n ∧
+         ageMixedEval B N x (us ++ xs) = (d : ℤ) * y ∧
+         S(B,Nat.pair y x,z,xs).
+
+This is an immediate composition of the ManyEx semantic lemma and ageMixedSat_guarded after rewriting n by the prefix length.
+
+Notice the stack in the last conjunct: it is xs, not us ++ xs. That restoration is the purpose of ageSkipCode.
+
+6.1. The two orientations
+
+For each i ≤ z write
+
+    p_i = (ageReadTest i).2,
+    s_i = ageAffineHead p_i.1,
+    b_i = ageMixedTail p_i.
+
+Put
+
+    d₊ = s_i.1 - s_i.2,
+    d₋ = s_i.2 - s_i.1,
+
+using natural subtraction.
+
+For the positive orientation the numerator is
+
+    N₊(r,i) = ageNumerator r (0,1) b_i.
+
+For the negative orientation it is
+
+    N₋(r,i) = ageNumerator r (1,0) b_i.
+
+By ageMixedEval_numerator these evaluate respectively to
+
+    r - eval(b_i),
+    r + eval(b_i).
+
+That is exactly the pair of expressions supplied by ageCrosses_residual.
+
+One can avoid computable branching on denominator positivity entirely.
+
+Define
+
+    D₊ = 1 + (d₊ - 1),
+    D₋ = 1 + (d₋ - 1).
+
+These are always positive. Whenever d₊ or d₋ is positive, its corresponding D equals it.
+
+Use D rather than d in the candidate constructor and residual bounds.
+
+When the original slope vanishes or the wrong orientation is used, this adds extraneous candidates only. Every candidate must satisfy the guarded recheck of the original formula. Consequently these extra candidates cannot create false positives.
+
+This small normalization removes several conditional code constructors and their associated computability proofs.
+
+6.2. The elimination code
+
+Define the small-value branch as the bounded disjunction over y < Q(z) of
+
+    Candidate(z,0,1,ageMixedNat y).
+
+Define the boundary branch as the bounded disjunction over
+
+    i < z+1,
+    n < z+1,
+    orientation ∈ {+,−},
+    r < D_orientation Q(z)+1
+
+of
+
+    Candidate(z,n,D_orientation,N_orientation(r,i)).
+
+Finally set
+
+    Elim(z) = ageCodeOr Small(z) Boundary(z).
+
+The extra 1 in the residual enumeration is required.
+
+For example, take a = -1, b = 0, y = q > 0. The comparison
+
+    -y ≥ 0
+
+is false, while
+
+    -(y-q) ≥ 0
+
+is true. The negative residual is exactly q, not less than q.
+
+A construction enumerating only r < dq therefore misses an actual crossing witness.
+
+6.3. Correctness theorem
+
+The target theorem is
+
+    S(B,x,Elim(z),xs)
+      ↔ ∃ y : ℕ, S(B,Nat.pair y x,z,xs).
+
+No assumption about the contents of xs is necessary.
+
+Proof.
+
+For the forward direction, bounded-disjunction semantics yields a successful candidate.
+
+The candidate semantic theorem supplies a natural y satisfying the original formula on xs. Neither the residual bounds nor the selected sign orientation are needed for this implication.
+
+For the reverse direction, choose the least natural y satisfying the original formula.
+
+If y < Q(z), the small-value branch contains the candidate with numerator y, denominator 1 and empty prefix. Its guard holds, so this branch succeeds.
+
+Otherwise Q(z) ≤ y. By agePeriod_pos,
+
+    y-Q(z) < y.
+
+Minimality gives failure at y-Q(z). Thus the truth values at y and y-Q(z) differ.
+
+Apply ageMixed_boundary. It supplies
+
+    i ≤ z,
+    us.length ≤ z,
+
+and a crossing for the signed coefficient pair s_i and the evaluated tail b_i on us ++ xs.
+
+Apply ageCrosses_residual.
+
+In the positive orientation it supplies d₊ > 0 and a residual r ≤ d₊ Q(z) such that
+
+    r - eval(b_i) = d₊ y.
+
+Since D₊ = d₊, the corresponding enumerated candidate with n = us.length has a valid integral numerator and succeeds.
+
+The negative orientation supplies d₋ > 0 and
+
+    r + eval(b_i) = d₋ y,
+
+with r ≤ d₋ Q(z). The analogous enumerated candidate succeeds.
+
+All bounds are among the enumerated ones. Hence Elim(z) holds. ∎
+
+6.4. Lean-facing decomposition
+
+Suggested declaration order:
+
+    ageManyEx
+    ageManyEx_computable
+    ageIndexSat_manyEx
+
+    ageAny
+    ageAny_computable
+    ageIndexSat_any
+
+    ageCandidate
+    ageCandidate_computable
+    ageMixedSat_candidate
+
+    agePositiveDen
+    agePositiveDen_pos
+    agePositiveDen_eq
+
+    ageOrientation
+    ageOrientation_computable
+    ageMixedSat_orientation
+
+    ageSmall
+    ageBoundaryCandidates
+    ageElim
+    ageElim_computable
+    ageElim_correct
+
+Prove the ManyEx and Any semantic lemmas first for the abstract ageIndexSat atom evaluator. Specialize them to ageMixedAtom only afterwards.
+
+For the orientation constructor, pass the coefficient extractor and the fixed signed numerator multiplier as parameters. The two orientations then share a single computability proof.
+
+The following mistakes are worth explicitly excluding from the specification:
+
+- Replacing Q(z) by agePeriod z, which omits the possible decoded atom at i = z.
+- Enumerating prefix lengths n < z instead of n ≤ z.
+- Enumerating residuals r < dQ instead of r ≤ dQ.
+- Binding z fresh indices in every branch without modifying the numerator's index references.
+- Applying substitution before obtaining the capture-avoiding skip transformation.
+- Using the freshly bound prefix when checking the original formula.
+
+The completed elimination theorem should require no additional oracle and no semantic choice of candidate in the construction itself. Least-witness selection is used in its mathematical correctness proof only.
+
+7. Consequences for the remaining project
+
+The supplied Astra0001–Astra0020 catalog already describes the difficult reader-side nonadaptive machinery. If its stated interfaces hold, the missing arithmetic bridge is now substantially narrower than the original word-automata proof.
+
+The remaining route is:
+
+    coded arithmetic satisfaction
+    → mixed affine syntax
+    → ordinary-variable elimination by Elim
+    → pure mixed-index syntax
+    → uniform ordered-reader construction
+    → recurrent event table
+    → TTInf.
+
+The final implication is materially stronger than the compiler theorem in TarskiUpper. A search for an arbitrary good ordinary satisfaction table has no evident computable bound on its adaptive oracle queries. The event-table construction is needed to supply that bound.
+
+Theorem 1 gives a separate solver-development target whose correctness can be tested without waiting for this compilation bridge. In particular, compare the original and improved exact tables on the following families:
+
+    B = 2, a = -2^t, b = 2^(t+1)+1, c = 1;
+
+    A = 0, H ≠ 0, c ≠ 0;
+
+    A = H = 0, c ≠ 0;
+
+    q = 3^t with a single active restricted column;
+
+    repeated roots H₁/c₁ = H₂/c₂;
+
+    nonintegral roots having denominators with primes not dividing B.
+
+Agreement on finite examples would not verify the infinity flags. Those require the period and interval argument in the proof.
+
+8. Novelty and evidential limits
+
+The supplied manuscript already proves effective three-column compilation and explicitly makes no polynomial preprocessing claim. Theorem 1 strengthens that assertion in the exclusively restricted model. The closest supplied research note suggests using the small-bracket region, but does not establish the exact threshold maxima, the simultaneous residue handling, or polynomial complexity for the resulting table. Those are the additional steps proved here.
+
+The explicit-table obstruction with modulus 3^t is separate from the supplied preprocessing discussion. It explains why the polynomial theorem should be stated in terms of numerical modulus size unless a different representation is developed.
+
+The supplied general recurrence theorem states the fixed existential polynomial-time result only for positive occurrences. Theorem 2 removes that restriction by combining bounded avoidance with finite high-match fields. I do not see this argument in the supplied material. It may overlap broader results concerning sparse expansions of Presburger arithmetic, but none of the supplied citations explicitly establishes this particular combination of recurrence cancellation, negative membership and polynomial data complexity.
+
+The use of the exponential cancellation lemma remains conditional on the number-theoretic input as stated in the manuscript. The supplied comparison with the 2022 multi-recurrence growth result is relevant to the originality of that estimate, not by itself to the negative-predicate algorithm.
+
+I have not independently checked the external publications, the pinned repository, the Python implementation, or a Lean compilation. The mathematical claims above concern the displayed definitions and proofs, not a verification of those artifacts.
+
+The most immediate release-worthy improvement is Theorem 1: it identifies an explicit exponential obstruction in the prescribed scan and replaces it with a polynomial exact-table algorithm. The more substantial extension of the general theory is Theorem 2. Neither depends on resolving the four-column problem.
