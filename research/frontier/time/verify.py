@@ -138,9 +138,34 @@ def repeated():
     print('Repeated roots,', anchors, 'anchor intervals and', choices, 'candidate exponents.')
 
 
+def existential():
+    # Exhaust the small range of the proposed quantifier-free state graph.
+    comparisons = 0
+    bounds = 0
+    for B in range(2, 10):
+        U = {m*B**m for m in range(14)}
+        for m in range(1, 7):
+            A = m*B**m
+            possible = {x//B-A for x in U if B*A < x <= 2*B*A and x % B == 0}
+            check(possible == {B**m}, 'positive graph recovery')
+            comparisons += 1
+        for a in range(3, 10):
+            q = B**a
+            cutoff = 3*q
+            check(2*a*a < cutoff, 'true offset outside existential guard')
+            # The congruence permits b=a*(2a+j*(q-1)). Check the two
+            # nearest other representatives and the exact positive one.
+            for j in range(-1, 2):
+                b = a*(2*a+j*(q-1))
+                check((0 < b < cutoff) == (j == 0), 'spurious exponent')
+                bounds += 1
+    print('Existential tests,', comparisons, 'graph tests and', bounds, 'guard checks.')
+
+
 if __name__ == '__main__':
     orbit()
     clipped_words()
     pooled()
     repeated()
+    existential()
     print('Finite controls passed. No infinite theorem was checked.')
