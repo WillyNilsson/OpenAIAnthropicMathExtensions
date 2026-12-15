@@ -1,6 +1,10 @@
 # Every fixed query is computable, but the theory needs two jumps
 
-[Fourth edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v4) · [PDF](v4/fixed-query-v4.pdf) · [LaTeX](v4/fixed-query-v4.tex) · [six requests addressed](v4/RESPONSE.md) · [decision](v4/decision.json) · [edition-specific proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d11085e97984296c8e6ecaf252e0ffaeb1cbd927/frontier/fixed-v4)
+[Fifth edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v5) · [PDF](v5/fixed-query-v5.pdf) · [LaTeX](v5/fixed-query-v5.tex) · [review response](v5/RESPONSE.md) · [selected types and transcript](v5/Evidence.md) · [complete review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/000a4c66ee078ba4b43a861b06d6ca786c7974d6) · [decision](v5/decision.json)
+
+The fifth edition makes the matrix an explicit compiler input in Proposition 8.3, separates the transformed rows from the original coefficients and adds the written circuit allocation lemma after Theorem 6.1. The preceding PDF incorrectly said third edition on its date line. The publication record distinguishes those versions. The proof inputs and formal scope are unchanged from version 4.
+
+[Fourth edition](https://certxiv.org/abs/certxiv:2612.00110v4) · [PDF](v4/fixed-query-v4.pdf) · [LaTeX](v4/fixed-query-v4.tex) · [six requests addressed](v4/RESPONSE.md) · [decision](v4/decision.json) · [edition-specific proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d11085e97984296c8e6ecaf252e0ffaeb1cbd927/frontier/fixed-v4)
 
 The fourth edition adds Corollary 6.2, the table projection and a primary-source appendix. Read [Numerical.lean](lean/FixedQuery/Numerical.lean) for the combined theorem under the missing arithmetic realization. The stage program and its exhaustive trace, the actual numerical record tests and the real infimum–supremum equality are now proved from explicit premises. The [coverage map](lean/README.md) specifies each premise. certXiv ran the [finite tests](v4/verify.py) under TCB-2. The Lean project has a separate local audit.
 
