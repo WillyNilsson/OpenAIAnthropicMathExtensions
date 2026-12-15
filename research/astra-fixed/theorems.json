@@ -7443,5 +7443,95 @@
     "module": "Extensions.Astra0110",
     "name": "FixedQuery.Astra.line_row_injective",
     "statement": "∀ {n : ℕ} {x y : FixedQuery.Raw.Vec n}, List.ofFn x = List.ofFn y → x = y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0111",
+    "name": "FixedQuery.Astra.lineProgramDomain_infinite",
+    "statement": "∀ (z : ℕ),\n  FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z) ↔\n    (FixedQuery.Astra.lineProgramDomain z).Infinite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0111",
+    "name": "FixedQuery.Astra.line_domain_template",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∃ r d T label,\n      ∀ (z b : ℕ),\n        label '' T.fiber B z b = FixedQuery.Astra.lineProgramDomain z ∧\n          Set.InjOn label (T.fiber B z b) ∧\n            ((T.fiber B z b).Finite ↔ (FixedQuery.Astra.lineProgramDomain z).Finite) ∧\n              (T.answer B z b ↔ (FixedQuery.Astra.lineProgramDomain z).Nonempty)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0111",
+    "name": "FixedQuery.Astra.line_labeled_template",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P : ℕ → ℕ → Prop),\n      (REPred fun v => P (v 0) (v 1)) →\n        ∃ r d T label,\n          ∀ (z b : ℕ), label '' T.fiber B z b = {i | P z i} ∧ Set.InjOn label (T.fiber B z b)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0112",
+    "name": "FixedQuery.Astra.AffineBoxData.tall_expand",
+    "statement": "∀ {R J : Type} {n : ℕ} (D : FixedQuery.Astra.AffineBoxData R J n) (B z b : ℕ)\n  (y : FixedQuery.Raw.Vec (n + 1)),\n  y ∈ D.tall.fiber B z b ↔\n    ∃ x ∈ D.fiber B z 0, b ≤ ∑ j, x j ∧ FixedQuery.Astra.lineCons (∑ j, x j - b) x = y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0112",
+    "name": "FixedQuery.Astra.AffineBoxData.tall_finite",
+    "statement": "∀ {R J : Type} {n : ℕ} (D : FixedQuery.Astra.AffineBoxData R J n) (B z : ℕ),\n  (∀ (b : ℕ), (D.tall.fiber B z b).Finite) ↔ (D.fiber B z 0).Finite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0112",
+    "name": "FixedQuery.Astra.AffineBoxData.tall_mem",
+    "statement": "∀ {R J : Type} {n : ℕ} (D : FixedQuery.Astra.AffineBoxData R J n) (B z b t : ℕ)\n  (x : FixedQuery.Raw.Vec n),\n  FixedQuery.Astra.lineCons t x ∈ D.tall.fiber B z b ↔ x ∈ D.fiber B z 0 ∧ ∑ j, x j = b + t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0112",
+    "name": "FixedQuery.Astra.AffineBoxData.tall_unbounded",
+    "statement": "∀ {R J : Type} {n : ℕ} (D : FixedQuery.Astra.AffineBoxData R J n) (B z : ℕ),\n  (∀ (b : ℕ), (D.tall.fiber B z b).Nonempty) ↔ (D.fiber B z 0).Infinite"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0112",
+    "name": "FixedQuery.Astra.line_domain_tall",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∃ r d T,\n      ∀ (z : ℕ),\n        ((∀ (b : ℕ), ((FixedQuery.Astra.boxOfTemplate T).tall.fiber B z b).Finite) ↔\n            ¬FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z)) ∧\n          ((∀ (b : ℕ), ((FixedQuery.Astra.boxOfTemplate T).tall.fiber B z b).Nonempty) ↔\n            FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0112",
+    "name": "FixedQuery.Astra.line_rejection_test",
+    "statement": "∀ (Q : ℕ → Prop) (c : Nat.Partrec.Code),\n  ((¬∀ (b : ℕ), Q b) → FixedQuery.Compiler.Decides c Q) →\n    ((∀ (b : ℕ), Q b) ↔\n      (∃ b k, 0 ∈ Nat.Partrec.Code.evaln k c b) → ∃ b k, 0 ∈ Nat.Partrec.Code.evaln k c b ∧ Q b)"
   }
 ]

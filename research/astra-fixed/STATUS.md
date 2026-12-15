@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:59:40Z
+Work in progress · 2026-12-15T22:05:33Z
 
-110 new Lean modules compiled with warnings treated as errors. The axiom audit found 774 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+112 new Lean modules compiled with warnings treated as errors. The axiom audit found 783 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 79. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 83. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -120,6 +120,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0108](Extensions/Astra0108.lean) · Semantic correctness of signed row trees under gap dominance
 - [Astra0109](Extensions/Astra0109.lean) · Computable duplicate-free enumeration of bounded solution vectors
 - [Astra0110](Extensions/Astra0110.lean) · Exact-domain affine listing compiler and its halting degree
+- [Astra0111](Extensions/Astra0111.lean) · Sparse affine templates with prescribed enumerable fibres
+- [Astra0112](Extensions/Astra0112.lean) · Affine slack transformation detecting infinite solution sets
 
 ## Research leads
 
@@ -151,4 +153,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Investigate totalization off promise using a fixed affine family whose fibres encode program domains. Given a total compiler and halting, test termination at target zero and search for solutions exceeding its reported count to recover infinitude. Suggested file Astra0111.
+    Astra0113: construct uniform halting indices for a rejection and for a rejection accompanied by an affine witness, then derive the infinitude lower bound for totalized promise compilers.
