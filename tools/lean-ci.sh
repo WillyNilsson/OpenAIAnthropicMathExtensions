@@ -16,7 +16,8 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 lean --version | tee build/toolchain.txt
 python3 tools/evidence.py --prepare
 git rev-parse HEAD >> build/toolchain.txt
-mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean | sort -u)
+fixed=research/frontier/decision/lean
+mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean "$fixed"/FixedQuery/*.lean | sort -u)
 (("${#roots[@]}" > 0))
 lake exe cache get "${roots[@]}"
 git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
@@ -25,3 +26,20 @@ lake env leanchecker 2>&1 | tee build/default-check.log
 lake env lean -DwarningAsError=true tools/Audit.lean | tee build/audit.log
 lake env leanchecker --fresh -v Extensions 2>&1 | tee build/kernel.log
 echo 'Fresh replay passed' >> build/kernel.log
+
+# Keep the recurrence project and its assumption ledger separate from the
+# Extensions claim count. Share only the pinned external dependency cache.
+cmp lean-toolchain "$fixed/lean-toolchain"
+python3 -I -S -B "$fixed/check.py" --packages "$PWD/.lake/packages" 2>&1 | tee build/fixed-query.log
+cat build/fixed-query.log >> build/compile.log
+(
+  cd "$fixed/../v2"
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B package_drift.py
+  python3 -I -S -B verify.py | diff -u expected.txt -
+)
+(
+  cd "$fixed/../v3"
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B verify.py | diff -u expected.txt -
+)

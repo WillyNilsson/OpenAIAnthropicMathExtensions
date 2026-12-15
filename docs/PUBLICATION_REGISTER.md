@@ -185,3 +185,12 @@ The incoming ledger records this first edition at **2026-12-15T04:18:13Z**, with
 | Edition | Title | Source and verification scope |
 | --- | --- | --- |
 | [certxiv:2612.00110@v1](https://certxiv.org/abs/certxiv:2612.00110v1) | Every fixed query is computable, but the theory needs two jumps | [729315dd9db1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/729315dd9db1817355f30c0fe9f8f357e6c47d6b); recorded TCB-2 finite Python controls only, without human peer review or a formal proof of the written theorems. |
+
+### Fixed queries, second and third editions
+
+| Edition | Pinned materials | Journal verification |
+| --- | --- | --- |
+| [certxiv:2612.00110@v2](https://certxiv.org/abs/certxiv:2612.00110v2) | [Two-sided uniqueness and presentation-specific size bounds](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d1d3bf71ab7014a89e671a5949ff8b7c71b03f65/frontier/fixed-v2) · [decision](../research/frontier/decision/v2/decision.json) | TCB-2 finite Python checks, job-d0cfdcdf2764 |
+| [certxiv:2612.00110@v3](https://certxiv.org/abs/certxiv:2612.00110v3) | [Sharp error bound, referee response and full Lean source archive](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/dbf4312c905e79bab8789058fae28c33b407c665/frontier/fixed-v3) · [decision](../research/frontier/decision/v3/decision.json) | TCB-2 finite Python checks, job-487a1f185778 |
+
+The [separate software record](https://certxiv.org/lean/lean-e515174352561983dcbcc0aav1) archives Theorem 1.3. Its external Lean check is unavailable. The [local project](../research/frontier/decision/lean/README.md) records a fresh check of 27 modules. The main theorem remains a written proof with checked components. The articles retain their earlier versions.

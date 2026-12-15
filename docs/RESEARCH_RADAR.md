@@ -27,6 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Fixed queries, unique first witnesses and a sharp error bound](#brief-2026-12-15-fixed-query-lean) | written-proof | Can one keep revising a decision procedure until its errors disappear, and which of the fixed-query proofs can be checked in Lean? |
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [Every fixed query is computable, but the theory needs two jumps](#brief-2026-12-15-recurrence-decision) | written-proof | What happens if we vary a numerical target instead of a coefficient, or allow alternating quantifiers? |
 | [Canonical integration of four independently approved proof packets](#brief-2026-12-15-pr28-pr29-integration) | machine-verified | Can the exact approved repetition, Bell converse and scoped four-laboratory packets be combined without changing mathematical sources or scientific ownership? |
@@ -95,6 +96,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-fixed-query-lean"></a>
+
+## Fixed queries, unique first witnesses and a sharp error bound
+
+**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T05:20:59Z
+
+Can one keep revising a decision procedure until its errors disappear, and which of the fixed-query proofs can be checked in Lean?
+
+With only the coefficient and stage available, even unlimited computable revisions of a solver have worst-case limiting upper error at least one half on growing prefixes of the initial-segment subfamily. Accepting just even inputs attains one half. Both answers have unique leading records for every coefficient in the specified construction. Theorem 1.3 now has a complete Lean proof, including general polynomial drift, exceptional initial values and the actual positive existential syntax. The main second-jump classification remains a written result with partial formalization.
+
+**Reusable:** Order candidates by twice their anchor plus the tag and reserve a canonical value for a missing record. Check absence and same-tag predecessors as well as earlier opposite tags. Use finite evidence of a majority of rejections to control a self-referential enumerable domain. The argument allows divergent proposed programs.
+
+**Needs / next question:** Prove the full arithmetic system compiler, including the single-fold source, uniqueness of all raw variables and effective specialization. Discharge the arithmetic and automaton inputs to the projection. Build the actual timed self-input trace and formalize the number-theoretic input.
+
+**Limits:** The formal error bound takes marked representation and specialization as hypotheses. No labels are supplied. Unique leading tuples and witness growth concern the specified presentation. The journal sandbox verifies finite Python checks.
+
+**Evidence:** Lean 4.33.1 with pinned Mathlib, 27 modules, 411 public theorem entries including lemmas, audit and fresh kernel replay. Two new TCB-2 editions. Human expert review and priority remain open.
+
+**Build scope:** Isolated FixedQuery project, separate from Extensions counts. The main Lean workflow checks both. Edition scripts and transcripts remain independently reproducible.
+
+**Observed branch:** `formalize/2026-12-15-fixed-query-lean` · **Source:** `4b67a1b1ac59ea84af35e46a425266f8ef0dd60c`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/4b67a1b1ac59ea84af35e46a425266f8ef0dd60c/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/4b67a1b1ac59ea84af35e46a425266f8ef0dd60c/research/frontier/decision/lean) · [Source 3](https://certxiv.org/abs/certxiv:2612.00110v3) · [Source 4](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/dbf4312c905e79bab8789058fae28c33b407c665/frontier/fixed-v3) · [Source 5](https://certxiv.org/abs/certxiv:2612.00110v2) · [Source 6](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d1d3bf71ab7014a89e671a5949ff8b7c71b03f65/frontier/fixed-v2) · [Source 7](https://certxiv.org/lean/lean-e515174352561983dcbcc0aav1) · [Source 8](https://www.numdam.org/item/CM_1984__53_2_225_0/) · [Source 9](https://doi.org/10.1070/IM1984v022n03ABEH001456) · [Source 10](https://www.mathnet.ru/eng/znsl3816) · [Source 11](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72) · [Source 12](https://arxiv.org/pdf/2609.20415#page=9) · [Editable summary](../research/briefs/2026-12-15-fixed-query-lean.json)
+
+**Connection (proved-reuse) to [2026-12-15-recurrence-decision](#brief-2026-12-15-recurrence-decision):** The same-tag guard preserves the original response and selects the earliest full tuple under unique event enumeration. The new lower bound uses the positive-event specialization of the original marked systems as an explicit premise.
 
 <a id="brief-2026-12-14-publication-followthrough"></a>
 

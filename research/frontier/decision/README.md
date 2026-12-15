@@ -1,8 +1,16 @@
 # Every fixed query is computable, but the theory needs two jumps
 
-[Read the paper on certXiv](https://certxiv.org/abs/certxiv:2612.00110v1) · [PDF](fixed.pdf) · [LaTeX](fixed.tex) · [publication decision](decision.json) · [admission and audit](ADMISSION.md)
+[Third edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v3) · [PDF](v3/fixed-query-v3.pdf) · [LaTeX](v3/fixed-query-v3.tex) · [six referee requests](v3/RESPONSE.md) · [publication decision](v3/decision.json) · [archived proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/dbf4312c905e79bab8789058fae28c33b407c665/frontier/fixed-v3) · [scope of the Lean proofs](lean/README.md)
 
-Willy Nilsson directed the research. ChatGPT and Codex developed the proofs, software and manuscript. These are proposed written results. The journal replayed the finite checks at [729315dd9d](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/729315dd9db1817355f30c0fe9f8f357e6c47d6b/frontier/decision). No independent human review, priority determination or proof-assistant verification of the full arguments is claimed.
+[First edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v1) · [PDF](fixed.pdf) · [LaTeX](fixed.tex) · [publication decision](decision.json) · [admission and audit](ADMISSION.md)
+
+[Second edition](https://certxiv.org/abs/certxiv:2612.00110v2) · [PDF](v2/fixed-query-v2.pdf) · [source](v2/fixed-query-v2.tex) · [answers to the referee](v2/RESPONSE.md) · [Lean coverage and replay](lean/README.md)
+
+**Version 2 and later work.** Both answers can be given unique leading records for every parameter, including ties and the empty system. A second record forces a large coordinate in the designated presentations. The revised article also proves the direct cutoff algorithm. Its [finite journal replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d1d3bf71ab7014a89e671a5949ff8b7c71b03f65) passed as TCB-2. The [theorem-specific deposit](https://certxiv.org/lean/lean-e515174352561983dcbcc0aav1) archives the proof of Theorem 1.3. Lean checked it locally under the project's locked dependencies. The journal's Lean profile does not cover this build.
+
+[Theorem 8.4](minimax.md) in the third edition permits a compiler to propose new solvers forever. In the initial-segment family a worst-case error rate of one half is optimal on growing test prefixes, even when a nonterminating computation gets credit on a positive input. Its formal application takes the arithmetic representation as a hypothesis. The journal replayed all ten finite checks at commit dbf4312c90. The Lean proof of Theorem 1.3 and conditional integer bounds for Theorem 8.4 have a [separate registry](lean/theorems.json).
+
+Willy Nilsson directed the research. ChatGPT and Codex developed the proofs, software and manuscript. These are proposed written results. For the first edition the journal replayed the finite checks at [729315dd9d](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/729315dd9db1817355f30c0fe9f8f357e6c47d6b/frontier/decision). No independent human review, priority determination or proof-assistant verification of the full arguments is claimed.
 
 ## What changes when you add the index?
 
@@ -47,6 +55,8 @@ Use Python 3.10 or later in this directory.
 
 ```sh
 set -eu
+(cd v2 && sha256sum --check SHA256SUMS && python3 -I -S -B verify.py | diff -u expected.txt -)
+python3 -I -S -B v2/package_drift.py
 sha256sum --check SHA256SUMS
 python3 bundle.py | diff -u verify.py -
 python3 -I -S -B verify.py | diff -u expected.txt -
@@ -57,4 +67,4 @@ python3 -I -S -B -O verify.py | diff -u expected.txt -
 
 ## Handoff
 
-Independent review should start with Lemmas 2.2–2.3 and 3.1, then the uniqueness dependency in Theorem 6.1 and the self-input argument in Section 8. The first formalization target is the square lemma together with the recovery of the index from the perturbed sequence. The unrestricted four-column problem is a separate open direction. No claim in the existing formal corpus changes.
+Independent review should start with Lemmas 2.2–2.3 and 3.1, then the uniqueness dependency in Theorem 6.1 and the self-input argument in Section 8. The square lemma and general polynomial perturbation theorem are now checked. The next formal target is the complete raw-system compiler in Section 6, followed by the effective input to the checked projection. See the [scope ledger](lean/README.md). The unrestricted four-column problem is a separate open direction. No claim in the existing formal corpus changes.
