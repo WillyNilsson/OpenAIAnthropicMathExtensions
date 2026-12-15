@@ -1,0 +1,665 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Two-power loss, exact cancellation, and a seed for recurrent good cuts
+
+Prioritized Lean plan
+
+1. Repair Extensions/Astra0089.lean immediately. The reported failure is a normalization mismatch under the uninterpreted function L, not a counterexample to monotonicity. Replace the first branch of EchoLoss.lift by the explicit order proof below. Keep EchoFormBound and EchoZeroBound separate.
+
+2. In Extensions/Astra0090.lean prove the natural-number determinant lemma below, then specialize it to prime valuations. The proposed bound for EchoZeroBound is C = 2ab + 1. No logarithms, real inequalities or subtraction of natural numbers are needed for this part. Obtain the two valuation rows by unique factorization and multiplicative independence.
+
+3. In Extensions/Astra0091.lean establish a computable dyadic cutoff for echoBudget, using Astra0082 and Astra0089. Export a theorem giving one R for which EchoPowerCut holds at zero and is decidable at every position. Use EchoSums.powerCap from Astra0087 for the finite search.
+
+4. In Extensions/Astra0092.lean combine this seed with EchoLoss.powerCutTransfer from Astra0086 and simultaneous returns with exponent shifts divisible by the residue period. This proves infinitely many good cuts without the proposed density argument. Then use Astra0080 and Astra0081 for recurrent block projection and synchronization.
+
+5. Audit the exported types in Astra0059–0061 against FixedQuery.SentenceTable, SentenceDegree and SentenceComplete. According to the supplied catalogue, the actual TTInf upper direction has already been reached; the next priority is not another reconstruction of existential elimination. The distinction between a concrete oracle numbering and a theorem conditional on a numbering interface remains material.
+
+The principal new observation is that the two-power argument does not need a density theorem for good cuts. The loss bound supplies one good cut, and the existing transfer result supplies arbitrarily late copies of that cut. This removes an entire quantitative counting argument and its associated uniformity obligations.
+
+1. The immediate Astra0089 repair
+
+The diagnostic distinguishes the expressions
+
+    L x.succ       and       L (x + 1).
+
+Although definitionally equal, they have become different arithmetic atoms in the generated omega problem. In particular, the displayed countermodel is not a model of the intended mathematical hypotheses.
+
+Replace the monotonicity branch by:
+
+    · intro x y h
+      have inc : L (x+1) ≤ L (y+1) :=
+        hl.mono (Nat.add_le_add h le_rfl)
+      have bits : echoBits x ≤ echoBits y :=
+        echoBits_mono h
+      unfold echoLift
+      exact max_le_max
+        (Nat.succ_le_succ inc)
+        (Nat.mul_le_mul
+          (Nat.mul_le_mul_left C
+            (Nat.succ_le_succ (Nat.add_le_add inc le_rfl)))
+          (Nat.succ_le_succ bits))
+
+This deliberately uses no arithmetic normalization tactic for the monotonicity proof. It directly follows the expression tree of echoLift.
+
+The dyadic branch is mathematically sound. In its notation, if
+
+    L(2^i) ≤ A(i+1)^k,
+
+then
+
+    L(2^i+1) ≤ L(2^(i+1))
+              ≤ A(i+2)^k
+              ≤ A·2^k·(i+1)^k.
+
+Moreover echoBits(2^i) ≤ i, including i = 0. Consequently, for
+
+    D = A·2^k + 4(H+1) + 1,
+
+the proposed new dyadic majorant is
+
+    (C+1)D(i+1)^(k+1).
+
+It bounds both branches of the maximum, including the case C = 0.
+
+The induction in echoBudget_spec also survives scrutiny. At the successor step, the hypothesis that the new budget is less than m implies both
+
+    L(m+1)+1 < m
+
+and
+
+    C(d+1)(echoBits(m)+1) < m,
+
+where d = L(m+1)+4(H+1). The first inequality supplies the old induction cutoff; the second excludes exact cancellation once EchoZeroBound is available. The use of s+k in the conclusion correctly pays one bin of uncertainty for every peeling step.
+
+These observations establish the mathematics of the proposed repair, not a claim that the replacement has been compiled.
+
+2. Exact cancellation has an elementary uniform bound
+
+Theorem 1. Let a,b ≥ 2 be multiplicatively independent integers. For all natural d,m, if
+
+    u = x a^i,     v = y b^j,
+    |x|, |y| ≤ a^d,
+    a^m ≤ max(|u|,|v|) < a^(m+1),
+    u+v = 0,
+
+then
+
+    m ≤ (2ab+1)(d+1).
+
+In particular EchoZeroBound a b (2*a*b+1) holds.
+
+Proof.
+
+The bin hypothesis implies that u and v are not both zero. Exact cancellation therefore implies
+
+    |x|a^i = |y|b^j > 0.
+
+Write ν_p for the exponent of the prime p in a positive integer.
+
+There exist primes p,q such that, after orienting them appropriately,
+
+    ν_p(a)ν_q(b) > ν_q(a)ν_p(b).                 (1)
+
+Indeed, otherwise all two-by-two minors of the valuation vectors of a and b vanish. Choose p dividing a. If p does not divide b, then vanishing of the minors forces every valuation of b to vanish, contrary to b ≥ 2. Thus ν_p(b)>0. For every prime q the vanishing minor then gives
+
+    ν_q(a)ν_p(b) = ν_q(b)ν_p(a).
+
+Unique factorization yields
+
+    a^ν_p(b) = b^ν_p(a),
+
+contradicting multiplicative independence.
+
+Put
+
+    A = ν_p(a),   A' = ν_q(a),
+    B = ν_p(b),   B' = ν_q(b),
+
+and put
+
+    X = ν_p(|x|),   X' = ν_q(|x|),
+    Y = ν_p(|y|),   Y' = ν_q(|y|).
+
+The two valuation equations are
+
+    Ai + X   = Bj + Y,
+    A'i + X' = B'j + Y'.
+
+Multiplying the first by B' and the second by B, and eliminating the common j term, gives an identity entirely in natural numbers:
+
+    AB'i + XB' + Y'B = A'Bi + YB' + X'B.        (2)
+
+By (1),
+
+    A'B + 1 ≤ AB'.
+
+It follows from (2) that
+
+    i ≤ YB' + X'B.                              (3)
+
+For every prime r and every positive integer z ≤ a^d,
+
+    2^ν_r(z) ≤ z ≤ a^d ≤ 2^(ad),
+
+where the final inequality follows from a ≤ 2^a. Hence
+
+    ν_r(z) ≤ ad.
+
+Likewise B,B' ≤ b. Applying these estimates to (3) yields
+
+    i ≤ 2abd.
+
+Finally,
+
+    a^m ≤ |x|a^i ≤ a^(d+i).
+
+Strict growth of the powers of a implies
+
+    m ≤ d+i ≤ (2ab+1)d ≤ (2ab+1)(d+1).
+
+This proves the assertion. ∎
+
+The useful feature is that neither d nor the exponents i,j enter the constant.
+
+The following is the elementary algebraic core suitable for a separate Lean lemma:
+
+    theorem echoDeterminantBound
+        {A A' B B' i j X X' Y Y' : ℕ}
+        (gap : A'*B + 1 ≤ A*B')
+        (hp : A*i + X = B*j + Y)
+        (hq : A'*i + X' = B'*j + Y') :
+        i ≤ Y*B' + X'*B := by
+      have balance :
+          (A*B')*i + X*B' + Y'*B =
+          (A'*B)*i + Y*B' + X'*B := by
+        calc
+          _ = (A*i + X)*B' + Y'*B := by ring
+          _ = (A'*i + X')*B + Y*B' := by
+            rw [hp, hq]
+            ring
+          _ = _ := by ring
+      have g := Nat.mul_le_mul_right i gap
+      rw [Nat.add_mul, Nat.one_mul] at g
+      omega
+
+The valuation specialization should be proved separately so that the determinant argument does not depend on any particular factorization API.
+
+A further simplification is available: there is no need to bound j in this application. The reference bin is defined using a, and the bound on i already bounds m. Proving a symmetric pair of exponent estimates first would add unnecessary formal work.
+
+3. The exact remaining logarithmic-form input
+
+Here is a precise mathematical interface sufficient for EchoFormBound.
+
+For fixed integers a,b ≥ 2, suppose there is a constant C₀ such that, for positive integers x,y and natural i,j, whenever
+
+    Λ = (x/y)a^i b^(-j) - 1 ≠ 0,
+
+one has
+
+    -log |Λ|
+      ≤ C₀ (1+log max(x,y))
+             (1+log max(1,i,j)).                (4)
+
+A standard effective linear-form-in-logarithms estimate of Matveev type for positive rationals is the intended source of (4). One must handle the cases in which a factor is 1 or an exponent vanishes by removing that redundant factor, or use a version of the theorem explicitly allowing those cases.
+
+No multiplicative independence of all three rational arguments x/y, a and b should be imposed. In this application x/y varies, and it can lie in the multiplicative group generated by a and b. The essential hypothesis for (4) is that Λ is nonzero.
+
+Theorem 2. Inequality (4) implies EchoFormBound a b C for an effectively obtainable integer C depending only on a,b and C₀.
+
+Proof.
+
+Take the parameters m,n,d,u,v in EchoFormBound, and write
+
+    u = x a^i,    v = y b^j,
+    |x|, |y| ≤ a^d.
+
+Let S = max(|u|,|v|). If one term vanishes or the terms have the same sign, then
+
+    S ≤ |u+v|,
+
+which is stronger than required.
+
+Otherwise both multipliers are nonzero and the terms have opposite signs.
+
+Apply (4) to the ratio of their positive absolute values, taking either orientation consistently. For example,
+
+    |Λ| = |u+v|/|v|.
+
+The bin bound gives
+
+    a^i ≤ |u| < a^(m+1),
+    b^j ≤ |v| < a^(m+1).
+
+Consequently
+
+    i < m+1,
+    j < (m+1) log(a)/log(b).
+
+Since m ≤ 2^n, there is an effective constant C₁ depending only on a,b such that
+
+    1+log max(1,i,j) ≤ C₁(n+1).
+
+The multiplier bound similarly gives
+
+    1+log max(|x|,|y|) ≤ C₂(d+1).
+
+Thus
+
+    |v| ≤ |u+v| exp(C₀C₁C₂(d+1)(n+1)).
+
+Also
+
+    |u| ≤ |u+v| + |v|.
+
+Increasing the constant to absorb this addition and changing the exponential base to a proves
+
+    S ≤ |u+v| a^(C(d+1)(n+1)).
+
+This is exactly the required conclusion. ∎
+
+Combining Theorems 1 and 2 with Astra0089 gives the following conditional reduction.
+
+For fixed multiplicatively independent a,b, choose
+
+    C ≥ max(Cform, 2ab+1).
+
+For every H,k, set
+
+    L = echoBudget C H (2k).
+
+Then L is monotone, has an effective polynomial majorant on dyadic arguments, and satisfies EchoPairLoss L a b H k s for a sufficiently large s.
+
+Importantly, the only remaining genuinely analytic input is (4). Neither the existence of valuation rows nor exclusion of late exact cancellations needs to be bundled into that input.
+
+4. A single good cut replaces the density argument
+
+This is the most consequential simplification.
+
+Use the definitions in Astra0085–0086. Write
+
+    D = K + 1/(a+1).
+
+A cut t is good with gap parameter R if every nonzero sum u+v admitted by
+
+    EchoHigh a b H k (t+R) u v
+
+has absolute value greater than D a^t.
+
+The rational separator is convenient because it is not an integer after multiplication by a^t. The following argument needs only its size.
+
+Theorem 3. Suppose a,b ≥ 2 are multiplicatively independent, L satisfies EchoLoss, and
+
+    EchoPairLoss L a b H k s
+
+holds. Then there exists R such that:
+
+(i) the cut at zero is good;
+
+(ii) the good-cut predicate is decidable uniformly from effective bounds for L and s;
+
+(iii) there exist arbitrarily large good cuts;
+
+(iv) every finite pattern of good and bad cuts recurs arbitrarily late, under simultaneous exponent shifts which can additionally be required to be multiples of any prescribed positive integer.
+
+Proof of (i).
+
+Choose c with
+
+    a^c > D.
+
+Because L has polynomial growth on dyadic arguments, L(m)=o(m). Choose R ≥ max(1,s) sufficiently large that
+
+    L(m)+c ≤ m                               (5)
+
+for all m ≥ R.
+
+Consider any high pair at cut zero. If u+v ≠ 0 then at least one subtotal is nonzero. The pure-power divisibility lemma EchoSums.lower gives
+
+    S = max(|u|,|v|) ≥ a^R.
+
+Let m be its bin. Then m ≥ R, and the pair-loss estimate gives
+
+    a^m ≤ |u+v|a^L(m).
+
+By (5),
+
+    |u+v| ≥ a^c > D.
+
+Thus the cut at zero is good.
+
+There is no counting argument here.
+
+Proof of (ii).
+
+Increase R, if needed, so that for every m ≥ R,
+
+    2L(m) ≤ m.                               (6)
+
+Suppose t is bad. Choose a witnessing pair u,v and let m be the bin of their maximum absolute subtotal. As before,
+
+    m ≥ t+R.
+
+The witness and pair-loss bound imply
+
+    a^m ≤ |u+v|a^L(m)
+         < a^(t+c+L(m)).
+
+Thus
+
+    m < t+c+L(m).
+
+Using (6) yields
+
+    m < 2(t+c).                              (7)
+
+This bounds the absolute values of both subtotals by, for example,
+
+    a^(2(t+c)+1).
+
+At this point it would be incorrect to conclude directly that their original representations use only bounded powers. A representation can contain arbitrarily large cancelling terms within a single base.
+
+That is exactly the problem solved by EchoSums.powerCap in Astra0087. Each subtotal admits a representation with no more than k terms, the same coefficient bound and high cutoff, and every underlying power at most
+
+    (H+1)^k a^(2(t+c)+1).                    (8)
+
+Hence a bad cut admits a witness in a computably bounded finite search. Enumerate both lists, their coefficients and powers up to (8), and test the defining inequality using integer arithmetic after clearing the denominator a+1.
+
+This proves decidability.
+
+Proof of (iii) and (iv).
+
+Let P be any positive integer. We first establish the required return sequence.
+
+Put
+
+    α = log(a)/log(b).
+
+Multiplicative independence implies that α is irrational.
+
+For every sufficiently large integer Q, Dirichlet approximation supplies integers l,w with
+
+    1 ≤ l ≤ Q,
+    |lα-w| ≤ 1/Q.
+
+Take
+
+    h = Pl,    j = Pw.
+
+Then h and j are divisible by P, and
+
+    |h log(a) - j log(b)| ≤ P log(b)/Q.
+
+Therefore, for sufficiently large Q,
+
+    |b^j/a^h - 1| ≤ 2P log(b)/Q.
+
+For example, choose
+
+    r = floor(Q/(4Pb)).
+
+For all sufficiently large Q this gives
+
+    r |b^j-a^h| ≤ a^h,
+    h ≤ r².
+
+Moreover h tends to infinity along these approximations. Indeed, if h stayed bounded along an infinite subsequence, the irrationality of α would give a positive lower bound on the approximation error along that subsequence.
+
+Fix now any T. Apply EchoLoss.powerCutTransfer with its speed exponent equal to 2. For sufficiently late members of the return sequence,
+
+    h ≥ N,
+    r > a^(T+R)b,
+    h ≤ r²,
+    r |b^j-a^h| ≤ a^h.
+
+Since R ≥ max(1,s), its remaining hypotheses
+
+    s ≤ t+R,    0 < t+R
+
+hold simultaneously for every 0 ≤ t ≤ T.
+
+The conclusion is
+
+    EchoPowerCut a b H k K R t
+      ↔ EchoPowerCut a b H k K R (t+h)
+
+for all t ≤ T.
+
+Taking T = 0 and using (i) proves (iii). Taking arbitrary T proves recurrence of every prefix of the good-cut bit sequence, and therefore of every finite factor. The construction retained the required period divisibility. ∎
+
+This theorem removes the need to establish:
+
+- an upper-density estimate for bad cuts;
+- a bound on the number of offset templates at each displacement;
+- an exponential spacing estimate for repeated bad templates;
+- a summation of density losses over displacements;
+- a comparison of the remaining density with a rotation neighborhood.
+
+Those ingredients might still be useful for quantitative results. They are unnecessary for the qualitative recurrent-word argument once Astra0086 is available.
+
+5. Effective choice of the cutoff, not merely existence
+
+There is an important uniformity distinction in Theorem 3. From an existential statement
+
+    ∃ s, EchoPairLoss L a b H k s
+
+alone, a uniformly computable R does not follow.
+
+The supplied echoBudget_spec gives a way around this: it supplies a specified slot threshold from any cutoff beyond which the budget is strictly less than the identity.
+
+Here is an explicit elementary construction of such cutoffs.
+
+Suppose the supplied dyadic majorant is
+
+    L(2^i) ≤ A(i+1)^k.
+
+Choose an integer p satisfying
+
+    p ≥ 4k+2,
+    2^(p-1) ≥ 2A(p+1)^k + 2c + 2.             (9)
+
+Such a p can be found by ordinary search. To certify that one successful search suffices for every later dyadic interval, observe that for i ≥ p,
+
+    ((i+2)/(i+1))^k ≤ 4/3.
+
+For instance, Bernoulli's inequality gives
+
+    (1-1/(i+2))^k ≥ 1-k/(i+2) ≥ 3/4.
+
+The right side of (9), with p replaced by i, therefore grows by a factor at most 4/3 per step, whereas the left side doubles. The inequality persists.
+
+For every m ≥ 2^(p-1), choose i ≥ p with
+
+    2^(i-1) ≤ m ≤ 2^i.
+
+Then
+
+    2L(m)+2c+2
+      ≤ 2A(i+1)^k+2c+2
+      ≤ 2^(i-1)
+      ≤ m.
+
+This simultaneously supplies (5), (6), and the strict budget inequality needed by echoBudget_spec.
+
+For the particular induction in Astra0089, take
+
+    s₀ = 2^(p-1),
+    s = s₀ + 2k,
+    R = max(1,s).
+
+The constant A and degree k in this dyadic calculation refer to the majorant of the final loss function; they should be named differently from the slot count in Lean.
+
+The resulting arithmetic pipeline is effective in H and the slot count, for fixed a,b and a fixed valid logarithmic-form constant. For uniformity over a,b as well, one must provide an effective calculation of that constant.
+
+This is a smaller and cleaner interface than asking the compiler to search for a valid separation threshold with a halting oracle. The latter approach would risk introducing adaptive oracle use before the word itself is constructed.
+
+6. Why infinitely many recurrent good cuts are enough
+
+There is a potential misunderstanding worth preventing. A fixed gap parameter R in the definition of goodness does not mean that the distances between successive good cuts are bounded by R.
+
+In fact, bounded distances are generally impossible.
+
+Proposition 4. For multiplicatively independent a,b, H,k ≥ 1, K ≥ 1, and any fixed R, there are arbitrarily long consecutive intervals of bad cuts.
+
+Proof.
+
+Fix a desired interval length N. Choose arbitrarily large h,j with
+
+    0 < |a^h-b^j| < a^(h-R-N-2)
+    and
+    b^j ≥ a^(h-1).
+
+Such choices follow from irrational rotation, by asking that b^j/a^h be sufficiently close to 1.
+
+For every t in
+
+    [h-R-N-1, h-R-1],
+
+both a^h and b^j are at least a^(t+R). The pair
+
+    u = a^h,    v = -b^j
+
+is therefore high at that cut. Its nonzero sum satisfies
+
+    |u+v| < a^(h-R-N-2) < a^t ≤ D a^t.
+
+Every cut in the interval is bad. Since N was arbitrary, the assertion follows. ∎
+
+This is a genuine obstruction to any simplification based on uniformly bounded block lengths.
+
+The correct implementation is to enumerate good cuts increasingly,
+
+    c₀ < c₁ < c₂ < ⋯,
+
+and use the variable finite blocks
+
+    [c_i,c_(i+1)).
+
+Suppose there are R completely empty blocks between a lower occupied run and a higher occupied run. If the first cut after the lower run is t, then every higher power lies in a bin at least t+R, since every block contains at least one bin. Every lower power lies below a^t.
+
+Choose K large enough to dominate the aggregate absolute coefficient bound of the low terms, with a separate allowance for any constant contribution. Goodness at t then gives the sign splitting required by the original block argument.
+
+Thus the local diameter in the projected word is bounded in block coordinates, although the arithmetic sizes and bin lengths of the blocks are unbounded. This is exactly the situation for which the supplied description of Astra0080 is relevant.
+
+7. Additional obligation: recurrence of arithmetic decorations
+
+Theorem 3 establishes recurrence of the good-cut bits. It does not by itself establish recurrence of every color used by the projected formula.
+
+The missing implication should be isolated rather than silently included in the word lemma.
+
+For a fixed formula, the finite arithmetic diagrams need only record:
+
+    the power points occurring in the relevant bins;
+    their base labels and relative order;
+    their individual residues modulo the fixed moduli;
+    the signs of the finitely many homogeneous comparison rows
+    on bounded tuples of those points;
+    the good-cut bits.
+
+Take a finite diagram sufficiently far into the sequence.
+
+The return h,j used in Theorem 3 acts on powers by
+
+    a^i ↦ a^(i+h),
+    b^l ↦ b^(l+j).
+
+The first-base bin assignment is exact. The second-base bin assignment is preserved simultaneously at all finitely many diagram boundaries by echoSecondRay, provided the return is accurate enough. Strictness at the boundaries follows from multiplicative independence, away from the initial exponent zero.
+
+For residues, choose P to be a common eventual period of both power sequences modulo every modulus in the formula. The return construction already allows h,j divisible by P. Start after all preperiods.
+
+For every homogeneous comparison with subtotals u,v, its returned sum is
+
+    a^h u + b^j v.
+
+After division by a^h this becomes
+
+    u + (b^j/a^h)v.
+
+If u+v ≠ 0, the sign is preserved for all sufficiently accurate returns by ordinary continuity. There are only finitely many comparisons in the finite diagram.
+
+If u+v = 0, the late pair-loss estimate forces u=v=0: otherwise their positive maximum has a bin, and the pair-loss inequality would demand a positive power of a be at most zero. Hence the returned sum is also zero.
+
+This establishes preservation of the complete finite arithmetic diagram, not merely its good-cut bits.
+
+The local elimination argument must then be formulated as invariance under isomorphism of these decorated finite diagrams. Arbitrary computable tests of absolute bin labels must not be introduced during this proof. Such tests are harmless for the two-jump fixed-query proof but could destroy the recurrent-word property needed for the one-jump improvement.
+
+That is the main remaining logical uniformity check.
+
+8. A stronger compiler conclusion available from synchronization
+
+Assuming the arithmetic and projection obligations above, the supplied recurrent-reader results suggest a stronger conclusion than just a one-jump Turing upper bound.
+
+Theorem 5. Suppose a computable family of formulas is effectively translated into deterministic Muller readers on input-dependent finite prefixes followed by suffixes of a computable recurrent word, with an effective finite state bound. Then there is a computable finite menu of ordinary total deciders for each formula, together with a nonadaptive halting-oracle procedure selecting one correct decider from that menu.
+
+Here recurrence means that every finite prefix occurs arbitrarily late.
+
+Proof.
+
+Fix the automaton with state set Q and the common word u. Consider the runs beginning at time zero from every q ∈ Q.
+
+For every finite factor w of u, let δ_w be its state transformation. Choose a factor with minimum image size. Such a factor exists, although computing it is unnecessary for the program below.
+
+Any occurrence of this minimum-image factor after a suffix starting time t has the following property. At its end, the image of all time-zero runs is a subset of the image of the factor transformation. Its size is at least the global minimum image size, since the entire prefix ending there is itself a factor. Consequently the two images coincide.
+
+It follows that any run started at time t in an arbitrary state must have merged with some time-zero run by the end of that occurrence.
+
+Since u is recurrent, such an occurrence exists arbitrarily late.
+
+Accordingly, the following algorithm is ordinary and total:
+
+    Process the numerical input prefix.
+    Start the resulting suffix run at its prescribed time.
+    Simulate it and all time-zero runs at common absolute times.
+    Stop at the first state coincidence.
+
+The result is an index q of a time-zero run having exactly the same recurrent observations as the suffix run.
+
+For each Boolean assignment
+
+    β : Q → {0,1},
+
+compile the ordinary program that performs this synchronization and returns β(q). Every program in this menu is total, since the synchronization argument does not depend on β.
+
+The correct assignment is the vector of Muller acceptance bits of the time-zero runs. By the recurrent-word halting-table result described in Astra0077–0080, these finitely many bits are obtainable by a computable finite list of nonadaptive halting queries. Combine their Boolean postprocessors.
+
+Selecting the corresponding program gives the required compiler, with no oracle access during execution. ∎
+
+This distinction matters. The construction does not ask a halting oracle to find an arbitrarily long minimum-rank factor or a recurrence threshold and then place that unbounded numerical advice in the returned program. It asks only for a bounded finite acceptance vector. The possibly long synchronizing searches take place inside ordinary total programs.
+
+Subject to the outstanding arithmetic and translation obligations, this yields a truth-table compiler upper bound, not merely a Turing compiler upper bound.
+
+9. Status of the larger claims and comparison with prior work
+
+The mathematical route now separates into three levels.
+
+First, for the pinned nB^n result, the supplied Astra0059 catalogue entry specifically reports the previously missing upper reduction on actual Tarski codes, followed by complemented oracle transport in Astra0060 and a numbering interface in Astra0061. That is substantive progress beyond the pinned FixedQuery.SentenceComplete, which explicitly states only the truth-table hardness direction. I do not have the later source declarations here to check their precise types or their dependencies.
+
+Second, for two full independent power predicates, the proposed one-jump upper bound has a substantially shorter arithmetic route than the original density proposal:
+
+    effective two-multiplier logarithmic bound
+    → elementary exact-zero bound
+    → slot loss
+    → one good seed cut
+    → simultaneous return transfer
+    → recurrent decorated word
+    → nonadaptive halting tables and finite-menu compilation.
+
+The elementary middle steps are proved above. The logarithmic-form theorem and the full syntactic translation into the recurrent decorated word remain separate obligations.
+
+Third, the extension to arbitrary finite families of power predicates is not established by this argument. With three or more independent bases, the two-subtotal comparison no longer controls exact cancellation through a single rational ratio. The proposed determinant and cluster arguments for that extension need independent proofs. In particular, a qualitative Subspace Theorem bound alone does not automatically reproduce the polylogarithmic loss used by Astra0082–0086.
+
+As to novelty, the supplied citations provide important but different precedents:
+
+- Hieronymi–Schulz is directly relevant to undecidability for two independent sets of powers. Undecidability alone is not a determination of the exact degree, and the effective machine-grid reduction must be checked before asserting the required many-one halting lower bound.
+
+- Schulz's multiplication undefinability result is compatible with the proposed upper bound but does not itself yield fixed-query computability or a one-jump compiler.
+
+- The cited work on existential decidability for power predicates concerns a weaker fragment. It does not settle the alternating-quantifier upper bound under discussion.
+
+- Fuchs–Heintze and Evertse are relevant to the qualitative recurrence separation theorem. Their relationship to the general growth lemma should be acknowledged explicitly. The effective two-power loss needed here is a different quantitative requirement.
+
+- The recurrence and ordered-word literature is a real precedent for the logical side. The most distinctive proposed contribution is the arithmetic construction of a computable recurrent decorated word in the presence of additive comparisons and the resulting precise oracle bound.
+
+I cannot establish priority from the supplied citation descriptions alone, and the arithmetic proof above should not be represented as an independently verified Lean result.
+
+The immediate recommendation is to finish Astra0089, prove the determinant lemma, and then implement the good-seed theorem before undertaking any further density or multibase work. The seed theorem both shortens the two-power proof and exposes precisely which effective bounds are actually required.

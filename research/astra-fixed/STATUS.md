@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T20:59:04Z
+Work in progress · 2026-12-15T21:08:42Z
 
-88 new Lean modules compiled with warnings treated as errors. The axiom audit found 626 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+91 new Lean modules compiled with warnings treated as errors. The axiom audit found 648 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 68. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 69. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -98,6 +98,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0086](Extensions/Astra0086.lean) · Subtotal bins and conditional two-power good-cut transfer
 - [Astra0087](Extensions/Astra0087.lean) · Pure-power compression and a factor-or-peel dichotomy
 - [Astra0088](Extensions/Astra0088.lean) · Mixed power loss induction by relative-scale peeling
+- [Astra0089](Extensions/Astra0089.lean) · Iterated two-power loss from separate nonzero and cancellation bounds
+- [Astra0090](Extensions/Astra0090.lean) · Determinant bound for exact cancellation of two short power factors
+- [Astra0091](Extensions/Astra0091.lean) · Prime valuation separation and reduction to a near-ratio bound
 
 ## Research leads
 
@@ -119,6 +122,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0115   Finite projected fibres  an exact compiler boundary and a sharper index bound](notes/challenge-0115.txt)
 - [Mathematical challenge 0129   Rich-stream certificates  uniform compilation  and a linear-time strengthening](notes/challenge-0129.txt)
 - [Mathematical challenge 0143   Quantitative recurrence of two-power diagrams and polynomial-time fixed queries](notes/challenge-0143.txt)
+- [Mathematical challenge 0157   Two-power loss  exact cancellation  and a seed for recurrent good cuts](notes/challenge-0157.txt)
 
 ## Handoff
 
@@ -126,4 +130,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0089: close EchoLoss under the shifted maximum, iterate the slot induction from zero, and derive EchoPairLoss from a single explicit two-multiplier estimate. Separate the logarithmic-form and exact-zero obligations.
+    Astra0092: derive a seed good cut and a finite search bound for bad witnesses from EchoPairLoss and dyadic shrinkage. Keep the effectiveness of the cutoff distinct from its existence.
