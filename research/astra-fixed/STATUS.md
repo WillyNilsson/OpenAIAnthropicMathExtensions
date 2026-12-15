@@ -1,8 +1,8 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T17:01:06Z
+Work in progress · 2026-12-15T17:04:40Z
 
-8 new Lean modules compiled with warnings treated as errors. The axiom audit found 61 public theorems and lemmas. Fresh kernel replay has passed through module 1.
+11 new Lean modules compiled with warnings treated as errors. The axiom audit found 98 public theorems and lemmas. Fresh kernel replay has passed through module 1.
 
 Lean attempts with diagnostics sent back for repair or retained locally: 3. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
@@ -18,6 +18,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0006](Extensions/Astra0006.lean) · Computable ordered histories from transitions and births
 - [Astra0007](Extensions/Astra0007.lean) · Effective capacity closure for ordered existential projection
 - [Astra0008](Extensions/Astra0008.lean) · Ordered marked readers and existential projection
+- [Astra0009](Extensions/Astra0009.lean) · Product capacity and Boolean operations on ordered readers
+- [Astra0010](Extensions/Astra0010.lean) · Total state recoding and uniform ordered-reader acceptance
+- [Astra0011](Extensions/Astra0011.lean) · Joint effectiveness of ordered conjunction and existential projection
 
 ## Research leads
 
@@ -34,4 +37,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    OrderedReaderProduct.lean: prove product capacity and Boolean reader semantics. OrderedReaderCode.lean: recode states into naturals with a total decoder and prove uniform computability of reader operations for syntax recursion.
+    OrderedPrograms.lean: represent reader fields by program codes and build computable code transformers for these operations, with correctness conditional on valid child programs. This enables recursion over syntax without assuming a total universal evaluator.
