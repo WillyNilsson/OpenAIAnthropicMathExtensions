@@ -16,6 +16,9 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-publication-followthrough](../research/tasks/2026-12-14-publication-followthrough.json) | active | ChatGPT: Supervisor v2 successor under Willy Nilsson | `supervisor/2026-12-15-continuation` | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | handoff | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
+| [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
+| [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
+| [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
 
 ## Results, reusable ideas and requests
 
@@ -24,6 +27,12 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
+| [Revised editions from four December papers](#brief-2026-12-15-december-revisions) | conditional | Which improvements justify new published versions of the four papers? |
+| [Integrating three December research projects](#brief-2026-12-15-december-math) | conditional | How do the three research branches fit together, and which claims warrant separate papers? |
+| [Four mathematics editions and journal records](#brief-2026-12-15-december-editions) | review | What do the finished arguments prove and what can be replayed? |
+| [Counting rational lifts through covers and the sharp logarithm in Serre’s question](#brief-2026-12-15-uniform-specialization) | conditional | Which covers can cost a logarithm in Serre’s projective question, and how many terms of a progression can lift through a curve? |
+| [When a recurrence observation recovers integer time](#brief-2026-12-15-exponential-elimination) | conditional | Which exact observations of algebraic dynamics admit a decision algorithm, and which define integer multiplication? |
+| [What two prime windows reveal about zeros and poles](#brief-2026-12-15-spectral-converse) | written-proof | Can right-half-plane Euler data alone certify a reflected continuation with a discrete integer divisor? |
 | [Successor repetition and four-laboratory integration](#brief-2026-12-14-successor-coverage-release) | review | Can the exact reviewed successor sources be integrated with unique root theorem registration and unchanged independent proof boundaries? |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
 | [Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions.](#brief-2026-12-14-current-coverage-release) | review | Review new formalization and source candidates, reconcile verified integrations, and execute prudent certXiv and Palomar publication decisions. |
@@ -80,25 +89,175 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Publication follow-through and successor reviews
 
-**review** · ChatGPT: Supervisor v2 successor under Willy Nilsson · observed 2026-12-14T23:45:28.416024Z
+**review** · ChatGPT: Supervisor v2 successor under Willy Nilsson · observed 2026-12-15T02:42:33.897451Z
 
 Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work.
 
-The successor recovered Supervisor v2 source 99dc659 and its completed PR30 hosted/merge evidence, Hexagon v1 publication receipt and bounded PR28/29 reviews. The exact current main scientific source and historical editions remain unchanged. The existing number-field Palomar registration was requested after the delivered automated review; preservation and database completion are pending. Its submitted comparator has no definition holes. The separate conditional-information port has a corrected fixed-definition comparator and is rebuilding its full source closure on Lean4.35. Original proof specialists retain their active tasks. This continuation owns publication follow-through and durable evidence integration.
+The supervisor preserved current main’s research and all 34 venue/research editions, reviewed exact PR28/29/31/32 packets and canonical adapters, and retained scientific ownership. Combined source PR42 at 2d770237 is public draft: coordination passed, six formal workflows continue, and offline controls failed on 24 stale generated-release checks. Actual proof artifacts must precede regeneration. Number-field Palomar registration was requested and was processing at the last accessible venue observation; no permanent record is inferred. Conditional information’s editorial source 6f30c363 passed both hosted runs and merged as 6e5b2f65 with the tested tree unchanged. Its authenticated artifact and original certXiv edition are preserved. Hexagon main form fields are filled, but upload and final review remain incomplete after browser interruption. Separate Lean 4.35 port PR4 at a4756e4d is public draft with source verification and official preflight running; its earlier partial compilation is not a full pass. The port must preserve the editorial edition before merge. Machine and AI evidence remain separate from human understanding and novelty certification.
 
 **Reusable:** Compare actual compiled theorem types with physical objects and quantifiers. Keep each successor source and its historical evidence bound to its own exact commit.
 
-**Needs / next question:** Publish the recovered metadata and pass the existing coordination/history gates. Observe actual Palomar registration completion and preserve its source and receipt. Complete the conditional port source/audit/replay and exact full preflight before any intake. Integrate independently accepted specialist packets under separate combined verification.
+**Needs / next question:** Observe completion of the already requested number-field Palomar registration and preserve its permanent receipt; the inaccessible public index is not evidence of absence. Reconcile the existing Hexagon main form fields, unconfirmed classification/attachment and unfinished responsibility declarations, processing/render review and final deposit after browser context returns. Authenticate exact-head hosted verification and official preflight for port PR4 before intake; reconcile versioned entrypoints with the separately merged editorial edition before any merge. Authenticate actual combined proof artifacts for PR42, then regenerate release outputs and finish every hosted gate before scientific promotion or main integration.
 
 **Limits:** Bounded AI reviews, same-kernel Lean evidence and finite checks are distinct from complete mathematical rereading, novelty certification and human expert review. The written memory continuation is not in the formal closure.
 
-**Evidence:** research/supervision/2026-12-14-publication-followthrough/publication-records/README.md and the deterministic review-packet archives, merge receipt, public Hexagon observation and independent preservation check.
+**Evidence:** research/supervision/2026-12-15-supervisor-continuation/README.md; original review reports copied byte-identically with hashes, separate final-hosted and current observations.
 
-**Build scope:** Metadata, history, dashboard, manifest and privacy checks only; no new Lean or PDF build. Actual completed proof execution belongs to the source-pinned local/hosted receipts.
+**Build scope:** This metadata change runs coordination/history/dashboard and preservation checks. The separately authenticated conditional push artifact records actual hosted source rebuild, audits and fresh replay for 6f30c363; this task performs no central Lean or manuscript rebuild.
 
-**Observed branch:** `supervisor/2026-12-15-continuation` · **Source:** `493a241e5d2d24e37fd56651ad62690c168dc2e3`
+**Observed branch:** `supervisor/2026-12-15-continuation` · **Source:** `7ae9ea04fb0aa2f25e316bdb6ba9f4573a5627a4`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/27) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/a48eff648186edf222e1e59e0f755e69595140fe) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/e0c9fee2894bab389770d179f208c4fb07064a35) · [Source 4](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49379675562) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5ff749079546be5a2c661268cf4ef59a209e6a31) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/882be45b24d7d7dfb5e061961a4478d8ce460b05) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/493a241e5d2d24e37fd56651ad62690c168dc2e3) · [Source 8](https://hexagonmath.org/2612.02084v1) · [Source 9](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/28) · [Source 10](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/29) · [Editable summary](../research/briefs/2026-12-14-publication-followthrough.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/27) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/a48eff648186edf222e1e59e0f755e69595140fe) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/e0c9fee2894bab389770d179f208c4fb07064a35) · [Source 4](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49379675562) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5ff749079546be5a2c661268cf4ef59a209e6a31) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/882be45b24d7d7dfb5e061961a4478d8ce460b05) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/493a241e5d2d24e37fd56651ad62690c168dc2e3) · [Source 8](https://hexagonmath.org/2612.02084v1) · [Source 9](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/28) · [Source 10](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/29) · [Source 11](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/31) · [Source 12](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/32) · [Source 13](https://github.com/WillyNilsson/conditional-information-fluctuations/pull/3) · [Source 14](https://github.com/WillyNilsson/conditional-information-fluctuations/tree/6f30c3639fdf7d17020ed82f7c9fea59840be254) · [Source 15](https://github.com/WillyNilsson/conditional-information-fluctuations/actions/runs/49427124413) · [Source 16](https://github.com/WillyNilsson/conditional-information-fluctuations/actions/runs/49427130409) · [Source 17](https://github.com/WillyNilsson/conditional-information-fluctuations/commit/6e5b2f65884d942e1e48b3acfcfffb5bbe7c61b9) · [Source 18](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/7ae9ea04fb0aa2f25e316bdb6ba9f4573a5627a4) · [Source 19](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/42) · [Source 20](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2d770237c0c84fca597f44532457116fda295bae) · [Source 21](https://github.com/WillyNilsson/conditional-information-fluctuations/pull/4) · [Source 22](https://github.com/WillyNilsson/conditional-information-fluctuations/tree/a4756e4d3da2f357e6e02f7db2176482b4c12328) · [Editable summary](../research/briefs/2026-12-14-publication-followthrough.json)
+
+<a id="brief-2026-12-15-december-revisions"></a>
+
+## Revised editions from four December papers
+
+**conditional** · ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction · observed 2026-12-15T02:20:49Z
+
+Which improvements justify new published versions of the four papers?
+
+The fixed-cover calculation now includes an explicit rank-four coefficient. The progression argument controls all exponents above a logarithmic threshold under a weak abc input. A quartic family has computable singleton-or-empty proper slices while the full predicate can encode multiplication. The two-window test uses O(R log(2R)) frequencies at each integer scale and retains exponential prime-power range. Earlier journal versions are preserved.
+
+**Reusable:** An analytic multiplier permits frequency truncation while controlling periodization against an exponentially growing distribution. A disjoint interval around an injective code forces every individual coordinate to determine a witness tuple.
+
+**Needs / next question:** Monitor public review and any subsequent corrections. The manuscripts need independent specialist scrutiny.
+
+**Limits:** The arithmetic inputs are identified in each article. The quartic obstruction is unconditional. The spectral grid argument still uses unbounded scales. No external human proof review or kernel verification is claimed.
+
+**Evidence:** Written arguments, finite Python controls, pinned decision record, archived articles and dated journal receipts where confirmed.
+
+**Build scope:** Replay the four Python scripts with check_editions.py. Typeset each manuscript with pdfLaTeX. The central formal build is separate.
+
+**Observed branch:** `release/2026-12-15-december-revisions` · **Source:** `363f80a8c4a888adfd505edea1ac59404e3d34ce`
+
+[Source 1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/363f80a8c4a888adfd505edea1ac59404e3d34ce) · [Source 2](https://certxiv.org/abs/certxiv:2612.00100v2) · [Source 3](https://certxiv.org/abs/certxiv:2612.00101v2) · [Source 4](https://certxiv.org/abs/certxiv:2612.00102v2) · [Source 5](https://certxiv.org/abs/certxiv:2612.00103v2) · [Editable summary](../research/briefs/2026-12-15-december-revisions.json)
+
+**Connection (tested) to [2026-12-15-december-editions](#brief-2026-12-15-december-editions):** The revised manuscripts extend the first editions and retain the original computational controls.
+
+<a id="brief-2026-12-15-december-math"></a>
+
+## Integrating three December research projects
+
+**conditional** · ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction · observed 2026-12-15T02:04:35Z
+
+How do the three research branches fit together, and which claims warrant separate papers?
+
+The cover argument identifies the logarithmic coefficient. The progression paper determines eventual maxima for fixed exponents. The recurrence classification compares observations by rational multiplicative span. These arguments state their arithmetic inputs. The analytic converse uses two windows on a quadratic frequency grid at every scale. A separate note treats certain many-time observations.
+
+**Reusable:** Compare a generic stabilizer with exceptional fibers before reducing a multivariate observation to unary slices. Use a shared reduction-prime bound for tuples of lifts. Count small transformed points directly on exceptional twists.
+
+**Needs / next question:** Monitor journal replay, public reviews and corrections. Obtain independent mathematical scrutiny of the claims and compare the stated premises against future revisions.
+
+**Limits:** Written results with explicit hypotheses, no independent human proof review, no new Lean verification and no determination of priority.
+
+**Evidence:** Merged research notes, four PDFs with TeX and bibliography, internal draft reports, SHA-256 decision record and exact finite outputs.
+
+**Build scope:** Replay the four Python scripts with check_editions.py. Typeset each manuscript with pdfLaTeX. The central formal build is separate.
+
+**Observed branch:** `supervisor/2026-12-15-december-math` · **Source:** `53a4f263a120a0fb14dd37171cc22c9d2e7aac12`
+
+[Source 1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/53a4f263a120a0fb14dd37171cc22c9d2e7aac12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/ba95e7c5ace5a2491bb8c01937daf0ef9b84c8f9/research) · [Source 3](https://certxiv.org/abs/certxiv:2612.00100v1) · [Source 4](https://certxiv.org/abs/certxiv:2612.00101v1) · [Source 5](https://certxiv.org/abs/certxiv:2612.00102v1) · [Source 6](https://certxiv.org/abs/certxiv:2612.00103v1) · [Editable summary](../research/briefs/2026-12-15-december-math.json)
+
+<a id="brief-2026-12-15-december-editions"></a>
+
+## Four mathematics editions and journal records
+
+**review** · ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction · observed 2026-12-15T02:04:35Z
+
+What do the finished arguments prove and what can be replayed?
+
+Four standalone manuscripts have source-pinned decisions. 4 public journal editions recorded. Each manuscript has its own script and exact output. The formal corpus is unchanged.
+
+**Reusable:** Compare a generic stabilizer with exceptional fibers before reducing a multivariate observation to unary slices. Use a shared reduction-prime bound for tuples of lifts. Count small transformed points directly on exceptional twists.
+
+**Needs / next question:** Monitor journal replay, public reviews and corrections. Obtain independent mathematical scrutiny of the claims and compare the stated premises against future revisions.
+
+**Limits:** Written results with explicit hypotheses, no independent human proof review, no new Lean verification and no determination of priority.
+
+**Evidence:** Merged research notes, four PDFs with TeX and bibliography, internal draft reports, SHA-256 decision record and exact finite outputs.
+
+**Build scope:** Replay the four Python scripts with check_editions.py. Typeset each manuscript with pdfLaTeX. The central formal build is separate.
+
+**Observed branch:** `release/2026-12-15-december-editions` · **Source:** `53a4f263a120a0fb14dd37171cc22c9d2e7aac12`
+
+[Source 1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/53a4f263a120a0fb14dd37171cc22c9d2e7aac12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/ba95e7c5ace5a2491bb8c01937daf0ef9b84c8f9/research) · [Source 3](https://certxiv.org/abs/certxiv:2612.00100v1) · [Source 4](https://certxiv.org/abs/certxiv:2612.00101v1) · [Source 5](https://certxiv.org/abs/certxiv:2612.00102v1) · [Source 6](https://certxiv.org/abs/certxiv:2612.00103v1) · [Editable summary](../research/briefs/2026-12-15-december-editions.json)
+
+**Connection (tested) to [2026-12-15-december-math](#brief-2026-12-15-december-math):** These four release packages replay finite examples for the integrated research notes.
+
+<a id="brief-2026-12-15-uniform-specialization"></a>
+
+## Counting rational lifts through covers and the sharp logarithm in Serre’s question
+
+**conditional** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T01:26:42.990Z
+
+Which covers can cost a logarithm in Serre’s projective question, and how many terms of a progression can lift through a curve?
+
+For each fixed projective type-II cover, a slicing argument proposes the sharp general upper bound B^n log(2B) over the rationals. A quadratic cone attains it. The proof combines Alpöge and collaborators’ uniform Mordell count with Goel’s integral-point estimates conditional on OpenAI’s truncated Vojta inequality. The stronger classification would identify precisely the covers that require a logarithm over each fixed number field, namely the split quadrics of rank three or four up to birational equivalence over the target. The notes extend the counting argument to number fields and affine targets. A second proof using six lifts and OpenAI’s Vojta inequality proposes answers to Hajdu–Tengely Problems 1 and 2, including eventual equality for squares in 24i+1. Further deductions concern coefficient-independent Hilbert irreducibility and bounds by genus and poles. Review the short projective proof and six-hit proof separately before relying on the more delicate elliptic and stable-map refinements.
+
+**Reusable:** Fix a point at infinity before slicing. Reduction costs then depend only on a polynomial of the slice parameters. For varying maps mark multiple lifts to control coefficient heights.
+
+**Needs / next question:** Audit the fixed-pole spreading, simultaneous logarithmic count and quadratic reduction in SHARP, then the family-height lemma and the six-hit argument. Examine NO_LOG and ELLIPTIC_IMAGES separately.
+
+**Limits:** Fixed-cover constants in the projective estimates. The elliptic logarithm removal and the separate genus-one stable-map bounds require specialist review. No effective threshold for power maxima.
+
+**Evidence:** Written conditional proofs. Exact finite controls include 36,400 progressions, 397,312 span comparisons, 6,452 binary residue tests and four primitive cone counts. No formal verification, independent human review or priority determination.
+
+**Build scope:** Separate research notes with standard-library controls. No root proof, prior edition or claim-status change.
+
+**Observed branch:** `research/2026-12-15-uniform-specialization` · **Source:** `9aee85c021f65005dc05440c87dd38137c4fa51d`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/SHARP.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/SERRE.md) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/CLASSIFICATION.md) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/NUMBER_FIELDS.md) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/POWERS.md) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/UNIFORM_HILBERT.md) · [Source 8](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/check_slices.py) · [Source 9](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/check.py) · [Editable summary](../research/briefs/2026-12-15-uniform-specialization.json)
+
+<a id="brief-2026-12-15-exponential-elimination"></a>
+
+## When a recurrence observation recovers integer time
+
+**conditional** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T01:17:28.804Z
+
+Which exact observations of algebraic dynamics admit a decision algorithm, and which define integer multiplication?
+
+A proposed dichotomy for one-time sensors with algebraic data queries reduces the full alternating first-order theory to Presburger arithmetic or existentially decodes time into the field. The argument combines OpenAI’s Schanuel bound with Alpöge and collaborators’ Skolem and subspace results. A separate parameter theorem characterizes when naming complex constants permits existential definitions of the integers. A mixed-orbit extension uses the height-or-coset input for coupled semiabelian and additive targets. Additional notes investigate restricted cases of exponential closedness. Review the finite-branch elimination, generic sample certificates and the project 05 presentation independently. The general exponential closedness problem remains open.
+
+**Reusable:** Collapse impossible exponential relations to finitely many monomial collisions. Recover a constructible fiber from signed samples on nested closed sets and test its translation symmetries.
+
+**Needs / next question:** Review the parameter proof and finite observation certificate, then audit the moving-target use of project 05 and the separate analytic limiting argument.
+
+**Limits:** Each primitive sensor has one time argument. No order on field data or arbitrary complex exponential quantification. The arbitrary-parameter classification is nonuniform. The normal-direction argument is tentative.
+
+**Evidence:** Written conditional arguments, separate AI checks of core reductions and exact finite controls. No formalization, implementation of the general decision algorithm or independent expert assessment.
+
+**Build scope:** Separate research notes with standard-library controls. No root proof, prior edition or claim-status change.
+
+**Observed branch:** `research/2026-12-15-exponential-elimination` · **Source:** `1fd0feeb020bb494c3b4aa9a962a41cd0bda7096`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/DICHOTOMY.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/ELIMINATION.md) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/PARAMETERS.md) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/MIXED.md) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/check.py) · [Editable summary](../research/briefs/2026-12-15-exponential-elimination.json)
+
+**Connection (proved-reuse) to [upstream-transcendence](#brief-upstream-transcendence):** Written use of the complex Schanuel inequality to eliminate finite branches on algebraic inputs. No formal status transfers from the existing logarithm bridge.
+
+<a id="brief-2026-12-15-spectral-converse"></a>
+
+## What two prime windows reveal about zeros and poles
+
+**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T01:10:39.837Z
+
+Can right-half-plane Euler data alone certify a reflected continuation with a discrete integer divisor?
+
+The proposed converse uses two smoothed prime-power sums. Positivity detects a positive spectrum. An additional packing inequality detects whether its masses are integers and rules out a continuous part. With weighted variation bounds the signed version recovers poles. For an order-one quotient the exponential growth rate of one weighted negative part gives the rightmost displacement of an uncancelled divisor, truncated at zero. A completed example with local polynomial 1−T³ passes positivity alone while retaining a continuous density. The argument gives criteria and does not prove a new case of GRH. Check the contour recovery and grid approximation before seeking bounds in a new family.
+
+**Reusable:** A packing inequality for two convolutions separates positivity, integrality and sign. A translated test recovers a half-plane of continuation.
+
+**Needs / next question:** Audit the weighted variation limit, the recovery at the origin and the finite-grid bound. Test a new infinite-image family only after that review.
+
+**Limits:** The limiting criteria require unbounded scales. The signed converse needs variation control. Numerical evaluation at a finite cutoff cannot prove a global divisor statement.
+
+**Evidence:** Written proof candidate and exact rational controls for five examples. No upstream replay, independent expert assessment or Lean verification of the new implications.
+
+**Build scope:** Separate research notes with standard-library controls. No root proof, prior edition or claim-status change.
+
+**Observed branch:** `research/2026-12-15-spectral-converse` · **Source:** `7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/CONVERSE.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/check_windows.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/controls.txt) · [Editable summary](../research/briefs/2026-12-15-spectral-converse.json)
 
 <a id="brief-2026-12-14-successor-coverage-release"></a>
 
