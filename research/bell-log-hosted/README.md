@@ -1,5 +1,5 @@
 # Bell logarithmic-potential hosted evidence
 
-This bounded continuation starts from the frozen PR33 head 9a2156a4db7e33416eca7f56d7f8d3e8cd8b7d4a. It preserves the actual completed hosted checks and binds them to scientific source be15a623302aa4eb348a74965cbf5e762896d5dc. At this initial reservation the proof job and artifact authentication remain pending.
+**Completed and authenticated.** See the [full handoff](HANDOFF.md), [exact verification receipt](HOSTED_VERIFICATION.json), [independent AI evidence review](independent-review.md) and [original complete artifact](lean-evidence.zip).
 
-The formalization branch stays fixed; later evidence is published on release/2026-12-14-bell-log-evidence. Mathematical and technical work is by ChatGPT under Willy Nilsson's direction. Main integration and any external scientific edition remain with the supervisor.
+The checked PR33 head remains 9a2156a4db7e33416eca7f56d7f8d3e8cd8b7d4a. This branch preserves the later hosted evidence without changing its mathematical source or paper bytes. ChatGPT performed the mathematical and technical work under Willy Nilsson's direction. The actual analytic Bell curve remains separately written.
