@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T18:34:47Z
+Work in progress · 2026-12-15T18:43:23Z
 
-39 new Lean modules compiled with warnings treated as errors. The axiom audit found 325 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+42 new Lean modules compiled with warnings treated as errors. The axiom audit found 343 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 31. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 33. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -49,6 +49,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0037](Extensions/Astra0037.lean) · Simultaneous large-gap transport for signed three-column rows
 - [Astra0038](Extensions/Astra0038.lean) · Explicit residue periods and bounded gap representatives
 - [Astra0039](Extensions/Astra0039.lean) · Joint compression of both gaps in sorted three-column patterns
+- [Astra0040](Extensions/Astra0040.lean) · Finite threshold scan and pumping for sorted three-column patterns
+- [Astra0041](Extensions/Astra0041.lean) · Period-independent threshold scan for joint signed rows and congruences
+- [Astra0042](Extensions/Astra0042.lean) · Endpoint sampling and explicit affine sign caps for three-column scans
 
 ## Research leads
 
@@ -64,6 +67,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0031   Finite-fibre compilation  a one-jump promise  a two-jump totalization  and a finite test for all targets](notes/challenge-0031.txt)
 - [Mathematical challenge 0045   A polynomial three-column solver and elimination of negative recurrence predicates](notes/challenge-0045.txt)
 - [Mathematical challenge 0059   Affine box compilation  exact promise domains and the cost of totalization](notes/challenge-0059.txt)
+- [Mathematical challenge 0073   Three-column threshold tables without an exponential minimum scan](notes/challenge-0073.txt)
 
 ## Handoff
 
@@ -71,4 +75,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0040: bound the minimum for bounded gaps by affine stabilization and residue shifting, and prove a pumping criterion for unbounded minima. Then instantiate explicit periods and denominators for a finite threshold-table scan.
+    Astra0043: factor each sorted sign row into its affine slope and intercept, fold the caps over ThreeTest lists, and substitute the resulting windows into three_test_scan with both pumping flags preserved.
