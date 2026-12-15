@@ -176,3 +176,12 @@ The upstream ledger records this second edition at 2026-12-15 03:24:15 UTC, with
 | Edition | Title | Source and verification scope |
 | --- | --- | --- |
 | [certxiv:2612.00109@v2](https://certxiv.org/abs/certxiv:2612.00109v2) | Recovering time from a set of recurrence values and deciding the boundary of Presburger arithmetic | [92d4d8b1b6b0](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/92d4d8b1b6b0a4b528cd54bba172d5d7a3921e82); recorded TCB-2 finite Python computation replay only; written theorems remain outside that replay. |
+
+
+### Retained fixed-query article observation from PR45
+
+The incoming ledger records this first edition at **2026-12-15T04:18:13Z**, with venue job `job-fcd9c19810d0` and source decision [`research/frontier/decision/decision.json`](../research/frontier/decision/decision.json). This is a retained upstream publication observation. The present administrative reconciliation adds no independent scientific assessment or fresh venue verification; the stated written-proof and finite-computation limits remain unchanged. Earlier editions remain preserved.
+
+| Edition | Title | Source and verification scope |
+| --- | --- | --- |
+| [certxiv:2612.00110@v1](https://certxiv.org/abs/certxiv:2612.00110v1) | Every fixed query is computable, but the theory needs two jumps | [729315dd9db1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/729315dd9db1817355f30c0fe9f8f357e6c47d6b); recorded TCB-2 finite Python controls only, without human peer review or a formal proof of the written theorems. |
