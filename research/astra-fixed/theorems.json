@@ -5054,5 +5054,249 @@
     "module": "Extensions.Astra0071",
     "name": "FixedQuery.Astra.sparseRead_occurs",
     "statement": "∀ {A Q : Type} (δ : A → Q → Q) (q : Q) {w : ℕ → A} {t : ℕ} {l : List A},\n  FixedQuery.Astra.SparseOccurs w t l →\n    FixedQuery.Astra.sparseRead δ (FixedQuery.Runs.state δ q w t) l =\n      FixedQuery.Runs.state δ q w (t + l.length)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0072",
+    "name": "FixedQuery.Astra.SparseBlocked.later",
+    "statement": "∀ {A Q : Type} {δ : A → Q → Q} {D : A → Prop} {hit : Q → Prop} {q : Q} {w : ℕ → A} {t : ℕ},\n  FixedQuery.Astra.SparseBlocked δ D hit (FixedQuery.Runs.state δ q w t) →\n    (∀ j ≥ t, D (w j)) →\n      ∀ (i : ℕ), t ≤ i → FixedQuery.Astra.SparseBlocked δ D hit (FixedQuery.Runs.state δ q w i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0072",
+    "name": "FixedQuery.Astra.sparseCofinal",
+    "statement": "∀ {A Q : Type} [Fintype Q] (δ : A → Q → Q) (q : Q) (w : ℕ → A) (D : A → Prop),\n  FixedQuery.Astra.SparseRich w D →\n    (∃ k, ∀ t ≥ k, D (w t)) →\n      ∀ (hit : Q → Prop),\n        (∀ (n : ℕ), ∃ t ≥ n, hit (FixedQuery.Runs.state δ q w t)) ↔\n          ∀ (n : ℕ),\n            ∃ t ≥ n, ¬FixedQuery.Astra.SparseBlocked δ D hit (FixedQuery.Runs.state δ q w t)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0072",
+    "name": "FixedQuery.Astra.sparseEdge",
+    "statement": "∀ {A Q : Type} [Fintype Q] (δ : A → Q → Q) (q : Q) (w : ℕ → A) (D : A → Prop),\n  FixedQuery.Astra.SparseRich w D →\n    (∃ k, ∀ t ≥ k, D (w t)) →\n      ∀ (r : Q) (a : A),\n        FixedQuery.Runs.recurrent (fun t => (FixedQuery.Runs.state δ q w t, w t)) (r, a) ↔\n          FixedQuery.Runs.recurrent (FixedQuery.Runs.state δ q w) r ∧ D a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0072",
+    "name": "FixedQuery.Astra.sparseEventual",
+    "statement": "∀ {Q : Type} [Fintype Q] (v : ℕ → Q), ∃ N, ∀ t ≥ N, FixedQuery.Runs.recurrent v (v t)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0072",
+    "name": "FixedQuery.Astra.sparseInterior",
+    "statement": "∀ {A Q X : Type} [Fintype Q] (δ : A → Q → Q) (q : Q) (w : ℕ → A) (D : A → Prop),\n  FixedQuery.Astra.SparseRich w D →\n    (∃ k, ∀ t ≥ k, D (w t)) →\n      ∀ (cut : ℕ → ℕ),\n        (∀ (t : ℕ), t ≤ cut t) →\n          ∀ (v : ℕ → X) (seen : A → Q → X → Prop),\n            (∀ (t : ℕ) (x : X),\n                seen (w t) (FixedQuery.Runs.state δ q w t) x ↔\n                  ∃ i, cut t ≤ i ∧ i < cut (t + 1) ∧ v i = x) →\n              ∀ (x : X),\n                FixedQuery.Runs.recurrent v x ↔\n                  ∃ r,\n                    FixedQuery.Runs.recurrent (FixedQuery.Runs.state δ q w) r ∧\n                      ∃ a, D a ∧ seen a r x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0072",
+    "name": "FixedQuery.Astra.sparseObservation",
+    "statement": "∀ {A Q : Type} [Fintype Q] (δ : A → Q → Q) (q : Q) (w : ℕ → A) (D : A → Prop),\n  FixedQuery.Astra.SparseRich w D →\n    (∃ k, ∀ t ≥ k, D (w t)) →\n      ∀ (seen : A → Q → Prop),\n        (∀ (n : ℕ), ∃ t ≥ n, seen (w t) (FixedQuery.Runs.state δ q w t)) ↔\n          ∃ r, FixedQuery.Runs.recurrent (FixedQuery.Runs.state δ q w) r ∧ ∃ a, D a ∧ seen a r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0072",
+    "name": "FixedQuery.Astra.sparseReach_recurrent",
+    "statement": "∀ {A Q : Type} [Fintype Q] (δ : A → Q → Q) (q : Q) (w : ℕ → A) (D : A → Prop),\n  FixedQuery.Astra.SparseRich w D →\n    (∃ k, ∀ t ≥ k, D (w t)) →\n      ∃ N,\n        ∀ t ≥ N,\n          ∀ (r : Q),\n            (∃ l,\n                FixedQuery.Astra.SparseWord D l ∧\n                  FixedQuery.Astra.sparseRead δ (FixedQuery.Runs.state δ q w t) l = r) ↔\n              FixedQuery.Runs.recurrent (FixedQuery.Runs.state δ q w) r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0073",
+    "name": "FixedQuery.Astra.SparseTour.interior",
+    "statement": "∀ {A Q X : Type} {δ : A → Q → Q} {q : Q} {w : ℕ → A} {D : A → Prop} {s t : ℕ} [Fintype Q],\n  FixedQuery.Astra.SparseTour (FixedQuery.Runs.state δ q w) w D s t →\n    FixedQuery.Astra.SparseRich w D →\n      (∀ i ≥ s, D (w i)) →\n        ∀ (cut : ℕ → ℕ),\n          (∀ (i : ℕ), i ≤ cut i) →\n            ∀ (v : ℕ → X) (seen : A → Q → X → Prop),\n              (∀ (i : ℕ) (x : X),\n                  seen (w i) (FixedQuery.Runs.state δ q w i) x ↔\n                    ∃ j, cut i ≤ j ∧ j < cut (i + 1) ∧ v j = x) →\n                FixedQuery.Runs.recurrent v = fun x =>\n                  ∃ i, s ≤ i ∧ i < t ∧ seen (w i) (FixedQuery.Runs.state δ q w i) x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0073",
+    "name": "FixedQuery.Astra.SparseTour.observation",
+    "statement": "∀ {A Q : Type} {δ : A → Q → Q} {q : Q} {w : ℕ → A} {D : A → Prop} {s t : ℕ} [Fintype Q],\n  FixedQuery.Astra.SparseTour (FixedQuery.Runs.state δ q w) w D s t →\n    FixedQuery.Astra.SparseRich w D →\n      (∀ i ≥ s, D (w i)) →\n        ∀ (seen : A → Q → Prop),\n          (∀ (n : ℕ), ∃ i ≥ n, seen (w i) (FixedQuery.Runs.state δ q w i)) ↔\n            ∃ i, s ≤ i ∧ i < t ∧ seen (w i) (FixedQuery.Runs.state δ q w i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0073",
+    "name": "FixedQuery.Astra.SparseTour.recurrent",
+    "statement": "∀ {A Q : Type} {δ : A → Q → Q} {q : Q} {w : ℕ → A} {D : A → Prop} {s t : ℕ} [Fintype Q],\n  FixedQuery.Astra.SparseTour (FixedQuery.Runs.state δ q w) w D s t →\n    FixedQuery.Astra.SparseRich w D →\n      (∀ i ≥ s, D (w i)) →\n        ∀ i ≥ s,\n          FixedQuery.Runs.recurrent (FixedQuery.Runs.state δ q w) (FixedQuery.Runs.state δ q w i)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0073",
+    "name": "FixedQuery.Astra.SparseTour.replay",
+    "statement": "∀ {A Q : Type} {δ : A → Q → Q} {q : Q} {w : ℕ → A} {D : A → Prop} {s t : ℕ},\n  FixedQuery.Astra.SparseTour (FixedQuery.Runs.state δ q w) w D s t →\n    (∀ i ≥ s, D (w i)) →\n      ∀ (i : ℕ),\n        s ≤ i →\n          ∃ j,\n            s ≤ j ∧\n              j < t ∧ FixedQuery.Runs.state δ q w j = FixedQuery.Runs.state δ q w i ∧ w j = w i"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0073",
+    "name": "FixedQuery.Astra.SparseTour.traps",
+    "statement": "∀ {A Q : Type} {δ : A → Q → Q} {q : Q} {w : ℕ → A} {D : A → Prop} {s t : ℕ},\n  FixedQuery.Astra.SparseTour (FixedQuery.Runs.state δ q w) w D s t →\n    (∀ i ≥ s, D (w i)) →\n      ∀ (i : ℕ),\n        s ≤ i → ∃ j, s ≤ j ∧ j < t ∧ FixedQuery.Runs.state δ q w j = FixedQuery.Runs.state δ q w i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0073",
+    "name": "FixedQuery.Astra.sparseTour_negative",
+    "statement": "∀ {A Q : Type} [Fintype Q] (δ : A → Q → Q) (q : Q) (w : ℕ → A) (D : A → Prop) (E : ℕ → A → Prop),\n  {a | D a}.Finite →\n    FixedQuery.Astra.SparseRich w D →\n      (∀ (s i : ℕ), s ≤ i → E s (w i)) →\n        (∃ k, ∀ s ≥ k, ∀ (a : A), E s a → D a) →\n          ∀ (hit : A → Q → Prop) (N : ℕ),\n            (∀ (i : ℕ), ¬hit (w i) (FixedQuery.Runs.state δ q w i)) ↔\n              ∃ s ≥ N,\n                ∃ t,\n                  FixedQuery.Astra.SparseTour (FixedQuery.Runs.state δ q w) w (E s) s t ∧\n                    ∀ i < t, ¬hit (w i) (FixedQuery.Runs.state δ q w i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0073",
+    "name": "FixedQuery.Astra.sparseTours",
+    "statement": "∀ {A Q : Type} [Fintype Q] (δ : A → Q → Q) (q : Q) (w : ℕ → A) (D : A → Prop),\n  {a | D a}.Finite →\n    FixedQuery.Astra.SparseRich w D →\n      (∃ k, ∀ i ≥ k, D (w i)) →\n        ∃ N, ∀ s ≥ N, ∃ t, FixedQuery.Astra.SparseTour (FixedQuery.Runs.state δ q w) w D s t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseAllN_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {n : X → ℕ} {f : X → ℕ → Bool},\n  Computable n → Computable₂ f → Computable fun x => FixedQuery.Astra.sparseAllN (n x) (f x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseAllN_iff",
+    "statement": "∀ (n : ℕ) (f : ℕ → Bool), FixedQuery.Astra.sparseAllN n f = true ↔ ∀ i < n, f i = true"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseAny_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {s t : X → ℕ} {f : X → ℕ → Bool},\n  Computable s →\n    Computable t → Computable₂ f → Computable fun x => FixedQuery.Astra.sparseAny (s x) (t x) (f x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseAny_iff",
+    "statement": "∀ (s t : ℕ) (f : ℕ → Bool),\n  FixedQuery.Astra.sparseAny s t f = true ↔ ∃ i, s ≤ i ∧ i < t ∧ f i = true"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseInterval_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {s t : X → ℕ} {f : X → ℕ → Bool},\n  Computable s →\n    Computable t →\n      Computable₂ f → Computable fun x => FixedQuery.Astra.sparseInterval (s x) (t x) (f x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseInterval_iff",
+    "statement": "∀ (s t : ℕ) (f : ℕ → Bool),\n  FixedQuery.Astra.sparseInterval s t f = true ↔ ∀ (i : ℕ), s ≤ i → i < t → f i = true"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseOver_comp",
+    "statement": "∀ {A X : Type} [inst : Primcodable X] [inst_1 : Primcodable A] (d : A) {l : X → List A}\n  {f : X → A → Bool},\n  Computable l → Computable₂ f → Computable fun x => FixedQuery.Astra.sparseOver d (l x) (f x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseOver_iff",
+    "statement": "∀ {A : Type} (d : A) (l : List A) (f : A → Bool),\n  FixedQuery.Astra.sparseOver d l f = true ↔ ∀ a ∈ l, f a = true"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseTableTour_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {M : X → List (List ℕ)} {q s t : X → ℕ} {w : X → ℕ → ℕ}\n  {l : X → List ℕ},\n  Computable M →\n    Computable q →\n      Computable₂ w →\n        Computable l →\n          Computable s →\n            Computable t →\n              Computable fun x =>\n                FixedQuery.Astra.sparseTourCheck 0\n                  (FixedQuery.Runs.state (FixedQuery.Astra.sparseTableStep (M x)) (q x) (w x)) (w x)\n                  (l x) (s x) (t x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseTourCheck_comp",
+    "statement": "∀ {A Q X : Type} [inst : DecidableEq Q] [inst_1 : DecidableEq A] [inst_2 : Primcodable X]\n  [inst_3 : Primcodable Q] [inst_4 : Primcodable A] (d : A) {v : X → ℕ → Q} {w : X → ℕ → A}\n  {l : X → List A} {s t : X → ℕ},\n  Computable₂ v →\n    Computable₂ w →\n      Computable l →\n        Computable s →\n          Computable t →\n            Computable fun x => FixedQuery.Astra.sparseTourCheck d (v x) (w x) (l x) (s x) (t x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0074",
+    "name": "FixedQuery.Astra.sparseTourCheck_iff",
+    "statement": "∀ {A Q : Type} [inst : DecidableEq Q] [inst_1 : DecidableEq A] (d : A) (v : ℕ → Q) (w : ℕ → A)\n  (l : List A) (s t : ℕ),\n  FixedQuery.Astra.sparseTourCheck d v w l s t = true ↔\n    FixedQuery.Astra.SparseTour v w (fun a => a ∈ l) s t"
   }
 ]

@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T20:07:16Z
+Work in progress · 2026-12-15T20:17:20Z
 
-71 new Lean modules compiled with warnings treated as errors. The axiom audit found 523 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+74 new Lean modules compiled with warnings treated as errors. The axiom audit found 548 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 58. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 59. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -81,6 +81,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0069](Extensions/Astra0069.lean) · Total affine finite-fibre compilation requires infinitude
 - [Astra0070](Extensions/Astra0070.lean) · Exact degree of total affine finite-fibre compilation
 - [Astra0071](Extensions/Astra0071.lean) · Finite forcing words and exact negative certificates on rich streams
+- [Astra0072](Extensions/Astra0072.lean) · Eventual reachability and exact recurrent edge and block observations
+- [Astra0073](Extensions/Astra0073.lean) · Finite return certificates for rich-stream acceptance and rejection
+- [Astra0074](Extensions/Astra0074.lean) · Total computable return and labelled-edge coverage checks
 
 ## Research leads
 
@@ -100,6 +103,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0087   Three-column pumping  binary certificates  and negative recurrence predicates](notes/challenge-0087.txt)
 - [Mathematical challenge 0101   From infinitude to the diagonal jump  and a larger class of one-entry spectra](notes/challenge-0101.txt)
 - [Mathematical challenge 0115   Finite projected fibres  an exact compiler boundary and a sharper index bound](notes/challenge-0115.txt)
+- [Mathematical challenge 0129   Rich-stream certificates  uniform compilation  and a linear-time strengthening](notes/challenge-0129.txt)
 
 ## Handoff
 
@@ -107,4 +111,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0072: derive eventual equality of graph reachability and recurrent states, then recurrent labelled edges and block-interior visits for Muller acceptance. Separately make the finite invariant search uniform in coded machines and alphabet estimates.
+    Astra0075: combine the checker with bounded hit tests and sparseTour_negative to construct a terminating uniform two-sided search under safe eventually exact alphabet estimates.
