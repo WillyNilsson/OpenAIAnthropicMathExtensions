@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T17:37:33Z
+Work in progress · 2026-12-15T17:43:40Z
 
-20 new Lean modules compiled with warnings treated as errors. The axiom audit found 172 public theorems and lemmas. Fresh kernel replay has passed through module 1.
+23 new Lean modules compiled with warnings treated as errors. The axiom audit found 212 public theorems and lemmas. Fresh kernel replay has passed through module 1.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 14. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 17. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -30,6 +30,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0018](Extensions/Astra0018.lean) · Marked sparse affine rows and stabilized radix sums
 - [Astra0019](Extensions/Astra0019.lean) · Effective signed carry readers and truth tables for affine index inequalities
 - [Astra0020](Extensions/Astra0020.lean) · Uniform modular readers and mixed affine index truth tables
+- [Astra0021](Extensions/Astra0021.lean) · Computable signed affine arithmetic and leading-variable decomposition
+- [Astra0022](Extensions/Astra0022.lean) · Computable denominator clearing for mixed affine atoms
+- [Astra0023](Extensions/Astra0023.lean) · Jointly computable parameterized syntax folds and index constructors
 
 ## Research leads
 
@@ -50,4 +53,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    CodedAffine.lean: implement computable signed row operations, splitting off the leading ordinary variable and shifting index slots; then CodedClear.lean for substitution under index quantification with scaled moduli.
+    CodedTreeMap.lean: encode AgeTest leaves and use the parameterized fold with a list of depth-indexed substitutions, proving correctness for every prefix whose length plus the subtree code is within the chosen bound.
