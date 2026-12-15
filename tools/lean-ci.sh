@@ -38,3 +38,8 @@ cat build/fixed-query.log >> build/compile.log
   python3 -I -S -B package_drift.py
   python3 -I -S -B verify.py | diff -u expected.txt -
 )
+(
+  cd "$fixed/../v3"
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B verify.py | diff -u expected.txt -
+)
