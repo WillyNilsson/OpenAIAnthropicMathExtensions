@@ -4545,5 +4545,143 @@
     "module": "Extensions.Astra0061",
     "name": "FixedQuery.Astra.jumpAnswer_reindex",
     "statement": "∀ {A D : ℕ → Prop} {g : ℕ → ℕ},\n  Computable g →\n    (∀ (x : ℕ), A x ↔ D (g x)) →\n      Nat.RecursiveIn {FixedQuery.Astra.jumpAnswer D} (FixedQuery.Astra.jumpAnswer A)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0062",
+    "name": "FixedQuery.Astra.ttDiagAll_indices",
+    "statement": "∃ g,\n  Computable g ∧ ∀ (p : ℕ × ℕ), FixedQuery.Tarski.infBit (g p) = true ↔ FixedQuery.Astra.ttDiagAll p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0062",
+    "name": "FixedQuery.Astra.ttDiagAll_rank",
+    "statement": "∀ {score : ℕ × ℕ → ℕ} {test : ℕ × ℕ → ℕ → Bool},\n  Computable score →\n    Computable₂ test →\n      ∃ e,\n        ∀ (z : ℕ),\n          (Nat.unpair z).1 = e →\n            ∀ (i : ℕ),\n              FixedQuery.Astra.ttDiagAll (z, i) ↔\n                ∀ (w : ℕ), (∀ (t : ℕ), test (z, w) t = true) → score (z, w) ≤ i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0062",
+    "name": "FixedQuery.Astra.ttDiagRule_profile",
+    "statement": "∀ {k : ℕ → ℕ} {rule : List Bool → Bool},\n  Computable k →\n    Computable rule →\n      FixedQuery.Astra.TTProfile FixedQuery.Tarski.infBit (FixedQuery.Astra.ttDiagRule k rule) k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0062",
+    "name": "FixedQuery.Astra.ttDiagRule_rank",
+    "statement": "∀ (k : ℕ → ℕ) (rule : List Bool → Bool) {score : ℕ × ℕ → ℕ} {test : ℕ × ℕ → ℕ → Bool},\n  Computable score →\n    Computable₂ test →\n      ∃ e,\n        ∀ (z : ℕ),\n          (Nat.unpair z).1 = e →\n            ∀ (r : ℕ),\n              (∀ (w : ℕ), (∀ (t : ℕ), test (z, w) t = true) → score (z, w) ≤ r) →\n                (∃ w, (∀ (t : ℕ), test (z, w) t = true) ∧ score (z, w) = r) →\n                  (FixedQuery.Astra.ttDiagRule k rule z ↔\n                    rule (List.map (fun i => decide (r ≤ i)) (List.range (k z))) = true)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0062",
+    "name": "FixedQuery.Astra.ttDiagTest_computable",
+    "statement": "Computable₂ FixedQuery.Astra.ttDiagTest"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0062",
+    "name": "FixedQuery.Astra.ttRankReject_computable",
+    "statement": "∀ {score : ℕ × ℕ → ℕ} {test : ℕ × ℕ → ℕ → Bool},\n  Computable score → Computable₂ test → Computable₂ (FixedQuery.Astra.ttRankReject score test)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttBelow.refl",
+    "statement": "∀ (u : List Bool), FixedQuery.Astra.ttBelow u u"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttBelow.strict",
+    "statement": "∀ {u v : List Bool}, FixedQuery.Astra.ttBelow u v → u = v ∨ List.count false u < List.count false v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttCheck_computable",
+    "statement": "∀ {q : ℕ → List ℕ}, Computable q → Computable₂ (FixedQuery.Astra.ttCheck q)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttCheck_pair",
+    "statement": "∀ (q : ℕ → List ℕ) (z w i t : ℕ),\n  FixedQuery.Astra.ttCheck q (z, w) (Nat.pair i t) = true ↔\n    (FixedQuery.Astra.ttGuess w).length = (q z).length ∧\n      ((FixedQuery.Astra.ttGuess w).getD i true = false →\n        FixedQuery.Runs.haltTest (FixedQuery.Jump.decodeCode ((q z).getD i 0), (Nat.unpair w).2) t =\n          false)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttCount_computable",
+    "statement": "Computable fun l => List.count false l"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttFinite_bound",
+    "statement": "∀ (l : List ℕ),\n  ∃ b,\n    ∀ e ∈ l,\n      FixedQuery.Tarski.infBit e = false →\n        ∀ n ≥ b, ∀ (t : ℕ), FixedQuery.Runs.haltTest (FixedQuery.Jump.decodeCode e, n) t = false"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttGuess_computable",
+    "statement": "Computable FixedQuery.Astra.ttGuess"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0063",
+    "name": "FixedQuery.Astra.ttGuess_spec",
+    "statement": "∀ (q : ℕ → List ℕ) (z : ℕ) (l : List Bool),\n  (∃ w, FixedQuery.Astra.ttGuess w = l ∧ ∀ (t : ℕ), FixedQuery.Astra.ttCheck q (z, w) t = true) ↔\n    FixedQuery.Astra.ttBelow l (List.map FixedQuery.Tarski.infBit (q z))"
   }
 ]

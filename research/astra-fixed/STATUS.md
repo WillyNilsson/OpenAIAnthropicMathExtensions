@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T19:39:26Z
+Work in progress · 2026-12-15T19:45:02Z
 
-61 new Lean modules compiled with warnings treated as errors. The axiom audit found 471 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+63 new Lean modules compiled with warnings treated as errors. The axiom audit found 485 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 46. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 50. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -71,6 +71,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0059](Extensions/Astra0059.lean) · Computable Tarski translation and nonadaptive upper reduction to infinitude
 - [Astra0060](Extensions/Astra0060.lean) · Query-count-preserving complemented oracle transport and sentence completeness
 - [Astra0061](Extensions/Astra0061.lean) · Diagonal second-jump classification from an oracle numbering interface
+- [Astra0062](Extensions/Astra0062.lean) · Universal threshold truth tables for diagonalizing query bounds
+- [Astra0063](Extensions/Astra0063.lean) · Universally certified FIN supports for arbitrary computable query lists
 
 ## Research leads
 
@@ -96,4 +98,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0062: investigate the strict bounded-query hierarchy by diagonalizing against coded truth tables using nested relative-domain tests and finite answer supports.
+    Astra0064: add a parity correction to the certified support size, apply ttDiagRule_rank at the attained maximum, and diagonalize against every reduction using at most k queries with a computable k+1 query rule.
