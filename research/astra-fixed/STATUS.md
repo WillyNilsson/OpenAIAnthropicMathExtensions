@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:08:42Z
+Work in progress · 2026-12-15T21:14:12Z
 
-91 new Lean modules compiled with warnings treated as errors. The axiom audit found 648 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+94 new Lean modules compiled with warnings treated as errors. The axiom audit found 669 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 69. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 70. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -101,6 +101,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0089](Extensions/Astra0089.lean) · Iterated two-power loss from separate nonzero and cancellation bounds
 - [Astra0090](Extensions/Astra0090.lean) · Determinant bound for exact cancellation of two short power factors
 - [Astra0091](Extensions/Astra0091.lean) · Prime valuation separation and reduction to a near-ratio bound
+- [Astra0092](Extensions/Astra0092.lean) · Seed interval and bounded search for two-power cuts
+- [Astra0093](Extensions/Astra0093.lean) · Explicit shrinkage radius for two-power cut search
+- [Astra0094](Extensions/Astra0094.lean) · Uniform enumeration of signed power windows and bounded sums
 
 ## Research leads
 
@@ -130,4 +133,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0092: derive a seed good cut and a finite search bound for bad witnesses from EchoPairLoss and dyadic shrinkage. Keep the effectiveness of the cutoff distinct from its existence.
+    Astra0095: lift the enumeration to a Boolean EchoWindowCut test, prove echoRadius computable, and combine with echoRadius_spec. Then construct simultaneous returns for EchoLoss.powerCutTransfer.

@@ -6252,5 +6252,208 @@
     "module": "Extensions.Astra0091",
     "name": "FixedQuery.Astra.echoZeroBound",
     "statement": "∀ {a b : ℕ},\n  2 ≤ a →\n    2 ≤ b →\n      (∀ (i : ℕ), 0 < i → ∀ (n : ℕ), a ^ i ≠ b ^ n) →\n        FixedQuery.Astra.EchoZeroBound a b (2 * a * b + 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0092",
+    "name": "FixedQuery.Astra.EchoLoss.powerCutSeed",
+    "statement": "∀ {a b H k s : ℕ} {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    2 ≤ a →\n      2 ≤ b →\n        FixedQuery.Astra.EchoPairLoss L a b H k s →\n          ∀ (K : ℕ),\n            ∃ N,\n              ∀ R ≥ N,\n                0 < R ∧\n                  s ≤ R ∧\n                    (∀ t ≤ R, FixedQuery.Astra.EchoPowerCut a b H k K R t) ∧\n                      ∀ (t : ℕ),\n                        FixedQuery.Astra.EchoPowerCut a b H k K R t ↔\n                          FixedQuery.Astra.EchoWindowCut a b H k K R t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0092",
+    "name": "FixedQuery.Astra.EchoPairLoss.badWindow",
+    "statement": "∀ {a b H k K R s : ℕ} {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoPairLoss L a b H k s →\n    2 ≤ a →\n      2 ≤ b →\n        s ≤ R →\n          (∀ m ≥ R, 2 * (L m + FixedQuery.Astra.echoBar a K 0) < m) →\n            ∀ {t : ℕ} {u v : ℤ},\n              FixedQuery.Astra.EchoHigh a b H k (t + R) u v →\n                ¬FixedQuery.Astra.EchoSafe a K t (u + v) →\n                  R < t ∧ FixedQuery.Astra.EchoWindowHigh a b H k R t u v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0092",
+    "name": "FixedQuery.Astra.EchoPairLoss.search",
+    "statement": "∀ {a b H k K R s : ℕ} {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoPairLoss L a b H k s →\n    2 ≤ a →\n      2 ≤ b →\n        s ≤ R →\n          (∀ m ≥ R, 2 * (L m + FixedQuery.Astra.echoBar a K 0) < m) →\n            (∀ t ≤ R, FixedQuery.Astra.EchoPowerCut a b H k K R t) ∧\n              ∀ (t : ℕ),\n                FixedQuery.Astra.EchoPowerCut a b H k K R t ↔\n                  FixedQuery.Astra.EchoWindowCut a b H k K R t"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0092",
+    "name": "FixedQuery.Astra.EchoSums.forgetWindow",
+    "statement": "∀ {H k p X Y : ℕ} {z : ℤ},\n  FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPowerWindow p X H Y) z →\n    FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPower p X H) z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0092",
+    "name": "FixedQuery.Astra.EchoSums.windowOfBound",
+    "statement": "∀ {H k p X Y : ℕ} {z : ℤ},\n  FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPower p X H) z →\n    2 ≤ p →\n      z.natAbs ≤ Y →\n        FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPowerWindow p X H ((H + 1) ^ k * Y)) z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0092",
+    "name": "FixedQuery.Astra.echoPowerCutSeed_of_near",
+    "statement": "∀ {a b C : ℕ},\n  2 ≤ a →\n    2 ≤ b →\n      (∀ (i : ℕ), 0 < i → ∀ (n : ℕ), a ^ i ≠ b ^ n) →\n        FixedQuery.Astra.EchoNearBound a b C →\n          ∀ (H k K : ℕ),\n            ∃ N,\n              ∀ R ≥ N,\n                (∀ t ≤ R, FixedQuery.Astra.EchoPowerCut a b H k K R t) ∧\n                  ∀ (t : ℕ),\n                    FixedQuery.Astra.EchoPowerCut a b H k K R t ↔\n                      FixedQuery.Astra.EchoWindowCut a b H k K R t"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0093",
+    "name": "FixedQuery.Astra.EchoSlotLoss.toPair",
+    "statement": "∀ {L : ℕ → ℕ} {a b H k s : ℕ},\n  FixedQuery.Astra.EchoSlotLoss L a b H (k + k) s →\n    2 ≤ a → 2 ≤ b → FixedQuery.Astra.EchoPairLoss L a b H k s"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0093",
+    "name": "FixedQuery.Astra.echoBudget_dyadic",
+    "statement": "∀ (C H k i m : ℕ),\n  m ≤ 2 ^ i →\n    FixedQuery.Astra.echoBudget C H k m ≤ (FixedQuery.Astra.echoWidth C H * (i + k + 1)) ^ k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0093",
+    "name": "FixedQuery.Astra.echoRadius_spec",
+    "statement": "∀ {a b C : ℕ},\n  2 ≤ a →\n    2 ≤ b →\n      (∀ (i : ℕ), 0 < i → ∀ (n : ℕ), a ^ i ≠ b ^ n) →\n        FixedQuery.Astra.EchoNearBound a b C →\n          ∀ (H k K : ℕ),\n            have D := max (C + 1) (2 * a * b + 1);\n            have L := FixedQuery.Astra.echoBudget D H (k + k);\n            have N := FixedQuery.Astra.echoRadius a b C H k K;\n            0 < N ∧\n              FixedQuery.Astra.EchoLoss L ∧\n                FixedQuery.Astra.EchoPairLoss L a b H k N ∧\n                  ∀ R ≥ N,\n                    (∀ t ≤ R, FixedQuery.Astra.EchoPowerCut a b H k K R t) ∧\n                      ∀ (t : ℕ),\n                        FixedQuery.Astra.EchoPowerCut a b H k K R t ↔\n                          FixedQuery.Astra.EchoWindowCut a b H k K R t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0093",
+    "name": "FixedQuery.Astra.echoShrinkAt_spec",
+    "statement": "∀ (C H k B m : ℕ),\n  FixedQuery.Astra.echoShrinkAt C H k B ≤ m → 2 * (FixedQuery.Astra.echoBudget C H k m + B) < m"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoCollect_computable",
+    "statement": "∀ {X A : Type} [inst : Primcodable X] [inst_1 : Primcodable A] {n : X → ℕ} {f : X → ℕ → List A},\n  Computable n → Computable₂ f → Computable fun x => FixedQuery.Astra.echoCollect (n x) (f x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoCollect_mem",
+    "statement": "∀ {A : Type} {n : ℕ} {f : ℕ → List A} {x : A},\n  x ∈ FixedQuery.Astra.echoCollect n f ↔ ∃ i < n, x ∈ f i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoExpand_computable",
+    "statement": "∀ {X A : Type} [inst : Primcodable X] [inst_1 : Primcodable A] {l : X → List (ℕ × ℕ)}\n  {f : X → ℕ × ℕ → List A},\n  Computable l → Computable₂ f → Computable fun x => FixedQuery.Astra.echoExpand (l x) (f x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoExpand_mem",
+    "statement": "∀ {A : Type} {l : List (ℕ × ℕ)} {f : ℕ × ℕ → List A} {x : A},\n  x ∈ FixedQuery.Astra.echoExpand l f ↔ ∃ p ∈ l, x ∈ f p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoSumList_computable",
+    "statement": "Computable₂ FixedQuery.Astra.echoSumList"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoSumList_spec",
+    "statement": "∀ (l : List (ℕ × ℕ)) (k : ℕ) (z : ℤ),\n  FixedQuery.Astra.echoValues (FixedQuery.Astra.echoSumList l k) z ↔\n    FixedQuery.Astra.EchoSums k (FixedQuery.Astra.echoValues l) z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoSumStep_computable",
+    "statement": "Computable₂ FixedQuery.Astra.echoSumStep"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoWindowList_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {b lo H Y : X → ℕ},\n  Computable b →\n    Computable lo →\n      Computable H →\n        Computable Y → Computable fun x => FixedQuery.Astra.echoWindowList (b x) (lo x) (H x) (Y x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoWindowList_spec",
+    "statement": "∀ {b : ℕ},\n  2 ≤ b →\n    ∀ (lo H Y : ℕ) (z : ℤ),\n      FixedQuery.Astra.echoValues (FixedQuery.Astra.echoWindowList b lo H Y) z ↔\n        FixedQuery.Astra.EchoPowerWindow b lo H Y z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoWindowPow_computable",
+    "statement": "Computable₂ fun b i => b ^ i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0094",
+    "name": "FixedQuery.Astra.echoWindowSums_spec",
+    "statement": "∀ {b : ℕ},\n  2 ≤ b →\n    ∀ (lo H Y k : ℕ) (z : ℤ),\n      FixedQuery.Astra.echoValues\n          (FixedQuery.Astra.echoSumList (FixedQuery.Astra.echoWindowList b lo H Y) k) z ↔\n        FixedQuery.Astra.EchoSums k (FixedQuery.Astra.EchoPowerWindow b lo H Y) z"
   }
 ]
