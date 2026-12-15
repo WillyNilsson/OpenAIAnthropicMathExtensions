@@ -1,16 +1,17 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T16:32:34Z
+Work in progress · 2026-12-15T16:36:59Z
 
-1 new modules and 9 public statements compiled and audited. Fresh kernel replay pending.
+2 new modules and 17 public statements compiled and audited. Fresh kernel replay pending.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 0. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 1. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
 ## Checked increments
 
 - [Astra0001](Extensions/Astra0001.lean) · From uniform Π₂ tables and recurrent states to coded TTInf
+- [Astra0002](Extensions/Astra0002.lean) · OrderedRuns  oldest-first merging and persistent ranks
 
 ## Research leads
 
@@ -24,4 +25,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Develop OrderedRuns: maintain an age-ordered duplicate-free list of single-mark child runs, with deletion events recording exactly which ranks lose their occupants. Persistent ranks should support existential projection of uniform Muller readers without nonuniform suffix tables.
+    OrderedHistory.lean: identify list membership with existence of a single mark and prove the converse tracking lemma. OrderedMuller.lean: recover existential acceptance from recurrent occupied ranks and nonrecurrent loss events, then establish uniform computability of the list transition and rule.

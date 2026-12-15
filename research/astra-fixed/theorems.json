@@ -88,5 +88,77 @@
     "module": "Extensions.Astra0001",
     "name": "FixedQuery.Astra.ttInf_of_uniform_state",
     "statement": "∀ {A : Type} [inst : Primcodable A] {P : ℕ → Prop} {count init : ℕ → ℕ} {W : ℕ → ℕ → A}\n  {trans : ℕ × A → ℕ → ℕ} {rule : ℕ → List Bool → Bool},\n  Computable count →\n    Computable₂ W →\n      Computable init →\n        Computable₂ trans →\n          Computable₂ rule →\n            (∀ (z : ℕ),\n                P z ↔\n                  rule z\n                      (FixedQuery.Runs.replies (count z)\n                        (FixedQuery.Runs.recurrent\n                          (FixedQuery.Runs.state (fun a => trans (z, a)) (init z) (W z)))) =\n                    true) →\n              FixedQuery.Tarski.TTInf P"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.ageFold_spec",
+    "statement": "∀ {Q : Type} [inst : DecidableEq Q] (L K : List Q),\n  (∃ R, List.foldl FixedQuery.Astra.agePush L K = L ++ R) ∧\n    (List.foldl FixedQuery.Astra.agePush L K).length ≤ L.length + K.length ∧\n      (∀ (q : Q), q ∈ List.foldl FixedQuery.Astra.agePush L K ↔ q ∈ L ∨ q ∈ K) ∧\n        (L.Nodup → (List.foldl FixedQuery.Astra.agePush L K).Nodup)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.ageLost_iff",
+    "statement": "∀ {Q : Type} [inst : DecidableEq Q] (d : Q → Q) (born : Q) {L : List Q} {i : ℕ} {x : Q},\n  L[i]? = some x →\n    (FixedQuery.Astra.ageLost d L (FixedQuery.Astra.ageNext d born L) i = true ↔\n      ∃ j < i, (FixedQuery.Astra.ageNext d born L)[j]? = some (d x))"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.ageNext_mem",
+    "statement": "∀ {Q : Type} [inst : DecidableEq Q] (d : Q → Q) (born : Q) (L : List Q) (q : Q),\n  q ∈ FixedQuery.Astra.ageNext d born L ↔ (∃ x ∈ L, d x = q) ∨ q = born"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.ageNext_nodup",
+    "statement": "∀ {Q : Type} [inst : DecidableEq Q] (d : Q → Q) (born : Q) (L : List Q),\n  (FixedQuery.Astra.ageNext d born L).Nodup"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.ageNext_rank",
+    "statement": "∀ {Q : Type} [inst : DecidableEq Q] (d : Q → Q) (born : Q) {L : List Q} {i : ℕ} {x : Q},\n  L[i]? = some x → ∃ j ≤ i, (FixedQuery.Astra.ageNext d born L)[j]? = some (d x)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.ageRank_lt",
+    "statement": "∀ {Q : Type} {L : List Q} {i : ℕ} {x : Q}, L[i]? = some x → i < L.length"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.ageRank_unique",
+    "statement": "∀ {Q : Type} {L : List Q}, L.Nodup → ∀ {i j : ℕ} {x : Q}, L[i]? = some x → L[j]? = some x → i = j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0002",
+    "name": "FixedQuery.Astra.age_persistent",
+    "statement": "∀ {Q : Type} [inst : DecidableEq Q] (δ : ℕ → Q → Q) (born : ℕ → Q) (L : ℕ → List Q),\n  (∀ (t : ℕ), L (t + 1) = FixedQuery.Astra.ageNext (δ t) (born t) (L t)) →\n    ∀ (v : ℕ → Q) (s : ℕ),\n      v s ∈ L s →\n        (∀ t ≥ s, v (t + 1) = δ t (v t)) →\n          ∃ i N,\n            s ≤ N ∧\n              ∀ t ≥ N,\n                (L t)[i]? = some (v t) ∧ FixedQuery.Astra.ageLost (δ t) (L t) (L (t + 1)) i = false"
   }
 ]
