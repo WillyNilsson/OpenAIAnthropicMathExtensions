@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T18:29:32Z
+Work in progress · 2026-12-15T18:34:47Z
 
-36 new Lean modules compiled with warnings treated as errors. The axiom audit found 307 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+39 new Lean modules compiled with warnings treated as errors. The axiom audit found 325 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 30. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 31. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -46,6 +46,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0034](Extensions/Astra0034.lean) · Exact halting-relative affine box search and ordinary bounded deciders
 - [Astra0035](Extensions/Astra0035.lean) · Exact-domain affine finite-fibre compilation and halting degree
 - [Astra0036](Extensions/Astra0036.lean) · Simultaneous compression and pumping of exponential comparison grids
+- [Astra0037](Extensions/Astra0037.lean) · Simultaneous large-gap transport for signed three-column rows
+- [Astra0038](Extensions/Astra0038.lean) · Explicit residue periods and bounded gap representatives
+- [Astra0039](Extensions/Astra0039.lean) · Joint compression of both gaps in sorted three-column patterns
 
 ## Research leads
 
@@ -68,4 +71,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    In Astra0037 convert grid transport to signed zero-slope leaves of Three.sorted; combine with explicit eventual periods for powers and sequence residues, then bound the gap scans and prove the threshold-table criterion. Machine cost remains separate.
+    Astra0040: bound the minimum for bounded gaps by affine stabilization and residue shifting, and prove a pumping criterion for unbounded minima. Then instantiate explicit periods and denominators for a finite threshold-table scan.
