@@ -177,12 +177,12 @@ def triangles(rows,M):
             assert not leq(left,(5**(2*(V-max(v,w))),0))
         print('triangle shift',shift,'hits',seen,'labels',len(records),'pairs',len(records)*(len(records)-1)//2)
 
-def fast_windows(rows,N=65536,r=8):
+def fast_windows(rows,N=65536,r=8,observe=None):
     # First N odd times. Fixed-point propagation modulo one via the matrix A.
     # Start floor(Q*beta)/Q. The unwrapped errors are e_1=O(1/Q),
     # e_k=e_1*(beta^k-gamma^k)/sqrt(5), hence <2^-190 for k<=2N.
     # Retaining 96 bits below gives a lift within 2/S in each coordinate.
-    assert 8<=r<=12
+    assert 8<=r<=24
     bits=4*N+192
     Q=1<<bits
     mask=Q-1
@@ -194,7 +194,7 @@ def fast_windows(rows,N=65536,r=8):
     # All comparisons that decide membership must be comfortably interior.
     # For |X|<=2 and |Y|<=1, floor-products introducing phi cost at most
     # 3/S, and the propagated coordinate errors cost at most 10/S.
-    # At most 12 digit steps, each doubling the previous error and adding
+    # At most 24 digit steps, each doubling the previous error and adding
     # at most 5/S. The guard tol/S is much larger than the total error.
     center=set()
     pairs=set()
@@ -232,6 +232,7 @@ def fast_windows(rows,N=65536,r=8):
         word=tuple(reversed(right))+tuple(left)
         assert all(not (d and f) for d,f in zip(word,word[1:]))
         if n<len(rows):assert word==window(rows[n],2*n-1,r)
+        if observe is not None:observe(n,word)
         center.add(word)
         if full_word is None and len(center)==wanted:full_word=n
         # Each coordinate is safely on the reported side of the mesh boundaries.
