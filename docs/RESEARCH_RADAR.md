@@ -27,6 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Revised editions from four December papers](#brief-2026-12-15-december-revisions) | conditional | Which improvements justify new published versions of the four papers? |
 | [Integrating three December research projects](#brief-2026-12-15-december-math) | conditional | How do the three research branches fit together, and which claims warrant separate papers? |
 | [Four mathematics editions and journal records](#brief-2026-12-15-december-editions) | review | What do the finished arguments prove and what can be replayed? |
 | [Counting rational lifts through covers and the sharp logarithm in Serre’s question](#brief-2026-12-15-uniform-specialization) | conditional | Which covers can cost a logarithm in Serre’s projective question, and how many terms of a progression can lift through a curve? |
@@ -84,6 +85,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-december-revisions"></a>
+
+## Revised editions from four December papers
+
+**conditional** · ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction · observed 2026-12-15T02:20:49Z
+
+Which improvements justify new published versions of the four papers?
+
+The fixed-cover calculation now includes an explicit rank-four coefficient. The progression argument controls all exponents above a logarithmic threshold under a weak abc input. A quartic family has computable singleton-or-empty proper slices while the full predicate can encode multiplication. The two-window test uses O(R log(2R)) frequencies at each integer scale and retains exponential prime-power range. Earlier journal versions are preserved.
+
+**Reusable:** An analytic multiplier permits frequency truncation while controlling periodization against an exponentially growing distribution. A disjoint interval around an injective code forces every individual coordinate to determine a witness tuple.
+
+**Needs / next question:** Monitor public review and any subsequent corrections. The manuscripts need independent specialist scrutiny.
+
+**Limits:** The arithmetic inputs are identified in each article. The quartic obstruction is unconditional. The spectral grid argument still uses unbounded scales. No external human proof review or kernel verification is claimed.
+
+**Evidence:** Written arguments, finite Python controls, pinned decision record, archived articles and dated journal receipts where confirmed.
+
+**Build scope:** Replay the four Python scripts with check_editions.py. Typeset each manuscript with pdfLaTeX. The central formal build is separate.
+
+**Observed branch:** `release/2026-12-15-december-revisions` · **Source:** `363f80a8c4a888adfd505edea1ac59404e3d34ce`
+
+[Source 1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/363f80a8c4a888adfd505edea1ac59404e3d34ce) · [Source 2](https://certxiv.org/abs/certxiv:2612.00100v2) · [Source 3](https://certxiv.org/abs/certxiv:2612.00101v2) · [Source 4](https://certxiv.org/abs/certxiv:2612.00102v2) · [Source 5](https://certxiv.org/abs/certxiv:2612.00103v2) · [Editable summary](../research/briefs/2026-12-15-december-revisions.json)
+
+**Connection (tested) to [2026-12-15-december-editions](#brief-2026-12-15-december-editions):** The revised manuscripts extend the first editions and retain the original computational controls.
 
 <a id="brief-2026-12-15-december-math"></a>
 
