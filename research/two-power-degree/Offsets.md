@@ -2,6 +2,8 @@
 
 **Draft for scrutiny, 16 December 2026.** Willy Nilsson directs this research. Claude Fable proposed the higher-rank argument in Section 1. Codex checked it and developed the finite search, counting transfers and entropy criterion. GPT-6.3 Astra and Codex independently obtained closely related grid-doubling proofs. Astra contributed the two-endpoint residue method in Section 6. These are written arguments. The strength of the counts depends on the specified parts of [Golden.md](Golden.md), which are themselves research drafts.
 
+[Strip and mirror follow-up](Strip.md). The exponential hypothesis in Section 6 can be weakened to a stretched exponential of any fixed exponent above one half under the same underlying compilation and transfer assumptions. The required growth remains open.
+
 ## What changes
 
 For each finite binary word with no adjacent ones there is a **computable constant** $J$ such that the word occurs infinitely often in the greedy base-$\varphi$ expansion of $5^n$, with center at one of

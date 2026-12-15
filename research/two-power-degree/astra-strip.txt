@@ -1,0 +1,455 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+The source drafts are Golden.md, Returns.md, Offsets.md and astra-expanding.txt. Compare the separate proof in Strip.md.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# A stretched-exponential criterion for the expanding quadratic case
+
+**Proposed research note for scrutiny.**
+
+There is a way to use slower than exponential word complexity. It requires two changes to the two-endpoint argument:
+
+1. Charge the endpoint boxes to the **actual complexity at a smaller radius**, rather than to the total number of boxes in the torus.
+2. Allow successful moduli to occur in widely separated groups of scales. Recover the full graph of square from a partial graph by an additive interpolation argument with bounded witnesses.
+
+The second change is important. A complexity lower bound at every radius need not give a suitable complexity *increment* at every radius.
+
+I use the coding, the finite-fibre compilation lemma, and the stipulated lower-bound transfer and upper bound in the question. The dynamical lower bound in the following theorem remains a hypothesis.
+
+## 1. Main result
+
+Write
+\[
+ W(r,H)=\#\left\{
+ (d(n,2n-1+i))_{-r\le i\le r}:1\le n\le H
+ \right\}.
+\]
+
+**Theorem 1.** Suppose that for some \(D,c>0\) and some \(\delta>1/2\), for every sufficiently large integer \(r\),
+\[
+ \boxed{\qquad W(r,\lfloor e^{Dr}\rfloor)
+                  \ge \exp(c r^\delta).\qquad}                 \tag{1}
+\]
+Then the repeated signed state admits a finite-fibre existential additive definition of square, using the supplied compilation lemma. Consequently the stipulated transfer gives the two-jump lower bound, and hence exactly two jumps under the stipulated upper bound.
+
+The same conclusion holds if the count in (1) is taken over the strip
+\[
+ p=2n-1+j,\qquad |j|\le Cr
+\]
+for any fixed \(C\).
+
+In particular, **positive exponential word complexity is not necessary for this approach**. A lower bound such as
+\[
+ \exp(r^{0.51})
+\]
+would suffice, without any assumption about the distribution of those words.
+
+There is also considerable freedom in the observation horizon. We will use a larger, still finite-fibre, cap in the intermediate return problem.
+
+## 2. A complexity-sensitive endpoint estimate
+
+For fixed \(\kappa>0\), define \(\widetilde M(q)\) just as \(M_C(q)\) in the question, but with mesh
+\[
+ \frac1{\lceil\beta^{\kappa q^2}\rceil}
+\]
+and index interval
+\[
+ \widetilde I_q=
+ \left[10q^2,\left\lfloor\beta^{\lfloor\beta^q\rfloor}\right\rfloor
+ \right]\cap\mathbb N.                                      \tag{2}
+\]
+
+The enlarged cap does not require a stronger compiler. Introduce an integer offset \(u\) and impose
+\[
+ u\le\beta^q,\qquad K\le\beta^u.
+\]
+For instance the first comparison is implemented as
+\[
+ u\beta^u\le\beta^{u+q}.
+\]
+Both witnesses are bounded for fixed \(q\). No multiplication of two arbitrary offsets has been introduced.
+
+Fix an integer \(h\ge2\). Call a modulus successful if
+\[
+ \log\widetilde M(q)\ge q^{1/h}.                              \tag{3}
+\]
+Call a dyadic range \((Q/2,Q]\) good if it contains at least \(Q/200\) successful moduli.
+
+Put \(w(r,H)=\log W(r,H)\).
+
+**Lemma 2.** Given any fixed \(0<\lambda<1\), one can choose a fixed \(\kappa>0\) such that the following holds. Set
+\[
+ s_Q=2\left\lfloor Q^2/80\right\rfloor,\qquad
+ r_Q=\left\lfloor s_Q\frac{\log\gamma}{\log\varphi}\right\rfloor.
+\]
+If \((Q/2,Q]\) is not good, then
+\[
+ w(r_Q,H)
+ \le 2w(\lceil\lambda r_Q\rceil,H+s_Q)
+                +O(Q^{1+1/h}),                              \tag{4}
+\]
+provided the upper endpoints \(2H+s_Q+1\) fit inside the caps (2) for all \(Q/2<q\le Q\).
+
+All implied constants are independent of \(Q,H\).
+
+**Proof.** Use the displacement
+\[
+ C_k(s)=m_{k+s}-A^sm_k=A^sf_k-f_{k+s}.
+\]
+The ideal calculation in Step A of the supplied two-endpoint proof gives, for any set of at least \(0.49Q\) moduli in the range,
+\[
+ \log_5N\left(\bigcap_q(\gamma^q-1)O\right)\ge Q^2/32.
+\]
+A difference of two displacements has norm \(O(5^s)\) in the algebraic coordinates. Since \(s=s_Q\le Q^2/40\), the displacement is determined by its residues at those moduli.
+
+Use the unsuccessful moduli as this set. There are enough of them.
+
+As in Step B, each displacement accounts for only \(O(1)\) radius-\(r_Q\) starting words. Discard \(k<10Q^2\), at a cost of \(O(Q^2)\) starting words.
+
+Now comes the change in the proof. Record the two endpoint boxes at resolution \(\lceil\beta^{\kappa Q^2}\rceil\). Choose \(\kappa\) so small that a radius-\(\lceil\lambda r_Q\rceil\) word rectangle has side lengths at most a constant times this mesh. By the supplied coding and bounded-overlap argument, one such word meets only \(O(1)\) fine boxes.
+
+Both endpoints are odd times, since \(s_Q\) is even. The number of endpoint-box pairs actually occurring is therefore at most
+\[
+ O\big(W(\lceil\lambda r_Q\rceil,H+s_Q)^2\big).
+\]
+This replaces the ambient-area estimate in the original argument.
+
+Conditional on these boxes, the two residue classes at an unsuccessful \(q\) have at most
+\[
+ 16\exp(2q^{1/h})
+\]
+possibilities. Their pair determines the residue of the displacement. Multiplying over the selected moduli costs
+\[
+ \exp\big(O(Q^{1+1/h})\big).
+\]
+The ideal intersection determines the displacement itself. Taking logarithms and absorbing the discarded initial words proves (4). \(\square\)
+
+The exponent \(1/2\) in Theorem 1 has a specific origin here: the argument records data at order \(Q\) moduli while the word radius is of order \(Q^2\).
+
+## 3. Successful scales need only have polynomial gaps
+
+**Lemma 3.** Under (1), choose \(h\) sufficiently large that
+\[
+ \alpha:=\frac{1+1/h}{2}<\delta.
+\]
+There is a fixed \(\kappa>0\) such that for every sufficiently large integer \(x\), there is a good range \((Q/2,Q]\) with
+\[
+ x^2\le Q\ll x^{10}.                                        \tag{5}
+\]
+
+**Proof.** Choose \(\lambda\) small enough that, after allowing for rounding and the passage between neighboring \(r_Q\)'s, the radius contraction in (4) is at most some \(\lambda_0<1\) satisfying
+\[
+ 2\lambda_0^{1/4}<1.
+\]
+Choose \(\kappa\) accordingly.
+
+Start at radius \(R=x^{20}\) and horizon \(H=\lfloor e^{DR}\rfloor\). Suppose all ranges with \(x^2\le Q\le C_0x^{10}\) are bad, for a sufficiently large fixed \(C_0\).
+
+For a current radius \(t\), take the least \(Q\) with \(r_Q\ge t\). Then
+\[
+ Q\asymp\sqrt t,\qquad r_Q=t+O(\sqrt t).
+\]
+Apply monotonicity in the radius and (4). Until \(t=O(x^4)\), this gives
+\[
+ w(t,H')\le 2w(t',H'+O(t))+O(t^\alpha),
+ \qquad t'\le\lambda_0 t.                                  \tag{6}
+\]
+One can stop at a sufficiently large constant times \(x^4\) to ensure \(Q\ge x^2\) throughout.
+
+The total increase in the horizon is \(O(R)\). All uses of (4) are legitimate: even the smallest cap in (2) encountered here dominates \(2e^{Dx^{20}}+O(x^{20})\) for large \(x\).
+
+Iterating (6), the error terms sum to \(O(R^\alpha)\), since \(2\lambda_0^\alpha<1\). If \(j\) iterations occur, then \(2^j=O(R^{1/4})\). At the terminal radius use the trivial binary-word bound \(w(t,H')=O(t)\). Thus
+\[
+ w(R,H)\ll R^\alpha+R^{1/4}x^4
+           =R^\alpha+R^{9/20}.
+\]
+This contradicts (1), since \(\delta>\alpha>1/2\). \(\square\)
+
+This does **not** prove positive lower density of successful moduli. It proves something different: sufficiently many successes occur together at some scale between two polynomially related bounds.
+
+That distinction is why the next step is needed.
+
+## 4. From stretched-exponential multiplicity to a partial square graph
+
+The small-lift test can certify a power-sized period rather than a positive fraction of the modulus.
+
+**Lemma 4.** With success defined by (3), there is a finite-fibre certificate \(R(q,p)\), available through the supplied compiler, with the following properties for sufficiently large \(q\):
+
+* Soundness:
+  \[
+  R(q,p)\Longrightarrow
+  \exists d\mid q,p,\qquad d\gg q^{1/(2h)}.                 \tag{7}
+  \]
+* Completeness: if \(q\) is successful, \(q\mid p\), and
+  \[
+  4(q+p)<\kappa q^2-O(1),
+  \]
+  then \(R(q,p)\) holds, provided \(10q^2\ge10(q+p)\).
+
+**Proof.** Use the certificate of Returns.md, with its corrected **minus** sign for the quotient correction. Replace the fixed upper annulus exponent \(\sigma q\) by an addressed integer \(t\asymp q^{1/(2h)}\). For example, select
+\[
+ \beta^j\le q<\beta^{j+1},\qquad
+ \ell=\lfloor j/(2h)\rfloor,\qquad t=\lfloor\beta^\ell\rfloor.
+\]
+These are permitted comparisons and additive constraints.
+
+Require a return of precision \(\beta^{-4(q+p)}\), with lower index at least \(10(q+p)\), and the annulus
+\[
+ \beta^{-\lfloor4q/5\rfloor}
+ <
+ \max_{i=0,1}
+ \left\|\frac{H\beta^i}{\beta^q-1}
+              -\frac q{\beta^q-1}\right\|
+ <
+ \beta^{-t}.
+\]
+Use the corresponding \(V_i\) tests from the supplied certificate. Use the enlarged upper index cap (2).
+
+The separation estimate for nonzero fixed points of \(A^q\) is unchanged. The quotient error and correction estimates are unchanged. Hence the lift is a nonzero point of period \(d\mid q,p\) at distance \(O(\beta^{-t})\) from zero. The smallest-lift argument gives
+\[
+ d\ge t-O(1),
+\]
+proving soundness.
+
+For completeness, the successful box supplies at least \(\exp(q^{1/h})\) distinct lifted points. Packing gives two distinct ones at distance
+\[
+ O(\exp(-q^{1/h}/2))=o(\beta^{-t}).
+\]
+Their difference supplies the return and the upper annulus test. The nonzero fixed-point separation supplies the lower test. The condition \(q\mid p\) supplies the \(V_i\) test.
+
+All integer witnesses, including the quotient witnesses, are bounded at fixed \(q,p\). The implementation is exactly the shifted weighted-offset implementation of the supplied note, with the new addressed tolerance and cap. \(\square\)
+
+We next use a fixed, but possibly large, number of nearby moduli.
+
+**Lemma 5.** There is an existential partial graph \(P(a,b)\) with finite fibres such that:
+
+1. \(P(a,b)\) implies \(b=a^2\).
+2. For each sufficiently large good range \((Q/2,Q]\), at least \(c_1Q\) distinct integers \(a\le Q\) satisfy \(P(a,a^2)\), for some fixed \(c_1>0\).
+
+**Proof.** Choose an integer \(L\ge2\) with \(4/L^2<\kappa\), and an integer \(m>4h\). Fix a sufficiently large constant \(J\).
+
+Require \(m\) certificates from Lemma 4, at distinct moduli
+\[
+ q_i=La+i,\qquad 0\le i\le J.
+\]
+The selection of the offsets is a finite disjunction. For each selected \(i\), use precisely the linear adjustment from Section 7 of the supplied Returns note:
+\[
+ L^2p_i=L^2b+u_iq_i-i^2,\qquad
+ 0\le u_i<L^2,\qquad u_i\equiv i-La\pmod{L^2}.
+\]
+The identity in the proof is
+\[
+ p_i=b-a^2+q_i(La-i+u_i)/L^2.                               \tag{8}
+\]
+The quotient on the right is integral. In particular, (7) gives
+\[
+ d_i\mid b-a^2,\qquad d_i\gg a^{1/(2h)}.
+\]
+For distinct offsets,
+\[
+ \gcd(d_i,d_j)\mid |i-j|.
+\]
+Consequently
+\[
+ \operatorname{lcm}(d_i)
+ \ge \frac{\prod_i d_i}{\prod_{i<j}\gcd(d_i,d_j)}
+ \gg_{J,m} a^{m/(2h)}.
+\]
+Because \(m/(2h)>2\), this eventually exceeds any fixed multiple of \(a^2\).
+
+Impose also a coarse expressible upper bound \(b=O(a^2)\) containing \(a^2\), for example by requiring
+\[
+ \beta^j\le a<\beta^{j+1},\qquad 0\le b\le\beta^{2j+2}.
+\]
+It follows that \(b=a^2\). Exclude the bounded initial exceptions by a fixed lower bound on \(a\).
+
+Conversely, for \(b=a^2\), (8) gives \(q_i\mid p_i\) and
+\[
+ p_i=q_i^2/L^2+O_{J,L}(q_i).
+\]
+Thus every successful modulus among the chosen offsets supplies its required certificate for large \(a\).
+
+Finally partition a good range into disjoint blocks of a fixed length \(B\), a multiple of \(L\), starting at multiples of \(B\). Discard the at most two incomplete boundary blocks. Take \(J=B-1\). If \(B\) is sufficiently large compared with \(m\), a positive proportion of the blocks must contain at least \(m\) successful moduli: otherwise the unsuccessful blocks contribute at most \(m-1\) successes each, contradicting the lower bound \(Q/200\).
+
+Each such block begins at \(La\) for a different \(a\). This proves the claimed count. \(\square\)
+
+## 5. Interpolation removes the density requirement
+
+Here is a useful way to finish the reduction without requiring positive lower density of the successful moduli.
+
+**Lemma 6 (bounded interpolation).** Suppose a finite-fibre partial graph \(P(a,b)\) is sound for square, and that for every sufficiently large input \(x\) there is an \(N\) with
+\[
+ x^2\le N\le Cx^{10}
+\]
+such that at least \(cN\) integers in \([0,N]\) belong to the domain of \(P\). Then the full square graph has a finite-fibre existential definition in the same language, with the permitted power comparisons.
+
+**Proof.** Partition \([0,N]\cap\mathbb Z\) first by residue modulo \(x\), then partition each resulting progression into consecutive groups of a fixed length \(B\). Choose \(B>4/c\).
+
+If every group contained at most two domain elements, the domain size would be at most
+\[
+ 2N/B+O(x),
+\]
+a contradiction for large \(x\).
+
+There therefore exist domain elements
+\[
+ y,\qquad y+ix,\qquad y+jx,\qquad 1\le i<j<B.
+\]
+No equal-spacing assertion is needed.
+
+For a proposed value \(b\) of \(x^2\), require
+\[
+ P(y,b_0),\quad P(y+ix,b_i),\quad P(y+jx,b_j),
+\]
+and the additive identity
+\[
+ i(b_j-b_0)-j(b_i-b_0)=ij(j-i)b.                            \tag{9}
+\]
+The choices of \(i,j\) form a finite disjunction. Soundness follows by substituting the three true squares into (9). Completeness follows from the group just found.
+
+Finally impose \(y\le\beta^x\). This retains the witnesses since \(N\le Cx^{10}<\beta^x\) eventually, and ensures finite fibres over the input. Bounded initial inputs can be supplied separately. \(\square\)
+
+Lemmas 3 and 5 give the hypothesis of Lemma 6 (with an adjustment of the fixed constants in the lower bound for \(N\), if necessary). This proves Theorem 1. The strip version follows by enclosing each strip word in a center word of radius \(r+\lceil Cr\rceil\), losing at most \(2\lceil Cr\rceil+1\) in the count.
+
+**The finite-fibre issue here is substantive.** Interpolation at arbitrary remote successful scales would not by itself suffice. The polynomial gap bound and the explicit cap on \(y\) are what make the argument usable.
+
+## 6. What the mirror and fixed offsets actually give
+
+There are three operations that must be distinguished.
+
+### 6.1. Fixed offsets
+
+In the supplied lattice coordinates, \(A\) acts as \(M_\gamma\). Therefore
+\[
+ U=M_\varphi=3I-A,\qquad
+ U^{-1}=-(A-2I).
+\]
+In particular \(U\) is an integral automorphism commuting with \(A\), and on the \(\beta\)-eigenline
+\[
+ U^{-j}v=(-1)^j(\beta-2)^jv.
+\]
+
+For fixed \(j\), these are accessible fixed algebraic coefficients, expandable into a fixed finite expression in powers of \(\beta\). Negative fixed offsets are equally permissible because \(\varphi\) is a unit.
+
+But a fixed offset changes the return problem only by bounded constants. Writing \(B=U^{-j}\), the new rounded vectors have the form
+\[
+ \widetilde m_k=Bm_k+e_k
+\]
+with \(e_k\) in a fixed finite set. The map \(B\) induces an automorphism of \(G_q\), and a source mesh box meets only boundedly many destination boxes, with the same assertion for \(B^{-1}\).
+
+Thus the maximal local residue multiplicities before and after any fixed offset are comparable up to constants depending on that offset. A fixed finite menu cannot create the desired growing multiplicity from nothing.
+
+A variable offset is a different matter. The expansion
+\[
+ (\beta-2)^j=\sum_{i=0}^j\binom ji(-2)^{j-i}\beta^i
+\]
+is not an expression of the finite format of Lemma 4 when \(j\) is quantified.
+
+There is even an elementary obstruction to replacing it by a uniformly sparse unweighted identity. With a fixed number of terms and coefficients from a fixed finite subset of \(K\), one cannot have
+\[
+ \beta^k\varphi^j=\sum_{\nu=1}^l c_\nu\beta^{p_\nu},
+ \qquad p_\nu\ge0,                                         \tag{10}
+\]
+along a sequence with \(j\to+\infty\).
+
+Indeed, pass to a subsequence on which all gaps between ordered exponents either are fixed or tend to infinity. Combine the fixed-gap clusters and discard zero clusters. If \(P\) denotes the top surviving exponent, the right side has magnitude comparable to \(\beta^P\) and its conjugate has magnitude comparable to \(\gamma^P\). In particular, with \(\tau=\log\gamma/\log\beta\),
+\[
+ \log|X'|-\tau\log|X|=O(1).
+\]
+For the left side of (10) this expression is
+\[
+ -(1+\tau)j\log\varphi,
+\]
+a contradiction.
+
+This rules out the straightforward sparse-power implementation, not every conceivable existential implementation with auxiliary variables.
+
+### 6.2. The mirror line
+
+Let \(J\) exchange the two embedding coordinates. It preserves \(\mathcal D\). At odd \(k=2n-1\), writing \(S=5^n\varphi^{-k}\), one has
+\[
+ J(S,0)=(0,S)\equiv(-S',0)
+       =(5^n\varphi^k,0)\pmod{\mathcal D}.
+\]
+This is exactly the digit coding at position \(-k\).
+
+In the original integer lattice basis the exchange is the unimodular matrix
+\[
+ B=\begin{pmatrix}-1&0\\-5&1\end{pmatrix},
+ \qquad B^2=I,\qquad BAB=5I-A.
+\]
+
+The mirror is consequently a fixed bi-Lipschitz transformation of the observed torus points. By the rectangle diameter and bounded-overlap estimates, its radius-\(r\) word count is comparable to the original center-word count, uniformly in \(r\) and the horizon.
+
+For its **natural conjugated dynamics**, its residue problem is equivalent as well:
+\[
+ B(A^q-I)=( (5I-A)^q-I)B.
+\]
+
+An important qualification is that \(B\) does **not** commute with \(A\). Applying the mirror to rounded vectors while retaining the original quotient \(G_q(A)\) is not justified by this equivalence. That mixed problem could contain different data. The supplied quotient compiler has not shown how to exploit it.
+
+### 6.3. Conjugate state versus real conjugate powers
+
+The identity
+\[
+ \gamma^k=T_k-\beta^k
+\]
+is useful modulo one. It is not permission to insert \(\gamma^k\) as a real term at an addressed offset in Lemma 4.
+
+The compiler gives access to trace rows at actual state indices and, after the anchor construction and normalization, to the dominant real projections at relative offsets. These are different operations. In particular, normalization of a trace row at \(t+k\) gives
+\[
+ \beta^{-t}T_{t+k}
+ =\beta^k+(\gamma/\beta)^t\gamma^k,
+\]
+not \(\beta^k+\gamma^k\).
+
+Nor does a pure conjugate-power return automatically give new quotient information. For \(K\equiv L\pmod q\),
+\[
+ \frac{\gamma^K-\gamma^L}{\gamma^q-1}\in O,
+\]
+and its trace gives
+\[
+ \frac{\gamma^K-\gamma^L}{\gamma^q-1}
+ \equiv-
+ \frac{\beta^K-\beta^L}{\beta^q-1}\pmod1.
+\]
+The same holds after a fixed shift. Thus even if these particular conjugate quotient tests were exposed, in a common index residue class they reproduce the old tests up to sign.
+
+**Conclusion:** neither the mirror nor fixed offsets presently widen the return search in the required asymptotic sense. Variable offsets remain an additional compilation problem, not an available consequence of conjugation.
+
+## 7. Why the band estimates do not address the new threshold
+
+The almost quadratic estimates in the supplied note count occurrences, not distinguishable local configurations.
+
+There is a simple way to see the logical gap. In an abstract separated-digit array, overwrite the central strip
+\[
+ |p-(2n-1)|\le\sqrt n
+\]
+by the same fixed admissible two-sided sequence in every row, inserting boundary zeros if necessary. Through row \(M\) this changes only \(O(M^{3/2})\) digits.
+
+Consequently almost quadratic lower bounds for total occurrences of ones, and likewise for disagreements with translations in comparable row ranges, survive this modification. Yet the radius-\(r\) central word is fixed for every \(n>(r+2)^2\). Its complexity over any horizon is \(O(r^2)\).
+
+One can even choose the fixed sequence to contain every admissible finite word. Then the qualitative assertion that every word occurs infinitely often at a bounded offset survives too.
+
+This is not a counterexample for the algebraic orbit. It shows why neither the band counts nor their combination with the qualitative bounded-offset theorem supplies the missing complexity argument.
+
+## 8. Remaining target
+
+The strongest concrete target from this reduction is now
+\[
+ \boxed{\displaystyle
+ \log W(r,e^{Dr})\gg r^{1/2+\epsilon}
+ }
+\]
+for any fixed \(\epsilon>0\), or the corresponding strip count. The rate need not be linear.
+
+The argument also identifies a sharper obstruction. If the finite-fibre square construction above fails, then for every fixed sufficiently large \(h\) there must be arbitrarily large scales \(x\) at which the small-modulus residue bound forces, by the multiscale endpoint argument,
+\[
+ \log W(x^{20},e^{Dx^{20}})
+ \ll (x^{20})^{(1+1/h)/2}.
+\]
+This is a restriction on the actual orbit, not merely a statement that a particular word has not been found.
+
+What is still missing is an arithmetic argument excluding such low-complexity scales. The supplied Subspace Theorem argument excludes proportional-length repetitions at a linear observation horizon; it does not yet exclude this stretched-exponential complexity obstruction.
+
+The square-root exponent is a barrier of the present **joint residue counting argument**, not a demonstrated barrier of the dynamical problem. Lowering it further would require either compressing the simultaneous residue information more efficiently than a product over order \(Q\) moduli, or a different way of certifying substantial periods.
