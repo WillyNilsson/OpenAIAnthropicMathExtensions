@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T22:05:33Z
+Work in progress · 2026-12-15T22:13:20Z
 
-112 new Lean modules compiled with warnings treated as errors. The axiom audit found 783 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+114 new Lean modules compiled with warnings treated as errors. The axiom audit found 793 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 83. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 86. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -122,6 +122,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0110](Extensions/Astra0110.lean) · Exact-domain affine listing compiler and its halting degree
 - [Astra0111](Extensions/Astra0111.lean) · Sparse affine templates with prescribed enumerable fibres
 - [Astra0112](Extensions/Astra0112.lean) · Affine slack transformation detecting infinite solution sets
+- [Astra0113](Extensions/Astra0113.lean) · Infinitude lower bound for total affine promise compilers
+- [Astra0114](Extensions/Astra0114.lean) · Second-jump totalization and exact degree of total affine promise compilation
 
 ## Research leads
 
@@ -146,6 +148,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0157   Two-power loss  exact cancellation  and a seed for recurrent good cuts](notes/challenge-0157.txt)
 - [Mathematical challenge 0171   From two power predicates to finitely many  recurrent cuts and bounded threshold revisions](notes/challenge-0171.txt)
 - [Mathematical challenge 0185   Gap dominance and sharp witness bounds for pure power predicates](notes/challenge-0185.txt)
+- [Mathematical challenge 0199   Total promise compilation  exact degrees for a single affine family](notes/challenge-0199.txt)
 
 ## Handoff
 
@@ -153,4 +156,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0113: construct uniform halting indices for a rejection and for a rejection accompanied by an affine witness, then derive the infinitude lower bound for totalized promise compilers.
+    Astra0115: construct one fixed affine family attaining the total lower bound by combining a finite halting branch and a program-domain branch in line_labeled_template, then applying tall.

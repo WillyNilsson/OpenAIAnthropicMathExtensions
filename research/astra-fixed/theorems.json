@@ -7533,5 +7533,105 @@
     "module": "Extensions.Astra0112",
     "name": "FixedQuery.Astra.line_rejection_test",
     "statement": "∀ (Q : ℕ → Prop) (c : Nat.Partrec.Code),\n  ((¬∀ (b : ℕ), Q b) → FixedQuery.Compiler.Decides c Q) →\n    ((∀ (b : ℕ), Q b) ↔\n      (∃ b k, 0 ∈ Nat.Partrec.Code.evaln k c b) → ∃ b k, 0 ∈ Nat.Partrec.Code.evaln k c b ∧ Q b)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0113",
+    "name": "FixedQuery.Astra.AffineBoxData.rejection_key",
+    "statement": "∀ {R J : Type} {n B : ℕ} [Fintype R] [Fintype J] (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    ∀ (A : Prop),\n      ∃ g,\n        Computable g ∧\n          ∀ (z v : ℕ),\n            FixedQuery.Jump.halts (g (Nat.pair z v)) ↔\n              ∃ b k,\n                0 ∈ Nat.Partrec.Code.evaln k (FixedQuery.Jump.decodeCode v) b ∧\n                  (A → (D.fiber B z b).Nonempty)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0113",
+    "name": "FixedQuery.Astra.affine_total_promise_inf_lower",
+    "statement": "∀ {B : ℕ} {O : Set (ℕ →. ℕ)},\n  2 ≤ B →\n    (∀ (R J : Type) [Fintype R] [Fintype J] (n : ℕ) (D : FixedQuery.Astra.AffineBoxData R J n),\n        ∃ p, Nat.RecursiveIn O p ∧ D.TotalValid B p) →\n      Nat.RecursiveIn O FixedQuery.Jump.infOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0113",
+    "name": "FixedQuery.Astra.line_halting_implication",
+    "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n    ∀ {v : ℕ → ℕ},\n      (Nat.RecursiveIn O fun z => Part.some (v z)) →\n        ∀ {g h : ℕ → ℕ},\n          Computable g →\n            Computable h →\n              Nat.RecursiveIn O fun z =>\n                Part.some\n                  (if\n                      FixedQuery.Jump.halts (g (Nat.pair z (v z))) →\n                        FixedQuery.Jump.halts (h (Nat.pair z (v z))) then\n                    0\n                  else 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0114",
+    "name": "FixedQuery.Astra.AffineBoxData.compile_total",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} [Fintype R] [Fintype J]\n  (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n      ∀ (d : Nat.Partrec.Code),\n        ∃ g,\n          (Nat.RecursiveIn O fun z => Part.some (Encodable.encode (g z))) ∧\n            (∀ (z : ℕ),\n                (∀ (b : ℕ), (D.fiber B z b).Finite) →\n                  FixedQuery.Compiler.Decides (g z) fun b => (D.fiber B z b).Nonempty) ∧\n              ∀ (z : ℕ), (¬∀ (b : ℕ), (D.fiber B z b).Finite) → g z = d"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0114",
+    "name": "FixedQuery.Astra.AffineBoxData.list_total",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} [Fintype R] [Fintype J]\n  (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n      ∀ (d : Nat.Partrec.Code),\n        ∃ g,\n          (Nat.RecursiveIn O fun z => Part.some (Encodable.encode (g z))) ∧\n            (∀ (z : ℕ),\n                (∀ (b : ℕ), (D.fiber B z b).Finite) →\n                  FixedQuery.Astra.LineLists (g z) (D.fiber B z)) ∧\n              ∀ (z : ℕ), (¬∀ (b : ℕ), (D.fiber B z b).Finite) → g z = d"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0114",
+    "name": "FixedQuery.Astra.affine_total_promise_degree",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      (∀ (R J : Type) [Fintype R] [Fintype J] (n : ℕ) (D : FixedQuery.Astra.AffineBoxData R J n),\n          ∃ p, Nat.RecursiveIn O p ∧ D.TotalValid B p) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.infOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0114",
+    "name": "FixedQuery.Astra.line_fill_compiler",
+    "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n    ∀ (P : ℕ → Prop) (good : ℕ → Nat.Partrec.Code → Prop) (d : Nat.Partrec.Code),\n      (∃ p,\n          Nat.RecursiveIn {FixedQuery.Jump.haltOracle} p ∧\n            (∀ (z : ℕ), P z → ∃ c, Encodable.encode c ∈ p z ∧ good z c) ∧\n              ∀ (z : ℕ), (p z).Dom ↔ P z) →\n        ∃ g,\n          (Nat.RecursiveIn O fun z => Part.some (Encodable.encode (g z))) ∧\n            (∀ (z : ℕ), P z → good z (g z)) ∧ ∀ (z : ℕ), ¬P z → g z = d"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0114",
+    "name": "FixedQuery.Astra.line_fill_of_domain",
+    "statement": "∀ {O : Set (ℕ →. ℕ)} {p : ℕ →. ℕ},\n  Nat.RecursiveIn O p →\n    (Nat.RecursiveIn O fun z => Part.some (if (p z).Dom then 0 else 1)) →\n      ∀ (k : ℕ), Nat.RecursiveIn O fun z => if (p z).Dom then p z else Part.some k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0114",
+    "name": "FixedQuery.Astra.line_fill_relative",
+    "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n    ∀ {p : ℕ →. ℕ},\n      Nat.RecursiveIn {FixedQuery.Jump.haltOracle} p →\n        ∀ (k : ℕ), Nat.RecursiveIn O fun z => if (p z).Dom then p z else Part.some k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0114",
+    "name": "FixedQuery.Astra.line_halt_of_inf",
+    "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Nat.RecursiveIn O FixedQuery.Jump.infOracle → Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
   }
 ]
