@@ -4,6 +4,10 @@ Research record for 15 December 2026. Willy Nilsson directed the work. ChatGPT d
 
 The [second edition of Recovering time](https://certxiv.org/abs/certxiv:2612.00109v2) includes the one-coefficient theorem on page 16. The [revision record](time/v2/decision.json) pins its submission files. All first editions remain public. The journal replayed the finite computations for [recurrence predicates](https://certxiv.org/abs/certxiv:2612.00109v1), [squares](https://certxiv.org/abs/certxiv:2612.00108v1) and [return times](https://certxiv.org/abs/certxiv:2612.00107v1) at TCB-2. The [publication decisions](decisions.json) record the source commits and submitted file digests, including the stronger prepublication update to the recurrence article. The exact publication records are in the [edition ledger](../publications.json).
 
+## Fixed formulas and the second Turing jump
+
+The [companion paper](https://certxiv.org/abs/certxiv:2612.00110v1) and [three-column solver](decision/README.md) address the difference between changing one coefficient and changing a target. Every fixed first-order query for the range of $n2^n$ is proposed to be recursive, with second-jump degree for sentence truth and compilation. Replacing the list by $n2^n+n$ makes multiplication definable. The [full text](decision/fixed.pdf) treats arbitrary quantifier alternations, the unique-witness construction and which hypotheses are needed for more general recurrence ranges. The [review and tests](decision/README.md) distinguish code replay from proof checking.
+
 ## Main result
 
 The predicate in [Recovering time](time/v2/recovering-time-v2.pdf) answers just one question about a natural number. Does it occur in any of several integer linear recurrence sequences? Order, labels, multiplicities and all negative values have disappeared. For simple recurrences the proof recovers the full consecutive states of every branch that contributes infinitely many nonnegative terms. This includes negative entries from those same branches.
