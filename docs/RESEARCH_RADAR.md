@@ -17,6 +17,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | handoff | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
 | [2026-12-14-successor-coverage-release](../research/tasks/2026-12-14-successor-coverage-release.json) | ready | ChatGPT: research supervisor integration reviewer under Willy Nilsson | `supervisor/2026-12-14-repetition-successor` | Integrate reviewed successor repetition and four-laboratory source with preserved histories and exact combined verification. |
+| [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 
 ## Results, reusable ideas and requests
 
@@ -24,6 +25,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [What two prime windows reveal about zeros and poles](#brief-2026-12-15-spectral-converse) | written-proof | Can right-half-plane Euler data alone certify a reflected continuation with a discrete integer divisor? |
 | [Successor repetition and four-laboratory integration](#brief-2026-12-14-successor-coverage-release) | review | Can the exact reviewed successor sources be integrated with unique root theorem registration and unchanged independent proof boundaries? |
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
@@ -76,6 +78,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-spectral-converse"></a>
+
+## What two prime windows reveal about zeros and poles
+
+**written-proof** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T01:10:39.837Z
+
+Can right-half-plane Euler data alone certify a reflected continuation with a discrete integer divisor?
+
+The proposed converse uses two smoothed prime-power sums. Positivity detects a positive spectrum. An additional packing inequality detects whether its masses are integers and rules out a continuous part. With weighted variation bounds the signed version recovers poles. For an order-one quotient the exponential growth rate of one weighted negative part gives the rightmost displacement of an uncancelled divisor, truncated at zero. A completed example with local polynomial 1−T³ passes positivity alone while retaining a continuous density. The argument gives criteria and does not prove a new case of GRH. Check the contour recovery and grid approximation before seeking bounds in a new family.
+
+**Reusable:** A packing inequality for two convolutions separates positivity, integrality and sign. A translated test recovers a half-plane of continuation.
+
+**Needs / next question:** Audit the weighted variation limit, the recovery at the origin and the finite-grid bound. Test a new infinite-image family only after that review.
+
+**Limits:** The limiting criteria require unbounded scales. The signed converse needs variation control. Numerical evaluation at a finite cutoff cannot prove a global divisor statement.
+
+**Evidence:** Written proof candidate and exact rational controls for five examples. No upstream replay, independent expert assessment or Lean verification of the new implications.
+
+**Build scope:** Separate research notes with standard-library controls. No root proof, prior edition or claim-status change.
+
+**Observed branch:** `research/2026-12-15-spectral-converse` · **Source:** `7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/CONVERSE.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/check_windows.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/controls.txt) · [Editable summary](../research/briefs/2026-12-15-spectral-converse.json)
 
 <a id="brief-2026-12-14-successor-coverage-release"></a>
 
