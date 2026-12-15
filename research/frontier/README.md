@@ -2,6 +2,8 @@
 
 Research record for 15 December 2026. Willy Nilsson directed the work. ChatGPT developed the arguments, drafted the manuscripts and ran the computations. The claims here are proposed written proofs. AI review and the checks below leave mathematical correctness and priority open to independent assessment.
 
+The first editions are public on certXiv. The journal replayed the finite computations for [recurrence predicates](https://certxiv.org/abs/certxiv:2612.00109v1), [squares](https://certxiv.org/abs/certxiv:2612.00108v1) and [return times](https://certxiv.org/abs/certxiv:2612.00107v1) at TCB-2. The [publication decisions](decisions.json) record the source commits and submitted file digests, including the stronger prepublication update to the recurrence article. The exact publication records are in the [edition ledger](../publications.json).
+
 ## Main result
 
 The predicate in [Recovering time](time/time.pdf) answers just one question about a natural number. Does it occur in any of several integer linear recurrence sequences? Order, labels, multiplicities and all negative values have disappeared. For simple recurrences the proof recovers the full consecutive states of every branch that contributes infinitely many nonnegative terms. This includes negative entries from those same branches.
@@ -28,7 +30,7 @@ These are separate contributions to the [earlier progression](https://certxiv.or
 * [Finite covers on toric varieties](cover.md) extends the projective-cover program to a proposed full logarithmic polynomial and power-saving error for finite Boolean cover events on smooth split projective toric varieties over the rationals. A separate reduction makes positivity of a secondary term for a double cover equivalent to rational Diophantine solvability. This is a decision equivalence, leaving that solvability problem open.
 * [Distorted high zeros](spectrum.md) studies character separation under smooth changes of zero height and joint splitting distributions under exact limiting correlations. The stated Artin hypotheses and distinction between the two experiments are essential.
 * [Additional orbit arguments](working/dynamics.md) include a later attempt to allow more power and Chebyshev coordinates. The additional claims are preliminary and received no second review. The compiled paper has the narrower scope stated above.
-* [Repeated Pisot roots](working/pisot.md) explores an extension with irrational bases using trace rounding and two overlapping intervals. This remains a separate proof candidate.
+* [Repeated Pisot roots](working/pisot.md) explores an extension with irrational bases using trace rounding and two overlapping intervals. [A stronger variant](working/pisot-positive.md) uses positive existential tests for a nearby multiple and an exact square. Both remain separate proof candidates.
 * [A shorter reconstruction proof](working/alternate-proof.tex) covers an unmixed nondegenerate signed sequence. This is an alternative section, excluded from the compiled paper.
 
 ## Review and handoff
