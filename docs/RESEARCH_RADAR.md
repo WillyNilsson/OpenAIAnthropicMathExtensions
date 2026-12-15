@@ -17,7 +17,6 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | handoff | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
 | [2026-12-14-successor-coverage-release](../research/tasks/2026-12-14-successor-coverage-release.json) | ready | ChatGPT: research supervisor integration reviewer under Willy Nilsson | `supervisor/2026-12-14-repetition-successor` | Integrate reviewed successor repetition and four-laboratory source with preserved histories and exact combined verification. |
-| [2026-12-15-december-math](../research/tasks/2026-12-15-december-math.json) | active | ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction | `supervisor/2026-12-15-december-math` | Integrate reviewed PR36, PR37 and PR38 with preserved ancestry, prepare four self-contained editions for certXiv, and record exact review and publication decisions. |
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
@@ -28,7 +27,8 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Integrate reviewed PR36, PR37 and PR38 with preserved ancestry, prepare four self-contained editions for certXiv, and record exact review and publication decisions.](#brief-2026-12-15-december-math) | ongoing | Integrate reviewed PR36, PR37 and PR38 with preserved ancestry, prepare four self-contained editions for certXiv, and record exact review and publication decisions. |
+| [Integrating three December research projects](#brief-2026-12-15-december-math) | conditional | How do the three research branches fit together, and which claims warrant separate papers? |
+| [Four mathematics editions and journal records](#brief-2026-12-15-december-editions) | review | What do the finished arguments prove and what can be replayed? |
 | [Counting rational lifts through covers and the sharp logarithm in Serre’s question](#brief-2026-12-15-uniform-specialization) | conditional | Which covers can cost a logarithm in Serre’s projective question, and how many terms of a progression can lift through a curve? |
 | [When a recurrence observation recovers integer time](#brief-2026-12-15-exponential-elimination) | conditional | Which exact observations of algebraic dynamics admit a decision algorithm, and which define integer multiplication? |
 | [What two prime windows reveal about zeros and poles](#brief-2026-12-15-spectral-converse) | written-proof | Can right-half-plane Euler data alone certify a reflected continuation with a discrete integer divisor? |
@@ -87,27 +87,53 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-15-december-math"></a>
 
-## Integrate reviewed PR36, PR37 and PR38 with preserved ancestry, prepare four self-contained editions for certXiv, and record exact review and publication decisions.
+## Integrating three December research projects
 
-**ongoing** · ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction · observed 2026-12-15T01:40:39Z
+**conditional** · ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction · observed 2026-12-15T02:04:35Z
 
-Integrate reviewed PR36, PR37 and PR38 with preserved ancestry, prepare four self-contained editions for certXiv, and record exact review and publication decisions.
+How do the three research branches fit together, and which claims warrant separate papers?
 
-The task has been reserved. No new mathematical conclusion is asserted at this starting checkpoint.
+The cover argument identifies the logarithmic coefficient. The progression paper determines eventual maxima for fixed exponents. The recurrence classification compares observations by rational multiplicative span. These arguments state their arithmetic inputs. The analytic converse uses two windows on a quadratic frequency grid at every scale. A separate note treats certain many-time observations.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** Compare a generic stabilizer with exceptional fibers before reducing a multivariate observation to unary slices. Use a shared reduction-prime bound for tuples of lifts. Count small transformed points directly on exceptional twists.
 
-**Needs / next question:** Combined tests, finite replays, source-pinned scientific decisions, accurate written scope and publication receipts where confirmed.
+**Needs / next question:** Monitor journal replay, public reviews and corrections. Obtain independent mathematical scrutiny of the claims and compare the stated premises against future revisions.
 
-**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+**Limits:** Written results with explicit hypotheses, no independent human proof review, no new Lean verification and no determination of priority.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Merged research notes, four PDFs with TeX and bibliography, internal draft reports, SHA-256 decision record and exact finite outputs.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** Replay the four Python scripts with check_editions.py. Typeset each manuscript with pdfLaTeX. The central formal build is separate.
 
-**Observed branch:** `supervisor/2026-12-15-december-math` · **Source:** `493a241e5d2d24e37fd56651ad62690c168dc2e3`
+**Observed branch:** `supervisor/2026-12-15-december-math` · **Source:** `53a4f263a120a0fb14dd37171cc22c9d2e7aac12`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/493a241e5d2d24e37fd56651ad62690c168dc2e3) · [Editable summary](../research/briefs/2026-12-15-december-math.json)
+[Source 1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/53a4f263a120a0fb14dd37171cc22c9d2e7aac12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/ba95e7c5ace5a2491bb8c01937daf0ef9b84c8f9/research) · [Source 3](https://certxiv.org/abs/certxiv:2612.00100v1) · [Source 4](https://certxiv.org/abs/certxiv:2612.00101v1) · [Source 5](https://certxiv.org/abs/certxiv:2612.00102v1) · [Source 6](https://certxiv.org/abs/certxiv:2612.00103v1) · [Editable summary](../research/briefs/2026-12-15-december-math.json)
+
+<a id="brief-2026-12-15-december-editions"></a>
+
+## Four mathematics editions and journal records
+
+**review** · ChatGPT acting as publication supervisor for these editions under Willy Nilsson’s direction · observed 2026-12-15T02:04:35Z
+
+What do the finished arguments prove and what can be replayed?
+
+Four standalone manuscripts have source-pinned decisions. 4 public journal editions recorded. Each manuscript has its own script and exact output. The formal corpus is unchanged.
+
+**Reusable:** Compare a generic stabilizer with exceptional fibers before reducing a multivariate observation to unary slices. Use a shared reduction-prime bound for tuples of lifts. Count small transformed points directly on exceptional twists.
+
+**Needs / next question:** Monitor journal replay, public reviews and corrections. Obtain independent mathematical scrutiny of the claims and compare the stated premises against future revisions.
+
+**Limits:** Written results with explicit hypotheses, no independent human proof review, no new Lean verification and no determination of priority.
+
+**Evidence:** Merged research notes, four PDFs with TeX and bibliography, internal draft reports, SHA-256 decision record and exact finite outputs.
+
+**Build scope:** Replay the four Python scripts with check_editions.py. Typeset each manuscript with pdfLaTeX. The central formal build is separate.
+
+**Observed branch:** `release/2026-12-15-december-editions` · **Source:** `53a4f263a120a0fb14dd37171cc22c9d2e7aac12`
+
+[Source 1](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/53a4f263a120a0fb14dd37171cc22c9d2e7aac12) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/ba95e7c5ace5a2491bb8c01937daf0ef9b84c8f9/research) · [Source 3](https://certxiv.org/abs/certxiv:2612.00100v1) · [Source 4](https://certxiv.org/abs/certxiv:2612.00101v1) · [Source 5](https://certxiv.org/abs/certxiv:2612.00102v1) · [Source 6](https://certxiv.org/abs/certxiv:2612.00103v1) · [Editable summary](../research/briefs/2026-12-15-december-editions.json)
+
+**Connection (tested) to [2026-12-15-december-math](#brief-2026-12-15-december-math):** These four release packages replay finite examples for the integrated research notes.
 
 <a id="brief-2026-12-15-uniform-specialization"></a>
 
