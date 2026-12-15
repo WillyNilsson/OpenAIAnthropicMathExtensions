@@ -4395,5 +4395,155 @@
     "module": "Extensions.Astra0059",
     "name": "FixedQuery.Astra.tt_upper",
     "statement": "∀ (B : ℕ), 2 ≤ B → FixedQuery.Tarski.TTInf fun z => FixedQuery.Tarski.sat B z 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.TTProfile.complement",
+    "statement": "∀ {A D : ℕ → Bool} {P : ℕ → Prop} {count g : ℕ → ℕ},\n  FixedQuery.Astra.TTProfile A P count →\n    Computable g → (∀ (i : ℕ), A i = !D (g i)) → FixedQuery.Astra.TTProfile D P count"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.TTProfile.count_computable",
+    "statement": "∀ {bit : ℕ → Bool} {P : ℕ → Prop} {count : ℕ → ℕ},\n  FixedQuery.Astra.TTProfile bit P count → Computable count"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.ttBit_inf_iff",
+    "statement": "∀ (P : ℕ → Prop), FixedQuery.Astra.TTBit FixedQuery.Tarski.infBit P ↔ FixedQuery.Tarski.TTInf P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.tt_inf_classification",
+    "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ (P : ℕ → Prop),\n      FixedQuery.Tarski.TTInf P ↔\n        ∃ g, Computable g ∧ ∀ (z x : ℕ), FixedQuery.Tarski.sat B (g z) x ↔ P z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.tt_jump_classification",
+    "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ {J : ℕ → Prop},\n      FixedQuery.Astra.InfComplementMaps J →\n        (FixedQuery.Astra.TTBit (fun e => decide (J e)) fun z => FixedQuery.Tarski.sat B z 0) ∧\n          ∀ (P : ℕ → Prop),\n            FixedQuery.Astra.TTBit (fun e => decide (J e)) P ↔\n              ∃ g, Computable g ∧ ∀ (z x : ℕ), FixedQuery.Tarski.sat B (g z) x ↔ P z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.tt_jump_iff_inf",
+    "statement": "∀ {J : ℕ → Prop},\n  FixedQuery.Astra.InfComplementMaps J →\n    ∀ (P : ℕ → Prop), FixedQuery.Astra.TTBit (fun e => decide (J e)) P ↔ FixedQuery.Tarski.TTInf P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.tt_jump_profile",
+    "statement": "∀ {J : ℕ → Prop},\n  FixedQuery.Astra.InfComplementMaps J →\n    ∀ (P : ℕ → Prop) (count : ℕ → ℕ),\n      FixedQuery.Astra.TTProfile FixedQuery.Tarski.infBit P count ↔\n        FixedQuery.Astra.TTProfile (fun e => decide (J e)) P count"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0060",
+    "name": "FixedQuery.Astra.tt_list_map",
+    "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] (d : X) {f : X → Y},\n  Computable f → Computable fun l => List.map f l"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0061",
+    "name": "FixedQuery.Astra.OracleNumbering.K_from_halt",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering),\n  Nat.RecursiveIn {FixedQuery.Jump.haltOracle} (FixedQuery.Astra.jumpAnswer M.K)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0061",
+    "name": "FixedQuery.Astra.OracleNumbering.diagonal_relative",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering) (A : ℕ → Prop),\n  Nat.RecursiveIn {FixedQuery.Astra.jumpAnswer A} fun e => M.run A e e"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0061",
+    "name": "FixedQuery.Astra.OracleNumbering.halt_from_K",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering),\n  Nat.RecursiveIn {FixedQuery.Astra.jumpAnswer M.K} FixedQuery.Jump.haltOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0061",
+    "name": "FixedQuery.Astra.OracleNumbering.hardwire",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering) (A : ℕ → Prop) {f : ℕ →. ℕ},\n  Nat.RecursiveIn {FixedQuery.Astra.jumpAnswer A} f →\n    ∃ g, Computable g ∧ ∀ (x y : ℕ), M.run A (g x) y = f x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0061",
+    "name": "FixedQuery.Astra.OracleNumbering.inf_complement_maps",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering), FixedQuery.Astra.InfComplementMaps M.J"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0061",
+    "name": "FixedQuery.Astra.OracleNumbering.sentence_classification",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering) (B : ℕ),\n  2 ≤ B →\n    (FixedQuery.Astra.TTBit (fun e => decide (M.J e)) fun z => FixedQuery.Tarski.sat B z 0) ∧\n      ∀ (P : ℕ → Prop),\n        FixedQuery.Astra.TTBit (fun e => decide (M.J e)) P ↔\n          ∃ g, Computable g ∧ ∀ (z x : ℕ), FixedQuery.Tarski.sat B (g z) x ↔ P z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0061",
+    "name": "FixedQuery.Astra.jumpAnswer_reindex",
+    "statement": "∀ {A D : ℕ → Prop} {g : ℕ → ℕ},\n  Computable g →\n    (∀ (x : ℕ), A x ↔ D (g x)) →\n      Nat.RecursiveIn {FixedQuery.Astra.jumpAnswer D} (FixedQuery.Astra.jumpAnswer A)"
   }
 ]

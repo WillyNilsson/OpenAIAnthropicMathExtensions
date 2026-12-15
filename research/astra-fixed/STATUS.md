@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T19:33:35Z
+Work in progress · 2026-12-15T19:39:26Z
 
-59 new Lean modules compiled with warnings treated as errors. The axiom audit found 456 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+61 new Lean modules compiled with warnings treated as errors. The axiom audit found 471 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 42. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 46. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -69,6 +69,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0057](Extensions/Astra0057.lean) · Modular period certificates and clipped quadratic sign verification
 - [Astra0058](Extensions/Astra0058.lean) · Finite residual disjunction and exact ordinary existential elimination
 - [Astra0059](Extensions/Astra0059.lean) · Computable Tarski translation and nonadaptive upper reduction to infinitude
+- [Astra0060](Extensions/Astra0060.lean) · Query-count-preserving complemented oracle transport and sentence completeness
+- [Astra0061](Extensions/Astra0061.lean) · Diagonal second-jump classification from an oracle numbering interface
 
 ## Research leads
 
@@ -94,4 +96,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0060: transport both truth-table directions to a diagonal second jump using complemented many-one reductions and an explicit acceptable-numbering interface.
+    Astra0062: investigate the strict bounded-query hierarchy by diagonalizing against coded truth tables using nested relative-domain tests and finite answer supports.
