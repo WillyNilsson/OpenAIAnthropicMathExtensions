@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:14:12Z
+Work in progress · 2026-12-15T21:18:57Z
 
-94 new Lean modules compiled with warnings treated as errors. The axiom audit found 669 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+97 new Lean modules compiled with warnings treated as errors. The axiom audit found 686 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 70. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 71. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -104,6 +104,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0092](Extensions/Astra0092.lean) · Seed interval and bounded search for two-power cuts
 - [Astra0093](Extensions/Astra0093.lean) · Explicit shrinkage radius for two-power cut search
 - [Astra0094](Extensions/Astra0094.lean) · Uniform enumeration of signed power windows and bounded sums
+- [Astra0095](Extensions/Astra0095.lean) · Uniform Boolean decision procedure for two-power good cuts
+- [Astra0096](Extensions/Astra0096.lean) · Simultaneous two-power returns with prescribed periods
+- [Astra0097](Extensions/Astra0097.lean) · Recurrent two-power cut diagrams and unbounded good multiples
 
 ## Research leads
 
@@ -133,4 +136,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0095: lift the enumeration to a Boolean EchoWindowCut test, prove echoRadius computable, and combine with echoRadius_spec. Then construct simultaneous returns for EchoLoss.powerCutTransfer.
+    Astra0098: transport periodic power residues and bounded-window point tuples along EchoCutCopy, then use the good multiples as computably enumerable block boundaries and establish recurrence of finite block diagrams.
