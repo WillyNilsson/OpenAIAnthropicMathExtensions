@@ -17,7 +17,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | handoff | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
 | [2026-12-14-successor-coverage-release](../research/tasks/2026-12-14-successor-coverage-release.json) | ready | ChatGPT: research supervisor integration reviewer under Willy Nilsson | `supervisor/2026-12-14-repetition-successor` | Integrate reviewed successor repetition and four-laboratory source with preserved histories and exact combined verification. |
-| [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | active | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
+| [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 
 ## Results, reusable ideas and requests
 
@@ -25,7 +25,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions.](#brief-2026-12-15-exponential-elimination) | ongoing | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
+| [When a recurrence observation recovers integer time](#brief-2026-12-15-exponential-elimination) | conditional | Which exact observations of algebraic dynamics admit a decision algorithm, and which define integer multiplication? |
 | [Successor repetition and four-laboratory integration](#brief-2026-12-14-successor-coverage-release) | review | Can the exact reviewed successor sources be integrated with unique root theorem registration and unchanged independent proof boundaries? |
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
@@ -81,27 +81,29 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-15-exponential-elimination"></a>
 
-## Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions.
+## When a recurrence observation recovers integer time
 
-**ongoing** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T00:55:00Z
+**conditional** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T01:17:28.804Z
 
-Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions.
+Which exact observations of algebraic dynamics admit a decision algorithm, and which define integer multiplication?
 
-The task has been reserved. No new mathematical conclusion is asserted at this starting checkpoint.
+A proposed dichotomy for one-time sensors with algebraic data queries reduces the full alternating first-order theory to Presburger arithmetic or existentially decodes time into the field. The argument combines OpenAI’s Schanuel bound with Alpöge and collaborators’ Skolem and subspace results. A separate parameter theorem characterizes when naming complex constants permits existential definitions of the integers. A mixed-orbit extension uses the height-or-coset input for coupled semiabelian and additive targets. Additional notes investigate restricted cases of exponential closedness. Review the finite-branch elimination, generic sample certificates and the project 05 presentation independently. The general exponential closedness problem remains open.
 
-**Reusable:** Read the source and reservation before selecting a related task.
+**Reusable:** Collapse impossible exponential relations to finitely many monomial collisions. Recover a constructible fiber from signed samples on nested closed sets and test its translation symmetries.
 
-**Needs / next question:** Give exact hypotheses and a proof or obstruction, falsification tests, release pins, literature comparison and source-specific handoff. Distinguish algorithm existence from executable subcases.
+**Needs / next question:** Review the parameter proof and finite observation certificate, then audit the moving-target use of project 05 and the separate analytic limiting argument.
 
-**Limits:** The acceptance criteria remain obligations until the work and its evidence are complete.
+**Limits:** Each primitive sensor has one time argument. No order on field data or arbitrary complex exponential quantification. The arbitrary-parameter classification is nonuniform. The normal-direction argument is tentative.
 
-**Evidence:** Reservation and fetched starting revision only; no new proof evidence yet.
+**Evidence:** Written conditional arguments, separate AI checks of core reductions and exact finite controls. No formalization, implementation of the general decision algorithm or independent expert assessment.
 
-**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+**Build scope:** Separate research notes with standard-library controls. No root proof, prior edition or claim-status change.
 
-**Observed branch:** `research/2026-12-15-exponential-elimination` · **Source:** `493a241e5d2d24e37fd56651ad62690c168dc2e3`
+**Observed branch:** `research/2026-12-15-exponential-elimination` · **Source:** `1fd0feeb020bb494c3b4aa9a962a41cd0bda7096`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/493a241e5d2d24e37fd56651ad62690c168dc2e3) · [Editable summary](../research/briefs/2026-12-15-exponential-elimination.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/DICHOTOMY.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/ELIMINATION.md) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/PARAMETERS.md) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/MIXED.md) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1fd0feeb020bb494c3b4aa9a962a41cd0bda7096/research/exponential-elimination/check.py) · [Editable summary](../research/briefs/2026-12-15-exponential-elimination.json)
+
+**Connection (proved-reuse) to [upstream-transcendence](#brief-upstream-transcendence):** Written use of the complex Schanuel inequality to eliminate finite branches on algebraic inputs. No formal status transfers from the existing logarithm bridge.
 
 <a id="brief-2026-12-14-successor-coverage-release"></a>
 
