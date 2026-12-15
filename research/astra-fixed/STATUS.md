@@ -1,8 +1,8 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:40:15Z
+Work in progress · 2026-12-15T21:44:09Z
 
-102 new Lean modules compiled with warnings treated as errors. The axiom audit found 717 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+105 new Lean modules compiled with warnings treated as errors. The axiom audit found 746 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
 Lean attempts with diagnostics sent back for repair or retained locally: 75. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
@@ -112,6 +112,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0100](Extensions/Astra0100.lean) · Uniform enumeration and synchronization of spaced good cuts
 - [Astra0101](Extensions/Astra0101.lean) · Recurrence of aligned two-power block diagrams and local colors
 - [Astra0102](Extensions/Astra0102.lean) · Computable power-index scans commute with diagram copies
+- [Astra0103](Extensions/Astra0103.lean) · Transport of simultaneous local projection under two-sort block copies
+- [Astra0104](Extensions/Astra0104.lean) · Patch invariance of normalization and numbered word colors
+- [Astra0105](Extensions/Astra0105.lean) · Recurrence of compiled two-power words under local test invariance
 
 ## Research leads
 
@@ -142,4 +145,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0103: use the ordered lists to transport simultaneous finite existential searches and projected colors across block copies, allowing distinct exponent shifts for the two sorts.
+    Astra0106: establish patch invariance for the initial homogeneous signed-row atoms and modular atoms, matching the existing separation-to-points constructors; then instantiate the compiled recurrence theorem.

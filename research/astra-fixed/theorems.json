@@ -6911,5 +6911,263 @@
     "module": "Extensions.Astra0102",
     "name": "FixedQuery.Astra.echoSliceBit_stop",
     "statement": "∀ {a q x y : ℕ}, 2 ≤ q → ∀ (i : ℕ), FixedQuery.Astra.echoSliceBit a q x y i = true → i < a ^ y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0103",
+    "name": "FixedQuery.Astra.EchoBlockCopy.tagCells",
+    "statement": "∀ {a b H k D s t r h j : ℕ} {p : ℕ → ℕ},\n  FixedQuery.Astra.EchoBlockCopy a b H k D p s t r h j →\n    2 ≤ a →\n      2 ≤ b →\n        ∀ (i : ℕ),\n          s ≤ i →\n            i < t →\n              FixedQuery.Astra.echoTaggedCells a b (p (r + i)) (p (r + i + 1)) =\n                List.map (FixedQuery.Astra.echoTagMove h j)\n                  (FixedQuery.Astra.echoTaggedCells a b (p i) (p (i + 1)))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0103",
+    "name": "FixedQuery.Astra.EchoPatch.color",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) {w : ℕ}\n  {L : FixedQuery.Local.Inner B V},\n  E.MovesLits w L →\n    ∀ (r : ℕ) (empty : FixedQuery.Local.support L = []) (k : ℕ),\n      E.lo + w ≤ k →\n        k + w < E.hi → (L.color r empty).bit E.src k = (L.color r empty).bit E.dst (E.shift + k)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0103",
+    "name": "FixedQuery.Astra.EchoPatch.lower",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) {w : ℕ}\n  {a : FixedQuery.Local.Lit B (Option V)} (none_out : none ∉ a.atom.vars),\n  E.Moves w a.atom → E.Moves w (a.lower none_out).atom"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0103",
+    "name": "FixedQuery.Astra.EchoPatch.moves_mono",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) {w u : ℕ},\n  w ≤ u → ∀ {a : FixedQuery.Local.Atom B V}, E.Moves w a → E.Moves u a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0103",
+    "name": "FixedQuery.Astra.EchoPatch.project",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) {w : ℕ}\n  {L : FixedQuery.Local.Inner B V},\n  E.MovesLits w L →\n    ∀ (r : ℕ) (a : V) (ha : a ∈ FixedQuery.Local.support L) (o : FixedQuery.Local.Offset r),\n      E.Moves (w + r) (L.project r a ha o)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0103",
+    "name": "FixedQuery.Astra.EchoPatch.search",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) {w : ℕ}\n  {L : FixedQuery.Local.Inner B V},\n  E.MovesLits w L →\n    ∀ (r k : ℕ) (ρ σ : V → FixedQuery.Local.Point),\n      E.lo + w ≤ k →\n        k + w < E.hi →\n          (∀ v ∈ FixedQuery.Local.support L, E.Image w (ρ v) (σ v)) →\n            L.search r E.src k ρ = L.search r E.dst (E.shift + k) σ"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0103",
+    "name": "FixedQuery.Astra.EchoPatch.weaken",
+    "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) {w u : ℕ},\n  w ≤ u → ∀ {x y : FixedQuery.Local.Point}, E.Image u x y → E.Image w x y"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.close",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) (r : ℕ)\n  (s : List V), E.Words (FixedQuery.Local.Word.close r s)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.compile_word",
+    "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {p : FixedQuery.Local.Formula B Empty},\n  E.Preserves p →\n    ∀ (k : ℕ),\n      E.lo + (FixedQuery.Local.compile p).height ≤ k →\n        k + (FixedQuery.Local.compile p).height < E.hi →\n          (FixedQuery.Local.compile p).word E.src k =\n            (FixedQuery.Local.compile p).word E.dst (E.shift + k)"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.exactAdd",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) (a b : V) (r : ℕ),\n  E.Words (FixedQuery.Local.Word.exactAdd a b r)"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.guard",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) {r : ℕ}\n  (o : FixedQuery.Local.Offset r) (a : V), E.Words (o.guard a)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.inner_moves",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {L : FixedQuery.Local.Inner B V}, E.SafeLits L → E.MovesLits L.height L"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.leAdd",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B) (a b : V) (r : ℕ),\n  E.Words (FixedQuery.Local.Word.leAdd a b r)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.normalize",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {p : FixedQuery.Local.Formula B V}, E.Preserves p → E.SafeDNF p.normalize"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.number",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {p : FixedQuery.Local.Test B V},\n  E.Words p →\n    ∀ (a : Fin (FixedQuery.Local.Code.number p).size),\n      E.Tint ((FixedQuery.Local.Code.number p).colors a)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_branch_project",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {d : FixedQuery.Local.Branch B V}, E.SafeBranch d → ∀ (r : ℕ), E.SafeDNF (d.project r)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_conj",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {d e : FixedQuery.Local.DNF B V}, E.SafeDNF d → E.SafeDNF e → E.SafeDNF (d.conj e)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_cons",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {a : FixedQuery.Local.Lit B V} {L : List (FixedQuery.Local.Lit B V)},\n  E.Moves a.atom.height a.atom → E.SafeLits L → E.SafeLits (a :: L)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_extend",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {d : FixedQuery.Local.Branch B V},\n  E.SafeBranch d →\n    ∀ (r : ℕ) {a : FixedQuery.Local.Lit B (Option V)},\n      E.Moves a.atom.height a.atom → ∀ e ∈ d.extend r a, E.SafeBranch e"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_neg",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {d : FixedQuery.Local.DNF B V}, E.SafeDNF d → E.SafeDNF d.neg"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_project",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {d : FixedQuery.Local.DNF B (Option V)}, E.SafeDNF d → E.SafeDNF d.project"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_reject",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {c : FixedQuery.Local.Clause B V}, E.SafeClause c → E.SafeDNF (FixedQuery.Local.DNF.reject c)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.safe_split",
+    "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {w : FixedQuery.Local.Test B (Option V)},\n  E.Words w →\n    ∀ (r : ℕ) {L : FixedQuery.Local.Inner B V},\n      E.SafeLits L → ∀ d ∈ FixedQuery.Local.Branch.splitAll w r L, E.SafeBranch d"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0104",
+    "name": "FixedQuery.Astra.EchoPatch.sentence",
+    "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} (E : FixedQuery.Astra.EchoPatch B)\n  {d : FixedQuery.Local.DNF B Empty}, E.SafeDNF d → E.Words d.sentence"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0105",
+    "name": "FixedQuery.Astra.EchoBaseCells.tail",
+    "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} {a b s : ℕ} {p : ℕ → ℕ},\n  FixedQuery.Astra.EchoBaseCells B a b p s →\n    ∀ {u : ℕ}, s ≤ u → FixedQuery.Astra.EchoBaseCells B a b p u"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0105",
+    "name": "FixedQuery.Astra.EchoBlockCopy.tagRead",
+    "statement": "∀ {a b H k D s t r h j : ℕ} {p : ℕ → ℕ},\n  FixedQuery.Astra.EchoBlockCopy a b H k D p s t r h j →\n    2 ≤ a →\n      2 ≤ b →\n        ∀ {i n : ℕ},\n          s ≤ i →\n            i < t →\n              n ∈ FixedQuery.Astra.echoTaggedCells a b (p i) (p (i + 1)) →\n                ∀ {d : ℕ},\n                  0 < d →\n                    d ≤ D →\n                      (Nat.unpair (FixedQuery.Astra.echoTagMove h j n)).1 = (Nat.unpair n).1 ∧\n                        FixedQuery.Astra.echoTaggedPower a b (FixedQuery.Astra.echoTagMove h j n) %\n                            d =\n                          FixedQuery.Astra.echoTaggedPower a b n % d"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0105",
+    "name": "FixedQuery.Astra.EchoPartition.compiled_recurrent",
+    "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} {a b C H k K R P D s : ℕ} {p : ℕ → ℕ},\n  FixedQuery.Astra.EchoPartition a b H k K R P p →\n    ∀ (ha : 2 ≤ a) (hb : 2 ≤ b),\n      (∀ (i : ℕ), 0 < i → ∀ (n : ℕ), a ^ i ≠ b ^ n) →\n        FixedQuery.Astra.EchoNearBound a b C →\n          FixedQuery.Astra.echoRadius a b C H k K ≤ R →\n            0 < P →\n              R ≤ p s →\n                a * D ≤ p s →\n                  b * D ≤ p s →\n                    ∀ {cells : FixedQuery.Astra.EchoBaseCells B a b p s}\n                      {f : FixedQuery.Local.Formula B Empty},\n                      FixedQuery.Astra.EchoPatchSafe H k D ha hb cells f →\n                        ∀ (x : I) (u : ℕ),\n                          s ≤ u →\n                            FixedQuery.Astra.EchoWord fun n =>\n                              (FixedQuery.Local.compile f).word x\n                                (u + (FixedQuery.Local.compile f).height + n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0105",
+    "name": "FixedQuery.Astra.EchoPatchSafe.letter",
+    "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} {a b H k D s r h j : ℕ} {p : ℕ → ℕ} (ha : 2 ≤ a)\n  (hb : 2 ≤ b) {cells : FixedQuery.Astra.EchoBaseCells B a b p s}\n  {f : FixedQuery.Local.Formula B Empty},\n  FixedQuery.Astra.EchoPatchSafe H k D ha hb cells f →\n    ∀ {i : ℕ},\n      s ≤ i →\n        FixedQuery.Astra.EchoBlockCopy a b H k D p i\n            (i + ((FixedQuery.Local.compile f).height + (FixedQuery.Local.compile f).height + 1)) r\n            h j →\n          (FixedQuery.Local.compile f).word B.base (r + i + (FixedQuery.Local.compile f).height) =\n            (FixedQuery.Local.compile f).word B.base (i + (FixedQuery.Local.compile f).height)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0105",
+    "name": "FixedQuery.Astra.echoTaggedCells_mem",
+    "statement": "∀ {a b : ℕ},\n  2 ≤ a →\n    2 ≤ b →\n      ∀ (x y n : ℕ),\n        n ∈ FixedQuery.Astra.echoTaggedCells a b x y ↔\n          (Nat.unpair n).1 = 0 ∧ FixedQuery.Astra.EchoSlice a a x y (Nat.unpair n).2 ∨\n            (Nat.unpair n).1 = 1 ∧ FixedQuery.Astra.EchoSlice a b x y (Nat.unpair n).2"
   }
 ]
