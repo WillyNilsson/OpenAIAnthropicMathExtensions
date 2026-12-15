@@ -1,6 +1,6 @@
-import Extensions.ObservationOneBitSource
 import Extensions.ObservationHaarTesting
 import Extensions.ObservationLocalUnitaryOptimum
+import Extensions.ObservationOneBitSource
 
 /-!
 # A finite-copy obstruction to estimating the actual Bell optimum

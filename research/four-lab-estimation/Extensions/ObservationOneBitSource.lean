@@ -69,6 +69,14 @@ theorem oneBitCode_fidelity :
   rw [oneBitCode_totalWeight, oneBit_terminal_dimension]
   norm_num
 
+private theorem charpoly_eq_of_instance {Q : Type} [Fintype Q]
+    {d0 d1 : DecidableEq Q} {M N : Matrix Q Q ℂ}
+    (h : @Matrix.charpoly ℂ _ Q d0 _ M = @Matrix.charpoly ℂ _ Q d0 _ N) :
+    @Matrix.charpoly ℂ _ Q d1 _ M = @Matrix.charpoly ℂ _ Q d1 _ N := by
+  have hd : d0 = d1 := Subsingleton.elim _ _
+  cases hd
+  exact h
+
 variable {L : Type} [Fintype L]
 
 /-- The exact high-source optimum, with its false-label mass displayed. -/
@@ -231,11 +239,7 @@ theorem oneBit_certificate (p : L → ℝ) (c : L → Bool) {k : ℕ} (hk : 3 �
   · exact helperView_posSemidef (L := L) (realLowSource oneBitCode p c) hpLow
   · exact (helperView_trace (L := L) (realLowSource oneBitCode p c)).trans htLow
   · exact real_sources_unitary_conjugation oneBitCode p c
-  · have hdec :
-        (inferInstance : DecidableEq (Source (Fin 1) (Fin 1) L)) =
-          Classical.decEq (Source (Fin 1) (Fin 1) L) := Subsingleton.elim _ _
-    rw [hdec]
-    exact real_sources_charpoly oneBitCode p c
+  · exact charpoly_eq_of_instance (real_sources_charpoly oneBitCode p c)
   · exact real_sources_all_proper_reductions oneBitCode p c
   · intro m hm
     exact real_sources_blindThrough oneBitCode p c hlabels m hm
