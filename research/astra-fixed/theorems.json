@@ -6727,5 +6727,189 @@
     "module": "Extensions.Astra0099",
     "name": "FixedQuery.Astra.echoSlotSum_shift",
     "statement": "∀ (p j : ℕ) (l : List (ℤ × ℕ)),\n  FixedQuery.Astra.echoSlotSum p (FixedQuery.Astra.echoSlotShift j l) =\n    ↑(p ^ j) * FixedQuery.Astra.echoSlotSum p l"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0100",
+    "name": "FixedQuery.Astra.EchoPartition.align",
+    "statement": "∀ {a b H k K R P T Y h j : ℕ} {p : ℕ → ℕ},\n  FixedQuery.Astra.EchoPartition a b H k K R P p →\n    P ∣ h →\n      FixedQuery.Astra.EchoCutCopy a b H k K R T Y h j →\n        ∃ r, p r = h ∧ ∀ (i : ℕ), p i ≤ T → p (r + i) = h + p i"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0100",
+    "name": "FixedQuery.Astra.EchoPartition.spacing",
+    "statement": "∀ {a b H k K R P : ℕ} {p : ℕ → ℕ},\n  FixedQuery.Astra.EchoPartition a b H k K R P p → ∀ (i : ℕ), p i + P ≤ p (i + 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0100",
+    "name": "FixedQuery.Astra.echoEnumerate",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {f : X → ℕ → Bool},\n  Computable₂ f →\n    (∀ (x : X), f x 0 = true) →\n      (∀ (x : X) (n : ℕ), ∃ t > n, f x t = true) →\n        ∃ p,\n          Computable₂ p ∧\n            ∀ (x : X), p x 0 = 0 ∧ StrictMono (p x) ∧ ∀ (t : ℕ), f x t = true ↔ ∃ i, p x i = t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0100",
+    "name": "FixedQuery.Astra.echoPartitions",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {a b C H k K R P : X → ℕ},\n  Computable a →\n    Computable b →\n      Computable H →\n        Computable k →\n          Computable K →\n            Computable R →\n              Computable P →\n                (∀ (x : X), 2 ≤ a x) →\n                  (∀ (x : X), 2 ≤ b x) →\n                    (∀ (x : X) (i : ℕ), 0 < i → ∀ (n : ℕ), a x ^ i ≠ b x ^ n) →\n                      (∀ (x : X), FixedQuery.Astra.EchoNearBound (a x) (b x) (C x)) →\n                        (∀ (x : X),\n                            FixedQuery.Astra.echoRadius (a x) (b x) (C x) (H x) (k x) (K x) ≤ R x) →\n                          (∀ (x : X), 0 < P x) →\n                            ∃ p,\n                              Computable₂ p ∧\n                                ∀ (x : X),\n                                  FixedQuery.Astra.EchoPartition (a x) (b x) (H x) (k x) (K x) (R x)\n                                    (P x) (p x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0101",
+    "name": "FixedQuery.Astra.EchoBlockCopy.restrict",
+    "statement": "∀ {a b H k D h j : ℕ} {p : ℕ → ℕ} {s t r : ℕ},\n  FixedQuery.Astra.EchoBlockCopy a b H k D p s t r h j →\n    2 ≤ a →\n      StrictMono p →\n        ∀ {x y : ℕ}, s ≤ x → y ≤ t → FixedQuery.Astra.EchoBlockCopy a b H k D p x y r h j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0101",
+    "name": "FixedQuery.Astra.EchoPartition.blockCopies",
+    "statement": "∀ {a b C H k K R P D : ℕ} {p : ℕ → ℕ} {s : ℕ},\n  FixedQuery.Astra.EchoPartition a b H k K R P p →\n    2 ≤ a →\n      2 ≤ b →\n        (∀ (i : ℕ), 0 < i → ∀ (n : ℕ), a ^ i ≠ b ^ n) →\n          FixedQuery.Astra.EchoNearBound a b C →\n            FixedQuery.Astra.echoRadius a b C H k K ≤ R →\n              0 < P →\n                R ≤ p s →\n                  a * D ≤ p s →\n                    b * D ≤ p s →\n                      ∀ (t N : ℕ),\n                        ∃ r h j,\n                          N < r ∧\n                            N < h ∧\n                              N < j ∧\n                                p r = h ∧\n                                  P ∣ h ∧\n                                    P ∣ j ∧ FixedQuery.Astra.EchoBlockCopy a b H k D p s t r h j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0101",
+    "name": "FixedQuery.Astra.EchoPartition.blockCopy",
+    "statement": "∀ {a b H k K R P D h j : ℕ} {p : ℕ → ℕ} {s t : ℕ},\n  FixedQuery.Astra.EchoPartition a b H k K R P p →\n    2 ≤ a →\n      P ∣ h →\n        FixedQuery.Astra.EchoDiagramCopy a b H k K R D (p s) (p t) h j →\n          ∃ r, p r = h ∧ FixedQuery.Astra.EchoBlockCopy a b H k D p s t r h j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0101",
+    "name": "FixedQuery.Astra.EchoPartition.recurrent",
+    "statement": "∀ {a b C H k K R P D : ℕ} {p : ℕ → ℕ} {s : ℕ} {A : Type},\n  FixedQuery.Astra.EchoPartition a b H k K R P p →\n    2 ≤ a →\n      2 ≤ b →\n        (∀ (i : ℕ), 0 < i → ∀ (n : ℕ), a ^ i ≠ b ^ n) →\n          FixedQuery.Astra.EchoNearBound a b C →\n            FixedQuery.Astra.echoRadius a b C H k K ≤ R →\n              0 < P →\n                R ≤ p s →\n                  a * D ≤ p s →\n                    b * D ≤ p s →\n                      ∀ (width : ℕ) (w : ℕ → A),\n                        (∀ (i r h j : ℕ),\n                            s ≤ i →\n                              FixedQuery.Astra.EchoBlockCopy a b H k D p i (i + width) r h j →\n                                w (r + i) = w i) →\n                          FixedQuery.Astra.EchoWord fun i => w (s + i)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0101",
+    "name": "FixedQuery.Astra.EchoSliceCopy.window",
+    "statement": "∀ {a q D L T h j : ℕ},\n  FixedQuery.Astra.EchoSliceCopy a q D L T h j →\n    2 ≤ a →\n      ∀ {x y : ℕ},\n        L ≤ x → x ≤ y → y ≤ T → FixedQuery.Astra.EchoWindowIso a q D x y (x + h) (y + h) j"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0101",
+    "name": "FixedQuery.Astra.EchoSlots.widen",
+    "statement": "∀ {a q H k L T x y : ℕ} {l : List (ℤ × ℕ)},\n  FixedQuery.Astra.EchoSlots a q H k x y l →\n    2 ≤ a → L ≤ x → y ≤ T → FixedQuery.Astra.EchoSlots a q H k L T l"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.EchoWindowIso.enumerate",
+    "statement": "∀ {a q D x y u v j : ℕ},\n  FixedQuery.Astra.EchoWindowIso a q D x y u v j →\n    2 ≤ q →\n      FixedQuery.Astra.echoExponentList a q u v =\n        List.map (fun i => i + j) (FixedQuery.Astra.echoExponentList a q x y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoExponentList_comp",
+    "statement": "∀ (a q : ℕ), Computable₂ (FixedQuery.Astra.echoExponentList a q)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoExponentList_mem",
+    "statement": "∀ {a q x y i : ℕ},\n  2 ≤ q → (i ∈ FixedQuery.Astra.echoExponentList a q x y ↔ FixedQuery.Astra.EchoSlice a q x y i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoScan_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {f : X → ℕ → Bool} {n : X → ℕ},\n  Computable n → Computable₂ f → Computable fun x => FixedQuery.Astra.echoScan (f x) (n x)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoScan_extend",
+    "statement": "∀ {f : ℕ → Bool} {m n : ℕ},\n  m ≤ n →\n    (∀ (i : ℕ), f i = true → i < m) → FixedQuery.Astra.echoScan f n = FixedQuery.Astra.echoScan f m"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoScan_mem",
+    "statement": "∀ (f : ℕ → Bool) (n i : ℕ), i ∈ FixedQuery.Astra.echoScan f n ↔ i < n ∧ f i = true"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoScan_shift",
+    "statement": "∀ {f g : ℕ → Bool} {m n j : ℕ},\n  (∀ (i : ℕ), f i = true → i < m) →\n    (∀ (i : ℕ), g i = true → i < n) →\n      (∀ (i : ℕ), g i = true ↔ ∃ u, f u = true ∧ i = u + j) →\n        FixedQuery.Astra.echoScan g n = List.map (fun i => i + j) (FixedQuery.Astra.echoScan f m)"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoScan_succ",
+    "statement": "∀ (f : ℕ → Bool) (n : ℕ),\n  FixedQuery.Astra.echoScan f (n + 1) = FixedQuery.Astra.echoScan f n ++ bif f n then [n] else []"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoSliceBit_spec",
+    "statement": "∀ (a q x y i : ℕ),\n  FixedQuery.Astra.echoSliceBit a q x y i = true ↔ FixedQuery.Astra.EchoSlice a q x y i"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0102",
+    "name": "FixedQuery.Astra.echoSliceBit_stop",
+    "statement": "∀ {a q x y : ℕ}, 2 ≤ q → ∀ (i : ℕ), FixedQuery.Astra.echoSliceBit a q x y i = true → i < a ^ y"
   }
 ]

@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:29:35Z
+Work in progress · 2026-12-15T21:40:15Z
 
-99 new Lean modules compiled with warnings treated as errors. The axiom audit found 697 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+102 new Lean modules compiled with warnings treated as errors. The axiom audit found 717 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 74. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 75. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -109,6 +109,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0097](Extensions/Astra0097.lean) · Recurrent two-power cut diagrams and unbounded good multiples
 - [Astra0098](Extensions/Astra0098.lean) · Simultaneous transport of two-power windows and modular colors
 - [Astra0099](Extensions/Astra0099.lean) · Signed power rows in simultaneous two-base diagram copies
+- [Astra0100](Extensions/Astra0100.lean) · Uniform enumeration and synchronization of spaced good cuts
+- [Astra0101](Extensions/Astra0101.lean) · Recurrence of aligned two-power block diagrams and local colors
+- [Astra0102](Extensions/Astra0102.lean) · Computable power-index scans commute with diagram copies
 
 ## Research leads
 
@@ -139,4 +142,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0100: computably enumerate the good multiples of a prescribed spacing, prove exact range and strict growth, and use echoMarked_align to synchronize consecutive boundaries under diagram copies.
+    Astra0103: use the ordered lists to transport simultaneous finite existential searches and projected colors across block copies, allowing distinct exponent shifts for the two sorts.
