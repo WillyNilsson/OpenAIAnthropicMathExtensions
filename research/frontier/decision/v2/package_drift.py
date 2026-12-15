@@ -25,6 +25,14 @@ for name, contents in data.items():
     expected = json.loads((lean / "theorems.json").read_text())["files"][name]
     if hashlib.sha256(contents).hexdigest() != expected:
         raise SystemExit(f"Unregistered change to {name}")
+# The eight-module deposit predates the separate single-fold library.
+# Verify the live manifest above, then remove only that exact trailing
+# stanza. The original Lake configuration and submitted ZIP are pinned.
+single_fold = b'\n[[lean_lib]]\nname = "OAI"\nglobs = ["OAI.NumberTheory.SingleFold.+"]\n'
+data["lakefile.toml"] = data["lakefile.toml"].removesuffix(single_fold)
+if hashlib.sha256(data["lakefile.toml"]).hexdigest() != (
+        "0028aed35409de6ebc508e0cc3c2c80ec1574c19b0738462977909730f3ef001"):
+    raise SystemExit("Changed build configuration for the original drift project")
 data["FixedQuery.lean"] = f"import {root}\n".encode()
 data["README.md"] = b"""# Positive existential multiplication from polynomial drift
 
@@ -53,8 +61,14 @@ with ZipFile(out, "w") as archive:
         info.external_attr = 0o100644 << 16
         archive.writestr(info, data[name], compress_type=ZIP_DEFLATED)
 target = here / "polynomial-drift-lean.zip"
+submitted = json.loads((here / "software-record.json").read_text())["submitted_sha256"]
 if sys.argv[1:] == ["--write"]:
+    # Preserve the deposited bytes even on platforms with different zlib builds.
+    if hashlib.sha256(out.getvalue()).hexdigest() != submitted:
+        raise SystemExit("Repacked bytes differ from the original deposit")
     target.write_bytes(out.getvalue())
+if hashlib.sha256(target.read_bytes()).hexdigest() != submitted:
+    raise SystemExit("Archive digest differs from the original deposit")
 with ZipFile(target) as archived:
     if sorted(archived.namelist()) != sorted(data) or any(
             archived.read(item) != payload for item, payload in data.items()):
