@@ -3501,5 +3501,140 @@
     "module": "Extensions.Astra0045",
     "name": "FixedQuery.Astra.three_threshold_correct",
     "statement": "∀ {B q : ℕ},\n  2 ≤ B →\n    0 < q →\n      ∀ (l : List FixedQuery.Astra.ThreeTest) (T : ℕ),\n        FixedQuery.Astra.threeThreshold B q l T = true ↔\n          ∃ m, T ≤ m ∧ ∃ d e, FixedQuery.Astra.threeFits B q l m d e"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0046",
+    "name": "FixedQuery.Astra.three_bracket_control",
+    "statement": "∀ {a h : ℤ} {m k U : ℕ},\n  m ≤ k → m ≤ U ∨ a ≠ 0 ∧ h.natAbs ≤ U → a * ↑k + h ≠ 0 → m ≤ (a * ↑k + h).natAbs * (U + 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0046",
+    "name": "FixedQuery.Astra.three_lex_scaled",
+    "statement": "∀ {x c w : ℤ} {m U : ℕ},\n  0 < w →\n    c.natAbs * (U + 1) < w.natAbs →\n      (x ≠ 0 → m ≤ x.natAbs * (U + 1)) →\n        ∀ (s : FixedQuery.Three.Sign),\n          s.matchesValue (x * w + c * ↑m) ↔ s.matchesValue (FixedQuery.Astra.threeLexValue x c m)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0046",
+    "name": "FixedQuery.Astra.three_row_lex",
+    "statement": "∀ {B m d e U : ℕ} {a b c : ℤ},\n  2 ≤ B →\n    c.natAbs * (U + 1) < B ^ d →\n      m ≤ U ∨ FixedQuery.Astra.threeGapSlope B e a b ≠ 0 ∧ b.natAbs * e ≤ U →\n        ∀ (s : FixedQuery.Three.Sign),\n          s.matchesValue (FixedQuery.Three.row B a b c (m + d + e) (m + d) m) ↔\n            s.matchesValue\n              (FixedQuery.Astra.threeLexValue (FixedQuery.Astra.threeGapBracket B e a b (m + d + e))\n                c m)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0046",
+    "name": "FixedQuery.Astra.three_sign_scale_pos",
+    "statement": "∀ {x y : ℤ}, 0 < y → ∀ (s : FixedQuery.Three.Sign), s.matchesValue (x * y) ↔ s.matchesValue x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0046",
+    "name": "FixedQuery.Astra.three_slide_middle",
+    "statement": "∀ {B q P D U m d e : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      0 < P →\n        FixedQuery.Astra.ThreeReadPeriod B q P →\n          q ≤ D →\n            D ≤ d →\n              q ≤ m →\n                m + d ≤ U →\n                  (FixedQuery.Astra.threeLoad l).1 * (U + 1) < B ^ D →\n                    FixedQuery.Astra.threeFits B q l m d e →\n                      ∃ n f,\n                        D ≤ f ∧\n                          f < D + P ∧\n                            m ≤ n ∧\n                              n + f = m + d ∧\n                                FixedQuery.Astra.ThreePhase q P m n ∧\n                                  FixedQuery.Astra.ThreePhase q P d f ∧\n                                    FixedQuery.Astra.threeFits B q l n f e"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0047",
+    "name": "FixedQuery.Astra.ThreeFloor.inter",
+    "statement": "∀ {L K : ℕ} {I J : ℕ → Prop},\n  FixedQuery.Astra.ThreeFloor L I →\n    FixedQuery.Astra.ThreeFloor K J → FixedQuery.Astra.ThreeFloor (max L K) fun d => I d ∧ J d"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0047",
+    "name": "FixedQuery.Astra.ThreeFloor.of_iff",
+    "statement": "∀ {L : ℕ} {I J : ℕ → Prop},\n  FixedQuery.Astra.ThreeFloor L I → (∀ (d : ℕ), I d ↔ J d) → FixedQuery.Astra.ThreeFloor L J"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0047",
+    "name": "FixedQuery.Astra.three_affine_floor_spec",
+    "statement": "∀ (s r : ℤ) (z : FixedQuery.Three.Sign),\n  FixedQuery.Astra.ThreeFloor (FixedQuery.Astra.threeAffineFloor s r z) fun d =>\n    z.matchesValue (s * ↑d + r)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0047",
+    "name": "FixedQuery.Astra.three_exceptional_window",
+    "statement": "∀ {B q D m e : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      q ≤ D →\n        (FixedQuery.Astra.threeLoad l).1 * (m + 1) < B ^ D →\n          have K := max D (FixedQuery.Astra.threeGapFloor B m e l);\n          (∃ d, D ≤ d ∧ FixedQuery.Astra.threeFits B q l m d e) ↔\n            ∃ i < q * q, FixedQuery.Astra.threeFits B q l m (K + i) e"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0047",
+    "name": "FixedQuery.Astra.three_gap_floor_spec",
+    "statement": "∀ (B m e : ℕ) (l : List FixedQuery.Astra.ThreeTest),\n  FixedQuery.Astra.ThreeFloor (FixedQuery.Astra.threeGapFloor B m e l)\n    (FixedQuery.Astra.threeLexFits B m e l)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0047",
+    "name": "FixedQuery.Astra.three_lex_tie",
+    "statement": "∀ (x c : ℤ) (m : ℕ) (s : FixedQuery.Three.Sign),\n  s.matchesValue (2 * x + FixedQuery.Astra.threeTie c m) ↔\n    s.matchesValue (FixedQuery.Astra.threeLexValue x c m)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0047",
+    "name": "FixedQuery.Astra.three_rise_spec",
+    "statement": "∀ (s r : ℤ), FixedQuery.Astra.ThreeFloor (FixedQuery.Astra.threeRise s r) fun d => 0 ≤ s * ↑d + r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0048",
+    "name": "FixedQuery.Astra.three_farey_open_move",
+    "statement": "∀ {P C Y T : ℕ},\n  0 < P →\n    (C + 1) * (T + P) < Y →\n      C * C * P < Y →\n        ∀ (m X H : ℕ),\n          ∃ n,\n            T ≤ n ∧\n              n ≤ (H + 1) * Y ∧\n                n % P = m % P ∧\n                  ∀ a ≤ H,\n                    ∀ (b : ℕ),\n                      0 < b →\n                        b ≤ C → (a * X < b * m → a * Y < b * n) ∧ (b * m < a * X → b * n < a * Y)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0048",
+    "name": "FixedQuery.Astra.three_fraction_clearance",
+    "statement": "∀ {X Y m n P C a b u v : ℕ},\n  0 < b →\n    b ≤ C →\n      0 < v →\n        v ≤ C →\n          C * C * P < Y → u * X < v * m → b * m < a * X → v * n ≤ u * Y + v * P → b * n < a * Y"
   }
 ]

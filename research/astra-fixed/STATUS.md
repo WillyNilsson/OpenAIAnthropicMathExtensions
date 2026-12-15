@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T18:48:15Z
+Work in progress · 2026-12-15T18:53:47Z
 
-45 new Lean modules compiled with warnings treated as errors. The axiom audit found 364 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+48 new Lean modules compiled with warnings treated as errors. The axiom audit found 378 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 34. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 36. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -55,6 +55,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0043](Extensions/Astra0043.lean) · Endpoint-only three-column threshold scan with explicit candidate count
 - [Astra0044](Extensions/Astra0044.lean) · Exact three-column threshold entries including empty and zero-only minima
 - [Astra0045](Extensions/Astra0045.lean) · Normalized three-column threshold evaluator with binary modular powers
+- [Astra0046](Extensions/Astra0046.lean) · Lexicographic lower-gap signs and residue-preserving middle-index compression
+- [Astra0047](Extensions/Astra0047.lean) · Lower-endpoint sampling for exceptional three-column minima
+- [Astra0048](Extensions/Astra0048.lean) · Product-free transport of strict rational threshold comparisons
 
 ## Research leads
 
@@ -78,4 +81,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0046: prove large lower-gap lexicographic sign classification for nonzero transformed slope A using m ≤ (1+|H|)|A(m+d)+H| whenever the bracket is nonzero. Preserve the zero-bracket case separately, then compress gaps relative to affine breakpoints.
+    Astra0049: prove exact-hit transport by reducing the denominator and stripping a bounded initial power of B, then combine with the strict transport for large lower gaps.
