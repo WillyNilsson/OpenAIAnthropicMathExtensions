@@ -27,6 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
 | [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
 | [Both answers, one numerical witness and an exact error limit](#brief-2026-12-15-numerical-witnesses) | written-proof | Can one prove the lower bounds for the same numerical formulas, including all unused fields and the actual emitted stream? |
 | [Fixed queries, unique first witnesses and a sharp error bound](#brief-2026-12-15-fixed-query-lean) | written-proof | Can one keep revising a decision procedure until its errors disappear, and which of the fixed-query proofs can be checked in Lean? |
@@ -98,6 +99,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-recurrence-oracles"></a>
+
+## One compiler request decides infinitude for tails of halting domains
+
+**machine-verified** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T06:51:30Z
+
+How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs?
+
+Exactly one request suffices for the program family. Whenever an input i halts, allow each program numbered at most i to contribute its first rejection to a new domain. One reply gives a race between finding a large halting input and finding a rejection. Exactly one search succeeds, regardless of the index of the correct reply. Lean proves the one-call theorem, zero-call impossibility, the exact oracle equivalence and strict separation from ordinary halting. The transfer to the fixed-query article uses an explicit arithmetic realization. A separate cubic estimate turns a window on all raw indices into an exact-key test. The clock theorem now constructs the bounded simulator and proves the first-halt convention.
+
+**Reusable:** To compress two adaptive compiler calls into one, let each potentially returned program contribute at most one counterexample below a moving bound on its code. Compile a downward closed line by looking for the least successful stopping test. Test zero means every input is accepted. Separate the existence of any later event from decidability of a specified key. If the tail is nonempty a solver can scan keys until the first hit.
+
+**Needs / next question:** Construct the common arithmetic realization with uniform row layout, single-fold input, complete slot coverage and a verified index window. Instantiate the clock with the multitape model. Finish first-order elimination and automaton construction for the unrestricted upper bound.
+
+**Limits:** The verified one-call theorem concerns tails of ordinary halting domains. Its application to the recurrence is conditional. The postprocessor is guaranteed to halt on valid replies. The number of ordinary computations on a reply and the time taken are unbounded. No claim of priority or independent human verification.
+
+**Evidence:** FixedQuery.One.one_tail, FixedQuery.One.no_zero_calls, FixedQuery.One.OneCall.transfer, FixedQuery.Jump.tail_degree and FixedQuery.Jump.strict_oracles. Lean 4.33.1 strict compilation, local declaration audit and fresh kernel replay of 53 modules, 612 public entries including supporting lemmas. The arithmetic result FixedQuery.Jump.geometric_degree explicitly assumes Numerical.Realization and IndexWindow.
+
+**Build scope:** The existing workflow discovers the new Mathlib imports and checks the full FixedQuery assembly and the registry. Root Extensions counts and prior journal deposits are unchanged.
+
+**Observed branch:** `formalize/2026-12-15-recurrence-oracles` · **Source:** `e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e/research/frontier/decision/one-call.pdf) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e/research/frontier/decision/lean/FixedQuery/One.lean) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e/research/frontier/decision/lean/FixedQuery/JumpGeometry.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e/research/frontier/decision/lean/theorems.json) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e/research/frontier/decision/lean/replay.txt) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/e0f1cd6ab3c232bb0e8a2f20eef5d119cda8d28e/research/frontier/decision/review-v6.md) · [Source 8](https://certxiv.org/abs/certxiv:2612.00110v6) · [Editable summary](../research/briefs/2026-12-15-recurrence-oracles.json)
+
+**Connection (proved-reuse) to [2026-12-15-numerical-witnesses](#brief-2026-12-15-numerical-witnesses):** The request uses the positive specialization of the two-record query. The solver reply can be any correct index. The reduction needs the same representation as the previous two-call argument.
 
 <a id="brief-2026-12-15-fixed-query-precision"></a>
 
