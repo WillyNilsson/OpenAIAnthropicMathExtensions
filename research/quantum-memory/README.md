@@ -2,6 +2,7 @@
 
 | Question | Written argument | Replay |
 |---|---|---|
+| Can we locate every change in exact recovery, and can small tests miss a reversal of memory costs? | [Recurrence zeros and exact quantum memory](dynamics.pdf) · 30 pages · [TeX](dynamics.tex) | [Checks](dynamics_check.py) · [Solver](recurrence.py) · [Scope](dynamics-admission.json) |
 | Can changing the observed sites recover a hidden message, and what memory does the experiment require? | [Copies, missing qubits and changing frames](access.pdf) · 55 pages · [TeX](access.tex) | [Exact checks](access_check.py) · [Scope](access-admission.json) |
 | How many copies are needed to distinguish two known shallow quantum circuits under hidden local frames? | [Hidden phases in shallow quantum circuits](shallow.pdf) · 50 pages · [TeX](shallow.tex) | [Exact checks](shallow_check.py) · [Scope](shallow-admission.json) |
 | Can learning a hidden phase predict what it costs to store the source? | [Blind compression at the entropy boundary](boundary.pdf) · 48 pages · [TeX](boundary.tex) | [Exact checks](boundary_check.py) · [Scope](boundary-admission.json) |
@@ -9,9 +10,37 @@
 | What does it cost to retain a whole sample at a given accuracy? | [Quantum and classical memory for identical copies](memory.pdf) · 49 pages · [TeX](memory.tex) | [Exact checks](memory_check.py) · [Scope](memory-admission.json) |
 | When can a classical record replace the observation? | [When does a classical record suffice?](limit.pdf) · 39 pages · [TeX](limit.tex) | [Exact checks](limit_check.py) · [Scope](limit-admission.json) |
 
-Willy Nilsson directs this research. ChatGPT/Codex developed the mathematical arguments, manuscripts and replay code. The independent ChatGPT research team under his direction in Crackpot Lab 002–006 supplied the binary word and noisy cycle models, the idea of using integer count differences to hide phases, and several of the questions. Claude Fable 5.2 and GPT-6.3 Astra contributed specific ideas and critical readings as credited in the notes. All six notes present written arguments with finite checks. No full Lean certification, human peer review or scientific priority is claimed.
+Willy Nilsson directs this research. ChatGPT/Codex developed the mathematical arguments, manuscripts and replay code. The independent ChatGPT research team under his direction in Crackpot Lab 002–006 supplied the binary word and noisy cycle models, the idea of using integer count differences to hide phases, and several of the questions. Claude Fable 5.2 and GPT-6.3 Astra contributed specific ideas and critical readings as credited in the notes. All seven notes present written arguments with finite checks. No full Lean certification, human peer review or scientific priority is claimed.
 
 The supervisor has accepted the [four-note checkpoint](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/69900e79af447ae0e998c3df976bd1efb4a3afad) for written-source integration. Its [bounded independent AI reading](../supervision/2026-12-14-publication-followthrough/latest-memory-review/REVIEW.md) concentrated on the assisted compression boundary and the seven-mode example. This continuation adds two studies and extends the earlier notes. It requires its own scientific assessment.
+
+## From a recurrence to all changes of the memory
+
+Start with the [75-qubit example](dynamics.pdf#page=29). One family needs **24 qubits** with unrestricted classical storage and the other needs **30**. Charge for the entire memory instead, and their costs are **51 and 45 total bits**. These are exact costs. The calculation uses finite fields and binary ranks. It needs no array with $2^{75}$ rows.
+
+[Theorem 9](dynamics.pdf#page=15) gives the asymptotic construction. The two families agree up to a common unitary on every list of at most $N/128$ labels on $N$ qubits. The unitary may depend on the list. Both cost gaps exceed $N/32$ at sufficiently small **fixed** trace error. The states are separable and full rank. The long Pauli strings are important. [Propositions 12 and 14](dynamics.pdf#page=21) treat directed comparison and a separate two-body realization. The latter has a total storage gap.
+
+[Theorem 16](dynamics.pdf#page=23) lets a strictly positive rational Markov chain control both gaps. Exact coincidence occurs at precisely the zeros of any given integer recurrence. Away from the zeros, the guaranteed tolerance scales with the amplitude of the clock. [Theorem 17](dynamics.pdf#page=24) embeds the Positivity problem in fixed-error tests, even with six qubit states. The general Skolem theorem alone cannot decide arbitrary signs.
+
+In the other direction, [Theorem 2](dynamics.pdf#page=2) computes all exact memory profiles and reversible equivalence times for rational linear evolutions. The proof uses the [two trace systems](dynamics.pdf#page=12) and polynomial zero tests. [Theorem 8](dynamics.pdf#page=14) gives a polynomial-time case with variable output dimension and one rational geometric scale, independently of the recent arithmetic results.
+
+### What comes from the new Lean release
+
+Levent Alpöge, an anonymous collaborator and Claude supplied the arithmetic results. [MIT reports the checks](https://math.mit.edu/~drew/alpoge-anon-claude/). They apply to the released Lean statements. Our bit complexity and physical interpretations are new **written arguments**, subject to review.
+
+- In project 03, [M44426](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/P/M44426.lean) already distinguishes a zero with some nonvanishing coefficient value. [M15024](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/P/M15024.lean) supplies the uniform bound. Evaluate the coefficients first and use the degree-zero instance. Isolate simultaneous polynomial zeros separately. For example, the degree-40 test recovers an isolated index $2^{240}+37$ without expanding the sequence there.
+- [Theorem 1](dynamics.pdf#page=1) uses the [explicit subspace input](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/EffectiveSubspace.lean) for a deterministic fixed-parameter bit algorithm for the entire zero set. The parameter counts distinct nonzero roots. Multiplicities can grow. The bound is double exponential in $O(q \log(q+1))$ and polynomial in input length.
+- [Theorem 4](dynamics.pdf#page=8) adds the [Dedekind zeta input](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ExtendedRiemannHypothesis.lean) and uses the [Bacik–Ouaknine–Worrell strategy](https://arxiv.org/abs/2507.11234). A prime with complete splitting gives a uniform short period even with repeated factors. This gives a singly exponential deterministic candidate computation and a one-sided randomized full list.
+- The [program](recurrence.py) returns explicit unknowns if the practical certificates run out. [Section 10](dynamics.pdf#page=25) distinguishes a bounded search from a proof for all times. All seven public benchmarks were settled through $2^{128}$ using 17 candidates. The new hard order-six input has at most one zero, at least $2^{4092}$ if it exists. Its unbounded answer remains unresolved here.
+
+For a reproducible input from this directory run
+
+~~~sh
+echo '{"lag":[2,-1],"initial":[-8,-7]}' | python3 -I -S -B recurrence.py
+python3 -I -S -B dynamics_check.py
+~~~
+
+The formalization handoff starts with the rational trace-power basis in Section 3, the finite lifting budget in Section 4 and the sign correlation argument in Section 7. The field normalizations and the separation between published statements and internal lemmas are recorded in Sections 2 and 11. The repository's Lean build does not import the large external proof archive.
 
 ## A message can become readable at the same time that storage becomes expensive
 
@@ -67,7 +96,7 @@ The [shallow replay](shallow_check.py) checks 66,660 supported words, every cut 
 
 ## Reading history
 
-Astra’s [phase and boundary reading](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3a8bbff0b78369b7c921101bb18e40f25fb99369) concerned an earlier revision. It prompted a correction to the scope of the block-matrix tests and a clarification of the classical data in the list code. Fable's focused readings of the later research suggested removing a second code, the continuous-to-binary comparison, a question about finite phase choices and the use of Dicke shifts between symmetric weight vectors. The returned rotation critique was partial. Astra subsequently read selected claims on the [first six-note checkpoint](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3583012cdf82fc91d53cde40a3d67d15aace581b). We made the preliminary pole condition explicit in the ring measurement estimates, corrected the discard of appended qubits in the shallow preparation proof, and made both the fallback choices and the path degree count explicit. Astra then read the [refined occupation proof and the sign-count comparison](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/c2bdc636554a7d295dfc372db1ea7a45cd80bcb2). It identified a missing factor $1/m$ in the middle projection expression in access Lemma 25. This display is corrected here, the residual estimate already used that scale, and 528 exact Gram–Schmidt checks exercise the normalization. The rounding assumption is repeated next to the finer threshold. No model reading covers all six manuscripts.
+Astra’s [phase and boundary reading](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3a8bbff0b78369b7c921101bb18e40f25fb99369) concerned an earlier revision. It prompted a correction to the scope of the block-matrix tests and a clarification of the classical data in the list code. Fable's focused readings of the later research suggested removing a second code, the continuous-to-binary comparison, a question about finite phase choices and the use of Dicke shifts between symmetric weight vectors. The returned rotation critique was partial. Astra subsequently read selected claims on the [first six-note checkpoint](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/3583012cdf82fc91d53cde40a3d67d15aace581b). We made the preliminary pole condition explicit in the ring measurement estimates, corrected the discard of appended qubits in the shallow preparation proof, and made both the fallback choices and the path degree count explicit. Astra then read the [refined occupation proof and the sign-count comparison](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/c2bdc636554a7d295dfc372db1ea7a45cd80bcb2). It identified a missing factor $1/m$ in the middle projection expression in access Lemma 25. This display is corrected here, the residual estimate already used that scale, and 528 exact Gram–Schmidt checks exercise the normalization. The rounding assumption is repeated next to the finer threshold. No model reading covers all seven manuscripts.
 
 ## A phase one can learn without learning the cost of storage
 
@@ -200,9 +229,10 @@ python3 -I -S -B frames_check.py
 python3 -I -S -B boundary_check.py
 python3 -I -S -B shallow_check.py
 python3 -I -S -B access_check.py
+python3 -I -S -B dynamics_check.py
 ~~~
 
-The first script checks character inequalities by direct branching, 605 spin conversions, 15 pairs of matrix inequalities in dimensions three through five, rounding and posterior identities, and 35 pairs of exact coherent-state losses. The [workflow](../../.github/workflows/quantum-memory.yml) also rebuilds all six PDFs with a pinned compiler, checks their logs and compares the bytes. These tests cover finite instances. They do not measure an experimental device or prove the general coding law.
+The first script checks character inequalities by direct branching, 605 spin conversions, 15 pairs of matrix inequalities in dimensions three through five, rounding and posterior identities, and 35 pairs of exact coherent-state losses. The [workflow](../../.github/workflows/quantum-memory.yml) also rebuilds all seven PDFs with a pinned compiler, checks their logs and compares the bytes. These tests cover finite instances. They do not measure an experimental device or prove the general coding law.
 
 ## When can an entire quantum experiment be stored classically?
 
