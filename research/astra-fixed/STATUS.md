@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T18:12:25Z
+Work in progress · 2026-12-15T18:22:59Z
 
-31 new Lean modules compiled with warnings treated as errors. The axiom audit found 275 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+33 new Lean modules compiled with warnings treated as errors. The axiom audit found 293 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 24. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 27. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -41,6 +41,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0029](Extensions/Astra0029.lean) · Finite-fibre index bounds for Presburger predicates with restricted coordinates
 - [Astra0030](Extensions/Astra0030.lean) · Presburger projection of arbitrary mixed linear systems with a size probe
 - [Astra0031](Extensions/Astra0031.lean) · Uniform size bounds for finite fibres on arbitrary affine target lines
+- [Astra0032](Extensions/Astra0032.lean) · Halting-oracle search for the least uniform solution box
+- [Astra0033](Extensions/Astra0033.lean) · Jointly computable affine fibre membership with signed coefficients
 
 ## Research leads
 
@@ -55,6 +57,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Recurrences and effective separation](notes/literature-4.txt)
 - [Mathematical challenge 0031   Finite-fibre compilation  a one-jump promise  a two-jump totalization  and a finite test for all targets](notes/challenge-0031.txt)
 - [Mathematical challenge 0045   A polynomial three-column solver and elimination of negative recurrence predicates](notes/challenge-0045.txt)
+- [Mathematical challenge 0059   Affine box compilation  exact promise domains and the cost of totalization](notes/challenge-0059.txt)
 
 ## Handoff
 
@@ -62,4 +65,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    HaltingBoundSearch: uniformly find a valid box constant by testing existence of a violating target and solution with the halting oracle, then specialize an ordinary bounded-search decider. Inspect JumpCompiler and JumpHalting for relative minimization and program specialization.
+    Astra0034.lean: instantiate line_find_box with line_affine_member and computable lineBox sizes, and identify its exact domain with the finite-fibre promise via affine_fiber_bound. Then specialize bounded vector search into ordinary decider codes.

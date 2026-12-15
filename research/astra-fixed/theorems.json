@@ -2636,5 +2636,184 @@
     "module": "Extensions.Astra0031",
     "name": "FixedQuery.Astra.line_system_readings",
     "statement": "∀ {R J : Type} {n B : ℕ} (M : R → Fin n → ℤ) (col : J → Fin n) (a : R → ℤ) (y : Option J → ℕ)\n  (x : Fin n → ℕ),\n  (FixedQuery.Astra.lineSystem M col (FixedQuery.Astra.lineEnv B a y) fun j => ↑(x j)) ↔\n    (∀ (i : R), ∑ j, M i j * ↑(x j) = a i) ∧\n      (∀ (k : J), x (col k) = y (some k) * B ^ y (some k)) ∧ y none * B ^ y none ≤ ∑ j, x j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0032",
+    "name": "FixedQuery.Astra.line_find_box",
+    "statement": "∀ {O : Set (ℕ →. ℕ)} {n : ℕ},\n  Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n    ∀ (F : ℕ → ℕ → Set (FixedQuery.Raw.Vec n)) (size : ℕ → ℕ → ℕ),\n      (Computable₂ fun z y => decide ((fun j => y j.succ) ∈ F z (y 0))) →\n        Computable₂ size →\n          ∃ f,\n            Nat.RecursiveIn O f ∧\n              ∀ (z C : ℕ),\n                C ∈ f z ↔\n                  FixedQuery.Astra.LineBoxFits F size z C ∧\n                    ∀ i < C, ¬FixedQuery.Astra.LineBoxFits F size z i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0032",
+    "name": "FixedQuery.Astra.line_find_box_domain",
+    "statement": "∀ {n : ℕ} {F : ℕ → ℕ → Set (FixedQuery.Raw.Vec n)} {size : ℕ → ℕ → ℕ} {f : ℕ →. ℕ},\n  (∀ (z C : ℕ),\n      C ∈ f z ↔\n        FixedQuery.Astra.LineBoxFits F size z C ∧\n          ∀ i < C, ¬FixedQuery.Astra.LineBoxFits F size z i) →\n    ∀ (z : ℕ), (f z).Dom ↔ ∃ C, FixedQuery.Astra.LineBoxFits F size z C"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0032",
+    "name": "FixedQuery.Astra.line_halting_avoid",
+    "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n    ∀ {bad : ℕ → Prop},\n      (∃ p, Partrec p ∧ ∀ (w : ℕ), bad w ↔ (p w).Dom) →\n        ∃ f,\n          Nat.RecursiveIn O f ∧\n            ∀ (z C : ℕ), C ∈ f z ↔ ¬bad (Nat.pair z C) ∧ ∀ i < C, bad (Nat.pair z i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0032",
+    "name": "FixedQuery.Astra.line_sum_computable",
+    "statement": "∀ {n : ℕ} {X : Type} [inst : Primcodable X] {g : Fin n → X → ℕ},\n  (∀ (j : Fin n), Computable (g j)) → Computable fun x => ∑ j, g j x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0032",
+    "name": "FixedQuery.Astra.line_vector_program",
+    "statement": "∀ {n : ℕ} (check : ℕ → FixedQuery.Raw.Vec n → Bool),\n  Computable₂ check → ∃ p, Partrec p ∧ ∀ (w : ℕ), (∃ x, check w x = true) ↔ (p w).Dom"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_affine_member",
+    "statement": "∀ {X R J : Type} [inst : Primcodable X] {n B : ℕ} [Fintype R] [Fintype J],\n  2 ≤ B →\n    ∀ (M : X → R → Fin n → ℤ) (col : J → Fin n) (u v : X → R → ℤ) (b : X → ℕ) (a : X → Fin n → ℕ),\n      (∀ (i : R) (j : Fin n), FixedQuery.Astra.LineInt fun x => M x i j) →\n        (∀ (i : R), FixedQuery.Astra.LineInt fun x => u x i) →\n          (∀ (i : R), FixedQuery.Astra.LineInt fun x => v x i) →\n            Computable b →\n              (∀ (j : Fin n), Computable fun x => a x j) →\n                ComputablePred fun x =>\n                  a x ∈ FixedQuery.Astra.lineFiber B (M x) col fun i => u x i + ↑(b x) * v x i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_bounded_exists",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {P : X → ℕ → Prop} {u : X → ℕ},\n  Computable u → (ComputablePred fun y => P y.1 y.2) → ComputablePred fun x => ∃ i < u x, P x i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_int_add",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {f g : X → ℤ},\n  FixedQuery.Astra.LineInt f →\n    FixedQuery.Astra.LineInt g → FixedQuery.Astra.LineInt fun x => f x + g x"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_int_comp",
+    "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] {f : X → ℤ} {g : Y → X},\n  FixedQuery.Astra.LineInt f → Computable g → FixedQuery.Astra.LineInt fun y => f (g y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_int_const",
+    "statement": "∀ {X : Type} [inst : Primcodable X] (a : ℤ), FixedQuery.Astra.LineInt fun x => a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_int_eq",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {f g : X → ℤ},\n  FixedQuery.Astra.LineInt f → FixedQuery.Astra.LineInt g → ComputablePred fun x => f x = g x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_int_mul_nat",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {f : X → ℤ} {a : X → ℕ},\n  FixedQuery.Astra.LineInt f → Computable a → FixedQuery.Astra.LineInt fun x => f x * ↑(a x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_int_nat",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {a : X → ℕ},\n  Computable a → FixedQuery.Astra.LineInt fun x => ↑(a x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_int_sum",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {n : ℕ} {f : Fin n → X → ℤ},\n  (∀ (j : Fin n), FixedQuery.Astra.LineInt (f j)) → FixedQuery.Astra.LineInt fun x => ∑ j, f j x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_power_computable",
+    "statement": "∀ (B : ℕ), Computable fun k => B ^ k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_pred_all",
+    "statement": "∀ {X R : Type} [inst : Primcodable X] [Fintype R] (P : R → X → Prop),\n  (∀ (i : R), ComputablePred (P i)) → ComputablePred fun x => ∀ (i : R), P i x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_pred_and",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {P Q : X → Prop},\n  ComputablePred P → ComputablePred Q → ComputablePred fun x => P x ∧ Q x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0033",
+    "name": "FixedQuery.Astra.line_range_computable",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {B : ℕ},\n  2 ≤ B → ∀ {a : X → ℕ}, Computable a → ComputablePred fun x => ∃ t, a x = t * B ^ t"
   }
 ]
