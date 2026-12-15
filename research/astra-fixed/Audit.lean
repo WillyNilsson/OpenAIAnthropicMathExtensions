@@ -1,5 +1,5 @@
 import Lean
-import Extensions.Astra0013
+import Extensions.Astra0015
 
 /-! Inspect the environment loaded from the compiled project. Run separately
 from the proofs. No status is inferred by searching the log for proof names. -/
