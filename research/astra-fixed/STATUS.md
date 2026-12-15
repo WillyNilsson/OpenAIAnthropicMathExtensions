@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T20:36:48Z
+Work in progress · 2026-12-15T20:47:29Z
 
-79 new Lean modules compiled with warnings treated as errors. The axiom audit found 582 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+82 new Lean modules compiled with warnings treated as errors. The axiom audit found 599 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 64. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 66. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -89,6 +89,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0077](Extensions/Astra0077.lean) · Simultaneous state returns on recurrent words via maximal prefix collisions
 - [Astra0078](Extensions/Astra0078.lean) · Linear collision scores for recurrent-word truth tables
 - [Astra0079](Extensions/Astra0079.lean) · Parallel halting tables for observations at a maximum score
+- [Astra0080](Extensions/Astra0080.lean) · Recurrent tails give uniform halting tables and survive marked block projection
+- [Astra0081](Extensions/Astra0081.lean) · Uniform synchronization of arbitrary suffix runs on recurrent words
+- [Astra0082](Extensions/Astra0082.lean) · Nested polylogarithmic loss and a uniform shifted-witness window
 
 ## Research leads
 
@@ -109,6 +112,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0101   From infinitude to the diagonal jump  and a larger class of one-entry spectra](notes/challenge-0101.txt)
 - [Mathematical challenge 0115   Finite projected fibres  an exact compiler boundary and a sharper index bound](notes/challenge-0115.txt)
 - [Mathematical challenge 0129   Rich-stream certificates  uniform compilation  and a linear-time strengthening](notes/challenge-0129.txt)
+- [Mathematical challenge 0143   Quantitative recurrence of two-power diagrams and polynomial-time fixed queries](notes/challenge-0143.txt)
 
 ## Handoff
 
@@ -116,4 +120,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Identify and prove the critical missing statement in the new objective.
+    Astra0083: use the window to exclude new bad witnesses by comparing the original reduced sum lower bound with the perturbation from a simultaneous exponent return; handle bounded offsets separately. Astra0084: transfer good-cut bits and finite diagrams.

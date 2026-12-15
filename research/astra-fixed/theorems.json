@@ -5621,5 +5621,163 @@
     "module": "Extensions.Astra0079",
     "name": "FixedQuery.Astra.echoTabulate_comp",
     "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] {n : X → ℕ} {f : X → ℕ → Y},\n  Computable n → Computable₂ f → Computable fun x => List.map (f x) (List.range (n x))"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0080",
+    "name": "FixedQuery.Astra.EchoCopy.shorten",
+    "statement": "∀ {A : Type} {w : ℕ → A} {t k l : ℕ},\n  FixedQuery.Astra.EchoCopy w t l → k ≤ l → FixedQuery.Astra.EchoCopy w t k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0080",
+    "name": "FixedQuery.Astra.EchoWord.select",
+    "statement": "∀ {A C : Type} {w : ℕ → A},\n  FixedQuery.Astra.EchoWord w →\n    ∀ {p : ℕ → ℕ},\n      StrictMono p →\n        ∀ (mark : A → Prop),\n          (∀ (u : ℕ), mark (w u) ↔ ∃ i, p i = u) →\n            ∀ {v : ℕ → C},\n              (∀ (i : ℕ),\n                  ∃ l, ∀ (t j : ℕ), FixedQuery.Astra.EchoCopy w t l → p j = t + p i → v j = v i) →\n                FixedQuery.Astra.EchoWord v"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0080",
+    "name": "FixedQuery.Astra.echoMarked_align",
+    "statement": "∀ {A : Type} {w : ℕ → A} {p : ℕ → ℕ},\n  StrictMono p →\n    ∀ (mark : A → Prop),\n      (∀ (u : ℕ), mark (w u) ↔ ∃ i, p i = u) →\n        ∀ (t j : ℕ),\n          p j = t + p 0 → ∀ (i : ℕ), FixedQuery.Astra.EchoCopy w t (p i + 1) → p (j + i) = t + p i"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0080",
+    "name": "FixedQuery.Astra.echoOften_shift",
+    "statement": "∀ {A : Type} (δ : A → ℕ → ℕ) (q : ℕ) (w : ℕ → A) (s : ℕ) (seen : A → ℕ → Prop),\n  (∀ (N : ℕ), ∃ i ≥ N, seen (w i) (FixedQuery.Runs.state δ q w i)) ↔\n    ∀ (N : ℕ),\n      ∃ i ≥ N,\n        seen (w (s + i))\n          (FixedQuery.Runs.state δ (FixedQuery.Runs.state δ q w s) (fun t => w (s + t)) i)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0080",
+    "name": "FixedQuery.Astra.echoState_add",
+    "statement": "∀ {A : Type} (δ : A → ℕ → ℕ) (q : ℕ) (w : ℕ → A) (s i : ℕ),\n  FixedQuery.Runs.state δ (FixedQuery.Runs.state δ q w s) (fun t => w (s + t)) i =\n    FixedQuery.Runs.state δ q w (s + i)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0080",
+    "name": "FixedQuery.Astra.echoTailProfile",
+    "statement": "∀ {A : Type} [inst : Primcodable A] (M : FixedQuery.Astra.OracleNumbering) {w : ℕ → ℕ → A}\n  {δ : ℕ × A → ℕ → ℕ} {q s b n : ℕ → ℕ} {seen : (ℕ × ℕ) × A → ℕ → Bool}\n  {accept : ℕ → List Bool → Bool},\n  Computable₂ w →\n    Computable₂ δ →\n      Computable q →\n        Computable s →\n          Computable b →\n            Computable n →\n              Computable₂ seen →\n                Computable₂ accept →\n                  (∀ (x : ℕ), FixedQuery.Astra.EchoWord fun i => w x (s x + i)) →\n                    (∀ (x i : ℕ),\n                        s x ≤ i → FixedQuery.Runs.state (fun a => δ (x, a)) (q x) (w x) i < b x) →\n                      FixedQuery.Astra.TTProfile (fun e => decide (M.K e))\n                        (fun x =>\n                          accept x\n                              (List.map\n                                (fun j =>\n                                  decide\n                                    (∀ (N : ℕ),\n                                      ∃ i ≥ N,\n                                        seen ((x, j), w x i)\n                                            (FixedQuery.Runs.state (fun a => δ (x, a)) (q x) (w x)\n                                              i) =\n                                          true))\n                                (List.range (n x))) =\n                            true)\n                        fun x => (b x + 1) * (n x + 1)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0081",
+    "name": "FixedQuery.Astra.EchoClosed.state",
+    "statement": "∀ {A : Type} {δ : A → ℕ → ℕ} {w : ℕ → A} {b q : ℕ},\n  FixedQuery.Astra.EchoClosed δ w b →\n    ∀ (s i : ℕ), q < b → FixedQuery.Runs.state δ q (fun j => w (s + j)) i < b"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0081",
+    "name": "FixedQuery.Astra.echoImage_mem",
+    "statement": "∀ {A : Type} (δ : A → ℕ → ℕ) (w : ℕ → A) (b i r : ℕ),\n  r ∈ FixedQuery.Astra.echoImage δ w b i ↔ ∃ q < b, FixedQuery.Runs.state δ q w i = r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0081",
+    "name": "FixedQuery.Astra.echoSyncCut",
+    "statement": "∀ {A : Type} (δ : A → ℕ → ℕ) (w : ℕ → A) (b : ℕ),\n  FixedQuery.Astra.EchoClosed δ w b →\n    ∃ n,\n      ∀ (t : ℕ),\n        FixedQuery.Astra.EchoCopy w t n →\n          ∀ s ≤ t,\n            ∀ q < b,\n              ∃ r < b,\n                FixedQuery.Runs.state δ q (fun i => w (s + i)) (t - s + n) =\n                  FixedQuery.Runs.state δ r w (t + n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0081",
+    "name": "FixedQuery.Astra.echoSync_uniform",
+    "statement": "∀ {A X : Type} [inst : Primcodable X] [inst_1 : Primcodable A] {w : X → ℕ → A} {δ : X × A → ℕ → ℕ}\n  {b s q : X → ℕ},\n  Computable₂ w →\n    Computable₂ δ →\n      Computable b →\n        Computable s →\n          Computable q →\n            (∀ (x : X), FixedQuery.Astra.EchoWord (w x)) →\n              (∀ (x : X), FixedQuery.Astra.EchoClosed (fun a => δ (x, a)) (w x) (b x)) →\n                (∀ (x : X), q x < b x) →\n                  ∃ r,\n                    Computable r ∧\n                      ∀ (x : X),\n                        r x < b x ∧\n                          ∀ (seen : A → ℕ → Prop),\n                            (∀ (N : ℕ),\n                                ∃ i ≥ N,\n                                  seen (w x (s x + i))\n                                    (FixedQuery.Runs.state (fun a => δ (x, a)) (q x)\n                                      (fun j => w x (s x + j)) i)) ↔\n                              ∀ (N : ℕ),\n                                ∃ i ≥ N,\n                                  seen (w x i)\n                                    (FixedQuery.Runs.state (fun a => δ (x, a)) (r x) (w x) i)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0082",
+    "name": "FixedQuery.Astra.EchoLoss.exponential",
+    "statement": "∀ {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L → ∀ (D B F G : ℕ), ∃ N, ∀ n ≥ N, D * L (2 ^ (F * n + G)) + B < 2 ^ n"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0082",
+    "name": "FixedQuery.Astra.EchoLoss.nested",
+    "statement": "∀ {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L → ∀ (a D B C : ℕ), ∃ N, ∀ h ≥ N, a ^ (D * L (L (2 * h) + C) + B) < h"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0082",
+    "name": "FixedQuery.Astra.EchoLoss.shrink",
+    "statement": "∀ {L : ℕ → ℕ}, FixedQuery.Astra.EchoLoss L → ∀ (C : ℕ), ∃ N, ∀ x ≥ N, 2 * (L x + C) < x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0082",
+    "name": "FixedQuery.Astra.EchoLoss.window",
+    "statement": "∀ {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    ∀ (a D B C : ℕ),\n      0 < a → ∃ N, ∀ h ≥ N, ∀ M ≤ h + L M + C, M ≤ 2 * h ∧ ∀ m ≤ L M + C, a ^ (D * L m + B) < h"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0082",
+    "name": "FixedQuery.Astra.echoDyadic",
+    "statement": "∀ (h N : ℕ), 2 ^ N ≤ h → ∃ m ≥ N, 2 ^ m ≤ h ∧ h < 2 ^ (m + 1)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0082",
+    "name": "FixedQuery.Astra.echoExpBeats",
+    "statement": "∀ (A F G k B : ℕ), ∃ N, ∀ n ≥ N, A * (F * n + G) ^ k + B < 2 ^ n"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0082",
+    "name": "FixedQuery.Astra.echoTwoPow",
+    "statement": "∀ (n : ℕ), n + 1 ≤ 2 ^ n"
   }
 ]
