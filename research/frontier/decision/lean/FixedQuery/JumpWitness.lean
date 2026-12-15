@@ -22,7 +22,7 @@ def KeyTest : Prop :=
   ∃ hit : ℕ → ℕ → Bool, Computable₂ hit ∧
     ∀ z k, hit z k = true ↔ ∃ x, (M.F z).valid x ∧ (M.F z).keyed.anchor x = k
 
-private theorem read_key {α : Type} [Nonempty α] (S : System α)
+theorem read_key {α : Type} [Nonempty α] (S : System α)
     (hs : S.PerTag) (b : ℕ) {d : Code} (hd : Compiler.Decides d (Compiler.Line S))
     {hit : ℕ → Bool} (hh : ∀ k, hit k = true ↔ ∃ x, S.valid x ∧ S.keyed.anchor x = k) :
     ∃ k : ℕ, (0 ∈ d.eval b ∧ k = 0 ∨

@@ -206,3 +206,11 @@ The [separate software record](https://certxiv.org/lean/lean-e515174352561983dcb
 ### Fixed queries, sixth edition
 
 [certxiv:2612.00110@v6](https://certxiv.org/abs/certxiv:2612.00110v6) · [single-edition review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/5bf37d40be65d583ad449b3fc6ffde152123fe7a) · [decision](../research/frontier/decision/v6/decision.json). TCB-2 finite sandbox replay at 5bf37d40be65, job-876367d66064. Page 23 gives explicit verification boundaries. The 34 Lean modules and their replay are identical to the fifth edition. Earlier records remain available.
+
+## Recurrence editions of 15 December 2026
+
+[Every fixed query, v7](https://certxiv.org/abs/certxiv:2612.00110v7) used [57002471aa](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/57002471aae1fd5a9f0828314a8fe6afca72f370). The [eighth edition](https://certxiv.org/abs/certxiv:2612.00110v8) uses [439f9b734f](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/439f9b734fe12321eb1d1947cd0a7262f0a9bf6e). certXiv job-b8abda06415f passed TCB-2 sandboxed Python replay at 439f9b734f. The [proof scope](../research/frontier/decision/v8/Evidence.md) distinguishes local Lean verification from the Python examples. Both Turing reductions for the compiler now use actual formula codes. The polynomial-output and nonadaptive upper claims remain written arguments.
+
+[One matrix entry](https://certxiv.org/abs/certxiv:2612.00115v3) has [three separately pinned editions](../research/publications.json). The third [release](https://github.com/WillyNilsson/one-entry-lean/tree/b31a99e4402af14846fa05932a445d2b21c4760e) includes the full labeled fiber theorem in the fresh local replay. certXiv initially reported a TCB-3 source scan. The default branch of the public proof repository contains the same release through [PR 3](https://github.com/WillyNilsson/one-entry-lean/pull/3).
+
+Willy Nilsson directed the research. ChatGPT and Codex developed the proofs, software, manuscripts and checks. No independent human review or priority determination is claimed.

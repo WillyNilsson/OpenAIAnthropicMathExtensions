@@ -125,3 +125,9 @@ Before another supervisor session, read this handoff and the current remote file
 ## Sixth edition of the fixed-query article
 
 [Version 6](https://certxiv.org/abs/certxiv:2612.00110v6) records disjunct-specific treatment of empty ranges, a source audit, the precise scoring rule for partial proposals, a [runnable appendix](../research/frontier/decision/v6/table_excerpt.py) and statement-by-statement coverage. The [response](../research/frontier/decision/v6/RESPONSE.md) and [pinned evidence](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/5bf37d40be65d583ad449b3fc6ffde152123fe7a) distinguish finite replay from kernel checks. Start the remaining Lean work with the single-fold arithmetic realization for both tags. The remaining major tasks include the translation from arithmetic to the point language, automata and number theory, and concrete time-cost semantics. No change to the original Extensions claim counts.
+
+## Recurrence work after PR 50
+
+[Fixed-query v8](https://certxiv.org/abs/certxiv:2612.00110v8) and [one-entry v3](https://certxiv.org/abs/certxiv:2612.00115v3) have exact source and submission records in [the journal ledger](../research/publications.json). Do not combine journal screening results with local kernel replay counts. The eighth fixed-query snapshot uses a larger Lean project. [The proof guide](../research/frontier/decision/lean/README.md) records how the common modules are checked.
+
+The solver construction and the lower bound now use the same syntax. A compiler promised only positive inputs already computes the second jump, even when it may diverge outside that fragment. The review's pivot objection is resolved by a forced copy. Next isolate the nonadaptive upper bound for truth, including the jump numbering. The general recurrence estimate and polynomial bit-cost proofs remain open in Lean. No expert endorsement has been obtained.

@@ -17,7 +17,8 @@ lean --version | tee build/toolchain.txt
 python3 tools/evidence.py --prepare
 git rev-parse HEAD >> build/toolchain.txt
 fixed=research/frontier/decision/lean
-mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean "$fixed"/FixedQuery/*.lean | sort -u)
+mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Extensions/*.lean "$fixed"/FixedQuery/*.lean \
+  "$fixed"/OAI/NumberTheory/SingleFold/*.lean | sort -u)
 (("${#roots[@]}" > 0))
 lake exe cache get "${roots[@]}"
 git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
@@ -75,4 +76,20 @@ if code.split(r"\end{verbatim}")[0].strip() != Path("table_excerpt.py").read_tex
 if output.split(r"\end{verbatim}")[0].split() != Path("expected.txt").read_text().split():
     raise SystemExit("Printed transcript differs from the replay after reflow")
 PY
+)
+(
+  cd "$fixed/.."
+  python3 -I -S -B check_editions.py
+  cd v7
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B table_excerpt.py | diff -u <(printf '16\n') -
+  python3 -I -S -B verify.py | diff -u expected.txt -
+)
+(
+  cd "$fixed/../entry-v3"
+  sha256sum --check SHA256SUMS
+  cd ../v8
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B table_excerpt.py | diff -u <(printf '16\n') -
+  python3 -I -S -B verify.py | diff -u expected.txt -
 )
