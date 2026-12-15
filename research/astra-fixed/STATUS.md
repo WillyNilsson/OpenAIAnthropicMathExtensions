@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T19:09:39Z
+Work in progress · 2026-12-15T19:14:53Z
 
-51 new Lean modules compiled with warnings treated as errors. The axiom audit found 390 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+54 new Lean modules compiled with warnings treated as errors. The axiom audit found 403 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 37. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 38. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -61,6 +61,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0049](Extensions/Astra0049.lean) · Product-free transport including integral rational endpoints
 - [Astra0050](Extensions/Astra0050.lean) · Product-free signed-row transport and middle-index compression
 - [Astra0051](Extensions/Astra0051.lean) · Product-free three-column pumping and logarithmic upper-gap reduction
+- [Astra0052](Extensions/Astra0052.lean) · Product-free endpoint scan with explicit logarithmic cutoffs
+- [Astra0053](Extensions/Astra0053.lean) · Compact three-column threshold decision with modular exceptional-gap evaluation
+- [Astra0054](Extensions/Astra0054.lean) · Phase-preserving short minimum certificates for every gap pair
 
 ## Research leads
 
@@ -85,4 +88,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0052: apply affine ray pumping and endpoint sampling to the regular branch, provide explicit small cutoff choices, and count candidates independently of the denominator product.
+    Astra0055: combine short minima with the two gap windows and pumping flag; derive explicit bounds on exceptional gap floors and modular decoding of rational-power certificates.
