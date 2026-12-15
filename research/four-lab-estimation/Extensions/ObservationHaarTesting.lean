@@ -238,9 +238,11 @@ theorem integrable_successProbability_jointConjugate
     Integrable (fun U : Matrix.unitaryGroup H ℂ =>
       successProbability M (jointConjugate (I := I) U W) report value error)
         (unitaryHaar H) := by
-  simpa only [LinearMap.coe_toContinuousLinearMap', successLinear_apply] using
-    (successLinear M report value error).toContinuousLinearMap.integrable_comp
-      (integrable_jointConjugate W)
+  let L := (successLinear M report value error).toContinuousLinearMap
+  refine (L.integrable_comp (integrable_jointConjugate W)).congr ?_
+  filter_upwards [] with U
+  change successLinear M report value error (jointConjugate (I := I) U W) = _
+  exact successLinear_apply M report value error _
 
 /-- Estimation success in the actual averaged experiment is precisely the
 Haar-average success over one fixed unknown helper basis reused on every copy.
@@ -253,9 +255,20 @@ theorem successProbability_jointTwirl
       ∫ U : Matrix.unitaryGroup H ℂ,
         successProbability M (jointConjugate (I := I) U W) report value error
           ∂unitaryHaar H := by
-  simpa only [LinearMap.coe_toContinuousLinearMap', successLinear_apply] using
-    ((successLinear M report value error).toContinuousLinearMap.integral_comp_comm
-      (integrable_jointConjugate W)).symm
+  let L := (successLinear M report value error).toContinuousLinearMap
+  have hL : ∀ X, L X = successProbability M X report value error := by
+    intro X
+    change successLinear M report value error X = _
+    exact successLinear_apply M report value error X
+  calc
+    _ = L (jointTwirl (I := I) W) := (hL _).symm
+    _ = ∫ U : Matrix.unitaryGroup H ℂ, L (jointConjugate (I := I) U W)
+        ∂unitaryHaar H :=
+      (L.integral_comp_comm (integrable_jointConjugate W)).symm
+    _ = _ := by
+      apply integral_congr_ae
+      filter_upwards [] with U
+      exact hL _
 
 /-- Direct physical two-point obstruction, with the density of the observed
 inputs derived from the source rather than supplied as a premise. -/

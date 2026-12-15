@@ -130,9 +130,9 @@ theorem oneBit_helperC_bound (p : L → ℝ) (c : L → Bool)
     nlinarith
   exact_mod_cast hdim
 
+omit [Fintype L] in
 /-- Regrouping the literal source for the C-only Haar experiment preserves
 its positivity; this is a basis equivalence, not a partial trace. -/
-omit [Fintype L] in
 theorem helperView_posSemidef (W : Mat (Source (Fin 1) (Fin 1) L))
     (hW : W.PosSemidef) : (helperView W).PosSemidef :=
   hW.submatrix _
@@ -183,46 +183,63 @@ structure OneBitCertificate (k : ℕ) (p : L → ℝ) (c : L → Bool) : Prop wh
   helperC : Fintype.card (L × Helper (Fin 1)) = 4 * Fintype.card L
   helperC_bound : Fintype.card (L × Helper (Fin 1)) ≤ 134217728 * k ^ 3
 
+set_option maxHeartbeats 1000000 in
 /-- Every field of the finite inference family is obtained from the literal
 one-bit code and the real-label contract. No quantum or statistical
 conclusion is assumed of the labels. -/
-set_option maxHeartbeats 1000000 in
 theorem oneBit_certificate (p : L → ℝ) (c : L → Bool) {k : ℕ} (hk : 3 ≤ k)
     (hlabels : LabelConditions k (1 / 16) 131072 p c) :
     OneBitCertificate k p c := by
   have hp : ∀ l, 0 ≤ p l := fun l => (hlabels.positive l).le
   obtain ⟨hhigh, hlow⟩ := oneBit_exact_optima p c hp hlabels.total
   obtain ⟨hhighBound, hlowBound, hgap, hsep⟩ := oneBit_value_bounds p c hlabels
-  have hpHigh := realHighSource_posSemidef oneBitCode p hp c
-  have hpLow := realLowSource_posSemidef oneBitCode p hp c
-  have htHigh := realHighSource_trace oneBitCode p hlabels.total c
-  have htLow := realLowSource_trace oneBitCode p hlabels.total c
-  exact {
+  have hpHigh : (realHighSource oneBitCode p c).PosSemidef :=
+    realHighSource_posSemidef oneBitCode p hp c
+  have hpLow : (realLowSource oneBitCode p c).PosSemidef :=
+    realLowSource_posSemidef oneBitCode p hp c
+  have htHigh : Matrix.trace (realHighSource oneBitCode p c) = 1 :=
+    realHighSource_trace oneBitCode p hlabels.total c
+  have htLow : Matrix.trace (realLowSource oneBitCode p c) = 1 :=
+    realLowSource_trace oneBitCode p hlabels.total c
+  refine {
     labelConditions := hlabels
     highPositive := hpHigh
     highTrace := htHigh
     lowPositive := hpLow
     lowTrace := htLow
-    highViewPositive := helperView_posSemidef _ hpHigh
-    highViewTrace := (helperView_trace _).trans htHigh
-    lowViewPositive := helperView_posSemidef _ hpLow
-    lowViewTrace := (helperView_trace _).trans htLow
-    globalConjugation := real_sources_unitary_conjugation oneBitCode p c
-    sameCharacteristicPolynomial := real_sources_charpoly oneBitCode p c
-    properReductions := real_sources_all_proper_reductions oneBitCode p c
-    blindThrough := real_sources_blindThrough oneBitCode p c hlabels
-    firstSignal := real_sources_firstSignal oneBitCode oneBitCode_rank p c hk
-      hlabels.nextMoment
+    highViewPositive := ?_
+    highViewTrace := ?_
+    lowViewPositive := ?_
+    lowViewTrace := ?_
+    globalConjugation := ?_
+    sameCharacteristicPolynomial := ?_
+    properReductions := ?_
+    blindThrough := ?_
+    firstSignal := ?_
     highOptimum := hhigh
     lowOptimum := hlow
     highBound := hhighBound
     lowBound := hlowBound
     gapBound := hgap
     accuracyIntervalsDisjoint := hsep
-    terminalDimension := oneBit_terminal_dimension
-    helperD := oneBit_helper_dimension
-    helperC := oneBit_helperC_dimension
-    helperC_bound := oneBit_helperC_bound p c hlabels }
+    terminalDimension := ?_
+    helperD := ?_
+    helperC := ?_
+    helperC_bound := ?_ }
+  · exact helperView_posSemidef (L := L) (realHighSource oneBitCode p c) hpHigh
+  · exact (helperView_trace (L := L) (realHighSource oneBitCode p c)).trans htHigh
+  · exact helperView_posSemidef (L := L) (realLowSource oneBitCode p c) hpLow
+  · exact (helperView_trace (L := L) (realLowSource oneBitCode p c)).trans htLow
+  · exact real_sources_unitary_conjugation oneBitCode p c
+  · exact real_sources_charpoly oneBitCode p c
+  · exact real_sources_all_proper_reductions oneBitCode p c
+  · intro m hm
+    exact real_sources_blindThrough oneBitCode p c hlabels m hm
+  · exact real_sources_firstSignal oneBitCode oneBitCode_rank p c hk hlabels.nextMoment
+  · exact oneBit_terminal_dimension
+  · exact oneBit_helper_dimension
+  · exact oneBit_helperC_dimension (L := L)
+  · exact oneBit_helperC_bound p c hlabels
 
 /-- For every requested threshold, select the code and labels internally.
 The actual source pair uses terminal dimensions 2, helper D dimension 4,

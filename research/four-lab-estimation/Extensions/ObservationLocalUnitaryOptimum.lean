@@ -108,6 +108,10 @@ theorem sourceCMatrix_star_mul (U : Matrix.unitaryGroup (L × Helper J) ℂ) :
   simp only [sourceCMatrix, Matrix.conjTranspose_kronecker,
     Matrix.conjTranspose_one, ← Matrix.mul_kronecker_mul, Matrix.one_mul,
     hU, Matrix.one_kronecker_one]
+  ext x y
+  by_cases hxy : x = y
+  · simp only [Matrix.one_apply, if_pos hxy]
+  · simp only [Matrix.one_apply, if_neg hxy]
 
 theorem sourceCMatrix_mem_unitary (U : Matrix.unitaryGroup (L × Helper J) ℂ) :
     sourceCMatrix (I := I) U ∈ Matrix.unitaryGroup (LabelCoreIndex I J L) ℂ := by
