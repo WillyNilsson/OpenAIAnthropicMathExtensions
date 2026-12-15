@@ -81,6 +81,18 @@ set_option pp.explicit true in
 #print Extensions.ObservationEstimation.ObservationSpace
 
 set_option pp.explicit true in
+#print Extensions.ObservationEstimation.HaarUnitary
+
+set_option pp.explicit true in
+#print Extensions.ObservationEstimation.repackUnitary
+
+set_option pp.explicit true in
+#check Extensions.ObservationEstimation.repackUnitary_val
+
+set_option pp.explicit true in
+#check Extensions.ObservationEstimation.helperView_rotateC_haar
+
+set_option pp.explicit true in
 #print Extensions.ObservationEstimation.observedHigh
 
 set_option pp.explicit true in

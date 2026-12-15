@@ -28,12 +28,44 @@ open ObservationQuantumTesting ObservationHaarTesting
 open ObservationTensorHaar ObservationUnitaryHaar ObservationTensorBlocks
 open ObservationLocalUnitaryOptimum ObservationExactLabelFidelity ObservationFiniteLOCC
 
+/-- The exact carrier used by the inherited normalized Haar measure. -/
+abbrev HaarUnitary (H : Type) [Fintype H] : Type :=
+  @Matrix.unitaryGroup H (Classical.decEq H) inferInstance ℂ inferInstance inferInstance
+
+/-- Change only the finite-instance membership proof of a unitary. Its
+underlying matrix is unchanged, so the Haar measure itself is not moved. -/
+def repackUnitary {Q : Type} {d0 d1 : DecidableEq Q} {f0 f1 : Fintype Q}
+    (U : @Matrix.unitaryGroup Q d0 f0 ℂ _ _) :
+    @Matrix.unitaryGroup Q d1 f1 ℂ _ _ :=
+  ⟨U.val, by
+    have hd : d0 = d1 := Subsingleton.elim _ _
+    have hf : f0 = f1 := Subsingleton.elim _ _
+    cases hd
+    cases hf
+    exact U.property⟩
+
+theorem repackUnitary_val {Q : Type} {d0 d1 : DecidableEq Q} {f0 f1 : Fintype Q}
+    (U : @Matrix.unitaryGroup Q d0 f0 ℂ _ _) :
+    ((repackUnitary U : @Matrix.unitaryGroup Q d1 f1 ℂ _ _) : Matrix Q Q ℂ) =
+      (U : Matrix Q Q ℂ) := rfl
+
 variable {L : Type} [Fintype L]
 
 /-- All retained systems and the complete C register are present in every
 copy. This is a regrouping of tensor factors, not a partial trace. -/
 abbrev ObservationSpace (L : Type) (m : ℕ) :=
   (Fin m → Retained (Fin 1) (Fin 1)) × (Fin m → (L × Helper (Fin 1)))
+
+/-- The operational and Haar carriers contain the same actual unitary
+matrix. Their differently represented identity matrices agree entrywise. -/
+theorem helperView_rotateC_haar (U : HaarUnitary (L × Helper (Fin 1)))
+    (W : Matrix (Source (Fin 1) (Fin 1) L) (Source (Fin 1) (Fin 1) L) ℂ) :
+    helperView (rotateC (repackUnitary U) W) = helperRotation U (helperView W) := by
+  rw [helperView_rotateC]
+  unfold helperRotation
+  congr 2 <;> ext x y <;>
+    simp only [Matrix.kroneckerMap_apply, Matrix.one_apply] <;>
+    split_ifs <;> rfl
 
 /-- The literal C-only persistent-frame observation of the high source. -/
 def observedHigh (m : ℕ) (p : L → ℝ) (c : L → Bool) :
@@ -48,41 +80,43 @@ def observedLow (m : ℕ) (p : L → ℝ) (c : L → Bool) :
 /-- Conditional input before averaging: copies of one actual C-rotated
 source. The same unitary is used on every preparation. -/
 def conditionalHigh (m : ℕ) (p : L → ℝ) (c : L → Bool)
-    (U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ) :
+    (U : HaarUnitary (L × Helper (Fin 1))) :
     Matrix (ObservationSpace L m) (ObservationSpace L m) ℂ :=
-  jointCopyMatrix (I := Fin m) (helperView (rotateC U (realHighSource oneBitCode p c)))
+  jointCopyMatrix (I := Fin m)
+    (helperView (rotateC (repackUnitary U) (realHighSource oneBitCode p c)))
 
 def conditionalLow (m : ℕ) (p : L → ℝ) (c : L → Bool)
-    (U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ) :
+    (U : HaarUnitary (L × Helper (Fin 1))) :
     Matrix (ObservationSpace L m) (ObservationSpace L m) ℂ :=
-  jointCopyMatrix (I := Fin m) (helperView (rotateC U (realLowSource oneBitCode p c)))
+  jointCopyMatrix (I := Fin m)
+    (helperView (rotateC (repackUnitary U) (realLowSource oneBitCode p c)))
 
 theorem conditionalHigh_eq_jointConjugate (m : ℕ) (p : L → ℝ) (c : L → Bool)
-    (U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ) :
+    (U : HaarUnitary (L × Helper (Fin 1))) :
     conditionalHigh m p c U =
       jointConjugate (I := Fin m) U (helperView (realHighSource oneBitCode p c)) := by
   rw [jointConjugate_eq_copies_helperRotation]
-  unfold conditionalHigh helperRotation
-  rw [helperView_rotateC]
+  unfold conditionalHigh
+  rw [helperView_rotateC_haar]
 
 theorem conditionalLow_eq_jointConjugate (m : ℕ) (p : L → ℝ) (c : L → Bool)
-    (U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ) :
+    (U : HaarUnitary (L × Helper (Fin 1))) :
     conditionalLow m p c U =
       jointConjugate (I := Fin m) U (helperView (realLowSource oneBitCode p c)) := by
   rw [jointConjugate_eq_copies_helperRotation]
-  unfold conditionalLow helperRotation
-  rw [helperView_rotateC]
+  unfold conditionalLow
+  rw [helperView_rotateC_haar]
 
 theorem conditionalHigh_isDensity {k : ℕ} {p : L → ℝ} {c : L → Bool}
     (h : OneBitCertificate k p c) (m : ℕ)
-    (U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ) :
+    (U : HaarUnitary (L × Helper (Fin 1))) :
     IsDensity (conditionalHigh m p c U) := by
   rw [conditionalHigh_eq_jointConjugate]
   exact jointConjugate_isDensity U _ ⟨h.highViewPositive, h.highViewTrace⟩
 
 theorem conditionalLow_isDensity {k : ℕ} {p : L → ℝ} {c : L → Bool}
     (h : OneBitCertificate k p c) (m : ℕ)
-    (U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ) :
+    (U : HaarUnitary (L × Helper (Fin 1))) :
     IsDensity (conditionalLow m p c U) := by
   rw [conditionalLow_eq_jointConjugate]
   exact jointConjugate_isDensity U _ ⟨h.lowViewPositive, h.lowViewTrace⟩
@@ -140,7 +174,7 @@ theorem high_success_eq_haar_average (m : ℕ) (p : L → ℝ) (c : L → Bool)
     {Ω : Type} [Fintype Ω] (M : FinitePOVM (ObservationSpace L m) Ω)
     (report : Ω → ℝ) :
     successProbability M (observedHigh m p c) report (highValue p c) (1 / 10) =
-      ∫ U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ,
+      ∫ U : HaarUnitary (L × Helper (Fin 1)),
         successProbability M (conditionalHigh m p c U) report (highValue p c) (1 / 10)
           ∂unitaryHaar (L × Helper (Fin 1)) := by
   simp only [conditionalHigh_eq_jointConjugate]
@@ -150,7 +184,7 @@ theorem low_success_eq_haar_average (m : ℕ) (p : L → ℝ) (c : L → Bool)
     {Ω : Type} [Fintype Ω] (M : FinitePOVM (ObservationSpace L m) Ω)
     (report : Ω → ℝ) :
     successProbability M (observedLow m p c) report (lowValue p c) (1 / 10) =
-      ∫ U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ,
+      ∫ U : HaarUnitary (L × Helper (Fin 1)),
         successProbability M (conditionalLow m p c U) report (lowValue p c) (1 / 10)
           ∂unitaryHaar (L × Helper (Fin 1)) := by
   simp only [conditionalLow_eq_jointConjugate]
@@ -163,9 +197,9 @@ theorem no_uniform_two_thirds_estimator {k : ℕ} {p : L → ℝ} {c : L → Boo
     (h : OneBitCertificate k p c) (m : ℕ) (hm : m ≤ k)
     {Ω : Type} [Fintype Ω] (M : FinitePOVM (ObservationSpace L m) Ω)
     (report : Ω → ℝ) :
-    ¬ ((∀ U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ,
+    ¬ ((∀ U : HaarUnitary (L × Helper (Fin 1)),
         2 / 3 ≤ successProbability M (conditionalHigh m p c U) report (highValue p c) (1 / 10)) ∧
-      (∀ U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ,
+      (∀ U : HaarUnitary (L × Helper (Fin 1)),
         2 / 3 ≤ successProbability M (conditionalLow m p c U) report (lowValue p c) (1 / 10))) := by
   rintro ⟨hh, hl⟩
   apply no_simultaneous_two_thirds_estimator h m hm M report
@@ -188,12 +222,12 @@ The universally quantified measurement sees the whole copied system, and
 the same measurement/report is used at both source hypotheses. -/
 structure FidelityEstimationCertificate (k : ℕ) (p : L → ℝ) (c : L → Bool) : Prop
     extends OneBitCertificate k p c where
-  highOrbitOptimum : ∀ U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ,
+  highOrbitOptimum : ∀ U : HaarUnitary (L × Helper (Fin 1)),
     IsGreatest (bellValues (fun F => FiniteLOCC F)
-      (rotateC U (realHighSource oneBitCode p c))) (highValue p c)
-  lowOrbitOptimum : ∀ U : Matrix.unitaryGroup (L × Helper (Fin 1)) ℂ,
+      (rotateC (repackUnitary U) (realHighSource oneBitCode p c))) (highValue p c)
+  lowOrbitOptimum : ∀ U : HaarUnitary (L × Helper (Fin 1)),
     IsGreatest (bellValues (fun F => FiniteLOCC F)
-      (rotateC U (realLowSource oneBitCode p c))) (lowValue p c)
+      (rotateC (repackUnitary U) (realLowSource oneBitCode p c))) (lowValue p c)
   highObservationDensity : ∀ m : ℕ, IsDensity (observedHigh m p c)
   lowObservationDensity : ∀ m : ℕ, IsDensity (observedLow m p c)
   accuracyObstruction : ∀ (m : ℕ), m ≤ k → ∀ (Ω : Type) [Fintype Ω]
@@ -204,11 +238,11 @@ structure FidelityEstimationCertificate (k : ℕ) (p : L → ℝ) (c : L → Boo
 theorem fidelityEstimationCertificate {k : ℕ} {p : L → ℝ} {c : L → Bool}
     (h : OneBitCertificate k p c) : FidelityEstimationCertificate k p c where
   toOneBitCertificate := h
-  highOrbitOptimum := rotated_finiteLOCC_maximum h.highOptimum
-  lowOrbitOptimum := rotated_finiteLOCC_maximum h.lowOptimum
+  highOrbitOptimum U := rotated_finiteLOCC_maximum h.highOptimum (repackUnitary U)
+  lowOrbitOptimum U := rotated_finiteLOCC_maximum h.lowOptimum (repackUnitary U)
   highObservationDensity := observedHigh_isDensity h
   lowObservationDensity := observedLow_isDensity h
-  accuracyObstruction m hm Ω _ M report := one_estimation_success_le_half h m hm M report
+  accuracyObstruction m hm _Ω _ M report := one_estimation_success_le_half h m hm M report
 
 /-- For every requested copy threshold, the actual code, positive normalized
 labels, source density matrices, exact Bell optima, geometry, dimensions,
