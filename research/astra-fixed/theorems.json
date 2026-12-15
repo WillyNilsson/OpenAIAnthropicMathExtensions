@@ -3636,5 +3636,123 @@
     "module": "Extensions.Astra0048",
     "name": "FixedQuery.Astra.three_fraction_clearance",
     "statement": "∀ {X Y m n P C a b u v : ℕ},\n  0 < b →\n    b ≤ C →\n      0 < v →\n        v ≤ C →\n          C * C * P < Y → u * X < v * m → b * m < a * X → v * n ≤ u * Y + v * P → b * n < a * Y"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0049",
+    "name": "FixedQuery.Astra.three_farey_hit",
+    "statement": "∀ {B K P d f m u v : ℕ},\n  2 ≤ B →\n    0 < v →\n      v < 2 ^ K →\n        K ≤ d →\n          K ≤ f →\n            B ^ (d - K) % P = B ^ (f - K) % P →\n              u * B ^ d = v * m →\n                ∃ n,\n                  u * B ^ f = v * n ∧\n                    n % P = m % P ∧ ∀ (C H : ℕ), FixedQuery.Astra.ThreeFarey C H (B ^ d) (B ^ f) m n"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0049",
+    "name": "FixedQuery.Astra.three_farey_representative",
+    "statement": "∀ {B K P C H T D d m : ℕ},\n  2 ≤ B →\n    0 < P →\n      0 < m →\n        C < 2 ^ K →\n          K + P ≤ d →\n            K + P ≤ D →\n              (C + 1) * (T + P) < B ^ D →\n                C * C * P < B ^ D →\n                  ∃ f n,\n                    D < f ∧\n                      f ≤ D + P * P ∧\n                        d % P = f % P ∧\n                          T ≤ n ∧\n                            n ≤ (H + 1) * B ^ f ∧\n                              n % P = m % P ∧ FixedQuery.Astra.ThreeFarey C H (B ^ d) (B ^ f) m n"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0049",
+    "name": "FixedQuery.Astra.three_farey_transport",
+    "statement": "∀ {B K P C H T d f m : ℕ},\n  2 ≤ B →\n    0 < P →\n      0 < m →\n        C < 2 ^ K →\n          K ≤ d →\n            K ≤ f →\n              B ^ (d - K) % P = B ^ (f - K) % P →\n                (C + 1) * (T + P) < B ^ f →\n                  C * C * P < B ^ f →\n                    ∃ n,\n                      T ≤ n ∧\n                        n ≤ (H + 1) * B ^ f ∧\n                          n % P = m % P ∧ FixedQuery.Astra.ThreeFarey C H (B ^ d) (B ^ f) m n"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0049",
+    "name": "FixedQuery.Astra.three_strip_power",
+    "statement": "∀ {B v u d K : ℕ}, 0 < v → v < 2 ^ K → v ∣ u * B ^ d → v ∣ u * B ^ K"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0050",
+    "name": "FixedQuery.Astra.three_farey_move",
+    "statement": "∀ {B q P K U D T m d e : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      0 < P →\n        FixedQuery.Astra.ThreeReadPeriod B q P →\n          (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n            (FixedQuery.Astra.threeLoad l).1 * e ≤ U →\n              q ≤ m →\n                U < m + d →\n                  K + P ≤ d →\n                    q ≤ d →\n                      (FixedQuery.Astra.threeLoad l).1 * (U + 1) < B ^ d →\n                        K + P ≤ D →\n                          q ≤ D →\n                            U + q ≤ T →\n                              ((FixedQuery.Astra.threeLoad l).1 + 1) * (T + P) < B ^ D →\n                                (FixedQuery.Astra.threeLoad l).1 *\n                                        (FixedQuery.Astra.threeLoad l).1 *\n                                      P <\n                                    B ^ D →\n                                  FixedQuery.Astra.threeFits B q l m d e →\n                                    ∃ n f,\n                                      D < f ∧\n                                        f ≤ D + P * P ∧\n                                          T ≤ n ∧\n                                            n ≤ (U + 1) * B ^ f ∧\n                                              FixedQuery.Astra.ThreePhase q P m n ∧\n                                                FixedQuery.Astra.ThreePhase q P d f ∧\n                                                  FixedQuery.Astra.threeFits B q l n f e"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0050",
+    "name": "FixedQuery.Astra.three_farey_nonneg",
+    "statement": "∀ {C H X Y m n : ℕ} {h c : ℤ},\n  0 < X →\n    0 < Y →\n      0 < m →\n        0 < n →\n          FixedQuery.Astra.ThreeFarey C H X Y m n →\n            h.natAbs ≤ H → c.natAbs ≤ C → (0 ≤ h * ↑X + c * ↑m ↔ 0 ≤ h * ↑Y + c * ↑n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0050",
+    "name": "FixedQuery.Astra.three_farey_zero_slope",
+    "statement": "∀ {B C U m n d f e : ℕ} {a b c : ℤ},\n  2 ≤ B →\n    0 < m →\n      0 < n →\n        FixedQuery.Astra.threeGapSlope B e a b = 0 →\n          b.natAbs * e ≤ U →\n            c.natAbs ≤ C →\n              FixedQuery.Astra.ThreeFarey C U (B ^ d) (B ^ f) m n →\n                ∀ (s : FixedQuery.Three.Sign),\n                  s.matchesValue (FixedQuery.Three.row B a b c (m + d + e) (m + d) m) ↔\n                    s.matchesValue (FixedQuery.Three.row B a b c (n + f + e) (n + f) n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0050",
+    "name": "FixedQuery.Astra.three_middle_slope_sign",
+    "statement": "∀ {B U m d e : ℕ} {a b c : ℤ},\n  2 ≤ B →\n    FixedQuery.Astra.threeGapSlope B e a b ≠ 0 →\n      b.natAbs * e ≤ U →\n        U < m + d →\n          c.natAbs * (U + 1) < B ^ d →\n            ∀ (s : FixedQuery.Three.Sign),\n              s.matchesValue (FixedQuery.Three.row B a b c (m + d + e) (m + d) m) ↔\n                s.matchesValue (FixedQuery.Astra.threeGapSlope B e a b)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0050",
+    "name": "FixedQuery.Astra.three_middle_window",
+    "statement": "∀ {B q P K U D m d e : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      0 < P →\n        FixedQuery.Astra.ThreeReadPeriod B q P →\n          (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n            (FixedQuery.Astra.threeLoad l).1 * e ≤ U →\n              q ≤ m →\n                D ≤ d →\n                  K + P ≤ D →\n                    q ≤ D →\n                      ((FixedQuery.Astra.threeLoad l).1 + 1) * (U + q + P) < B ^ D →\n                        (FixedQuery.Astra.threeLoad l).1 * (FixedQuery.Astra.threeLoad l).1 * P <\n                            B ^ D →\n                          FixedQuery.Astra.threeFits B q l m d e →\n                            ∃ n f,\n                              D ≤ f ∧\n                                f ≤ D + P * P ∧\n                                  q ≤ n ∧\n                                    FixedQuery.Astra.threeFits B q l n f e ∧\n                                      (n + f = m + d ∧ m ≤ n ∨ U < m + d ∧ U < n + f)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0051",
+    "name": "FixedQuery.Astra.three_middle_pump",
+    "statement": "∀ {B q P K U m d e : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      0 < P →\n        FixedQuery.Astra.ThreeReadPeriod B q P →\n          (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n            (FixedQuery.Astra.threeLoad l).1 * e ≤ U →\n              q ≤ m →\n                U < m + d →\n                  K + P ≤ d →\n                    q ≤ d →\n                      (FixedQuery.Astra.threeLoad l).1 * (U + 1) < B ^ d →\n                        FixedQuery.Astra.threeFits B q l m d e →\n                          ∀ (R : ℕ),\n                            ∃ n f,\n                              R < n ∧\n                                R < f ∧\n                                  FixedQuery.Astra.ThreePhase q P m n ∧\n                                    FixedQuery.Astra.ThreePhase q P d f ∧\n                                      FixedQuery.Astra.threeFits B q l n f e"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0051",
+    "name": "FixedQuery.Astra.three_middle_window_or_pump",
+    "statement": "∀ {B q K E D U : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n        K + q + q * q ≤ E →\n          (FixedQuery.Astra.threeLoad l).1 * E ≤ U →\n            K + q * q ≤ D →\n              ((FixedQuery.Astra.threeLoad l).1 + 1) * (U + q + q * q) < B ^ D →\n                (FixedQuery.Astra.threeLoad l).1 * (FixedQuery.Astra.threeLoad l).1 * (q * q) <\n                    B ^ D →\n                  ∀ (T : ℕ),\n                    (∃ m d e, T ≤ m ∧ FixedQuery.Astra.threeFits B q l m d e) ↔\n                      ∃ g ≤ E,\n                        (∃ n,\n                            ∃ f ≤ D + q * q * (q * q),\n                              FixedQuery.Astra.threeFits B q l n f g ∧\n                                (T ≤ n ∨ q ≤ n ∧ D ≤ f ∧ U < n + f)) ∨\n                          ∃ m < q,\n                            T ≤ m ∧\n                              ∃ i < q * q,\n                                FixedQuery.Astra.threeFits B q l m\n                                  (max D (FixedQuery.Astra.threeGapFloor B m g l) + i) g"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0051",
+    "name": "FixedQuery.Astra.three_upper_log_window",
+    "statement": "∀ {B q P K m d e : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      0 < P →\n        FixedQuery.Astra.ThreeReadPeriod B q P →\n          (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n            FixedQuery.Astra.threeFits B q l m d e →\n              ∃ g ≤ K + q + P,\n                FixedQuery.Astra.ThreePhase q P e g ∧ FixedQuery.Astra.threeFits B q l m d g"
   }
 ]

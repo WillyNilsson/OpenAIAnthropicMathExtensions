@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T18:53:47Z
+Work in progress · 2026-12-15T19:09:39Z
 
-48 new Lean modules compiled with warnings treated as errors. The axiom audit found 378 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+51 new Lean modules compiled with warnings treated as errors. The axiom audit found 390 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 36. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 37. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -58,6 +58,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0046](Extensions/Astra0046.lean) · Lexicographic lower-gap signs and residue-preserving middle-index compression
 - [Astra0047](Extensions/Astra0047.lean) · Lower-endpoint sampling for exceptional three-column minima
 - [Astra0048](Extensions/Astra0048.lean) · Product-free transport of strict rational threshold comparisons
+- [Astra0049](Extensions/Astra0049.lean) · Product-free transport including integral rational endpoints
+- [Astra0050](Extensions/Astra0050.lean) · Product-free signed-row transport and middle-index compression
+- [Astra0051](Extensions/Astra0051.lean) · Product-free three-column pumping and logarithmic upper-gap reduction
 
 ## Research leads
 
@@ -74,6 +77,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0045   A polynomial three-column solver and elimination of negative recurrence predicates](notes/challenge-0045.txt)
 - [Mathematical challenge 0059   Affine box compilation  exact promise domains and the cost of totalization](notes/challenge-0059.txt)
 - [Mathematical challenge 0073   Three-column threshold tables without an exponential minimum scan](notes/challenge-0073.txt)
+- [Mathematical challenge 0087   Three-column pumping  binary certificates  and negative recurrence predicates](notes/challenge-0087.txt)
 
 ## Handoff
 
@@ -81,4 +85,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0049: prove exact-hit transport by reducing the denominator and stripping a bounded initial power of B, then combine with the strict transport for large lower gaps.
+    Astra0052: apply affine ray pumping and endpoint sampling to the regular branch, provide explicit small cutoff choices, and count candidates independently of the denominator product.
