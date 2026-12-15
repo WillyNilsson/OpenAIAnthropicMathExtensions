@@ -50,3 +50,10 @@ cat build/fixed-query.log >> build/compile.log
   sha256sum --check SHA256SUMS
   python3 -I -S -B verify.py | diff -u expected.txt -
 )
+(
+  cd "$fixed/.."
+  cat v4/verify.py v5/edge_cases.py | cmp - v5/verify.py
+  cd v5
+  sha256sum --check SHA256SUMS
+  python3 -I -S -B verify.py | diff -u expected.txt -
+)
