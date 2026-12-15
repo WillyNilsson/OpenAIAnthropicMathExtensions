@@ -88,13 +88,13 @@ theorem family_lower {α : Type} [Nonempty α]
     (pos : ∀ c x, (F (key c)).valid x → (F (key c)).tag x = true)
     {propose : ℕ → ℕ → Code} (hp : Computable₂ propose)
     {length : ℕ → ℕ → ℕ} (hl : Computable₂ length) :
-    ∃ z C, (∀ i j, i ≤ j → (F z).answer true j → (F z).answer true i) ∧
+    ∃ z C, (∃ e, z = key e) ∧ (∀ i j, i ≤ j → (F z).answer true j → (F z).answer true i) ∧
       ∀ N, ∃ s ≥ N, length z s ≤
         2 * Half.errors (rejection (propose z s)) ((F z).answer true) (length z s) + C := by
   have hp' : Computable₂ (fun e => propose (key e)) := hp.comp (hk.comp fst) snd
   have hl' : Computable₂ (fun e => length (key e)) := hl.comp (hk.comp fst) snd
   obtain ⟨e,C,h⟩ := lower (fun e => F (key e)) marks hp' hl'
-  refine ⟨key e,C,?_⟩
+  refine ⟨key e,C,⟨e,rfl⟩,?_⟩
   have eq : (F (key e)).answer true = Compiler.Line (F (key e)) :=
     funext fun b => propext ((F _).only_positive (hs _) (pos e) b)
   rw [eq]
