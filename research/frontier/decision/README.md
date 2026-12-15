@@ -1,6 +1,6 @@
 # Every fixed query is computable, but the theory needs two jumps
 
-[Current paper](v8/fixed-query-v8.pdf) · [LaTeX](v8/fixed-query-v8.tex) · [Response](v8/RESPONSE.md) · [Evidence](v8/Evidence.md) · [How to replay Lean](lean/README.md)
+[Eighth edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v8) · [PDF](v8/fixed-query-v8.pdf) · [LaTeX](v8/fixed-query-v8.tex) · [Response](v8/RESPONSE.md) · [Evidence](v8/Evidence.md) · [How to replay Lean](lean/README.md)
 
 [One matrix entry on certXiv](https://certxiv.org/abs/certxiv:2612.00115v3) · [Paper](entry-v3/one-entry-v3.pdf) · [Full labeled statement](lean/FixedQuery/Article.lean) · [Response](entry-v3/RESPONSE-v3.md) · [Source crosswalk](entry-v3/Evidence.md) · [Release](https://github.com/WillyNilsson/one-entry-lean/tree/b31a99e4402af14846fa05932a445d2b21c4760e)
 

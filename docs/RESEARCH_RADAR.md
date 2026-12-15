@@ -27,6 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
 | [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
 | [Both answers, one numerical witness and an exact error limit](#brief-2026-12-15-numerical-witnesses) | written-proof | Can one prove the lower bounds for the same numerical formulas, including all unused fields and the actual emitted stream? |
@@ -99,6 +100,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-recurrence-rows"></a>
+
+## The exact oracle cost of compiling recurrence queries
+
+**machine-verified** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T15:28:26Z
+
+Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump?
+
+For every base at least two, each first-order formula over addition, order and membership in the range of n B^n has a computable satisfaction predicate. On a common numbering the Turing degrees of truth and uniform compilation are exactly the second jump. Even a compiler allowed to diverge outside the positive existential fragment has that degree, while positive existential truth alone is complete for computably enumerable predicates. The upper proof searches for a total program satisfying the local equations for every subcode. The lower proof builds formulas of additions for a single changing coefficient. Arbitrary computably enumerable binary relations arise as labeled solution sets with fixed width and a unique full tuple per label. Both answer bits admit unique first records in the time construction. A separate mixed system forces large witnesses at every target.
+
+**Reusable:** A finite group of individually computable predicates admits a single decider. Totality and the local satisfaction equations can be checked together by a universal-existential test on computations. For a literal collected coefficient, tie a fresh column to the original variable and put the varying term on the new column alone. The solution bijection preserves the minimum and maximum indices. The second-jump lower bound still works with a partial compiler on positive formulas. No query outside the promise is made.
+
+**Needs / next question:** Formalize the nonadaptive upper reduction from full truth to the specified jump set. The current Lean proof gives truth-table hardness on infinitude and both Turing reductions. Prove the polynomial bit bounds, the general promise upper bound for finite fibers and the recurrence separation estimate for the wider class. Obtain expert scrutiny of the semantics and literature.
+
+**Limits:** The compiler outputs ordinary programs without a polynomial-time requirement in Lean. Truth uses a zero environment. The full article has outstanding formal obligations and no independent human review. Journal screening and local Lean replay are separate.
+
+**Evidence:** Local Lean 4.33.1 build and clean kernel replay cover 134 local modules with 969 public statements and 28 OpenAI modules with 630 public statements. Audit includes internal declarations. Only the three standard axioms occur.
+
+**Build scope:** Run the isolated project under research/frontier/decision/lean with its own registry and pinned dependencies. The root CI invokes its check.py separately from the Extensions proof count.
+
+**Observed branch:** `formalize/2026-12-15-recurrence-rows` · **Source:** `2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1/research/frontier/decision/lean/FixedQuery/SentenceDegree.lean) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1/research/frontier/decision/lean/FixedQuery/FixedDecider.lean) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1/research/frontier/decision/lean/FixedQuery/Pivot.lean) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1/research/frontier/decision/lean/FixedQuery/TapeCost.lean) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1/research/frontier/decision/lean/theorems.json) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1/research/frontier/decision/lean/replay.txt) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2a2bb8326d0359cb7cfa737ea94a75ec5f7343f1/research/frontier/decision/v8/Evidence.md) · [Source 8](https://github.com/WillyNilsson/one-entry-lean/blob/b31a99e4402af14846fa05932a445d2b21c4760e/lean/FixedQuery/Article.lean) · [Source 9](https://certxiv.org/abs/certxiv:2612.00115v3) · [Source 10](https://certxiv.org/abs/certxiv:2612.00110v8) · [Editable summary](../research/briefs/2026-12-15-recurrence-rows.json)
+
+**Connection (proved-reuse) to [2026-12-15-recurrence-oracles](#brief-2026-12-15-recurrence-oracles):** The program-level compiler obstruction now has an arithmetic representation and an explicit map to positive existential formula codes.
 
 <a id="brief-2026-12-15-recurrence-oracles"></a>
 
