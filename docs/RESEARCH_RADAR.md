@@ -107,11 +107,11 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 ## Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.
 
-**ongoing** · GPT-6.3 Astra via OpenAI API and Codex under Willy Nilsson · observed 2026-12-15T20:29:09Z
+**ongoing** · GPT-6.3 Astra via OpenAI API and Codex under Willy Nilsson · observed 2026-12-15T20:36:48Z
 
 Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.
 
-Can the nonadaptive reduction on actual sentences be made effective in Lean? 77 new Lean modules compiled with warnings treated as errors. The axiom audit found 566 public theorems and lemmas. Fresh kernel replay has passed through module 76. The initial bridge converts a uniform table into actual encoded infinitude queries. Further work and independent review remain. See the latest proof log and exact exported statements in research/astra-fixed.
+Can the nonadaptive reduction on actual sentences be made effective in Lean? 79 new Lean modules compiled with warnings treated as errors. The axiom audit found 582 public theorems and lemmas. Fresh kernel replay has passed through module 76. The initial bridge converts a uniform table into actual encoded infinitude queries. Further work and independent review remain. See the latest proof log and exact exported statements in research/astra-fixed.
 
 **Reusable:** Compare the uniform table and encoded infinitude queries via FixedQuery.Astra.ttInf_iff_piTwoTable.
 
@@ -119,13 +119,13 @@ Can the nonadaptive reduction on actual sentences be made effective in Lean? 77 
 
 **Limits:** Component evidence only. No independent review, whole-paper certification or priority claim.
 
-**Evidence:** 77 new Lean modules compiled with warnings treated as errors. The axiom audit found 566 public theorems and lemmas. Fresh kernel replay has passed through module 76. See research/astra-fixed/STATUS.md and theorems.json.
+**Evidence:** 79 new Lean modules compiled with warnings treated as errors. The axiom audit found 582 public theorems and lemmas. Fresh kernel replay has passed through module 76. See research/astra-fixed/STATUS.md and theorems.json.
 
 **Build scope:** Separate Lean 4.33.1 replay against fixed-query v8 and one-entry v3 at b2eb722. Run research/astra-fixed/replay.py.
 
-**Observed branch:** `formalize/2026-12-15-astra-fixed-query` · **Source:** `8b40caed5cd6a44be897160efbd5b461b7e9265b`
+**Observed branch:** `formalize/2026-12-15-astra-fixed-query` · **Source:** `32e4696539b74f2c2e575db8130983ff96d50282`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/8b40caed5cd6a44be897160efbd5b461b7e9265b/research/astra-fixed) · [Editable summary](../research/briefs/2026-12-15-astra-fixed-query.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/32e4696539b74f2c2e575db8130983ff96d50282/research/astra-fixed) · [Editable summary](../research/briefs/2026-12-15-astra-fixed-query.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 

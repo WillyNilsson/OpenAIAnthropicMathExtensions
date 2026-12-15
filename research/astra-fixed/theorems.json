@@ -5476,5 +5476,150 @@
     "module": "Extensions.Astra0077",
     "name": "FixedQuery.Astra.echoReturn",
     "statement": "∀ {A Q : Type} [inst : Fintype Q] (δ : A → Q → Q) {w : ℕ → A},\n  FixedQuery.Astra.EchoWord w →\n    ∀ {n : ℕ},\n      (∀ (k : ℕ),\n          (FixedQuery.Astra.echoPairs δ w k).card ≤ (FixedQuery.Astra.echoPairs δ w n).card) →\n        ∀ (L N : ℕ),\n          n ≤ L →\n            ∃ t ≥ N,\n              FixedQuery.Astra.EchoCopy w t L ∧\n                ∀ (q : Q) (i : ℕ),\n                  n ≤ i →\n                    i ≤ L → FixedQuery.Runs.state δ q w (t + i) = FixedQuery.Runs.state δ q w i"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoJoins_mono",
+    "statement": "∀ {A : Type} (δ : A → ℕ → ℕ) (q : ℕ) (w : ℕ → A) {i k : ℕ},\n  i ≤ k →\n    ∀ (r : ℕ),\n      FixedQuery.Astra.echoJoins δ q w i r = true → FixedQuery.Astra.echoJoins δ q w k r = true"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoScore_comp",
+    "statement": "∀ {A X : Type} [inst : Primcodable X] [inst_1 : Primcodable A] {w : X → ℕ → A} {q b : X → ℕ}\n  {δ : X × A → ℕ → ℕ},\n  Computable₂ w →\n    Computable q →\n      Computable b →\n        Computable₂ δ →\n          Computable₂ fun x => FixedQuery.Astra.echoScore (fun a => δ (x, a)) (q x) (w x) (b x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoScore_return",
+    "statement": "∀ {A : Type} (δ : A → ℕ → ℕ) (q : ℕ) {w : ℕ → A},\n  FixedQuery.Astra.EchoWord w →\n    ∀ {b : ℕ},\n      (∀ (i : ℕ), FixedQuery.Runs.state δ q w i < b) →\n        ∀ {i : ℕ},\n          (∀ (k : ℕ), FixedQuery.Astra.echoScore δ q w b k ≤ FixedQuery.Astra.echoScore δ q w b i) →\n            ∀ (N : ℕ),\n              ∃ t ≥ N,\n                w (t + i) = w i ∧\n                  FixedQuery.Runs.state δ q w (t + i) = FixedQuery.Runs.state δ q w i"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoScore_spec",
+    "statement": "∀ {A : Type} (δ : A → ℕ → ℕ) (q : ℕ) {w : ℕ → A},\n  FixedQuery.Astra.EchoWord w →\n    ∀ {b : ℕ},\n      (∀ (i : ℕ), FixedQuery.Runs.state δ q w i < b) →\n        ∃ m ≤ b,\n          (∃ j, FixedQuery.Astra.echoScore δ q w b j = m) ∧\n            (∀ (i : ℕ), FixedQuery.Astra.echoScore δ q w b i ≤ m) ∧\n              ∀ (seen : A → ℕ → Prop),\n                (∀ (N : ℕ), ∃ i ≥ N, seen (w i) (FixedQuery.Runs.state δ q w i)) ↔\n                  ∃ i,\n                    m ≤ FixedQuery.Astra.echoScore δ q w b i ∧\n                      seen (w i) (FixedQuery.Runs.state δ q w i)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoTally_bound",
+    "statement": "∀ (b : ℕ) (f : ℕ → Bool), FixedQuery.Astra.echoTally b f ≤ b"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoTally_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {b : X → ℕ} {f : X → ℕ → Bool},\n  Computable b → Computable₂ f → Computable fun x => FixedQuery.Astra.echoTally (b x) (f x)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoTally_order",
+    "statement": "∀ (b : ℕ) {f g : ℕ → Bool},\n  (∀ (i : ℕ), f i = true → g i = true) →\n    FixedQuery.Astra.echoTally b f ≤ FixedQuery.Astra.echoTally b g ∧\n      (FixedQuery.Astra.echoTally b g ≤ FixedQuery.Astra.echoTally b f →\n        ∀ i < b, g i = true → f i = true)"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0078",
+    "name": "FixedQuery.Astra.echoTally_step",
+    "statement": "∀ (b : ℕ) (f : ℕ → Bool),\n  FixedQuery.Astra.echoTally (b + 1) f = FixedQuery.Astra.echoTally b f + bif f b then 1 else 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoHaltTest",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering) {test : (ℕ × ℕ) × ℕ → ℕ → Bool},\n  Computable₂ test →\n    ∃ f, Computable₂ f ∧ ∀ (x i j : ℕ), M.K (f (x, i) j) ↔ ∃ t, test ((x, i), j) t = true"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoPanel_at",
+    "statement": "∀ (r c : ℕ) (f : ℕ → ℕ → ℕ) (bit : ℕ → Bool) (i j : ℕ),\n  i < r →\n    j < c → (List.map bit (FixedQuery.Astra.echoPanel r c f)).getD (i * c + j) false = bit (f i j)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoPanel_comp",
+    "statement": "∀ {X : Type} [inst : Primcodable X] {r c : X → ℕ} {f : X × ℕ → ℕ → ℕ},\n  Computable r →\n    Computable c →\n      Computable₂ f → Computable fun x => FixedQuery.Astra.echoPanel (r x) (c x) fun i => f (x, i)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoPanel_length",
+    "statement": "∀ (r c : ℕ) (f : ℕ → ℕ → ℕ), (FixedQuery.Astra.echoPanel r c f).length = r * c"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoPanel_succ",
+    "statement": "∀ (r c : ℕ) (f : ℕ → ℕ → ℕ),\n  FixedQuery.Astra.echoPanel (r + 1) c f =\n    FixedQuery.Astra.echoPanel r c f ++ List.map (f r) (List.range c)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoPeakProfile",
+    "statement": "∀ (M : FixedQuery.Astra.OracleNumbering) {b n : ℕ → ℕ} {score : ℕ → ℕ → ℕ} {hit : ℕ × ℕ → ℕ → Bool}\n  {accept : ℕ → List Bool → Bool} {P : ℕ → ℕ → Prop},\n  Computable b →\n    Computable n →\n      Computable₂ score →\n        Computable₂ hit →\n          Computable₂ accept →\n            (∀ (x : ℕ),\n                ∃ m ≤ b x,\n                  (∃ t, score x t = m) ∧\n                    (∀ (t : ℕ), score x t ≤ m) ∧\n                      ∀ j < n x, P x j ↔ ∃ t, m ≤ score x t ∧ hit (x, j) t = true) →\n              FixedQuery.Astra.TTProfile (fun e => decide (M.K e))\n                (fun x => accept x (List.map (fun j => decide (P x j)) (List.range (n x))) = true)\n                fun x => (b x + 1) * (n x + 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoPick_comp",
+    "statement": "∀ {r n : ℕ → ℕ},\n  Computable r → Computable n → Computable₂ fun x => FixedQuery.Astra.echoPick (r x) (n x)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0079",
+    "name": "FixedQuery.Astra.echoTabulate_comp",
+    "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] {n : X → ℕ} {f : X → ℕ → Y},\n  Computable n → Computable₂ f → Computable fun x => List.map (f x) (List.range (n x))"
   }
 ]

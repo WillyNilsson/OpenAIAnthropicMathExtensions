@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T20:29:09Z
+Work in progress · 2026-12-15T20:36:48Z
 
-77 new Lean modules compiled with warnings treated as errors. The axiom audit found 566 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+79 new Lean modules compiled with warnings treated as errors. The axiom audit found 582 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 60. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 64. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -87,6 +87,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0075](Extensions/Astra0075.lean) · Uniform computable prefix bounds for all edge hits on rich streams
 - [Astra0076](Extensions/Astra0076.lean) · Relative tour search and two-sided rich-stream decision
 - [Astra0077](Extensions/Astra0077.lean) · Simultaneous state returns on recurrent words via maximal prefix collisions
+- [Astra0078](Extensions/Astra0078.lean) · Linear collision scores for recurrent-word truth tables
+- [Astra0079](Extensions/Astra0079.lean) · Parallel halting tables for observations at a maximum score
 
 ## Research leads
 
@@ -114,4 +116,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0078: express maximal collision count and visits at each candidate count by parallel existential questions, yielding a uniform truth table on halting for computable recurrent-word families. Separately investigate transport of bad-cut witnesses under phase shifts, including changes of top bin.
+    Identify and prove the critical missing statement in the new objective.
