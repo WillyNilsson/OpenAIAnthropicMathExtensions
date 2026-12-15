@@ -11,9 +11,9 @@
 | What does it cost to retain a whole sample at a given accuracy? | [Quantum and classical memory for identical copies](memory.pdf) · 49 pages · [TeX](memory.tex) | [Exact checks](memory_check.py) · [Scope](memory-admission.json) |
 | When can a classical record replace the observation? | [When does a classical record suffice?](limit.pdf) · 39 pages · [TeX](limit.tex) | [Exact checks](limit_check.py) · [Scope](limit-admission.json) |
 
-Willy Nilsson directs this research. ChatGPT/Codex developed the mathematical arguments, manuscripts and replay code. The independent ChatGPT research team under his direction in Crackpot Lab 002–006 supplied the binary word and noisy cycle models, the idea of using integer count differences to hide phases, and several of the questions. Claude Fable 5.2 and GPT-6.3 Astra contributed specific ideas and critical readings as credited in the notes. All eight notes present written arguments with finite checks. No full Lean certification, human peer review or scientific priority is claimed.
+Willy Nilsson directs this research. ChatGPT/Codex developed the mathematical arguments, manuscripts and replay code. The independent ChatGPT research team under his direction in Crackpot Lab 002–006 supplied the binary word and noisy cycle models, the idea of using integer count differences to hide phases, and several of the questions. Claude Fable 5.2 and GPT-6.3 Astra contributed specific ideas and critical readings as credited in the notes. The size-eight example has a separate Lean proof. All eight notes contain written arguments and finite checks. Human peer review, full certification of the manuscripts and priority remain open.
 
-The supervisor has accepted the [four-note checkpoint](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/69900e79af447ae0e998c3df976bd1efb4a3afad) for written-source integration. Its [bounded independent AI reading](../supervision/2026-12-14-publication-followthrough/latest-memory-review/REVIEW.md) concentrated on the assisted compression boundary and the seven-mode example. This continuation adds two studies and extends the earlier notes. It requires its own scientific assessment.
+The supervisor has accepted the [four-note checkpoint](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/commit/69900e79af447ae0e998c3df976bd1efb4a3afad) for written-source integration. Its [bounded independent AI reading](../supervision/2026-12-14-publication-followthrough/latest-memory-review/REVIEW.md) concentrated on the assisted compression boundary and the seven-mode example. This continuation adds four studies and extends the earlier notes. It requires its own scientific assessment.
 
 ## Two states that look equally useful can require different memories
 
@@ -26,7 +26,17 @@ The two settings use different information. For storage, the basis is known and 
 - **What it takes to notice.** [Section 6](binary.pdf#page=14) gives a noncommuting comparison by exchanging two blocks. It builds on the [observation project’s complex power sums](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/61f1e3d7ae3ce55afc14db36a9793d633e9e9949/research/observation-thresholds/observation.tex). The temporary complex matrices enter the proof only.
 - **A short independent matrix problem.** [Section 7](binary.pdf#page=17) addresses [Lawrence’s size question on page 1123](https://files.ele-math.com/articles/oam-13-74.pdf#page=33). An explicit complex Hermitian pair of order eight generates the full matrix algebra, but every size-two Hermitian probe gives a square determinant. We give an argument for minimality and a size-three test with 24 distinct nonzero eigenvalues. The real symmetric construction for general probe size $h$ has order $2(1+2(h+2)2^{h+1})$ and requires a probe larger than $h$ for a simple eigenvalue. The question is separate from the existing theorem that some finite size always works.
 
-**Suggested formalization priority.** The short polynomial argument for (19) uses a common skew symmetrizer and a generic two-by-two symmetric intertwiner. Keep generation, the universal polynomial identity, the lower bound on size and the size-three test separate. The [program](binary_check.py) checks 64 independent words modulo 29, a symbolic 2,101-term square, a square-free size-three probe and the first three larger symmetric examples. These give finite evidence. The proof of the unbounded family, the comparison theorem and the sample lower bound are written arguments.
+**What Lean checked.** [The proof of the order-eight construction](Extensions/BinaryPencil.lean) gives two Hermitian matrices that generate the full complex algebra. It proves a polynomial square with **eight independent variables** for the test matrices, covering all two-by-two choices. The [nine named theorems](pencil_audit.py) have only standard dependencies. Strict compilation and fresh kernel replay passed locally with Lean 4.33.1 using the repository’s locked mathlib revision. The isolated [workflow](../../.github/workflows/quantum-memory.yml) also runs the proof and replay. The smaller-size exclusion and the unbounded family are written arguments. The [finite checks](binary_check.py) include a size-three test and a symbolic expansion of the size-two determinant in reduced coordinates.
+
+To replay from the repository root with its locked dependencies and mathlib cache, run
+
+~~~sh
+mkdir -p build/binary-lean/Extensions
+lake env lean -DautoImplicit=false -DwarningAsError=true -R research/quantum-memory -o build/binary-lean/Extensions/BinaryPencil.olean research/quantum-memory/Extensions/BinaryPencil.lean
+lake env bash -c 'export LEAN_PATH="$PWD/build/binary-lean:${LEAN_PATH:-}"; leanchecker --fresh -v Extensions.BinaryPencil'
+~~~
+
+The highest-value open checks here are the lower-size exclusion, the independent proof of the memory comparison and the uniformity over guessing games. The upper construction already has its own replay.
 
 ## From a recurrence to all changes of the memory
 
