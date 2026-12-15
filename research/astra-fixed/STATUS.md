@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T22:13:20Z
+Work in progress · 2026-12-15T22:19:03Z
 
-114 new Lean modules compiled with warnings treated as errors. The axiom audit found 793 public theorems and lemmas. Fresh kernel replay has passed through module 101.
+116 new Lean modules compiled with warnings treated as errors. The axiom audit found 799 public theorems and lemmas. Fresh kernel replay has passed through module 101.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 86. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 88. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -124,6 +124,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0112](Extensions/Astra0112.lean) · Affine slack transformation detecting infinite solution sets
 - [Astra0113](Extensions/Astra0113.lean) · Infinitude lower bound for total affine promise compilers
 - [Astra0114](Extensions/Astra0114.lean) · Second-jump totalization and exact degree of total affine promise compilation
+- [Astra0115](Extensions/Astra0115.lean) · One affine family with distinct partial and total promise compiler degrees
+- [Astra0116](Extensions/Astra0116.lean) · Three-column witness extraction without pumping flags
 
 ## Research leads
 
@@ -156,4 +158,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0115: construct one fixed affine family attaining the total lower bound by combining a finite halting branch and a program-domain branch in line_labeled_template, then applying tall.
+    Astra0117: bound all sampled indices and modular-power recursion depths, including edge candidates, reusing any existing size estimates. Then identify the input encoding and cost model for the unsorted solver.

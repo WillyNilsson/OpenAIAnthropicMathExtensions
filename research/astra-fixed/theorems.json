@@ -7633,5 +7633,65 @@
     "module": "Extensions.Astra0114",
     "name": "FixedQuery.Astra.line_halt_of_inf",
     "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Nat.RecursiveIn O FixedQuery.Jump.infOracle → Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0115",
+    "name": "FixedQuery.Astra.AffineBoxData.halt_pullback",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} (D : FixedQuery.Astra.AffineBoxData R J n) {f : ℕ → ℕ},\n  Computable f →\n    (∀ (z b : ℕ), (D.fiber B (f z) b).Finite) →\n      (∀ (z : ℕ), (D.fiber B (f z) 0).Nonempty ↔ FixedQuery.Jump.halts z) →\n        ∀ {p : ℕ →. ℕ},\n          Nat.RecursiveIn O p → D.Valid B p → Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0115",
+    "name": "FixedQuery.Astra.AffineBoxData.tall_total_test",
+    "statement": "∀ {R J : Type} {n B : ℕ} {O : Set (ℕ →. ℕ)} [Fintype R] [Fintype J]\n  (D : FixedQuery.Astra.AffineBoxData R J n),\n  2 ≤ B →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n      ∀ {p : ℕ →. ℕ},\n        Nat.RecursiveIn O p →\n          D.tall.TotalValid B p →\n            Nat.RecursiveIn O fun z => Part.some (if (D.fiber B z 0).Infinite then 0 else 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0115",
+    "name": "FixedQuery.Astra.line_halt_finite_domain",
+    "statement": "∃ f,\n  Computable f ∧\n    ∀ (z : ℕ),\n      (FixedQuery.Astra.lineProgramDomain (f z)).Finite ∧\n        ((FixedQuery.Astra.lineProgramDomain (f z)).Nonempty ↔ FixedQuery.Jump.halts z)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0115",
+    "name": "FixedQuery.Astra.line_single_compiler_degrees",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∃ r d T,\n      ∀ (O : Set (ℕ →. ℕ)),\n        ((∃ p, Nat.RecursiveIn O p ∧ (FixedQuery.Astra.boxOfTemplate T).tall.Valid B p) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n          ((∃ p, Nat.RecursiveIn O p ∧ (FixedQuery.Astra.boxOfTemplate T).tall.TotalValid B p) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.infOracle)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0116",
+    "name": "FixedQuery.Astra.three_actual_hits",
+    "statement": "∀ {B q K W T : ℕ},\n  2 ≤ B →\n    0 < q →\n      ∀ (l : List FixedQuery.Astra.ThreeTest),\n        (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n          T < 2 ^ W →\n            have E := K + q + q * q;\n            have D := K + K + E + W;\n            have F := D + q * q * (q * q);\n            have S := FixedQuery.Astra.threeActualHits B q K W l T;\n            S.length ≤ (E + 1) * (F + 1) * (q + q * q) + (E + 1) * (q * (q * q)) ∧\n              (∀ (n f g : ℕ), (n, f, g) ∈ S → T ≤ n ∧ FixedQuery.Astra.threeFits B q l n f g) ∧\n                ((∃ m d e, T ≤ m ∧ FixedQuery.Astra.threeFits B q l m d e) ↔ ∃ n f g, (n, f, g) ∈ S)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0116",
+    "name": "FixedQuery.Astra.three_actual_window",
+    "statement": "∀ {B q K E D U T : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  2 ≤ B →\n    0 < q →\n      (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n        K + q + q * q ≤ E →\n          (FixedQuery.Astra.threeLoad l).1 * E ≤ U →\n            K + q * q ≤ D →\n              ((FixedQuery.Astra.threeLoad l).1 + 1) * (U + q + T + q * q) < B ^ D →\n                (FixedQuery.Astra.threeLoad l).1 * (FixedQuery.Astra.threeLoad l).1 * (q * q) <\n                    B ^ D →\n                  (∃ m d e, T ≤ m ∧ FixedQuery.Astra.threeFits B q l m d e) →\n                    ∃ g ≤ E,\n                      (∃ n,\n                          ∃ f ≤ D + q * q * (q * q),\n                            T ≤ n ∧ FixedQuery.Astra.threeFits B q l n f g) ∨\n                        ∃ m < q,\n                          T ≤ m ∧\n                            ∃ i < q * q,\n                              FixedQuery.Astra.threeFits B q l m\n                                (max D (FixedQuery.Astra.threeGapFloor B m g l) + i) g"
   }
 ]
