@@ -27,6 +27,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Recovering time and deciding the order-two recurrence case](#brief-2026-12-15-frontier) | written-proof | Can an unordered pool of nonnegative recurrence values encode arbitrary computation? Which other projections preserve arithmetic information? |
 | [Revised editions from four December papers](#brief-2026-12-15-december-revisions) | conditional | Which improvements justify new published versions of the four papers? |
 | [Integrating three December research projects](#brief-2026-12-15-december-math) | conditional | How do the three research branches fit together, and which claims warrant separate papers? |
 | [Four mathematics editions and journal records](#brief-2026-12-15-december-editions) | review | What do the finished arguments prove and what can be replayed? |
@@ -85,6 +86,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-frontier"></a>
+
+## Recovering time and deciding the order-two recurrence case
+
+**written-proof** · ChatGPT under Willy Nilsson’s direction · observed 2026-12-15T03:03:26Z
+
+Can an unordered pool of nonnegative recurrence values encode arbitrary computation? Which other projections preserve arithmetic information?
+
+For simple integer recurrences, the proposed proof recovers full states from pooled clipped ranges and classifies first-order decidability. A second argument uses a shifted second difference to encode twice a square from n times an integer base to the nth power, covering the remaining order-two predicate case even for positive existential sentences on the repeated-root side. It does not define multiplication on the underlying natural numbers. The toric note proposes a height polynomial with a power-saving error. Two additional papers apply specified December inputs to weighted energy for squares in small-doubling sets and to effective return times for split rational maps. AI cross-checks and finite computations support parts of these arguments. No independent human or formal verification of the full theorems. Review the recovery lemma, repeated-root reduction and uniformity of the geometric estimates first.
+
+**Reusable:** Recover a trajectory using independent evaluations, Laurent cosets and congruence separation. Test first hits of normalized differences on a definable finite interval.
+
+**Needs / next question:** Independent mathematical review of the principal arguments and targeted prior-art comparisons.
+
+**Limits:** The general clipped recurrence classification assumes simple roots. Relative definability involves a subgroup of logarithm ratios. Arithmetic hypotheses and additional restrictions remain explicit in the square, orbit and spectral papers.
+
+**Evidence:** Three published written arguments with successful journal replay of the finite checks. No independent human or formal validation. Additional unsubmitted research notes.
+
+**Build scope:** Research subdirectory only. No Lean declarations, previous editions, dependency versions or claims in the canonical formal corpus changed.
+
+**Observed branch:** `research/2026-12-15-frontier` · **Source:** `0ff452c6375b34e910ef45ae3c17858206d618af`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0ff452c6375b34e910ef45ae3c17858206d618af/research/frontier) · [Source 2](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/eeb534f2d19b064d295de8bba1eaa0d17cf1792c/frontier) · [Source 3](https://arxiv.org/abs/2609.20415) · [Source 4](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/b52aadb7a1c7b0b6daecc3af64755988547be609/frontier/existential) · [Source 5](https://certxiv.org/abs/certxiv:2612.00109v1) · [Source 6](https://certxiv.org/abs/certxiv:2612.00107v1) · [Source 7](https://certxiv.org/abs/certxiv:2612.00108v1) · [Editable summary](../research/briefs/2026-12-15-frontier.json)
 
 <a id="brief-2026-12-15-december-revisions"></a>
 
