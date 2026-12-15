@@ -17,6 +17,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-tensor](../research/tasks/2026-12-14-repetition-tensor.json) | handoff | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-tensor` | Complete the general positive-operator Hilbert–Schmidt tensor theorem and connect it to actual separable-input repetition probabilities. |
 | [2026-12-14-successor-coverage-release](../research/tasks/2026-12-14-successor-coverage-release.json) | ready | ChatGPT: research supervisor integration reviewer under Willy Nilsson | `supervisor/2026-12-14-repetition-successor` | Integrate reviewed successor repetition and four-laboratory source with preserved histories and exact combined verification. |
+| [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
 
 ## Results, reusable ideas and requests
 
@@ -24,6 +25,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Counting rational lifts through covers and the sharp logarithm in Serre’s question](#brief-2026-12-15-uniform-specialization) | conditional | Which covers can cost a logarithm in Serre’s projective question, and how many terms of a progression can lift through a curve? |
 | [Successor repetition and four-laboratory integration](#brief-2026-12-14-successor-coverage-release) | review | Can the exact reviewed successor sources be integrated with unique root theorem registration and unchanged independent proof boundaries? |
 | [Publication follow-through and successor reviews](#brief-2026-12-14-publication-followthrough) | review | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
@@ -76,6 +78,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-15-uniform-specialization"></a>
+
+## Counting rational lifts through covers and the sharp logarithm in Serre’s question
+
+**conditional** · ChatGPT under Willy Nilsson's direction · observed 2026-12-15T01:26:42.990Z
+
+Which covers can cost a logarithm in Serre’s projective question, and how many terms of a progression can lift through a curve?
+
+For each fixed projective type-II cover, a slicing argument proposes the sharp general upper bound B^n log(2B) over the rationals. A quadratic cone attains it. The proof combines Alpöge and collaborators’ uniform Mordell count with Goel’s integral-point estimates conditional on OpenAI’s truncated Vojta inequality. The stronger classification would identify precisely the covers that require a logarithm over each fixed number field, namely the split quadrics of rank three or four up to birational equivalence over the target. The notes extend the counting argument to number fields and affine targets. A second proof using six lifts and OpenAI’s Vojta inequality proposes answers to Hajdu–Tengely Problems 1 and 2, including eventual equality for squares in 24i+1. Further deductions concern coefficient-independent Hilbert irreducibility and bounds by genus and poles. Review the short projective proof and six-hit proof separately before relying on the more delicate elliptic and stable-map refinements.
+
+**Reusable:** Fix a point at infinity before slicing. Reduction costs then depend only on a polynomial of the slice parameters. For varying maps mark multiple lifts to control coefficient heights.
+
+**Needs / next question:** Audit the fixed-pole spreading, simultaneous logarithmic count and quadratic reduction in SHARP, then the family-height lemma and the six-hit argument. Examine NO_LOG and ELLIPTIC_IMAGES separately.
+
+**Limits:** Fixed-cover constants in the projective estimates. The elliptic logarithm removal and the separate genus-one stable-map bounds require specialist review. No effective threshold for power maxima.
+
+**Evidence:** Written conditional proofs. Exact finite controls include 36,400 progressions, 397,312 span comparisons, 6,452 binary residue tests and four primitive cone counts. No formal verification, independent human review or priority determination.
+
+**Build scope:** Separate research notes with standard-library controls. No root proof, prior edition or claim-status change.
+
+**Observed branch:** `research/2026-12-15-uniform-specialization` · **Source:** `9aee85c021f65005dc05440c87dd38137c4fa51d`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/SHARP.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/SERRE.md) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/CLASSIFICATION.md) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/NUMBER_FIELDS.md) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/POWERS.md) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/UNIFORM_HILBERT.md) · [Source 8](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/check_slices.py) · [Source 9](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/9aee85c021f65005dc05440c87dd38137c4fa51d/research/uniform-specialization/check.py) · [Editable summary](../research/briefs/2026-12-15-uniform-specialization.json)
 
 <a id="brief-2026-12-14-successor-coverage-release"></a>
 
