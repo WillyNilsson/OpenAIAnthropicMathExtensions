@@ -1,0 +1,700 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Ordered histories with bounded eventual width: a direct route to TTInf
+
+Priority Lean plan
+
+1. OrderedHistory.lean — import Extensions.Astra0002. Prove `age_history_mem`, `age_follow`, and the stronger `age_history_fold` below. The last theorem identifies the ordered list with the duplicate-free chronological list of all single-mark runs. It is needed for the proposed arithmetic application, not just for ordinary finite-state automata.
+
+2. OrderedMuller.lean — prove the existential acceptance equivalence using `age_persistent` and `age_follow`. Parameterize the result by a bound on the eventual ranks of individual trajectories, rather than by `[Fintype Q]`. Use a finite vector of recurrent events as the acceptance interface. Compile that interface through `Runs.PiTwoTable` and `Astra.ttInf_iff_piTwoTable` from Astra0001.
+
+3. OrderedWidth.lean — establish closure of bounded eventual width under existential projection. This is the main additional result of this note. It permits infinite state spaces and removes the need to formalize a uniform version of the bounded-window projection in `Local`, `Windows`, `SuffixEx`, and `SuffixWord`.
+
+4. OrderedArithmetic.lean — implement affine comparisons by streaming base-B division on marked index positions. After the marks cease, the comparison reader has eventual width three, independently of its coefficients. Congruences have an equally direct implementation.
+
+5. OrderedSyntax.lean and SentenceTableUpper.lean — give coded, uniform versions of the ordinary-variable elimination in `Eliminate`, `EliminateSubst`, `EliminateSyntax`, and `ToPoints`. Target the actual `Tarski.sat` codes of `Sentence`. Finish with `Tarski.TTInf (fun z => Tarski.sat B z 0)` and combine with `Tarski.table_hardness` in `SentenceComplete`.
+
+The priority change is important: do not require a uniform compiler for the existing dependent-type word projection before attempting the upper reduction. For \(nB^n\), there is a shorter mathematical route directly from affine index tests to ordered histories.
+
+1. The outstanding uniformity problem
+
+The supplied `TarskiUpper.upper` is not a nonadaptive upper reduction. It searches for a correct ordinary program using a second-jump oracle. Neither the number of candidates examined nor their codes are bounded in advance by that proof.
+
+Similarly, `Suffix.reads` supplies, separately for each formula, a finite state space and a computable final function. The existentially supplied function may contain nonuniform information about the entire word. It cannot simply be placed inside a uniform computation of INF queries.
+
+Astra0001 resolves the final encoding problem once one has a uniform finite list of recurrent tests. Astra0002 resolves the persistence problem for an initially unbounded list of trajectories. The real remaining difficulty is to bound how many ranks must be queried, effectively from syntax.
+
+The following theorem provides this bound without requiring globally finite state spaces.
+
+2. A stronger closure theorem
+
+A marked reader consists of:
+
+- a state space Q with effective equality;
+- an initial state;
+- a computable transition depending on the current time and the current letter;
+- a finite list of Boolean events, evaluated at successive times;
+- a Boolean rule on the infinite-occurrence bits of these events.
+
+Letters carry a finite set of variable marks. There may also be a fixed computable background letter depending on time. All state spaces used below will have concrete natural-number encodings.
+
+Write \(q_w(t)\) for the state after reading positions strictly below \(t\).
+
+Define eventual width at most k by the condition
+
+\[
+\forall b\ \exists r\ge b\ \forall t\ge r,\quad
+ \left|\{q_w(t):w\text{ has no marks at positions }\ge b\}\right|\le k.
+\tag{EW}
+\]
+
+The quantified histories include histories in which some variables have never been marked. This detail is essential.
+
+The width bound k must be effectively obtainable. The witnesses r need not be effective.
+
+Theorem. Readers of effectively bounded eventual width are effectively closed under negation, conjunction and existential quantification over a single marked position. An existential projection of a reader of width k has width at most
+
+\[
+ k\sum_{j=0}^{k}\frac{k!}{(k-j)!}.
+\tag{1}
+\]
+
+If the child has m recurrent events, the projected reader needs at most
+
+\[
+ k(m+2)
+\tag{2}
+\]
+
+recurrent events.
+
+In particular, this closure theorem does not require a finite alphabet of reader states or a computable stabilization modulus for (EW).
+
+Negation preserves the reader and complements its rule. Conjunction uses the product reader, the concatenated event vectors and the product of the two width bounds. We prove the existential case below.
+
+3. OrderedHistory: exact single-mark semantics
+
+Fix the external marked input w. Let \(u(t)\) be the child state reached with the quantified mark absent throughout the prefix. Let
+
+\[
+\begin{aligned}
+ d_t(q)&=\text{child transition at time }t\text{ without the new mark},\\
+ a_t&=\text{child transition at time }t\text{ from }u(t)
+                  \text{ with the new mark}.
+\end{aligned}
+\]
+
+The projected state consists of \(u(t)\) and a list \(L_t\), with
+
+\[
+ L_0=[],\qquad
+ L_{t+1}=\operatorname{ageNext}(d_t,a_t,L_t).
+\]
+
+For each potential marked position s, define \(v_s\) by
+
+\[
+ v_s(s+1)=a_s,\qquad
+ v_s(t+1)=d_t(v_s(t))\quad(t>s).
+\]
+
+Before time \(s+1\), its values are immaterial.
+
+The first missing lemma is exactly
+
+\[
+ q\in L_t\quad\Longleftrightarrow\quad
+ \exists s<t,\ v_s(t)=q.
+\tag{3}
+\]
+
+Here is a proposed Lean proof against the supplied Astra0002 interface. This and the subsequent Lean fragments are proof drafts, not claims of compilation.
+
+```
+theorem age_history_mem
+    (δ : ℕ → Q → Q) (born : ℕ → Q)
+    (L : ℕ → List Q)
+    (zero : L 0 = [])
+    (step : ∀ t, L (t+1) = ageNext (δ t) (born t) (L t))
+    (v : ℕ → ℕ → Q)
+    (birth : ∀ s, v s (s+1) = born s)
+    (later : ∀ s t, s < t → v s (t+1) = δ t (v s t))
+    (t : ℕ) (q : Q) :
+    q ∈ L t ↔ ∃ s < t, v s t = q := by
+  induction t generalizing q with
+  | zero => simp [zero]
+  | succ t ih =>
+    rw [step t, ageNext_mem]
+    constructor
+    · rintro (⟨x, hx, rfl⟩ | rfl)
+      · obtain ⟨s, hs, h⟩ := (ih x).mp hx
+        exact ⟨s, by omega, by rw [later s t hs, h]⟩
+      · exact ⟨t, by omega, birth t⟩
+    · rintro ⟨s, hs, rfl⟩
+      by_cases h : s = t
+      · subst s
+        exact .inr (birth t)
+      · have hst : s < t := by omega
+        exact .inl ⟨v s t, (ih _).mpr ⟨s, hst, rfl⟩,
+          (later s t hst).symm⟩
+```
+
+The converse tracking lemma should be independent of how the lists were constructed. It is a direct consequence of the definition of `ageLost`.
+
+```
+theorem age_follow
+    (δ : ℕ → Q → Q) (L : ℕ → List Q)
+    (v : ℕ → Q) (i N : ℕ)
+    (he : (L N)[i]? = some (v N))
+    (hn : ∀ t ≥ N,
+      ageLost (δ t) (L t) (L (t+1)) i = false)
+    (hp : ∀ t ≥ N, v (t+1) = δ t (v t)) :
+    ∀ t ≥ N, (L t)[i]? = some (v t) := by
+  intro t ht
+  induction t, ht using Nat.le_induction with
+  | base => exact he
+  | succ t ht ih =>
+    rw [hp t ht]
+    have hl := hn t ht
+    by_contra hne
+    simp [ageLost, ih, hne] at hl
+```
+
+In particular, the converse does not require eventual absence of losses at smaller ranks. Absence of losses at the chosen rank is sufficient.
+
+The stronger list identity
+
+Define \(D(K)=K.\mathrm{foldl}\ \mathrm{agePush}\ []\). Then
+
+\[
+ L_t=D([v_0(t),v_1(t),\ldots,v_{t-1}(t)]).
+\tag{4}
+\]
+
+This is more than set membership: the ordering is by earliest birth among histories giving the same current state.
+
+The useful auxiliary equality is
+
+\[
+ D(\operatorname{map}d(K.\mathrm{foldl}\ \mathrm{agePush}\ A))
+ =
+ (\operatorname{map}d K).\mathrm{foldl}\ \mathrm{agePush}\
+     D(\operatorname{map}d A).
+\tag{5}
+\]
+
+To prove it, induct on K, generalizing A. For the step use
+
+\[
+ D(\operatorname{map}d(\mathrm{agePush}\ A\ x))
+ =
+ \mathrm{agePush}\bigl(D(\operatorname{map}d A)\bigr)(d x).
+\]
+
+If \(x\in A\), both expressions are unchanged, since \(d x\) is already present. This is exactly the membership clause of `ageFold_spec`. If \(x\notin A\), expand the appended singleton using `List.map_append` and `List.foldl_append`.
+
+Now (4) follows by induction on t using (5), the recurrence of \(v_s\), and `List.range_succ`.
+
+A useful immediate consequence is the following prefix decomposition. For \(r\le t\), put
+
+\[
+\begin{aligned}
+ U_{r,t}&=D([v_s(t):s<r]),\\
+ K_{r,t}&=[v_s(t):r\le s<t].
+\end{aligned}
+\]
+
+Then
+
+\[
+ L_t=K_{r,t}.\mathrm{foldl}\ \mathrm{agePush}\ U_{r,t}.
+\tag{6}
+\]
+
+In particular \(U_{r,t}\) is a prefix of \(L_t\), by `ageFold_spec`. This is the exact invariant needed to establish a computable rank bound for infinite-state readers.
+
+4. OrderedMuller: existential acceptance
+
+For a Boolean stream e write
+
+\[
+ \operatorname{Inf}(e)\iff
+ \forall n\ \exists t\ge n,\ e(t)=\mathrm{true}.
+\]
+
+Let \(E_0,\ldots,E_{m-1}\) be the child events and R its Boolean rule. Assume that, on the external input under consideration, each marked trajectory eventually occupies a rank below k.
+
+For every \(i<k\), define three kinds of events:
+
+\[
+\begin{aligned}
+ O_i(t)&=[i<|L_t|],\\
+ D_i(t)&=\operatorname{ageLost}(d_t,L_t,L_{t+1},i),\\
+ C_{ij}(t)&=
+ \begin{cases}
+ E_j(t,q),&L_t[i]=q,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+\]
+
+The child event in the last line is evaluated with the new mark absent at the current position. This is correct for every marked run after its birth.
+
+The projected acceptance rule is
+
+\[
+ \bigvee_{i<k}
+ \left(
+ \operatorname{Inf}(O_i)
+ \land\neg\operatorname{Inf}(D_i)
+ \land R\bigl((\operatorname{Inf}(C_{ij}))_{j<m}\bigr)
+ \right).
+\tag{7}
+\]
+
+Proof, forward direction.
+
+Suppose there is an accepting mark s. By (3), \(v_s(s+1)\in L_{s+1}\). Apply `age_persistent` with initial time \(s+1\). It gives a rank i and a time N such that, for every \(t\ge N\),
+
+\[
+ L_t[i]=v_s(t),\qquad D_i(t)=0.
+\]
+
+By the assumed eventual rank bound and uniqueness of rank in a duplicate-free list, \(i<k\).
+
+The occupancy event is eventually true, the loss event eventually false, and the recurrent child-event bits at rank i are exactly those of the accepting run. Therefore (7) holds.
+
+Proof, reverse direction.
+
+Choose a rank i satisfying the conjunction in (7). Nonrecurrence of \(D_i\) gives N after which there are no losses at rank i. Recurrence of \(O_i\) gives \(T\ge N\) at which \(L_T[i]=q\) for some q.
+
+By (3), choose \(s<T\) with \(v_s(T)=q\). Apply `age_follow` starting at T. It yields
+
+\[
+ \forall t\ge T,\quad L_t[i]=v_s(t).
+\]
+
+Consequently all child-event recurrence bits at rank i agree with those of this single marked run. The last conjunct in (7) implies that this run accepts.
+
+This proves the existential projection.
+
+The loss test cannot be omitted. Consider a child with states a and b, with every new run born in b, \(d(b)=a\), \(d(a)=a\), and acceptance requiring infinitely many visits to b. From time two onwards the ordered list is constantly \([a,b]\). Its second rank is always occupied by an accepting-event state, but no individual marked run accepts. That rank loses its occupant at every transition. Formula (7) correctly rejects.
+
+5. The main new lemma: projection preserves eventual width
+
+We now remove the unproved eventual rank assumption from Section 4.
+
+Suppose the child satisfies (EW) with bound k.
+
+First fix an external input whose marks cease before b, and fix a birth s.
+
+Apply (EW) to the cutoff
+
+\[
+ b'=\max(b,s+1).
+\]
+
+For all sufficiently large t the set
+
+\[
+ \{v_j(t):j\le s\}
+\]
+
+has size at most k: all the corresponding child inputs have their marks before \(b'\).
+
+By (4), the rank of \(v_s(t)\) in \(L_t\) is strictly less than the number of distinct states among these first \(s+1\) histories. More precisely it is at most that number minus one. Later births never precede it.
+
+Thus every trajectory eventually occupies a rank below k. This proves the missing hypothesis of (7).
+
+It remains to prove that the projected reader itself satisfies (EW). Without that assertion, the construction would fail at the next quantifier.
+
+Fix b. By child (EW), choose \(r\ge b\) such that the possible unmarked child states \(u(r)\), over all external histories with marks below b, belong to a set of size at most k.
+
+Apply child (EW) again, now to cutoff r. Obtain a time \(T\ge r\) such that for each \(t\ge T\) there is a set \(S_t\) of at most k child states containing every child state at t reached by an input whose marks are below r.
+
+Fix such a time t.
+
+For every external history under consideration:
+
+- All births \(s<r\) produce states \(v_s(t)\in S_t\).
+- Hence the chronological duplicate-free list \(U_{r,t}\) is a duplicate-free list over \(S_t\).
+- All births \(s\ge r\), and the unmarked state \(u(t)\), are determined by \(u(r)\), because the external letters following r are independent of the marked history.
+- By (6), the final list \(L_t\) is determined by \(U_{r,t}\) and that same \(u(r)\).
+
+A set with at most k elements has at most
+
+\[
+ D(k)=\sum_{j=0}^{k}\frac{k!}{(k-j)!}
+\]
+
+duplicate-free ordered lists, including the empty list.
+
+The complete projected state \((u(t),L_t)\) therefore has at most \(kD(k)\) possibilities over all external histories whose marks cease before b.
+
+The same T works at every \(t\ge T\). This is precisely (EW), with the bound in (1).
+
+This proof requires no computable choice of either r or \(S_t\). Those objects are used solely to prove correctness of the syntactically computed bound.
+
+For Lean, the factorial expression is unnecessary. Use the simpler bound
+
+\[
+ \boxed{K_{\exists}(k)=k(k+1)^k.}
+\tag{8}
+\]
+
+Indeed, a duplicate-free list over a k-element set can be padded to a length-k vector over that set with one extra symbol. Alternatively, use a finite enumeration of all lists of length at most k, allowing repetitions. The latter avoids proving a permutation-counting theorem.
+
+A convenient formal statement of width is:
+
+```
+∀ b, ∃ r ≥ b, ∀ t ≥ r,
+  ∃ pool : List ℕ,
+    pool.length ≤ k ∧
+    ∀ w, quietFrom w b → state w t ∈ pool
+```
+
+Use a coded state space of naturals, or replace `ℕ` by an arbitrary type Q with decidable equality in the semantic lemmas.
+
+The pool may contain duplicates. This is harmless. It makes constructing the projected pool by `List.flatMap` considerably easier.
+
+6. Direct arithmetic readers: eliminating the word-projection bottleneck
+
+For the basic structure, ordinary-variable elimination leaves Boolean combinations of affine sign and congruence tests
+
+\[
+ c+\sum_{\ell=1}^{h}a_\ell n_\ell B^{n_\ell},
+\tag{9}
+\]
+
+where the \(n_\ell\) are index variables. For sentence truth at the zero environment, c is a fixed integer determined by the code.
+
+Use a word with one position for each natural index n. The letter at n records which of the index variables have their mark there. Several marks may occur at the same position.
+
+There is no need to build exponential blocks, local relations or a separate word of block colors.
+
+The following comparison reader is the key simplification.
+
+Split (9) into two nonnegative sides
+
+\[
+ P=c^++\sum a_\ell^+ n_\ell B^{n_\ell},
+ \qquad
+ Q=c^-+\sum a_\ell^- n_\ell B^{n_\ell}.
+\]
+
+At time t let \(P_t,Q_t\) be the partial totals from marks at positions below t.
+
+The reader state is
+
+\[
+ p_t=\lfloor P_t/B^t\rfloor,\quad
+ q_t=\lfloor Q_t/B^t\rfloor,\quad
+ e_t=\operatorname{cmp}(P_t\bmod B^t,Q_t\bmod B^t),
+\]
+
+where \(\operatorname{cmp}\) has three possible values.
+
+Initialize with
+
+\[
+ (p_0,q_0,e_0)=(c^+,c^-,=).
+\]
+
+At position t, let \(\alpha,\beta\) be the respective sums of positive and negative coefficients selected by the current marks. Set
+
+\[
+ x=p_t+t\alpha,\qquad y=q_t+t\beta.
+\]
+
+The next state is
+
+\[
+\begin{aligned}
+ p_{t+1}&=x\mathbin{\mathrm{div}}B,\\
+ q_{t+1}&=y\mathbin{\mathrm{div}}B,\\
+ e_{t+1}&=
+ \begin{cases}
+ e_t,&x\bmod B=y\bmod B,\\
+ \operatorname{cmp}(x\bmod B,y\bmod B),&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+\tag{10}
+\]
+
+All operations are on natural numbers.
+
+Proof of the invariant.
+
+Writing \(P_t=p_tB^t+r_t\), with \(0\le r_t<B^t\), gives
+
+\[
+ P_{t+1}=xB^t+r_t.
+\]
+
+Thus
+
+\[
+ \left\lfloor\frac{P_{t+1}}{B^{t+1}}\right\rfloor
+ =\lfloor x/B\rfloor
+\]
+
+and
+
+\[
+ P_{t+1}\bmod B^{t+1}
+ =(x\bmod B)B^t+r_t.
+\]
+
+The analogous equation holds for Q. The newly exposed digits dominate the lower remainders if they differ, and otherwise the previous comparison decides. This proves (10).
+
+At every time the sign of \(P_t-Q_t\) is recovered by comparing \(p_t,q_t\), breaking a tie by \(e_t\). Use the desired sign outcome as the single recurrent event.
+
+For a correctly marked tuple the partial totals eventually equal P and Q permanently. Consequently the recurrent-event bit gives the exact truth of the arithmetic comparison.
+
+Proof of eventual width.
+
+Fix b and consider all histories with no marks at positions \(\ge b\), even allowing incorrect histories with repeated marks.
+
+Let \(H=\sum_\ell |a_\ell|\). Both partial totals are bounded by
+
+\[
+ |c|+H\sum_{j<b}jB^j
+\]
+
+once the marks have ceased.
+
+Choose r large enough that \(B^r\) exceeds this bound. For every \(t\ge r\),
+
+\[
+ p_t=q_t=0.
+\]
+
+Only the three possibilities for \(e_t\) remain.
+
+Thus the reader has eventual width at most three, independent of B, the number of variables, and the coefficient magnitudes.
+
+This proves the strongest part of the proposed arithmetic simplification.
+
+For fixed-modulus congruences one can use the residue of the partial signed total modulo m as the state. The transition adds the appropriately signed contribution \(tB^t\) of the marked variables modulo m. Its global width is at most m. If avoiding signed remainder arithmetic is desirable, store the two nonnegative residues, giving width \(m^2\).
+
+Individual computable unary index tests can also be handled by a Boolean state recording the outcome at the marked position.
+
+Hence the entire index syntax has a computable width bound by structural recursion, using only:
+
+\[
+\begin{array}{c|c}
+\text{constructor}&\text{width bound}\\ \hline
+\text{affine sign}&3\\
+\text{congruence modulo }m&m^2\\
+\text{unary index test}&2\\
+\text{negation}&k\\
+\text{conjunction}&k_1k_2\\
+\text{existential index}&k(k+1)^k .
+\end{array}
+\]
+
+The bound is syntactic. No oracle calls are used to compute it.
+
+7. Why ordinary finite-state projection alone is insufficient here
+
+One might try to apply Astra0002 directly and argue that the arithmetic reader has three states once the relevant information has arrived.
+
+That argument would be incorrect. Its eventual width is three, but its global width is unbounded.
+
+For example, consider the reader storing the high quotient of \(nB^n\) after a single mark at s. At time t that quotient is
+
+\[
+ \left\lfloor s/B^{t-s}\right\rfloor.
+\]
+
+Taking \(s=t-j\), \(1\le j\le m\), and then taking t sufficiently large produces m distinct positive quotient values.
+
+Thus there is no constant bound on the number of simultaneously present histories in the ordered list.
+
+The proof in Section 5 is what repairs this obstruction. The projection need not discard the unbounded collection of recent births. It only needs a bound on the ranks at which individual trajectories eventually stabilize.
+
+This distinction appears to be the most useful additional result for the current formalization.
+
+8. Uniform construction and complexity
+
+The uniform machinery can be kept first-order throughout.
+
+Encode every state by a natural number:
+
+- base comparison states by a nested pair;
+- product states by pairing;
+- projected states by a pair containing the unmarked state and the encoded list of child states.
+
+Use total default decoding on malformed data. Semantic correctness only concerns reachable states.
+
+For the ordered transition, the essential computability lemma is
+
+```
+Computable₂
+  (fun (p : ℕ × List ℕ) (x : ℕ) =>
+    if x ∈ p.2 then p.2 else p.2 ++ [x])
+```
+
+or, more simply, the corresponding two-argument lemma for `agePush` itself. Membership is a bounded scan; append is primitive recursive. `ageNext` then consists of a list map and a list fold. Both can be derived by `Computable.nat_rec` over the length of the supplied list, using `getD`, as in the supplied `SentenceTable.fold_comp`.
+
+For a recursive syntactic reader description, avoid existentially packaging a different Lean type of state at every node. Instead give the interpreter the code of the child reader. All transition calls descend to proper subdescriptions. The extra calls involved in `ageNext` are bounded by the current finite list and do not increase syntactic depth.
+
+The acceptance rule should likewise be coded compositionally. For a projected reader with child m events and bound k, use the flat answer layout
+
+\[
+ i(m+2),\quad i(m+2)+1,\quad
+ i(m+2)+2+j,
+\]
+
+for occupancy, loss and child event j respectively.
+
+Evaluate the child rule on the length-m list extracted from the last group. Then take the bounded disjunction in (7).
+
+Use `getD false` for all reads. This makes the postprocessor total on every Boolean list, as required by `Tarski.TTInf`, not just lists of the correct length.
+
+There is no need to enumerate \(2^{k(m+2)}\) answer strings. The recursively constructed Boolean rule already evaluates the supplied answers.
+
+The size bounds grow extremely rapidly. Starting from a sign atom and iterating (8), one gets
+
+\[
+ 3,\quad 192,\quad 192\cdot193^{192},\quad\ldots.
+\]
+
+These are safe upper bounds, not proposed practical automaton sizes. One should not claim elementary growth in formula depth from this construction. Conversely, their magnitude is no obstacle to the truth-table theorem, which requires computability and finiteness, not feasible complexity.
+
+The event streams need not themselves be finite-state. This is why `Runs.PiTwoTable` is preferable to insisting on the particular `ttInf_of_uniform_state` interface in Astra0001.
+
+For each code z and event number j, construct the computable predicate
+
+\[
+ R(z,j,n,t)\iff n\le t\ \land\
+     \text{event }j\text{ of reader }z\text{ holds at time }t.
+\]
+
+Then
+
+\[
+ \operatorname{Inf}(E_{z,j})
+ \iff \forall n\ \exists t,\ R(z,j,n,t).
+\]
+
+The count, the predicate and the Boolean rule are all obtained uniformly. This is precisely the mathematical input required by `Runs.PiTwoTable`. Apply `Astra.ttInf_iff_piTwoTable` at the end.
+
+9. What still has to be done at the arithmetic front end
+
+The new route bypasses the uniform block projection. It does not bypass ordinary-value elimination.
+
+In particular one cannot mark ordinary numerical variables directly on an index word and expect the same width argument. An ordinary value contribution at position n is n, not a multiple of \(B^n\). The division invariant would fail.
+
+The most economical uniform normalization is the following.
+
+First translate `Tarski.sat` syntax to a coded mixed syntax with ordinary variables, index variables, affine comparisons, and congruences. Replace membership in \(\mathcal U_B\) by existential index equality.
+
+Then eliminate ordinary quantifiers from the inside out.
+
+For an ordinary existential y whose remaining inner quantifiers are index quantifiers, normalize every affine comparison containing y, allowing negation, to
+
+\[
+ ay\le D,\qquad a>0.
+\]
+
+Let q be a positive common multiple of every congruence modulus in this subformula. If no congruences occur use \(q=1\).
+
+Suppose y is a least successful witness.
+
+If \(y<q\), it is among the first q candidates.
+
+Otherwise, the formula is false at \(y-q\) and true at y. All congruence atoms agree at these two values. If every affine comparison agreed for every assignment of the inner indices, structural induction would imply agreement of the full quantified formula. Therefore some comparison changes for some assignment.
+
+Its threshold lies between the two values, giving
+
+\[
+ y=\lfloor D/a\rfloor+j,\qquad 1\le j\le q.
+\]
+
+For each syntactic occurrence of such a comparison:
+
+- introduce fresh existential copies of its inner index slots;
+- enumerate \(j=1,\ldots,q\);
+- split \(D\bmod a\) into the finitely many possible nonnegative residues;
+- substitute the resulting rational affine expression for y;
+- check nonnegativity and the entire original subformula.
+
+If a congruence becomes a test \(F/a\equiv r\pmod m\), the cleared test must be
+
+\[
+ F\equiv ar\pmod{am},
+\]
+
+not a congruence modulo m alone.
+
+This supplies a finite effective transformation. Its correctness proof is the least-witness argument already given in the source; what must be added in Lean is the single computable function on syntax codes implementing it.
+
+The important property for the new back end is simply:
+
+```
+∃ normalize : ℕ → ℕ,
+  Computable normalize ∧
+  ∀ z, indexSat B (normalize z) ↔ Tarski.sat B z 0
+```
+
+Here `indexSat` is the coded index-only syntax described above. This is a proposed interface, not an existing declaration.
+
+The semantic constructions in `Eliminate`, `EliminateSyntax`, `EliminateSubst` and `ToPoints` should be reused where their types permit it. The supplied excerpts do not establish that these files already contain this uniform code theorem.
+
+Once that interface is available, no application of `Suffix.word`, `Suffix.point`, `Local.compile` or the choice of any finite representative table is required for the upper reduction.
+
+10. A stronger mathematical corollary
+
+The direct arithmetic construction is not confined to \(nB^n\).
+
+Corollary. Fix \(B\ge2\). Let \(F_1,\ldots,F_d\) be computable integer sequences satisfying
+
+\[
+ B^n\mid F_j(n)
+ \qquad\text{for all }j,n.
+\]
+
+The sentence theory of Presburger arithmetic expanded by their nonnegative ranges truth-table reduces to INF, uniformly in total computable presentations of these sequences under the stated promise.
+
+The same assertion allows additional computable unary tests on an index sort, without an ordinary-value coercion of that sort.
+
+Proof. In (10), replace \(t\alpha\) and \(t\beta\) by the sums of the respective nonnegative parts of the selected quantities
+
+\[
+ a_\ell F_{j_\ell}(t)/B^t.
+\]
+
+These are computable integers. The division invariant is identical.
+
+After marks cease below b, the partial totals are bounded by a finite sum depending on the finitely many values at indices below b. Thus the comparison reader again has width at most three. No effective bound on the magnitudes of future terms is needed.
+
+The rest of the proof is unchanged. ∎
+
+This is not a new class beyond the mathematical range theorem in the supplied article: its common-tail-divisor argument already covers these sequences. The advance is a direct proof of the nonadaptive upper bound for this subclass, using neither effective deterministic omega-automaton construction nor uniform bounded-window projection.
+
+It also clarifies why adding the lower-order term n to \(nB^n\) is dangerous. That term is not divisible by \(B^n\); the streaming quotient representation no longer has the stated transition. This is a limitation of the proof, not independently a proof of undecidability.
+
+11. End theorem and assessment of novelty
+
+The intended final formal statement is
+
+```
+theorem table_upper (B : ℕ) (hB : 2 ≤ B) :
+    Tarski.TTInf (fun z => Tarski.sat B z 0)
+```
+
+Combining it with the actual `SentenceComplete.table_hardness` gives many-one completeness for the class of predicates truth-table reducible to the fixed infinitude predicate.
+
+The passage from this result to the article's canonical J requires the usual uniform many-one conversions between the complementary second-level complete predicates, with Boolean negation handled in the truth table. It should not be stated merely as replacement by an arbitrary oracle of degree \(0''\).
+
+The published mathematical nonadaptive upper bound is already explicit in the supplied article. The current task is therefore not to announce that theorem as new. The contribution proposed here is a different proof, with a potentially substantially smaller formalization obligation.
+
+The oldest-first merging argument is closely related in spirit to classical determinization constructions for infinite-word automata. The supplied citations to Büchi and McNaughton make it particularly inappropriate to claim novelty for deterministic acceptance by recurrent information alone. I cannot assess exact historical priority for the ordered-list variant from the supplied citations.
+
+The more distinctive point is the closure of eventual width for infinite-state readers, together with the observation that only eventual ranks of individual trajectories matter. None of the supplied excerpts establishes that closure theorem. Whether it has an earlier formulation in automata theory remains uncertain.
+
+The direct arithmetic streaming argument is elementary once the invariant is identified. Its practical value is that it replaces a substantial uniformity problem with natural-number division, finite list operations and syntactic recursion. It is not a replacement for the article's general separation theorem for arbitrary linear recurrences.
+
+Recommendation: complete `age_history_fold` before investing further work in a finite-state Muller implementation. Then prove the width closure theorem independently of arithmetic. Its two-cut proof is the critical test. If that proof is formalized, the remaining path to the basic nonadaptive upper bound no longer depends on the most technically difficult part of making the published block projection uniform.

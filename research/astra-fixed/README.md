@@ -23,4 +23,4 @@ python3 research/astra-fixed/replay.py --packages .lake/packages
 
 This rebuilds the exact base project in a temporary directory, then checks the incremental chain with warnings as errors, compares the public statements and audits dependencies, and runs a fresh kernel replay on the final module. No API credentials, model calls or network access are needed for this replay once dependencies are installed. As with all portable proof builds, inspect new source before running it.
 
-The task is a research continuation only. The supervisor retains integration and external publication decisions.
+Willy Nilsson authorized integration of this research through a pull request after checking the final proof chain and repository tests. The worker has no authority to submit articles or change the published editions.
