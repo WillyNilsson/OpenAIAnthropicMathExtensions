@@ -4683,5 +4683,211 @@
     "module": "Extensions.Astra0063",
     "name": "FixedQuery.Astra.ttGuess_spec",
     "statement": "∀ (q : ℕ → List ℕ) (z : ℕ) (l : List Bool),\n  (∃ w, FixedQuery.Astra.ttGuess w = l ∧ ∀ (t : ℕ), FixedQuery.Astra.ttCheck q (z, w) t = true) ↔\n    FixedQuery.Astra.ttBelow l (List.map FixedQuery.Tarski.infBit (q z))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttAlternate_computable",
+    "statement": "Computable FixedQuery.Astra.ttAlternate"
+  },
+  {
+    "axioms": [],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttAlternate_succ",
+    "statement": "∀ (n : ℕ), FixedQuery.Astra.ttAlternate (n + 1) = !FixedQuery.Astra.ttAlternate n"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttDiagRule_column",
+    "statement": "∀ (k : ℕ → ℕ) {count : ℕ → ℕ},\n  FixedQuery.Astra.TTProfile FixedQuery.Tarski.infBit\n      (FixedQuery.Astra.ttDiagRule (fun z => k z + 1) FixedQuery.Astra.ttParity) count →\n    ∃ e, ∀ (z : ℕ), (Nat.unpair z).1 = e → k z < count z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttParity_computable",
+    "statement": "Computable FixedQuery.Astra.ttParity"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttParity_threshold",
+    "statement": "∀ (m r : ℕ),\n  r ≤ m →\n    FixedQuery.Astra.ttParity (List.map (fun i => decide (r ≤ i)) (List.range m)) =\n      FixedQuery.Astra.ttAlternate r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttShift_computable",
+    "statement": "Computable₂ FixedQuery.Astra.ttShift"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttShift_spec",
+    "statement": "∀ (n : ℕ) (b : Bool),\n  n ≤ FixedQuery.Astra.ttShift n b ∧\n    FixedQuery.Astra.ttShift n b ≤ n + 1 ∧\n      FixedQuery.Astra.ttAlternate (FixedQuery.Astra.ttShift n b) = !b"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.ttThreshold_count",
+    "statement": "∀ (m r : ℕ), List.count false (List.map (fun i => decide (r ≤ i)) (List.range m)) = min m r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.tt_query_hierarchy",
+    "statement": "∀ {k : ℕ → ℕ},\n  Computable k →\n    ∃ P,\n      (FixedQuery.Astra.TTProfile FixedQuery.Tarski.infBit P fun z => k z + 1) ∧\n        ∀ (count : ℕ → ℕ),\n          FixedQuery.Astra.TTProfile FixedQuery.Tarski.infBit P count →\n            ∃ e, ∀ (z : ℕ), (Nat.unpair z).1 = e → k z < count z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0064",
+    "name": "FixedQuery.Astra.tt_sentence_query_unbounded",
+    "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ {count : ℕ → ℕ},\n      FixedQuery.Astra.TTProfile FixedQuery.Tarski.infBit (fun z => FixedQuery.Tarski.sat B z 0)\n          count →\n        ∀ (k : ℕ), ∃ z, k < count z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0065",
+    "name": "FixedQuery.Astra.fibreGap_iterate",
+    "statement": "∀ {n : ℕ} {grow : ℕ → ℕ},\n  (∀ (t : ℕ), t ≤ grow t) →\n    ∀ (x : Fin n → ℕ) (a : ℕ),\n      (∀ (t : ℕ),\n          a ≤ t → ∀ (s : Finset (Fin n)), s.Nonempty → ¬FixedQuery.Astra.FibreGap grow s t x) →\n        ∀ (j : Fin n), x j ≤ grow^[n] a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0065",
+    "name": "FixedQuery.Astra.fibreGap_uniform",
+    "statement": "∀ {X C : Type} [Finite C] {n : ℕ} {R : X → (Fin n → ℕ) → Prop} {start : X → ℕ} {grow : ℕ → ℕ}\n  {color : Finset (Fin n) → (Fin n → ℕ) → C},\n  (∀ (t : ℕ), t ≤ grow t) →\n    (∀ (b : X), {x | R b x}.Finite) →\n      FixedQuery.Astra.FibreSplice R start grow color →\n        ∃ K,\n          ∀ (b : X) (x : Fin n → ℕ),\n            R b x →\n              ∀ (t : ℕ),\n                start b ≤ t →\n                  ∀ (s : Finset (Fin n)), s.Nonempty → FixedQuery.Astra.FibreGap grow s t x → t ≤ K"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0065",
+    "name": "FixedQuery.Astra.fibreSplice_box",
+    "statement": "∀ {X C : Type} [Finite C] {n : ℕ} {R : X → (Fin n → ℕ) → Prop} {start : X → ℕ} {grow : ℕ → ℕ}\n  {color : Finset (Fin n) → (Fin n → ℕ) → C},\n  (∀ (t : ℕ), t ≤ grow t) →\n    (∀ (b : X), {x | R b x}.Finite) →\n      FixedQuery.Astra.FibreSplice R start grow color →\n        ∃ K, ∀ (b : X) (x : Fin n → ℕ), R b x → ∀ (j : Fin n), x j ≤ grow^[n] (start b + K + 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreRejectGate_computable",
+    "statement": "∀ (a : Bool), Computable₂ (FixedQuery.Astra.fibreRejectGate a)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreRejectRun_computable",
+    "statement": "Computable FixedQuery.Astra.fibreRejectRun"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreReject_computable",
+    "statement": "∀ (a : Bool), Computable₂ (FixedQuery.Astra.fibreReject a)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreReject_spec",
+    "statement": "∀ (a : Bool) (x : ℕ) (d : Nat.Partrec.Code),\n  (∃ w, FixedQuery.Astra.fibreReject a (x, Encodable.encode d) w = true) ↔\n    ∃ b, (∃ s, Nat.Partrec.Code.evaln s d b = some 0) ∧ (a = true ∨ FixedQuery.Jump.tailQuery x b)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreTail_degree",
+    "statement": "∀ (O : Set (ℕ →. ℕ)),\n  FixedQuery.Astra.FibreTailTotal O ↔ Nat.RecursiveIn O FixedQuery.Jump.infOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreTail_halt",
+    "statement": "∀ {O : Set (ℕ →. ℕ)},\n  FixedQuery.Astra.FibreTailTotal O → Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreTail_inf",
+    "statement": "∀ (x : ℕ),\n  FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode x) ↔\n    ∀ (b : ℕ), FixedQuery.Jump.tailQuery x b"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0066",
+    "name": "FixedQuery.Astra.fibreTail_obstruction",
+    "statement": "∀ (x : ℕ) (d : Nat.Partrec.Code),\n  (¬FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode x) →\n      FixedQuery.Compiler.Decides d (FixedQuery.Jump.tailQuery x)) →\n    (FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode x) ↔\n      (∃ w, FixedQuery.Astra.fibreReject true (x, Encodable.encode d) w = true) →\n        ∃ w, FixedQuery.Astra.fibreReject false (x, Encodable.encode d) w = true)"
   }
 ]

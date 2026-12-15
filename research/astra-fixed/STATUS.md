@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T19:45:02Z
+Work in progress · 2026-12-15T19:55:09Z
 
-63 new Lean modules compiled with warnings treated as errors. The axiom audit found 485 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+66 new Lean modules compiled with warnings treated as errors. The axiom audit found 506 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 50. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 52. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -73,6 +73,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0061](Extensions/Astra0061.lean) · Diagonal second-jump classification from an oracle numbering interface
 - [Astra0062](Extensions/Astra0062.lean) · Universal threshold truth tables for diagonalizing query bounds
 - [Astra0063](Extensions/Astra0063.lean) · Universally certified FIN supports for arbitrary computable query lists
+- [Astra0064](Extensions/Astra0064.lean) · Strict nonadaptive query hierarchy and unbounded sentence query counts
+- [Astra0065](Extensions/Astra0065.lean) · Uniform index bounds from finite fibres and finite high-part colors
+- [Astra0066](Extensions/Astra0066.lean) · Totalizing the finite-domain tail compiler requires infinitude
 
 ## Research leads
 
@@ -91,6 +94,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0073   Three-column threshold tables without an exponential minimum scan](notes/challenge-0073.txt)
 - [Mathematical challenge 0087   Three-column pumping  binary certificates  and negative recurrence predicates](notes/challenge-0087.txt)
 - [Mathematical challenge 0101   From infinitude to the diagonal jump  and a larger class of one-entry spectra](notes/challenge-0101.txt)
+- [Mathematical challenge 0115   Finite projected fibres  an exact compiler boundary and a sharper index bound](notes/challenge-0115.txt)
 
 ## Handoff
 
@@ -98,4 +102,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0064: add a parity correction to the certified support size, apply ttDiagRule_rank at the attained maximum, and diagonalize against every reduction using at most k queries with a computable k+1 query rule.
+    Astra0067: transfer the totalization lower bound to affine systems using single-fold fibres and a target-dependent slack row, and compare with the exact-domain partial compiler in Astra0035.
