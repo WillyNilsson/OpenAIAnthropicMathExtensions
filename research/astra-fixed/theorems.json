@@ -4889,5 +4889,35 @@
     "module": "Extensions.Astra0066",
     "name": "FixedQuery.Astra.fibreTail_obstruction",
     "statement": "∀ (x : ℕ) (d : Nat.Partrec.Code),\n  (¬FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode x) →\n      FixedQuery.Compiler.Decides d (FixedQuery.Jump.tailQuery x)) →\n    (FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode x) ↔\n      (∃ w, FixedQuery.Astra.fibreReject true (x, Encodable.encode d) w = true) →\n        ∃ w, FixedQuery.Astra.fibreReject false (x, Encodable.encode d) w = true)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0067",
+    "name": "FixedQuery.Astra.fibreLiftRow_comp",
+    "statement": "∀ {m n : ℕ} {a : Fin n} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool},\n  FixedQuery.Direct.SingleEntry a A s →\n    ∀ (i : Option (Fin (m + 1))) (j : Option (Fin n ⊕ FixedQuery.Slack.Indices s)),\n      FixedQuery.Astra.LineInt fun z => FixedQuery.Astra.fibreLiftRow a A s z i j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0067",
+    "name": "FixedQuery.Astra.fibreLift_bijection",
+    "statement": "∀ {m n : ℕ} {a : Fin n} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool},\n  FixedQuery.Direct.SingleEntry a A s →\n    ∃ d D,\n      Function.Injective D.col ∧\n        ∀ (B z b : ℕ),\n          Set.BijOn (fun u => u ∘ D.col) (D.fiber B z b)\n            {x | FixedQuery.Direct.Solves B A s z x ∧ b ≤ x a}"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0068",
+    "name": "FixedQuery.Astra.fibreDomain_lift",
+    "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∃ n m d D label,\n      Function.Injective D.col ∧\n        ∀ (z : ℕ),\n          Set.BijOn label (D.fiber B z 0) {t | FixedQuery.Jump.halts (Nat.pair z t)} ∧\n            (∀ (b : ℕ), FixedQuery.Jump.tailQuery z b → (D.fiber B z b).Nonempty) ∧\n              (∀ (b : ℕ),\n                  (D.fiber B z b).Finite ↔\n                    ¬FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z)) ∧\n                (FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z) ↔\n                  ∀ (b : ℕ), (D.fiber B z b).Nonempty)"
   }
 ]
