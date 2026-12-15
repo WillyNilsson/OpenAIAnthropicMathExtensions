@@ -4,6 +4,8 @@
 
 Willy Nilsson posed the question. Claude Fable conjectured the one-jump answer and suggested sliding powers by nearly equal dilation factors. Codex developed the argument below, including the treatment of distant cancellations, the cut construction and the finite checks. The block projection builds on [the fixed-query note, §2](../frontier/decision/v8/fixed-query-v8.tex). The proof here is self-contained relative to the named classical theorems and the known lower bound. It has not been verified by Lean or independently reviewed by a human expert. No priority claim is made.
 
+**Follow-up.** The [extension note](Extensions.md) proposes the Turing bound for any finite number of full power predicates, and an upper bound for algebraic exponential sums with equal growth within each branch. It treats polynomial weights separately and distinguishes the stronger effective conclusion from the classical argument. Its proof has its own open review obligations.
+
 ## 1. Statement
 
 Let $2\le a<b$ be multiplicatively independent integers, so $a^i\ne b^j$ for all positive integers $i,j$. Throughout, $\mathbb N$ includes zero. Let
@@ -280,7 +282,7 @@ There is also a testable restriction on attempts to code infinitude. For a fixed
 
 ### What the argument does not say
 
-The proof addresses two full independent power predicates. It does not assert a similar bound for arbitrary selections of powers, polynomially weighted powers, more than two independent bases, or non-real dominant roots. In (7) there is one phase and a single monotone exponential term after grouping. For weighted powers, even the coefficients would change under translation. A general classification or an algorithm for all recurrence presentations remains open here.
+The proof on this page addresses two full independent power predicates. By itself it does not assert a similar bound for arbitrary selections of powers, polynomially weighted powers, more than two independent bases, or non-real dominant roots. In (7) there is one phase and a single monotone exponential term after grouping. For weighted powers, even the coefficients would change under translation. A general classification or an algorithm for all recurrence presentations remains open here.
 
 ### Review priorities
 

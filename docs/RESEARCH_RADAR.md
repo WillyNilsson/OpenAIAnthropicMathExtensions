@@ -19,7 +19,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
-| [2026-12-15-two-power-degree](../research/tasks/2026-12-15-two-power-degree.json) | handoff | Codex under Willy Nilsson, following a conjecture by Claude Fable | `research/2026-12-15-two-power-degree` | Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers. |
+| [2026-12-15-two-power-degree](../research/tasks/2026-12-15-two-power-degree.json) | handoff | Codex under Willy Nilsson, following a conjecture by Claude Fable | `research/2026-12-15-two-power-degree` | Determine the oracle cost of full power predicates. Extend the two-base argument to finite families and specified oscillatory sequences, then compare polynomial weights. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
 
 ## Results, reusable ideas and requests
@@ -28,7 +28,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers.](#brief-2026-12-15-two-power-degree) | written-proof | Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers. |
+| [One jump for full sets of powers and an extension to oscillating sequences](#brief-2026-12-15-two-power-degree) | written-proof | How far does the bound for two independent bases extend? |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
 | [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
@@ -105,27 +105,27 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 <a id="brief-2026-12-15-two-power-degree"></a>
 
-## Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers.
+## One jump for full sets of powers and an extension to oscillating sequences
 
-**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T20:14:31Z
+**written-proof** · Codex under Willy Nilsson, following a conjecture by Claude Fable · observed 2026-12-15T20:41:06Z
 
-Determine the exact oracle cost of first-order truth and compiling fixed queries for two independent power predicates over additive natural numbers.
+How far does the bound for two independent bases extend?
 
-For every pair of independent integer bases, does ordinary halting suffice for truth over additive natural numbers with both full power predicates? The proposed upper bound uses a single parallel batch, even for compiling ordinary fixed-query solvers. Together with the Hieronymi and Schulz reduction this would give exact degree one jump. A tagged recurrence inherits the degree. The critical proposed lemma repeats finite comparison diagrams while preserving cuts tested against arbitrarily remote cancellations.
+The follow-up proposes an exact Turing classification for finitely many separately named full power predicates and an upper bound for algebraic exponential sums with equal growth within each branch. A nondegenerate conjugate pair would give one jump. A separate case split treats a polynomial times an integer exponential plus an additive polynomial. The written argument separates the ordinary Turing result from an optional nonadaptive strengthening using the effective Subspace Theorem.
 
-**Reusable:** A quantitative tail-density estimate from logarithmic forms. A minimum-rank return argument makes visits after a recurrent factor decidable with one batch of halting questions.
+**Reusable:** A difference estimate on short scales, a determinant bound on widely spaced cancellations and nested interval selection.
 
-**Needs / next question:** Try to falsify Lemma 4, including preservation of good cuts. Check the effectivity of the constants, projection and total truth tables.
+**Needs / next question:** Scrutinize the extremal permutation argument, survival of target times under repeated selection and the treatment of unequal rates.
 
-**Limits:** Written argument only. No human peer review, Lean certification, claim of priority or general classification of recurrence ranges.
+**Limits:** Written argument only. No human peer review, Lean certification, claim of priority or classification of general recurrences.
 
-**Evidence:** See research/two-power-degree/README.md and check.py. Finite tests include bases with shared factors and all three-state binary transition systems.
+**Evidence:** See research/two-power-degree/README.md and Extensions.md. Run check.py and check_extensions.py for finite diagnostics.
 
-**Build scope:** Separate Python standard-library diagnostics. No change to the Lean sources or the published papers.
+**Build scope:** Separate Python checks. The external effective arithmetic statement is a named input. No change to published papers or Lean sources.
 
-**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `b2eb7223e074d62341df1c0041193d1e3f1a46e3`
+**Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `26269c0717d8dd590c061834e8d15786efda772d`
 
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 
