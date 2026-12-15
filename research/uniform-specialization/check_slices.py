@@ -112,6 +112,40 @@ def fixed_poles():
     return hits
 
 
+def classification_tests():
+    # Binary forms with rational vs nonsplit discriminant, then ranks 3-6.
+    counts = 0
+    for p in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31):
+        for last in (-1, 1, 2):
+            hist = Counter({0: 1})
+            for r in range(1, 7):
+                nxt = Counter()
+                coeff = last if r == 1 else 1
+                for a, times in hist.items():
+                    for x in range(p):
+                        nxt[(a + coeff*x*x) % p] += times
+                hist = nxt
+                if r < 2:
+                    continue
+                defect = abs(hist[0] - p**(r-1))
+                expected = 0 if r % 2 else (p-1)*p**(r//2-1)
+                require(defect == expected, ("residual rank", p, r, last))
+                counts += 1
+    # Positive primitive matrices of rank one have unique coprime
+    # outer factors. Compare with direct counting through ad=bc.
+    b = 24
+    direct = set()
+    for a, x, y in product(range(1, b+1), repeat=3):
+        q, rem = divmod(x*y, a)
+        if not rem and q <= b and gcd(a, x, y, q) == 1:
+            direct.add((a, x, y, q))
+    pairs = [(u, v) for u, v in product(range(1, b+1), repeat=2) if gcd(u, v) == 1]
+    tensors = Counter((u*x, u*y, v*x, v*y) for u, v in pairs for x, y in pairs
+                      if max(u, v)*max(x, y) <= b)
+    require(set(tensors) == direct and max(tensors.values()) == 1, "Segre parameters")
+    return counts, len(direct)
+
+
 if __name__ == "__main__":
     print("Primitive cone image by gcd (all, squarefree lower-bound subset):",
           [(b, lower_example(b)) for b in (8, 24, 64, 128)])
@@ -120,3 +154,4 @@ if __name__ == "__main__":
     print("Split quadric counts by residues and direct products:",
           [(b, cone_count(b)) for b in (4, 12, 32, 64)])
     print("Two-pole rational lifts with denominator identity:", fixed_poles())
+    print("Residual rank tests, primitive Segre vectors at height 24:", classification_tests())

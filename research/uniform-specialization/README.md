@@ -18,6 +18,8 @@ Fix one unramified point before drawing the lines. All the curves above those li
 
 ## The stronger classification and its risks
 
+[The proposed classification](CLASSIFICATION.md) identifies precisely when the extra logarithm is needed. In dimension at least two it occurs for covers birational over the target to a double cover given by a quadratic form whose full equation has split rank three or four. All other covers have the proposed bound $O_{f,k}(T^n)$. This uses the genus-one refinement below. The easier single-logarithm bound above is independent of that refinement.
+
 For geometric genus $g$ on a general line, the proposed refinement over each fixed number field replaces $B$ by relative height $T=B^{[k:\mathbb Q]}$. The table concerns geometrically integral covers in dimension at least two. In the other case the smooth open has no rational points.
 
 | General line section | Proposed upper bound | Where to test it |
@@ -46,6 +48,6 @@ python3 -I -S -B check_slices.py | diff -u slices-controls.txt -
 python3 -I -S -B check.py | diff -u powers-check.json -
 ```
 
-[The projective controls](check_slices.py) compare direct counts and divisor parametrizations, local quadratic counts and two-pole denominator identities. At height 128 the positive primitive cone image in dimension two has 35,955 points. The squarefree subset used for the lower bound accounts for 24,112 of them. The subset is sufficient for the order of growth and misses valid points with a nonsquarefree gcd. [The power controls](check.py) include 36,400 progressions, 397,312 span comparisons and an explicit tie away from a jump. These finite checks cannot prove a height estimate or an asymptotic result.
+[The projective controls](check_slices.py) compare direct counts and divisor parametrizations, local quadratic counts and two-pole denominator identities, finite-field ranks and a primitive Segre parametrization. At height 128 the positive primitive cone image in dimension two has 35,955 points. The squarefree subset used for the lower bound accounts for 24,112 of them. The subset is sufficient for the order of growth and misses valid points with a nonsquarefree gcd. [The power controls](check.py) include 36,400 progressions, 397,312 span comparisons and an explicit tie away from a jump. These finite checks cannot prove a height estimate or an asymptotic result.
 
 The supervisor should direct the short projective proof and the six-hit argument to separate readers first. The most useful falsification tests are a line where a claimed integral lift reduces to a marked pole outside the proposed primes, a missing exceptional set in the height descent, or a family evading the fixed-density gap. The notes preserve the earlier subpolynomial argument to distinguish the dependencies. All decisions about a scientific edition remain with the designated supervisor.
