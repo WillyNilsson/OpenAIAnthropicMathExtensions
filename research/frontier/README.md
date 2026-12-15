@@ -14,6 +14,10 @@ A separate argument treats the repeated root in order two, including the open ex
 
 This is a different language from [the previous recurrence paper](https://certxiv.org/abs/certxiv:2612.00102v2). There is no named field or index sort. The new paper uses classical inputs, independently of the December height and zero statements. It gives no general solution for arbitrary higher-order repeated roots, for monadic second-order logic with order alone or for effective enumeration of all exceptional clipped terms.
 
+## After publication
+
+[One varying matrix entry](one-entry.md) sharpens the positive existential result. Fix the number of variables, all rows, the right-hand side and the list of variables required to be of the form $n2^n$. Only one matrix entry varies. For a suitable fixed system, setting that entry to $2^t$ makes feasibility equivalent to halting of machine $t$ on the chosen input convention. The coefficient is an external input. The corollary gives a reduction, without a small explicit universal matrix. The [finite check](check_one_entry.py) tests the combination of alternative equation systems. This addendum is outside the journal edition.
+
 ## Papers and computational evidence
 
 | Source and PDF | Main claim | Replay scope |
@@ -39,6 +43,7 @@ The [admission record](admission.md) lists the closest comparisons and proof ris
 
 ```sh
 set -eu
+python3 check_one_entry.py
 for d in time rudin orbits
 do
   (cd "$d" && sha256sum --check SHA256SUMS && python3 verify.py | diff -u expected.txt -)
