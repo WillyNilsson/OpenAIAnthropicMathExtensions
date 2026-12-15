@@ -5779,5 +5779,129 @@
     "module": "Extensions.Astra0082",
     "name": "FixedQuery.Astra.echoTwoPow",
     "statement": "∀ (n : ℕ), n + 1 ≤ 2 ^ n"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0083",
+    "name": "FixedQuery.Astra.EchoLoss.binCompare",
+    "statement": "∀ {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    ∀ (a D C E F : ℕ),\n      2 ≤ a →\n        ∃ N,\n          ∀ h ≥ N,\n            ∀ (r q m M T : ℕ) (u v : ℤ),\n              h ≤ r ^ D →\n                T < a ^ C →\n                  r * (↑q - ↑(a ^ h)).natAbs ≤ a ^ h →\n                    v.natAbs ≤ a ^ (m + E) →\n                      have x := (u + v).natAbs;\n                      have y := (↑(a ^ h) * u + ↑q * v).natAbs;\n                      a ^ m ≤ x * a ^ L m →\n                        x ≤ T ∨ a ^ M ≤ y * a ^ L M ∧ h + m ≤ M + F →\n                          (T < x → T * a ^ h < y) ∧ (x < T → y < T * a ^ h)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0083",
+    "name": "FixedQuery.Astra.EchoLoss.returnMargin",
+    "statement": "∀ {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    ∀ (a D C E F : ℕ),\n      2 ≤ a →\n        ∃ N,\n          ∀ h ≥ N,\n            ∀ (r m M x y T : ℕ),\n              h ≤ r ^ D →\n                T < a ^ C →\n                  a ^ m ≤ x * a ^ L m →\n                    x ≤ T ∨ y ≤ T * a ^ h ∧ a ^ M ≤ y * a ^ L M ∧ h + m ≤ M + F →\n                      ∀ (g : ℕ), 0 < g → x ≤ T + g → a ^ (h + m + E) < r * (g * a ^ h)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0083",
+    "name": "FixedQuery.Astra.echoScaledError",
+    "statement": "∀ (p q r z : ℕ) (u v : ℤ),\n  r * (↑q - ↑p).natAbs ≤ p →\n    v.natAbs ≤ z →\n      r * ((u + v).natAbs * p) ≤ r * (↑p * u + ↑q * v).natAbs + p * z ∧\n        r * (↑p * u + ↑q * v).natAbs ≤ r * ((u + v).natAbs * p) + p * z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0083",
+    "name": "FixedQuery.Astra.echoTopCap",
+    "statement": "∀ {L : ℕ → ℕ} {a m h C x : ℕ}, 2 ≤ a → a ^ m ≤ x * a ^ L m → x ≤ a ^ C * a ^ h → m ≤ h + L m + C"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0084",
+    "name": "FixedQuery.Astra.EchoLoss.cutTransfer",
+    "statement": "∀ {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    ∀ (a D K T E F : ℕ),\n      2 ≤ a →\n        ∃ N,\n          ∀ h ≥ N,\n            ∀ (r q t : ℕ),\n              t ≤ T →\n                h ≤ r ^ D →\n                  r * (↑q - ↑(a ^ h)).natAbs ≤ a ^ h →\n                    ∀ (S S' : ℤ → ℤ → Prop),\n                      (∀ (x y : ℤ), S' x y ↔ ∃ u v, S u v ∧ x = ↑(a ^ h) * u ∧ y = ↑q * v) →\n                        (∀ (u v : ℤ), S u v → FixedQuery.Astra.EchoEnvelope L a E F h q u v) →\n                          (FixedQuery.Astra.EchoGood a K t S ↔\n                            FixedQuery.Astra.EchoGood a K (t + h) S')"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0084",
+    "name": "FixedQuery.Astra.EchoLoss.separator",
+    "statement": "∀ {L : ℕ → ℕ},\n  FixedQuery.Astra.EchoLoss L →\n    ∀ (a D K T E F : ℕ),\n      2 ≤ a →\n        ∃ N,\n          ∀ h ≥ N,\n            ∀ (r q t : ℕ),\n              t ≤ T →\n                h ≤ r ^ D →\n                  r * (↑q - ↑(a ^ h)).natAbs ≤ a ^ h →\n                    ∀ (u v : ℤ),\n                      FixedQuery.Astra.EchoEnvelope L a E F h q u v →\n                        (FixedQuery.Astra.EchoSafe a K t (u + v) ↔\n                          FixedQuery.Astra.EchoSafe a K (t + h) (↑(a ^ h) * u + ↑q * v))"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "module": "Extensions.Astra0084",
+    "name": "FixedQuery.Astra.echoBar_add",
+    "statement": "∀ (a K t h : ℕ), FixedQuery.Astra.echoBar a K (t + h) = FixedQuery.Astra.echoBar a K t * a ^ h"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0084",
+    "name": "FixedQuery.Astra.echoBar_ne",
+    "statement": "∀ {a : ℕ}, 2 ≤ a → ∀ (K t x : ℕ), FixedQuery.Astra.echoBar a K t ≠ (a + 1) * x"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0085",
+    "name": "FixedQuery.Astra.EchoScale.sums",
+    "statement": "∀ {p : ℕ} {P Q : ℤ → Prop},\n  FixedQuery.Astra.EchoScale p P Q →\n    ∀ (k : ℕ),\n      FixedQuery.Astra.EchoScale p (FixedQuery.Astra.EchoSums k P) (FixedQuery.Astra.EchoSums k Q)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0085",
+    "name": "FixedQuery.Astra.echoHigh_move",
+    "statement": "∀ {a b t h n j r : ℕ} (H k : ℕ),\n  2 ≤ a →\n    2 ≤ b →\n      b ^ n < a ^ t →\n        a ^ t < b ^ (n + 1) →\n          b ^ (n + 1) < r →\n            r * (↑(b ^ j) - ↑(a ^ h)).natAbs ≤ a ^ h →\n              ∀ (x y : ℤ),\n                FixedQuery.Astra.EchoHigh a b H k (t + h) x y ↔\n                  ∃ u v,\n                    FixedQuery.Astra.EchoHigh a b H k t u v ∧ x = ↑(a ^ h) * u ∧ y = ↑(b ^ j) * v"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0085",
+    "name": "FixedQuery.Astra.echoPower_move",
+    "statement": "∀ (b X Y H j : ℕ),\n  (∀ (i : ℕ), Y ≤ b ^ i ↔ ∃ m, X ≤ b ^ m ∧ i = m + j) →\n    FixedQuery.Astra.EchoScale (b ^ j) (FixedQuery.Astra.EchoPower b X H)\n      (FixedQuery.Astra.EchoPower b Y H)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0085",
+    "name": "FixedQuery.Astra.echoReturnGap",
+    "statement": "∀ (p q r x : ℕ), 0 < p → x < r → r * (↑q - ↑p).natAbs ≤ p → x * q < x * p + p ∧ x * p < x * q + p"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0085",
+    "name": "FixedQuery.Astra.echoSecondRay",
+    "statement": "∀ {a b t h n j r : ℕ},\n  2 ≤ a →\n    2 ≤ b →\n      b ^ n < a ^ t →\n        a ^ t < b ^ (n + 1) →\n          b ^ (n + 1) < r →\n            r * (↑(b ^ j) - ↑(a ^ h)).natAbs ≤ a ^ h →\n              ∀ (i : ℕ), a ^ (t + h) ≤ b ^ i ↔ ∃ m, a ^ t ≤ b ^ m ∧ i = m + j"
   }
 ]

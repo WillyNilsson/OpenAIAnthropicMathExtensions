@@ -1,8 +1,8 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T20:47:29Z
+Work in progress · 2026-12-15T20:52:54Z
 
-82 new Lean modules compiled with warnings treated as errors. The axiom audit found 599 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+85 new Lean modules compiled with warnings treated as errors. The axiom audit found 612 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
 Lean attempts with diagnostics sent back for repair or retained locally: 66. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
@@ -92,6 +92,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0080](Extensions/Astra0080.lean) · Recurrent tails give uniform halting tables and survive marked block projection
 - [Astra0081](Extensions/Astra0081.lean) · Uniform synchronization of arbitrary suffix runs on recurrent words
 - [Astra0082](Extensions/Astra0082.lean) · Nested polylogarithmic loss and a uniform shifted-witness window
+- [Astra0083](Extensions/Astra0083.lean) · Strict threshold transfer under simultaneous exponent returns
+- [Astra0084](Extensions/Astra0084.lean) · Rational separators and uniform transfer of good cuts
+- [Astra0085](Extensions/Astra0085.lean) · Transport of high signed power sums across simultaneous returns
 
 ## Research leads
 
@@ -120,4 +123,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0083: use the window to exclude new bad witnesses by comparing the original reduced sum lower bound with the perturbation from a simultaneous exponent return; handle bounded offsets separately. Astra0084: transfer good-cut bits and finite diagrams.
+    Astra0086: use the maximum of the absolute subtotals as the scale, prove its bounded bin displacement under a near return, and derive EchoEnvelope from a single late nontrivial-pair loss estimate. The logarithmic-form estimate and exclusion of late mixed zeros remain arithmetic obligations.
