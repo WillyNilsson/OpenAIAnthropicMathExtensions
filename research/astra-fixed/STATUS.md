@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T21:18:57Z
+Work in progress · 2026-12-15T21:29:35Z
 
-97 new Lean modules compiled with warnings treated as errors. The axiom audit found 686 public theorems and lemmas. Fresh kernel replay has passed through module 76.
+99 new Lean modules compiled with warnings treated as errors. The axiom audit found 697 public theorems and lemmas. Fresh kernel replay has passed through module 76.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 71. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 74. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -107,6 +107,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0095](Extensions/Astra0095.lean) · Uniform Boolean decision procedure for two-power good cuts
 - [Astra0096](Extensions/Astra0096.lean) · Simultaneous two-power returns with prescribed periods
 - [Astra0097](Extensions/Astra0097.lean) · Recurrent two-power cut diagrams and unbounded good multiples
+- [Astra0098](Extensions/Astra0098.lean) · Simultaneous transport of two-power windows and modular colors
+- [Astra0099](Extensions/Astra0099.lean) · Signed power rows in simultaneous two-base diagram copies
 
 ## Research leads
 
@@ -129,6 +131,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0129   Rich-stream certificates  uniform compilation  and a linear-time strengthening](notes/challenge-0129.txt)
 - [Mathematical challenge 0143   Quantitative recurrence of two-power diagrams and polynomial-time fixed queries](notes/challenge-0143.txt)
 - [Mathematical challenge 0157   Two-power loss  exact cancellation  and a seed for recurrent good cuts](notes/challenge-0157.txt)
+- [Mathematical challenge 0171   From two power predicates to finitely many  recurrent cuts and bounded threshold revisions](notes/challenge-0171.txt)
 
 ## Handoff
 
@@ -136,4 +139,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0098: transport periodic power residues and bounded-window point tuples along EchoCutCopy, then use the good multiples as computably enumerable block boundaries and establish recurrence of finite block diagrams.
+    Astra0100: computably enumerate the good multiples of a prescribed spacing, prove exact range and strict growth, and use echoMarked_align to synchronize consecutive boundaries under diagram copies.
