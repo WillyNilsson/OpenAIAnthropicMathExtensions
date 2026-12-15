@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T18:43:23Z
+Work in progress · 2026-12-15T18:48:15Z
 
-42 new Lean modules compiled with warnings treated as errors. The axiom audit found 343 public theorems and lemmas. Fresh kernel replay has passed through module 26.
+45 new Lean modules compiled with warnings treated as errors. The axiom audit found 364 public theorems and lemmas. Fresh kernel replay has passed through module 26.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 33. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 34. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -52,6 +52,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0040](Extensions/Astra0040.lean) · Finite threshold scan and pumping for sorted three-column patterns
 - [Astra0041](Extensions/Astra0041.lean) · Period-independent threshold scan for joint signed rows and congruences
 - [Astra0042](Extensions/Astra0042.lean) · Endpoint sampling and explicit affine sign caps for three-column scans
+- [Astra0043](Extensions/Astra0043.lean) · Endpoint-only three-column threshold scan with explicit candidate count
+- [Astra0044](Extensions/Astra0044.lean) · Exact three-column threshold entries including empty and zero-only minima
+- [Astra0045](Extensions/Astra0045.lean) · Normalized three-column threshold evaluator with binary modular powers
 
 ## Research leads
 
@@ -75,4 +78,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0043: factor each sorted sign row into its affine slope and intercept, fold the caps over ThreeTest lists, and substitute the resulting windows into three_test_scan with both pumping flags preserved.
+    Astra0046: prove large lower-gap lexicographic sign classification for nonzero transformed slope A using m ≤ (1+|H|)|A(m+d)+H| whenever the bracket is nonzero. Preserve the zero-bracket case separately, then compress gaps relative to affine breakpoints.
