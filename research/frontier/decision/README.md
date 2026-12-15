@@ -1,16 +1,26 @@
 # Every fixed query is computable, but the theory needs two jumps
 
+## Current proofs and articles
+
+[Seventh edition](v7/fixed-query-v7.pdf) · [LaTeX](v7/fixed-query-v7.tex) · [Review response](v7/RESPONSE.md) · [Evidence](v7/Evidence.md) · [Lean guide](lean/README.md)
+
+[One matrix entry](https://certxiv.org/abs/certxiv:2612.00115v2) · [PDF](entry-v2/one-entry-v2.pdf) · [Exact fiber theorem](entry-v2/Article.lean) · [Response](entry-v2/RESPONSE.md) · [Release snapshot](https://github.com/WillyNilsson/one-entry-lean/tree/038999b0b33a050ed768d9f389f4af5eb0f948ff) · [First edition](one-entry.pdf) · [Admission](one-entry-admission.md)
+
+[Every fixed query](lean/FixedQuery/FixedDecider.lean) proves recursiveness for all input arities over the range of $nB^n$. The [two-sorted strengthening](lean/FixedQuery/FreeIndex.lean) allows computable unary index predicates. The [classification](lean/FixedQuery/Classification.lean) and [time theorem](lean/FixedQuery/TapeCost.lean) now construct the marked systems, including unique leading tuples for either answer and the concrete multitape cost semantics. The full article remains partially formalized. The written uniform upper bounds, full sentence truth-table classification, general recurrence extension and polynomial-time bound require further work.
+
+The separate coefficient paper allows the numeral itself, including zero, in a single equality of a homogeneous system with strict inequalities. All variables range over $nB^n$. The original proof archive has 92 local and 28 imported modules. The current formal project includes a further 19 local modules for the fixed-query upper bound. See the [journal ledger](../../publications.json) for exact publication versions and the separate checks of each.
+
 ## Supplement after the sixth edition
 
 [One compiler request decides infinitude](one-call.pdf) · [LaTeX](one-call.tex) · [proof in Lean](lean/FixedQuery/One.lean) · [oracle classification](oracles.md) · [response to the sixth review](review-v6.md)
 
-A single request for any correct ordinary solver suffices where the article used two. The result for tails of halting domains is unconditional and one call is optimal. The application to the arithmetic family still requires the representation of Sections 6–8. The [expanded verification guide](lean/README.md) records the exact extra conditions for each result. The public journal snapshot retains its own proofs.
+A single request for any correct ordinary solver suffices where the article used two. The result for tails of halting domains is unconditional and one call is optimal. The [arithmetic realization](lean/FixedQuery/Marker.lean) now discharges the representation premise of the supplement. The [expanded verification guide](lean/README.md) records the exact extra conditions for each result. The public journal snapshot retains its own proofs.
 
 ## Journal editions
 
 [Sixth edition on certXiv](https://certxiv.org/abs/certxiv:2612.00110v6) · [PDF](v6/fixed-query-v6.pdf) · [LaTeX](v6/fixed-query-v6.tex) · [review response](v6/RESPONSE.md) · [selected types and transcript](v6/Evidence.md) · [complete review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/5bf37d40be65d583ad449b3fc6ffde152123fe7a) · [decision](v6/decision.json)
 
-Page 23 gives the theorem-by-theorem map of the separate [Lean verification](lean/README.md). Section 4 handles empty ranges separately within each conjunction. Appendix A lists primary sources. Appendix B prints the three-column program and the combined output. Running [the printed control](v6/table_excerpt.py) gives 16. The journal replayed the [full finite suite](v6/verify.py). The full theory theorem and construction of the arithmetic realization still need formal proofs.
+Page 23 gives the theorem-by-theorem map of the separate [Lean verification](lean/README.md). Section 4 handles empty ranges separately within each conjunction. Appendix A lists primary sources. Appendix B prints the three-column program and the combined output. Running [the printed control](v6/table_excerpt.py) gives 16. The journal replayed the [full finite suite](v6/verify.py). At that revision the full theory theorem and arithmetic realization still required formal proofs.
 
 [Fifth edition](https://certxiv.org/abs/certxiv:2612.00110v5) · [PDF](v5/fixed-query-v5.pdf) · [LaTeX](v5/fixed-query-v5.tex) · [review response](v5/RESPONSE.md) · [selected types and transcript](v5/Evidence.md) · [complete review tree](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/000a4c66ee078ba4b43a861b06d6ca786c7974d6) · [decision](v5/decision.json)
 
@@ -18,7 +28,7 @@ The fifth edition makes the matrix an explicit compiler input in Proposition 8.3
 
 [Fourth edition](https://certxiv.org/abs/certxiv:2612.00110v4) · [PDF](v4/fixed-query-v4.pdf) · [LaTeX](v4/fixed-query-v4.tex) · [six requests addressed](v4/RESPONSE.md) · [decision](v4/decision.json) · [edition-specific proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d11085e97984296c8e6ecaf252e0ffaeb1cbd927/frontier/fixed-v4)
 
-The fourth edition adds Corollary 6.2, the table projection and a primary-source appendix. Read [Numerical.lean](lean/FixedQuery/Numerical.lean) for the combined theorem under the missing arithmetic realization. The stage program and its exhaustive trace, the actual numerical record tests and the real infimum–supremum equality are now proved from explicit premises. The [coverage map](lean/README.md) specifies each premise. certXiv ran the [finite tests](v4/verify.py) under TCB-2. The Lean project has a separate local audit.
+The fourth edition adds Corollary 6.2, the table projection and a primary-source appendix. Read [Numerical.lean](lean/FixedQuery/Numerical.lean) for the combined theorem under the arithmetic realization hypothesis used in that edition. The stage program and its exhaustive trace, the actual numerical record tests and the real infimum–supremum equality are now proved from explicit premises. The [coverage map](lean/README.md) specifies each premise. certXiv ran the [finite tests](v4/verify.py) under TCB-2. The Lean project has a separate local audit.
 
 [Third edition](https://certxiv.org/abs/certxiv:2612.00110v3) · [PDF](v3/fixed-query-v3.pdf) · [LaTeX](v3/fixed-query-v3.tex) · [six referee requests](v3/RESPONSE.md) · [publication decision](v3/decision.json) · [archived proofs and replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/dbf4312c905e79bab8789058fae28c33b407c665/frontier/fixed-v3) · [scope of the Lean proofs](lean/README.md)
 
@@ -28,7 +38,7 @@ The fourth edition adds Corollary 6.2, the table projection and a primary-source
 
 **Version 2 and later work.** Both answers can be given unique leading records for every parameter, including ties and the empty system. A second record forces a large coordinate in the designated presentations. The revised article also proves the direct cutoff algorithm. Its [finite journal replay](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/d1d3bf71ab7014a89e671a5949ff8b7c71b03f65) passed as TCB-2. The [theorem-specific deposit](https://certxiv.org/lean/lean-e515174352561983dcbcc0aav1) archives the proof of Theorem 1.3. Lean checked it locally under the project's locked dependencies. The journal's Lean profile does not cover this build.
 
-[Theorem 8.4](minimax.md) in the third edition permits a compiler to propose new solvers forever. In the initial-segment family a worst-case error rate of one half is optimal on growing test prefixes, even when a nonterminating computation gets credit on a positive input. Its formal application takes the arithmetic representation as a hypothesis. The journal replayed all ten finite checks at commit dbf4312c90. The Lean proof of Theorem 1.3 and conditional integer bounds for Theorem 8.4 have a [separate registry](lean/theorems.json).
+[Theorem 8.4](minimax.md) in the third edition permits a compiler to propose new solvers forever. In the initial-segment family a worst-case error rate of one half is optimal on growing test prefixes, even when a nonterminating computation gets credit on a positive input. Its original formal application took the arithmetic representation as a hypothesis. The journal replayed all ten finite checks at commit dbf4312c90. The Lean proof of Theorem 1.3 and conditional integer bounds for Theorem 8.4 have a [separate registry](lean/theorems.json).
 
 Willy Nilsson directed the research. ChatGPT and Codex developed the proofs, software and manuscript. These are proposed written results. For the first edition the journal replayed the finite checks at [729315dd9d](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/729315dd9db1817355f30c0fe9f8f357e6c47d6b/frontier/decision). No independent human review, priority determination or proof-assistant verification of the full arguments is claimed.
 
@@ -87,4 +97,4 @@ python3 -I -S -B -O verify.py | diff -u expected.txt -
 
 ## Handoff
 
-Independent review should start with Lemmas 2.2–2.3 and 3.1, then the uniqueness dependency in Theorem 6.1 and the self-input argument in Section 8. The square lemma and general polynomial perturbation theorem are now checked. The next formal target is the passage from the decoded circuit to homogeneous raw rows in Section 6, followed by the effective input to the checked projection. See the [scope ledger](lean/README.md). The unrestricted four-column problem is a separate open direction. No claim in the existing formal corpus changes.
+Independent review should check the match between syntax and semantics in Sections 2 and 8, the general separation theorem, the complexity bounds and the single-fold input. The next formal targets are the code-level truth-table reduction, compilation for arbitrary coded formulas and polynomial-time accounting. The unrestricted four-column algorithm remains separate. These claims are outside the root Extensions count.

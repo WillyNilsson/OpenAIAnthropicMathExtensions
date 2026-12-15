@@ -6,11 +6,13 @@ The [second edition of Recovering time](https://certxiv.org/abs/certxiv:2612.001
 
 ## Fixed formulas and the second Turing jump
 
-The [one-call supplement](decision/one-call.pdf) and [Lean proof](decision/lean/FixedQuery/One.lean) improve the compiler lower bound to a single solver request. The program theorem is unconditional. The recurrence application uses the marked arithmetic representation. See [the oracle classification and outstanding assumptions](decision/oracles.md).
+[The exact coefficient theorem](https://certxiv.org/abs/certxiv:2612.00115v2) extends the earlier power-input reduction to the natural coefficient itself. It gives a unique full solution on every accepted input. The [revised article](decision/entry-v2/one-entry-v2.pdf) and [formal composition](decision/entry-v2/Article.lean) specify the distinct uniform and sparse claims.
+
+The [one-call supplement](decision/one-call.pdf) and [Lean proof](decision/lean/FixedQuery/One.lean) improve the compiler lower bound to a single solver request. The program theorem is unconditional. The recurrence application now has an explicit [marked arithmetic representation](decision/lean/FixedQuery/Marker.lean). See [the oracle classification and outstanding assumptions](decision/oracles.md).
 
 The [companion paper](https://certxiv.org/abs/certxiv:2612.00110v6) and [three-column solver](decision/README.md) address the difference between changing one coefficient and changing a target. Every fixed first-order query for the range of $n2^n$ is proposed to be recursive, with second-jump degree for sentence truth and compilation. Replacing the list by $n2^n+n$ makes multiplication definable. The [full text](decision/v6/fixed-query-v6.pdf) treats arbitrary quantifier alternations, the unique-witness construction and which hypotheses are needed for more general recurrence ranges. The [review and tests](decision/README.md) distinguish code replay from proof checking.
 
-The [formal project](decision/lean/README.md) proves Theorem 1.3 in positive existential syntax. Coverage of the main theorem is partial. [Theorem 8.4](decision/minimax.md) identifies the optimal asymptotic error for revising a solver on the initial-segment family, assuming the marked representation. [The combined Lean statement](decision/lean/FixedQuery/Numerical.lean) treats the actual numerical formulas.
+The [formal project](decision/lean/README.md) proves Theorem 1.3 in positive existential syntax. The [seventh edition](decision/v7/fixed-query-v7.pdf) includes a proof of [recursiveness at every arity](decision/lean/FixedQuery/FixedDecider.lean) and a [multitape time lower bound](decision/lean/FixedQuery/TapeCost.lean). The full uniform upper and complexity claims remain partly formalized. [Theorem 8.4](decision/minimax.md) identifies the optimal asymptotic error for revising a solver on the initial-segment family, with the marked representation now supplied. [The combined Lean statement](decision/lean/FixedQuery/Numerical.lean) treats the actual numerical formulas.
 
 ## Main result
 

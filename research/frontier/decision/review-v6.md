@@ -4,6 +4,8 @@
 
 Willy Nilsson directed the research. ChatGPT and Codex developed the proofs, code and response. These clarifications and the new Lean work follow the sixth edition. The journal's Python replay and the later Lean checks have separate scopes.
 
+**Subsequent work.** This note describes the status at the first response to v6. The [seventh edition response](v7/RESPONSE.md) records the changes. The raw construction, coverage, fixed-query front end and time model listed below now have proofs. See the current [Lean guide](lean/README.md) for precise limits.
+
 ## 1. The two commits in Appendix B
 
 The article links the already published [combined script from edition five](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/blob/000a4c66ee078ba4b43a861b06d6ca786c7974d6/verify.py). The journal ran the [copy at the edition-six commit](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/blob/5bf37d40be65d583ad449b3fc6ffde152123fe7a/verify.py) in job `job-876367d66064`. Both copies have the same bytes. The two transcripts also agree byte for byte.
