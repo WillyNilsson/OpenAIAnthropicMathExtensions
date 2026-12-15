@@ -9,9 +9,15 @@ import FixedQuery.Events
 import FixedQuery.Family
 import FixedQuery.First
 import FixedQuery.GeneralDrift
+import FixedQuery.Half
+import FixedQuery.Learning
+import FixedQuery.Limit
 import FixedQuery.Local
 import FixedQuery.LocalComputable
+import FixedQuery.Majority
+import FixedQuery.Minimax
 import FixedQuery.PolynomialDrift
+import FixedQuery.Revision
 import FixedQuery.Runs
 import FixedQuery.Square
 import FixedQuery.Table

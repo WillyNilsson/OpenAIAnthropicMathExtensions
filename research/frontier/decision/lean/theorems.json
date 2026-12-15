@@ -11,9 +11,15 @@
     "FixedQuery/Family.lean": "38478680f43cb0ab9b91d85cc4dddbc1257d199efa7c4bf6e7febcd85a1219ce",
     "FixedQuery/First.lean": "8eaccc3bd2933e6aa2cd970293fd12e84e7695f1f5c26aeebc9902b56e936851",
     "FixedQuery/GeneralDrift.lean": "2c5b69f5496596cfe06a5ca0a2c807f65b3610fefa66cdcc010a97fa058554a7",
+    "FixedQuery/Half.lean": "8c8a5612a0601f7a3517078f85296dbe963609ee665d396a08635c209a142114",
+    "FixedQuery/Learning.lean": "e1b64e154972306e8cdc8f44c4a3dc245320d61eec5684d125432ed72ecb3131",
+    "FixedQuery/Limit.lean": "c292587ec53db7e9aa0ea1c0acd97658dab01b98eed7a349610b991e6c866d43",
     "FixedQuery/Local.lean": "85989873c4e0be158fd50c668eb4bda0898869615079a4b0ecd267fb253fe100",
     "FixedQuery/LocalComputable.lean": "532fadd6c116333dd9a127a7455a8855cd924e6f5b0eaa47158d31a292a6c4ed",
+    "FixedQuery/Majority.lean": "e736afc01697b7d20c0652f36cdf3bbc4fc17860b99323b13ef6abaead8d03bb",
+    "FixedQuery/Minimax.lean": "259c98375d5d1a2361ed2280113bb9f9cc9656f88a1cc0080b1f47a0665da6e8",
     "FixedQuery/PolynomialDrift.lean": "de2c7d4ed568e98eeb4b4acfeecf8c0606bc59426ff4e44229344e915817b3ba",
+    "FixedQuery/Revision.lean": "b7228c96c8796414ff8b206b0fbb6ead76e7886b204de624e0c88a8aeff824c9",
     "FixedQuery/Runs.lean": "4abcdfa2e66fb219aadbbb3dc7d85c8d1bd94c479b8ae730645a92ca67b0c660",
     "FixedQuery/Square.lean": "22646cacdcd8ac5ba4546b290398d1dbe5910a9a06a0d95bcfccb6f72bf797b5",
     "FixedQuery/Table.lean": "b8f8f7cf425267c4317415179dd1c47fe57d8f2bde46c41d290d72ad53e6420b",
@@ -21,15 +27,15 @@
     "FixedQuery/Three.lean": "f0c78ee9dba4d3a15fd918c8bfc16d968463dcb1ce1ba27ab6358082f4b78311",
     "FixedQuery/ThreeFO.lean": "9b09ee2dad43beb744c5a218338d795e7628b7025134d0ee34f1f0aff3f8b81b",
     "FixedQuery/Windows.lean": "4fae66f165fe00fbceae8ef90490ea3f2165e345ad32ff7a58dfd98c5e2b6b0d",
-    "FixedQuery.lean": "5649529bb3b5d5d38a4b858aed39a7e177b71aac43e6f2fb271b2f2cdcbab761",
+    "FixedQuery.lean": "60ee0a348997c7004b42858b1f19f820db9d21fd1ab6ac81a0e40eb69cbea97f",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lakefile.toml": "0028aed35409de6ebc508e0cc3c2c80ec1574c19b0738462977909730f3ef001",
     "lake-manifest.json": "511b07edb95f5a1366e393b701ea6dae283cbdfcfe8e935d369dbd59e8180cb2",
     "Audit.lean": "0e4724c53896c85b34bb4d5b2e7edb52332d6b576b4090bf9b3890748736e825",
     "check.py": "dc555d1c6f779a931bc9a557daae113c7e1057eaf74871a3f4d5dda9eab91b76"
   },
-  "modules": 21,
-  "public_rows": 378,
+  "modules": 27,
+  "public_rows": 411,
   "replay": "leanchecker --fresh -v FixedQuery",
   "theorems": [
     {
@@ -1727,6 +1733,183 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.Half",
+      "name": "FixedQuery.Half.few",
+      "statement": "∀ {R P : ℕ → Prop} {L n : ℕ},\n  2 * FixedQuery.Half.count R L < L →\n    (∀ (b : ℕ), P b → b < n) → L ≤ 2 * FixedQuery.Half.errors R P L + 2 * n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Half",
+      "name": "FixedQuery.Half.many",
+      "statement": "∀ {R P : ℕ → Prop} {L : ℕ},\n  L ≤ 2 * FixedQuery.Half.count R L → (∀ (b : ℕ), P b) → L ≤ 2 * FixedQuery.Half.errors R P L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Half",
+      "name": "FixedQuery.Half.parity",
+      "statement": "∀ {P : ℕ → Prop},\n  (∀ (i j : ℕ), i ≤ j → P j → P i) →\n    ∀ (L : ℕ), 2 * FixedQuery.Half.errors (fun b => b % 2 = 1) P L ≤ L + 1"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.eventually_all",
+      "statement": "∀ (L : List Nat.Partrec.Code) (P : Nat.Partrec.Code → ℕ → Prop),\n  (∀ c ∈ L, FixedQuery.Learning.Eventually (P c)) →\n    FixedQuery.Learning.Eventually fun s => ∀ c ∈ L, P c s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.eventually_inf",
+      "statement": "∀ {α : Type} (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e))\n  {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code},\n  FixedQuery.Learning.Learns (fun c => FixedQuery.Compiler.Line (F c)) a →\n    ∀ (e : Nat.Partrec.Code),\n      FixedQuery.Learning.Eventually fun s =>\n        FixedQuery.Learning.guess a e s = true ↔ FixedQuery.Runs.InfDomain e"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.eventually_reject",
+      "statement": "∀ (c : Nat.Partrec.Code),\n  FixedQuery.Learning.Eventually fun s => Nat.Partrec.Code.evaln s c 0 = some 0 ↔ 0 ∈ c.eval 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.family_impossible",
+      "statement": "∀ {α : Type} [Nonempty α] (F : ℕ → FixedQuery.First.System α) (key : Nat.Partrec.Code → ℕ),\n  Computable key →\n    (∀ (z : ℕ), (F z).PerTag) →\n      ∀ (marks : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F (key c))),\n        (∀ (c : Nat.Partrec.Code) (x : α), (F (key c)).valid x → (F (key c)).tag x = true) →\n          ∀ {a : ℕ → ℕ → Nat.Partrec.Code},\n            Computable₂ a → ¬FixedQuery.Learning.Learns (fun z => (F z).answer true) a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.guess_computable",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code},\n  Computable₂ a → Computable₂ (FixedQuery.Learning.guess a)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.impossible",
+      "statement": "∀ {α : Type} (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e))\n  {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code},\n  Computable₂ a → ¬FixedQuery.Learning.Learns (fun c => FixedQuery.Compiler.Line (F c)) a"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.singleton",
+      "statement": "∀ {X : Type} {P : X → ℕ → Prop} {a : X → ℕ → Nat.Partrec.Code},\n  (∀ (x : X),\n      ∃ c,\n        FixedQuery.Compiler.Decides c (P x) ∧ FixedQuery.Learning.Eventually fun s => a x s = c) →\n    FixedQuery.Learning.Learns P a"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.transfer",
+      "statement": "∀ {X : Type} {P : X → ℕ → Prop} {a : X → ℕ → Nat.Partrec.Code},\n  FixedQuery.Learning.Learns P a →\n    ∀ (x : X) (F : Nat.Partrec.Code → ℕ → Prop),\n      (∀ (c : Nat.Partrec.Code),\n          FixedQuery.Compiler.Decides c (P x) → FixedQuery.Learning.Eventually (F c)) →\n        FixedQuery.Learning.Eventually fun s => F (a x s) s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.Approximable.congr",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {P R : X → Prop},\n  FixedQuery.Limit.Approximable P → (∀ (x : X), P x ↔ R x) → FixedQuery.Limit.Approximable R"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.Approximable.precomp",
+      "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] {P : Y → Prop},\n  FixedQuery.Limit.Approximable P →\n    ∀ {f : X → Y}, Computable f → FixedQuery.Limit.Approximable fun x => P (f x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.inf_no_limit",
+      "statement": "¬FixedQuery.Limit.Approximable FixedQuery.Runs.InfDomain"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.matrix_computable",
+      "statement": "Computable₂ FixedQuery.Limit.matrix"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.matrix_iff",
+      "statement": "∀ (x : ℕ),\n  (∀ (i : ℕ), ∃ t, FixedQuery.Limit.matrix (x, i) t = true) ↔\n    ∀ (i : ℕ), ∃ s ≥ i, 0 ∈ (Denumerable.ofNat Nat.Partrec.Code x).eval (Nat.pair x s)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.no_limit",
+      "statement": "¬FixedQuery.Limit.Approximable fun x => ∀ (i : ℕ), ∃ t, FixedQuery.Limit.matrix (x, i) t = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.self_index",
+      "statement": "∀ {a : ℕ → ℕ → Bool},\n  Computable₂ a →\n    ∃ x,\n      ∀ (s : ℕ),\n        (Denumerable.ofNat Nat.Partrec.Code x).eval (Nat.pair x s) = Part.some (a x s).toNat"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.Local",
       "name": "FixedQuery.Local.Branch.sat_anchored",
       "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.Branch B V) (r : ℕ) (a : V)\n  (ha : a ∈ FixedQuery.Local.support d.inside) (i : I) (ρ : V → FixedQuery.Local.Point),\n  (∃ o, (d.anchored r a ha o).sat i ρ) ↔ FixedQuery.Local.ExistsPoint B i fun x => d.sat r i x ρ"
@@ -2420,6 +2603,106 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_exact",
+      "statement": "∀ (c : Nat.Partrec.Code) (n : ℕ),\n  ∃ t, {b ∈ Finset.range n | 0 ∈ c.eval b}.card = FixedQuery.Majority.count (t, c) n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_le",
+      "statement": "∀ (c : Nat.Partrec.Code) (n t : ℕ),\n  FixedQuery.Majority.count (t, c) n ≤ {b ∈ Finset.range n | 0 ∈ c.eval b}.card"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_primrec",
+      "statement": "Primrec₂ FixedQuery.Majority.count"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_succ",
+      "statement": "∀ (p : ℕ × Nat.Partrec.Code) (n : ℕ),\n  FixedQuery.Majority.count p (n + 1) =\n    if Nat.Partrec.Code.evaln p.1 p.2 n = some 0 then FixedQuery.Majority.count p n + 1\n    else FixedQuery.Majority.count p n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.matrix_computable",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {L : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a → Computable₂ L → Computable₂ (FixedQuery.Majority.matrix a L)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.matrix_iff",
+      "statement": "∀ (a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code) (L : Nat.Partrec.Code → ℕ → ℕ)\n  (e : Nat.Partrec.Code) (s : ℕ),\n  (∃ t, FixedQuery.Majority.matrix a L (e, s) t = true) ↔\n    L e s ≤ 2 * {b ∈ Finset.range (L e s) | 0 ∈ (a e s).eval b}.card"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.cofinal_diagonal",
+      "statement": "∀ {M : Nat.Partrec.Code × ℕ → ℕ → Bool},\n  Computable₂ M → ∃ e, FixedQuery.Runs.InfDomain e ↔ ∀ (n : ℕ), ∃ s ≥ n, ∃ k, M (e, s) k = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.family_lower",
+      "statement": "∀ {α : Type} [Nonempty α] (F : ℕ → FixedQuery.First.System α) (key : Nat.Partrec.Code → ℕ),\n  Computable key →\n    (∀ (z : ℕ), (F z).PerTag) →\n      ∀ (marks : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F (key c))),\n        (∀ (c : Nat.Partrec.Code) (x : α), (F (key c)).valid x → (F (key c)).tag x = true) →\n          ∀ {propose : ℕ → ℕ → Nat.Partrec.Code},\n            Computable₂ propose →\n              ∀ {length : ℕ → ℕ → ℕ},\n                Computable₂ length →\n                  ∃ z C,\n                    (∀ (i j : ℕ), i ≤ j → (F z).answer true j → (F z).answer true i) ∧\n                      ∀ (N : ℕ),\n                        ∃ s ≥ N,\n                          length z s ≤\n                            2 *\n                                FixedQuery.Half.errors (FixedQuery.Minimax.rejection (propose z s))\n                                  ((F z).answer true) (length z s) +\n                              C"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.lower",
+      "statement": "∀ {α : Type} (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e))\n  {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {L : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a →\n    Computable₂ L →\n      ∃ e C,\n        ∀ (N : ℕ),\n          ∃ s ≥ N,\n            L e s ≤\n              2 *\n                  FixedQuery.Half.errors (FixedQuery.Minimax.rejection (a e s))\n                    (FixedQuery.Compiler.Line (F e)) (L e s) +\n                C"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.upper",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) (L : ℕ),\n  2 * FixedQuery.Half.errors (fun b => b % 2 = 1) (FixedQuery.Compiler.Line S) L ≤ L + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.PolynomialDrift",
       "name": "FixedQuery.GeneralDrift.polynomial_multiplication_definable",
       "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            (∀ (n : ℕ), ∃ z, ↑z = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n              FixedQuery.Drift.PE (FixedQuery.GeneralDrift.PolynomialRange B P Q) fun d =>\n                d.2 = d.1.1.2 * d.1.2"
@@ -2443,6 +2726,55 @@
       "module": "FixedQuery.PolynomialDrift",
       "name": "FixedQuery.GeneralDrift.polynomial_recovery",
       "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            ∀ {f : ℕ → ℤ},\n              (∀ (n : ℕ), ↑(f n) = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n                Nonempty (FixedQuery.GeneralDrift.Recovery B f)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.Failure.late",
+      "statement": "∀ {P : ℕ → Prop} {codes : ℕ → Nat.Partrec.Code} {width : ℕ → ℕ},\n  FixedQuery.Revision.Failure P codes width →\n    (∀ (n : ℕ), ∃ s, n ≤ width s) →\n      ∀ (N : ℕ), ∃ s ≥ N, ∃ b ≤ width s, ¬(FixedQuery.Revision.refutes (codes s) b ↔ ¬P b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.diagonal",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {w : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a →\n    Computable₂ w →\n      ∃ e, ∀ (b : ℕ), (e.eval b).Dom ↔ ∃ s, b ≤ w e s ∧ FixedQuery.Revision.refutes (a e s) b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.dichotomy",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {w : Nat.Partrec.Code → ℕ → ℕ} {α : Type}\n  (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e)),\n  Computable₂ a →\n    Computable₂ w → ∃ e, FixedQuery.Revision.Failure (FixedQuery.Compiler.Line (F e)) (a e) (w e)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.family_late_errors",
+      "statement": "∀ {α : Type} [Nonempty α] (F : ℕ → FixedQuery.First.System α) (key : Nat.Partrec.Code → ℕ),\n  Computable key →\n    (∀ (z : ℕ), (F z).PerTag) →\n      ∀ (marks : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F (key c))),\n        (∀ (c : Nat.Partrec.Code) (x : α), (F (key c)).valid x → (F (key c)).tag x = true) →\n          ∀ {propose : ℕ → ℕ → Nat.Partrec.Code},\n            Computable₂ propose →\n              ∀ {width : ℕ → ℕ → ℕ},\n                Computable₂ width →\n                  (∀ (z n : ℕ), ∃ s, n ≤ width z s) →\n                    ∃ z,\n                      ∀ (N : ℕ),\n                        ∃ s ≥ N,\n                          ∃ b ≤ width z s,\n                            ¬(FixedQuery.Revision.refutes (propose z s) b ↔ ¬(F z).answer true b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.test_computable",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {w : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a → Computable₂ w → Computable₂ (FixedQuery.Revision.test a w)"
     },
     {
       "axioms": [

@@ -23,6 +23,12 @@ Start with [the statement and syntax](FixedQuery/DriftSyntax.lean), especially `
 | §8 | [First](FixedQuery/First.lean), [Diagonal](FixedQuery/Diagonal.lean), [Family](FixedQuery/Family.lean) prove preservation of the answer, total unique selection with tag ties and absence, quantifier duality, `FixedQuery.First.Trace.winning_large` and `FixedQuery.First.Trace.no_bound`. | The semantic two-record matrix uses canonical optional tuples. Per-tag separation suffices for totality. Timing and growth need an exact trace, its spacing and the indicated simulator behavior. The self-input program, machine cost semantics and its translation to raw formulas remain written. |
 | §9 | [Events](FixedQuery/Events.lean) and [Comparison](FixedQuery/Comparison.lean) prove `FixedQuery.Comparison.multiplication_existsUnique`. A typed conjunction counts 28 comparison occurrences and uniquely determines the output and all 24 auxiliaries. | Arguments are evaluated natural numbers. The syntactic restriction to affine terms is read directly from the definitions. |
 
+## Extension after version 2
+
+The [minimax note](../minimax.md) proves a sharp half-error bound for successive guesses at a solver on the initial-segment subfamily. [Minimax](FixedQuery/Minimax.lean) contains `FixedQuery.Minimax.lower`, `FixedQuery.Minimax.upper` and `FixedQuery.Minimax.family_lower`. [Majority](FixedQuery/Majority.lean) counts rejections by finite simulation, and [Half](FixedQuery/Half.lean) gives exact parity bounds. [Revision](FixedQuery/Revision.lean) gives an independent diagonal for arbitrary changes of solver, [Limit](FixedQuery/Limit.lean) gives a non-limit-computable predicate and [Learning](FixedQuery/Learning.lean) rules out eventual confinement to any finite set of correct codes. The marked representation remains a hypothesis in the lower bounds.
+
+The [separate certXiv software record](https://certxiv.org/lean/lean-e515174352561983dcbcc0aav1) contains only the eight proof modules needed by Theorem 1.3. It archives the code with the journal's automated check unavailable for this Mathlib profile. The [archive](../v2/polynomial-drift-lean.zip) is reproducible with `python3 ../v2/package_drift.py --write`. Without the flag the script checks every included file against the pinned, audited sources.
+
 ## Reproduce
 
 Use the repository's Lean 4.33.1 toolchain and pinned Mathlib. From this directory on a clean checkout run
@@ -33,7 +39,7 @@ lake exe cache get "${roots[@]}"
 python3 -I -S -B check.py
 ```
 
-The check compares dependency revisions to the lock, compiles all 21 modules and their umbrella into a fresh temporary directory, runs [Audit.lean](Audit.lean) over every local declaration, then calls `leanchecker --fresh -v FixedQuery`. The audit rejects local axioms and every dependency outside `propext`, `Classical.choice`, and `Quot.sound`. The replay uses the Lean distribution's kernel. It is not a second implementation. The [registry](theorems.json) records input hashes and 378 public theorem rows after filtering internal and generated declarations. This count includes supporting lemmas. To update the registry after proof changes, inspect the changes and use `check.py --write`.
+The check compares dependency revisions to the lock, compiles all 27 modules and their umbrella into a fresh temporary directory, runs [Audit.lean](Audit.lean) over every local declaration, then calls `leanchecker --fresh -v FixedQuery`. The audit rejects local axioms and every dependency outside `propext`, `Classical.choice`, and `Quot.sound`. The replay uses the Lean distribution's kernel. It is not a second implementation. The [registry](theorems.json) records input hashes and 411 public theorem rows after filtering internal and generated declarations. This count includes supporting lemmas. To update the registry after proof changes, inspect the changes and use `check.py --write`.
 
 The main repository runs this target in [tools/lean-ci.sh](../../../../tools/lean-ci.sh) with its pinned dependency cache and also checks the v2 transcript. Standard Lake builds may be used for interactive development. The temporary proof directory for the audit has no earlier project objects.
 
