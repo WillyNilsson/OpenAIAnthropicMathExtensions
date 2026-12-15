@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T20:02:28Z
+Work in progress · 2026-12-15T20:07:16Z
 
-68 new Lean modules compiled with warnings treated as errors. The axiom audit found 509 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+71 new Lean modules compiled with warnings treated as errors. The axiom audit found 523 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 56. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 58. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -78,6 +78,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0066](Extensions/Astra0066.lean) · Totalizing the finite-domain tail compiler requires infinitude
 - [Astra0067](Extensions/Astra0067.lean) · Affine slack lift for thresholded single-entry systems
 - [Astra0068](Extensions/Astra0068.lean) · Universal affine fibres with exact FIN promise and cofinal thresholds
+- [Astra0069](Extensions/Astra0069.lean) · Total affine finite-fibre compilation requires infinitude
+- [Astra0070](Extensions/Astra0070.lean) · Exact degree of total affine finite-fibre compilation
+- [Astra0071](Extensions/Astra0071.lean) · Finite forcing words and exact negative certificates on rich streams
 
 ## Research leads
 
@@ -104,4 +107,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0069: generalize the rejection obstruction of Astra0066 to threshold predicates containing tailQuery and having a rejected threshold on FIN. Combine with affine_partial_degree for the total compiler lower bound.
+    Astra0072: derive eventual equality of graph reachability and recurrent states, then recurrent labelled edges and block-interior visits for Muller acceptance. Separately make the finite invariant search uniform in coded machines and alphabet estimates.
