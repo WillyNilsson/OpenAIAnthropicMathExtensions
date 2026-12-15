@@ -3880,5 +3880,193 @@
     "module": "Extensions.Astra0054",
     "name": "FixedQuery.Astra.three_short_offset",
     "statement": "∀ {C H X L P n : ℕ},\n  FixedQuery.Astra.ThreeShortMin C H X L P n →\n    n < L + P ∨ ∃ u ≤ H, ∃ v, 0 < v ∧ v ≤ C ∧ ∃ j ≤ P, n = u * X / v + j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0055",
+    "name": "FixedQuery.Astra.three_affine_floor_bound",
+    "statement": "∀ {s r : ℤ} {N : ℕ},\n  (0 < s → 0 < s * ↑N + r) →\n    (s < 0 → s * ↑N + r < 0) →\n      ∀ (z : FixedQuery.Three.Sign), FixedQuery.Astra.threeAffineFloor s r z ≤ N"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0055",
+    "name": "FixedQuery.Astra.three_gap_floor_bound",
+    "statement": "∀ {B m e U : ℕ} {l : List FixedQuery.Astra.ThreeTest},\n  (FixedQuery.Astra.threeLoad l).1 * e ≤ U → FixedQuery.Astra.threeGapFloor B m e l ≤ U + 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0055",
+    "name": "FixedQuery.Astra.three_rise_bound",
+    "statement": "∀ {s r : ℤ} {N : ℕ}, (0 < s → 0 ≤ s * ↑N + r) → FixedQuery.Astra.threeRise s r ≤ N"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0055",
+    "name": "FixedQuery.Astra.three_short_witness",
+    "statement": "∀ {B q K W T : ℕ},\n  2 ≤ B →\n    0 < q →\n      ∀ (l : List FixedQuery.Astra.ThreeTest),\n        (FixedQuery.Astra.threeLoad l).1 < 2 ^ K →\n          T < 2 ^ W →\n            have C := (FixedQuery.Astra.threeLoad l).1;\n            have E := K + q + q * q;\n            have U := C * E;\n            have D := K + K + E + W;\n            have F := D + q * q * (q * q) + U + 1;\n            have L := T + q + U + U * (C * (U + 1)) + C * (F + E);\n            (∃ m d e, T ≤ m ∧ FixedQuery.Astra.threeFits B q l m d e) ↔\n              ∃ n d e,\n                T ≤ n ∧\n                  d ≤ F ∧\n                    e ≤ E ∧\n                      FixedQuery.Astra.ThreeShortMin C U (B ^ d) L (q * q) n ∧\n                        FixedQuery.Astra.threeFits B q l n d e"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0056",
+    "name": "FixedQuery.Astra.three_clip_numerator",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (d u r k : ℕ),\n      u * B ^ min d k + r = u * B ^ d + r ∨ 2 ^ k ≤ u * B ^ min d k + r ∧ 2 ^ k ≤ u * B ^ d + r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0056",
+    "name": "FixedQuery.Astra.three_lift_decode",
+    "statement": "∀ {B d u v r n : ℕ},\n  0 < v → v * n = u * B ^ d + r → ∀ (P : ℕ), FixedQuery.Astra.threeLiftRem B d u v r P / v = n % P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0056",
+    "name": "FixedQuery.Astra.three_lift_integral",
+    "statement": "∀ (B d u v r P : ℕ), v ∣ FixedQuery.Astra.threeLiftRem B d u v r P ↔ ∃ n, v * n = u * B ^ d + r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0056",
+    "name": "FixedQuery.Astra.three_lift_pass",
+    "statement": "∀ {B d u v r P k T : ℕ},\n  2 ≤ B →\n    0 < v →\n      v * T ≤ 2 ^ k →\n        (FixedQuery.Astra.threeLiftPass B d u v r P k T = true ↔ ∃ n, v * n = u * B ^ d + r ∧ T ≤ n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0056",
+    "name": "FixedQuery.Astra.three_lift_phase",
+    "statement": "∀ {B d u v r P k q n : ℕ},\n  2 ≤ B →\n    0 < v →\n      0 < P →\n        v * q ≤ 2 ^ k →\n          v * n = u * B ^ d + r →\n            FixedQuery.Astra.ThreePhase q P n (FixedQuery.Astra.threeLiftRep B d u v r P k q) ∧\n              FixedQuery.Astra.threeLiftRep B d u v r P k q < q * P + P"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0056",
+    "name": "FixedQuery.Astra.three_lift_rem",
+    "statement": "∀ (B d u v r P : ℕ), FixedQuery.Astra.threeLiftRem B d u v r P = (u * B ^ d + r) % (v * P)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0056",
+    "name": "FixedQuery.Astra.three_lift_residue",
+    "statement": "∀ {B q P k d e u v r n : ℕ},\n  2 ≤ B →\n    0 < v →\n      0 < P →\n        FixedQuery.Astra.ThreeReadPeriod B q P →\n          v * q ≤ 2 ^ k →\n            v * n = u * B ^ d + r →\n              ∀ (a b c z : ℤ),\n                FixedQuery.Astra.threeLiftResidue B q P k d e u v r a b c z = true ↔\n                  ↑q ∣ FixedQuery.Three.row B a b c (n + d + e) (n + d) n - z"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_digit_sign",
+    "statement": "∀ {x : ℕ} {a b : ℤ},\n  a ≠ 0 →\n    b.natAbs < x → ∀ (s : FixedQuery.Three.Sign), s.matchesValue (a * ↑x + b) ↔ s.matchesValue a"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_lift_poly",
+    "statement": "∀ {B d e u v r n : ℕ},\n  2 ≤ B →\n    0 < v →\n      v * n = u * B ^ d + r →\n        ∀ (a b c : ℤ) (s : FixedQuery.Three.Sign),\n          s.matchesValue (FixedQuery.Astra.threeLiftPoly B d e u v r a b c) ↔\n            s.matchesValue (FixedQuery.Three.row B a b c (n + d + e) (n + d) n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_lift_sign",
+    "statement": "∀ {B K d e u v r n : ℕ} {a b c : ℤ},\n  2 ≤ B →\n    0 < v →\n      v * n = u * B ^ d + r →\n        b.natAbs < 2 ^ K →\n          c.natAbs < 2 ^ K →\n            ∀ (s : FixedQuery.Three.Sign),\n              s.matchesValue (FixedQuery.Astra.threeLiftSign B K d e u v r a b c) ↔\n                s.matchesValue (FixedQuery.Three.row B a b c (n + d + e) (n + d) n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_period_probe",
+    "statement": "∀ {B q p : ℕ},\n  0 < q →\n    FixedQuery.Astra.threePeriodProbe B q p = true →\n      0 < q * p ∧ q * p ≤ q * q ∧ FixedQuery.Astra.ThreeReadPeriod B q (q * p)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_period_probe_exists",
+    "statement": "∀ (B : ℕ) {q : ℕ}, 0 < q → ∃ p, FixedQuery.Astra.threePeriodProbe B q p = true"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_quadratic_clip",
+    "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (d : ℕ) (a b c : ℤ) (s : FixedQuery.Three.Sign),\n      s.matchesValue (FixedQuery.Astra.threeQuadraticClip B d a b c) ↔\n        s.matchesValue ((a * ↑B ^ d + b) * ↑B ^ d + c)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_quadratic_high",
+    "statement": "∀ {x : ℕ} {a b c : ℤ},\n  b.natAbs + c.natAbs < x →\n    ∀ (s : FixedQuery.Three.Sign),\n      s.matchesValue ((a * ↑x + b) * ↑x + c) ↔\n        s.matchesValue (if a = 0 then if b = 0 then c else b else a)"
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "Extensions.Astra0057",
+    "name": "FixedQuery.Astra.three_trace_width",
+    "statement": "∀ (n : ℕ), n < 2 ^ (FixedQuery.Astra.threePowTrace 2 1 n).2"
   }
 ]

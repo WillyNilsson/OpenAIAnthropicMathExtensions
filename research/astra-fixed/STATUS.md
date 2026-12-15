@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T19:14:53Z
+Work in progress · 2026-12-15T19:20:52Z
 
-54 new Lean modules compiled with warnings treated as errors. The axiom audit found 403 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+57 new Lean modules compiled with warnings treated as errors. The axiom audit found 422 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 38. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 39. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -64,6 +64,9 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0052](Extensions/Astra0052.lean) · Product-free endpoint scan with explicit logarithmic cutoffs
 - [Astra0053](Extensions/Astra0053.lean) · Compact three-column threshold decision with modular exceptional-gap evaluation
 - [Astra0054](Extensions/Astra0054.lean) · Phase-preserving short minimum certificates for every gap pair
+- [Astra0055](Extensions/Astra0055.lean) · Direct bounded-gap certificates for three-column threshold feasibility
+- [Astra0056](Extensions/Astra0056.lean) · Modular decoding and residue verification for compressed three-column minima
+- [Astra0057](Extensions/Astra0057.lean) · Modular period certificates and clipped quadratic sign verification
 
 ## Research leads
 
@@ -88,4 +91,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Astra0055: combine short minima with the two gap windows and pumping flag; derive explicit bounds on exceptional gap floors and modular decoding of rational-power certificates.
+    Resume the full sentence truth-table upper bound in Astra0058: inspect the mixed syntax and guarded substitution API, then construct the finite candidate disjunction and fresh index binders for ordinary existential elimination.
