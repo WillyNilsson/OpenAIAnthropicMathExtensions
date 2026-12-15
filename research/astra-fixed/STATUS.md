@@ -1,10 +1,10 @@
 # Fixed-query proof log
 
-Work in progress · 2026-12-15T19:20:52Z
+Work in progress · 2026-12-15T19:33:35Z
 
-57 new Lean modules compiled with warnings treated as errors. The axiom audit found 422 public theorems and lemmas. Fresh kernel replay has passed through module 51.
+59 new Lean modules compiled with warnings treated as errors. The axiom audit found 456 public theorems and lemmas. Fresh kernel replay has passed through module 51.
 
-Lean attempts with diagnostics sent back for repair or retained locally: 39. The 162 source modules and umbrella build unit are outside these new theorem counts.
+Lean attempts with diagnostics sent back for repair or retained locally: 42. The 162 source modules and umbrella build unit are outside these new theorem counts.
 
 The titles below describe the intended use of each increment. Read the [exported types](theorems.json) for what Lean actually establishes. The full article, algorithmic bounds and priority remain separate questions.
 
@@ -67,6 +67,8 @@ The titles below describe the intended use of each increment. Read the [exported
 - [Astra0055](Extensions/Astra0055.lean) · Direct bounded-gap certificates for three-column threshold feasibility
 - [Astra0056](Extensions/Astra0056.lean) · Modular decoding and residue verification for compressed three-column minima
 - [Astra0057](Extensions/Astra0057.lean) · Modular period certificates and clipped quadratic sign verification
+- [Astra0058](Extensions/Astra0058.lean) · Finite residual disjunction and exact ordinary existential elimination
+- [Astra0059](Extensions/Astra0059.lean) · Computable Tarski translation and nonadaptive upper reduction to infinitude
 
 ## Research leads
 
@@ -84,6 +86,7 @@ These are unreviewed API outputs. Check the original references, versions and as
 - [Mathematical challenge 0059   Affine box compilation  exact promise domains and the cost of totalization](notes/challenge-0059.txt)
 - [Mathematical challenge 0073   Three-column threshold tables without an exponential minimum scan](notes/challenge-0073.txt)
 - [Mathematical challenge 0087   Three-column pumping  binary certificates  and negative recurrence predicates](notes/challenge-0087.txt)
+- [Mathematical challenge 0101   From infinitude to the diagonal jump  and a larger class of one-entry spectra](notes/challenge-0101.txt)
 
 ## Handoff
 
@@ -91,4 +94,4 @@ Start with the most recent checked source. The first module relates the encoded 
 
 The latest proposed step is reproduced as a working suggestion.
 
-    Resume the full sentence truth-table upper bound in Astra0058: inspect the mixed syntax and guarded substitution API, then construct the finite candidate disjunction and fresh index binders for ordinary existential elimination.
+    Astra0060: transport both truth-table directions to a diagonal second jump using complemented many-one reductions and an explicit acceptable-numbering interface.
