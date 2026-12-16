@@ -14,7 +14,10 @@ from port import prepare, replay
 
 REV = '4ecdc9f1dc6bac40a7f61ca41f620b176704e550'
 FINAL = ('Extensions.Masked', 'Extensions.Digits', 'Extensions.Unary', 'Extensions.Logarithms',
-         'Extensions.Exact', 'Extensions.Obstruction')
+         'Extensions.Exact', 'Extensions.Obstruction', 'Extensions.TwoRoots', 'Extensions.SignedRoots',
+         'Extensions.Windows', 'Extensions.Projection', 'Extensions.SearchHeight',
+         'Extensions.WindowBound', 'Extensions.Paths', 'Extensions.Bands',
+         'Extensions.SparseRows', 'Extensions.Synchronized')
 ROOT = FINAL[-1]
 
 
@@ -28,6 +31,7 @@ def generate(work):
     graph = prepare(work)
     for n in FINAL:
         dst = work / path(n)
+        replay.require(n not in graph, f"module name collision: {n}")
         src = HERE / path(n)
         if not dst.exists() or dst.read_bytes() != src.read_bytes():
             dst.write_bytes(src.read_bytes())
@@ -69,7 +73,18 @@ def audit(work, graph, env, record, fresh=False):
                'Extensions.Exact.masked', 'Extensions.Exact.classification',
                'Extensions.Unary.at_most_one', 'Extensions.Digits.pump',
                'Extensions.Obstruction.obstruction', 'Extensions.Obstruction.extremes',
-               'Extensions.Obstruction.Same.minimal', 'Extensions.Obstruction.Same.equation'}
+               'Extensions.Obstruction.Same.minimal', 'Extensions.Obstruction.Same.equation',
+               'Extensions.TwoRoots.classify', 'Extensions.TwoRoots.decidability',
+               'Extensions.TwoRoots.positive_roots', 'Extensions.TwoRoots.repeated_codes',
+               'Extensions.SignedRoots.classify', 'Extensions.SignedRoots.decidability',
+               'Extensions.SignedRoots.small', 'Extensions.SignedRoots.all_split',
+               'Extensions.SignedRoots.active', 'Extensions.Synchronized.signed',
+               'Extensions.TwoRoots.lower', 'Extensions.Windows.least',
+               'Extensions.Windows.Respect.ex', 'Extensions.WindowBound.witness',
+               'Extensions.WindowBound.compiler', 'Extensions.Paths.repeatPoint',
+               'Extensions.Bands.signs', 'Extensions.SparseRows.bands',
+               'Extensions.Synchronized.sum_degree', 'Extensions.Synchronized.degree',
+               'Extensions.Synchronized.fixed'}
     replay.require(central <= {r['name'] for r in focus}, 'missing result')
     data = {
         'matveev_commit': REV,

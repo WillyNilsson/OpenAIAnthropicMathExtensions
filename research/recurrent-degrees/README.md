@@ -5,11 +5,34 @@
 | Question | Lean result | Open work |
 | --- | --- | --- |
 | Do $2^{\mathbb N}$ and $3^{\mathbb N}$ together give exactly one jump? | **Yes.** [Extensions.Exact.two_powers](unified/Extensions/Exact.lean) gives exactly $0'$ for truth and compilation with named predicates or their unlabelled union. Every fixed query has an ordinary decider. | The stronger nonadaptive upper bound remains separate. |
-| Can an unlabelled union of affine geometric progressions be classified? | **Yes for surviving bases in $\{2,3\}$**, even with an eventually periodic mask. [Extensions.Exact.classification](unified/Extensions/Exact.lean) proves decidability with at most one surviving base and exactly $0'$ with both. | The upper bound for several other independent bases and the case of synchronized sums require further work. |
+| What if the powers share an exponent, as in $2^n+3^n$? | [TwoRoots.lower](unified/Extensions/TwoRoots.lean) proves halting hardness. [Synchronized.sum_degree](unified/Extensions/Synchronized.lean) proves the matching upper bound **conditional on `Geometry`**. | [The written proof](Synchronization.md) supplies the simultaneous shifts and separation of sparse sums. Formalizing this input remains open. |
+| Can we classify all second-order equations with integer roots and arbitrary initial values? | [SignedRoots.all_split](unified/Extensions/SignedRoots.lean) proves a complete reduction to the computable case, a weighted power, or a synchronized sum. [SignedRoots.decidability](unified/Extensions/SignedRoots.lean) decides which cases are decidable for signed binary/ternary roots. | [The degree table](Synchronization.md#7-classification-for-a-split-equation-of-order-two) combines this reduction with written arguments for synchronized sums and a separate Lean project for weighted powers. |
+| Can an unlabelled union of affine geometric progressions be classified? | **Yes for surviving bases in $\{2,3\}$**, even with an eventually periodic mask. [Extensions.Exact.classification](unified/Extensions/Exact.lean) proves decidability with at most one surviving base and exactly $0'$ with both. | Other bases and masks outside the periodic setting remain separate questions. |
 | Can the minimal equation alone classify **arbitrary** ranges? | **No.** [Extensions.Obstruction.extremes](unified/Extensions/Obstruction.lean) gives two strictly positive sequences with identical annihilators that differ by at most one at each index. One range is decidable and the other defines true arithmetic. | A general classification must use information beyond the equation. |
 | Can an equation determine the degree of a range? | **Yes for eventually strictly increasing sequences sharing a minimal equation.** There are finite sufficient tests for true arithmetic, reductions from the weighted language and a halting lower bound. The common-divisor upper bound applies even without monotonicity. | These tests do not exhaust the possibilities. A general classification of arbitrary recurrence ranges remains open. |
 
 Throughout, $0'$ denotes the ordinary halting degree and $0''$ its jump. The language on $\mathbb N$ uses addition, order, numerals and the stated unary predicates. A compiler receives a formula and returns ordinary code that decides satisfaction on **all** assignments. Only the compiler may consult an oracle. [The coded semantics](lean/Extensions/Substitution.lean) use the decision project's pairing and variable stack. Truth evaluates at the zero assignment, equivalent to closing free variables with zero. The hard instances in the reductions have assignment-independent truth values.
+
+## Signed recurrences with two integer roots
+
+For $u_{n+2}=(r+s)u_{n+1}-rsu_n$ with $|r|\le |s|$, put $d_t=u_1-tu_0$. [The checked reduction](unified/Extensions/SignedRoots.lean) uses just the initial pair and the roots. No eventual growth or minimality promise is required.
+
+* Unless $|r|\ge 2$, $r+s\ne0$, $d_rd_s\ne0$ and $(s<0\text{ or }d_r>0)$ all hold, the range theory and compiler are computable.
+* Otherwise use $(p,q)=(r,s)$ for positive roots and $(r^2,s^2)$ when a root is negative. The whole range has the strength of $np^n$ when $p=q$, or of $p^n+q^n$ when $p<q$. The Lean translations preserve every assignment. A common positive power in the distinct case can still give a computable theory.
+
+For example, the signed initial vectors $(2,5)$ and $(1,3)$ for $u_{n+2}=5u_{n+1}-6u_n$ give $2^n+3^n$ and $3^n$. The first is provably undecidable, the second provably decidable. [TwoRoots.repeated_codes](unified/Extensions/TwoRoots.lean) connects the repeated case to the existing [two-jump result](../frontier/decision/lean/FixedQuery/SentenceDegree.lean) for the weighted language. The combined checker verifies the reductions and leaves the separate weighted degree proof in its original project.
+
+[The proof for synchronized sums](Synchronization.md) gives a written classification for independent and dependent integer bases. For the one-jump upper bound the Lean argument starts at [Synchronized.Geometry](unified/Extensions/Synchronized.lean). It requires a filter of shifts with elementary return and divisibility properties and a [sparse-row cover](unified/Extensions/SparseRows.lean). The file states these inputs without quantified formulas or computability hypotheses on the colors. [Paths](unified/Extensions/Paths.lean) builds neighborhoods, [Bands](unified/Extensions/Bands.lean) treats signs, [Projection](unified/Extensions/Projection.lean) handles quantified witnesses, and [WindowBound](unified/Extensions/WindowBound.lean) and [SearchHeight](unified/Extensions/SearchHeight.lean) give the coded compiler. **The existence of that filter with the required covers is still a written argument.** This is the main remaining formal step for $2^n+3^n$.
+
+Run [the diagnostic](split_order_two.py) from this directory. The lists contain the two initial values and the two coefficients in increasing shift order. Nonsplit equations are rejected. The result separates the written degree from the checked reduction.
+
+```sh
+echo '{"initial":[2,5],"coefficients":[-6,5]}' | python3 -I -S -B split_order_two.py
+echo '{"initial":[0,2],"coefficients":[-4,-4]}' | python3 -I -S -B split_order_two.py
+python3 -I -S -B check.py
+```
+
+The tests compare 4,459 signed examples with the closed forms, the reduction test, the normalized bases and the surviving parity where relevant. These are finite checks.
 
 ## A verified halting reduction for the two power predicates
 
@@ -277,9 +300,9 @@ git -C ../matveev checkout --detach 4ecdc9f1dc6bac40a7f61ca41f620b176704e550
 python3 -I -S -B research/recurrent-degrees/unified/check.py --matveev ../matveev
 ```
 
-[The combined checker](unified/check.py) pins the external source and package revisions. It builds `Matveev.Consequences`, generates a temporary port, compiles all 117 local modules, audits the extension and the counter simulation, compares the inventory and invokes `leanchecker` on each of the six new modules over its compiled imports. It audits 411 public extension proofs, including those from the port. [The port](unified/port.py) updates imports for moved Mathlib results, the strong induction case label and a simplification step. Lean 4.36 deprecation and style warnings in ported and external sources are permitted. The two builds have overlapping scopes, so their counts must not be added.
+[The combined checker](unified/check.py) pins the external source and package revisions. It builds `Matveev.Consequences`, generates a temporary port, compiles all 127 local modules, audits the extension and the counter simulation, compares the inventory and invokes `leanchecker` on each of the 16 combined modules over its compiled imports. It audits 499 public extension proofs, including those from the port. [The port](unified/port.py) updates imports for moved Mathlib results, the strong induction case label and a simplification step. Lean 4.36 deprecation and style warnings in ported and external sources are permitted. The two builds have overlapping scopes, so their counts must not be added.
 
-Add `--fresh` to the combined command for an additional full kernel replay. This runs `leanchecker --fresh -v Extensions.Obstruction` on the temporary build before removing it. That module imports `Extensions.Exact`, so the replay from an empty Lean environment includes both main results, the Matveev dependency and their imported declarations. It needs additional time and memory.
+Add `--fresh` to the combined command for an additional full kernel replay. This runs `leanchecker --fresh -v Extensions.Synchronized` on the temporary build before removing it. The root transitively imports the two-power theorem, the obstruction, the signed reduction, the conditional synchronization argument and the Matveev dependency. It needs additional time and memory.
 
 ### Original project on Lean 4.33.1
 

@@ -198,7 +198,73 @@ def obstruction_tests():
     assert len(cases) == 30
 
 
+def split_tests():
+    from fractions import Fraction
+    from itertools import combinations_with_replacement
+    from split_order_two import classify as solve, dependent
+
+    for r, s in product(range(2, 41), repeat=2):
+        # If both are powers of the same integer, exponents <= 5 suffice here.
+        assert dependent(r, s) == bool({r**k for k in range(1, 6)} &
+                                        {s**k for k in range(1, 6)})
+    for initial, c in [([1], [1, 2]), ([0, 0], [1, 1]), ([1, 1], [-1, 0]),
+                       ([0, True], [-6, 5]), ([2, 3], [0, 2.0])]:
+        try:
+            solve(initial, c)
+        except ValueError:
+            continue
+        raise AssertionError("invalid or nonsplit recurrence accepted")
+    for x, y, d in [(2, 5, "0'"), (1, 3, "computable"), (0, -1, "computable"),
+                    (-1, 0, "0'"), (1, 2, "computable")]:
+        assert solve([x, y], [-6, 5])["written_degree"] == d
+    assert solve([2, 7], [-12, 7])["mixed"]  # 3 and 4
+    assert "hardness" in solve([2, 17], [-72, 17])["lean"]  # 8 and 9
+    assert solve([2, 18], [-72, 18])["written_degree"] == "0'"  # 6 and 12
+    assert solve([2, 20], [-64, 20])["written_degree"] == "computable"  # 4 and 16
+    assert solve([0, -2], [-4, -4])["surviving_parity"] == 0
+    assert solve([0, 2], [-4, -4])["surviving_parity"] == 1
+    assert solve([0, -2], [-4, 4])["written_degree"] == "computable"
+    assert solve([0, 2], [-4, 4])["written_degree"] == "0''"
+    assert solve([-1, 2], [-6, 5])["written_degree"] == "0'"
+    count = 0
+    for r, s in combinations_with_replacement(range(-6, 7), 2):
+        co = [-r*s, r+s]
+        for x, y in product(range(-3, 4), repeat=2):
+            out = solve([x, y], co)
+            a, b = out["roots"]
+            assert sorted((a, b)) == [r, s]
+            # Compare the direct Lean predicate with the independent
+            # closed-form branches used for the written degree.
+            has_reference = (out["case"] in {"independent", "dependent"} or
+                             out["written_degree"] == "0''")
+            assert out["reduction_test"] == has_reference
+            if has_reference:
+                ref = [a, b] if min(a, b) > 0 else [a*a, b*b]
+                assert out["reference_bases"] == ref
+                if a != b:
+                    assert dependent(*ref) == (out["case"] == "dependent")
+            seq = terms([x, y], co, 20)
+            if "amplitudes" in out:
+                m, k = map(Fraction, out["amplitudes"])
+                assert all(t == m*a**i + k*b**i for i, t in enumerate(seq))
+                if "mixed" in out:
+                    assert out["mixed"] == (k > 0 and m != 0)
+                    if out["mixed"]:
+                        for i, (t, u) in enumerate(zip(seq, seq[1:])):
+                            assert (b*t-u) / (m*(b-a)) + (u-a*t) / (k*(b-a)) == a**i+b**i
+            if "affine_weight" in out:
+                m, k = map(Fraction, out["affine_weight"])
+                assert all(t == (m+k*i)*a**i for i, t in enumerate(seq))
+            if out.get("surviving_parity") is not None:
+                # Take a late sample to get past cancellations at close rates.
+                sample = terms([x, y], co, 202)
+                assert [i % 2 for i in [200, 201] if sample[i] >= 0] == [out["surviving_parity"]]
+            count += 1
+    assert count == 4459
+
+
 def run():
+    split_tests()
     obstruction_tests()
     periodic_tests()
     ray_tests()
@@ -236,7 +302,7 @@ def run():
         assert check(v[:8], a) == a
         assert terms(v[:8], a, 100) == v
         assert not analyze(v[:8], a)["unbounded_common_tail_divisors"]
-    print(f"PASS: {count} small presentations, boundary cases, pooled powers, 7 masks, 18 indexed families, 6 ray unions, 508 periodic masks, 30 obstruction pairs, word and factor tests")
+    print(f"PASS: {count} small presentations, boundary cases, pooled powers, 7 masks, 18 indexed families, 6 ray unions, 508 periodic masks, 30 obstruction pairs, 4459 split equations, word and factor tests")
 
 
 if __name__ == "__main__":
