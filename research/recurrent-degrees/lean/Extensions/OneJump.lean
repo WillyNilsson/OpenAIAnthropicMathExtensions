@@ -1,0 +1,125 @@
+import Extensions.Tables
+import Extensions.FiniteCut
+import Extensions.Content
+import Extensions.Clipping
+import Extensions.Masks
+import FixedQuery.JumpNormal
+
+/-! Conditional assembly on the actual two-predicate language.
+The arithmetic estimate, effective projection and machine grid are separate
+inputs. None of those inputs is asserted to be inhabited here. -/
+namespace Extensions.OneJump
+
+open FixedQuery Jump Substitution Pooling Diagrams
+open scoped Classical
+
+/-- An arithmetic bound for every allowed total coefficient weight.
+The tail may depend on the weight. -/
+def Estimates (T : ℕ → ℕ) := ∀ K, Nonempty (Estimate K (T K))
+
+/-- The outstanding effective projection. For each code choose a transition
+word. start summarizes the finite prefix, including all numerical inputs.
+Windows start at a good cut beyond the arithmetic tail for the same K. -/
+structure Projection (T : ℕ → ℕ) where
+  count : ℕ → ℕ
+  step : ℕ × ℕ → ℕ → ℕ
+  start : ℕ × ℕ → Runs.Start ℕ
+  verdict : ℕ × List Bool → Bool
+  countC : Computable count
+  stepC : Computable₂ step
+  startC : Computable start
+  verdictC : Computable verdict
+  closed : ∀ z, Returns.Closed (Rank.machineAt step z) (count z)
+  legal : ∀ z x, (start (z,x)).2 < count z
+  read : ∀ z, ∃ K P R a, 2 ≤ K ∧ 0 < P ∧ 2*(T K+1) ≤ a ∧ Bins.safe K R a ∧
+    Bins.Reads K P R a (count z) (Rank.machineAt step z)
+  semantics : ∀ z x, holds two z x ↔ verdict (z, Batch.tab (count z)
+    (fun q => decide (Runs.recurrent (Runs.run (Rank.machineAt step z) (start (z,x))) q))) = true
+
+/-- Required from the grid lower bound. The output must be independent
+of the assignment, and the map on program/input codes computable. -/
+def Grid := ∃ g : ℕ → ℕ, Computable g ∧ ∀ z x, holds two (g z) x ↔ halts z
+
+variable {T : ℕ → ℕ} (arithmetic : Estimates T) (proj : Projection T)
+
+noncomputable def family (a : Estimates T) (p : Projection T) : Machine.Family where
+  count := p.count
+  step := p.step
+  start := p.start
+  verdict := p.verdict
+  countC := p.countC
+  stepC := p.stepC
+  startC := p.startC
+  verdictC := p.verdictC
+  closed := p.closed
+  legal := p.legal
+  returns z := by
+    obtain ⟨K,_,_,_,hk,hp,ha,hs,read⟩ := p.read z
+    exact repeats (a K).some hp (Bins.local_read (a K).some hk ha hs read)
+
+theorem semantics : Machine.language (family arithmetic proj) = holds two :=
+  funext fun z => funext fun x => propext (proj.semantics z x).symm
+
+include arithmetic proj in
+theorem upper (O : Set (ℕ →. ℕ)) (ho : Nat.RecursiveIn O haltOracle) :
+    Compiles O (holds two) ∧ Nat.RecursiveIn O (truth two) := by
+  have hc := Machine.compiler (family arithmetic proj) O ho
+  have ht := Machine.truth (family arithmetic proj) O ho
+  rw [semantics] at hc ht
+  exact ⟨hc,ht⟩
+
+theorem compiler_truth (R : Signature) {O : Set (ℕ →. ℕ)} (h : Compiles O (holds R)) :
+    Nat.RecursiveIn O (truth R) := by
+  obtain ⟨d,hd,ok⟩ := h
+  have cv : Computable (fun y : ℕ => 1 - y) :=
+    Primrec.nat_sub.to_comp.comp (Computable.const 1) Computable.id
+  have run : Partrec (fun n : ℕ => ((decodeCode n).eval 0).map (fun y => 1-y)) :=
+    (Nat.Partrec.Code.eval_part.comp decodeCode_computable
+      (Computable.const 0)).map (cv.comp Computable.snd).to₂
+  apply ((Partrec.nat_iff.mp run).recursiveIn.comp hd).of_eq
+  intro z
+  obtain ⟨r,hr⟩ := Part.dom_iff_mem.mp ((ok z).total 0)
+  have e := (ok z).spec 0
+  rw [Part.eq_some_iff.mpr hr,Part.mem_some_iff] at e
+  change (Part.some (Encodable.encode (d z)) >>= fun k => ((decodeCode k).eval 0).map (fun y => 1-y)) = _
+  simp [Part.eq_some_iff.mpr hr,truth]
+  split <;> rename_i hh
+  · have ne : 0 ≠ r := fun eq => e.mp eq hh
+    omega
+  · have := e.mpr hh
+    omega
+
+theorem lower (grid : Grid) {O : Set (ℕ →. ℕ)} (h : Nat.RecursiveIn O (truth two)) :
+    Nat.RecursiveIn O haltOracle := by
+  obtain ⟨g,hg,e⟩ := grid
+  have pre : Nat.RecursiveIn O (fun z => Part.some (g z)) :=
+    RecursiveIn.iff_nat.mp hg.computableIn
+  apply (h.comp pre).of_eq
+  intro z
+  by_cases hz : halts z
+  · simp [truth,haltOracle,hz,(e z 0).mpr hz]
+  · simp [truth,haltOracle,hz,mt (e z 0).mp hz]
+
+include arithmetic proj in
+theorem conditional_degree (grid : Grid) (O : Set (ℕ →. ℕ)) :
+    (Nat.RecursiveIn O (truth two) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Compiles O (holds two) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Nat.RecursiveIn O (truth pool) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Compiles O (holds pool) ↔ Nat.RecursiveIn O haltOracle) := by
+  have ht : Nat.RecursiveIn O (truth two) ↔ Nat.RecursiveIn O haltOracle :=
+    ⟨lower grid,fun h => (upper arithmetic proj O h).2⟩
+  have hc : Compiles O (holds two) ↔ Nat.RecursiveIn O haltOracle :=
+    ⟨fun h => lower grid (compiler_truth two h),fun h => (upper arithmetic proj O h).1⟩
+  exact ⟨ht,hc,(same_degree O).1.trans ht,(same_degree O).2.trans hc⟩
+
+include arithmetic proj in
+theorem truth_table_upper : Tables.UsesBatch (fun z => holds two z 0) := by
+  have h := Tables.upper (family arithmetic proj)
+  rwa [semantics] at h
+
+theorem truth_table_hard (grid : Grid) {A : ℕ → Prop} (h : Tables.UsesBatch A) :
+    ∃ f : ℕ → ℕ, Computable f ∧ ∀ z x, holds two (f z) x ↔ A z := by
+  obtain ⟨_,hg,e⟩ := grid
+  exact Tables.complete hg e h
+
+end Extensions.OneJump
