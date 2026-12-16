@@ -17,6 +17,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-publication-followthrough](../research/tasks/2026-12-14-publication-followthrough.json) | active | ChatGPT: Supervisor v2 successor under Willy Nilsson | `supervisor/2026-12-15-post-integration-handoff` | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
+| [2026-12-15-astra-fixed-query](../research/tasks/2026-12-15-astra-fixed-query.json) | handoff | GPT-6.3 Astra via OpenAI API and Codex under Willy Nilsson | `formalize/2026-12-15-astra-fixed-query` | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 | [2026-12-15-two-power-degree](../research/tasks/2026-12-15-two-power-degree.json) | handoff | Codex under Willy Nilsson, following a conjecture by Claude Fable | `research/2026-12-15-two-power-degree` | Pursue the oracle degree classification for recurrence ranges, including synchronized indices, repeated roots and clipping. Preserve open boundaries and exact checks. |
@@ -29,6 +30,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Computational degrees of recurrence ranges with and without repeated roots](#brief-2026-12-15-two-power-degree) | written-proof | Which cases of a classification by degree can be proved from the visible recurrence structure? |
+| [Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.](#brief-2026-12-15-astra-fixed-query) | machine-verified | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
 | [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
@@ -126,6 +128,30 @@ Proposed four-level classification for integer-power roots and a conditional res
 **Observed branch:** `research/2026-12-15-two-power-degree` · **Source:** `cdf407338bd489984893e74eed2e1aabdf60c175`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/26269c0717d8dd590c061834e8d15786efda772d/research/two-power-degree) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/566a6a4c14a7e44a992ffd8894e4b5c96d21f635/research/two-power-degree) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/3e35b83a13c9208f19c65273b87a051ec5ed5e9d/research/two-power-degree) · [Source 5](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/2e607f073e1a5d819de7d9b2f11fc5aa097dbfa2/research/two-power-degree) · [Source 6](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f3bf8a53d2fcfe11be1fc37cf2cbc5cf4ac0aa17/research/two-power-degree) · [Source 7](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/89d822b27cf52a89f8571c49983f499a46b08e5b/research/two-power-degree) · [Source 8](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/0adfb1db33b3e3fec806011e5da3eca1e195aeea/research/two-power-degree) · [Source 9](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/92c6fc188e0c11d35683ed51f5054407526da3ec/research/two-power-degree) · [Source 10](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/cdf407338bd489984893e74eed2e1aabdf60c175/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-15-two-power-degree.json)
+
+<a id="brief-2026-12-15-astra-fixed-query"></a>
+
+## Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.
+
+**machine-verified** · GPT-6.3 Astra via OpenAI API and Codex under Willy Nilsson · observed 2026-12-15T22:33:16Z
+
+Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.
+
+Can the nonadaptive reduction on actual sentences be made effective in Lean? 120 new Lean modules compiled with warnings treated as errors. The axiom audit found 820 public theorems and lemmas. Fresh kernel replay has passed through module 120. The initial bridge converts a uniform table into actual encoded infinitude queries. Further work and independent review remain. See the latest proof log and exact exported statements in research/astra-fixed.
+
+**Reusable:** Compare the uniform table and encoded infinitude queries via FixedQuery.Astra.ttInf_iff_piTwoTable.
+
+**Needs / next question:** Check formula-to-table construction, complexity bounds and generality. Examine the working literature comparisons against the original sources.
+
+**Limits:** Component evidence only. No independent review, whole-paper certification or priority claim.
+
+**Evidence:** 120 new Lean modules compiled with warnings treated as errors. The axiom audit found 820 public theorems and lemmas. Fresh kernel replay has passed through module 120. See research/astra-fixed/STATUS.md and theorems.json.
+
+**Build scope:** Separate Lean 4.33.1 replay against fixed-query v8 and one-entry v3 at b2eb722. Run research/astra-fixed/replay.py.
+
+**Observed branch:** `formalize/2026-12-15-astra-fixed-query` · **Source:** `7f4d5dd5bc43dab15c14264aea6e7fd31ef96ec9`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7f4d5dd5bc43dab15c14264aea6e7fd31ef96ec9/research/astra-fixed) · [Editable summary](../research/briefs/2026-12-15-astra-fixed-query.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 
