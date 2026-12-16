@@ -1,11 +1,19 @@
 {
   "sources": {
+    "Extensions.Amplify": "f0c9087bc316fc136b97398268c8f3aa78538d794283979aebc32666c97243da",
+    "Extensions.Bridge": "bdbddd780fff802bb44a65c496d51009768301514266c8735ba31e2d0bdf40b3",
+    "Extensions.Certificate": "05b5f1c3d47916ef9f28d0a579e4e537388a0a3d329d16cca6b510b9654056ac",
     "Extensions.Guard": "6d569b8eca56a8f4c9dcef9c7051b9554abaf63ad63a79a22968975c4ccda0ca",
     "Extensions.Incidence": "d54538c13af971651f7cc21e8b292eb95267e25bfbb17a5f504f0f01fc92293a",
+    "Extensions.Lattice": "9e72004aa99738b60213f4ab8559919eb04224290e17818d1db15142993b8f79",
     "Extensions.Log": "0947994ec6217c82a1f517c46c21091fffd4645de8f644b179e6446dab9d2034",
     "Extensions.Middle": "252dbe5944f6ae16aa32b440320b843fa9403066da992b5afb9ba1c854aa8cc3",
     "Extensions.Period": "ca86c6df986536428fae3ade45ae2cd3411b77b9bc589d3257bcc6c94e2d30d0",
+    "Extensions.Quadratic": "5e7205a8f0b471268354b22c6b2e16ae5333364a1c1054f32e95fcdaa60ba01c",
+    "Extensions.Representatives": "c6a04fc511f52ad5950a2f79ce9875ea070045256364e22772c8a361188344fe",
     "Extensions.Separated": "f90bff7c9174c599b8dca9b555d950f7b32c5214a33ee7b411d2079f9a2e898f",
+    "Extensions.Shadow": "6ef333cd9efcba4234e46c600a3fac547b57b8388586fc9c2ebe2efcb2bfdec8",
+    "Extensions.Sparse": "341fbcb45f480abf5e9d0f6b6207af9e66e791f0833d0be7398610f11fcf22d7",
     "Extensions.TraceCode": "691762595515b83d70676713b0a5b9437dda05807cec47380c9a0f10d759faf9",
     "Extensions.TraceFive": "7ac8126edd8df426898148ede257dc88e2692fa812792e828c6ee366707b7f70",
     "Extensions.TraceUpper": "ab89a9de734abdbedf1bd1dc3f8a34caf83b0f2b092b02be8a44a1941bc744eb",
@@ -55,6 +63,176 @@
     "FixedQuery.Wiring": "bf01a58e888067ca16ee3fe8243e54a81d13c1b448970031421db75783f491f2"
   },
   "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Amplify",
+      "name": "Extensions.Amplify.D_eval",
+      "statement": "∀ (q n : ℕ),\n  (Polynomial.aeval Extensions.Quadratic.A) (Extensions.Lattice.gap q ^ n) =\n    Extensions.Amplify.D q ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Amplify",
+      "name": "Extensions.Amplify.D_inj",
+      "statement": "∀ (q : ℕ), 0 < q → Function.Injective ⇑(Extensions.Amplify.D q)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Amplify",
+      "name": "Extensions.Amplify.D_stable",
+      "statement": "∀ (q : ℕ), ∀ v ∈ Extensions.Quadratic.grid, (Extensions.Amplify.D q) v ∈ Extensions.Quadratic.grid"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Amplify",
+      "name": "Extensions.Amplify.D_stable_pow",
+      "statement": "∀ (q n : ℕ),\n  ∀ v ∈ Extensions.Quadratic.grid, (Extensions.Amplify.D q ^ n) v ∈ Extensions.Quadratic.grid"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Amplify",
+      "name": "Extensions.Amplify.amplify",
+      "statement": "∀ (q : ℕ),\n  2 ≤ q →\n    ∀ M ∈ Extensions.Quadratic.grid,\n      Extensions.Amplify.distinct q M →\n        ∃ f g,\n          f ≠ g ∧\n            ∃ z,\n              Extensions.Quadratic.Lift q\n                  (Extensions.Amplify.word q M 22 f - Extensions.Amplify.word q M 22 g) z ∧\n                ‖z‖ * ↑q ^ 11 < 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Amplify",
+      "name": "Extensions.Amplify.unique_word",
+      "statement": "∀ {q : ℕ},\n  0 < q →\n    ∀ M ∈ Extensions.Quadratic.grid,\n      Extensions.Amplify.distinct q M →\n        ∀ (n : ℕ) (f g : Fin n → Fin q),\n          ∀ v ∈ Extensions.Quadratic.grid,\n            Extensions.Amplify.word q M n f - Extensions.Amplify.word q M n g =\n                (Extensions.Amplify.D q ^ n) v →\n              f = g"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Amplify",
+      "name": "Extensions.Amplify.word_integral",
+      "statement": "∀ {q : ℕ},\n  ∀ M ∈ Extensions.Quadratic.grid,\n    ∀ (n : ℕ) (f : Fin n → Fin q), Extensions.Amplify.word q M n f ∈ Extensions.Quadratic.grid"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bridge",
+      "name": "Extensions.Bridge.certificate_iff",
+      "statement": "∀ (τ : ℕ → ℝ) (x b Q : ℕ) (S : Finset ℕ),\n  1000 ≤ Q →\n    Q ≤ 100 * S.card →\n      (∀ q ∈ S, q ≤ Q) →\n        (∀ q ∈ S, Extensions.Bridge.Return τ x q) → (Extensions.Bridge.Accept τ x b ↔ x ^ 2 = b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bridge",
+      "name": "Extensions.Bridge.one_reading",
+      "statement": "∀ {τ : ℕ → ℝ} {p q t : ℕ}, Extensions.Bridge.Reading τ p q t → p ^ 2 = q * t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bridge",
+      "name": "Extensions.Bridge.read_return",
+      "statement": "∀ {τ : ℕ → ℝ} {x q : ℕ},\n  Extensions.Bridge.Return τ x q → Extensions.Bridge.Reading τ (q * x) q (q * x ^ 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bridge",
+      "name": "Extensions.Bridge.select_block",
+      "statement": "∀ (Q : ℕ) (S : Finset ℕ),\n  1000 ≤ Q →\n    Q ≤ 100 * S.card →\n      (∀ q ∈ S, q ≤ Q) →\n        ∃ y i j k,\n          i < 1000 ∧ j < 1000 ∧ k < 1000 ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ y + i ∈ S ∧ y + j ∈ S ∧ y + k ∈ S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bridge",
+      "name": "Extensions.Bridge.sound",
+      "statement": "∀ {τ : ℕ → ℝ} {x b : ℕ}, Extensions.Bridge.Accept τ x b → x ^ 2 = b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Certificate",
+      "name": "Extensions.Certificate.complete",
+      "statement": "∀ (q x : ℕ),\n  Extensions.Certificate.Big q →\n    x ^ 2 ≤ q →\n      ∀ (M : Extensions.Quadratic.Plane),\n        Extensions.Certificate.Seed q M → Extensions.Certificate.Gate (q * x) q (q * x ^ 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Certificate",
+      "name": "Extensions.Certificate.orbit",
+      "statement": "∀ {R : Type} [inst : CommRing R] (q : ℕ) (u : R),\n  u ^ 2 + 5 = 5 * u →\n    u ^ q = 1 →\n      (∀ (i j : Fin q), i ≠ j → IsUnit (u ^ ↑i - u ^ ↑j)) →\n        ∀ M ∈ Extensions.Quadratic.grid,\n          Extensions.Certificate.reduce u M ≠ 0 → Extensions.Amplify.distinct q M"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Certificate",
+      "name": "Extensions.Certificate.produce",
+      "statement": "∀ (q x : ℕ),\n  Extensions.Certificate.Big q →\n    ∀ (M : Extensions.Quadratic.Plane),\n      Extensions.Certificate.Seed q M →\n        ∃ f g,\n          f ≠ g ∧\n            have m := Extensions.Amplify.word q M 22 f - Extensions.Amplify.word q M 22 g;\n            ∃ z,\n              m ∈ Extensions.Quadratic.grid ∧\n                Extensions.Quadratic.Lift q m z ∧\n                  ‖z‖ * ↑q ^ 11 < 2 ∧\n                    Extensions.Lattice.tests Extensions.Quadratic.A Extensions.Quadratic.grid m\n                      Extensions.Quadratic.coeff 22 (q * x) q (q * x ^ 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Certificate",
+      "name": "Extensions.Certificate.sound",
+      "statement": "∀ {p q t : ℕ}, Extensions.Certificate.Gate p q t → p ^ 2 = q * t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Certificate",
+      "name": "Extensions.Certificate.square_iff",
+      "statement": "∀ (x b i j k y₀ : ℕ),\n  i ≠ j →\n    i ≠ k →\n      j ≠ k →\n        (∀ (r : ℕ),\n            r = i ∨ r = j ∨ r = k →\n              Extensions.Certificate.Big (y₀ + r) ∧\n                x ^ 2 ≤ y₀ + r ∧ ∃ M, Extensions.Certificate.Seed (y₀ + r) M) →\n          (Extensions.Certificate.triple x b i j k ↔ x ^ 2 = b)"
+    },
     {
       "axioms": [],
       "module": "Extensions.Guard",
@@ -110,6 +288,56 @@
       "module": "Extensions.Incidence",
       "name": "Extensions.Incidence.two_scale",
       "statement": "∀ {I H A : Type} [inst : Fintype I] [inst_1 : Fintype H] [inst_2 : Fintype A]\n  [inst_3 : DecidableEq A] [Nonempty H] (pair : I → H → A × A) (good : I → H → ℕ) (D : ℕ),\n  (∀ (i : I), Fintype.card H ≤ 2 * ∑ h, good i h) →\n    (∀ (h : H) (a : A × A), (∑ i, if pair i h = a then good i h else 0) ≤ D) →\n      Fintype.card I ≤ 2 * (Fintype.card A ^ 2 * D)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Lattice",
+      "name": "Extensions.Lattice.cleared",
+      "statement": "∀ {V : Type} [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] (A : Module.End ℝ V)\n  (L : AddSubgroup V),\n  (∀ v ∈ L, A v ∈ L) →\n    ∀ M ∈ L,\n      ∀ (a : ℕ → ℤ) (c : ℤ) (e p q t : ℕ),\n        Extensions.Lattice.coeffOK a e c →\n          Function.Injective ⇑((Polynomial.aeval A) (Extensions.Lattice.gap q)) →\n            Extensions.Lattice.tests A L M a e p q t →\n              ∃ v ∈ L,\n                ((↑p ^ 2 - ↑q * ↑t) * c ^ (2 * e)) • M =\n                  ((Polynomial.aeval A) (Extensions.Lattice.gap q ^ e)) v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Lattice",
+      "name": "Extensions.Lattice.map_value",
+      "statement": "∀ {R : Type} [inst : CommRing R] (f : Polynomial ℤ →+* R) (L P : Polynomial ℤ),\n  f (Extensions.Period.value L P) = Extensions.Period.value L (f P)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Lattice",
+      "name": "Extensions.Lattice.quotient_test",
+      "statement": "∀ (I : Ideal (Polynomial ℤ)) (a : ℕ → ℤ) (c : ℤ) (e p q t : ℕ),\n  Extensions.Lattice.coeffOK a e c →\n    Extensions.Lattice.gap p ^ (e + 2) ∈ I →\n      Extensions.Lattice.gap q ^ (e + 2) ∈ I →\n        Extensions.Lattice.gap t ^ (e + 2) ∈ I →\n          Extensions.Lattice.defect a e p q t ∈ I →\n            Extensions.Lattice.gap q ^ 2 * ↑((↑p ^ 2 - ↑q * ↑t) * c ^ (2 * e)) ∈ I"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Lattice",
+      "name": "Extensions.Lattice.stable",
+      "statement": "∀ {V : Type} [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] (A : Module.End ℝ V)\n  (L : AddSubgroup V),\n  (∀ v ∈ L, A v ∈ L) → ∀ (P : Polynomial ℤ), ∀ v ∈ L, ((Polynomial.aeval A) P) v ∈ L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Lattice",
+      "name": "Extensions.Lattice.tests_of_square",
+      "statement": "∀ {V : Type} [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] (A : Module.End ℝ V)\n  (L : AddSubgroup V),\n  (∀ v ∈ L, A v ∈ L) →\n    ∀ M ∈ L,\n      ∀ (a : ℕ → ℤ) (c : ℤ) (e q x : ℕ),\n        Extensions.Lattice.coeffOK a e c → Extensions.Lattice.tests A L M a e (q * x) q (q * x ^ 2)"
     },
     {
       "axioms": [
@@ -257,6 +485,144 @@
     },
     {
       "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Quadratic",
+      "name": "Extensions.Quadratic.coefficients",
+      "statement": "Extensions.Lattice.coeffOK Extensions.Quadratic.coeff 22 Extensions.Quadratic.scale"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Quadratic",
+      "name": "Extensions.Quadratic.discrete",
+      "statement": "∀ v ∈ Extensions.Quadratic.grid, ‖v‖ < 1 → v = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Quadratic",
+      "name": "Extensions.Quadratic.genuine",
+      "statement": "∀ M ∈ Extensions.Quadratic.grid,\n  ∀ (q x : ℕ),\n    Extensions.Lattice.tests Extensions.Quadratic.A Extensions.Quadratic.grid M\n      Extensions.Quadratic.coeff 22 (q * x) q (q * x ^ 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Quadratic",
+      "name": "Extensions.Quadratic.integral",
+      "statement": "∀ v ∈ Extensions.Quadratic.grid, Extensions.Quadratic.A v ∈ Extensions.Quadratic.grid"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Quadratic",
+      "name": "Extensions.Quadratic.lifted_multiple",
+      "statement": "∀ (q : ℕ),\n  0 < q →\n    ∀ (M z : Extensions.Quadratic.Plane),\n      Extensions.Quadratic.Lift q M z →\n        ∀ (r : ℤ),\n          (∃ v ∈ Extensions.Quadratic.grid,\n              r • M =\n                ((Polynomial.aeval Extensions.Quadratic.A) (Extensions.Lattice.gap q ^ 22)) v) →\n            r • z ∈ Extensions.Quadratic.grid"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Quadratic",
+      "name": "Extensions.Quadratic.nonsingular",
+      "statement": "∀ (q : ℕ),\n  0 < q → Function.Injective ⇑((Polynomial.aeval Extensions.Quadratic.A) (Extensions.Lattice.gap q))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Quadratic",
+      "name": "Extensions.Quadratic.one_modulus",
+      "statement": "∀ (M z : Extensions.Quadratic.Plane) (p q t : ℕ),\n  M ∈ Extensions.Quadratic.grid →\n    0 < q →\n      p ≤ 16 * q ^ 2 →\n        t ≤ 16 * q ^ 2 →\n          544 * ↑Extensions.Quadratic.scale ^ 44 < ↑q ^ 4 →\n            Extensions.Quadratic.Lift q M z →\n              Extensions.Lattice.tests Extensions.Quadratic.A Extensions.Quadratic.grid M\n                  Extensions.Quadratic.coeff 22 p q t →\n                p ^ 2 = q * t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Representatives.include_initial",
+      "statement": "∀ {R S : Type} [inst : CommRing R] [inst_1 : Fintype S] {W : Extensions.Representatives.Window R S}\n  {u n d : R},\n  Extensions.Representatives.initial W u n d → Extensions.Representatives.shifted W u n d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Representatives.independent",
+      "statement": "∀ {R S : Type} [inst : CommRing R] [inst_1 : Fintype S] {W : Extensions.Representatives.Window R S}\n  {u n d n' d' : R},\n  Extensions.Representatives.shifted W u n d →\n    Extensions.Representatives.shifted W u n' d' → n * d' = n' * d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Representatives.propagate",
+      "statement": "∀ {R S : Type} [inst : CommRing R] [inst_1 : Fintype S] {W : Extensions.Representatives.Window R S}\n  {u v b c n d : R},\n  Extensions.Representatives.initial W u n d →\n    Extensions.Representatives.Move W u v b c →\n      Extensions.Representatives.shifted W v (b * n + c * d) d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Representatives.repeated",
+      "statement": "∀ {R S : Type} [inst : CommRing R] [inst_1 : Fintype S] {W : Extensions.Representatives.Window R S}\n  {u v b c b' c' : R},\n  Extensions.Representatives.Move W u v b c →\n    Extensions.Representatives.Move W u v b' c' →\n      (∀ (s : S), (W.emb s) b ≠ (W.emb s) b') →\n        Extensions.Representatives.initial W u (c' - c) (b - b') ∧\n          Extensions.Representatives.initial W v (b * (c' - c) + c * (b - b')) (b - b')"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Representatives.rich",
+      "statement": "∀ {R S : Type} [inst : CommRing R] [inst_1 : Fintype S] {W : Extensions.Representatives.Window R S}\n  {u v b c n d n' d' w a f : R},\n  Extensions.Representatives.initial W u n d →\n    Extensions.Representatives.initial W w n' d' →\n      Extensions.Representatives.Move W u v b c →\n        Extensions.Representatives.Move W u w (a * b) (a * c + f) →\n          ∀ (s : S) (gj gi gk : ℂ),\n            (W.emb s) c = (W.emb s) b * gj - gi →\n              (W.emb s) f = (W.emb s) a * gi - gk →\n                ∀ (δ F : ℝ),\n                  0 ≤ δ →\n                    ‖(W.emb s) b‖ ≤ δ ∧ ‖(W.emb s) n / (W.emb s) d + gj‖ ≤ F ∨\n                        1 ≤ δ * ‖(W.emb s) a‖ ∧ ‖(W.emb s) n' / (W.emb s) d' + gk‖ ≤ F →\n                      ‖(W.emb s) (b * n + c * d) / (W.emb s) d + gi‖ ≤ δ * F"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Representatives.transport",
+      "statement": "∀ {R S : Type} [inst : CommRing R] [inst_1 : Fintype S] {W : Extensions.Representatives.Window R S}\n  {u v b c n d n' d' : R},\n  Extensions.Representatives.initial W u n d →\n    Extensions.Representatives.shifted W v n' d' →\n      Extensions.Representatives.Move W u v b c →\n        ∀ (s : S),\n          (W.emb s) n' / (W.emb s) d' = (W.emb s) b * ((W.emb s) n / (W.emb s) d) + (W.emb s) c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Representatives.unique_displacement",
+      "statement": "∀ {R S : Type} [inst : CommRing R] [inst_1 : Fintype S] {W : Extensions.Representatives.Window R S}\n  {u v b c c' : R},\n  Extensions.Representatives.Move W u v b c → Extensions.Representatives.Move W u v b c' → c = c'"
+    },
+    {
+      "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
@@ -394,6 +760,126 @@
       "module": "Extensions.Separated",
       "name": "FixedQuery.Separation.gap_positive",
       "statement": "∀ {X V : Type} {k : ℕ} [inst : Primcodable X] (base : X) {B : FixedQuery.GapData},\n  B.Cut →\n    ∀ (a : Fin k → ℤ) (v : Fin k → V) (o : V) {l r : X → ℕ},\n      Computable l →\n        Computable r →\n          ∃ F,\n            F.Effective ∧\n              ∀ (x : X) (s : ℕ) (ρ : V → FixedQuery.Local.Point),\n                (∀ (j : V),\n                    (ρ j).index ∈ (FixedQuery.Separation.dyadic base).cells (x, s) (ρ j).block) →\n                  (ρ o).block = 0 →\n                    B.start (1 + ∑ j, (a j).natAbs) ≤ s →\n                      l x + r x ≤ 2 ^ s →\n                        (FixedQuery.Local.Formula.sat (x, s) F ρ ↔\n                          0 ≤ ↑(l x) - ↑(r x) + B.linear a fun j => (ρ (v j)).index)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Shadow",
+      "name": "Extensions.Shadow.acts",
+      "statement": "∀ (q n : ℕ) (r : ℝ) (f : Fin n → Fin q),\n  Extensions.Amplify.word q (r • Extensions.Shadow.v) n f =\n    (Extensions.Shadow.scalar q n f * r) • Extensions.Shadow.v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Shadow",
+      "name": "Extensions.Shadow.amplify_return",
+      "statement": "∀ (q x : ℕ),\n  Extensions.Certificate.Big q →\n    ∀ (M : Extensions.Quadratic.Plane),\n      Extensions.Certificate.Seed q M →\n        ∀ (H τ : ℝ),\n          Extensions.Shadow.loss q * ‖H • Extensions.Shadow.v - M‖ < τ →\n            τ ≤ 1 →\n              ∃ f g,\n                Extensions.Shadow.signal q H f g ≠ 0 ∧\n                  ∃ U z,\n                    U ∈ Extensions.Quadratic.grid ∧\n                      ‖Extensions.Shadow.signal q H f g • Extensions.Shadow.v - U‖ < τ ∧\n                        Extensions.Quadratic.Lift q U z ∧\n                          ‖z‖ * ↑q ^ 11 < 2 ∧\n                            Extensions.Lattice.tests Extensions.Quadratic.A\n                              Extensions.Quadratic.grid U Extensions.Quadratic.coeff 22 (q * x) q\n                              (q * x ^ 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Shadow",
+      "name": "Extensions.Shadow.eigen",
+      "statement": "Extensions.Quadratic.A Extensions.Shadow.v = FixedQuery.TraceFive.beta • Extensions.Shadow.v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Shadow",
+      "name": "Extensions.Shadow.error",
+      "statement": "∀ (q : ℕ) (H : ℝ) (M : Extensions.Quadratic.Plane) (f g : Fin 22 → Fin q),\n  ‖Extensions.Shadow.signal q H f g • Extensions.Shadow.v -\n        (Extensions.Amplify.word q M 22 f - Extensions.Amplify.word q M 22 g)‖ ≤\n    Extensions.Shadow.loss q * ‖H • Extensions.Shadow.v - M‖"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Shadow",
+      "name": "Extensions.Shadow.norm_D",
+      "statement": "∀ (q : ℕ) (x : Extensions.Quadratic.Plane),\n  ‖(Extensions.Amplify.D q) x‖ ≤ Extensions.Shadow.factor q * ‖x‖"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Shadow",
+      "name": "Extensions.Shadow.norm_pow",
+      "statement": "∀ (n : ℕ) (x : Extensions.Quadratic.Plane), ‖(Extensions.Quadratic.A ^ n) x‖ ≤ 10 ^ n * ‖x‖"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Shadow",
+      "name": "Extensions.Shadow.word_bound",
+      "statement": "∀ (q n : ℕ) (x : Extensions.Quadratic.Plane) (f : Fin n → Fin q),\n  ‖Extensions.Amplify.word q x n f‖ ≤ ((2 * Extensions.Shadow.factor q) ^ n - 1) * ‖x‖"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Sparse",
+      "name": "Extensions.Sparse.index_iff",
+      "statement": "∀ (c : ℤ) (k n m : ℕ),\n  k ≤ n →\n    k ≤ m →\n      (Extensions.Sparse.term c n ≡ Extensions.Sparse.term c m [ZMOD 5 ^ k] ↔ n ≡ m [MOD 5 ^ k])"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Sparse",
+      "name": "Extensions.Sparse.next_digit",
+      "statement": "∀ (c : ℤ) (k n m : ℕ),\n  k + 1 ≤ n →\n    k + 1 ≤ m →\n      n ≡ m [MOD 5 ^ k] →\n        Extensions.Sparse.term c n - Extensions.Sparse.term c m ≡ ↑n - ↑m [ZMOD 5 ^ (k + 1)]"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Sparse",
+      "name": "Extensions.Sparse.period",
+      "statement": "∀ (k n : ℕ), k + 1 ≤ n → 5 ^ (k + 1) ∣ Extensions.Sparse.tr (n + 5 ^ k) - Extensions.Sparse.tr n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Sparse",
+      "name": "Extensions.Sparse.time_colour",
+      "statement": "∀ (c : ℤ) (k n r : ℕ),\n  k ≤ n →\n    (Extensions.Sparse.term c n ≡ Extensions.Sparse.term c (k * 5 ^ k + r) [ZMOD 5 ^ k] ↔\n      n ≡ r [MOD 5 ^ k])"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Sparse",
+      "name": "Extensions.Sparse.trace_complex",
+      "statement": "∀ (n : ℕ), ↑(Extensions.Sparse.tr n) = (3 + 4 * Complex.I) ^ n + (3 - 4 * Complex.I) ^ n"
     },
     {
       "axioms": [

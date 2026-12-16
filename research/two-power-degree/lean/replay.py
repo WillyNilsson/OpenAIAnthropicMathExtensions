@@ -43,7 +43,7 @@ def run():
             graph[name]=[x.split()[1] for x in text.splitlines()
                          if x.startswith(('import FixedQuery.', 'import Extensions.'))]
             for k in graph[name]:add(k)
-        add('Extensions.TraceUpper')
+        add('Extensions.Bridge')
         def build(name):
             root,rel=sources[name]
             obj=tmp/rel.with_suffix('.olean')
@@ -73,7 +73,7 @@ def run():
         reg=here/'theorems.json'
         if not opts.record: require(result==json.loads(reg.read_bytes()),'source or statement changed')
         print('Audited',len(rows),'public proofs. Starting fresh kernel replay.',flush=True)
-        sp.run(['leanchecker','--fresh','-v','Extensions.TraceUpper'],check=True,env=env)
+        sp.run(['leanchecker','--fresh','-v','Extensions.Bridge'],check=True,env=env)
         if opts.record: reg.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
         print('PASS:',len(graph),'rebuilt modules,',len(rows),'registered theorems, fresh kernel replay',flush=True)
 if __name__=='__main__':run()

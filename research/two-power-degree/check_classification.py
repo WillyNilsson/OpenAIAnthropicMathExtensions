@@ -126,6 +126,136 @@ def thin():
     assert len(hits)>=2
     return len(hits),hits[:8],hits[-3:]
 
+def time_colours():
+    # On a complete tail period the index-to-output map mod 5^k is a
+    # permutation. Check a second period for consistency, also for c=-3.
+    count = 0
+    for k in range(1,9):
+        m = 5**k
+        a,b,v = 2,6,1
+        table = [-1]*m
+        for n in range(k+2*m):
+            if n >= k:
+                z = ((1-2*n)*v + n*a) % m
+                assert z == ((-3-2*n)*v+n*a) % m
+                if n < k+m:
+                    assert table[z] == -1
+                    table[z] = n % m
+                else:
+                    assert table[z] == n % m
+            a,b,v = b,(6*b-25*a)%m,(5*v)%m
+        assert min(table) == 0
+        count += m
+    return count
+
+def digit_window():
+    # Enclose alpha=atan(1/2)/pi by rational alternating sums.
+    from fractions import Fraction
+    def atan_bounds(d):
+        partial = sum(Fraction((-1)**i,(2*i+1)*d**(2*i+1)) for i in range(36))
+        return partial, partial+Fraction(1,73*d**73)
+    l,u=atan_bounds(2)
+    a,b=atan_bounds(3)
+    # atan(1/2)+atan(1/3)=pi/4.
+    lo,hi=l/(4*(u+b)),u/(4*(l+a))
+    q,coeff=[],[]
+    prev,cur=0,1
+    while not q or len(q)<3 or q[-3]<=8192:
+        assert int(1/lo)==int(1/hi)
+        t=int(1/lo)
+        q.append(cur)
+        coeff.append(t)
+        prev,cur=cur,t*cur+prev
+        lo,hi=1/hi-t,1/lo-t
+    x,y,five=1,0,1
+    hits=forced=excluded=0
+    for n in range(1,8193):
+        x,y,five=3*x-4*y,4*x+3*y,5*five
+        hit=five+2*n*(x-five)>=0
+        hits+=hit
+        rem=n
+        digits=[0]*len(q)
+        for i in reversed(range(len(q))):
+            digits[i],rem=divmod(rem,q[i])
+        assert rem==0 and digits[0]<coeff[0]
+        for i in range(1,len(q)):
+            assert digits[i] <= coeff[i]
+            assert digits[i] < coeff[i] or digits[i-1] == 0
+        j=next(i for i,d in enumerate(digits) if d)
+        # 2*pi < 7, so this is slightly stronger than the sufficient test.
+        if q[j]**2 >= 49*n:
+            forced+=1
+            assert hit
+        if q[j+2]**2 <= 4*n:
+            excluded+=1
+            assert not hit
+    return hits,forced,excluded,8192-forced-excluded
+
+def collision():
+    # Build two CRT time classes with equal values at prime powers.
+    # This tests the modular step, not irrational rotation in progressions.
+    from math import prod
+    primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47]
+    special={2,3,7,13,17}
+    K=7
+    def val(n,m):
+        x,y,a,b=1,0,3,4
+        k=n
+        while k:
+            if k%2:
+                x,y=(x*a-y*b)%m,(x*b+y*a)%m
+            a,b=(a*a-b*b)%m,(2*a*b)%m
+            k//=2
+        return (pow(5,n,m)*(1-2*n)+2*n*x)%m
+    d,n,t=1,0,0
+    for p in primes:
+        mod=p**K
+        def extend(r,k):
+            return r+d*((k-r)*pow(d,-1,mod)%mod)
+        if p in special or p==5:
+            n,t=extend(n,1),extend(t,int(p==5))
+        else:
+            x,y=next((x,y) for x in range(p) for y in range(p)
+                     if (x or y) and val(extend(n,x),p)==val(extend(t,y),p))
+            for j in range(1,K):
+                x,y=next((u,v) for f in range(p)
+                         for u,v in [(x+f*p**j,y),(x,y+f*p**j)]
+                         if val(extend(n,u),p**(j+1))==val(extend(t,v),p**(j+1)))
+            n,t=extend(n,x),extend(t,y)
+        d*=mod
+        assert val(n+d,d)==val(t+d,d)
+    assert d==prod(primes)**K
+    assert (n-t)%prod(special)==1
+    assert val(n+7*d,d)==val(t+11*d,d)
+    return len(primes),K,len(str(d))
+
+def marker():
+    # A finite prefix 1,...,1,100,1,... for which q_j=6765 has
+    # valuation one at five. All continuations in the final cylinder
+    # work for this finite check. Use only rational inequalities.
+    p0,p,q0,q=1,0,0,1
+    for _ in range(19):
+        p0,p,q0,q=p,p+p0,q,q+q0
+    assert q==6765 and q%5==0 and q%25
+    step=q
+    for a in [100]+[1]*40:
+        p0,p,q0,q=p,a*p+p0,q,a*q+q0
+    # Error of endpoint approximation p/q < 1/q^2.
+    start=step*step//3
+    def dist(n):
+        d=(n*p)%q
+        return min(d,q-d)*q
+    den=q*q
+    n0=next(n for n in range(start,start+102*step)
+            if (dist(n)+n)*step*100<=den)
+    for n in range(n0,n0+20*step+1):
+        gap=dist(n)
+        if (n-n0)%step==0:
+            assert 49*n*(gap+n)**2 < den**2
+        else:
+            assert gap>n and 16*n*(gap-n)**2 > den**2
+    return n0,step,21,20*(step-1)
+
 def gaussian_frames():
     # Test the exact comparison 2 V_t / 3 < M_u < 3 V_t / 2 on
     # every slot of the proposed frame, using Gaussian integer powers.
@@ -233,5 +363,5 @@ def engine():
 
 if __name__=='__main__':
     if not __debug__:raise SystemExit('enable assertions')
-    for test in (polynomial_packets,ray_filter,square_crt,traces,clocks,thin,engine,gaussian_frames,forbidden_table):
+    for test in (polynomial_packets,ray_filter,square_crt,traces,clocks,thin,time_colours,digit_window,collision,marker,engine,gaussian_frames,forbidden_table):
         print(test.__name__,test())
