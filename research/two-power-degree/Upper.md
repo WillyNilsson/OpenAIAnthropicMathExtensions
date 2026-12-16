@@ -35,7 +35,7 @@ Here is the logical route checked in Lean, with the older project code used as i
 3. For each fixed formula, the suffix procedure needs only finitely many nonuniform decisions. Runs that start at different absolute times and states are identified if they ever meet at a common time in the same state. There are no more classes than states. The computer can advance until its run meets a stored representative. This proves existence of an ordinary decider at every arity.
 4. For a coded formula seek a total program simultaneously returning the answers for every subcode and every environment. It exists by finite choice of the preceding deciders. Totality and the local truth equations, including parallel search for an existential witness, can be tested using the infinitude oracle. Induction on codes forces the table to be the correct one. Specialization gives the compiler. Evaluating its output at the zero environment gives truth for closed sentences.
 
-The oracle in the actual statement is `FixedQuery.Jump.infOracle`, which answers whether a coded ordinary program halts on infinitely many inputs. Its degree is $0''$. The upper proof is a Turing reduction. It does not claim that a truth-table reduction, a bound on running time or the converse reduction has been newly formalized.
+The oracle in the actual statement is `FixedQuery.Jump.infOracle`, which answers whether a coded ordinary program halts on infinitely many inputs. Its degree is $0''$. The upper proof is a Turing reduction. The [converse](lean/Extensions/Descent.lean) now has a separate Lean proof. No truth-table upper reduction or running-time bound is asserted here.
 
 ## What was checked
 
@@ -51,4 +51,4 @@ The [replay instructions](lean/README.md) and [full declaration inventory](lean/
 | `FixedQuery.TraceFive.truth_upper` | Coded truth is recursive in the infinitude oracle. |
 | `Recurrence.Rigidity.middle_cell_bound` | At most $6^d$ distinct middle cells under the fixed-distance transport, bounds and common-displacement hypotheses of [Rigidity §3](Rigidity.md). |
 
-The first six results concern the upper bound. The last is one component of the counting proof for the opposite direction. The complete [lower-bound argument](Period.md) remains a written proposal. The new replay does not settle the one-jump proposal for arbitrary simple roots or check the Gaussian example.
+The first six results concern the upper bound. The last is one component of the counting proof for the opposite direction. A shorter route to the full [quadratic lower bound](Quadratic.md) is now formalized through [the exact degree statements](lean/Extensions/Degree.lean). The new replay does not settle the one-jump proposal for arbitrary simple roots or check the Gaussian example.

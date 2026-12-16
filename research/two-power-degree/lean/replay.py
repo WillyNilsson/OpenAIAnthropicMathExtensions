@@ -43,7 +43,7 @@ def run():
             graph[name]=[x.split()[1] for x in text.splitlines()
                          if x.startswith(('import FixedQuery.', 'import Extensions.', 'import OAI.'))]
             for k in graph[name]:add(k)
-        add('Extensions.Networks')
+        add('Extensions.Degree')
         require({n for n in graph if n.startswith('OAI.')} ==
                 {'.'.join(p.relative_to(core).with_suffix('').parts)
                  for p in (core/'OAI/NumberTheory/SingleFold').glob('*.lean')},
@@ -82,7 +82,7 @@ def run():
         reg=here/'theorems.json'
         if not opts.record: require(result==json.loads(reg.read_bytes()),'source or statement changed')
         print('Audited',len(rows),'public proofs. Starting fresh kernel replay.',flush=True)
-        sp.run(['leanchecker','--fresh','-v','Extensions.Networks'],check=True,env=env)
+        sp.run(['leanchecker','--fresh','-v','Extensions.Degree'],check=True,env=env)
         if opts.record: reg.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
         print('PASS:',len(graph),'rebuilt modules,',len(rows),'registered theorems, fresh kernel replay',flush=True)
 if __name__=='__main__':run()

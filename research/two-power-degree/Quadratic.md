@@ -1,10 +1,10 @@
-# Quadratic certificate from the actual orbit
+# Two jumps for a single quadratic trace sequence
 
-**16 December 2026.** Willy Nilsson directs this research. Claude Fable flagged the midpoint correction and the need to check the upper bound. GPT-6.3 Astra introduced the period logarithm and the use of repeated lengths. Codex developed the following shorter quadratic proof and implemented it in Lean, using the existing FixedQuery project and the vendored OpenAI family 242 proof. The exact declaration inventory and reproducibility instructions are in [lean](lean/README.md).
+**16 December 2026.** Willy Nilsson directs this research. Claude Fable flagged the midpoint correction and the need to check the upper bound. GPT-6.3 Astra introduced the period logarithm and the use of repeated lengths. Codex developed the shorter quadratic proof, compiled the network into closed sentences and implemented both directions in Lean, using the existing FixedQuery project and the vendored OpenAI family 242 proof. The exact declaration inventory and reproducibility instructions are in [lean](lean/README.md).
 
 ## 1. Which statements are proved?
 
-Take $\beta=(5+\sqrt5)/2,\ \gamma=(5-\sqrt5)/2$. The original language is addition, order, numerals and membership in the single range
+Take $\beta=(5+\sqrt5)/2,\ \gamma=(5-\sqrt5)/2$. The language allows addition, order, definable numerals and membership in the single range
 $$
  \{n(\beta^n+\gamma^n):n\ge0\}=\{0,5,30,150,700,\ldots\}.
 $$
@@ -19,8 +19,10 @@ The following chain concerns exactly this $\beta$, with no input hypothesis on t
 | One fixed network of these offset tests has infinitely many complete solutions exactly for programs with infinite halting domain. | [Networks](lean/Extensions/Networks.lean) |
 | From the original predicate, a fixed additive test recovers synchronized trace rows uniquely. | [Rows](lean/Extensions/Rows.lean) |
 | All fixed queries in the original language are computable. Truth and compilation reduce to the infinitude oracle. | [Upper](Upper.md) |
+| A primitive recursive family of closed sentences expresses program infinitude, even without numerals. | [Descent](lean/Extensions/Descent.lean) |
+| Truth and compilation both have degree $0''$. The lower bound holds for a single bounded fragment of closed sentences. | [Degree](lean/Extensions/Degree.lean) |
 
-**Where they do not yet meet.** The offset network uses integer variables as exponents and can compare finite expressions in $\beta^w,w\beta^w$. The original language does not expose these offsets. The remaining proof is to encode the whole network using the recovered trace rows, verify both directions and the finite-fibre guarantee, and construct the corresponding uniform sentence codes. The end-to-end lower bound for the original language remains a written proposal. No logical lower bound follows merely by counting the number of registered theorems.
+**What this resolves.** Section 9 completes the translation into the original language. One program number determines one closed question using just addition, order and membership in the displayed sequence. The answer is yes exactly when that program halts on infinitely many inputs. The translation even has fixed bounds on variable references and nested negations. A fixed formula with a varying numerical input remains computable. These are different computational tasks. The broader classification of recurrence ranges remains open and independent human review is outstanding.
 
 ## 2. Bypassing the primitive-ideal estimate
 
@@ -186,54 +188,91 @@ Thus the type of records is finite at every input and proposed output, and is in
 
 For each halting input there is exactly one wire assignment for the fixed program and a finite nonempty family of records on that assignment. For a nonhalting input there is none. Conversely every complete solution has a label that is a halting input. Finiteness of the full solution type is therefore equivalent to finiteness of the set of halting inputs. This is the formal statement of `Extensions.Networks.infinitude`. It grounds the result in the very same program enumeration as the upper proof. It makes no claim that these records are already assignments in the original language.
 
-## 9. Remaining formalization boundary
+## 9. From the network to closed sentences
 
-The missing theorem should compile **one fixed finite family of offset constraints at a time**. The intended target is a computable family of codes in the existing [TraceCode syntax](lean/generate.py). It must implement the following steps of [Period §6](Period.md).
-
-1. Expand the finite selections in the previous sections. In particular unfold digit functions of length 22, the fixed difference powers, and the choices of three offsets below 1000. Eliminate fixed powers of numerical cutoffs by order or an equivalent literal comparison. Write every signed integer as a canonical signed magnitude. Turn variable sums of exponent addresses into named linear constraints. Fix unused coordinates in every disjunction.
-2. Construct the shared marker table at one anchor. Verify uniqueness of translated lists, both forward and backward guards, and the claimed uniform sign estimates. The synchronized trace row relation itself is already checked in [Rows](lean/Extensions/Rows.lean). The remaining task is to verify the marker representation of **differences** of indices, including the negative shifts in Section 6 above.
-3. Prove totality for every genuine record, sound decoding for every accepted tuple and finite nonempty fibres. Apply the precision and spacing caps to the entire network. Every syntactic variable contributing to the outer tuple matters in the infinitude test.
-4. Instantiate the program port uniformly. Convert unboundedness of the resulting tuples into one sentence at each program code, and prove that the map on codes is computable. Then connect it to the existing truth and compiler upper bounds.
-
-No test in the present file can be used to replace Step 2 merely by treating numerical exponents as already observable. A proof of unrestricted multiplication on the underlying natural-number domain would conflict with the fixed-query theorem.
-
-### Signed-address estimates for the remaining proof
-
-The following details are **written work**, separate from the replay. They explain precisely how the intended compiler differs from the nonnegative-address presentation of Period §6.
-
-First normalize the fixed network to comparisons of the form
+**Theorem.** Work over the natural numbers with the usual ternary addition relation, weak order and a single predicate $P$ for the range of $W_n=nT_n$, where $T_n=\beta^n+\gamma^n$. There are a fixed natural number $w$ and a primitive recursive map sending a program number $z$ to a closed first-order sentence $\sigma_z$ in these three relations such that
 $$
- E=\sum_j (c_j+d_j w_j)\beta^{w_j},\qquad -B_*\le w_j\le B_* .
+ (\mathbb N,+,\le,P)\models\sigma_z
+ \quad\Longleftrightarrow\quad
+ \{m:\text{program }z\text{ halts on }m\}\text{ is infinite}.
 $$
-Here $c_j,d_j$ are fixed integers after clearing fixed rational denominators. Each signed address is named separately and constrained by additive equations. The finite differences in Section 6 are expanded all the way to their leaves. Products of unweighted powers just add addresses. In the threshold comparisons the weighted terms are compared directly with scaled unweighted terms. They are never multiplied by a second unrelated power. The test for rounding the original return is the same construction at order zero. The variable-input port $z$ is enforced by a successor chain of length $z$ from the common anchor. This changes the sentence code uniformly with $z$ without changing the table layout. The guarded doubled-square atom adds the literal lower bound three and the equation $y=b+b$. The loose quadratic bounds in the storage type of Section 7 are logical consequences of the input comparisons, so they do not have to be evaluated as part of the test.
+Every reference to a variable uses one of the most recent $w$ binders. Every path from the root of a formula to an atom encounters at most $w$ negations. There are no literal constants. Quantifier depth and sentence length can grow with $z$.
 
-Fix one table layout for all the named magnitudes and auxiliary sums, using the negative and positive copies in Period §6. Represent a signed displacement by one of two disjoint sign choices, with only one allowed for zero. Fix $B_*$ by equality to a fixed sufficiently large integer plus the sum of the actual nonnegative address magnitudes, before introducing the compiler's own precision padding. Put $R_c=H_0(B_*+1)$ for a fixed sufficiently large integer $H_0$. Multiplication by $H_0$ here is repeated addition. Reserve a marker pair for each required positive address, and also the padding addresses $R_c,2R_c,10R_c$. The layout has a fixed number of entries. A pair with internal gap $g+p$ recovers a displacement $p$ by comparing its first and second markers across rows with the fixed shift $g$. For $-p$ use the same test from the earlier row to the anchor. Every requested shifted row has its own marker readings, subject to the same coarse test. The guard is $a\le s\le a+k_1(a)$ above the anchor and $s\le a\le s+k_1(s)$ below it. The raw comparison is applied to the **whole signed expression**, regardless of the signs of its addresses.
+In particular, even a solver required to answer correctly **only on that fixed fragment** has to compute the second jump. Conversely the second jump suffices for truth on all the coded formulas and for finding ordinary decision programs for each formula. These are Turing degree statements. The reduction from infinitude to truth is stronger in one direction, since only a single sentence is needed.
 
-For the concrete roots $\beta>3$ and $\gamma<2$, table uniqueness admits simple constants. After canceling identical entries of the same sign, let $k$ be the greatest unmatched exponent of two different lists. If the two greatest surviving exponents coincide, their signs differ. Otherwise the smaller list contributes a leading term of size at most $\beta^{k-1}$. In either case the remaining tails, excluding one leading term in each list, cost at most $2\beta^k/(\beta^g-1)$. For $g\ge4$ the discrepancy is at least $\beta^k/2$. Canceling common entries removes the same number on both sides, so $k$ is at least both original first exponents. The coarse bound with tolerance $1/100$ times the first trace forces the row index $s$ to be comparable to $\beta^{k_{\max}(s)}$. Indeed the leading positive power exceeds the rapid tail, and the conjugate parts of the traces are bounded by a fixed small fraction of that scale for all sufficiently late rows. After division by $\beta^s$, the error of replacing the row by the corresponding sum of pure powers is at most $O(s(\gamma/\beta)^s)$. The two tolerances and the guarded change of index together are therefore smaller than $\beta^k/2$ once the fixed floor on $k_1$ is large. This proves equality of the relative marker lists. The guarded comparisons use order and a fixed number of applications of the successor relation of Rows.
+For a concrete reading, take a program which halts exactly on even inputs and another which halts only on its first million inputs. The first sentence is true and the second is false. Changing the program changes the sentence. No fixed formula in this structure can decide infinitude from a freely varying program number, since each fixed formula has a computable satisfaction predicate.
 
-For a signed row displacement $w$ the normalized unweighted reading is exactly
-$$
- \beta^{-a}T_{a+w}=\beta^w+(\gamma/\beta)^a\gamma^w .
-$$
-The weighted reading, after subtracting the translated signed table sum of traces, is exactly
-$$
- \beta^w(w+\eta)+(\gamma/\beta)^a\gamma^w
-       \left(a+w-\sum_i e_i\gamma^{k_i}\right),
- \quad \eta=a-\sum_i e_i\beta^{k_i},
-$$
-where $e_i\in\{-1,1\}$ are fixed. The sharper test at $a$ forces $|\eta|=O(\beta^{-2R_c})$ because $a\gg\beta^{k_1}$ and $k_1\ge10R_c$. Hence the normalized error in the whole comparison is
-$$
- O\!\left(\beta^{B_*-2R_c}+(a+B_*)\gamma^{B_*}(\gamma/\beta)^a\right).
-$$
-The implicit constant depends on the fixed layout and the comparison. A signed-address proof must clear the negative powers. If $E\ne0$, then $\beta^{B_*}E$ is a nonzero algebraic integer whose conjugate is bounded by $C(B_*+1)\gamma^{2B_*}$. Therefore
-$$
- |E|\ge\bigl[C(B_*+1)\beta^{B_*}\gamma^{2B_*}\bigr]^{-1}.
-$$
-The extra factor in this bound is important when some $w_j<0$. Choose $H_0$ and the constant part of $B_*$ so the error is below $\beta^{-R_c}/4$ and the nonzero lower bound exceeds $4\beta^{-R_c}$. After normalization, the actual threshold $T_{a-R_c}$ lies between $\beta^{-R_c}$ and $2\beta^{-R_c}$. The three outcomes are thus distinguished using only additive comparisons in the original values.
+### 9.1 What the observer can actually read
 
-For existence take a positive list containing the required pairs, beginning at zero and of total width $J=O(R_c)$. Translate by $\lceil\beta^{3R_c}\rceil+j(J+g)$ for $0\le j\le\lceil10\beta^{2R_c}\rceil$. Two fractional parts of the corresponding sums fall within $\beta^{-2R_c}/5$ by partitioning the unit interval. Take the earlier list negatively and the later list positively. The nearest integer to their difference is a positive anchor satisfying the sharp test. The total span is less than the first exponent $k_1$, which grows like $\beta^{3R_c}$, so the gap caps and the terminal test at $a+k_1$ in Period §6 hold. Conversely those caps imply $k_1=O(\beta^{10R_c})$, then $k_{\max}$ is bounded by the fixed list length times $k_1$, and $a=O(\beta^{k_{\max}})$. For fixed offset data there are thus finitely many choices of all the actual rows. There is no need to guess an unbounded interval of auxiliary markers.
+[Rows](lean/Extensions/Rows.lean) gives an additive test for consecutive positive entries. For $x>0$ the conditions $P(x),P(y),x<y<8x$ select the next entry uniquely. With four consecutive positive entries $x,y,z,u$, the equation
+$$
+ 5t+8z+15x=u+20y
+$$
+recovers $t=T_n$ when $x=W_n$. For example $5,30,150,700$ give $5t+1200+75=700+600$, so $t=5$. The exceptional row is $(W_0,T_0)=(0,2)$. The notation with small integers abbreviates addition and order. Zero is determined by $x+x=x$ and the successor is the next larger element with no intermediate element.
 
-To complete the **formal** proof, these estimates must be linked to a finite syntax with an explicit interpreter. In particular the semantic theorem for the solution type in Section 8 does not automatically certify that the syntax names every witness, preserves nonemptiness and finiteness, or varies computably with the program numeral.
+[Indexed](lean/Extensions/Indexed.lean) binds a hidden index by existentially choosing an actual list value. Strict increase makes this unambiguous. It does **not** make the numerical index observable. The next step is what allows us to compare differences between indices.
+
+### 9.2 A common table of displacements
+
+Write $v=(v_0,\ldots,v_{m-1})$ for all natural coordinates in a flattened network, including auxiliary choices. The radius is
+$$
+ R=C\left(1+\sum_i v_i\right)
+$$
+for a sufficiently large fixed natural $C$. [Paths](lean/Extensions/Paths.lean) and [Frames](lean/Extensions/Frames.lean) implement this expression as a fixed walk. The sentence never asks for the numerical sum of the hidden indices.
+
+A table has $J=2(2m+1)$ columns with signs $-1$ on the first half, $+1$ on the second, and strictly increasing displacements $k_j$ separated by at least $g=100J+1$. Denote the first displacement by $k_0$. Write
+$$
+ D_s=W_s-\sum_j \epsilon_j T_{s+k_j}.
+$$
+A coarse table at $s$ satisfies the spacing conditions, $s,k_0\ge64$ and $32|D_s|<T_{s+k_0}$. Its anchor $a$ additionally satisfies
+$$
+ R\ge64,\qquad 10R\le k_0,\qquad |D_a|<T_{a-2R},\qquad
+ k_j\le 2k_0,\qquad D_{a+k_0}<T_{a+k_0+10R}.
+$$
+These are the actual [caps](lean/Extensions/Anchors.lean) used in Lean. In particular the final test is one-sided. The gap within the designated pair $L_i,U_i$ of the first half is $g+v_i$.
+
+Two facts make this construction work.
+
+* **Recognition.** If the table at $a$ and another coarse table with displacements $l$ at $s$ pass $s\le a+k_0$ and $a\le s+l_0$, the displacements agree entry by entry. [Guarded.unique](lean/Extensions/Guarded.lean) proves this by separating the two signed sums of powers at the largest unmatched exponent and using the coarse inequalities. The backward test uses the candidate's own first column, so there is no assumption that the observer can already compare unknown displacements. For a sharp anchor every required translate within the guard exists.
+* **Existence and finiteness.** [Anchors.exists_table](lean/Extensions/Anchors.lean) realizes every $v$ provided $R\ge64,m+1,g$ and $R\ge v_i$ for all $i$. Make one pattern of paired gaps and translate it by $(N+1+i)d$ for $0\le i\le N$, with $N=2^{6R}$ and $d=4R(m+1)$. Two sums of the corresponding powers have sufficiently close fractional parts. Use the earlier pattern negatively and the later one positively, and use the difference of the floors as the anchor. The bounds in the construction imply the caps. Conversely [finite_anchor](lean/Extensions/Anchors.lean) bounds the first displacement and then every column and the anchor for fixed $R$. These bounds apply to every accepted table, including ones produced by other constructions.
+
+At rows $s,t$ carrying the same table, the identity
+$$
+ s+k_{U_i}=t+k_{L_i}+g
+$$
+holds exactly when $t=s+v_i$. The left and right sides can be compared by equality of the corresponding list entries after a fixed shift. Concatenating these steps and single successors realizes a nonnegative linear expression. For a signed address $w=p-q$ walk from $a$ by $p$ and from a proposed row $s$ by $q$ to the same endpoint. Then $s=a+w$. All intermediate positions are guarded. [TableCode](lean/Extensions/TableCode.lean) and [Addresses](lean/Extensions/Addresses.lean) implement these operations in the original syntax.
+
+### 9.3 Exact signs from integer observations
+
+[Forms](lean/Extensions/Forms.lean) distinguishes unweighted sums of powers from sums also containing $w\beta^w$. Unweighted expressions are closed under products by adding signed exponents. The weighted expressions use addition and negation. In particular the finite differences in Section 6 reduce to weighted leaves without ever requiring the product of unrelated weighted leaves.
+
+For each signed address $w$, replace $\beta^w$ by $T_{a+w}$ and $w\beta^w$ by $D_{a+w}$. Let $E$ denote the real expression and $U$ its resulting integer reading. For each fixed expression there are constants allowing a common bound $M\ge1$ for the absolute addresses and both path lengths, linear in $1+\sum_i v_i$. There is an integer $c$ depending only on the expression. Choose $C$ large enough that $4M+c+2\le R$ for each comparison. [Signals](lean/Extensions/Signals.lean) and [Encoding](lean/Extensions/Encoding.lean) prove
+$$
+ |U/\beta^a-E|\beta^{2R}\le\beta^{3M+c}.
+$$
+Indeed $|a-\sum_j\epsilon_j\beta^{k_j}|\beta^{2R}<3$ and the normalized conjugate error at each shifted row is less than $\beta^{-2R}$. Thus the normalized error for a weighted leaf before the change of scale is at most $4\beta^{-2R}$. Changing from the shifted row to the anchor costs at most $\beta^M$.
+
+Clearing negative powers gives $\beta^M E=i+j\beta$ with $i,j\in\mathbb Z$ and $|i+j\gamma|\le\beta^{3M+c}$. If $E\ne0$, its cleared norm $i^2+5ij+5j^2$ is a nonzero integer. Hence $|E|\beta^R\ge4$. Meanwhile the normalized error multiplied by $\beta^R$ is at most one, and $T_{a-R}\beta^R/\beta^a$ lies in $[1,2]$. It follows that
+$$
+ E>0\quad\Longleftrightarrow\quad U>T_{a-R}.
+$$
+In particular exact zero cannot pass the strict test. [Conjugates.Good.compare](lean/Extensions/Conjugates.lean) proves both directions. The original question uses integer additions and order alone to compare the readings, moving negative terms to the other side. None of the real quantities in this estimate are atoms.
+
+### 9.4 Why the number of solutions is preserved
+
+[Boxes](lean/Extensions/Boxes.lean) compiles the five pairs of rounding tests. [Records](lean/Extensions/Records.lean) uses three size and position entries, 44 digits, and two natural coordinates for each of ten signed integers. At least one coordinate of each signed pair must vanish, giving zero a unique representation. These 67 entries per record correspond to the finite record type of Section 7. [Observed](lean/Extensions/Observed.lean) verifies the comparisons, including the digit bounds and the arithmetic of the measured signal.
+
+[Presentation](lean/Extensions/Presentation.lean) formalizes the following rule. A predicate on a tuple has a finite presentation here if it is the projection of a compiled test with finitely many extensions of each tuple. Conjunction pairs the witnesses. Disjunction sets all coordinates of the inactive branch to zero. A further projection requires a separate finiteness proof for the coordinates being forgotten. [Gates](lean/Extensions/Gates.lean) supplies it for each step, including the three sampling locations, exponential search cap, and doubled-square output. In particular the finite choice of three different offsets below 1000 introduces no coefficient multiplying two free variables in the final test. The complete finite network is covered by the same rule.
+
+An infinite family of flattened tuples has unbounded anchor values, since the coarse estimates imply $k_j\le2a$ and hence $v_i\le2a$. In the reverse direction, finitely many tuples permit only finitely many radii and each radius permits only finitely many capped anchors. Without this last implication a single halting input might have passed the infinitude test by arbitrary extra padding. [Unbounded](lean/Extensions/Unbounded.lean) proves precisely this equivalence. The variables internal to each formula are existential witnesses, never counted separately.
+
+### 9.5 Which sentence is produced?
+
+Schematically the sentence says that above every list row there is an anchor with a valid table, a passing network test, and program port $z$. [Program](lean/Extensions/Program.lean) imposes this port by a successor chain of length $z$ from the anchor. The full network and its table layout are independent of $z$. The port chain grows by a fixed wrapper with each step, reusing the same relative slots. [Syntax.Form](lean/Extensions/Syntax.lean) checks every atom, binder and connective. Conjunction and existential binding do not increase the required negation bound. In the program chain all new negations lie inside fixed tests off the recursive branch. Finally a fixed number of outer existential binders closes all remaining slots, preserving truth because the construction is correct in every starting environment.
+
+[Descent.inf_reduces](lean/Extensions/Descent.lean) proves the stated primitive recursive reduction, including a uniform syntax certificate. [Degree](lean/Extensions/Degree.lean) combines it with the independent upper bound for **the same sequence and coding**. Any oracle which compiles all formulas can decide sentences by running the resulting ordinary program at the zero environment. An oracle sufficient for infinitude can in turn construct all these programs. The promise version allows an alleged solver to fail arbitrarily outside the specified fragment. The output of the reduction is always inside it.
+
+The proof establishes existence of a primitive recursive family using fixed mathematical choices. It supplies neither a practical formula printer nor a useful numerical value of $w$. It gives no bound independent of $z$ on sentence length. The result concerns this repeated quadratic and leaves the general classification open.
 
 ## 10. Finite diagnostics
 
