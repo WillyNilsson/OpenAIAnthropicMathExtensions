@@ -1,0 +1,848 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+AI review and extensions of a proposed shrinking tube estimate. See Curves.md for the separate proof of the lower bound. The exact asymptotic in Sections 4–7 requires additional scrutiny.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Referee report: shrinking tubes for irrational translations on the two-torus
+
+**Verdict.** The proposed lower-bound theorem is correct. Both branches of the argument work, with some technical details to supply. Moreover, the asymptotic strengthening is attainable, including along dyadic scales. The main additional difficulty is indeed the possibility of anomalously large contributions near tangencies in the singular-lattice case. These can be handled by selecting scales using consecutive best simultaneous approximations, and, in the most singular regime, by exploiting an additional arithmetic coordinate on the lattice.
+
+There is also a simpler proof of the lower bound that extends to curved hypersurfaces in arbitrary dimension.
+
+The full-sequence asymptotic, and even the full-sequence lower bound, are false for finite-type irrational translations. Algebraic coordinates and algebraic phases must be distinguished here.
+
+---
+
+## 1. Main theorem
+
+Write \(\mathbb T^d=\mathbb R^d/\mathbb Z^d\), with its flat metric.
+
+**Theorem 1.** Let \(1,\alpha_1,\alpha_2\) be linearly independent over \(\mathbb Q\). Let \(\Gamma\subset\mathbb T^2\) be a compact smooth embedded arc of length \(L\), with nowhere vanishing curvature. There exists a sequence of dyadic integers \(N_j\to\infty\) such that, for every fixed \(c>0\),
+\[
+\boxed{
+\#\{N_j\le n<2N_j:\operatorname{dist}(n\alpha,\Gamma)
+<cN_j^{-1/2}\}
+=(2cL+o(1))\sqrt{N_j}.
+}
+\]
+
+In particular, the proposed \(\gg\sqrt N\) conclusion holds.
+
+The same sequence can be used for every fixed \(c>0\). For the lower bound alone, it suffices that the target contain a compact regular subarc of nonzero curvature.
+
+The proof below is divided into the standard lattice argument, a simplified lower-bound argument, and the additional work required for the asymptotic.
+
+---
+
+## 2. Lattice preliminaries
+
+Put
+\[
+\Lambda_X=
+\{(n/X,\sqrt X(n\alpha-p)):n\in\mathbb Z,\ p\in\mathbb Z^2\}.
+\]
+This is unimodular, with dual
+\[
+\Lambda_X^*=
+\{(X(k-m\cdot\alpha),m/\sqrt X):
+k\in\mathbb Z,\ m\in\mathbb Z^2\}.
+\]
+
+Two elementary observations are fundamental.
+
+1. If \(X\to\infty\) and a sequence of nonzero dual vectors remains bounded, then necessarily \(|m|\to\infty\). This follows from total irrationality.
+
+2. Replacing \(X\) by a comparable scale changes all successive minima by bounded factors. Thus both compactness and convergence of the second minimum to zero survive dyadic rounding.
+
+Use a unit-speed lift \(\gamma\) of the arc, with unit normal \(\nu\). The lifted tube in scaled coordinates is parametrized by
+\[
+(t,\sqrt X\gamma(s)+r\nu(s)),
+\qquad 1\le t<2,\quad |r|<c.
+\]
+The spatial Jacobian is \(\sqrt X+O(1)\).
+
+Endpoint caps are harmless: one may sandwich the original arc between slightly shortened and slightly extended regular arcs, taking the extensions to zero at the end.
+
+### Compact-lattice branch
+
+Suppose that along an unbounded sequence
+\[
+\lambda_1(\Lambda_X)\ge\epsilon>0.
+\]
+Round dyadically. Mahler compactness gives uniform separation of the dual lattices.
+
+Take smooth upper and lower approximations to the tube indicator in the coordinates \(t,s,r\), and additionally convolve in ambient scaled coordinates with a fixed smooth mollifier of sufficiently small support.
+
+For a fixed bounded nonzero dual frequency, the relevant normalized Fourier integral contains
+\[
+\int a_X(s)e^{-2\pi i m\cdot\gamma(s)}\,ds.
+\]
+The amplitudes have uniformly bounded smooth norms for bounded dual frequencies. The curvature hypothesis and van der Corput give
+\[
+O((1+|m|)^{-1/2})=o(1).
+\]
+The mollifier gives arbitrary polynomial decay in the full dual frequency, so dual separation controls the tail uniformly.
+
+Poisson summation therefore retains only the zero frequency. Squeezing the smooth approximations proves the claimed asymptotic.
+
+**Assessment:** the compact branch in the proposed proof is sound. No quantitative Diophantine estimate is needed.
+
+---
+
+## 3. Singular lattices: the lower bound is simpler than proposed
+
+Suppose henceforth that
+\[
+\lambda_1(\Lambda_X)\longrightarrow0.
+\]
+
+The shortest-vector switching argument is valid. A fixed nonzero integer label cannot remain shortest forever, since its spatial error is nonzero and its scaled norm eventually diverges. At changes of shortest direction there are two independent shortest vectors. Consequently there are unbounded scales, also after dyadic rounding, with
+\[
+\lambda_2(\Lambda_N)=o(1).
+\]
+
+Let \(V_N\) be the plane generated by two such vectors, and set
+\[
+D_N=\Lambda_N\cap V_N.
+\]
+One must use this **saturated** plane lattice, not necessarily the lattice generated by the initially selected vectors.
+
+Its covering radius is \(o(1)\), since even the sublattice generated by the two selected vectors has a fundamental parallelogram of diameter \(o(1)\).
+
+Let \(\zeta_N\) be the primitive dual normal. Then
+\[
+\operatorname{covol}_{V_N}(D_N)=|\zeta_N|,
+\qquad
+\zeta_N=(a_N,m_N/\sqrt N),
+\]
+and
+\[
+|\zeta_N|=o(1),\qquad |m_N|\to\infty.
+\]
+The first follows from the cross-product bound, the second from total irrationality.
+
+### Plane averaging
+
+Replace each lattice point by its normalized Voronoi cell within its own plane. This replaces lattice counting, up to an \(o(1)\) thickening or erosion of the target, by the measure
+\[
+\mu_N=
+\frac1{|\zeta_N|}
+\sum_{k\in\mathbb Z}
+\mathcal H^2\big|_{\{\zeta_N\cdot x=k\}}.
+\]
+Equivalently, in the distributional sense,
+\[
+\mu_N=\sum_{j\in\mathbb Z}e^{2\pi i j\zeta_N\cdot x}\,dx.
+\]
+
+Pass to a subsequence such that
+\[
+u_N=m_N/|m_N|\longrightarrow u.
+\]
+On every compact subarc where
+\[
+|u\cdot\gamma'(s)|\ge\eta>0,
+\]
+the normalized nonzero Fourier contributions are
+\[
+O_{A,\eta}((|j||m_N|)^{-A})
+\]
+by repeated integration by parts in \(s\), using smooth tube-coordinate test functions.
+
+Their sum tends to zero.
+
+Thus on every such transverse subarc one has the correct volume asymptotic. Since the excluded tangent points are finite, transverse subarcs exhaust the length of \(\Gamma\). Positivity gives
+\[
+\boxed{
+\liminf_{j\to\infty}
+\frac{\#\{N_j\le n<2N_j:
+\operatorname{dist}(n\alpha,\Gamma)<c/\sqrt{N_j}\}}
+{\sqrt{N_j}}
+\ge 2cL.
+}
+\]
+
+This already proves the requested theorem, with the sharp lower constant.
+
+### Comparison with the proposed geometric argument
+
+The proposed layer-counting proof is also correct. Its cross-section Jacobian is
+\[
+\asymp \frac{|\zeta_N|\sqrt N}{|m_N|}
+\]
+on a transverse subarc, and there are \(\asymp |m_N|\) usable layers. Dividing by the planar covolume gives \(\gg\sqrt N\).
+
+Plane averaging is preferable because it simultaneously:
+
+- resolves the saturation and boundary issues;
+- gives the sharp lower constant;
+- extends naturally to higher dimensions;
+- isolates tangencies as the sole obstruction to an upper estimate.
+
+---
+
+## 4. Why the asymptotic requires additional work
+
+The preceding argument does **not** justify discarding the tangent neighborhoods for an upper bound.
+
+Set
+\[
+M=|m_N|,\qquad z=|\zeta_N|.
+\]
+After smoothing, stationary phase bounds the normalized error from the nonzero plane harmonics by
+\[
+\ll
+\sum_{j\ge1}(jM)^{-1/2}(1+jz)^{-A}
+\ll (Mz)^{-1/2}.
+\]
+Consequently the full asymptotic follows immediately whenever
+\[
+Mz\to\infty.
+\]
+
+But if \(Mz\) stays bounded, a layer exceptionally close to a tangent line may contribute a positive proportion of the main term, or much more.
+
+In particular, the two-short-vector argument at arbitrary switching scales does not by itself prove the asymptotic.
+
+The remedy is to choose the scales more carefully.
+
+---
+
+## 5. Best-approximation scales
+
+It is convenient now to use the equivalent norm
+\[
+\|(t,x)\|=\max(|t|,|x|_2)
+\]
+for successive minima.
+
+Let \(q<Q\) be consecutive strict best simultaneous approximation denominators for \(\alpha\), with errors
+\[
+e=q\alpha-p,\qquad e'=Q\alpha-p',
+\qquad d=|e|,\quad |e'|<d.
+\]
+The associated switching scale is
+\[
+X=(Q/d)^{2/3},
+\qquad
+\lambda_1(\Lambda_X)=(Qd^2)^{1/3}.
+\]
+Hence singularity gives
+\[
+Qd^2=o(1).
+\tag{5.1}
+\]
+
+Work temporarily in the unscaled physical lattice
+\[
+\mathcal L=\{(n,n\alpha-p)\}.
+\]
+Write
+\[
+v=(q,e),\qquad w=(Q,e').
+\]
+
+### 5.1. Saturation
+
+The vectors \(v,w\) generate the full plane lattice.
+
+Indeed, otherwise a nonzero lattice vector in their centered fundamental parallelogram would have time coordinate of absolute value at most
+\[
+(q+Q)/2<Q
+\]
+and spatial norm at most
+\[
+(d+|e'|)/2<d.
+\]
+This contradicts the defining best-approximation property; time coordinate zero is also impossible for sufficiently large denominators.
+
+The primitive dual normal is therefore, up to sign,
+\[
+(\beta,m)=v\times w,
+\]
+with
+\[
+|\beta|\le d^2,\qquad
+M:=|m|=|Qe-qe'|\le 2Qd.
+\tag{5.2}
+\]
+
+### 5.2. Select changes of approximation plane
+
+Take only those consecutive triples of best approximations for which the preceding plane and the current plane differ.
+
+There are infinitely many: otherwise all sufficiently late approximations belong to a fixed rational plane, contradicting total irrationality.
+
+Let \(m_-\) be the preceding primitive spatial normal. By (5.1), applied at the preceding switch,
+\[
+|m_-|=o(\sqrt q).
+\]
+The two plane normals have cross product a nonzero integer multiple of the common primitive vector \(v\). In particular,
+\[
+q\le |\det(m_-,m)|\le |m_-|M.
+\]
+It follows that
+\[
+q=o(M^2).
+\tag{5.3}
+\]
+Combining this with (5.1)–(5.2) yields
+\[
+M\to\infty,\qquad
+M=o(\sqrt Q),\qquad
+q=o(Q),\qquad
+d\sim M/Q.
+\tag{5.4}
+\]
+
+The crucial additional information is (5.3). It controls the arithmetic phase at tangencies.
+
+---
+
+## 6. Asymptotic: the moderately singular case
+
+Pass to a subsequence on which
+\[
+\frac{M^2}{\sqrt Q}\longrightarrow\infty
+\]
+or this quantity remains bounded.
+
+In the first case choose dyadic \(N\) with
+\[
+N/Q\to\infty
+\]
+sufficiently slowly that
+\[
+\sqrt N\,d\to0,\qquad M^2/\sqrt N\to\infty.
+\]
+This is possible by (5.1) and the assumed divergence.
+
+Both \(v,w\) then become \(o(1)\) in \(\Lambda_N\), so plane averaging applies. Its scaled primitive normal satisfies
+\[
+|\zeta_N|\ge M/\sqrt N.
+\]
+Therefore
+\[
+M|\zeta_N|\ge M^2/\sqrt N\to\infty.
+\]
+The stationary-phase estimate of Section 4 gives the full asymptotic.
+
+---
+
+## 7. Asymptotic: extremely singular scales
+
+It remains to consider
+\[
+M^2=O(\sqrt Q).
+\tag{7.1}
+\]
+
+Here we take \(N\) to be a sufficiently small but fixed dyadic fraction of \(Q\), rather than a large multiple of \(Q\).
+
+### 7.1. An additional integer coordinate
+
+By saturation, choose a dual vector
+\[
+(\beta',l)\in\mathcal L^*
+\]
+satisfying
+\[
+\beta'q+l\cdot e=0,\qquad
+\beta'Q+l\cdot e'=1.
+\]
+It may be modified by integer multiples of \((\beta,m)\).
+
+Put \(u=m/M\), and let \(b\perp u\) be unit. Reduce \(l\) so that
+\[
+|l\cdot u|\le M/2.
+\]
+The unimodular coordinate identity gives
+\[
+|l\cdot b|=q/M.
+\]
+Consequently, by (5.3),
+\[
+|l|=O(M),\qquad |l\cdot b|=o(M).
+\tag{7.2}
+\]
+Also,
+\[
+Q\beta'=1+o(1),\qquad Q|\beta|=o(1),
+\tag{7.3}
+\]
+using (5.1)–(5.4).
+
+Every lattice point \((n,x)\) now has integer coordinates
+\[
+\beta n+m\cdot x=k,\qquad
+\beta'n+l\cdot x=j.
+\tag{7.4}
+\]
+For fixed \(k,j\), the lattice points form precisely a progression with step \(v=(q,e)\).
+
+This second coordinate records which portions of each plane layer actually occur in the time window.
+
+### 7.2. Equidistribution of crossing phases
+
+On a transverse subarc put
+\[
+H(s)=u\cdot\gamma(s).
+\]
+For each root \(s_k\) of
+\[
+MH(s_k)=k
+\]
+define
+\[
+\phi_k=-l\cdot\gamma(s_k)\pmod1.
+\]
+
+After passing to a subsequence \(u\to u_\infty\), on any fixed subarc transverse to \(u_\infty\) one has
+\[
+\frac1M\sum_k F(s_k,\phi_k)
+\longrightarrow
+\int\!\!\int_0^1
+F(s,\theta)|u_\infty\cdot\gamma'(s)|\,d\theta\,ds.
+\tag{7.5}
+\]
+
+**Proof.** By Weyl's criterion it suffices to test \(F(s,\theta)=a(s)e^{2\pi i r\theta}\).
+
+Replace sampling at \(MH(s)\in\mathbb Z\) by a smooth periodic approximate delta of width \(\rho\). Transversality and \(|l|=O(M)\) give a normalized error \(O_r(\rho)+o(1)\).
+
+Expanding the periodic kernel into a Fourier series produces spatial frequencies
+\[
+jm-rl,\qquad j\in\mathbb Z.
+\]
+For each fixed \((j,r)\ne(0,0)\), their lengths tend to infinity: otherwise the corresponding dual vectors, whose time components \(j\beta-r\beta'\to0\), would contradict total irrationality. They are nonzero because the two dual coordinates are independent.
+
+Curvature gives decay of each Fourier integral. The smooth kernel supplies summable Fourier coefficients. Letting \(\rho\downarrow0\) proves (7.5). \(\square\)
+
+### 7.3. Counting transverse crossings
+
+Choose dyadic \(N\) with
+\[
+h_N=N/Q\to h,\qquad 0<h<1/2,
+\]
+where \(h\) will be specified below. Put \(\delta=c/\sqrt N\).
+
+By (5.4), (7.1) and (7.3),
+\[
+M\delta=o(1),\qquad
+\frac{Q|\beta|}{M}=o(\delta),\qquad
+d=o(\delta).
+\tag{7.6}
+\]
+In particular, on a fixed transverse subarc, the first coordinate in (7.4) confines all counted points of layer \(k\) to an \(O(\delta)\) neighborhood of its crossing \(s_k\).
+
+The second coordinate gives
+\[
+n/Q=j-l\cdot\gamma(s_k)+o(1).
+\]
+Thus, away from the endpoints of the limiting time window, the crossing contributes exactly one progression if
+\[
+\phi_k\in[h,2h),
+\]
+and none otherwise.
+
+The progression has spatial step \(e\), whose direction tends to \(b\), since
+\[
+|u\cdot e|=|\beta|q/M=o(d).
+\]
+Its intersection with the tube consequently contains
+\[
+\frac{2\delta}{d\,|u\cdot\gamma'(s_k)|}(1+o(1))+O(1)
+\]
+points, uniformly on fixed transverse subarcs.
+
+Indeed, the tube cuts the progression line in a segment of length
+\[
+\frac{2\delta}{|u\cdot\gamma'(s_k)|}(1+o(1)),
+\]
+and the time coordinate varies by \(o(Q)\) along this segment, by (7.2) and \(M\delta=o(1)\).
+
+Using (7.5), first with time-window margins and then letting the margins vanish, gives for every transverse subarc \(I\)
+\[
+\frac{\#\text{ hits on }I}{\sqrt N}
+\longrightarrow 2c|I|.
+\tag{7.7}
+\]
+Here the normalization uses
+\[
+\frac{2\delta}{d\sqrt N}\sim\frac{2c}{hM},
+\]
+and the fraction of selected phases is \(h\). The \(O(1)\) rounding errors sum to \(O(M)=o(\sqrt N)\).
+
+### 7.4. Excluding exceptional tangencies
+
+This is the essential remaining step.
+
+Extend the arc slightly so that the limiting projection direction has no tangencies at the extended endpoints. There are finitely many critical points \(s_*\) of the moving projection \(H\), varying continuously for large indices.
+
+There is a subsequence on which all their phases
+\[
+-l\cdot\gamma(s_*)\pmod1
+\]
+converge. Also pass to a subsequence where
+\[
+2^{\lfloor\log_2Q\rfloor}/Q\to h_0\in[1/2,1].
+\]
+
+Choose a fixed sufficiently large integer \(D\) such that
+\[
+[h,2h],\qquad h=2^{-D}h_0,
+\]
+avoids all those finitely many limiting phases on the circle. This is always possible, including when some limiting phases are zero.
+
+Set
+\[
+N=2^{\lfloor\log_2Q\rfloor-D}.
+\]
+
+For every fixed \(A>0\), the region
+\[
+|s-s_*|\le A/M
+\]
+then contributes **no hits** for sufficiently large indices.
+
+Indeed, near the critical point the tangent is parallel to \(b\). Taylor expansion and (7.2) give
+\[
+|l\cdot(\gamma(s)-\gamma(s_*))|
+\ll
+\frac{q}{M}\frac A M
++
+M\frac{A^2}{M^2}
+=o(1).
+\]
+The tube thickness contributes only \(O(M\delta)=o(1)\) to this phase. Equation (7.4) would therefore force \(n/Q\) into an \(o(1)\) neighborhood of an excluded phase.
+
+### 7.5. Bounding the remaining tangent neighborhoods
+
+Write \(x=|s-s_*|\). Nonzero curvature gives uniformly
+\[
+|H'(s)|\asymp x,\qquad
+|H(s)-H(s_*)|\asymp x^2.
+\]
+From (7.1),
+\[
+\delta=O(M^{-2}).
+\]
+
+Consider one dyadic annulus
+\[
+r\le x\le2r,\qquad A/M\le r\le\eta.
+\]
+There are
+\[
+O(1+Mr^2)
+\]
+possible layer integers \(k\).
+
+For \(A\) sufficiently large, each such layer restricts \(s\) to one or a bounded number of intervals of length
+\[
+O(\delta/r).
+\]
+The variation of the second arithmetic coordinate over any such interval is
+\[
+O(M\delta/r)=O(1).
+\]
+Hence only \(O(1)\) progression labels \(j\) occur there. Each progression contributes at most
+\[
+O\left(1+\frac{\delta}{dr}\right)
+\]
+points.
+
+After division by \(\sqrt N\), the annulus therefore contributes
+\[
+\ll
+(1+Mr^2)\left(\frac1{\sqrt N}+\frac1{Mr}\right).
+\]
+Summing dyadic annuli gives
+\[
+\limsup
+\frac{\#\{\text{hits with }A/M\le x\le\eta\}}{\sqrt N}
+\ll \eta+A^{-1}.
+\tag{7.8}
+\]
+
+First let \(A\to\infty\), then \(\eta\downarrow0\). Together with the central exclusion and (7.7), this proves the full asymptotic also in the extremely singular case.
+
+All scale choices were independent of \(c\). This completes the proof of Theorem 1.
+
+---
+
+## 8. Higher-dimensional extension
+
+The lower-bound mechanism has a particularly clean generalization.
+
+**Theorem 2.** Let \(1,\alpha_1,\ldots,\alpha_d\) be rationally independent, \(d\ge2\). Let \(\Sigma\subset\mathbb T^d\) be a compact smooth embedded hypersurface patch with nonvanishing Gaussian curvature and area \(S\). Along some sequence of dyadic \(N_j\),
+\[
+\liminf_{j\to\infty}
+\frac{\#\{N_j\le n<2N_j:
+\operatorname{dist}(n\alpha,\Sigma)<cN_j^{-1/d}\}}
+{N_j^{1-1/d}}
+\ge 2cS.
+\]
+
+**Proof.** Use the unimodular lattice
+\[
+\Lambda_N=\{(n/N,N^{1/d}(n\alpha-p))\}.
+\]
+
+The compact branch is unchanged, using decay of the Fourier transform of curved hypersurface measure.
+
+In the singular branch choose switching scales with two independent \(o(1)\) vectors, spanning \(V_N\), and average over their saturated two-dimensional plane lattice exactly as in Section 3.
+
+The Fourier support of the averaged measure is
+\[
+\Lambda_N^*\cap V_N^\perp.
+\]
+Its rank is \(d-1\). In particular all its spatial integer frequencies \(m\) belong to a spatial subspace \(W_N\) of dimension at most \(d-1\).
+
+Pass to a limiting proper subspace \(W\). On hypersurface patches whose normals stay a positive angle away from \(W\), all the nonzero spatial phases are uniformly nonstationary. Their normalized Fourier contributions are
+\[
+O_A((1+|m|)^{-A}).
+\]
+
+For clarity, there is at most one relevant temporal frequency per spatial \(m\) in this annihilator lattice: a nonzero purely temporal vector cannot annihilate a plane containing a lattice vector of nonzero time coordinate. The latter condition holds at large switching scales because a nonzero lattice vector of zero time coordinate has norm at least \(N^{1/d}\).
+
+For each fixed nonzero \(m\), the temporal frequency tends to infinity by irrationality, so its contribution tends to zero. Summability over \(m\in\mathbb Z^d\) now gives convergence to the volume term on every transverse patch.
+
+The Gauss map is locally nonsingular. Consequently the points whose normal belongs to \(W\) have surface measure zero. Exhaustion and positivity give the result. \(\square\)
+
+This proof needs less than everywhere nonzero Gaussian curvature: it suffices that the Gauss-map preimage of each proper linear subspace have surface measure zero, together with appropriate Fourier decay in the compact branch.
+
+**Limitation.** This does not yet give the higher-dimensional full asymptotic along selected scales. Multiple collapsing dual directions create a more complicated tangency problem.
+
+---
+
+## 9. Explicit counterexample to full-sequence estimates
+
+The suggested rational-circle obstruction works, even with an explicit finite-type translation.
+
+Let
+\[
+\xi=\sum_{j\ge1}2^{-16^j},
+\qquad
+\alpha=(\xi,\xi^2).
+\]
+Write
+\[
+\xi_j=a_j/b_j,\qquad b_j=2^{16^j},
+\qquad q_j=b_j^2.
+\]
+Then
+\[
+|\xi-\xi_j|\ll b_j^{-16},
+\]
+and therefore
+\[
+\left\|\alpha-\left(\frac{a_jb_j}{q_j},
+\frac{a_j^2}{q_j}\right)\right\|
+\ll q_j^{-8}.
+\tag{9.1}
+\]
+
+### 9.1. This translation has finite Diophantine type
+
+For completeness, let \(P\in\mathbb Z[X]\) be nonzero of degree at most two and coefficient height \(H\ge2\).
+
+Choose the first \(j\) with
+\[
+b_j\ge H.
+\]
+Among \(\xi_j,\xi_{j+1},\xi_{j+2}\), at least one, say \(\xi_i\), is not a root of \(P\). Thus
+\[
+|P(\xi_i)|\ge b_i^{-2}.
+\]
+Meanwhile,
+\[
+|P(\xi)-P(\xi_i)|\ll H b_i^{-16}
+=o(b_i^{-2}).
+\]
+Since \(b_i\le H^{16^3}\), up to harmless fixed constants, we obtain
+\[
+|P(\xi)|\gg H^{-C}
+\]
+for an absolute finite \(C\).
+
+Consequently \(1,\xi,\xi^2\) are rationally independent and
+\[
+\|m\cdot\alpha\|_{\mathbb R/\mathbb Z}
+\gg |m|^{-C}.
+\]
+In particular, ordinary discrepancy admits a power-saving bound by the standard Erdős–Turán–Koksma argument.
+
+### 9.2. A curved arc avoiding the rational grids
+
+Take a compact arc \(\Gamma\) of the circle
+\[
+x^2+y^2=1/9
+\]
+lying inside a coordinate chart.
+
+Because every \(q_j\) is a power of two, any grid point \((a/q_j,b/q_j)\) satisfies
+\[
+\left|
+\frac{a^2+b^2}{q_j^2}-\frac19
+\right|
+=
+\frac{|9(a^2+b^2)-q_j^2|}{9q_j^2}
+\ge \frac1{9q_j^2}.
+\]
+Hence
+\[
+\operatorname{dist}(q_j^{-1}\mathbb Z^2,\Gamma)
+\gg q_j^{-2}.
+\tag{9.2}
+\]
+The same bound holds modulo the torus by considering lifts.
+
+Now choose the dyadic scale
+\[
+N_j=q_j^5.
+\]
+For every \(n\in[N_j,2N_j)\), (9.1) gives
+\[
+\operatorname{dist}(n\alpha,q_j^{-1}\mathbb Z^2)
+\ll q_j^{-3}.
+\]
+But
+\[
+cN_j^{-1/2}=cq_j^{-5/2}=o(q_j^{-2}).
+\]
+Combining with (9.2) proves
+\[
+\boxed{
+\#\{N_j\le n<2N_j:
+\operatorname{dist}(n\alpha,\Gamma)<cN_j^{-1/2}\}=0
+}
+\]
+for every sufficiently large \(j\), for each fixed \(c>0\).
+
+Thus even a smooth algebraic circle arc and a finite-type translation can have infinitely many completely empty dyadic blocks.
+
+Conversely, for the same translation, any curved arc containing the origin has at least
+\[
+\gg N_j/q_j=q_j^4
+\]
+hits on these scales, from multiples of \(q_j\). This is much larger than \(\sqrt{N_j}=q_j^{5/2}\).
+
+Hence both extreme deficits and extreme excesses occur.
+
+**Conclusion:** ordinary power-saving discrepancy alone is insufficient for this shrinking-target problem.
+
+---
+
+## 10. Algebraic coordinates versus algebraic phases
+
+These cases should not be conflated.
+
+### Algebraic coordinates
+
+If \(\alpha_1,\alpha_2\) are algebraic and \(1,\alpha_1,\alpha_2\) are rationally independent, the Schmidt Subspace Theorem gives, for every \(\epsilon>0\),
+\[
+\|m\cdot\alpha\|\gg_\epsilon |m|^{-2-\epsilon}.
+\]
+This is strong enough to prove the volume asymptotic along **all** scales.
+
+Here is one sufficient quantitative criterion.
+
+**Proposition.** The full-sequence asymptotic holds if
+\[
+\|m\cdot\alpha\|\gg |m|^{-\tau}
+\quad(m\ne0),
+\qquad \tau<8/3.
+\]
+
+**Proof sketch with the relevant exponent.** For dual frequencies of norm at most \(R\), the spatial integer frequencies satisfy
+\[
+|m|\le R\sqrt N,\qquad
+\|m\cdot\alpha\|\le R/N.
+\]
+Distinct such \(m\)'s are separated by
+\[
+\gg (N/R)^{1/\tau}.
+\]
+Packing in dyadic spatial annuli, and using the curvature estimate \(|m|^{-1/2}\), bounds their total nonzero normalized Fourier contribution by
+\[
+\ll
+R^{O(1)}
+\left(N^{-1/(2\tau)}+
+N^{3/4-2/\tau}\right).
+\]
+For bounded or moderately growing \(R\) this is a power saving precisely under the stated sufficient condition. Ambient mollification controls the remaining frequencies; squeezing gives the result.
+
+The criterion is not asserted optimal.
+
+### Algebraic phases
+
+For LRS applications the more natural hypothesis is often
+\[
+e^{2\pi i\alpha_1},\ e^{2\pi i\alpha_2}
+\in\overline{\mathbb Q}.
+\]
+This does **not** make the angles algebraic numbers.
+
+Under multiplicative independence, Baker-type estimates yield finite-type bounds on linear forms in the angles, but generally with exponents much too large for the preceding criterion.
+
+The explicit counterexample is a finite-type example, **not** a counterexample with algebraic phases. It shows why an argument invoking unspecified power-saving discrepancy is invalid, not why a stronger theorem for algebraic phases is impossible.
+
+The selected-scale theorem avoids this distinction entirely.
+
+---
+
+## 11. Consequence for repeated-root LRS
+
+Suppose an observed real sequence satisfies
+\[
+u_n=R^n\left(g(n\alpha)-n f(n\alpha)^2+o(1)\right),
+\qquad R>0,
+\]
+where \(f\) is locally Lipschitz and \(g\) continuous, and there is a compact curved regular arc
+\[
+\Gamma\subset\{f=0\}
+\]
+on which \(g>0\).
+
+After shortening the arc if necessary, choose \(g_0>0\) and \(K<\infty\) such that in a neighborhood of \(\Gamma\),
+\[
+g\ge g_0,\qquad |f(x)|\le K\operatorname{dist}(x,\Gamma).
+\]
+For \(N\le n<2N\) and a tube hit of radius \(c/\sqrt N\),
+\[
+nf(n\alpha)^2\le2K^2c^2.
+\]
+Choose \(c\) so that
+\[
+2K^2c^2<g_0/2.
+\]
+For all sufficiently large such hits,
+\[
+u_n>0.
+\]
+Theorem 1 consequently gives infinitely many dyadic blocks with
+\[
+\#\{N\le n<2N:u_n>0\}\gg\sqrt N.
+\]
+
+No Baker discrepancy estimate, effective equidistribution rate, or algebraicity hypothesis is required once the stated representation and total irrationality are established.
+
+---
+
+## 12. Final assessment and next target
+
+| Claim | Assessment |
+|---|---|
+| Universal infinitely-often \(\gg\sqrt N\) lower bound | Proven |
+| Dyadic scales | Proven |
+| Sharp lower-volume constant along selected scales | Proven by plane averaging |
+| Full volume asymptotic along selected dyadic scales in dimension two | Proven above, with additional best-approximation and tangency analysis |
+| Higher-dimensional hypersurface lower bound | Proven |
+| Full-sequence estimate for arbitrary finite-type translations | False |
+| Full-sequence estimate for rationally independent algebraic coordinates | Proven using the Subspace Theorem |
+| Full-sequence estimate for algebraic phases | Not settled by these arguments |
+
+**Recommended presentation.** For the immediate LRS application, use Sections 1–3 and 11. That proof is short, robust, and already gives the sharp lower constant. Treat the exact selected-scale asymptotic as a separate strengthening: its genuinely new ingredient is the second integer coordinate and the exclusion of finitely many exceptional tangent phases.
+
+The strongest natural next target is the higher-dimensional selected-scale asymptotic. The plane-averaging proof already gives the correct lower constant there; what remains is an upper-concentration theorem near the exceptional Gauss-map locus in the presence of several independent collapsing dual frequencies.

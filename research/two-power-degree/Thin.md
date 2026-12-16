@@ -4,6 +4,8 @@
 
 GPT-6.3 Astra supplied this counterexample to unrestricted state recovery in its [first reading, Section 6](astra-state-recovery.txt). Codex gives a different gap argument below which also reduces its complete theory to a question about a colored order. This does not assign that order an exact Turing degree.
 
+**Follow-up.** [Curves.md](Curves.md) shows that the hits below include many multiples of convergent denominators and considers a different two-phase example with a curved zero set. The order-theory question in Section 4 remains open.
+
 ## 1. A phase window that shrinks
 
 Let $z=3+4i$, $w=z/5=e^{2\pi i\alpha}$, and

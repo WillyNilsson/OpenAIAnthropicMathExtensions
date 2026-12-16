@@ -1,6 +1,6 @@
 # Repeated lengths force a primitive discrepancy
 
-**Proposed proof, 16 December 2026.** A standalone arithmetic input to [the period certificate](Period.md). Willy Nilsson directs the project. GPT-6.3 Astra discovered the repeated-length argument for two expanding real embeddings in [reading 9](astra-rigidity.txt). Codex gives a two-sided proof below to include contracting and complex embeddings. [Reading 10](astra-audit.txt) tested the original quadratic proof, including a different one-sided simplification. A further Claude Fable reading identified the missing half-displacement step, now included in Section 3. Its local cell bound has a Lean proof under the stated transport and inverse bounds. The full discrepancy theorem remains a written draft without independent human review.
+**Proposed proof, 16 December 2026.** A standalone arithmetic input to [the period certificate](Period.md). Willy Nilsson directs the project. GPT-6.3 Astra discovered the repeated-length argument for two expanding real embeddings in [reading 9](astra-rigidity.txt). Codex gives a two-sided proof below to include contracting and complex embeddings. [Reading 10](astra-audit.txt) tested the original quadratic proof, including a different one-sided simplification. A further Claude Fable reading identified the missing half-displacement step, now included in Section 3. Its local cell bound has a Lean proof under the stated transport and inverse bounds. The full discrepancy theorem remains a written draft without independent human review. See also the [projected variant for neutral conjugates](Neutral.md).
 
 ## 1. Statement
 
@@ -150,3 +150,9 @@ $$
 This is a contradiction. At least one successful range exists, proving (1).
 
 The very long but bounded interval is important. A positive entropy statement, a density theorem, and a count of all possible words at one fixed horizon would be different results. The present proof uses only a single close pair per successful modulus, with no uniform effective estimate of the last exceptional height from Diophantine approximation.
+
+## 8. Lean handoff
+
+The [incidence proofs](lean/Extensions/Incidence.lean) isolate three finite or numerical steps. In Section 5, use one representative per occupied non-rich cell. With $I$ the representatives, $H$ the distances, $A$ the endpoint labels and $D$ the fixed-pair fibre bound, `Extensions.Incidence.nonrich` gives $|I||H|\le |A|^2D$. In Section 6 give each representative and distance weight one exactly when both endpoints are nonexceptional and zero otherwise. The result `Extensions.Incidence.two_scale` uses that at least half the distances are usable at every representative, and gives $|I|\le2|A|^2D$. One can pad the endpoint alphabet with a dummy label for unused incidences. In Section 7, `Extensions.Incidence.obstruction` proves the iteration bound $9/10+j/2$ from the supplied start and normalized recurrence.
+
+Still needed are the construction of the number-field labels, proof of (3) and propagation across rich sites, exceptional-site counts, the initial and final scale estimates, and instantiation of the finite lemmas with those data. Neither the full discrepancy theorem nor its neutral-coordinate variant has been checked end to end.

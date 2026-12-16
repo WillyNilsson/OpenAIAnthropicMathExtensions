@@ -1,10 +1,14 @@
 {
   "sources": {
+    "Extensions.Guard": "6d569b8eca56a8f4c9dcef9c7051b9554abaf63ad63a79a22968975c4ccda0ca",
+    "Extensions.Incidence": "d54538c13af971651f7cc21e8b292eb95267e25bfbb17a5f504f0f01fc92293a",
+    "Extensions.Log": "0947994ec6217c82a1f517c46c21091fffd4645de8f644b179e6446dab9d2034",
     "Extensions.Middle": "252dbe5944f6ae16aa32b440320b843fa9403066da992b5afb9ba1c854aa8cc3",
+    "Extensions.Period": "ca86c6df986536428fae3ade45ae2cd3411b77b9bc589d3257bcc6c94e2d30d0",
     "Extensions.Separated": "f90bff7c9174c599b8dca9b555d950f7b32c5214a33ee7b411d2079f9a2e898f",
     "Extensions.TraceCode": "691762595515b83d70676713b0a5b9437dda05807cec47380c9a0f10d759faf9",
     "Extensions.TraceFive": "7ac8126edd8df426898148ede257dc88e2692fa812792e828c6ee366707b7f70",
-    "Extensions.TraceUpper": "670366946e21247df039f09595f20ce1103dcfef8580bf96afa2af37d0efb455",
+    "Extensions.TraceUpper": "ab89a9de734abdbedf1bd1dc3f8a34caf83b0f2b092b02be8a44a1941bc744eb",
     "FixedQuery.Anchor": "116f2bf0aae3922b5c5b5f96a699854af46e73c8eae64133f82ddb666521c0a5",
     "FixedQuery.Asymptotic": "9ff81629f6437b287950718f2b0ff3e7f9c2a589b45c486f4438e026e01a2278",
     "FixedQuery.Compiler": "586e440c498fb64383bf76e3a23344911447bc9fac9cf5c4a02d3bde0ef19366",
@@ -52,6 +56,102 @@
   },
   "theorems": [
     {
+      "axioms": [],
+      "module": "Extensions.Guard",
+      "name": "Extensions.Guard.forbidden",
+      "statement": "∀ {Row : Type} (h W T : ℕ) (val : Row → ℕ) (allowed bad : Row → Row → Prop) (test : ℕ → ℕ → Prop),\n  (∀ (w u : ℕ), h ≤ w → w ≤ W → w ≤ u → u ≤ w + T → ∃ r s, allowed r s ∧ val r = w ∧ val s = u) →\n    (∀ (r s : Row), allowed r s → h ≤ val r ∧ val r ≤ W ∧ val r ≤ val s ∧ val s ≤ val r + T) →\n      (∀ (r s : Row), allowed r s → (bad r s ↔ test (val r) (val s))) →\n        ((¬∃ r s, allowed r s ∧ bad r s) ↔\n          ∀ (w u : ℕ), h ≤ w → w ≤ W → w ≤ u → u ≤ w + T → ¬test w u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Guard",
+      "name": "Extensions.Guard.shift_test",
+      "statement": "∀ (h W T : ℕ) (f : ℕ → ℝ) (τ : ℝ),\n  0 < τ →\n    (∀ j ≤ T, ↑h ≤ ⌊f j⌋ ∧ ⌊f j⌋ ≤ ↑W) →\n      ((∀ (w u : ℕ),\n          h ≤ w → w ≤ W → w ≤ u → u ≤ w + T → ¬(τ ≤ f (u - w) - ↑w ∧ f (u - w) - ↑w ≤ 1 - τ)) ↔\n        ∀ j ≤ T, f j - ↑⌊f j⌋ < τ ∨ 1 - τ < f j - ↑⌊f j⌋)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Incidence",
+      "name": "Extensions.Incidence.by_label",
+      "statement": "∀ {I A : Type} [inst : Fintype I] [inst_1 : Fintype A] [inst_2 : DecidableEq A] (f : I → A)\n  (v : I → ℕ) (D : ℕ),\n  (∀ (a : A), (∑ i, if f i = a then v i else 0) ≤ D) → ∑ i, v i ≤ Fintype.card A * D"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Incidence",
+      "name": "Extensions.Incidence.nonrich",
+      "statement": "∀ {I H A : Type} [inst : Fintype I] [inst_1 : Fintype H] [inst_2 : Fintype A]\n  [inst_3 : DecidableEq A] (pair : I → H → A × A) (D : ℕ),\n  (∀ (i j : I) (h k : H), pair i h = pair j k → h = k) →\n    (∀ (h : H) (a : A × A), (∑ i, if pair i h = a then 1 else 0) ≤ D) →\n      Fintype.card I * Fintype.card H ≤ Fintype.card A ^ 2 * D"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Incidence",
+      "name": "Extensions.Incidence.obstruction",
+      "statement": "∀ (y : ℕ → ℝ) (j : ℕ) (ceiling : ℝ),\n  9 / 10 ≤ y 0 →\n    y j ≤ ceiling →\n      (∀ i < j, y i ≤ max (y (i + 1) / 2) (y (i + 1) - 1) + 1 / 10) → 9 / 10 + ↑j / 2 ≤ ceiling"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Incidence",
+      "name": "Extensions.Incidence.two_scale",
+      "statement": "∀ {I H A : Type} [inst : Fintype I] [inst_1 : Fintype H] [inst_2 : Fintype A]\n  [inst_3 : DecidableEq A] [Nonempty H] (pair : I → H → A × A) (good : I → H → ℕ) (D : ℕ),\n  (∀ (i : I), Fintype.card H ≤ 2 * ∑ h, good i h) →\n    (∀ (h : H) (a : A × A), (∑ i, if pair i h = a then good i h else 0) ≤ D) →\n      Fintype.card I ≤ 2 * (Fintype.card A ^ 2 * D)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Log",
+      "name": "Extensions.Log.log_law",
+      "statement": "∀ (L : Polynomial ℤ) (c : ℤ) (m n : ℕ),\n  Polynomial.eval 0 L = 0 →\n    (1 + Polynomial.X) * Polynomial.derivative L = Polynomial.C c * (1 - (-Polynomial.X) ^ m) →\n      Polynomial.X ^ (m + 1) ∣ L.comp ((1 + Polynomial.X) ^ n - 1) - Polynomial.C ↑n * L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Log",
+      "name": "Extensions.Log.series_derivative",
+      "statement": "∀ (a : ℕ → ℤ) (m : ℕ) (c : ℤ),\n  (∀ i < m, a i * (↑i + 1) = c * (-1) ^ i) →\n    (1 + Polynomial.X) * Polynomial.derivative (Extensions.Log.series a m) =\n      Polynomial.C c * (1 - (-Polynomial.X) ^ m)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Log",
+      "name": "Extensions.Log.series_zero",
+      "statement": "∀ (a : ℕ → ℤ) (m : ℕ), Polynomial.eval 0 (Extensions.Log.series a m) = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Log",
+      "name": "Extensions.Log.specialize",
+      "statement": "∀ {R : Type} [inst : CommRing R] (L : Polynomial ℤ) (c : ℤ) (m n : ℕ),\n  Polynomial.eval 0 L = 0 →\n    (1 + Polynomial.X) * Polynomial.derivative L = Polynomial.C c * (1 - (-Polynomial.X) ^ m) →\n      ∀ (x : R),\n        x ^ (m + 1) = 0 →\n          Polynomial.eval₂ (Int.castRingHom R) ((1 + x) ^ n - 1) L =\n            ↑n * Polynomial.eval₂ (Int.castRingHom R) x L"
+    },
+    {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -90,6 +190,70 @@
       "module": "Extensions.Middle",
       "name": "Recurrence.Rigidity.transported_small",
       "statement": "∀ (a l r : ℂ) {δ F : ℝ},\n  0 ≤ δ → ‖a‖ ≤ δ ∨ 1 ≤ δ * ‖a‖ → ‖l‖ ≤ F → ‖r‖ ≤ F → a * (a * l) = r → ‖a * l‖ ≤ δ * F"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Period",
+      "name": "Extensions.Period.clear_once",
+      "statement": "∀ {R : Type} [inst : CommRing R] (x d C V : R) (e : ℕ),\n  x * (C + d * V) = 0 → x * d ^ e = 0 → x * C ^ e = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Period",
+      "name": "Extensions.Period.force_square",
+      "statement": "∀ (p q t a order : ℤ),\n  0 < a → order ∣ a * (p ^ 2 - q * t) → |a * (p ^ 2 - q * t)| < order → p ^ 2 = q * t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Period",
+      "name": "Extensions.Period.interpolate",
+      "statement": "∀ (p t y x b i j k : ℤ),\n  i ≠ j →\n    i ≠ k →\n      j ≠ k →\n        (p + i * x) ^ 2 = (y + i) * (t + i * b) →\n          (p + j * x) ^ 2 = (y + j) * (t + j * b) →\n            (p + k * x) ^ 2 = (y + k) * (t + k * b) → x ^ 2 = b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Period",
+      "name": "Extensions.Period.leading",
+      "statement": "∀ {R : Type} [inst : CommRing R] (a : ℕ → ℤ) (e : ℕ) (x : R),\n  ∃ V, Extensions.Period.value (Extensions.Log.series a (e + 1)) x = x * (↑(a 0) + x * V)"
+    },
+    {
+      "axioms": [],
+      "module": "Extensions.Period",
+      "name": "Extensions.Period.log_pair",
+      "statement": "∀ {R : Type} [inst : CommRing R] (L : R → R) (u : R) (p q : ℕ),\n  L ((u ^ p) ^ q - 1) = ↑q * L (u ^ p - 1) →\n    L ((u ^ q) ^ p - 1) = ↑p * L (u ^ q - 1) → ↑q * L (u ^ p - 1) = ↑p * L (u ^ q - 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Period",
+      "name": "Extensions.Period.logarithm_implication",
+      "statement": "∀ {R : Type} [inst : CommRing R] (a : ℕ → ℤ) (c : ℤ) (p q t e : ℕ) (u : R),\n  (∀ i < e + 1, a i * (↑i + 1) = c * (-1) ^ i) →\n    (u ^ p - 1) ^ (e + 2) = 0 →\n      (u ^ q - 1) ^ (e + 2) = 0 →\n        (u ^ t - 1) ^ (e + 2) = 0 →\n          Extensions.Period.value (Extensions.Log.series a (e + 1)) (u ^ p - 1) ^ 2 =\n              Extensions.Period.value (Extensions.Log.series a (e + 1)) (u ^ q - 1) *\n                Extensions.Period.value (Extensions.Log.series a (e + 1)) (u ^ t - 1) →\n            (↑p ^ 2 - ↑q * ↑t) * (u ^ q - 1) ^ 2 * ↑c ^ (2 * e) = 0"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Period",
+      "name": "Extensions.Period.square_test",
+      "statement": "∀ {R : Type} [inst : CommRing R] (p q t d C V Lp Lt : R) (e : ℕ),\n  d ^ (e + 2) = 0 →\n    q * Lp = p * (d * (C + d * V)) →\n      q * Lt = t * (d * (C + d * V)) →\n        Lp ^ 2 = d * (C + d * V) * Lt → (p ^ 2 - q * t) * d ^ 2 * C ^ (2 * e) = 0"
     },
     {
       "axioms": [

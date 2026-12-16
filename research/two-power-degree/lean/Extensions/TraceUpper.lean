@@ -1,6 +1,6 @@
 import Extensions.TraceFive
 import Extensions.TraceCode
-import Extensions.Middle
+import Extensions.Guard
 import Mathlib.Analysis.Real.Sqrt
 
 namespace FixedQuery.TraceFive
