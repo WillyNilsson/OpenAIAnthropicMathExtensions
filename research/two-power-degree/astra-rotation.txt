@@ -1,0 +1,703 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+Referee report on early Sections 1–4 of Rotation.md, astra-gaussian.txt, Synchrony.md and Extensions.md. Consult the revised notes for corrections and limitations.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Referee report: clipped oscillatory recovery and the simple-root upper bound
+
+**For Willy Nilsson’s classification — mathematical review of the supplied drafts**
+
+## Verdict
+
+I find the new recovery argument substantially sound, including its extension to arbitrary nondegenerate nonreal quadratic pairs and the stated mixed order-four family. I find no need for an additional assumption granting access to the original enumeration, synchronized state, or index.
+
+The two-table construction survives the change of quadratic field and the small-modulus case, provided the magnitude gauge and matching constants are changed together.
+
+For Synchrony/Extensions, I find **one substantive gap in the fixed-query argument as written**: dominance across a cut below the synthetic parameter position is not justified. There is a simple repair. I also find that several of the more delicate proposed steps, including exact crossing-list transport and determinant packing, can be justified as proposed. I give the checks below, together with a simplification of the halting-oracle argument.
+
+My conclusions are:
+
+| Claim | Assessment |
+|---|---|
+| Five-value Gaussian recovery | Pass |
+| Repeated arbitrary nonreal quadratic pair | Pass |
+| Mixed pair, \(2\le|\lambda|<|z|\) | Pass |
+| Mixed pair, \(\lambda=\pm1\) | Pass, with a minor correction concerning the slope |
+| Generalized two-table lower bound | Pass with the gauge specifications below |
+| Simple-root arithmetic return mechanism | Pass on the stated classical arithmetic inputs |
+| Synchrony local elimination | Pass with qualifications below |
+| Simple-root polynomial-time fixed-query compilation | Gap as written; repaired below |
+| Previously cited v8 upper bounds and external lower-bound theorems | Taken separately as assumptions, not independently verified here |
+
+I have not checked external manuscripts, formalizations, or computational diagnostics. The review concerns the mathematical arguments supplied in the question.
+
+---
+
+# A. Recovery and the two-jump classification
+
+## A1. The separation argument is valid
+
+The height argument in recovery §3 is useful enough to state precisely, since it also removes a potential ambiguity about polynomial coefficients.
+
+Use product-formula-normalized absolute values. Suppose the nonzero integral coordinates \(X_i\) satisfy the stated height and local-product hypotheses, and pass to a subsequence on which all normalized local logarithms converge.
+
+Choose a minimal-dimensional subspace containing infinitely many instance vectors. On that subspace choose coordinate projections \(x_1,\ldots,x_d\) forming a basis of the dual. Write a further coordinate as
+\[
+X=\sum b_i x_i.
+\]
+
+Suppose \(b_j\ne0\) and, at some \(v_0\in S\),
+\[
+|X|_{v_0}/|x_j|_{v_0}\le \exp(-cN)
+\]
+along a subsequence.
+
+Replace \(x_j\) by \(X\) at that place only. The local forms remain independent, and their unnormalized product is at most
+\[
+\exp(-cN+o(N)).
+\]
+Writing \(H\) for the multiplicative projective height of the basis-coordinate vector, integrality outside \(S\) gives
+\[
+\prod_{v\in S}\|x\|_v\ge H,\qquad H\le \exp(CN).
+\]
+Consequently the normalized product is at most \(H^{-d-\delta}\) for some fixed \(\delta>0\), eventually. The Subspace Theorem contradicts minimality. Bounded-height exceptions are harmless by projective Northcott finiteness; dimension one is immediate.
+
+Thus every coordinate used with nonzero coefficient has limiting local logarithm at most that of \(X\), place by place. The sums of these limiting logarithms over \(S\) are zero, so all these inequalities are equalities.
+
+It follows that every fixed relation splits by limiting valuation vector. This proves the proposed separation assertion.
+
+For the noncancellation consequence, after deleting vanishing subsums, the contribution of the class containing an exponentially large coordinate is nonzero. In its basis expansion some coefficient is nonzero. Replacing the corresponding basis form by the total sum gives exactly the same contradiction if that sum is exponentially smaller at the selected place.
+
+**Polynomial factors cause no difficulty.** After fixed denominator clearing, their norms and all their archimedean sizes are polynomially bounded; their nonzero finite-place logarithmic contributions are \(O(\log N)\). This is sufficient here. They need not themselves be \(S\)-units.
+
+For the intended applications the separation argument therefore supplies both the growth estimate and the required exact splitting of relations. No effective Subspace Theorem is needed.
+
+## A2. The Gaussian recognition rule passes
+
+I checked the carry transitions in §1. The transition criterion is equivalently
+\[
+u+c\equiv 2v\pmod5,
+\]
+and the displayed tree exhausts the possibilities, including internal zero gaps. The only terminating nonempty path is the claimed full list.
+
+The remaining checks also work:
+
+* The comparison bound implies \(m/N\to1\).
+* The conjugate divisibility argument forces \(Y=0\), since \(5^m\) eventually exceeds \(100NR^N\).
+* The highest-cluster limit has a nonempty vanishing sublist with distinct exponents. The carry result forces all five indices into that cluster and forces their order.
+* The determinant of the displayed recovery matrix (3) is \(20\), not merely nonzero.
+* The strict inequalities hold on an open phase patch. Syndetic visits, followed by finitely many fixed forward shifts, recover the complete tail.
+
+Importantly, the proof applies to **any choice of representing indices** for the five observed values. It does not require eventual injectivity of the clipped enumeration. Strictly distinct observed values already force distinct chosen indices.
+
+Thus this is genuine unlabelled-range recovery.
+
+## A3. The general stride lemma passes
+
+The finite-rank unit theorem is being applied correctly. After expansion, regard each term as a fixed integer multiplier times a monomial in \(z,\bar z\). In a minimal vanishing part its monomial ratios belong to a finite set. After subsequencing, these ratios are fixed.
+
+Multiplicative independence of \(z,\bar z\) then makes equality of the formal \(\bar Z\)-degrees necessary: varying \(m_j\) affects only the \(z\)-exponent.
+
+The resulting three equations in the \(v_j\) are the stated second differences. The argument ruling out a nonconstant progression is also correct. In particular, for
+\[
+z^a+z^b=2z^c
+\]
+with distinct exponents, reduction after division by the least power rules out a strict minimum at either endpoint, even at primes above \(2\). It does not require that \(2\) be invertible at the chosen prime. Two overlapping triples cannot then both have their middle exponents strictly minimal.
+
+The conclusion is stronger than needed for some small strides but is valid for all sufficiently large strides.
+
+### Explicit coefficient check
+
+To avoid any hidden zero-coefficient issue, write
+\[
+T=Z+\bar Z,\qquad D_h=Z\bar Z.
+\]
+The repeated-pair coefficient list is
+\[
+(D_h^2,-2TD_h,T^2+2D_h,-2T,1).
+\]
+Here \(T\ne0\), since otherwise \((z/\bar z)^h=-1\). All five coefficients are nonzero.
+
+For the mixed polynomial with \(A=|\lambda|^h\), the list is
+\[
+(A^2D_h,\,-A^2T-2AD_h,\,
+ A^2+2AT+D_h,\,-2A-T,\,1).
+\]
+Choose the prescribed phase patch for \(Z\) with \(T>0\). Again every coefficient is nonzero. For the three-factor polynomial the list is
+\[
+(-D_h,D_h+T,-1-T,1),
+\]
+also nonzero on that patch.
+
+These checks should be recorded explicitly. They preclude an accidental omitted observation in the recognition equation.
+
+### Generalized divisibility argument
+
+After denominator clearing, \(L=Y/z^m\) is integral. At a prime \(\mathfrak p\) with
+\[
+v_{\mathfrak p}(\bar z/z)>0
+\]
+the identity
+\[
+L=-(\bar z/z)^m\bar L
+\]
+implies
+\[
+v_{\mathfrak p}(L)\ge m.
+\]
+Hence a nonzero \(L\) has absolute norm at least \(2^m\), contrary to the proposed subexponential upper bound.
+
+Such a prime exists: otherwise the quotient of norm one would be a unit in the imaginary quadratic field and hence torsion.
+
+The polynomial coefficient \(an+b\) introduces no further obstruction. It is nonzero eventually, its valuation contribution is logarithmic, and in the highest-cluster limit its normalization by \(aN\) tends to one.
+
+Finally the four-reading Vandermonde inversion is legitimate over rational coordinates of an integral basis. The map \(z^n\mapsto z^{n+1}\) is integral-linear in that basis. The recovery therefore gives precisely the signed state needed for the table construction.
+
+## A4. Mixed quadratic and rational roots
+
+### Case \(2\le|\lambda|<R\)
+
+The splitting into the \(z\)-only relation is justified by A1: the real contribution has a different archimedean rate, and \(z,\bar z\) have different finite-place rates. A vanishing real polynomial factor at an exceptional index can simply be discarded before passing to the tail.
+
+The six-base argument works. With \(B=|\lambda|\) and \(D=z\bar z\), the rational bases are
+\[
+1,B,B^2,D,BD,B^2D.
+\]
+They are distinct because \(D>B^2\).
+
+More explicitly, fixed ratios between monomials from distinct groups would imply, on comparing two different strides,
+\[
+q^{h-h'}z^a=1
+\]
+for a positive rational \(q\ne1\) and integer \(a\). If \(a\ne0\), a nonzero power of \(z\) is rational, contradicting nontorsion of \(z/\bar z\). If \(a=0\), the equation is impossible as well.
+
+Thus the groups cancel separately. Their coefficient pairings give the four successive differences of the \(v_i\), each multiplied by a nonzero integer. This forces the claimed progression.
+
+Four readings recover the four-dimensional synchronized state. In particular
+\[
+|\lambda^n|=B^n,\qquad |n\lambda^n|=nB^n.
+\]
+Absolute value is definable by finitely many sign cases, not by a variable multiplication operation.
+
+I therefore accept the transfer to the integer-base lower bound. The matching upper bound remains the separately supplied v8 input.
+
+### Case \(\lambda=\pm1\)
+
+The two rational-base groups give, as claimed,
+\[
+B_2-B_1=Z(B_1-B_0),\qquad
+B_3-B_2=Z(B_2-B_1).
+\]
+
+For completeness, put \(C=1-R^{-1}>0\). For distinct powers \(B_i,B_j\),
+\[
+C\max(|B_i|,|B_j|)
+\le |B_i-B_j|
+\le 2\max(|B_i|,|B_j|).
+\]
+Consequently the first difference identity implies
+\[
+\frac{|B_2|}{\max(|B_0|,|B_1|)}\longrightarrow\infty,
+\]
+and the second gives \(|B_3|/|B_2|\to\infty\). Hence
+\[
+\frac{B_3}{ZB_2}
+=\frac1Z+1-\frac{B_1}{B_2}\longrightarrow1.
+\]
+A power of \(z\) approaching one must eventually equal one, because its modulus belongs to the discrete set \(R^{\mathbb Z}\). Back-substitution proves both remaining stride identities.
+
+There is a small wording error in the proposed inversion: **the signed slope**, not its absolute value, distinguishes the two signs. The recovered affine component is
+\[
+I+jL,\qquad
+I=(an+b)\lambda^n,\quad L=ah\lambda^n.
+\]
+Branch on \(L=ah\) and \(L=-ah\), putting \(\epsilon=\lambda^n\). Then
+\[
+n=\frac{\epsilon I-b}{a}.
+\]
+Everything here is fixed rational-linear after branching and clearing denominators.
+
+This gives the genuine numerical index coupled to the rotating state, with no variable division.
+
+---
+
+## A5. General quadratic gauges: the necessary modification
+
+The proposed replacement of the Gaussian gauge is correct, but strict growth of the gauge alone is not sufficient for the particular matching proof. The following simultaneous inequalities suffice.
+
+Choose a homogeneous rational polyhedral gauge \(M\) on integral-basis coordinates and a rational \(l<1\) such that
+\[
+l|w|\le M(w)\le |w|,\qquad l^2R>1.
+\]
+Such a gauge exists by rational polyhedral approximation to the Euclidean norm in these coordinates. It is definable by a finite maximum of absolute values of rational linear forms.
+
+Put
+\[
+M_n=M(z^n),\qquad V_n=M(nz^n)=nM_n.
+\]
+Choose rational constants
+\[
+l^{-1}<b<lR,\qquad 1<C_1<C_2<lR.
+\]
+Define matching by
+\[
+b^{-1}V_t<M_u<bV_t.
+\]
+
+For \(a=\lceil R^k\rceil\) and \(a\le t\le a+k\), uniformly,
+\[
+\begin{aligned}
+M_{t+k}/V_t&\in[l(1-o(1)),l^{-1}(1+o(1))],\\
+M_{t+k-1}/V_t&\le(lR)^{-1}(1+o(1)),\\
+M_{t+k+1}/V_t&\ge lR(1-o(1)).
+\end{aligned}
+\]
+Also \(M_{n+1}/M_n\ge lR>1\). This establishes unique matches and the required long frames, including when \(R=\sqrt2\).
+
+For the word lemma, use the rational-linear observable
+\[
+A(w)=\operatorname{Re}(w).
+\]
+It has no zeros on the orbit. Replace the address-selection interval by
+\[
+C_1R^{i-t}<|\cos\pi(x+t\alpha)|<C_2R^{i-t}.
+\]
+Indeed,
+\[
+M_i\le R^i<C_1R^i<C_2R^i<lR^{i+1}\le M_{i+1}
+\]
+in normalized coordinates.
+
+The rest of the small-cosine avoidance proof is unchanged up to fixed constants. In particular its use of a convergent denominator \(q\) is sound: for every intervening offset difference \(0<d<q\),
+\[
+\|d\alpha\|\ge q^{-1}-d q^{-2}\ge q^{-2}.
+\]
+The finitely many following positions are also covered, since it is the **difference** from the selected position that must be less than \(q\), not necessarily the following position itself.
+
+All gauge operations are fixed Presburger operations. The identity \(V_n=nM_n\) is an external identity used in the proof, never a multiplication requested of the structure.
+
+## A6. Table language and the negative-table reduction
+
+I find the table argument sound. The following distinctions are essential for its validity.
+
+1. **Positions are state tuples.** Their order, immediate successor, interval membership, endpoint restrictions, matching uniqueness, and next-recognized-source relation are first-order definable.
+2. **Addresses are positions in a finite interval.** No numerical map from a position to its orbit index is used.
+3. The sign words \(+-^j+\), \(j\ge1\), encode binary relations without cross-boundary artifacts, since consecutive blocks meet at \(++\).
+4. A fixed machine has a fixed finite relation alphabet. Its square tableau can be checked by ordinary first-order quantification over the definable finite interval, with no second-order relation quantification.
+5. The forbidden input is specified by a cut in the tape order. It is not the externally measured length supplied as an additional parameter to the structure.
+6. Completion must be an actual machine state, with every intermediate transition checked. Output-table time must not permit padding.
+
+The search defining \(K_e(L)\) is an ordinary computable search. Matching uniqueness is decidable on proposed frames because the unweighted gauge is strictly increasing and unbounded. The marker lengths are computable by the finite-cover construction. The argument uses no computable bound on recurrence widths for finite codes.
+
+The crucial inequalities in the reduction are correct:
+\[
+P>j(L)\Longrightarrow L<L_P
+\Longrightarrow H_e(P)\ge K_e(L)+2.
+\]
+Conversely, bounded output lengths supply a uniform marker-gap bound throughout each qualifying frame, hence a single completed forbidden computation whose recurring representation eventually fits in every such frame.
+
+I find no circular use of the halting set or of an unprovided index operation here.
+
+### Full arithmetic when the numerical index is available
+
+The mixed \(\lambda=\pm1\) conclusion admits a short independent finish.
+
+The finite-word lemma gives codes for arbitrary finite subsets of target positions. With the index graph available, translate target positions \(u+i\) to numerical offsets \(i\) by addition. Require membership outside the target width to be false. Thus there is a first-order family of predicates \(X(i;\mathbf c)\) ranging over all finite subsets of \(\mathbb N\), with every code defining a finite set.
+
+For \(x>0\), define \(x\mid y\) by existence of such a finite set with least element \(0\), greatest element \(y\), and every consecutive pair differing by \(x\). This is exactly divisibility.
+
+Then
+\[
+s=\operatorname{lcm}(x,x+1)
+\quad\Longleftrightarrow\quad s=x^2+x
+\]
+for positive \(x\), and least positive common multiple is definable using divisibility and order. This defines squares and hence multiplication by polarization.
+
+The original integer recurrence range is arithmetically definable, giving the matching reduction to true arithmetic.
+
+## A7. Classification resulting from these checks
+
+Under the stated nondegeneracy, minimality and integrality assumptions:
+
+| Active roots | Degree of the clipped nonnegative-range theory |
+|---|---|
+| \(z,\bar z\), both double | \(0''\) |
+| \(z,\bar z\) simple, \(\lambda\) double, \(2\le|\lambda|<|z|\) | \(0''\) |
+| \(z,\bar z\) simple, \(\lambda\) double, \(|\lambda|=1<|z|\) | Degree of true arithmetic |
+
+The first row uses the checked two-table lower bound and the stipulated v8 upper bound. The second uses the stipulated integer-base theorem and v8 upper bound. The third follows from the finite-set argument above.
+
+These are fixed-structure results. Ineffective choices of a stride, numerical cutoff and bounded-gap constant suffice for existence of first-order definitions and corresponding fixed-structure reductions. They do not by themselves establish a uniform effective recovery algorithm from arbitrary recurrence presentations.
+
+---
+
+# B. Synchrony and the simple-root one-jump upper bound
+
+## B1. A genuine gap: cuts below the numerical parameter
+
+Synchrony §4 currently places the numerical parameter contribution at a synthetic height \(N\) and applies the same break rules as for exponential terms.
+
+This is not sufficient.
+
+Consider the comparison
+\[
+2^m-(2^m+1)+2^i,\qquad 1\le i\ll m,
+\]
+where the parenthesized quantity is the numerical input. Its synthetic position is at least \(m+1\). There can be a good cut between the low power and the high packet.
+
+The high group containing the parameter and \(2^m\) has sum \(-1\). The entire expression is positive.
+
+Thus the highest nonzero group need not determine the sign: the good-cut condition says nothing about near-cancellation involving an arbitrary high numerical parameter.
+
+### Repair: put the parameter in the bottom block
+
+For each test choose \(N=O(1+n)\) with absolute parameter contribution at most \(2^N\).
+
+* Suppress all breaks at cuts \(t\le N\).
+* Put the parameter and **every slot of position at most \(N\)** in a single bottom group.
+* Above \(N\), retain the ordinary break rule, starting the first chain at the synthetic position \(N\).
+
+At every permitted break the parameter is now on the low side. The enlarged low-side bound in §7.2 applies literally. The highest nonzero group determines the sign.
+
+The bottom group is still a polynomial-size parameter table. For a fixed pattern of slots in that group, those below \(N\) have \(O(1+N)\) possible indices each. The remaining slots form a bounded-length linked chain anchored at \(N\), and hence also have indices \(O(1+N)\). Enumerate these assignments and evaluate the entire bottom comparison exactly.
+
+The tests deciding which slots lie below \(N\), and which adjacent pairs break above it, remain path comparisons and local link conditions with the synthetic free index subsequently evaluated at \(N\).
+
+This repairs the argument without increasing the oracle or the fixed-query polynomial-time bound.
+
+It is a real defect in the supplied presentation, but not a counterexample to the proposed theorem.
+
+---
+
+## B2. Whole crossing lists: no counterexample found
+
+The exact-list invariant is stronger than recurrence of all fixed tuples. The distinction matters especially under projection and negation. I checked the following sufficient formulation.
+
+### Common transport criterion
+
+Suppose a crossing computation is a finite-depth enumeration in which:
+
+* each initial anchor is a path value of the query anchor;
+* each further call is at a path position of a previously enumerated slot;
+* all input relations have the whole-list property;
+* all filters have supplied high-argument cutoffs and are invariant under the assigned slot translations.
+
+At a fixed sufficiently high original anchor, the entire enumeration tree is finite. Apply the shift identity to its root calls. Their complete answer lists agree after translation. Inductively each subsequent original call and translated call then have corresponding complete answer lists. Finitely many calls permit passage to a common sufficiently late translation.
+
+This produces an isomorphism of enumeration trees, not merely an injection from original outputs into copied outputs. Filtering, duplicate removal and projection commute with it.
+
+A usable original-anchor cutoff is obtained by enumerating input tuples with a slot below the required cutoff and excluding their finitely many possible anchor positions, working backwards through the finite construction.
+
+This proves the exact transport required by the basic operations, subject to the stated compatibility of speeds. It also explains why pointwise recurrence alone would not have sufficed.
+
+### Initial links
+
+For a linked pair crossing \([z-c,z+c]\), choose the proposed flanking good cuts
+\[
+t_-+R<z-c,\qquad t_+>z+c.
+\]
+Every candidate has both endpoints in
+\[
+[t_-,t_++R).
+\]
+The translated cuts impose the translated confinement on **every** copied candidate. It is then sufficient to reproduce all cut bits and all inverse path thresholds in this fixed finite enclosing window.
+
+This excludes extra copied links, including links across empty bins.
+
+The same confinement covers finite chains by successive anchored calls. Signs in linked groups are filters, once B4 below is established.
+
+### Successor graphs
+
+The successor argument also gives whole lists. For \(p<z-c\) and \(q>z+c+1\) in \(U\), every crossing pair
+\[
+x=\min(U\cap[f(y),\infty))
+\]
+satisfies
+\[
+p\le f(y)\le z+c,\qquad z-c\le x\le q.
+\]
+The two copied flanks exclude all additional candidates outside the copied window, and the complete unary truth pattern inside it determines the graph. The strict version is the same with the threshold incremented.
+
+No recurrence of an unbounded absence condition is being assumed.
+
+## B3. Path normalization and elimination
+
+I find the path argument valid, with the following details worth making explicit.
+
+For an irrational scaling step \(c\), a fixed positive integer input \(n\) has \(cn\notin\mathbb Z\). Hence approximate integer shifts eventually preserve the floor or ceiling exactly. For \(c=p/q\), the integer
+\[
+pk_u-qk_{cu}
+\]
+tends to zero and so eventually vanishes.
+
+Composition gives the shift identity after excluding nonpositive intermediate arguments. The inverse thresholds are compositions of the same permitted elementary operations. There is no requirement to compute floors of arbitrary products of logarithms as single real operations.
+
+For common rescaling by \(v\), write
+\[
+f'_i(n)=vf_i(n)+O(1).
+\]
+A new crossing at \(z\) implies an old crossing at a chosen inverse-speed path \(p(z)\), with a fixed enlarged margin. The old transport uses slot shift
+\[
+k_{(u/v)/g_i}=k_{u/(vg_i)},
+\]
+which is exactly the new required shift. Filtering by the new hull is therefore invariant, including when two different path representatives have equal speed.
+
+The unequal-speed diagonal argument is sound. If an infinite diagonal survived, its argument and both positions would tend to infinity, forcing their position ratio to converge both to one and to the unequal slope ratio.
+
+### Positive anchors and exclusions
+
+The masks in §5 have the needed logical property:
+
+* outside a relation mask, no anchor candidate can satisfy the underlying positive relation;
+* outside a comparison-disagreement mask, every anchor candidate agrees with the baseline comparison;
+* inside selected masks, the actual candidate must still be rechecked.
+
+The final filter must enumerate the **complete anchor fiber** with the anchor arguments fixed, not merely reuse the witnesses obtained when constructing the masks. The supplied text does this. B2 establishes its exact transport.
+
+For the no-positive-anchor case, let \(x\) be the least successful unary candidate. If it is not the first candidate meeting the lower bounds, its immediate \(U\)-predecessor \(w\) meets every lower and upper bound. Since it is unsuccessful, it belongs to at least one forbidden relation fiber. Consequently \(x\) occurs in one of the proposed projected successor joins. Rechecking the original conjunction removes extraneous candidates.
+
+This argument remains valid for arbitrarily many negative literals. It does not require a uniform bound on how many unary candidates are rejected.
+
+One qualification should be added to the locality definition: an admissible general filter must supply a compiler-accessible original-argument cutoff for its transport, not merely the assertion that such a cutoff exists. The actual filters used in the draft have this stronger property.
+
+---
+
+## B4. Leading cancellation, including neutral conjugates
+
+The trace-packet construction resolves what would otherwise be a serious obstruction.
+
+After the common stride and torsion consolidation, work with packets
+\[
+V_i(n_i)=\operatorname{Tr}_{\mathbb Q(\gamma)/\mathbb Q}
+(c_i\gamma^{e_i n_i}).
+\]
+All coefficients in a designated-generator cancellation belong to the same field. Therefore
+\[
+\sum_{i\in I}c_i\gamma^{e_i n_i}=0
+\quad\Longrightarrow\quad
+\sum_{i\in I}V_i(n_i)=0.
+\]
+This is an exact identity of complete packets, including every neutral, contracting and slower growing conjugate.
+
+Conversely, after deleting all such collections, a minimal zero among individual leading terms at sufficiently high bins must be pure by the unit-equation theorem. Pulling it back through the relevant field embedding gives another designated-generator cancellation, a contradiction.
+
+Thus the surviving leading list is reduced.
+
+For largest surviving bin \(M\), the two estimates are
+\[
+|L|\ge 2^{M-o(M)},\qquad
+|E|\le C2^{(1-\epsilon)M},
+\]
+where \(L\) is the real leading sum and \(E\) its full remainder. Hence the actual packet sum has the sign of \(L\) for sufficiently large \(M\).
+
+This handles modulus-one conjugates without any density or effective oscillation estimate. Their contributions are bounded, and, more importantly, they are removed **exactly** whenever their packet collection cancels.
+
+### Translation of zeros requires both directions
+
+For a fixed physical speed \(g\), every occurrence of the designated generator receives the common exponent increment
+\[
+e_i k_{g/r_i}=k_{l_\gamma g},
+\qquad r_i=e_i/l_\gamma.
+\]
+Both sides are integers approximating the same real quantity with vanishing error.
+
+Hence pure zero relations are preserved in both directions by multiplication or division by this common nonzero power. On the high tail neither the original nor copied list has mixed minimal zeros. Consequently reducedness is also preserved in both directions.
+
+This is enough for:
+
+* exact cancellation inside translated homogeneous diagrams;
+* sign persistence of every nonzero fixed reduced leading sum;
+* pulling a new bad-cut witness back to the original cut.
+
+The leading generators used here really are pairwise independent modulo torsion. Within a representative class the surviving distinct conjugates have equal modulus and nontorsion quotient. Across classes a positive-power equality up to torsion would contradict the original class decomposition.
+
+I find no residual-conjugate counterexample to this argument.
+
+---
+
+## B5. Arithmetic returns and simultaneous scales
+
+I checked the three critical arithmetic steps separately.
+
+### Short-interval estimate
+
+The induction on active generators is valid. After fixing the separation \(h\) of two hits, there are at most \(2^r\) shift-ratio vectors. Eliminating a nondesignated coefficient preserves a designated coefficient of magnitude at least \(cN^{-L}\) by pair separation. Normalization therefore increases tolerance by at most a polynomial factor.
+
+The resulting counting inequality
+\[
+\binom m2\ll N^{2-\delta_{r-1}}
+\]
+gives the stated \(\delta_r=\delta_{r-1}/2\). The small exceptional \(h\) contribute only \(O(N)\).
+
+The fixed-template restriction need not survive elimination: the induction is asserted for arbitrary normalized fixed coefficient vectors, which is exactly what is needed.
+
+### Determinant packing
+
+The extremal-permutation argument survives possible multiplicative dependencies among three or more generators.
+
+In the torsion-free real span of the finitely generated multiplicative group, pairwise multiplicative independence implies that
+\[
+\frac{[\gamma_i]}{\log_2|\gamma_i|}
+-
+\frac{[\gamma_j]}{\log_2|\gamma_j|}
+\ne0.
+\]
+Choose a functional avoiding the finitely many corresponding hyperplanes. Then the permutation weights \(w_j\) are distinct.
+
+For the selected rows the principal functional values of two unequal permutations differ from the maximum by at least a positive multiple of \(s\), by strict rearrangement and the row separation. Every retained monomial has only \(o(s)\) error in this calculation.
+
+A minimal zero involving a maximizing monomial and a nonmaximizing monomial is impossible: its ratio would belong to a fixed finite set, while its functional value diverges.
+
+The sum of the maximizing-permutation monomials is the signed product of nonzero group sums. It cannot vanish internally in its entirety. Therefore at least one maximizing monomial survives removal of minimal zero subsums.
+
+The reduced determinant estimate then contradicts
+\[
+|\det A|\le C2^{P-\kappa's}.
+\]
+
+The column normalization by the common lower endpoint \(Y\) is essential and is correctly included. It makes the determinant monomial height \(O_B(s)\), not \(O(Y+s)\).
+
+### Conditional mass and simultaneous speeds
+
+For a fixed finite family of maps
+\[
+H\mapsto t_i+\operatorname{round}(g_iH),
+\]
+the short-interval estimate pulls back with constants depending on the family. Indeed each map has bounded multiplicity and linear image length.
+
+At the packing scale \(s\), the image of a parent of length \(B^2s\) is covered by \(O_{g_i}(1)\) intervals of length \(2B^2s\). Each offending cluster pulls back to an interval of length \(O_{g_i}(Bs)\), meeting \(O_{g_i}(1)\) children. Thus the number \(C_*\) of removed children per parent can be chosen independently of \(B\).
+
+Choose \(B>C_*\) with
+\[
+\sigma=\log_B\frac B{B-C_*},\qquad \tau'\sigma<\eta'/2.
+\]
+The grid-cell argument then gives conditional cost
+\[
+O\!\left((d+1)^k2^{-\eta'd}N^\sigma\right)
+=O\!\left((d+1)^k2^{-\eta'd/2}\right)
+\]
+at the selected intermediate grid size. This holds also when that grid size is below the last subdivision level, where the measure is uniform.
+
+The scale order is consistent:
+
+1. Fix the finite speeds, windows and desired relative displacement interval.
+2. Fix \(B\) and the resulting exponential loss exponent \(c'>0\).
+3. Choose \(P\) exceeding the finite torus-dimension requirement divided by \(c'\).
+4. Choose the approximation precision \(z\).
+5. Choose a sufficiently large fixed leaf size for the torus target.
+6. Only then choose the root size.
+
+The target proportion is bounded below by \(c2^{-mz}\). The remote-witness cost is \(O(2^{-c'Pz})\). Thus positive target mass remains. Uniform \(d=o(t)\) disposes of scales beyond the root subdivision.
+
+This establishes the required simultaneous returns, not merely separate returns for each speed.
+
+### A small notation repair
+
+Enlarge the countable group of auxiliary shift speeds, if necessary, by positive rationals and all \(l_\lambda\). The identity \(l_\lambda=e/r\) explains why these speeds arise, but they need not literally belong to the group initially generated only by the packet speeds.
+
+This enlargement changes neither the finite-dimensional selection argument nor the path language. Only finitely many auxiliary speeds are imposed at any selection step.
+
+---
+
+## B6. Effectivity with one halting oracle
+
+The distinction between a cutoff on the **original diagram** and an effective recurrence time is correct and indispensable.
+
+There is a useful simplification: the compiler need not compute quantitative constants for the subdivision argument in order to select the initial cut width.
+
+### Alternative selection of the cut width
+
+For the finite coefficient alphabet and bound on list length, use \(K\) to find \(T\) such that:
+
+1. no reduced bad witness with all bins at least \(t\) has top bin exceeding \(2t\), for any \(t\ge T\);
+2. no mixed minimal zero occurs entirely above \(T\);
+3. the leading-dominance and residue thresholds hold.
+
+The first assertion deliberately forgets the proposed width \(R\). All three failure predicates are c.e. The asymptotic estimates prove termination of the successive threshold searches.
+
+Now choose simply
+\[
+R=T+1.
+\]
+The cut at \(T\) is good: any offending witness would have top bin at least \(T+R>2T\).
+
+The simultaneous return argument applied to this one fixed good cut supplies arbitrarily late good cuts in every sufficiently late proportional displacement interval. Its proof of recurrence of a fixed good cut does not require a prior effective density bound for good cuts.
+
+For all \(t\ge T\), the ordinary finite search through top bin \(2t\) is exact.
+
+This removes even the need to extract an effective \(R\) from the numerical constants of the scale-selection lemma. It does **not** remove the need for its qualitative mathematical proof.
+
+### Remaining compiler operations
+
+The other oracle uses are legitimate provided each call concerns already compiled ordinary routines:
+
+* distinctness of computable real speeds is c.e.;
+* existence of a high unary witness is c.e.;
+* failure of a proposed bound on a finite unequal-speed diagonal is c.e.;
+* failure of a dominance threshold is c.e. by exact algebraic evaluation.
+
+Adaptive use of \(K\) suffices. There is no need to ask whether an oracle program eventually halts.
+
+No effective bound on the return times is needed for the emitted solver. For example, searches for flanking good cuts or unary successes terminate with anchors \(O(1+|z|)\) by the qualitative return proof. The implicit constants may be ineffective without invalidating the polynomial-time claim for a fixed emitted program.
+
+## B7. Ordinary-variable elimination
+
+The referenced ordinary-variable elimination was not supplied in full. The following elementary version suffices for the logical interface used here.
+
+After translating range membership to indexed equality, eliminate an ordinary existential variable \(x\) from a formula whose remaining bound variables are indices. All occurrences of \(x\) are in linear comparisons or congruences, with constant integer coefficients. Take a common congruence period \(Q\).
+
+If the formula holds for some \(x\), take its least nonnegative witness. Either \(x<Q\), or the truth values at \(x\) and \(x-Q\) differ. In the latter case some atomic comparison differs for some assignment to its index variables: otherwise elementary structural induction through the Boolean operations and index quantifiers would give identical truth values.
+
+For a changing comparison with nonzero \(x\)-coefficient \(a\), its integer linear expression at \(x\) lies in a fixed finite interval of length at most \(2|a|Q+1\) around the boundary. Guess that atom, fresh copies of the involved index variables, and the bounded offset. This determines \(x\) by a fixed rational-linear expression. Check divisibility and nonnegativity, and substitute into the entire original formula with denominators cleared.
+
+The finite disjunction of these alternatives is equivalent to the ordinary existential quantifier. Universal quantifiers follow by negation. Eliminating innermost ordinary quantifiers first permits arbitrary alternation with index quantifiers.
+
+This supplies the required reduction to index quantification, linear signs and congruences without an additional arithmetic assumption.
+
+---
+
+# C. Final assessment
+
+## What I regard as established by the supplied arguments, with the repairs above
+
+**Recovery.** For the stated repeated nonreal quadratic and mixed order-four families, the clipped range recovers the synchronized signed state by fixed first-order definitions. The recovery is independent of any conjectural general Jordan-state recovery principle.
+
+**Lower bounds.** The generalized two-table construction gives the repeated-pair \(0''\) lower bound. The mixed unit-root case defines multiplication. The mixed growing integer-root case transfers the separately assumed integer-base lower bound.
+
+**Simple-root upper bound.** On the classical Subspace Theorem, finite-rank unit-equation theorem and Baker separation input, I find the supplied arithmetic return method and local elimination sufficient for the proposed \(K\)-computable upper bound, after the bottom-parameter-block correction and the explicit transport qualifications above. The argument also supports ordinary polynomial-time emitted solvers for fixed formulas.
+
+In particular, I find no fatal obstruction involving:
+
+* extra tuples in translated crossing lists;
+* equal-speed paths with distinct rounding histories;
+* exact zero transport;
+* residual neutral conjugates;
+* multiple simultaneous scale requirements;
+* several negative exclusions;
+* adaptive compilation using the ordinary halting oracle.
+
+## What remains separate
+
+I have not independently established:
+
+* the external v8 fixed-query theorem or the integer-base lower-bound theorem;
+* the cited external machine-encoding lower bounds for the simple-root examples;
+* the optional effective Subspace Theorem application and resulting nonadaptive strengthening;
+* any uniform algorithm printing recovery definitions for the entire class of oscillatory recurrences;
+* a classification of arbitrary repeated-root recurrences or of all undecidable simple-root ranges by exact lower degree.
+
+In particular, the simple-root result is an **upper bound**, not a dichotomy between decidability and halting completeness.
+
+## Strongest next target
+
+The most useful next result would be a **general recovery criterion for multiple oscillatory and real growth components**, formulated independently of the complexity compiler.
+
+The present proofs isolate three sufficient mechanisms:
+
+1. observed-size comparability forces competing indices into a common relative-height cluster;
+2. valuation separation isolates a designated generator in a fixed reading relation;
+3. stride rigidity forces the designated exponents into the intended progression.
+
+Once these hold and a positive syndetic reading patch exists, finite-dimensional state inversion and the appropriate lower-bound transfer become separate, checkable steps.
+
+That criterion would extend the classification more directly than strengthening the numerical return-time estimates. The latter are no longer the principal obstacle for the one-jump upper bound.

@@ -1,6 +1,6 @@
 # Repeated lengths force a primitive discrepancy
 
-**Proposed proof, 16 December 2026.** A standalone arithmetic input to [the period certificate](Period.md). Willy Nilsson directs the project. GPT-6.3 Astra discovered the repeated-length argument for two expanding real embeddings in [reading 9](astra-rigidity.txt). Codex gives a two-sided proof below to include contracting and complex embeddings. [Reading 10](astra-audit.txt) tested the original quadratic proof, including a different one-sided simplification. These are mathematical drafts, without independent human review or formal verification.
+**Proposed proof, 16 December 2026.** A standalone arithmetic input to [the period certificate](Period.md). Willy Nilsson directs the project. GPT-6.3 Astra discovered the repeated-length argument for two expanding real embeddings in [reading 9](astra-rigidity.txt). Codex gives a two-sided proof below to include contracting and complex embeddings. [Reading 10](astra-audit.txt) tested the original quadratic proof, including a different one-sided simplification. A further Claude Fable reading identified the missing half-displacement step, now included in Section 3. Its local cell bound has a Lean proof under the stated transport and inverse bounds. The full discrepancy theorem remains a written draft without independent human review.
 
 ## 1. Statement
 
@@ -56,7 +56,13 @@ $$
 $$
 where $\iota$ is the embedding tuple. At each embedding this has magnitude $O(\max(1,|\sigma(\beta)|)^h)$. For $h\le 200L$, the endpoint labels and $h$ determine $c_i(h)$ exactly. The difference of two choices belongs to $\mathfrak J$ and has absolute norm $O(\chi^h)$, too small to be nonzero.
 
-**Middle position.** For $L\le h\le2L$ consider endpoints $i-h,i+h$. At a fixed $h$ a pair of labels accounts for $O(1)$ possible $t$-cells at $i$. Indeed equal displacements over $2h$ give equal differences after transporting by $B^{2h}$. At the middle the difference in an expanding coordinate is $O(|\sigma(\beta)|^{-h})$ by transporting from the right, and in a contracting coordinate is $O(|\sigma(\beta)|^h)$ by transporting from the left. Apply $\mathcal L^{-1}$ and the cell size. Uniformly for any interval $H$ with padding of $2L$ on both sides inside $I$ this already bounds $N(t,H)$ by a constant times the square of the occupied label count on the padded interval. We need a saving on that square.
+**Middle position.** For $L\le h\le2L$ consider endpoints $i-h,i+h$. At a fixed $h$ a pair of labels accounts for $O(1)$ possible $t$-cells at $i$. To see the rounding issue, compare two occurrences centered at $i,j$ and put $\Delta g_a=g_{i+a}-g_{j+a}$. Equality of the **full** displacements gives $\Delta g_h=B^{2h}\Delta g_{-h}$. The transported difference $w=B^h\Delta g_{-h}=B^{-h}\Delta g_h$ is $O(\beta^{-2t})$ in each coordinate, using the left endpoint for contracting coordinates and the right one for expanding coordinates. At the middle, however,
+$$
+ \Delta g_0=w-\iota\big(c_{i-h}(h)-c_{j-h}(h)\big).
+$$
+The two **half**-displacements may differ. Their difference lies in a fixed finite set since it is an algebraic integer bounded in every embedding by $\|w\|_\infty+2F$. More explicitly, applying $\mathcal L^{-1}$ gives $f_i-f_j=\mathcal L^{-1}w-z$ with $z\in\mathbb Z^d$. For large $t$, each coordinate of $\mathcal L^{-1}w$ has magnitude less than one cell width. Relative to a fixed representative, each coordinate of $z$ is therefore in $\{-1,0,1\}$. With the same correction, two middle points can differ by at most one cell index per coordinate. Recording also the parity of each cell index bounds the number of cells by $6^d$. See the [Lean proof of this estimate](lean/Extensions/Middle.lean) for its explicit hypotheses.
+
+Uniformly for any interval $H$ with padding of $2L$ on both sides inside $I$ this already bounds $N(t,H)$ by a constant times the square of the occupied label count on the padded interval. We need a saving on that square.
 
 ## 4. A repeated pair has rational representatives
 

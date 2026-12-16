@@ -10,7 +10,9 @@ Willy Nilsson posed the question. Claude Fable conjectured the one-jump answer a
 
 **Classification project.** The [classification map and prototype](Classification.md) consider repeated roots, several branches hidden in one predicate, ordinary indexing and polynomial masks. Read that map first for the scope of the proposed case procedure and the exceptions still open. Separate notes contain the [Pisot tests](Pisot.md), [two-computation transfer](Frames.md) and [thin-observation obstruction](Thin.md).
 
-**New order-four proposal.** Start at [Period.md](Period.md) for the quadratic trace predicate and [Rigidity.md](Rigidity.md) for the arithmetic lemma that removes the central-word growth assumption. [Growth.md](Growth.md) gives the separate Subspace Theorem estimates. These arguments still need expert review and replay.
+**Update, 16 December 2026.** [Upper.md](Upper.md) and the [replay package](lean/README.md) give the specialized Lean upper bound for the repeated real quadratic. The matching lower bound remains a written proposal. [Rotation.md](Rotation.md) recovers a rotating state from five observed values in the Gaussian example and gives a conditional case analysis through order four. [Recovery.md](Recovery.md) treats arbitrary multiplicities and finite pools of exponential ranges under explicit visibility hypotheses. [Synchrony §4](Synchrony.md) corrects the treatment of input parameters after a second AI reading.
+
+**Real quadratic proof.** Start at [Period.md](Period.md) for the quadratic trace predicate and [Rigidity.md](Rigidity.md) for the arithmetic lemma that removes the central-word growth assumption. [Growth.md](Growth.md) gives the separate Subspace Theorem estimates. The full arithmetic lower reduction still needs expert review and replay.
 
 ## 1. Statement
 

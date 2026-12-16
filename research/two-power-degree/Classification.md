@@ -143,11 +143,15 @@ In the simple case use the cited simple-root test after torsion splitting and cl
 
 Examples of all four levels already occur by order three. Powers of two are decidable. The range of $2^n+3^n$ would cost one jump. The range of $n2^n$ costs two jumps under the cited fixed-query results. The range of $n2^n+n$ defines multiplication by the cited contrast argument. The minimal annihilators in the last three examples are $(X-2)(X-3)$, $(X-2)^2$ and $(X-2)^2(X-1)$, respectively.
 
+### Order four and the effect of losing the labels
+
+[Rotation, Section 6](Rotation.md) extends the **conditional** case analysis to a single recurrence of order four. The newly treated repeated cases include a rotating pair and a double integer root beside an irreducible quadratic pair. [Recovery.md](Recovery.md) gives a separate finite-color proof of state recovery with arbitrary multiplicities under an open positive leading patch, even in a finite pool of exponential ranges. Its hypotheses and the outstanding lower-bound and upper-bound reviews still matter.
+
 ## 7. Why this is not yet a full classification of all orders
 
 * [The Pisot note](Pisot.md) gives a separate proposed two-jump proof when the repeated real algebraic root has only contracting conjugates and the synchronized state is available. The ratio-test argument for an increasing tail applies in particular to $n\operatorname{Tr}(\beta^n)$ for an irrational Pisot number $\beta$.
 * [Astra's first reading](astra-state-recovery.txt) develops an independent proposed extension of state recovery to arbitrary multiplicities when the normalized leading trigonometric expression has an open positive region. Section 6 gives evidence against assuming unrestricted state recovery from infinitely many positive observations alone. Its separate proposals require scrutiny. The proof of the integer-power table above does not need that general recovery theorem.
-* The state $(\Re(2+i)^n,\Im(2+i)^n,n\Re(2+i)^n,n\Im(2+i)^n)$ is already a substantial arithmetic question. Here the notation means the real and imaginary parts of the whole power. The real Pisot argument depends on trace errors tending to zero. This condition fails. The minimal polynomial for $n((2+i)^n+(2-i)^n)$ is $(X^2-4X+5)^2$, of order four.
+* The state $(\Re(2+i)^n,\Im(2+i)^n,n\Re(2+i)^n,n\Im(2+i)^n)$ now has a [proposed two-jump proof](Rotation.md) from just the clipped unary predicate. Here the notation means the real and imaginary parts of the whole power. The real Pisot argument depends on trace errors tending to zero. This condition fails. The minimal polynomial for $n((2+i)^n+(2-i)^n)$ is $(X^2-4X+5)^2$, of order four.
 * For an infinite branch visible only near a shrinking target, the observation times themselves become part of the mathematical problem. Recovering a full state from that observation cannot be taken for granted. The [thin observation note](Thin.md) reduces a concrete example to ordered residue data.
 * The algorithm in Section 1 takes the described presentations as inputs. We have no general rule here for a mixture of algebraic clock graphs, repeated non-Pisot roots and thinly observed branches. No impossibility theorem about finding one is claimed.
 

@@ -119,7 +119,26 @@ def quadratic():
         assert sign((a-above,b))<0<trace((a,b))-above
     return 99,100
 
+def bottom_block():
+    # A cutoff below a freely varying parameter does not certify high dominance.
+    count = 0
+    for m in range(2, 101):
+        param = 2**m + 1
+        height = param.bit_length()
+        for i in range(1, m):
+            terms = [(m, 2**m), (height, -param), (i, 2**i)]
+            old_high = sum(v for h, v in terms if h >= m)
+            bottom = sum(v for h, v in terms if h <= height)
+            assert old_high == -1 and bottom == 2**i - 1 > 0
+            # Above the input, a separate nonzero high group can dominate.
+            for sign in (-1, 1):
+                high = sign * 2**(height+2)
+                assert sign*(high+bottom) > 0
+            count += 1
+    assert count == 4950
+    return count
+
 if __name__=='__main__':
     if not __debug__:raise SystemExit('enable assertions')
-    for test in (recover,exclusions,mask_join,paths,quadratic):
+    for test in (recover,exclusions,mask_join,paths,quadratic,bottom_block):
         print(test.__name__,test())
