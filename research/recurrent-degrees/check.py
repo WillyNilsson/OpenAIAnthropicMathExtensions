@@ -1,11 +1,12 @@
 """Finite regression tests for the recurrence criteria and unlabelled examples."""
-from itertools import product, permutations
-from math import gcd, prod
+from itertools import combinations_with_replacement, product, permutations
+from math import factorial, gcd, prod
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content import analyze, terms
+from content import analyze, minimal, terms
+import normal_form
 import rays
 from obstruction import construct
 from factors import certificate, classify, split
@@ -263,7 +264,109 @@ def split_tests():
     assert count == 4459
 
 
+def normal_form_tests():
+    def compare(result, values, coefs):
+        active = result["active"]
+        assert coefficients(active) == minimal(values, coefs)
+        if active:
+            # Evaluate the product polynomial directly instead of differencing.
+            w = coefficients(active[:-1])
+            top = values[len(w)]-sum(a*b for a, b in zip(w, values))
+            assert top and result["lead"] == top
+        else:
+            assert result["lead"] is None
+        # A finite sanity check for this small sample only.
+        last = terms(values, coefs, 100)
+        assert result["infinite"] == (last[-1] > max(0, last[-2]))
+        if result["infinite"]:
+            assert result["canonical_initial"] == [0]*(len(active)-1)+[1]
+
+    count = 0
+    for r in range(1, 5):
+        for roots in combinations_with_replacement(range(-2, 3), r):
+            c = coefficients(roots)
+            stride = coefficients([a*a for a in roots])
+            for initial in product((-1, 0, 1), repeat=r):
+                u = terms(list(initial), c, 2*r)
+                out = normal_form.classify(u[:r], c)
+                assert sorted(out["roots"]) == list(roots)
+                compare(out["even"], u[::2], stride)
+                compare(out["odd"], u[1::2], stride)
+                assert out["infinite"] == (out["even"]["infinite"] or out["odd"]["infinite"])
+                if min(roots) >= 0:
+                    compare(out["whole"], u[:r], c)
+                    assert out["whole"]["infinite"] == out["infinite"]
+                count += 1
+    # The same two branch reports, but different degrees for their union.
+    for t in range(6):
+        u = [2, 2+t, 4, 4+t, 6, 10+t]
+        c = [1, 0, -3, 0, 3, 0]
+        out = normal_form.classify(u, c)
+        assert minimal(u, c) == c
+        assert out["even"]["active"] == [1, 1] and out["even"]["lead"] == 2
+        assert out["odd"]["active"] == [1, 1, 1] and out["odd"]["lead"] == 4
+        assert "whole" not in out
+        pool = set(terms(u, c, 300))
+        assert all((x in pool) == (x % 2 == 0 or any(x == 2*i*i+2+t for i in range(10)))
+                   for x in range(1, 200))
+    for u, c in [([1, 2], [1, 1]), ([1, 0], [2, 0]), ([1, 2], [-1, 0]), ([False], [1])]:
+        try:
+            normal_form.classify(u, c)
+        except ValueError:
+            continue
+        raise AssertionError("invalid or nonsplit recurrence accepted")
+    print(f"PASS: {count} signed normal forms and 6 residue masks")
+
+
+def ultimate_tests():
+    # Evaluate E^D mod p^8 by squaring in Z[X]/(characteristic polynomial).
+    # D is the stride in Ultimate.stepSize. Never enumerate its entire interval.
+    count = 0
+    for r in (1, 2, 3):
+        for c in product(range(-1, 2), repeat=r):
+            p = 2
+            modulus = p**8
+            stride = factorial((p**2)**r)
+
+            def multiply(a, b):
+                v = [0]*(len(a)+len(b)-1)
+                for i, x in enumerate(a):
+                    for j, y in enumerate(b):
+                        v[i+j] += x*y
+                while len(v) > r:
+                    y = v.pop()
+                    for i, x in enumerate(c):
+                        v[len(v)-r+i] += y*x
+                return [x % modulus for x in v]
+
+            operator = [1]+[0]*(r-1)
+            for bit in bin(stride)[2:]:
+                operator = multiply(operator, operator)
+                if bit == "1":
+                    operator = multiply(operator, [0, 1])
+            operator[0] -= 1
+            lifted = [1]+[0]*(r-1)
+            for k in range(1, 5):
+                lifted = multiply(lifted, operator)
+                # Multiply by E^r to discard the transient.
+                residual = multiply(lifted, [0]*r+[1])
+                assert all(x % p**(2*k) == 0 for x in residual)
+            # Check both transformations directly on signed data.
+            for v in product((-1, 0, 1), repeat=r):
+                u = terms(list(v), c, 32)
+                boosted = [-2**i*x for i, x in enumerate(u)]
+                shifted = [7-x for x in u]
+                d = [2**(r-i)*x for i, x in enumerate(c)]
+                affine = [x-y for x, y in zip([0]+list(c), list(c)+[-1])]
+                assert terms(boosted[:r], d, len(u)) == boosted
+                assert terms(shifted[:r+1], affine, len(u)) == shifted
+                count += 1
+    print(f"PASS: 39 stride operators and {count} recurrence transformations in both directions")
+
+
 def run():
+    ultimate_tests()
+    normal_form_tests()
     split_tests()
     obstruction_tests()
     periodic_tests()

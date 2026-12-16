@@ -1,6 +1,9 @@
 import Extensions.SignedRoots
 import Extensions.SparseRows
 import Extensions.Obstruction
+import Extensions.Rotation
+import Extensions.ResidueMask
+import Extensions.Ultimate
 
 /-! Synchronized powers. The upper direction depends on an arithmetic
 hypothesis about shifts and sparse sums. See Synchronization.md. -/
@@ -13,6 +16,14 @@ def Periods (F : System) := ∀ m : ℕ, 0 < m → ∀ j, ∀ᶠ h in F.moves, m
 
 def Geometry (u : ℕ → ℕ) :=
   ∃ (L : Filter Move) (a : Paths.Returns L), Periods (Paths.system a) ∧ SparseRows.Sparse u a
+
+/-- Rotation supplies the shift system and all periods. What remains
+is to bound the lost returns for the chosen cut tests and construct
+the sparse-row covers on that particular filter. -/
+theorem geometry_of_rotation {ι : Type} {v : ℤ → ℝ} {C : ι → ℕ → Prop} {u : ℕ → ℕ}
+    (hv : ∀ j, 0 < v j) (e : v 0 = 1) (r : Rotation.Rare v C)
+    (b : SparseRows.Sparse u (Rotation.returns hv e r)) : Geometry u :=
+  ⟨_,Rotation.returns hv e r,Rotation.periods hv C,b⟩
 
 variable {F : System} {X I A : Type} {S : Scene X} {p q m : ℕ}
 

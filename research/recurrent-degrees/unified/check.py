@@ -17,7 +17,9 @@ FINAL = ('Extensions.Masked', 'Extensions.Digits', 'Extensions.Unary', 'Extensio
          'Extensions.Exact', 'Extensions.Obstruction', 'Extensions.TwoRoots', 'Extensions.SignedRoots',
          'Extensions.Windows', 'Extensions.Projection', 'Extensions.SearchHeight',
          'Extensions.WindowBound', 'Extensions.Paths', 'Extensions.Bands',
-         'Extensions.SparseRows', 'Extensions.Synchronized')
+         'Extensions.SparseRows', 'Extensions.NormalForm', 'Extensions.Trim', 'Extensions.Parity',
+         'Extensions.ResidueMask', 'Extensions.Rotation', 'Extensions.Interpolation',
+         'Extensions.Ultimate', 'Extensions.Synchronized')
 ROOT = FINAL[-1]
 
 
@@ -38,6 +40,18 @@ def generate(work):
         graph[n] = [line.split()[1] for line in src.read_text().splitlines()
                     if line.startswith('import Extensions.')]
     report = (replay.HERE / 'Audit.lean').read_text(encoding='utf-8')
+    # Inspect the external theorem itself as well as its local consequences.
+    report += '''
+run_cmd do
+  let name := `Matveev.matveev_rat'
+  let some info := (← getEnv).find? name | throwError "Missing Matveev declaration"
+  unless info.isTheorem do throwError "Expected a proved theorem at {name}"
+  let axs ← collectAxioms name
+  let row := Json.mkObj [
+    ("name", toJson name.toString),
+    ("axioms", toJson ((axs.map Name.toString).qsort (· < ·)))]
+  IO.println ("DEPENDENCY " ++ row.compress)
+'''
     (work / 'Audit.lean').write_text(report.replace(replay.ROOT, ROOT), encoding='utf-8')
     return graph
 
@@ -60,6 +74,9 @@ def verify_dep(dep):
 def audit(work, graph, env, record, fresh=False):
     rows = sp.check_output(['lean', '-j1', '-DautoImplicit=false', 'Audit.lean'],
                            cwd=work, env=env, encoding='utf-8').splitlines()
+    deps = [json.loads(s[11:]) for s in rows if s.startswith('DEPENDENCY ')]
+    replay.require(len(deps) == 1 and deps[0]['name'] == "Matveev.matveev_rat'"
+                   and set(deps[0]['axioms']) <= replay.STANDARD, 'unexpected Matveev dependency')
     proofs = [json.loads(s[6:]) for s in rows if s.startswith('AUDIT ')]
     replay.require(f'TOTAL {len(proofs)}' in rows, 'incomplete audit')
     replay.require(len({r['name'] for r in proofs}) == len(proofs), 'duplicate proof')
@@ -84,10 +101,23 @@ def audit(work, graph, env, record, fresh=False):
                'Extensions.WindowBound.compiler', 'Extensions.Paths.repeatPoint',
                'Extensions.Bands.signs', 'Extensions.SparseRows.bands',
                'Extensions.Synchronized.sum_degree', 'Extensions.Synchronized.degree',
-               'Extensions.Synchronized.fixed'}
+               'Extensions.Synchronized.fixed', 'Extensions.Synchronized.geometry_of_rotation',
+               'Extensions.Rotation.supply', 'Extensions.Rotation.returns', 'Extensions.Rotation.periods',
+               'Extensions.Rotation.proportional', 'Extensions.Rotation.floorPath',
+               'Extensions.NormalForm.classify', 'Extensions.NormalForm.growth',
+               'Extensions.Trim.correct', 'Extensions.Trim.finite_input', 'Extensions.Trim.classify',
+               'Extensions.Parity.finite_input', 'Extensions.Parity.infinite_iff',
+               'Extensions.Parity.ultimate', 'Extensions.Parity.boost_equation',
+               'Extensions.ResidueMask.minimal', 'Extensions.ResidueMask.split',
+               'Extensions.ResidueMask.expansion', 'Extensions.ResidueMask.easy',
+               'Extensions.ResidueMask.complete', 'Extensions.Interpolation.repeated',
+               'Extensions.Ultimate.prime', 'Extensions.Ultimate.powers',
+               'Extensions.Ultimate.progression', 'Extensions.Ultimate.affine_equation',
+               'Extensions.Ultimate.finite_iff'}
     replay.require(central <= {r['name'] for r in focus}, 'missing result')
     data = {
         'matveev_commit': REV,
+        'matveev_theorem': deps[0],
         'lean_version': '4.36.0',
         'sources': {n: hashlib.sha256((work / path(n)).read_bytes()).hexdigest()
                     for n in sorted(graph)},
