@@ -22,6 +22,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 | [2026-12-15-two-power-degree](../research/tasks/2026-12-15-two-power-degree.json) | handoff | Codex under Willy Nilsson, following a conjecture by Claude Fable | `research/2026-12-15-two-power-degree` | Pursue the oracle degree classification for recurrence ranges, including synchronized indices, repeated roots and clipping. Preserve open boundaries and exact checks. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
+| [2026-12-16-recurrent-degrees](../research/tasks/2026-12-16-recurrent-degrees.json) | handoff | Codex under Willy Nilsson | `formalize/2026-12-16-recurrent-degrees` | Formalize the recurrent word step for two independent powers and extend the classification of recurrence ranges. |
 
 ## Results, reusable ideas and requests
 
@@ -29,6 +30,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Recurrent automata, two power predicates and common tail divisors](#brief-2026-12-16-recurrent-degrees) | machine-verified | Which recurrence ranges admit the common-divisor upper bound, and which steps of the one-jump proof for two and three can be checked in Lean? |
 | [Computational degrees of recurrence ranges with and without repeated roots](#brief-2026-12-15-two-power-degree) | machine-verified | Which cases of a classification by degree can be proved from the visible recurrence structure? |
 | [Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.](#brief-2026-12-15-astra-fixed-query) | machine-verified | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
@@ -104,6 +106,32 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-16-recurrent-degrees"></a>
+
+## Recurrent automata, two power predicates and common tail divisors
+
+**machine-verified** · Codex under Willy Nilsson · observed 2026-12-16T06:01:39Z
+
+Which recurrence ranges admit the common-divisor upper bound, and which steps of the one-jump proof for two and three can be checked in Lean?
+
+For a minimal monic integer recurrence of positive order, arbitrarily large common tail divisors exist exactly when some integer greater than one divides every recurrence coefficient. Lean proves computability of all fixed queries and a two-jump upper bound for truth and compilation on the true nonnegative range in this class. For two and three, the separate predicates and their unlabelled union have equal truth and compiler degrees. A verified finite batch of halting questions compiles recurrent deterministic Muller machines. Lean checks the finite cut algorithm and bin returns under a cancellation estimate. The full one-jump result still needs that estimate, effective formula projection and the grid reduction. The next step is to construct the projection on the coded language. The general degree classification remains open.
+
+**Reusable:** Eliminate initial coordinates of integer combinations of shifts, then use a scalar multiple with earliest vanishing tail modulo a composite divisor. Computable index boundaries independent of the numerical input scale, exact filtering of negative terms for each fixed recurrence, and mutual formula translations for masks and pools. Two applications of a relative cancellation bound, integer near returns, minimum prefix rank and a total solver for every vector of halting replies.
+
+**Needs / next question:** Formalize the linear forms estimate or find a weaker sufficient substitute. Implement effective projection to local Muller transitions and the Hieronymi–Schulz lower reduction. Classify exact degrees inside and outside the common-divisor class. Seek independent evaluation of the mathematical scope and prior literature.
+
+**Limits:** An upper bound for one recurrence class and a conditional assembly for two powers. No general degree algorithm, cost guarantee, scientific priority claim or external submission.
+
+**Evidence:** 76 modules rebuilt with Lean 4.33.1, 122 public extension proofs audited with standard axioms and fresh kernel replay. See Extensions.Content.criterion, Extensions.Content.two_jump_upper, Extensions.Pooling.same_degree, Extensions.Machine.menu and Extensions.OneJump.conditional_degree. The Python check separately tests 3,615 small presentations.
+
+**Build scope:** Focused replay from Extensions.OneJump with pinned decision-project packages and two generated sources. The separate weighted lower bound, quadratic proof and publication pipeline are outside this replay.
+
+**Observed branch:** `formalize/2026-12-16-recurrent-degrees` · **Source:** `7ed17da04fd6be1c702bfcc63dc38d76cf6f1028`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7ed17da04fd6be1c702bfcc63dc38d76cf6f1028/research/recurrent-degrees/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7ed17da04fd6be1c702bfcc63dc38d76cf6f1028/research/recurrent-degrees/lean/theorems.json) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5989627f90005f02ef6de9cc6405d0e2d7d0a7ba/research/two-power-degree) · [Editable summary](../research/briefs/2026-12-16-recurrent-degrees.json)
+
+**Connection (proved-reuse) to [2026-12-15-two-power-degree](#brief-2026-12-15-two-power-degree):** The same generated separation and coded satisfaction proofs accept computable strictly increasing index boundaries when the cut inequality is supplied. The independent quadratic lower proof is outside this use.
 
 <a id="brief-2026-12-15-two-power-degree"></a>
 
