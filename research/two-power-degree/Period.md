@@ -1,6 +1,6 @@
 # Two jumps for a repeated expanding quadratic
 
-**Proposed theorem for independent scrutiny, 16 December 2026.** Willy Nilsson directs this research. Claude Fable proposed checking the cyclotomic barrier and sparse denominators. GPT-6.3 Astra contributed the truncated logarithm, the repeated-length argument and adversarial readings. Codex developed the primitive amplification, the two-sided argument and this integrated proof. This is a draft. The lower bound remains a written proposal. The [specialized upper bound](Upper.md) and the [registered lower-bound components](lean/README.md) have passed a fresh Lean replay. The [neutral extension](Neutral.md) uses forward shifts with internal quantifiers. No independent human peer review is claimed.
+**Proposed theorem for independent scrutiny, 16 December 2026.** Willy Nilsson directs this research. Claude Fable proposed checking the cyclotomic barrier and sparse denominators. GPT-6.3 Astra contributed the truncated logarithm, the repeated-length argument and adversarial readings. Codex developed the primitive amplification, the two-sided argument and this integrated proof. This is a draft. The final unary lower bound remains a written proposal. For the quadratic, [the current proof path](Quadratic.md) verifies the return supply needed for the square test, its implementation by signed offset comparisons and the application to a fixed infinitude network. The [specialized upper bound](Upper.md) and the [registered lower-bound components](lean/README.md) have passed a fresh Lean replay. The [neutral extension](Neutral.md) uses forward shifts with internal quantifiers. No independent human peer review is claimed.
 
 ## 1. Statement and dependencies
 
@@ -15,6 +15,8 @@ The underlying sequence has characteristic polynomial $(X^2-5X+5)^2$. Work in th
 This is a proof about a common **encoding** of a finite arithmetic system. It does not define unrestricted multiplication on the ambient numbers. It does not prove that the powers are dense modulo one. A proposed extension to other algebraic numbers appears in Section 7.
 
 ### Proof map
+
+For the specific quadratic, use [Quadratic.md](Quadratic.md) for the shorter Lean argument. It replaces the primitive-ideal hypothesis by full period of a displacement and changes the numerical test. The route below remains useful for the separate generalizations.
 
 1. [Rigidity.md](Rigidity.md) gives many moduli with a single pair of very close visits having different primitive residues. This is the new step that dispenses with the growth hypothesis. It uses only an algebraic norm, propagation over multiple lengths and counting.
 2. Sections 3–5 below convert each such pair into an exact test of $p^2=qt$, complete when $p=xq,\ t=x^2q$. Three such tests recover $x^2$.
@@ -209,7 +211,9 @@ The syntax also has a correction. For $b\le(1-\sigma)a$ with fixed $\sigma>0$ th
 
 The [finite checks](check_period.py) run with `python -I -S -B research/two-power-degree/check_period.py` from the repository root. They cover 498 trace and successor recoveries, the ideal lcm through 160, 3,379 exhaustively enumerated small amplification images, 132 first-difference checks at exponent 22, 100 logarithm cases and 227 accepted finite implications. The propagation tests use rational orbits with prescribed integral lifts for both an expanding and a mixed expanding/contracting example, including 20,662 repeated-length comparisons with noninvertible denominators. They also exercise the three-point interpolation and the averaging estimates. These examples test the identities and difficult boundary cases. They do not sample the giant horizon, certify uniformity in the iteration or replace the proofs.
 
-### Checked mathematical certificate
+### Earlier certificate with a supplied return set
+
+This intermediate theorem is still in the replay. The stronger [current proof](Quadratic.md) proves the necessary supply condition directly for the orbit version of the test. It does not assert that every full orbit has a primitive-prime witness.
 
 The [replay](lean/README.md) now connects several formerly separate steps for the concrete quadratic. The input of [Extensions.Bridge.certificate_iff](lean/Extensions/Bridge.lean) is a set $S$ of moduli at most $Q$, with $Q\ge1000$ and $100|S|\ge Q$. For each $q\in S$ the following data are still supplied.
 
@@ -221,8 +225,8 @@ From these data Lean selects three offsets in one interval of length 1000, build
 
 Conversely, [Extensions.Bridge.sound](lean/Extensions/Bridge.lean) uses no density or return assumption. It starts from three **exact lattice readings**. It sees neither the seed nor an annihilating integer. The [lattice proof](lean/Extensions/Lattice.lean) constructs the ideal of polynomials sending $M$ into $D^{24}\mathbb Z^2$ under evaluation at $A$. The logarithm implication descends in this quotient. The [concrete proof](lean/Extensions/Quadratic.lean) checks nonsingularity of $D$ and removes the integer offset of the lift. The resulting integer vector is $C^{44}(p^2-qt)z$ for the small nonzero lift $z$. Its norm is less than one by $p,t\le16q^2$ and the explicit threshold above. Discreteness forces $p^2=qt$, and interpolation yields $x^2=b$. The bounds used here follow from the original size restriction since $\beta^2<16$.
 
-### Remaining proof boundaries
+### Current verification boundary
 
-The Lean definition of acceptance still quantifies over real and integer lattice data. It is an intermediate specification. It does not identify this gate with an expression in the original unary predicate or bound every auxiliary witness. The priorities are to instantiate [the discrepancy proof](Rigidity.md) on the actual orbit, verify that the sparse denominator tests of Section 4 implement the necessary lattice conditions, and prove that the one common marker dictionary in Section 6 compiles the full system with finite nonempty fibres. The infinitude reduction, the nonquadratic generalizations and the negative tests of [Neutral.md](Neutral.md) still require further integration. The [verified upper bound](Upper.md) is a separate theorem.
+For the specific quadratic the [finite search](lean/Extensions/Fibres.lean) and [program network](lean/Extensions/Networks.lean) now work without a supplied set of returns. [Quadratic §9](Quadratic.md) gives the remaining bridge to the unary language. This includes the actual marker tables, their use at signed offsets, their finite fibres and the uniform production of sentence codes. The [verified upper bound](Upper.md) is a separate theorem. The stronger prime-ideal statement and the generalizations to other fields still have their original proof obligations.
 
 The earlier sufficient word-count results remain interesting distribution questions. This proof instead changes what information the arithmetic requires. We have no proof of exact-line density, of exponential pattern growth or of an across-the-board classification of every linear recurrence.

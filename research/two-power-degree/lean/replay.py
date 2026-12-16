@@ -1,7 +1,7 @@
 """Rebuild the required FixedQuery dependency closure and audit the new proofs."""
 from pathlib import Path
 from graphlib import TopologicalSorter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import argparse, os, json, subprocess as sp, sys, tempfile, hashlib
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here))
@@ -37,13 +37,17 @@ def run():
         def add(name):
             if name in sources:return
             rel=Path(*name.split('.')).with_suffix('.lean')
-            root=core if name.startswith('FixedQuery.') else (tmp if (tmp/rel).exists() else here)
+            root=core if name.startswith(('FixedQuery.', 'OAI.')) else (tmp if (tmp/rel).exists() else here)
             text=(root/rel).read_text(encoding="utf-8")
             sources[name]=(root,rel)
             graph[name]=[x.split()[1] for x in text.splitlines()
-                         if x.startswith(('import FixedQuery.', 'import Extensions.'))]
+                         if x.startswith(('import FixedQuery.', 'import Extensions.', 'import OAI.'))]
             for k in graph[name]:add(k)
-        add('Extensions.Bridge')
+        add('Extensions.Networks')
+        require({n for n in graph if n.startswith('OAI.')} ==
+                {'.'.join(p.relative_to(core).with_suffix('').parts)
+                 for p in (core/'OAI/NumberTheory/SingleFold').glob('*.lean')},
+                'single-fold source closure differs from the vendored project')
         def build(name):
             root,rel=sources[name]
             obj=tmp/rel.with_suffix('.olean')
@@ -55,12 +59,17 @@ def run():
         count=0
         print('Rebuilding',len(graph),'modules',flush=True)
         with ThreadPoolExecutor(max_workers=3) as pool:
+            pending={}
             while ts.is_active():
-                batch=ts.get_ready()
-                list(pool.map(build,batch))
-                ts.done(*batch)
-                count+=len(batch)
-                print(count,'of',len(graph),', '.join(batch),flush=True)
+                for name in ts.get_ready():
+                    pending[pool.submit(build,name)]=name
+                finished,_=wait(pending,return_when=FIRST_COMPLETED)
+                for job in finished:
+                    name=pending.pop(job)
+                    job.result()
+                    ts.done(name)
+                    count+=1
+                    print(count,'of',len(graph),name,flush=True)
         audit=sp.check_output(['lean','-j1','-DautoImplicit=false','-DwarningAsError=true',here/'Audit.lean'],
                               encoding='utf-8',env=env)
         rows=[json.loads(line[6:]) for line in audit.splitlines() if line.startswith("AUDIT ")]
@@ -73,7 +82,7 @@ def run():
         reg=here/'theorems.json'
         if not opts.record: require(result==json.loads(reg.read_bytes()),'source or statement changed')
         print('Audited',len(rows),'public proofs. Starting fresh kernel replay.',flush=True)
-        sp.run(['leanchecker','--fresh','-v','Extensions.Bridge'],check=True,env=env)
+        sp.run(['leanchecker','--fresh','-v','Extensions.Networks'],check=True,env=env)
         if opts.record: reg.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
         print('PASS:',len(graph),'rebuilt modules,',len(rows),'registered theorems, fresh kernel replay',flush=True)
 if __name__=='__main__':run()

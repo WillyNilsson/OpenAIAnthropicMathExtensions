@@ -1,5 +1,5 @@
 import Lean
-import Extensions.Bridge
+import Extensions.Networks
 
 /-! Inspect the environment loaded from the compiled project. Run separately
 from the proofs. No status is inferred by searching the log for proof names. -/

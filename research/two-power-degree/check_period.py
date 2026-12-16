@@ -235,10 +235,74 @@ def time_average():
                 assert 2*8*L*touched<=length//2
     print('rich-site masks',checks,'pair averaging bounds passed')
 
+def common_product(primitive):
+    # Work in Z[phi]. Check the consecutive-run identity of Common.combine
+    # at a least common multiple, then try the short-period condition.
+    total = lost = longer = 0
+    mixed = []
+    for q in range(2, 61):
+        # Vanishes on every primitive factor. Can still have full period.
+        u = primitive[q]
+        d = D(q)
+        period = next(r for r in range(1,q+1) if divides(d,g.mul(D(r),u)))
+        assert q % period == 0
+        if period == q:
+            mixed.append(q)
+        else:
+            assert 2*period <= q
+    assert mixed and 6 in mixed
+    for a in range(1,21):
+        lcm0 = pref = chunk = g.ONE
+        for n in range(0,20):
+            right = D(a+n+1)
+            lcm0 = g.mul(lcm0,quotient(right,gcd_ring(lcm0,right)))
+            chunk = g.mul(chunk,right)
+            if n:
+                pref = g.mul(pref,D(n))
+                assert g.sub(right,g.mul(g.power(g.GAMMA,n),D(a+1))) == D(n)
+            assert divides(chunk,g.mul(pref,lcm0))
+            total+=1
+    for q in range(2,12):
+        # The two complementary periods must work even when their
+        # difference is not a divisor of q.
+        d=D(q)
+        for t in range(1,q):
+            u=quotient(d,gcd_ring(d,D(t)))
+            for i in range(q-t):
+                x=g.mul(g.sub(g.power(g.GAMMA,i+t),g.power(g.GAMMA,i)),u)
+                assert divides(d,x)
+                assert divides(d,g.mul(D(min(t,q-t)),u))
+                lost+=1
+                longer+=int(t>q//2)
+    print("common products",total,"collisions",lost,"complementary",longer,
+          "full period without primitive discrepancy",mixed)
+
+def differences():
+    # Test the signed forward difference and the correction in Q(sqrt 5).
+    # w can be negative, so clear the denominator by translating the
+    # identity by a common power first. Test step 160*q as in Lean.
+    count=0
+    for q in (1,2,7):
+        a=160*q
+        b=g.power(g.GAMMA,a)
+        delta=g.sub(b,g.ONE)
+        for n in (0,1,2,22,24):
+            for i in (-37,0,9,10**20):
+                w=i-n*a
+                # F_n(w) / gamma^w is a polynomial in gamma^a.
+                value=g.sum_ring(g.mul(((-1)**(n-j)*comb(n,j)*(w+j*a),0),g.power(b,j))
+                                 for j in range(n+1))
+                want=g.mul(g.power(delta,n),g.add(g.mul((i,0),delta),(n*a,0)))
+                assert g.mul(value,delta)==want
+                count+=1
+    print("signed weighted-difference identities",count)
+
 if __name__=='__main__':
     if not __debug__:raise SystemExit('enable assertions')
     trace_tests()
     primitive=ideal_tests()
+    common_product(primitive)
+    differences()
     amplification(primitive)
     log_test()
     flat_test()

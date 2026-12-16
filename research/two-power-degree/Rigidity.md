@@ -2,6 +2,8 @@
 
 **Proposed proof, 16 December 2026.** A standalone arithmetic input to [the period certificate](Period.md). Willy Nilsson directs the project. GPT-6.3 Astra discovered the repeated-length argument for two expanding real embeddings in [reading 9](astra-rigidity.txt). Codex gives a two-sided proof below to include contracting and complex embeddings. [Reading 10](astra-audit.txt) tested the original quadratic proof, including a different one-sided simplification. A further Claude Fable reading identified the missing half-displacement step, now included in Section 3. Its local cell bound has a Lean proof under the stated transport and inverse bounds. The full discrepancy theorem remains a written draft without independent human review. See also the [projected variant for neutral conjugates](Neutral.md).
 
+**Quadratic update.** For the concrete matrix with rows $(0,1)$ and $(-5,5)$, the [shorter Lean proof](Quadratic.md) establishes the necessary supply of full-period displacements independently of the ideal argument below. The stronger prime-ideal condition in (1), the mixed expanding and contracting case and the projected neutral version remain separate.
+
 ## 1. Statement
 
 Let $\beta>1$ be a real algebraic integer of degree $d\ge2$ with strictly larger modulus than all its other conjugates. Assume every conjugate has modulus different from one. Let $K=\mathbb Q(\beta)$, let $O$ be its **full** ring of integers, and put
@@ -159,4 +161,4 @@ The [representative proof](lean/Extensions/Representatives.lean) now checks the 
 
 For the comparison with the constants in the text, take $B_\sigma=K\max(1,|\sigma(\beta)|)^{200L}$ with $K$ fixed large enough for each multiplier and displacement used here. Lean uses the looser bounds $2B_\sigma$ for a denominator, $4B_\sigma^2$ for a numerator, $6B_\sigma^3$ after one propagation, and $24B_\sigma^4$ for a cleared difference. Their last product is at most a fixed constant times $\chi^{800L}$. This fits below the ideal lower bound by the choice of $K_0$. The checked input called `Window.lower` is the strict product inequality for every nonzero member of the ideal. Its proof from the ideal norm, and the number-field construction of the actual moves and endpoint estimates, remain mathematical inputs.
 
-Still needed are the primitive-ideal product estimate and label construction, the exceptional-site count, initial and final scale estimates, and instantiation of the finite lemmas with those data. Neither the full discrepancy theorem nor its neutral-coordinate variant has been checked end to end.
+For the general proof here, still needed are the primitive-ideal product estimate and label construction, the exceptional-site count, initial and final scale estimates, and instantiation of the finite lemmas with those data. Neither the full discrepancy theorem nor its neutral-coordinate variant has been checked end to end.
