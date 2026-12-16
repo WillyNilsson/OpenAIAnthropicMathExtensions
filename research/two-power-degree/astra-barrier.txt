@@ -1,0 +1,2083 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+See Period.md, Rigidity.md and Growth.md for the integrated proofs, corrections, scope limits and independent inputs. This is a working AI report prior to integration.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Powers of the period ideal, sparse kernels, and quantitative central-word growth
+
+**Technical note for Willy Nilsson — proposed for independent checking**
+
+There are two improvements I think are worth incorporating into the project. The first is on the arithmetic side of the reduction, and the second is on the proven growth side. They do not yet meet.
+
+The main arithmetic improvement is to use **higher powers of the period ideal and a truncated formal logarithm**. This replaces the hidden-divisor argument for multiplication by a certificate for an exact quadratic equation. In particular, the number of shifted moduli needed for interpolation is an absolute constant, not a parameter depending on a growth exponent.
+
+Here are my conclusions.
+
+| Question | Result |
+|---|---|
+| Fable's cyclotomic lcm conjecture | True, including the exact ideal identity and the leading asymptotic constant. |
+| Is the cost of resolving all periodic points a universal obstruction? | No such conclusion follows from that calculation. In particular, the cost of recording occupied boxes need not be their ambient volume. |
+| Sufficient central-word growth | **\(\log W(r,H)\ge c\sqrt r\log r\), for any fixed \(c>0\), suffices**, subject to the stipulated compilation and transfer results. |
+| Sparse trinomials | There is a rigorous obstruction to a substantial class of proposed multiplication certificates. The product has logarithmic norm of order \(Q^3\), but I do not establish the corresponding lcm estimate. |
+| Quantitative Subspace Theorem | The interval theorem improves the central-word exponent in Golden §7 from every \(\theta<1/4\) to every **\(\theta<1/3\)**. It also improves the seven-position exponent from every \(\theta<1/3\) to every **\(\theta<1/2\)**. Explicit logarithmic refinements are available. |
+| The proposed \(\exp(-O((\log K)^{1.9}))\) separation | Not established. The quantitative interval theorem alone does not supply that kind of bound. |
+
+The first result does not require a trinomial lcm estimate. Indeed, the useful new denominators are powers of the old binomials.
+
+---
+
+# Part I. The arithmetic threshold
+
+## 1. Notation and the compilation assumption
+
+Write
+\[
+ \beta=\frac{5+\sqrt5}{2},\qquad
+ \gamma=\frac{5-\sqrt5}{2},\qquad
+ O=\mathbb Z[\beta]=\mathbb Z[\varphi].
+\]
+Let
+\[
+ A=\begin{pmatrix}0&1\\-5&5\end{pmatrix},
+ \qquad v=(1,\beta)^\top,\qquad D_q=A^q-I.
+\]
+As in Golden, the change of coordinates
+\[
+ \mathcal L(x,y)=(y-\beta x,y-\gamma x)
+\]
+identifies \(\mathbb Z^2\) with the two-embedding lattice of \(O\), and multiplication by \(A\) with multiplication by \(\gamma\) on \(O\).
+
+In the reduction below I use exactly the following compilation assumption.
+
+> **Compilation assumption.** A fixed finite existential system on nonnegative integer offsets, using addition, order, fixed integer-linear offset combinations, and comparisons of fixed rational-linear combinations of
+> \[
+> \beta^p,\qquad p\beta^p
+> \]
+> at addressed offsets, has an equivalent compilation into the repeated signed state, with nonempty finite fibres over the original offset solutions.
+
+In particular, the argument does **not** assume availability of \(w\beta^t\) for unrelated variables \(w,t\). Nor does it assume multiplication of arbitrary offsets, variable-length sums, or an unbounded-depth construction.
+
+The single-fold transfer and the matching upper bound are separate project inputs.
+
+---
+
+## 2. The exact lcm identity
+
+For \(q\ge1\), put
+\[
+ I_q=(\gamma^q-1)O,\qquad
+ \mathfrak L_Q=\bigcap_{q=1}^Q I_q .
+\]
+
+### Proposition 1
+
+For every positive integer \(Q\),
+\[
+ \boxed{\displaystyle
+ \mathfrak L_Q=\prod_{d=1}^Q \Phi_d(\gamma)O.}
+ \tag{1}
+\]
+Moreover,
+\[
+ \log N\mathfrak L_Q
+ =\frac{3\log5}{\pi^2}Q^2+O(Q\log Q).
+ \tag{2}
+\]
+
+Here the norm is absolute ideal norm. In particular, the equality is of ideals, not just an asymptotic relation between their norms.
+
+### Proof
+
+Fix a nonzero prime ideal \(\mathfrak p\) of \(O\).
+
+If \(\mathfrak p\mid\gamma\), all the \(I_q\) are coprime to \(\mathfrak p\), so there is nothing to show.
+
+Otherwise let \(p\) be the residue characteristic and let \(d\) be the multiplicative order of the image of \(\gamma\) in \((O/\mathfrak p)^\times\). Define
+\[
+ a_n=v_{\mathfrak p}(\gamma^n-1),\qquad
+ b_n=v_{\mathfrak p}(\Phi_n(\gamma)).
+\]
+Cyclotomic factorization gives
+\[
+ a_n=\sum_{j\mid n}b_j.
+\]
+
+We have \(a_n=0\) if \(d\nmid n\). If \(n=dm\), write \(m=p^j u\) with \(p\nmid u\). Then
+\[
+ \frac{\gamma^{dm}-1}{\gamma^{dp^j}-1}
+ =1+\gamma^{dp^j}+\cdots+\gamma^{(u-1)dp^j}
+ \equiv u\pmod{\mathfrak p}.
+\]
+Consequently,
+\[
+ a_{dm}=a_{dp^j}.
+\]
+
+It follows by divisor inversion, or directly by induction on the divisors, that the only possibly nonzero \(b_n\) are
+\[
+ b_d=a_d,\qquad
+ b_{dp^j}=a_{dp^j}-a_{dp^{j-1}}\quad(j\ge1).
+\]
+These are nonnegative, as they are valuations of algebraic integers.
+
+The positive contributions thus lie on a single divisibility chain. Their sum through \(Q\) equals the largest \(a_n\) through \(Q\):
+\[
+ \sum_{n\le Q}b_n=\max_{n\le Q}a_n.
+\]
+The right side is the valuation of the ideal intersection in (1). This holds at every prime ideal, proving (1). Notice that no unramified lifting-the-exponent formula was needed.
+
+For the norm calculation, for either \(\alpha=\gamma\) or \(\alpha=\beta\),
+\[
+ \log|\Phi_d(\alpha)|
+ =\varphi_{\rm E}(d)\log\alpha
+   +\sum_{j\mid d}\mu(d/j)\log(1-\alpha^{-j}),
+\]
+where \(\varphi_{\rm E}\) denotes Euler's totient. The last sum is bounded in absolute value uniformly in \(d\), because
+\[
+ \sum_{j\ge1}|\log(1-\alpha^{-j})|<\infty.
+\]
+Therefore
+\[
+ \log |N_{K/\mathbb Q}\Phi_d(\gamma)|
+ =\varphi_{\rm E}(d)\log5+O(1).
+\]
+Finally,
+\[
+ \sum_{d\le Q}\varphi_{\rm E}(d)
+ =\frac{3}{\pi^2}Q^2+O(Q\log Q),
+\]
+by Möbius inversion and \(\sum_{n\ge1}\mu(n)n^{-2}=1/\zeta(2)\). This proves (2). \(\square\)
+
+### Two useful consequences
+
+For every fixed positive integer \(e\),
+\[
+ \bigcap_{q\le Q}I_q^e=\mathfrak L_Q^e.
+ \tag{3}
+\]
+
+Also, if \(\mathcal Q\subset(Q/2,Q]\) omits at most \(Q/100\) integers of that half interval, then, for all sufficiently large \(Q\),
+\[
+ \log_5 N\left(\bigcap_{q\in\mathcal Q}I_q^e\right)
+ \ge \frac{eQ^2}{7}.
+ \tag{4}
+\]
+
+Indeed, removing an ideal from an intersection decreases its log norm by at most the log norm of that ideal. Removing all \(q\le Q/2\) costs at most \(Q^2/8+O(Q)\) in base-five logarithms, and omitting another \(Q/100\) costs at most \(Q^2/100+O(Q)\). Now use
+\[
+ \frac3{\pi^2}-\frac18-\frac1{100}>\frac17.
+\]
+
+The numerical constant \(1/7\) is deliberately conservative.
+
+---
+
+## 3. What the volume calculation does — and does not — obstruct
+
+The periodic-point group
+\[
+ G_{q,e}=\mathbb Z^2/D_q^e\mathbb Z^2
+\]
+has cardinality
+\[
+ |G_{q,e}|=|(\beta^q-1)(\gamma^q-1)|^e
+          =\exp(eq\log5+O_e(1)).
+\]
+
+The whole group is therefore expensive to resolve at a sufficiently fine uniform mesh. The separation estimate
+\[
+ 0\ne z\in\ker D_q^e\subset\mathbb T^2
+ \quad\Longrightarrow\quad
+ \|z\|_{\mathbb T^2}\gg_e 5^{-eq/2}
+ \tag{5}
+\]
+is immediate from the norm in the two embeddings.
+
+However, resolving the whole group is a different task from recording the orbit's occupied boxes.
+
+For example, suppose an argument records two endpoint boxes of a displacement. If \(\mathcal B\) is their ambient mesh and \(\mathcal B_{\rm occ}\) is the set of boxes actually visited, the counting cost is bounded by
+\[
+ |\mathcal B_{\rm occ}|^2,
+\]
+not necessarily by \(|\mathcal B|^2\). In the present coding, a mesh of logarithmic resolution \(s\) has occupied-box count controlled, up to constants and endpoint conventions, by a central-word count at radius \(O(s)\).
+
+Thus the ambient mesh calculation is an upper bound on a particular encoding cost. It is not a lower bound valid for every proof.
+
+There is a genuine limitation of the simplest residue-identification scheme: the binomial ideals through \(Q\) have total lcm log norm only \(\Theta(Q^2)\). They cannot distinguish *all* algebraic integers in an arbitrarily larger norm region.
+
+But the orbit displacements are a special subset of that region. And the following argument shows that even within this residue method, the arithmetic demand imposed on each individual modulus can be greatly reduced.
+
+---
+
+# Part II. An exact quadratic certificate
+
+## 4. The new arithmetic idea
+
+The previous short-dividend test extracts a divisor \(d\mid q,p\) satisfying \(d\gg q^\eta\). It therefore needs a lift of stretched-exponentially small size.
+
+Instead, I propose to certify
+\[
+ \boxed{p^2=qt.}
+ \tag{6}
+\]
+
+Completeness is needed only when
+\[
+ p=xq,\qquad t=x^2q.
+\]
+The formula does not need to know \(x\) at this stage.
+
+The essential observation is that \(A^p,A^q,A^t\) are powers of the **same** matrix. In a suitable nilpotent quotient their formal logarithms satisfy the corresponding linear relations. Taking a quadratic combination of those relations recovers (6).
+
+The required additive order of a lift will be only polynomial in \(q\), with an exponent independent of the multiplicity \(e\) of the period ideal.
+
+This independence is important.
+
+---
+
+## 5. The nilpotent logarithm lemma
+
+I state the arithmetic lemma over a commutative ring so that the exact content is visible.
+
+### Lemma 2
+
+Fix an integer \(e\ge1\), put \(m=e+2\), and let \(R\) be a commutative ring with identity. Let \(a\in R\), and put
+\[
+ D=a^q-1,\qquad P=a^p-1,\qquad T=a^t-1
+\]
+for positive integers \(q,p,t\).
+
+Let \(M\in R\). Suppose:
+
+1. For every triple \(i,j,k\ge0\) with \(i+j+k=m\),
+   \[
+   D^iP^jT^k M\in D^mR.
+   \tag{7}
+   \]
+
+2. With
+   \[
+   C=\operatorname{lcm}(1,\ldots,m-1),\qquad
+   L(X)=C\sum_{\nu=1}^{m-1}\frac{(-1)^{\nu+1}}{\nu}X^\nu,
+   \]
+   one has
+   \[
+   \bigl(L(P)^2-L(D)L(T)\bigr)M\in D^mR.
+   \tag{8}
+   \]
+
+If \(D\) is a non-zero-divisor, there is a nonzero integer \(c_e\), depending only on \(e\), such that
+\[
+ c_e q^2(p^2-qt)M\in D^eR.
+ \tag{9}
+\]
+
+Conversely, (7) and (8) hold for every \(M\) whenever \(p=xq,\ t=x^2q\) for a positive integer \(x\).
+
+### Proof
+
+Let
+\[
+ J=\{u\in R:uM\in D^mR\}.
+\]
+This is an ideal. Work first in \(R/J\).
+
+By (7), the ideal generated by \(D,P,T\) has \(m\)-th power zero.
+
+For any positive integer \(n\), the polynomial
+\[
+ L((1+X)^n-1)-nL(X)
+\]
+belongs to \(X^m\mathbb Z[X]\).
+
+To verify this, work formally over \(\mathbb Q[[X]]\), where
+\[
+ \log((1+X)^n)=n\log(1+X).
+\]
+Truncating modulo \(X^m\) and clearing the fixed denominators by \(C\) gives the identity. Both polynomials after multiplication by \(C\) have integer coefficients, so there is no division in \(R\).
+
+Since
+\[
+ (1+P)^q=(1+D)^p,\qquad
+ (1+T)^q=(1+D)^t,
+\]
+we get in \(R/J\)
+\[
+ qL(P)=pL(D),\qquad qL(T)=tL(D).
+ \tag{10}
+\]
+
+Consequently,
+\[
+ q^2\bigl(L(P)^2-L(D)L(T)\bigr)
+ =(p^2-qt)L(D)^2.
+\]
+Here the first term uses the first relation of (10) twice, and the second uses the second relation once.
+
+By (8),
+\[
+ (p^2-qt)L(D)^2=0\pmod J.
+\]
+In particular the weaker relation with an additional factor \(q^2\) also holds.
+
+Write
+\[
+ L(D)=D\,U(D),\qquad U(0)=C.
+\]
+There is an integer polynomial \(V_e\) such that
+\[
+ V_e(X)U(X)\equiv C^e\pmod{X^e}.
+ \tag{11}
+\]
+For instance, writing \(U=C+XW\), take
+\[
+ V_e(X)=\sum_{j=0}^{e-1}C^{e-1-j}(-XW(X))^j.
+\]
+
+Returning to \(R\), we have
+\[
+ (p^2-qt)D^2 U(D)^2 M\in D^{e+2}R.
+\]
+Cancel the non-zero-divisor \(D^2\), then multiply by \(V_e(D)^2\). Equation (11) gives
+\[
+ C^{2e}(p^2-qt)M\in D^eR.
+ \tag{12}
+\]
+This is actually stronger than (9): we may use \(c_e=C^{2e}\) without needing the displayed \(q^2\) in (9).
+
+For the converse, suppose \(p=xq,\ t=x^2q\). Then
+\[
+ P=(1+D)^x-1,\qquad T=(1+D)^{x^2}-1
+\]
+are multiples of \(D\). Thus (7) holds.
+
+Modulo \(D^mR\), the same polynomial identity for the logarithm gives
+\[
+ L(P)\equiv xL(D),\qquad
+ L(T)\equiv x^2L(D).
+\]
+It follows that (8) holds. \(\square\)
+
+### Remarks on the lemma
+
+* No primality, coprimality, or lifting hypothesis is being assumed.
+* The number of monomials in (7) is fixed once \(e\) is fixed.
+* No formal logarithm is evaluated by the compiler. The polynomial \(L\) has fixed integer coefficients.
+* Even though the proof uses \(x\) in the completeness argument, the conditions (7) and (8) use only \(q,p,t\).
+* The stronger conclusion (12) permits a slightly smaller polynomial order threshold. I retain generous margins below.
+
+In our application \(R=O\), \(a=\gamma\), and \(M\) is the element corresponding to the rounded return vector.
+
+---
+
+## 6. The torus form of the certificate
+
+Let \(q,p,t\) be positive offsets. Put
+\[
+ D=A^q-I,\quad P=A^p-I,\quad T=A^t-I.
+\]
+The same letters will denote their scalar counterparts on either embedding when no ambiguity is possible.
+
+Take
+\[
+ H=\beta^K-\beta^L,\qquad K>L,
+\]
+let \(M\in\mathbb Z^2\) be its nearest return vector, and set
+\[
+ z=D^{-e}M\bmod\mathbb Z^2.
+\]
+This is a point of \(\ker D^e\).
+
+The ideal tests of Lemma 2 are equivalent to torus zero tests
+\[
+ D^{-(e+2)} N(A)M=0\pmod{\mathbb Z^2},
+ \tag{13}
+\]
+where \(N\) ranges over the **fixed finite family**
+\[
+ D^iP^jT^k\quad(i+j+k=e+2),
+ \qquad
+ L(P)^2-L(D)L(T).
+ \tag{14}
+\]
+
+Assume for the moment that these tests can be implemented with exact soundness, and that we can require
+\[
+ 0<\|z\|_{\mathbb T^2}<q^{-8}.
+ \tag{15}
+\]
+Then the additive order of \(z\) exceeds \(q^8\). Indeed, every nonzero point of additive order \(n\) in the torus has distance at least \(1/n\) from zero in the sup metric.
+
+Impose also
+\[
+ 1\le p,t\le C_0q^2
+ \tag{16}
+\]
+for a fixed constant \(C_0\). By Lemma 2,
+\[
+ c_e(p^2-qt)z=0.
+\]
+For large \(q\), if \(p^2-qt\ne0\), the nonzero integer on the left has absolute value \(O_e(q^4)<q^8\). This contradicts the order of \(z\).
+
+We have proved the following algebraic implication:
+\[
+ \boxed{\text{tests (13), (15), (16)}\quad\Longrightarrow\quad p^2=qt.}
+ \tag{17}
+\]
+
+What remains is to check that none of the torus tests have silently assumed unavailable coefficient operations.
+
+---
+
+## 7. Flattening the logarithmic derivative of a denominator
+
+This is also useful outside the present argument.
+
+For a fixed sparse denominator
+\[
+ B(\beta)=\sum_j b_j\beta^{s_j}
+\]
+define
+\[
+ \dot B(\beta)=\sum_j b_js_j\beta^{s_j}.
+\]
+
+An integer-distance comparison for \(N/B\) naturally incurs the correction \(\dot B/B\), by the identity
+\[
+ \sum_j b_j(w+s_j)\beta^{w+s_j}
+ =\beta^w(wB+\dot B).
+ \tag{18}
+\]
+
+The naïve correction for \(B=(\beta^q-1)^a\) is
+\[
+ \frac{\dot B}{B}=aq+\frac{aq}{\beta^q-1}.
+\]
+The residual error is of order \(q\beta^{-q}\), which is far too large to resolve a kernel of multiplicity \(e+2\) when \(e\) is large.
+
+The remedy is to multiply numerator and denominator by the same fixed sparse polynomial.
+
+### Lemma 3 — flattened binomial denominators
+
+Fix positive integers \(a,N\). There is a fixed polynomial \(F_{a,N}(X)\in\mathbb Z[X]\), positive for \(X>1\), such that
+\[
+ B_{a,N}(X)=(X-1)^a F_{a,N}(X)
+\]
+satisfies
+\[
+ \frac{\dot B_{a,N}(\beta^q)}{B_{a,N}(\beta^q)}
+ =d_{a,N}q+O_{a,N}(q\beta^{-Nq})
+ \tag{19}
+\]
+for a fixed integer \(d_{a,N}\). The dot here differentiates the powers of \(\beta\), so that \(\dot X^j=jqX^j\) at \(X=\beta^q\).
+
+### Proof
+
+Use
+\[
+ F_{a,N}(X)=
+ \sum_{j=0}^{N-1}\binom{a+j-1}{j}X^{N-1-j}.
+\]
+This is obtained by truncating
+\[
+ (1-z)^{-a}=\sum_{j\ge0}\binom{a+j-1}{j}z^j.
+\]
+Consequently, with \(d_{a,N}=a+N-1\),
+\[
+ (X-1)^aF_{a,N}(X)
+ =X^{d_{a,N}}\bigl(1+O_{a,N}(X^{-N})\bigr).
+\]
+The same estimate holds for its logarithmic derivative after removing the leading monomial contribution. More explicitly, all the coefficients below the leading monomial and above degree \(d_{a,N}-N\) vanish. Differentiating the finite polynomial therefore gives (19). \(\square\)
+
+There is no variable-length truncation here. The integer \(N\) will be chosen once, depending only on \(e\).
+
+### How the comparison compiles
+
+Suppose the desired test is for
+\[
+ Y=\frac{N_0(\beta)}{(\beta^q-1)^a}.
+\]
+Replace it by the identical real number
+\[
+ Y=\frac{N_0(\beta)F_{a,N}(\beta^q)}
+          {B_{a,N}(\beta^q)}
+   =\frac{\widetilde N}{\widetilde B}.
+\]
+
+Take an offset \(w\) and use the comparison
+\[
+ \left|
+ \sum_j b_j(w+s_j)\beta^{w+s_j}
+       -\beta^w\widetilde N
+ \right|
+ <\varepsilon\beta^w\widetilde B,
+ \tag{20}
+\]
+where \(\widetilde B=\sum_jb_j\beta^{s_j}\).
+
+After division by \(\beta^w\widetilde B\), this is precisely
+\[
+ \left|w+\frac{\dot{\widetilde B}}{\widetilde B}-Y\right|
+ <\varepsilon .
+\]
+The integer part \(d_{a,N}q\) in (19) shifts the integer witness, while the remaining correction is \(O_{a,N}(q\beta^{-Nq})\).
+
+Every term in (20) is permitted:
+
+* the weighted terms have their own actual addressed exponent as coefficient;
+* the other terms are fixed sums of powers after expansion;
+* when \(\varepsilon=\beta^{-b}\), the right side uses addressed exponents \(w+s_j-b\).
+
+We can require \(w\ge b\). Negative values of the numerator are handled by a sign disjunction, using the symmetry of distance to the integer lattice. Exact zero numerators in zero tests are handled by a separate equality case.
+
+For completeness the witnesses are large: all nonzero sparse polynomial factors appearing below have size at least \(\exp(-C_e(q+p+t))\) at the \(\beta\)-embedding, by bounding their conjugates and using the algebraic norm. The factor \(H\), with \(L\) sufficiently large compared with \(q+p+t\), makes the resulting nonzero integer witnesses larger than all required address shifts.
+
+Thus (20) does not rely on introducing an unrelated weight.
+
+---
+
+## 8. A compiled relation for the quadratic equation
+
+I now give the complete certificate, with ample error margins.
+
+Fix \(e\ge1\). Choose a sufficiently large integer \(B_e\) and an integer \(N_e>2(e+3)\). Let \(U(q)\) be a fixed-height iterated exponential cap, to be specified in the counting argument.
+
+For positive \(q,p,t\), require:
+
+1. Choose \(\ell\) with
+   \[
+   \beta^\ell\le q<\beta^{\ell+1}.
+   \]
+   Require
+   \[
+   1\le p,t<\beta^{2(\ell+1)}.
+   \tag{21}
+   \]
+
+2. Choose \(K,L\) satisfying
+   \[
+   B_e(q+p+t)\le L<K\le U(q).
+   \tag{22}
+   \]
+
+3. With \(H=\beta^K-\beta^L\), require the ordinary return
+   \[
+   \|Hv\|_{\mathbb T^2}
+   <\beta^{-B_e(q+p+t)}.
+   \tag{23}
+   \]
+
+4. Using the flattened denominator with \(a=e\), impose the corrected annulus test for the two coordinates of
+   \[
+   \frac{Hv}{(\beta^q-1)^e}
+   \]
+   with inner radius \(\beta^{-eq}\) and outer radius
+   \[
+   \beta^{-8(\ell+1)}.
+   \tag{24}
+   \]
+   That is, both corrected distances are below the outer radius, and at least one exceeds the inner radius.
+
+5. For each \(N\) in (14), use the flattened denominator with \(a=e+2\) to impose the corrected zero test for the two coordinates of
+   \[
+   \frac{H\,N(\beta)v}{(\beta^q-1)^{e+2}}
+   \]
+   with tolerance
+   \[
+   \beta^{-(e+3)q}.
+   \tag{25}
+   \]
+
+Call the resulting relation \(\mathcal C_e(q,p,t)\). All constants, polynomial expansions and numbers of tests are fixed independently of the arguments.
+
+The real comparisons involving \(q\) in (21) use
+\[
+ q\beta^q\ \mathrel{\square}\ \beta^{q+s}
+ \quad\Longleftrightarrow\quad
+ q\ \mathrel{\square}\ \beta^s.
+\]
+The other offset and power comparisons have the same form as in the supplied compilation lemma.
+
+### Proposition 4 — soundness
+
+For all sufficiently large \(q\),
+\[
+ \mathcal C_e(q,p,t)\quad\Longrightarrow\quad p^2=qt.
+ \tag{26}
+\]
+
+### Proof
+
+Let \(M\) be the nearest integer vector in (23).
+
+Because \(A\) is diagonalizable with eigenvalues \(\gamma,\beta>1\), for each fixed \(a\),
+\[
+ \|D_q^{-a}\|\ll_a\gamma^{-aq}.
+\]
+Each polynomial \(N\) in (14) has matrix norm at most
+\[
+ \exp(C_e(q+p+t))
+\]
+for a fixed \(C_e\).
+
+Consequently, replacing \(Hv\) by \(M\) in each tested vector incurs an error bounded by
+\[
+ \exp(C_e(q+p+t))\beta^{-B_e(q+p+t)}.
+ \tag{27}
+\]
+Taking \(B_e\) sufficiently large makes this smaller than \(\beta^{-(e+4)q}\).
+
+For the flattened denominators, the corrections after removing their integral parts are
+\[
+ O_e(q\beta^{-N_eq})=o(\beta^{-(e+4)q}).
+\]
+
+Every vector in (25), after replacing \(Hv\) by \(M\), lies in \(\ker D_q^{e+2}\) modulo \(\mathbb Z^2\). By (5), its nonzero elements have norm at least
+\[
+ c_e5^{-(e+2)q/2}.
+\]
+Since
+\[
+ \frac{\log5}{2\log\beta}<1,
+\]
+the tolerance in (25), even with the preceding errors, forces that kernel element to be zero.
+
+Thus all the congruences (7) and (8) hold.
+
+The annulus (24) similarly implies, for
+\[
+ z=D_q^{-e}M\bmod\mathbb Z^2,
+\]
+that
+\[
+ 0<\|z\|_{\mathbb T^2}
+ <2\beta^{-8(\ell+1)}
+ \le 2q^{-8}.
+\]
+Its additive order is therefore greater than \(q^8/2\).
+
+By (21),
+\[
+ p,t<\beta^2q^2.
+\]
+Equation (12) of Lemma 2 shows that the additive order of \(z\) divides \(c_e(p^2-qt)\). A nonzero such integer has absolute value \(O_e(q^4)\), which is impossible for all sufficiently large \(q\). Hence \(p^2=qt\). \(\square\)
+
+---
+
+## 9. Completeness from polynomially many residues
+
+The natural goodness condition is now much weaker than the stretched-exponential multiplicity required in the previous argument.
+
+Put
+\[
+ g(q)=\left\lfloor\sqrt{\log q}\right\rfloor.
+\]
+This function is used only in the mathematical selection of witnesses, not in the formula.
+
+For \(q\) large, partition the centered unit square into
+\[
+ \left\lceil\beta^{qg(q)}\right\rceil
+\]
+equal divisions per axis.
+
+For an integer \(k\), write
+\[
+ m_k=\operatorname{round}(\beta^kv),\qquad
+ f_k=\beta^kv-m_k.
+\]
+
+Let \(M_e(q)\) be the largest number of distinct classes
+\[
+ m_k\bmod D_q^e\mathbb Z^2
+\]
+in any one box, with
+\[
+ 10q^2\le k\le U(q).
+\]
+Call \(q\) **good of multiplicity \(e\)** if
+\[
+ M_e(q)\ge q^{20}.
+ \tag{28}
+\]
+
+### Proposition 5 — completeness
+
+For each fixed \(e\) and every sufficiently large good \(q\),
+\[
+ p=xq,\quad t=x^2q,\quad
+ B_e(1+x+x^2)<g(q)
+ \quad\Longrightarrow\quad
+ \mathcal C_e(q,p,t).
+ \tag{29}
+\]
+
+### Proof
+
+Take \(q^{20}\) distinct residue classes in the same box. Their images under
+\[
+ [m]\longmapsto D_q^{-e}m\bmod\mathbb Z^2
+\]
+are distinct torus points.
+
+Two-dimensional packing gives two whose difference is nonzero and has norm \(O(q^{-10})\). Orient the indices as \(K>L\). Their ordinary fractional vectors differ by at most \(\beta^{-qg(q)}\) in each coordinate. Hence their integer-vector difference is the nearest vector \(M\) for \(Hv\).
+
+The hypotheses imply (22) and (23), since
+\[
+ B_e(q+p+t)=B_eq(1+x+x^2)<qg(q)<10q^2.
+\]
+Condition (21) also holds for large \(q\).
+
+The selected nonzero lifted difference has norm \(O(q^{-10})\), which is below the outer radius in (24) with room to spare. Its separation from zero is at least \(c_e5^{-eq/2}\), which exceeds the inner radius \(\beta^{-eq}\) for large \(q\).
+
+Since \(p=xq\) and \(t=x^2q\), the converse part of Lemma 2 proves all the exact congruences. The errors from (23) and the flattened derivatives are negligible relative to the test tolerances, by the proof of Proposition 4.
+
+This supplies all the witnesses for \(\mathcal C_e\). \(\square\)
+
+The nonzero lift need only have **polynomially large additive order**. There is no hidden-divisor lower bound of the form \(d\gg q^{1/h}\) in this argument.
+
+---
+
+# Part III. The \(\sqrt r\log r\) sufficient condition
+
+## 10. Forcing many good moduli
+
+### Theorem 6
+
+Suppose that, for some fixed \(c>0\) and all sufficiently large \(r\),
+\[
+ \boxed{\displaystyle
+ \log W(r,H(r))\ge c\sqrt r\log r.}
+ \tag{30}
+\]
+Assume that \(H(r)\) is bounded by a fixed-height tower of exponentials in a polynomial in \(r\).
+
+Then there is a fixed positive integer \(e\) such that, for every sufficiently large \(Q\), at least \(Q/100\) moduli in \((Q/2,Q]\) are good of multiplicity \(e\), with a suitable fixed tower cap \(U(q)\).
+
+### Proof
+
+Choose \(e\) later, and set
+\[
+ s=\left\lfloor\frac{eQ^2}{10}\right\rfloor,\qquad
+ r=\left\lfloor s\frac{\log\gamma}{\log\varphi}\right\rfloor.
+ \tag{31}
+\]
+Thus \(r\asymp eQ^2\).
+
+For a starting index \(k\), define the displacement
+\[
+ C_k=m_{k+s}-A^s m_k=A^sf_k-f_{k+s}.
+\]
+
+If \(C_k=C_l\), then
+\[
+ f_k-f_l=A^{-s}(f_{k+s}-f_{l+s}),
+\]
+so
+\[
+ \|f_k-f_l\|_\infty\ll\gamma^{-s}.
+\]
+By the digit-rectangle coding in Golden, this allows only a bounded number of different radius-\(r\) words at odd starting indices. The bound is independent of \(Q\).
+
+Discarding all starts below \(10Q^2\) loses at most \(O(Q^2)\) possible words.
+
+Consequently (30) gives a set \(\mathcal D\) of distinct displacements with
+\[
+ \log|\mathcal D|
+ \ge c_1 c\sqrt e\,Q\log Q
+ \tag{32}
+\]
+for large \(Q\), where \(c_1>0\) is an absolute constant. In choosing \(c_1\), we can take it independent of the fixed \(e\); the implicit threshold in \(Q\) may depend on \(e\).
+
+All endpoints used satisfy
+\[
+ 10Q^2\le k,k+s\le 2H(r)+s+1.
+\]
+Choose \(U(q)\) to include this range for every \(q\in(Q/2,Q]\). Such a fixed-height cap exists because \(r=O_e(q^2)\).
+
+Now suppose fewer than \(Q/100\) moduli are good. Take \(\mathcal Q\) to be all the bad moduli in the half interval.
+
+By (4),
+\[
+ \log_5 N\left(\bigcap_{q\in\mathcal Q}I_q^e\right)
+ \ge eQ^2/7.
+ \tag{33}
+\]
+
+Two different displacements cannot coincide modulo all these ideals. Indeed, their difference, viewed in \(O\), has its two embedding magnitudes bounded by
+\[
+ O(\gamma^s),\qquad O(\beta^s),
+\]
+respectively. Its absolute norm is therefore \(O(5^s)\). By (31), a nonzero such difference cannot belong to the intersection in (33).
+
+To count tuples, first record both endpoint boxes at the single common mesh with
+\[
+ \left\lceil\beta^{Qg(Q)}\right\rceil
+\]
+divisions per axis. This costs
+\[
+ \exp(O(Q\sqrt{\log Q}))
+\]
+possibilities.
+
+A fine endpoint box meets at most four boxes of any of the coarser meshes. Hence for each bad modulus \(q\), conditional on the two recorded boxes, there are at most
+\[
+ 16q^{40}
+\]
+possible pairs of endpoint residues modulo \(D_q^e\mathbb Z^2\).
+
+The two endpoint residues determine \(C_k\bmod D_q^e\mathbb Z^2\), since the matrix \(A^s\) is integral and commutes with \(D_q\).
+
+The tuple over all bad moduli thus distinguishes the displacements. Its count yields
+\[
+ \begin{split}
+ \log|\mathcal D|
+ &\le O(Q\sqrt{\log Q})
+       +\sum_{q\in\mathcal Q}(40\log q+\log16)\\
+ &\le 21Q\log Q
+ \end{split}
+ \tag{34}
+\]
+for large \(Q\).
+
+Choose the fixed integer \(e\) sufficiently large that
+\[
+ c_1c\sqrt e>22.
+\]
+Equations (32) and (34) contradict each other. \(\square\)
+
+### Why the multiplicity parameter matters
+
+With \(e=1\), the same proof would give a condition with a sufficiently large absolute constant in front of \(\sqrt r\log r\).
+
+Allowing fixed \(e\) changes the displacement length available from an lcm through \(Q\) by a factor \(e\), while the bad-modulus residue budget remains \(O(Q\log Q)\) with an absolute leading constant.
+
+The logarithm lemma is what makes that possible: its required additive-order exponent does not grow with \(e\).
+
+This is the main gain over simply repeating a high-precision kernel test at higher powers.
+
+---
+
+## 11. Three quadratic certificates give an arbitrary square
+
+Fix the \(e\) supplied by Theorem 6.
+
+Choose an absolute integer \(J_0\) sufficiently large that any large interval \((Q/2,Q]\) containing at least \(Q/100\) good moduli contains three distinct good moduli in a block of length \(J_0+1\).
+
+For example, partition into consecutive blocks of a sufficiently large fixed length. If every complete block contained at most two good moduli, their total number would be below \(Q/100\) for a sufficiently large choice of the block length, apart from a bounded final remainder.
+
+Use a finite disjunction over
+\[
+ 0\le i_1<i_2<i_3\le J_0.
+\]
+
+For the input \(x\) and proposed square \(b\), quantify \(y,p,t\) and require
+\[
+ \mathcal C_e(y+i_j,\ p+i_jx,\ t+i_jb)
+ \qquad(j=1,2,3).
+ \tag{35}
+\]
+The coefficients \(i_j\) are constants of their disjunct. Thus every displayed offset expression is additive.
+
+### Soundness
+
+By Proposition 4, the polynomial
+\[
+ F(X)=(p+Xx)^2-(y+X)(t+Xb)
+\]
+vanishes at the three distinct integers \(i_1,i_2,i_3\).
+
+It has degree at most two. Therefore it is identically zero. Its quadratic coefficient is
+\[
+ x^2-b.
+\]
+Hence every accepted square satisfies
+\[
+ b=x^2.
+\]
+
+### Completeness
+
+Given sufficiently large \(x\), choose
+\[
+ Q=\left\lceil\beta^{x^6}\right\rceil
+\]
+in the mathematical existence proof.
+
+Then, uniformly for \(q\in(Q/2,Q]\),
+\[
+ g(q)\asymp x^3.
+\]
+In particular,
+\[
+ B_e(1+x+x^2)<g(q)
+\]
+for all sufficiently large \(x\).
+
+By Theorem 6 choose the three nearby good moduli \(y+i_j\). Take, in the existence argument,
+\[
+ p=xy,\qquad t=x^2y,\qquad b=x^2.
+\]
+At each chosen modulus,
+\[
+ p+i_jx=x(y+i_j),\qquad
+ t+i_jb=x^2(y+i_j).
+\]
+Thus Proposition 5 supplies the three certificates.
+
+There is no occurrence of \(xy\), \(x^2y\), or \(x^6\) in the formula. These are choices of witnesses in the proof of completeness.
+
+---
+
+## 12. Finite auxiliary fibres
+
+This point needs attention because the input \(x\) may have an extremely large successful scale.
+
+Impose a cap such as
+\[
+ y\le \beta^{\lfloor\beta^x\rfloor}.
+ \tag{36}
+\]
+For sufficiently large \(x\), it includes the preceding choice of \(Q\), since \(\beta^x>x^6+1\).
+
+The cap is implemented by two successive floor-of-power constructions using the allowed weighted offset comparisons.
+
+For fixed \(x\):
+
+* \(y\) has a finite range by (36).
+* The shifts \(i_j\) are chosen from a fixed finite list.
+* The individual bounds (21) bound \(p+i_jx\) and \(t+i_jb\), hence bound \(p,t\).
+* Soundness gives the unique possible output \(b=x^2\).
+* Every \(K,L\) is bounded by the fixed tower cap \(U(y+i_j)\).
+* Every integer-distance witness lies in a bounded interval for fixed values of these variables, by (20). This includes the sign and annulus cases. Exact zero comparisons do not introduce free integer-distance witnesses.
+* The variables used to compute fixed-height tower caps have finite ranges.
+* The address compilation itself has finite fibres by assumption.
+
+The finitely many small inputs can be treated by explicit numeral cases. A fixed lower cutoff on the modulus ensures that Proposition 4 is invoked only in its soundness range.
+
+We therefore obtain the following conditional reduction.
+
+### Theorem 7 — improved sufficient growth condition
+
+Subject to the stated finite-fibre compilation and single-fold transfer inputs, if
+\[
+ \log W(r,H(r))\ge c\sqrt r\log r
+\]
+for all sufficiently large \(r\), with some fixed \(c>0\) and a fixed-height tower upper bound on \(H(r)\), the repeated signed state admits the required finite-fibre square certificate and hence the proposed lower-bound reduction.
+
+The same proof works when the successful radii have polynomially bounded gaps in the sense of the supplied draft. One chooses a successful radius above the scale needed for \(g(q)\gg x^2\), rounds upward to a radius of the form (31), and increases the cap (36) if necessary. Fixed-height tower gaps can likewise be accommodated by increasing the formula's fixed tower depth.
+
+No uniformity in the compilation size as \(c\downarrow0\) is claimed. The multiplicity \(e\) is a constant of the resulting formula.
+
+### A strip consequence
+
+For example, suppose
+\[
+ \log B(r,H,J)\ge cr
+\]
+and
+\[
+ J=O\left(\frac{r^2}{(\log r)^2}\right).
+\]
+Then
+\[
+ \log W(r+J,H)\ge cr-O(\log r).
+\]
+Since
+\[
+ \sqrt{r+J}\log(r+J)=O(r),
+\]
+the new threshold applies, with the usual monotonicity and horizon adjustments.
+
+Thus a strip of half-width
+\[
+ \boxed{O(r^2/\log^2r)}
+\]
+is now permissible for this version of the exponential strip hypothesis.
+
+---
+
+# Part IV. Sparse trinomials
+
+## 13. The product really has cubic logarithmic norm
+
+Consider
+\[
+ B_{a,b}(X)=X^a+X^b-1,\qquad 1\le b<a\le Q.
+\]
+At either real embedding \(\alpha>1\),
+\[
+ \alpha^a
+ \le \alpha^a+\alpha^b-1
+ \le 2\alpha^a.
+\]
+Therefore
+\[
+ \log |N_{K/\mathbb Q} B_{a,b}(\gamma)|
+ =a\log5+O(1)
+\]
+uniformly in \(a,b\). Summing gives
+\[
+ \boxed{\displaystyle
+ \log N\left(\prod_{1\le b<a\le Q}B_{a,b}(\gamma)O\right)
+ =\frac{\log5}{3}Q^3+O(Q^2).}
+ \tag{37}
+\]
+
+This is a product estimate only.
+
+A prime ideal \(\mathfrak p\nmid\gamma\), with \(u=\gamma\bmod\mathfrak p\) of order \(d\), divides the factor indexed by \((a,b)\) precisely when
+\[
+ u^a+u^b=1.
+ \tag{38}
+\]
+Unlike the binomial case, the solution set is not a single divisibility chain.
+
+For each residue class \(b\bmod d\), there is at most one \(a\bmod d\) satisfying (38), because the map \(a\mapsto u^a\) is injective modulo its order. In a \(Q\times Q\) square this gives the elementary incidence bound
+\[
+ \#\{(a,b):\mathfrak p\mid B_{a,b}(\gamma)\}
+ \le Q\left(1+\frac Qd\right).
+ \tag{39}
+\]
+The analogous statement holds modulo prime ideal powers, using the order in the corresponding unit group.
+
+This is useful information about repeated factors, but not enough for a cubic lcm lower bound: even the large-order case permits \(O(Q)\) incidences by this estimate.
+
+I do not see a valid argument replacing the product in (37) by the lcm with the same order of magnitude.
+
+---
+
+## 14. Exactly what the kernel relation supplies
+
+Let
+\[
+ Z_{a,b}=\ker(A^a+A^b-I).
+\]
+For \(z\in Z_{a,b}\), put
+\[
+ U=A^a,\qquad V=A^b.
+\]
+Then
+\[
+ Uz+Vz=z.
+ \tag{40}
+\]
+Since the matrices commute, every polynomial identity in the ring
+\[
+ \mathbb Z[U,V]/(U+V-1)
+\]
+gives a valid identity on \(z\). In particular:
+\[
+ Vz=(I-U)z,
+\]
+and for fixed nonnegative integers \(i,j\),
+\[
+ U^iV^jz=U^i(I-U)^jz.
+\]
+
+This is genuine arithmetic structure, but it is the arithmetic of a single affine relation in two commuting operators. It has a significant distinction from the binomial case:
+
+\[
+ U=1\quad\Longrightarrow\quad U^x=1
+\]
+for all nonnegative integers \(x\), whereas
+\[
+ U+V=1
+ \quad\not\Longrightarrow\quad U^x+V^x=1.
+\]
+For instance,
+\[
+ U^2+V^2-1=-2UV
+\]
+modulo \(U+V-1\). In our setting \(UV=A^{a+b}\) acts invertibly on the kernel, since \(\gamma\) is coprime to \(B_{a,b}(\gamma)\).
+
+Consequently, the test
+\[
+ (A^{2a}+A^{2b}-I)z=0
+\]
+would force \(2z=0\), not certify a useful multiplication of exponents.
+
+More generally, on a large-additive-order lift the fixed binomial expansion of \((U+V)^x\) gives identities when \(x\) is fixed, but its number of terms and its coefficients grow with \(x\). It cannot simply be inserted into the finite sparse language.
+
+There is a stronger obstruction.
+
+---
+
+## 15. A sparse formal obstruction
+
+The following is a statement about formal kernel identities, not a prohibition on arbitrary existential certificates.
+
+### Proposition 8
+
+Let \(\mathcal F\) be a fixed finite Laurent polynomial over a characteristic-zero field in six variables. Suppose that
+\[
+ \mathcal F(U,V,U^x,V^x,U^{x^2},V^{x^2})=0
+ \quad\text{whenever }U+V=1
+ \tag{41}
+\]
+as an identity of rational functions, for every sufficiently large positive integer \(x\).
+
+Then in the Laurent polynomial ring,
+\[
+ U+V-1\mid\mathcal F.
+ \tag{42}
+\]
+Here the divisibility treats the last four variables as independent indeterminates.
+
+In other words, such a universal fixed sparse identity cannot distinguish the proposed variable multiples \(xa,xb,x^2a,x^2b\) from unrelated exponents.
+
+### Proof
+
+Multiply by a Laurent monomial to remove all negative exponents. This does not affect divisibility by \(U+V-1\) or vanishing after substitution.
+
+Write \(V=1-U\). The purported identity takes the form
+\[
+ \sum_{i,j,k,l}
+ C_{ijkl}(U)\,
+ U^{ix+kx^2}(1-U)^{jx+lx^2}=0,
+ \tag{43}
+\]
+where the \(C_{ijkl}\) are fixed polynomials of bounded degree, and the index set is finite.
+
+Combine identical terms.
+
+First group the summands by the pair \((i,k)\). Two different such pairs give powers of \(U\) whose exponents differ by a quantity tending to infinity in absolute value as \(x\to\infty\).
+
+Within any one group, after removing the common leading power of \(U\), we have a polynomial
+\[
+ G_x(U)=\sum_{j,l}C_{jl}(U)(1-U)^{jx+lx^2}.
+\]
+
+Put \(Y=1-U\). Each coefficient \(C_{jl}(1-Y)\) has degree bounded by a fixed integer \(d\). For sufficiently large \(x\), the exponent intervals
+\[
+ [jx+lx^2,\ jx+lx^2+d]
+\]
+of the different pairs \((j,l)\) are disjoint.
+
+Thus a group with at least one nonzero coefficient polynomial is nonzero and, as a polynomial in \(Y\), has at most a fixed number \(s\) of nonzero monomials, independent of \(x\).
+
+A nonzero polynomial with \(s\) distinct monomials has order of vanishing at \(Y=1\) at most \(s-1\). Indeed, vanishing of its first \(s\) derivatives there gives a homogeneous linear system with matrix
+\[
+ ((n_j)_i)_{0\le i<s,\ 1\le j\le s},
+\]
+where the \(n_j\) are the distinct exponents and \((n)_i\) are falling factorials. Its determinant is a nonzero Vandermonde determinant.
+
+Consequently every nonzero group \(G_x(U)\) has order of vanishing at \(U=0\) bounded independently of \(x\).
+
+In (43), choose the nonzero group with smallest leading exponent \(ix+kx^2\). Its order of vanishing at zero differs from that exponent by only a bounded amount. All other groups have leading exponents farther away by quantities tending to infinity. Hence the first group cannot cancel.
+
+This contradicts (43) unless all the coefficient polynomials \(C_{ijkl}(U)\) vanish.
+
+That is exactly the assertion that the coefficients of \(\mathcal F\), viewed as a polynomial in the last four variables, vanish under \(V=1-U\). Equivalently, each is divisible by \(U+V-1\). \(\square\)
+
+The proposition extends to any fixed finite list of powers \(x,x^2,\ldots,x^d\) by the same proof.
+
+It rules out the most direct analogue of the binomial logarithm construction. In the binomial case the variable powers approach the identity formally in the period ideal. In the trinomial case, the generic point of the curve \(U+V=1\) does not have this property.
+
+---
+
+## 16. Passing from a formal obstruction to actual \(\gamma\)-ideals
+
+One might object that formal identities are unnecessarily strong: perhaps a fixed polynomial does not vanish on the entire curve but nevertheless vanishes modulo \(B_{a,b}(\gamma)\) at many exponent pairs.
+
+There is an elementary obstruction to that as well.
+
+### Proposition 9
+
+Fix a polynomial \(F(U,V)\in O[U,V]\) not divisible by \(U+V-1\) over \(K=\mathbb Q(\sqrt5)\).
+
+Apart from finitely many pairs, the integer pairs \(a>b\ge1\) satisfying
+\[
+ B_{a,b}(\gamma)\mid F(\gamma^a,\gamma^b)
+ \quad\text{in }O
+ \tag{44}
+\]
+lie on a finite union of rational affine lines
+\[
+ ma-nb=h,
+ \tag{45}
+\]
+with fixed integers \(m,n,h\) and \(m>0\).
+
+In particular, there are only \(O_F(Q)\) such pairs with \(1\le b<a\le Q\).
+
+### Proof
+
+Reduce \(F\) modulo \(U+V-1\) to obtain a nonzero polynomial
+\[
+ P(V)=F(1-V,V)\in O[V].
+\]
+Condition (44) implies
+\[
+ B_{a,b}(\gamma)\mid P(\gamma^b).
+ \tag{46}
+\]
+
+We may remove factors \(V\) and \(1-V\) from \(P\), because both \(\gamma^b\) and \(1-\gamma^b\equiv\gamma^a\) are units modulo \(B_{a,b}(\gamma)\). After removal, \(P(0)P(1)\ne0\). If \(P\) is constant, (46) is impossible for all sufficiently large \(a\).
+
+Suppose \(d=\deg P\ge1\).
+
+First, the norm bound in (46) implies
+\[
+ a\le db+O_F(1).
+ \tag{47}
+\]
+Indeed,
+\[
+ |N B_{a,b}(\gamma)|\ge5^a,\qquad
+ |N P(\gamma^b)|\ll_F5^{db},
+\]
+unless \(P(\gamma^b)=0\), which occurs for at most finitely many \(b\). For any such fixed \(b\), the original condition can hold for all \(a\) only if this remainder is zero; these exceptional horizontal lines may be included separately in (45).
+
+Thus, apart from finitely many horizontal lines, we may assume the ratio \(a/b\) is bounded by \(d+1\).
+
+Choose an integer \(N>2d\). By elementary one-dimensional Dirichlet approximation, there exist integers \(1\le m\le N\), \(n\ge0\) such that
+\[
+ |ma-nb|\le b/N.
+ \tag{48}
+\]
+By (47), there are only finitely many possible pairs \(m,n\).
+
+Write \(h=ma-nb\). Suppose first that \(h\ge0\). Modulo \(B_{a,b}(\gamma)\), with \(Y=\gamma^b\), we have
+\[
+ Y^n\gamma^h=(1-Y)^m.
+\]
+Therefore the fixed polynomial
+\[
+ R_{m,n}(X)=\operatorname{Res}_Y
+ \bigl(P(Y),\, Y^nX-(1-Y)^m\bigr)
+\]
+satisfies
+\[
+ B_{a,b}(\gamma)\mid R_{m,n}(\gamma^h).
+ \tag{49}
+\]
+
+This follows from the polynomial Bézout identity for the resultant. The polynomial \(R_{m,n}\) is nonzero and has degree at most \(d\): over a splitting field it is, up to a nonzero constant, a product over the roots \(\rho\) of \(P\) of the nonzero linear polynomials
+\[
+ \rho^nX-(1-\rho)^m.
+\]
+The removal of the factors \(Y\) and \(1-Y\) ensures these are nondegenerate.
+
+If \(h<0\), use instead the resultant with
+\[
+ Y^n-(1-Y)^mX.
+\]
+It has the same properties and gives divisibility at \(X=\gamma^{|h|}\).
+
+If the resulting algebraic integer is nonzero, taking norms gives
+\[
+ 5^a\ll_F 5^{d|h|}.
+\]
+But by (48),
+\[
+ d|h|\le db/N<b/2<a/2.
+\]
+This is impossible for large \(a\).
+
+Thus, for all sufficiently large solutions, one of a fixed finite collection of nonzero polynomials \(R\) must satisfy
+\[
+ R(\gamma^{|h|})=0.
+\]
+Each such polynomial permits only finitely many \(|h|\), since \(\gamma>1\). This proves (45) and the \(O_F(Q)\) count. \(\square\)
+
+### Consequence for proposed certificates
+
+Fix \(x\). A fixed sparse test for the simultaneous multiples \(xa,xb,x^2a,x^2b\) specializes to a polynomial \(F_x(U,V)\).
+
+If the test is supposed to hold modulo the entire trinomial ideal for a positive proportion of all pairs \(1\le b<a\le Q\), Proposition 9 forces
+\[
+ U+V-1\mid F_x(U,V).
+\]
+If this is required for every sufficiently large \(x\), Proposition 8 then forces the corresponding formal test to be trivial modulo the kernel relation even with the extra variables left independent.
+
+This rules out a particular and fairly broad strategy:
+
+> One cannot obtain a nontrivial universal, fixed sparse polynomial congruence for variable multiplication of the two exponent coordinates merely by substituting the intended multiples into the generic relation \(A^a+A^b=I\), while requiring completeness on a positive-density set of exponent pairs and on the full kernel.
+
+It does **not** rule out certificates that:
+
+* use selected proper subgroups of the kernel;
+* introduce auxiliary exponents carrying additional arithmetic information;
+* exploit several interacting ideals;
+* depend on the particular orbit residues rather than all elements of a kernel;
+* use a sparse set of exceptional exponent pairs;
+* use non-polynomial conditions obtained through rounding and inequalities.
+
+Those distinctions matter.
+
+---
+
+## 17. The derivative issue for trinomials is partly solvable
+
+The preceding obstruction is algebraic, not a universal compilation obstruction.
+
+For
+\[
+ B(\beta)=\beta^a+\beta^b-1
+\]
+the natural logarithmic derivative is
+\[
+ \frac{\dot B}{B}
+ =a+\frac{(b-a)\beta^b+a}{\beta^a+\beta^b-1}.
+ \tag{50}
+\]
+When \(a-b\) is small, the remaining correction need not even tend to zero.
+
+But if
+\[
+ b\le(1-\kappa)a
+\]
+for a fixed \(\kappa>0\), the same flattening device as before applies.
+
+Write
+\[
+ B=\beta^a(1+Z),\qquad Z=\beta^{b-a}-\beta^{-a}.
+\]
+For a fixed multiplicity \(j\), truncate the power series for \((1+Z)^{-j}\) after a fixed number \(N\) of terms, and clear negative exponents by multiplying by a sufficiently large fixed multiple of \(a\) in the exponent.
+
+This produces a fixed sparse multiplier \(F\) such that
+\[
+ B^j F=\beta^{d a}\bigl(1+O_{j,N}(\beta^{-N\kappa a})\bigr),
+\]
+and
+\[
+ \frac{\dot{(B^jF)}}{B^jF}
+ =da+O_{j,N}(a\beta^{-N\kappa a}).
+\]
+All expanded exponents are fixed integer-linear combinations of \(a,b\).
+
+Thus on any fixed cone bounded away from the diagonal, the derivative correction can be made exponentially small to any prescribed fixed linear exponent.
+
+The unresolved difficulty is finding a sufficiently strong arithmetic relation on those kernels, not merely compiling their quotient tests.
+
+---
+
+# Part V. The quantitative Subspace Theorem
+
+## 18. Precise imported result used here
+
+I use Evertse–Ferretti, *A further improvement of the quantitative Subspace Theorem*, Theorem 3.3, in the following fixed-data specialization.
+
+Let \(K\) be a fixed number field, \(S\) a fixed finite set of places containing the infinite places, and \(d\ge2\) fixed. At each \(v\in S\), let
+\[
+ L_1^{(v)},\ldots,L_d^{(v)}
+\]
+be a fixed linearly independent list of forms over \(K\), as in the theorem's hypotheses (3.1)–(3.6). The lists used below have determinant one in absolute value and fixed algebraic coefficients.
+
+Use product-formula normalized absolute values, the local vector sup norm, and absolute multiplicative projective height \(H(X)\).
+
+For \(0<\epsilon\le1\), take nonnegative gain fractions \(\alpha_{iv}\) with
+\[
+ \sum_{v\in S}\sum_{i=1}^d\alpha_{iv}=d+\epsilon.
+\]
+Consider the simultaneous inequalities
+\[
+ \frac{|L_i^{(v)}(X)|_v}{\|X\|_v}
+ \le H(X)^{-\alpha_{iv}}.
+ \tag{51}
+\]
+These are the \(K\)-point case of their system (3.7), with exponents \(d_{iv}=-\alpha_{iv}\).
+
+Theorem 3.3 gives:
+
+1. A proper \(K\)-linear subspace \(T\), effectively computable and belonging to a finite collection depending **only on the fixed forms**.
+2. A small-height cutoff \(C_1\) with
+   \[
+   \log C_1=O(1/\epsilon).
+   \]
+3. At most
+   \[
+   O\bigl(\epsilon^{-2}\log(2/\epsilon)\bigr)
+   \tag{52}
+   \]
+   height intervals
+   \[
+   [H_i,H_i^\omega),\qquad \omega=O(1/\epsilon),
+   \tag{53}
+   \]
+   outside which every solution of (51) of height at least \(C_1\) belongs to \(T\).
+
+The implied constants here depend only on the fixed forms, field and dimension.
+
+For comparison, Theorem 3.1 gives a covering by
+\[
+ O\bigl(\epsilon^{-3}\log^2(2/\epsilon)\bigr)
+\]
+proper subspaces above the same type of cutoff.
+
+The crucial extra feature in Theorem 3.3 is not just the smaller exponent in (52). It is that the exceptional subspace belongs to a **fixed finite collection independent of the choice of gain fractions and of \(\epsilon\)**.
+
+I use the theorem as quoted in the supplied extract. No effective upper bound on the largest endpoint \(H_i^\omega\) is used or inferred.
+
+---
+
+## 19. Converting height intervals into scale intervals
+
+Write
+\[
+ h(X)=\log H(X).
+\]
+
+Suppose each event at dyadic scale \(j\) produces a solution satisfying
+\[
+ c\,2^j\le h(X)\le C\,2^jF
+ \tag{54}
+\]
+for some parameter \(F\ge2\), and let \(\epsilon\asymp1/F\).
+
+A single interval in (53) becomes
+\[
+ h_i\le h(X)<\omega h_i,\qquad h_i=\log H_i.
+\]
+If scales \(j_1<j_2\) are both represented in this interval, then
+\[
+ c2^{j_2}\le\omega C2^{j_1}F.
+\]
+Thus
+\[
+ j_2-j_1=O(\log(2F)).
+\]
+
+It follows that one list of gain fractions accounts for at most
+\[
+ O\bigl(F^2\log^2(2F)\bigr)
+ \tag{55}
+\]
+dyadic scale indices, apart from the exceptional subspace and the small-height range.
+
+This conclusion does not require the locations of the intervals to be known.
+
+---
+
+## 20. An improved central-word theorem
+
+Here is a parameterized version of the result.
+
+### Theorem 10
+
+There is a constant \(C>0\) such that, for all sufficiently large \(J\) and \(2\le F\le J\), the number of indices
+\[
+ J/2\le j\le J
+\]
+for which the first
+\[
+ \lfloor 2^jF\rfloor
+\]
+central words of radius \(2^j\) are not all distinct is at most
+\[
+ \boxed{C F^3\log^2(2F).}
+ \tag{56}
+\]
+
+Consequently:
+
+1. For every fixed \(0<\theta<1/3\), for a density-one set of integers \(j\), the first
+   \[
+   \lfloor 2^j j^\theta\rfloor
+   \]
+   central words of radius \(2^j\) are all distinct.
+
+2. More precisely, one may use
+   \[
+   F(j)=
+   \frac{j^{1/3}}{(\log j)^{2/3}L(j)}
+   \tag{57}
+   \]
+   for any nondecreasing function \(L(j)\to\infty\), subject to the harmless convention that the count is at least the previously established linear bound.
+
+3. There is a positive constant \(c\) such that a positive proportion of the indices in every sufficiently large dyadic block of scale indices satisfy
+   \[
+   W(2^j,\lfloor 2^jF\rfloor)\ge \lfloor2^jF\rfloor,
+   \qquad
+   F=c\left(\frac{J}{\log^2 J}\right)^{1/3}.
+   \tag{58}
+   \]
+
+### Proof
+
+Work in \(K=\mathbb Q(\sqrt5)\), with both real places and the prime over \(5\). The normalized real absolute values are square roots of the ordinary absolute values.
+
+Suppose a collision occurs at radius
+\[
+ r=2^j
+\]
+among the first \(rF\) rows.
+
+The coding argument from Golden gives odd exponents
+\[
+ k>l\ge1,\qquad k\le2rF,
+\]
+and \(z\in O\), such that, with
+\[
+ T=\beta^k-\beta^l,\qquad g=k-l,
+\]
+we have
+\[
+ |z-\sqrt5T|,\quad |z'|\le C_1\varphi^{-r}.
+ \tag{59}
+\]
+
+For clarity, these inequalities also follow directly by subtracting the two digit-rectangle representatives in the \((S,0)\) coordinates, then conjugating with the sign change from \(S_k'=-\sqrt5\beta^k\).
+
+Put
+\[
+ b=\frac{\log\beta}{2},\qquad
+ d_0=\frac{\log\gamma}{2},\qquad
+ f=b+d_0=\frac{\log5}{2}.
+\]
+Because \(|T|\asymp\beta^k\) and \(|T'|\asymp\gamma^k\), the norm of the nonzero integer \(z\), using (59), gives
+\[
+ k\gg r.
+ \tag{60}
+\]
+In particular \(z\ne0\) for large \(r\).
+
+Choose
+\[
+ \lambda=c_0/F
+\]
+with \(c_0>0\) a sufficiently small absolute constant. We shall use \(\epsilon=\lambda\) in the interval theorem.
+
+### Step 1: small gaps
+
+Take
+\[
+ g\le c_2r/F
+ \tag{61}
+\]
+for a sufficiently small fixed \(c_2\).
+
+Use the vector
+\[
+ X=(T,z).
+\]
+At the first real place use the forms
+\[
+ X_1,\quad X_2-\sqrt5X_1;
+\]
+use coordinate forms at the other places.
+
+Let \(v_5\) denote the logarithm of the local vector norm at the finite place, not an additive valuation. The real log norms are
+\[
+ bk+O(1),\qquad d_0k+O(1).
+\]
+Since the vector is integral,
+\[
+ h(X)\le fk+v_5+O(1)\le fk+O(1).
+ \tag{62}
+\]
+
+There may be common factors outside \(S\), but these can only decrease the height, so (62) suffices for the gain estimates.
+
+For a lower bound, \(z/T\) is nonzero and
+\[
+ |z'/T'|\ll\gamma^{-k}\varphi^{-r}.
+\]
+The product formula for this ratio gives
+\[
+ h(X)\gg k.
+ \tag{63}
+\]
+This also follows from the first real approximation to \(\sqrt5\).
+
+The gains on the second real forms are at least
+\[
+ bk+c_3r,\qquad d_0k+c_3r
+ \tag{64}
+\]
+after reducing the fixed \(c_3>0\) to absorb constants.
+
+At the prime over \(5\), \(\beta^g-1\) is a unit, so the gain on the first coordinate equals
+\[
+ v_5+fl\ge h(X)-fg-O(1).
+ \tag{65}
+\]
+
+Using (60)–(65), for \(c_0\) sufficiently small, then \(c_2\) sufficiently small relative to \(c_0\), the following fractions are valid:
+\[
+ (0,b/f+2\lambda),\qquad
+ (0,d_0/f+2\lambda),\qquad
+ (1-3\lambda,0).
+ \tag{66}
+\]
+Their sum is \(2+\lambda\).
+
+They constitute one list of gain fractions.
+
+The exceptional subspace from Theorem 3.3 is a line, drawn from a fixed finite collection. A line containing such a vector fixes \(z/T\), but its conjugate tends uniformly to zero by (59). It cannot be a nonzero constant, while \(z=0\) is impossible.
+
+Thus none of the finitely many exceptional lines contains a solution for sufficiently large \(J\).
+
+We have
+\[
+ h(X)\asymp k,\qquad r\ll k\le2rF,
+\]
+so (54) holds. Since \(F\le J\), the cutoff \(\log C_1=O(F)\) is negligible relative to \(r\ge2^{J/2}\).
+
+By (55), the small-gap failures occupy at most
+\[
+ O(F^2\log^2(2F))
+ \tag{67}
+\]
+scale indices.
+
+### Step 2: large gaps
+
+For the other failures,
+\[
+ g>c_2 r/F.
+ \tag{68}
+\]
+Use
+\[
+ X=(\beta^k,\beta^l,z).
+\]
+At the first real place use the forms
+\[
+ X_1,\quad X_2,\quad X_3-\sqrt5(X_1-X_2).
+\]
+At the other two places use the coordinate forms.
+
+Outside \(S\), the first two coordinates are local units and \(z\) is integral, so all local vector norms there equal one.
+
+Writing again \(v_5\) for the finite log norm,
+\[
+ h=h(X)=fk+v_5+O(1),\qquad
+ -fl\le v_5\le0.
+ \tag{69}
+\]
+As before, using the conjugate of \(z/\beta^k\) gives
+\[
+ h\gg k.
+ \tag{70}
+\]
+
+The gains at the first and second real places are respectively bounded below by
+\[
+ \begin{array}{lll}
+ 0,&bg,&bk+c_3r,\\
+ 0,&d_0g,&d_0k+c_3r.
+ \end{array}
+ \tag{71}
+\]
+At the finite place the first two gains are
+\[
+ h+O(1),\qquad h-fg+O(1).
+ \tag{72}
+\]
+
+Set
+\[
+ u=\min\left(1,\lambda\left\lfloor\frac{fg}{\lambda h}\right\rfloor\right).
+\]
+There are \(O(1/\lambda)=O(F)\) possible \(u\)'s. We have
+\[
+ u\le fg/h,\qquad fg/h\le u+\lambda+O(1/h).
+\]
+
+For sufficiently small \(c_0\), the following list is valid:
+\[
+ \begin{array}{lll}
+ 0,&bu/f,&b/f+2\lambda,\\
+ 0,&d_0u/f,&d_0/f+2\lambda,\\
+ 1-\lambda,&\max(0,1-u-2\lambda),&0 .
+ \end{array}
+ \tag{73}
+\]
+The sum is at least \(3+\lambda\). If necessary, decrease some of the fractions by a fixed rule for each list to obtain equality. All unused gains are nonnegative.
+
+We now address the exceptional subspace carefully. The forms are fixed, so, even as \(u,F,J\) vary, the exceptional subspace belongs to a single fixed finite collection.
+
+For any one such proper subspace choose a nonzero linear equation defining a hyperplane that contains it:
+\[
+ A_0\beta^k+B_0\beta^l+C_0z=0.
+ \tag{74}
+\]
+
+If \(C_0=0\), this fixes the nonzero ratio \(\beta^{k-l}\) unless a coordinate is forced to vanish. Neither is possible for large \(J\), since by (68)
+\[
+ g\ge c_2\,2^{J/2}/J\longrightarrow\infty.
+\]
+
+If \(C_0\ne0\), rewrite (74) as
+\[
+ z=A_1\beta^k+B_1\beta^l
+\]
+for fixed coefficients. Conjugating gives
+\[
+ z'=A_1'\gamma^k+B_1'\gamma^l.
+\]
+If \(A_1'\ne0\), the first term dominates because \(g\to\infty\). If \(A_1'=0\) and \(B_1'\ne0\), the expression has magnitude bounded away from zero since \(l\ge1\). If both vanish, \(z=0\).
+
+All three possibilities contradict (59).
+
+Hence the finite exceptional collection contains no solutions of (68) for large \(J\).
+
+By (69) and (70), the required height bounds (54) hold. Each list in (73) therefore accounts for at most \(O(F^2\log^2(2F))\) dyadic indices by (55).
+
+Multiplying by the \(O(F)\) possible lists gives
+\[
+ O(F^3\log^2(2F))
+\]
+large-gap failures.
+
+Together with (67), this proves (56).
+
+Taking \(F=J^\theta\) gives \(o(J)\) failures if \(3\theta<1\). Summing the resulting estimates over successively halved ranges proves density one.
+
+The version (57) follows from
+\[
+ F^3\log^2(2F)=o(J)
+\]
+on each such range. The positive-proportion version follows by choosing the constant \(c\) in (58) small enough. \(\square\)
+
+### What improved relative to Golden §7
+
+The earlier proof spends
+
+* \(\epsilon^{-3}\) for the number of subspaces;
+* \(\epsilon^{-1}\) for the gain grid;
+* logarithmic factors for the scales covered by a subspace.
+
+The interval proof instead spends
+
+* \(\epsilon^{-2}\) for the intervals;
+* \(\epsilon^{-1}\) for the gain grid;
+* logarithmic factors for the width of an interval in the dyadic scale index.
+
+The exceptional subspace is removed using the fixed finite collection, rather than by counting how many chosen scales each possible subspace contains.
+
+This changes the exponent \(1/4\) to \(1/3\).
+
+---
+
+## 21. Improved seven-position estimate
+
+The two-dimensional application has no gain grid. It therefore benefits more directly from the interval theorem.
+
+### Theorem 11
+
+Let \(Z(n)\) be the event that all seven positions
+\[
+ p=2n-1+j,\qquad -3\le j\le3
+\]
+are zero in the golden-ratio expansion of \(5^n\).
+
+For \(J\) sufficiently large and \(2\le F\le J\), the number of scales \(J/2\le j\le J\) for which there is a run of \(Z(n)\) of length greater than \(2^j/F\), starting in \(2^j\le n<2^{j+1}\), is at most
+\[
+ O(F^2\log^2(2F)).
+ \tag{75}
+\]
+
+In particular:
+
+* For every \(0<\theta<1/2\), for a density-one set of indices \(j\), the indicated interval has no such run longer than \(2^j/j^\theta\).
+* The total number of ones in the seven positions through row \(X\) is
+  \[
+  \gg \frac{(\log X)^{3/2}}{\log\log X}.
+  \tag{76}
+  \]
+  In particular it is \(\gg_\theta(\log X)^{1+\theta}\) for each fixed \(\theta<1/2\).
+
+### Proof
+
+First I verify the elementary dynamical input, including the fact that the row evolution advances the exponent by two.
+
+At an odd exponent \(k=2n-1\), write the digit representative in Golden's embedding coordinates as
+\[
+ (R_n,-P_n').
+\]
+When all seven digits from \(-3\) through \(3\) vanish, the geometric tails give
+\[
+ 0\le R_n\le \varphi^{-3},\qquad
+ |P_n'|\le\varphi^{-3}.
+ \tag{77}
+\]
+
+The row map in these coordinates is
+\[
+ (\xi,\eta)\longmapsto(\gamma^2\xi,\beta^2\eta)
+ \pmod{\mathcal D}.
+\]
+For two consecutive zero rows, the difference between this image and the next representative is a lattice vector \((u,u')\in\mathcal D\). By (77),
+\[
+ |u|\le\gamma^2\varphi^{-3},\qquad
+ |u'|\le(1+\beta^2)\varphi^{-3}.
+\]
+These two crude inequalities alone do not force \(u=0\); their product exceeds one.
+
+We therefore need the sharper digit-tail information.
+
+On the nonnegative side the conjugate powers alternate signs. With the first four nonnegative digits zero,
+\[
+ -\varphi^{-4}\le P_n'\le\varphi^{-3}.
+\]
+Together with \(0\le R_n\le\varphi^{-3}\), this bounds
+\[
+ -\varphi^{-3}\le u\le\gamma^2\varphi^{-3},
+\]
+and
+\[
+ -\beta^2\varphi^{-3}-\varphi^{-4}
+ \le u'\le
+ \beta^2\varphi^{-4}+\varphi^{-3},
+\]
+up to reversing the sign of the lattice vector.
+
+Numerically these are contained in
+\[
+ -0.237<u<0.452,\qquad -3.24<u'<2.15.
+\]
+Since \(u=b+c\varphi\) with \(b,c\in\mathbb Z\), the difference \(u-u'=c\sqrt5\) forces \(|c|\le1\).
+
+The candidates in the displayed interval for \(u\) are \(0\) and
+\[
+ 2-\varphi=\varphi^{-2}.
+\]
+For the latter,
+\[
+ u'=2-\varphi'=\varphi^2>2.15.
+\]
+Thus this candidate is excluded. The negative of it lies outside the interval for \(u\).
+
+Consequently \(u=0\).
+
+For a run of \(m\) consecutive seven-zero rows, the representatives therefore evolve without a lattice correction throughout the run. Starting at exponent \(k\), this gives
+\[
+ |S_k-P_n|\ll\gamma^{-2(m-1)},\qquad
+ |P_n'|\ll\beta^{-2(m-1)},
+\]
+where \(S_k=\sqrt5\gamma^k\). In particular,
+\[
+ |S_k-P_n|,\ |P_n'|\le C\exp(-c m)
+ \tag{78}
+\]
+for fixed positive constants.
+
+Now take a failed scale and use the vector
+\[
+ X=(S_k,P_n).
+\]
+We have \(k\asymp2^j\), and by (78), with \(m>2^j/F\),
+\[
+ |S_k-P_n|,\ |P_n'|
+ \le C\exp(-c'k/F).
+\]
+
+Use the forms
+\[
+ X_1,\quad X_2-X_1
+\]
+at the first real place and coordinate forms elsewhere.
+
+Put this time
+\[
+ b=\frac{\log\gamma}{2},\qquad
+ d_0=\frac{\log\beta}{2},\qquad f=b+d_0.
+\]
+The real log norms are \(bk+O(1)\), \(d_0k+O(1)\). The first coordinate is an \(S\)-unit, so, writing \(v_5\) for the finite log sup norm,
+\[
+ h=fk+v_5+O(1),\qquad h\asymp k.
+\]
+The lower bound follows from the small nonzero conjugate of \(P_n/S_k\), just as in the preceding proof.
+
+The real gains on the second forms exceed
+\[
+ bk+c''k/F,\qquad d_0k+c''k/F,
+\]
+and the finite gain on the first form is \(h+O(1)\).
+
+With \(\lambda=c_0/F\) sufficiently small, a single valid list is
+\[
+ (0,b/f+\lambda),\qquad
+ (0,d_0/f+\lambda),\qquad
+ (1-\lambda,0).
+\]
+Its sum is \(2+\lambda\).
+
+The exceptional line cannot occur for large \(J\), since on such a line the ratio \(P_n/S_k\) is fixed, whereas its conjugate is nonzero and tends uniformly to zero.
+
+By (55), there are at most \(O(F^2\log^2(2F))\) failed scale indices. This proves (75).
+
+Taking \(F=J^\theta\) proves the density-one assertion for \(\theta<1/2\).
+
+For the global lower bound choose
+\[
+ F=c_4\frac{\sqrt J}{\log J}
+\]
+with \(c_4>0\) sufficiently small. Then at least a fixed positive proportion of the scale indices in \([J/2,J]\) are successful.
+
+Each successful dyadic row interval contains \(\gg F\) rows with at least one of the seven digits equal to one: otherwise the zero rows split into too few runs, and one run has length greater than \(2^j/F\). Restricting to runs contained in the interval only makes this counting implication easier.
+
+Summing over the successful indices gives
+\[
+ \gg JF\gg\frac{J^{3/2}}{\log J}
+\]
+ones. Taking \(J\) of order \(\log X\) and using only complete dyadic intervals below \(X\) proves (76). \(\square\)
+
+The small lattice-vector check at the beginning of this proof is important. Simply using the product of the two coarse tail bounds for a two-step evolution would not justify it.
+
+---
+
+# Part VI. How far the quantitative theorem goes
+
+## 22. Why the interval theorem does not yield the desired separation
+
+The requested separation would have the following form: for all large \(K\) and all \(1\le L<K\),
+\[
+ \left\|(\beta^K-\beta^L)v\right\|_{\mathbb T^2}
+ \ge \exp\bigl(-C(\log K)^{1.9}\bigr).
+ \tag{79}
+\]
+
+Write \(k=K\) and suppose the torus distance is \(\exp(-R)\).
+
+The natural three-dimensional Subspace Theorem argument has projective logarithmic height
+\[
+ h\asymp k,
+\]
+and its available surplus in the gain inequalities is of order \(R\). Thus the relevant Subspace Theorem parameter is at most of order
+\[
+ \epsilon\asymp R/k.
+ \tag{80}
+\]
+
+At the conjectured scale \(R=(\log k)^{1.9}\), this means
+\[
+ \epsilon^{-1}\asymp \frac{k}{(\log k)^{1.9}}.
+\]
+The interval count from Theorem 3.3 is then of order, up to logarithms,
+\[
+ \frac{k^2}{(\log k)^{3.8}},
+\]
+even before making the gain grid.
+
+The number of dyadic exponent scales through \(k\) is only \(O(\log k)\). An upper bound of this size on the number of exceptional intervals is therefore compatible with every dyadic exponent scale being exceptional.
+
+There is another, logically separate issue: the theorem bounds the **number** and relative logarithmic widths of the intervals. It does not supply a usable upper bound on their largest locations as a function of \(\epsilon\). Effective computability of the exceptional subspace is not an effective estimate for the last exceptional height.
+
+In particular, the following inferences would be invalid:
+
+* that every sufficiently large height is outside the exceptional intervals with an effective cutoff of the desired size;
+* that the largest interval endpoint is bounded by iterating its relative-width estimate from the small-height cutoff;
+* that an isolated approximation at an enormous height contradicts a bound on the number of intervals;
+* that one may choose \(\epsilon\) separately for each solution and then sum a fixed-\(\epsilon\) subspace or interval count.
+
+Even a uniform bound of one interval at each \(\epsilon\) would not, by itself, rule out an isolated bad height whose location depends arbitrarily on \(\epsilon\).
+
+Thus Theorem 10 is a real quantitative improvement, but it is of a different character from (79).
+
+---
+
+## 23. Why separation (79) would now suffice
+
+Suppose, independently, that for some \(1<\nu<2\) one proves
+\[
+ \left\|(\beta^k-\beta^l)v\right\|_{\mathbb T^2}
+ \ge \exp(-C(\log k)^\nu)
+ \qquad(k>l\ge1)
+ \tag{81}
+\]
+for all sufficiently large \(k\).
+
+Two identical radius-\(r\) central words give a torus distance at most \(C_1\varphi^{-r}\). Take
+\[
+ H(r)=\left\lfloor\exp(c_5r^{1/\nu})\right\rfloor
+\]
+with \(c_5>0\) sufficiently small.
+
+For \(k\le2H(r)\), the lower bound in (81) then exceeds \(C_1\varphi^{-r}\) for large \(r\). Finite small exponents create no problem, since there are no exact nonzero returns.
+
+All the central words in those rows must be distinct. Hence
+\[
+ \log W(r,H(r))\gg r^{1/\nu}.
+\]
+For \(\nu=1.9\), this exponent is \(10/19>1/2\), as in the question.
+
+The new arithmetic threshold also shows that a near-quadratic logarithmic separation can suffice. For example, a bound
+\[
+ \left\|(\beta^k-\beta^l)v\right\|_{\mathbb T^2}
+ \ge
+ \exp\left(
+ -C\frac{(\log k)^2}{(\log\log k)^2}
+ \right)
+ \tag{82}
+\]
+would permit a horizon with
+\[
+ \log H(r)\asymp\sqrt r\log r
+\]
+and therefore meet Theorem 7.
+
+This is a weaker separation target than (79), though still far beyond the quantitative conclusion proved here.
+
+---
+
+# Part VII. Remaining gaps and recommended next targets
+
+## 24. What is now proved, conditionally proved, and open
+
+### Arithmetic statements proved independently of the classification inputs
+
+* The exact binomial ideal lcm identity (1) and asymptotic (2).
+* The nilpotent logarithm lemma, including the stronger annihilator (12).
+* The fixed sparse denominator flattening lemma.
+* The displacement-counting implication from (30) to polynomial residue multiplicity at a positive proportion of moduli.
+* The formal sparse trinomial obstruction and its arithmetic specialization.
+* The quantitative central-word and seven-position estimates, using the stated Evertse–Ferretti interval theorem.
+
+### Conditional on the project compilation and transfer inputs
+
+* The finite-fibre quadratic certificate.
+* The three-point square interpolation.
+* The sufficient growth condition
+  \[
+  \log W(r,H(r))\ge c\sqrt r\log r.
+  \]
+
+### Not established
+
+* The sufficient growth condition for this particular orbit.
+* A bound such as (79) or (82).
+* A cubic-order logarithmic lcm lower bound for the trinomial ideals.
+* A classification theorem independent of the other project inputs.
+* An obstruction to every possible certificate using trinomials or every possible use of occupied-box counts.
+
+## 25. Strongest next target on the arithmetic side
+
+The new proof exposes a more precise residual cost.
+
+At multiplicity \(e\), the lcm buys a displacement of length \(\asymp eQ^2\). To force a successful certificate, the present argument pays
+
+\[
+ \underbrace{O(Q\sqrt{\log Q})}_{\text{ordinary endpoint precision}}
+ \quad+\quad
+ \underbrace{O(Q\log Q)}_{\text{bad-modulus residue budget}}.
+\]
+
+The second term now dominates. It comes from requiring a single lifted point of additive order larger than a polynomial in \(q\), obtained through two-dimensional packing.
+
+Therefore the next arithmetic problem is not necessarily to enlarge the binomial lcm. It is to replace the per-modulus polynomial-order requirement with a cheaper collective order condition.
+
+For instance, a valid certificate that could combine many small usable additive orders into one annihilator of the quadratic error, without an unbounded number of formula terms, would be directly relevant. Alternatively, a structural count showing that bad-modulus residue sets have total information \(o(Q\log Q)\) because of their compatibility across the ideals would improve the threshold without changing the certificate.
+
+The trinomial obstruction indicates that merely increasing the number of exponent parameters is not enough: the essential feature of the successful binomial construction is the **formal neighborhood of the identity**, in which powers become linear after a truncated logarithm.
+
+## 26. Strongest next target on the growth side
+
+The quantitative theorem now yields central-word growth of order
+\[
+ r(\log r)^{1/3-o(1)}
+\]
+on a density-one set of dyadic radii. The desired sufficient growth is
+\[
+ \exp(c\sqrt r\log r).
+\]
+
+The gap is still enormous. Removing the remaining gain grid in the interval proof might move the logarithmic power from \(1/3\) toward \(1/2\), but it would not bridge that gap.
+
+A more consequential advance would be a mechanism converting a single very close two-coordinate return into **many well-separated projective-height approximation events**, with controlled gain fractions. That is exactly what would allow the interval theorem to contradict an isolated bad return rather than merely bound the number of bad logarithmic scales.
+
+At present I have no such propagation lemma for the actual powers. Multiplying a return by \(\beta^s\) for \(s\) below the return precision simply transports it along the expanding dynamics; it does not create the requisite widely separated projective heights. Treating those shifts as independent Subspace Theorem events would be unjustified.
+
+The most substantial usable result of this investigation is consequently the quadratic certificate: the square-root obstruction in the previous short-dividend proof is not rigid at the level of power-law exponents. The fixed-multiplicity period ideals permit one to reach the boundary up to a single logarithm, with the derivative and finite-fibre requirements explicitly accounted for.

@@ -2,6 +2,8 @@
 
 **Research draft, 16 December 2026.** Willy Nilsson directs this project. Claude Fable suggested enclosing a strip inside a longer center word and checking the mirror and fixed units. Codex and GPT-6.3 Astra independently reached the same stretched-exponential threshold. The proof here is Codex's argument using multiplication by a much larger number. [Astra's alternative](astra-strip.txt) adapts the two-endpoint method by charging the actual number of smaller words. The two arguments share arithmetic inputs. Neither establishes the required growth on the specific orbit.
 
+[Follow-up](Period.md). A new proposed arithmetic argument gives the degree reduction by a different route, without assuming the pattern-growth hypothesis stated here. The growth estimate itself remains open.
+
 ## 1. Scope and result
 
 Use the notation of [Golden.md](Golden.md), with $\varphi=(1+\sqrt5)/2$, $\beta=2+\varphi$, $\gamma=3-\varphi$ and $O=\mathbb Z[\varphi]$. In the greedy golden-ratio expansion of $5^n$, write $d(n,p)$ for the digit at the coefficient of $\varphi^p$. Define $W(r,H)$ to be the number of different radius-$r$ words at $p=2n-1$, $1\le n\le H$. Let $B(r,H,J)$ allow any integer offset $|j|\le J$ from this position. These counts ignore multiplicity.

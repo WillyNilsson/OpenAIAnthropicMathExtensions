@@ -1,0 +1,172 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+See Period.md, Rigidity.md and Growth.md for the integrated proofs, corrections, scope limits and independent inputs. This is a working AI report prior to integration.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Independent adversarial referee report
+
+**Verdict: I found no fatal gap.** In particular, I think the new primitive-discrepancy argument works, Codex's proposed simplification is valid, and the repeated-state compiler can actually be instantiated with finite auxiliary fibres. There are a few details that should be made explicit before treating this as a finished proof.
+
+There is also a particularly simple way to recover the required state information from the **single unlabelled predicate**. No additional state-recovery assumption appears necessary.
+
+This is my mathematical proof assessment, not a formal verification.
+
+## 1. The new counting argument survives scrutiny
+
+I concentrated on Lemmas 3–5, since these carry the genuinely new mathematical burden.
+
+**Rational propagation.** The potentially dangerous issue is precisely the noninvertibility of \(\gamma^s-\gamma^t\) modulo the product ideal. But the proof never needs invertibility. The congruences
+\[
+P_a\equiv E_a u_a,\qquad P_b\equiv E_bu_b\pmod{\mathfrak J}
+\]
+are sufficient. The cleared expression has norm
+\[
+\ll 5^{h+6L}\le 5^{1120r},
+\]
+whereas the ideal norm is at least \(5^{Q^2/7}\), with \(Q^2\ge10^6r\). The margin is uniform and enormous. This also establishes independence of presentations, including when a label occurs in different roles in different repeated pairs.
+
+**Expansion.** Case C really is impossible. One must select a coordinate in which the *initial* rational representative is large, and keep that coordinate fixed when comparing the two occurrences. The displayed subtraction does exactly this. No comparison between the two eigenvalue growth rates is being implicitly assumed.
+
+**Exceptional spacing.** This works even if the witnessing transition is not itself repeated, provided “exceptional” is defined as in the note using assigned endpoints. Propagation is available between arbitrary assigned positions, irrespective of intermediate labels. The case \(h=0\) is handled separately and correctly.
+
+**Incidence counting.** I find no missing factor of \(L\). A nonrepeated pair contributes at only one distance, and at that distance to \(O(1)\) selected starting cells. Repeated pairs ending small contribute through only \(O(V)\) selected starting cells altogether. Selecting one occurrence per cell, rather than counting occurrences, is indispensable.
+
+The primitive ideal budget and the first-differing-coordinate amplification also check out. In particular, using the full primitive valuations, rather than their radicals or an unstated squarefreeness assumption, is correct.
+
+## 2. Adopt Codex's simplification
+
+I recommend replacing (17)–(18) with the proposed one-sided argument.
+
+Put \(r=n(t)\), \(u=n(r)\), \(L=16r\), and take
+\[
+J'=J+[0,32t+32r],\qquad V=N(u,J').
+\]
+
+Choose one representative \(k\) per occupied \(t\)-cell. Among the \(16t+1\) choices
+\[
+16t\le s\le32t,
+\]
+the number for which \(k+s\) is exceptional at the lower scale is at most
+\[
+\left(\frac{16t+1}{32L}+1\right)(2L+O(1)).
+\]
+This is less than half the choices uniformly once \(r/t\) is sufficiently small.
+
+Double counting therefore supplies a **single fixed distance** \(s\) surviving for at least half the representatives.
+
+At that distance:
+
+* The left \(r\)-cells have \(O(V^2)\) possibilities, by the lower-scale ordinary endpoint argument at fixed distance \(16r\).
+* The surviving right \(r\)-cells have \(O(V+V^2/r)\) possibilities, by Lemma 5.
+* Each ordered pair accounts for \(O(1)\) starting \(t\)-cells by upper-scale displacement uniqueness, since \(\gamma^{-16t}\ll\beta^{-t}\).
+
+Consequently
+\[
+\boxed{N(t,J)\ll V^3+V^4/r.}
+\]
+
+There is no payment for the selected distance after averaging. Both endpoint counts use the same enlarged interval and the same lower-scale ideal.
+
+The normalized recurrence is indeed
+\[
+y_i\le\max\left\{\tfrac34y_{i+1},\,
+y_{i+1}-\tfrac12\right\}+0.05
+\]
+for sufficiently large \(x\). When \(y_i\ge0.9\), the first branch forces an increment of at least \(7/30\), and the second at least \(0.45\). Thus an increment of \(0.2\) suffices throughout.
+
+This weaker saving is entirely adequate. Moreover,
+\[
+r_i/t_i\le x^{-47},\qquad t_{i+1}/t_i\le x^{-70}
+\]
+throughout the active iteration. The total right padding is consequently \(32R+o(R)\), comfortably inside \(I\). No left padding or torus boundary argument is necessary.
+
+The terminal estimates, including \(t_j\ge x^{25}\) and \(j\gg x^{110}\), are correct. I see no dependence of the implicit counting constants on the iteration number, \(x\), or the observation interval.
+
+## 3. Certificate and compiler: qualifications to make explicit
+
+The nilpotent logarithm calculation works integrally, including the \(C^{44}\) factor. The kernel separation, packing radii, denominator-flattening error and rounding-error exponents have strict margins. The polynomial interpolation uses multiplication only in the mathematical completeness proof, not in the existential syntax.
+
+I would insist on recording the following implementation details.
+
+1. **The compiler precision must be determined, not freely chosen.** Replace “let \(B\) exceed the sum” by an equality
+   \[
+   B=B_*+\sum_j z_j
+   \]
+   over the original abstract offsets, including expanded comparison addresses and integer-distance witnesses. Then set \(R_{\rm comp}=H_0(B+1)\) by equality. Exclude the compiler's own padding variables from that sum. Otherwise the displayed description risks permitting unbounded padding.
+
+2. **There is no recursive table requirement.** Only the finitely many addressed and guard rows require the common table. Their marker rows need state values, not further tables. In particular, the gap-cap rows and the row at \(t+k_1\) require no new generation of address dictionaries.
+
+3. **The anchor cap is noncircular.** Before using that cap, the coarse test already gives \(k_h=O(\log t)\). Hence the conjugate error is uniformly negligible even at \(p=k_1\), and
+   \[
+   \frac{B_{k_1}}{\beta^{t+k_1}}=k_1+\eta+o(1).
+   \]
+   The cap really does bound \(k_1\) in terms of \(R_{\rm comp}\). The consecutive-gap caps then bound \(k_h\), and the coarse test bounds the anchor \(t\). The pigeonhole construction fits these caps.
+
+4. **All disjunctions must have finite inactive fibres.** Use branch-local existential variables or pin unused variables to zero. This applies especially to zero-numerator branches, small-input cases and interpolation choices.
+
+5. **The tower cap is genuinely expressible.** For example,
+   \[
+   z\le\beta^a\iff z\beta^z\le\beta^{z+a}.
+   \]
+   The corresponding strict upper comparison for \(z+1\) defines the floor exactly. The three tower levels suffice. Neither the observation horizon nor the goodness predicate needs to be defined internally.
+
+With these conventions, I do not see an unbounded auxiliary variable or an illicit weighted product. The signed sparse expansion has fixed format. The integer witnesses may be extraordinarily large, but are bounded once the abstract support and certificate parameters are fixed.
+
+## 4. The single predicate suffices — a further simplification
+
+Let
+\[
+P=\{W_n:n\ge0\},\qquad W_n=nT_n,\quad T_n=\beta^n+\gamma^n.
+\]
+
+There is an elementary existential definition of consecutive positive members of \(P\), with no recurrence-pattern recognition needed.
+
+For \(n\ge1\),
+\[
+3\le\frac{T_{n+1}}{T_n}<\beta.
+\]
+Indeed the ratio is increasing from \(T_2/T_1=3\) towards \(\beta\). Hence
+\[
+3<\frac{W_{n+1}}{W_n}<2\beta<8,
+\qquad
+\frac{W_{n+2}}{W_n}>9.
+\]
+Therefore
+\[
+\boxed{\operatorname{Succ}_P(X,Y)
+\iff P(X)\land P(Y)\land 0<X<Y<8X.}
+\]
+
+This recovers consecutive \(W\)-rows uniquely.
+
+Now the recurrence \(T_{n+2}=5T_{n+1}-5T_n\) gives, by direct expansion,
+\[
+\boxed{5T_n=W_{n+3}-8W_{n+2}+20W_{n+1}-15W_n.}
+\]
+
+Thus four consecutive predicate values recover both \(W_n\) and \(T_n\) by additive constraints. Every fixed shift needed by the compiler is available by a fixed successor chain; backward shifts are handled by reversing that chain at sufficiently high rows.
+
+**These extensions are unique.** In particular, passing from the single predicate to the compiler's row data introduces no infinite auxiliary fibre.
+
+This removes what might otherwise have been a separate substantial obligation in the proposed classification.
+
+## 5. Exact conclusion supported
+
+The distinction between abstract offsets and literal input coordinates matters. The compiler gives a finite-fibre existential **coding of arithmetic on offsets**. One should compile the entire arithmetic system with a shared address dictionary, rather than assume that arbitrary external natural-number variables have already been identified with their encoded indices.
+
+Under that interpretation, the square certificate gives multiplication through
+\[
+(x+y)^2=x^2+y^2+2z.
+\]
+Using the stipulated effective single-fold representation theorem, a c.e. set can therefore be represented by a finite existential additive system over the single predicate \(P\), with finitely many compiled solutions per represented natural number and at least one per member.
+
+Consequently, for the infinitude-of-solutions problem for these systems,
+\[
+\boxed{\mathrm{INF}(P)\text{ is }\Pi^0_2\text{-complete},\qquad
+\deg_T\mathrm{INF}(P)=\mathbf 0''.}
+\]
+Here the lower bound follows from the argument reviewed above and the stipulated single-fold input; the matching upper bound is the separate stipulated upper-bound input. The corresponding finiteness problem is \(\Sigma^0_2\)-complete. The ordinary existential satisfiability problem also has the usual c.e.-complete lower bound.
+
+I would not describe this as proving an unrestricted literal existential definition of the graph of square on the ambient natural-number coordinates without the offset interpretation, nor as a classification of the full first-order theory.
+
+**Bottom line:** I would recommend proceeding with the unconditional primitive-discrepancy theorem, adopting Codex's one-sided averaging argument, explicitly fixing the compiler precision and inactive-variable conventions, and inserting the elementary single-predicate successor and trace-recovery lemma. I found no remaining mathematical obstruction in the supplied argument under the two stipulated external inputs.

@@ -4,6 +4,8 @@
 
 [Bounded-offset follow-up](Offsets.md). Every admissible word occurs infinitely often within a computable, word-dependent distance of the center. The follow-up treats prescribed residues, a quantitative bound, and the difference between disagreement and entropy. Exact-center density remains open.
 
+[Quantitative update](Growth.md). Later results give stronger estimates on dyadic scales and an effective bound on every sufficiently large radius. The separate [period argument](Period.md) addresses the degree problem without requiring density.
+
 ## 1. Two different questions about one digit array
 
 Put $\varphi=(1+\sqrt5)/2$, $\beta=(5+\sqrt5)/2$, $\gamma=(5-\sqrt5)/2$ and $a=\log_\varphi5=3.344\ldots$. Let $d(n,p)$ be the digit multiplying $\varphi^p$ in the greedy expansion of $5^n$, with digits in $\{0,1\}$ and no adjacent ones. Positions are signed, increasing toward the more significant end. Use zeros beyond the expansion. We use only the separated-digit rule and geometric convergence. See [F. M. Dekking, The structure of base phi expansions](https://arxiv.org/abs/2305.08349) for background on natural numbers in this base.

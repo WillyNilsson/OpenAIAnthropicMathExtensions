@@ -10,6 +10,8 @@ Willy Nilsson posed the question. Claude Fable conjectured the one-jump answer a
 
 **Classification project.** The [classification map and prototype](Classification.md) consider repeated roots, several branches hidden in one predicate, ordinary indexing and polynomial masks. Read that map first for the scope of the proposed case procedure and the exceptions still open. Separate notes contain the [Pisot tests](Pisot.md), [two-computation transfer](Frames.md) and [thin-observation obstruction](Thin.md).
 
+**New order-four proposal.** Start at [Period.md](Period.md) for the quadratic trace predicate and [Rigidity.md](Rigidity.md) for the arithmetic lemma that removes the central-word growth assumption. [Growth.md](Growth.md) gives the separate Subspace Theorem estimates. These arguments still need expert review and replay.
+
 ## 1. Statement
 
 Let $2\le a<b$ be multiplicatively independent integers, so $a^i\ne b^j$ for all positive integers $i,j$. Throughout, $\mathbb N$ includes zero. Let
