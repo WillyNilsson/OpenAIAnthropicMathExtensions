@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content import analyze, terms
+import rays
 from factors import certificate, classify, split
 
 
@@ -117,7 +118,65 @@ def observations():
                 assert (2*(x*a+c) in u) == (x > 0 and x & (x-1) == 0)
 
 
+def ray_tests():
+    cases = [
+        [[2, 1, 1, 0], [3, 1, 1, 0]],
+        [[2, 1, 1, 0], [2, 3, 1, 0], [3, 1, 1, 0]],
+        [[3, 8, 2, 1], [3, 8, 2, 1], [2, 12, 3, 1], [2, 7, 1, 1]],
+        [[2, 4, 4, 2], [3, 2, 3, 4], [2, 5, 2, 0], [3, 3, 1, 0]],
+        [[3, 81, 3, 5000]], [[2, 7, 2, 9], [2, 7, 1, 9]],
+    ]
+    for rows in cases:
+        out = rays.analyze(rows)
+        expected = [a*p**(r*n)+c for n in range(90) for p, a, r, c in rows]
+        assert terms(out['initial'], out['coefficients'], len(expected)) == expected
+        # Generate the entire range up to the largest test argument.
+        for test in out['tests']:
+            p, a, r, c, m = [test[k] for k in ('base', 'a', 'r', 'c', 'M')]
+            limit = 1000*a*p**(r*(m+len(rows)+1))+c
+            pool = set()
+            for b, d, t, e in rows:
+                value = d
+                while value+e <= limit:
+                    pool.add(value+e)
+                    value *= b**t
+            for x in range(1001):
+                assert rays.accepts(pool.__contains__, test, x) == (x in {p**i for i in range(11)})
+    for rows in [[], [[0, 1, 1, 0]], [[2, 0, 1, 1]], [[3, 4, 0, 0]], [[2, 1, 1, -1]],
+                 [[3, True, 1, 0]], [[2, 3]]]:
+        try:
+            rays.analyze(rows)
+        except ValueError:
+            continue
+        raise AssertionError("invalid branch input accepted")
+
+
+def periodic_tests():
+    rows = [[2, 1, 1, 0], [3, 1, 1, 0]]
+    assert rays.masked(rows, 2, [0])['surviving_bases'] == [3]
+    assert rays.masked(rows, 2, [1])['surviving_bases'] == [2]
+    assert rays.masked(rows, 1, [0])['surviving_bases'] == []
+    assert rays.masked(rows, 6, [0, 1])['surviving_bases'] == [2, 3]
+    for data in [rows, [[3, 5, 2, 8], [2, 4, 1, 7], [3, 1, 3, 2]]]:
+        for m in range(1, 8):
+            for mask in product([False, True], repeat=m):
+                report = rays.masked(data, m, [i for i, bit in enumerate(mask) if bit])
+                original = {a*p**(r*n)+c for p, a, r, c in data for n in range(50)}
+                recovered = set(report['prefix'])
+                for p, a, r, c in report['uncovered']:
+                    for n in range(50):
+                        y = a*p**(r*n)+c
+                        assert not mask[y % m]
+                        recovered.add(y)
+                assert {x for x in original if x < 10**12 and not mask[x % m]} == {
+                    x for x in recovered if x < 10**12}
+                assert report['surviving_bases'] == sorted({p for p, a, r, c in data
+                    if any(not mask[(a*p**(r*n)+c) % m] for n in range(m, 2*m))})
+
+
 def run():
+    periodic_tests()
+    ray_tests()
     factor_tests()
     observations()
     assert check([1, 2], [-2, 3]) == [2]  # 2^n in a nonminimal presentation
@@ -152,7 +211,7 @@ def run():
         assert check(v[:8], a) == a
         assert terms(v[:8], a, 100) == v
         assert not analyze(v[:8], a)["unbounded_common_tail_divisors"]
-    print(f"PASS: {count} small presentations, boundary cases, pooled powers, 7 masks, 18 indexed families, word and factor tests")
+    print(f"PASS: {count} small presentations, boundary cases, pooled powers, 7 masks, 18 indexed families, 6 ray unions, 508 periodic masks, word and factor tests")
 
 
 if __name__ == "__main__":

@@ -83,7 +83,7 @@ private theorem margin {X d s t e : ℕ} (gap : 3*s ≠ d)
       nlinarith [Nat.mul_le_mul_left (d+1) hv]
     omega
 
-private theorem compare {X Y d : ℕ} {L : ℕ → ℕ} {A B : ℤ}
+theorem compare {X Y d : ℕ} {L : ℕ → ℕ} {A B : ℤ}
     (hx : 0 < X) (gap : 3*(A+B).natAbs ≠ d) (mono : Monotone L)
     (acc : Accurate L d X Y)
     (orig : B.natAbs ≤ (A+B).natAbs * L (A+B).natAbs)

@@ -1,0 +1,112 @@
+"""Reproduce the combined proof on the pinned Matveev toolchain."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from port import prepare, replay
+
+REV = '4ecdc9f1dc6bac40a7f61ca41f620b176704e550'
+FINAL = ('Extensions.Masked', 'Extensions.Digits', 'Extensions.Unary', 'Extensions.Logarithms', 'Extensions.Exact')
+ROOT = FINAL[-1]
+
+
+def path(name):
+    return Path(*name.split('.')).with_suffix('.lean')
+
+
+def generate(work):
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "lean-toolchain").write_bytes((HERE / "lean-toolchain").read_bytes())
+    graph = prepare(work)
+    for n in FINAL:
+        dst = work / path(n)
+        src = HERE / path(n)
+        if not dst.exists() or dst.read_bytes() != src.read_bytes():
+            dst.write_bytes(src.read_bytes())
+        graph[n] = [line.split()[1] for line in src.read_text().splitlines()
+                    if line.startswith('import Extensions.')]
+    report = (replay.HERE / 'Audit.lean').read_text(encoding='utf-8')
+    (work / 'Audit.lean').write_text(report.replace(replay.ROOT, ROOT), encoding='utf-8')
+    return graph
+
+
+def verify_dep(dep):
+    def git(*args):
+        return sp.check_output(['git', *args], cwd=dep, text=True).strip()
+
+    replay.require(git('rev-parse', 'HEAD') == REV, 'unexpected Matveev revision')
+    replay.require(not git('status', '--porcelain'), 'Matveev source tree is not clean')
+    replay.require((dep / 'lean-toolchain').read_text().strip() ==
+                   (HERE / 'lean-toolchain').read_text().strip(), 'toolchain mismatch')
+    replay.require('version 4.36.0,' in sp.check_output(['lean', '--version'], cwd=dep,
+                   text=True), 'wrong Lean version')
+    sp.run(['lake', 'build', 'Matveev.Consequences', 'Mathlib.Computability.Halting'], cwd=dep, check=True)
+    replay.dependencies(dep, dep / '.lake/packages')
+    return sp.check_output(['lake', 'env', 'printenv', 'LEAN_PATH'], cwd=dep, text=True).strip()
+
+
+def audit(work, graph, env, record):
+    rows = sp.check_output(['lean', '-j1', '-DautoImplicit=false', 'Audit.lean'],
+                           cwd=work, env=env, encoding='utf-8').splitlines()
+    proofs = [json.loads(s[6:]) for s in rows if s.startswith('AUDIT ')]
+    replay.require(f'TOTAL {len(proofs)}' in rows, 'incomplete audit')
+    replay.require(len({r['name'] for r in proofs}) == len(proofs), 'duplicate proof')
+    replay.require({n for n in graph if n.startswith('Extensions.')} ==
+                   {r['module'] for r in proofs}, 'wrong scope')
+    replay.require(all(set(r['axioms']) <= replay.STANDARD for r in proofs), 'nonstandard dependency')
+    focus = [r for r in proofs if r['module'] in FINAL]
+    central = {'Extensions.Logarithms.gap', 'Extensions.Exact.two_powers',
+               'Extensions.Exact.fixed_witness', 'Extensions.Exact.fixed_queries',
+               'Extensions.Exact.finite_union', 'Extensions.Exact.slope',
+               'Extensions.Exact.masked', 'Extensions.Exact.classification',
+               'Extensions.Unary.at_most_one', 'Extensions.Digits.pump'}
+    replay.require(central <= {r['name'] for r in focus}, 'missing result')
+    data = {
+        'matveev_commit': REV,
+        'lean_version': '4.36.0',
+        'sources': {n: hashlib.sha256((work / path(n)).read_bytes()).hexdigest()
+                    for n in sorted(graph)},
+        'public_count': len(proofs),
+        'combined_theorems': sorted(focus, key=lambda row: row['name']),
+    }
+    file = HERE / 'combined.json'
+    if not record:
+        replay.require(data == json.loads(file.read_bytes()), 'proof inventory changed')
+    print('Standard axiom audit passed for', len(proofs), 'public proofs.', flush=True)
+    # Check the new files in the kernel over their compiled imports.
+    # This differs from the 4.33.1 replay of the full closure from scratch.
+    for name in FINAL:
+        sp.run(['leanchecker', '-v', name], cwd=work, env=env, check=True)
+    if record:
+        file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print('PASS:', len(graph), 'local modules, including the combined theorem', flush=True)
+
+
+def run():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--matveev', type=Path, required=True, help='Clean checkout of ' + REV)
+    ap.add_argument('--record', action='store_true', help='Refresh inventory after replay')
+    args = ap.parse_args()
+    dep = args.matveev.resolve()
+    os.chdir(HERE)
+    deps = verify_dep(dep)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        graph = generate(work)
+        env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(work), deps]), LEAN_NUM_THREADS='2')
+        # The imported 4.33.1 sources use tactic names deprecated on 4.36.
+        # Keep warnings visible. The 4.33.1 replay treats them as errors.
+        replay.LEAN = ['lean', '-j1', '-DautoImplicit=false']
+        replay.rebuild({n: (work, path(n)) for n in graph}, graph, work, env)
+        audit(work, graph, env, args.record)
+
+
+if __name__ == '__main__':
+    run()

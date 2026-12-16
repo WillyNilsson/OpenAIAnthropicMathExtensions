@@ -1,11 +1,12 @@
 # Two power predicates and the range of an integer recurrence
 
-**Research handoff, 16 December 2026.** This extends [the two-power argument](../two-power-degree/README.md) and [the classification proposal](../two-power-degree/Classification.md) at [the parent revision](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5989627f90005f02ef6de9cc6405d0e2d7d0a7ba/research/two-power-degree). Both overall questions remain open in Lean.
+**Research handoff, 16 December 2026.** This extends [the two-power argument](../two-power-degree/README.md) and [the classification proposal](../two-power-degree/Classification.md) at [the parent revision](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/5989627f90005f02ef6de9cc6405d0e2d7d0a7ba/research/two-power-degree).
 
 | Question | Lean result | Open work |
 | --- | --- | --- |
-| Do $2^{\mathbb N}$ and $3^{\mathbb N}$ together give exactly one jump? | **Unconditional halting lower bound** for truth and compilation, with either two named predicates or their unlabelled union. Every set truth-table reducible to halting many-one reduces to truth. | Two inputs for the one-jump upper bound remain open in Lean, the cancellation estimate and the effective formula projection. |
-| Can an equation determine the degree of a range? | **Yes for eventually strictly increasing sequences sharing a minimal equation.** There are finite sufficient tests for true arithmetic, reductions from the weighted language and a halting lower bound. The common-divisor upper bound applies even without monotonicity. | These tests do not exhaust the possibilities. A general classification, including arbitrary oscillating or pooled sequences, remains open. |
+| Do $2^{\mathbb N}$ and $3^{\mathbb N}$ together give exactly one jump? | **Yes.** [Extensions.Exact.two_powers](unified/Extensions/Exact.lean) gives exactly $0'$ for truth and compilation with named predicates or their unlabelled union. Every fixed query has an ordinary decider. | The stronger nonadaptive upper bound remains separate. |
+| Can an unlabelled union of affine geometric progressions be classified? | **Yes for surviving bases in $\{2,3\}$**, even with an eventually periodic mask. [Extensions.Exact.classification](unified/Extensions/Exact.lean) proves decidability with at most one surviving base and exactly $0'$ with both. | The upper bound for several other independent bases and the case of synchronized sums require further work. |
+| Can an equation determine the degree of a range? | **Yes for eventually strictly increasing sequences sharing a minimal equation.** There are finite sufficient tests for true arithmetic, reductions from the weighted language and a halting lower bound. The common-divisor upper bound applies even without monotonicity. | These tests do not exhaust the possibilities. A general classification of arbitrary recurrence ranges remains open. |
 
 Throughout, $0'$ denotes the ordinary halting degree and $0''$ its jump. The language on $\mathbb N$ uses addition, order, numerals and the stated unary predicates. A compiler receives a formula and returns ordinary code that decides satisfaction on **all** assignments. Only the compiler may consult an oracle. [The coded semantics](lean/Extensions/Substitution.lean) use the decision project's pairing and variable stack. Truth evaluates at the zero assignment, equivalent to closing free variables with zero. The hard instances in the reductions have assignment-independent truth values.
 
@@ -137,7 +138,7 @@ $$
 
 [Extensions.Indexed.recurrence](lean/Extensions/Indexed.lean) checks the common annihilator $(E^2-2)(E^2-3)(E^2-1)^2$. This gives order at most eight, with no minimality claim. The predicate is the single unlabelled range. Its odd members are exactly the powers of three.
 
-* If $d=0$, testing membership of $2(ax+c)$ recognizes binary powers. Conversely the two predicates define the range. [Extensions.Indexed.same_degree](lean/Extensions/Indexed.lean) proves equality of truth and compiler strength for every oracle. The halting lower bound applies and the one-jump upper bound remains conditional.
+* If $d=0$, testing membership of $2(ax+c)$ recognizes binary powers. Conversely the two predicates define the range. [Extensions.Indexed.same_degree](lean/Extensions/Indexed.lean) proves equality of truth and compiler strength for every oracle. [Extensions.Exact.slope](unified/Extensions/Exact.lean) proves exactly one jump in this case.
 * If $d>0$, take consecutive even observations $p,q$. The two additive tests $p=2(aw+dx+c)$ and $q=p+2(aw+d)$ force $w=2^x$, and every $x$ has such witnesses. [Extensions.Indexed.complete](lean/Extensions/Indexed.lean) proves true arithmetic and a noncomputable fixed query.
 
 ## Two other unlabelled ranges
@@ -145,16 +146,62 @@ $$
 * **Unlabelled powers.** For $s(2n)=2^n,\ s(2n+1)=3^n$ we have $s(n+4)+6s(n)=5s(n+2)$. Write $P$ for its range. Then $P(2x)$ recognizes exactly the powers of two, and $P(3x)$ recognizes exactly the powers of three. Both tests include $x=1$ and exclude zero. [Extensions.Pooling.same_degree](lean/Extensions/Pooling.lean) verifies both primitive recursive formula translations on arbitrary assignments and proves equality of truth and compiler degrees for every oracle set. No tag or enumeration is available in this language.
 * **A weighted range together with all odd numbers.** The range of $v(2n)=2nb^n,\ v(2n+1)=2n+1$ has annihilator $(E^2-b)^2(E^2-1)^2$, where $E$ is the shift. The masked predicate at $2x$ recovers $x\in\{nb^n\}$. [Extensions.Masks.weighted_degree](lean/Extensions/Masks.lean) proves equivalence in both directions with the original [Tarski satisfaction predicate](../frontier/decision/lean/FixedQuery/Tarski.lean). For $b\ge2$ the two-jump conclusion follows on combining it with the existing [truth and compiler degree theorems](../frontier/decision/lean/FixedQuery/SentenceDegree.lean). This replay checks the transfer. It does not rebuild that separate lower-bound project. The odd terms alone prevent any common tail divisor larger than one.
 
-## Two remaining inputs for the one-jump upper bound
+## A verified one-jump upper bound
 
-[Extensions.OneJump.conditional_degree](lean/Extensions/OneJump.lean) states four equivalences with the ordinary halting oracle, for truth and compilation in the two named predicates and in their union. Its **two upper-bound hypotheses are open**. They are definitions and structure fields, with no added axioms. The same file states the separate truth-table upper bound and hardness.
+[The witness proof](BoundedWitnesses.md) is a second route to the Turing upper bound. The [Lean 4.36 proof](unified/Extensions/Exact.lean) imports the logarithmic inequality and the compiler in one environment. The axiom audit reports only `propext`, `Quot.sound` and `Classical.choice`. The [combined inventory](unified/combined.json) records the actual theorem types. In particular `Extensions.Exact.two_powers` quantifies over the oracle set alone.
 
-1. **Arithmetic, `Estimates T`.** For each total coefficient weight $K$ take a tail threshold $T(K)$ and monotone $L$. For signed sums $A$ of binary powers and $B$ of ternary powers on this tail, require $|B|\le sL(s)$ where $s=|A+B|$. This includes the mixed-zero case. For each fixed $C,d$, require $6(d+1)L(d+2dL(d2^h))\le N$ for all sufficiently large $N$ and $h\le CN+1$. The formal definitions are [Loss](lean/Extensions/Transport.lean) and [Slow](lean/Extensions/Approximation.lean).
-2. **Formula projection, `Projection T`.** Produce a computable family of deterministic finite-state machines with Muller acceptance, a computable initial state and position from every formula and assignment, and a proof of the satisfaction equivalence. After the finite prefix, transitions must be determined by finite windows of the specified bin diagrams, starting at an appropriate good cut. This includes the effective uniformity needed for a compiler. [Sections 2 and 6](../two-power-degree/README.md) give the written plan.
+* [Extensions.Logarithms.gap](unified/Extensions/Logarithms.lean) specializes the [pinned rational Matveev proof](https://github.com/jcobosmeta/lean-matveev-theorem/blob/4ecdc9f1dc6bac40a7f61ca41f620b176704e550/Matveev/Consequences.lean) to three factors. [Peel](lean/Extensions/Peel.lean), [BitBudget](lean/Extensions/BitBudget.lean) and [Nested](lean/Extensions/Nested.lean) turn that inequality into the full two-scale loss estimate.
+* [Representatives](lean/Extensions/Representatives.lean) proves an elementary bound on representatives of all realized one-point types at suitable cuts. [Witness](lean/Extensions/Witness.lean) recovers a tower bound on numerical witnesses for every fixed formula. The height is chosen nonuniformly.
+* [Select](lean/Extensions/Select.lean) uses one halting question per proposed height to detect a missed witness. A correct height exists, so the adaptive search terminates. The selected evaluator is an ordinary program, uniformly correct on all assignments. No effective construction of the sets of types is needed.
 
-**Written link to the arithmetic estimate.** In [Lemma 1 of the parent argument](../two-power-degree/README.md), delete minimal zero sublists. Past the mixed-zero threshold each deletion preserves both group totals. For $s>0$ the largest surviving binary bin $M$ satisfies $s\ge 2^{M-O_K(\log^k(M+3))}$, hence $M=O_K(\log(s+2))$. Bounding the ternary subtotal by $K2^{M+1}$ gives a monotone integral majorant with $\log L(s)=O_K((1+\log\log(s+3))^k)$. Thus $\log L(d2^h)=O_{K,d}((1+\log(h+2))^k)$ and the logarithm of the outer loss is $O_{K,d}((1+\log\log(h+3))^k)=o(\log(h+2))$. Monotonicity then gives the stated uniform budget. Effectivity matters for projection. This reasoning and the [Matveev estimate](https://doi.org/10.1070/im2000v064n06ABEH000314) remain outside Lean here.
+[Extensions.OneJump.degree_of_gap](lean/Extensions/OneJump.lean) is the corresponding conditional theorem in the original 4.33.1 build. Its sole extra hypothesis is discharged in the combined build. [Extensions.OneJump.truth_table_upper](lean/Extensions/OneJump.lean) is a **stronger, still conditional** statement. Its separate automata argument requires an effective formula projection to deterministic transitions on the bin diagrams. The new proof does not provide that projection.
 
-### Checked arithmetic and automata steps
+## Classification of finite unions with an eventually periodic mask
+
+Let the **single predicate** be
+
+$$
+ M\;\cup\;\bigcup_{i\in I}\{a_i p_i^{r_i n}+c_i:n\in\mathbb N\}
+$$
+
+with $I$ finite, $a_i,r_i\ge1$, $c_i\ge0$, $p_i$ prime and $M$ eventually periodic. A base survives if a branch with that base has arbitrarily late values outside $M$. The user of the predicate has no branch labels, indices or mask oracle. The hypotheses permit repeated branches and arbitrary overlaps.
+
+| Surviving bases | Result for sentence truth and compilation |
+| --- | --- |
+| None | Decidable |
+| One prime, of any size | Decidable |
+| Precisely 2 and 3 | Exactly one jump |
+
+[Extensions.Masked.remove](unified/Extensions/Masked.lean) splits each branch at the eventual period of its residues modulo the mask modulus. A covered class disappears. An uncovered class is another affine geometric progression with a new leading coefficient and stride. Finite exceptions are handled by fixed literals. [Extensions.Masked.active_bases](unified/Extensions/Masked.lean) proves that the resulting list has exactly the surviving bases. These operations are for fixed predicates, so no presentation of an arbitrary eventually periodic set is required as algorithm input.
+
+### Recognition without labels
+
+[Extensions.Rays.defines](lean/Extensions/Rays.lean) proves unconditional definability of each prime base's power predicate in any such finite union after removal of the mask. For base $p$, choose a branch with the largest $p$-free part of its coefficient. Call its coefficients $a,r,c$. For $N$ branches, test $x>0$ and whether for some $0\le e<r$ all $N+1$ numbers
+
+$$
+ x a p^{e+r(L+k)}+c,\qquad k=0,\ldots,N
+$$
+
+belong to the union. Here $L$ is a sufficiently large fixed integer. If $x=p^t$, choose $e$ so that $r$ divides $t+e$. Conversely two hits come from the same branch. The ratio of their exponential parts is an integer power of that branch's prime. The proposed ratio is $q=p^{r(k_2-k_1)}$. If the two integer ratios differ, their difference times the earlier exponential part is at least that part. The offsets account for a discrepancy of at most $(q+1)(c+c_j)$, too small by the choice of $L$. Hence the primes and offsets agree. The $p$-free part of $a$ times that of $x$ divides the matching coefficient, so maximality forces $x$ to be a power of $p$.
+
+Conversely, an exponent divisible by $r$ can be tested on a power by requiring the value to equal $1+z(p^r-1)$ for some $z$. [Extensions.Rays.stride](lean/Extensions/Rays.lean) checks this including $p=2,r=1$. The named powers therefore recover the union.
+
+### The decision procedure for one base
+
+[Extensions.Digits.pump](unified/Extensions/Digits.lean) works in any integer base $b>1$. At a digit cut retain the addition carry, low-order comparison, literal agreement and whether a low part is zero or a power. At each higher rank retain two child descriptions and the set of possible descriptions when pushing another variable. The number of descriptions has a computable bound $C(0)=1$, $C(n+1)=64C(n)^2 2^{C(n)}$. If the least witness for a code $d\le z$ on stack $x$ exceeds $b^{x+z+C(z+1)}$, two digit cuts between positions $x+z$ and $x+z+C(z+1)$ agree. Delete the intervening digits of the witness. The other inputs are below both cuts, and the formal preservation lemma keeps every quantified subformula correct. This contradicts minimality. [Extensions.Unary.compiler](unified/Extensions/Unary.lean) uses this computable bound directly. [Extensions.Unary.at_most_one](unified/Extensions/Unary.lean) transports the ordinary compiler and truth algorithm to the masked predicate.
+
+### Executable checks
+
+[The diagnostic](rays.py) accepts nonempty lists of rows $[p,a,r,c]$ for $p\in\{2,3\}$. Interlacing $N$ branches gives a single integer recurrence. Indeed $E^N$ shifts each branch once, so take a product of $E^N-p_i^{r_i}$ over distinct rates and add a factor $E^N-1$ if an offset is nonzero. The returned initial values and equation describe the geometric part of the input. The optional mask is listed separately. It can itself be interlaced via its affine progressions.
+
+```sh
+echo '[[2,1,1,0],[2,3,1,0],[3,1,1,0]]' | python3 -I -S -B rays.py
+echo '{"rows":[[2,1,1,0],[3,1,1,0]],"modulus":2,"covered":[1]}' | python3 -I -S -B rays.py
+```
+
+The first example includes both $2^n$ and $3\cdot2^n$, so accepting a packet solely along the first branch would admit false multipliers. The second example covers all odd numbers. Only 2 survives. The Python implementation, the interlacing argument for arbitrary list length and the finite diagnostics are separate from the Lean classification of predicates. The tests include six unlabelled unions and 508 mask cases obtained by trying every subset of residues for moduli 1 through 7 on each of two families.
+
+### Earlier arithmetic and automata steps
 
 * [Extensions.FiniteCut.correct](lean/Extensions/FiniteCut.lean) decides a cut with threshold $d/3$ by finite lists given the loss value at $d$. A violation implies $|B|\le dL(d)$ and $|A|\le d+dL(d)$. To realize a bounded nonzero group total, some nonzero term must have small exponent by divisibility. Remove it, increase the size budget and recurse on the remaining weight. A zero subtotal needs no terms.
 * [Extensions.Approximation.approximate](lean/Extensions/Approximation.lean) uses integer pigeonholing to give $P\mid h,l$, $l>0$, $h\le2P^2N+1$ and $N|3^l-2^h|<2\cdot2^h$ for positive $P,N$. The nested budget above suffices for arbitrarily late simultaneous copies. [Extensions.Transport.transport](lean/Extensions/Transport.lean) uses the estimate twice, first at the copied scale and then at the smaller pulled-back scale. The numerator $(3(K+2)+1)2^t$ stays prime to three, giving a strict discrete margin.
@@ -163,6 +210,21 @@ $$
 * [Extensions.Machine.menu](lean/Extensions/Machine.lean) computes one batch of halting questions and an ordinary program for **every** possible answer list. All programs terminate. Correct replies select a correct decider. [Extensions.Tables.complete](lean/Extensions/Tables.lean) compiles any computable Boolean rule over halting replies to a single formula given a halting reduction. This includes the empty batch. The proof gives no polynomial running time or dyadic interval bound for returns.
 
 ## Reproduction and scope
+
+### Combined theorem on Lean 4.36.0
+
+The new arithmetic dependency uses Lean and Mathlib 4.36.0. The original decision project stays pinned to 4.33.1. From the repository root, clone the external proof in a separate directory and run the combined check. The commands require Git, Elan, Python 3.11 or later, space for Mathlib and network access for the initial dependencies.
+
+```sh
+git clone https://github.com/jcobosmeta/lean-matveev-theorem.git ../matveev
+git -C ../matveev checkout --detach 4ecdc9f1dc6bac40a7f61ca41f620b176704e550
+(cd ../matveev && lake exe cache get)
+python3 -I -S -B research/recurrent-degrees/unified/check.py --matveev ../matveev
+```
+
+[The combined checker](unified/check.py) pins the external source and package revisions. It builds `Matveev.Consequences`, generates a temporary port, compiles all 116 local modules, audits the extension and the counter simulation, compares the inventory and invokes `leanchecker` on each of the five new modules over its compiled imports. It audits 403 public extension proofs, including those from the port. [The port](unified/port.py) updates imports for moved Mathlib results, the strong induction case label and a simplification step. Lean 4.36 deprecation and style warnings in ported and external sources are permitted. The two builds have overlapping scopes, so their counts must not be added.
+
+### Original project on Lean 4.33.1
 
 From the repository root, use Lean 4.33.1 and the pinned dependencies of the [decision project](../frontier/decision/lean/lake-manifest.json). With their compiled libraries already present, run the final command alone. Otherwise prepare the needed imports first.
 
@@ -177,6 +239,8 @@ python3 -I -S -B research/recurrent-degrees/lean/replay.py --packages research/f
 
 [The counter extraction](lean/counter.py) uses the decision project's [vendored SingleFold sources](../frontier/decision/lean/OAI/NumberTheory/SingleFold) adapted from OpenAI/math under Apache-2.0. It keeps CounterMachine through the halting definitions, changes the imports of that prefix and of MacroMachine, and uses TuringSimulation and RecursiveEnumeration unchanged. This omits the unrelated Diophantine polynomial construction. The two adapted modules are rebuilt in temporary storage. The inventory includes hashes for those exact sources.
 
-The [replay](lean/replay.py) checks package revisions and Lean version, rebuilds the project closure in a temporary directory, audits the extension and four counter-project modules against standard axioms, compares hashes and public statements with [the inventory](lean/theorems.json) and runs `leanchecker --fresh`. The maintainer option `--record` updates the inventory only after a successful replay. The project reuses trusted compiled third-party libraries. It does not run the separate weighted lower-bound, repeated-quadratic or publication builds.
+This build covers 111 local modules and 361 public extension proofs. The [replay](lean/replay.py) checks package revisions and Lean version, rebuilds the project closure in a temporary directory, audits the extension and four counter-project modules against standard axioms, compares hashes and public statements with [the inventory](lean/theorems.json) and runs `leanchecker --fresh`. The maintainer option `--record` updates the inventory only after a successful replay. The project reuses trusted compiled third-party libraries. It does not run the separate weighted lower-bound, repeated-quadratic or publication builds.
+
+The combined proof uses Javier Cobos del Álamo and the lean-matveev-theorem contributors, [*Matveev's theorem in Lean 4*, version 0.1.0](https://github.com/jcobosmeta/lean-matveev-theorem/tree/4ecdc9f1dc6bac40a7f61ca41f620b176704e550), licensed under Apache-2.0. Their project credits Claude for the formalization under the author's direction. See E. M. Matveev’s [original theorem](https://doi.org/10.1070/im2000v064n06ABEH000314).
 
 Willy Nilsson posed and directed the research. Codex developed the proofs, code and tests in this extension. The parent note credits Claude Fable for the one-jump conjecture and near-dilation idea, GPT-6.3 Astra for two-scale transport, and Codex for the original proof and local reduction. Priority and independent expert assessment remain open. No existing publication or mathematical status is changed by this handoff.

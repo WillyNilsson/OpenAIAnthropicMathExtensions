@@ -45,7 +45,7 @@ theorem first (e : Estimate K T) (d : ℕ) :
   have := Nat.lt_two_pow_self (n := u)
   omega
 
-private theorem accurate_down {d D X Y : ℕ} {L : ℕ → ℕ}
+theorem accurate_down {d D X Y : ℕ} {L : ℕ → ℕ}
     (mono : Monotone L) (acc : Accurate L D X Y) (hd : d ≤ D) : Accurate L d X Y := by
   refine ⟨acc.1,acc.2.1,lt_of_le_of_lt ?_ acc.2.2⟩
   apply Nat.mul_le_mul
@@ -53,7 +53,7 @@ private theorem accurate_down {d D X Y : ℕ} {L : ℕ → ℕ}
   · exact mono (Nat.add_le_add hd (Nat.mul_le_mul (Nat.mul_le_mul_left _ hd)
       (mono (Nat.mul_le_mul_right _ hd))))
 
-private theorem sign {A B : ℤ} {D X Y : ℕ} {L : ℕ → ℕ}
+theorem sign {A B : ℤ} {D X Y : ℕ} {L : ℕ → ℕ}
     (mono : Monotone L) (acc : Accurate L D X Y)
     (bound : B.natAbs ≤ (A+B).natAbs*L (A+B).natAbs) (small : (A+B).natAbs ≤ D) :
     (0 < (X : ℤ)*A + (Y : ℤ)*B ↔ 0 < A+B) ∧

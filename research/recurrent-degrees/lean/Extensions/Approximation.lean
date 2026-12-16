@@ -110,9 +110,10 @@ def Slow (L : ℕ → ℕ) : Prop :=
   ∀ C d, ∃ n, ∀ N ≥ n, ∀ h ≤ C*N+1,
     2*(3*(d+1)*L (smallScale L d (2^h))) ≤ N
 
-theorem simultaneous {L : ℕ → ℕ} (slow : Slow L) (P d H : ℕ) (hp : 0 < P) :
-    ∃ h l, H < h ∧ 0 < l ∧ P ∣ h ∧ P ∣ l ∧ Accurate L d (2^h) (3^l) := by
+theorem simultaneousBound {L : ℕ → ℕ} (slow : Slow L) (P d : ℕ) (hp : 0 < P) :
+    ∃ n : ℕ, ∀ H : ℕ, ∃ h l, h ≤ 2*P*P*(n+4+2*2^H)+1 ∧ H < h ∧ 0 < l ∧ P ∣ h ∧ P ∣ l ∧ Accurate L d (2^h) (3^l) := by
   obtain ⟨n,hn⟩ := slow (2*P*P) d
+  refine ⟨n,fun H => ?_⟩
   let N := n + 4 + 2*2^H
   obtain ⟨h,l,hp',lp,hl,bound,near⟩ := approximate P N hp (by unfold N; omega)
   have en := Nat.le_mul_of_pos_right N (nonzero h l hl)
@@ -122,7 +123,7 @@ theorem simultaneous {L : ℕ → ℕ} (slow : Slow L) (P d H : ℕ) (hp : 0 < P
     unfold N at en near
     omega
   have small := Nat.mul_le_mul_right (error h l) (show 4 ≤ N by unfold N; omega)
-  refine ⟨h,l,hlarge,hl,hp',lp,?_,?_,?_⟩
+  refine ⟨h,l,bound,hlarge,hl,hp',lp,?_,?_,?_⟩
   · unfold error at near small
     omega
   · unfold error at near small
@@ -131,5 +132,11 @@ theorem simultaneous {L : ℕ → ℕ} (slow : Slow L) (P d H : ℕ) (hp : 0 < P
     rw [show 2 * (3*(d+1)*L (smallScale L d (2^h))) * error h l =
       2 * (3*(d+1)*error h l*L (smallScale L d (2^h))) by ring] at b
     exact Nat.lt_of_mul_lt_mul_left b
+
+theorem simultaneous {L : ℕ → ℕ} (slow : Slow L) (P d H : ℕ) (hp : 0 < P) :
+    ∃ h l, H < h ∧ 0 < l ∧ P ∣ h ∧ P ∣ l ∧ Accurate L d (2^h) (3^l) := by
+  obtain ⟨_,u⟩ := simultaneousBound slow P d hp
+  obtain ⟨h,l,_,r⟩ := u H
+  exact ⟨h,l,r⟩
 
 end Extensions.Approximation

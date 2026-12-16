@@ -1,3 +1,6 @@
+import Extensions.Select
+import Extensions.Rays
+import Extensions.Nested
 import Extensions.Indexed
 import Extensions.Tables
 import Extensions.FiniteCut
@@ -5,8 +8,9 @@ import Extensions.Factors
 import Extensions.Growth
 import FixedQuery.JumpNormal
 
-/-! The lower bound is unconditional. The arithmetic estimate and effective
-projection are the two outstanding inputs for the upper bound. -/
+/-! The halting lower bound is unconditional. For the matching Turing upper
+bound it suffices to prove a single rational gap inequality. Effective
+projection occurs only on the separate nonadaptive route. -/
 namespace Extensions.OneJump
 
 open FixedQuery Jump Substitution Pooling Diagrams
@@ -118,6 +122,39 @@ theorem lower {O : Set (ℕ →. ℕ)} (h : Nat.RecursiveIn O (truth two)) :
   by_cases hz : halts z
   · simp [truth,haltOracle,hz,(e z 0).mpr hz]
   · simp [truth,haltOracle,hz,mt (e z 0).mp hz]
+
+/-- The witness argument needs no effective projection and no uniform
+choice of estimates. It works with existence at every coefficient budget. -/
+theorem degree_of_supply (a : TailGame.Supply) (O : Set (ℕ →. ℕ)) :
+    (Nat.RecursiveIn O (truth two) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Compiles O (holds two) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Nat.RecursiveIn O (truth pool) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Compiles O (holds pool) ↔ Nat.RecursiveIn O haltOracle) := by
+  have hc : Compiles O (holds two) ↔ Nat.RecursiveIn O haltOracle :=
+    ⟨fun h => lower (compiler_truth two h),
+      fun h => (same_degree O).2.mp (BoundedEval.compiler a h)⟩
+  have ht : Nat.RecursiveIn O (truth two) ↔ Nat.RecursiveIn O haltOracle :=
+    ⟨lower,fun h => compiler_truth two (hc.mpr h)⟩
+  exact ⟨ht,hc,(same_degree O).1.trans ht,(same_degree O).2.trans hc⟩
+
+theorem estimates_of_gap {C : ℕ} (h : Peel.RationalGap C) : Estimates (BitBudget.tail C) :=
+  fun k => ⟨Nested.estimate h k⟩
+
+theorem degree_of_gap {C : ℕ} (h : Peel.RationalGap C) (O : Set (ℕ →. ℕ)) :
+    (Nat.RecursiveIn O (truth two) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Compiles O (holds two) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Nat.RecursiveIn O (truth pool) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Compiles O (holds pool) ↔ Nat.RecursiveIn O haltOracle) :=
+  degree_of_supply (fun k => ⟨_,estimates_of_gap h k⟩) O
+
+/-- The interlaced family changes from one jump at zero slope to
+true arithmetic at every positive slope (Indexed.complete). -/
+theorem zero_slope {C a : ℕ} (h : Peel.RationalGap C) (ha : 0 < a) (c : ℕ)
+    (O : Set (ℕ →. ℕ)) :
+    (Nat.RecursiveIn O (truth (Indexed.observed a 0 c)) ↔ Nat.RecursiveIn O haltOracle) ∧
+    (Compiles O (holds (Indexed.observed a 0 c)) ↔ Nat.RecursiveIn O haltOracle) :=
+  ⟨(Indexed.same_degree ha c O).1.trans (degree_of_gap h O).1,
+   (Indexed.same_degree ha c O).2.trans (degree_of_gap h O).2.1⟩
 
 include arithmetic proj in
 theorem conditional_degree (O : Set (ℕ →. ℕ)) :
