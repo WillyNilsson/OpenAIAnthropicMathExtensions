@@ -13,6 +13,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from schedule import scheduled
+from counter import counters
 
 ROOT = 'Extensions.OneJump'
 LEAN = ['lean', '-j1', '-DautoImplicit=false', '-DwarningAsError=true']
@@ -35,7 +36,7 @@ def dependencies(core, packages):
 
 
 def project(core, tmp):
-    """Use clean objects for every local module, including the two generated ones."""
+    """Use clean objects for every local module, including generated and adapted sources."""
     sources = {}
     graph = {}
 
@@ -43,10 +44,12 @@ def project(core, tmp):
         if name in sources:
             return
         rel = Path(*name.split('.')).with_suffix('.lean')
-        if name.startswith(('FixedQuery.', 'OAI.')):
+        if (tmp / rel).exists():
+            root = tmp
+        elif name.startswith(('FixedQuery.', 'OAI.')):
             root = core
         else:
-            root = tmp if (tmp / rel).exists() else HERE
+            root = HERE
         text = (root / rel).read_text(encoding="utf-8")
         sources[name] = (root, rel)
         graph[name] = [
@@ -60,6 +63,9 @@ def project(core, tmp):
     required = {'Extensions.' + p.stem for p in (HERE / 'Extensions').glob('*.lean')}
     required.update({'Extensions.Scheduled', 'Extensions.ScheduledCode'})
     require(required == {n for n in graph if n.startswith('Extensions.')}, 'extension scope')
+    counter_set = {'OAI.NumberTheory.SingleFold.' + m for m in
+                   ('CounterMachine', 'MacroMachine', 'TuringSimulation', 'RecursiveEnumeration')}
+    require(counter_set == {n for n in graph if n.startswith('OAI.')}, 'counter scope')
     return sources, graph
 
 
@@ -124,6 +130,7 @@ def run():
         scheduled(core, tmp / 'Extensions')
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [tmp, *deps])),
                    LEAN_NUM_THREADS="2")
+        counters(core, tmp)
         sources, graph = project(core, tmp)
         rebuild(sources, graph, tmp, env)
         result = inventory(sources, env)

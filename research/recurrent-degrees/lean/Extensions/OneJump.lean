@@ -1,13 +1,12 @@
+import Extensions.Indexed
 import Extensions.Tables
 import Extensions.FiniteCut
-import Extensions.Content
-import Extensions.Clipping
-import Extensions.Masks
+import Extensions.Factors
+import Extensions.Growth
 import FixedQuery.JumpNormal
 
-/-! Conditional assembly on the actual two-predicate language.
-The arithmetic estimate, effective projection and machine grid are separate
-inputs. None of those inputs is asserted to be inhabited here. -/
+/-! The lower bound is unconditional. The arithmetic estimate and effective
+projection are the two outstanding inputs for the upper bound. -/
 namespace Extensions.OneJump
 
 open FixedQuery Jump Substitution Pooling Diagrams
@@ -36,9 +35,29 @@ structure Projection (T : ℕ → ℕ) where
   semantics : ∀ z x, holds two z x ↔ verdict (z, Batch.tab (count z)
     (fun q => decide (Runs.recurrent (Runs.run (Rank.machineAt step z) (start (z,x))) q))) = true
 
-/-- Required from the grid lower bound. The output must be independent
-of the assignment, and the map on program/input codes computable. -/
+/-- The original lower-bound target. We realize it by direct word coding. -/
 def Grid := ∃ g : ℕ → ℕ, Computable g ∧ ∀ z x, holds two (g z) x ↔ halts z
+
+open OAI.SingleFold TM2Macro in
+theorem enumerable {A : ℕ → Prop} (h : REPred A) :
+    ∃ g : ℕ → ℕ, Computable g ∧ ∀ z x, holds two (g z) x ↔ A z := by
+  have hp : REPred (fun a : Fin 1 → ℕ => A (a 0)) :=
+    Partrec.comp h (Computable.fin_app.comp Computable.id (Computable.const 0))
+  obtain ⟨Q,_,_,M,eq⟩ := exists_counter hp
+  let d (z : ℕ) := counterInput (fun _ : Fin 1 => z)
+  have hc (j) : Computable (fun z => d z j) := by
+    unfold d counterInput
+    cases inputSlot j with
+    | none => exact Computable.const 0
+    | some i => exact Computable.id
+  obtain ⟨g,hg,ok⟩ := Readout.halting M d hc
+  exact ⟨g,hg,fun z x => (ok z x).trans (eq (fun _ => z)).symm⟩
+
+theorem halting_reduction : Grid := by
+  have hc : Computable machine :=
+    (Primrec.ofNat Nat.Partrec.Code).to_comp.comp (Computable.fst.comp Computable.unpair)
+  exact enumerable (Nat.Partrec.Code.eval_part.comp hc
+    (Computable.snd.comp Computable.unpair)).dom_re
 
 variable {T : ℕ → ℕ} (arithmetic : Estimates T) (proj : Projection T)
 
@@ -89,9 +108,9 @@ theorem compiler_truth (R : Signature) {O : Set (ℕ →. ℕ)} (h : Compiles O 
   · have := e.mpr hh
     omega
 
-theorem lower (grid : Grid) {O : Set (ℕ →. ℕ)} (h : Nat.RecursiveIn O (truth two)) :
+theorem lower {O : Set (ℕ →. ℕ)} (h : Nat.RecursiveIn O (truth two)) :
     Nat.RecursiveIn O haltOracle := by
-  obtain ⟨g,hg,e⟩ := grid
+  obtain ⟨g,hg,e⟩ := halting_reduction
   have pre : Nat.RecursiveIn O (fun z => Part.some (g z)) :=
     RecursiveIn.iff_nat.mp hg.computableIn
   apply (h.comp pre).of_eq
@@ -101,15 +120,15 @@ theorem lower (grid : Grid) {O : Set (ℕ →. ℕ)} (h : Nat.RecursiveIn O (tru
   · simp [truth,haltOracle,hz,mt (e z 0).mp hz]
 
 include arithmetic proj in
-theorem conditional_degree (grid : Grid) (O : Set (ℕ →. ℕ)) :
+theorem conditional_degree (O : Set (ℕ →. ℕ)) :
     (Nat.RecursiveIn O (truth two) ↔ Nat.RecursiveIn O haltOracle) ∧
     (Compiles O (holds two) ↔ Nat.RecursiveIn O haltOracle) ∧
     (Nat.RecursiveIn O (truth pool) ↔ Nat.RecursiveIn O haltOracle) ∧
     (Compiles O (holds pool) ↔ Nat.RecursiveIn O haltOracle) := by
   have ht : Nat.RecursiveIn O (truth two) ↔ Nat.RecursiveIn O haltOracle :=
-    ⟨lower grid,fun h => (upper arithmetic proj O h).2⟩
+    ⟨lower,fun h => (upper arithmetic proj O h).2⟩
   have hc : Compiles O (holds two) ↔ Nat.RecursiveIn O haltOracle :=
-    ⟨fun h => lower grid (compiler_truth two h),fun h => (upper arithmetic proj O h).1⟩
+    ⟨fun h => lower (compiler_truth two h),fun h => (upper arithmetic proj O h).1⟩
   exact ⟨ht,hc,(same_degree O).1.trans ht,(same_degree O).2.trans hc⟩
 
 include arithmetic proj in
@@ -117,9 +136,36 @@ theorem truth_table_upper : Tables.UsesBatch (fun z => holds two z 0) := by
   have h := Tables.upper (family arithmetic proj)
   rwa [semantics] at h
 
-theorem truth_table_hard (grid : Grid) {A : ℕ → Prop} (h : Tables.UsesBatch A) :
+theorem truth_table_hard {A : ℕ → Prop} (h : Tables.UsesBatch A) :
     ∃ f : ℕ → ℕ, Computable f ∧ ∀ z x, holds two (f z) x ↔ A z := by
-  obtain ⟨_,hg,e⟩ := grid
+  obtain ⟨_,hg,e⟩ := halting_reduction
   exact Tables.complete hg e h
+
+theorem pooled_hard {A : ℕ → Prop} (h : Tables.UsesBatch A) :
+    ∃ f : ℕ → ℕ, Computable f ∧ ∀ z x, holds pool (f z) x ↔ A z := by
+  obtain ⟨f,hf,ok⟩ := truth_table_hard h
+  obtain ⟨g,hg,eq⟩ := to_pool
+  exact ⟨_,hg.to_comp.comp hf,fun z x => (eq (f z) x).trans (ok z x)⟩
+
+theorem lower_all (O : Set (ℕ →. ℕ))
+    (h : Nat.RecursiveIn O (truth two) ∨ Compiles O (holds two) ∨
+         Nat.RecursiveIn O (truth pool) ∨ Compiles O (holds pool)) :
+    Nat.RecursiveIn O haltOracle := by
+  rcases h with a|a|a|a
+  · exact lower a
+  · exact lower (compiler_truth two a)
+  · exact lower ((same_degree O).1.mp a)
+  · exact lower (compiler_truth two ((same_degree O).2.mp a))
+
+/-- A minimal equation with roots two and three is enough for the
+halting lower bound on any eventually strictly increasing solution. -/
+theorem growing_lower {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ}
+    (eq : Recurrences.Equation c u) (m : Content.Minimal r u) (g : Solutions.Growing u)
+    (a : Factors.Root c 2) (b : Factors.Root c 3) {O : Set (ℕ →. ℕ)}
+    (h : Nat.RecursiveIn O (truth (Clipping.observed u)) ∨
+      Compiles O (holds (Clipping.observed u))) : Nat.RecursiveIn O haltOracle := by
+  apply lower
+  apply (Factors.independent eq m g a b).decide
+  exact h.elim id (compiler_truth _)
 
 end Extensions.OneJump

@@ -10,7 +10,8 @@ run_cmd do
   let env ← getEnv
   let mut count := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    if !mod.toString.startsWith "Extensions." then continue
+    let authored := mod.toString.startsWith "Extensions."
+    if !(authored || mod.toString.startsWith "OAI.NumberTheory.SingleFold.") then continue
     for name in data.constNames do
       let some info := env.find? name | throwError "Cannot inspect {name}"
       if let .axiomInfo _ := info then throwError "Local axiom {name}"
@@ -18,7 +19,7 @@ run_cmd do
       for ax in axs do
         unless [`propext, `Classical.choice, `Quot.sound].contains ax do
           throwError "Disallowed dependency {ax} in {name}"
-      unless info.isTheorem do continue
+      unless authored && info.isTheorem do continue
       -- All projections and generated simplification lemmas were audited
       -- above. They do not count as authored theorem statements.
       if env.isProjectionFn name || name.isInternal || isPrivateName name then continue

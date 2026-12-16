@@ -1,4 +1,4 @@
-"""Finite regression tests for content.py and the two unlabelled examples."""
+"""Finite regression tests for the recurrence criteria and unlabelled examples."""
 from itertools import product, permutations
 from math import gcd, prod
 from pathlib import Path
@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content import analyze, terms
+from factors import certificate, classify, split
 
 
 def det(u, r):
@@ -36,7 +37,89 @@ def check(initial, c):
     return a
 
 
+def coefficients(roots):
+    p = [1]
+    for b in roots:
+        p = [a-b*x for a, x in zip([0]+p, p+[0])]
+    return [-a for a in p[:-1]]
+
+
+def factor_tests():
+    # Classification §6. A single factor X-1 misses the affine summand.
+    assert terms([0, 3, 10], [4, -8, 5], 4)[3] == 26
+    assert check([0, 3, 10, 27], [-4, 12, -13, 6]) == [-4, 12, -13, 6]
+    assert check([0, 1, 4], [1, -3, 3]) == [1, -3, 3]
+    cases = [
+        ([1, 1, 1], lambda i: (i-3)**2-50, "Factors.triple"),
+        ([1, 1, 1, 1, 5], lambda i: i**3+5**i, "Factors.triple"),
+        ([1, 1, 2, 2], lambda i: i*2**i+i, "Factors.indexed_weighted"),
+        ([1, 1, 7, 7], lambda i: i*7**i-i, "Factors.indexed_weighted"),
+        ([1, 1, 2, 3], lambda i: i+2**i+3**i, "Factors.indexed"),
+        ([2, 3], lambda i: 2**i+3**i, "OneJump.growing_lower"),
+        ([2, 2, 4], lambda i: i*2**i+4**i, "Factors.weighted_bounds"),
+        ([2, 2, 3], lambda i: i*2**i+3**i, "Factors.weighted"),
+        ([0, 0, 1, 1, 1], lambda i: i**2 if i >= 2 else 1000, "Factors.triple"),
+    ]
+    for roots, f, theorem in cases:
+        c = coefficients(roots)
+        initial = [f(i) for i in range(len(c))]
+        out = classify(initial, c)
+        assert out["minimal_coefficients"] == c and out["theorem"] == "Extensions."+theorem
+        cert = out["growth_certificate"]
+        k = cert["start"]
+        assert all(f(i) < f(i+1) for i in range(k, k+80))
+        n = cert["record_from"]
+        assert f(n) >= 0 and all(f(j) < f(n) for j in range(n))
+        for i in [0, 1, len(c), len(c)+17, n]:
+            expected = {"n": i, "n^2": i*i}
+            for b in set(roots) - {0, 1}:
+                expected[f"{b}^n"] = b**i
+                expected[f"n*{b}^n"] = i*b**i
+            for name, row in out["shift_readings"].items():
+                assert sum(w*f(i+j) for j, w in enumerate(row["weights"])) == row["scale"]*expected[name]
+        assert not certificate(initial, c, [*cert["rates"][:-1], 91], k)
+    # A nonminimal triple root, a decreasing square, a delayed increase
+    # outside the witness search, an oscillating sequence and finite support.
+    for initial, c in [([1, 2, 3], [1, -3, 3]), ([0, -1, -4], [1, -3, 3]),
+                       ([40000, 39601, 39204], [1, -3, 3]),
+                       ([1, -2], [4, 0]), ([4, 5], [0, 0])]:
+        assert "theorem" not in classify(initial, c)
+    assert split([-2, 0, 1]) is None and split([1, 0, 1]) is None
+    for roots in product([0, 1, 2, 5, 101], repeat=4):
+        assert split([-c for c in coefficients(roots)]+[1]) == sorted(roots)
+    assert split([10**60, -2*10**30, 1]) == [10**30, 10**30]
+
+
+def observations():
+    # A concrete finite word from the second highest binary digit of
+    # successive marked ternary powers. Two unmarked powers occur inside.
+    marks = []
+    for m in range(49, 54):
+        y = 3**m
+        for r in range(6):
+            x = 2**(71+r)
+            if any(z+x <= y < z+2*x for z in [2**s for s in range(77, 85)]):
+                marks.append((m, r))
+    assert marks == [(49, 5), (50, 5), (53, 4)]
+    for a, d, c in product([1, 2, 5], [0, 1, 7], [0, 3]):
+        even = [2*(a*2**i+d*i+c) for i in range(50)]
+        odd = [3**i for i in range(50)]
+        u = [x for pair in zip(even, odd) for x in pair]
+        assert terms(u[:8], [-6, 0, 17, 0, -17, 0, 7, 0], 100) == u
+        assert sorted(x for x in u if x % 2 == 0) == even
+        if d:
+            for i, (p, q) in enumerate(zip(even, even[1:])):
+                w = ((q-p)//2-d)//a
+                assert w == 2**i and p == 2*(w*a+i*d+c)
+                assert q == p+2*(w*a+d)
+        else:
+            for x in range(200):
+                assert (2*(x*a+c) in u) == (x > 0 and x & (x-1) == 0)
+
+
 def run():
+    factor_tests()
+    observations()
     assert check([1, 2], [-2, 3]) == [2]  # 2^n in a nonminimal presentation
     assert check([0, 0], [1, 1]) == []
     assert check([0, 9], [0, 0]) == [0, 0]
@@ -69,7 +152,7 @@ def run():
         assert check(v[:8], a) == a
         assert terms(v[:8], a, 100) == v
         assert not analyze(v[:8], a)["unbounded_common_tail_divisors"]
-    print(f"PASS: {count} small presentations, boundary cases, pooled powers and 7 masks")
+    print(f"PASS: {count} small presentations, boundary cases, pooled powers, 7 masks, 18 indexed families, word and factor tests")
 
 
 if __name__ == "__main__":

@@ -63,14 +63,14 @@ private theorem eliminate (min : Minimal r u) (j : ℕ) (hj : j ≤ r) :
       unfold V
       ring
 
-private theorem impulse (min : Minimal r u) (hr : 0 < r) :
+theorem impulse (min : Minimal r u) (hr : 0 < r) :
     ∃ w, Span u (fun _ => True) w ∧ (∀ i, i+1 < r → w i = 0) ∧ w (r-1) ≠ 0 := by
   obtain ⟨a,R,ha,s,z,p⟩ := eliminate min (r-1) (by omega)
   by_contra! h
   have vanish (n) := h (R n) (s n) (fun i hi => z n i (by omega))
   exact min (r-1) (by omega) a ha (by simpa [vanish] using p (r-1))
 
-private theorem inherit_eq {w : ℕ → ℤ} (eq : Equation c u) (s : Span u (fun _ => True) w) :
+theorem inherit_eq {w : ℕ → ℤ} (eq : Equation c u) (s : Span u (fun _ => True) w) :
     Equation c w := by
   induction s with
   | nil => intro n; simp
