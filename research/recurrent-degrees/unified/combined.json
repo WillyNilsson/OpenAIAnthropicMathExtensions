@@ -33,6 +33,7 @@
     "Extensions.Masked": "d3d8bc6d3cd49fd10b57d0fdba38ae95e66374a307bb170262f0d5aa8aabbb13",
     "Extensions.Masks": "232b7b620a087686406c013b3a0705375dc76561ee1698fb9d8f53c52bda847d",
     "Extensions.Nested": "e2ef75af02c2327c2acb0d29ad2b32373705624220efc62b148076816c212d88",
+    "Extensions.Obstruction": "7a6bd17ff257dd49b7434812fd9070edce6d4be5c4e6e0382a2b2ca9fab7b798",
     "Extensions.OneJump": "df5e89d0bf336ee60171035bf833666986296d9ef9abda57949c574de7b82630",
     "Extensions.Peel": "5863955c1d882cc09e8eac8a10f71a3dfcf7753d85689cc97e1b1cfe1f19c4df",
     "Extensions.Pooling": "6e08844a60b98557bebc7330e628df92a7e0cb81a5f61644e94f48c4868692bc",
@@ -119,7 +120,7 @@
     "OAI.NumberTheory.SingleFold.RecursiveEnumeration": "59cd20399ebb44fb5c6e4321ceabcbdda7db29fbabbc845ceee2e2e026eead48",
     "OAI.NumberTheory.SingleFold.TuringSimulation": "ea6b42daf15442fb2d2792b44f22020bca6b1c1ce6401fb4b6975eeb0ca19b6a"
   },
-  "public_count": 403,
+  "public_count": 411,
   "combined_theorems": [
     {
       "axioms": [
@@ -414,6 +415,86 @@
       "module": "Extensions.Masked",
       "name": "Extensions.Masked.remove",
       "statement": "∀ {I : Type} {M : ℕ → Prop} [Fintype I] (f : I → Extensions.Rays.Ray),\n  Extensions.Masked.Periodic M →\n    ∀ (w : (i : I) → Extensions.Masked.Plan (f i) M),\n      Extensions.Masked.Equivalent (Extensions.Masked.observed f M)\n        (Extensions.Rays.sig (Extensions.Masked.clean f w))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.Same.equation",
+      "statement": "∀ {u v : Extensions.Obstruction.Seq} {r : ℕ},\n  Extensions.Obstruction.Same u v →\n    ∀ (c : Fin r → ℤ), Extensions.Recurrences.Equation c u ↔ Extensions.Recurrences.Equation c v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.Same.minimal",
+      "statement": "∀ {u v : Extensions.Obstruction.Seq},\n  Extensions.Obstruction.Same u v →\n    ∀ (r : ℕ), Extensions.Content.Minimal r u ↔ Extensions.Content.Minimal r v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.extremes",
+      "statement": "∃ v w,\n  (∃ a, Extensions.Recurrences.Equation a v ∧ Extensions.Recurrences.Equation a w) ∧\n    Extensions.Obstruction.Same v w ∧\n      (∀ (n : ℕ), |v n - w n| ≤ 1) ∧\n        (∀ (i : ℕ), 0 < v i ∧ 0 < w i) ∧\n          (∀ (O : Set (ℕ →. ℕ)),\n              FixedQuery.Jump.Compiles O\n                  (Extensions.Substitution.holds (Extensions.Clipping.observed v)) ∧\n                Nat.RecursiveIn O\n                  (Extensions.Substitution.truth (Extensions.Clipping.observed v))) ∧\n            Extensions.Degrees.Complete (Extensions.Clipping.observed w)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.hidden",
+      "statement": "∀ (u : Extensions.Obstruction.Seq) {t : ℕ},\n  t = 0 ∨ t = 2 →\n    Extensions.Clipping.observed (Extensions.Obstruction.row u t) =\n      Extensions.Pooling.single Extensions.Obstruction.posEven"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.obstruction",
+      "statement": "∀ {u : Extensions.Obstruction.Seq} {r : ℕ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    have v := Extensions.Obstruction.row u 0;\n    have w := Extensions.Obstruction.row u 1;\n    (∃ a, Extensions.Recurrences.Equation a v ∧ Extensions.Recurrences.Equation a w) ∧\n      Extensions.Obstruction.Same v w ∧\n        (∀ (n : ℕ), |v n - w n| ≤ 1) ∧\n          ((∀ (i : ℕ), 0 ≤ u i) → ∀ (i : ℕ), 0 < v i ∧ 0 < w i) ∧\n            Extensions.Clipping.observed v =\n                Extensions.Pooling.single Extensions.Obstruction.posEven ∧\n              (∀ (O : Set (ℕ →. ℕ)),\n                  FixedQuery.Jump.Compiles O\n                      (Extensions.Substitution.holds (Extensions.Clipping.observed v)) ∧\n                    Nat.RecursiveIn O\n                      (Extensions.Substitution.truth (Extensions.Clipping.observed v))) ∧\n                Extensions.Masked.Equivalent (Extensions.Clipping.observed w)\n                  (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.recurrence",
+      "statement": "∀ {u : Extensions.Obstruction.Seq} {r : ℕ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    ∀ (t : ℕ), ∃ a, Extensions.Recurrences.Equation a (Extensions.Obstruction.row u t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.revealed",
+      "statement": "∀ (u : Extensions.Obstruction.Seq) {t : ℕ},\n  t = 1 ∨ t = 3 →\n    Extensions.Masked.Equivalent (Extensions.Clipping.observed (Extensions.Obstruction.row u t))\n      (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Obstruction",
+      "name": "Extensions.Obstruction.same",
+      "statement": "∀ (u : Extensions.Obstruction.Seq) (s t : ℕ),\n  Extensions.Obstruction.Same (Extensions.Obstruction.row u s) (Extensions.Obstruction.row u t)"
     },
     {
       "axioms": [

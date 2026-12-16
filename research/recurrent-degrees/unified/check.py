@@ -13,7 +13,8 @@ sys.path.insert(0, str(HERE))
 from port import prepare, replay
 
 REV = '4ecdc9f1dc6bac40a7f61ca41f620b176704e550'
-FINAL = ('Extensions.Masked', 'Extensions.Digits', 'Extensions.Unary', 'Extensions.Logarithms', 'Extensions.Exact')
+FINAL = ('Extensions.Masked', 'Extensions.Digits', 'Extensions.Unary', 'Extensions.Logarithms',
+         'Extensions.Exact', 'Extensions.Obstruction')
 ROOT = FINAL[-1]
 
 
@@ -52,7 +53,7 @@ def verify_dep(dep):
     return sp.check_output(['lake', 'env', 'printenv', 'LEAN_PATH'], cwd=dep, text=True).strip()
 
 
-def audit(work, graph, env, record):
+def audit(work, graph, env, record, fresh=False):
     rows = sp.check_output(['lean', '-j1', '-DautoImplicit=false', 'Audit.lean'],
                            cwd=work, env=env, encoding='utf-8').splitlines()
     proofs = [json.loads(s[6:]) for s in rows if s.startswith('AUDIT ')]
@@ -66,7 +67,9 @@ def audit(work, graph, env, record):
                'Extensions.Exact.fixed_witness', 'Extensions.Exact.fixed_queries',
                'Extensions.Exact.finite_union', 'Extensions.Exact.slope',
                'Extensions.Exact.masked', 'Extensions.Exact.classification',
-               'Extensions.Unary.at_most_one', 'Extensions.Digits.pump'}
+               'Extensions.Unary.at_most_one', 'Extensions.Digits.pump',
+               'Extensions.Obstruction.obstruction', 'Extensions.Obstruction.extremes',
+               'Extensions.Obstruction.Same.minimal', 'Extensions.Obstruction.Same.equation'}
     replay.require(central <= {r['name'] for r in focus}, 'missing result')
     data = {
         'matveev_commit': REV,
@@ -84,6 +87,9 @@ def audit(work, graph, env, record):
     # This differs from the 4.33.1 replay of the full closure from scratch.
     for name in FINAL:
         sp.run(['leanchecker', '-v', name], cwd=work, env=env, check=True)
+    if fresh:
+        print('Replaying the complete combined environment from scratch.', flush=True)
+        sp.run(['leanchecker', '--fresh', '-v', ROOT], cwd=work, env=env, check=True)
     if record:
         file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('PASS:', len(graph), 'local modules, including the combined theorem', flush=True)
@@ -93,6 +99,8 @@ def run():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--matveev', type=Path, required=True, help='Clean checkout of ' + REV)
     ap.add_argument('--record', action='store_true', help='Refresh inventory after replay')
+    ap.add_argument('--fresh', action='store_true',
+                    help='Additionally replay all imported declarations in an empty Lean environment')
     args = ap.parse_args()
     dep = args.matveev.resolve()
     os.chdir(HERE)
@@ -105,7 +113,7 @@ def run():
         # Keep warnings visible. The 4.33.1 replay treats them as errors.
         replay.LEAN = ['lean', '-j1', '-DautoImplicit=false']
         replay.rebuild({n: (work, path(n)) for n in graph}, graph, work, env)
-        audit(work, graph, env, args.record)
+        audit(work, graph, env, args.record, args.fresh)
 
 
 if __name__ == '__main__':

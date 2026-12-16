@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Do $2^{\mathbb N}$ and $3^{\mathbb N}$ together give exactly one jump? | **Yes.** [Extensions.Exact.two_powers](unified/Extensions/Exact.lean) gives exactly $0'$ for truth and compilation with named predicates or their unlabelled union. Every fixed query has an ordinary decider. | The stronger nonadaptive upper bound remains separate. |
 | Can an unlabelled union of affine geometric progressions be classified? | **Yes for surviving bases in $\{2,3\}$**, even with an eventually periodic mask. [Extensions.Exact.classification](unified/Extensions/Exact.lean) proves decidability with at most one surviving base and exactly $0'$ with both. | The upper bound for several other independent bases and the case of synchronized sums require further work. |
+| Can the minimal equation alone classify **arbitrary** ranges? | **No.** [Extensions.Obstruction.extremes](unified/Extensions/Obstruction.lean) gives two strictly positive sequences with identical annihilators that differ by at most one at each index. One range is decidable and the other defines true arithmetic. | A general classification must use information beyond the equation. |
 | Can an equation determine the degree of a range? | **Yes for eventually strictly increasing sequences sharing a minimal equation.** There are finite sufficient tests for true arithmetic, reductions from the weighted language and a halting lower bound. The common-divisor upper bound applies even without monotonicity. | These tests do not exhaust the possibilities. A general classification of arbitrary recurrence ranges remains open. |
 
 Throughout, $0'$ denotes the ordinary halting degree and $0''$ its jump. The language on $\mathbb N$ uses addition, order, numerals and the stated unary predicates. A compiler receives a formula and returns ordinary code that decides satisfaction on **all** assignments. Only the compiler may consult an oracle. [The coded semantics](lean/Extensions/Substitution.lean) use the decision project's pairing and variable stack. Truth evaluates at the zero assignment, equivalent to closing free variables with zero. The hard instances in the reductions have assignment-independent truth values.
@@ -141,6 +142,60 @@ $$
 * If $d=0$, testing membership of $2(ax+c)$ recognizes binary powers. Conversely the two predicates define the range. [Extensions.Indexed.same_degree](lean/Extensions/Indexed.lean) proves equality of truth and compiler strength for every oracle. [Extensions.Exact.slope](unified/Extensions/Exact.lean) proves exactly one jump in this case.
 * If $d>0$, take consecutive even observations $p,q$. The two additive tests $p=2(aw+dx+c)$ and $q=p+2(aw+d)$ force $w=2^x$, and every $x$ has such witnesses. [Extensions.Indexed.complete](lean/Extensions/Indexed.lean) proves true arithmetic and a noncomputable fixed query.
 
+## Why the minimal equation cannot classify unrestricted ranges
+
+[**Extensions.Obstruction.obstruction**](unified/Extensions/Obstruction.lean) works for **every** signed integer recurrence $u$ of order $r$. There are two explicit integer recurrences $v,w$ with all the following properties.
+
+* They satisfy exactly the same homogeneous linear relations, including nonmonic ones. They have the same minimal equation. A common monic integral equation has order at most $4r+8$.
+* $|v(i)-w(i)|\leq 1$ for every $i$. If $u$ is nonnegative, both sequences are strictly positive.
+* The nonnegative range of $v$ is the set of positive even numbers. Truth and compilation are decidable.
+* The nonnegative range of $w$ is interdefinable with that of $u$. Both translations on formulas are primitive recursive and preserve all assignments. In particular truth and compilation have the same oracle requirements for $w$ and $u$.
+
+For example, take $u(n)=n^2$. [Extensions.Obstruction.extremes](unified/Extensions/Obstruction.lean) gives a strictly positive pair with the full contrast from decidability to true arithmetic, including a noncomputable fixed query for $w$. This rules out a classification using only the minimal equation for arbitrary sequences. The earlier invariance theorem uses eventual strict increase. Classification with the initial conditions available remains open.
+
+### The construction and the equation
+
+Use four positions per input value. With $A_n=2n+2$ and $B_n=8u(n)+4$, let
+
+$$
+ R_t(4n),\ldots,R_t(4n+3) = A_n,\ B_n+t,\ A_n,\ B_n-t.
+$$
+
+Take $v=R_0$, $w=R_1$. For $U=\{u(n):u(n)\ge0\}$ the two ranges are exactly
+
+$$
+ V=2\mathbb N_{>0},\qquad W=V\cup(8U+5)\cup(8U+3).
+$$
+
+Negative input terms stay negative in both data positions. For a natural number $x$, the test $8x+5\in W$ recovers $x\in U$. Conversely these three pieces of $W$ are definable using only addition, numerals and $U$.
+
+Write $E$ for the forward shift. If $P(E)u=0$, then $P(E^4)(E^4-1)^2R_t=0$. The second difference along a residue class removes the two linear slots and the constant offsets in the data slots. Merely sharing this equation would allow the minimal equations to differ.
+
+To prove equality of **all** annihilators, let $d$ repeat $0,1,0,-1$ and let $J$ multiply entry $i$ by $(-1)^i$. Suppose $p(E)R_t=0$. Then $p(-E)JR_t=0$ by conjugation. The product $p(E)p(-E)$ annihilates $R_t+JR_t$, which keeps only the doubled even positions. On these positions a direct calculation gives
+
+$$
+ E(E^2-1)^2(R_t+JR_t)=-4d.
+$$
+
+Hence $p(E)p(-E)d=0$. Since $E^2d=-d$, the action of $p(E)$ on $d$ reduces to $a+bE$. The product acts by $a^2+b^2$, so $p(E)d=0$. Now $R_s=R_t+(s-t)d$. The same annihilators work for all offsets, even for an arbitrary input sequence. The Lean proof uses integer shift combinations, commutation, and the sum of squares argument. [Extensions.Obstruction.Same.equation and Same.minimal](unified/Extensions/Obstruction.lean) connect this result to the original recurrence and minimality definitions.
+
+### Reproducing the example
+
+From this directory run
+
+```sh
+echo '{"initial":[0,1,4],"coefficients":[1,-3,3]}' | python3 -I -S -B obstruction.py
+```
+
+The [constructor](obstruction.py) gives the common order-20 presentation for the two sequences starting $2,4,2,4,4,12,4,12,\ldots$ and $2,5,2,3,4,13,4,11,\ldots$. The [exact rational test](content.py) finds the same minimal polynomial $(X^2-1)(X^4-1)^2$ of order ten for both. One can check the order separately from the generating function for $v$,
+
+$$
+ (1+z^2)\left(\frac{2}{(1-z^4)^2}
+       +\frac{8z^5(1+z^4)}{(1-z^4)^3}+\frac{4z}{1-z^4}\right).
+$$
+
+The poles at $1,-1$ have order three and those at $i,-i$ have order two. This specific order computation and the [30 finite regression cases](check.py) are separate from Lean's proof of equality of all annihilators and the degree conclusions.
+
 ## Two other unlabelled ranges
 
 * **Unlabelled powers.** For $s(2n)=2^n,\ s(2n+1)=3^n$ we have $s(n+4)+6s(n)=5s(n+2)$. Write $P$ for its range. Then $P(2x)$ recognizes exactly the powers of two, and $P(3x)$ recognizes exactly the powers of three. Both tests include $x=1$ and exclude zero. [Extensions.Pooling.same_degree](lean/Extensions/Pooling.lean) verifies both primitive recursive formula translations on arbitrary assignments and proves equality of truth and compiler degrees for every oracle set. No tag or enumeration is available in this language.
@@ -222,7 +277,9 @@ git -C ../matveev checkout --detach 4ecdc9f1dc6bac40a7f61ca41f620b176704e550
 python3 -I -S -B research/recurrent-degrees/unified/check.py --matveev ../matveev
 ```
 
-[The combined checker](unified/check.py) pins the external source and package revisions. It builds `Matveev.Consequences`, generates a temporary port, compiles all 116 local modules, audits the extension and the counter simulation, compares the inventory and invokes `leanchecker` on each of the five new modules over its compiled imports. It audits 403 public extension proofs, including those from the port. [The port](unified/port.py) updates imports for moved Mathlib results, the strong induction case label and a simplification step. Lean 4.36 deprecation and style warnings in ported and external sources are permitted. The two builds have overlapping scopes, so their counts must not be added.
+[The combined checker](unified/check.py) pins the external source and package revisions. It builds `Matveev.Consequences`, generates a temporary port, compiles all 117 local modules, audits the extension and the counter simulation, compares the inventory and invokes `leanchecker` on each of the six new modules over its compiled imports. It audits 411 public extension proofs, including those from the port. [The port](unified/port.py) updates imports for moved Mathlib results, the strong induction case label and a simplification step. Lean 4.36 deprecation and style warnings in ported and external sources are permitted. The two builds have overlapping scopes, so their counts must not be added.
+
+Add `--fresh` to the combined command for an additional full kernel replay. This runs `leanchecker --fresh -v Extensions.Obstruction` on the temporary build before removing it. That module imports `Extensions.Exact`, so the replay from an empty Lean environment includes both main results, the Matveev dependency and their imported declarations. It needs additional time and memory.
 
 ### Original project on Lean 4.33.1
 

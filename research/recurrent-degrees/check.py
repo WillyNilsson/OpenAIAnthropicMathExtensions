@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content import analyze, terms
 import rays
+from obstruction import construct
 from factors import certificate, classify, split
 
 
@@ -174,7 +175,31 @@ def periodic_tests():
                     if any(not mask[(a*p**(r*n)+c) % m] for n in range(m, 2*m))})
 
 
+def obstruction_tests():
+    cases = [([0, 1, 4], [1, -3, 3]), ([1, 1, 2, 3], [-6, 0, 5, 0]),
+             ([0, 2], [-4, 4]), ([0, 1], [-1, 0]), ([-1, -3], [0, 1])]
+    cases.extend(([a], [b]) for a in range(-2, 3) for b in range(-2, 3))
+    for initial, c in cases:
+        out = construct(initial, c)
+        vals = terms(initial, c, 60)
+        samples = []
+        for t, key in enumerate(["hidden_initial", "revealed_initial"]):
+            seq = terms(out[key], out["coefficients"], 4*len(vals))
+            m = out["minimal_coefficients"]
+            assert terms(seq[:len(m)], m, len(seq)) == seq
+            assert seq[0::4] == seq[2::4] == [2*n+2 for n in range(len(vals))]
+            assert seq[1::4] == [8*x+4+t for x in vals]
+            assert seq[3::4] == [8*x+4-t for x in vals]
+            samples.append(seq)
+        first, second = samples
+        assert all(abs(a-b) <= 1 for a, b in zip(first, second))
+        assert all(v % 2 == 0 and v != 0 for v in first)
+        assert all((8*x+5 in second) == (x in vals) for x in range(100))
+    assert len(cases) == 30
+
+
 def run():
+    obstruction_tests()
     periodic_tests()
     ray_tests()
     factor_tests()
@@ -211,7 +236,7 @@ def run():
         assert check(v[:8], a) == a
         assert terms(v[:8], a, 100) == v
         assert not analyze(v[:8], a)["unbounded_common_tail_divisors"]
-    print(f"PASS: {count} small presentations, boundary cases, pooled powers, 7 masks, 18 indexed families, 6 ray unions, 508 periodic masks, word and factor tests")
+    print(f"PASS: {count} small presentations, boundary cases, pooled powers, 7 masks, 18 indexed families, 6 ray unions, 508 periodic masks, 30 obstruction pairs, word and factor tests")
 
 
 if __name__ == "__main__":
