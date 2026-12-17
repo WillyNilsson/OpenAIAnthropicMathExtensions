@@ -141,7 +141,9 @@ A repeated root of degree $d$ over the rationals consumes at least $2d$ dimensio
 
 In the simple case use the cited simple-root test after torsion splitting and clipping. The proposed decidable side has an ordinary compiler. On the other side the cited arguments construct finite words encoding counter-machine halting histories by first-order formulas. This is the halting lower bound, which together with the proposed upper bound gives one jump. Mere undecidability without those machine reductions would not give the degree. Thus, conditional on those papers, the cases cover every single input through order three. This argument alone does not classify mixtures of several order-three recurrences of different types.
 
-Examples of all four levels already occur by order three. Powers of two are decidable. The range of $2^n+3^n$ would cost one jump. The range of $n2^n$ costs two jumps under the cited fixed-query results. The range of $n2^n+n$ defines multiplication by the cited contrast argument. The minimal annihilators in the last three examples are $(X-2)(X-3)$, $(X-2)^2$ and $(X-2)^2(X-1)$, respectively.
+There are examples for all four proposed levels by order three. Powers of two are decidable. The range of $2^n+3^n$ would cost one jump, with the [halting lower bound](../recurrent-degrees/lean/Extensions/OneJump.lean) verified for eventually strictly increasing sequences with both roots. The range of $n2^n$ costs two jumps under the cited fixed-query results. The squares $n^2$ define [multiplication](../recurrent-degrees/lean/Extensions/Arithmetic.lean) by consecutive square gaps and polarization. The minimal annihilators in the last three examples are $(X-2)(X-3)$, $(X-2)^2$ and $(X-1)^3$, respectively.
+
+The contrast example $u(n)=n2^n+n$ belongs at **order four**. The linear summand requires a double root at 1, so the minimal polynomial is $(X-2)^2(X-1)^2$. Already at $n=0$, the cubic $(X-2)^2(X-1)$ would give $u(3)=5u(2)-8u(1)+4u(0)=26$, whereas $u(3)=27$. The [double-root criterion](../recurrent-degrees/lean/Extensions/Factors.lean) verifies the arithmetic conclusion in this case.
 
 ### Order four and the effect of losing the labels
 
