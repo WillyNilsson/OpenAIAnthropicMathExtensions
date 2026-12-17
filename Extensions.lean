@@ -212,3 +212,4 @@ import Extensions.RepetitionWernerBridge
 import Extensions.RepetitionWernerRate
 import Extensions.RepetitionWernerSharpness
 import Extensions.RepetitionWernerValues
+import Extensions.OeisExactConstants
