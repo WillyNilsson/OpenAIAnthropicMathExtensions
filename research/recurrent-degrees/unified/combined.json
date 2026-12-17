@@ -73,6 +73,10 @@
     "Extensions.Tables": "4f6884762314d34803b3d52382c069fd8ad5e775848c8d25fb958a100023fcde",
     "Extensions.TailGame": "d632c397d825d81f66fe17c38d1a4d0645e63cf2be50c6b34fdc82e1b3947f81",
     "Extensions.Terms": "9abeaf5e6c7d76dc2bd3b509b6f4007bbcb108a82ab7d06d76a1de764068915f",
+    "Extensions.ThinDecoder": "1ed7f6584e4c3087ae5c2f81d383a0196bc6d5c8a286b8b6847da58f3468ea65",
+    "Extensions.ThinFourier": "ee61018b5c43b140a0fd8c38e115ea95deff39e53e1f73c8e3aa080f0545769b",
+    "Extensions.ThinRecurrence": "95365e97070037929154cbd4f492ea7617e7dade26eacbdf019498962791dc86",
+    "Extensions.ThinVisits": "8703d349f8d41580e1586a5d093f63e23a408c292ccca332a2a9fa084ccee9af",
     "Extensions.Towers": "fd438c7cd392bf424e8e9cdd2f552b754e3bd996965f41490fe7cdeb1c263efb",
     "Extensions.Trace": "3635a7438fd5c70a97cf57f885ee1fbf992d4e9b0db4299e78f4eb9670aed5e4",
     "Extensions.Transport": "97fa6b9362b4f5e5d5b75d225fb8842abff28ea4715b4052334881a217de6da0",
@@ -145,7 +149,7 @@
     "OAI.NumberTheory.SingleFold.RecursiveEnumeration": "59cd20399ebb44fb5c6e4321ceabcbdda7db29fbabbc845ceee2e2e026eead48",
     "OAI.NumberTheory.SingleFold.TuringSimulation": "ea6b42daf15442fb2d2792b44f22020bca6b1c1ce6401fb4b6975eeb0ca19b6a"
   },
-  "public_count": 571,
+  "public_count": 611,
   "combined_theorems": [
     {
       "axioms": [
@@ -1518,6 +1522,404 @@
       "module": "Extensions.Synchronized",
       "name": "Extensions.Synchronized.upper",
       "statement": "∀ {p q : ℕ},\n  2 ≤ p →\n    Extensions.Synchronized.Geometry (Extensions.TwoRoots.sum p q) →\n      ∀ (O : Set (ℕ →. ℕ)),\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n          FixedQuery.Jump.Compiles O (Extensions.Substitution.holds (Extensions.TwoRoots.sync p q))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.compare_indices",
+      "statement": "∀ {H : ℕ}, 16 ≤ H → ∀ (r s : ℕ), H ^ r ≤ 2 * H ^ (2 * s) → r ≤ 2 * s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.concrete_bounds",
+      "statement": "∀ (m : ℕ),\n  Extensions.ThinDecoder.Bounds (Extensions.ThinDecoder.base m) (Extensions.ThinDecoder.values m)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.concrete_product",
+      "statement": "∀ (m : ℕ),\n  Extensions.ThinDecoder.Hits (Extensions.ThinDecoder.values m) →\n    ∀ (x y z : ℕ),\n      Extensions.ThinDecoder.product\n          (Extensions.ThinDecoder.pool (Extensions.ThinDecoder.base m)\n            (Extensions.ThinDecoder.values m))\n          x y z ↔\n        z = x * y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.concrete_square",
+      "statement": "∀ (m : ℕ),\n  Extensions.ThinDecoder.Hits (Extensions.ThinDecoder.values m) →\n    ∀ (x y : ℕ),\n      Extensions.ThinDecoder.square\n          (Extensions.ThinDecoder.pool (Extensions.ThinDecoder.base m)\n            (Extensions.ThinDecoder.values m))\n          x y ↔\n        y = x ^ 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.decode",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    ∀ (j : Extensions.ThinDecoder.GroupId) (q : Extensions.ThinDecoder.Slot) (a : ℕ),\n      Extensions.ThinDecoder.slot (Extensions.ThinDecoder.pool H v) j q a ↔\n        ∃ n, 0 < v j n ∧ a = Extensions.ThinDecoder.mark H v j n + Extensions.ThinDecoder.off q n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.gap",
+      "statement": "∀ {H : ℕ}, 16 ≤ H → ∀ (n : ℕ), 8 * n ^ 2 < H ^ n"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.mark_injective",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    ∀ (j : Extensions.ThinDecoder.GroupId) {r t : ℕ},\n      0 < v j r →\n        0 < v j t →\n          Extensions.ThinDecoder.mark H v j r = Extensions.ThinDecoder.mark H v j t → r = t"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.norm_sq",
+      "statement": "∀ (j : Extensions.ThinDecoder.GroupId) (n : ℕ),\n  (Extensions.ThinDecoder.gaussian j n).1 ^ 2 + (Extensions.ThinDecoder.gaussian j n).2 ^ 2 =\n    (↑(Extensions.ThinDecoder.d j) ^ n) ^ 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.off_bound",
+      "statement": "∀ (q : Extensions.ThinDecoder.Slot) (n : ℕ), Extensions.ThinDecoder.off q n ≤ 2 * n ^ 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.offset_iff",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    ∀ (j : Extensions.ThinDecoder.GroupId) (q w : Extensions.ThinDecoder.Slot) (f : ℕ → ℕ),\n      Function.Injective f →\n        (∀ (i : ℕ), Extensions.ThinDecoder.off q i = f i) →\n          (∀ (i : ℕ), Extensions.ThinDecoder.off w i = 2 * f i) →\n            ∀ (r : ℕ),\n              0 < v j r →\n                ∀ (x : ℕ),\n                  Extensions.ThinDecoder.readOffset (Extensions.ThinDecoder.pool H v) j q w\n                      (Extensions.ThinDecoder.mark H v j r) x ↔\n                    x = f r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.partial_iff",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    ∀ (j : Extensions.ThinDecoder.GroupId) (t y : ℕ),\n      Extensions.ThinDecoder.partialSquare (Extensions.ThinDecoder.pool H v) j t y ↔\n        0 < v j t ∧ y = t ^ 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.product_iff",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    Extensions.ThinDecoder.Hits v →\n      ∀ (x y z : ℕ),\n        Extensions.ThinDecoder.product (Extensions.ThinDecoder.pool H v) x y z ↔ z = x * y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.spread",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    ∀ (j : Extensions.ThinDecoder.GroupId) (q : Extensions.ThinDecoder.Slot) (n : ℕ),\n      0 < v j n →\n        H ^ n ≤ Extensions.ThinDecoder.mark H v j n + Extensions.ThinDecoder.off q n ∧\n          Extensions.ThinDecoder.mark H v j n + Extensions.ThinDecoder.off q n ≤ H ^ (2 * n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.square_iff",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    Extensions.ThinDecoder.Hits v →\n      ∀ (x y : ℕ), Extensions.ThinDecoder.square (Extensions.ThinDecoder.pool H v) x y ↔ y = x ^ 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinDecoder",
+      "name": "Extensions.ThinDecoder.synchrony",
+      "statement": "∀ {H : ℕ} {v : Extensions.ThinDecoder.Data},\n  Extensions.ThinDecoder.Bounds H v →\n    ∀ (j : Extensions.ThinDecoder.GroupId) (q w : Extensions.ThinDecoder.Slot) (f : ℕ → ℕ),\n      Function.Injective f →\n        (∀ (i : ℕ), Extensions.ThinDecoder.off q i = f i) →\n          (∀ (i : ℕ), Extensions.ThinDecoder.off w i = 2 * f i) →\n            ∀ {r s t : ℕ},\n              0 < v j r →\n                0 < v j s →\n                  0 < v j t →\n                    Extensions.ThinDecoder.mark H v j r ≤\n                        Extensions.ThinDecoder.mark H v j s + Extensions.ThinDecoder.off q s →\n                      Extensions.ThinDecoder.mark H v j s + Extensions.ThinDecoder.off q s ≤\n                          Extensions.ThinDecoder.mark H v j t + Extensions.ThinDecoder.off w t →\n                        Extensions.ThinDecoder.mark H v j t + Extensions.ThinDecoder.off w t ≤\n                            2 * Extensions.ThinDecoder.mark H v j r →\n                          Extensions.ThinDecoder.mark H v j r +\n                                (Extensions.ThinDecoder.mark H v j t +\n                                  Extensions.ThinDecoder.off w t) =\n                              2 *\n                                (Extensions.ThinDecoder.mark H v j s +\n                                  Extensions.ThinDecoder.off q s) →\n                            r = s ∧ s = t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinFourier",
+      "name": "Extensions.ThinFourier.error_bound",
+      "statement": "∀ {N k : ℕ} {E : ℝ},\n  0 ≤ E →\n    ∀ {c z : Fin k → ℂ},\n      ∑ j, ‖c j‖ ≤ 1 →\n        (∀ (j : Fin k), ‖z j‖ = 1 ∧ 2 ≤ E * ‖z j - 1‖) →\n          ‖∑ i ∈ Finset.range N, ∑ j, c j * z j ^ i‖ ≤ E"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinFourier",
+      "name": "Extensions.ThinFourier.moments_of_expansion",
+      "statement": "∀ {m : ℕ}, Extensions.ThinFourier.Expansion m → Extensions.ThinVisits.Moments m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinFourier",
+      "name": "Extensions.ThinFourier.multiplication",
+      "statement": "∀ {m : ℕ},\n  Extensions.ThinFourier.Expansion m →\n    Extensions.ThinRecurrence.Recurrence (Extensions.ThinRecurrence.sequence m) ∧\n      ∀ (x y z : ℕ),\n        Extensions.ThinDecoder.product (fun t => ∃ n, ↑t = Extensions.ThinRecurrence.sequence m n) x\n            y z ↔\n          z = x * y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.FiniteShifts.add",
+      "statement": "∀ {f g : Extensions.ThinRecurrence.Seq},\n  Extensions.ThinRecurrence.FiniteShifts f →\n    Extensions.ThinRecurrence.FiniteShifts g →\n      Extensions.ThinRecurrence.FiniteShifts fun n => f n + g n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.FiniteShifts.insert",
+      "statement": "∀ {f : Extensions.ThinRecurrence.Seq} (a : Fin 15),\n  Extensions.ThinRecurrence.FiniteShifts f →\n    Extensions.ThinRecurrence.FiniteShifts ((Extensions.ThinRecurrence.insertMap a 0) f)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.FiniteShifts.mul",
+      "statement": "∀ {f g : Extensions.ThinRecurrence.Seq},\n  Extensions.ThinRecurrence.FiniteShifts f →\n    Extensions.ThinRecurrence.FiniteShifts g →\n      Extensions.ThinRecurrence.FiniteShifts fun n => f n * g n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.FiniteShifts.pow",
+      "statement": "∀ {f : Extensions.ThinRecurrence.Seq},\n  Extensions.ThinRecurrence.FiniteShifts f →\n    ∀ (m : ℕ), Extensions.ThinRecurrence.FiniteShifts fun n => f n ^ m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.FiniteShifts.recurrence",
+      "statement": "∀ {f : Extensions.ThinRecurrence.Seq},\n  Extensions.ThinRecurrence.FiniteShifts f → Extensions.ThinRecurrence.Recurrence f"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.FiniteShifts.sub",
+      "statement": "∀ {f g : Extensions.ThinRecurrence.Seq},\n  Extensions.ThinRecurrence.FiniteShifts f →\n    Extensions.ThinRecurrence.FiniteShifts g →\n      Extensions.ThinRecurrence.FiniteShifts fun n => f n - g n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.at_row",
+      "statement": "∀ (m n : ℕ) (j : Extensions.ThinDecoder.GroupId) (q : Extensions.ThinDecoder.Slot),\n  Extensions.ThinRecurrence.sequence m (15 * n + Extensions.ThinDecoder.tag j q) =\n    Extensions.ThinRecurrence.row m j q n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.constant",
+      "statement": "∀ (c : ℤ), Extensions.ThinRecurrence.FiniteShifts fun x => c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.gaussian_real",
+      "statement": "∀ (j : Extensions.ThinDecoder.GroupId),\n  Extensions.ThinRecurrence.FiniteShifts fun n => (Extensions.ThinDecoder.gaussian j n).1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.geo",
+      "statement": "∀ (c : ℤ), Extensions.ThinRecurrence.FiniteShifts fun n => c ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.index",
+      "statement": "Extensions.ThinRecurrence.FiniteShifts fun n => ↑n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.off_finite",
+      "statement": "∀ (q : Extensions.ThinDecoder.Slot),\n  Extensions.ThinRecurrence.FiniteShifts fun n => ↑(Extensions.ThinDecoder.off q n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.range_iff",
+      "statement": "∀ (m x : ℕ),\n  Extensions.ThinDecoder.pool (Extensions.ThinDecoder.base m) (Extensions.ThinDecoder.values m) x ↔\n    ∃ n, ↑x = Extensions.ThinRecurrence.sequence m n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.realized",
+      "statement": "∀ (m : ℕ),\n  ∃ f,\n    (∃ r, 0 < r ∧ ∃ c, ∀ (n : ℕ), f (n + r) = ∑ i, c i * f (n + ↑i)) ∧\n      ∀ (x : ℕ),\n        Extensions.ThinDecoder.pool (Extensions.ThinDecoder.base m)\n            (Extensions.ThinDecoder.values m) x ↔\n          ∃ n, ↑x = f n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.recurrence",
+      "statement": "∀ (m : ℕ), Extensions.ThinRecurrence.Recurrence (Extensions.ThinRecurrence.sequence m)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.row_finite",
+      "statement": "∀ (m : ℕ) (j : Extensions.ThinDecoder.GroupId) (q : Extensions.ThinDecoder.Slot),\n  Extensions.ThinRecurrence.FiniteShifts (Extensions.ThinRecurrence.row m j q)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.sum_finite",
+      "statement": "∀ {ι : Type} (s : Finset ι) (u : ι → Extensions.ThinRecurrence.Seq),\n  (∀ (i : ι), Extensions.ThinRecurrence.FiniteShifts (u i)) →\n    Extensions.ThinRecurrence.FiniteShifts fun n => ∑ i ∈ s, u i n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinRecurrence",
+      "name": "Extensions.ThinRecurrence.values_finite",
+      "statement": "∀ (m : ℕ) (j : Extensions.ThinDecoder.GroupId),\n  Extensions.ThinRecurrence.FiniteShifts (Extensions.ThinDecoder.values m j)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinVisits",
+      "name": "Extensions.ThinVisits.hit_of_peak",
+      "statement": "∀ {r m t : ℕ} {j : Extensions.ThinDecoder.GroupId},\n  0 < r →\n    2 * t * 2 ^ m < r ^ m →\n      (1 / 2) ^ r < Extensions.ThinVisits.peak r j t → 0 < Extensions.ThinDecoder.values m j t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinVisits",
+      "name": "Extensions.ThinVisits.hits_of_moments",
+      "statement": "∀ {m : ℕ},\n  Extensions.ThinVisits.Moments m → Extensions.ThinDecoder.Hits (Extensions.ThinDecoder.values m)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinVisits",
+      "name": "Extensions.ThinVisits.peak_bounds",
+      "statement": "∀ (r : ℕ) (j : Extensions.ThinDecoder.GroupId) (t : ℕ),\n  0 ≤ Extensions.ThinVisits.peak r j t ∧ Extensions.ThinVisits.peak r j t ≤ 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ThinVisits",
+      "name": "Extensions.ThinVisits.turn_bounds",
+      "statement": "∀ (j : Extensions.ThinDecoder.GroupId) (t : ℕ),\n  -1 ≤ Extensions.ThinVisits.turn j t ∧ Extensions.ThinVisits.turn j t ≤ 1"
     },
     {
       "axioms": [

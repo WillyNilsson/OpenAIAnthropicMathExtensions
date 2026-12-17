@@ -19,8 +19,9 @@ FINAL = ('Extensions.Masked', 'Extensions.Digits', 'Extensions.Unary', 'Extensio
          'Extensions.WindowBound', 'Extensions.Paths', 'Extensions.Bands',
          'Extensions.SparseRows', 'Extensions.NormalForm', 'Extensions.Trim', 'Extensions.Parity',
          'Extensions.ResidueMask', 'Extensions.Rotation', 'Extensions.Interpolation',
-         'Extensions.Ultimate', 'Extensions.Synchronized')
-ROOT = FINAL[-1]
+         'Extensions.Ultimate', 'Extensions.Synchronized', 'Extensions.ThinDecoder',
+         'Extensions.ThinRecurrence', 'Extensions.ThinVisits', 'Extensions.ThinFourier')
+ROOTS = ('Extensions.Synchronized', 'Extensions.ThinFourier')
 
 
 def path(name):
@@ -52,7 +53,7 @@ run_cmd do
     ("axioms", toJson ((axs.map Name.toString).qsort (· < ·)))]
   IO.println ("DEPENDENCY " ++ row.compress)
 '''
-    (work / 'Audit.lean').write_text(report.replace(replay.ROOT, ROOT), encoding='utf-8')
+    (work / 'Audit.lean').write_text(report.replace(replay.ROOT, '\nimport '.join(ROOTS)), encoding='utf-8')
     return graph
 
 
@@ -113,7 +114,13 @@ def audit(work, graph, env, record, fresh=False):
                'Extensions.ResidueMask.complete', 'Extensions.Interpolation.repeated',
                'Extensions.Ultimate.prime', 'Extensions.Ultimate.powers',
                'Extensions.Ultimate.progression', 'Extensions.Ultimate.affine_equation',
-               'Extensions.Ultimate.finite_iff'}
+               'Extensions.Ultimate.finite_iff', 'Extensions.ThinDecoder.decode',
+               'Extensions.ThinDecoder.synchrony', 'Extensions.ThinDecoder.partial_iff',
+               'Extensions.ThinDecoder.concrete_bounds', 'Extensions.ThinDecoder.concrete_product',
+               'Extensions.ThinRecurrence.recurrence', 'Extensions.ThinRecurrence.range_iff',
+               'Extensions.ThinRecurrence.realized', 'Extensions.ThinVisits.hits_of_moments',
+               'Extensions.ThinFourier.error_bound', 'Extensions.ThinFourier.moments_of_expansion',
+               'Extensions.ThinFourier.multiplication'}
     replay.require(central <= {r['name'] for r in focus}, 'missing result')
     data = {
         'matveev_commit': REV,
@@ -134,7 +141,8 @@ def audit(work, graph, env, record, fresh=False):
         sp.run(['leanchecker', '-v', name], cwd=work, env=env, check=True)
     if fresh:
         print('Replaying the complete combined environment from scratch.', flush=True)
-        sp.run(['leanchecker', '--fresh', '-v', ROOT], cwd=work, env=env, check=True)
+        for root in ROOTS:
+            sp.run(['leanchecker', '--fresh', '-v', root], cwd=work, env=env, check=True)
     if record:
         file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('PASS:', len(graph), 'local modules, including the combined theorem', flush=True)
