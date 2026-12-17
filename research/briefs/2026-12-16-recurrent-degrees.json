@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "2026-12-16-recurrent-degrees",
   "task": "2026-12-16-recurrent-degrees",
-  "title": "The one-jump degree of two powers, canonical recurrence ranges and Ultimate Positivity",
+  "title": "Two powers, recurrence ranges and a thin-only counterexample",
   "owner": "Codex under Willy Nilsson",
   "question": "What determines the degrees of power predicates and signed recurrence ranges, and how hard is range finiteness?",
   "result_kind": "machine-verified",
-  "summary": "Lean proves exactly one jump for truth and compilation with the powers of two and three, separate or pooled. The imported Matveev bound is a theorem. For synchronized sums the lower bound is verified at 2 and 3. Simultaneous return counts are proved, but the upper bound still needs estimates for rejected shifts and sparse covers. The signed split order-two reduction is verified. For integer roots of arbitrary multiplicity and order, a finite test now decides range finiteness. Nonnegative roots give a computable case or equivalence to one canonical solution. With signed roots, even identical leading data can give decidability or true arithmetic depending on a residue mask. For unrestricted integer recurrences Lean proves both transformations between range finiteness and Ultimate Positivity using a finite interpolation proof of the Skolem–Mahler–Lech property. A degree classifier need not report finiteness. Next formalize the remaining synchronization estimates and determine the degrees of the canonical solutions.",
+  "summary": "Named powers of two and three and their union have degree 0′ for truth and compilation. Lean verifies this and the reduction of range finiteness to and from Ultimate Positivity. Signed split recurrences have a finite range test. A new written construction challenges the proposed decidability of thin-only ranges. Fifteen tagged rows of one integer recurrence recover three partial square graphs. Their second differences define all squares and hence multiplication. Lean verifies that the pool is the range of a recurrence and that an explicit finite Fourier estimate suffices to define multiplication. The Laurent expansion with its Diophantine estimate and the proof that all normalized branches are thin are written. The single-angle case remains open. Two standalone repositories now preserve the earlier two-power and repeated quadratic proofs with drafts. Next prove the Fourier input and the estimates for the separate synchronized sum.",
   "reusable": [
     "Isolate consecutive marked powers using rational margins. A marker plus one state letter and register letters represents a counter configuration.",
     "Use triangular interpolation in the shift span, then read the same hidden index through successors after a record threshold. Check growth by a finite list of difference operators.",
@@ -20,19 +20,26 @@
     "Use a least witness and finite sets of child colors to project local descriptions. Overlapping magnitude intervals give the atomic sign step. A halting search for valid witness bounds avoids any requirement to compute the neighborhood sizes.",
     "Cancel factors one by one on the input vector. A single residual sign determines growth after cancellation on a nonnegative split list. Apply independently after squaring signed roots. Check residue masking before inferring anything about the degree of a union.",
     "Subtract the first visit to a popular floor-residue box from every late visit to count simultaneous returns with periods.",
-    "On a uniform stride the kth difference is divisible by p^(2k). Interpolate at k occurrences of one value and reduce modulo the monic product over those points to obtain divisibility of the initial discrepancy by p^k."
+    "On a uniform stride the kth difference is divisible by p^(2k). Interpolate at k occurrences of one value and reduce modulo the monic product over those points to obtain divisibility of the initial discrepancy by p^k.",
+    "Use two comparable arithmetic progressions with the same odd-multiple anchor to synchronize hidden indices, then use second differences of partial squares at three independently rotating visits."
   ],
   "needs": [
     "Prove Rotation.Rare for the good-cut tests and construct the sparse covers. Determine the degrees of canonical growing predicates beyond order two and handle loss of branch labels.",
-    "Investigate nonadaptive upper reductions and seek independent assessment of the mathematical scope and prior literature."
+    "Investigate nonadaptive upper reductions and seek independent assessment of the mathematical scope and prior literature.",
+    "Instantiate ThinFourier.Expansion, prove thinness on normalized strides and test one-angle families separately."
   ],
-  "limits": "Geometry remains a hypothesis for the synchronized upper bound. The split degree table uses written arguments and a separate weighted proof. The finiteness reductions do not decide Ultimate Positivity. Arbitrary recurrence degrees, nonadaptive upper bounds, independent expert assessment and priority remain open. No external submission.",
-  "evidence": "Lean 4.36.0 rebuilt 134 local modules, audited 571 public extension proofs and replayed all 23 combined modules over compiled imports. Separate fresh kernel replays cover the seven new modules. See Extensions.Exact.two_powers, Rotation.supply, Trim.classify, Parity.infinite_iff and ultimate, ResidueMask.complete, Ultimate.progression and finite_iff. Tests include 6,765 signed cases, 39 modular operators and 819 checks of both transformed equations.",
+  "limits": "Expansion remains a premise in the multiplication theorem. Thinness, coding the existential formulas and the degree conclusion remain written steps. Synchronized.sum_degree requires Geometry. General classification, independent review and priority remain open. GitHub drafts are recorded separately from journal editions.",
+  "evidence": "Lean 4.36.0 rebuilt 138 local modules, audited 611 public extension proofs and replayed the 27 combined modules over compiled imports. See Extensions.Exact.two_powers, Ultimate.finite_iff, ThinRecurrence.realized and ThinFourier.multiplication. The finite check for m = 8 recovers 663 triples with 119 distinct inputs.",
   "build_scope": "The unified 4.36.0 build combines the ported sources with the pinned Matveev proof. The separate Lean 4.33.1 build rebuilt 111 modules, audited 361 public extension proofs and passed fresh kernel replay, with the upper bound there conditional on the rational gap. Inventories overlap. The publication pipeline is separate.",
   "branch": "formalize/2026-12-16-recurrent-degrees",
-  "source_commit": "1f124dea38647204f3762d3a52deb981e20a8c7f",
-  "updated_utc": "2026-12-16T18:23:57Z",
+  "source_commit": "f851ffd150eb480c76a6a52444521a568d1fff95",
+  "updated_utc": "2026-12-17T03:56:36Z",
   "sources": [
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f851ffd150eb480c76a6a52444521a568d1fff95/research/recurrent-degrees/ThinPool.md",
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f851ffd150eb480c76a6a52444521a568d1fff95/research/recurrent-degrees/unified/Extensions/ThinFourier.lean",
+    "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/f851ffd150eb480c76a6a52444521a568d1fff95/research/recurrent-degrees/unified/combined.json",
+    "https://github.com/WillyNilsson/two-powers-one-jump/blob/bc16e181e3765dbc7a1d701c345c4671e7429d87/article/two-powers.pdf",
+    "https://github.com/WillyNilsson/quadratic-trace-two-jumps/blob/d7e6c8ed3ed0ddd5dc48aa08f49b4d36380591d5/article/quadratic-trace.pdf",
     "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1f124dea38647204f3762d3a52deb981e20a8c7f/research/recurrent-degrees/README.md",
     "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1f124dea38647204f3762d3a52deb981e20a8c7f/research/recurrent-degrees/NormalForm.md",
     "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1f124dea38647204f3762d3a52deb981e20a8c7f/research/recurrent-degrees/unified/Extensions/Ultimate.lean",
@@ -107,6 +114,11 @@
     {
       "status": "proved-reuse",
       "idea": "The earlier rotation proposal now yields a verified lower count for simultaneous returns and a filter construction conditional on a bound for rejected shifts. The quantitative separation of exceptional cancellations is still needed.",
+      "with": "2026-12-15-two-power-degree"
+    },
+    {
+      "status": "tested",
+      "idea": "The thin-only decidability proposal fails in a written example using fifteen coupled rows. Lean verifies the integer recurrence and the Fourier-to-product implication. The one-angle question survives.",
       "with": "2026-12-15-two-power-degree"
     }
   ]
