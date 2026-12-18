@@ -1,0 +1,476 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12496D}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Moving indices in exact cancellations}}
+\title[Moving indices in exact cancellations]{Moving indices in exact cancellations}
+\date{}
+\thanks{Research draft for Willy Nilsson's recurrence classification project. Codex developed the arguments and finite checks in this follow-up. Written mathematics for review. No formal verification or claim of priority.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\repo}[2]{\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c342886bfd0683095bbe7520905195574f160194/research/#1}{#2}}
+\newcommand{\proj}[1]{\repo{two-power-degree/#1.md}{\textsf{#1}}}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cof}{\mathsf{Coinf}}
+\newcommand{\Pow}{\mathsf{Pow}}
+\newcommand{\FP}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\HT}{\mathrm h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\begin{abstract}
+We ask whether the arithmetic progression obtained from two unusually close recurrence values persists for longer sums. At every fixed length we show that a minimal cancellation can have unbounded displacement after rescaling only on two types of roots. Up to taking powers, these are rational integers and real quadratic units of norm one. Both types occur. This gives a three-term theorem and a reduction of the remaining three-term decision problem to one sparse polynomial reading against one observation. Four terms exhibit a different phenomenon. Two separate cancellations can produce unbounded sublogarithmic outputs on comparable scales without a progression on those scales.
+\end{abstract}
+\maketitle
+\sect{1. What changes after two terms}
+The range $U$ is the set of nonnegative values of a monic integer linear recurrence with integer initial values. We use $0\in\N$. The theory of interest is $\Th(\N;0,1,+,<,U)$. Only values are named. A signed sum may repeat observations.
+
+\para{The previous result} In [P, Sections 17--23] an unbounded sequence of differences of two values of size $R$ with absolute difference $o(\log R)$ forces a whole arithmetic progression of differences, for logarithmically sparse ranges. In particular every multiple of some positive integer can be formed with four signed observations arbitrarily far out.
+
+\para{This note} A three-term version survives if the logarithms of the observations are comparable. We obtain a progression of \emph{persistent} outputs at some fixed cost. At four terms the extension with witnesses on comparable scales fails, even for one integer recurrence. We do not settle whether the unrestricted persistent subgroup must still exist in that example.
+
+The strongest general result is about the characteristic roots themselves. Sections 3--8 classify which roots can allow unbounded relative movement inside an exact cancellation. Sections 9--13 apply it to positive observations. Sections 14--18 locate the failure of the scale restriction and a substitute that works at arbitrary length.
+
+\para{Status} These are written arguments for review. The four-degree classification remains open. In particular the results do not decide the remaining three-term test uniformly, or imply that it is always computable for a fixed input.
+\newpage
+\sect{2. Quantifiers and the main conclusions}
+Write $S_k(t)$ for all signed sums of at most $k$ terms of $U\cap[t,\infty)$, including the empty sum, and put
+\[
+             D_k=\bigcap_{t\ge0}S_k(t),\qquad X_k(t,z)=[z\in S_k(t)].
+\]
+We will often work under the assumption
+\[
+                  d\Z\not\subseteq D_K\quad
+                    \text{for all integers }d,K\ge1.             \tag{A}
+\]
+Finite persistence, meaning every $D_k$ is finite, implies (A). The negation of (A) does not by itself imply definability of multiplication [S].
+
+\para{Theorem 1, exact cancellation} For a fixed number of terms in a minimal vanishing sum of exponential terms with polynomial coefficients, the input times are proportional in fixed rational ratios up to \emph{bounded} errors if one base has two multiplicatively independent conjugates. Without that condition the general bound is logarithmic. The two kinds of exceptions are classified in Section 7. Minimality here concerns individual exponential terms.
+
+\para{Theorem 2, three observations} Assume (A). Put $m=\min_i x_i$, $R=\max_i x_i$ for nonempty tuples of at most three observations. There are constants $C,H>0$ such that if
+\[
+             z=\sum_i\eps_i x_i,\quad\eps_i=\pm1,\quad
+             |z|>H,\quad m>2^{C(1+|z|)},
+\]
+then there are exactly three terms. Two come from rows with identical exponential parts after fixed affine substitutions and give a nonconstant polynomial difference at a sparse set of times $n$. The third has size polynomial in $n$, while $\log R\asymp n$. Only finitely many substitutions are needed.
+
+In particular for each fixed $\eta>0$, whenever $m\ge R^\eta$ and $R$ is large, the alternatives are $|z|\le H$ or $|z|\ge c_\eta\log R$. Section 12 gives an exact reduction for $X_3$.
+
+\para{Theorem 3, four observations} For every $\delta>0$ some integer recurrence has four-term sums with $m\ge R^{1/2}$, $|z|\to\infty$ and $|z|=o((\log m)^\delta)$. Yet no progression of nonzero step can be realized by fixed-length sums on comparable scales with all entries tending to infinity. The restriction on scales is essential to the conclusion proved here.
+\newpage
+\sect{3. The height input}
+We give details of the elimination step because it uses the Subspace Theorem twice at different sizes. Write $h$ for absolute logarithmic Weil height, projective on tuples. Work in a fixed number field, enlarged to a normal field when needed. Fix a finite set $S$ of places containing the infinite ones. The following is the small-coefficient form of [G, Lemma 1].
+
+\para{Lemma} Let $H\to\infty$. Let $x_i=c_i u_i\ne0$ be a list of bounded length with $u_i$ units outside $S$ and $h(c_i)=o(H)$. If $\sum x_i=0$ and no nonempty proper subsum vanishes, then
+\[
+                            h(x_i/x_j)=o(H)
+\]
+for every pair. No bound on the heights of the units is required.
+
+\para{Proof} Pass to fixed length $l$ and argue by induction. Length two is immediate. Suppose $h(x)\gg H$ on a subsequence, as would follow from a ratio violating the conclusion. Set $y=(x_1,\ldots,x_{l-1})$. Its projective height differs from $h(x)$ by $O(1)$. At every place of $S$ omit one largest coordinate from the full list and take the other $l-1$ linear forms on $y$, with $x_l=-\sum y_i$. These are independent. Pass to fixed choices.
+
+The sum of absolute logarithms of all coordinates outside $S$ is $o(H)$ by the coefficient bound and product formula. Thus the product of the selected forms over $S$ has logarithm $-h(x)+o(H)$. Dividing each form by the local sup norm of $y$ subtracts $(l-1)h(y)+o(H)$. This gives a strict exponent gain in the number-field Subspace Theorem [ST]. Pass to a fixed proper hyperplane containing $y$ on an infinite subsequence.
+
+Use induction on a minimal part of the resulting shorter relation, absorbing its fixed coefficients into the $c_i$. Two original terms have ratio of height $o(H)$. Merge them in the original relation. Their sum is nonzero and is one original term times a factor of height $o(H)$. The shortened relation remains minimal. Induction now gives the bound on all ratios including the original pair. This contradicts $h(x)\gg H$, since projective height is bounded by the sum of the heights of the ratios to one coordinate.
+\newpage
+\sect{4. Putting different times on one scale}
+Consider a fixed list of nonzero algebraic polynomials $Q_i$ and nonzero algebraic integer bases $\lambda_i$ of infinite multiplicative order. Suppose for nonnegative integers $n_i$ we have
+\[
+             \sum_{i=1}^s Q_i(n_i)\lambda_i^{n_i}=0              \tag{1}
+\]
+minimally, with all terms nonzero. Put $N=\max n_i$. The assertion of Theorem 1 is that outside a finite initial range these solutions lie in finitely many families
+\[
+                 n_i=a_i t+b_i,\qquad
+                 a_i\in\Z_{>0},\quad b_i\in\Z,                  \tag{2}
+\]
+if one base has two multiplicatively independent conjugates. No positivity is needed. The parameter $t$ is integral. In each family the powers $\lambda_i^{a_i}$ are equal. A family contributing infinitely often gives a polynomial identity after dividing by this common exponential.
+
+\para{Initial reduction} On any sequence with $N\to\infty$ the bound of [G, Lemma 1] gives
+\[
+                  h(\lambda_i^{n_i}/\lambda_j^{n_j})=O(\log N).
+\]
+Indeed if the ratio height divided by $\log N$ were unbounded, take that height as $H$ along a subsequence in Section 3. The coefficient heights are $O(\log N)$. Use $S$ containing the nonunit places of the bases.
+
+On the free part of the group generated by the bases, logarithmic height is comparable with a norm on exponent vectors, by the logarithmic lattice of the $S$-unit theorem. Comparing with a maximal time, all base vectors must lie on the same positive rational ray, and the times are proportional up to $O(\log N)$. Clear denominators and torsion to fix integers $a_i>0$ with $\lambda_i^{a_i}=b$ for all $i$. Fix residues $r_i$ by passing to a subsequence. We have
+\[
+ n_i=a_i(t+h_i)+r_i,\qquad h_1=0,\quad |h_i|=O(\log t),\quad t\asymp N.
+\]
+Divide (1) by $b^t$ and include $\lambda_i^{r_i}$ in fixed polynomials $P_i$. The resulting equation is
+\[
+                     \sum_i P_i(t+h_i)b^{h_i}=0 .               \tag{3}
+\]
+It remains to show that the offsets stay bounded.
+\newpage
+\sect{5. Separating the large parts of the offsets}
+Assume the maximum $H=\max|h_i|$ tends to infinity on a sequence of minimal solutions. Then $H=O(\log t)$. Relabel the chosen embedding of (3) if needed so that $b$ and a conjugate $b'=\sigma b$ are multiplicatively independent. This is possible under the hypothesis of Theorem 1 since taking a positive power preserves independence. Keep both versions of (3). The unknown $t$ is an ordinary integer, fixed under $\sigma$.
+
+Pass to limits $h_i/H\to v_i$. Some $|v_i|=1$ and $v_1=0$. Choose a $\Z$-basis $\gamma_1,\ldots,\gamma_r$ of the additive subgroup of $\mathbb R$ generated by the $v_i$. Write $v_i=A_i\cdot\gamma$ with $A_i\in\Z^r$. Set
+\[
+           L_j=\lfloor H\gamma_j\rfloor,\qquad
+           h_i=A_i\cdot L+e_i,\qquad e_i=o(H).
+\]
+Every fixed nonzero integer vector $a$ satisfies $|a\cdot L|\gg_a H$ by rational independence. The limits are used only for a contradiction, with no algorithm for computing them.
+
+\para{Specialization principle} For any fixed finite support of distinct Laurent monomials $Y^a Z^c$, a nonzero Laurent polynomial with coefficients of height $o(H)$ in the fixed field cannot vanish at
+\[
+                Y_j=b^{L_j},\qquad Z_j=(b')^{L_j}                \tag{4}
+\]
+infinitely often. Coefficients may vary with the solution. Indeed take any two distinct monomials. The ratio has height $\gg H$ by independence of $b,b'$, the lattice comparison of Section 4, and the bound on nonzero linear forms in $L$. Multiplying by the coefficient ratio changes the height by $o(H)$. A minimal vanishing part of a proposed relation would violate Section 3. This also covers a polynomial using just one family of variables. Any zero coefficients may be dropped.
+
+\para{Why the precision matters} Terms with nearly equal offsets can have large cancellations. We keep all sublinear remainders $e_i$ in the coefficients. The specialization principle distinguishes only offsets with different limits $v_i$. That much separation suffices.
+\newpage
+\sect{6. Eliminating the common integer}
+Form a polynomial in $X$ with Laurent polynomial coefficients
+\[
+        F(X,Y)=\sum_A F_A(X)Y^A,\qquad
+        F_A(X)=\sum_{A_i=A} b^{e_i}P_i(X+h_i).
+\]
+All coefficient heights are $o(H)$ since $h(h_i)=O(\log(2+H))$ and $|e_i|=o(H)$. There are at least two groups. Each $F_A(t)$ is nonzero, since its vanishing would give a proper zero subsum in (3). In particular $F$ is nonzero.
+
+Divide the $F_A$ by their common monic polynomial gcd $G(X)$ and denote the resulting polynomial by $F_0(X,Y)$. Its coefficients still have heights $o(H)$, by the bounded number of field operations in the Euclidean algorithm in bounded degree. We have $G(t)\ne0$. At the point (4), $t$ is a common zero of $F_0(X,Y)$ and $F_0^\sigma(X,Z)$, where only the coefficients are conjugated.
+
+\para{Formal independence} Over independent indeterminates $Y,Z$ these polynomials have no common root in $X$. To see this, work first over an algebraic closure of the rational function field in $Y$. If its degree is positive, every root of the first polynomial is already there. If also a root of the second, it must annihilate every coefficient of the distinct $Z$-monomials. Those polynomials in $X$ have gcd one, a contradiction.
+
+If either degree in $X$ is zero, the specialization principle directly contradicts its vanishing. Otherwise the resultant in $X$ is a nonzero Laurent polynomial. Its support is contained in a fixed finite set and its coefficients have height $o(H)$ by the determinant formula. The common integer root after specialization forces the resultant to vanish there, contradicting Section 5. This proves Theorem 1. In particular unbounded smaller scales left in the $e_i$ need no separate iteration.
+
+\para{Finiteness} The contradiction applies to any unbounded sequence of offsets, with finitely many residue choices. Thus a fixed input and length give only finitely many affine families. The proof uses the qualitative Subspace Theorem and gives no uniform list of their last exceptions.
+\newpage
+\sect{7. Exactly which roots admit unbounded movement?}
+Let $\lambda$ be a nonzero algebraic integer of infinite order. If no two conjugates are multiplicatively independent, each conjugate $\mu$ satisfies
+\[
+                     \mu=\zeta\lambda^{\pm1}
+\]
+for a root of unity $\zeta$. Indeed multiplicative dependence gives a relation with nonzero integer exponents. The equality $h(\mu)=h(\lambda)>0$ forces their magnitudes to agree. Take a common power killing all twists. The resulting number has at most two conjugates, which if distinct are reciprocals.
+
+If it is rational it is an integer. In the other case it is a quadratic algebraic unit of norm one. A nonreal conjugate pair of this form would have both absolute values one, impossible by Kronecker's theorem. After squaring we may take the two conjugates positive. Conversely either power condition makes every two original conjugates dependent. Thus there are exactly two exceptional types.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Some positive power or its conjugate & Earliest possible displacement\\\midrule
+Integer $b\ge2$ & Two terms\\
+Real quadratic unit $u>1$ of norm one & Three terms\\
+Neither & No fixed length\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here displacement means an unbounded error from the proportional times in Section 4 within a minimal relation (1). The table concerns what can occur for the indicated powers, allowing the coefficient polynomials to be chosen. It makes no claim that a particular recurrence realizes every permitted cancellation.
+
+\para{Why a unit needs three terms} In a two-term relation (3) put $h_1=0,h_2=d$ with $|d|\to\infty$. The equation gives $b^d=-P_1(t)/P_2(t+d)$. Under each embedding the magnitude of the right side is asymptotic to a positive constant times $t^{\deg P_1-\deg P_2}$ since $d=O(\log t)$. Thus all conjugate moduli of $b$ must agree. Distinct positive reciprocal powers cannot have that property. Section 8 attains both finite bounds.
+\newpage
+\sect{7A. Reading the three cases from recurrence coefficients}
+The test does not require numerical root approximations. The program \texttt{classify\_roots.py} first removes inactive roots using the initial values. For an order-$d$ input with convention $u_{n+d}=\sum_{i=0}^{d-1} c_i u_{n+d-1-i}$ set $B(X)=1-\sum_i c_i X^{i+1}$. The numerator of the generating function is the truncation below degree $d$ of $B(X)\sum_{j<d} u_j X^j$. Reduce to $A_0/B_0$ with $B_0(0)=1$. For a nonzero sequence set
+\[
+           s=\max\{\deg B_0,1+\deg A_0\}.
+\]
+The minimal annihilator is $X^s B_0(1/X)$. Indeed any recurrence denominator is divisible by $B_0$ and its numerator has degree below the order. Reversal with the indicated padding attains the least possible order, including any initial transient.
+
+Factor the annihilator over $\Q$. Treat zero and cyclotomic roots separately. For any remaining monic irreducible factor $f$ of degree $a$ form
+\[
+              R(Y)=\operatorname{Res}_X(f(X),f(XY)).
+\]
+Let $c$ be the sum of degrees of the cyclotomic factors of $R$, \emph{with multiplicity}. This counts ordered pairs of roots of $f$ whose quotient is torsion. By transitivity of the Galois action the classes modulo torsion have equal size, so there are exactly $a^2/c$ classes.
+
+Taking a common power that removes the torsion quotients makes this class count the degree of the powered root. One class gives the integer case. Two classes with $|f(0)|=1$ give the quadratic unit case, since the norm after taking powers is a unit and a further square gives norm one. The two classes stay distinct. All remaining cases satisfy Theorem 1 by Section 7.
+
+For example $X^4-4X^2+1$ has eight torsion pairs, hence two classes, and constant term one. Its roots are of quadratic unit type. The polynomial $X^2-6X+25$ also has two classes but fails the unit test and has bounded displacement. These are tests of the roots' potential. Positivity, polynomial coefficients, and which terms are available together still matter for actual observations.
+\newpage
+\sect{8. Two exact identities}
+\para{Integer powers} For $b\ge2$ and $n=b^d$,
+\[
+                              n b^n=b^{n+d}.
+\]
+The two indices have relative displacement $d=\log_b n$. Adding the corresponding indices as polynomial parts gives the sharp example of [P].
+
+\para{A quadratic unit} Take $u=(3+\sqrt5)/2$ and $T(n)=u^n+u^{-n}$. This is an integer recurrence with $T(0)=2,T(1)=3$ and $T(n+2)=3T(n+1)-T(n)$. For $d\ge1$ put $n=T(d)$. Then
+\[
+        n u^n=u^{n+d}+u^{n-d},\qquad
+        n T(n)=T(n+d)+T(n-d).
+\]
+The first relation is minimal since both summands are positive and strictly smaller than the left side. The same holds for the conjugate relation. The three indices are distinct with $d\asymp\log n$. The second identity gives a minimal cancellation of three whole exponential readings. The construction works for any positive real quadratic unit $u>1$ of norm one.
+
+Interleave the three integer recurrence rows
+\[
+             nT(n)+n,\qquad T(n)+n,\qquad T(n).
+\]
+At indices $n,n+d,n-d$ their signed output is $-d$. This realizes an entire progression with comparable logarithms of the observations. It also shows why the persistent subgroup exception in Theorem 2 is necessary. Differences between witnesses at $d$ and $d+h$ put every $h\in\Z$ in $D_6$.
+
+\para{Passing to one recurrence} Whenever finitely many rows have monic integer annihilators, choose their product $f$. Interleaving $s$ rows has annihilator $f(X^s)$ because a stride of $s$ advances one step on each row. This applies throughout the examples. The identity on powers in the table can also be viewed at the original base by multiplying the time indices by the chosen common exponent and using the corresponding conjugate if necessary.
+\newpage
+\sect{9. What positivity forces}
+As in [G, Section 2], after removing a finite transient and taking a fixed stride we may write each row as
+\[
+           u_i(n)=E_i(n)+P_i(n),\qquad
+           E_i(n)=\sum_{\lambda} Q_{i,\lambda}(n)\lambda^n .
+\]
+Here $P_i\in\Q[X]$. The exponential bases are nonzero algebraic integers of infinite order with no torsion quotients in a row. We also take a stride making real roots positive, including any that become real upon killing torsion. Each row is rational, closed under conjugacy, and $|u_i(n)|=\exp(\Theta(n))$ on an exponential row [G, Lemma 2].
+
+\para{Lemma} Under (A), any contributing row with nonconstant $P_i$ has a set of positive times of density zero and has a nonreal leading base. In particular its leading nonreal base and its complex conjugate are multiplicatively independent.
+
+\para{Proof} A polynomial row with positive leading coefficient gives a persistent subgroup by taking the forward difference of order $\deg P_i-1$ and subtracting two translates. Other polynomial rows add only finitely many values. On an exponential row divide by $\rho^n n^D$ for the largest modulus $\rho>1$ and top degree $D$ at that modulus. This gives
+\[
+           u_i(n)/(\rho^n n^D)=F(g^n)+O(1/n)
+\]
+for a real trigonometric polynomial on the compact group generated topologically by the vector $g$ of leading phases. We may pass to a further stride so this group is connected. A closed subgroup of a finite-dimensional torus has finitely many components. The leading expression cannot vanish identically, by linear independence of distinct powers. If nowhere positive, its zero set has Haar measure zero by real analyticity. Equidistribution of the orbit gives density zero for the positive times by taking shrinking neighborhoods after fixed tail cutoffs. With no nonreal leading base the leading expression would be a negative constant, leaving only finitely many hits.
+
+For a nonreal leading base $\lambda$, $|\lambda|>1$ and $\lambda/\overline\lambda$ is nontorsion. Any dependence with its conjugate would require opposite exponents by absolute values. It remains to exclude an open region of strict positivity when $P_i$ is nonconstant.
+\newpage
+\sect{10. From an open region to a persistent subgroup}
+Suppose $F$ is strictly positive on a nonempty open patch. Let $d=\deg P_i\ge1$. Choose a positive step $s$ with $g^s$ sufficiently close to the identity that a run of $L+1$ points spaced by $s$ stays inside a patch bounded away from zero for all starts in some nonempty open set $V$. We can use
+\[
+        L=d-1+\sum_\lambda (1+\deg Q_{i,\lambda})
+\]
+independently of $s$. For every sufficiently large $n$ with $g^n\in V$ all row terms at $n,n+s,\ldots,n+Ls$ are positive and tend to infinity.
+
+Apply the integer polynomial
+\[
+        (X-1)^{d-1}\prod_\lambda
+                 (X-\lambda^s)^{1+\deg Q_{i,\lambda}}
+\]
+in the step-$s$ shift. Its coefficients are rational algebraic integers by conjugacy. The product kills the entire exponential part and is nonzero at 1 before the difference factor. Hence the result is $an+b$ with $a\ne0$, at fixed signed cost equal to the sum of absolute coefficient values.
+
+For every integer $h$ with $g^h$ in a sufficiently small symmetric neighborhood $W$ of the identity, $V\cap g^{-h}V$ is nonempty and open. Using arbitrarily late starts there gives $ah$ on every tail at twice this cost. These outputs are integers. To see the bounded additive coverage, the subgroup generated by $W$ is open and closed, hence is the entire connected group. By compactness $W^j$ covers it for some finite $j$. For any $h$, write $g^h$ as a product of $j$ elements of $W$. Approximate the first $j-1$ factors by powers of $g$ inside $W$ closely enough that the last quotient is also in $W$. This expresses $h$ as a sum of $j$ allowed integers, choosing the final exponent by subtraction. Thus $a\Z$ is persistent at a fixed cost and $a$ is an integer. This contradicts (A).
+
+\para{Consequence} Under (A) the whole range has $O(\log X)$ values through $X$. The only rows able to transmit a varying polynomial contribution are subject to the independent-conjugate conclusion of Theorem 1.
+\newpage
+\sect{11. Isolating the remaining three-term case}
+For a signed list of large observations let $N$ be the largest row index. Partition the signed individual terms of $\sum_i\eps_i E_i(n_i)$ into minimal zero parts and a remainder without vanishing subsums. If $|z|\le N$ the rational remainder has magnitude $O((1+N)^D)$ for some fixed $D$, on removing the polynomial contributions. By [G, Lemma 2] every surviving term is therefore at time $O(\log(2+N))$. In each minimal zero part the times are comparable by Section 4. No part can use two different bases of one late occurrence, since a nontorsion quotient at the same time has height linear in the time.
+
+Join occurrences sharing a zero part. Take a connected component containing time $N$. Every vertex in this component has time $\asymp N$ by bounded path length, so all its exponential terms cancel. There are at least two vertices. These facts apply at any fixed cost.
+
+\para{Proof of Theorem 2} Suppose the stated size hypotheses hold along a sequence with $|z|\to\infty$ and $|z|=o(\log m)$. Equivalently for the proof by contradiction one may take both proposed constants tending to infinity. Fix the rows and signs. All times go to infinity.
+
+If the component is the whole list, join also in a second graph only occurrences sharing a zero part with independent conjugates. By Theorem 1, each connected group in this second graph has indices given by fixed affine functions of one integer parameter, after finitely many choices. Indeed propagate the exact rational affine relations along a spanning tree and split the starting time into residue classes clearing denominators. Every occurrence with nonconstant $P_i$ belongs to a group of at least two vertices by Section 9. A list of at most three vertices has at most one group of size two or more. Thus $z$ is a fixed polynomial in a parameter comparable to $N$, up to constants from the other occurrences. It is bounded or has magnitude $\gg N$, a contradiction.
+
+Otherwise the largest component has two members and a single observation $w$ is left. The two large observations must have opposite signs since their exponential parts are eventually positive at the observed times and cancel. Their signed difference is a polynomial contribution. Because $w\to\infty$ and $|z|=o(\log m)$, this difference is unbounded, so at least one of the two polynomial parts is nonconstant.
+\newpage
+\sect{12. One polynomial at rare times against one observation}
+Section 9 forces an independent conjugate pair and Theorem 1 aligns the two large indices by fixed affine substitutions. Along each such family, the matched exponential terms agree identically after excluding finitely many exceptional parameters. This follows from Section 4 applied to each matched part, now of size two. More explicitly, on the fixed affine indices each base ratio in a matched pair is torsion after taking the appropriate powers. Split into residue classes to remove that torsion. The remaining polynomial equalities hold identically or at just finitely many parameters.
+
+We obtain a finite list of pairs
+\[
+         E(n)+A(n),\quad E(n)+B(n),\qquad P(n)=A(n)-B(n)
+\]
+with $P$ nonconstant. Simultaneous positivity is eventually equivalent to $E(n)>0$, by exponential growth in modulus. The allowed set of $n$ has density zero by Section 9, also after the fixed affine substitutions. We have
+\[
+         z=\pm P(n)\pm w,\qquad
+        w\asymp n^{\deg P},\quad \log R\asymp n .
+\]
+Here the signs allow either orientation. All reductions had finite row, residue, matching and bounded-offset choices. If no pair of constants $C,H$ worked, violations for successively larger constants would give a sequence as on the preceding page outside these choices. The proof rules it out. This proves Theorem 2.
+
+\para{An exact test for the degree of $X_3$} Fix this finite list and constants, enlarging them to positive integers as needed. Define $Y(t,z)$ to be false for $|z|\le H$. Otherwise put $T=\max(t,2^{C(1+|z|)}+1)$. Ask whether some pair on the list and some $w\in U$ satisfy the displayed signed equation with all three observations at least $T$. Test the two original row values, so no artificial early witnesses are introduced. Then
+\[
+                             X_3\equiv_T Y .
+\]
+Indeed $Y$ agrees with $X_3(T,z)$ on its indicated domain. Conversely a representation missed by $Y$ for $|z|>H$ must use a term in $[t,T)$. Enumerate it and its sign and apply the computable $X_2$ of [P, Section 19] to the remaining target at cutoff $t$. For each of the finitely many other targets, monotonicity in $t$ gives a single cutoff or permanent truth. This is a fixed-input reduction. No uniform discovery of the constants is asserted.
+\newpage
+\sect{13. What the argument gives at every length}
+Assume (A) and fix $k$. With $N$ the largest time, every term of a list with $|z|\le N$ at time larger than $C_k\log(2+N)$ belongs to a fully cancelled component of Section 11. Indeed if it is connected to a surviving term, or contains one itself, the path comparison gives the reverse bound. Singletons with no cancellations satisfy the reverse bound as well.
+
+Inside any fully cancelled component form the second graph of Section 11. Group the polynomial contributions by its connected groups. This gives
+\[
+           z=c+\sum_{j=1}^s P_j(t_j)+\sum_{\ell=1}^a\eps_\ell w_\ell,
+       \qquad 2s+a\le k,\qquad w_\ell\le(2+N)^{C'_k} .            \tag{5}
+\]
+To see this, keep all incompletely cancelled components as original observations $w_\ell$, and keep only nonconstant polynomials on the fully cancelled components. Every retained polynomial uses at least two observations and has a sparse set of allowed parameters by Section 9. The constants, polynomials and affine substitutions are from finite lists. One may discard fixed early times for a statement on sufficiently late tails.
+
+\para{The constraints that remain} Equation (5) is a necessary description. The parameters need not be independent. In each retained group the original row signs must hold. The remaining cross-group zero parts within a fully cancelled component can use only bases whose powers are integers or quadratic units as in Section 7. Restoring those equations, all other cancelled parts, and the original cutoff conditions gives the exact test. There can be several components with no equations between them.
+
+\para{One useful implication} Suppose $\log m$ is larger than a sufficiently large multiple of $\log\log R$ along a sequence, with $m,R$ defined as in Section 2. Then $a=0$ in (5) for $|z|=o(\log m)$ because all the $w_\ell$ would be below the smallest allowed observation. If also $|z|\to\infty$ we need $s\ge2$ since any one nonconstant polynomial has magnitude at least of order its parameter, which is $\gg\log m$. Four terms are consequently the earliest possible failure of the three-term bound on these scales. The next construction shows how two groups evade the one-polynomial argument.
+\newpage
+\sect{14. A genuine recurrence with two independently chosen times}
+Fix $r\ge1$ and put
+\[
+  w=\frac{3+4i}{5}=e^{2\pi i\theta},\quad
+  C=8\cdot128^r+1,\quad B=4,\qquad
+  G_n=(B5^r)^n\big(C-2n(1-\operatorname{Re}w^n)^r\big).
+\]
+Our sequence and range are
+\[
+                   u_{2n}=G_n,\qquad u_{2n+1}=G_n+n,\qquad
+                   U_r=\{u_j:j\ge0\}\cap\N .
+\]
+This choice of $w$ has infinite order since its trace $6/5$ is not an algebraic integer. Thus $\theta$ is irrational.
+
+\para{Integrality and exact signs} Write $a_n=\operatorname{Re}(3+4i)^n$. The integer
+\[
+                  G_n/B^n=C5^{rn}-2n(5^n-a_n)^r
+\]
+is odd, so $|G_n|\ge B^n>n$. Both observations survive exactly at $G_n>0$. A monic integer annihilator of the interleaving is
+\[
+         (X^2-1)^2\prod_{j=-r}^r(X^2-B5^r w^j)^2 .
+\]
+Indeed each indicated base is a Gaussian integer and the factors are closed under conjugation. Expansion gives degree at most one in the index on each base. The counting function is $O(\log X)$ by the size bound.
+
+\para{Angular control} Write $\|x\|$ for distance to the nearest integer. Since $8\|x\|^2\le1-\cos(2\pi x)\le 2\pi^2\|x\|^2$, every positive hit $n\ge1$ has
+\[
+                     \|n\theta\|\le C_r n^{-1/(2r)} .          \tag{6}
+\]
+Every such hit supplies a difference exactly equal to $n$. Subtracting these differences at two independent hits gives four observations. Each pair separately has fixed offsets in the sense of Theorem 1. The distance between the two pairs is free to vary.
+\newpage
+\sect{15. Producing the four-term sums}
+Take successive denominators $q<Q$ of continued fraction convergents of $\theta$. We have $\|q\theta\|<1/Q$. In any interval of $Q$ successive integers there is an $n$ with $\|n\theta\|<3/(2Q)$. Indeed from the starting phase compare the next $Q$ orbit points, including the start, to the rational grid given by the convergent $p/Q$. The grid comes within $1/(2Q)$ and each displacement is less than $1/Q$.
+
+Choose such an $n$ in $[Q^{2r},Q^{2r}+Q)$. Then $n+q\le3Q^{2r}$ and both phases have distance at most $5/(2Q)$ from zero. At each of these times $s$,
+\[
+  2s(1-\operatorname{Re}w^s)^r
+       \le 6Q^{2r}\Big(\frac{25\pi^2}{2 Q^2}\Big)^r
+       <6\cdot128^r<C .
+\]
+Thus all four observations are positive with logarithms $Q^{2r}(\log(B5^r)+o(1))$. They give the exact identity
+\[
+        \big(G_{n+q}+n+q\big)-G_{n+q}-\big(G_n+n\big)+G_n=q .    \tag{7}
+\]
+Here $m\ge R^{1/2}$ eventually, in fact $\log m/\log R\to1$. The output tends to infinity and $q\le Q=O((\log m)^{1/(2r)})$. Choosing $1/(2r)<\delta$ gives the assertion in Theorem 3 for any specified $\delta>0$.
+
+\para{No padding by a zero pair} In (7) no proper nonempty subsum vanishes for large $q$. The upper pair dominates the lower pair in individual size by a factor tending to infinity. Taking both terms of the upper pair leaves $n+q$, smaller than either individual term of the lower pair. The two pair differences are themselves nonzero. Thus minimality as a signed representation with no zero subsum does not prevent this construction. The exponential parts, however, cancel in two separate pairs. This distinction matters for interpreting Theorem 1.
+\newpage
+\sect{16. Why the progression fails on these scales}
+Fix $k$. For all sufficiently large fixed $A=A(k,r)$, the set of outputs of nonempty signed lists of at most $k$ terms of $U_r$ with
+\[
+                       m\ge(\log(2+R))^A                       \tag{8}
+\]
+has density zero in symmetric intervals of $\Z$. This is stronger than needed for any fixed comparison $m\ge R^\eta$ with $\eta>0$. No nonzero-step arithmetic progression, even a one-sided tail, can be contained in this output set.
+
+\para{Proof} Let $l,N$ be the smallest and largest times in the list. We have $l\asymp\log m$ and $N\asymp\log R$ for late observations. More precisely $B^n\le x\le C'(B5^r)^n$ at any hit, so (8) gives
+\[
+                 B^l\ge c_A N^\beta,\qquad
+                 \beta=A\log B/\log(B5^r).
+\]
+Choose $\beta>k+1$. The total $z$ is an integer multiple of $B^l$ plus a signed sum of at most $k$ hit indices of absolute total at most $kN$.
+
+If the multiple is nonzero then $|z|\ge B^l/2$ for all sufficiently late lists. The count of such outputs with $|z|\le X$ is $O(1+X^{k/\beta})$, by counting choices of at most $k$ times through $O(X^{1/\beta})$, signs and slots. This is $o(X)$.
+
+Otherwise (6) gives
+\[
+                        \|z\theta\|\le k C_r l^{-1/(2r)}.      \tag{9}
+\]
+Fix a cutoff $L$. Lists with $l<L$ have bounded $N$ by (8), contributing finitely many outputs. The rest obey (9) with $L$ in place of $l$. By equidistribution of $z\theta$ as $z$ ranges over integers, their upper density is at most $2k C_r L^{-1/(2r)}$. Let $L\to\infty$. This proves Theorem 3.
+
+\para{Scope} This proof excludes a progression with representations satisfying (8). It does not exclude other representations in which a small observation is comparable with an index of a much larger pair. The latter can have a nonzero exponential subtotal cancelled by the larger pair's polynomial contribution.
+\newpage
+\sect{17. The sharp exponent in the example}
+The construction determines the exponent without assuming a numerical value for the irrationality measure of the angle. Define
+\[
+        \omega=\limsup_{q\to\infty}
+                \frac{-\log\|q\theta\|}{\log q}.
+\]
+It satisfies $1\le\omega<\infty$ by Dirichlet approximation and the lower bound for linear forms in logarithms [BW] applied to $w^q-1$. The classical irrationality exponent of $\theta$ is $1+\omega$.
+
+\para{Corollary} For every $r\ge1$ and fixed $k\ge4$, the lower limit of
+\[
+                         \frac{\log |z|}{\log\log m}
+\]
+over signed lists of at most $k$ terms of $U_r$ with $z\ne0$, $m\to\infty$ and (8) for sufficiently large fixed $A$, equals $1/(2r\omega)$. The same value holds if (8) is replaced by $m\ge R^\eta$ for any fixed $0<\eta<1$.
+
+\para{Lower bound} A surviving multiple in Section 16 gives $|z|\ge B^l/2$ and hence a ratio tending to infinity. In the zero-multiple case (9) first forces $|z|\to\infty$ since no fixed nonzero integer has zero rotation distance. For each $\eps>0$ the definition of $\omega$ now gives
+\[
+     |z|^{-\omega-\eps}\le\|z\theta\|\ll (\log m)^{-1/(2r)} .
+\]
+This gives the lower bound by letting $\eps\downarrow0$.
+
+\para{Matching upper bound} For consecutive convergent denominators $q,Q$ we have $(Q+q)^{-1}<\|q\theta\|<Q^{-1}$. The best approximation property through $Q-1$ gives $\omega=\limsup\log Q/\log q$ over these pairs. In (7), $\log\log m=2r\log Q+O(1)$ and $z=q$. Taking the subsequence realizing this upper limit gives the claim.
+
+The exponent is exact in terms of $\omega$. No assumption that $\omega=1$ is made. The estimate explains both the failure of the logarithmic gap and the persistence of a weaker positive power of the logarithm on these scales.
+\newpage
+\sect{18. A substitute bound at arbitrary fixed length}
+Here is a version that does not require the special formula of Section 14. Suppose all infinite contributing rows are exponential, with $P_i(n)=a_i n+b_i$ rational affine. Suppose a single algebraic point $\xi$ on the unit circle of infinite order controls positive times of every row with $a_i\ne0$. Precisely, assume finite sets $F_i$ of algebraic circle points and a $\delta>0$ with
+\[
+        \min_{\beta\in F_i}|\xi^n-\beta|\ll n^{-\delta}
+\]
+at all sufficiently late positive observations of such rows.
+
+\para{Proposition} For every fixed $k$, for $A$ sufficiently large and all sufficiently late lists satisfying (8), there are constants $H,c,\sigma>0$ with
+\[
+                        |z|\le H\quad\text{or}\quad
+                        |z|\ge c(\log m)^\sigma .                \tag{10}
+\]
+Indeed take $|z|\le N$ as larger values already suffice. Section 11 and $l\asymp\log m$, $N\asymp\log R$ ensure all exponential terms cancel, for $A$ large enough. Clear denominators by a fixed $D$. Multiplying the phase estimates for the at most $k$ terms, allowing fixed negative powers, gives
+\[
+             |\xi^{Dz}-\beta|\ll(\log m)^{-\delta}
+\]
+for some $\beta$ from a fixed finite set. This includes the factors for the constants $Db_i$. Each exact equality gives at most one $z$ per $\beta$. Every other distance is bounded below by $c'(1+|z|)^{-C}$ by [BW], proving (10).
+
+\para{An input class} Under (A) it suffices that on each row with nonzero slope the leading phases be integral powers of a common algebraic $\xi$ after removal of torsion. Section 9 makes the leading Laurent polynomial nonpositive on the circle. It is nonzero and has only finitely many circle zeros, all algebraic. At a positive observation its magnitude is $O(1/n)$. Factoring the polynomial gives the required bound with a positive exponent depending on the largest multiplicity. A row with no such zeros has no late positives.
+
+The proposition leaves open interactions between a polynomial value at a large time and an observation of size polynomial in that time. The next section gives a precise restriction on any failure of computability.
+\newpage
+\sect{19. What could still make a tail equation hard?}
+For the input class of Section 18 and any fixed $k$ take an integer $A$ large enough there. The predicate asking for a representation in $X_k(t,z)$ with
+\[
+                 m\ge (1+\lceil\log_2(2+R)\rceil)^A
+\]
+is computable for a fixed input. Include the empty sum separately. Indeed (10) gives a computable bound on $m$ in terms of $|z|$ outside a finite set of targets, by weakening $\sigma$ and $c$ to smaller positive rationals. The displayed condition then bounds $R$ computably. Membership of the range is computable by row growth with fixed constants. For exceptional targets use monotonicity in $t$, as in Section 12. The bit-length version avoids any issue of equality in a real logarithm comparison.
+
+\para{Implication for the classification} By [L, Section 11A], under finite persistence any theory escaping the second-jump upper bound has a noncomputable $X_k$ for some fixed $k$. For the above class this requires noncomputability on lists where $m$ falls below the displayed threshold, after accounting for the decidable part. More generally, under (A), $X_2$ is always computable by [P] and the first potential obstruction at length three is exactly Section 12's test, in the sense of Turing degree.
+
+\para{A concrete version of the obstacle} In Section 14 a pair at $n$ gives exactly $n$. An earlier observation $v$ might allow $n-v=z$ with $n=v+z$. Its survival requires a hit at $v+z$, hence
+\[
+                   \|(v+z)\theta\|\ll(v+z)^{-1/(2r)}.
+\]
+At a prescribed large $v$ one can check the original integer signs. The index of $v$ can be only of order $\log n$. The argument of Section 16 gives no bound on how late a last success can occur for varying $z$. In this case even the rotation condition on $z$ alone is lost.
+
+\para{Conclusion} A classification by displacement of individual roots is possible. Passing from individual minimal parts to sums of their outputs requires additional arguments. The four-term example proves a failure with a scale constraint. Whether unbounded sublogarithmic sums always force an unrestricted persistent subgroup for arbitrary integer recurrence ranges is unresolved here.
+\newpage
+\sect{19A. An exact numerical witness}
+In Section 14 take $r=1$, so $B=4$ and $C=1025$. The two rows are
+\[
+           G_n=4^n\big(1025\cdot5^n-2n(5^n-\operatorname{Re}(3+4i)^n)\big),
+           \qquad G_n+n .
+\]
+This gives a single order-16 integer recurrence. Its annihilator in factored form is
+\[
+        (X^2-1)^2(X^2-20)^2(X^4-24X^2+400)^2 .
+\]
+For $q=61$, $Q=332$, the test chooses $n=110351$ in the interval of Section 15. All four indicated observations are positive.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Observation & Sign in sum & Bit length\\\midrule
+$G_{110412}+110412$ & $+$ & 477203\\
+$G_{110412}$ & $-$ & 477203\\
+$G_{110351}+110351$ & $-$ & 476940\\
+$G_{110351}$ & $+$ & 476940\\\bottomrule
+\end{tabular}
+\end{center}
+Their output is 61. The script checks $m^2\ge R$ and rules out a vanishing proper subsum. It finds the candidate by maximizing $\operatorname{Re}(w^n)$ over the prescribed interval using integer arithmetic, with no numerical comparison of tiny angles.
+
+\para{Checks on the input} For $r=1,2,3,4$ the script constructs the annihilators of orders 16, 24, 32 and 40 and checks them against the first 500 terms of the interleavings. It records the initial values and the coefficients, which are sufficient to specify the recurrences directly.
+
+For $r=1$ the bounded search considered 220,780 pairs of distinct positive hit times between 1 and 1150. Of these 87,549 gave $m^2\ge R$ for the four observations. These counts describe the finite test range only. The density theorem counts distinct outputs and makes no prediction about these finite frequencies.
+\newpage
+\sect{20. Dependencies and checks}
+\para{Written inputs} [G] \emph{What can cross a gap in a recurrence range?}, Sections 2--5, gives the stride decomposition, height bounds and the lower bound for a surviving rational exponential sum. [P] \emph{What sparse returns can encode}, Sections 17--23, gives the pair results. [L] \emph{Last exceptions and the three degree gaps}, Section 11A, supplies the consequence of failure of the two-jump upper bound under finite persistence. [S] \emph{Signed sums, return times and recoverable multiplication} distinguishes obtaining a persistent subgroup from defining multiplication. The bundle includes these research drafts for review.
+
+\para{Classical results} [ST] The number-field Subspace Theorem with a finite set of places and normalized forms, for example the form in \href{https://arxiv.org/abs/1008.2340}{Evertse and Ferretti, equation (1.1)}. We also use the logarithmic lattice of the $S$-unit theorem, Kronecker's theorem on algebraic integers, and elementary properties of Weil height.
+
+[BW] A.~Baker and G.~W\"ustholz, \emph{Logarithmic forms and group varieties}, J. reine angew. Math. 442 (1993), 19--62. For algebraic circle points $\xi,\beta$ use fixed logarithms and subtract an integral multiple of $2\pi i$ to reduce the imaginary part of $n\log\xi-\log\beta$ to $[-\pi,\pi]$. Its coefficients are $O(1+|n|)$, and for a nonzero result the theorem gives the inverse-power lower bound used in Sections 17--18.
+
+Other standard inputs include equidistribution of rotations, zero sets of real analytic functions, continued fraction approximation, and elementary properties of univariate resultants.
+
+\para{Reproduction} The companion scripts classify the active roots and check exact identities for integer powers and quadratic units, polynomial elimination on a small example, the annihilator of the interleaving, and four-term witnesses using exact integer arithmetic. A separate bounded search checks where the scale restriction cuts out examples. It has no bearing on the existence of arbitrarily late mixed-scale representations.
+
+\para{Limits} These finite checks cannot prove a height bound, an infinitude assertion or a Turing degree claim. No formal verification, independent review or assertion of priority is made here.
+\end{document}

@@ -1,0 +1,567 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12496D}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Rare returns across different scales}}
+\title[Rare returns across different scales]{Rare returns across different scales\\ in integer recurrence ranges}
+\date{}
+\thanks{Research draft for Willy Nilsson's recurrence classification project. Codex developed the arguments and finite checks in this follow-up. Written mathematics for review. No formal verification or claim of priority.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\repo}[2]{\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c342886bfd0683095bbe7520905195574f160194/research/#1}{#2}}
+\newcommand{\proj}[1]{\repo{two-power-degree/#1.md}{\textsf{#1}}}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cof}{\mathsf{Coinf}}
+\newcommand{\Pow}{\mathsf{Pow}}
+\newcommand{\FP}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\HT}{\mathrm h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CP}{\mathcal P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\om}{\omega}
+\begin{abstract}
+OpenAI's family 382 gives a way to control an index near a much earlier recurrence value. Taking that theorem as input, we obtain an unrestricted lower bound on nonpersistent signed sums for a common shrinking rotation with affine readings. In particular the four-term example of [M] has no nonzero persistent output at any fixed cost. We also obtain a bound for polynomial readings at critical rotation windows. For certain curved targets the tangent spaces decide persistence. On sufficiently wide rotation windows, nonlinear polynomial values alone define multiplication. A separate use of many-term abc makes the independent-conjugate argument effective. The exact degree classification remains open.
+\end{abstract}
+\maketitle
+\sect{1. The question and the answer for one example}
+Let $U$ be the set of nonnegative values of an integer linear recurrence with monic characteristic polynomial. Write $T_U=\Th(\N;0,1,+,<,U)$ and
+\[
+ S_k(t)=\Big\{\sum_{i=1}^s\eps_i x_i:\ s\le k,\ \eps_i=\pm1,\
+             x_i\in U,\ x_i\ge t\Big\},\qquad D_k=\bigcap_{t\ge0}S_k(t).
+\]
+Repetitions and the empty sum are allowed. The conjecture is $\deg T_U\in\{0,0',0'',0^{(\omega)}\}$, with the last degree that of true arithmetic.
+
+\para{The new test case} In [M] four large observations of a genuine recurrence give unbounded sums $z$ with $|z|=o(\log\min_i x_i)$. A progression of outputs was excluded only with size restrictions on the observations. Here we derive $D_k=\{0\}$ for every $k$, with no size restriction relating the observations. Consequently there is no nonconstant arithmetic progression of outputs with all observations tending to infinity at any fixed cost. In fact no fixed-cost sumset has positive upper density. The growth of the individual differences and the recurrence of a fixed target require separate arguments.
+
+\para{Status} This draft is conditional on the cited mathematical inputs. The main one is the projective curve-period Subspace Theorem [CP]. I examined its published statement and proof entry point. I have not independently verified the development. The arguments here have no Lean verification. See Sections 7 and 23 for examples, 18 and 27 for the persistence tests, 25--26 for effective cancellation, 31--32 for multiplication from values alone, and 33--34 for the open problems and sources.
+\newpage
+\sect{2. What the curve-period theorem adds}
+Write $\CP$ for the field generated over the algebraic numbers by the iterated integrals on smooth affine curves specified in [CP]. If $\eta$ is an algebraic circle point, every chosen real argument divided by $2\pi$ lies in $\CP$. Indeed integrate $dx/x$ on $\mathbb G_m$ from 1 to $\eta$ along a path with the chosen winding, and divide by the integral around a full circle. For a point of infinite order the resulting angle is irrational and transcendental. The last assertion also follows from Gelfond--Schneider applied to a power of $-1$.
+
+\para{The arithmetic input} Let $K$ be a fixed number field, $S$ a finite set of finite places. Use local absolute values extending the ordinary ones with weights $d_v=[K_v:\Q_v]/[K:\Q]$. For $d\ge2$ choose $d$ independent linear forms at each infinite place and each place in $S$. At infinity the coefficients may be in $\CP$ and at finite places they are algebraic. Use a fixed embedding at each place. The statement of [CP] puts the nonzero vectors $x\in K^d$ satisfying
+\[
+ \prod_{v\mid\infty\ \mathrm{or}\ v\in S}\ \prod_{j=1}^d
+       \left(\frac{|L_{v,j}(x)|_v}{\|x\|_v}\right)^{d_v}
+                   <\exp\big(-(d+\eps)h(x)\big)
+\]
+in finitely many proper $K$-linear subspaces for each $\eps>0$. Here $\|x\|_v$ is the local maximum and $h$ is absolute logarithmic projective height. We will use coordinate forms at all finite places.
+
+\para{A contradiction criterion} All our vectors contain 1 and are integral outside $S$. For a parameter $M\to\infty$ suppose $h(x)=O(M)$. If the product before division by the norms is $\le\exp(-cM)$ for a fixed $c>0$, the displayed inequality follows eventually for a sufficiently small fixed $\eps>0$. It is enough to get this gain at one infinite place if the product over the other factors costs $\exp(o(M))$. Our forms are fixed on each subsequence. There is no assumption of a computable threshold.
+
+The ordinary algebraic-coefficient theorem alone would not justify placing a transcendental rotation angle in a linear form.
+\newpage
+\sect{3. How to handle dependencies and variable coefficients}
+We record two conventions for all uses of Section 2.
+
+\para{Passing to a basis} Given a fixed finite list of sequences in $K$, take a subspace of smallest dimension containing infinitely many of the corresponding vectors and keep that subsequence. On it choose a maximal independent set of coordinate functions over $K$, in any prescribed priority order, starting with 1. Every other coordinate is a fixed $K$-linear combination of this basis. No fixed nontrivial $K$-linear relation among the basis functions holds infinitely often. Otherwise a smaller subspace was available. Further infinite subsequences preserve this property. Thus a product gain from Section 2 on these basis coordinates is impossible. The vectors to which we apply it contain an unbounded coordinate or have an unbounded fixed linear combination, so the dimension is at least two.
+
+\para{Exponential coordinates} A coordinate $x=c g$ where $g$ is a unit outside $S$ and $h(c)=o(M)$ contributes at most $\exp(o(M))$ to the product before normalization if we use the coordinate form everywhere. Indeed the product for $g$ is one, and that for $c$ is bounded by its exponential height. We call such coordinates base coordinates below. We also allow coordinates of height $o(M)$ alone. We enlarge $S$ once to clear all fixed denominators. All actual basis coordinates will be integral outside $S$.
+
+\para{Recurrence input} After a fixed stride and finite exceptions write each contributing row as
+\[
+    u_i(n)=E_i(n)+P_i(n),\qquad E_i(n)=\sum_\lambda Q_{i,\lambda}(n)\lambda^n
+                           \in\Q,\qquad P_i\in\Q[X].
+\]
+The bases are nonzero algebraic integers of infinite order, pairwise distinct modulo torsion on each row. Here we treat exponential rows only. By [G, Sections 2--4], $\log|u_i(n)|\asymp n$ eventually. For a bounded signed list of such $E_i(n)$ with nonzero total $S_0$, discard zero subsums of the individual exponential terms. If $L$ is the largest surviving time, the rational-remainder lemma of [G] gives
+\[
+                         \log |S_0|\asymp L                     \tag{1}
+\]
+as $L\to\infty$. The surviving terms are base coordinates on scale $M=L$, since polynomial factors have height $O(\log(2+L))$. We use only this qualitative estimate.
+\newpage
+\sect{4. A rotation cannot track an exponential sum too closely}
+\para{Lemma 1} Let $S_0$ be a nonzero rational sum as in (1), with $L\to\infty$. Let $a$ be a rational number of height $o(L)$, integral outside a fixed set of places. For fixed real $\theta,\beta\in\CP$ with $\theta$ transcendental, and any fixed $\delta>0$, there is no infinite sequence satisfying
+\[
+                  |\theta(S_0+a)+\beta-p|\le e^{-\delta L},
+                             \qquad p\in\Z.                     \tag{2}
+\]
+Coefficients, bases and number of terms are fixed or taken from finite lists. The statement also holds with the right side multiplied by a fixed constant.
+
+\para{Proof} Work over a normal number field containing the input data of the exponential terms. With scale $L$ take a basis as in Section 3, first for $1,a$ and the surviving terms, then adding $p$ if necessary. If $a$ is zero omit it. The height is $O(L)$ since (2) bounds $p$. At every infinite place the same rational total $S_0+a$ is obtained by conjugating the algebraic coordinates and all coefficients of their expression. Use the same real $\theta,\beta$ at each place.
+
+If $p$ is independent of the preceding coordinates, replace its form at every infinite place by the left-hand linear form in (2), keeping all other forms. This gives independent forms since the coefficient of $p$ is $-1$. Its finite-place factors cost at most one. All other coordinates cost $\exp(o(L))$ in total, so Section 2 contradicts the choice of basis.
+
+If $p$ is dependent, express both $S_0+a$ and $p$ in the basis. At a chosen infinite place some coordinate other than 1 with nonzero coefficient in $S_0+a$ has size at least $\exp(cL)$ on a subsequence by (1). Its coefficient in the error form is nonzero, since it is $\theta$ times a nonzero algebraic number minus an algebraic number. Replace that coordinate form at this place alone, keeping all other coordinate forms. Again there is a product gain. This proves the lemma.
+
+\para{Key feature} The earlier value can have many large prime divisors. Only the individual terms of its exponential expansion have to be units times small factors. Retaining those terms separately makes the product estimate work.
+\newpage
+\sect{5. One rotation, arbitrary relative sizes}
+\para{Theorem A} Suppose the polynomial readings are affine, $P_i(n)=a_i n+b_i$. Suppose there is one algebraic circle point $\xi=e^{2\pi i\theta}$ of infinite order such that on all sufficiently late positive observations of rows with $a_i\ne0$,
+\[
+                 \min_{\eta\in F_i}|\xi^n-\eta|\ll n^{-\delta}  \tag{3}
+\]
+for fixed $\delta>0$ and finite sets of algebraic circle points $F_i$. Constant-reading rows need no phase hypothesis. For each fixed $k$ there are constants $H,c,\sigma>0$ such that on nonempty signed lists of at most $k$ sufficiently large observations, with $m$ the smallest, the output satisfies
+\[
+                   |z|\le H\qquad\text{or}\qquad
+                   |z|\ge c(\log m)^\sigma .                    \tag{4}
+\]
+In fact if the signed exponential subtotal $S_0$ is nonzero, its presence forces $|z|\ge\exp(c' L)$ for sufficiently large largest surviving time $L$, with $c'>0$ depending on the fixed data.
+
+\para{Proof of the stronger assertion} Otherwise pass to a sequence with $L\to\infty$ and $\log(2+|z|)=o(L)$. Keep rows, signs and targets fixed. With a fixed common denominator $D$, write
+\[
+              Dz=DS_0+b+\sum_j A_j n_j
+\]
+with integral $A_j,b$. Keep only nonzero $A_j$. Split the $n_j$ by passing to limits of $\log n_j/L$ in $[0,\infty]$. Slow terms have limit zero. Fast terms have positive or infinite limit. The sum of the slow terms and constants, less $Dz$, is an integer $a$ of height $o(L)$. There must be a fast term by (1).
+
+At a fast time we have $n_j\theta=p_j+\beta_j+O(e^{-\epsilon L})$ with $p_j\in\Z$, a fixed $\beta_j\in\CP$ from (3), and a common $\epsilon>0$. Multiply by $A_j$ and sum over fast terms. Since their integer sum with these weights is $-DS_0-a$, the result is (2) for $DS_0$ up to a change of signs and target. This contradicts Lemma 1. In particular very large indices cancelling one another do not create an exception to the argument.
+\newpage
+\sect{6. The zero subtotal and the logical consequence}
+When $S_0=0$ we have, for a target $\eta$ in a fixed finite set of algebraic circle points,
+\[
+                   |\xi^{Dz}-\eta|\ll(\log m)^{-\delta}.
+\]
+Indeed the smallest time is comparable to $\log m$ and (3) multiplies with fixed integer exponents, including the constant adjustment. For each target exact equality determines at most one $z$ because $\xi$ has infinite order. For all other $z$, Baker--W\"ustholz [BW] gives a lower bound $c_1(1+|z|)^{-C_1}$. This proves (4) in the zero case. In the nonzero case $L$ is at least the smallest time, so Section 5 suffices. This proves Theorem A.
+
+\para{Consequences of (4)} For a computable infinite $U$ satisfying (4) at each fixed $k$, each $D_k$ is finite and the predicate
+\[
+                  X_k(t,z)=[z\in S_k(t)]
+\]
+is computable for each fixed $k$. Hard-code the finite bounds and smaller rational positive constants as needed. For $|z|>H$ a computable bound on the smallest observation follows by inverting (4), increasing it to include the finite initial range. Enumerate that observation and its sign and recurse at cost $k-1$ with the same tail cutoff. For each of the finitely many remaining targets the truth as a function of $t$ is an initial segment, possibly empty or all of $\N$. This costs finite data. Cost zero is immediate.
+
+Membership in an integer recurrence range of the form here is computable for a fixed input by the row growth in Section 3, with fixed initial exceptions. By [W, Theorem B], finite persistence and separate computability of the $X_k$ give ordinary decision programs for every fixed additive query with free inputs. The search for programs satisfying the semantic rules through all subformulas is a second-jump search [W, Section 2]. Thus
+\[
+                                 T_U\le_T0'' .
+\]
+\para{A refinement} The reduction of [B, Sections 5--7] to one computable list of infinitude tests also works. For a locally finite sign-change relation the prefix subtotal obeys $|s_i|\le |b|+(k-i)x_{i+1}$. Above the exceptional range (4) gives $x_i\le g_d(x_{i+1})$ for some $g_d(t)=2^{d(1+t)^d}$. In the exceptional range $x_i$ is bounded, since otherwise arbitrarily late prefixes with the same subtotal could be attached to a fixed suffix, contradicting local finiteness. Replace the polynomial trial bounds there by $g_d$ iterated $d$ times. They cover every finite composition and are uniformly computable. Larger guards still ensure locality and the least passing trial stabilizes exactly for local lists. The completed-prefix argument is unchanged. This gives a $\Pi^0_2$ representative for the degree, leaving intermediate degrees possible.
+\newpage
+\sect{7. The unrestricted four-term example}
+Let $w=(3+4i)/5=e^{2\pi i\theta}$ and integral $r\ge1$. With $B=4$ and $C=8\cdot128^r+1$ use the interleaved rows
+\[
+   G_n=(B5^r)^n\big(C-2n(1-\operatorname{Re}w^n)^r\big),
+                       \qquad G_n+n .
+\]
+Write $U_r$ for the nonnegative range. The integer $G_n/B^n$ is odd, so both rows have the same sign. The point $w$ has infinite order, for its trace $6/5$ is not integral. A positive hit has $|w^n-1|\ll n^{-1/(2r)}$. These are exponential rows with affine readings and a single target 1.
+
+\para{Corollary} For every $r,k$ we have $D_k(U_r)=\{0\}$. Every fixed query is computable and $T_{U_r}\le_T0''$.
+
+Indeed a fixed output on arbitrarily late tails must have zero exponential subtotal by Section 5. The remaining signed sum of indices gives $w^z=1$ by taking the limit. Hence $z=0$. All conclusions hold with no comparison between the largest and smallest observations.
+
+\para{Why this disproves the unrestricted implication} For consecutive convergent denominators $q<Q$ of $\theta$, the grid of step $p/Q$ from the convergent gives an $n$ in $[Q^{2r},Q^{2r}+Q)$ with $\dist{n\theta}<3/(2Q)$. Then $\dist{(n+q)\theta}<5/(2Q)$, so both times are hits with brackets bounded below by a positive constant [M, Section 15]. The signed output
+\[
+            (G_{n+q}+n+q)-G_{n+q}-(G_n+n)+G_n=q
+\]
+is unbounded and $o(\log m)$, since $\log m\asymp Q^{2r}$. Nevertheless no fixed cost gives a nonzero persistent output. A progression on successively later tails would give its nonzero step persistently at twice the cost by subtraction. Even without any tail condition, [S, Theorem 1] excludes positive upper density of any fixed-cost sumset. This is a counterexample to extending the progression implication for two terms to all lengths. It is not a counterexample to the proposed degree classification.
+\newpage
+\sect{8. The earlier linear offsets question}
+Section 12 of [C] asked about offsets $(0,t,2t)$ in the range of
+\[
+ \begin{split}
+ E(t)&=(5H)^t\big(1-2t(1-\operatorname{Re}w^t)\big),\quad H=2^{20},\\
+ u_{3t+j}&=3\big(E(t)+t^D+jt\big)+j,\qquad 0\le j\le2 .
+ \end{split}
+\]
+The following holds for $D=3,4$ and in fact any fixed positive integer $D$. The common term $t^D$ requires an extra step.
+
+\para{Corollary} The range satisfies (4) at every fixed cost, and $D_k\subseteq[-2k,2k]$. Thus the upper bound of Section 6 applies.
+
+\para{Proof} The integer $E(t)/H^t$ is odd. On a tail the three signs agree and at positive hits $|w^t-1|\ll t^{-1/2}$. Two distinct hits $t,s$ comparable in size satisfy $|t-s|\gg t^\gamma$ for some $\gamma>0$, by applying [BW] to $w^{t-s}-1$. Group equal times, with net signed multiplicity $c_t$ at each time. The common contribution is $3\sum c_t(E(t)+t^D)$.
+
+Suppose some $c_t$ is nonzero and let $L$ be the largest such time. In the expansion of $3\sum c_t E(t)$ no term at $L$ belongs to a minimal zero part on sufficiently late lists. Indeed the height estimate of [G, Lemma 1] would make the other times $L+O(\log L)$ since all bases have modulus $5H$. The hit gap excludes distinct times there. At a single time distinct bases have nontorsion quotient. Thus (1) holds with this $L$. The extra $3\sum c_t t^D$ has height $O(\log L)$ and can be absorbed in $a$ in Section 5. This again forces an exponentially large output in $L$.
+
+Otherwise the common part vanishes. We have $z=3\sum\eps_i j_i t_i+b$ with $b=\sum\eps_i j_i$. Now $|w^{z-b}-1|\ll(\log m)^{-1/2}$, so (4) follows as before and a persistent $z$ must equal some $b$. This is a bound on persistent values. It does not assert that every integer in the interval occurs.
+\newpage
+\sect{9. Polynomial readings at critical rotation windows}
+There is a second way to obtain (4). It allows unrelated rotations on different rows and arbitrary rational polynomial readings. It asks for stronger shrinking on each row individually.
+
+\para{Theorem B} Use the input of Section 3. Suppose every sufficiently late positive observation of a row with nonconstant $P_i$ satisfies one of finitely many conditions of the following kind. For some fixed $r\ge1$ there are real $\theta_j,\beta_j\in\CP$ and fixed $\delta_j>0$ with
+\[
+  \dist{n\theta_j-\beta_j}\ll n^{-\delta_j}\quad(1\le j\le r),
+  \qquad \sum_j\delta_j\ge1 .                                  \tag{5}
+\]
+The angles $\theta_1,\ldots,\theta_r$ in that condition must be algebraically independent over $\overline{\Q}$. No independence between different observations is required. Then (4) and the computability conclusions of Section 6 hold.
+
+For $r=1$ the hypothesis includes $O(1/n)$ returns to an algebraic target under a single algebraic nontorsion rotation. This uses only Gelfond--Schneider for transcendence of the angle. For several multiplicatively independent algebraic circle points, the additional logarithmic independence assertion in [CP, family 382] implies algebraic independence of their normalized angles. Indeed their logarithms together with $2\pi i$ are rationally independent, so dividing the former by the latter leaves algebraically independent quotients. The theorem may instead be read with algebraic independence as an explicit assumption.
+
+\para{Idea} A time $n$ and its nearest integers $p_j$ give $r+1$ coordinates. At infinity use the forms $n$ and $n\theta_j-p_j-\beta_j$. Their product costs at most a constant by (5). To handle powers of $n$, use all monomials of a given degree in the coordinates and expand the same forms. Their total cost is still bounded. The difficulty is that exact dependencies can remove some coordinates. Sections 10--12 show that a partial loss forces a strict gain, while a total loss cannot transfer an unbounded quantity to the other scales.
+\newpage
+\sect{10. A linear algebra lemma for the exceptional subspaces}
+Let $V$ be the space of degree-$d$ homogeneous polynomials in $r+1$ variables, $d\ge1$, with the monomial basis. Let $\pi$ be any quotient of rank $s$ defined over the algebraic numbers. Give the forms
+\[
+            X_0,\quad Y_j=X_j-\theta_jX_0\quad(1\le j\le r)
+\]
+weights $1,-\delta_1,\ldots,-\delta_r$ with $\delta_j>0$ and $\sum\delta_j=1$. Monomial weights are additive over factors. Suppose the $\theta_j$ are algebraically independent.
+
+\para{Lemma 2} When $0<s<\dim V$, some $s$ monomials in $X_0,Y_1,\ldots,Y_r$ project to a basis with strictly negative total weight. For $s=\dim V$ the full monomial basis has total weight zero.
+
+\para{Proof} Replace the $\theta_j$ by indeterminates $T_j$ and work over the rational function field in them. Every minor has the same zero or nonzero status after specialization by algebraic independence. Order the monomials by increasing weight with a fixed lexicographic tiebreaker on their exponents. Greedily select a monomial if its projection is independent of preceding columns.
+
+If a skipped monomial $M$ contains $Y_j$, then $MX_0/Y_j$ is skipped too. Indeed express its projected precursor $\pi(M)$ as a rational function combination of earlier projections and differentiate with respect to $T_j$. On the left this gives a nonzero constant times $\pi(MX_0/Y_j)$. Differentiating a coefficient leaves an earlier column. Differentiating an earlier monomial either gives zero or makes the same exponent transfer $Y_j\mapsto X_0$, preserving the strict order between the transferred monomials. This proves the assertion.
+
+Consequently, whenever a selected monomial contains $X_0$, replacing one copy by any $Y_j$ gives another selected monomial. Let $A_0,A_1,\ldots,A_r$ be the sums of the exponents across the selected set. For fixed $j$ and fixed other exponents, the selected terms form an initial segment in increasing exponent of $X_0$ among the powers of $X_0,Y_j$ of their prescribed combined degree. Thus $A_j\ge A_0$, strictly if any such segment is nonempty and proper. If equality held for every $j$, the set would be closed under all transfers in both directions. These connect all degree-$d$ monomials. Thus some inequality is strict for a nonempty proper set, giving $A_0-\sum\delta_j A_j<0$. The full set gives equality by symmetry.
+\newpage
+\sect{11. Isolating the largest polynomial readings}
+We prove Theorem B by contradiction. Failure of (4) supplies signed lists of fixed length on a subsequence with $|z|\to\infty$ and
+\[
+                        \log |z|=o(\log\log m).
+\]
+Choose fixed rows, signs and conditions (5). Weaken the exponents if necessary so that they are positive with sum exactly one. Absorb the signs into the polynomials. Write
+\[
+                        z=S_0+c+\sum_i P_i(n_i),                \tag{6}
+\]
+where $c$ is fixed rational and the sum contains only nonconstant readings. For nonzero $S_0$, reduce its terms as in (1). All their times are at least the smallest original time, comparable to $\log m$.
+
+We may remove groups of polynomial readings whose total is constant on an infinite subsequence and absorb them into $c$. The exponential terms are left untouched. If no reading remains, (1) or the constant output contradicts the choice of $z$. Otherwise put $M=\max_i\log n_i$ among the remaining readings. Then $\log |z|=o(M)$. If $S_0\ne0$, (6) and (1) give $L=O(M)$. Pass to limits $\alpha_i=\lim(\log n_i)/M$. Call indices with $\alpha_i>0$ fast. There is at least one.
+
+\para{The base coordinates} Start with $1,z$, the slow polynomial values, and the surviving individual exponential terms together with all conjugates in a fixed normal field $K$. Include all these terms even if there are dependencies. Every nonzero coordinate is a base coordinate in the sense of Section 3 on scale $M$. The span of these sequences is stable under coefficientwise Galois action.
+
+\para{The fast coordinates} For each fast time choose integers $p_{ij}$ and errors
+\[
+ e_{ij}=p_{ij}-\theta_{ij}n_i+\beta_{ij},\qquad
+                   |e_{ij}|\ll n_i^{-\delta_{ij}} .
+\]
+Add to the list the ordinary integer monomials in $n_i,p_{i1},\ldots,p_{ir_i}$ separately for each $i$, through degree $\deg P_i$. Their heights are $O(M)$. Apply the subsequence and basis convention of Section 3 to the entire list, prioritizing the base coordinates. Process the other blocks by increasing degree, in any fixed order for equal degrees.
+\newpage
+\sect{12. A block is independent or entirely redundant}
+For fast time $i$ and degree $d$, consider the block of all its degree-$d$ monomials modulo the span of earlier coordinates. This is a fixed quotient of a homogeneous polynomial space over $K$. If its rank is positive but smaller than its size, Lemma 2 supplies projected basis monomials in $n_i,p_{ij}-\theta_{ij}n_i$ of strictly negative total weight. Replacing the latter linear factors by $e_{ij}$ adds only earlier degrees. These expressions are linear forms on the full vector of ordinary monomial coordinates.
+
+Choose the actual vector basis from the original coordinates, including an independent subset from each block. At every infinite place use coordinate forms on the base, and the selected error monomials as forms on each block. To express them, apply the embedding to all algebraic coordinates of the dependence equations and keep the same complex periods at each place. The ordinary integer monomials are unchanged. The projected rank and the chosen nonzero minors persist under embedding since their coefficient polynomials are algebraic and the angles algebraically independent. Equivalently, one can select forms separately at the finitely many places. Independence follows from the block triangular matrix.
+
+For a full block use every error monomial, with total weight zero. A zero block requires no forms. At finite places keep the original coordinates. The ordinary monomials are integral. The total archimedean cost of a block of weight $w_i$ at a place before its local weighting is at most a fixed constant times $n_i^{w_i}$. Any partial block therefore gives a strict exponential gain on scale $M$ since $\alpha_i>0$. All other costs are bounded or $\exp(o(M))$. This contradicts Section 2. Hence every block is full or redundant.
+
+\para{What remains} Keep all ordinary monomials in full blocks as basis entries. Each redundant block is a fixed linear combination of base coordinates and full blocks. We must exclude the possibility that a redundant block transmits a large or slowly varying rational quantity to the base, for example $z$ itself. This is necessary even when there are no distinct angles in the list. The corresponding terms need not be statistically independent.
+\newpage
+\sect{13. A redundant block transmits only a constant}
+Project to the span of the base along the full ordinary blocks. This projection commutes with the Galois action since the base span is stable and all other basis entries are rational. Each projected ordinary monomial is therefore a rational sequence. Its coefficients on the full blocks are rational by uniqueness. Its denominators are bounded, since the original monomials and all full-block monomials are integers.
+
+We show by induction on degree that every such projection is a constant. For full blocks it vanishes. For a redundant block of degree $d$ fix one infinite embedding and consider
+\[
+                 \prod_{j=1}^{r_i} e_{ij}^{b_j},\qquad
+                    b_j\in\N,\quad \sum_j b_j=d .               \tag{6a}
+\]
+These forms have strictly negative weight. Express them in the existing system of forms of Section 12. By induction the change from ordinary full-block coordinates to the corresponding error monomials and its inverse affects base coordinates only through constants. Indeed the leading block change is invertible, and the corrections use lower degrees only. The coefficient on any base coordinate other than 1 in (6a) is thus the coefficient obtained by projecting its homogeneous degree-$d$ part in the original coordinates.
+
+For any such base coordinate on which some degree-$d$ monomial projects nontrivially, some (6a) has a nonzero coefficient there. To see this symbolically expand $\prod_j(p_{ij}-T_j n_i)^{b_j}$. A monomial $n_i^a\prod p_{ij}^{c_j}$ occurs by choosing $b_j\ge c_j$ with $\sum(b_j-c_j)=a$. In that expansion its power $T^{b-c}$ is unique and has nonzero multiplier. Algebraic independence preserves nonvanishing.
+
+If any projection is nonconstant, subtract its coefficient on 1. The remainder is nonzero on a tail by the basis convention. Its magnitude is bounded below since the projection is rational with bounded denominators and the subtracted coefficient is fixed algebraic. At the chosen place some nonconstant base coordinate in its support is therefore bounded away from zero on a subsequence. Replace its form by a corresponding (6a) at that place. Independence is preserved by the nonzero coefficient. The gain is exponential and the other costs are unchanged. This is impossible by Section 2 and proves the induction.
+\newpage
+\sect{14. Finishing the polynomial case}
+The sum of the fast readings in (6) belongs to the base span since all terms on the other side do. Its projection to that span is a constant by Section 13, so the sum itself is constant. Remove these readings and pass to the remaining ones as in Section 11. At least one reading disappears at each step. After at most the original number of observations we reach the contradiction following (6). This proves Theorem B.
+
+\para{What was required of the rotations} The argument uses a separate quotient for each index and degree. It only uses algebraic independence of the angles within a single condition (5). The actual values of a time and its approximants can be linearly related to those of other times, or to earlier exponential values. This is the reason for the block argument.
+
+\para{What this gives on a torus} Suppose a contributing exponential row with a varying polynomial reading has positive times only near finitely many algebraic targets in a torus of dimension $r$. In independent angular coordinates, suppose its normalized leading function $F$ is nonpositive and near each zero satisfies
+\[
+                   -F(x)\ge c\sum_{j=1}^r |x_j-\eta_j|^{a_j}
+\]
+in circle coordinates with $a_j>0$. If the normalized remainder is $O(n^{-b})$, positivity forces $|x_j-\eta_j|\ll n^{-b/a_j}$. Thus $\sum_j b/a_j\ge1$ suffices for Theorem B, subject to the stated independence. For example, two independent rotations with a nondegenerate quadratic maximum zero and a remainder $O(1/n)$ give exponents $1/2,1/2$.
+
+\para{The gap in this approach} With a single rotating phase and window $n^{-1/2}$ the total weight of the two degree-one forms is positive. Section 12 cannot force a contradiction there. Theorem A instead combines all the linear readings before applying the Subspace Theorem. This does not handle arbitrary nonlinear readings in wide windows. Positive-dimensional zero sets may also fail to give the required finite targets. These limitations matter for attempting a general classification.
+\newpage
+\sect{15. One wider rotation can coexist with critical ones}
+\para{Theorem C} In Theorem B we may also allow observations with affine readings satisfying (3) for one common $\theta$, with any positive exponent. They may occur in the same list as the polynomial readings subject to (5). The alternatives for a given observation may be a finite union. The conclusion (4) still holds at every fixed cost.
+
+\para{Proof} In (6) choose a type for each observation on a subsequence and separate fast and slow times among all remaining nonconstant readings as before. Let $F$ be the sum of all the fast polynomial readings, including affine ones. It lies in the base span by (6). Process only the fast critical readings by the polynomial block argument. Write their sum as $V$. Its base projection is constant by Section 13. When there is no fast wider reading, $F=V$ and the earlier proof works unchanged.
+
+Otherwise the fast wider readings, all affine, satisfy
+\[
+           |\theta D(F-V)+\beta-p|\ll\exp(-cM),\qquad p\in\Z
+\]
+for a fixed denominator $D$, a fixed $\beta\in\CP$ and $c>0$, by summing their return equations. Include $p$ last in choosing the subsequence of Section 3. It has logarithmic height $O(M)$. If independent, replace its form by this error at all infinite places after choosing the block forms. Every other block costs at most $\exp(o(M))$, giving a contradiction, including when some critical blocks are partial. Hence $p$ is dependent, so Sections 12--13 apply to the critical blocks without an extra basis entry.
+
+In the resulting basis of forms the coefficients of the error on base coordinates other than 1 are $\theta D$ times the coefficients of $F$, less those of the base projection of $p$. This follows from the constant projection of $V$ and the triangular change in Section 13. All the indicated coefficients of $F$ and of the projection of $p$ are algebraic. If $F$ is nonconstant, its rational values of bounded denominator force a base coordinate in its nonconstant support to stay bounded away from zero at a chosen place on a subsequence. Its coefficient in the error cannot vanish by transcendence. Replace that form and obtain the forbidden gain.
+
+Thus $F$ is constant. Removing all fast readings completes the same finite induction as in Section 14. This argument needs no independence between the wider angle and the critical ones.
+\newpage
+\sect{16. Wide windows without a common angle}
+Call $P(n)$ available on a set of times if each sufficiently large such time gives that reading as a signed sum of bounded length from $U$, with the smallest observation tending to infinity with $n$. This is an existence property. A pair of rows differing by $P(n)$ at simultaneous hits suffices.
+
+Use finitely many windows indexed by $j$, each of the form
+\[
+  \dist{n\theta_{ji}-\beta_{ji}}<c_j n^{-\delta_{ji}}\quad(1\le i\le r_j),
+   \qquad \delta_{ji}>0,\quad\sum_i\delta_{ji}<1,\quad c_j>0.    \tag{7}
+\]
+The angles within each window are normalized arguments of algebraic points and rationally independent with 1. Put $V_j=\Span_{\Q}([\theta_{ji}])\subset\mathbb R/\Q$. For Theorem D the targets may be arbitrary.
+
+\para{Theorem D} Suppose an affine reading $a_j n+b_j$ with nonzero integral slope is available on every sufficiently late hit of each window. If $\bigcap_j V_j=0$, then $d\Z\subseteq D_K$ for some fixed $K$, with $d=\operatorname{lcm}_j|a_j|$.
+
+\para{Dual estimate} Choose slightly larger exponents $\delta'_{ji}$, still summing to less than one in each window. For any one such vector of exponents $\nu_i>0$ with $\sum\nu_i<1$, there are no nonzero integer vectors $q$ at arbitrarily large $N$ satisfying
+\[
+     |q_i|\ll N^{\nu_i},\qquad \dist{\sum q_i\theta_{ji}}\ll N^{-1}. \tag{8}
+\]
+Indeed append the nearest integer and take an independent subsequence basis of coordinates as in Section 3, using the integer form of [CP] without adjoining 1. The error form is nonzero on this rational span by rational independence. Replace a basis coordinate with nonzero coefficient by the error. To keep the other costs below $N$, take a basis from the $q_i$ first. If the appended integer is independent replace it, and otherwise only $q_i$ remain. The product gain contradicts [CP]. Dimension one gives the assertion directly on a rational line.
+
+By lattice transference, (8) implies that uniformly in the target one can find an integer in $[2N,3N]$ with all target errors $o(N^{-\delta'_{ji}})$. Details follow on the next page.
+\newpage
+\sect{17. A lattice joining the scales}
+Use the lattice with coordinates $x/N$ and $N^{\nu_i}(\theta_{ji}x-p_i)$ for integral $x,p_i$. Bounded nonzero dual vectors would violate (8), as seen by pairing with $x$ and $p_i$. A dual vector with all $q_i=0$ has first coordinate a multiple of $N$. The covering radius therefore tends to zero by the Euclidean transference inequality [Tr]. Approximate a vector with first coordinate $5/2$ and the desired scaled targets. Hence each $|h|\le N$ with $\dist{h\theta_{ji}}\le N^{-\delta'_{ji}}$ gives two hits separated by $h$ inside $[N,4N]$. Subtract readings and repeat with a fixed multiplicity to obtain $dh$.
+
+Cycle through all $J$ windows repeatedly, writing $j(a)$ for the window at step $a$. Set $N_a=T^{\rho^{a-1}}$ for a fixed $\rho>1$ so close to one that $\rho^J\sum_i\delta'_{ji}<1$ for every $j$. For a fixed length $s$ consider the full lattice with endpoints $x_0=x_s=0$ and coordinates
+\[
+   \frac{x_a}{N_a}\quad(1\le a<s),\qquad
+   N_a^{\delta'_{ji}}\big(\theta_{ji}(x_a-x_{a-1})-p_{ai}\big)
+                 \quad(1\le a\le s,\ j=j(a))
+\]
+for integer internal $x_a$ and integer $p_{ai}$. A bounded dual vector gives integer vectors $q_a$ with
+\[
+  |q_{ai}|\ll N_a^{\delta'_{ji}},\qquad
+   \dist{q_a\cdot\theta_{j(a)}-q_{a+1}\cdot\theta_{j(a+1)}}\ll N_a^{-1}.
+\]
+Indeed pairing with $p_{ai}$ gives the scaled dual coordinates, and pairing with $x_a$ gives the differences. Summing $J$ adjacent errors and applying (8) with $\nu_i=\rho^J\delta'_{ji}$ gives $q_a=q_{a+J}$ for large $T$.
+
+All $q$ now have size $O(T^{\rho^{J}})$ from the first cycle. By [BW] any nonzero adjacent difference modulo one is bounded below by $cT^{-C}$ for some fixed $C$ independent of $s$. Take $s$ large enough that the final complete cycle of adjacent comparisons has $\rho^{a-1}>C$ throughout. All these differences must vanish modulo one.
+\newpage
+\sect{18. A classification of persistence from window data}
+The common value in $\mathbb R/\Q$ belongs to every $V_j$. By zero intersection it vanishes. Independence within each window forces all $q_a=0$, so bounded dual vectors are zero for large $T$. Transference again gives covering radius tending to zero. Changing the endpoint to any fixed integer $x_s=h$ translates the lattice. A point of norm below $1/3$ gives $|x_a-x_{a-1}|\le N_a$ for large $T$, including the last step, and all required angle bounds. Add the available outputs for these successive differences to obtain $dh$ at fixed cost on every tail. This proves Theorem D.
+
+\para{A family with an exhaustive test} Use the stride rows of Section 3. Suppose all late positive observations with nonconstant polynomial part lie in finitely many listed windows of the following kinds.
+\begin{itemize}
+\item Critical or narrower conditions satisfy (5).
+\item Wide conditions satisfy (7), with each target an argument of an algebraic circle point. Each has an inner window of the same kind at which a nonconstant integral polynomial reading of the same degree as the row's polynomial part is available. The inner and outer constants may differ. Use the same angle coordinates.
+\end{itemize}
+Assume the angle independence of Theorem B within each window, as supplied by the logarithmic independence input for algebraic rotations. We get a dichotomy.
+\begin{enumerate}
+\item A nonlinear wide reading forces a persistent subgroup by Section 19. For only affine wide readings, a nonempty collection with zero intersection of the $V_j$ gives a persistent subgroup by Theorem D.
+\item With no wide windows, Theorem B applies. Otherwise suppose all wide readings are affine and the intersection contains a nonzero class. Clear all denominators, including rational shifts, to obtain an irrational common angle which is an integer linear combination of each window's angles modulo 1. Every such hit then meets (3), with algebraic targets and a common positive exponent. Theorem C gives finite persistence and $T_U\le_T0''$.
+\end{enumerate}
+This test uses supplied window and availability data. It does not extract them for arbitrary rows. The intersection calculation itself is rational linear algebra on multiplicative relations modulo torsion.
+\newpage
+\sect{19. A nonlinear polynomial in a wide window}
+\para{Theorem E} Suppose a polynomial $P\in\Z[X]$ of degree $d\ge2$ is available on an entire window (7), with the angle independence of Theorem B. Then $d!\operatorname{lc}(P)\Z\subseteq D_K$ for some $K$. If the graph of $P$ restricted to a set containing that window is definable in the additive expansion, ordinary multiplication is definable. For this last conclusion the graph itself suffices. We adapt the product construction of [S, Sections 7--11].
+
+Drop the window index. Give the lattice
+\[
+           \Lambda=\{(x,\theta_1 x-p_1,\dots,\theta_r x-p_r):
+                                    x,p_i\in\Z\}
+\]
+the norm obtained by dividing the first coordinate by $N$ and multiplying the others by $N^{\delta_i}$, then taking the maximum. Set $a=(1-\sum_i\delta_i)/(r+1)>0$. Its normalized covolume is $N^{-(r+1)a}$.
+
+\para{A short basis} The first minimum is $\ge N^{-a-\eps}$ for each $\eps>0$ and all sufficiently large $N$. Otherwise the product of $|x|$ and the $r$ errors is $\le N^{-(r+1)\eps}$, with coordinates of polynomial size in $N$. The integer form of [CP] gives a fixed nontrivial rational linear relation on a subsequence. Here $|x|\to\infty$ by irrationality and $p_i/x\to\theta_i$, contradicting independence with 1. Minkowski's second theorem then bounds the last minimum by $N^{-a+o(1)}$. The standard fixed-dimensional lattice basis bound supplies an integral basis whose column norms are at most $N^{-a+o(1)}$. Its normalized inverse has entries $O(N^{a+o(1)})$ by cofactors.
+
+View lattice vectors as linear forms in $X,Y_1,\ldots,Y_r$. Set $L=X+\sum_i\theta_i Y_i$. The degree-$d$ product lattice has basis $L^{d-|\alpha|}Y^\alpha$, $|\alpha|\le d$, with irrelevant signs absorbed. Products of any other integral basis give the same lattice by unimodular substitution. Normalize each polynomial coefficient by the product of the corresponding coordinate scalings.
+\newpage
+\sect{20. A lattice point with first coefficient one}
+We need a product lattice point whose coefficient of $X^d$ is 1, all coefficients of $Y$-degree at least two are arbitrarily small, and the remaining coefficients have polynomial size. More precisely, for any fixed $A>0$ and large $T$, we can arrange errors $O(T^{-A})$ and size $O(T^C)$ for some fixed $C$.
+
+\para{Proof} Write $Z=\sum_i\theta_iY_i$. Seek a point in the lattice of the form
+\[
+             L^d+\sum_i b_i L^{d-1}Y_i+
+                         \sum_{2\le|\alpha|\le d}c_\alpha L^{d-|\alpha|}Y^\alpha .
+\]
+For real $c_\alpha$ the higher coefficients vanish by taking the polynomial
+$X^d+X^{d-1}\sum_i (b_i+d\theta_i)Y_i$. Expand it with $X=L-Z$ to read off the necessary $c_\alpha$. Their dependence on $b_i$ has matrix $M$ with entry at row $\alpha$, column $i$, a nonzero rational multiple of $\theta^{\alpha-e_i}$ if $\alpha_i>0$, and zero otherwise.
+
+For a nonzero integer row vector $h$ at least one entry of $hM$ is a nonconstant polynomial in the angles with a nonzero coefficient. In a fixed column the monomials with nonzero entries are distinct. By algebraic independence and [CP],
+\[
+           \max_i\dist{(hM)_i}\gg (1+\|h\|)^{-B}
+\]
+for a fixed $B$. Indeed any fixed rationally independent list of real periods admits an inverse-power lower bound for integer linear combinations. If this failed, take coefficient vectors with error smaller than every inverse power and restrict to their smallest recurring rational subspace. Express the vectors in independent coordinate entries. The linear form remains nonzero on this subspace. Use it in place of one coordinate, keeping the others, and apply [CP]. Dimension one is immediate. Apply this to the distinct monomials and 1, clearing fixed denominators.
+
+Transference on $(b/T^C,T^A(Mb-c))$ now gives the claimed inhomogeneous approximation for $C>AB+1$. A bounded dual vector would require $0<\|h\|\ll T^A$ and all distances $O(T^{-C})$, impossible. Rounding in the $L,Y$ basis with that accuracy gives the same order of error in $X,Y$ by a fixed linear change.
+\newpage
+\sect{21. Passing the point through finitely many scales}
+Set $\Delta=\max_i\delta_i<1$. Choose $A>d\Delta+1$ in Section 20. Split that point into the high-$Y$-degree part and the remaining part, as real vectors. The former has normalized norm $O(T^{-1})$ at $N=T$. The latter has polynomially small norm at $N=T^B$ for large fixed $B$, because the coefficient sizes allowed at $X^d$ and $X^{d-1}Y_i$ grow at least as $N^{d-1-\Delta}$.
+
+Use a finite sequence $N_j=T^{\rho^j}$ from the first scale to one at least as large as the last, with $\rho>1$ sufficiently close to one that $\rho\Delta<1$ and $(\rho-1)d\Delta<da/2$. Round the first real part in the product basis at the initial scale. The error is at most $N_j^{-da+o(1)}$ in the current norm by Section 19. Pass that error to the next scale and round again. The change amplifies it by at most $N_j^{(\rho-1)d\Delta}$, so at each step the input has norm bounded by a fixed negative power of the current scale. At the final step add the second real part to the error. This last vector already lies in the product lattice since the initial sum did. We have expressed the target as a sum of a fixed number of lattice points each polynomially small in its own normalized norm.
+
+\para{From points to products} At any scale $N$, a point of norm $O(N^{-\eta})$ for fixed $\eta>0$ has integral coordinates of size $O(N^{da-\eta+o(1)})$ in the product basis by the inverse bound. Decrease $\eta$ if needed so $0<\eta<da$. Expand each absolute coefficient in base $\lfloor N^{a-\eta/(2d)}\rfloor$. It fits in $d$ digits for large $N$. Each digit times its place value is a product of $d$ integers bounded by the base, using factors 1 as needed. Absorb them into the corresponding basis vectors, keeping the sign outside.
+
+Reading the $X^d$ coefficient gives
+\[
+                  1=\sum_\ell\pm f_{\ell1}\cdots f_{\ell d}.    \tag{9}
+\]
+There are boundedly many terms. At their own scale each factor has magnitude $o(N)$ and $\dist{\theta_i f}=o(N^{-\delta_i})$. Take absolute values and adjust signs.
+\newpage
+\sect{22. From a unit to multiplication}
+At each scale choose an integer translate $t$ in $[2N,3N]$ with target errors $o(N^{-\delta_i})$ by Section 16. The factors from that scale, any fixed multiples, and sums of at most $d$ such multiples stay in (7) when added to $t$, for large $T$. The $d$th mixed difference at those translates gives
+\[
+     \sum_{I\subseteq\{1,\ldots,d\}}(-1)^{d-|I|}
+                 P\Big(t+\sum_{j\in I} f_j\Big)
+                       =d!\operatorname{lc}(P)\prod_{j=1}^d f_j .
+\]
+In (9) multiply one factor per term by any fixed nonnegative integer $x$. Applying the identity and availability puts $d!\operatorname{lc}(P)x$ on every tail at a cost independent of $x$. This proves persistence.
+
+\para{If the graph is definable} The displayed difference gives a sound partial product test for $d$ factors by existentially choosing a translate and its graph values. For each adjacent pair of scales choose a positive integer of size $o(N)$ with angular errors $o((N^\rho)^{-\delta_i})$, where $N$ is the smaller scale. Such a step exists by simultaneous Dirichlet approximation, taking $\rho$ even closer to 1 if necessary so $\rho\sum\delta_i<1$. Indeed the pigeonhole principle with box side lengths $(N^\rho)^{-\delta_i}N^{-\epsilon}$ gives this for small $\epsilon>0$. These steps serve as common anchors for adjacent groups. Add a positive local anchor in each group by the same argument.
+
+Guess (9) and three copies of every factor and anchor. For the first copy force all ratios to agree by the equations
+\[
+            f_x h^{d-1}=h_x f h^{d-2}
+\]
+against a positive local anchor $h$, also comparing shared anchors on both sides. All products use only the partial test. Do the same for the other two copies. Replacing just the first factor of each term of (9) by its copy recovers the common ratio as the signed sum, which is equated to the input $x$, respectively $y,z$. Finally test $h_x h_y h^{d-2}=h_z h^{d-1}$. These are fixed first-order conditions since all lengths are bounded. They force $xy=z$. True products have witnesses by the construction with $T$ sufficiently large. This proves Theorem E.
+\newpage
+\sect{23. Two examples and a limit on the strategy}
+\para{Two affine readings} Combine Section 7 for $w=(3+4i)/5$ with the same construction for $w'=(5+12i)/13$, replacing 5 by 13 in the scale of the second construction. The parity proof still applies. The elementary cosine bounds give inner and outer windows of width proportional to $n^{-1/(2r)}$. Each pair of rows gives an affine reading $n$ by subtraction. The points are independent modulo torsion by valuations at Gaussian primes above 5 and 13. Theorem D gives
+\[
+  D_k(U_r)=D_k(U'_r)=\{0\}\text{ for every }k,\qquad
+                  D_K(U_r\cup U'_r)=\Z\text{ for some }K .
+\]
+Here the first two assertions use Theorem A. The union is again an integer recurrence range by interleaving. This switch occurs with only linear readings. Its effect on the exact degree still needs a separate analysis.
+
+\para{One nonlinear reading} In Section 7 replace $G_n+n$ by $G_n+n^d$ for any fixed $d\ge2$. The signs still agree on a tail since $4^n>n^d$ eventually. Theorem E gives $d!\Z\subseteq D_K$ for some $K$ immediately. If the pairing and index are readable so that the graph of $n^d$ on the hits is definable, the same theorem yields definable multiplication. Sections 31--32 give multiplication even for this untagged pair by recovering just the set of power values.
+
+\para{How to make graph recovery explicit in a tagged variant} Put $F_n=G_n$ and choose a power of two $H$ large enough that $A_n=H^n(F_n/4^n)$ dominates $2n^d$ in absolute value on a tail. For $b=0,n,n^d$ include both $A_n+b$ and $A_n+2b$, with separate constant residue tags on each role by multiplying all readings by a fixed larger modulus before adding tags. Use an anchor $A_n$ only once. The next page checks that the resulting range reads both $n$ and $n^d$ at exactly the desired large hits. This yields a genuine family at the degree of true arithmetic.
+\newpage
+\sect{24. A tagged example at full arithmetic}
+Take five roles $A_n,A_n+n,A_n+2n,A_n+n^d,A_n+2n^d$, multiplied by 5 with tags $0,\ldots,4$ respectively. All are integer recurrence rows, positive on the required hit times and negative off them for large $n$. After stripping the tags by linear equations, a proposed alignment asks for the first role $a$ and the appropriate two roles $b,c$ satisfying
+\[
+                              a+c=2b .
+\]
+For clarity, we justify why different times cannot falsely match on the tail.
+
+\para{Separation} Write $G_n/4^n=C5^{rn}-2n(5^n-\operatorname{Re}(3+4i)^n)^r$. This is an odd integer of absolute value at least one, bounded by $K^{n+1}$ for some fixed $K$. Two distinct hits at comparable times $n,m$ have $|n-m|\gg n^\gamma$ for some $\gamma>0$ by (3) and [BW]. For the particular leading function here the lower bound 1 alone does not ensure the sizes are ordered on nearby hits. Instead, suppose an alignment with maximum time $N$ occurs. The signed sum of the three exponential parts has size $O(1+N^d)$. Group identical times. Every proper nonempty subset of $1,1,-2$ has nonzero sum.
+
+If the times are not equal, the term at $N$ thus has nonzero net multiplicity. As in Section 8, no exponential term there can belong to a minimal vanishing part of the expansion, since the base moduli coincide and two different comparable hits are separated by a positive power. The rational remainder would have size at least $\exp(cN)$ by [G], a contradiction. This argument also treats a bounded early time among the three by the time matching of [G]. Different anchor times give distinct values since $F_n/4^n$ is odd.
+
+Use the same anchor in the two alignments and subtract to recover $(n,n^d)$. Delete the finitely many exceptional small values by fixed bounds. Theorem E defines multiplication. Conversely the range is arithmetically definable by iterating the recurrence, so the truth degree is exactly that of true arithmetic. This construction guarantees recovery through its tags. It does not derive recovery for all untagged inputs.
+\newpage
+\sect{25. A separate use of many-term abc}
+The following effective form of the independent-conjugate argument uses [ABC] instead of [CP]. Suppose $b\in\overline{\Q}^{\times}$ has $r$ multiplicatively independent conjugates. For fixed polynomials $P_i$ over a number field consider
+\[
+             \sum_{i=1}^{s} P_i(x,h)b^{h_i}=0,\qquad
+     h\in\Z^s,\quad h_1=0,\quad x\in\Q^d,\quad d<r,             \tag{10}
+\]
+with $s\ge2$ and no proper nonempty vanishing subsum. Then $\max |h_i|$ has a computable bound independent of the heights of the $x_j$.
+
+\para{Elimination} Write $b_1,\ldots,b_r$ for the independent conjugates, absorbing the necessary automorphisms in the coefficient polynomials. Since $x,h$ are rational the conjugated equations share one $x$. Eliminate $x$ over an algebraically closed field from these equations and all their proper-subsum inequations, replacing $b_j^{h_i}$ by variables $Y_{ji}$. This only enlarges the admissible set. Use effective quantifier elimination to obtain finitely many conjunctions of polynomial equalities and inequations in $h,Y$. Work in one true conjunction.
+
+Specialize each equality at a solution. Drop zero coefficients and partition its monomials into minimal vanishing parts. Write $H=2+\max |h_i|$. Each monomial is a fixed-group unit times a coefficient of height $O(\log H)$ from evaluating polynomials at $h$. Outside fixed primes, the radical of a part is supported on primes dividing coefficient numerators or denominators, with total logarithmic norm $O(\log H)$. By [ABC] every ratio within a part has logarithmic height $O(\log H)$ effectively. For two terms use their equality up to sign.
+
+If $M_{ji}$ is the difference of the two monomial exponent arrays, the quotient of their unit parts is $\prod_j b_j^{\sum_i M_{ji}h_i}$. Independence and the logarithmic lattice now give
+\[
+                  \left|\sum_i M_{ji}h_i\right|\le C\log H
+                        \quad\text{for each }j.                 \tag{11}
+\]
+All constants can be bounded effectively. For the norm comparison use the nonzero minor of the logarithmic embedding found by increasing precision.
+\newpage
+\sect{26. Why the exponent equations have full rank}
+Use all the rows in (11) together with $h_1=0$. If they have a nontrivial kernel take a nonzero integral vector $v$ in it. Keeping $h$ fixed, deform
+\[
+                         Y_{ji}\longmapsto Y_{ji}T_j^{v_i}
+\]
+with algebraically independent indeterminates $T_1,\ldots,T_r$. Every minimal part in every equality remains zero because its monomials acquire the same factor. Every inequation remains nonzero since setting all $T_j=1$ gives its original nonzero value.
+
+By the eliminated formula there is an $x'$ over the algebraic closure of the resulting function field solving the deformed equations, with the proper-subsum conditions. For each $j$ the corresponding equation is a nonzero Laurent polynomial relation on $T_j$ over $\overline{\Q}(x')$. Indeed there are at least two distinct $v_i$ since $v_1=0$ and $v\ne0$. Each coefficient groups a proper nonempty subsum, which cannot vanish. Thus all $T_j$ are algebraic over a field of transcendence degree at most $d$. This contradicts $r>d$.
+
+The matrix has full rank. There are finitely many possible rows with known bounded integer entries. Inverting any full-rank minor gives $H\le C'(1+\log H)$, hence a computable bound. This proves the claim of Section 25.
+
+\para{Application} In [M, Section 4] the aligned times lead to (10) with one rational parameter $x=t$, $P_i$ polynomial in $t+h_i$ and a common base. The initial reduction to rational ratios of times is effective using [ABC] on the original relation and the same lattice argument. Ratios outside the matching positive ray force a largest time $O(\log(2+N))$, so they can be handled by finite search. Independent conjugates then give a computable finite offset list by (10). For each list entry the equation and proper-subsum tests become univariate polynomial tests on integer parameters. This permits finding the exceptional parameters and the surviving families \emph{for the exponential relation}. Additional positive-sign restrictions are separate.
+
+An effective height theorem for algebraic coefficients and a qualitative theorem for period coefficients do different jobs here. No effective bound on the exceptions in Theorems A--C follows from this appendix.
+\newpage
+\sect{27. A geometric test that includes curved targets}
+Use a common torus $\T^r=(\mathbb R/\Z)^r$ with $r\ge1$, and write $\theta$ for the angles of multiplicatively independent algebraic circle points modulo torsion. Algebraic points and semialgebraic sets on this torus refer to circle coordinates, over real algebraic numbers. Tangents are translated to the identity and measured in angular coordinates.
+
+\para{Theorem F} Use exponential rows as in Section 3. Allow the critical conditions of Theorem B. For all remaining observations with nonconstant readings assume the following data.
+\begin{enumerate}
+\item All those readings are affine. Each late observation comes within $O(n^{-b})$ of one of finitely many nonempty semialgebraic sets $C_j$ in phase $n\theta$, for some fixed $b>0$.
+\item For each $C_j$, a fixed affine reading $a_j n+b_j$ with nonzero integral slope is available, at bounded cost, on the following inner boxes at each algebraic point $P\in C_j$,
+\[
+       |(R_P(n\theta-P))_i|<c_P n^{-\delta_{Pi}},
+        \qquad 0<\delta_{Pi},\qquad \sum_i\delta_{Pi}\le1-\kappa . \tag{12}
+\]
+Here take local lifts, $R_P$ is invertible real algebraic, $c_P>0$, and $\kappa>0$ is uniform. Thresholds may depend on $P$. The number of observations needed for availability is uniform.
+\end{enumerate}
+Stratify the sets into finitely many connected smooth semialgebraic pieces. Let $W$ be the real span of all their tangent spaces.
+\begin{itemize}
+\item If $W=\mathbb R^r$, then $d\Z\subseteq D_K$ for some $K$, with $d=\operatorname{lcm}_j|a_j|$.
+\item Otherwise (4) holds, the $D_k$ are finite, and $T_U\le_T0''$.
+\end{itemize}
+The test needs inner boxes only for the first alternative and outer control only for the second. Its geometric part is effective from semialgebraic descriptions, by testing for a tuple of tangent vectors with nonzero determinant using real quantifier elimination.
+\newpage
+\sect{28. Why a missing tangent direction gives a character}
+We may refine to connected real analytic semialgebraic strata, using Nash stratification. The span of tangent directions is unchanged by refining smooth strata, by density of their top-dimensional parts. Suppose that a nonzero real row $\ell$ annihilates all tangent spaces. We show that some nonzero \emph{integer} row does the same.
+
+For each stratum take its complex Zariski closure in $(\C^*)^r$ using circle coordinates $z_i$. It is irreducible since the stratum is connected analytic. The differential
+\[
+                        \sum_i \ell_i\,dz_i/z_i
+\]
+vanishes as a rational differential there. To see the density argument explicitly, complex conjugation on the torus in this real form sends $z$ to $1/\bar z$. The real algebraic closure has real dimension equal to the dimension of the semialgebraic stratum. Its complexification in these coordinates has the same complex dimension. At generic smooth real points of the stratum the real tangents therefore span the complex tangent space after complexification. They annihilate the displayed form, and these points are Zariski dense.
+
+On a normal projective model of this closure take residues along its prime divisors $E$. At a generic smooth point write $z_i=t^{m_i}u_i$ for a local parameter $t$ and a unit $u_i$. Vanishing gives the integer equations
+\[
+                           \sum_i\ell_i\,\mathrm{ord}_E(z_i)=0 .
+\]
+Only finitely many equations are nontrivial. Collect them for all strata. Their common kernel thus contains a nonzero integer vector $q$. On each model the rational function $\prod_i z_i^{q_i}$ has zero divisor. Normality makes it regular everywhere, and projectivity makes it constant. On zero-dimensional strata this is automatic.
+
+Every constant so obtained is algebraic, by real closed field transfer for the nonempty stratum. Thus near the $C_j$ all phases are within $O(n^{-b})$ in the character $q$ of a fixed finite set of algebraic targets. Since $q\cdot\theta$ is irrational, Theorem C applies. This proves the second alternative of Theorem F.
+\newpage
+\sect{29. Lifting a sum of phases to an exact sum of times}
+Fix a balanced list of signed centres $P$ with boxes (12), with one positive and one negative centre per pair, and let their signed sum be $h\theta$ in the torus for a fixed integer $h$. Then one can obtain signed times summing to $h$, arbitrarily late in those boxes, after adding boundedly many cancelling pairs at the same centres. The bound depends only on the list length, $r$ and $\kappa$.
+
+Use the lattice $\Lambda=\{(x,\theta x-p):x\in\Z,p\in\Z^r\}$. In cycle zero take the given list at scale $N_0=T$. In each subsequent cycle $l=1,\ldots,L$ use a pair of opposite signs at each original centre at scale $N_l=T^{\rho^l}$, where $\rho>1$ and $\rho(1-\kappa)<1$. Each slot has a signed vector $(x,y)$ with norm given by the Euclidean length of
+\[
+                        (x/N_l,(N_l^{\delta_{Pi}}(R_P y)_i)_i).
+\]
+In the product space take the product Euclidean norm and the lattice of slot vectors in $\Lambda$ summing to zero, full in the subspace of sum zero.
+
+A bounded dual functional on this subspace extends with the same norm to the ambient space. Its slot coefficients $(u,q)$ satisfy $|u|\ll N_l^{-1}$ and $|(R_P^{-t}q)_i|\ll N_l^{\delta_{Pi}}$. For any two slots the difference $(v,k)$ of their coefficients belongs to $\Lambda^*$ since opposite lattice vectors are allowed. Thus $k\in\Z^r$ and $v+k\cdot\theta\in\Z$.
+
+For the same centre in adjacent cycles these differences vanish for large $T$. Indeed $|(R_P^{-t}k)_i|\ll N_l^{\rho\delta_{Pi}}$ and $|v|\ll N_l^{-1}$. The proof of (8) works for these algebraically rotated bounds. On the smallest recurring rational subspace of the integer vector $(k,v+k\cdot\theta)$, retain the nonzero error form and complete it to a basis with a subset of the rotated forms. Use independent integer coordinates on the subspace. The product gains a fixed power since the exponents sum to less than one. This proves equality, also for repetitions at one scale.
+\newpage
+\sect{30. Completing the lift and a curved example}
+Every slot coefficient thus repeats from the first cycle, so all $q$ have size $O(T)$ for the fixed centres. Compare any two centres in the last cycle, taking $\rho^L>r$. For their difference $|k_i|\ll T$ and $|v|\ll T^{-\rho^L}$. Now (8) with equal exponents $1/\rho^L$ forces $k=0$ and then $v=0$. All slot coefficients coincide, giving the zero functional on the subspace. The dual minimum tends to infinity, so by [Tr] the covering radius there tends to zero.
+
+Choose real slot targets with signed times $\pm 2N_l$, adjusting the first by $h$, and angular targets the corresponding signed lifts of $P$. Their total lies in $\Lambda$ by the assumed phase equation. Lattice tuples with this total form a translate of the lattice of Section 29. Approximation with norm $o(1)$ gives signed integers of the prescribed signs with sum exactly $h$, whose absolute values hit (12). This proves the lift.
+
+\para{Full tangent span} Choose at most $r$ points whose tangents span, and take differences within each of their strata. The sum of differences maps onto an open neighbourhood of zero by the submersion theorem at the diagonal. A fixed number of copies covers the torus. Thus $h\theta$ is a bounded sum of such differences. Its circle coordinates are algebraic, so real closed field transfer allows algebraic centres. Lift and subtract the available readings within pairs, multiplying by $d/a_j$ to give common slope $d$ after the constants cancel. This puts $dh$ in $D_K$ uniformly in $h$, proving Theorem F.
+
+\para{Example} With $w,w'$ from Section 23 let
+\[
+ f_n=\operatorname{Re}w^n+\operatorname{Re}(w')^n-1,\qquad
+ A_n=(4\cdot65^2)^n(1-2nf_n^2).
+\]
+Interleave $A_n,A_n+n$. The quotient $A_n/4^n$ is an odd integer. The curve $\operatorname{Re}z_1+\operatorname{Re}z_2=1$ has no critical point of the defining function and has independent tangents at $(1,i),(i,1)$. At every algebraic point take normal and tangent widths $c_P n^{-1/2},c_P n^{-1/4}$, respectively. The axes are algebraic after removing a common $2\pi$. Taylor's theorem gives $2nf_n^2<1$ for small $c_P$. The reading is $n$, hence $D_K=\Z$.
+\newpage
+\sect{31. Multiplication when only polynomial values are named}
+\para{Theorem G} Let $S$ contain an inner window (7) and lie in an outer one with the same angles, target and positive exponents, allowing finite exceptions. Assume the independence in Theorem E. If $P\in\Z[X]$ has degree $d\ge2$ and leading coefficient $a>0$, then a unary predicate for $P(S)\cap\N$ suffices to define multiplication. This includes several rotations and every $\sigma=\sum\delta_i<1$.
+
+We combine the short progressions of [H, Sections 3--4] with Sections 19--22. Work on a tail where $P$ is increasing. Choose $\sigma<\nu<1$ and an integer $m$ with $(m+1)(1-\nu)>1$. Put $J=md^2$, and choose a large fixed integer $K$. Write $V=P(S)$ on the tail. For $Y$ the largest of a finite group of proposed starting values in $V$, require them all to exceed $Y/2$. Define
+\[
+           F(Y)=\min\{v-u:v,u\in V,\ v>u\ge KY\}.
+\]
+This is definable. For $T=Y^{1/d}$ we have $F(Y)\ll_K T^{d-1+\nu}$. Indeed take $N$ a sufficiently large fixed multiple of $T$, and use Section 16 for a hit near the centre in $[2N,3N]$. Dirichlet by boxes gives a positive $h\le N^\nu$ with errors $o(N^{-\delta_i})$, so the translated index also hits and both values exceed $KY$.
+
+From each start require an increasing list $y_0,\ldots,y_J$ in $V$, of span at most $F(Y)$ and all differences of order $d+1$ zero. Its integer indices $t_j$ are comparable to $T$. Since the $l$th derivative of the local inverse of $P$ is $O(T^{1-dl})$ for each fixed $l$ by implicit differentiation, Taylor expansion to order $m$ yields
+\[
+                 t_j=R(j)+O_K(T^{1-(m+1)(1-\nu)}),\qquad \deg R\le md .
+\]
+Thus all differences of order $md+1$ vanish by integrality. The indices agree with a polynomial $Q$ of degree at most $md$. The composition $P(Q)$ agrees with a degree-at-most-$d$ polynomial at $J+1$ points, hence identically. Thus $Q$ is affine with positive step.
+\newpage
+\sect{32. Testing products without the indices}
+Require the lists to have the same $d$th difference $d!a h^d$, so they have a common step $h$. Their differences of order $d-1$ equal $d!a h^{d-1}t_0$ plus a common constant. Thus every fixed linear equation on starting indices with coefficient sum zero can be tested exactly. Require starts at $t+\sum_{i\in I}u_i$ for all subsets of $d$ steps, and $t+j u_i$ for $0\le j\le d$, where each $u_i$ is the singleton index less the empty index, required nonnegative by order. The differences of order $d$ on the latter lines give $d!a u_i^d$. The mixed difference gives $d!a\prod_i u_i$. This tests products with inputs encoded by their $d$th powers and ordinary output, always soundly.
+
+\para{Availability} Take $t\in[2N,3N]$ as in Section 22 and steps $o(N)$ with angular errors $o(N^{-\delta_i})$. All starts meet the inner condition with room to spare. Let $s,s+h$ minimize the gap defining $F(Y)$. Then $s\gg K^{1/d}N$ and $F(Y)\gg s^{d-1}h$, so $h=O_K(N^\nu)$. The outer bounds give $\dist{h\theta_i}\ll s^{-\delta_i}$. Take $K$ so large that all $J$ translates fit the inner box and their value spans, at most $O(J N^{d-1}h)$, fit $F(Y)$. The constants here are independent of $K$. Thus the test is available for all products used in Section 22. Replace each factor, copy and anchor there by its power encoding, used consistently in every product. Only products occur in the equations, and positivity is preserved. Uniqueness of nonnegative roots gives soundness. This proves Theorem G.
+
+\para{The untagged pair in Section 23} At large hits put $u=1-\Re w^n$, $v=(C/(2n))^{1/r}$. The points on the unit circle of real part $1-v$ have bounded degree and height $O(\log n)$. The nonzero distances to $w^n$ are $\ge\exp(-O(\log^2 n))$ by [BW], so the same bound holds for $|u-v|$ by factoring the quadratic in $w^n$. Equality is excluded by parity. Factoring $u^r-v^r$ gives the same bound for the bracket. Hit gaps grow at least as a positive power by [BW]. Hence successive positive markers have ratios tending to infinity. The positive differences of distinct observations within a factor two give exactly the values $n^d$ on a tail. This proves multiplication and hence the degree of true arithmetic.
+\newpage
+\sect{33. What is still needed for a full classification}
+\para{First, get the data from the coefficients} Theorems F and G take inner estimates as input. Semialgebraic stratification of the leading zero set plus Taylor expansion can give boxes as in Section 30. A useful next test is the same example with $2n^2 f_n^2$ in place of $2nf_n^2$. The normal width becomes $1/n$. At a curved point even a single centred rectangular patch with that normal bound exhausts the allowed exponent budget before tangential shrinkage is counted. Neither Section 29 nor the finite-target condition (5) covers the whole curve. A possible approach is to count visits to the entire tube, then seek simultaneous visits subject to one exact sum of times. Moving centres and sparse isolated sign changes need their own estimates. A sign decision alone supplies no such estimate.
+
+\para{Second, connect persistence to coding} A subgroup is necessary for multiplication by [S]. It is insufficient in general, as $U=\N$ illustrates. Section 23 with two independent \emph{linear} readings is the key test. Can the two sets of time differences be used to identify a product on a restricted domain? A proof must reject wrong products on every possible witness, as Section 32 does. A competing upper bound would require controlling the relations generated by both readings together. A failure to find multiplication would not prove such a bound.
+
+\para{Third, decide the exact complexity of returns} For the finite-persistence examples Section 6 and its extension of [B, Theorem 3] reduce the issue to the complexity of recurrence of finite tests. One needs either a decision procedure, one-jump control with matching lower bound, or a way of encoding infinitude of enumerated sets. A general degree theorem must exclude intermediate degrees. The example of a third jump for an artificial rotation in [B] explains why mere computability of the angles is insufficient.
+
+\para{Relevant literature} \href{https://arxiv.org/abs/2610.23463}{Vahanwala on noisy toric words} suggests how to handle robust sign patterns. \href{https://arxiv.org/abs/2609.20415}{Karimov, Nieuwveld and Ouaknine on rich sequences} give lower-bound criteria. \href{https://arxiv.org/abs/2612.19489}{Reid's two-power reduction} gives a concrete finite machine test to try transferring. None of these applications here identifies the exact degree of the synchronized sum $2^n+3^n$.
+\newpage
+\sect{34. Inputs and scope of the checks}
+\para{[CP]} OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{family 382, Arithmetic tensor geometry, periods and transcendence}. The \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{proof file} has declarations \texttt{projective\_subspace} and \texttt{integer\_subspace}. Sections 2--15 use the former. The lattice arguments use the latter. Algebraic independence of multiple angles is a separate input, obtainable from the stated logarithm result of that family. The single-angle application in Section 7 does not use this extra result. \href{https://github.com/openai/math/blob/main/lean/docs/242.md}{Family 242 on single-fold representations} may help with unique witnesses once arithmetic operations are available.
+
+\para{[ABC]} Alp\"oge, anonymous collaborator and Claude, \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/further/statements/ManyTermAbc.lean}{many-term abc}, \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/SubspaceTheoremEstimates/CCComputable.lean}{project 11 proof file}. For $n+1$ terms in a fixed number field, $n\ge2$, summing to zero without a proper vanishing subsum, we use the computable bound on projective log height in terms of log radical, taking the parameter $t=0$. Only Sections 25--26 use it. The separate positivity results list specific classes. Compare the recent drafts by \href{https://arxiv.org/abs/2612.20482}{Jian and He on Skolem} and \href{https://arxiv.org/abs/2612.20630}{He and Jian on positivity for simple recurrences}.
+
+\para{Classical tools} [BW] Baker and W\"ustholz, \href{https://doi.org/10.1515/crll.1993.442.19}{Logarithmic forms and group varieties}. [Tr] Banaszczyk, \emph{New bounds in some transference theorems in the geometry of numbers}, Math.\ Ann.\ 296 (1993), 625--635. We need only the dimension-dependent bound for covering radius times dual first minimum.
+
+\para{Earlier project drafts in the bundle} [G] \texttt{sign-changes}, [M] \texttt{moving-indices}, [C] \texttt{coefficient-tests}, [W] \texttt{recurrence-synthesis}, [S] \texttt{signed-sums}, [H] \texttt{hidden-index}, [B] \texttt{backwards}. These are working arguments. The accompanying script checks finite examples and identities. Neither the external developments nor the proofs in this draft have been independently replayed here.
+\end{document}

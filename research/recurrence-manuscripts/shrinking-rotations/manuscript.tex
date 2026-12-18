@@ -1,0 +1,484 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,left=1.09in,right=1.09in,top=1.04in,bottom=1in,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace}
+\definecolor{ink}{HTML}{144B61}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={First-order information in shrinking rotation targets},pdfauthor={Willy Nilsson},pdfsubject={Research draft for review}}
+\title[Shrinking rotation targets]{First-order information in shrinking rotation targets}
+\author{Willy Nilsson}
+\date{Research draft, 18 December 2026}
+\keywords{shrinking targets, continued fractions, first-order logic, computability theory}
+\thanks{Willy Nilsson directed the research. Codex developed the mathematical arguments, code and drafts. Claude Fable contributed discussion and critique. The proofs are offered for review. The computations check finite instances only.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\Needspace{6\baselineskip}\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\parttitle}[1]{\clearpage\begin{center}\large\bfseries\color{ink}#1\end{center}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.2pt}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Record visits of an irrational rotation to a shrinking interval by their time residues. With a second coordinate giving the nearest integer modulo five, a first-order interpretation recovers a tail of the subtractive continued-fraction word under an explicit approximation bound. We realize this interpretation inside the nonnegative range of an integer recurrence for a sufficiently slowly shrinking window. In the converse direction we construct a computable angle with continued-fraction digits at most seven. Its subtraction word has decidable first-order theory, and occurrence and infinite recurrence of finite hit patterns are decidable, yet the hit times modulo five have first-order degree $0''$. A related construction realizes intermediate degrees for the step word with modular basis data. These last constructions use transcendental circle points.
+\end{abstract}
+\maketitle
+
+\sect{1. Which direction of recovery is possible?}
+
+An irrational orbit returns to a shrinking neighbourhood of zero. Retain the order of the visits and a fixed finite set of residue labels, forgetting elapsed time. Can the labelled visits identify the changes of basis in the Euclidean algorithm? Conversely, can first-order truth on the subtraction word decide all first-order questions about the visits?
+
+Sections 2--8 answer the first question under an explicit approximation bound. A determinant obstruction controls exactly when one return vector can replace another. Sections 9--13 apply the result to the range of an integer recurrence. Sections 14--23 answer the second question negatively for a class of computable angles. The key distinction is between the direction of a basis change and the residues of the columns on which it acts.
+
+For an infinite word we use order and unary letter predicates. Its degree is the Turing degree of its true first-order sentences. The jumps $0'$ and $0''$ are the halting problem and its jump. We use the effective translation of first-order sentences to deterministic Muller automata [DG], and the classical computability results in [S].
+
+\sect{2. What the decoder receives}
+Let \(\alpha\in(0,1)\) be irrational, let \(0<\delta<1\) and put \[
+ R(x)=\frac{1}{\pi}\arcsin\frac{1}{2x^\delta},
+ \qquad W(x)=2R(x),\qquad \ell_n=\lfloor n\alpha+1/2\rfloor.
+\] Keep positive integers with \(|n\alpha-\ell_n|<R(n)\). The word has order on these positions and unary predicates for the indicated colours. Its first-order language has no operation for elapsed time. The two-colour coordinates are \[
+                       (n\bmod 5,\ \ell_n\bmod 5).
+\] For the geometry assume some \(c>0\) and \(\tau\ge1\) satisfy \[
+ \|k\alpha\|\ge c k^{-\tau}\quad(k\ge1),
+ \qquad \tau^2+\tau<1+1/\delta. \tag{1}
+\] By best approximation, the first inequality is equivalent up to constants to \(q_{j+1}\ll q_j^\tau\) for the convergent denominators. For \(\delta=1/2\), this includes \(\tau=5/4\) and, with a choice of \(\tau>1\), all angles satisfying \(q_{j+1}=q_j^{1+o(1)}\).
+
+\subsection*{What the decoder should output}
+
+Start with \(A=(s,p)=(1,0)\) and \(B=(t,r)=(1,1)\). Their signed displacements are \(U=s\alpha-p>0\) and \(-V=t\alpha-r<0\). Put \(C=A+B\). If \(U>V\), replace \(A\) by \(C\) and output the letter A. Otherwise replace \(B\) by \(C\) and output B. Equality is impossible. Repeat forever.
+
+This is subtractive Euclid on \((\alpha,1-\alpha)\). For \(\alpha=[0;a_1,a_2,\ldots]\) the run lengths are \(a_1-1,a_2,a_3,\ldots\), starting with B and omitting a zero first run. Indeed the first ratio is \(1/\alpha-1\) and each switch takes the reciprocal of the fractional remainder. We call the binary output \(E_\alpha\).
+
+\textbf{Theorem 1.} Under (1), a first-order interpretation in the two-residue word produces a tail of \(E_\alpha\) after deleting a finite prefix of its output.
+
+\subsection*{An actual change that one coordinate hides}
+
+Consider the following possible pair of gap sets \[
+ \{(4,4),(1,0),(0,4)\}\ \longrightarrow\
+ \{(4,4),(0,4),(4,3)\}.
+\] The first two vectors on the left have determinant one modulo five. Their sum is the third. The second vector disappears, so this is a B step. With only the time coordinate, the right side is just \(\{0,4\}\). A memory of three distinct time residues still shows \(\{0,1,4\}\) after this change.
+
+\sect{3. Three possible return vectors}
+At a given stage let \(D=U+V\) and \(h=\min(U,V)\). The next threshold is \(D'=\max(U,V)=D-h\). The thresholds decrease to zero by the Euclidean algorithm. Each stage preserves the determinant identity \[
+                       sr-tp=sV+tU=1 .
+\] For a fixed open interval of length \(D'<d<D\), write \(x\) for a hit phase measured from its lower endpoint. Suppose no endpoint ties occur. The next return has the following vector, with first component the time gap and second component the change of integer lift in this interval. \[
+\begin{array}{c|c|c}
+\text{starting position}&\text{vector}&\text{domain length}\\\hline
+0<x<d-U & A & d-U\\
+d-U<x<V & C & D-d\\
+V<x<d & B & d-V
+\end{array}
+\]
+
+\subsection*{Proof}
+
+Any return vector is an integral combination of \(A\) and \(B\) by the determinant identity. Opposite nonzero coefficient signs give displacement of magnitude at least \(U+V\), impossible in the interval. Nonpositive coefficients cannot give positive time. Hence both coefficients are nonnegative.
+
+The single steps work precisely where listed. When one works, the other does not. No positive multiple of a failed single step can work, because the displacement continues in the same direction. Using both steps costs at least \(s+t\) in time.
+
+If neither works, the new coordinate after taking \(C\) is \(x+U-V\), strictly between \(d-V\) and \(U\), hence inside the interval. This proves first return in all cases. For the small intervals near zero used below the integer lift is exactly the nearest integer. We may choose the endpoints off the countable orbit.
+
+\begin{quotation}
+Any two distinct return vectors for the same fixed interval have determinant of absolute value one. At the change replacing \(A\), the disappearing vector is \(A\) and the new vector is \(A+2B\). Their determinant has absolute value two. They cannot both occur for any one fixed interval.
+\end{quotation}
+
+\sect{4. Freezing a short piece of the orbit}
+At a large time \(N\) put \(Q=1/W(N)\asymp N^\delta\) and \(P=1+1/\delta\). On times comparable with \(N\), the absolute width derivative is \(O(Q^{-P})\). Constants below may depend on the angle and exponents.
+
+\subsection*{Two elementary bounds}
+
+Every arc of length \(l\) contains a visit in every block of \(O(l^{-\tau})\) consecutive times, uniformly over starting phases. Take the first convergent denominator \(q\ge 8/l\). It is \(O(l^{-\tau})\) by (1). The \(q\) phases differ by at most \(1/q\) from a translated grid of mesh \(1/q\). This also proves that the next hit is at most \(O(Q^\tau)\) times away, by using an inner arc of length \(W(N)/2\). The width changes by \(o(W(N))\) on that scale, since \(P>\tau^2+\tau\).
+
+For any stage with \(D\asymp1/Q\), one has \[
+                 h\gg Q^{-\tau},\qquad s+t\ll Q^\tau .
+\] If \(U\ge V\), then \(t\le 1/U\ll Q\) and \(V\ge c t^{-\tau}\), with the symmetric argument otherwise. Now use \(sV+tU=1\). These bounds apply to neighbouring stages as consecutive thresholds differ by a factor at most two.
+
+\subsection*{A fixed interval with the same decisions}
+
+Take any block of at least two times and length at most \(K Q^\tau\) near \(N\), for any fixed \(K\). Its radius variation is \(O(Q^{\tau-P})=o(Q^{-\tau^2})\). Distinct phases are separated by \(\gg Q^{-\tau^2}\) by (1).
+
+On each side of zero there is therefore at most one phase in the closed strip swept by the moving endpoint. Choose that endpoint strictly between its extreme positions to reproduce the decision there. This is possible even for a rejected equality because the test is strict. An admitted point lies strictly inside the maximum radius. Choose each endpoint independently, avoiding orbit points and widths equal to thresholds. All phases outside the two strips keep their decisions. This freezes the whole block, including every missed time.
+
+\sect{5. Why no late stage goes missing}
+For each consecutive pair of late hits \(n<n'\), freeze just \([n,n']\) by §4. Its fixed width lies strictly between \(W(n')\) and \(W(n)\). Assign the gap to the unique stage containing that width. These assignments respect stage order since the width intervals for consecutive gaps have disjoint interiors. By §3 every gap assigned to a stage has one of its three return vectors.
+
+These assignments are only for the proof. The observer sees neither the time nor a choice of frozen intervals.
+
+\subsection*{All three vectors occur in every late stage}
+
+Take the real time \(N\) where \(W(N)=d_0=D-h/2\), the midpoint width for a stage. Here \(Q=1/W(N)\asymp 1/D\). At this midpoint, in the interval centred at zero, each of the three domains in §3 has length at least \(h/2\). In each choose a central open subarc of length \(h/8\).
+
+Each subarc is visited in the next \(O(h^{-\tau})=O(Q^{\tau^2})\) integer times starting with \(\lceil N\rceil\). Allow a further \(O(Q^\tau)\) times for the next hits. On this entire span the total width variation from the midpoint is \[
+                   O(Q^{\tau^2-P})=o(Q^{-\tau})=o(h).
+\] The span is \(o(N)\) by (1). Thus all three visits are hits. For each of their following gaps both frozen endpoints differ by \(o(h)\) from the midpoint endpoints. The gap belongs to this stage, and the boundaries of its three domains move by \(o(h)\) in phase coordinates. Each chosen starting point therefore gives the intended vector.
+
+\begin{quotation}
+The longer span is used only to find visits. We freeze individual gaps on the shorter scale \(Q^\tau\). Freezing the entire search span would need a stronger approximation bound.
+\end{quotation}
+
+Consequently, from some stage onwards the actual gap stream is partitioned into finite, nonempty successive blocks. Each block contains exactly its three vector types, with repetitions. The remaining issue is whether an observer can locate the changes without those block boundaries.
+
+\sect{6. The two shared gaps must intervene}
+Suppose \(U>V\), so consecutive blocks have vector sets \[
+ \{A,B,C\},\qquad \{B,C,F\},\qquad F=A+2B.
+\] Consider the last \(A\) in the first block and the first \(F\) in the second. They exist by §5. In between there can be only \(B\) and \(C\).
+
+\begin{quotation}
+\textbf{Transition lemma.} For every sufficiently late change, both shared vectors occur strictly between the last disappearing vector and the first new vector.
+\end{quotation}
+
+\subsection*{The short argument}
+
+Write \(Q=1/U\) for this change. Every relevant hit has phase of magnitude \(O(U)\). Indeed each assigned width is comparable with \(U\), and widths at consecutive hits have ratio tending to one by §4. The two adjacent stages give \[
+                 V\gg Q^{-\tau},\qquad U-V\gg Q^{-\tau}.
+\] For the second bound use the new simple displacements \(U-V,V\).
+
+If one shared type is missing, the intervening gaps are all alike, possibly empty. Their displacements add in the real line because they are differences of the centred phases. Thus their total elapsed time is small in either case.
+
+\begin{itemize}
+
+\item
+  With only \(B\) there are \(O(U/V)\) gaps. Each costs \(t\le1/U\), for total \(O(1/V)\).
+\item
+  With only \(C\) there are \(O(U/(U-V))\) gaps. Each costs \(s+t\le1/V\), since \(sV+tU=1\). The product is bounded by a constant times \[
+                   \frac{U}{V(U-V)}=\frac1V+\frac1{U-V}.
+  \]
+\end{itemize}
+
+Including the outside gaps \(A,F\) adds \(O(Q^\tau)\). The entire segment thus has length \(O(Q^\tau)\) and freezes by §4. This contradicts \(|\det(A,F)|=2\) by §3. For \(V>U\) reflect the rotation and exchange the sides. The same proof applies.
+
+This is why the rule below can forget one old observation without confusing the two successive stages. The estimates are uniform over all late changes, even inside long runs of subtractions.
+
+\sect{7. How to read every subtraction}
+Label a gap by the difference of the endpoint colours. This gives its return vector modulo five in \(\mathbb F_5^2\). At each gap, look backwards including that gap and take the \textbf{set of the three most recently seen distinct letters}. Ignore positions before three letters have been seen. Record the set only when it changes.
+
+This rule is first-order in the original word. Successor means there is no position strictly between two positions. For each of the 25 gap letters, its most recent occurrence up to the present position is specified by existence and absence of a later occurrence in that interval. Comparing these finitely many last occurrences gives the set. A change is tested against the preceding position.
+
+\subsection*{Why there are no false changes on the tail}
+
+Write \(a,b\) for the current simple vectors modulo five. Their determinant is one, so \(a,b,a+b\) are distinct. If \(a\) disappears, the incoming letter \(a+2b\) differs from all three. The two triples share exactly two letters. The other case is symmetric.
+
+Once all letters in a block have been seen, the remembered set is its triple. Up to the first incoming gap of the next block only old letters have been read. By §6 both shared letters have been read more recently than the outgoing letter. Thus precisely the outgoing letter is evicted at that first incoming gap. The set stays correct throughout the rest of the block. Induction proves one recorded triple per stage on the tail.
+
+\subsection*{Orientation is visible too}
+
+Inside a recorded triple the sum of the two others is unique, since \(2a,2b\) are nonzero. Order the two remaining letters so their determinant is \(+1\). The first is the positive-displacement vector, since §3 gives this order over the integers and reversing it changes the determinant to \(-1\). The letter absent from the next triple says which side was replaced.
+
+This finite test interprets \(E_\alpha\) as claimed in Theorem 1. One may discard malformed initial outputs. For a fixed angle a finite cut is definable by its rank, and adding or removing a known finite prefix is effective for sentence truth. No uniform procedure to find the initial cut from a stream of colours is needed.
+
+\sect{8. Grouping the equal-colour marks}
+Now use the whole time-colour word \(n\bmod5\), with no lift. A \textbf{mark} is a pair of successive equal colours, equivalently a gap of residue zero. We use the other gap residues between marks as well. Denote the two simple time residues by \(a,b\). They cannot both vanish.
+
+Apply the same three-letter memory to scalar gaps. Call a remembered set valid if it has three distinct members and one is the sum of the other two. Record changes of the remembered set, retaining only valid sets.
+
+\textbf{Theorem 2.} Under (1) this produces, up to finite prefixes, exactly the ordered list of stage triples having three distinct scalar residues. Two sufficiently late marks arose from the same time-gap vector if and only if there is no invalid remembered set between them.
+
+\subsection*{Proof of the projection rule}
+
+Three residues are distinct exactly when \(a,b\) are nonzero and different. If \(a+b\ne0\) also, the next pair consists of distinct nonzero residues. The incoming letter differs from all three old letters. Section 6 proves correct replacement.
+
+The remaining distinct case is \(\{0,u,-u\}\), with the sum zero. Take \(u\) to be the simple residue retained next. The successive \textbf{supports} are \[
+ \{0,u,-u\}\ \longrightarrow\ \{0,u\}\ \longrightarrow\
+ \{u,2u\}\ \longrightarrow\ \{u,2u,3u\}.
+\] The second support lasts one or more stages until the vector with zero time residue is replaced, which eventually happens since both sides change infinitely often. The third lasts one stage. These exhaust degeneracies, including after any initial degenerate stretch.
+
+Memory stays at the entry triple until the first \(2u\). Both \(0,u\) have appeared in the preceding block. Memory then becomes \(\{0,u,2u\}\), which is invalid. The next block change introduces \(3u\), replacing the stale zero since both \(u,2u\) occurred after its last appearance. The resulting valid triple has no zero. All zero gaps in the intervening stages used the same actual vector, introduced as the sum at entry. The invalid interval separates them from every later group. This proves both assertions.
+
+\sect{9. An integer sequence with these hits}
+Set \(w=(3+4i)/5=e^{2\pi i\theta}\), \(0<\theta<1\), and take \(\alpha=\theta\). We have \(w=(2+i)/(2-i)\), so its valuation at \(2+i\) is one and it has infinite order. For an integer \(b\ge1\) put \(\delta=1/(2b)\) and \[
+ T_n=2\operatorname{Re}(3+4i)^n,\qquad
+ M_n=5^{bn}-n(2\cdot5^n-T_n)^b .
+\] This integer linear recurrence is odd. With \(s_n=2-w^n-w^{-n}\) we have \(M_n=5^{bn}(1-ns_n^b)\). For \(n\ge1\) its positive terms are exactly the hits in §2, because \(s_n=4\sin^2(\pi n\theta)\). Moreover \(T_0=2,T_1=6\) and \(T_{n+2}=6T_{n+1}-25T_n\), so \[
+                    M_n\equiv(-1)^{b+1}n\pmod5\quad(n\ge1).
+\]
+
+\subsection*{Why sorting by value preserves hit order}
+
+We use the standard Baker--Wüstholz lower bound on nonzero linear forms in logarithms. For fixed \(w\) it gives \(\|k\theta\|\gg k^{-\tau}\) for some effective finite \(\tau\ge1\). We also need, for each fixed \(b\), \[
+                       |M_n|\ge 5^{bn}\exp(-O_b(\log^2(2n))).
+\] Indeed set \(r=n^{-1/b}\) and take the two roots \(\xi,\bar\xi\) of \(X^2-(2-r)X+1\). They have bounded degree and logarithmic height \(O_b(\log(2n))\), since they satisfy \(n(2X-X^2-1)^b-X^b=0\).
+
+Neither equals \(w^n\) by oddness. Apply the same theorem to \(n\log w-\log\xi-2j\log(-1)\) with principal logarithms and \(j=O(n)\) chosen for imaginary part in \([-\pi,\pi]\). One height factor and the coefficient logarithm cost \(O_b(\log(2n))\) each. This gives the stated exponential loss for each distance, hence for their product \(|s_n-r|\). Use \(n|s_n^b-r^b|\ge n^{1/b}|s_n-r|\).
+
+\subsection*{A deliberately loose exponent}
+
+For clarity, take \(j\) nearest to \(k\theta\) in the fixed form \(k\log w-2j\log(-1)\). In the standard explicit Baker--Wüstholz bound the two-logarithm constant in degree two is \[
+     18\cdot3!\cdot2^3\cdot64^4\log 8 < 10^{11}.
+\] Each modified height is below four, and the coefficient bound can be taken as \(4k\). Thus \(-\log(2\pi\|k\theta\|)\le 10^{15}\log(4k)\) for large \(k\). Taking \(\tau=10^{20}\) more than suffices, absorbing finite exceptions into \(c\). The purpose is to specify a fixed example. Practical evaluation at the resulting exponent is out of reach.
+
+\sect{10. Getting both residues from one range}
+For hits \(m<n\), we have \(\|(n-m)\theta\|\ll m^{-\delta}\), so \(n-m\gg m^{\delta/\tau}\). If \(n\le2m\) this dominates every power of \(\log n\). For \(n>2m\) the gap exceeds \(n/2\). By §9, \(M_n/M_m\) therefore exceeds every fixed power of \(n\) eventually. Thus even the \textbf{bare positive range} of \(M\) reads the time colours modulo five by order and congruence, up to a finite prefix.
+
+\subsection*{A second reading for the lift}
+
+Let \(z_n=w^{\lfloor n/5\rfloor}\) and put \(L(z)=1-(1-\operatorname{Re}z)(1-\operatorname{Im}z)\). Form four rows \[
+ X_n=25^nM_n,\quad Y_n=(5+L(z_n))X_n,\quad
+ H_n=nX_n,\quad J_n=n^2X_n+n .
+\] Interleave \(4X_n,4Y_n+1,4H_n+2,4J_n+3\). All are integer recurrences. Indeed \(25^n\) clears denominators. On each progression \(n=5k+a\) the scaled terms of \(L\) are sums of polynomial multiples of powers of Gaussian integers with conjugates paired. Here \(25^{5k}\) absorbs the denominators \(5^{2k}\) even in the quadratic term. Take the product of the progression annihilators, substituting the fifth power of the shift, then use the fourth power for interleaving. This yields a monic integer annihilator.
+
+\subsection*{Recovering the colours}
+
+Let \(U_b\) be the nonnegative range of that single interleaved sequence, with its input order and multiplicities forgotten. Eventually the four values survive together precisely at hits, in the displayed order since \(2\le5+L\le6\). Consecutive groups separate superpolynomially by the first paragraph. Tags modulo four and successor in the range identify the groups. After removing tags, \(H=nX\) and \(J=n(H+1)\) determine \(n\) modulo every fixed modulus by a finite table since \(\gcd(X,H+1)=1\). If two possible time residues differ by \(e\), both \(Xe\) and \((H+1)e\) vanish modulo the modulus. Bézout gives \(e=0\) there.
+
+At a hit with \(a=n\bmod5\) and \(j=\ell_n\bmod5\), the distance of \(z_n\) to \(\lambda_{aj}=\exp(2\pi i(j-a\theta)/5)\) tends to zero. For fixed \(a\) the five limits of \(Y_n/X_n\) are distinct by §11. Rational separating cuts recover \(j\) using only addition and order.
+
+\sect{11. Why the readings add no extra tests}
+Let \(\mathcal W_b\) be the hit order for \(\theta,\delta=1/(2b)\), with every fixed modular time predicate and \(\ell_n\bmod5\). Let \(T(U)\) denote the first-order theory of \((\mathbb N,+,<,U)\).
+
+\textbf{Theorem 3.} For every integer \(b\ge1\), \[
+                  T(U_b)\equiv_T\operatorname{Th}(\mathcal W_b)\le_T0'' .
+\] No assumption on the continued-fraction digits is needed. We first verify the algebraic comparisons used in both directions.
+
+\subsection*{Separation and irrationality of the limiting values}
+
+For fixed \(a\) the five limits are distinct. For \(a=0\) the five values, in order to within \(0.001\), are \(1,0.966,0.254,-1.872,-0.348\). For \(a\ne0\), distinctness also follows algebraically below.
+
+For \(a\ne0\) the relation \(\lambda^5=w^{-a}\) forces degree five over \(\mathbb Q(i)\). Taking the norm to \(\mathbb Q(i)\) and valuation at \(2+i\) shows that five divides \(a\) times the degree. Adjoining a fifth root of unity \(\zeta\) first preserves degree five by the tower law, since this adjoining has degree at most four. On the unit circle, \[
+ L(z)=(z+z^{-1})/2+(z-z^{-1})/(2i)-(z^2-z^{-2})/(4i).
+\] Thus \(z^2(L(z)-r)\) for rational \(r\), and \(z^2(L(z)-L(\zeta^kz))\) for \(5\nmid k\), are nonzero polynomials of degree at most four. Neither can vanish at \(\lambda\).
+
+When \(a=0,j\ne0\), a primitive fifth root has minimal polynomial \(\Phi_5\) over \(\mathbb Q(i)\) because the unique quadratic subfield of the fifth cyclotomic field is real. The first polynomial above has opposite nonzero leading and constant coefficients and cannot be proportional to \(\Phi_5\). Thus the sole rational limit is \(L(1)=1\).
+
+\sect{12. From sentences to the word}
+Section 10 gives the lower reduction, with a fixed finite prefix handled separately. For the other direction replace each occurrence of \(U(t)\) by a quantifier over range elements with equality to \(t\). This produces linear and modular atoms with two sorts of quantifiers.
+
+\subsection*{Eliminating a natural number}
+
+Eliminate ordinary quantifiers from inside out, writing universal ones by negation. For \(\exists x\) fix the remaining free parameters. Take a common positive multiple \(m\) of the congruence moduli, or one if absent. Rewrite comparisons using integer weak inequalities. If a least witness exists, it is below \(m\) or the formula changes truth from \(x-m\) to \(x\).
+
+In the latter case at least one inequality \(ax+t\ge0\), with \(a\ne0\), changes for some assignment to its enclosing range variables. Indeed unchanged atoms for every assignment imply unchanged truth by induction through the range quantifiers. Thus \(ax+t=e\) for some integer \(|e|\le |a|m\). Disjoin these finitely many cases, existentially naming fresh range elements for the selected assignment. Substitute \((e-t)/a\) throughout, requiring integrality and nonnegativity. Clear denominators, multiplying congruence moduli as well. This eliminates \(x\) and introduces only range quantifiers.
+
+\subsection*{Comparing the remaining tuples}
+
+Split a range variable into finitely many exceptional values or one of four slots at a hit. For any fixed linear comparison, group terms at equal hits and remove tag constants. A group has the form \[
+          X_n\big[d n^2+c n+u+vL(z_n)\big]+d n .
+\] If the polynomial part is nonconstant it dominates. Otherwise §11 decides the sign on each colour, except for vanishing at \(L(1)=1\). There \(1-L(z_n)=(1-\operatorname{Re}z_n)(1-\operatorname{Im}z_n)\) is positive and \(\gg n^{-2\tau}\) by the fixed-angle bound for \(\lfloor n/5\rfloor\). Identically zero groups drop out. Superpolynomial separation makes the last nonzero group decisive. All comparison cutoffs are effective by the logarithm bounds. Congruences are eventually periodic in time by the finite recurrence state modulo the modulus. This completes the reduction to word truth.
+
+\sect{13. The Gaussian example and its modular information}
+For the upper bound in Theorem 3 each sentence uses a finite alphabet. The hit stream is infinite, since infinitely many convergents give errors smaller than \(R(n)\) for \(\delta<1\). It is computable by §9. Translate the sentence effectively to a deterministic Muller automaton by the classical infinite-word theorem. Occurrence of each state infinitely often on this stream is a \(\Pi^0_2\) question. The Muller condition then decides acceptance with \(0''\).
+
+\subsection*{What follows unconditionally for the Gaussian angle}
+
+Choose the effective \(\tau\) from the fixed logarithm bound and any integer \(b\) with \(2b+1>\tau^2+\tau\). For example \(b=10^{40}\) works with the loose exponent in §9. Combining the three theorems gives \[
+ \operatorname{Th}(E_\theta)\ \le_T\ T(U_b)\
+       \equiv_T\ \operatorname{Th}(\mathcal W_b)\ \le_T\ 0'' .
+\] The first reduction uses just two residues modulo five. Even the bare range of \(M_n\) reads the partial list in §8. The construction uses a wider interval than the original square-root experiment for large \(b\). The order-105 construction discussed in the companion paper on signed sums uses a different window.
+
+For example, the theory can answer whether any specified finite string of ordinary continued-fraction digits occurs infinitely often. In \(E_\theta\) ask for arbitrarily late consecutive maximal constant runs of the specified lengths. A two-jump-hard family of such questions would force degree exactly \(0''\) for this example. An intermediate lower bound alone would leave open a jump to \(0''\).
+
+\para{The two simple times} At the first incoming gap of a sufficiently late change, the last three distinct vector residues consist of the new sum and the two shared columns. By Section 6, the latest occurrences of the shared letters are genuine shared vectors. The determinant order in Section 7 identifies both. At those two witnesses the differences of the endpoint time colours give $s,t$ modulo any specified integer. Thus the same lower reduction reads all simple time residues as well. This does not recover all lift residues. For the Gaussian angle we have no proof of the growth requirement for the square-root window.
+
+\para{The converse question} The remainder of the paper varies the angle. We use the same return rule and show how the first time coordinate alone can encode the parity of long strings of identical instructions. For clarity we restate the notation with the two column actions expressed as matrices.
+
+\sect{14. The objects in the comparison}
+For an irrational \(\alpha\in(0,1)\) put \(\ell_n=\lfloor n\alpha+1/2\rfloor\). For a fixed integer \(b\ge1\) put \(\delta=1/(2b)\). Keep the positive times satisfying \[
+ |n\alpha-\ell_n|<R(n),\qquad R(x)=\pi^{-1}\arcsin(1/(2x^\delta)).
+\] The word \(W_m\) gives only \(n\bmod m\) in order of these hits. We also consider the word with both \(n\) and \(\ell_n\) modulo every positive integer. All word theories below use order and unary letter predicates. Each sentence uses finitely many predicates. A degree is the Turing degree of the set of true sentences.
+
+\subsection*{The two columns}
+
+Begin with positive and negative return vectors \((s,p)=(1,0)\) and \((t,r)=(1,1)\), written as columns of \(G\). Set \(U=s\alpha-p>0\) and \(V=r-t\alpha>0\). If \(U>V\), replace the first column by the sum and output A. Otherwise replace the second and output B. Equivalently, multiply \(G\) on the right by \[
+ A=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\] Write \(E\) for the word of these subtractions, \(\mathcal T\) for \(E\) with both time entries \(s,t\) before each step modulo every modulus, and \(\mathcal R\) for \(E\) with all four matrix entries modulo every modulus.
+
+\subsection*{Theorem 4. A separation with bounded digits}
+
+For any computable binary word \(f\) there is a computable angle with \[
+ \deg\operatorname{Th}(E)=0,\qquad
+ \operatorname{Th}(f)\equiv_T\operatorname{Th}(\mathcal T)
+ \equiv_T\operatorname{Th}(\mathcal R)
+ \le_T\operatorname{Th}(W_5)\le_T0'' .
+\] The lower bound on \(W_5\) comes from a definable copy of a tail of \(f\). When both bits recur, the finite-pattern tests in Sections 21--22 are decidable. The proof uses a single angle simultaneously for every fixed \(b\).
+
+\sect{15. How parity becomes visible}
+Write \(P=AB\) and \(Z=A^5\). Use the subtraction word \[
+                  E=A\prod_{j\ge0} ZP^{L_j},\qquad L_j\ge1 .
+\] The lengths will grow effectively to infinity. The first run of A has length seven. Later runs have length one or six, and B runs have length one. Such a word determines an irrational turn by ordinary continued fractions. The digits are one followed by the successive run lengths, since subtractive Euclid starts with \((\alpha,1-\alpha)\) and the first B run has length zero.
+
+Call each \(Z\) a marker. Immediately after the initial A, the time row is \((2,1)\). At a marker let the time row modulo five be \((2u,u)\) with \(u=1\) or \(-1\). Then \[
+ (2u,u)Z=(2u,u),\qquad
+ (2u,u)P=(3u,4u)=-(2u,u)\pmod5 .
+\] Consequently the next marker has sign \((-1)^{L_j}u\). No computation in the original word language needs to count up to \(L_j\).
+
+\subsection*{What the time gaps can show}
+
+For a fixed stage the three possible gap residues are \(s,t,s+t\). Sections 4--5 justify using all three in the actual moving interval. In the five successive stages of \(Z\) their supports are \[
+\begin{array}{c|c|c}
+\text{step}&(s,t)\bmod5&\text{support}\\\hline
+1&(2u,u)&\{u,2u,3u\}\\
+2&(3u,u)&\{u,3u,4u\}\\
+3&(4u,u)&\{-u,u,0\}\\
+4&(0,u)&\{0,u\}\\
+5&(u,u)&\{u,2u\}
+\end{array}
+\] During powers of \(P\) only the first two rows occur with the appropriate sign. In particular zero occurs only in stages three and four of a marker. The first gap in \(\{2,3\}\) after those stages is \(2u\), revealing the sign.
+
+\sect{16. Why all three gap types appear}
+We give the uniform bounds for the return rule of Sections 3--5 in the bounded-digit case. At a stage write \(D=U+V\) and \(D'=\max(U,V)\). The next threshold is \(D'\). In a fixed interval of length \(D'<d<D\) measure a hit phase \(x\) from its lower endpoint. Away from endpoint ties the first-return time is \[
+\begin{array}{c|ccc}
+ x &(0,d-U)&(d-U,V)&(V,d)\\\hline
+ \text{time gap}&s&s+t&t\\
+ \text{phase change}&U&U-V&-V
+\end{array}
+\] Indeed \(sr-tp=sV+tU=1\). A return vector is an integral combination of the columns. Opposite nonzero signs give displacement at least \(D\) in magnitude. Positive time therefore requires nonnegative coefficients. A failed single step cannot work in positive multiples. Where neither single works the sum lands inside and is the earliest remaining possibility.
+
+\subsection*{Moving the endpoints}
+
+Put \(W=2R\), \(Q=1/W(N)\) at late time \(N\). Bounded digits give \(\|k\alpha\|\gg1/k\) and visits to any arc of length \(l\) in every \(O(1/l)\) times. For the latter use the first convergent denominator \(q\ge8/l\), which is at most \(64/l\). The phases follow a translated grid within \(1/q\). Hit gaps are thus \(O(Q)\) using the central half of the interval.
+
+In any block of \(O(Q)\) times near \(N\) the radius changes by \(O(1/N)=o(1/Q)\). Distinct phases are separated by \(\gg1/Q\). Each endpoint sweeps past at most one phase. Choose each endpoint between its two extremes to reproduce the hit and miss decisions there, avoiding ties. A rejected equality is preserved by moving inwards. Choose the resulting width off all thresholds.
+
+Apply this to each consecutive hit pair \(n<n'\). Its frozen width lies strictly between \(W(n')\) and \(W(n)\), so the assigned stages occur in order. At the stage midpoint \(d=(D+D')/2\) each return domain has length at least \(\min(U,V)/2\gg D\) by bounded runs. Indeed \(\max(U,V)/\min(U,V)<8\), since eight consecutive subtractions on one side never occur. Within \(O(1/D)\) times of the midpoint crossing the rotation visits the middle half of each domain. Width drift is \(o(D)\) through the following gap, giving all three types in that stage. Hence on a tail the gap stream splits into successive finite blocks, one per stage, containing each of the three vector types and no other type. The proof uses just the existence of this partition. Its boundaries need not be visible.
+
+\sect{17. A first-order decoder using time alone}
+Compute gap letters by subtracting successive hit colours modulo five. Successor is first-order definable by saying there is no position strictly in between. Ignore gap letters 1 and 4, retaining \(0,2,3\) with their induced order.
+
+\begin{quotation}
+Keep a zero followed in the reduced order by 2 or 3. Read \(+\) for 2 and \(-\) for 3.
+\end{quotation}
+
+By Sections 15--16 each sufficiently late marker contributes exactly one selected zero, the last zero of its group. The two stages that can contain zero have no gaps 2 or 3. Stage five contains the distinguishing gap \(2u\), and there are no other zeros up to the next marker group. Thus this reads the marker signs, up to finite prefixes. There is no need to observe or estimate the actual time gaps.
+
+\subsection*{Coding a binary word into signs}
+
+Write \(d_j=L_j\bmod 2\). For the \(i\)th input bit \(f_i\) concatenate one block of instructions \[
+                 0^{K_i}D_{f_i}^{K_i},\qquad D_0=1,\quad D_1=10 ,
+\] where \(K_i\ge6\) is even. Each instruction means one marker followed by the corresponding power of \(P\). The sign at a marker is read \textbf{before} its instruction flips the sign or leaves it unchanged.
+
+Every block starts and ends with the sign state \(+\) because it contains an even number of flips. The initial zeros give at least six plus signs. For bit zero the next part reads \(+,-,+,-,\ldots\). For bit one it reads \(+,-,-,+,+,-,-,+,\ldots\).
+
+Select a minus immediately preceded by at least three consecutive plus signs in the sign word. This selects exactly the first minus of each coded block. The following sign is minus precisely for bit one. This is again first-order.
+
+A fixed number of initial errors is harmless for Turing degrees. One can name a fixed initial cut by its rank, then restore a finite prefix by splitting quantifiers between that prefix and the rest. The argument does not require the observer to compute a cutoff from an unknown input stream.
+
+\sect{18. Controlling every fixed modulus}
+We need an upper bound on the information in all matrix residues together. A long block could carry extra information through its final state. We choose repetitions so that the state returns to its starting value at the end of each sufficiently late coded block.
+
+For a modulus \(m\) the matrices in Section 14 are invertible and have computable finite orders. Put \(F_0=Z\) and \(F_1=ZP\). Choose the parameters as follows, starting both indices at zero.
+
+\begin{itemize}
+
+\item
+  Take \(K_i\ge 2(i+3)\) an even common multiple of the orders of \(F_0,F_1,F_1F_0\) modulo every \(2\le m\le i+2\).
+\item
+  Take \(H_j\) an even common multiple of the orders of \(P\) modulo every \(2\le m\le j+2\). Choose \[
+         L_j\in\{H_j(j+1)+d_j,\ H_j(j+2)+d_j\}.
+  \]
+\end{itemize}
+
+For each fixed \(m\), instructions at sufficiently late markers therefore have matrix \(F_{d_j}\) modulo \(m\). A late coded block has product \(F_0^{K_i}\) followed by \(F_1^{K_i}\) or \((F_1F_0)^{K_i}\). Both choices give the identity in total. The cutoff is effective since the marker index is at least the block index.
+
+\subsection*{Why there are two length choices}
+
+Enumerate the real algebraic numbers in \([-1,1]\) effectively. At marker \(j\) choose the length to keep \(\cos(2\pi\alpha)\) different from entry \(j\). For the two candidate prefixes include also the next five A steps. They disagree where the shorter choice begins its next marker and the longer continues alternating. Their closed angle intervals have disjoint interiors, with a possible common rational endpoint. Restrict the remaining ratio \(U/(U+V)\) after each prefix to \([1/10,9/10]\) by the run bound, and invert the prefix using the maps in Section 22. This gives disjoint compact subintervals.
+
+Both lie in \((1/2,1)\), where cosine of the turn is strictly increasing. Refine enclosures until at least one image excludes the listed number. This constructs a computable irrational with transcendental circle point. Equality at a hit boundary would make \(2-2\cos(2\pi n\alpha)=n^{-1/b}\) algebraic, implying the circle point itself algebraic. Thus hits are computable for every \(b\).
+
+\sect{19. Exactly how much the step word knows}
+Fix a quantifier rank \(r\). Two finite linear orders of lengths at least \(2^r\) agree up to rank \(r\). In the comparison game, after each move keep corresponding intervals equal in size or both above the threshold for the remaining rounds. A move near an end can be matched at the same distance. Otherwise both new intervals can be left above the next threshold.
+
+Consequently \(v^a\) and \(v^{a'}\) agree up to rank \(r\) for any fixed finite word \(v\) and \(a,a'\ge2^r\). Play on copy indices, matching offsets identically inside each copy. Likewise a finite or infinite ordered sum permits rank-equivalent replacements in each summand by playing the local games separately.
+
+\subsection*{Removing the padding}
+
+For plain \(E\), replace every sufficiently late \(P^{L_j}\) by \(P^{2^r}\). The cutoff is computable. The result is ultimately periodic, so its first-order theory is decidable, for example by Presburger arithmetic on positions. This proves decidability for \(E\).
+
+For a sentence on \(\mathcal R\) combine its moduli into one \(m\). Let \(h\) be the order of \(P\) modulo \(m\). Each late power is a whole number of \(P^h\) cycles followed by \(P^{d_j}\), by Section 18. Starting at a given residue matrix, each cycle has the same fully labelled finite word. Shorten the number of cycles to \(2^r\) after a computable cutoff. The final matrix is unchanged.
+
+At the next scale, starting from the fixed matrix at each late coded block, the run of zero instructions repeats a fixed labelled cycle of length \(\operatorname{ord}(F_0)\) instructions. For bit zero the data portion cycles by \(F_1\), and for bit one by \(F_1F_0\). Each portion consists of an integer number of cycles, eventually at least \(2^r\). Shorten each count to \(2^r\).
+
+Now each input bit expands to one of two fixed finite words, after a known prefix. Translate a position into its bit index and a bounded offset, testing validity and labels from the bit. This reduces sentence truth to \(\operatorname{Th}(f)\). Conversely \(\mathcal T\) reads the signs at starts of the long A runs by \(t\bmod5\), ignoring the first run. Section 5 finishes the equivalences.
+
+\sect{20. Two choices of input word}
+\subsection*{A maximal separation}
+
+Let \(\mathrm{Inf}\) be the standard \(\Pi^0_2\)-complete set of indices of infinite computably enumerable sets. Dovetail all enumerations, ignoring repeats within an enumeration. Start \(f\) with a one. Whenever a new element appears in enumeration \(e\), append \(0^{e+1}1\).
+
+This gives a computable infinite word. The string \(10^{e+1}1\) occurs infinitely often precisely for \(e\in\mathrm{Inf}\). Such recurrence is first-order expressible by asking for a copy beyond every position. Thus \(\operatorname{Th}(f)\) computes \(0''\).
+
+Every computable word on a finite alphabet has first-order theory at most \(0''\). Translate a sentence to a deterministic Muller automaton by the classical infinite-word theorem. For each state, visiting it infinitely often is a \(\Pi^0_2\) question. These answers determine acceptance. For infinitely many modular predicates, use just the finite alphabet required by the sentence.
+
+Together with Sections 17--19 this gives \[
+ \deg\operatorname{Th}(E)=0,\qquad
+ \deg\operatorname{Th}(\mathcal R)=\deg\operatorname{Th}(W_5)=0'' .
+\] The word with both coordinates at all moduli has the same degree. This also rules out reducing either hit theory to the first-order theory of the ordinary unlabelled digit sequence here. The digits are bounded, and their runs are interpretable in \(E\) with a fixed prefix adjustment.
+
+\subsection*{An intermediate degree at the step level}
+
+Choose an infinite computably enumerable set \(C\) of intermediate degree, as provided by the Friedberg--Muchnik theorem. Append \(0^{e+1}1\) once for each \(e\) enumerated into \(C\), again starting with a one. Existence of the indicated string decides \(C\).
+
+Conversely, using \(C\) decide which zero runs of length below \(2^r\) will ever appear. Wait until these finitely many runs have appeared. Shorten all later runs to \(2^r\) by Section 19 to decide the rank-\(r\) sentence. Thus \(\operatorname{Th}(f)\) and \(\operatorname{Th}(\mathcal R)\) have exactly the degree of \(C\). Here \(W_5\) computes \(C\). Its exact degree remains open.
+
+\sect{21. Finite patterns still admit an algorithm}
+Assume both input bits recur, as in Section 20. For each fixed modulus consider the finite alphabet of step directions and current matrix residues. For a finite string in this alphabet we can decide occurrence, infinite recurrence and an upper cutoff on starts in the transient case.
+
+\subsection*{Only one marker fits far out}
+
+For a requested length \(k\), all sufficiently late alternating stretches are much longer than \(k\). By Section 18 the matrix at the start of each late coded block is a fixed computable \(G_m\). The list of possible matrices at marker entry is obtained by running around the three finite cycles of Section 19, including the interior instruction of the two-instruction cycle. Each listed entry occurs infinitely often, since both bits recur and the cycle counts grow.
+
+Thus every sufficiently late length-\(k\) window can be generated by placing a single \(Z\) between long alternating stretches at a listed entry matrix, or taking a window wholly inside an alternating stretch. The past stretch ending at that entry is determined backwards by invertibility. In the interior case use one full period of matrix residues under \(P\) plus enough letters to read the window. Every window so obtained recurs. The length and modulus give effective cutoffs, and direct enumeration handles the finite prefix.
+
+\subsection*{Passing to hit patterns}
+
+Fix a hit pattern of length \(k\) using both coordinates modulo \(m\). Time colours alone are obtained by finite projection. Freeze a whole late segment of \(k\) hits using Section 16, since its time span is \(O_k(Q)\). Choose the initial colour and guess the \(k-1\) return vectors among the two columns and their sum. Check the resulting colours using the stage matrix.
+
+Normalize interval length and starting phase from the lower endpoint by dividing by \(D\). Write \(v=U/D\). The table of Section 16 becomes a finite system of strict rational linear inequalities in \(v\), the normalized width and the starting phase. The normalized width is between \(\max(v,1-v)\) and one. Each update adds \(v\), \(v-1\) or \(2v-1\). Eliminating width and phase gives an open interval with rational endpoints, possibly empty. Length one uses just the initial constraints.
+
+We must still show that admissibility is decided by finitely many steps and that every admissible local pattern is realized.
+
+\sect{22. Realizing all admissible patterns}
+At a given stage, \(v=U/(U+V)\) is determined by the future subtraction word. The inverse maps taking the next ratio \(x\) back to the current one are \[
+          x\mapsto 1/(2-x)\quad\text{for A},\qquad
+          x\mapsto x/(1+x)\quad\text{for B}.
+\] Infinite words with runs at most seven form a compact set. Their ratios are irrational by continued fractions and lie in \([1/10,9/10]\). Prefix intervals shrink uniformly and effectively. Each map sends \([0,1]\) into itself with derivative at most one. For either pair of different consecutive maps the derivative of their composition is at most \(4/9\) because the inner image lies in the opposite half from the outer map's neutral endpoint. Each eight-letter segment has such a pair.
+
+Subdivide by longer prefixes until all their ratio enclosures miss the finitely many rational endpoints in Section 21. This terminates by compactness, since a rational ratio would terminate Euclid. Use closed enclosures obtained by applying the prefix to \([1/10,9/10]\). Extraneous extensions disappear under refinement. Further subdivision gives fixed rational witnesses for the normalized width and phase with a positive uniform slack on each accepted piece. Indeed every feasible point has a neighbourhood with such witnesses by strictness. A finite cover suffices and can be found by enumeration.
+
+\subsection*{Prescribing the initial colour}
+
+For a witness of normalized width \(d\) and lower-end coordinate \(x\), take the real time \(N\) with \(W(N)=dD\) and target centred phase \(y=D(x-d/2)\). To impose \(n\equiv a\) and \(\ell_n\equiv c\) modulo \(m\), write \(n=mj+a\) and aim \[
+                  j\alpha+a\alpha/m\bmod1
+                  \quad\text{near }(c+y)/m\bmod1 .
+\] A sufficiently small fixed multiple of \(D/m\) as tolerance preserves the slack. The grid estimate in Section 16 finds a visit within \(O_m(1/D)\) times, with constants also depending on the witnesses. Through the next \(k\) hits the width varies by \(o(D)\). Freeze this short segment. Its endpoints stay within the slack, so Section 16 forces the entire guessed path.
+
+All cutoffs are effective. One can use \(\|h\alpha\|\ge1/(9h)\), the grid bound in Section 16, and \(|W'(N)|\le 2W(N)/N\) for \(N\ge1\). Since \(1/\delta\ge2\), relative drift over \(C/D\) times tends effectively to zero. Apply Section 21 to the resulting finite step tests and scan the remaining initial hit prefix for transient occurrences.
+
+\sect{23. Checks on finite inputs}
+The program \texttt{verify\_shrinking\_rotations.py} separates tests of the finite coding rule from tests using actual irrational rotations. No finite computation here is evidence for an infinite Turing degree on its own.
+
+\subsection*{Checking the two coding scales}
+
+For each of the 256 binary strings of length eight the program uses six repetitions at the instruction level and short powers of the required parity. A synthetic stream emits every stage support in forward and reverse order. All marker signs agreed with the predicted signs, which decoded to all 2,048 input bits. This checks the sign logic on controlled data.
+
+Separately the program calculates simultaneous orders and checks the matrix resets through modulus 32, including both length choices and both input bits. At modulus 32 the orders of \(P,F_0,F_1,F_1F_0\) were \(24,32,8,24\). The common even multiples through modulus 32 were \(12\,600\) for the inner period and \(144\,403\,552\,893\,600\) for the outer one.
+
+\subsection*{Checking the actual return geometry}
+
+Two short test words use the prefix in Section 15 with the following lists of powers, then an infinite alternating tail. They use \(b=1\). The tests scan to time \(2^{34}-1\) by a rational grid. The decoder sees only time residues modulo five. Actual gaps at selected zeros are retained separately for scoring. \[
+\begin{array}{c|r|c|l}
+ (L_j)&\text{hits}&\text{signs read}&\text{selected time gaps}\\\hline
+ (1,1,1,1,1,1,1,1)&83\,445& +,-,+,- &275,\ 2165,\ 17045,\ 134195\\
+ (2,1,1,2,1,2)&83\,448& -,+,+ &770,\ 6065,\ 129355
+\end{array}
+\] In each example the detector missed the first two markers. The subsequent reports agree with the integer column calculation, including the exact time gaps. The remaining targets lie beyond the part decoded in the scan. The beginning is a real limitation of the eventual argument.
+
+The grid encloses \(\alpha\) within \(10^{-36}\) of a rational and uses a convergent \(p/q\) of that rational. In a block of \(q\) times below \(2N\) the translated grid has error below \(1/q+2N\cdot10^{-36}\). The script enlarges the candidate set accordingly and checks all resulting decisions by strict bounds, using the cubic lower estimate for sine where the coarse bounds are inconclusive.
+
+\para{Limit of the separation} The counterexample rules out a general reduction to first-order truth on the unlabelled subtraction word, even under a uniform digit bound. It leaves open a reduction using ordered modular basis data. The construction in Section 18 excludes algebraic circle points, and the degree of the Gaussian example remains unknown. The tests in Section 23 check only finite arithmetic.
+
+\section*{References}
+\par\smallskip\noindent [BW] Alan Baker and Gisbert Wüstholz. \href{https://doi.org/10.1515/crll.1993.442.19}{\emph{Logarithmic forms and group varieties}}. Journal für die reine und angewandte Mathematik 442 (1993), 19–62.
+\par\smallskip\noindent [DG] Volker Diekert and Paul Gastin. \href{https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/DG-WT08.pdf}{\emph{First-order definable languages}}. Logic and Automata, Texts in Logic and Games 2 (2008), 261–306.
+\par\smallskip\noindent [S] Robert I. Soare. \href{https://doi.org/10.1007/978-3-662-02460-7}{\emph{Recursively Enumerable Sets and Degrees}}. Springer (1987).
+
+\end{document}

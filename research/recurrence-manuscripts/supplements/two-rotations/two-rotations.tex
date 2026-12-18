@@ -1,0 +1,439 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12496D}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Multiplication from two shrinking windows}}
+\title[Multiplication from two shrinking windows]{Multiplication from two shrinking windows\\ in an unlabelled recurrence range}
+\date{}
+\thanks{Research draft for Willy Nilsson's recurrence classification project. Codex developed the arguments and finite checks for this draft. Written mathematics for review. No formal verification or claim of priority.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\repo}[2]{\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c342886bfd0683095bbe7520905195574f160194/research/#1}{#2}}
+\newcommand{\proj}[1]{\repo{two-power-degree/#1.md}{\textsf{#1}}}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cof}{\mathsf{Coinf}}
+\newcommand{\Pow}{\mathsf{Pow}}
+\newcommand{\FP}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\HT}{\mathrm h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CP}{\mathcal P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\om}{\omega}
+\newcommand{\gap}{\operatorname{dist}}
+\newcommand{\code}{\mathsf{Prog}}
+\newcommand{\link}{\mathsf{Link}}
+\newcommand{\near}{\mathsf{Near}}
+\newcommand{\End}{\operatorname{end}}
+\newcommand{\st}{\operatorname{step}}
+\begin{abstract}
+Two shrinking rotation predicates, given only by their union, can define ordinary multiplication. We prove this under a multiplicative Diophantine bound that holds for almost every pair of angles. A tangent to the window boundary isolates finite arithmetic progressions. A second rotation allows the steps of such progressions to add with signs to one. We give first-order tests for equality of lengths and multiplication. Applying the curve-period Subspace Theorem stated in OpenAI's family 382 gives the degree of true arithmetic for the unlabelled two-rotation recurrence of the preceding draft.
+\end{abstract}
+\maketitle
+\sect{1. The specific question}
+Fix an integer $r\ge1$, let $C=8\cdot128^r+1$, and take
+\[
+  w_1=(3+4i)/5,\qquad w_2=(5+12i)/13,\qquad (b_1,b_2)=(5,13).
+\]
+For $j=1,2$ and $n\in\N$ put
+\[
+ G_{j,n}=(4b_j^r)^n\big(C-2n(1-\operatorname{Re}w_j^n)^r\big),\qquad
+ U_j=\{G_{j,n},G_{j,n}+n:n\in\N\}\cap\N .
+\]
+We work with $U=U_1\cup U_2$ as a single unary predicate. No labels, indices, rotations or pairing relation are named. Throughout, $0\in\N$.
+
+\para{Theorem 1} Assuming the integer curve-period Subspace Theorem specified in Section 3, ordinary multiplication is first-order definable in
+\[
+                         (\N;0,1,+,<,U).
+\]
+Hence the truth degree is exactly $0^{(\omega)}$, the degree of true arithmetic. This answers the question of [P, Section 23] subject to that input. Section 13 gives a rank test for a larger family. Section 20 describes a finite witness for this particular example.
+
+\para{Status} This is a written proof for review. The recent arithmetic input is explicit. No independent replay or Lean verification of this argument is claimed. The main structural result, Theorem 2, takes a numerical inequality as hypothesis and is independent of the recent library.
+\newpage
+\sect{2. The result on rotations}
+Write $\dist{x}$ for distance to the nearest integer. Suppose the real angles $\theta_1,\theta_2$ obey, for every $\epsilon>0$ and all sufficiently large integers $h$,
+\[
+                 \dist{h\theta_1}\dist{h\theta_2}
+                          \ \ge\ h^{-1-\epsilon}.              \tag{M}
+\]
+Let $\beta_j$ be arbitrary real targets. For $j=1,2$ let $f_j$ be twice continuously differentiable on a positive real tail, with $0<\delta_j<1$, and
+\[
+   f_j(t)\asymp t^{-\delta_j},\qquad
+  -f'_j(t)\asymp t^{-1-\delta_j},\qquad
+   f''_j(t)\asymp t^{-2-\delta_j}.                             \tag{1}
+\]
+All comparisons are two-sided by positive constants. On an integer tail let
+\[
+  S_j=\{n:\dist{n\theta_j-\beta_j}<f_j(n)\},\qquad S=S_1\cup S_2 .
+\]
+Either boundary convention is allowed. A finite alteration can be absorbed by a fixed cutoff and finitely many numerals.
+
+\para{Theorem 2} Under (M) and (1), $(\N;0,1,+,<,S)$ defines the graph of multiplication. In particular this holds for Lebesgue almost every pair of angles, for every such choice of targets and functions.
+
+\para{Metric assertion} For uniform independent circle coordinates the measure of $\dist{x}\dist{y}<a$ is $O(a(1+|\log a|))$ for small $a$, by integration. Multiplication by $h$ preserves Haar measure. Put $a=h^{-1-\epsilon}$ and apply the first Borel--Cantelli lemma for a sequence of positive $\epsilon$ tending to zero. This proves the almost-everywhere assertion once Theorem 2 is established. An arbitrary choice of real data need not be arithmetically definable. For the upper degree in Theorem 1 we use the recurrence itself.
+
+\para{Proof architecture} First we isolate actual finite progressions in a uniform definable family. Next we compare their lengths without counting. We then find steps on finitely many scales whose signed sum is one and whose lengths can be synchronized. This allows a length to be read as an ordinary integer, after which an identity involving three steps enforces a product.
+\newpage
+\sect{3. The arithmetic assumption for the concrete example}
+For Theorem 1 we use only the following special case of the input [CP]. If an invertible $3\times3$ matrix $A$ has entries in the field of curve periods, then for any $\epsilon>0$ the nonzero integer vectors $v$ satisfying
+\[
+                       \prod_{\ell=1}^3 |(Av)_\ell|
+                                 \le |v|_\infty^{-\epsilon}
+\]
+lie in a finite union of proper rational linear subspaces. This is the integer form with no finite places. The coefficient field contains the algebraic numbers and the integrals of $dz/z$ on the multiplicative group along paths with algebraic endpoints. In particular it contains $\theta_j$ chosen so that $w_j=\exp(2\pi i\theta_j)$. Use the integral from $1$ to $w_j$ divided by the integral around the circle. Different choices of lift only add integers.
+
+\para{Independence} We have
+\[
+                w_1=(2+i)/(2-i),\qquad w_2=(3+2i)/(3-2i).
+\]
+The two numerators are Gaussian primes of distinct norms, each nonassociate to its conjugate. Taking valuations at those primes shows that $w_1^a w_2^b$ can be torsion for integer $a,b$ only if $a=b=0$. Hence $1,\theta_1,\theta_2$ are rationally independent.
+
+\para{Derivation of (M)} Take the independent forms
+\[
+                 X,\qquad \theta_1 X-Y,\qquad\theta_2 X-Z.
+\]
+If (M) fails for some $\epsilon>0$, plug in $(h,p_1,p_2)$ with $p_j$ a nearest integer to $h\theta_j$. The product is smaller than $h^{-\epsilon}$ along an infinite sequence. The norm is comparable with $h$, so [CP] with $\epsilon/2$ gives one fixed nontrivial rational linear relation holding infinitely often. Divide by $h$ and take a limit, contradicting independence.
+
+This is the entire use of [CP] for Theorem 1. No effective bound on the exceptions is needed. The assertion of algebraic independence of logarithms in the same family is unnecessary here. In particular a direct proof of (M) for these two angles would suffice in place of that library input.
+\newpage
+\sect{4. Recovering the hits without labels}
+Each $G_{j,n}/4^n$ is odd, since it is
+\[
+       C b_j^{rn}-2n\big(b_j^n-\operatorname{Re}(b_jw_j)^n\big)^r .
+\]
+Thus $|G_{j,n}|\ge4^n>n$. Both values at an index have the same sign. The construction is an integer recurrence. Indeed expansion of the real parts gives bases $4b_j^r w_j^\ell$ for $-r\le\ell\le r$, Gaussian integers closed under conjugation, with polynomial factors of degree at most one. Include the root 1 twice for the offsets. A common monic annihilator for the four rows gives one for the interleaving by replacing $X$ by $X^4$.
+
+\para{Separation} For two distinct positive anchors $A=G_{i,n}$ and $B=G_{j,m}$, put $N=\max(n,m)$. For all sufficiently large $N$ we have $|A-B|>4N$. Otherwise the anchor at the larger index is at least $4^N$, so the other is at least $4^N-4N$. All anchors at time $s$ have magnitude at most $D^{s+1}$ for fixed $D>1$. Thus $\min(n,m)\gg N$, and the nonzero difference, divisible by $4^{\min(n,m)}$, exceeds $4N$ in magnitude, a contradiction. Equal anchors have equal indices by their exact powers of two, so give identical pairs.
+
+Each sufficiently late observation therefore has its partner as unique nearest distinct observation, at distance $n$. The nearest-neighbour condition is first-order by quantifying over the third observation and comparing absolute differences. Taking the distances of mutual unique neighbours gives exactly $S$ up to finite changes, where $S_j$ denotes the times of positive $G_{j,n}$.
+
+\para{Widths} With $\beta_j=0$ the late hits have radius
+\[
+           f(t)=\frac{1}{2\pi}\arccos\left(1-(C/(2t))^{1/r}\right).
+\]
+The identity $\arccos(1-u)=2\arcsin\sqrt{u/2}$ expresses this as $t^{-1/(2r)}$ times a convergent power series in $t^{-1/r}$ with positive constant term. Differentiating gives (1). Thus Theorem 2 implies Theorem 1, including the upper bound since the range is arithmetically definable by finite recurrence computations.
+\newpage
+\sect{5. Isolating a progression by a tangent}
+Take a fixed $\sigma>0$ so small that for every pair $\delta,\delta'$ of window exponents,
+\[
+       (2-\sigma)(2+\delta)>3(1+\delta),\qquad
+                   \delta'(2-\sigma)>\sigma(1+\delta).          \tag{2}
+\]
+For instance take $\sigma<\min_j\{\delta_j,1-\delta_j\}/4$. Call a positive integer $q$ admissible for $\theta_j$ if there exists $p\in\Z$ with
+\[
+           (p,q)=1,\qquad 0<|q\theta_j-p|\le q^{-1+\sigma}.   \tag{3}
+\]
+Admissibility is used to find witnesses and is never tested in the formula.
+
+\para{Lemma 3} For every fixed $M\ge1$ and every sufficiently large admissible $q$ for either angle, there are three centres $t_0,t_1,t_2>Mq$ such that
+\[
+  \{u\in[0,Mq]\cap\Z:\ t_l+u,t_l-u\in S\ (0\le l\le2)\}
+                       =\{0,q,2q,\ldots,Mq\}.                 \tag{4}
+\]
+In this lemma $M$ is an integer. The number of centres is independent of $M$.
+
+\para{The tangent scale} Suppress the index $j$ and write $f,\delta,\theta,\beta$ for its data. By simultaneously negating $\theta,\beta,p$ if necessary we may take $\lambda=\theta-p/q<0$. By (M) we have $q^{-2-o(1)}\le|\lambda|\le q^{-2+\sigma}$. There is a unique large $T$ with $f'(T)=\lambda$. In particular
+\[
+        T\gg q^{(2-\sigma)/(1+\delta)},\qquad T/q\longrightarrow\infty .
+\]
+Let $F(t)=f(t)-\lambda t$ and $H=(T^{2+\delta}/q)^{1/2}$. Then
+\[
+             q=o(H),\qquad H=o(T),\qquad q^{-1}=o(T^{-\delta}).
+\]
+The first follows from (2). For the others use $T\ll q^{(2+o(1))/(1+\delta)}$ and $\delta<1$. The function $F$ has a minimum at $T$ and varies by order $1/q$ on a displacement of order $H$.
+\newpage
+\sect{6. Placing the tangent and excluding the other rotation}
+Since $F''\asymp T^{-2-\delta}$ on $[T/2,2T]$, a fixed sufficiently large $A$ gives $F(T+AH)-F(T)>2/q$. Choose a real $\tau\in[T,T+AH]$ and an integer $k$ so that
+\[
+                    F(\tau)+\beta=(k+1/8)/q .
+\]
+Choose $t_0$ within $q$ of $\tau$ with $p t_0\equiv k\bmod q$, possible by coprimality. Put $t_l=t_0+lq$, $l=1,2$. On the whole interval $|v-\tau|\le(M+3)q$ the mean value theorem gives
+\[
+          |F(v)-F(\tau)|\ll_M qH T^{-2-\delta}=O_M(1/H)=o(1/q).
+\]
+For $v=t_l\pm u$, $0\le u\le Mq$, this gives the two upper boundary discrepancies modulo one,
+\[
+      f(v)-(v\theta-\beta)\equiv
+                \frac{1/8\mp pu}{q}+o(1/q)\pmod1.             \tag{5}
+\]
+A hit of this rotation requires the discrepancy modulo one to be in $[0,2f(v)]$, and strict interior suffices.
+
+If $q\mid u$, both discrepancies lie strictly inside, since $q^{-1}=o(f(v))$. Conversely, if both are hits, their representatives are nonnegative and have sum $o(1)$. By (5) the sum is $(1/4+o(1))/q$, since no integer shift is possible. Thus $pu$ is at distance less than $1/2$ from $q\Z$, so $q\mid u$.
+
+\para{Excluding false matches in the union} For the other angle $\theta'$ and $d=1,2$, (M) and (3) give
+\[
+                           \dist{dq\theta'}\gg q^{-\sigma-o(1)} .
+\]
+The other window's radius is $O(T^{-\delta'})=o(q^{-\sigma-\epsilon})$ for some $\epsilon>0$ by (2). Thus for each fixed sign at most one centre can have a hit from the other rotation. Among three centres at least one uses the desired rotation on both sides. This proves Lemma 3.
+\newpage
+\sect{7. Comparing lengths without counting}
+A progression code consists of a positive step $a$, an endpoint $E$, and three centres greater than $E$. Use the predicate on the left of (4), with cutoff $E$. Require that 0 and $E$ belong and that each pair of consecutive members have difference $a$. All tests are first-order with addition, order and $S$. The minus signs are expressed by adding $u$ back. The set must be $\{0,a,\ldots,ka\}$ for some $k\ge0$. We call $k$ its length, so a singleton has length zero. The variable $k$ never appears as a count in the formula. Lemma 3 supplies codes of any fixed length for all large admissible steps. For zero length one may use the same centres with cutoff zero.
+
+\para{Near steps} For codes of steps $a,b$ require that the relation
+\[
+                        3|v-w|<\min(a,b)
+\]
+give a bijection between the two sets. This is first-order by existence and uniqueness in both directions. It forces equal lengths and succeeds for common length $k$ whenever $3k|a-b|<\min(a,b)$, by matching corresponding multiples.
+
+\para{A sum of steps} Given codes of steps $a,b,c$, require $c=a+b$, $E_c=E_a+E_b$, and that the $c$ progression meet each of the other two only at zero. Write $i,j,l$ for the three lengths. Then $ia+jb=lc$. If $i>j$, then $j<l<i$ and
+\[
+                        (i-j)a=(l-j)c>0 .
+\]
+This point is in both the $a$ and $c$ progressions. Interchanging $a,b$ deals with $j>i$. Thus $i=j=l$. Conversely the test succeeds at any common length $k$ when $\gcd(a,b)=1$ and $a,b>k$. Indeed the first positive common multiple of $a,c$ is $ac$, larger than $kc$, and likewise for $b,c$.
+
+We call these the near test and the sum test. Neither presumes anything about the source or Diophantine quality of the steps in a proposed witness. That feature will ensure soundness. A connected collection of these tests forces one common length.
+\newpage
+\sect{8. A first-order multiplication test}
+The following finite configuration suffices. Use a fixed list of positive steps $v_j$ with fixed signs $\epsilon_j$ satisfying $\sum_j\epsilon_j v_j=1$. Include positive steps $q,h$. Supplement the list with a fixed pattern of auxiliary steps, near tests and sum tests connecting every step to $q$. All steps are variables. Repeating a variable is allowed.
+
+\para{Three copies} With the same numerical steps make three copies of all progression codes and tests, with independent choices of centres and endpoints. Write $E_a^x,E_a^y,E_a^z$ for the endpoints of a step $a$ in the respective copies. Require
+\[
+       \sum_j\epsilon_j E_{v_j}^x=x,\qquad
+       \sum_j\epsilon_j E_{v_j}^y=y,\qquad
+       \sum_j\epsilon_j E_{v_j}^z=z .
+\]
+The common lengths in the three copies must be $x,y,z$, because the signed sum of the steps is one. All signed equations can be rearranged over $\N$.
+
+\para{One extra sum test} Set $b=E_q^x+h$. In the second copy adjoin progression codes of steps $b$ and $q+b$, and require the sum test with the existing $q$ code of that copy. Finally require
+\[
+                          E_b^y=E_q^z+E_h^y .                   \tag{6}
+\]
+The new codes have length $y$. Substitution gives $y(xq+h)=zq+yh$, so $xy=z$ since $q>0$. This proof of soundness covers all zero inputs and all possible choices of centres and steps.
+
+\para{What remains for completeness} For every fixed $x,y,z$ with $xy=z$ we must supply the witnesses for one pattern independent of the inputs. In particular we need codes at steps $h+xq$ and $h+(x+1)q$. This avoids requesting a primitive approximation at the possibly nonprimitive multiple $xq$. The next sections provide the entire configuration. Quantifying its finite list of numbers and expanding the tests of Section 7 then gives a single first-order formula.
+\newpage
+\sect{9. Two quantitative consequences of (M)}
+We use two classical geometry-of-numbers facts. Minkowski's second theorem bounds the product of successive minima of a determinant-one Euclidean lattice above and below by constants depending only on the dimension. The Euclidean covering radius times the shortest nonzero dual length is bounded in fixed dimension [Tr].
+
+\para{A mixed lower bound} For $u,v\in\Z$ not both zero and $D=\max(|u|,|v|)$ we have
+\[
+                        \dist{u\theta_1+v\theta_2}\gg D^{-3}.   \tag{7}
+\]
+To see this consider the determinant-one lattice
+\[
+        (m/X,\sqrt X(m\theta_1-p_1),\sqrt X(m\theta_2-p_2)),
+                              \quad m,p_1,p_2\in\Z .
+\]
+Its shortest nonzero length is $\ge X^{-o(1)}$. Otherwise for fixed $\eta>0$ we have $0<|m|\le X^{1-\eta}$ and both errors $\le X^{-1/2-\eta}$ along a sequence. Bounded $m$ is impossible by irrationality. The product violates (M). Thus the last minimum is $\le X^{o(1)}$ by Minkowski, so every nonzero dual vector has length at least $X^{-o(1)}$ by pairing with three independent short vectors.
+
+For a nearest integer $p$ to $u\theta_1+v\theta_2$ a dual vector is
+\[
+              \big(X(p-u\theta_1-v\theta_2),u/\sqrt X,v/\sqrt X\big).
+\]
+If the distance is $\le D^{-3}$ along an unbounded sequence, use $X=D^{5/2}$ to obtain a contradiction. This also excludes exact relations by taking multiples. This proves (7).
+
+\para{A basis at each scale} For a single angle $\theta=\theta_j$ we have $\dist{m\theta}\ge |m|^{-1-o(1)}$ by (M). Consecutive continued fraction denominators therefore grow by at most a factor $m^{o(1)}$, using the convergent error bound. At each scale $N$ take the last two denominators $q,h\le N$ and numerators $p,l$. Then
+\[
+     q,h=N^{1+o(1)},\quad |q\theta-p|,|h\theta-l|\le N^{-1+o(1)},
+                   \quad ql-ph=\pm1.                         \tag{8}
+\]
+\newpage
+\sect{10. Making one from finitely many approximate returns}
+Choose $\eta=\sigma/10$, $\rho=1+\eta/4$ and $N_i=T^{\rho^i}$ for $0\le i<s$. Choose the fixed integer $s\ge4$ with $\rho^{s-2}>4$. Use the angles $\alpha_i=\theta_1,\theta_2$ alternately, starting with $\theta_1$. We claim that for all large $T$ there are integers $d_i$ with
+\[
+       \sum_i d_i=1,\qquad |d_i|\le N_i,\qquad
+                      \dist{d_i\alpha_i}\le N_i^{-1+\eta}.     \tag{9}
+\]
+Here is a specialization of the lattice argument of [P, Sections 16--18].
+
+Set $x_{-1}=x_{s-1}=0$. Take the full lattice with coordinates
+\[
+ \left(\frac{x_i}{N_i}\right)_{0\le i<s-1},\qquad
+ \left(N_i^{1-\eta}\big(\alpha_i(x_i-x_{i-1})-p_i\big)\right)_{0\le i<s}
+\]
+for integer internal $x_i$ and integer $p_i$. A bounded dual vector gives integers $k_i$ with
+\[
+ |k_i|\ll N_i^{1-\eta},\qquad
+                  \dist{k_i\alpha_i-k_{i+1}\alpha_{i+1}}\ll N_i^{-1}
+                  \quad(i<s-1)
+\]
+by pairing with the $p_i$ and then the $x_i$. Add two successive comparisons. Since $\rho^2(1-\eta)<1$, the single-angle consequence of (M) forces $k_i=k_{i+2}$ for large $T$. Indeed a nonzero difference of size $O(N_i^{\rho^2(1-\eta)})$ has distance from a return larger than any fixed multiple of $N_i^{-1}$.
+
+Now all $|k_i|\ll T$ from the first two bounds. By (7) the last comparison forces both entries zero, so all vanish. The remaining dual coordinates are multiples of $N_i$, hence zero. Thus the shortest dual length tends to infinity. By [Tr] the covering radius tends to zero.
+
+Changing $x_{s-1}$ to 1 translates the lattice. A point of norm below $1/3$ now gives (9) with $d_i=x_i-x_{i-1}$, since $N_i$ increase and $T$ is large.
+\newpage
+\sect{11. Replacing the returns by primitive steps}
+The $d_i$ may vanish, have either sign or correspond to nonprimitive approximations. We replace each by four positive steps, all asymptotic to the same size within that group. Fix $i$ and use
+\[
+            N=N_i,\qquad R_i=N_i^{1+4\eta},\qquad \theta=\alpha_i .
+\]
+Choose the basis of (8) for this angle at $N$. With $p_d$ a nearest integer to $d_i\theta$, write
+\[
+                       (d_i,p_d)=a(q,p)+b(h,l),\qquad a,b\in\Z .
+\]
+By the unit determinant and (9),
+\[
+  |a|=|d_i(l-h\theta)+h(d_i\theta-p_d)|\le N^{\eta+o(1)},
+          \qquad |b|\le N^{\eta+o(1)} .
+\]
+Take $K=\lfloor R_i/q\rfloor$ and $L=\lfloor R_i/h\rfloor$. Use the four steps
+\[
+   v_{i,1}=(K+a)q+h,\quad v_{i,2}=Kq+h,\quad
+   v_{i,3}=(L+b)h+q,\quad v_{i,4}=Lh+q .
+\]
+They are all positive and asymptotic to $R_i$, since $K,L=N^{4\eta+o(1)}$. They satisfy
+\[
+                v_{i,1}-v_{i,2}+v_{i,3}-v_{i,4}=d_i .
+\]
+This holds even in a zero group, where repeated steps are allowed.
+
+Each step $v$ is primitive with its corresponding numerator, since its basis coefficients have the form $(m,1)$ or $(1,m)$. The angular error is at most $N^{-1+4\eta+o(1)}$ by (8). This is at most $v^{-1+\sigma}$ for large $T$, since $\sigma=10\eta$ and
+\[
+                 -1+4\eta < (1+4\eta)(-1+10\eta).
+\]
+Thus all the steps are admissible. By Lemma 3 they support progressions of every required fixed length. Since the steps in a group have ratios tending to one, all the near tests within a group succeed at any common fixed length for large $T$. By (9) the signed sum over the groups is exactly one.
+\newpage
+\sect{12. Connecting the groups and completing the proof}
+For each $0\le i<s-1$ choose a basis $(q_i,p_i),(h_i,l_i)$ as in (8) at $N_i$, always for $\theta_1$, even if group $i$ uses $\theta_2$. For $j=i,i+1$ put
+\[
+           b_{ij}=\lfloor R_j/q_i\rfloor q_i+h_i,\qquad
+                               c_{ij}=b_{ij}+q_i .
+\]
+Both are asymptotic to $R_j$. Each is primitive with its numerator as in Section 11. The coefficient on $q_i$ is at most $N_i^{5\eta+o(1)}$, since $\rho(1+4\eta)<1+5\eta$. The error is $\le N_i^{-1+5\eta+o(1)}$, and
+\[
+                   -1+5\eta<(1+5\eta)(-1+10\eta).
+\]
+Thus $b_{ij},c_{ij}$ are admissible, as is $q_i$. Require the sum test for $q_i,b_{ij},c_{ij}$ and a near test for $b_{ij}$ and $v_{j,1}$. These tests succeed for any fixed common length for sufficiently large $T$, using $\gcd(q_i,b_{ij})=\gcd(q_i,h_i)=1$. Sharing $q_i$ connects the two groups. Impose near tests from the first to the other three steps within each group.
+
+\para{The multiplication steps} Take $q=q_0,h=h_0$. Include the sum test for $q,h,q+h$ in all copies. For the extra test in Section 8, the steps $h+xq$ and $h+(x+1)q$ are primitive with their numerators by (8), and have size $N_0^{1+o(1)}$ and error at most $N_0^{-1+o(1)}$ for fixed $x$. They are admissible. Again $\gcd(q,h+xq)=1$.
+
+For any fixed $x,y,z$ with $xy=z$, choose $T$ sufficiently large and all codes at their designated lengths. Every required test passes, and (6) holds. The entire pattern depends only on the fixed number of scales, even though the witness values depend on the inputs. Conversely Section 8 rejects every false product. This proves Theorems 2 and 1.
+\newpage
+\sect{13. An exact test for a family of recurrences}
+For each member of a finite nonempty list choose a rational point
+\[
+             w_j=(u_j+i v_j)/b_j,\qquad
+             u_j^2+v_j^2=b_j^2,\qquad b_j>0\ \text{odd},
+\]
+of infinite order and an integer $r_j\ge1$. Use $G_{j,n}$ as in Section 1 with $r=r_j$ and $C=8\cdot128^{r_j}+1$. Take the union of the corresponding pairs, again without labels. Section 4 still recovers the union of positive times. All annihilators and parity arguments apply unchanged.
+
+\para{Theorem 4} Assuming the integer and projective forms of [CP], ordinary multiplication is definable exactly when the subgroup generated by the $w_j$ modulo torsion has rank at least two.
+\begin{itemize}
+\item In rank at least two the theory has degree $0^{(\omega)}$.
+\item In rank one the only persistent signed sum at every fixed cost is zero. The earlier logical arguments also give an upper bound of $0''$ as explained in Section 17.
+\end{itemize}
+The rank is computable by factoring the Gaussian numerators and denominators and taking the rational rank of the resulting valuation vectors. The kernel consists of Gaussian units. Thus this is a test directly on the displayed family data. It does not claim that a presentation in this family can always be recognized from an arbitrary recurrence.
+
+\para{Proof in rank at least two} Group angles by proportionality in the rational vector space $\mathbb R/\Q$. There are at least two groups. Take a fixed positive stride $D$ such that within each group $D\theta_j\equiv a_j\phi\bmod1$ for nonzero integers $a_j$ and one angle $\phi$ specific to that group. This follows by clearing all rational denominators. The predicate of $n$ such that $Dn$ is a hit is definable. For this predicate choose one representative per group, first maximizing $r_j$, then minimizing $|a_j|$ among those tied. Only two groups will supply steps. All other windows must still be accounted for in the progression test.
+\newpage
+\sect{14. Why extra windows cannot introduce false steps}
+Fix one chosen representative with angle $\theta=a_j\phi$ and radius $f(t)=f_j(Dt)$. Apply (3) and the tangent construction of Sections 5--6 to this angle. For any window $l$ in its group, a hit at $v$ gives
+\[
+       v\theta\in \frac{a_j}{a_l}\Z+
+           \left[-|a_j/a_l| f_l(Dv),\ |a_j/a_l| f_l(Dv)\right]
+                 \pmod1 .
+\]
+Thus there are finitely many possible centres modulo one. If $r_l=r_j$ and $|a_l|=|a_j|$, it is precisely the representative window. Every other radius on the right is at most $(1-c)f(v)$ for some fixed $c>0$ on a tail, by the choice of representative. This uses the identical constants for equal $r_j$.
+
+Suppose both $t+u,t-u$ hit within that group, where $t$ is a tangent centre and $0\le u\le Mq$. Their phases sum modulo one to $2t\theta$, which by construction has representative
+\[
+                     2f(t)-(1/4+o(1))/q .
+\]
+Here we use the sign of the angle chosen in Section 5, reflecting the finite centres if needed. Since the widths tend to zero, the two selected centres must sum to zero modulo one. Hence the two signed errors sum to the small positive number displayed. As $q^{-1}=o(f(t))$ and $f(t\pm u)\sim f(t)$, this is impossible if either error has the smaller bound. Thus both points hit the representative window itself.
+
+For each of the $m$ windows outside this group, (M) holds with the representative angle by Section 3, since the two stride angles are rationally independent with 1. Use $2m+1$ centres spaced by $q$ instead of three, choosing $\sigma$ for all exponents. The estimates of Section 6 hold for all fixed differences $dq$, $1\le d\le 2m$. Each outside window can account for at most one centre per sign. One centre is therefore clean on both sides. A common number of centres, larger if needed, serves both chosen groups. Lemma 3 follows with this fixed change, and Sections 7--12 prove the positive conclusion.
+\newpage
+\sect{15. The single direction case}
+For completeness we give a short version of the argument of [P] specialized to these anchors. Suppose all the $w_j$ lie on a single rational line modulo torsion. There is a common infinite-order point $e^{2\pi i\theta}$ that is an integral power, possibly negative, of each $w_j$. At a late hit on row $j$,
+\[
+                          \dist{n\theta}\ll n^{-\delta}         \tag{10}
+\]
+for a fixed $\delta>0$ valid on all rows.
+
+\para{The projective input} Work in $K=\Q(i)$ with its one complex place. Use a fixed finite set $S$ of finite places and the complex place. Take absolute values extending the ordinary ones and use weights $d_v=[K_v:\Q_v]/2$. For a vector integral outside $S$, the weighted product of its local maximum norms over these places is at least its absolute projective height in multiplicative units. Consequently the projective form of [CP] gives the following rule in dimension $d\ge2$.
+
+For vectors of logarithmic projective height $O(L)$ with $L\to\infty$, a product of the absolute values of $d$ independent forms per place, weighted as above, of size $\le e^{-cL}$ for fixed $c>0$ forces membership on a subsequence in one proper $K$-linear subspace. Indeed division by all the local maximum norms to the power $d$ supplies the height exponent $d$, and the gain supplies a further fixed positive exponent. We use coordinate forms at finite places and fixed curve-period coefficients at infinity.
+
+\para{A basis convention} From a fixed finite list of coordinate sequences take a smallest-dimensional $K$-subspace containing infinitely many vectors and restrict to that subsequence. Select a basis of coordinate functions there. Dependencies then have fixed coefficients, and no fixed nonzero linear relation on the basis holds infinitely often. This remains true on further infinite subsequences. In particular the product gain above is impossible on that basis.
+
+In the expansions of the anchors clear a fixed integer denominator. Nonzero terms are $Q(n)\lambda^n$ with Gaussian integer coefficients and $|\lambda|>1$. Include all primes of the bases in $S$. At $n\le L$ the product for one unchanged coordinate costs at most a polynomial in $L$, by the product formula for $\lambda$ and the polynomial coefficient bound.
+\newpage
+\sect{16. A nonzero anchor sum cannot be hidden}
+Fix a cost $k$ and consider signed sums $z$ of at most $k$ observations whose smallest value $m$ tends to infinity. Write
+\[
+                       z=A+\sum_j \epsilon_j n_j
+\]
+where $A$ is the signed anchor sum and only the occurrences of shifted rows contribute to the index sum. All indices tend to infinity.
+
+Suppose along a sequence that $A\ne0$ and $\log(2+|z|)=o(\log\log m)$. Expand $A$ into terms from Section 15 and take a basis of these terms alone, absorbing fixed denominators into the expression for $A$. Retain only the basis coordinates with nonzero coefficient in that expression. At least one remains. Let $L$ be their largest time. We have $L\gg\log m$ by the exponential upper bound on the observations.
+
+\para{Growth} The largest modulus of these coordinates is $\ge e^{cL}$ for some $c>0$ since nonzero Gaussian integers have modulus at least one. We must have $|A|\ge e^{cL/2}$ eventually after reducing $c$ if needed. Otherwise at infinity replace a largest coordinate form by the form for $A$, keeping a fixed choice on a subsequence. Its coefficient is nonzero. This gives the forbidden product gain of Section 15, with projective log height $O(L)$ and all unchanged products of polynomial cost. Dimension one is immediate from the expression for $A$.
+
+\para{Fast indices} Split the contributing index terms according to subsequential limits of $\log n_j/L$ in $[0,\infty]$. Those with positive limit, including infinity, are fast. At least one is fast by growth and the small size of $z$. Put $a=\sum_{\rm slow}\epsilon_j n_j-z$, so $\log(2+|a|)=o(L)$. Now the fast terms sum to $-A-a$. By (10) this gives
+\[
+                  |\theta(A+a)-p|\ll e^{-c'L},\qquad p\in\Z
+\]
+for some $c'>0$. The right side tolerates arbitrary cancellation among the fast indices. We have $\log(2+|p|)=O(L)$.
+\newpage
+\sect{17. Excluding multiplication in rank one}
+Apply the basis convention again, prioritizing $1,a$ and the retained exponential coordinates before $p$. The height is $O(L)$. If $p$ is independent, replace its form at infinity by $\theta(A+a)-p$. Its finite factors cost at most one since $p$ is integral. All remaining products cost $\exp(o(L))$, a contradiction.
+
+If dependent, some coordinate with nonzero coefficient in $A+a$ has exponentially large modulus on a subsequence by Section 16. Its coefficient in the error form cannot vanish since $\theta$ is real irrational and both algebraic coefficients belong to $\Q(i)$. Replace that coordinate form at infinity and obtain the same contradiction. The basis has dimension at least two because it includes 1 and spans an unbounded total.
+
+\para{Consequences} For a fixed $z$ persisting arbitrarily late we must therefore have $A=0$ on a tail of its representations. Taking limits in (10) gives $\dist{z\theta}=0$, hence $z=0$. More generally if $A=0$ then $\dist{z\theta}\ll(\log m)^{-\delta}$. The dimension-two integer form of [CP] gives $\dist{z\theta}\gg |z|^{-2}$ for nonzero $z$, by the proof of Section 3 with one angle. Combining the cases, at each fixed cost all sufficiently late nonzero outputs satisfy
+\[
+                         |z|\ge c_k(\log m)^{\gamma_k}
+\]
+for some $c_k,\gamma_k>0$. Otherwise a sequence with $\log(2+|z|)=o(\log\log m)$ would contradict one of the two arguments.
+
+The range is computable by the bound $4^n$ on anchor magnitudes. The fixed-query reduction of [P, Section 6] now gives $T_U\le_T0''$, using the earlier logical result [W, Theorem B]. This upper bound alone rules out multiplication. For an independent check, the next page gives the direct obstruction from signed sums, without that logical result. The exact degree in rank one is not determined here.
+\newpage
+\sect{18. A direct obstruction from signed sums}
+Here is the needed implication from [S, Theorem 1]. For any unary set $U$ write $S_k(t)$ for all signed sums of at most $k$ observations $\ge t$, with repetitions and the empty sum allowed. Write $D_k=\bigcap_t S_k(t)$. Suppose every $D_k=\{0\}$.
+
+\para{Zero density} If some $S_k(0)$ had positive upper density in symmetric intervals, take the least such $k$ and call the upper density $\Delta$. Removing the observations below any fixed $t$ loses at most a finite union of translates of $S_{k-1}(0)$, so $S_k(t)$ has the same upper density. For any positive integer $B$, take $t$ so large that no integer from 1 through $B$ belongs to $S_{2k}(t)$. Then $S_k(t)$ and its first $B$ translates by positive integers are pairwise disjoint. Counting them along intervals realizing the upper density gives $(B+1)\Delta\le1$, a contradiction.
+
+\para{Crossing a boundary} If multiplication were definable, so would be $y=\lfloor\sqrt2\,x\rfloor$ by squaring inequalities. In its definition replace each predicate occurrence by an observation variable with an equality. Eliminate ordinary bound variables from the inside out. For an existential variable with least successful value at least a common multiple $P$ of all moduli in its scope, subtract $P$. The child truth changes, so some linear inequality changes at some assignment to inner observation variables. A nonzero integer coefficient then expresses the least witness by a rational affine expression in the other variables and fresh observations, with discrepancy from a fixed finite set. Test all these candidates and values below $P$, checking integrality and substituting in the whole child. Negation handles universal quantifiers. This leaves observation quantifiers and linear tests and congruences.
+
+Now add a common period to the correct $y$. Truth changes, so the same crossing argument puts $ay+bx+c$ in $S_k(0)$ for one of finitely many integer triples with $a\ne0$, for a fixed $k$. Each function of $x$ here has nonzero slope up to bounded error. Its fibres are uniformly bounded and its image on $[0,N]$ has magnitude $O(N+1)$. Counting forces positive upper density, a contradiction.
+\newpage
+\sect{19. Scope, sources and review}
+\para{What changed} In [P] a signed sum of late observations could yield any integer for the two-rotation example. That statement gave no way to constrain the witnesses to encode products. Here curvature supplies progressions with variable steps. The sum test compares lengths exactly. The second angle supplies the signed identity needed to recover an ordinary length. Section 11 makes its steps primitive, and the connections of Section 12 synchronize the lengths across scales. None of the formulas needs to test coprimality or evaluate an angle.
+
+\para{Scope} The rank test uses the specific pair construction of Section 13. For other recurrences one first needs a definable way to extract a suitable return predicate. Curved targets in higher-dimensional tori, moving targets, and critical widths of order $1/n$ do not follow from the tangent argument here. Neither the general four-degree conjecture nor the synchronized sum $2^n+3^n$ is decided by these theorems.
+
+\para{[CP]} OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{family 382 on arithmetic tensor geometry, periods and transcendence}. See the \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{proof entry points} \texttt{integer\_subspace} and \texttt{projective\_subspace}. Only the former is used for the positive recurrence result. The latter is used for rank one. Section 3 states precisely the consequence required for the concrete pair. Upstream proofs have not been independently checked here.
+
+\para{[Tr]} Banaszczyk, \emph{New bounds in some transference theorems in the geometry of numbers}, Math.\ Ann.\ 296 (1993), 625--635. We use only a bound in fixed dimension. We also use Minkowski's second theorem and elementary continued fractions.
+
+\para{Project background} [P] \emph{Rare returns across different scales in integer recurrence ranges}, [S] \emph{Signed sums, return times and recoverable multiplication}, and [W] \texttt{recurrence-synthesis.pdf}. The accompanying checks exercise finite examples of tangent selection and first-order tests, including adversarial unequal lengths. They do not prove asymptotic existence. No claim of priority is made.
+\newpage
+\sect{20. A finite witness for the two specified angles}
+The review bundle includes a concrete instance of the construction at $r=1$. The search used lattice reduction to find a representation of 1 in an integer basis of denominators. The independent checker uses only integer arithmetic. It verifies the reduced instance with 34 groups directly, without assuming that this number of groups works at every length.
+
+\para{The unlabelled predicate} For $r=1$ the anchor magnitude at $n$ is at most $52^n(1025+4n)\le 2^{7n+11}$. In Section 4 if $N\ge100$ and two distinct anchors are within $4N$, the smaller index is at least $(2N-12)/7\ge N/4$. The divisibility contradiction already works at this threshold. Below 100 the script checks all 199 distinct anchors. The index zero gives an isolated singleton and is never a mutual nearest neighbour. Thus all positive hit times are read exactly in this example.
+
+\para{Checking whole progressions} Steps $q$ have 154 to 358 decimal digits. The script certifies all offsets $0\le u\le6q$ together. With the signs of Section 5 it verifies, on $[t_0-6q,t_0+8q]$,
+\[
+   k<q f(v)+(p-q\theta)v<k+1/4,\qquad
+                   1/q<f(v)<1/8,\qquad p t_0\equiv k\bmod q.
+\]
+It also checks $\dist{dq\theta'}>2\max f$ for $d=1,2$ on the other angle. The sum of the two discrepancies for a double hit is therefore strictly between zero and $1/(2q)$, forcing $q\mid u$ as in Section 6. All multiples pass. For the enclosures write $y=\sqrt{1025/(4v)}$. Use $y\le\arcsin y\le y(1+y^2)$ for $0\le y\le1/2$, the lower tangent to $y/\pi$ and the endpoint maximum for the convex upper bound after adding the linear term.
+
+\para{Results} There are 308 certified selections, a signed identity using 136 steps, and 302 distinct steps in the connected comparison tests before the extra product test. All 343 triples in $\{0,\ldots,6\}^3$ gave the right result, including 27 true products. Separately, 1,488 unequal-length triples passed the endpoint equation in the small stress test. The intersection conditions rejected all of them.
+\end{document}
