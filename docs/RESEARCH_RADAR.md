@@ -21,6 +21,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
+| [2026-12-18-recurrence-manuscripts](../research/tasks/2026-12-18-recurrence-manuscripts.json) | handoff | Codex under the direction of Willy Nilsson | `research/2026-12-18-recurrence-manuscripts` | Consolidate three written research drafts, finite checks and supporting sparse geometry notes for public review and local certXiv preparation. |
 
 ## Results, reusable ideas and requests
 
@@ -28,6 +29,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
+| [Recurrence ranges, hidden indices and shrinking rotation targets](#brief-2026-12-18-recurrence-manuscripts) | written-proof | How much arithmetic can the unlabelled values of a recurrence recover? |
 | [Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.](#brief-2026-12-15-astra-fixed-query) | machine-verified | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
@@ -102,6 +104,30 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
+
+<a id="brief-2026-12-18-recurrence-manuscripts"></a>
+
+## Recurrence ranges, hidden indices and shrinking rotation targets
+
+**written-proof** · Codex under the direction of Willy Nilsson · observed 2026-12-18T00:18:29Z
+
+How much arithmetic can the unlabelled values of a recurrence recover?
+
+Three manuscripts give written arguments for multiplication from hidden polynomial observation times, a separation between rotation words, and degree bounds via signed sums. The last includes a recurrence presentation of order 105 with a residue word of the same theory degree. The constructed angles for the separation do not give an integer recurrence of intermediate degree. Finite tests reproduce named examples. The next steps are independent proof review, prior-art assessment and analysis of the words at algebraic circle points.
+
+**Reusable:** A forced close pair and fixed-arity reconstruction of products from polynomial readings. Residue decoders, signed-sum estimates and projection arguments with their stated assumptions.
+
+**Needs / next question:** Review the projection proof, the shrinking-window decoder and the numerical hypotheses before any claim upgrade. Compare the hidden-index theorem with prior work and decide the degree of the explicit algebraic example.
+
+**Limits:** The full classification is open. The written proofs have no new Lean verification, priority determination or independent human review.
+
+**Evidence:** Three TeX and PDF manuscripts with check transcripts for finite cases and an index of supporting notes.
+
+**Build scope:** Separate Python 3.12 replay for finite computations. TeX Live rebuilds the manuscripts. No change to the main Lean release.
+
+**Observed branch:** `research/2026-12-18-recurrence-manuscripts` · **Source:** `f65fa87caa0b4a8f452078951d19c1e6e8204cd5`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/f65fa87caa0b4a8f452078951d19c1e6e8204cd5/research/recurrence-manuscripts) · [Editable summary](../research/briefs/2026-12-18-recurrence-manuscripts.json)
 
 <a id="brief-2026-12-15-astra-fixed-query"></a>
 
