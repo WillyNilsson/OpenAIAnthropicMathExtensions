@@ -1,0 +1,821 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Affine box compilation: exact promise domains and the cost of totalization
+
+Priority and Lean plan
+
+The immediate objective should be AffineBoxCompiler, completing the chain Astra0027–Astra0032. There is a further degree distinction worth proving at the same time: allowing the compiler to diverge outside the finite-fibre promise reduces its requisite oracle strength from the second jump to the first. Merely requiring the compiler to return some code everywhere restores the second-jump lower bound, even if the returned code has no obligations whatsoever outside the promise.
+
+1. Repair Extensions/Astra0033.lean. The three reported failures are failures to expose beta-redexes before arithmetic normalization, not mathematical defects in signed arithmetic. Explicit `change` statements are given below.
+
+2. In Extensions/Astra0034.lean, import Astra0033 and instantiate `line_find_box` from Astra0032 with `line_affine_member` on the product of the coefficient parameter and the augmented candidate vector. Prove computability of `lineBox` directly from its definition in Astra0031. Establish the exact search domain using `affine_fiber_bound` and a finite-product embedding for the converse.
+
+3. In AffineBoxCompiler.lean, prove bounded vector quantification computable by induction on the dimension, using `line_bounded_exists` and `lineCons`. Specialize the resulting ordinary program in the coefficient and box constant. Consult JumpCut, PromiseSpec, PromiseConverse and Tuple for the existing program and oracle interfaces. Do not put an oracle in the generated program.
+
+4. Prove the totalization lower bound using the labelled family in DirectMarker and Article, the rejection convention in Jump and the infinitude interface in SentenceDegree. This is a separate theorem from the existing singleton lower bound.
+
+5. Return to the nonadaptive upper reduction after this closure. Its remaining central obligation is the uniform ordinary-variable elimination transformer following Astra0026, not another construction of ordered Muller readers.
+
+The first four steps close an explicit outstanding obligation while producing an additional mathematical distinction. The recurrence argument below also gives a route to extending the promise theorem beyond the specific sequence \(nB^n\).
+
+1. Repairing joint affine membership
+
+The issue in the displayed Astra0033 errors is that Lean is treating an application of a lambda as an opaque arithmetic expression at the point where the tactic runs. In particular, the apparent possibility that a constant negative integer invalidates the first identity results from the tactic not identifying the constant with the expression involving its positive and negative parts.
+
+The three replacements I recommend are as follows. These are proposed source edits, not claims of a successful replay.
+
+For `line_int_const`:
+
+```lean
+theorem line_int_const (a : ℤ) : LineInt (fun _ : X => a) := by
+  refine ⟨_, _, const a.toNat, const (-a).toNat, ?_⟩
+  intro x
+  change a = (a.toNat : ℤ) - ((-a).toNat : ℤ)
+  omega
+```
+
+For the final proof in `line_int_add`, after the existing `refine`:
+
+```lean
+  change f x + g x =
+    ((p x + r x : ℕ) : ℤ) - ((q x + s x : ℕ) : ℤ)
+  rw [h x, k x]
+  simp only [Int.natCast_add]
+  omega
+```
+
+For the final proof in `line_int_mul_nat`:
+
+```lean
+  change f x * (a x : ℤ) =
+    ((p x * a x : ℕ) : ℤ) - ((q x * a x : ℕ) : ℤ)
+  rw [h x, sub_mul, Int.natCast_mul, Int.natCast_mul]
+```
+
+These establish precisely the arithmetic identities needed:
+
+\[
+a=a^+-a^-,
+\]
+
+\[
+(p-q)+(r-s)=(p+r)-(q+s),
+\]
+
+\[
+(p-q)a=pa-qa.
+\]
+
+No closure of arbitrary integer multiplication is necessary for affine membership: the second factor in each multiplication is a natural candidate coordinate or natural target parameter.
+
+The existing design of `LineInt` is therefore sufficient. Changing the signed representation or introducing another integer coding layer would add unnecessary obligations.
+
+2. Exact domain of the affine box search
+
+Fix \(B\ge2\), finite types \(R,J\), a dimension \(n\), and a selection map
+
+\[
+\operatorname{col}:J\longrightarrow \operatorname{Fin}(n).
+\]
+
+The map need not be injective.
+
+Let \(M_z,u_z,v_z\) be families of signed matrices and vectors with the computable signed presentations required by Astra0033. Define
+
+\[
+F_z(b)=
+\left\{x\in\mathbb N^n:
+M_zx=u_z+bv_z,\quad
+x_{\operatorname{col}(j)}\in U_B\text{ for every }j
+\right\}.
+\]
+
+Let \(k:\mathbb N\to\mathbb N\) be computable, with
+
+\[
+b\le B^{k(b)}.
+\]
+
+Put \(d=|\operatorname{Option}(J)|\) and
+
+\[
+N_C(b)=(k(b)+C)2^d,\qquad
+S_C(b)=N_C(b)B^{N_C(b)}.
+\]
+
+This is exactly the `lineBox` shape in Astra0031.
+
+Theorem 1. There is a partial \(0'\)-computable function \(c\) such that
+
+\[
+c(z)\downarrow
+\quad\Longleftrightarrow\quad
+\forall b,\ F_z(b)\text{ is finite}.
+\]
+
+Whenever defined,
+
+\[
+c(z)=\min\left\{C:
+\forall b\ \forall x\in F_z(b),\
+\sum_j x_j<S_C(b)\right\}.
+\]
+
+In particular, the search has the exact promise domain, not just guaranteed convergence on that domain.
+
+Proof.
+
+For a fixed coefficient parameter \(z\), the forward existence of a suitable constant under the promise is precisely the result of `affine_fiber_bound` in Astra0031. Its existential choice of constant causes no uniformity difficulty, because Astra0032 searches for a constant by testing counterexamples rather than attempting to extract that choice.
+
+For the converse, suppose a constant \(C\) works. Fix \(b\). For each \(x\in F_z(b)\),
+
+\[
+x_j\le\sum_i x_i<S_C(b)
+\]
+
+for every coordinate \(j\). Consequently \(F_z(b)\) is contained in the image of the finite set
+
+\[
+\operatorname{Fin}(n)\to\operatorname{Fin}(S_C(b))
+\]
+
+under coordinatewise inclusion into \(\mathbb N\). This proves finiteness. The argument also handles dimension zero and a zero box size.
+
+For effectiveness, write
+
+\[
+\operatorname{Bad}(z,C)
+\iff
+\exists b,x\
+\left(x\in F_z(b)\ \land\
+S_C(b)\le\sum_jx_j\right).
+\]
+
+The matrix membership relation is jointly computable by Astra0033. The box size is jointly computable by multiplication, addition and exponentiation with fixed base. Thus Bad is computably enumerable uniformly in \(z,C\). The halting oracle decides it.
+
+Search successively for the first \(C\) for which Bad is false. The preceding two paragraphs identify the domain exactly. ∎
+
+The missing converse is sufficiently small to isolate as a reusable lemma, independent of recurrence arithmetic:
+
+```lean
+theorem line_box_finite
+    {F : ℕ → ℕ → Set (Vec n)}
+    {size : ℕ → ℕ → ℕ} {z C : ℕ}
+    (h : LineBoxFits F size z C) (b : ℕ) :
+    (F z b).Finite := by
+  let forget (y : Fin n → Fin (size C b)) : Vec n :=
+    fun j => (y j).val
+  refine (Set.finite_range forget).subset ?_
+  intro x hx
+  have lt (j : Fin n) : x j < size C b := by
+    exact lt_of_le_of_lt
+      (Finset.single_le_sum
+        (f := x) (fun i _ => Nat.zero_le (x i))
+        (Finset.mem_univ j))
+      (h b x hx)
+  exact ⟨fun j => ⟨x j, lt j⟩, rfl⟩
+```
+
+For the size computation, the intended composition is especially simple. With input \(p=(C,b)\), define
+
+\[
+t(p)=(k(p.2)+p.1)2^d.
+\]
+
+A proof can follow this template:
+
+```lean
+theorem line_box_computable (B d : ℕ)
+    {cost : ℕ → ℕ} (hc : Computable cost) :
+    Computable₂ (fun C b => lineBox B d C (cost b)) := by
+  let t (p : ℕ × ℕ) :=
+    (cost p.2 + p.1) * 2 ^ d
+  have ht : Computable t :=
+    Primrec.nat_mul.to_comp.comp
+      (Primrec.nat_add.to_comp.comp (hc.comp snd) fst)
+      (const (2 ^ d))
+  apply Computable₂.mk
+  exact Primrec.nat_mul.to_comp.comp ht
+    ((line_power_computable B).comp ht)
+```
+
+For the solution test expected by `line_find_box`, use the following specialization of `line_affine_member`:
+
+\[
+\begin{aligned}
+X&=\mathbb N\times\operatorname{Vec}(n+1),\\
+M'(p)&=M(p.1),\\
+u'(p)&=u(p.1),\qquad v'(p)=v(p.1),\\
+b'(p)&=p.2(0),\\
+a'(p,j)&=p.2(j.\mathrm{succ}).
+\end{aligned}
+\]
+
+All signed hypotheses are pulled back using `line_int_comp` with `fst`. The natural-coordinate hypotheses use `Wiring.coord_primrec` composed with `snd`.
+
+The resulting predicate is definitionally the one in Astra0032:
+
+\[
+\texttt{decide ((fun j => y j.succ) ∈ F z (y 0))}.
+\]
+
+Finally, apply `line_find_box_domain` and prove
+
+\[
+\begin{aligned}
+(f(z)).\operatorname{Dom}
+&\iff \exists C,\operatorname{LineBoxFits}(F,S,z,C)\\
+&\iff \forall b,\ (F_z(b)).\operatorname{Finite}.
+\end{aligned}
+\]
+
+The first equivalence already exists. The second is the combination of Astra0031 and the finite-product lemma above.
+
+There is no need to revisit the finite-colour transport proof to establish this result.
+
+3. Specializing the ordinary decision program
+
+The next possible source of a false uniformity claim is confusing computability for each fixed \(z,C\) with a computable procedure generating the corresponding program indices.
+
+The required stronger statement is joint computability of
+
+\[
+D(z,C,b)=
+\mathbf 1\!\left[
+\exists x\in\mathbb N^n,\
+(\forall j,\ x_j<S_C(b))\land x\in F_z(b)
+\right].
+\]
+
+This predicate is computable even for incorrect box constants, and even for parameters outside the promise. Those facts are useful: specialization does not require any correctness certificate.
+
+Here is the appropriate bounded-vector induction.
+
+Lemma. Suppose \(X\) is a primcodable type, \(s:X\to\mathbb N\) is computable, and \(P(x,a)\) is a predicate on \(X\times\mathbb N^n\) computable under joint computable parameter and coordinate substitution. Then
+
+\[
+x\longmapsto
+\exists a:\operatorname{Fin}(n)\to\mathbb N,\
+(\forall j,\ a_j<s(x))\land P(x,a)
+\]
+
+is computable.
+
+Proof.
+
+For \(n=0\), use the unique empty tuple. The bounded-coordinate condition is vacuous.
+
+For \(n=m+1\), write a tuple uniquely as
+
+\[
+a=\operatorname{lineCons}(r,w),
+\qquad r\in\mathbb N,\quad w\in\mathbb N^m.
+\]
+
+Apply the induction hypothesis with parameter type \(X\times\mathbb N\), bound \(s'(x,r)=s(x)\) and predicate
+
+\[
+Q((x,r),w)=P(x,\operatorname{lineCons}(r,w)).
+\]
+
+The coordinate computability hypothesis for \(Q\) follows by cases on the output coordinate: zero is the new parameter and successors are coordinates of \(w\).
+
+The resulting computable predicate is
+
+\[
+H(x,r)\iff
+\exists w,\
+(\forall j,\ w_j<s(x))\land
+P(x,\operatorname{lineCons}(r,w)).
+\]
+
+Apply `line_bounded_exists` to
+
+\[
+\exists r<s(x),\ H(x,r).
+\]
+
+The two directions of the semantic equivalence use `lineCons` and the head-tail decomposition already used in Astra0030. ∎
+
+The quantification over parameter types in this lemma is helpful for Lean. It permits the inductive step to extend the parameter without constructing an explicit computable equivalence between function-space encodings and tuples.
+
+Apply the lemma with \(X\) coding \((z,C,b)\). The substitution hypothesis is exactly the strength supplied by `line_affine_member`: all coordinates and the target can vary computably.
+
+By ordinary program specialization there is a total computable function \(\operatorname{emit}(z,C)\) returning a code for
+
+\[
+b\longmapsto D(z,C,b).
+\]
+
+For the compiler convention in the supplied source, the program should output zero precisely when the bounded search finds no solution, and a nonzero value otherwise.
+
+Define the compiler by partial composition:
+
+\[
+\Gamma(z)=\operatorname{emit}(z,c(z)).
+\]
+
+The partial relative function \(c\) comes from Theorem 1. The emitter is ordinary and total. Therefore
+
+\[
+\operatorname{dom}\Gamma
+=\{z:\forall b,\ F_z(b)\text{ finite}\}.
+\]
+
+When defined, its output is an ordinary total decider. Indeed, the box contains every genuine solution, and the bounded search only accepts genuine solutions.
+
+This proves the promised compiler result at the computability level.
+
+Important cost boundary: searching all natural coordinates in the box does not prove polynomial running time in binary input length. Even when \(k(b)\) is logarithmic, the numerical side length of the box can be polynomial in \(b\), hence exponential in its input length. A polynomial-time output theorem needs a different implementation, discussed in Section 6 below.
+
+4. A stronger result: totalization costs a jump
+
+There is a significant difference between the following two specifications.
+
+Partial-promise compilation:
+
+The compiler must halt on every parameter having finite fibres. It may diverge elsewhere.
+
+Total-promise compilation:
+
+The compiler must return a code on every parameter. Its output need only be correct, or even total as a program, when the parameter has finite fibres.
+
+The second specification is strictly stronger.
+
+Theorem 2. Fix \(B\ge2\). There exists one finite-dimensional family of affine-target mixed linear systems, with one varying matrix entry, for which:
+
+(a) the set of parameters having finite fibres at every target is \(\Sigma^0_2\)-complete;
+
+(b) partial-promise compilation has exact oracle degree \(0'\);
+
+(c) total-promise compilation has exact oracle degree \(0''\).
+
+In (c), no correctness or termination condition is imposed on the output programs at parameters violating the promise.
+
+Proof.
+
+Take an acceptable enumeration \(W_z\) of computably enumerable sets. Apply the supplied labelled-fibre representation to the binary relation
+
+\[
+E(z,t)\iff t\in W_z.
+\]
+
+This gives a homogeneous restricted system whose solutions at coefficient \(z\) correspond bijectively to the elements of \(W_z\). Every coordinate of the corresponding solution has index at least \(t\).
+
+Choose any one of its restricted coordinates, say \(x_j\). Introduce the ordinary target \(b\) and impose
+
+\[
+x_j\ge b.
+\]
+
+This can be expressed as the equality
+
+\[
+x_j-s=b,\qquad s\in\mathbb N.
+\]
+
+Similarly, replace each original strict inequality \(L(x)<0\) by
+
+\[
+L(x)+s_L=-1,\qquad s_L\in\mathbb N.
+\]
+
+Every slack variable is uniquely determined by the original solution. The transformed system therefore retains the relevant fibre cardinalities and is of exactly the affine-target form considered in Theorem 1. Its varying entry remains a literal coefficient.
+
+Write \(F_z(b)\) for the transformed fibre and let
+
+\[
+P_z(b)\iff F_z(b)\ne\varnothing.
+\]
+
+If \(W_z\) is finite, every fibre is finite, and \(P_z\) is a finite initial segment, possibly empty.
+
+If \(W_z\) is infinite, its labels are unbounded. Since a solution labelled \(t\) has
+
+\[
+x_j\ge tB^t\ge t,
+\]
+
+there are infinitely many solutions at every target \(b\). In particular \(P_z(b)\) is true for every \(b\).
+
+Thus the family has the stronger dichotomy
+
+\[
+\begin{cases}
+\text{all fibres finite and the accepted targets bounded},&
+W_z\text{ finite};\\
+\text{all fibres infinite and every target accepted},&
+W_z\text{ infinite}.
+\end{cases}
+\]
+
+Part (a) follows because the promise is precisely
+
+\[
+\mathrm{FIN}=\{z:W_z\text{ is finite}\}.
+\]
+
+For completeness, given any \(\Sigma^0_2\) predicate
+
+\[
+Q(e)\iff \exists i\ \forall s\ R(e,i,s)
+\]
+
+with \(R\) computable, uniformly enumerate \(k\) when
+
+\[
+\forall i<k\ \exists s\ \neg R(e,i,s).
+\]
+
+This enumeration is finite exactly when \(Q(e)\) holds. Hence FIN is \(\Sigma^0_2\)-complete.
+
+For (b), Theorem 1 supplies the upper bound. For the lower bound, uniformly form an index \(z(e)\) such that \(W_{z(e)}\) is empty if program \(e\) does not halt on itself and is \(\{0\}\) otherwise. These parameters always satisfy the promise. Running a compiled decider at target zero decides the halting problem.
+
+For (c), let \(O\) be an oracle computing a total-promise compiler. By part (b), \(O\) computes \(0'\).
+
+Given any \(z\), obtain the returned program code \(p_z\). Since the compiler is total, this step terminates even if \(W_z\) is infinite.
+
+Consider the following two predicates:
+
+\[
+R(p)\iff \exists b\ [p(b)\downarrow=0],
+\]
+
+\[
+E(z,p)\iff
+\exists b,x\ [p(b)\downarrow=0\land x\in F_z(b)].
+\]
+
+Both are computably enumerable, uniformly in their arguments. In particular they are decidable using \(0'\), which is available from \(O\).
+
+I claim
+
+\[
+z\in\mathrm{FIN}
+\iff R(p_z)\land\neg E(z,p_z).
+\]
+
+If \(W_z\) is finite, the returned program is a correct total decider for a bounded initial segment. It must reject some target and cannot reject a target possessing a solution.
+
+If \(W_z\) is infinite, every target possesses a solution. Therefore any rejection at all is erroneous. A program with no rejection fails \(R\); a program with a rejection satisfies \(E\). This reasoning makes no assumption about its other computations.
+
+The equivalence decides FIN using \(O\), establishing \(0''\le_T O\).
+
+Conversely, \(0''\) decides the promise by part (a). On promised parameters run the \(0'\)-compiler of Theorem 1; elsewhere output a fixed arbitrary program. This is a total-promise compiler. ∎
+
+The key point is that the second-jump lower bound does not require correctness on infinite fibres. It follows from total production of a candidate code together with the ability to detect a witnessed erroneous rejection.
+
+This strengthens the interpretation of the finite-fibre compiler result. A statement that simply says “the compiler has degree \(0'\) under the finite-fibre promise” should specify which of these two formalizations is intended.
+
+5. Even finite menus cannot be bounded using the halting oracle
+
+The preceding proof yields a further consequence concerning candidate programs rather than a single selected program.
+
+Corollary. For the family in Theorem 2, there is no total \(0'\)-computable function producing a finite list of ordinary program codes such that, on each promised parameter, at least one listed program is a correct total decider.
+
+Proof.
+
+Suppose \(L(z)\) were such a list. Then
+
+\[
+z\in\mathrm{FIN}
+\iff
+\exists p\in L(z),\ R(p)\land\neg E(z,p).
+\]
+
+On promised inputs a correct candidate supplies the right-hand side. On nonpromised inputs no program whatsoever can satisfy it. The right-hand side is decidable using \(0'\) because the list is finite and both predicates are computably enumerable. This contradicts \(\Sigma^0_2\)-completeness of FIN. ∎
+
+In particular, define on promised parameters
+
+\[
+m(z)=\min\{p:p\text{ is a correct total decider for }P_z\}.
+\]
+
+There is no total \(0'\)-computable function \(g\) satisfying
+
+\[
+m(z)\le g(z)
+\]
+
+on all promised parameters. Otherwise list all codes from zero through \(g(z)\).
+
+Indeed, every total \(0'\)-computable proposed bound fails at infinitely many promised parameters: finitely many exceptional values could be absorbed into a single hard-coded larger constant.
+
+This separates two resource questions:
+
+- finding a valid bound by a partial \(0'\)-search;
+- providing a total \(0'\)-computable bound on the possible successful outputs.
+
+Only the first is possible.
+
+The same argument applies directly to the least valid box constant. If a total \(0'\)-computable bound for that constant existed on promised parameters, testing the finitely many candidate constants using \(0'\) would decide FIN.
+
+6. Recurrence separation and a stronger promise theorem
+
+The formal finite-fibre development currently exploits the divisibility of \(nB^n\). The supplied recurrence cancellation estimate suggests a wider theorem.
+
+There is an important complication: a general recurrence need not be injective, and can have infinitely many occurrences of one value. Finite fibres of solution values do not imply finite fibres of index witnesses.
+
+For example, the constant sequence \(F(n)=1\) satisfies the simple-root-of-unity hypothesis. The single equation \(x=1\) with its sole column restricted to the range has one solution but infinitely many unrestricted index witnesses.
+
+Consequently, a direct replacement of `line_probe_finite` by its analogue for arbitrary recurrence indices would be false.
+
+The correct repair is to control value representations, not all raw index tuples.
+
+Theorem 3. Assume the recurrence separation estimate in the supplied manuscript. Consider a mixed integer linear system with finitely many restricted columns whose ranges come from integral recurrences with simple roots of unity. For each fixed system there is a constant \(C\) such that, for every target vector of binary length \(L\) having a finite solution fibre:
+
+1. every restricted value appearing in any solution has some representation at an index at most \(C(1+L)\);
+
+2. every solution coordinate, including unrestricted coordinates, is less than \(2^{C(1+L)}\).
+
+The constant is uniform over all finite fibres of that system, even if some other targets have infinite fibres.
+
+Moreover, on computable presentations of such systems, a partial \(0'\)-compiler with exactly the all-fibres-finite domain can return ordinary polynomial-time deciders for affine target lines.
+
+Proof.
+
+Write each recurrence as
+
+\[
+F_j(n)=G_j(n)+H_j(n),
+\]
+
+where \(H_j\) has finite range and incorporates the periodic component and exceptional initial indices. Clear a fixed common denominator when considering \(G_j\).
+
+The high-sum estimate supplies exponential lower bounds for nonzero sums of the \(G_j\)-terms at high indices. In particular, for each individual sequence,
+
+\[
+G_j(n)\ne0,\quad n\text{ sufficiently large}
+\quad\Longrightarrow\quad
+|G_j(n)|\ge e^{cn}
+\]
+
+for some common \(c>0\).
+
+First normalize representations. If \(G_j(n)=0\), then \(F_j(n)\) belongs to the finite set of possible \(H_j\)-values. For every such value that actually occurs with zero \(G_j\), choose one fixed representative index with that property.
+
+There are finitely many chosen representatives. Replace every representation with zero \(G_j\) by its chosen representative. Their indices are now bounded by a system-dependent constant. No effectiveness of this finite choice is needed in the existence proof.
+
+Introduce one additional index \(t\) and the size probe
+
+\[
+2^t\le 1+\sum_i x_i.
+\]
+
+The sequence \(2^t\) satisfies the recurrence separation hypothesis and has no zero residual part.
+
+Project out the ordinary solution variables by Presburger elimination, retaining the restricted readings, target parameters and size probe. The resulting fixed formula is a Boolean combination of affine signs and congruences in these quantities.
+
+Let \(r\) be the number of restricted readings plus the size probe. For each nonempty subset of high indices, use a finite joint colour consisting of:
+
+- the signs of all high residual contributions;
+- their residues at the required moduli;
+- the bounded-component outcomes of the high coordinates;
+- whether each individual residual contribution \(G_j(n)\) vanishes.
+
+The last field is essential for the general recurrence case.
+
+For each colour, consider the supremum of the minimum high index among tuples realizing that colour. As in the published existential table argument, these suprema are either finite or infinite. There are only finitely many colours and subsets, so the finite suprema have a common upper bound.
+
+Choose fixed constants \(A,D\) large enough and set
+
+\[
+v_0=A(1+L),\qquad v_{i+1}=Dv_i.
+\]
+
+Choose \(A\) above all finite colour thresholds, normalized exceptional indices and separation exceptions. Choose \(D\) large enough that every nonzero high residual sum at indices above \(v_{i+1}\) dominates all low contributions at indices at most \(v_i\), including the target.
+
+Consider a satisfying normalized tuple, including a probe index \(t\).
+
+If some index exceeds \(v_{r+1}\), one of the \(r+1\) bands
+
+\[
+(v_i,v_{i+1}],\qquad 0\le i\le r,
+\]
+
+is empty. The high subset at this cut is nonempty. Its colour has a realization whose minimum exceeds the bound on all finite colour suprema. Therefore the same colour has realizations with the minimum high index arbitrarily large.
+
+Keep the low coordinates fixed and replace the high coordinates by such realizations.
+
+All projected signs and congruences are unchanged: a nonzero high sign dominates by separation, and zero high contributions leave the same low test. The bounded components have been preserved.
+
+Consequently the projected formula remains true.
+
+If the size probe belongs to the high subset, its exponent can be made arbitrarily large. The corresponding ordinary solution sums are then unbounded.
+
+Otherwise some restricted reading belongs to the high subset. By normalization, its residual part was nonzero, and the colour preserves this fact. Its absolute magnitude tends to infinity along the replacements. The bounded contribution cannot prevent this. Since the projected formula retains nonnegativity, its solution values are unbounded.
+
+Either case contradicts finiteness of the original target fibre.
+
+Thus every normalized restricted index and every admissible probe index is at most
+
+\[
+v_{r+1}=AD^{r+1}(1+L).
+\]
+
+Taking for each solution
+
+\[
+t=\left\lfloor\log_2\left(1+\sum_i x_i\right)\right\rfloor
+\]
+
+also bounds its coordinate sum exponentially in \(1+L\).
+
+This proves both estimates.
+
+For compilation, write \(N=C(1+L)\). Define a candidate constant to be bad when some target and some genuine solution, presented with recurrence index witnesses, satisfy at least one of:
+
+\[
+1+\sum_i x_i\ge 2^{N+1},
+\]
+
+or
+
+\[
+\text{some restricted value }x_j
+\text{ has no representation at an index }\le N.
+\]
+
+The second condition is a finite computation once the solution value is given. Importantly, it does not require deciding nonmembership in the entire recurrence range.
+
+Badness is therefore computably enumerable uniformly in the presentation and candidate constant.
+
+A halting oracle can search for the first nonbad constant. The preceding proof guarantees termination when all fibres are finite. Conversely, the coordinate bound implied by any nonbad constant forces every fibre to be finite.
+
+Finally, generate the ordinary decision program as follows:
+
+- Enumerate the restricted indices up to \(N\).
+- Compute their recurrence values and discard negative readings.
+- For each resulting tuple, test the existence of ordinary solution coordinates by the fixed Presburger projection of the matrix system.
+
+For a fixed system with \(k\) restricted readings, there are \(O((1+L)^k)\) index tuples. Recurrence values at these indices have \(O(1+L)\) bits, and evaluating the fixed Presburger projection takes polynomial time. The finite index bound ensures completeness.
+
+This proves the stated compiler result. ∎
+
+Two features distinguish this extension from a merely qualitative fixed-query argument.
+
+First, the halting-oracle search never needs to calculate the constants from the Subspace Theorem or the recurrence cancellation estimate.
+
+Second, it never needs a uniform unrestricted membership algorithm for recurrence ranges. The finite representation condition has a computably enumerable failure relation because a counterexample includes its own original representation.
+
+The conditional theorem thus isolates exactly what must be formalized on the number-theoretic side and what can proceed independently on the logical and computability sides.
+
+7. Audit of the nonadaptive proof architecture
+
+The supplied public declarations establish different levels of uniformity. The distinction remains important even after the ordered-reader extensions.
+
+`Tarski.equations` and `Tarski.upper` establish that a suitable finite satisfaction table can be found with the second jump. They do not give a computable finite list of nonadaptive infinitude questions.
+
+`Tarski.truth_degree` establishes Turing equivalence of truth and the infinitude oracle.
+
+`Tarski.table_hardness` establishes the direction
+
+\[
+P\le_{\mathrm{tt}}\mathrm{INF}
+\quad\Longrightarrow\quad
+P\le_m\operatorname{Truth}_B.
+\]
+
+The converse needed for completeness is
+
+\[
+\operatorname{Truth}_B\le_{\mathrm{tt}}\mathrm{INF}.
+\]
+
+There is no formal implication from the displayed Turing-degree result to this converse.
+
+The supplied Astra catalog indicates substantial progress specifically toward this stronger reduction:
+
+- Astra0001–Astra0016 supply the effective recurrent-event reader machinery and coded index syntax.
+- Astra0017–Astra0020 supply the affine sign and modular atomic readers.
+- Astra0021–Astra0026 supply the arithmetic and substitution machinery needed to remove ordinary binders.
+
+On those descriptions, the outstanding central connection is the effective translation from the actual `Tarski.sat` syntax to the mixed affine index syntax. The finite-fibre developments Astra0027–Astra0032 are logically separate.
+
+For clarity, the one-step elimination construction that must be assembled is the following.
+
+Suppose \(p(y,\rho,\nu)\) has only index quantifiers internally. Compute a positive common period \(q\) for all its divisibility tests. If the least successful \(y\) satisfies \(y\ge q\), there is an atomic comparison at some inner index assignment which changes truth between \(y-q\) and \(y\).
+
+Write its affine reading as
+
+\[
+ay+H.
+\]
+
+After orienting the sign test as nonnegativity, there are two possible crossings.
+
+If \(a>0\), then
+
+\[
+0\le ay+H<aq,
+\]
+
+so for some \(0\le r<aq\),
+
+\[
+ay=r-H.
+\]
+
+If \(a<0\), put \(d=-a>0\). Then
+
+\[
+-dy+H<0\le-d(y-q)+H,
+\]
+
+so for some \(1\le r\le dq\),
+
+\[
+dy=H+r.
+\]
+
+Both are candidate equations of the form
+
+\[
+dy=N,\qquad d>0.
+\]
+
+For each comparison occurrence, existentially copy precisely the index prefix needed to evaluate its numerator. Impose
+
+\[
+N\ge0,\qquad d\mid N,
+\]
+
+and use denominator-cleared substitution in the original formula at \(y=N/d\). The original index binders must remain in place; the copied prefix must not capture their variables.
+
+Take the disjunction of these finitely many branches together with the direct cases \(0\le y<q\).
+
+The correctness proof has two logically separate directions:
+
+- Completeness uses a least successful \(y\), period invariance, and an actual comparison crossing at some inner index assignment.
+- Soundness uses only the guarded substitution and the full original formula re-evaluated at the proposed value.
+
+This distinction avoids incorrectly treating a candidate-producing index assignment as a witness for the rest of a universally quantified index formula.
+
+The following public-level target should be the end of that development:
+
+\[
+\texttt{TTInf (fun z => sat B z 0)}.
+\]
+
+More ambitiously, one can target the paired relation
+
+\[
+\texttt{TTInf (fun w =>
+  sat B w.unpair.1 w.unpair.2)}.
+\]
+
+The latter would establish uniform nonadaptive evaluation at arbitrary numerical environments, not merely zero environments. It should follow if numerical environments are effectively incorporated into the affine constants or input streams. It should not be claimed solely from the sentence result without supplying that incorporation.
+
+One subtle boundary remains: a direct recurrent-event proof for \(nB^n\) does not by itself formalize the general recurrence theorem. The carry reader relies on a radix decomposition special to the basic sequence. General recurrence separation still needs the block-projection route or a genuinely generalized reader construction.
+
+8. Recurrence estimate and historical assessment
+
+The statement of Evertse’s inequality supplied in the manuscript is mathematically adequate for the surviving-sum argument, subject to the accuracy of that transcription.
+
+In particular, if \(Y\) is the largest conjugate magnitude of a surviving term, the product of the local factors for the exponential bases is one because those bases are \(S\)-units. After clearing denominators the corresponding polynomial factors contribute at most a polynomial in the maximum surviving index \(N\).
+
+At an archimedean place attaining \(Y\), the cited estimate gives a bound of the shape
+
+\[
+(1+N)^D |y|^{\lambda_v}
+\ge cY^{\lambda_v-\epsilon}.
+\]
+
+Since every surviving non-torsion base has an expanding conjugate,
+
+\[
+\log Y\ge c_1N-O(\log(1+N)).
+\]
+
+Taking \(\epsilon<\lambda_v/2\) yields
+
+\[
+|y|\ge \exp(c_2N)
+\]
+
+eventually. The rationality of the surviving sum is crucial in this deduction, as the manuscript observes.
+
+The marked historical issue is the supplied 2022 citation, On the growth of multi-recurrences, Theorem 1. It is potentially a close antecedent of the cancellation lemma itself. A definitive comparison requires checking whether its formulation permits repeated bases, polynomial coefficients, independent indices, the required nonvanishing subsum condition, and a designated term after changing embeddings. The citation information supplied here is not sufficient to certify all of those details.
+
+Even if that theorem directly subsumes the arithmetic estimate, it would not automatically subsume the additive block projection, the uniform nonadaptive upper reduction, or the finite-fibre compiler argument.
+
+Likewise, the supplied Semënov and ordered-word references are close precedents for the logical background, and the cited work on extracting computable indices is close to the general compiler distinction. Neither comparison, as supplied, establishes the exact partial-versus-total classification of Theorem 2 for one-entry affine systems.
+
+The single-fold representation is an explicit dependency of the labelled lower-bound route, not a novelty claim of the affine compiler argument. In fact, Theorem 2 only needs a representation with finite solution fibres for finite label sets and unbounded solution coordinates for infinite label sets; full single-fold uniqueness is stronger than required there.
+
+I cannot establish independent priority from the supplied citations alone. The most defensible additional claims for public review are the exact-domain formulation, the totalization and finite-menu lower bounds, and the recurrence extension with normalized value representations. They are not consequences of the existing displayed Lean declarations merely by changing their statements.
+
+9. Recommended stopping criterion
+
+The next finite milestone should contain four separately stated results:
+
+1. Joint computability of the affine solution test, including varying signed coefficient presentations.
+
+2. A partial halting-relative compiler whose domain is exactly the all-fibres-finite promise and whose returned codes are ordinary total deciders on that domain.
+
+3. A second-jump lower bound for total production of candidate codes under the same promise, with no off-promise correctness requirement.
+
+4. Impossibility of a halting-relative total finite menu of candidate deciders for the universal labelled affine family.
+
+The first two complete the outstanding AffineBoxCompiler obligation. The latter two establish that the domain specification is mathematically indispensable, rather than an incidental detail of how the search was implemented.

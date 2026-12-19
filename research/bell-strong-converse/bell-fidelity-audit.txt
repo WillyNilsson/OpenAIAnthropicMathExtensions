@@ -1,0 +1,45 @@
+@Extensions.BellFidelity.purificationOverlap_mem : ∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K]
+  (rho sigma : Extensions.BellFidelity.Mat I) (A B : Matrix I K ℂ),
+  A * A.conjTranspose = rho →
+    B * B.conjTranspose = sigma →
+      Extensions.BellFidelity.purificationOverlap A B ∈ Extensions.BellFidelity.purificationValues rho sigma
+@Extensions.BellFidelity.purificationValues_nonempty : ∀ {I : Type} [inst : Fintype I] [DecidableEq I]
+  (rho sigma : Extensions.BellFidelity.Mat I),
+  0 ≤ rho → 0 ≤ sigma → (Extensions.BellFidelity.purificationValues rho sigma).Nonempty
+@Extensions.BellFidelity.purificationValues_bddAbove : ∀ {I : Type} [inst : Fintype I]
+  (rho sigma : Extensions.BellFidelity.Mat I), BddAbove (Extensions.BellFidelity.purificationValues rho sigma)
+@Extensions.BellFidelity.squaredFidelity_binary_test : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I]
+  (rho sigma E : Extensions.BellFidelity.Mat I),
+  0 ≤ rho →
+    0 ≤ sigma →
+      0 ≤ E →
+        E ≤ 1 →
+          Extensions.BellFidelity.squaredFidelity rho sigma ≤
+            (√(Extensions.Third.rt (E * rho) * Extensions.Third.rt (E * sigma)) +
+                √(Extensions.Third.rt ((1 - E) * rho) * Extensions.Third.rt ((1 - E) * sigma))) ^
+              2
+@Extensions.BellFidelity.squaredFidelity_le_twice_test_error : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I]
+  (rho sigma E : Extensions.BellFidelity.Mat I),
+  0 ≤ rho →
+    0 ≤ sigma →
+      Extensions.Third.rt rho = 1 →
+        Extensions.Third.rt sigma = 1 →
+          0 ≤ E →
+            E ≤ 1 →
+              Extensions.BellFidelity.squaredFidelity rho sigma ≤
+                2 * (Extensions.Third.rt (E * sigma) + Extensions.Third.rt ((1 - E) * rho))
+'Extensions.BellFidelity.purificationOverlap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.purificationOverlap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.purificationOverlap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.purificationValues_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.purificationValues_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.purificationOverlap_le_squaredFidelity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Extensions.BellFidelity.squaredFidelity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.squaredFidelity_le_trace_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.squaredFidelity_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.effect_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.purification_binary_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.squaredFidelity_binary_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extensions.BellFidelity.squaredFidelity_le_twice_test_error' depends on axioms: [propext, Classical.choice, Quot.sound]

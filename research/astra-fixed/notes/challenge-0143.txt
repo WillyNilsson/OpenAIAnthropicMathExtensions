@@ -1,0 +1,598 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Quantitative recurrence of two-power diagrams and polynomial-time fixed queries
+
+Priority and Lean plan
+
+The next target should be the arithmetic recurrence of the two-power diagrams, not another refinement of the collision score. The supplied catalog places the original nonadaptive INF upper bound at Astra0059–0061. The new one-jump objective has a substantially shorter arithmetic route than the proposed density argument.
+
+1. Astra0080: remove the redundant `change p (j+(i+1)) = t + p (i+1)` reported by the linter. Retain `echoTailProfile` as the interface to Astra0077–0079. The marked-position lemma is useful but does not by itself transport relations between different bins.
+
+2. Astra0081: formalize the finite deterministic-reader synchronization lemma below, using `Runs.state`, `EchoCopy.run` (Astra0077) and `echoState_add` (Astra0080). It gives a compiler selected by a truth table, with every candidate program total. This is stronger than the sentence upper bound.
+
+3. Astra0082–0084: replace the proposed sparse-exception counting development by the nested-loss transfer lemma below. Separate effective arithmetic estimates from elementary inequalities. The key hypothesis is
+\[
+                 L(2L(2h)+C)=o(\log h).
+\]
+It holds for every fixed polylogarithmic loss. No density calculation or exceptional-shift avoidance is needed.
+
+4. Introduce a two-base diagram type carrying bin membership, residues, and signs on tuples throughout a finite interval. Prove preservation under simultaneous exponent shifts. Reuse the locality architecture of `Local`, `Windows`, `Refinement`, `SuffixWord`, and the effective syntax work culminating in Astra0059, rather than treating arbitrary cross-bin relations as unary letters.
+
+5. Keep the explicit logarithmic-form estimate as a named external mathematical obligation until formally established. The qualitative Evertse estimate in the pinned manuscript is insufficient for this new objective.
+
+The main mathematical result is that sufficiently accurate simultaneous exponent returns preserve every fixed finite diagram, including all good-cut bits. Moreover, returns exist at linear distance. This yields a polynomial-time data-complexity conclusion for arbitrary fixed first-order queries with two full power predicates, not merely fixed existential queries.
+
+1. Statement of the proposed stronger theorem
+
+Let \(2\le a<b\) be multiplicatively independent integers. Write
+\[
+ \mathcal P_{a,b}=(\mathbb N,0,1,+,<,a^{\mathbb N},b^{\mathbb N}).
+\]
+
+Theorem. Subject to the standard effective rational linear-forms-in-logarithms estimate stated in Section 2, the following assertions hold.
+
+(i) Sentence truth in \(\mathcal P_{a,b}\) is truth-table reducible to the ordinary halting set \(K\), uniformly in \(a,b\) under the independence promise.
+
+(ii) Every fixed first-order query in \(\mathcal P_{a,b}\), of every finite arity, is decidable in polynomial time in the total binary input length.
+
+(iii) A compiler producing such ordinary polynomial-time decision procedures can be implemented by a truth-table computation in \(K\). In fact, there is a computable finite list of candidate programs for each formula, all total and polynomial-time, and a \(K\)-truth table selecting a correct candidate.
+
+(iv) Consequently, there is a total computable running-time bound uniform in the formula code and numerical input length, although there is no assertion here of an effective polynomial multiplicative constant obtained directly from the recurrence proof.
+
+The lower bound needed for exact degree \(0'\) is logically separate. If the machine-grid construction attributed in the supplied material to Hieronymi–Schulz gives an effective many-one reduction of \(K\) to sentences in precisely this language, then sentence truth is many-one complete for the class of sets truth-table reducible to \(K\), and the compiler has exact Turing degree \(0'\).
+
+The new ingredient is not the lower bound. It is the quantitative recurrence proof and its consequences for uniform compilation and data complexity.
+
+2. The arithmetic input
+
+Fix a maximum number \(k\ge1\) of term slots and an integer coefficient bound \(H\ge1\). The terms in this section are homogeneous terms
+\[
+                       c a^m,\qquad c b^n,\qquad 0<|c|\le H.
+\]
+A list is reduced if it has no nonempty zero subsum.
+
+For either kind of term call the underlying power its size, ignoring the coefficient. Define its bin by
+\[
+                      \operatorname{bin}(x)=\lfloor\log_a x\rfloor.
+\]
+
+The external estimate needed is the following standard specialization of effective lower bounds for linear forms in logarithms. For fixed multiplicatively independent \(a,b\), there is an effectively obtainable \(C\) such that, for positive integers \(U,V\) and nonnegative \(m,n\), whenever \(Ua^m\ne Vb^n\),
+\[
+ |Ua^m-Vb^n|
+ \ge
+ \max(Ua^m,Vb^n)
+ \exp\bigl(-C\log(2\max(U,V))\log(3+m+n)\bigr).
+ \tag{1}
+\]
+One uses the rational numbers \(a,b,U/V\) in the logarithmic-form estimate; the logarithmic height of \(U/V\) is at most \(\log\max(U,V)\). A vanishing exponent or a ratio equal to one can be omitted. The constants in (1) need not be numerically economical.
+
+I am using this as a mathematical input, not claiming that its precise specialization has been checked in Lean or against a newly inspected edition of Matveev's theorem.
+
+Two consequences are required.
+
+Lemma 1. There is an effective nondecreasing function
+\[
+                       L(M)=C_1(1+\log(M+3))^k
+\]
+with the following properties, after increasing \(C_1\) if necessary.
+
+(a) Every reduced list with largest bin \(M\) has sum \(S\) satisfying
+\[
+                           |S|\ge a^{M-L(M)}.
+ \tag{2}
+\]
+
+(b) There is an effective \(M_0\) such that a minimal zero list involving both bases has largest bin at most \(M_0\).
+
+Here a minimal zero list means a nonempty zero list with no proper nonempty zero subsum.
+
+Proof.
+
+First consider a reduced pure-base list, sorted by decreasing underlying powers \(x_1,\ldots,x_r\). Write \(S_j\) for the first \(j\) terms' sum.
+
+We have \(|S_1|\ge x_1\). At each subsequent step, either
+\[
+                         |S_j|\ge 2H x_{j+1},
+\]
+in which case \(|S_{j+1}|\ge |S_j|/2\), or else
+\[
+                         x_{j+1}>|S_j|/(2H).
+\]
+In the latter case \(S_{j+1}\) is a nonzero integer multiple of \(x_{j+1}\), hence has magnitude greater than \(|S_j|/(2H)\). Therefore
+\[
+                         |S_r|\ge (2H)^{1-r}x_1.
+ \tag{3}
+\]
+
+For a mixed list sort all underlying powers in decreasing order. Consider a prefix whose bins have span \(\ell\), measured downwards from the largest bin \(M\). Group the terms in that prefix by base, obtaining
+\[
+                              U a^m+V b^n,
+\]
+with signed integer \(U,V\). Every nonempty pure group is reduced and consequently nonzero. Factoring out the smallest power of each group gives
+\[
+                         |U|,|V|\le kH a^{\ell+1}.
+\]
+By (3), the group containing the largest power has magnitude at least a fixed positive multiple of \(a^M\).
+
+If the two groups have the same sign, or one is absent, this already bounds the prefix. Otherwise (1) bounds every nonzero prefix sum \(S_j\) by
+\[
+                  |S_j|\ge a^{M-C_2(\ell+1)\log(M+3)}.
+ \tag{4}
+\]
+
+If the remaining terms have aggregate absolute value less than \(|S_j|/2\), the complete sum has magnitude at least \(|S_j|/2\). Otherwise the next power has size at least \(|S_j|/(2kH)\). Its bin span \(\ell'\) therefore satisfies
+\[
+                      \ell'+1\le C_3(\ell+1)\log(M+3).
+\]
+Beginning with the one-term prefix and iterating at most \(k-1\) times proves (2).
+
+For a minimal mixed zero list, early termination is impossible: the remaining sum must exactly cancel the current prefix. Thus the entire span obeys the same polylogarithmic bound. The final equality has the form
+\[
+                            |U|a^m=|V|b^n
+\]
+with
+\[
+                   \log(2\max(|U|,|V|))\le C_4(1+\log(M+3))^k.
+\]
+
+Multiplicative independence implies that the prime valuation vectors of \(a\) and \(b\) are linearly independent over \(\mathbb Q\). Choose two prime coordinates forming a nonsingular two-by-two minor. Taking valuations of the equality gives a nonsingular linear system in \(m,n\), with right sides bounded by a constant times \(\log(2\max(|U|,|V|))\). Hence
+\[
+                       m+n\le C_5(1+\log(M+3))^k.
+\]
+The span bound now gives
+\[
+                         M\le C_6(1+\log(M+3))^k.
+\]
+This has an effective finite solution bound. This proves (b). ∎
+
+The proof handles a subtle issue in transporting reduced lists: one cannot simply assume that a reduced list remains reduced after changing its exponents. Part (b) will supply exactly the missing justification.
+
+3. Computable good cuts without a density argument
+
+Set
+\[
+                             D=kH+\frac1{a+1}.
+\]
+The particular fractional part is convenient: \(Da^t\) is never an integer.
+
+For an integer \(R\ge1\), call a bin cut \(t\) good if every nonzero sum of at most \(k\) permitted terms, all in bins at least \(t+R\), has magnitude greater than \(Da^t\).
+
+The proposed argument sought positive density of good cuts by counting bad templates. That is unnecessary.
+
+First, goodness is decidable, uniformly for fixed parameters and given \(t,R\). Indeed, a counterexample can be reduced by deleting zero subsums. If its largest bin is \(M\), then
+\[
+                         M-L(M)\le t+\log_a D.
+ \tag{5}
+\]
+The left side tends effectively to infinity. Search only through the resulting finite upper bound on \(M\).
+
+An entirely explicit coarse bound is also available: find an effective \(M_1\) such that \(L(M)\le M/2\) for \(M\ge M_1\). Then every counterexample satisfies
+\[
+                    M\le \max(M_1,2t+2\lceil\log_a D\rceil).
+ \tag{6}
+\]
+
+Next, choose an effective \(t_0>M_0+2\), also beyond all required residue preperiods. Choose \(R\) large enough that
+\[
+                         M-L(M)>t_0+\log_a D
+                         \quad(M\ge t_0+R).
+\]
+Then \(t_0\) is good.
+
+Thus only one initial good cut needs to be constructed. Cofinally many others will follow from simultaneous returns.
+
+4. The critical missing statement: good-cut transport
+
+This is the central new lemma.
+
+Lemma 2. Fix \(t\ge t_0\). Let \(h,l\) be positive integers tending to infinity with
+\[
+                     \left|\frac{b^l}{a^h}-1\right|\le h^{-\eta}
+ \tag{7}
+\]
+for some fixed \(\eta>0\). Then, for all sufficiently large such pairs,
+\[
+                           t\text{ is good}
+                      \quad\Longleftrightarrow\quad
+                           t+h\text{ is good}.
+ \tag{8}
+\]
+
+The threshold is allowed to depend on \(t\), but not on the individual witness being tested.
+
+Proof.
+
+Put
+\[
+                             \lambda=b^l/a^h.
+\]
+Transport powers by
+\[
+                         a^m\mapsto a^{m+h},
+                       \qquad b^n\mapsto b^{n+l}.
+ \tag{9}
+\]
+
+For any fixed positive integer \(u\), the condition \(b^n\ge a^u\) is preserved under this translation to the cut \(u+h\) once \(\lambda\) is sufficiently close to one. There is a uniform positive relative gap at the fixed boundary \(a^u\), since \(a^u\) is not a power of \(b\), and it suffices to inspect the two neighboring powers. The same argument works backwards. The \(a\)-powers require no approximation at all.
+
+Consequently, for sufficiently large \(h\), the high domain beginning at \(t+R\) corresponds exactly to the high domain beginning at \(t+h+R\). No shifted high term has a negative exponent on pulling back.
+
+Suppose first that \(t\) is bad. Fix one witness \(S=A+B\), where \(A\) is its \(a\)-group and \(B\) its \(b\)-group. Its transported sum divided by \(a^h\) is \(A+\lambda B\). The original witness satisfies
+\[
+                             0<|A+B|<Da^t,
+\]
+with strict upper inequality because \(Da^t\) is nonintegral. Continuity preserves both strict inequalities. Thus \(t+h\) is bad eventually.
+
+The converse is the difficult direction. Suppose \(t\) is good but that there are arbitrarily large pairs satisfying (7) for which \(t+h\) is bad. For each pair choose a reduced bad witness there. Let \(N\) be its largest bin and put \(M=N-h\). By (5),
+\[
+                           M\le t+\log_a D+L(h+M).
+ \tag{10}
+\]
+
+For large \(h\), this forces \(M\le h\). Indeed, if \(M>h\), monotonicity would give
+\[
+                              M\le t+\log_a D+L(2M),
+\]
+which is impossible for large \(M\). Consequently
+\[
+                       M\le t+\log_a D+L(2h).
+ \tag{11}
+\]
+
+Pull the entire witness back using (9). All pulled-back powers are in bins at least \(t+R\). Their largest bin \(M'\) differs from \(M\) by at most one for large \(h\).
+
+Crucially, the pulled-back list is reduced. A pure zero subsum would remain zero after transport and contradict reducedness of the copied witness. A mixed zero subsum would contain a minimal mixed zero subsum, since pure zero subsums have just been excluded. That contradicts \(t+R>M_0\).
+
+Write its sum \(S=A+B\), and write the normalized copied sum as \(S'=A+\lambda B\). We have
+\[
+                          0<|S'|<Da^t
+\]
+and, by (2),
+\[
+                          |S|\ge a^{M'-L(M')}.
+ \tag{12}
+\]
+On the other hand,
+\[
+                    |S'-S|
+                    \le h^{-\eta} kH a^{M'+1}.
+ \tag{13}
+\]
+Divide (13) by (12):
+\[
+                   \frac{|S'-S|}{|S|}
+                     \le akH h^{-\eta}a^{L(M')}.
+ \tag{14}
+\]
+
+Here is the decisive estimate. Equation (11) implies
+\[
+             L(M')\le L\bigl(t+\lceil\log_aD\rceil+2+L(2h)\bigr)
+                     =O((1+\log\log h)^k)
+                     =o(\log h).
+\]
+Therefore the right-hand side of (14) tends to zero uniformly over all these putative witnesses.
+
+If \(M'\) is unbounded along a subsequence, (12) shows that \(|S|\) tends to infinity, so eventually \(|S'|>Da^t\), a contradiction.
+
+If \(M'\) is bounded along a subsequence, only finitely many pulled-back witnesses are possible. Every such witness has \(|S|>Da^t\), by goodness of \(t\). Their positive minimum margin is preserved by (7), again a contradiction.
+
+These two cases exhaust the possibilities. ∎
+
+The uniformity issue is resolved by applying the logarithmic-form estimate twice at different scales.
+
+The first application bounds the size of a hypothetical bad witness in the copy. The second applies after pulling it back to the original diagram. Its loss is then only polynomial in \(\log\log h\), rather than polynomial in \(\log h\).
+
+This is the reason the proposed density argument can be removed altogether.
+
+5. An abstract form suitable for formalization
+
+The essential inequality in the proof is independent of powers or logarithmic forms.
+
+Let \(L:\mathbb N\to\mathbb N\) be nondecreasing. Assume
+\[
+ L(2m)=o(m),\qquad
+ L(C+L(2h))=o(\log h)
+ \quad\text{for every fixed }C.
+ \tag{15}
+\]
+Suppose a hypothetical transported witness has displacement \(M\) satisfying
+\[
+                        M\le C+L(h+M).
+\]
+Then for all sufficiently large \(h\),
+\[
+                     M\le C+L(2h),\qquad
+                     a^{L(M+1)}h^{-\eta}\longrightarrow0.
+ \tag{16}
+\]
+
+The proof is precisely the \(M>h\) contradiction followed by monotonicity.
+
+For Lean, I would first prove a version without asymptotic notation:
+
+Given \(C\), a cutoff \(H_0\) above which
+\[
+                       C+L(2m)<m,
+\]
+and \(h\ge H_0\), the inequality \(M\le C+L(h+M)\) entails
+\[
+                       M\le C+L(2h).
+\]
+
+Then give a separate lemma saying that if
+\[
+                  2akH\,a^{L(C+1+L(2h))}<h^\eta,
+\]
+the perturbation in (13) is less than half the lower bound in (12).
+
+The final bounded-\(M'\) case should be a finite-set minimum argument, not an appeal to subsequence compactness. Choose \(M_2\) sufficiently large that
+\[
+                          a^{m-L(m)}>2Da^t
+                          \quad(m\ge M_2).
+\]
+All \(M'\ge M_2\) are excluded by the half-bound. The remaining witness set is finite and has a common positive margin.
+
+This decomposition isolates the exact analytic input and avoids formalizing upper densities, irrational rotation discrepancy, or summable families of exceptional sets.
+
+6. Returns exist in every sufficiently large multiplicative interval
+
+For recurrence alone, an unbounded sequence of returns satisfying (7) is enough. For polynomial-time data complexity, we need their locations controlled.
+
+Lemma 3. Let \(P\ge1\) be fixed. There exist effective constants \(\eta>0\) and \(X_0\) such that for every real \(X\ge X_0\), there are positive integers \(h,l\), both divisible by \(P\), satisfying
+\[
+                         X\le h\le 2X,\qquad
+                         |b^l/a^h-1|\le h^{-\eta}.
+ \tag{17}
+\]
+
+Proof.
+
+Write \(\alpha=\log_b a\). The two-logarithm specialization of (1) gives effective \(c>0\), \(s\ge1\) such that
+\[
+                               \|q\alpha\|\ge c q^{-s}
+                                \quad(q\ge1).
+ \tag{18}
+\]
+
+Take \(N=\lfloor X/P\rfloor\). Dirichlet approximation gives integers \(1\le q\le N\) and \(p\) satisfying
+\[
+                              |q\alpha-p|\le 1/N.
+\]
+Combining with (18),
+\[
+                              q\ge(cN)^{1/s}.
+\]
+
+Set
+\[
+                         r=\left\lceil\frac{X}{Pq}\right\rceil,
+                         \qquad h=Prq,\qquad l=Prp.
+\]
+For sufficiently large \(X\), \(p>0\). We have
+\[
+                           X\le h<X+Pq\le2X
+\]
+and
+\[
+             |h\alpha-l|
+              \le \frac{Pr}{N}
+              \le \frac{X/q+P}{N}
+              =O(X^{-1/s}).
+\]
+Since \(b^l/a^h=b^{l-h\alpha}\), the desired conclusion follows, for example with \(\eta=1/(2s)\), after increasing \(X_0\). ∎
+
+A useful variant eliminates the need for (18) if one only seeks polynomial rather than linear return distance. Apply Dirichlet with \(N=\lceil X^2\rceil\), and multiply its approximant until the shift is at least \(X\). This gives a shift of size \(O(X^2)\) with phase error \(O(X^{-1})\), hence a negative power of the shift. Thus even a weaker arithmetic development can reach polynomial-time data complexity.
+
+7. Exact recurrence of finite diagrams
+
+Fix finitely many congruence moduli and the homogeneous tests inherited from ordinary-variable elimination. Enlarge \(t_0\) to put all relevant indices in their eventual residue periods.
+
+A finite bin diagram on \([u,v)\), where \(u\ge t_0\), records:
+
+- the points in each bin, with their base and within-bin order;
+- their required individual residues;
+- the sign of every required homogeneous linear test on every tuple of points in this interval;
+- the good-cut bit at every cut of the interval.
+
+The last item is essential; ordinary sign stability alone does not establish recurrence of the block partition.
+
+Proposition 4. For every such fixed finite diagram, there is \(X_1\) such that every \(X\ge X_1\) admits a translation by \(h\in[X,2X]\) preserving the entire diagram. One may require \(h\) to be divisible by any prescribed positive integer.
+
+Proof.
+
+Choose \(P\) divisible by the exponent residue periods and the prescribed integer. Apply Lemma 3.
+
+For each of the finitely many bin boundaries, the membership and order of points are preserved by the boundary-gap argument of Lemma 2. Residues are preserved by the exponent divisibilities.
+
+For a homogeneous test, group its value as \(A+B\) by base. A nonzero value has its sign preserved for sufficiently small perturbations \(A+\lambda B\).
+
+If the value is zero, delete minimal zero subsums. By the choice of \(t_0\), each is pure. Consequently both \(A\) and \(B\) vanish separately, and the transported value is identically zero. Thus exact zero signs are preserved too.
+
+Finally, apply Lemma 2 to every good-cut bit in the finite interval. The conjunction of finitely many eventual requirements is again eventual. ∎
+
+This is stronger than ordinary prefix recurrence: every fixed diagram returns in every sufficiently large dyadic interval.
+
+There is no need to establish a global density lower bound for good cuts. Starting from the single good cut \(t_0\), Proposition 4 already gives arbitrarily late good cuts and a linear upper bound on their next-occurrence scale.
+
+8. The block projection needs a genuine diagram argument
+
+One technical correction to the proposed route is worth making explicit.
+
+A sequence of unary bin labels, each containing only the data internal to its own bin, is generally insufficient. Signs of tests involving points in different bins are not determined by those individual labels.
+
+The right construction is as follows.
+
+Use the increasing enumeration
+\[
+                        c_0<c_1<c_2<\cdots
+\]
+of good cuts congruent to \(t_0\) modulo \(R\), starting with \(c_0=t_0\). Proposition 4 with the additional divisibility requirement shows that this enumeration is infinite. Goodness is computable by (6), so the enumeration is computable.
+
+The spacing \(c_{i+1}-c_i\ge R\) has a useful consequence. For a low tuple in bins below \(c_i\), a nonzero high sum using only bins at least \(c_{i+1}\) dominates the low tuple and every constant part of magnitude at most \(a^{c_i}/(a+1)\). Indeed,
+\[
+        |\text{low contribution}|+|\text{constant part}|
+           \le kHa^{c_i}+\frac{a^{c_i}}{a+1}
+           =Da^{c_i}.
+\]
+
+Hence the one-empty-block separation architecture of the pinned manuscript applies unchanged. There is no need to rewrite it for a gap of \(R\) consecutive blocks.
+
+For a fixed formula, the successive local projections inspect only a bounded number of adjacent selected blocks. This does not mean a uniformly bounded number of original bins; the selected blocks can have unbounded lengths.
+
+Nevertheless, a fixed finite tuple of projected colors is determined by a finite original bin diagram:
+
+- include all selected cuts needed to delineate every relevant block;
+- include all intervening candidate cut locations and their goodness bits, so no extra selected cut can appear in a transported copy;
+- include all signs on tuples throughout the resulting finite bin interval.
+
+An isomorphism of this finite diagram preserves the projected colors by induction on the local projection construction. The induction step is finite existential search over the corresponding block, and the isomorphism transports its witnesses in both directions.
+
+The first finitely many projected colors may depend on the left endpoint or numerical input. Discard that finite prefix when defining the common tail word. For each remaining finite color prefix, Proposition 4 transports the entire determining diagram, with \(h\) divisible by \(R\). It follows that the common tail word is recurrent in exactly the sense of `EchoWord`.
+
+More strongly, its fixed finite prefixes have occurrences at selected cuts whose original bin coordinates lie between \(X\) and \(C X\), for every sufficiently large \(X\), with a fixed constant \(C\).
+
+This is the bridge from the arithmetic result to Astra0077–0080.
+
+9. A stronger compiler lemma than the sentence reader needs
+
+The following finite-state result closes a separate uniformity issue. A truth table for each numerical assignment is not automatically a compiler: the latter must return an ordinary program valid for every assignment.
+
+Lemma 5. Let \(w\) be a computable recurrent word and let \(\mathcal A\) be a deterministic finite-state Muller automaton with state set \(Q\).
+
+There is a computable procedure, uniform in the automaton and the word presentation under the recurrence promise, which, given any absolute time \(s\) and state \(q\), finds a state \(r\in Q\) at time zero such that the run beginning at \((s,q)\) eventually merges with the run beginning at \((0,r)\).
+
+No oracle is needed for this procedure.
+
+Proof.
+
+Let \(F_{i,j}:Q\to Q\) be the transformation read from time \(i\) up to but excluding time \(j\). Choose a prefix length \(d\) attaining the minimum rank
+\[
+                            m=\min_{j\ge0}|F_{0,j}(Q)|.
+\]
+The prefix of length \(d\) occurs arbitrarily late. Choose an occurrence beginning at \(u\ge s\).
+
+The transformation \(F_{u,u+d}\) equals \(F_{0,d}\), so its image has cardinality \(m\). On the other hand,
+\[
+                          F_{0,u+d}(Q)\subseteq F_{u,u+d}(Q).
+\]
+The image on the left has at least \(m\) elements by minimality. Thus the two images coincide.
+
+The state at time \(u+d\) reached from \((s,q)\) belongs to the image on the right. It therefore belongs to the image on the left, proving that it agrees with some run from time zero.
+
+The algorithm need not know \(d\), \(u\), or \(m\). Simulate all \(|Q|\) runs from time zero and the additional run from \((s,q)\). Stop at the first agreement at a common absolute time. The argument proves termination. ∎
+
+This lemma is particularly attractive as a Lean target because its operational statement contains no oracle and no minimization over an infinite collection in the algorithm. The minimum-rank prefix appears only in the termination proof.
+
+For a numerical query, first compute its input-dependent finite prefix and its resulting state \(q\) at the common suffix time \(s\). Apply Lemma 5. The Muller verdict is now the verdict of one of the finitely many reference runs starting at time zero.
+
+Use `echoTailProfile` once per reference initial state, not once per numerical input. The truth-table answers determine a vector
+\[
+                                \beta\in\{0,1\}^{Q}
+\]
+of reference verdicts.
+
+The output program consists entirely of:
+
+1. the computable input-prefix construction;
+2. the simultaneous finite-state simulation;
+3. the hardwired vector \(\beta\).
+
+Every possible Boolean vector yields a total program because termination of the simulation is independent of the vector.
+
+This gives a finite menu of total programs with a computable indexing convention. A single parallel \(K\)-table selects the correct member. The program generator is total even on inconsistent hypothetical oracle replies.
+
+The supplied `echoPeakProfile` already gives a direct query bound for computing the reference verdicts. With \(b\) states and \(b\) state-recurrence observations for a Muller condition, one obtains at most
+\[
+                              b(b+1)^2
+\]
+halting questions by applying the profile independently to all \(b\) initial states. No optimization of this bound is needed for the degree result.
+
+10. Polynomial-time fixed queries
+
+This is the main strengthening beyond the proposed one-jump theorem.
+
+Let \(L_{\rm in}\) denote total binary input length. All coefficient bounds, residue periods, automata, and local search dimensions below are fixed by the formula.
+
+After ordinary-variable elimination, the constant parts of comparisons have magnitude at most
+\[
+                              C_0 2^{L_{\rm in}}.
+\]
+Choose the first selected good cut \(c_s\) satisfying
+\[
+                         a^{c_s}/(a+1)\ge C_0 2^{L_{\rm in}}.
+\]
+
+Proposition 4 applied to the initial good cut shows
+\[
+                               c_s=O(1+L_{\rm in}).
+ \tag{19}
+\]
+The next fixed number of selected cuts are also \(O(1+L_{\rm in})\): apply the same return result to a fixed finite initial diagram containing sufficiently many selected cuts.
+
+Three cost estimates are needed.
+
+First, computing goodness up to a bin coordinate \(T\) costs polynomial time in \(1+T\). By (6), every possible counterexample has largest bin \(O(1+T)\). There are \(O(1+T)\) relevant powers of either base. Enumerating lists of at most \(k\) terms therefore takes polynomially many trials, and all arithmetic uses \(O(1+T)\)-bit integers. Fractional thresholds are checked by clearing the fixed denominator.
+
+Second, all projected local colors involving blocks bounded by bin coordinate \(T\) cost polynomial time in \(1+T\). Each finite search ranges over at most \(O(1+T)\) points per variable. The number of nested searches, term slots, and local tests is fixed. The inherited arithmetic tests again use \(O(1+T)\)-bit integers, apart from the original input constants of \(O(1+L_{\rm in})\) bits.
+
+Third, the matching search of Lemma 5 terminates while examining bin coordinates of size \(O(1+L_{\rm in})\).
+
+For the last assertion, fix a minimum-rank prefix of the common projected word. Its determining diagram is finite. Proposition 4 gives an occurrence of that diagram beyond the input-dependent suffix start and at bin coordinate \(O(1+c_s)\). At the end of this occurrence every possible suffix run has merged with a reference run, by Lemma 5. The bounded extra neighborhoods needed to evaluate the colors may be included in the same determining diagram.
+
+The matching algorithm itself does not need to know which prefix has minimum rank. It simply searches until it finds an agreement. The preceding argument is a nonuniform polynomial bound on its actual operation.
+
+Since the number of selected block boundaries below coordinate \(T\) is at most \(T+1\), the entire simultaneous simulation takes polynomial time. Combining with (19) proves assertion (ii).
+
+The same proof applies to every candidate program obtained by using an arbitrary reference verdict vector. This proves (iii), including the polynomial-time guarantee.
+
+Finally, to obtain a total computable bound uniform in formula and input length, generate the finite candidate menu and simulate every candidate on every input of length at most the prescribed length. All computations terminate. Their maximum running time is the required computable bound. This proves (iv).
+
+There is no conflict with the arbitrary fixed-query time lower bound for \(nB^n\). The two structures have different cancellation geometry: the present proof depends on the polylogarithmic loss of pure-power sums and on simultaneous returns preserving the entire good-cut diagram.
+
+11. What fails if one substitutes the general recurrence estimate
+
+The distinction between the two-powers case and the pinned general recurrence theorem is now particularly sharp.
+
+The general argument yields estimates of the form
+\[
+                              |S|\ge \exp(cM)
+\]
+for some positive \(c\), possibly ineffective. When expressed relative to the top scale \(a^M\), the loss can be linear in \(M\).
+
+A linear loss is insufficient for Lemma 2. For example, with \(L(M)=M/3\), the first estimate gives only \(M=O(h)\). The pulled-back estimate may then lose a factor exponential in \(h\). A rotation approximation of quality \(h^{-\eta}\) cannot control that perturbation.
+
+Even an effective estimate \(L(M)=M^{1/10}\) would not justify the present argument: the nested loss is of order \(h^{1/100}\), still much larger than \(\log h\).
+
+The exact intermediate growth condition is (15). This gives a useful independent research target for other recurrence families. It is not enough that the surviving sum grows exponentially, or even that its relative logarithmic loss is sublinear.
+
+There is also a separate structural requirement: exact zero relations must be preserved by the proposed approximate returns. For two bases this was supplied by the effective bound on minimal mixed zero lists. An analogue must be proved, not presumed, for any extension.
+
+12. Remaining proof obligations and novelty assessment
+
+The mathematical progress can be separated cleanly from the current formal coverage.
+
+Already addressed in the supplied catalog:
+
+- ordinary existential elimination and the nonadaptive INF upper bound for the original \(nB^n\) syntax;
+- complemented oracle transport under the stated numbering interface;
+- the recurrent-word collision argument and computable bounded-score truth tables.
+
+New obligations for the two-power result:
+
+1. Establish (1), with its effective uniform constants, from a precisely stated logarithmic-form theorem.
+2. Formalize Lemma 1, especially the mixed-zero valuation argument.
+3. Formalize the nested-loss transfer and the exact preservation of good and bad cuts.
+4. Construct the selected-cut diagram presentation and prove its compatibility with local projection for the full effective syntax.
+5. Formalize Lemma 5 and the finite-menu compiler.
+6. Supply the polynomial cost analysis in a specified machine model if the stronger data-complexity theorem is to be a Lean claim.
+7. Check the actual lower-bound construction against the precise language and effective reduction convention.
+
+I do not see a mathematical need for the proposed density argument, the sparse exceptional-shift union bound, or the associated Diophantine spacing count.
+
+On priority, the supplied descriptions of Hieronymi–Schulz and Schulz suggest that undecidability and undefinability of multiplication for multiplicatively independent power predicates are established neighboring results. The supplied SODA 2025 citation concerns existential decidability, which is materially different from arbitrary fixed first-order polynomial-time data complexity. The ordered-word and recurrence citations likewise do not, on the evidence provided, establish the quantitative additive diagram theorem above.
+
+I cannot independently verify those bibliographic scopes or exclude a subsequent anticipation. In particular, it would be premature to advertise the exact first-jump classification as new without checking the full statements and reductions in the two-powers literature. The lower bound may already be implicit in existing machinery. The more distinctive candidate contribution is the upper-bound mechanism, especially the polynomial-time conclusion for every fixed formula.
+
+The decisive next experiment is therefore not another automata optimization. It is a formal proof of Lemma 2 under an explicit arithmetic interface. If that passes, the project gains a significantly shorter route to the first-jump upper bound, a stronger compiler statement, and a genuinely different fixed-query complexity theorem.

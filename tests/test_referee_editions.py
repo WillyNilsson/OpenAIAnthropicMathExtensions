@@ -21,7 +21,7 @@ OVERSIZED_COMPLETE_PAPERS = {"bell-formation", "repetition"}
 
 class PublicSourceBounds(unittest.TestCase):
     def test_complete_index_boundary_preserves_hash_and_other_file_limits(self):
-        self.assertEqual(e.MAX_PROOF_INDEX_BYTES, 1_500_000)
+        self.assertEqual(e.MAX_PROOF_INDEX_BYTES, 2_000_000)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             files = {
@@ -51,7 +51,7 @@ class PublicSourceBounds(unittest.TestCase):
             index.parent.mkdir()
             marker = b'<a id="claim-boundary"></a>\nLast claim preserved.\n'
             raw = b"x"*(e.MAX_PROOF_INDEX_BYTES-len(marker)) + marker
-            self.assertGreater(len(raw), 750_000)
+            self.assertGreater(len(raw), 1_500_000)
 
             def save_index(content, expected=None):
                 index.write_bytes(content)

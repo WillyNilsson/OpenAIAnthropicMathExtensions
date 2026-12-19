@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-14T22:56:31.147393+00:00",
+  "status": "passed",
+  "public_base_commit": "493a241e5d2d24e37fd56651ad62690c168dc2e3",
+  "local_equivalent_base_commit": "d9873d36ade559c6cb5f423aa8ff0b17df2e3220",
+  "verification_scope": "Metadata/history/ownership, deterministic archive roundtrip, source preservation, local Markdown links, JSON parsing, public-only artifact scan, unchanged release hashes and offline numerical diagnostics. No new Lean/kernel or PDF compilation. This local candidate still requires root publication and hosted CI.",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/coordination.py",
+        "check",
+        "--base",
+        "493a241e5d2d24e37fd56651ad62690c168dc2e3"
+      ],
+      "exit_code": 0,
+      "seconds": 0.371,
+      "log": "coordination-history-final.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_coordination.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.511,
+      "log": "coordination-tests.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/coordination.py",
+        "dashboard",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.225,
+      "log": "dashboard-check-final.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/papers.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.348,
+      "log": "release-hashes-final.log"
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "verify.py"
+      ],
+      "exit_code": 0,
+      "seconds": 87.491,
+      "log": "static-verification.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.018,
+      "log": "diff-whitespace-final.log"
+    }
+  ],
+  "coordination_tests": 61,
+  "coordination_catalog": {
+    "papers": 16,
+    "proof_targets": 32,
+    "task_records": 45
+  },
+  "frozen_and_archive_preservation": "validation/final-preservation.json",
+  "initial_optional_release_check": {
+    "status": "failed at cached evidence equality before checking PDF hashes",
+    "receipt": "validation/release-hashes.json",
+    "log": "validation/release-hashes.log",
+    "exact_difference": "validation/release-evidence-difference.json",
+    "diagnosis": "Only the ignored build/evidence.json base_commit differed: c1059983d8bc9248ec18911338f339ba34e6ab42 versus current local d9873d36ade559c6cb5f423aa8ff0b17df2e3220. Every other collected field matched.",
+    "resolution": "Ordinary tools/evidence.py without --update refreshed only ignored build evidence/claim maps and checked the existing tracked theorem index. No tracked theorem index, proof metadata, proof source, PDF or historical receipt was modified. The following papers.py --check passed all 16 existing release hashes. This is derived metadata maintenance, not fresh proof execution.",
+    "refresh_receipt": "validation/evidence-cache-refresh.json"
+  },
+  "unchanged_existing_formal_census": 2402,
+  "repetition_rows_within_census": 753,
+  "old_editions_unchanged": 25,
+  "new_edition_count": 26,
+  "pr28_selected_packet_qualification": "The 13 original manifested review deliverables and their original review-file-hashes.json are preserved. This selected manifest is not a complete reproduction workspace.",
+  "remote_writes": false,
+  "new_lean_or_pdf_build": false,
+  "production_guard_or_test_edits": false
+}

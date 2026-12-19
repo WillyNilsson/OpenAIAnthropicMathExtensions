@@ -1,0 +1,589 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+First-witness growth at almost every solvable coefficient
+
+Priority Lean plan
+
+1. Finish OrderedSpecialize.lean against Extensions.Astra0012 and Extensions.Astra0013. Define the computable Boolean test
+   done(p,n,k) := ∀ i ∈ ageBindDemand p.1 n, (Code.evaln k p.2 i).isSome.
+   Use ageListMap_computable and a Boolean fold, then partial minimization over k. Evaluate ageReply (agePreview p k).bindMark n at the resulting fuel. Prove termination on presentations using AgePresents.fuel, and exactness using AgePresents.trial, ageBindDemand_agree and ageView_reply. Apply Runs.specialize_program before imposing validity. This distinction is essential: the program transformer must be total even on invalid codes.
+
+2. Add OrderedBooleanSpecialize.lean. For meet, use two finite demand lists and one common fuel. The left and right rule demands use ageSlice, not the original answer vector. Negation needs only a single packet transformation. Reuse AgeEffective.meet and AgeEffective.neg from Astra0011 and Astra0010.
+
+3. Independently, prioritize DirectDensity.lean, importing DirectCount, DirectMarker, Spectrum and Article. Formalize the weighted-mask construction below as a computably enumerable functional relation. First prove its finite counting inequality, then the asymptotic theorem, then apply Direct.article_fibers. This separates the new computability argument from the existing arithmetic representation.
+
+4. Add DirectTightBounds.lean using DirectIndex, DirectBounds and DirectValid. Prove the improved coordinate interval below and recover the complete wire assignment from any one coordinate. The existing upper estimate by three times the anchor is unnecessarily loose.
+
+The principal new result proposed here is a single system with unique solutions whose first witnesses exceed every computable bound at asymptotically almost every solvable coefficient, while its spectrum has density zero more slowly than every computable monotone rate. The density-zero restriction is necessary. This is stronger than an unbounded-witness theorem or a finite-fibre counting theorem.
+
+1. The first-witness obstruction
+
+Fix B ≥ 2. Write A_i = iB^i and consider a literal-entry system of the companion's form. Let P be its coefficient spectrum.
+
+For a solvable coefficient z, define
+
+    W(z) = min { max_j index(x_j) : x is a solution at z }.
+
+Here index(A_i) = i. This is a definition for arbitrary systems, without a uniqueness assumption.
+
+There are two elementary obstructions to an overly strong first-witness theorem.
+
+First, if P is decidable, W has a total computable extension. Decide P, and on positive inputs search successive finite index boxes until a solution appears.
+
+Second, even if P is undecidable, provided it is infinite there is a total computable function f such that W(z) ≤ f(z) at infinitely many z in P. Indeed, effectively enumerate a strictly increasing infinite sequence of positive coefficients with accompanying witnesses. Its range is decidable, and the recorded witness sizes there extend to a total computable function.
+
+Consequently the assertion
+
+    W(z) > f(z) for all sufficiently large z ∈ P,
+    for every total computable f,
+
+is impossible.
+
+This also explains why the companion's eventually dominating finite counts do not immediately give an analogous first-witness theorem. A large finite fibre may contain a very easily found first solution.
+
+The correct replacement for eventual domination is relative density one. There is a second, sharper obstruction determining what the spectrum can look like.
+
+For S ⊆ ℕ put S(N) = |S ∩ [0,N)|.
+
+Lemma 1. Suppose P is an infinite computably enumerable set and every decidable subset D ⊆ P satisfies
+
+    D(N)/P(N) → 0.
+
+Then P has natural density zero.
+
+Proof. Otherwise there exists a positive rational δ with P(N) ≥ δN for infinitely many N.
+
+Enumerate P injectively. Starting with N₀ = 0, successively search for an N > 2N_r/δ at which at least δN distinct elements below N have already been enumerated. Set N_{r+1} = N and freeze into D all currently enumerated elements of [N_r,N).
+
+The searches terminate by the choice of δ. The resulting D is decidable: to decide membership of x, run the construction until the first boundary exceeding x and inspect the frozen finite set.
+
+At each new boundary,
+
+    D(N_{r+1}) ≥ δN_{r+1} − N_r
+                 > (δ/2)N_{r+1}.
+
+Since P(N) ≤ N, this contradicts the hypothesis. ∎
+
+In particular, if the first-witness bound fails on a relatively negligible set for every computable bound, the spectrum must have density zero. To see this, for each decidable D ⊆ P compute witnesses on D by search and use zero elsewhere.
+
+The next theorem approaches this necessary sparsity restriction unusually closely.
+
+2. Main theorem: a nearly dense hard spectrum
+
+Theorem 2. There exists a computably enumerable set P, containing zero and many-one complete for the computably enumerable sets, with all the following properties.
+
+(a) P has natural density zero.
+
+(b) For every total computable nondecreasing unbounded function h: ℕ → ℕ,
+
+    P(N) ≥ N/h(N)
+
+for all sufficiently large N.
+
+(c) Every decidable subset D ⊆ P satisfies
+
+    D(N)/P(N) → 0.
+
+(d) There exists a computably enumerable relation E ⊆ ℕ² with exactly one label t at each z ∈ P and no label otherwise, such that for every total computable f: ℕ → ℕ,
+
+    |{z < N : (z,t) ∈ E and t ≤ f(z)}| / P(N) → 0.
+
+The numerator counts coefficients, equivalently their unique labelled pairs.
+
+Thus there is no computable monotone unbounded factor describing how fast the density of P goes to zero. Nevertheless, every decidable subpopulation of positive coefficients is negligible relative to P.
+
+Proof.
+
+Fix an effective enumeration φ₀,φ₁,… of partial computable natural-valued functions. Define the finite, nondecreasing function
+
+    C(k) = max({0} ∪ {φ_i(j) : i,j ≤ k and φ_i(j) halts}).
+
+The relation C(k) > n is computably enumerable, uniformly in k,n.
+
+For every total computable g we have
+
+    C(k) ≥ g(k)
+
+eventually: use the index of g and the input k.
+
+Set
+
+    G(k) = 2k² + 2k.
+
+Partition the positive integers into dyadic blocks
+
+    I_n = [2ⁿ, 2ⁿ⁺¹).
+
+Inside I_n allocate, successively for each k ≥ 1 with G(k) ≤ n, an interval J_{n,k} of length 2^{n−k}. These intervals fit, since
+
+    ∑_{k≥1} 2^{n−k} = 2ⁿ,
+
+and only finitely many levels are allocated at each n. Leave the last integer of I_n reserved for a separate coding operation.
+
+A level k inside I_n is enabled if
+
+    C(k) > n.
+
+This is a positive, enumerable condition, not a decision test involving C.
+
+For each allocated level put
+
+    b_k = 2^{2k},
+    L_{n,k} = 2^{n−G(k)}.
+
+Inside J_{n,k}, allocate a separate interval for each subset S ⊆ {0,…,k−1}. Give it length
+
+    L_{n,k} b_k^{|S|}.
+
+Order these intervals by decreasing cardinality of S, breaking ties by a fixed computable rule.
+
+There is enough space, because their total length is
+
+    L_{n,k}(1+b_k)^k
+    ≤ L_{n,k} 2^k b_k^k
+    = 2^{n−k}.
+
+Declare the interval for S accepted precisely if its level is enabled and
+
+    φ_i(x) halts for every i ∈ S and every x < 2^{n+1}.
+
+The condition is computably enumerable, as it asks for finitely many specified halts together with enablement.
+
+When the interval is accepted give every z in it the label
+
+    t(z) = 1 + max({0} ∪ {φ_i(z) : i ∈ S}).
+
+These outputs are available when the finite verification has succeeded. The interval geometry assigns each z to at most one mask, so labels are unique.
+
+Finally, assign label zero to coefficient zero. At the reserved last integer 2^{n+1}−1 of I_n, assign label zero exactly when n belongs to the usual diagonal halting set K.
+
+All these operations are effective enumerations. In particular the graph E of the resulting partial function t is computably enumerable. Its domain P is many-one complete by the reserved positions.
+
+We prove the quantitative assertions in three steps.
+
+Step 1: the dominant mask controls every prefix.
+
+At an enabled level let
+
+    S* = {i < k : φ_i(x) halts for every x < 2^{n+1}}.
+
+The accepted masks are exactly the subsets of S*. The interval of S* is the first accepted interval in that level. This is a mathematical description of the accepted set; the enumerator does not have to identify S*.
+
+Let a = |S*|. The dominant interval has length L_{n,k}b_k^a.
+
+The combined length of every other accepted interval is at most
+
+    (2^k−1)L_{n,k}b_k^{a−1}
+    < 2^{−k}L_{n,k}b_k^a
+
+when a ≥ 1. For a = 0 there are no other accepted intervals.
+
+Crucially, the dominant interval comes first. Therefore for every initial segment of this level, the number of accepted integers outside the dominant interval is at most 2^{−k} times the number of accepted integers in the segment.
+
+This is why decreasing mask cardinality, rather than arbitrary placement of the intervals, is needed. An estimate only at the ends of the dyadic blocks would not suffice.
+
+Now fix a total computable function f = φ_i. At every enabled level k > i, we have i ∈ S*. On its dominant interval,
+
+    t(z) > φ_i(z) = f(z).
+
+Consequently in every initial segment of that level, the fraction of accepted coefficients with t(z) ≤ f(z) is at most 2^{−k}.
+
+Step 2: enabled levels escape to infinity, but extremely slowly.
+
+Define mathematically
+
+    κ(n) = min {k ≥ 1 : C(k) > n}.
+
+This exists, since C is unbounded. Moreover κ(n) → ∞ because each fixed C(k) is finite.
+
+For sufficiently large n, the level κ(n) is actually allocated. Indeed, writing k = κ(n), eventually k ≥ 2 and
+
+    n ≥ C(k−1) ≥ G(k).
+
+The last inequality holds eventually by the domination property of C applied to the computable function j ↦ G(j+1).
+
+Thus the empty mask alone at this enabled level supplies
+
+    |P ∩ I_n| ≥ 2^{n−G(κ(n))}.
+
+Conversely only levels k ≥ κ(n) can be enabled. Hence
+
+    |P ∩ I_n| ≤ 1 + ∑_{k≥κ(n)}2^{n−k}
+               = 1 + 2^{n+1−κ(n)}.
+
+The upper bound gives |P ∩ I_n|/2ⁿ → 0. Summing the dyadic blocks, including an arbitrary partial last block, proves (a).
+
+For (b), fix a nondecreasing computable unbounded h. The function
+
+    g(j) = least m such that h(m) ≥ 2^{G(j+1)+2}
+
+is total computable.
+
+Take sufficiently large n and write k = κ(n). Then
+
+    n ≥ C(k−1) ≥ g(k−1).
+
+Therefore
+
+    h(n) ≥ 2^{G(k)+2}.
+
+For 2^{n+1} ≤ N < 2^{n+2}, the entire block I_n precedes N. Monotonicity of h gives
+
+    P(N) ≥ 2^{n−G(k)}
+         ≥ N / 2^{G(k)+2}
+         ≥ N / h(N).
+
+This proves (b), simultaneously for every such h, for the same fixed set P.
+
+Step 3: the relative exceptional set vanishes.
+
+Fix f = φ_i total and ε > 0. Choose k₀ > i so large that 2^{−k₀} < ε.
+
+All sufficiently late dyadic blocks have κ(n) ≥ k₀. Within them every level that contributes to P has, in every prefix, at most an ε fraction of accepted coefficients with label at most f(z), by Step 1.
+
+Concatenation preserves this inequality, apart from the reserved coding positions. Up to N there are at most 1 + log₂ N such positions.
+
+Property (b), for example with h(N) = ⌈√N⌉ + 1, implies
+
+    log N / P(N) → 0.
+
+The finitely many early blocks also have negligible contribution. The limit superior of the exceptional fraction is therefore at most ε. Since ε was arbitrary, (d) follows.
+
+Finally, if D ⊆ P is decidable, define a total computable function f by returning zero off D and, on D, enumerating E until the unique label of the given coefficient appears.
+
+For every z ∈ D we have t(z) = f(z). Assertion (d) now proves (c). ∎
+
+3. Application to the literal-entry theorem
+
+Assume the labelled-fibre theorem of the supplied companion, including its coordinate lower bound.
+
+Apply it once to the particular computably enumerable relation E from Theorem 2.
+
+Corollary 3. There is a fixed dimension d and a marked column a such that for each B ≥ 2 there exists a homogeneous system H_B(z), all variables restricted to U_B, satisfying:
+
+1. Exactly one matrix entry varies, and that entry is literally z.
+
+2. For z ∈ P the system has exactly one complete solution x(z). For z ∉ P it has none.
+
+3. Every coordinate of every solution is positive.
+
+4. For every total computable f,
+
+    |{z < N : z ∈ P,
+        min_j index(x_j(z)) ≤ f(z)}| / P(N) → 0.
+
+5. The exceptional-set estimate in (4) can be taken simultaneously over all bases B ≥ 2.
+
+6. The spectrum P has density zero, but P(N) ≥ N/h(N) eventually for every computable nondecreasing unbounded h.
+
+Proof. The companion gives, for every coordinate j,
+
+    index(x_j(z)) ≥ t(z).
+
+Thus the exceptional set in (4) is contained in the exceptional set of Theorem 2(d), independently of B. The positivity of all coordinates follows from the anchor and marker construction itself: its raw pair indices are at least two and its extra marker index is a positive power of B. ∎
+
+There is a useful strengthening concerning the scale at which the bound is measured.
+
+Corollary 4. In Corollary 3 one may replace f(z) by f(N) inside the exceptional-set count.
+
+Proof. For a total computable f define
+
+    F(z) = max {f(m) : m ≤ (z+1)²}.
+
+For z ≥ √N we have f(N) ≤ F(z). At most ⌈√N⌉ smaller coefficients remain. By Theorem 2(b), using h(N) = ⌈N^{1/4}⌉ + 1, these account for o(P(N)) coefficients.
+
+Apply Corollary 3 to F. ∎
+
+Consequently even when a search budget is selected using the entire coefficient cutoff N, not the individual coefficient, every coordinate of the first witness exceeds that budget at a relatively asymptotically full set of positive coefficients below N.
+
+The statement transfers to binary witness lengths because
+
+    bitlength(A_i) ≥ i+1
+
+for i ≥ 1 and B ≥ 2.
+
+It also transfers to budgets measured in binary coefficient length by composing the budget with the computable length function.
+
+The coordinate lower bound, rather than merely a lower bound on the largest coordinate, is an important part of this conclusion.
+
+4. A presentation-independent consequence
+
+The strongest computability consequence does not need the special choice of arithmetic representation.
+
+Theorem 5. Let R(z,w) be any decidable relation on natural numbers whose projection is P from Theorem 2. Define
+
+    μ_R(z) = min {w : R(z,w)}
+
+on P. Then for every total computable f,
+
+    |{z < N : z ∈ P and μ_R(z) ≤ f(N)}| / P(N) → 0.
+
+Proof. First use an individual-input budget g(z). The set
+
+    D_g = {z : ∃ w ≤ g(z), R(z,w)}
+
+is decidable and contained in P. Apply Theorem 2(c).
+
+To replace g(z) by f(N), use the argument of Corollary 4. ∎
+
+In particular:
+
+• Every alternative effective certificate presentation of P has relatively almost-everywhere large first certificates.
+
+• Every sound partial recognizing program that accepts all of P takes more than f(N) steps on relatively almost every positive coefficient below N, for every computable f.
+
+• Every alternative one-entry matrix representing precisely P has large first witnesses in maximum-coordinate size, even if it has many solutions.
+
+For the program assertion, the bounded acceptance predicate is decidable. For the matrix assertion, bounded search over complete index boxes is decidable.
+
+One must distinguish the universal conclusion about maximum-coordinate size from Corollary 3's stronger conclusion about every coordinate. An arbitrary presentation could add a redundant variable fixed to zero. No presentation-independent theorem can force every coordinate to be large without additional hypotheses.
+
+This result addresses the presentation caveat in the supplied work in a different regime. The coefficient spectrum here is undecidable. It does not contradict the decidability of each fixed numerical query in the main manuscript.
+
+5. Sharpening the geometry of uniqueness
+
+The supplied anchor construction appears to give substantially more than its stated coordinate estimate. In particular there is no need for the factor-three multiplicative interval.
+
+Use its notation:
+
+    X = c_h,
+    D = X + 4B^X,
+    N₀ = ∑_{i=0}^h B^{D+c_i},
+    d = N₀ + e,
+    M = B^d + N₀.
+
+Here N₀ is the lower part of the anchor, not a coefficient cutoff.
+
+Proposition 6. In the companion's unnormalized construction, every coordinate index I in the complete solution satisfies
+
+    B^d ≤ I ≤ B^d + 3d.
+
+Moreover the top exponent d can be recovered from the index of any single coordinate, without knowing which coordinate was supplied.
+
+Proof. The marker has index B^d.
+
+Every ordinary block position m belongs to [M,M+D]. Its corresponding raw pair has indices m−1 and m. Each digit pair for the block has upper index
+
+    m + D + c_i ≤ m + d,
+
+because D + c_{h+1} = d.
+
+Thus every ordinary coordinate index lies between M−1 and M+D+d.
+
+Since N₀ ≥ 1, the lower endpoint satisfies M−1 ≥ B^d. Since N₀ ≤ d and D ≤ d,
+
+    M+D+d = B^d + N₀+D+d ≤ B^d+3d.
+
+For the anchor sizes occurring here, d ≥ 5 and 3d < 2^d. Hence
+
+    B^d+3d < B^{d+1}.
+
+It follows that
+
+    d = floor(log_B I).
+
+This is an exact integer operation. ∎
+
+The result has an additional decoding consequence.
+
+Proposition 7. For a fixed network and base in the companion's construction, any one coordinate value of a solution determines the entire solution, its coefficient and its label. The coordinate number need not be known.
+
+Proof. Recover its index I using the strict monotonicity and computability of A_i. Proposition 6 recovers d.
+
+Now
+
+    d = N₀ + e,
+    N₀ = ∑_{i=0}^h B^{D+c_i},
+    0 ≤ e < X < B^D.
+
+There is no carry from e into digit position D or above. The h+1 highest nonzero base-B digits of d are exactly the digits of N₀. Each is one. Their ordered positions recover
+
+    D, D+c₁, …, D+c_h.
+
+Subtracting the least position recovers all c_i. Thus one recovers every wire value
+
+    v_i = c_i−c_{i−1}−1.
+
+In particular one recovers both distinguished input wires, the coefficient and the label.
+
+The remainder d−N₀ is the coefficient e. The top gap c_{h+1} = d−D and the anchor M are determined. The uniqueness argument for the working, boundary, gate and marker blocks now reconstructs the whole solution. ∎
+
+A total decoder can be obtained without relying on an unbounded successful search. Decode candidate d and the proposed wire values, then enumerate the finite index box bounded by B^d+3d and test the reconstructed coefficient, solution constraints and coordinate occurrence. Return a default value if there is no match.
+
+This also proves a global disjointness property. If two solutions, even at different coefficients, share any raw coordinate value, then those solutions coincide and their coefficients are equal.
+
+Repeated coordinates within a single solution cause no problem. There is no assertion that distinct column numbers must carry distinct values.
+
+Indeed a slightly stronger statement follows: the binary length of any coordinate suffices to reconstruct its value. For positive i,
+
+    A_{i+1}/A_i = B(i+1)/i > 2.
+
+Consequently the binary lengths of the positive sequence terms are strictly increasing. Their inverse on attained lengths is computable by bounded search.
+
+The entire solution is therefore encoded in the length of any one of its coordinates.
+
+This is a structural strengthening of the companion's uniqueness statement, not a standalone extraction of the arithmetic representation from the polynomial single-fold theorem.
+
+6. Fixed-coefficient growth in the base
+
+Another independent refinement concerns the coefficient dependence on B.
+
+The companion uses powers B^c for constant tests and expressions such as B²T_M. On expanding T_m = Q−BP, these can create unnecessarily large fixed entries.
+
+They are avoidable.
+
+Proposition 8. In the labelled-fibre theorem one can arrange, for each fixed computably enumerable relation E, that the number of columns is independent of B and every fixed coefficient is O_E(B).
+
+The varying entry remains literally z. The extension preserves complete witness uniqueness.
+
+Proof. For fixed E, the underlying finite network is fixed. Replace constant gates by ordinary constant-building networks from zero and one using additions. The number of such gates can depend on E but not B. This removes arbitrary B^c from the arithmetic translation.
+
+For a forced position m, the pair representation gives T_m = Q−BP with Q=A_m.
+
+Whenever a power reading BT_m is needed, introduce a fresh successor Y ∈ U_B and require
+
+    BQ < Y < 2BQ.
+
+Since m ≥ 3, the inequalities uniquely force Y=A_{m+1}. Therefore
+
+    BT_m = T_{m+1} = Y−BQ.
+
+Similarly a second successor realizes B²T_m as a fresh linear form with entries of magnitude at most B.
+
+This applies equally to digit-power readings. Replace each occurrence before expanding the linear forms, rather than multiplying an already expanded expression by B.
+
+All the remaining multipliers in the fixed primitive gate equations are bounded independently of B. Each row has a fixed finite number of such contributions. Collecting them consequently yields fixed coefficient magnitude O_E(B).
+
+The successor columns are uniquely determined and require no choices of representation. The varying row is left with its unique fresh marked occurrence. ∎
+
+This removes gratuitous exponential dependence on numerical network constants. It does not establish an absolute common dimension before choosing E under this linear-height normalization; expanding arbitrary constants by additions changes the network size.
+
+There is a matching order-of-growth obstruction.
+
+Proposition 9. Consider a family of homogeneous systems of fixed column dimension r. Suppose that at a fixed coefficient z₀ the system has a unique nonzero solution for every B ≥ 2.
+
+Let H_B be the largest absolute fixed entry. Then
+
+    H_B = Ω(B).
+
+Proof. Fix B and suppose that every instantiated row has absolute coefficient sum at most B.
+
+Group its variables according to their positive sequence indices. If the highest index m with nonzero grouped coefficient occurs, its contribution has magnitude at least A_m. Every lower contribution together has magnitude at most B A_{m−1}, which is strictly smaller than A_m. For m=1 the lower terms vanish.
+
+Thus each row's sign is determined entirely by the highest nonzero grouped coefficient, with sign zero exactly when all grouped coefficients vanish.
+
+Increase every positive index of a solution by one, keeping zero indices zero. The equality pattern and order of positive indices are preserved. Every row consequently retains its sign.
+
+A nonzero solution produces a different nonzero solution, contradicting uniqueness.
+
+Hence some row has absolute coefficient sum exceeding B. Since there are r columns and at most one varying entry, instantiated at z₀,
+
+    rH_B + z₀ > B.
+
+This gives the result. ∎
+
+For the particular P above, zero is accepted, so one may take z₀=0. Combining Propositions 8 and 9 gives asymptotically optimal linear fixed-coefficient height in B at fixed dimension for this universal first-witness example.
+
+This is compatible with the unit-coefficient sparse normalization: that normalization allows dimension growth.
+
+7. The pending ordered-reader specialization
+
+The main formal gap in the supplied ordered-reader development is a genuine uniformity issue, but it has a direct resolution using the existing finite-demand theorem.
+
+The required target should have the following logical shape, using the presentation type of Astra0012:
+
+    ∃ transform : Presentation → Presentation,
+      Computable transform ∧
+      ∀ p A, AgePresents p A →
+        AgePresents (transform p) A.bindMark.
+
+It is important not to prove merely
+
+    ∀ p A, AgePresents p A →
+      ∃ p', AgePresents p' A.bindMark.
+
+The latter loses the computability of formula-to-program translation and is insufficient for the nonadaptive sentence theorem.
+
+For p = (m,c), define
+
+    L(p,n) = ageBindDemand m n,
+
+    Done(p,n,k) =
+      every i in L(p,n) satisfies
+      (Code.evaln k c i).isSome.
+
+This is jointly computable on all inputs, including malformed presentations.
+
+Take the partial minimization
+
+    fuel(p,n) = μk Done(p,n,k).
+
+Define a partial evaluator by
+
+    F(p,n) =
+      ageReply ((agePreview p (fuel(p,n))).bindMark) n.
+
+Partiality here is deliberate.
+
+On AgePresents p A, the theorem AgePresents.fuel applied to L(p,n) supplies sufficiently large simultaneous fuel. Thus fuel(p,n) exists.
+
+At the first successful fuel k, AgePresents.trial gives
+
+    ageTrial c k i = ageReply A i
+
+for every demanded input i.
+
+Apply ageBindDemand_agree, obtaining
+
+    F(p,n)
+       = ageReply ((ageView m (ageReply A)).bindMark) n
+       = ageReply A.bindMark n.
+
+The second equality uses the metadata condition in AgePresents and ageView_reply.
+
+All six pieces needed for a uniform specialization are already separated in the supplied developments:
+
+• demand computability: Astra0013;
+
+• bounded simulation: Astra0012;
+
+• effective parent reply at a bounded preview: Astra0011–0012;
+
+• simultaneous convergence: AgePresents.fuel;
+
+• equality from finite demand agreement: ageBindDemand_agree;
+
+• program specialization: Runs.specialize_program.
+
+Apply Runs.specialize_program to the partial evaluator F. Its output is a total computable map from p to a code. It does not run F while constructing that code.
+
+Parent metadata can be computed from
+
+    ageMeta ((agePreview p 0).bindMark).
+
+The metadata of bindMark depends only on the child metadata, not on any simulated transition. In particular, the preview need not be correct even at one input for this metadata computation.
+
+The resulting argument is stronger and cleaner than searching for a total reader program conditional on the validity promise.
+
+Meet needs only finite simultaneous demands for two child programs. In the decoding of one parent reply, both child step fields are required. The parent event uses the correct child channel selected by the left count, with subtraction on the right. The parent rule uses the separate slices of the parent Boolean input. A harmless overapproximation is to request both event fields, including on out-of-range channel inputs. AgePresents promises totality on every encoded input, so this extra work does not affect correctness.
+
+Negation can be handled at the packet level: leave the step and event fields unchanged and complement the rule field. The uniform transformation is then an ordinary specialization of one partial child evaluation followed by total decoding and encoding.
+
+No assumption about decidability of presentation validity is needed anywhere.
+
+8. Novelty and scope assessment
+
+The supplied companion's labelled-fibre theorem already contains the essential machinery for transporting a functional computably enumerable relation into a literal-entry system. I found no mathematical contradiction in its marker argument. In particular, its use of the highest free digit really does resolve the distinction between a parameter restricted to powers and a literal natural-number coefficient.
+
+The finite-count construction in that companion already supplies eventual domination by a fibre cardinality. It does not establish relative almost-everywhere first-witness domination, and there is a genuine obstruction to getting that conclusion merely by taking the first solution of those fibres.
+
+The earlier powered-entry construction described in the supplied comparisons is also insufficient for the new density theorem as stated: a spectrum contained in powers of B cannot satisfy Theorem 2(b).
+
+The first-witness construction here uses only elementary computability theory before applying the labelled-fibre theorem. Its conceptual neighborhood includes questions about densities of computably enumerable sets and their decidable subsets. I cannot establish priority against that wider literature from the supplied citations. In particular, I would not claim that the abstract density property (c) is new in isolation. The exact combination of an arbitrarily slowly vanishing density, universal relative first-certificate hardness, literal coefficient recognition, and complete solution uniqueness is the proposed strengthened result.
+
+The coordinate-recovery and coefficient-height statements are direct refinements of the supplied arithmetic construction. Their proofs do not require a stronger polynomial representation theorem.
+
+No independent source audit or Lean execution is claimed here. The arithmetic applications are conditional on the supplied labelled-fibre theorem and, through it, the stated single-fold polynomial result.
+
+The recommended main addition to the manuscript is Theorem 2 together with Corollaries 3–4 and the impossibility lemma. They give a sharp correction to the tempting but false eventual first-witness conjecture: eventual domination on all accepted coefficients is impossible, relative density-one domination is attainable, positive upper density is impossible, and the necessary zero density can nevertheless decay more slowly than every computable monotone rate.

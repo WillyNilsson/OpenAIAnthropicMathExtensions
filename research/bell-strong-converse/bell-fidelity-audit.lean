@@ -1,0 +1,21 @@
+import Extensions.BellFidelity
+
+#check @Extensions.BellFidelity.purificationOverlap_mem
+#check @Extensions.BellFidelity.purificationValues_nonempty
+#check @Extensions.BellFidelity.purificationValues_bddAbove
+#check @Extensions.BellFidelity.squaredFidelity_binary_test
+#check @Extensions.BellFidelity.squaredFidelity_le_twice_test_error
+
+#print axioms Extensions.BellFidelity.purificationOverlap_nonneg
+#print axioms Extensions.BellFidelity.purificationOverlap_le
+#print axioms Extensions.BellFidelity.purificationOverlap_mem
+#print axioms Extensions.BellFidelity.purificationValues_nonempty
+#print axioms Extensions.BellFidelity.purificationValues_bddAbove
+#print axioms Extensions.BellFidelity.purificationOverlap_le_squaredFidelity
+#print axioms Extensions.BellFidelity.squaredFidelity_nonneg
+#print axioms Extensions.BellFidelity.squaredFidelity_le_trace_product
+#print axioms Extensions.BellFidelity.squaredFidelity_le_one
+#print axioms Extensions.BellFidelity.effect_probability
+#print axioms Extensions.BellFidelity.purification_binary_test
+#print axioms Extensions.BellFidelity.squaredFidelity_binary_test
+#print axioms Extensions.BellFidelity.squaredFidelity_le_twice_test_error

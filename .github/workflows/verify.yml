@@ -13,7 +13,8 @@ jobs:
   formal:
     name: Clean build, proof audit and manuscripts
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Two independent fresh kernel replays, including the single-fold import.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -38,6 +39,9 @@ jobs:
           path: |
             build/audit.log
             build/kernel.log
+            build/fixed-query.log
+            research/frontier/decision/lean/build/audit.txt
+            research/frontier/decision/lean/theorems.json
             build/compile.log
             build/default-check.log
             build/toolchain.txt

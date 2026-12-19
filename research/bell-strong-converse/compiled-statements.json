@@ -1,0 +1,986 @@
+{
+  "schema": 1,
+  "scope": "New declarations from the actual combined compiled audit; full replay evidence is recorded separately.",
+  "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_le_block_with_mean",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ {p u : ℝ},\n      0 < p →\n        p < 1 →\n          ∀ (μ : Extensions.BellWalsh.Word n → ℝ),\n            Extensions.BellAsymptotic.IsLaw μ →\n              Extensions.BellMeanCorrection.countMean μ = ↑n * u →\n                Extensions.BellMeanCorrection.meanCost p ≤\n                  ↑(Real.log (Extensions.BellWalsh.fourierBudget μ) / ↑n +\n                      |p - u| / min p (1 - p) * Real.log 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.exp_meanCost_lower",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (μ : Extensions.BellWalsh.Word n → ℝ),\n      Extensions.BellAsymptotic.IsLaw μ →\n        ∀ {u c : ℝ},\n          1 / 2 ≤ u →\n            ↑n * u ≤ Extensions.BellMeanCorrection.countMean μ →\n              ↑c ≤ Extensions.BellMeanCorrection.meanCost u →\n                Real.exp (↑n * c) ≤ Extensions.BellWalsh.fourierBudget μ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_ne_top",
+      "statement": "∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → Extensions.BellMeanCorrection.meanCost p ≠ ⊤"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.uniformLaw_budget",
+      "statement": "∀ (n : ℕ), Extensions.BellWalsh.fourierBudget (Extensions.BellTensorPower.productLaw (1 / 2) n) = 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCostReal_half",
+      "statement": "Extensions.BellMeanRegularity.meanCostReal (1 / 2) = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.exists_lower_mean_threshold",
+      "statement": "∀ {p R : ℝ},\n  1 / 2 < p →\n    p < 1 →\n      ↑R < Extensions.BellMeanCorrection.meanCost p →\n        ∃ u, 1 / 2 < u ∧ u < p ∧ ↑R < Extensions.BellMeanCorrection.meanCost u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.exists_lower_mean_law",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (μ : Extensions.BellWalsh.Word n → ℝ),\n      Extensions.BellAsymptotic.IsLaw μ →\n        ∀ {u : ℝ},\n          1 / 2 ≤ u →\n            ↑n * u ≤ Extensions.BellMeanCorrection.countMean μ →\n              ∃ ν,\n                Extensions.BellAsymptotic.IsLaw ν ∧\n                  Extensions.BellMeanCorrection.countMean ν = ↑n * u ∧\n                    Extensions.BellWalsh.fourierBudget ν ≤ Extensions.BellWalsh.fourierBudget μ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCostReal_nonneg",
+      "statement": "∀ (p : ℝ), 0 ≤ Extensions.BellMeanRegularity.meanCostReal p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_mono_above_half",
+      "statement": "∀ {p u : ℝ},\n  1 / 2 ≤ p →\n    p ≤ u → Extensions.BellMeanCorrection.meanCost p ≤ Extensions.BellMeanCorrection.meanCost u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.uniformMix_budget_le",
+      "statement": "∀ {n : ℕ} {t : ℝ},\n  0 ≤ t →\n    t ≤ 1 →\n      ∀ {μ : Extensions.BellWalsh.Word n → ℝ},\n        Extensions.BellAsymptotic.IsLaw μ →\n          Extensions.BellWalsh.fourierBudget (Extensions.BellMeanRegularity.uniformMix t μ) ≤\n            Extensions.BellWalsh.fourierBudget μ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_half",
+      "statement": "Extensions.BellMeanCorrection.meanCost (1 / 2) = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_le_block_with_mean_rounding",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ {p u : ℝ},\n      0 < p →\n        p < 1 →\n          ∀ (μ : Extensions.BellWalsh.Word n → ℝ),\n            Extensions.BellAsymptotic.IsLaw μ →\n              Extensions.BellMeanCorrection.countMean μ = ↑n * u →\n                Extensions.BellMeanCorrection.meanCost p ≤\n                  ↑(Real.log (Extensions.BellWalsh.fourierBudget μ) / ↑n +\n                      (|p - u| / min p (1 - p) + 2 / ↑n) * Real.log 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_le_rate_of_mean_ge",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (μ : Extensions.BellWalsh.Word n → ℝ),\n      Extensions.BellAsymptotic.IsLaw μ →\n        ∀ {u : ℝ},\n          1 / 2 ≤ u →\n            ↑n * u ≤ Extensions.BellMeanCorrection.countMean μ →\n              Extensions.BellMeanCorrection.meanCost u ≤\n                ↑(Real.log (Extensions.BellWalsh.fourierBudget μ) / ↑n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_le_log_two",
+      "statement": "∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → Extensions.BellMeanCorrection.meanCost p ≤ ↑(Real.log 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCostReal_correction",
+      "statement": "∀ {p u : ℝ},\n  0 < p →\n    p < 1 →\n      0 ≤ u →\n        u ≤ 1 →\n          Extensions.BellMeanRegularity.meanCostReal p ≤\n            Extensions.BellMeanRegularity.meanCostReal u + |p - u| / min p (1 - p) * Real.log 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.countMean_uniformMix",
+      "statement": "∀ {n : ℕ} (t : ℝ) (μ : Extensions.BellWalsh.Word n → ℝ),\n  Extensions.BellMeanCorrection.countMean (Extensions.BellMeanRegularity.uniformMix t μ) =\n    t * Extensions.BellMeanCorrection.countMean μ + (1 - t) * ↑n / 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.uniformMix_isLaw",
+      "statement": "∀ {n : ℕ} {t : ℝ},\n  0 ≤ t →\n    t ≤ 1 →\n      ∀ {μ : Extensions.BellWalsh.Word n → ℝ},\n        Extensions.BellAsymptotic.IsLaw μ →\n          Extensions.BellAsymptotic.IsLaw (Extensions.BellMeanRegularity.uniformMix t μ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.coe_meanCostReal",
+      "statement": "∀ {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ↑(Extensions.BellMeanRegularity.meanCostReal p) = Extensions.BellMeanCorrection.meanCost p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellMeanRegularity",
+      "name": "Extensions.BellMeanRegularity.meanCost_ne_bot",
+      "statement": "∀ (p : ℝ), Extensions.BellMeanCorrection.meanCost p ≠ ⊥"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.upperTail_le_of_mean_ge",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ {q : Extensions.BellWalsh.Word n → ℝ},\n      (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n        ∀ {x u c : ℝ},\n          0 ≤ x →\n            0 < Extensions.BellExponentialTilt.tiltNormalizer q x →\n              1 / 2 ≤ u →\n                ↑n * u ≤\n                    Extensions.BellMeanCorrection.countMean\n                      (Extensions.BellExponentialTilt.tiltedLaw q x) →\n                  ↑c ≤ Extensions.BellMeanCorrection.meanCost u →\n                    ∀ (t : ℝ),\n                      Extensions.BellExponentialTilt.upperTail q t ≤\n                        Extensions.BellWalsh.fourierBudget q * Real.exp (-(↑n * (c - x * (1 - t))))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltNormalizer_le_exp_mean",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∑ s, q s ≤ 1 →\n      ∀ {x : ℝ},\n        0 < Extensions.BellExponentialTilt.tiltNormalizer q x →\n          Extensions.BellExponentialTilt.tiltNormalizer q x ≤\n            Real.exp\n              (x *\n                Extensions.BellMeanCorrection.countMean\n                  (Extensions.BellExponentialTilt.tiltedLaw q x))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.upperTail_eq_sum_ite",
+      "statement": "∀ {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) (t : ℝ),\n  Extensions.BellExponentialTilt.upperTail q t =\n    ∑ s, if ↑n * t ≤ ↑(Extensions.BellFourierFilter.plusCount s) then q s else 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltedLaw_inverse_exponential",
+      "statement": "∀ {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) (x : ℝ),\n  ∑ s,\n      Extensions.BellExponentialTilt.tiltedLaw q x s *\n        Real.exp (-(x * ↑(Extensions.BellFourierFilter.plusCount s))) =\n    (∑ s, q s) / Extensions.BellExponentialTilt.tiltNormalizer q x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltedLaw_isLaw",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∀ {x : ℝ},\n      0 < Extensions.BellExponentialTilt.tiltNormalizer q x →\n        Extensions.BellAsymptotic.IsLaw (Extensions.BellExponentialTilt.tiltedLaw q x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltedLaw_budget",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ} {x : ℝ},\n  0 ≤ x →\n    0 < Extensions.BellExponentialTilt.tiltNormalizer q x →\n      Extensions.BellWalsh.fourierBudget (Extensions.BellExponentialTilt.tiltedLaw q x) ≤\n        Real.exp (↑n * x) * Extensions.BellWalsh.fourierBudget q /\n          Extensions.BellExponentialTilt.tiltNormalizer q x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.upperTail_le_of_mean_le",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∑ s, q s ≤ 1 →\n      ∀ {x u : ℝ},\n        0 ≤ x →\n          0 < Extensions.BellExponentialTilt.tiltNormalizer q x →\n            Extensions.BellMeanCorrection.countMean (Extensions.BellExponentialTilt.tiltedLaw q x) ≤\n                ↑n * u →\n              ∀ (t : ℝ),\n                Extensions.BellExponentialTilt.upperTail q t ≤ Real.exp (-(↑n * x * (t - u)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.exp_weighted_mean_le",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (w X : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) → ∑ i, w i = 1 → Real.exp (∑ i, w i * X i) ≤ ∑ i, w i * Real.exp (X i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.upperTail_le_max",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ {q : Extensions.BellWalsh.Word n → ℝ},\n      (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n        ∑ s, q s ≤ 1 →\n          ∀ {x u c : ℝ},\n            0 < x →\n              1 / 2 ≤ u →\n                ↑c ≤ Extensions.BellMeanCorrection.meanCost u →\n                  ∀ (t : ℝ),\n                    Extensions.BellExponentialTilt.upperTail q t ≤\n                      max (Real.exp (-(↑n * x * (t - u))))\n                        (Extensions.BellWalsh.fourierBudget q *\n                          Real.exp (-(↑n * (c - x * (1 - t)))))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.exp_bit_affine",
+      "statement": "∀ (x : ℝ) (b : Bool),\n  (if b = true then 1 else Real.exp x) =\n    (Real.exp x + 1) / 2 + (Real.exp x - 1) / 2 * Extensions.BellWalsh.bitCharacter b true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.upperTail_le_normalizer",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∀ {x : ℝ},\n      0 ≤ x →\n        ∀ (t : ℝ),\n          Extensions.BellExponentialTilt.upperTail q t ≤\n            Extensions.BellExponentialTilt.tiltNormalizer q x * Real.exp (-(↑n * x * t))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.fourierBudget_affine_product_le",
+      "statement": "∀ {n : ℕ} {ι : Type u_1} (S : Finset ι) (a b : ι → ℝ) (v : ι → Extensions.BellWalsh.Word n)\n  (q : Extensions.BellWalsh.Word n → ℝ),\n  (Extensions.BellWalsh.fourierBudget fun s =>\n      (∏ i ∈ S, (a i + b i * Extensions.BellWalsh.character s (v i))) * q s) ≤\n    (∏ i ∈ S, (|a i| + |b i|)) * Extensions.BellWalsh.fourierBudget q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltedWeight_nonneg",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∀ (x : ℝ) (s : Extensions.BellWalsh.Word n),\n      0 ≤ Extensions.BellExponentialTilt.tiltedWeight q x s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltNormalizer_le_of_mean_ge",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ {q : Extensions.BellWalsh.Word n → ℝ},\n      (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n        ∀ {x u c : ℝ},\n          0 ≤ x →\n            0 < Extensions.BellExponentialTilt.tiltNormalizer q x →\n              1 / 2 ≤ u →\n                ↑n * u ≤\n                    Extensions.BellMeanCorrection.countMean\n                      (Extensions.BellExponentialTilt.tiltedLaw q x) →\n                  ↑c ≤ Extensions.BellMeanCorrection.meanCost u →\n                    Extensions.BellExponentialTilt.tiltNormalizer q x ≤\n                      Extensions.BellWalsh.fourierBudget q * Real.exp (↑n * (x - c))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.exp_count_eq_product",
+      "statement": "∀ {n : ℕ} (x : ℝ) (s : Extensions.BellWalsh.Word n),\n  Real.exp (x * ↑(Extensions.BellFourierFilter.plusCount s)) =\n    ∏ i, if s i = true then 1 else Real.exp x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.eq_zero_of_tiltNormalizer_eq_zero",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∀ {x : ℝ}, Extensions.BellExponentialTilt.tiltNormalizer q x = 0 → q = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.upperTail_le_max_of_budget",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ {q : Extensions.BellWalsh.Word n → ℝ},\n      (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n        ∑ s, q s ≤ 1 →\n          ∀ {x u c R : ℝ},\n            0 < x →\n              1 / 2 ≤ u →\n                ↑c ≤ Extensions.BellMeanCorrection.meanCost u →\n                  Extensions.BellWalsh.fourierBudget q ≤ Real.exp (↑n * R) →\n                    ∀ (t : ℝ),\n                      Extensions.BellExponentialTilt.upperTail q t ≤\n                        max (Real.exp (-(↑n * x * (t - u))))\n                          (Real.exp (-(↑n * (c - R - x * (1 - t)))))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltNormalizer_nonneg",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∀ (x : ℝ), 0 ≤ Extensions.BellExponentialTilt.tiltNormalizer q x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltNormalizer_le_of_mean_le",
+      "statement": "∀ {n : ℕ} {q : Extensions.BellWalsh.Word n → ℝ},\n  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n    ∑ s, q s ≤ 1 →\n      ∀ {x u : ℝ},\n        0 ≤ x →\n          0 < Extensions.BellExponentialTilt.tiltNormalizer q x →\n            Extensions.BellMeanCorrection.countMean (Extensions.BellExponentialTilt.tiltedLaw q x) ≤\n                ↑n * u →\n              Extensions.BellExponentialTilt.tiltNormalizer q x ≤ Real.exp (↑n * x * u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellExponentialTilt",
+      "name": "Extensions.BellExponentialTilt.tiltedWeight_budget",
+      "statement": "∀ {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) {x : ℝ},\n  0 ≤ x →\n    Extensions.BellWalsh.fourierBudget (Extensions.BellExponentialTilt.tiltedWeight q x) ≤\n      Real.exp (↑n * x) * Extensions.BellWalsh.fourierBudget q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellBinomialTail",
+      "name": "Extensions.BellBinomialTail.exists_lowerTailBase_lt_one",
+      "statement": "∀ {p t : ℝ}, t < p → ∃ x, 0 < x ∧ Extensions.BellBinomialTail.lowerTailBase p t x < 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellBinomialTail",
+      "name": "Extensions.BellBinomialTail.lowerTailBase_deriv_zero",
+      "statement": "∀ (p t : ℝ), HasDerivAt (Extensions.BellBinomialTail.lowerTailBase p t) (t - p) 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellBinomialTail",
+      "name": "Extensions.BellBinomialTail.lowerTailBase_pos",
+      "statement": "∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (t x : ℝ), 0 < Extensions.BellBinomialTail.lowerTailBase p t x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellBinomialTail",
+      "name": "Extensions.BellBinomialTail.lowerCountMass_chernoff",
+      "statement": "∀ {p x : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      0 ≤ x →\n        ∀ (n : ℕ) (t : ℝ),\n          Extensions.BellBinomialTail.lowerCountMass p n t ≤\n            Extensions.BellBinomialTail.lowerTailBase p t x ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellBinomialTail",
+      "name": "Extensions.BellBinomialTail.binomialAverage_exp",
+      "statement": "∀ (p x : ℝ) (n : ℕ),\n  (Extensions.BellMeanConstraint.binomialAverage p n fun k => Real.exp (x * ↑k)) =\n    (1 - p + p * Real.exp x) ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellBinomialTail",
+      "name": "Extensions.BellBinomialTail.productLaw_exp_count",
+      "statement": "∀ (p x : ℝ) (n : ℕ),\n  ∑ s,\n      Extensions.BellTensorPower.productLaw p n s *\n        Real.exp (x * ↑(Extensions.BellFourierFilter.plusCount s)) =\n    (1 - p + p * Real.exp x) ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellBinomialTail",
+      "name": "Extensions.BellBinomialTail.exists_exponential_lower_tail",
+      "statement": "∀ {p t : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      t < p →\n        ∃ γ,\n          0 < γ ∧ ∀ (n : ℕ), Extensions.BellBinomialTail.lowerCountMass p n t ≤ Real.exp (-γ * ↑n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_idempotent",
+      "statement": "∀ (n : ℕ) (t : ℝ),\n  Extensions.BellConverseEndpoints.countTest n t * Extensions.BellConverseEndpoints.countTest n t =\n    Extensions.BellConverseEndpoints.countTest n t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_le_one",
+      "statement": "∀ (n : ℕ) (t : ℝ), Extensions.BellConverseEndpoints.countTest n t ≤ 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_acceptance",
+      "statement": "∀ (n : ℕ) (t : ℝ)\n  (ρ : Extensions.BellCompletion.Mat (Extensions.BellWalsh.Word n × Extensions.BellWalsh.Word n)),\n  Extensions.Third.rt (Extensions.BellConverseEndpoints.countTest n t * ρ) =\n    Extensions.BellExponentialTilt.upperTail (Extensions.BellWalsh.born ρ) t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_target_rejection",
+      "statement": "∀ (p : ℝ) (n : ℕ) (t : ℝ),\n  Extensions.Third.rt\n      ((1 - Extensions.BellConverseEndpoints.countTest n t) *\n        Extensions.BellWalsh.mixture (Extensions.BellTensorPower.productLaw p n)) =\n    Extensions.BellBinomialTail.lowerCountMass p n t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_tensor_rejection",
+      "statement": "∀ (p : ℝ) (n : ℕ) (t : ℝ),\n  Extensions.Third.rt\n      ((1 - Extensions.BellConverseEndpoints.countTest n t) *\n        Extensions.BellTensorPower.groupedTensor p n) =\n    Extensions.BellBinomialTail.lowerCountMass p n t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.pointValue_le_budget_div",
+      "statement": "∀ {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) (s : Extensions.BellWalsh.Word n),\n  q s ≤ Extensions.BellWalsh.fourierBudget q / Extensions.BellWalsh.dimension n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_effect",
+      "statement": "∀ (n : ℕ) (t : ℝ),\n  0 ≤ Extensions.BellConverseEndpoints.countTest n t ∧\n    Extensions.BellConverseEndpoints.countTest n t ≤ 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_target_acceptance",
+      "statement": "∀ (p : ℝ) (n : ℕ) (t : ℝ),\n  Extensions.Third.rt\n      (Extensions.BellConverseEndpoints.countTest n t *\n        Extensions.BellWalsh.mixture (Extensions.BellTensorPower.productLaw p n)) =\n    1 - Extensions.BellBinomialTail.lowerCountMass p n t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.operational_pointLaw_error_lower",
+      "statement": "∀ (n M : ℕ),\n  1 ≤ M →\n    ∀ (s : Extensions.BellWalsh.Word (n + 1)) (F : Extensions.BellAsymptotic.QuantumMap n M),\n      Extensions.BellAsymptotic.IsPPTMap F →\n        1 - ↑M / 2 ^ (n + 1) ≤\n          Extensions.BellTraceNorm.traceDistance\n            (Extensions.BellWalsh.mixture (Extensions.BellMeanEndpoints.pointLaw s))\n            (F Extensions.BellChannelInput.bell)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_one_tail",
+      "statement": "∀ {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ),\n  Extensions.BellExponentialTilt.upperTail q 1 = q (Extensions.BellWalsh.zeroWord n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_isHermitian",
+      "statement": "∀ (n : ℕ) (t : ℝ), Matrix.IsHermitian (Extensions.BellConverseEndpoints.countTest n t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_rejection",
+      "statement": "∀ (n : ℕ) (t : ℝ)\n  (ρ : Extensions.BellCompletion.Mat (Extensions.BellWalsh.Word n × Extensions.BellWalsh.Word n)),\n  Extensions.Third.rt ((1 - Extensions.BellConverseEndpoints.countTest n t) * ρ) =\n    Extensions.Third.rt ρ - Extensions.BellExponentialTilt.upperTail (Extensions.BellWalsh.born ρ) t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.lowerCountMass_one",
+      "statement": "∀ (n : ℕ), Extensions.BellBinomialTail.lowerCountMass 1 n 1 = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.pointLaw_error_lower",
+      "statement": "∀ {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) (s : Extensions.BellWalsh.Word n),\n  1 - Extensions.BellWalsh.fourierBudget q / Extensions.BellWalsh.dimension n ≤\n    Extensions.BellProgramCompactness.error (Extensions.BellMeanEndpoints.pointLaw s) q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_nonneg",
+      "statement": "∀ (n : ℕ) (t : ℝ), 0 ≤ Extensions.BellConverseEndpoints.countTest n t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.feasible_pointLaw_error_lower",
+      "statement": "∀ {n : ℕ} (q : Extensions.BellWalsh.Word n → ℝ) (s : Extensions.BellWalsh.Word n) {M : ℝ},\n  Extensions.BellWalsh.fourierBudget q ≤ M →\n    1 - M / 2 ^ n ≤\n      Extensions.BellProgramCompactness.error (Extensions.BellMeanEndpoints.pointLaw s) q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.countTest_tensor_acceptance",
+      "statement": "∀ (p : ℝ) (n : ℕ) (t : ℝ),\n  Extensions.Third.rt\n      (Extensions.BellConverseEndpoints.countTest n t *\n        Extensions.BellTensorPower.groupedTensor p n) =\n    1 - Extensions.BellBinomialTail.lowerCountMass p n t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.traceDistance_le_one_of_states",
+      "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ρ σ : Extensions.BellCompletion.Mat ι),\n  0 ≤ ρ →\n    0 ≤ σ →\n      Extensions.Third.rt ρ = 1 →\n        Extensions.Third.rt σ = 1 → Extensions.BellTraceNorm.traceDistance ρ σ ≤ 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellConverseEndpoints",
+      "name": "Extensions.BellConverseEndpoints.event_difference_le_error",
+      "statement": "∀ {n : ℕ} (p q : Extensions.BellWalsh.Word n → ℝ),\n  ∑ s, p s = 1 →\n    ∀ (A : Finset (Extensions.BellWalsh.Word n)),\n      ∑ s ∈ A, p s - ∑ s ∈ A, q s ≤ Extensions.BellProgramCompactness.error p q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.purificationOverlap_le",
+      "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (A B : Matrix I K ℂ),\n  Extensions.BellFidelity.purificationOverlap A B ≤\n    Extensions.Third.rt (A * A.conjTranspose) * Extensions.Third.rt (B * B.conjTranspose)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.purificationValues_bddAbove",
+      "statement": "∀ {I : Type} [inst : Fintype I] (rho sigma : Extensions.BellFidelity.Mat I),\n  BddAbove (Extensions.BellFidelity.purificationValues rho sigma)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.purificationOverlap_le_squaredFidelity",
+      "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (rho sigma : Extensions.BellFidelity.Mat I)\n  (A B : Matrix I K ℂ),\n  A * A.conjTranspose = rho →\n    B * B.conjTranspose = sigma →\n      Extensions.BellFidelity.purificationOverlap A B ≤\n        Extensions.BellFidelity.squaredFidelity rho sigma"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.purification_binary_test",
+      "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (rho sigma E : Extensions.BellFidelity.Mat I),\n  0 ≤ E →\n    E ≤ 1 →\n      ∀ (A B : Matrix I K ℂ),\n        A * A.conjTranspose = rho →\n          B * B.conjTranspose = sigma →\n            ‖(A * B.conjTranspose).trace‖ ≤\n              √(Extensions.Third.rt (E * rho) * Extensions.Third.rt (E * sigma)) +\n                √(Extensions.Third.rt ((1 - E) * rho) * Extensions.Third.rt ((1 - E) * sigma))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.squaredFidelity_le_trace_product",
+      "statement": "∀ {I : Type} [inst : Fintype I] [DecidableEq I] (rho sigma : Extensions.BellFidelity.Mat I),\n  0 ≤ rho →\n    0 ≤ sigma →\n      Extensions.BellFidelity.squaredFidelity rho sigma ≤\n        Extensions.Third.rt rho * Extensions.Third.rt sigma"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.squaredFidelity_nonneg",
+      "statement": "∀ {I : Type} [inst : Fintype I] [DecidableEq I] (rho sigma : Extensions.BellFidelity.Mat I),\n  0 ≤ rho → 0 ≤ sigma → 0 ≤ Extensions.BellFidelity.squaredFidelity rho sigma"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.purificationOverlap_mem",
+      "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (rho sigma : Extensions.BellFidelity.Mat I)\n  (A B : Matrix I K ℂ),\n  A * A.conjTranspose = rho →\n    B * B.conjTranspose = sigma →\n      Extensions.BellFidelity.purificationOverlap A B ∈\n        Extensions.BellFidelity.purificationValues rho sigma"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.purificationValues_nonempty",
+      "statement": "∀ {I : Type} [inst : Fintype I] [DecidableEq I] (rho sigma : Extensions.BellFidelity.Mat I),\n  0 ≤ rho → 0 ≤ sigma → (Extensions.BellFidelity.purificationValues rho sigma).Nonempty"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.effect_probability",
+      "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (E rho : Extensions.BellFidelity.Mat I),\n  0 ≤ E →\n    E ≤ 1 →\n      0 ≤ rho →\n        Extensions.Third.rt rho = 1 →\n          0 ≤ Extensions.Third.rt (E * rho) ∧ Extensions.Third.rt (E * rho) ≤ 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.squaredFidelity_le_one",
+      "statement": "∀ {I : Type} [inst : Fintype I] [DecidableEq I] (rho sigma : Extensions.BellFidelity.Mat I),\n  0 ≤ rho →\n    0 ≤ sigma →\n      Extensions.Third.rt rho = 1 →\n        Extensions.Third.rt sigma = 1 → Extensions.BellFidelity.squaredFidelity rho sigma ≤ 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.squaredFidelity_le_twice_test_error",
+      "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (rho sigma E : Extensions.BellFidelity.Mat I),\n  0 ≤ rho →\n    0 ≤ sigma →\n      Extensions.Third.rt rho = 1 →\n        Extensions.Third.rt sigma = 1 →\n          0 ≤ E →\n            E ≤ 1 →\n              Extensions.BellFidelity.squaredFidelity rho sigma ≤\n                2 * (Extensions.Third.rt (E * sigma) + Extensions.Third.rt ((1 - E) * rho))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.squaredFidelity_binary_test",
+      "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (rho sigma E : Extensions.BellFidelity.Mat I),\n  0 ≤ rho →\n    0 ≤ sigma →\n      0 ≤ E →\n        E ≤ 1 →\n          Extensions.BellFidelity.squaredFidelity rho sigma ≤\n            (√(Extensions.Third.rt (E * rho) * Extensions.Third.rt (E * sigma)) +\n                √(Extensions.Third.rt ((1 - E) * rho) * Extensions.Third.rt ((1 - E) * sigma))) ^\n              2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellFidelity",
+      "name": "Extensions.BellFidelity.purificationOverlap_nonneg",
+      "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (A B : Matrix I K ℂ),\n  0 ≤ Extensions.BellFidelity.purificationOverlap A B"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.rank_div_dimension_le_exp",
+      "statement": "∀ (n M : ℕ),\n  1 ≤ M →\n    ∀ {R : ℝ},\n      Real.log ↑M / (↑n + 1) ≤ R → ↑M / 2 ^ (n + 1) ≤ Real.exp (-(Real.log 2 - R) * ↑(n + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_interior_strong_converse",
+      "statement": "∀ {p R : ℝ},\n  1 / 2 < p →\n    p < 1 →\n      (↑R <\n          Extensions.BellAsymptotic.quantumCost fun n =>\n            Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n        ∃ γ,\n          0 < γ ∧\n            ∀ (n M : ℕ),\n              1 ≤ M →\n                ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n                  Extensions.BellAsymptotic.IsPPTMap F →\n                    Real.log ↑M / (↑n + 1) ≤ R →\n                      1 - 2 * Real.exp (-γ * ↑(n + 1)) ≤\n                        Extensions.BellTraceNorm.traceDistance\n                          (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                          (F Extensions.BellChannelInput.bell)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.target_count_partition",
+      "statement": "∀ (p : ℝ) (n : ℕ) (t : ℝ),\n  Extensions.BellBinomialTail.lowerCountMass p n t +\n      Extensions.BellExponentialTilt.upperTail (Extensions.BellTensorPower.productLaw p n) t =\n    1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.rank_le_exp_rate",
+      "statement": "∀ (n M : ℕ), 1 ≤ M → ∀ {R : ℝ}, Real.log ↑M / (↑n + 1) ≤ R → ↑M ≤ Real.exp (↑(n + 1) * R)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_interior_fidelity_strong_converse",
+      "statement": "∀ {p R : ℝ},\n  1 / 2 < p →\n    p < 1 →\n      (↑R <\n          Extensions.BellAsymptotic.quantumCost fun n =>\n            Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n        ∃ γ,\n          0 < γ ∧\n            ∀ (n M : ℕ),\n              1 ≤ M →\n                ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n                  Extensions.BellAsymptotic.IsPPTMap F →\n                    Real.log ↑M / (↑n + 1) ≤ R →\n                      Extensions.BellFidelity.squaredFidelity\n                          (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                          (F Extensions.BellChannelInput.bell) ≤\n                        4 * Real.exp (-γ * ↑(n + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_pure_fidelity_bound",
+      "statement": "∀ {R : ℝ} (n M : ℕ),\n  1 ≤ M →\n    ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n      Extensions.BellAsymptotic.IsPPTMap F →\n        Real.log ↑M / (↑n + 1) ≤ R →\n          Extensions.BellFidelity.squaredFidelity\n              (Extensions.BellTensorPower.groupedTensor 1 (n + 1))\n              (F Extensions.BellChannelInput.bell) ≤\n            2 * Real.exp (-(Real.log 2 - R) * ↑(n + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_strong_converse",
+      "statement": "∀ {p : ℝ},\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      ∀ (M : ℕ → ℕ),\n        (∀ (n : ℕ), 1 ≤ M n) →\n          ∀ (F : (n : ℕ) → Extensions.BellAsymptotic.QuantumMap n (M n)),\n            (∀ (n : ℕ), Extensions.BellAsymptotic.IsPPTMap (F n)) →\n              ((Extensions.BellAsymptotic.upperRate fun n => ↑(M n)) <\n                  Extensions.BellAsymptotic.quantumCost fun n =>\n                    Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n                ∃ γ,\n                  0 < γ ∧\n                    ∀ᶠ (n : ℕ) in Filter.atTop,\n                      1 - 2 * Real.exp (-γ * ↑(n + 1)) ≤\n                          Extensions.BellTraceNorm.traceDistance\n                            (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                            ((F n) Extensions.BellChannelInput.bell) ∧\n                        Extensions.BellFidelity.squaredFidelity\n                            (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                            ((F n) Extensions.BellChannelInput.bell) ≤\n                          4 * Real.exp (-γ * ↑(n + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_traceDistance_tendsto_one",
+      "statement": "∀ {p : ℝ},\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      ∀ (M : ℕ → ℕ),\n        (∀ (n : ℕ), 1 ≤ M n) →\n          ∀ (F : (n : ℕ) → Extensions.BellAsymptotic.QuantumMap n (M n)),\n            (∀ (n : ℕ), Extensions.BellAsymptotic.IsPPTMap (F n)) →\n              ((Extensions.BellAsymptotic.upperRate fun n => ↑(M n)) <\n                  Extensions.BellAsymptotic.quantumCost fun n =>\n                    Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n                Filter.Tendsto\n                  (fun n =>\n                    Extensions.BellTraceNorm.traceDistance\n                      (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                      ((F n) Extensions.BellChannelInput.bell))\n                  Filter.atTop (nhds 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_fidelity_strong_converse_bound",
+      "statement": "∀ {p R : ℝ},\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      (↑R <\n          Extensions.BellAsymptotic.quantumCost fun n =>\n            Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n        ∃ γ,\n          0 < γ ∧\n            ∀ (n M : ℕ),\n              1 ≤ M →\n                ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n                  Extensions.BellAsymptotic.IsPPTMap F →\n                    Real.log ↑M / (↑n + 1) ≤ R →\n                      Extensions.BellFidelity.squaredFidelity\n                          (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                          (F Extensions.BellChannelInput.bell) ≤\n                        4 * Real.exp (-γ * ↑(n + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.exists_exponential_scalar_error",
+      "statement": "∀ {p R : ℝ},\n  1 / 2 < p →\n    p < 1 →\n      ↑R < Extensions.BellMeanCorrection.meanCost p →\n        ∃ γ,\n          0 < γ ∧\n            ∀ (n : ℕ),\n              0 < n →\n                ∀ (q : Extensions.BellWalsh.Word n → ℝ),\n                  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n                    ∑ s, q s ≤ 1 →\n                      Extensions.BellWalsh.fourierBudget q ≤ Real.exp (↑n * R) →\n                        1 - 2 * Real.exp (-γ * ↑n) ≤\n                          Extensions.BellProgramCompactness.error\n                            (Extensions.BellTensorPower.productLaw p n) q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_strong_converse_bound",
+      "statement": "∀ {p R : ℝ},\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      (↑R <\n          Extensions.BellAsymptotic.quantumCost fun n =>\n            Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n        ∃ γ,\n          0 < γ ∧\n            ∀ (n M : ℕ),\n              1 ≤ M →\n                ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n                  Extensions.BellAsymptotic.IsPPTMap F →\n                    Real.log ↑M / (↑n + 1) ≤ R →\n                      1 - 2 * Real.exp (-γ * ↑(n + 1)) ≤\n                        Extensions.BellTraceNorm.traceDistance\n                          (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                          (F Extensions.BellChannelInput.bell)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_squaredFidelity_tendsto_zero",
+      "statement": "∀ {p : ℝ},\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      ∀ (M : ℕ → ℕ),\n        (∀ (n : ℕ), 1 ≤ M n) →\n          ∀ (F : (n : ℕ) → Extensions.BellAsymptotic.QuantumMap n (M n)),\n            (∀ (n : ℕ), Extensions.BellAsymptotic.IsPPTMap (F n)) →\n              ((Extensions.BellAsymptotic.upperRate fun n => ↑(M n)) <\n                  Extensions.BellAsymptotic.quantumCost fun n =>\n                    Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n                Filter.Tendsto\n                  (fun n =>\n                    Extensions.BellFidelity.squaredFidelity\n                      (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                      ((F n) Extensions.BellChannelInput.bell))\n                  Filter.atTop (nhds 0)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_strong_converse_limsup",
+      "statement": "∀ {p : ℝ},\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      ∀ (M : ℕ → ℕ),\n        (∀ (n : ℕ), 1 ≤ M n) →\n          ∀ (F : (n : ℕ) → Extensions.BellAsymptotic.QuantumMap n (M n)),\n            (∀ (n : ℕ), Extensions.BellAsymptotic.IsPPTMap (F n)) →\n              ((Extensions.BellAsymptotic.upperRate fun n => ↑(M n)) <\n                  Extensions.BellAsymptotic.quantumCost fun n =>\n                    Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n                ∃ γ,\n                  0 < γ ∧\n                    ∀ᶠ (n : ℕ) in Filter.atTop,\n                      1 - 2 * Real.exp (-γ * ↑(n + 1)) ≤\n                        Extensions.BellTraceNorm.traceDistance\n                          (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                          ((F n) Extensions.BellChannelInput.bell)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_traceDistance_le_one",
+      "statement": "∀ {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (n M : ℕ),\n        1 ≤ M →\n          ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n            Extensions.BellAsymptotic.IsPPTMap F →\n              Extensions.BellTraceNorm.traceDistance\n                  (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                  (F Extensions.BellChannelInput.bell) ≤\n                1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.exp_neg_length_tendsto",
+      "statement": "∀ {γ : ℝ}, 0 < γ → Filter.Tendsto (fun n => Real.exp (-γ * ↑(n + 1))) Filter.atTop (nhds 0)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.count_test_error_lower",
+      "statement": "∀ (p : ℝ) (n : ℕ) (t : ℝ) (q : Extensions.BellWalsh.Word n → ℝ),\n  1 - Extensions.BellBinomialTail.lowerCountMass p n t -\n      Extensions.BellExponentialTilt.upperTail q t ≤\n    Extensions.BellProgramCompactness.error (Extensions.BellTensorPower.productLaw p n) q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.exists_exponential_count_test",
+      "statement": "∀ {p R : ℝ},\n  1 / 2 < p →\n    p < 1 →\n      ↑R < Extensions.BellMeanCorrection.meanCost p →\n        ∃ t γ,\n          0 < γ ∧\n            ∀ (n : ℕ),\n              0 < n →\n                ∀ (q : Extensions.BellWalsh.Word n → ℝ),\n                  (∀ (s : Extensions.BellWalsh.Word n), 0 ≤ q s) →\n                    ∑ s, q s ≤ 1 →\n                      Extensions.BellWalsh.fourierBudget q ≤ Real.exp (↑n * R) →\n                        Extensions.BellBinomialTail.lowerCountMass p n t ≤ Real.exp (-γ * ↑n) ∧\n                          Extensions.BellExponentialTilt.upperTail q t ≤ Real.exp (-γ * ↑n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_fidelity_strong_converse_limsup",
+      "statement": "∀ {p : ℝ},\n  1 / 2 ≤ p →\n    p ≤ 1 →\n      ∀ (M : ℕ → ℕ),\n        (∀ (n : ℕ), 1 ≤ M n) →\n          ∀ (F : (n : ℕ) → Extensions.BellAsymptotic.QuantumMap n (M n)),\n            (∀ (n : ℕ), Extensions.BellAsymptotic.IsPPTMap (F n)) →\n              ((Extensions.BellAsymptotic.upperRate fun n => ↑(M n)) <\n                  Extensions.BellAsymptotic.quantumCost fun n =>\n                    Extensions.BellTensorPower.groupedTensor p (n + 1)) →\n                ∃ γ,\n                  0 < γ ∧\n                    ∀ᶠ (n : ℕ) in Filter.atTop,\n                      Extensions.BellFidelity.squaredFidelity\n                          (Extensions.BellTensorPower.groupedTensor p (n + 1))\n                          ((F n) Extensions.BellChannelInput.bell) ≤\n                        4 * Real.exp (-γ * ↑(n + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_pure_strong_converse",
+      "statement": "∀ {R : ℝ} (n M : ℕ),\n  1 ≤ M →\n    ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n      Extensions.BellAsymptotic.IsPPTMap F →\n        Real.log ↑M / (↑n + 1) ≤ R →\n          1 - Real.exp (-(Real.log 2 - R) * ↑(n + 1)) ≤\n            Extensions.BellTraceNorm.traceDistance\n              (Extensions.BellTensorPower.groupedTensor 1 (n + 1))\n              (F Extensions.BellChannelInput.bell)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BellStrongConverse",
+      "name": "Extensions.BellStrongConverse.operational_output_state",
+      "statement": "∀ (n M : ℕ),\n  1 ≤ M →\n    ∀ (F : Extensions.BellAsymptotic.QuantumMap n M),\n      Extensions.BellAsymptotic.IsPPTMap F →\n        0 ≤ F Extensions.BellChannelInput.bell ∧\n          Extensions.Third.rt (F Extensions.BellChannelInput.bell) = 1"
+    }
+  ]
+}
