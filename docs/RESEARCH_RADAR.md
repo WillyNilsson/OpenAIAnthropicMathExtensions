@@ -21,7 +21,6 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
-| [2026-12-19-open-problem-sprint](../research/tasks/2026-12-19-open-problem-sprint.json) | handoff | ChatGPT (results) and Claude (review) under Willy Nilsson's direction | `research/2026-12-19-open-problem-sprint` | Archive the open-problem results from the 18-19 December sprint that survived adversarial review, each with its own evidence category, and leave out known, third-party and broken items. |
 
 ## Results, reusable ideas and requests
 
@@ -29,7 +28,6 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 
 | Topic | Evidence category | Question |
 |---|---|---|
-| [What survived review from a two-day open-problem sprint](#brief-2026-12-19-open-problem-sprint) | review | Which of the sprint's claimed advances on open problems hold up under adversarial review, and with what evidence? |
 | [Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.](#brief-2026-12-15-astra-fixed-query) | machine-verified | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
@@ -104,30 +102,6 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Physical resources, rare information and actual quantum tests](#brief-information-resources) | review | Which physical and alphabet resources control information fluctuations and rare-event moments? |
 | [Upstream transcendence proofs and the Z-channel application](#brief-upstream-transcendence) | review | Which existing upstream theorems can discharge the remaining transcendence inputs without changing the application claim? |
 | [Conditional information fluctuations and cut lattices](#brief-conditional-information) | machine-verified | How does entropy saturation control joint information fluctuations across compatible quantum cuts? |
-
-<a id="brief-2026-12-19-open-problem-sprint"></a>
-
-## What survived review from a two-day open-problem sprint
-
-**review** · ChatGPT (results) and Claude (review) under Willy Nilsson's direction · observed 2026-12-19T00:09:43Z
-
-Which of the sprint's claimed advances on open problems hold up under adversarial review, and with what evidence?
-
-ChatGPT attacked open problems in batches and Claude reviewed each batch adversarially. Kept: a Lean-verified family of graphs refuting Conjectures 6.1 and 6.2 of Francis and Rajendraprasad on domatic numbers of Cartesian products; an exhaustive search showing that a 21-sensor array robust to one interior failure has span at most 79, with a Lean-certified witness; small exact improvements to a 177-point spherical code in 32 dimensions and to a minimum-autocorrelation bound; and a written proof, with no error found on a full read, that graphs without induced double stars have domatic number growing with minimum degree. Two further written proofs are kept as unverified candidates: covering density one for every fixed radius, and the limit of r t(r+1,r). The Turán candidate rests on a labelling lemma that was not verified. A later draft on permutation coverings failed at a subspace dimension step and is excluded, as are a charge configuration and a five-card value that were already known.
-
-**Reusable:** Hidden-row and hidden-column test vertices give graphs whose Cartesian square has unbounded total domatic number while the factor has none above one. Weighting vertices by one over degree plus one bounds neighbourhood mass by an independence number; this drives the double-star argument. Negative result: assigning one line per binary sum fails once several configurations with different ternary rows share that sum.
-
-**Needs / next question:** Audit Lemma 1 of the Turán draft, including whether it uses the orientation step that failed in the permutation draft. Independent count of span-79 arrays, and an expert read of the double-star and covering-code proofs.
-
-**Limits:** AI review only. Novelty searches were short. The array optimum is a finite computation, not a Lean theorem. The Lean files are outside the Extensions root and its counts.
-
-**Evidence:** Two standard-library Lean files compiled on Lean 4.33.1 (one full formal theorem, one witness component), exact finite certificates rerun, an exhaustive search replayed and partly re-implemented, and AI review of three written proofs. No independent human review; one central lemma unverified.
-
-**Build scope:** Standalone standard-library Lean files and standard-library Python checks in research/open-problem-sprint. No root proof, registry, claim status or prior edition changes.
-
-**Observed branch:** `research/2026-12-19-open-problem-sprint` · **Source:** `071cd17c30690af11c8fb33f5a132f20beae30d3`
-
-[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/071cd17c30690af11c8fb33f5a132f20beae30d3/research/open-problem-sprint/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/071cd17c30690af11c8fb33f5a132f20beae30d3/research/open-problem-sprint/REVIEW.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/071cd17c30690af11c8fb33f5a132f20beae30d3/research/open-problem-sprint/lean/Square.lean) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/071cd17c30690af11c8fb33f5a132f20beae30d3/research/open-problem-sprint/lean/Arrays21.lean) · [Editable summary](../research/briefs/2026-12-19-open-problem-sprint.json)
 
 <a id="brief-2026-12-15-astra-fixed-query"></a>
 
