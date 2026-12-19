@@ -1,0 +1,409 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 15 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+References to the source manuscript mean research/frontier/time/v2/recovering-time-v2.tex.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Amplifying lifted returns by geometric sums
+
+**Status.** I cannot prove either of the proposed return hypotheses for \(\beta=(5+\sqrt5)/2\). I do obtain a different sufficient condition that removes the small-lift requirement from the dynamical input, at the expense of increasing the precision of the ordinary return.
+
+There are three results:
+
+1. A single sufficiently large **additive-order** displacement can be amplified into the required small nonzero lift. The amplifier is expressible without integer multiplication.
+2. An ordinary, unlifted covering condition implies the new hypothesis. This uses a finite-group argument that forces a large-order carry, rather than assuming independent distribution of the lifted residues.
+3. Codex's neighboring-modulus argument is valid, conditional on the stated compilation and transfer results. In fact, **positive lower density replaces bounded gaps**.
+
+I retain the notation \(A,v,x_k,D_q,G_q\) of the question. All classification conclusions below are conditional on the finite-fibre compilation lemma, the stipulated single-fold transfer, and the stipulated upper bound. The dynamical and combinatorial results do not require these assumptions.
+
+## 1. A geometric amplifier
+
+Here is the new return condition. The number \(h\) of summands is fixed, independently of \(q\).
+
+**Theorem 1.** Suppose that for some constants \(h,C,c,\epsilon>0\), with \(C\) an integer, a set of moduli \(q\) of positive lower density admits signed sums
+\[
+ H=\sum_{\nu=1}^{h} e_\nu\beta^{k_\nu},
+ \qquad e_\nu\in\{-1,1\},
+\]
+where
+\[
+ 10q^2\le k_\nu\le \beta^{\lceil\beta^{Cq}\rceil},
+\]
+such that, writing \(m\) for the nearest integer vector to \(Hv\),
+\[
+ \boxed{
+ \|Hv-m\|_\infty<\beta^{-\beta^{3q}},
+ \qquad
+ \operatorname{ord}_{G_q}[m]\ge \exp(cq^\epsilon).
+ }\tag{1}
+\]
+Then the repeated signed state gives the two-jump lower bound.
+
+A bounded number of summands rather than exactly \(h\) makes no difference.
+
+The important distinction is that the point \(D_q^{-1}m\bmod\mathbb Z^2\) in (1) can initially be anywhere on the torus.
+
+### Proof of the amplification
+
+The map
+\[
+ [m]\longmapsto D_q^{-1}m\bmod\mathbb Z^2
+\]
+is an isomorphism from \(G_q\) to \(\ker D_q\) on the torus.
+
+Write \(z=D_q^{-1}m\bmod\mathbb Z^2\). We may decrease \(\epsilon\) to ensure \(0<\epsilon<1\). Put
+\[
+ R=\lfloor\exp(cq^\epsilon/2)\rfloor.
+\]
+The points \(0,z,\dots,Rz\) are distinct. Two-dimensional packing therefore gives an integer \(1\le r\le R\) for which
+\[
+ 0<\|rz\|_{\mathbb T^2}
+ \ll R^{-1/2}.
+ \tag{2}
+\]
+
+The problem is that \(rH\) is not an available expression. Instead, for the intended dividend \(p\), put
+\[
+ S=20(q+p).
+\]
+At completeness we have \(q\mid p\), hence \(q\mid S\).
+
+Choose an additional exponent \(P=rS\), and form the real number
+\[
+ F=H\frac{\beta^P-1}{\beta^S-1}.
+ \tag{3}
+\]
+For this choice of \(P\),
+\[
+ Fv=\sum_{j=0}^{r-1}A^{jS}Hv.
+\]
+Consequently, with
+\[
+ M=\sum_{j=0}^{r-1}A^{jS}m\in\mathbb Z^2,
+\]
+we have
+\[
+ \|Fv-M\|_\infty
+ \ll \beta^P\beta^{-\beta^{3q}}.
+ \tag{4}
+\]
+In the needed range \(p\asymp q^2\), we have \(P<\beta^{2q}\) for large \(q\). Thus (4) is smaller than \(\beta^{-4(q+p)}\).
+
+On the other hand, \(A^S\) acts as the identity modulo \(D_q\mathbb Z^2\), so
+\[
+ [M]=r[m]\quad\text{in }G_q.
+\]
+In particular,
+\[
+ D_q^{-1}M=rz\pmod{\mathbb Z^2}.
+\]
+By (2), this is a nonzero lift of size at most \(\exp(-c_1q^\epsilon)\) for some \(c_1>0\).
+
+**The crucial logical point:** the formula never requires \(P=rS\). It simply quantifies \(P\) with the cap
+\[
+ S\le P\le\beta^{2q}.
+\]
+The product \(rS\) is used only to prove the existence of a successful witness. Soundness tests the resulting \(F\) directly, irrespective of how \(P\) was chosen.
+
+This is what makes the amplifier usable in the additive offset language.
+
+## 2. Compiling the amplifier without introducing multiplication
+
+There is a correction issue here that would invalidate a naive implementation of (3).
+
+For a sparse denominator
+\[
+ B=\sum_j b_j\beta^{t_j},
+\]
+write
+\[
+ \dot B=\sum_j b_jt_j\beta^{t_j}.
+\]
+For an offset \(w\) the accessible weighted expression is
+\[
+ \sum_j b_j(w+t_j)\beta^{w+t_j}
+ =\beta^w(wB+\dot B).
+ \tag{5}
+\]
+Thus an integer-distance test for \(N/B\) naturally tests
+\[
+ \frac NB-\frac{\dot B}{B}
+\]
+instead.
+
+In the present construction put \(B_t=\beta^t-1\). We need only the denominators
+\[
+ B_S,\qquad B_SB_q.
+\]
+Their logarithmic corrections are
+\[
+ \frac{\dot B_S}{B_S}
+ =S+\frac S{B_S},
+\]
+and
+\[
+ \frac{\dot{(B_SB_q)}}{B_SB_q}
+ =S+q+\frac S{B_S}+\frac q{B_q}.
+ \tag{6}
+\]
+The integer parts are absorbed into the nearest-integer witnesses.
+
+Require the following tests:
+\[
+ \max_{i=0,1}
+ \left\|F\beta^i-\frac S{B_S}\right\|
+ <\beta^{-5(q+p)},
+ \tag{7}
+\]
+and, putting \(\lambda=S/B_S+q/B_q\),
+\[
+ \beta^{-\lfloor4q/5\rfloor}
+ <
+ \max_{i=0,1}
+ \left\|\frac{F\beta^i}{B_q}-\lambda\right\|
+ <\beta^{-u},
+ \tag{8}
+\]
+\[
+ \max_{i=0,1}
+ \left\|\frac{F(\beta^p-1)\beta^i}{B_q}-\lambda\right\|
+ <\beta^{-\lfloor4q/5\rfloor}.
+ \tag{9}
+\]
+Here \(u\asymp q^{1/s}\), with a fixed integer \(s>1/\epsilon\), constructed by Codex's logarithmic comparison.
+
+All three numerators, after substituting (3) and clearing denominators, are fixed finite signed sums of pure powers. Equation (5) implements their comparisons. No coefficient \(r\), variable product of offsets, or independently weighted power occurs.
+
+We may orient \(H\) positively and require the nearest-integer witnesses in (5) to exceed all necessary exponent shifts. At completeness this is harmless: after collecting coincident exponents, a nonzero fixed-length signed sum with all exponents at least \(10q^2\) has magnitude \(\gg_h\beta^{10q^2}\). This follows by separating any large gaps and treating the remaining bounded-width clusters by algebraic discreteness, cancelling zero clusters first.
+
+### Soundness
+
+Since \(S=20(q+p)\), the correction \(S/B_S\) in (7) is negligible even at the precision of that test. The nearest integer vector \(M\) to \(Fv\) therefore satisfies
+\[
+ \|Fv-M\|_\infty<\beta^{-4(q+p)}.
+\]
+Set \(y=D_q^{-1}M\bmod\mathbb Z^2\). The errors in identifying the uncorrected vectors in (8) and (9) with \(y\) and \((A^p-I)y\) are respectively
+\[
+ O(\gamma^{-q}\beta^{-4(q+p)}),\qquad
+ O(\beta^p\gamma^{-q}\beta^{-4(q+p)}).
+\]
+The remaining correction is \(O(q\beta^{-q})\).
+
+Using the kernel separation bound
+\[
+ 0\ne y'\in\ker D_q
+ \quad\Longrightarrow\quad
+ \|y'\|_{\mathbb T^2}\gg5^{-q/2},
+\]
+we conclude that
+\[
+ y\ne0,\qquad A^py=y,\qquad
+ \|y\|_{\mathbb T^2}\le2\beta^{-u}.
+\]
+Its least period therefore satisfies
+\[
+ d\mid q,\quad d\mid p,\quad d\gg q^{1/s}.
+ \tag{10}
+\]
+
+This proof makes no assumption about the origin of \(F\), or about divisibility between \(P\) and \(S\).
+
+### Completeness
+
+At a modulus satisfying (1), use the geometric amplifier. Equation (4) gives (7) with room to spare; (2) and kernel separation give (8); and \(q\mid p\) gives (9).
+
+Every exponent has a cap in terms of \(q,p\). The nested exponential cap in (1) is implemented by introducing a bounded intermediate offset for \(\lceil\beta^{Cq}\rceil\). The nearest-integer witnesses are subsequently bounded, as are the compiled address-table extensions.
+
+This proves the certificate part of Theorem 1.
+
+## 3. Forcing a large-order carry by ordinary inhomogeneous motion
+
+The following finite lemma is the main arithmetic improvement. It does not involve toral orbit distribution.
+
+**Lemma 2 — large-order carry.** Let \(G\) be a finite abelian group of order \(N\), and let \(e\in G\) have order \(E\). For arbitrary \(n_0,\dots,n_{N-1}\in G\), put
+\[
+ c(i,j)=n_i+n_j-n_{i+j\bmod N}-n_0
+       +\left\lfloor\frac{i+j}{N}\right\rfloor e.
+\]
+Then some \(i,j\) satisfy
+\[
+ \operatorname{ord}_G c(i,j)\ge E^{1/6}.
+ \tag{11}
+\]
+
+**Proof.** Fix a prime power \(\ell^t\Vert E\). Project to the \(\ell\)-primary component and then quotient by its subgroup killed by \(\ell^{t-1}\). The image of \(e\) is nonzero.
+
+I claim that in this quotient at least \(1/6\) of the pairs have nonzero carry.
+
+Indeed, suppose the nonzero proportion is \(\delta<1/6\). The carry satisfies the cocycle identity
+\[
+ c(i,j)+c(i+j,k)=c(i,j+k)+c(j,k).
+\]
+For fixed \(i\) and independent uniform \(j,k\), it follows that
+\[
+ \Pr[c(i,j)=c(i,j+k)]\ge1-2\delta>2/3.
+\]
+Since \(j\) and \(j+k\) are independent uniform variables, the distribution of row \(i\) has an atom \(b_i\) of mass greater than \(2/3\).
+
+For fixed \(i,j\), choose \(k\) so that simultaneously
+\[
+ c(i+j,k)=b_{i+j},\quad
+ c(i,j+k)=b_i,\quad
+ c(j,k)=b_j.
+\]
+Such a \(k\) exists by the union bound. Hence
+\[
+ c(i,j)=b_i+b_j-b_{i+j}.
+\]
+But summing this identity over \(j\) with \(i=1\) gives zero, because \(N\) kills the quotient. Summing the defining carry formula instead gives \(e\), a contradiction.
+
+Thus with probability at least \(1/6\), the original carry has order divisible by \(\ell^t\). Summing the resulting lower bounds on expected logarithmic order gives
+\[
+ \mathbb E\log\operatorname{ord}_G c(i,j)
+ \ge\frac16\sum_{\ell^t\Vert E}t\log\ell
+ =\frac16\log E.
+\]
+This proves (11). \(\square\)
+
+For our \(G_q\), let \(e=[(1,0)^\top]\). Since
+\[
+ Ae=[(0,-5)^\top]
+\]
+and \(5\) is coprime to \(|G_q|\), the elements \(e,Ae\) generate \(G_q\). Moreover \(A\) acts invertibly, so both have the same order. Consequently
+\[
+ \operatorname{ord}(e)\ge |G_q|^{1/2}.
+ \tag{12}
+\]
+
+We can now force a large-order displacement entirely from unlifted information.
+
+**Theorem 3 — ordinary grid criterion.** Write \(N_q=|G_q|\). Suppose for the moduli in Theorem 1 that there exists some \(\xi_q\in\mathbb T^2\) such that every point
+\[
+ \xi_q+\frac{i}{N_q}(1,0)^\top,\qquad 0\le i<N_q,
+ \tag{13}
+\]
+lies within \(\beta^{-2\beta^{3q}}\) of an \(x_k\bmod\mathbb Z^2\) in the permitted index interval.
+
+Then the two-jump lower bound follows, without any hypothesis about lifted residues.
+
+**Proof.** Choose a real lift \(\xi\) and witnesses satisfying
+\[
+ x_{k_i}=\xi+\frac{i}{N_q}(1,0)^\top+n_i+\varepsilon_i,
+ \qquad n_i\in\mathbb Z^2,
+\]
+with the stipulated small errors.
+
+For \(s=i+j\bmod N_q\), form
+\[
+ H=\beta^{k_i}+\beta^{k_j}-\beta^{k_s}-\beta^{k_0}.
+\]
+The translation \(\xi\) cancels exactly. The nearest integer vector to \(Hv\) has class precisely \(c(i,j)\) from Lemma 2.
+
+By (11)–(12), some such four-term sum has additive order at least
+\[
+ N_q^{1/12}=\exp(\Omega(q)).
+\]
+Its ordinary return error is at most \(4\beta^{-2\beta^{3q}}\). Theorem 1 applies. \(\square\)
+
+The grid is only one convenient formulation. There is an ordinary covering version that needs no prescribed targets at all.
+
+**Corollary 4.** Let
+\[
+ \eta_q=\beta^{-2\beta^{3q}}.
+\]
+Suppose the union of the \(\eta_q\)-balls about the permitted \(x_k\bmod\mathbb Z^2\) has Haar measure at least a fixed \(\alpha>0\) at a positive-lower-density set of moduli. Then the same conclusion follows.
+
+**Proof.** Denote the union by \(U\). On the connected torus the sumset measure inequality gives
+\[
+ \mu(U+\cdots+U)\ge\min(1,h\mu(U)).
+\]
+Choosing a fixed \(h>1/\alpha\), and increasing it by one if necessary, gives \(hU=\mathbb T^2\).
+
+Thus every point of (13) is approximable by a sum of \(h\) orbit points with error at most \(h\eta_q\). Apply the proof of Theorem 3 to those sums, yielding at most \(4h\) signed powers. \(\square\)
+
+This is a genuine finite-sum argument: even a completely adversarial assignment of lifted residues to the approximating orbit points cannot avoid the large-order carry.
+
+It is not an unconditional covering theorem for this orbit.
+
+## 4. Positive lower density suffices
+
+Here is a further relaxation of Codex's condition, applicable equally to its original certificates and to Theorem 1.
+
+**Lemma 5.** Suppose the sound certificate produces (10) for a fixed \(s\), and completeness holds at a set of moduli of positive lower density, for the intended dividends \(p=q^2-O(q)\) with \(q\mid p\). Then square has a finite-fibre existential definition.
+
+**Proof.** Put \(r=2s+1\). Let \(\mathcal G\) be the good moduli.
+
+Choose a sufficiently large fixed \(J\). The set
+\[
+ B=\{t:\ #[t,t+J]\cap\mathcal G\ge r\}
+\]
+has positive lower density. This follows, for example, by partitioning into disjoint blocks of length \(J+1\) and counting good elements.
+
+Codex's finite disjunction over \(r\) distinct shifts in \([0,J]\) gives a partial square relation \(Q(t,w)\) satisfying
+\[
+ Q(t,w)\Longrightarrow w=t^2,\qquad
+ t\in B\Longrightarrow Q(t,t^2).
+ \tag{14}
+\]
+Indeed, the certified divisors divide \(w-t^2\), while their pairwise gcds are bounded by \(J\). Their lcm is \(\gg_J t^{r/s}\), which exceeds the imposed quadratic bound for large \(t\).
+
+It remains to turn this partial square into total square.
+
+Take \(\delta>0\) below the lower density of \(B\). By the finite form of Roth's theorem, choose a fixed \(I\) such that every subset of \(\{0,\ldots,I-1\}\) of density at least \(\delta\) contains a nonconstant three-term arithmetic progression.
+
+For any sufficiently large input \(a\), partition \([0,Ia)\) into progressions
+\[
+ j,\ j+a,\ \ldots,\ j+(I-1)a,\qquad 0\le j<a.
+\]
+At least one progression contains a proportion at least \(\delta\) of elements of \(B\). Hence there exist
+\[
+ t,\quad t+ma,\quad t+2ma\in B,
+ \qquad 1\le m<I,\quad t+2ma<Ia.
+\]
+Impose the finite disjunction over these fixed possible \(m\), requiring
+\[
+ Q(t,w_0),\quad Q(t+ma,w_1),\quad Q(t+2ma,w_2),
+\]
+and
+\[
+ w_2-2w_1+w_0=2m^2b.
+\]
+All coefficients here are fixed integers. By (14), the left side is exactly \(2m^2a^2\), so \(b=a^2\). Conversely the indicated progression supplies witnesses for every sufficiently large \(a\).
+
+The restriction \(t+2ma<Ia\) is essential to finite fibres. All three partial-square arguments, their outputs, and their compiled extensions are bounded at fixed \(a\). Small inputs are handled by numeral cases. \(\square\)
+
+This completes Theorem 1 and strengthens Codex's original sufficient condition to
+\[
+ \boxed{
+ \underline{\operatorname{dens}}
+ \{q:\log M_C(q)\ge c q^\epsilon\}>0.
+ }
+\]
+The corresponding positive-lower-density version of Codex's direct small-lift condition is equally sufficient.
+
+## 5. Logical assessment and remaining obstruction
+
+**Codex's relaxed condition is logically valid** under the stipulated background lemmas. The lower-index adjustment, the logarithmic construction of \(u\), and the neighboring-modulus lcm argument are sound. No effective procedure recognizing successful moduli is required: the constants and finite disjunctions belong to the reduction.
+
+There are two distinct finite-fibre requirements:
+
+* Every dynamically introduced exponent, including a geometric-amplifier exponent, must have a bound depending on the abstract inputs.
+* Every auxiliary square reference must also have such a bound. In particular, replacing positive lower density by an assertion that arbitrarily distant successful progressions exist, and then leaving \(t\) free, is not justified. A single true square could acquire infinitely many extensions and produce a false INF answer.
+
+Neither issue is repaired merely by observing that ordinary integer quantification exists.
+
+**What remains open.** The geometric amplifier trades precision for additive order; it does not prove (1) from the earlier return conditions, nor conversely. The grid and covering criteria remove lifted distribution from the assumptions, but I cannot establish the necessary quantitative ordinary motion for this particular quadratic. The coarse-mesh diagnostic gives no asymptotic conclusion about any of these conditions.
+
+The sharpest new target I obtain is therefore
+\[
+ \boxed{
+ \begin{gathered}
+ \text{A bounded signed sum of orbit points returns at precision }
+ \beta^{-\beta^{3q}},\\
+ \text{with nearest integer vector of additive order }
+ \ge\exp(cq^\epsilon)\text{ in }G_q,
+ \end{gathered}
+ }
+\]
+on a positive-lower-density set of moduli, with the stated index cap.
+
+Unlike the earlier annulus target, this one requires **no geometric localization whatsoever in the finite cover**. The localization can be manufactured afterwards by an expressible geometric sum. The remaining difficulty is proving that the actual orbit supplies the requisite arithmetic order. I do not have an unconditional jump classification.

@@ -1,0 +1,575 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 15 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+References to the source manuscript mean research/frontier/time/v2/recovering-time-v2.tex.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# A two-jump lower bound for the repeated Gaussian state
+
+**I obtain a reduction of \(\mathrm{INF}\) to the full theory of the signed tuple predicate in the question.** It uses neither divisibility nor an exceptionally close approximation to a real power. In particular, it does not require any hypothesis about the distribution of convergents of \(\arg(2+i)\).
+
+The main device is to use the weighted state to construct finite intervals carrying a rotation-discrepancy predicate. These intervals support arbitrary finite computation tables, but we will also put a *negative* computation-table condition on them. This second condition is what forces the size of the first computation to tend to infinity.
+
+The lower bound below is unconditional. Combined with the proposed fixed-query-v8 upper bound, it gives exactly two jumps.
+
+## 1. Statement
+
+Put
+\[
+\gamma=2+i,\qquad r=\sqrt5,\qquad
+\alpha=\frac{\arg\gamma}{\pi},
+\]
+and write
+\[
+A_n+iB_n=\gamma^n.
+\]
+Let \(\mathcal S_\gamma\) be additive \(\mathbb N\) expanded by the signed tuple predicate
+\[
+S=\{(A_n,B_n,nA_n,nB_n):n\geq0\}.
+\]
+Signed coordinates can equivalently be represented using the usual finite collection of sign cases over \(\mathbb N\).
+
+**Theorem.**
+\[
+\mathrm{INF}\ \leq_m\ \operatorname{Th}(\mathcal S_\gamma).
+\]
+
+Consequently, subject to the stated \(0''\) upper bound for these state expansions,
+\[
+\operatorname{Th}(\mathcal S_\gamma)\equiv_T0''.
+\]
+
+The same lower bound holds in any additive expansion effectively interpreting this ordered state and the coordinate comparisons used below.
+
+In particular, **conditional on the proposed thick-state recovery for the clipped range of \(n\operatorname{Tr}(\gamma^n)\)**, that clipped range has the two-jump lower bound as well. I do not use or repeat the recovery argument.
+
+---
+
+## 2. The weighted state gives long shift frames
+
+We regard elements of \(S\) as positions. Define their size functions
+\[
+M_n=\max(|A_n|,|B_n|),\qquad
+V_n=\max(|nA_n|,|nB_n|).
+\]
+Thus
+\[
+\frac{r^n}{\sqrt2}\leq M_n\leq r^n,
+\qquad V_n=nM_n.
+\]
+
+Since \(r/\sqrt2>1\), the \(M_n\) are strictly increasing. The order of positions, their successor relation, and comparisons of fixed rational multiples of these sizes are all first-order definable.
+
+Here and throughout, subscripts are **external mathematical notation**. In the structure we do not have a map taking a position to the numerical input \(n\).
+
+Define a matching relation between positions by
+\[
+E(t,u)\quad\Longleftrightarrow\quad
+\frac23 V_t<M_u<\frac32 V_t.
+\]
+
+A **frame** is an interval of positions \([a,b]\), with \(a<b\), satisfying the following first-order conditions:
+
+1. every position \(t\in[a,b]\) has exactly one \(E\)-match \(T(t)\);
+2. \(T(a)=b\);
+3. \(T\) preserves successor throughout the interval.
+
+Externally, writing \(k=b-a\), these conditions give
+\[
+T(t)=t+k\qquad(a\leq t\leq b).
+\]
+
+### Lemma 1. Existence of frames
+
+For every sufficiently large integer \(k\), there is a frame of the form
+\[
+[a,a+k],\qquad a=\lceil r^k\rceil.
+\]
+
+**Proof.** Uniformly for \(a\leq t\leq a+k\),
+\[
+\frac{t}{r^k}=1+o(1).
+\]
+Consequently,
+\[
+\frac{M_{t+k}}{V_t}
+\in
+\left[\frac{1-o(1)}{\sqrt2},\sqrt2(1+o(1))\right]
+\subset (2/3,3/2).
+\]
+On the other hand,
+\[
+\frac{M_{t+k-1}}{V_t}\leq
+\frac{\sqrt2}{r}(1+o(1))<\frac23
+\]
+and
+\[
+\frac{M_{t+k+1}}{V_t}\geq
+\frac r{\sqrt2}(1-o(1))>\frac32.
+\]
+Monotonicity of \(M\) gives uniqueness. \(\square\)
+
+Conversely, frames with \(a\to\infty\) necessarily have \(k\to\infty\), by the matching condition at \(a\) and the bounds on \(M\).
+
+This is our only use of the weighted coordinates in constructing the frame.
+
+---
+
+## 3. A tunable discrepancy predicate
+
+Inside a frame define a marker by
+\[
+D(t)\quad\Longleftrightarrow\quad
+\operatorname{sgn}(A_t)\ne\operatorname{sgn}(A_{T(t)}).
+\]
+
+The irrationality of \(\alpha\) follows because
+\[
+\frac{\gamma}{\overline\gamma}=\frac{3+4i}{5}
+\]
+is not a root of unity. In particular \(A_t\ne0\).
+
+Let \(\delta_k\in[-1,1]\) be the representative of \(k\alpha\bmod 2\). Then
+\[
+D(t)\iff
+\cos(\pi t\alpha)\cos(\pi(t\alpha+\delta_k))<0.
+\]
+
+For \(0<|\delta_k|<1\), this says precisely that \(t\alpha\bmod1\) belongs to an interval of length \(|\delta_k|\), adjacent to \(1/2\bmod1\). The side of the interval depends on the sign of \(\delta_k\).
+
+We need both of the following facts.
+
+### Lemma 2. Marker separation and uniform recurrence
+
+There is a computable strictly increasing sequence of positive integers
+\[
+L_1<L_2<\cdots
+\]
+with the following properties.
+
+**(a)** For every \(j\geq1\), arbitrarily large frames exist in which:
+
+- no two markers have distance at most \(j\);
+- every interval of \(L_j\) successive positions contains at least two markers.
+
+**(b)** For every fixed \(p\), there is a bound \(P=P(p)\) with the following property: in every frame containing two markers at distance at most \(p\), every interval of \(P\) positions contained in the frame contains at least two markers.
+
+**Proof.**
+
+Write \(\|x\|_{\mathbb R/\mathbb Z}\) for distance to the nearest integer. For (a), put
+\[
+\mu_j=\min_{1\leq d\leq j}
+\|d\alpha\|_{\mathbb R/\mathbb Z}>0.
+\]
+Choose a computable positive rational \(\eta_j\) with
+\[
+2\eta_j<\mu_j,\qquad 2\eta_j<1/2.
+\]
+
+Restrict \(k\) to those with
+\[
+\eta_j<\delta_k<2\eta_j.
+\]
+There are arbitrarily large such \(k\) by irrationality. Lemma 1 gives the corresponding frames.
+
+The marker interval has length less than \(\mu_j\), so two markers cannot be at distance at most \(j\). But the marker interval contains a fixed open subinterval of positive length, independently of the precise \(\delta_k\) in the displayed band.
+
+Irrational rotation visits that fixed subinterval with uniformly bounded gaps. Thus there is a length \(L_j\) guaranteeing at least two visits, independently of the initial phase. We may increase the \(L_j\) to make them strictly increasing.
+
+These lengths are computable: search for a finite initial orbit segment whose translates of a suitably smaller open interval cover the circle, and use two such segments. All the inequalities needed for the search can be made strict.
+
+For (b), two markers at distance at most \(p\) imply
+\[
+|\delta_k|\geq \mu_p>0.
+\]
+For either sign of \(\delta_k\), the marker interval therefore contains one of two fixed open intervals of positive length. Uniform recurrence for these two intervals gives \(P(p)\). The case \(|\delta_k|=1\), if allowed, is immediate. \(\square\)
+
+The significant point is that the marker parameter is shared by the **entire frame**, not just by a particular computation interval.
+
+---
+
+## 4. Arbitrary finite relational structures can be coded locally
+
+We now need an independently useful coding lemma about the unweighted Gaussian state.
+
+The quantitative aspect is deliberately weak: we require no efficient bound on the width of a code. We only require that each particular finite code occurs with bounded gaps.
+
+### 4.1. Reading a word of addresses
+
+Let \([u,v)\) be an interval consisting of \(L\) positions, called the *target interval*. Take a second interval \([c,d]\) with \(v\leq c\), called the *source interval*.
+
+A position \(s\in[c,d]\) is a recognized source if
+\[
+M_u<|A_s|<M_v.
+\]
+
+Its address is the unique \(x\in[u,v)\) such that
+\[
+M_x<|A_s|<M_{x+1},
+\]
+and its bit is the sign of \(A_s\).
+
+One can require that every recognized source have an address, excluding boundary equalities. All of this is first-order.
+
+Reading the recognized sources in order gives a finite word over the alphabet
+\[
+\{0,\ldots,L-1\}\times\{+,-\},
+\]
+where the numerical addresses here are just external labels for the \(L\) target positions.
+
+### Lemma 3. Uniform finite-word coding
+
+For every \(L\geq1\) and every finite nonempty word \(w\) over this alphabet, there are fixed offsets for the source interval such that the target and source intervals realize exactly \(w\) for a nonempty open set of initial rotation phases.
+
+In particular, there is a finite \(W=W(L,w)\) such that every interval of \(W\) consecutive positions contains a realization of \(w\), including its entire target and source intervals.
+
+**Proof.**
+
+At initial phase \(x\), after division by the common magnitude of the initial position, the coordinates at offset \(t\) are
+\[
+r^t\cos\pi(x+t\alpha),\qquad
+r^t\sin\pi(x+t\alpha).
+\]
+
+For a desired address \(i<L\), it is sufficient to arrange
+\[
+1.1r^{i-t}
+<
+|\cos\pi(x+t\alpha)|
+<
+1.3r^{i-t}. \tag{1}
+\]
+Indeed,
+\[
+M_i\leq r^i,\qquad
+M_{i+1}\geq r^{i+1}/\sqrt2>1.3r^i
+\]
+in the normalized coordinates. We can choose either sign in (1).
+
+For a position \(t\) that should not be recognized, it suffices to arrange
+\[
+|\cos\pi(x+t\alpha)|>r^{L-t}. \tag{2}
+\]
+
+Write
+\[
+z_t=\frac12-t\alpha\pmod1
+\]
+for the center of its small-cosine interval. We will choose the sources successively, shrinking a nonempty phase interval at each step.
+
+Here is the avoidance argument needed to ensure that the intervening positions satisfy (2).
+
+Suppose the previous choices hold on an interval \(J\) of width \(w_0>0\), which we may take to lie in a single lift of the phase circle. Suppose also that all still-unassigned positions begin at an offset \(s\) sufficiently large that
+\[
+\sum_{j\geq s}4r^{L-j}<w_0/8. \tag{3}
+\]
+
+There are arbitrarily large reduced fractions \(p/q\) with
+\[
+|\alpha-p/q|<q^{-2}.
+\]
+For such \(q\), the points \(z_t\), \(0\leq t<q\), differ by at most \(1/q\) from a translated and permuted regular \(q\)-point grid. In particular their interval discrepancy in counting measure is bounded by an absolute constant.
+
+Choose \(t\) with
+\[
+\sqrt q<t<q,
+\]
+such that \(z_t\) lies in the middle half of \(J\) and avoids all the intervals
+\[
+\|x-z_j\|_{\mathbb R/\mathbb Z}\leq 2r^{L-j},
+\qquad s\leq j\leq\sqrt q. \tag{4}
+\]
+
+Such a \(t\) exists for all sufficiently large chosen denominators \(q\). Indeed, the excluded intervals have total length less than \(w_0/8\), while the grid counting error for their union is \(O(\sqrt q)\), as is the number of indices excluded by \(t\leq\sqrt q\).
+
+For later intervening positions we use the elementary separation estimate
+\[
+\|d\alpha\|_{\mathbb R/\mathbb Z}
+\geq\frac1q-\frac{d}{q^2}\geq\frac1{q^2},
+\qquad 1\leq d<q. \tag{5}
+\]
+This follows directly from the rational approximation and coprimality.
+
+Thus, for \(\sqrt q<j<t\), the distance between \(z_t\) and \(z_j\) is at least \(q^{-2}\). This is much larger than \(r^{L-j}\). The same observation applies to any fixed number \(D\) of positions immediately following \(t\).
+
+Now choose a small interval \(J'\subset J\) on the appropriate side of a lift of \(z_t\), so that (1) holds with the desired sign. For sufficiently large \(t\), it can be chosen with width
+\[
+|J'|\geq c_0r^{i-t} \tag{6}
+\]
+for an absolute \(c_0>0\), and with every point of \(J'\) within \(r^{i-t}\) of \(z_t\).
+
+The avoidance in (4) and (5), together with
+\[
+|\sin\pi y|\geq2\|y\|_{\mathbb R/\mathbb Z},
+\]
+ensures (2) on \(J'\) at every position from \(s\) through \(t-1\), and also at \(t+1,\ldots,t+D\).
+
+Choose \(D\), depending only on \(L\), sufficiently large that
+\[
+\sum_{j\geq t+D+1}4r^{L-j}
+<
+\frac{c_0r^{-t}}8.
+\]
+By (6), condition (3) now holds for \(J'\) and \(s'=t+D+1\).
+
+This completes the induction step. Initially one takes any nonempty interval \(J\) and starts the source interval sufficiently far beyond the targets that (3) holds. Stop the source interval at the final selected source.
+
+We have obtained an open phase interval on which the recognized word is exactly the requested one, with all relevant inequalities strict.
+
+Finally, actual initial phases \(u\alpha\bmod2\) visit that open interval with uniformly bounded gaps. Adding the fixed width of the construction proves the last assertion. \(\square\)
+
+**Arithmetic observation.** This proof does not use Baker estimates. The elementary spacing (5) along a chosen sequence of denominators is sufficient. It is important that we are constructing finite words, not demanding a prescribed approximation at every large index.
+
+### 4.2. From words to finite binary relations
+
+Fix a finite number \(q\) of binary relation symbols. Any prescribed interpretation of these symbols on the \(L\) target positions can be coded by a word as in Lemma 3.
+
+For example, encode
+\[
+R_j(x,y),\qquad 1\leq j\leq q,
+\]
+by consecutive recognized sources having signs
+\[
++\underbrace{-\cdots-}_{j}+,
+\]
+with the two positive endpoints addressed to \(x,y\), respectively. The negative sources may have any fixed address. Concatenate the codes for the desired relation entries, using adjacent positive signs between blocks. Such a boundary does not generate any spurious pattern with \(j\geq1\).
+
+A dummy positive source handles an empty list.
+
+The relation “next recognized source” is first-order definable within the source interval, so all the \(R_j\) are uniformly first-order interpretable.
+
+We have proved the following.
+
+**Finite-table principle.** Every specified finite ordered structure with finitely many binary relations is representable by a target interval and a source interval. Each particular such representation occurs inside every sufficiently long interval of positions.
+
+No effectiveness bound on “sufficiently long” is needed. Importantly, finite proposed representations are decidable by ordinary computation on the integer state.
+
+---
+
+## 5. The computation tables
+
+Fix an effective enumeration of machines \(e\), and let
+\[
+\mathrm{INF}=\{e:W_e\text{ is infinite}\}.
+\]
+
+Uniformly in \(e\), construct a deterministic one-sided tape machine \(C_e\) running forever, with a designated output state entered once for each new element enumerated into \(W_e\). Thus
+\[
+e\in\mathrm{INF}
+\iff
+C_e\text{ visits its output state infinitely often}.
+\]
+
+Using the finite-table principle, define a first-order condition
+\[
+\operatorname{Out}_e(I)
+\]
+on a coded target interval \(I\), requiring the relations on \(I\) to describe the initial computation of \(C_e\), with its last time in the output state.
+
+For clarity, this is the usual square-tableau representation:
+
+- the same interval \(I\) supplies the time and tape orders;
+- binary relations specify the tape symbol at each time and cell;
+- further binary relations specify head location and machine state;
+- the initial row, successor transition rules, uniqueness conditions, and final output condition are imposed first-order.
+
+An interval of length \(L\) describes exactly \(L\) successive configurations, starting at time zero. A one-sided tape machine cannot visit a cell beyond that square before the final row. The transition convention may simply reject a move off the represented tape.
+
+In particular,
+\[
+\operatorname{Out}_e(I)
+\ \Longrightarrow\
+C_e\text{ outputs at time }|I|-1. \tag{7}
+\]
+
+There is **no arbitrary time padding** in this condition.
+
+There is only one serious obstacle left: the existence of arbitrarily late representations of a fixed finite table does not imply infinitely many output times. We must force the lengths of the successful tables to be unbounded.
+
+---
+
+## 6. The second computation: forbidding enough room
+
+This is the central step.
+
+Call a coded output table inside a frame **positive** if its target interval contains at least two markers. Require both its target and source intervals to be contained in the frame.
+
+We construct, effectively from \(e\), a second machine whose completed computation tables will be forbidden in the frame.
+
+### 6.1. A computable width budget
+
+For every \(L\geq L_1\), put
+\[
+j(L)=\max\{j:L_j\leq L\}.
+\]
+
+We define a total computable function \(K_e(L)\).
+
+Simulate \(C_e\) for exactly \(L\) configurations, whether or not the last configuration is an output. This specifies a particular finite table of binary relations on \(L\) positions.
+
+Search for a frame containing a representation of that particular table and satisfying:
+
+1. no two markers in the frame have distance at most \(j(L)\);
+2. every interval of \(L\) positions in the frame contains at least two markers.
+
+When a witness is found, take \(K_e(L)\) to be its frame width \(k=b-a\).
+
+This is a computable search over finite integer data. For instance, one can search frames of the explicit form in Lemma 1, checking the matching relation and the finite conditions directly.
+
+**The search always terminates.** Indeed, Lemma 2(a) gives arbitrarily long frames with the required marker properties, since \(L\geq L_{j(L)}\). Lemma 3 guarantees that every sufficiently long one contains the prescribed finite table.
+
+The construction of \(K_e\) does not decide whether any machine eventually outputs. It only simulates a machine for a specified finite time and searches for a provably existing finite representation.
+
+### 6.2. The forbidden machine
+
+For \(P\geq1\), define
+\[
+H_e(P)=2+\max_{L_1\leq L\leq L_P}K_e(L).
+\tag{8}
+\]
+This is a total computable function.
+
+Construct a deterministic machine \(F_e\) which, given unary input \(P\),
+
+1. computes \(H_e(P)\);
+2. takes at least \(H_e(P)\) further steps;
+3. enters a permanent completed state.
+
+The precise running time does not matter.
+
+A **forbidden table** in a frame consists of:
+
+- a target interval \(J\) and source interval within the frame;
+- a nonempty initial segment \(J_0\) of \(J\);
+- a coded correct computation of \(F_e\) on input \(1^{|J_0|}\), completed by the final row of \(J\);
+- at least two markers in \(J_0\).
+
+This is first-order expressible. The initial input is specified by a cut in the target order: cells of \(J_0\) initially hold a unary symbol, and later cells initially hold blanks.
+
+In the external analysis, if \(P=|J_0|\), a forbidden table necessarily satisfies
+\[
+|J|\geq H_e(P). \tag{9}
+\]
+
+Notice that \(P\) is not extracted from a state coordinate. It is the length of an initial segment of a represented finite computation. The machine itself reads that unary input.
+
+---
+
+## 7. The reduction of \(\mathrm{INF}\)
+
+Define \(\Phi_e\) to be the following first-order sentence:
+
+> There are frames with arbitrarily large left endpoint which contain a positive output table for \(C_e\), and contain no forbidden table for \(F_e\).
+
+All intervals and all source and target positions quantified in either table condition are required to lie inside the given frame. The shifted positions used to evaluate markers need not lie inside the frame.
+
+“Arbitrarily large left endpoint” means unbounded in the definable order of state positions.
+
+The map \(e\mapsto\Phi_e\) is effective.
+
+### Proposition 4. Completeness
+
+If \(W_e\) is infinite, then \(\mathcal S_\gamma\models\Phi_e\).
+
+**Proof.**
+
+There are arbitrarily large \(L\) at which the \(L\)-configuration initial computation of \(C_e\) ends in its output state.
+
+Take, for each such \(L\geq L_1\), the witnessing frame used to define \(K_e(L)\). Write
+\[
+j=j(L),\qquad k=K_e(L).
+\]
+
+The represented output table has length \(L\). Its target interval contains two markers by construction, so it is positive.
+
+Suppose the frame also contained a forbidden table, with unary input length \(P\). Its initial segment contains two markers. Since all marker distances in the frame are greater than \(j\), we must have
+\[
+P>j.
+\]
+Hence, by the strict increase of the \(L_i\),
+\[
+L<L_{j+1}\leq L_P.
+\]
+The maximum defining \(H_e(P)\) therefore includes \(K_e(L)\). It follows that
+\[
+H_e(P)\geq 2+K_e(L)=k+2.
+\]
+
+But the entire frame has only \(k+1\) positions. This contradicts (9).
+
+Thus our frame contains no forbidden table.
+
+The frame widths are unbounded because they contain target intervals of unbounded length \(L\). Equivalently, the left endpoints are unbounded, by the matching condition. This proves \(\Phi_e\). \(\square\)
+
+### Proposition 5. Soundness
+
+If \(W_e\) is finite, then \(\mathcal S_\gamma\not\models\Phi_e\).
+
+**Proof.**
+
+There are only finitely many output times of \(C_e\). Thus by (7) there is a fixed bound \(p\) on the lengths of all possible positive output tables. If no positive table exists, the conclusion is immediate.
+
+Every frame containing a positive table therefore contains two markers at distance at most \(p\).
+
+Lemma 2(b) now supplies a fixed integer \(P=P(p)\) such that every interval of \(P\) positions in any such frame contains at least two markers.
+
+Consider the single fixed computation \(F_e(1^P)\). This computation finishes, since \(H_e\) is total. Choose a finite square table of length \(Q\geq P\) describing it through completion, using the permanent completed state for any remaining rows.
+
+By the finite-table principle, there is a fixed width \(W\) such that every interval of \(W\) positions contains a representation of this particular table.
+
+Consequently, every sufficiently long frame containing a positive table also contains this representation. The first \(P\) positions of its target interval contain two markers, by the uniform choice of \(P\). Its initial tape is precisely the required unary prefix.
+
+It is therefore a forbidden table.
+
+We conclude that frames satisfying both conditions of \(\Phi_e\) have bounded width. Their left endpoints are bounded as well. This contradicts the unboundedness required by \(\Phi_e\). \(\square\)
+
+Together these propositions give
+\[
+\boxed{
+e\in\mathrm{INF}\quad\Longleftrightarrow\quad
+\mathcal S_\gamma\models\Phi_e.
+}
+\]
+
+This proves the theorem.
+
+---
+
+## 8. Why the one-jump recurrence approach breaks here
+
+The proof actually uses the recurrence of every fixed finite code in an essential way. Its failure as a one-jump strategy is more specific than the disappearance of old weighted identities.
+
+There are three ingredients:
+
+1. **Recurrent finite computational codes.**
+   Any particular finite table recurs with bounded gaps.
+
+2. **A tunable marker scale, shared across an entire long interval.**
+   The weighted coordinates produce the shift \(k\), and the unweighted rotation turns that shift into a discrepancy interval of length \(\|k\alpha\|\). This length can be made arbitrarily small without sacrificing the availability of arbitrarily long frames.
+
+3. **A negative table condition whose witness size depends computably on the marker scale.**
+   If a bounded positive computation repeatedly appears, its two markers force a uniform bound on marker gaps. A single fixed forbidden computation then eventually fits everywhere. Conversely, for an unbounded sequence of positive computations we choose the marker separation and the budget so that the forbidden computation cannot fit.
+
+The last ingredient is what converts ordinary finite simulation into a two-jump simulation.
+
+In particular, the argument does not need to recover \(n\) as an additive-domain integer or define variable divisibility. Nor does it need to make
+\[
+n\gamma^n\approx\gamma^{n+k}
+\]
+to exponentially high angular accuracy. Only the magnitudes must be comparable by fixed rational factors. The phase discrepancy is useful precisely because it remains a separately tunable parameter.
+
+---
+
+## 9. Scope and remaining classification issue
+
+For the requested family the conclusion is:
+
+| Expansion | Lower bound | Upper bound |
+|---|---:|---:|
+| Signed \((A_n,B_n,nA_n,nB_n)\) state | \(0''\), proved above | \(0''\), conditional on fixed-query-v8 |
+| Clipped \(n\operatorname{Tr}((2+i)^n)\) range | \(0''\), conditional on thick-state recovery | \(0''\), conditional on fixed-query-v8 |
+
+The coding and marker arguments also work verbatim for nonreal Gaussian integers \(\lambda\) with \(|\lambda|\geq\sqrt5\) and \(\lambda/\overline\lambda\) not a root of unity, provided the corresponding signed simple and weighted states are accessible. The constants \(2/3,3/2,1.1,1.3\) used above remain valid.
+
+The strongest next target I see is **not** a sharper lower bound for linear forms in logarithms. It is an abstract state-access criterion for more general repeated oscillatory components: one needs a definable ordered magnitude gauge, a weighted gauge giving long successor-preserving shift frames, and a scalar observable whose small values support the finite-word coding lemma and whose sign discrepancies have the separation/recurrence dichotomy of Lemma 2.
+
+For the single repeated rotating Gaussian pair, those requirements are already met. No further arithmetic hypothesis about its argument appears necessary.

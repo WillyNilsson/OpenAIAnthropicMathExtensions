@@ -1,0 +1,514 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 15 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+References to the source manuscript mean research/frontier/time/v2/recovering-time-v2.tex.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# A finite-return obstruction for the expanding quadratic case
+
+**Status.** I do not have an unconditional one-jump or two-jump classification for
+\[
+\beta=\frac{5+\sqrt5}{2}.
+\]
+I obtain a reduction to a rather specific finite dynamical problem. The reduction avoids needing \(\|\beta^n\|\to0\) along any subsequence, and, importantly, does not require constructing a point of prescribed residue or even of full period.
+
+There are two new ingredients:
+
+1. A tunable, finite-fibre anchor for the repeated state, obtained by translating an entire address table twice.
+2. A replacement for exact divisibility in the square construction: **periods that are merely a fixed positive fraction of the desired divisors suffice**.
+
+The resulting sufficient condition for two jumps is a positive local multiplicity exponent for an explicitly given finite cover of a toral endomorphism. Failure of this condition gives a concrete obstruction, stronger than failure of a particular approximation argument.
+
+I use the infinitude problem for existential additive systems over the signed state relation, with the v8 upper bound as stipulated. The lower-bound transfer uses the single-fold representation result in the question.
+
+---
+
+## 1. The finite dynamical problem
+
+Put
+\[
+\gamma=\frac{5-\sqrt5}{2},\qquad
+A=\begin{pmatrix}0&1\\-5&5\end{pmatrix},\qquad
+v=\binom{1}{\beta}.
+\]
+Thus \(Av=\beta v\). Write
+\[
+x_k=\beta^k v,\qquad D_a=A^a-I,\qquad
+G_a=\mathbb Z^2/D_a\mathbb Z^2.
+\]
+In particular,
+\[
+|G_a|=(\beta^a-1)(\gamma^a-1)\asymp5^a.
+\]
+
+Distances on \(\mathbb R^2/\mathbb Z^2\) below are sup distances. Let \(m_k\) denote the coordinatewise nearest integer vector to \(x_k\), and put \(f_k=x_k-m_k\).
+
+Here is a completely finite quantity. For fixed integer \(C>0\), set
+\[
+I_a(C)=
+\left[10a^2,\left\lfloor\beta^{Ca^2}\right\rfloor\right]\cap\mathbb N.
+\]
+Partition \([-\tfrac12,\tfrac12)^2\) into boxes of side at most \(\beta^{-20a^2}\), using a uniform rectangular mesh. Define
+\[
+M_C(a)=
+\max_Q
+\#\{[m_k]\in G_a:k\in I_a(C),\ f_k\in Q\}.
+\]
+
+**Theorem 1 — sufficient condition for two jumps.**
+If for some \(C\)
+\[
+\boxed{\quad
+\liminf_{a\to\infty}\frac{\log M_C(a)}a>0,
+\quad} \tag{1}
+\]
+then the repeated signed state of \(\beta\) gives the two-jump lower bound, hence exactly two jumps under the stipulated upper bound.
+
+There is no equidistribution assumption in the theorem. Nor does it require the orbit to visit any specified box. The box can depend on \(a\).
+
+The main unresolved question is whether (1) holds. Below I also give a weaker, more directly targeted sufficient condition involving only two indices.
+
+---
+
+## 2. Why a positive fraction of a divisor suffices
+
+This is useful independently of the approximation issue.
+
+**Lemma 2.** Fix \(0<\theta<1\). Suppose the following certificates can be implemented, for all sufficiently large \(a\), in the range \(b\asymp a^2\):
+
+* a certificate \(R(a,b)\) implies that there exists \(d\mid a\) with \(d\geq\theta a\) and \(d\mid b\);
+* a certificate exists whenever \(a\mid b\).
+
+It is enough in the second clause to have completeness at the two pairs \((a,a^2)\) and \((a+1,a^2-1)\).
+
+Then square is definable using these certificates, addition, and comparisons with real powers of \(\beta\).
+
+**Proof.** Require
+\[
+R(a,b),\qquad R(a+1,b-1),
+\]
+and
+\[
+|b-a^2|<\frac{\theta^2}{2}a^2. \tag{2}
+\]
+The last condition need only be replaced by a slightly stronger, expressible approximation containing the graph of square.
+
+The certificates give divisors \(d\mid a\), \(e\mid a+1\) with
+\[
+d\mid b-a^2,\qquad e\mid b-a^2.
+\]
+Since \((d,e)=1\),
+\[
+de\mid b-a^2,\qquad de\geq\theta^2a(a+1).
+\]
+Consequently \(b=a^2\).
+
+For the approximation in (2), take \(j\) with \(\beta^j\leq a<\beta^{j+1}\), and use a fixed finite rational mesh on \([1,\beta]\). In a mesh interval
+\[
+r\beta^j\leq a<s\beta^j
+\]
+require
+\[
+r^2\beta^{2j}\leq b<s^2\beta^{2j}.
+\]
+A sufficiently fine fixed mesh works. The possible \(j\)'s are finite for each input. \(\square\)
+
+This removes what I initially regarded as a serious obstacle: one need not certify coprimality with the entire factor \(\beta^a-1\), or exclude every proper divisor of \(a\).
+
+---
+
+## 3. A two-index certificate
+
+For \(K>L\), put
+\[
+H=\beta^K-\beta^L,\qquad
+X=Hv.
+\]
+For the moment work with exact real comparisons. Given \(a,b\), impose
+\[
+\begin{split}
+10(a+b)&\leq L<K\leq\beta^{C'(a+b)},\\
+\operatorname{dist}(X,\mathbb Z^2)&<\beta^{-4(a+b)}.
+\end{split} \tag{3}
+\]
+Here and below \(C'\) is a fixed constant, not a quantified parameter.
+
+Let \(m\) be the nearest integer vector to \(X\), and define
+\[
+z=D_a^{-1}m\pmod{\mathbb Z^2}.
+\]
+Then \(A^az=z\).
+
+We want to do two things:
+
+* certify that \(z\) has period at least \(\theta a\);
+* test \(A^bz=z\).
+
+The first can be done by observing that \(z\) is small but definitely nonzero. Both tasks can be performed without introducing \(m\) as a vector of unrestricted coefficients in the state relation.
+
+### 3.1. The observable real quantities
+
+Set
+\[
+D=\beta^a-1,\qquad c_a=\frac aD.
+\]
+Define
+\[
+\begin{split}
+U_i&=\frac{H\beta^i}{D}+c_a,\\
+V_i&=\frac{H(\beta^b-1)\beta^i}{D}+c_a,
+\qquad i=0,1.
+\end{split} \tag{4}
+\]
+The \(c_a\) term is included deliberately. It is the correction produced by the repeated state when testing a quotient; it is not being neglected.
+
+For a small fixed rational \(\sigma>0\), require
+\[
+\beta^{-4a/5}
+<
+\max_{i=0,1}\|U_i\|
+<
+\beta^{-\sigma a}, \tag{5}
+\]
+and
+\[
+\max_{i=0,1}\|V_i\|<\beta^{-4a/5}. \tag{6}
+\]
+As usual, integer parts can be taken in exponents, with harmless fixed-factor margins.
+
+**Proposition 3 — soundness.** For all sufficiently large \(a\), (3), (5), and (6) imply
+\[
+\exists d\mid a:\qquad d\mid b,\qquad d\geq\frac{\sigma}{2}a.
+\]
+
+**Proof.** Since \(A\) is diagonalizable,
+\[
+\|D_a^{-1}\|=O(\gamma^{-a}),\qquad
+\|A^j\|=O(\beta^j).
+\]
+Also \(D_a^{-1}v=v/D\). From (3),
+\[
+\frac{H}{D}v=z+O(\gamma^{-a}\beta^{-4(a+b)})
+\pmod{\mathbb Z^2}.
+\]
+Likewise
+\[
+\frac{H(\beta^b-1)}D v
+=(A^b-I)z+O(\beta^b\gamma^{-a}\beta^{-4(a+b)})
+\pmod{\mathbb Z^2}. \tag{7}
+\]
+The correction \(c_a=O(a\beta^{-a})\) is smaller than either of the relevant lower resolution scales.
+
+We need the following separation fact:
+\[
+0\ne w\in\ker(A^a-I)\text{ on }\mathbb T^2
+\quad\Longrightarrow\quad
+\operatorname{dist}(w,0)\gg5^{-a/2}. \tag{8}
+\]
+Indeed, use the fixed real linear isomorphism identifying the companion lattice with a fractional ideal in \(\mathbb Q(\beta)\) under the two real embeddings. A lift of \(w\) has coordinates of the form
+\[
+\left(\frac{u}{\beta^a-1},
+      \frac{u'}{\gamma^a-1}\right)
+\]
+in embedding coordinates, where \(u\) belongs to a fixed fractional ideal. For a nonzero lift, \(|uu'|\) is bounded below by a fixed positive constant. Taking the product of the two coordinates proves (8), by equivalence of fixed norms.
+
+Now
+\[
+\frac{\log5}{2\log\beta}<0.63<\frac45.
+\]
+Thus (6), (7), and (8) imply \((A^b-I)z=0\) exactly. Condition (5) implies \(z\ne0\) and
+\[
+\operatorname{dist}(z,0)\leq 2\beta^{-\sigma a}.
+\]
+
+Let \(d\) be its least positive period. Then \(d\mid a,b\). For a smallest lift \(w\) of \(z\), \((A^d-I)w\) is a nonzero integer vector, so
+\[
+1\leq C_0\beta^d\|w\|.
+\]
+It follows that \(d\geq\sigma a-O(1)\), proving the assertion. \(\square\)
+
+In particular, the tests are sound even when the return \(H\) has very substantial accidental divisibility in the companion lattice.
+
+### 3.2. Completeness has become a return problem independent of \(b\)
+
+If \(a\mid b\), then \((A^b-I)z=0\) automatically. Hence (6) follows from (3), for sufficiently large \(a\).
+
+The only remaining issue is to obtain \(H\) satisfying (3) whose lifted displacement is small and nonzero.
+
+Here is a convenient weaker target than (1):
+
+> **Return problem \(\mathcal R\).** Are there constants \(C,\delta>0\) such that, for every sufficiently large \(a\), there are \(K>L\) in \(I_a(C)\) with
+> \[
+> \begin{split}
+> \operatorname{dist}(x_K-x_L,\mathbb Z^2)&<\beta^{-15a^2},\\
+> 0<
+> \operatorname{dist}\!\left(D_a^{-1}(m_K-m_L),\mathbb Z^2\right)
+> &<\beta^{-\delta a},
+> \end{split} \tag{9}
+> \]
+> with \(f_K,f_L\) in the same sufficiently small ordinary box, so that \(m_K-m_L\) is the indicated nearest integer vector?
+
+A positive answer to \(\mathcal R\) suffices for two jumps: choose \(0<\sigma<\delta\), and use (8) for the lower bound in (5). The numerical constants in (9) cover both instantiations of Lemma 2 when \(b=a^2\); the index bound in (3) is enlarged by a fixed factor if necessary.
+
+**Proof that (1) implies \(\mathcal R\).** In the box attaining \(M_C(a)\), consider the distinct points
+\[
+D_a^{-1}m_k\pmod{\mathbb Z^2}.
+\]
+They are distinct precisely when the corresponding residue classes in \(G_a\) are distinct. If their number is at least \(\exp(\epsilon a)\), two distinct ones are within \(O(\exp(-\epsilon a/2))\), by two-dimensional packing. Their underlying \(f_k\)'s already agree to the required precision. \(\square\)
+
+Thus the return problem asks for an exponentially small **nonzero displacement in a lift**, not for any particular phase of the original orbit.
+
+---
+
+## 4. Real comparisons from the repeated state, with finite fibres
+
+This is the other part of the reduction. A precision argument that leaves a freely growing anchor would not prove the infinitude lower bound.
+
+Write
+\[
+T_s=\beta^s+\gamma^s,\qquad W_s=sT_s.
+\]
+Both are integer linear projections of the input state. A fixed positive or negative shift of an addressed index is available by the fixed multiplication matrix of \(\beta\), clearing fixed denominators when needed.
+
+The following is the useful compilation statement.
+
+**Lemma 4 — finite-fibre address compilation.** For this expanding quadratic, a finite system on nonnegative offset variables can be compiled into existential additive constraints on the repeated signed state if it uses:
+
+* addition and order of offsets;
+* comparisons of fixed finite sums of terms
+  \[
+  \beta^p,\qquad p\beta^p,
+  \]
+  with fixed rational coefficients, where \(p\) is an addressed nonnegative offset;
+* fixed shifts and fixed integer-linear combinations of addressed offsets, introduced by the addition constraints.
+
+Strict comparisons, non-strict comparisons and equalities are allowed. Each abstract solution has a nonempty **finite** set of compiled extensions.
+
+Here the index \(s\) of a state row is notation in the proof; it is not an extra coordinate of the input relation.
+
+### 4.1. A table with a tunable error
+
+Choose a finite sparse signed table
+\[
+P=\sum_{j=1}^{h}c_j\beta^{k_j},
+\qquad c_j\in\{-1,1\},
+\quad k_1<\cdots<k_h,\quad c_h=1,
+\]
+with all gaps at least a sufficiently large fixed \(g\).
+
+At an addressed row \(s\), introduce rows at \(s+k_j(s)\), and impose the coarse test
+\[
+\left|W_s-\sum_jc_jT_{s+k_j(s)}\right|
+<\epsilon T_{s+k_1(s)}. \tag{10}
+\]
+The order and gap conditions are stated directly on the trace rows; fixed minimum gaps use fixed shifts. Choose \(\epsilon>0\) sufficiently small and rational.
+
+The table serves as a common address dictionary. The basic uniqueness argument is worth recording because the conjugate is growing here.
+
+After division by \(\beta^s\), the error made by replacing traces by real powers in (10) is at most
+\[
+O\big((s+h\beta^{k_h(s)})(\gamma/\beta)^s\big).
+\]
+The leading positive entry and the fixed minimum gaps imply from (10) that \(\beta^{k_h(s)}=O(s)\). The error is therefore \(o(1)\), not merely a small relative error at the top entry.
+
+Two different signed sparse tables with the same ordered sign list, the same number of slots, and minimum gaps \(g\) differ in value by at least
+\[
+c\,\beta^{k_*},
+\]
+where \(k_*\) is the greatest exponent remaining after common signed entries are cancelled. This follows by retaining the leading differing term and bounding the two lower geometric tails. In the present example \(\beta>3\), so even the elementary leading-term estimate is particularly convenient. Moreover,
+\[
+k_*\geq\max(k_1(s),k_1(t))
+\]
+for distinct tables of this fixed format.
+
+Guard the rows above the base row \(t\) by
+\[
+t\leq s\leq t+k_1(t),
+\]
+and rows below it by the reversed guard \(s\leq t\leq s+k_1(s)\). These are comparisons of existing trace rows. The difference of the two underlying indices is then at most a logarithmic quantity, and the preceding separation estimate, applied to (10) at \(s,t\), forces equality of their tables. The finitely many initial exceptions are excluded by a fixed lower bound on \(t\).
+
+Consequently all guarded rows really use the same shifts \(k_j\).
+
+### 4.2. Addition and weighted offsets
+
+To encode an offset \(p\), reserve a pair of entries whose gap is \(g+p\). Enforce the gap by identifying the second marker of the base row with the first marker of the row \(t+p\), shifted by \(g\).
+
+To impose \(p+q=r\), make the same identification using the pair for \(p\) at row \(t+q\) and the first marker at row \(t+r\), shifted by \(g\). Table uniqueness proves the desired identity of indices. This is why the table is built once for the whole finite system.
+
+Now use the much sharper base test
+\[
+\left|W_t-\sum_jc_jT_{t+k_j}\right|
+<T_{t-2R}, \tag{11}
+\]
+where \(R\) is an addressed positive precision offset. The row \(t-2R\) is identified using the same marker mechanism, with the reversed guard.
+
+For any addressed \(p\), form the accessible linear expression
+\[
+B_p=W_{t+p}-\sum_jc_jT_{t+p+k_j}.
+\]
+Writing \(\eta=t-P\), the normalized real projections are
+\[
+\begin{split}
+\beta^{-t}T_{t+p}&=\beta^p+o(1),\\
+\beta^{-t}B_p&=(p+\eta)\beta^p+o(1).
+\end{split} \tag{12}
+\]
+Condition (11) gives an error \(O(\beta^{-2R})\) for \(\eta\), provided the anchor is sufficiently large relative to \(R\).
+
+For exact sign compilation, let \(B\) exceed the sum of all the original nonnegative offsets and absolute fixed shifts in the system. Take
+\[
+R=H_0(B+1)
+\]
+for a sufficiently large, effectively chosen constant \(H_0\). After clearing fixed denominators, a nonzero comparison expression \(E\) is an algebraic integer with conjugate bounded by
+\[
+|E'|\leq C_1(B+1)\beta^B.
+\]
+The norm inequality gives
+\[
+E\ne0\quad\Longrightarrow\quad |E|\geq \frac1{C_1(B+1)\beta^B}.
+\]
+Choose \(H_0\) large enough that this is much larger than \(\beta^{-R}\). With the guard \(k_1\geq 10R\), all the normalized errors in (12), including the error from the growing conjugate, are much smaller than \(\beta^{-R}\). Indeed \(t\gg\beta^{k_h}\geq\beta^{10R}\).
+
+A positive real comparison is therefore implemented by requiring the corresponding state linear expression to exceed \(T_{t-R}\). Equality uses the central interval of this width. This handles even comparisons whose abstract real expression vanishes exactly.
+
+### 4.3. Existence and finite padding
+
+The table can be tuned without any hypothesis on the fractional parts of individual powers.
+
+First make an unsigned table \(P_0\), beginning at relative exponent zero, containing all the required address pairs. Its width \(J\) is \(O(R)\). Duplicate the entire table, with negative signs on the earlier copy and positive signs on the later copy.
+
+Take an integer \(M\) near \(\beta^{3R}\) and consider the numbers
+\[
+\beta^{M+j(J+g)}P_0,\qquad 0\leq j\leq \lceil 10\beta^{2R}\rceil.
+\]
+Pigeonholing fractional parts gives two of them whose difference is within \(\beta^{-2R}/5\) of an integer. Use that integer for \(t\). The two translated copies give the common table \(P\). They do not overlap, the smallest shift is at least \(M\), and the total table span is less than \(M\) for all large \(R\). Hence (11), the coarse tests and all guards hold. Initial bounded cases are handled by increasing the fixed constants.
+
+Finally impose two caps:
+
+* every consecutive table gap is at most \(k_1\), by using a guarded row for the gap and matching its markers;
+* at the row \(t+k_1\), require
+  \[
+  B_{k_1}< T_{t+k_1+10R}.
+  \]
+  The right side is the first marker at the already addressed row \(t+10R\).
+
+The second inequality, by (11)–(12), forces \(k_1=O(\beta^{10R})\). The existence construction satisfies it with room to spare. The first cap then bounds \(k_h\) by \(h k_1\). Finally (10) bounds \(t\) in terms of \(k_h\).
+
+Thus for fixed original offsets every extra index is bounded. No requirement of a *unique* anchor is needed: finite nonempty padding is enough. This proves Lemma 4. \(\square\)
+
+---
+
+## 5. Implementing the quotient tests
+
+There is a potential soundness trap here: treating arbitrary integer multiples of a real power as though they were already accessible. They are not.
+
+For the first test in (4), use a nonnegative offset \(q\) and the identity
+\[
+(q+a)\beta^a-q
+=(\beta^a-1)(q+a)+a.
+\]
+Hence
+\[
+\left|(q+a)\beta^a-q-H\beta^i\right|
+<(\beta^a-1)\varepsilon
+\]
+is equivalent to
+\[
+\left|q+a+\frac a{\beta^a-1}
+-\frac{H\beta^i}{\beta^a-1}\right|<\varepsilon.
+\]
+For the plus sign of the correction used in (4), use instead the weighted difference with the opposite orientation about the addressed offset, or equivalently use the minus correction throughout (4)–(7). **The latter convention is the simpler one:** replace both \(+c_a\)'s in (4) by \(-c_a\). All estimates and proofs above are unchanged.
+
+After multiplying the displayed inequality by \(\beta^q\), its left-hand signed expression is
+\[
+(q+a)\beta^{q+a}-q\beta^q
+-\beta^{q+K+i}+\beta^{q+L+i}.
+\]
+Every term is now of the form allowed by Lemma 4. The right-hand side, for \(\varepsilon=\beta^{-r}\), is
+\[
+\beta^{q+a-r}-\beta^{q-r}.
+\]
+If necessary a common fixed or addressed positive translation can be accommodated here by taking the large lower bound on \(L\) and requiring \(q\geq r\); the actual nearest-integer witnesses are far larger than \(r\).
+
+The \(V_i\) tests work identically after expanding
+\[
+H(\beta^b-1)\beta^i.
+\]
+
+For the annulus in (5), require upper tests on both coordinates and, on at least one of them, the lower absolute-value inequality for the same integer witness. The upper tolerance is below \(1/2\), ensuring that the witness really is the nearest integer.
+
+The two tests in (3) for \(H\) and \(\beta H\) use the simpler identity
+\[
+|q-H\beta^i|<\varepsilon
+\iff
+|q\beta^q-\beta^{q+K+i}+\beta^{q+L+i}|
+<\varepsilon\beta^q.
+\]
+The index cap \(K\leq\beta^{C'(a+b)}\) is implemented by the same multiplication by \(\beta^K\).
+
+Thus all the certificates used in Proposition 3 are genuinely available in the input language. Their fibres over \(a,b\) are finite: \(K,L\) have explicit bounds, the nearest-integer choices are bounded, and Lemma 4 controls the address padding.
+
+Combining Proposition 3, Lemma 2 and the stipulated single-fold transfer proves Theorem 1.
+
+---
+
+## 6. What precisely remains obstructed?
+
+The return problem has an exact local-section formulation. This may be a more useful target than proving any distribution theorem.
+
+Write
+\[
+y_k=D_a^{-1}m_k\pmod{\mathbb Z^2}.
+\]
+For each fine box \(Q\) let
+\[
+Y_a(Q)=\{y_k:k\in I_a(C),\ f_k\in Q\}.
+\]
+
+At the chosen scales, existence of the two-index nonzero return certificate is equivalent to
+\[
+\exists Q:\quad
+\min_{\substack{y,y'\in Y_a(Q)\\ y\ne y'}}
+\operatorname{dist}(y,y')<\beta^{-\delta a}. \tag{13}
+\]
+The equivalence is literal for the same-box version of (9). Allowing arbitrary close pairs instead of same-box pairs changes only the fixed mesh constants, by using finitely many translated meshes.
+
+Failure of (13) means that the lift over **every sufficiently fine observed base box** is separated at scale \(\beta^{-\delta a}\). In particular,
+\[
+|Y_a(Q)|=O(\beta^{2\delta a})
+\]
+uniformly in \(Q\). This is a genuine constraint on the lifted orbit, not a constraint on the unlifted fractional parts alone.
+
+For example, ordinary pigeonholing of the pairs \((\beta^k,\beta^{k+1})\) modulo one proves the first line of (9), but is wholly insufficient for the second. The resulting difference vector \(m_K-m_L\) could belong to \(D_a\mathbb Z^2\). In that event the simulated period is \(1\), and the \(b\)-test accepts every \(b\). The lower annulus is essential.
+
+There is also a useful negative conclusion conditional on the classification:
+
+**Corollary 5.** If this example has only the one-jump degree, then for every fixed \(C\),
+\[
+\liminf_{a\to\infty}\frac{\log M_C(a)}a=0.
+\]
+More strongly, for every \(C,\delta>0\) there are arbitrarily large \(a\) at which the exponentially close, nonzero lifted return (13) fails.
+
+This does not establish a converse from such failure to the one-jump upper bound. It identifies exactly what has to fail in this class of lower-bound constructions.
+
+---
+
+## 7. Extension and strongest next target
+
+The separation argument generalizes to an expanding irreducible algebraic integer \(\beta\) of degree \(s\) with a strictly dominant positive real embedding. In companion coordinates,
+\[
+\operatorname{dist}(w,0)\gg
+|N(\beta)|^{-a/s}
+\quad
+(0\ne w\in\ker(A^a-I)).
+\]
+Since strict dominance gives
+\[
+\rho=\frac{\log|N(\beta)|}{s\log\beta}<1,
+\]
+one can replace \(4/5\) by any rational between \(\rho\) and \(1\). The correction \(a/(\beta^a-1)\) is again below the separation scale. The packing argument simply uses dimension \(s\). Sparse table separation for smaller dominant roots is obtained by increasing the fixed slot spacing and isolating the greatest differing exponent in the two tables.
+
+The essential restriction in this extension is expansion of *all* conjugates; mixed contracting and expanding families require a different treatment of the inverse matrices.
+
+**My strongest next target for the stated quadratic is (13), not density of \(\{\beta^k\}\) modulo one.** Even a very small fixed \(\delta>0\) would suffice. One may also replace the two-index difference by any fixed-length signed sum of powers in the entire argument, retaining finite padding. Accordingly it would suffice to prove positive local residue multiplicity for a fixed finite sumset of the orbit. This additional freedom seems worth exploiting before attempting a direct distribution result.
+
+The unresolved step is arithmetic/dynamical rather than representational: the repeated-state language can produce the precise lifted-period tests, with soundness and finite fibres, but I cannot yet prove that this particular algebraic orbit supplies the required nontrivial lifted returns.

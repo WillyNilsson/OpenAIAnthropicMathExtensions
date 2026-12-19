@@ -1,0 +1,779 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+See Period.md, Rigidity.md and Growth.md for the integrated proofs, corrections, scope limits and independent inputs. This is a working AI report prior to integration.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Referee report: primitive amplification and two-endpoint rigidity
+
+## Verdict
+
+**The proposed one-pair amplification is valid.** The primitive-ideal estimate, the common-tail argument, and the resulting iterated word-count bound also work, with some minor qualifications about the scales and the meaning of endpoint determinism.
+
+I obtain a further improvement which appears to remove the word-growth hypothesis altogether. The additional observation is that **two occurrences of the same ordered pair of endpoint labels at different displacement lengths force rational representatives for those labels**. These representatives propagate exactly over a substantial range of lengths. Expansion then severely restricts the number of endpoint pairs that can be used at many different lengths.
+
+The resulting counting argument saves a power of the intermediate radius every two iterations. This saving is sufficient, even with the very large polynomial terminal cost in \(x\).
+
+Here is a precise proposed theorem.
+
+> **Theorem.** With the expanding quadratic and the offset language specified in the question, there is a fixed existential finite-fibre certificate for \(b=x^2\). One may take \(e=22,\ m=24\) in the nilpotent logarithm certificate.
+>
+> This requires neither a central-word growth hypothesis nor a density or quantitative Subspace Theorem input.
+>
+> Consequently, subject to the stipulated repeated-state compiler and singlefold degree transfer, the corresponding unconditional lower-bound reduction follows.
+
+The new part requiring particularly careful independent scrutiny is Sections 5–8 below. I give the argument directly with centered fractional vectors, avoiding any dependence on details of the golden-digit coding.
+
+---
+
+## 1. Notation and the primitive ideal budget
+
+Keep the notation of the question, and write
+\[
+ \iota(u)=(u,u'),\qquad
+ B=\operatorname{diag}(\gamma,\beta).
+\]
+For integer vectors write
+\[
+ \mu(a,b)=b-\beta a.
+\]
+Thus \(\mathcal L z=\iota(\mu(z))\) for \(z\in\mathbb Z^2\), and
+\[
+ \mathcal L A=B\mathcal L.
+\]
+
+Put
+\[
+ m_k=\operatorname{round}(\beta^kv),\qquad
+ f_k=\beta^kv-m_k,\qquad
+ a_k=\mu(m_k),\qquad g_k=\mathcal L f_k.
+\]
+Fix a constant \(F\ge1\) such that \(\|g_k\|_\infty\le F\) always.
+
+For \(s\ge0\) define
+\[
+ c_k(s)=a_{k+s}-\gamma^s a_k\in O.
+\]
+The exact displacement identity is
+\[
+ \boxed{\iota(c_k(s))=B^s g_k-g_{k+s}.}                 \tag{1}
+\]
+In particular, for \(\alpha=\gamma,\beta\), the corresponding embedding of \(c_k(s)\) has absolute value at most \(2F\alpha^s\).
+
+Define the full primitive part
+\[
+ \mathfrak P_q=
+ \prod_{\operatorname{ord}_{\mathfrak p}(\gamma)=q}
+ \mathfrak p^{v_{\mathfrak p}(\gamma^q-1)}.
+\]
+
+### Lemma 1
+
+The ideals \(\mathfrak P_q\) are pairwise coprime, and
+\[
+ \log_5N\mathfrak P_q=\varphi_{\rm E}(q)+O(\log(2q)).
+ \tag{2}
+\]
+Consequently, if \(\mathcal Q\subset(Q/2,Q]\) omits fewer than \(Q/100\) integers of that half interval, then, for all sufficiently large \(Q\),
+\[
+ \log_5N\prod_{q\in\mathcal Q}\mathfrak P_q
+ \ge Q^2/7.                                             \tag{3}
+\]
+
+**Proof.** Coprimality follows from uniqueness of the residue-field order.
+
+The valuation-chain argument in the supplied note shows that a nonprimitive contribution to \(\Phi_q(\gamma)\) at a prime ideal of residue characteristic \(p\) requires
+\[
+ q=d p^j,\quad j\ge1,\qquad d=\operatorname{ord}_{\mathfrak p}(\gamma).
+\]
+For odd unramified \(p\), the successive valuation increment is one by the binomial expansion. The prime above 5 divides \(\gamma\), hence contributes nothing. At primes above 2 the first increment is bounded by a fixed constant and subsequent increments are one: after squaring a unit congruent to one modulo the prime, its difference from one has valuation at least two.
+
+Thus the log norm of the nonprimitive contribution is \(O(\sum_{p\mid q}\log p)=O(\log(2q))\). The cyclotomic norm calculation in the question gives (2).
+
+Finally,
+\[
+ \sum_{Q/2<q\le Q}\varphi_{\rm E}(q)
+ =\frac{9}{4\pi^2}Q^2+O(Q\log Q).
+\]
+Removing \(Q/100\) terms costs at most \(Q^2/100\). Since
+\[
+ \frac{9}{4\pi^2}-\frac1{100}>\frac17,
+\]
+(3) follows. \(\square\)
+
+The use of **full valuations** in this definition is important.
+
+---
+
+## 2. One primitive discrepancy really does suffice
+
+Fix
+\[
+ e=22,\qquad m=24.
+\]
+Let \(x\) be a sufficiently large positive integer, and \(Q/2<q\le Q\) with \(q>x^{10}\).
+
+Use a common finite index interval \(I\), to be specified below. Call \(q\) good if there are \(k,l\in I\) such that
+\[
+ \|f_k-f_l\|_\infty<\beta^{-1000x^2 Q},
+ \qquad a_k-a_l\notin\mathfrak P_q.                     \tag{4}
+\]
+
+Put \(D=A^q-I_2\) and, for a tuple \(\mathbf i\in\{0,\ldots,q-1\}^e\), put
+\[
+ F_{\mathbf i}(A)=\sum_{j=0}^{e-1}D^jA^{i_j}.
+\]
+
+### Lemma 2 — primitive amplification
+
+The \(q^e\) vectors
+\[
+ F_{\mathbf i}(A)(m_k-m_l)\pmod{D^e\mathbb Z^2}
+\]
+are distinct.
+
+**Proof.** Choose a witnessing prime ideal \(\mathfrak p\) in (4), and write
+\[
+ d=\gamma^q-1,\quad h=v_{\mathfrak p}(d),\quad
+ b=v_{\mathfrak p}(a_k-a_l)<h.
+\]
+For two different tuples let \(j\) be their first differing coordinate. Since \(\gamma\) has order exactly \(q\) modulo \(\mathfrak p\),
+\[
+ v_{\mathfrak p}(\gamma^{i_j}-\gamma^{i'_j})=0.
+\]
+The valuation of the difference of the two amplified elements is therefore exactly
+\[
+ jh+b<eh.
+\]
+All later terms have strictly larger valuation. This proves distinctness. \(\square\)
+
+A small correction to the proposed wording: the valuation is \(jh\) for the difference of the multipliers, and \(jh+b\) after multiplication by the original discrepancy.
+
+Map these classes into \(\mathbb T^2\) by \(D^{-e}\). Two-dimensional packing supplies two whose difference \(z\) satisfies
+\[
+ 0<\|z\|_{\mathbb T^2}\ll q^{-11}.                       \tag{5}
+\]
+Set
+\[
+ G=F_{\mathbf i}-F_{\mathbf i'},\qquad
+ M=G(A)(m_k-m_l),\qquad
+ H=G(\beta)(\beta^k-\beta^l).
+\]
+Reverse signs if necessary.
+
+The exact return error is
+\[
+ Hv-M=G(A)(f_k-f_l).
+\]
+Since \(A\) is diagonalizable,
+\[
+ \|G(A)\|\ll_e\beta^{eq}.
+\]
+Consequently
+\[
+ \|Hv-M\|_\infty
+ \ll_e \beta^{-1000x^2 Q+22q}.                          \tag{6}
+\]
+For
+\[
+ p=xq,\qquad t=x^2q,\qquad S=q+p+t,
+\]
+we have \(S\le3x^2 Q\). Hence, for sufficiently large \(x\), (6) is less than \(\beta^{-200S}\).
+
+In particular \(M\) is the nearest return vector. Also \(H\ne0\), since otherwise (6) would force \(M=0\), contradicting (5).
+
+Expansion of \(H\) uses a fixed number of signed powers of \(\beta\), with offsets between
+\[
+ \min(k,l)\quad\text{and}\quad\max(k,l)+22q.
+\]
+There is no variable-length sum in the certificate.
+
+---
+
+## 3. Audit of the quadratic certificate
+
+The nilpotent logarithm argument is sound. I record the exact implication and the error margins needed for its sparse-return version.
+
+Write, in \(O\),
+\[
+ d=\gamma^q-1,\quad u=\gamma^p-1,\quad v_0=\gamma^t-1,
+\]
+and
+\[
+ L(X)=C\sum_{\nu=1}^{23}\frac{(-1)^{\nu+1}}{\nu}X^\nu,
+ \qquad C=\operatorname{lcm}(1,\ldots,23).
+\]
+For the algebraic integer \(M_0=\mu(M)\), require divisibility by \(d^{24}\) of
+\[
+ d^iu^jv_0^kM_0\quad(i+j+k=24),
+ \qquad (L(u)^2-L(d)L(v_0))M_0.                         \tag{7}
+\]
+
+In the quotient by \((d^{24}O:M_0)\), the ideal generated by \(d,u,v_0\) has 24th power zero. The truncated logarithm identity gives
+\[
+ qL(u)=pL(d),\qquad qL(v_0)=tL(d).
+\]
+Multiplying the quadratic test by \(q^2\) therefore gives
+\[
+ (p^2-qt)L(d)^2=0
+\]
+in that quotient. Write \(L(d)=dU(d)\), \(U(0)=C\). The truncated geometric inverse of \(U\) modulo \(d^{22}\) yields
+\[
+ C^{44}(p^2-qt)M_0\in d^{22}O.                         \tag{8}
+\]
+No factor \(q^2\) is needed in the conclusion.
+
+Conversely, when \(p=xq,\ t=x^2q\), all tests (7) hold for every \(M_0\), by the same polynomial logarithm identity.
+
+### Explicit analytic margins
+
+One can use the following fixed choices:
+\[
+ B_e=200,\qquad N_e=60.
+\]
+Use the supplied tests, with \(H\) now any permitted positive fixed sparse sum, requiring the ordinary return with tolerance \(\beta^{-200S}\).
+
+For the polynomials \(N\) in the zero tests, the crude uniform estimate
+\[
+ \|N(A)\|\ll_e\beta^{46S}
+\]
+suffices. Indeed, the largest polynomial degree arising from the quadratic logarithm expression is 46; the homogeneous tests have degree 24.
+
+Thus replacing \(Hv\) by \(M\) in a denominator test incurs an error at most
+\[
+ O_e(\beta^{-154S}).
+\]
+Here we used the boundedness of \(D^{-22},D^{-24}\). The flattened logarithmic derivative correction is
+\[
+ O_e(q\beta^{-60q}).
+\]
+The combined error is consequently \(o(\beta^{-26q})\).
+
+For clarity, the relevant scales are:
+
+| Test | Required scale | Error or separation |
+|---|---:|---:|
+| Ordinary return | \(\beta^{-200S}\) | \(O_e(\beta^{-1000x^2Q+22q})\) in completeness |
+| Kernel zero test | \(\beta^{-25q}\) | error \(o(\beta^{-26q})\) |
+| Nonzero element of \(\ker D^{24}\) | — | \(\gg_e5^{-12q}\) |
+| Inner annulus | \(\beta^{-22q}\) | nonzero separation \(\gg_e5^{-11q}\) |
+| Outer annulus | \(\beta^{-8(\ell+1)}\) | selected lift \(O(q^{-11})\) |
+
+The separation bounds follow by applying the algebraic norm to \(D^a\) times a nearest representative. In particular
+\[
+ 12\log5<25\log\beta,\qquad
+ 11\log5<22\log\beta.
+\]
+These are strict exponential margins.
+
+With \(\beta^\ell\le q<\beta^{\ell+1}\), the outer radius is between \(\beta^{-8}q^{-8}\) and \(q^{-8}\). Thus the annulus is complete for (5), and soundness gives additive order \(>q^8/2\). The bounds \(p,t<\beta^{2(\ell+1)}\) imply
+\[
+ |C^{44}(p^2-qt)|=O_e(q^4).
+\]
+By (8), the tests force \(p^2=qt\) above a fixed modulus cutoff.
+
+### Compilation and padding
+
+The flattened-denominator comparison in the question works unchanged for a fixed sparse numerator. All products of sparse sums are expanded before compilation. Only weights at their own addressed offsets occur.
+
+One may allow arbitrary signed sums with the fixed number of terms needed for the expansion in Section 2, imposing positive \(H\), sufficiently high support, and fixed-height upper caps. Completeness needs no variable multiplication to describe the chosen terms.
+
+For example, if \(L_0\) is the smallest allowed support offset, any nonzero such \(H\) with the completeness construction satisfies
+\[
+ |H|\gg_e\beta^{\min(k,l)}\gamma^{-22q}.
+\]
+This follows by taking the norm of the nonzero factor \(G(\beta)\) and using the elementary lower bound for \(|\beta^k-\beta^l|\). Likewise every nonzero test polynomial at \(\beta\) has magnitude at least \(\gg_e\gamma^{-46S}\). Taking all selected indices much larger than \(200S\) supplies the integer witnesses with all necessary address padding. Exact zero numerators are handled separately.
+
+This proves the following fact used below:
+
+> Every sufficiently large good modulus in (4), with the common interval sufficiently high and within the caps, supplies a compiled certificate for \((q,xq,x^2q)\). Every accepted certificate above the fixed cutoff satisfies \(p^2=qt\).
+
+---
+
+## 4. The proposed counting improvement
+
+The one-pair argument does eliminate the per-modulus entropy cost.
+
+It is convenient to use a direct grid count. For integers \(r\ge1\) and a finite interval \(J\), let
+\[
+ N(r,J)=\#\{\text{cells occupied by }f_k:k\in J\},
+\]
+using a fixed half-open grid on the centered square of side at most \(\beta^{-r}\), with side lengths comparable to \(\beta^{-r}\).
+
+For a bad range \(Q\), meaning fewer than \(Q/100\) good moduli, put
+\[
+ \mathfrak J=\prod_{\substack{Q/2<q\le Q\\q\ {\rm bad}}}\mathfrak P_q,
+ \qquad n=\lceil1000x^2Q\rceil+1.
+\]
+Each occupied \(n\)-cell \(a\) determines a single class
+\[
+ u_a\in O/\mathfrak J,\qquad a_k\equiv u_a\pmod{\mathfrak J}.
+ \tag{9}
+\]
+Indeed two members of the cell satisfy the strict metric inequality in (4), simultaneously for every bad modulus.
+
+If a pair of endpoint cells \(a,b\) occurs at distance \(s\), then
+\[
+ c_k(s)\equiv u_b-\gamma^s u_a\pmod{\mathfrak J}.
+\]
+By (1), the norm of a difference of two possible displacements is \(O(5^s)\). Hence (3) determines the displacement exactly whenever, say, \(s\le Q^2/40\).
+
+Equation (1) then confines the starting \(g_k\)'s to a set of diameter \(O(\gamma^{-s})\). This proves the claimed two-endpoint counting inequality after conversion of scales.
+
+In the golden-digit version the only extra cost is the bounded number of representatives at each endpoint. These representatives must indeed be recorded **once**, not separately for each modulus. There is a bounded ambiguity in the resulting long word, not necessarily literal uniqueness at coding boundaries.
+
+The proposed iteration gives
+\[
+ \log N(R,J)\ll x^K\frac{\log R}{\log x}
+\]
+on a common padded tail, if all intervening ranges are bad, with a sufficiently large fixed \(K\). The discarded prefix contributes additively to the count, not multiplicatively. The same estimate, with harmless changes of scales, holds for the stated word counts.
+
+Thus the proposed sufficient growth improvement is valid. The choice of tower height must be made **after fixing** the iterated logarithm and its positive exponent in the hypothesis.
+
+However, one can do better by using several possible displacement lengths at a single scale.
+
+---
+
+# 5. New rigidity lemma: repeated endpoint pairs acquire rational representatives
+
+This is the additional step.
+
+Work at a bad range, with the labels and ideal in (9). Fix integers \(L,r\) satisfying
+\[
+ L=16r,\qquad Q=\lceil1000\sqrt r\rceil,
+ \qquad n=\lceil1000x^2Q\rceil+1.                        \tag{10}
+\]
+The constants are deliberately wasteful. In particular, all the norm comparisons below have very large margins.
+
+All occurrences and endpoints in this section belong to the same interval \(I\).
+
+An ordered pair of \(n\)-cell labels \((a,b)\) is called **repeated in length** if it occurs at two distinct distances \(s,t\in[L,2L]\).
+
+For each distance at which a pair occurs, its displacement \(c_{ab}(s)\) is uniquely determined by Section 4.
+
+### Lemma 3 — rational propagation
+
+Every label incident with a pair repeated in length can be assigned a fixed \(\rho_a\in\mathbb Q(\sqrt5)\) such that:
+
+1. It has a presentation
+   \[
+   \rho_a=P_a/E_a,\qquad P_a,E_a\in O,\quad E_a\ne0,
+   \]
+   with, at the embedding corresponding to \(\alpha=\gamma,\beta\),
+   \[
+   |P_a|_\alpha\ll\alpha^{4L},\qquad
+   |E_a|_\alpha\ll\alpha^{2L}.
+   \tag{11}
+   \]
+2. For any two positions \(i,i+h\in I\) with assigned labels \(a,b\), if \(0\le h\le64L\), then
+   \[
+   \boxed{\rho_b=\gamma^h\rho_a+c_i(h).}               \tag{12}
+   \]
+
+There is no requirement on the intervening labels.
+
+**Proof.** Suppose \((a,b)\) occurs at distinct lengths \(s,t\). In the quotient (9),
+\[
+ u_b=\gamma^s u_a+c_{ab}(s)
+     =\gamma^t u_a+c_{ab}(t).
+\]
+Thus admissible presentations for the two endpoints are obtained from
+\[
+ \rho_a=\frac{c_{ab}(t)-c_{ab}(s)}
+                  {\gamma^s-\gamma^t},\qquad
+ \rho_b=\gamma^s\rho_a+c_{ab}(s).
+ \tag{13}
+\]
+They have bounds (11) by (1), and satisfy
+\[
+ P_a\equiv E_a u_a\pmod{\mathfrak J},
+ \qquad P_b\equiv E_b u_b\pmod{\mathfrak J}.
+ \tag{14}
+\]
+
+For each incident label choose any one such presentation.
+
+For positions as in (12), form
+\[
+ Z=P_bE_a-\gamma^hP_aE_b-c_i(h)E_aE_b\in O.
+\]
+By (9) and (14), \(Z\in\mathfrak J\). On the other hand, (11) and (1) give
+\[
+ |Z|_\alpha\ll\alpha^{h+6L},
+ \qquad |N_{K/\mathbb Q}Z|\ll5^{h+6L}.
+\]
+But
+\[
+ h+6L\le70L=1120r
+ < Q^2/7.
+\]
+For sufficiently large \(r\), (3) forces \(Z=0\). This proves (12).
+
+The same calculation with \(h=0\) shows that the fraction is independent of the choice of presentation. \(\square\)
+
+**Important arithmetic point.** There is no inversion of \(\gamma^s-\gamma^t\) modulo \(\mathfrak J\). The proof clears denominators before using the norm. In particular it does not lose the primitive factors for orders dividing \(s-t\).
+
+For an assigned label put
+\[
+ R_a=\iota(\rho_a).
+\]
+Combining (12) and (1) gives the exact real identity
+\[
+ \boxed{R_b+g_{i+h}=B^h(R_a+g_i).}                      \tag{15}
+\]
+
+---
+
+## 6. Expansion restricts repeated lengths
+
+Fix a sufficiently large absolute constant \(T\), for instance
+\[
+ T=10F\frac{\gamma+1}{\gamma-1}.
+\]
+Call an assigned label small or large according as
+\(\|R_a\|_\infty\le T\) or \(>T\).
+
+Consider any starting position \(i\) and distance \(s\in[L,2L]\) with endpoints in \(I\).
+
+There are four relevant cases.
+
+### Case A: the pair is not repeated in length
+
+Its labels determine its distance, hence the displacement. By (1) its starting \(g_i\)'s have diameter \(O(\gamma^{-L})\). Consequently the pair accounts for only \(O(1)\) starting \(r\)-cells, since \(L=16r\).
+
+### Case B: the pair is repeated and its final label is small
+
+For a fixed starting label \(a\), (15) gives
+\[
+ \|g_i+R_a\|_\infty\le (T+F)\gamma^{-L}.
+\]
+Thus, over **all** final labels and all lengths of this type, the initial label \(a\) accounts for only \(O(1)\) starting \(r\)-cells.
+
+### Case C: the pair is repeated and its initial label is large
+
+For a fixed ordered pair there are only \(O(1)\) possible lengths.
+
+Here is the detailed justification, since the two different eigenvalues matter. For two occurrences at lengths \(s<t\), write their starting and ending vectors as \(g,g_1\) and \(\widetilde g,\widetilde g_1\). Then
+\[
+ B^s(R_a+g)=R_b+g_1,\qquad
+ B^t(R_a+\widetilde g)=R_b+\widetilde g_1.
+\]
+Choose a coordinate \(\alpha\in\{\gamma,\beta\}\) with
+\(|(R_a)_\alpha|>T\). Subtract the corresponding coordinates:
+\[
+ (\alpha^{t-s}-1)|(R_a)_\alpha|
+ \le F(\alpha^{t-s}+1)+2F\alpha^{-s}.
+\]
+For \(T\) as chosen, this is impossible even for \(t-s\ge1\).
+
+In fact **Case C cannot occur** for a pair repeated in length. The weaker bounded-multiplicity conclusion would already suffice.
+
+### Case D: the exceptional transition
+
+The initial label is assigned and small, and the final label is assigned and large.
+
+Call a starting position exceptional if there exists such a transition at some length in \([L,2L]\).
+
+These positions are sparse in a useful local sense.
+
+### Lemma 4 — exceptional-position spacing
+
+In any interval of \(32L\) consecutive positions, at most \(2L+O(1)\) positions are exceptional.
+
+**Proof.** Suppose \(i<j\) are exceptional, with
+\[
+ 2L\le j-i\le32L.
+\]
+Let \(i+s\) be a large assigned endpoint witnessing exceptionality at \(i\). Then \(i+s\le j\), and \(h=j-i-s\) lies in \([0,32L]\).
+
+If \(h=0\), the label at \(j\) would be both large and small. Otherwise (15) implies
+\[
+ \|R_{\mathrm{label}(j)}\|_\infty
+ \ge\gamma^h(T-F)-F>T,
+\]
+again impossible. Thus all exceptional positions in the indicated interval lie within a span shorter than \(2L\). \(\square\)
+
+The sparsity here is a deterministic spacing statement, not a frequency assumption on the orbit.
+
+---
+
+## 7. The improved counting inequality
+
+We now obtain the saving that is absent from the original two-endpoint proof.
+
+Let \(J\) be an interval of possible starting positions, and enlarge it sufficiently that all endpoints at distances up to \(2L\) are included in \(J^+\subset I\). Write
+\[
+ V=N(n,J^+).
+\]
+
+### Lemma 5 — averaged endpoint count
+
+The number of distinct \(r\)-cells represented by nonexceptional starts in \(J\) is at most
+\[
+ \boxed{C_1\left(V+\frac{V^2}{L}\right).}             \tag{16}
+\]
+
+**Proof.** Choose one nonexceptional occurrence for each such occupied \(r\)-cell. Each chosen occurrence supplies \(L+1\) pairs, one at each length in \([L,2L]\).
+
+For pairs not repeated in length, Case A bounds the total number of incidences by \(O(V^2)\): each ordered pair has only one length and accounts for \(O(1)\) starting \(r\)-cells.
+
+For pairs repeated in length, Case C is impossible and Case D is excluded. Case B shows that only \(O(V)\) of the selected starting \(r\)-cells can have even one such incidence. These cells contribute at most \(O(LV)\) incidences.
+
+Divide by \(L+1\). \(\square\)
+
+The use of one representative per occupied cell is essential. No factor accounting for the number of possible lengths should be inserted after this averaging.
+
+### Combining two scales
+
+For clarity define the contraction function
+\[
+ n(t)=\left\lceil1000x^2\lceil1000\sqrt t\rceil\right\rceil+1.
+\]
+Take a large scale \(t\), followed by
+\[
+ r=n(t),\qquad u=n(r).
+\]
+Suppose both corresponding modulus ranges are bad. Apply the preceding lemma at scale \(r\), with \(L=16r\).
+
+At the upper scale use a displacement
+\[
+ s_0=16t.
+\]
+For each starting index \(k\), consider shifted endpoint pairs
+\[
+ k-j,\qquad k-j+s_0,
+ \qquad 0\le j<32L.
+ \tag{17}
+\]
+By Lemma 4, at most \(4L+O(1)\) choices of \(j\) have an exceptional endpoint. Thus a fixed positive proportion have both endpoints nonexceptional.
+
+Choose one representative for each occupied starting \(t\)-cell. Averaging over \(j\) gives a **single common \(j\)** for which at least half of these representatives have both endpoints nonexceptional. This avoids paying for the shift as an extra parameter.
+
+For this fixed \(j\), the two endpoint \(r\)-cells determine \(c_{k-j}(s_0)\) exactly by the upper-scale ideal budget. Hence the corresponding \(f_{k-j}\)'s have diameter \(O(\gamma^{-s_0})\). Advancing \(j\) iterates modulo integers shows that the \(f_k\)'s have torus diameter
+\[
+ O(\beta^j\gamma^{-16t}).
+\]
+Provided \(t\ge x^{100}\), we have \(j=O(r)=o(t)\), uniformly for large \(x\). The last expression is therefore \(O(\beta^{-t})\). Each pair accounts for \(O(1)\) starting \(t\)-cells, allowing for centered-square boundaries.
+
+Apply (16) to count each endpoint label, enlarging the interval to contain all the positions used. We have proved
+\[
+ \boxed{\displaystyle
+ N(t,J)\le C_2
+ \left(
+ N(u,J')+\frac{N(u,J')^2}{r}
+ \right)^2,\qquad
+ r=n(t),\quad u=n(r).
+ }                                                       \tag{18}
+\]
+Here \(J'\) can be taken to enlarge \(J\) by \(O(r)\) on the left and \(O(t)\) on the right.
+
+All constants are absolute.
+
+This is the main improvement. The ordinary two-scale iteration would have yielded only \(O(N(u,J')^4)\). The denominator \(r\) in (18) changes the asymptotic conclusion.
+
+---
+
+# 8. Iteration gives an unconditional contradiction
+
+Take
+\[
+ R=\left\lceil\exp(\exp(x^{110}))\right\rceil,\qquad
+ I=[\lfloor R/16\rfloor,\lceil100R\rceil]\cap\mathbb Z.
+ \tag{19}
+\]
+Use this very same \(I\) for goodness at every scale. In particular no changing lower cutoff is needed.
+
+Start with
+\[
+ t_0=R,\qquad J_0=[\lceil R/8\rceil,\lfloor R/4\rfloor]\cap\mathbb Z.
+\]
+While \(t_i\ge x^{100}\), set
+\[
+ r_i=n(t_i),\qquad t_{i+1}=n(r_i).
+\]
+Stop at \(t_j<x^{100}\).
+
+For large \(x\), in the entire range of application,
+\[
+ \sqrt t\le n(t)\le x^3\sqrt t,
+\]
+and hence
+\[
+ t^{1/4}\le n(n(t))\le x^{9/2}t^{1/4}\le t^{0.30}
+ \quad(t\ge x^{100}).                                   \tag{20}
+\]
+All ranges used have \(q>x^{10}\): the smaller of the two radii generating moduli at an iteration is at least \(x^{50}\).
+
+All intervals in (18) fit within \(I\). Indeed the first rightward enlargement is at most \(16R+O(n(R))\), and subsequent enlargements sum to \(o(R)\) by (20). The total leftward enlargement is \(O(n(R))=o(R)\). This also explains why a common finite interval, rather than an infinite-orbit limit, suffices.
+
+Assume for contradiction that every range used is bad, and put
+\[
+ w_i=\log N(t_i,J_i).
+\]
+By (18),
+\[
+ w_i\le
+ \max\{2w_{i+1},\,4w_{i+1}-2\log r_i\}+C_3.            \tag{21}
+\]
+Since \(r_i\ge\sqrt{t_i}\),
+\[
+ w_i\le
+ \max\{2w_{i+1},\,4w_{i+1}-\log t_i\}+C_3.
+ \tag{22}
+\]
+
+### The initial lower bound is elementary
+
+For distinct indices \(k,l\in J_0\), their nearest-vector difference is nonzero. Its first algebraic embedding is \(O(\|f_k-f_l\|_\infty)\), and its second is \(O(\beta^{\max(k,l)})\). Its norm is a nonzero integer. Consequently
+\[
+ \|f_k-f_l\|_\infty\gg\beta^{-\max(k,l)}
+ \gg\beta^{-R/4}.
+\]
+No two such indices occupy the same \(R\)-cell for large \(R\). Hence
+\[
+ w_0\ge\log R-O(1).                                    \tag{23}
+\]
+
+This is where the concrete algebraic orbit is used. No quantitative Diophantine theorem is required.
+
+### Normalizing the recurrence
+
+Define
+\[
+ \lambda_i=\log t_i-8\log x,\qquad y_i=w_i/\lambda_i.
+\]
+Every \(\lambda_i\) is positive, including the last one: by (20), \(t_j\ge x^{25}\).
+
+Moreover
+\[
+ \lambda_{i+1}
+ \le\tfrac14\log t_i+\tfrac92\log x-8\log x
+ \le\tfrac14\lambda_i.
+\]
+Thus (22) implies
+\[
+ y_i\le
+ \max\{y_{i+1}/2,\ y_{i+1}-1\}
+ +\frac{C_3}{\lambda_i}.
+ \tag{24}
+\]
+For all sufficiently large \(x\), the error term is at most \(1/10\), uniformly over the iteration.
+
+By (23), \(y_0\ge9/10\). If \(y_i\ge9/10\), (24) forces
+\[
+ y_{i+1}\ge y_i+\tfrac12.
+\]
+Indeed the first branch requires \(y_{i+1}\ge2y_i-1/5\), and the second requires \(y_{i+1}\ge y_i+9/10\).
+
+Therefore
+\[
+ y_j\ge 9/10+j/2.                                      \tag{25}
+\]
+
+On the other hand, the elementary grid bound gives
+\[
+ w_j\le 2t_j\log\beta+O(1)=O(x^{100}),
+ \qquad y_j=O(x^{100}).
+ \tag{26}
+\]
+Finally the lower inequality in (20) implies
+\[
+ j\ge
+ \frac{\log\log R-\log(100\log x)}{\log4}
+ \gg x^{110}.
+ \tag{27}
+\]
+Equations (25)–(27) contradict one another.
+
+We have proved:
+
+> **Unconditional good-range theorem.** For every sufficiently large integer \(x\), at least one of the finitely many modulus ranges used above contains at least \(Q/100\) moduli satisfying (4), all with indices in the common interval (19).
+>
+> The ranges satisfy \(x^{10}<q\ll\sqrt R\). In particular every successful scale and every selected index is bounded by a fixed-height tower in \(x\).
+
+Notice the role of the double exponential: it provides more than \(x^{100}\) iterations. A merely exponential choice of \(R\) in a fixed polynomial of \(x\) would not suffice for this particular proof.
+
+---
+
+## 9. Completion of the square reduction
+
+The good-range theorem and Section 2 give a successful quadratic certificate at every good modulus of the successful range.
+
+The padding condition holds uniformly, since
+\[
+ \min I\asymp R,\qquad q+p+t\ll x^2\sqrt R=o(R).
+\]
+All sparse-return exponents are at most \(100R+O(\sqrt R)\).
+
+A fixed block length, for example 300, suffices to find three distinct good moduli in one block: if each block contained at most two, the total number would be at most \(Q/300+O(1)<Q/100\).
+
+Use the finite disjunction over their fixed relative shifts
+\[
+ 0\le i_1<i_2<i_3\le300
+\]
+and impose
+\[
+ \mathcal C_{22}(y+i_j,p+i_jx,t+i_jb),
+ \qquad j=1,2,3,                                     \tag{28}
+\]
+where \(\mathcal C_{22}\) is the sparse-return version audited above.
+
+Soundness follows since the degree-two polynomial
+\[
+ (p+Xx)^2-(y+X)(t+Xb)
+\]
+has three distinct roots. Its leading coefficient is \(x^2-b\).
+
+For completeness take the three good moduli \(y+i_j\) and choose, in the mathematical existence proof only,
+\[
+ p=xy,\qquad t=x^2y,\qquad b=x^2.
+\]
+Then (28) has the required three witnesses.
+
+### Caps and finite fibres
+
+One must increase the original note's cap. Its displayed double-exponential cap in \(x\) does not cover the \(R\) used here.
+
+For example put
+\[
+ T_1(x)=\lfloor\beta^x\rfloor,\qquad
+ T_{j+1}(x)=\lfloor\beta^{T_j(x)}\rfloor.
+\]
+For sufficiently large \(x\), \(T_3(x)>200R\). Use \(T_3(x)\) as a common cap for \(y\), the moduli and sparse-support offsets, increasing it by a fixed additional level if desired.
+
+These towers are implemented using the permitted weighted comparisons. The precision parameters \(200(q+p+t)\), \(22q\), \(25q\), and \(8(\ell+1)\) are all fixed integer-linear combinations of offsets. The expression \(1000x^2Q\) in (4) is **not** part of the formula.
+
+For fixed \(x\), the cap bounds \(y\) and every sparse exponent. The quadratic-certificate bounds control \(p,t\); soundness fixes \(b\). Each integer-distance witness lies in a bounded interval once the other offsets are fixed. Zero branches introduce no free integer witness. All remaining choices are finite. The stipulated compiler preserves finite fibres.
+
+The fixed modulus cutoff and finitely many small inputs are handled by numeral cases.
+
+This proves the theorem stated at the beginning, subject only to the two stipulated external project inputs.
+
+---
+
+## 10. What has and has not been established
+
+The decisive new estimate is
+\[
+ \boxed{\displaystyle
+ N(t,J)\ll
+ \left(
+ N(n(n(t)),J')+
+ \frac{N(n(n(t)),J')^2}{n(t)}
+ \right)^2
+ }
+\]
+under failure of both relevant modulus ranges.
+
+Its proof uses more than unique interpolation at a single length:
+
+1. Bad primitive projections give a common residue for each label.
+2. Two lengths for the same ordered pair give rational representatives by a two-equation elimination.
+3. Clearing denominators and using the ideal norm makes propagation exact over nearby positions.
+4. Expansion confines repeated-length pairs either to a bounded starting-cell family or to sparse small-to-large transitions.
+5. Averaging lengths and then averaging shifts gives the power saving without paying back the averaging parameters.
+
+The principal potential failure modes—noninvertible denominators, loss of a factor per modulus, unequal eigenvalues, exceptional transitions, the cost of the common shift, finite-horizon padding and the terminal iteration cost—are addressed explicitly above.
+
+I would prioritize independent checking of Lemmas 3–5 and the passage to (18). They are the genuinely new part of this report.
+
+Nothing in the proof establishes density, normality, superpolynomial central-word complexity on unrestricted horizons, or a new quantitative Subspace Theorem estimate. The unconditional consequence is instead a **finite-range primitive-discrepancy theorem**, strong enough for the required certificate. That distinction is important: the argument rules out the particular simultaneous low-information residue regime that obstructed the reduction, without having to solve the general digit-distribution problem.

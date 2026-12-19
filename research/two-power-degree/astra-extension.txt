@@ -1,0 +1,1894 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+See Period.md, Rigidity.md and Growth.md for the integrated proofs, corrections, scope limits and independent inputs. This is a working AI report prior to integration.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Referee report and proposed extension: primitive amplification with stable, unstable and neutral conjugates
+
+## 1. Verdict
+
+I find the corrected two-sided argument **valid in the absence of unit-modulus conjugates**. In particular, I do not find a surviving obstruction in the repeated-length lemma, the exceptional-site estimate, the two-level contraction, or the shifted starting interval.
+
+The correction using badness at the top modulus range is especially useful. It eliminates the need for a Diophantine approximation theorem at precisely the point where an elementary forward-separation argument would be unreliable.
+
+I obtain the following further results.
+
+1. The primitive-ideal budget needed for the argument extends to **arbitrary strictly dominant real algebraic integers**, including those with unit-modulus conjugates. An averaged estimate suffices, and has an elementary proof avoiding linear forms in logarithms.
+2. The amplification, truncated logarithm and analytic certificate extend to this same generality. Unit-modulus conjugates require a change in the error constants, but do not obstruct these parts of the proof.
+3. There is an unconditional extension to **all Salem numbers**. In fact, for Salem numbers there is a separate direct construction of the required primitive discrepancies. It does not need the two-level counting argument.
+4. More generally, I obtain a sufficient **neutral-direction correction criterion** for the remaining reciprocal case. It allows one to run the entire two-sided counting proof on the hyperbolic projection alone. The criterion is an existence assertion about sparse returns, not a new primitive in the compiler.
+
+I do **not** establish that last criterion for every reciprocal algebraic integer with more than one expanding conjugate and at least one unit-modulus conjugate. That is the remaining case in this report.
+
+The resulting proposed classification is as follows.
+
+| Spectral situation | Repeated-state square certificate |
+|---|---|
+| No conjugate of modulus one | Proved by the corrected two-sided argument |
+| Exactly one expanding conjugate, some conjugates of modulus one | Proved by the Salem construction below |
+| Several expanding conjugates and some conjugates of modulus one | Conditional on the neutral correction criterion below; unrestricted case remains open here |
+
+Throughout, the computational lower-bound consequence is subject to the stipulated singlefold degree transfer. I distinguish that external input from the arithmetic and finite-fibre constructions proved here.
+
+---
+
+# Part I. Common arithmetic and analytic machinery
+
+## 2. Precise setting and proposed theorem
+
+Let \(\beta>1\) be a real algebraic integer of degree \(d\ge2\), with all its other conjugates of absolute value strictly less than \(\beta\). Write
+\[
+ K=\mathbb Q(\beta),\qquad O=O_K,
+\]
+and let
+\[
+ \mathcal M=\prod_{\alpha}\max(1,|\alpha|)
+\]
+be its Mahler measure, the product being over all complex embeddings, with multiplicity.
+
+In particular,
+\[
+ 1<\mathcal M<\beta^d.                                    \tag{1}
+\]
+
+Use the companion matrix in the convention
+\[
+ A v=\beta v,\qquad
+ v=(1,\beta,\ldots,\beta^{d-1})^\top .
+\]
+
+The repeated trace state is
+\[
+ T_n=\operatorname{Tr}_{K/\mathbb Q}(\beta^n),
+ \qquad W_n=nT_n,
+\]
+with the fixed shift coordinates needed to implement its linear recurrence.
+
+Here is the theorem I believe the supplied argument, with the additions below, establishes.
+
+> **Proposed theorem.** Suppose that \(\beta\) is as above and satisfies at least one of:
+>
+> * no conjugate of \(\beta\) has modulus one;
+> * \(\beta\) is a Salem number.
+>
+> Then the offset language admitting additive constraints and comparisons of fixed rational linear combinations of
+> \[
+> \beta^s,\qquad s\beta^s
+> \]
+> has an existential finite-fibre square certificate. It can use
+> \[
+> \boxed{e=11d,\qquad m=e+2.}
+> \]
+> The certificate compiles into the repeated trace state with finite auxiliary fibres.
+>
+> The same conclusion holds for a \(\beta\) satisfying the neutral correction hypothesis in Section 13.
+>
+> Subject to the stipulated degree transfer, these give the corresponding repeated-state lower bounds.
+
+All constants, formats and tower heights in this statement may depend on the fixed algebraic integer. They do not depend on the square input \(x\).
+
+The distinction between a fixed but very large format and a variable-length sum is essential.
+
+---
+
+## 3. The algebraic lattice
+
+Choose a nonzero integral left eigenvector
+\[
+ \mu\in O^{1\times d},
+ \qquad \mu A=\beta\mu.
+\]
+Define
+\[
+ \Lambda=\mu(\mathbb Z^d)\subset O.
+\]
+
+The map \(\mu:\mathbb Q^d\to K\) is injective: its kernel is a rational \(A\)-invariant subspace, and irreducibility of the characteristic polynomial excludes a nonzero proper such subspace.
+
+Consequently \(\Lambda\) is a full lattice in \(K\). It need not be the maximal order, nor does it need to be an \(O\)-ideal.
+
+Let
+\[
+ \mathcal L z=(\sigma(\mu)z)_\sigma ,
+ \qquad B=\operatorname{diag}(\sigma(\beta))_\sigma .
+\]
+Use conjugate-symmetric complex coordinates, or equivalently their realification. Then \(\mathcal L\) is a real-linear isomorphism onto the Minkowski space and
+\[
+ \mathcal L A=B\mathcal L.                                \tag{2}
+\]
+
+A useful fact is
+\[
+ (\mathcal L v)_\sigma=0
+ \quad\text{if }\sigma(\beta)\ne\beta.                   \tag{3}
+\]
+Indeed,
+\[
+ \sigma(\beta)(\mathcal L v)_\sigma
+ =(\mathcal L Av)_\sigma
+ =\beta(\mathcal L v)_\sigma.
+\]
+The remaining coordinate is nonzero by invertibility.
+
+Define
+\[
+ m_k=\operatorname{round}(\beta^k v),\quad
+ f_k=\beta^k v-m_k,\quad
+ a_k=\mu(m_k),\quad
+ g_k=\mathcal L f_k.
+\]
+Fix \(F\ge1\) bounding every individual embedding coordinate of every \(g_k\).
+
+For \(s\ge0\) put
+\[
+ c_k(s)=a_{k+s}-\beta^s a_k\in O.
+\]
+Then
+\[
+ \boxed{\iota(c_k(s))=B^s g_k-g_{k+s},}                 \tag{4}
+\]
+where \(\iota\) denotes the Minkowski embedding.
+
+Writing
+\[
+ U_\alpha=\max(1,|\alpha|),
+\]
+we have
+\[
+ |c_k(s)|_\alpha\le 2F U_\alpha^s.                       \tag{5}
+\]
+
+This is the correct general replacement for the expanding-quadratic displacement estimate. In particular one must **not** use \(O(|\alpha|^s)\) at contracting embeddings.
+
+Two other consequences that will be used repeatedly are
+\[
+ |a_k|_\beta\ll\beta^k,\qquad
+ |a_k|_\alpha\ll1\quad(\alpha\ne\beta).                  \tag{6}
+\]
+
+These bounds also hold at neutral embeddings.
+
+---
+
+## 4. The primitive-ideal budget, including neutral embeddings
+
+For each \(q\ge1\), define
+\[
+ \mathfrak P_q
+ =
+ \prod_{\operatorname{ord}_{\mathfrak p}(\beta)=q}
+ \mathfrak p^{v_{\mathfrak p}(\beta^q-1)}.
+\]
+Only primes not dividing \(\beta\) participate.
+
+The ideals \(\mathfrak P_q\) are pairwise coprime.
+
+### Lemma 1 — primitive budget
+
+For every fixed \(\beta\) under consideration, and all sufficiently large \(Q\), if
+\[
+ \mathcal Q\subset (Q/2,Q]\cap\mathbb Z
+\]
+omits at most \(Q/100\) integers of that half interval, then
+\[
+ \boxed{
+ \log N\prod_{q\in\mathcal Q}\mathfrak P_q
+ \ge \frac16 Q^2\log\mathcal M.
+ }                                                        \tag{7}
+\]
+
+This includes the case of neutral embeddings.
+
+### Proof
+
+First consider the loss from nonprimitive factors in \(\Phi_q(\beta)\).
+
+For a prime ideal \(\mathfrak p\) of residue characteristic \(p\), with residue order \(r\), the valuation sequence on powers of \(\beta\) is supported on multiples of \(r\). At indices \(rp^j u\), with \(p\nmid u\), the valuation equals its value at \(rp^j\).
+
+Cyclotomic inversion shows that the only possible contributions are at
+\[
+ r,\ rp,\ rp^2,\ldots,
+\]
+and they are the successive valuation increments.
+
+For unramified odd \(p\) the increments after the initial valuation are one. More generally, if
+\[
+ e_{\mathfrak p}=v_{\mathfrak p}(p),
+\]
+then once the valuation of \(X-1\) exceeds \(e_{\mathfrak p}/(p-1)\), the binomial expansion gives
+\[
+ v_{\mathfrak p}(X^p-1)
+ =
+ v_{\mathfrak p}(X-1)+e_{\mathfrak p}.
+\]
+At the finitely many exceptional primes the initial increments are bounded constants, and the valuation eventually crosses this threshold. For example, growth before the threshold follows from the binomial expansion or from the fact that raising a principal unit to the \(p\)-th power moves it strictly deeper in the principal-unit filtration.
+
+Thus
+\[
+ 0\le
+ \log|N_{K/\mathbb Q}\Phi_q(\beta)|
+ -\log N\mathfrak P_q
+ \ll_\beta 1+\log q.                                    \tag{8}
+\]
+
+For hyperbolic \(\beta\), the usual cyclotomic norm estimate gives
+\[
+ \log|N_{K/\mathbb Q}\Phi_q(\beta)|
+ =
+ \varphi_{\rm E}(q)\log\mathcal M+O_\beta(1).            \tag{9}
+\]
+Indeed the embedding errors in \(\log|\alpha^j-1|\) are absolutely summable over \(j\).
+
+For the neutral case, a uniform \(O(1)\) estimate in (9) is not available from that argument. But we only need an averaged estimate.
+
+Let \(|\alpha|=1\) be a conjugate. It is not a root of unity. Define
+\[
+ b_j=\left|\log|1-\alpha^j|\right|.
+\]
+The integral norm of \(\beta^j-1\) is a nonzero integer, so, using the crude upper bounds at the other embeddings,
+\[
+ b_j\ll_\beta j.                                        \tag{10}
+\]
+
+Moreover,
+\[
+ \sum_{j\le Q}\frac{b_j}{j}=o(Q).                       \tag{11}
+\]
+To see this, fix a small \(\delta>0\). Outside the set
+\[
+ |1-\alpha^j|<\delta
+\]
+we have \(b_j\ll_\delta1\), contributing \(O_\delta(\log Q)\) to (11). On the exceptional set, (10) bounds each summand by a constant. Irrational rotation equidistribution makes the upper density of that set \(O(\delta)\). Letting \(\delta\to0\) proves (11).
+
+By divisor inversion,
+\[
+ \begin{aligned}
+ \sum_{q\le Q}\left|\log|\Phi_q(\alpha)|\right|
+ &\le \sum_{q\le Q}\sum_{j\mid q}b_j\\
+ &\le Q\sum_{j\le Q}\frac{b_j}{j}
+ =o(Q^2).
+ \end{aligned}                                         \tag{12}
+\]
+
+There are only finitely many neutral embeddings. Consequently (8)–(12) yield
+\[
+ \boxed{
+ \sum_{q\le Q}
+ \left|\log N\mathfrak P_q
+       -\varphi_{\rm E}(q)\log\mathcal M\right|
+ =o(Q^2).
+ }                                                       \tag{13}
+\]
+
+Finally,
+\[
+ \sum_{Q/2<q\le Q}\varphi_{\rm E}(q)
+ =
+ \frac{9}{4\pi^2}Q^2+O(Q\log Q).
+\]
+Deleting \(Q/100\) summands loses at most \(Q^2/100\) from this totient sum. Since
+\[
+ \frac{9}{4\pi^2}-\frac1{100}>\frac16,
+\]
+(7) follows. \(\square\)
+
+### Referee observation
+
+This resolves one apparent neutral-root difficulty completely. Neither a strong pointwise cyclotomic estimate nor Baker's theorem is necessary for the primitive budget.
+
+It also proves that
+\[
+ \#\{q\in(Q/2,Q]:\mathfrak P_q\ne O\}
+ \gg_\beta Q.                                          \tag{14}
+\]
+Indeed each individual \(\log N\mathfrak P_q\) is \(O_\beta(Q)\), by comparison with \(\beta^q-1\).
+
+We will use a slightly stronger consequence below: all but \(o(Q)\) moduli in the half interval have nontrivial primitive ideal. This follows from (13) and the elementary fact that, outside a set of arbitrarily small density, \(\varphi_{\rm E}(q)/q\) is bounded below by a positive constant. One can avoid that additional fact entirely: (7) itself already implies that more than \(Q/100\) moduli have nontrivial primitive ideal.
+
+---
+
+## 5. Amplification and lattice separation
+
+Put
+\[
+ e=11d,\qquad m=e+2,
+ \qquad D=A^q-I_d.
+\]
+
+No conjugate of \(\beta\) is a root of unity, so \(D\) is nonsingular.
+
+Suppose that \(M_0\in\mathbb Z^d\) is a return vector with
+\[
+ \mu(M_0)\notin\mathfrak P_q.
+\]
+This formulation permits either an ordinary pair difference or a more general sparse return.
+
+For
+\[
+ \mathbf i\in\{0,\ldots,q-1\}^e
+\]
+define
+\[
+ F_{\mathbf i}(A)=\sum_{j=0}^{e-1}D^j A^{i_j}.
+\]
+
+### Lemma 2 — amplification
+
+The \(q^e\) vectors \(F_{\mathbf i}(A)M_0\) are distinct modulo \(D^e\mathbb Z^d\).
+
+### Proof
+
+Choose a witnessing prime ideal \(\mathfrak p\) of exact residue order \(q\), and put
+\[
+ a=v_{\mathfrak p}(\beta^q-1),\qquad
+ b=v_{\mathfrak p}(\mu(M_0))<a.
+\]
+
+At the first differing tuple position \(j\),
+\[
+ \beta^{i_j}-\beta^{i'_j}
+\]
+is a unit at \(\mathfrak p\). The difference of the amplified elements therefore has valuation exactly
+\[
+ ja+b<ea.
+\]
+But
+\[
+ \mu(D^e\mathbb Z^d)
+ =(\beta^q-1)^e\Lambda
+ \subseteq(\beta^q-1)^eO.
+\]
+This excludes equality modulo \(D^e\mathbb Z^d\). \(\square\)
+
+Notice that the last inclusion goes in the needed direction. No equality between \(\Lambda\) and \(O\) is being assumed.
+
+Packing the \(q^e\) corresponding points in the \(d\)-torus gives two with difference \(z\) satisfying
+\[
+ \boxed{0<\|z\|_{\mathbb T^d}\ll_\beta q^{-11}.}         \tag{15}
+\]
+
+If the original return was
+\[
+ \|H_0v-M_0\|_\infty<\varepsilon,
+\]
+the difference polynomial \(G=F_{\mathbf i}-F_{\mathbf i'}\) gives
+\[
+ H=G(\beta)H_0,\qquad M=G(A)M_0
+\]
+with
+\[
+ Hv-M=G(A)(H_0v-M_0),
+\]
+and hence
+\[
+ \|Hv-M\|_\infty\ll_{\beta,e}\beta^{eq}\varepsilon.      \tag{16}
+\]
+
+Reverse signs to obtain \(H>0\). It cannot vanish when the error in (16) is sufficiently small, since \(M=0\) would contradict (15).
+
+All these operations preserve the fixed sparse format.
+
+### Lemma 3 — kernel separation
+
+For every fixed \(u\ge1\), distinct elements in \(\ker D^u\) on the torus have distance at least
+\[
+ \boxed{c_{\beta,u}\mathcal M^{-uq/d}.}                 \tag{17}
+\]
+
+### Proof
+
+Take a nonzero kernel element and a nearest real representative \(z\). Then \(D^uz\) is a nonzero integer vector.
+
+Its image under \(\mu\) is a nonzero algebraic integer. Thus
+\[
+ \begin{aligned}
+ 1
+ &\le |N_{K/\mathbb Q}\mu(D^uz)|\\
+ &=\prod_\alpha
+   |\alpha^q-1|^u\,|(\mathcal Lz)_\alpha|\\
+ &\ll_{\beta,u}\mathcal M^{uq}\|z\|_\infty^d.
+ \end{aligned}
+\]
+This is (17). \(\square\)
+
+In particular (1) supplies the strict separation margins
+\[
+ \mathcal M^{-eq/d}\gg\beta^{-eq},\qquad
+ \mathcal M^{-mq/d}\gg\beta^{-(m+1)q}.                  \tag{18}
+\]
+
+Here and below \(\gg\) in such a display records an exponential margin.
+
+---
+
+## 6. The truncated logarithm belongs in the endomorphism ring
+
+This part of the generalization is correct.
+
+Let
+\[
+ \mathscr R=\mathbb Z[A],
+ \quad D=A^q-I,\quad P=A^p-I,\quad U=A^t-I.
+\]
+Define
+\[
+ C_0=\operatorname{lcm}(1,\ldots,m-1),
+ \qquad
+ L(X)=C_0\sum_{\nu=1}^{m-1}
+          \frac{(-1)^{\nu+1}}{\nu}X^\nu.
+\]
+
+For \(M\in\mathbb Z^d\) impose
+\[
+ D^iP^jU^kM\in D^m\mathbb Z^d
+ \qquad(i+j+k=m),                                      \tag{19}
+\]
+and
+\[
+ (L(P)^2-L(D)L(U))M\in D^m\mathbb Z^d.                  \tag{20}
+\]
+
+Define the annihilator ideal
+\[
+ \mathscr A_M=
+ \{X\in\mathscr R:XM\in D^m\mathbb Z^d\}.
+\]
+This really is an ideal since the matrices commute and integer matrices in \(\mathscr R\) preserve \(D^m\mathbb Z^d\).
+
+In the quotient by this ideal, the ideal generated by \(D,P,U\) has \(m\)-th power zero.
+
+The cleared logarithm identity
+\[
+ L((1+X)^a-1)\equiv aL(X)\pmod{X^m}
+\]
+holds in \(\mathbb Z[X]\). Applying it to the two descriptions of \(A^{pq}-I\), and similarly \(A^{tq}-I\), gives
+\[
+ qL(P)=pL(D),\qquad qL(U)=tL(D).
+\]
+Equation (20), multiplied by \(q^2\), implies
+\[
+ (p^2-qt)L(D)^2=0
+\]
+in the quotient.
+
+Write
+\[
+ L(D)=D(C_0+DV(D)).
+\]
+Return to the lattice and cancel \(D^2\). This is legitimate because \(D\) is nonsingular and
+\[
+ D^2X\in D^m\mathbb Z^d
+ \Longrightarrow X\in D^{m-2}\mathbb Z^d.
+\]
+Multiplying by the square of the truncated geometric inverse gives
+\[
+ \boxed{
+ C_0^{2e}(p^2-qt)M\in D^e\mathbb Z^d.
+ }                                                       \tag{21}
+\]
+
+No variable has been divided out in a quotient ring.
+
+Conversely, if
+\[
+ p=xq,\qquad t=x^2q,
+\]
+then \(P=(I+D)^x-I\) and \(U=(I+D)^{x^2}-I\); (19)–(20) follow from the polynomial identities for every \(M\).
+
+Finally, if
+\[
+ 0<\|D^{-e}M\|_{\mathbb T^d}<2q^{-8},
+\]
+the additive order of this point exceeds \(q^8/2\). With
+\[
+ \beta^\ell\le q<\beta^{\ell+1},\qquad
+ 1\le p,t<\beta^{2(\ell+1)},
+\]
+the scalar in (21) has absolute value \(O_{\beta,e}(q^4)\). For sufficiently large \(q\), (21) consequently forces
+\[
+ \boxed{p^2=qt.}                                         \tag{22}
+\]
+
+I see no algebraic defect here.
+
+---
+
+## 7. Analytic certificate: changes needed for neutral roots
+
+For the hyperbolic case, the proposed boundedness of the inverse is correct:
+\[
+ \sup_{q\gg1}\|(A^q-I)^{-1}\|<\infty.
+\]
+
+At a neutral root that bound need not hold. It must not be carried over unchanged.
+
+Fortunately, an elementary exponential bound suffices. For every conjugate \(\alpha\),
+\[
+ |\alpha^q-1|^{-1}
+ \le \prod_{\alpha'\ne\alpha}|(\alpha')^q-1|
+ \ll_\beta\beta^{(d-1)q}.
+\]
+Thus for fixed \(u\)
+\[
+ \|D^{-u}\|\ll_{\beta,u}\beta^{u(d-1)q}.               \tag{23}
+\]
+
+All the zero-test matrices \(N(A)\) in (19)–(20) satisfy
+\[
+ \|N(A)\|\ll_\beta\beta^{2mS},
+ \qquad S=q+p+t.
+\]
+It is enough to choose an integer \(B_0\) such that
+\[
+ B_0>m(d-1)+2m+e+10.
+\]
+Increase it further if necessary for the padding requirements.
+
+Require the ordinary return
+\[
+ \|Hv\|_{\mathbb T^d}<\beta^{-B_0S}.                     \tag{24}
+\]
+
+Then the errors in using
+\[
+ \frac{HN(\beta)v}{(\beta^q-1)^m},
+ \qquad
+ \frac{Hv}{(\beta^q-1)^e}
+\]
+instead of the expressions involving the rounded vector \(M\) are
+\[
+ o(\beta^{-(e+5)q}).
+\]
+
+Use the flattened denominators in the supplied note with fixed
+\[
+ N_0>2(e+5).
+\]
+The derivative correction is an integer \(aq\) plus
+\[
+ O_{\beta,e}(q\beta^{-N_0q}).
+\]
+Use zero-test tolerance \(\beta^{-(e+3)q}\) and the annulus
+\[
+ \beta^{-eq}
+ <
+ \text{maximum corrected coordinate distance}
+ <
+ \beta^{-8(\ell+1)}.                                   \tag{25}
+\]
+
+By (17)–(18), these tests are sound. By (15), (17) and the strict margins, they are complete for the amplified return.
+
+### Two implementation details worth retaining
+
+* Use the **same integer witness** in both bounds of a coordinate's annulus. The lower test on the maximum is a finite disjunction over coordinates.
+* An exact zero numerator must have a separate branch. In particular, do not demand a large positive integer witness for a numerator which vanishes identically.
+
+All nonzero witnesses can be padded: a nonzero fixed-format sparse sum with least exponent \(L_0\) has magnitude at least \(c\beta^{L_0}\), with \(c>0\) depending on the format. The compact leading-cluster argument in the supplied note proves this for every fixed \(\beta>1\), not just for a quadratic.
+
+A nonzero \(N(\beta)\) has magnitude at least \(\exp(-O_\beta(S))\) by the algebraic norm. Taking support sufficiently high relative to \(S\) therefore supplies the required large witnesses.
+
+Fix henceforth
+\[
+ B_1>3B_0+e+10.                                        \tag{26}
+\]
+A return of precision \(\beta^{-B_1x^2Q}\) with \(q\in(Q/2,Q]\) is sufficient for the amplification and then the certificate at \((q,xq,x^2q)\).
+
+The analytical portion is therefore not the remaining neutral-root obstruction.
+
+---
+
+# Part II. Audit of the two-sided combinatorial proof
+
+## 8. Labels, norm budgets and exact displacements
+
+For now assume that there are no neutral embeddings.
+
+It is technically convenient to use grids directly in the realification of the \(g\)-coordinates. Their occupied counts are equivalent, up to fixed covering constants, to those in the \(f\)-coordinates. Use regular grids of side comparable to \(\beta^{-r}\), recording all real coordinates, including real and imaginary parts of complex embeddings.
+
+Write
+\[
+ N(r,J)
+\]
+for the occupied-cell count on a finite index interval \(J\).
+
+Choose a sufficiently large integer \(C\) that, with \(L=Cr\),
+\[
+ \max\left\{
+       \max_{|\alpha|>1}|\alpha|^{-L},
+       \max_{|\alpha|<1}|\alpha|^L
+      \right\}
+ \ll \beta^{-2r}.                                      \tag{27}
+\]
+An empty maximum is omitted.
+
+Set
+\[
+ Q(r)=\lceil K_0\sqrt r\rceil,\qquad
+ n(r)=\lceil B_2x^2 Q(r)\rceil+1,                       \tag{28}
+\]
+where \(B_2>B_1\) is fixed.
+
+For a common finite interval \(I\), call \(q\in(Q/2,Q]\) good if there are \(k,l\in I\) with
+\[
+ \|f_k-f_l\|_\infty<\beta^{-B_1x^2Q},
+ \qquad
+ a_k-a_l\notin\mathfrak P_q.                            \tag{29}
+\]
+Call the range bad if fewer than \(Q/100\) moduli are good.
+
+At a bad range put
+\[
+ \mathfrak J=\prod_{q\ {\rm bad}}\mathfrak P_q.
+\]
+By Lemma 1,
+\[
+ \log N\mathfrak J\ge \frac16Q^2\log\mathcal M.          \tag{30}
+\]
+
+Every occupied \(n(r)\)-cell \(a\) determines a single residue
+\[
+ u_a\in O/\mathfrak J,\qquad a_i\equiv u_a\pmod{\mathfrak J}
+ \quad\text{when }i\text{ has label }a.                \tag{31}
+\]
+The extra slack in \(B_2\) absorbs the equivalence of coordinate norms.
+
+If the ordered pair \((a,b)\) occurs at distance \(s\), its displacement satisfies
+\[
+ c_i(s)\equiv u_b-\beta^s u_a\pmod{\mathfrak J}.         \tag{32}
+\]
+Two such displacements have difference of norm
+\[
+ \ll_\beta \mathcal M^s
+\]
+by (5). Hence the displacement is uniquely determined for \(s\le2000L\), on making \(K_0\) sufficiently large.
+
+We will make \(K_0\) large enough to accommodate all later norm comparisons, including the starting interval. There is no dependence in the opposite direction from \(K_0\) to \(C\).
+
+### Central interpolation
+
+Suppose that the same pair occurs at the same distance \(s\). For two occurrences, denoting coordinate differences by \(\Delta g\), exact equality of displacements implies
+\[
+ \Delta g_{\rm end}=B^s\Delta g_{\rm start}.
+\]
+At distance \(j\) from the start the difference, modulo the integer-coordinate evolution, is controlled in the stable directions by
+\[
+ O\left(\max_{|\alpha|<1}|\alpha|^j\right)
+\]
+and in the unstable directions by
+\[
+ O\left(\max_{|\alpha|>1}|\alpha|^{-(s-j)}\right).
+\]
+
+There is a minor point here that merits an explicit proof. The equality of the displacement for the **whole** interval does not immediately assert equality of the two rounded displacements on its two subintervals.
+
+Let \(z\) be the difference of the two starting fractional vectors. Then \(A^jz\) represents the difference of the two fractional vectors at time \(j\), modulo \(\mathbb Z^d\). In the real embedding coordinates,
+\[
+ \mathcal L(A^jz)=B^j\mathcal L z.
+\]
+The whole-interval equality supplies the unstable bound on this actual real vector, and the starting bound supplies the stable bound. Projecting modulo the lattice thus gives a small torus distance at time \(j\). Passing to centered representatives costs only a bounded number of grid cells.
+
+In particular, if \(j,s-j\ge L\), the two endpoint labels and the length determine only
+\[
+ O_\beta(1)
+\]
+possible central \(r\)-cells.
+
+This justifies the proposed interpolation in the mixed stable/unstable situation.
+
+---
+
+## 9. Rational presentations for repeated-length pairs
+
+Call an ordered pair of \(n(r)\)-cell labels repeated if it occurs at two distinct distances \(s,t\in[2L,4L]\) in the common interval \(I\).
+
+Choose \(s<t\), and write \(c_s,c_t\) for the corresponding exact displacements.
+
+The two residue equations give the following presentations:
+\[
+ \rho_a=\frac{c_t-c_s}{\beta^s-\beta^t},
+ \qquad
+ \rho_b=\beta^s\rho_a+c_s.                              \tag{33}
+\]
+The denominator is nonzero.
+
+These presentations have numerators and denominators in \(O\), satisfy
+\[
+ P_a\equiv E_a u_a\pmod{\mathfrak J},
+\]
+and similarly for \(b\), and obey the embedding bounds
+\[
+ |E_a|_\alpha,|E_b|_\alpha\ll U_\alpha^{4L},
+ \qquad
+ |P_a|_\alpha,|P_b|_\alpha\ll U_\alpha^{8L}.             \tag{34}
+\]
+
+The final exponent can be reduced, but these bounds suffice.
+
+### Lemma 4 — one-sided boundedness of the presentations
+
+There is a constant \(C_\rho\), independent of \(L\), such that the starting presentation satisfies
+\[
+ |(\rho_a)_\alpha|\le C_\rho\qquad(|\alpha|>1),          \tag{35}
+\]
+and the ending presentation satisfies
+\[
+ |(\rho_b)_\alpha|\le C_\rho\qquad(|\alpha|<1).          \tag{36}
+\]
+
+### Proof
+
+For \(|\alpha|>1\),
+\[
+ |\alpha^s-\alpha^t|
+ \ge |\alpha|^t(1-|\alpha|^{-1}).
+\]
+The numerator of \(\rho_a\) is \(O(|\alpha|^t)\) by (5). This proves (35).
+
+For a stable conjugate, rewrite the ending presentation as
+\[
+ \rho_b=\frac{\beta^s c_t-\beta^t c_s}{\beta^s-\beta^t}.
+\]
+At that embedding its numerator is \(O(|\alpha|^s)\), whereas its denominator is at least
+\[
+ |\alpha|^s(1-|\alpha|).
+\]
+This proves (36). \(\square\)
+
+This proof works for negative and nonreal conjugates without any modification. It uses absolute values, not an ordering of the eigenvalues.
+
+### Lemma 5 — exact propagation and independence
+
+Allow presentations formed either by (33) or by propagating such a presentation forward through a displacement of length at most \(128L\).
+
+Each such presentation satisfies the congruence for its own label and, with a deliberately loose bound,
+\[
+ |P|_\alpha\ll U_\alpha^{140L},
+ \qquad |E|_\alpha\ll U_\alpha^{4L}.                   \tag{37}
+\]
+
+All allowed presentations for the same label give exactly the same element of \(K\).
+
+Moreover, if labels with allowed presentations occur at \(i,i+h\), \(0\le h\le128L\), then
+\[
+ \boxed{\rho_{i+h}=\beta^h\rho_i+c_i(h).}               \tag{38}
+\]
+
+### Proof
+
+Forward propagation replaces \((P,E)\) by
+\[
+ (\beta^hP+c_i(h)E,E).
+\]
+Its congruence and (37) follow immediately from (5), (32) and (34).
+
+For the exact assertion, clear denominators:
+\[
+ Z=P_{i+h}E_i-\beta^hP_iE_{i+h}-c_i(h)E_iE_{i+h}.
+\]
+Every term belongs to \(O\) and the congruences imply \(Z\in\mathfrak J\).
+
+The estimates give, for instance,
+\[
+ |Z|_\alpha\ll U_\alpha^{300L},
+ \qquad
+ |N_{K/\mathbb Q}Z|\ll\mathcal M^{300L}.
+\]
+The norm budget excludes nonzero \(Z\). The case \(h=0\) proves independence. \(\square\)
+
+The proof does not invert the denominator of (33) modulo the primitive ideal. That would have been an error.
+
+Writing \(R_a=\iota(\rho_a)\), (4) and (38) imply the exact real identity
+\[
+ \boxed{R_{i+h}+g_{i+h}=B^h(R_i+g_i).}                  \tag{39}
+\]
+
+This is stronger than an approximate recurrence and is the arithmetic engine of the proof.
+
+---
+
+## 10. Rich, poor and exceptional positions
+
+Work at scale \(r\) with \(L=Cr\).
+
+A position \(i\) is rich if for at least one integer \(h\in[L,2L]\) its symmetric endpoints \(i-h,i+h\) form a repeated-length pair. Otherwise call it poor, restricting attention to positions with all the required endpoints in \(I\).
+
+A rich position is regular if there is a rich position \(j\) earlier and a rich position \(k\) later satisfying
+\[
+ 4L\le i-j\le128L,\qquad
+ 4L\le k-i\le128L.                                     \tag{40}
+\]
+A nonregular rich position is exceptional.
+
+### Lemma 6 — regular rich positions
+
+For each fixed \(n(r)\)-cell label, the regular rich positions bearing that label occupy only \(O_\beta(1)\) different \(r\)-cells.
+
+### Proof
+
+Let \(j,k\) witness regularity of \(i\).
+
+Take an endpoint \(j+h_j\) of a repeated pair witnessing richness of \(j\), and an endpoint \(k-h_k\) of one witnessing richness of \(k\).
+
+The first is the ending endpoint of its pair and has a presentation bounded at stable conjugates. The second is the starting endpoint of its pair and has a presentation bounded at unstable conjugates.
+
+Put
+\[
+ a=j+h_j,\qquad b=k-h_k.
+\]
+By (40),
+\[
+ 2L\le i-a\le127L,\qquad
+ 2L\le b-i\le127L.                                    \tag{41}
+\]
+
+Propagate the first presentation forward to \(i\), thereby defining a presentation for the label at \(i\). Lemma 5 makes the resulting \(\rho_i\) independent of every choice, including the occurrence of that label.
+
+Propagate exactly from \(i\) to \(b\), again by Lemma 5.
+
+At every stable conjugate, (39) and the first endpoint bound give
+\[
+ |(R_i+g_i)_\alpha|
+ \le (C_\rho+F)|\alpha|^{i-a}.
+\]
+At every unstable conjugate the later endpoint gives
+\[
+ |(R_i+g_i)_\alpha|
+ \le (C_\rho+F)|\alpha|^{-(b-i)}.
+\]
+Thus
+\[
+ \|R_i+g_i\|\ll\beta^{-2r}.                             \tag{42}
+\]
+
+For a fixed label \(R_i\) is fixed. The claim follows. \(\square\)
+
+This part of the new two-sided argument is sound. In particular, using the **earlier end and the later start**, rather than the other two endpoints, is necessary.
+
+### Lemma 7 — local exceptional-site estimate
+
+Every interval of \(128L\) consecutive eligible positions contains at most \(8L+O(1)\) exceptional positions.
+
+### Proof
+
+Within the interval, take its earliest and latest rich positions, when they exist.
+
+A rich position at distance at least \(4L\) from each of them has both witnesses required in (40). All remaining rich positions lie within \(4L\) of one of the two extremes. \(\square\)
+
+The exact statement is a local block estimate. It should not be stated as a density bound for every short subinterval: a subinterval of length \(L\) might consist entirely of exceptional positions.
+
+### Lemma 8 — good-site count
+
+Let \(J\) be an interval of eligible positions, and let \(J^+\) be an enlargement containing all endpoints used in the argument. Write
+\[
+ V=N(n(r),J^+).
+\]
+Then the distinct \(r\)-cells represented at regular rich or poor positions in \(J\) number at most
+\[
+ \boxed{C_1\left(V+\frac{V^2}{r}\right).}               \tag{43}
+\]
+
+### Proof
+
+The regular rich contribution is \(O(V)\) by Lemma 6.
+
+Choose one poor representative for each remaining distinct \(r\)-cell. At each representative use all \(L+1\) symmetric endpoint pairs. By definition none is repeated in length.
+
+A particular ordered label pair among these incidences determines its unique length. It then determines the displacement, and hence only \(O(1)\) central \(r\)-cells by central interpolation.
+
+There are at most \(V^2\) ordered label pairs. Dividing the total incidence count by \(L+1\) gives \(O(V^2/L)\), proving (43). \(\square\)
+
+There is no missing multiplicity factor in this proof. Choosing one representative per distinct cell is what permits division by \(L\).
+
+---
+
+## 11. Two levels and the initial interval
+
+Use the notation
+\[
+ t=n(T),\qquad u=n(t).
+\]
+Assume both corresponding ranges are bad.
+
+Take one representative \(k\) from every occupied \(T\)-cell in an interval \(J\). Consider all
+\[
+ k-h,\quad k+h,\qquad CT\le h\le2CT.
+\]
+Exceptional status here is evaluated at the smaller scale \(t\).
+
+By Lemma 7, among a consecutive interval of \(CT+O(1)\) possible \(h\)'s, the number giving an exceptional left endpoint is at most
+\[
+ \frac{CT}{16}+O(Ct),
+\]
+and the same is true of the right endpoint.
+
+Since \(t=o(T)\) uniformly at the scales used below, more than half the \(h\)'s have both endpoints nonexceptional.
+
+Averaging over \(h\) yields a **single common length** working for at least half the chosen representatives.
+
+For that length, the two endpoint \(t\)-cell labels determine the exact displacement by the upper-scale budget. Central interpolation confines the central \(T\)-cell to bounded ambiguity.
+
+Lemma 8 counts each endpoint's possible \(t\)-cells. Therefore
+\[
+ \boxed{
+ N(T,J)\le C_2\left(
+ N(u,J')+\frac{N(u,J')^2}{t}
+ \right)^2,
+ }                                                       \tag{44}
+\]
+where \(J'\) enlarges \(J\) by \(O_\beta(T)\) on each side.
+
+This is the claimed two-level contraction.
+
+### Padding
+
+Choose a fixed \(K'\) sufficiently large in terms of \(C\) and the enlargement constants in (44). Put
+\[
+ R=\left\lceil\exp(\exp(x^{110}))\right\rceil,
+\]
+\[
+ J_0=[K'R,(K'+1)R]\cap\mathbb Z,
+ \qquad
+ I=[R,(2K'+10)R]\cap\mathbb Z.                          \tag{45}
+\]
+
+Choose \(K_0\) in (28) only after \(K'\). In addition to the displacement budgets require
+\[
+ \frac{K_0^2}{6}\log\mathcal M
+ >
+ (K'+2)\log\beta.                                      \tag{46}
+\]
+
+All enlargements fit inside \(I\), because the first costs \(O_\beta(R)\) at either end and all subsequent ones cost \(o(R)\) in total.
+
+### Lemma 9 — corrected initial lower bound
+
+If the top range \(Q(R)\) is bad, then
+\[
+ N(R,J_0)\ge R.
+\]
+
+### Proof
+
+For large \(x\), an \(R\)-cell is much smaller than the top goodness tolerance, since
+\[
+ B_1x^2Q(R)=O_\beta(x^2\sqrt R)=o(R).
+\]
+Thus two indices \(k\ne l\) in the same \(R\)-cell would have
+\[
+ a_k-a_l\in\mathfrak J.
+\]
+
+This element is nonzero: the first coordinate of \(m_k-m_l\) is nonzero at these large indices, and \(\mu\) is injective.
+
+Using (6),
+\[
+ |N_{K/\mathbb Q}(a_k-a_l)|
+ \ll_\beta\beta^{(K'+1)R}.
+\]
+But (30) and (46) give
+\[
+ \log N\mathfrak J
+ \ge \frac16K_0^2R\log\mathcal M
+ >(K'+2)R\log\beta.
+\]
+This is impossible. \(\square\)
+
+**This correction is valid and preferable to the earlier proposed alternatives.** It works even if the fractional orbit itself is contracting toward zero along a Pisot tail. No lower bound on forward separation is needed.
+
+In fact, with a harmless choice of mesh, top badness already makes the top \(n(R)\)-labels injective on this initial interval.
+
+### On the discarded forward-growth proposal
+
+I would not include the suggested forward-separation assertion as a general lemma. A small difference of fractional representatives can have its dominant component controlled by integer recentering, and Pisot orbits give the basic warning against a naive growth argument on a shifted tail. Even where a refined version might work, it adds an unnecessary separate Diophantine problem.
+
+The new proof avoids it completely.
+
+---
+
+## 12. Iteration and conclusion in the hyperbolic case
+
+Set
+\[
+ T_0=R,\qquad t_i=n(T_i),\qquad T_{i+1}=n(t_i)
+\]
+while \(T_i\ge x^{100}\), stopping at \(T_j<x^{100}\).
+
+For sufficiently large \(x\), the fixed constants in \(n\) are absorbed by
+\[
+ \sqrt T\le n(T)\le x^3\sqrt T.
+\]
+Hence throughout the iteration,
+\[
+ T_i^{1/4}\le T_{i+1}
+ \le x^{9/2}T_i^{1/4}
+ \le T_i^{0.30}.                                       \tag{47}
+\]
+All modulus ranges used have their moduli larger than \(x^{10}\).
+
+Assume every used range is bad. Let \(J_i\) be the successive interval enlargements and write
+\[
+ w_i=\log N(T_i,J_i).
+\]
+Equation (44) gives
+\[
+ w_i\le
+ \max\{2w_{i+1},\,4w_{i+1}-\log T_i\}+C_3.             \tag{48}
+\]
+Lemma 9 gives
+\[
+ w_0\ge\log R-O(1).
+\]
+
+Put
+\[
+ \lambda_i=\log T_i-8\log x,\qquad y_i=w_i/\lambda_i.
+\]
+All \(\lambda_i\) are positive since \(T_j\ge x^{25}\). Moreover
+\[
+ \lambda_{i+1}\le\lambda_i/4.
+\]
+Consequently
+\[
+ y_i\le
+ \max\{y_{i+1}/2,\ y_{i+1}-1\}
+ +\frac{C_3}{\lambda_i}.                               \tag{49}
+\]
+
+For large \(x\) the error is at most \(1/10\), uniformly. Starting from \(y_0\ge9/10\), (49) forces
+\[
+ y_{i+1}\ge y_i+\frac12.
+\]
+Thus
+\[
+ y_j\ge\frac9{10}+\frac j2.                             \tag{50}
+\]
+
+The terminal ambient grid has
+\[
+ w_j\le dT_j\log\beta+O_\beta(1)=O_\beta(x^{100}).
+\]
+On the other hand,
+\[
+ j\ge
+ \frac{\log\log R-\log(100\log x)}{\log4}
+ \gg x^{110}.                                          \tag{51}
+\]
+Equations (50)–(51) contradict the terminal bound.
+
+We conclude that some used range contains at least \(Q/100\) good moduli, all yielding fixed-format sparse certificates by Sections 5–7.
+
+**This completes the arithmetic existence proof in the hyperbolic case.**
+
+---
+
+# Part III. Unit-modulus conjugates
+
+## 13. The precise obstruction and a way around it
+
+If an irreducible algebraic integer \(\beta\) has a conjugate \(\alpha\) of modulus one, then
+\[
+ \bar\alpha=\alpha^{-1}
+\]
+is also a root of its minimal polynomial. That polynomial and its reciprocal share a root and hence are proportional. In particular \(\beta\) is a unit and its conjugates come in reciprocal pairs.
+
+Thus the genuinely remaining situation is reciprocal:
+\[
+ E^u\oplus E^s\oplus E^0,
+\]
+where \(E^0\) is the direct sum of the unit-modulus eigenspaces.
+
+The original two-sided proof does not apply unchanged. At a neutral conjugate, (39) gives
+\[
+ |(R_{i+h}+g_{i+h})_\alpha|
+ =|(R_i+g_i)_\alpha|.
+\]
+There is no improvement with increasing \(h\).
+
+Even more directly, the endpoint interpolation step only bounds the neutral error by \(O(1)\), rather than \(O(\beta^{-r})\). Paying for a neutral grid separately at each level would reintroduce an exponential terminal-type cost at every level and destroy (49).
+
+This is an actual gap, not a cosmetic modification of constants.
+
+I obtain the following way of avoiding it.
+
+### Neutral correction hypothesis
+
+Let \(\pi_h\) and \(\pi_0\) denote the hyperbolic and neutral projections of the embedding coordinates. Put
+\[
+ R=R(x)=\left\lceil\exp(\exp(x^{110}))\right\rceil,
+ \qquad
+ H_*=\lceil\exp(\exp R)\rceil.
+\]
+
+Assume there exist fixed constants \(a,b>0\) and a fixed sparse format such that, for every sufficiently large \(x\), one can find a real sparse sum
+\[
+ Y=\sum_{\nu=1}^{s}c_\nu\beta^{k_\nu}
+\]
+and an integer vector \(M_*\in\mathbb Z^d\) satisfying:
+
+1. the coefficients are from a fixed finite set of integers, the number of terms is fixed, and the support indices are at least \(R\) and at most a fixed-height tower in \(x\);
+2. for
+   \[
+   w=\mathcal L(Yv-M_*),
+   \]
+   the hyperbolic projection satisfies
+   \[
+   \|\pi_h w\|\le\beta^{-3H_*};                         \tag{52}
+   \]
+3. on every neutral conjugate pair, the corresponding complex coordinate satisfies
+   \[
+   a\le |w_\alpha|\le b.                               \tag{53}
+   \]
+
+I call this a **neutral mask**. The name is only shorthand for (52)–(53).
+
+The upper caps are intentionally generous.
+
+> **Theorem 10 — neutral correction extension.** The existence of a neutral mask implies the full finite-fibre square certificate, even with arbitrarily many expanding and neutral conjugates.
+
+The nontrivial point is to use the neutral mask without damaging the primitive residue condition. The corrections below will all be multiples of \(A^q-I\) on the integer-vector side.
+
+### 13.1. Rotation lemma
+
+Choose one conjugate from each neutral pair,
+\[
+ \alpha_1,\ldots,\alpha_c,
+\]
+and put
+\[
+ \theta=(\alpha_1,\ldots,\alpha_c)\in\mathbb T_{\rm mult}^c.
+\]
+
+Let \(G\) be the closure of the cyclic subgroup generated by \(\theta\), and let \(G^\circ\) be its identity component.
+
+The following properties are useful.
+
+* Each coordinate character is nonconstant on \(G^\circ\).
+* No two coordinate characters agree or are inverses on \(G^\circ\).
+
+For the first, constancy would imply that a power of a neutral conjugate is one.
+
+For the second, agreement up to inversion would imply that the quotient or product of two distinct, nonconjugate-paired neutral conjugates is a root of unity. Apply a splitting-field automorphism sending the first conjugate to \(\beta\). In the quotient case this produces another conjugate of modulus \(\beta\), contrary to strict dominance. In the product case it produces the unique conjugate of modulus \(\beta^{-1}\), namely \(\beta^{-1}\); reversing the automorphism gives precisely the excluded reciprocal pair.
+
+Define, for a neutral vector \(w\) satisfying (53),
+\[
+ \Psi_w(g)=(w_{\alpha_1}g_1,\ldots,w_{\alpha_c}g_c)
+ \in\mathbb C^c.
+\]
+
+The real span of the tangent vectors to \(\Psi_w(G^\circ)\) is all of \(\mathbb C^c\).
+
+Indeed, a real linear functional annihilating all such tangent vectors would make its value on \(\Psi_w(G^\circ)\) constant. That value is a linear combination of the distinct nontrivial characters \(g_j,\bar g_j\). Character independence forces every coefficient to vanish.
+
+Hence there exist finitely many points \(g_1,\ldots,g_s\in G^\circ\) such that the differential of
+\[
+ (h_1,\ldots,h_s)
+ \longmapsto
+ \sum_{\nu=1}^s\big(\Psi_w(h_\nu)-\Psi_w(g_\nu)\big)
+\]
+is surjective at \((g_1,\ldots,g_s)\).
+
+The inverse function theorem gives a ball around zero in the image. The ball can be taken uniformly for all \(w\) satisfying (53): first obtain it for the vector of all ones, then apply the invertible diagonal multiplication by \(w\), whose smallest singular value is at least \(a\).
+
+By adding a fixed number of such balls, we conclude:
+
+> Every neutral vector in a prescribed fixed bounded ball is a sum of a fixed number of differences of orbit-closure vectors
+> \[
+> \sum_\nu
+> \big(\Psi_w(g_\nu)-\Psi_w(g'_\nu)\big),
+> \qquad g_\nu,g'_\nu\in G^\circ.
+> \]                                                    \(\tag{54}\)
+
+Neither the number of summands nor the target ball depends on the eventual precision.
+
+### 13.2. A sufficiently effective density estimate
+
+We need the rotations in (54) to be approximated using exponents divisible by the particular \(q\).
+
+For completeness, the following elementary bound suffices.
+
+There is a fixed integer \(b_0\) such that \(\theta^{b_0}\) generates a dense subgroup of \(G^\circ\), and so does \(\theta^{b_0q}\) for every \(q\ge1\). This follows from the character description of the closed cyclic subgroup, or Smith normal form applied to its lattice of character relations.
+
+For \(0<\epsilon<1/2\), the nonnegative orbit
+\[
+ \theta^{b_0qj},\qquad 0\le j\le
+ \exp(C_\beta q\epsilon^{-C_\beta})                     \tag{55}
+\]
+is \(\epsilon\)-dense in \(G^\circ\), with sufficiently large fixed constants.
+
+Here is a proof of a bound of that form.
+
+Work in torus coordinates on \(G^\circ\). Approximate a nonnegative tent function supported in an \(\epsilon\)-ball, with Haar integral \(\gg\epsilon^{\dim G^\circ}\), by a trigonometric polynomial using product Fejér kernels. A polynomial of frequency bound \(N\le \epsilon^{-C}\) gives sufficiently small uniform approximation error. It has at most \(O(N^{C})\) frequencies and bounded Fourier coefficients.
+
+For a nonconstant character of frequency at most \(N\), its value at \(\theta^{b_0q}\) is a nontrivial algebraic unit \(\xi\) in the fixed splitting field, with conjugates bounded by \(\exp(O_\beta(qN))\). The algebraic norm of \(\xi-1\) gives
+\[
+ |1-\xi|\ge\exp(-O_\beta(qN)).
+\]
+The normalized geometric sum over \(J\) iterates is bounded by
+\[
+ \frac{2}{J|1-\xi|}.
+\]
+Taking \(J=\exp(C_\beta q\epsilon^{-C_\beta})\) makes the summed nonconstant-frequency error smaller than the tent integral. The orbit must therefore meet the ball.
+
+The estimate is extremely wasteful, but is adequate here.
+
+For
+\[
+ \epsilon=\beta^{-C' x^2Q},
+ \qquad Q=O_\beta(\sqrt R),
+\]
+the exponents in (55), including the factor \(b_0q\), are less than \(H_*\) for all sufficiently large \(x\).
+
+No quantitative linear-forms theorem is required.
+
+### 13.3. Correcting a hyperbolically close pair
+
+Now modify the definition of good modulus: allow a sparse return \(H_0\) in a sufficiently large but fixed format, with the same high support and tower cap, and require
+\[
+ \|H_0v-M_0\|_\infty<\beta^{-B_1x^2Q},
+ \qquad
+ \mu(M_0)\notin\mathfrak P_q.                           \tag{56}
+\]
+This is an existence definition used in the proof. The compiler already permits the resulting fixed sums.
+
+Suppose that \(k,l\in I\) have very close hyperbolic coordinates:
+\[
+ \|\pi_h(g_k-g_l)\|<\beta^{-B_2x^2Q}.                   \tag{57}
+\]
+The neutral difference is bounded by \(2F\).
+
+Apply (54) to its negative, and use (55) to approximate the required rotations to much better than the precision in (56). We obtain a fixed number of exponent pairs \(r_\nu,s_\nu\), all nonnegative multiples of \(q\) and all at most \(H_*\), for which
+\[
+ \sum_\nu (B^{r_\nu}-B^{s_\nu})w
+\]
+cancels the neutral part of \(g_k-g_l\) to the required accuracy.
+
+The hyperbolic error added by this correction is at most
+\[
+ O_\beta(\beta^{H_*}\beta^{-3H_*})
+ =O_\beta(\beta^{-2H_*}),
+\]
+which is negligible.
+
+Define
+\[
+ \begin{split}
+ H_0&=\beta^k-\beta^l
+       +\sum_\nu(\beta^{r_\nu}-\beta^{s_\nu})Y,\\
+ M_0&=m_k-m_l
+       +\sum_\nu(A^{r_\nu}-A^{s_\nu})M_*.
+ \end{split}                                           \tag{58}
+\]
+Then (56)'s metric inequality holds.
+
+Crucially, every correction term on the integer side is a multiple of \(D=A^q-I\). Consequently
+\[
+ \mu(M_0)\equiv a_k-a_l\pmod{\mathfrak P_q}.             \tag{59}
+\]
+
+It follows that if \(q\) is bad in the enlarged sense, every pair satisfying (57) must have
+\[
+ a_k-a_l\in\mathfrak P_q.
+\]
+
+This proves the desired replacement for (31), using **only the hyperbolic projection for the cells**.
+
+### 13.4. A further subtlety: projection versus torus interpolation
+
+There is a possible trap here. Simply projecting the torus argument of Section 8 to the hyperbolic coordinates is not automatically valid: the projection of a lattice need not be discrete.
+
+It is necessary to account for the integer recentering at the middle point.
+
+Suppose two occurrences have the same endpoint labels and the same exact displacement. Write their initial fractional difference as \(z\). As before,
+\[
+ \mathcal L A^jz=B^j\mathcal L z.
+\]
+The stable and unstable parts are exponentially small at a central time \(j\). The neutral part, however, is only bounded.
+
+This is still enough. The entire real vector \(A^jz\) is bounded, because the neutral part is bounded and \(\mathcal L^{-1}\) is fixed. Since the centered fractional difference at time \(j\) is also bounded, the integer recentering vector belongs to a **fixed finite set**.
+
+For each such integer vector, the hyperbolic projection of the central fractional difference lies in a ball of radius \(O(\beta^{-2r})\) around a fixed projected lattice vector. Thus there are still only \(O_\beta(1)\) central hyperbolic \(r\)-cells for a given ordered pair and length.
+
+This finite-recentering observation is needed for the general correction theorem.
+
+All other steps of Sections 8–12 now work on the hyperbolic projection:
+
+* the norm estimates (5) include neutral embeddings with \(U_\alpha=1\);
+* the cleared presentations and propagation remain valid;
+* one-sided bounds are needed only in the hyperbolic coordinates;
+* regular rich positions have bounded hyperbolic cell count;
+* top badness makes the hyperbolic starting cells distinct, by (6) and the original primitive norm argument;
+* the terminal ambient dimension is only smaller.
+
+This proves Theorem 10.
+
+### Scope of this extension
+
+The hypothesis (52)–(53) is substantial. I do not see a general justification for it using just the supplied two-sided proof. In particular, ordinary simultaneous approximation to the full orbit gives an error near zero in the neutral direction too; it does not supply the lower bound (53).
+
+The next section establishes the important unconditional special case without that difficulty.
+
+---
+
+## 14. Unconditional unit-circle extension: all Salem numbers
+
+Suppose \(\beta\) has exactly one conjugate of modulus greater than one and has some unit-modulus conjugates.
+
+By reciprocity, the only contracting conjugate is \(\beta^{-1}\), and the remaining conjugates lie on the unit circle. Thus \(\beta\) is a Salem number.
+
+There are two proofs that this case works.
+
+### 14.1. Verification of the neutral mask hypothesis
+
+Take the integer vector
+\[
+ M_*=(T_k,T_{k+1},\ldots,T_{k+d-1})^\top,
+ \qquad Y=\beta^k.
+\]
+For every conjugate \(\alpha\), write
+\[
+ v_\alpha=(1,\alpha,\ldots,\alpha^{d-1})^\top.
+\]
+Then
+\[
+ M_*=\sum_\alpha\alpha^k v_\alpha,
+\]
+and hence
+\[
+ Yv-M_*=-\sum_{\alpha\ne\beta}\alpha^k v_\alpha.        \tag{60}
+\]
+
+The left eigenvectors in \(\mathcal L\) are dual to the corresponding right eigenlines, up to fixed nonzero scalars. Therefore the embedding coordinates of (60) have the following form:
+
+* the \(\beta\)-coordinate is zero;
+* the \(\beta^{-1}\)-coordinate has magnitude \(O_\beta(\beta^{-k})\);
+* every neutral coordinate has a fixed positive magnitude, independent of \(k\).
+
+Taking \(k\) a sufficiently large fixed multiple of \(H_*\) verifies (52)–(53).
+
+Theorem 10 already proves the Salem result.
+
+However there is a simpler direct proof.
+
+---
+
+## 15. Direct primitive-discrepancy construction for Salem numbers
+
+This proof avoids the use of neutral masking and the two-level counting iteration.
+
+Let \(q\) be a modulus with \(\mathfrak P_q\ne O\). Keep the rotation notation from Section 13.
+
+Fix an integer \(b_0\) annihilating the finite component group of the orbit closure. Thus
+\[
+ \theta^{b_0}\in G^\circ,
+\]
+and \(\theta^{b_0q}\) generates a dense subgroup of \(G^\circ\).
+
+Given a target precision \(\epsilon>0\), choose a nonnegative integer \(j\) such that
+\[
+ \theta^{b_0qj}
+ \quad\text{is within }\epsilon\text{ of }\theta^{-b_0}.
+\]
+The effective bound (55) is available. Put
+\[
+ h=b_0(1+qj).                                           \tag{61}
+\]
+Then
+\[
+ |\alpha^h-1|<\epsilon
+ \quad\text{for all neutral conjugates }\alpha,          \tag{62}
+\]
+and
+\[
+ h\equiv b_0\pmod q.                                    \tag{63}
+\]
+
+Choose \(l\) sufficiently large and define
+\[
+ H_0=\beta^l(\beta^h-1)>0,
+\]
+\[
+ M_0=
+ (T_{l+h}-T_l,\ldots,T_{l+h+d-1}-T_{l+d-1})^\top.
+\]
+
+Using the trace expansion,
+\[
+ H_0v-M_0
+ =
+ -\sum_{\alpha\ne\beta}
+ \alpha^l(\alpha^h-1)v_\alpha.
+\]
+There is only one stable conjugate and all others in this sum are neutral. Consequently
+\[
+ \|H_0v-M_0\|_\infty
+ \ll_\beta \beta^{-l}+\epsilon.                         \tag{64}
+\]
+
+Take
+\[
+ \epsilon=\beta^{-2B_1x^2Q},
+ \qquad l\gg_\beta B_1x^2Q.
+\]
+This gives the required return precision, with room to spare.
+
+The primitive discrepancy is especially simple. Let
+\[
+ c_*=\mu(v)\ne0.
+\]
+This is a fixed algebraic integer, since both vectors have integral algebraic entries. By left-right eigenvector orthogonality,
+\[
+ \boxed{\mu(M_0)=c_*\beta^l(\beta^h-1).}                \tag{65}
+\]
+
+For all sufficiently large \(q\), no prime ideal occurring in \(\mathfrak P_q\) divides \(c_*\). Indeed there are only finitely many prime divisors of \(c_*\), with fixed residue orders when not dividing \(\beta\).
+
+Let \(\mathfrak p\) be any factor of \(\mathfrak P_q\). Since \(\beta\) has exact order \(q\) modulo \(\mathfrak p\), and
+\[
+ h\equiv b_0\pmod q,\qquad 0<b_0<q,
+\]
+we have
+\[
+ \beta^h-1\notin\mathfrak p.
+\]
+Also \(\beta\) is a unit. Thus (65) is a unit at \(\mathfrak p\). In particular
+\[
+ \boxed{\mu(M_0)\notin\mathfrak P_q.}                   \tag{66}
+\]
+
+Therefore **every sufficiently large modulus with nontrivial primitive ideal supplies the required sparse return**.
+
+This is stronger than merely finding one successful scale.
+
+### Choice of scale and caps in the Salem proof
+
+For instance, take
+\[
+ Q=\lceil x^{12}\rceil.
+\]
+All \(q\in(Q/2,Q]\) exceed \(x^{10}\) for sufficiently large \(x\). Lemma 1 implies there are more than \(Q/100\) moduli with nontrivial primitive ideal.
+
+The bound (55) for (62) gives
+\[
+ h\le \exp\!\big(\exp(O_\beta(x^2Q))\big)
+\]
+after adjustment of fixed constants.
+
+This lies under a fixed-height tower in \(x\). The starting exponent \(l\) can be required to be much larger than the certificate padding. The amplified return has the same fixed-format description as before.
+
+No index interval iteration, no word complexity, no distribution theorem for the Salem powers, and no simultaneous avoidance of many prime ideals are needed.
+
+### Why this proof does not immediately extend to the genuinely mixed case
+
+If there is another expanding conjugate \(\delta\), the error identity acquires the term
+\[
+ \delta^l(\delta^h-1)v_\delta.
+\]
+For positive \(h,l\) this is large, not small.
+
+The neutral rotation argument controls the neutral conjugates, but it does not cancel these other expanding terms. This is the precise limitation of the direct trace construction.
+
+---
+
+# Part IV. Compilation and the lower-bound reduction
+
+## 16. Completing the square certificate
+
+In both proved cases, there is a half interval of moduli \((Q/2,Q]\) with at least \(Q/100\) successful moduli. The same holds under the neutral mask hypothesis.
+
+By partition into blocks of a fixed sufficiently large length, say \(1000\), some block contains three distinct successful moduli. Use a finite disjunction over the possible shifts
+\[
+ 0\le i_1<i_2<i_3<1000.
+\]
+Impose the certificate from Sections 5–7 at the three triples
+\[
+ (y+i_j,\ p_0+i_jx,\ t_0+i_jb),
+ \qquad j=1,2,3.                                     \tag{67}
+\]
+
+Every expression used here is additive in the offset variables.
+
+Soundness gives three distinct roots of
+\[
+ (p_0+Xx)^2-(y+X)(t_0+Xb).
+\]
+The polynomial is identically zero. Comparing leading coefficients yields
+\[
+ b=x^2.
+\]
+
+Conversely, if \(b=x^2\), take in the mathematical existence proof
+\[
+ p_0=xy,\qquad t_0=x^2y.
+\]
+The successful moduli supply the three witnesses. The size restrictions on \(p,t\) hold since \(q>x^{10}\).
+
+The quantities \(xy\) and \(x^2y\) are **not** computed inside the formula. They only describe the witnesses in the completeness proof.
+
+### Finite fibres
+
+All moduli, support indices, and other primary offsets are under fixed-height tower caps in \(x\). Such caps are implementable by a finite chain of floor constraints
+\[
+ z\le\beta^w<z+1.
+\]
+A sufficiently tall chain covers the hyperbolic interval construction, the neutral mask construction when used, or the direct Salem construction.
+
+The bounds on \(p,t\) and the finite disjunction over shifts leave finitely many choices for the interpolation variables. Integer-distance witnesses are bounded once the relevant offsets are fixed. Exact-zero branches require no freely varying witness.
+
+The auxiliary offset system therefore has finite fibres over \(x\).
+
+The small-modulus cutoff and finitely many small inputs are handled by numeral cases.
+
+---
+
+## 17. Generalization of the fixed trace compiler
+
+I find the proposed compiler generalization valid, subject to making its guards and caps explicit.
+
+Let
+\[
+ \theta_*=\max_{\alpha\ne\beta}\frac{|\alpha|}{\beta}<1.
+\]
+Then
+\[
+ T_s=\beta^s(1+O_\beta(\theta_*^s)),
+ \quad
+ W_s=s\beta^s(1+O_\beta(\theta_*^s)).
+\]
+In particular on a sufficiently late tail the trace rows are positive and strictly increasing.
+
+### 17.1. Sparse dictionary separation when \(1<\beta\le3\)
+
+The original leading-term argument for the special expanding quadratic does require improvement for general \(\beta>1\).
+
+Use a fixed ordered sign format, fixed number of slots, positive leading sign, and minimum successive gap \(g\).
+
+After cancellation of common signed entries, let \(k_*\) be the largest remaining exponent.
+
+If the two tables have unequal highest remaining exponents, one leading term contributes \(\beta^{k_*}\); the other table's leading term is at most \(\beta^{k_*-1}\), and both lower tails are bounded by fixed geometric tails with first drop at least \(g\).
+
+If their highest remaining exponents coincide but the signs differ, the leading difference has magnitude \(2\beta^{k_*}\), with the same lower-tail bound.
+
+Thus, for sufficiently large fixed \(g\), one has
+\[
+ |P-P'|\ge c_\beta\beta^{k_*}.                          \tag{68}
+\]
+For example it suffices to require
+\[
+ \frac{2\beta^{-g}}{1-\beta^{-g}}
+ <\frac{1-\beta^{-1}}{2}.
+\]
+
+For distinct equal-slot tables of the specified format,
+\[
+ k_*\ge\max(k_1,k'_1).
+\]
+Indeed, otherwise all entries of the table with larger smallest exponent would have been cancelled, which, by equal slot count and signs, would force equality.
+
+Thus the separation required by the guard argument is available for every \(\beta>1\).
+
+### 17.2. Coarse tests and guards
+
+Use the coarse trace test at an addressed row \(s\):
+\[
+ \left|W_s-\sum_jc_j T_{s+k_j(s)}\right|
+ <\epsilon T_{s+k_1(s)}.
+\]
+The positive leading term, large gaps and small \(\epsilon\) imply
+\[
+ \beta^{k_h(s)}=O_\beta(s).
+\]
+After normalizing by \(\beta^s\), the total conjugate error is
+\[
+ O_\beta\big((s+\beta^{k_h(s)})\theta_*^s\big)=o(1).
+\]
+
+The guards constrain addressed rows to the base row's first-marker window or its reversed version, as in the supplied compiler.
+
+Impose explicitly a sufficiently large fixed lower floor on **every first marker used in a guard argument**. Then
+\[
+ k_1\ll\epsilon\beta^{k_1}
+\]
+with as much fixed slack as needed. Choose \(\epsilon\) small compared to the separation constant in (68).
+
+The distance between guarded row indices and the two coarse-test errors are then incompatible with distinct dictionaries by (68). Hence all guarded rows use the same dictionary.
+
+This is the portion where the extra first-slot floor requested in the question matters.
+
+### 17.3. Precision and exact sign compilation
+
+After the address identifications and addition constraints have been imposed, take an offset bound \(B\) dominating the original addressed offsets and fixed shifts, and a precision
+\[
+ R_c=H_0(B+1)
+\]
+for sufficiently large fixed \(H_0\). This \(R_c\) is the compiler precision, unrelated to the earlier combinatorial \(R\).
+
+For any comparison expression \(E\), after clearing its fixed denominators, every conjugate is bounded by
+\[
+ C(B+1)\beta^B.
+\]
+Thus
+\[
+ E\ne0
+ \Longrightarrow
+ |E|\ge
+ [C(B+1)\beta^B]^{-(d-1)}.                             \tag{69}
+\]
+
+Choose \(H_0\) sufficiently large that this dominates \(\beta^{-R_c}\) with room to spare.
+
+The sharpened base test and the guard \(k_1\ge10R_c\) give
+\[
+ \eta=t-P=O(\beta^{-2R_c}),
+\]
+and, uniformly over the addressed offsets,
+\[
+ \begin{split}
+ \beta^{-t}T_{t+p}&=\beta^p+o(\beta^{-R_c}),\\
+ \beta^{-t}\left(W_{t+p}
+       -\sum_jc_jT_{t+p+k_j}\right)
+   &=(p+\eta)\beta^p+o(\beta^{-R_c}).
+ \end{split}                                          \tag{70}
+\]
+The conjugate errors are negligible because the coarse test forces the anchor \(t\) to be at least a constant multiple of \(\beta^{k_h}\).
+
+Using a central interval of width \(T_{t-R_c}\) for equality and separated positive/negative alternatives implements all abstract comparisons exactly by (69)–(70).
+
+Neutral conjugates do not cause a problem here: strict dominance, not hyperbolicity, controls the normalized trace error.
+
+### 17.4. Existence and finite padding
+
+The duplicated sparse-table pigeonhole argument in the supplied note carries over verbatim after the choice of large \(g\).
+
+More explicitly, start with an unsigned dictionary of width \(J=O_\beta(R_c)\) beginning at relative exponent zero. Consider translated copies beginning at
+\[
+ M+j(J+g),\qquad
+ M\asymp\beta^{3R_c},\quad
+ 0\le j\le \lceil10\beta^{2R_c}\rceil.
+\]
+Two of their values are within \(\beta^{-2R_c}/5\) modulo one. The larger copy minus the smaller has the desired signed format and is within that tolerance of a large positive integer \(t\).
+
+The combined table has first shift at least \(M\) and total span \(o(M)\). It satisfies the coarse and sharp tests and all required guards.
+
+For finite fibres retain both caps from the supplied compiler:
+
+1. every consecutive table gap is at most the first shift, enforced by a guarded row identifying its earlier marker with the later marker at the base;
+2. the first shift is bounded by the normalized weighted-offset comparison at that shift, with upper comparison marker at the first slot of the addressed \(t+10R_c\) row.
+
+The second cap yields \(k_1=O_\beta(\beta^{10R_c})\). The first then bounds \(k_h\) by \(hk_1\). The coarse test bounds \(t\) in terms of \(k_h\). All intermediate rows are bounded accordingly.
+
+For fixed original offset data, \(R_c\) is fixed and every remaining choice is finite.
+
+I would retain the explicit two-cap argument in any final version. A compiler with an unrestricted anchor would not have the finite-fibre property required for the stipulated transfer.
+
+---
+
+## 18. Recovering the trace state from \(n\operatorname{Tr}(\beta^n)\)
+
+Let
+\[
+ U_n=n\operatorname{Tr}_{K/\mathbb Q}(\beta^n).
+\]
+
+Over a splitting field, the shift space generated by \(U\) is the direct sum of the two-dimensional generalized eigenspaces
+\[
+ \operatorname{span}\{\alpha^n,n\alpha^n\}
+\]
+for the \(d\) distinct conjugates \(\alpha\).
+
+Each leading \(n\alpha^n\) coefficient in \(U_n\) is nonzero. Therefore \(U\) has minimal shift polynomial equal to the square of the minimal polynomial of \(\beta\), of degree \(2d\).
+
+The consecutive shifts
+\[
+ U_n,U_{n+1},\ldots,U_{n+2d-1}
+\]
+form a basis of its rational shift space. In particular \(T_n\), \(W_n\), and all fixed shift coordinates required by the compiler are fixed rational linear combinations of these values.
+
+The rationality assertion is important. It follows either from the rational cyclic shift module or by uniqueness of the splitting-field expressions and Galois invariance.
+
+Fixed denominators are cleared in the additive language.
+
+### Successor on the unlabelled tail
+
+Strict dominance gives
+\[
+ U_n=n\beta^n(1+o(1)),
+ \qquad \frac{U_{n+1}}{U_n}\longrightarrow\beta.
+\]
+Thus the sequence is eventually positive and strictly increasing.
+
+If ordinary FO successor on the positive tail is available, this is enough. In fact, one can do slightly better here.
+
+Choose a fixed rational number
+\[
+ \beta<c<\beta^2.
+\]
+After removing a finite prefix, for any two tail values \(u=U_n\), \(v=U_m\),
+\[
+ v>u,\qquad v<cu
+\]
+holds exactly when \(m=n+1\).
+
+This is an existential additive ratio test after clearing the fixed rational denominator. One takes the tail cutoff above all exceptional prefix values.
+
+Consequently the consecutive \(2d\)-row relation, and thereby the repeated trace state, can be recovered with finite fibres from the unlabelled positive range of \(U_n\).
+
+This supplies the state-recovery step for the specific sequence in the question.
+
+---
+
+## 19. Clipped real-quadratic recurrences with squared minimal polynomial
+
+Here the precise clipping convention should be specified. I state the consequence for the usual positive-part or positive-range convention.
+
+Let an integer-valued recurrence have minimal polynomial
+\[
+ P(X)^2,
+\]
+where \(P\) is an irreducible real quadratic with roots \(\lambda,\lambda'\) of different absolute values. Write
+\[
+ |\lambda|>|\lambda'|,
+\]
+and suppose
+\[
+ u_n=(an+b)\lambda^n+(a'n+b')(\lambda')^n,              \tag{71}
+\]
+with the coefficients related by conjugation and \(a\ne0\).
+
+For an integer-valued recurrence of this type, the roots are algebraic integers. One way to see this is to take the rational span of its integer-valued shifts, realize it inside the space of a fixed number of initial coordinates, and use the shift-stable full lattice consisting of all integer-valued sequences in that span. The shift preserves this lattice and so has an integral characteristic polynomial.
+
+The dominant modulus must exceed one in the nondegenerate infinite case. If it were at most one, both roots would have modulus at most one, contradicting the nonzero integral norm and the strict inequality of root moduli.
+
+There are three cases.
+
+### Positive dominant root, positive leading coefficient
+
+If \(\lambda>1\) and \(a>0\), then \(u_n\) is eventually positive and strictly increasing, with successive ratio tending to \(\lambda\).
+
+Its shift space has dimension four and minimal polynomial \(P^2\). Four consecutive values recover the repeated trace state for \(\lambda\), using the same cyclic-space argument as in Section 18.
+
+The positive clipping changes only finitely many relevant tail values.
+
+### Positive dominant root, negative leading coefficient
+
+If \(\lambda>1\) and \(a<0\), then \(u_n\) is eventually negative.
+
+Under positive-part or positive-range clipping, the range is finite. No corresponding infinite-range lower bound should be claimed.
+
+### Negative dominant root
+
+If \(\lambda<-1\), then the eventual signs alternate. Exactly one parity has an eventually positive subsequence. For the appropriate \(r\in\{0,1\}\), the positive tail is
+\[
+ u_{2n+r}
+ =
+ (\widetilde a n+\widetilde b)(\lambda^2)^n+
+ (\widetilde a' n+\widetilde b')((\lambda')^2)^n,
+\]
+with \(\widetilde a>0\).
+
+The roots \(\lambda^2,(\lambda')^2\) remain distinct. Since the original moduli were distinct, \(\lambda^2\) cannot be rational: otherwise its conjugate would be equal to it.
+
+Thus \(\lambda^2\) is again quadratic, strictly dominant, positive and has no neutral conjugate. The subsequence has squared quadratic minimal polynomial and recovers its repeated trace state from four consecutive positive tail values.
+
+The one-sided ratio successor test uses a rational constant strictly between \(\lambda^2\) and \(\lambda^4\).
+
+These arguments justify the proposed real-quadratic clipped classification under the stated clipping convention. If “clipping” refers to some other operation, such as taking absolute values rather than the positive part, the finite-range sign case and the successor argument need to be reconsidered for that convention.
+
+---
+
+# Part V. Adversarial summary
+
+## 20. Potential failure modes and their disposition
+
+| Issue | Assessment |
+|---|---|
+| Replacing the maximal order by a general eigenvector lattice | Valid. Use inclusion into \(O\) only for norm and valuation obstructions; use the actual lattice for the logarithm. |
+| Ramified prime ideals | Valid after bounding the finitely many initial exceptional valuation increments. |
+| Primitive norm budget with neutral conjugates | Valid by the averaged estimate (13). The original uniform hyperbolic error estimate must not be asserted unchanged. |
+| Distinct amplified classes modulo \(D^e\mathbb Z^d\) | Valid. The leading valuation is exactly \(ja+b\). |
+| Kernel separation | Valid with \(\mathcal M^{-uq/d}\), including complex and neutral embeddings. |
+| Logarithm annihilator quotient | Valid in \(\mathbb Z[A]\). Cancellation is performed on the lattice after leaving the quotient. |
+| Bounded inverse at stable embeddings | Valid. |
+| Bounded inverse at neutral embeddings | False in general; replaced by the exponential bound (23). |
+| Rational presentations modulo the composite ideal | Valid only after clearing denominators, as done here. |
+| Stable versus unstable endpoint choice | Correct: earlier end for stable, later start for unstable. |
+| Dependence of the propagated presentation on its occurrence | Excluded by the second cleared-denominator norm comparison. |
+| Complex conjugates | No obstruction in the hyperbolic proof; absolute-value bounds suffice. |
+| Central interpolation through rounding | Valid modulo the lattice; bounded recentering is additionally required in the projected neutral extension. |
+| Charging non-repeated pairs | Valid when representatives are chosen once per occupied cell. |
+| Exceptional-site density | Valid as a block estimate \(8L+O(1)\) per \(128L\), not as a short-interval density assertion. |
+| Common displacement at the upper level | Valid by averaging over a single common \(h\). |
+| Padding of the shifted starting interval | Valid with \(K'\) chosen before \(K_0\). |
+| Corrected initial norm argument from top badness | Valid and removes the former Diophantine approximation issue. |
+| Terminal recurrence and double exponential | Valid; the number of iterations exceeds the terminal polynomial cost. |
+| General \(\beta>1\) trace table | Valid with sufficiently large gap and first-slot floor. |
+| Finite-fibre compiler | Valid with both the consecutive-gap and first-shift caps. |
+| Unit-circle extension by unchanged two-sided proof | Not valid; the neutral directions retain uncontrolled information. |
+| Salem extension | Valid by (61)–(66), independently of the two-level argument. |
+| Full mixed reciprocal extension | Not established here. |
+
+---
+
+## 21. Strongest remaining target
+
+The most focused next objective is not to improve the primitive budget, the logarithm certificate, the trace compiler, or the hyperbolic interpolation. Those parts now have sufficient margins.
+
+It is the following sparse approximation problem.
+
+> **Neutral mask problem.** Let \(\beta\) be strictly dominant and reciprocal, with several expanding conjugates and at least one neutral conjugate. Can one find a fixed signed sparse format whose returns approach the hyperbolic subspace's zero coordinate to arbitrarily high precision, while retaining uniformly nonvanishing bounded coordinates in the neutral directions, with a fixed-height tower bound on the support?
+
+More explicitly, can one construct
+\[
+ Y=\sum_{\nu=1}^{s}c_\nu\beta^{k_\nu},\qquad
+ M\in\mathbb Z^d,
+\]
+with fixed \(s,c_\nu\), such that
+\[
+ \left\|\pi_h\mathcal L(Yv-M)\right\|\le\beta^{-H},
+\]
+but
+\[
+ a\le
+ |(\mathcal L(Yv-M))_\alpha|
+ \le b
+ \qquad(|\alpha|=1),
+\]
+for the large precisions required in Section 13?
+
+There is a useful weakening: one may use finitely many different masks if their neutral-coordinate supports collectively cover all neutral pairs. The tangent-space proof then uses the combined character spans instead of a single diagonal multiplication by a fully nonvanishing vector. The rotation corrections still preserve every primitive residue because all their exponent differences are multiples of \(q\).
+
+What the correction argument establishes is that **one does not need a mask separately adapted to every pair, every modulus, or every neutral phase**. A fixed finite family at one sufficiently high precision is enough for the entire multiscale contradiction.
+
+That considerably narrows the remaining obstruction.
+
+---
+
+## 22. Final assessment
+
+The principal new two-sided theorem survives scrutiny. Its logical structure is particularly clean once the corrected starting interval is used:
+
+\[
+\begin{array}{c}
+\text{simultaneous bad primitive ranges}\\
+\Downarrow\\
+\text{exact residue labels and displacements}\\
+\Downarrow\\
+\text{rational presentations from repeated lengths}\\
+\Downarrow\\
+\text{stable and unstable rigidity from opposite endpoints}\\
+\Downarrow\\
+\text{two-level count with the }1/n(T)\text{ saving}\\
+\Downarrow\\
+\text{contradiction with top-range injectivity.}
+\end{array}
+\]
+
+This proves the relevant finite primitive-discrepancy theorem for every hyperbolic strictly dominant real algebraic integer, without a word-growth hypothesis or a Subspace Theorem input.
+
+The unit-circle situation is better than an all-or-nothing limitation: the separate trace construction proves the result for every Salem number, and the neutral correction theorem isolates a specific sufficient condition for the remaining mixed reciprocal case.
+
+Accordingly, my recommended research claim is:
+
+> **The repeated-state square reduction, with finite auxiliary fibres, is established by the proposed method for every strictly dominant real algebraic integer with no unit-modulus conjugate, and additionally for every Salem number. The analogous unrestricted reciprocal mixed-spectrum assertion remains open in this report.**
+
+The corresponding lower-bound claims follow subject to the stipulated computational transfer, with the state recovery and real-quadratic clipping qualifications given above.

@@ -1,0 +1,499 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+AI review of the proposed neutral extension and additional independent alternatives. See Neutral.md for the integrated proof and scope.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Referee report: the mixed-neutral extension
+
+**Verdict: the proposed extension appears mathematically sound, subject to several repairs in the presentation of the compiler.** I find no remaining obstruction from neutral conjugates. In particular, the use of forward shifts to certify integrality, rather than attempting to resolve the entire period kernel, works. The proposed two-row definability trick also works, but its uniformity under negation needs an explicit lemma. It should not be left as an informal invocation of the existing existential compiler.
+
+There are also two independent issues concerning the final theorem: the supplied upper bound is specialized, and the infinitude reduction invokes a substantial external single-fold theorem. I give below ways of handling both without those dependencies.
+
+The resulting proposed theorem is:
+
+> **Theorem.** Let \(\beta>1\) be a real algebraic integer strictly greater in modulus than each of its other conjugates. Put \(K=\mathbb Q(\beta)\) and
+> \[
+> P_\beta=\{n\operatorname{Tr}_{K/\mathbb Q}(\beta^n):n\ge0\}\cap\mathbb N.
+> \]
+> Then the first-order theory of \((\mathbb N,+,<,0,1,P_\beta)\) has Turing degree \(0''\).
+>
+> The mixed-neutral argument below establishes a full first-order lower bound, not positive existential infinitude hardness.
+
+I regard the following as a written proof proposal for independent review, not formal verification.
+
+## 1. Hyperbolic rigidity: accepted
+
+Write \(H\) for the hyperbolic embedding coordinates and \(U\) for the neutral ones. Work in conjugate-symmetric real coordinates, counting a complex pair as two real dimensions.
+
+Use a grid on the projection \(g_k|_H\) of mesh, say, \(\beta^{-t}/4\). The harmless constant ensures that points in a common cell differ by less than \(\beta^{-t}\) even in the complex-coordinate norm. Do not subdivide the neutral coordinates.
+
+The following are the only substantive changes to Rigidity.
+
+### Primitive ideal mass
+
+For a neutral conjugate \(\alpha\), integrality of the norm gives
+\[
+ |\log|1-\alpha^n||\le Cn+C.
+\]
+For fixed \(\varepsilon>0\), the indices \(n\le Q\) with
+\[
+ |1-\alpha^n|<e^{-\varepsilon Q}
+\]
+are separated by \(\gg_\beta\varepsilon Q\), by applying the same bound to their differences. Their total logarithmic contribution is \(O_{\beta,\varepsilon}(Q)\); that of the remaining indices is at most \(\varepsilon Q^2+O(Q)\). Consequently
+\[
+ \sum_{n\le Q}|\log|1-\alpha^n||=o(Q^2).
+\]
+
+The extra divisor multiplicity in Möbius inversion is harmless: split at \(n=\eta Q\), using the individual bound below the split and multiplicity at most \(1/\eta\) above it. Thus
+\[
+ \sum_{q\le Q}
+ \left|\log NJ_q-\phi_{\rm E}(q)\log\chi\right|=o(Q^2).
+\]
+Here the nonprimitive loss is still \(O_\beta(1+\log q)\) per modulus by the valuation argument in Rigidity.
+
+This is sufficient for the product estimate over **every** subset missing at most \(Q/100\) moduli. No uniform individual cyclotomic asymptotic is needed.
+
+### Middle displacement
+
+At equal endpoint labels and fixed distance \(2h\), equality of the full displacements still follows by the ideal norm bound. Hence
+\[
+ w=B^h\Delta g_{-h}=B^{-h}\Delta g_h.
+\]
+Now
+\[
+ \|w|_H\|=O(\beta^{-2t}),\qquad
+ \|w|_U\|=O(1).
+\]
+The half-displacement correction satisfies
+\[
+ \Delta g_0=w-\iota(c_{i-h}(h)-c_{j-h}(h)).
+\]
+The algebraic integer in parentheses belongs to a **fixed finite set**, since all its embeddings are bounded. For each possible correction, the projected middle points occupy \(O_\beta(1)\) hyperbolic cells.
+
+This replaces the \(6^d\) argument. One must not assert that \(\mathcal L^{-1}w\) is small in the full space.
+
+### Rich sites and iteration
+
+The cleared-denominator arguments of Rigidity §4 are unchanged. They require upper bounds on the numerator and denominator at neutral embeddings, not lower bounds on the denominator there.
+
+At a nonexceptional rich site, the two propagation identities imply
+\[
+ \|(\iota(\rho_a)+g_i)|_H\|=O(\beta^{-2t}).
+\]
+No estimate on \(\rho_a|_U\) is required. Hence the same label-count bound and two-scale inequality hold:
+\[
+ N(t,H_0)\ll (V+V^2/r)^2.
+\]
+
+The initial lower bound also survives: two points in the same initial hyperbolic cell give the required primitive congruences, while the norm of \(a_i-a_j\) is bounded using the dominant coordinate and bounded rounding errors at *all* other embeddings.
+
+The final grid bound only decreases in dimension. The original iteration therefore yields \(Q/100\) useful moduli with the new hyperbolic-only closeness condition.
+
+**Conclusion:** Fable's proposed restriction to hyperbolic fine resolution is sufficient for the entire rigidity argument.
+
+## 2. Simultaneous packing and good moduli: accepted
+
+Put
+\[
+ e=40d,\qquad m=e+2,\qquad D=A^q-I.
+\]
+The primitive valuation argument distinguishes all \(q^e\) transformed vectors modulo \(D^e\mathbb Z^d\). This works with the full ring of integers even when the eigenvector lattice is a proper sublattice, in the direction required here.
+
+For each tuple \(\mathbf i\), pack the pair
+\[
+ \left(
+ D^{-e}F_{\mathbf i}(A)M_0\bmod\mathbb Z^d,\,
+ \bigl(F_{\mathbf i}(B)(g_k-g_l)\bigr)|_U
+ \right).
+\]
+The second coordinate lies in a fixed bounded box because \(|\alpha|=1\) implies \(|\alpha^q-1|\le2\). The total real dimension is at most \(2d\).
+
+Two tuples therefore give a nonzero torus difference and, after taking the corresponding signed difference,
+\[
+ 0<\|D^{-e}M\|_{\mathbb T^d}\ll q^{-20},
+\]
+and
+\[
+ \|(\mathcal L E)|_U\|\ll q^{-20},\qquad
+ \|(\mathcal L E)|_H\|
+ \ll \beta^{-B_1x^2Q+O(q)},\qquad E=Hv-M.
+\]
+The sign can be chosen so that \(H>0\). The sparse expression and support bounds are unchanged.
+
+For the good-modulus condition, choose
+\[
+ 0<2\delta<
+ \min_{\substack{\alpha\in U\\1\le r<J}}|1-\alpha^r|.
+\]
+The minimum is positive because no conjugate is a root of unity. Each neutral conjugate excludes at most one modulus in any block of \(J\) consecutive integers. Hence at most \(d\) moduli per block are bad.
+
+Partitioning the useful moduli into such blocks gives a block with at least \(2d+3\) useful moduli for the proposed \(J\), for large \(Q\). Select \(d+3\) good useful ones for completeness. In an arbitrary accepted block, at least three of the \(d+3\) distinct moduli are good, which suffices for soundness.
+
+**No definability of goodness is required.**
+
+## 3. Forward-shift certificate: accepted, with a simpler soundness proof
+
+Use the notation
+\[
+ X=Hv,\quad
+ Z_N=D^{-m}N(A)X,\quad
+ Z=D^{-e}X.
+\]
+These are real algebraic vectors, not generally rational vectors.
+
+Let
+\[
+ h=9(\ell+1),\qquad \tau=\beta^{-h},\qquad
+ \beta^\ell\le q<\beta^{\ell+1}.
+\]
+Thus \(\tau\asymp_\beta q^{-9}\).
+
+Allow a negligible error in the tests for now: accepted smallness implies true distance \(<2\tau\), and true distance \(<\tau/2\) guarantees acceptance. The compiler below provides these margins.
+
+### 3.1 Exact congruences
+
+Suppose a vector \(Y\) satisfies
+\[
+ \operatorname{dist}(A^jY,\mathbb Z^d)<2\tau
+ \quad(0\le j\le T).
+\]
+Writing \(A^jY=M_j+E_j\) with nearest integer lifts, we have
+\[
+ \|M_{j+1}-AM_j\|
+ \le 2(1+\|A\|)\tau<1.
+\]
+Consequently
+\[
+ M_j=A^jM_0,\qquad E_j=A^jE_0.
+\]
+In embedding coordinates this gives
+\[
+ |(\mathcal LE_0)_\sigma|
+ \ll
+ \begin{cases}
+ \tau|\sigma(\beta)|^{-T},&|\sigma(\beta)|>1,\\
+ \tau,&|\sigma(\beta)|\le1.
+ \end{cases}
+\]
+
+Apply this to \(X=M+E\) and \(Z_N=U_N+E_N\). Instead of first estimating an inverse matrix, use the exact identity
+\[
+ D^mU_N-N(A)M=N(A)E-D^mE_N. \tag{6}
+\]
+At contracting and neutral embeddings the right side is \(O(\tau)\), because all the polynomials involved have fixed degree in the three powers.
+
+At expanding embeddings it is
+\[
+ O\bigl(\tau \exp(C_1S)|\sigma(\beta)|^{-T}\bigr).
+\]
+Taking \(T=CS\) with sufficiently large fixed \(C\), the right side of (6) tends to zero in every embedding. The left side is integral, so it vanishes.
+
+This proves all the exact congruences (4).
+
+**Useful strengthening:** goodness of \(q\) is not needed for this part of soundness. It is needed for comparing \(Z\) with the actual torus class.
+
+### 3.2 Nonzero displacement and escape
+
+For a good modulus, \(\|D^{-e}\|\) is uniformly bounded. If \(T\ge C_0q\), then throughout \(0\le j\le C_0q\),
+\[
+ \|A^j(Z-D^{-e}M)\|
+ =\|D^{-e}A^jE\|\ll_\delta\tau.
+\]
+Thus smallness of \(Z\) at zero gives
+\[
+ \|z\|_{\mathbb T^d}\ll_\delta q^{-9},
+ \qquad z=D^{-e}M\bmod\mathbb Z^d,
+\]
+and escape of \(Z\) by a fixed positive distance implies \(z\ne0\).
+
+For completeness one needs a uniform escape lemma.
+
+**Lemma.** There are fixed rational \(c>0\) and integer \(C_0\) such that every nonzero \(z\in\ker D^e\) has
+\[
+ \|A^jz\|_{\mathbb T^d}>3c
+\]
+for some \(0\le j\le C_0q\), for all sufficiently large \(q\).
+
+**Proof.** Choose \(3c(1+\|A\|_\infty)<1\). Otherwise the small centered lifts propagate exactly as above. For the initial lift \(v_0\),
+\[
+ |(\mathcal Lv_0)_\sigma|
+ \ll
+ \begin{cases}
+ |\sigma(\beta)|^{-C_0q},&|\sigma(\beta)|>1,\\
+ 1,&|\sigma(\beta)|\le1.
+ \end{cases}
+\]
+But \(D^ev_0\) is a nonzero integer vector. Its image under \(\lambda\) is a nonzero algebraic integer of absolute norm
+\[
+ \ll \chi^{(e-C_0)q}.
+\]
+Taking \(C_0>e\) gives a contradiction. \(\square\)
+
+The additive order of a nonzero torus point of distance \(O(q^{-9})\) is \(\gg q^9\). Equation (5), interpreted in \(\mathbb Z[A]\) acting on the integer lattice, forces
+\[
+ p^2=qt
+\]
+because the annihilating integer there has size \(O(q^4)\).
+
+For completeness, simultaneous packing gives the required error margins for \(X\). At good moduli, \(D^{-m}N(A)\) has bounded norm on nonexpanding embeddings and at most exponential cost in \(S\) on expanding embeddings. Increasing \(B_1\) therefore supplies all forward tests with room to spare. The exact congruences hold by the truncated-logarithm converse.
+
+The interpolation polynomial is unchanged. Three good roots force its leading coefficient \(x^2-b\) to vanish.
+
+## 4. Definability: the essential repair
+
+The proposed trick works. The required statement is a **uniform bounded-row compiler lemma**, rather than the original finite-list compiler alone.
+
+### 4.1 The exact scalar test
+
+After flattening, write the positive scalar as \(Y/B\), with
+\[
+ B=\sum_i b_i\beta^{s_i}>0,\qquad
+ \frac{\dot B}{B}=aq+\epsilon_q,\qquad
+ |\epsilon_q|=O(q\beta^{-N_0q}).
+\]
+Use \(B=1\) for ordinary returns. Treat zero numerators separately and replace a negative numerator by its absolute value.
+
+For two row offsets \(w,u\), define
+\[
+ \Delta(w,u)=
+ \frac{\beta^uY-\sum_i b_i(w+s_i)\beta^{w+s_i}}
+      {\beta^wB}.
+\]
+Directly,
+\[
+ \Delta(w,u)=\beta^{u-w}Y/B-w-aq-\epsilon_q. \tag{7}
+\]
+
+For a fixed interval length \(L\), prohibit a pair satisfying
+\[
+ h\le w\le W,\qquad w\le u\le w+L,\qquad
+ \tau\le\Delta(w,u)\le1-\tau. \tag{8}
+\]
+
+Provided the floor witnesses lie in the indicated range, this is exactly
+\[
+ \forall\,0\le j\le L:\quad
+ \operatorname{dist}(\beta^jY/B-\epsilon_q,\mathbb Z)<\tau.
+\]
+Indeed, an offending \(j\) has the witness
+\[
+ w=\left\lfloor\beta^jY/B-aq-\epsilon_q\right\rfloor,\qquad
+ u=w+j.
+\]
+Conversely every pair in (8) supplies an offending \(j=u-w\).
+
+For escape use the positive existential version with
+\[
+ c<\Delta(w,u)<1-c.
+\]
+
+Use (8) with \(L=T\) for \(X,Z_N\), and \(L=0\) for the smallness test of \(Z\). Use \(L=C_0q\) for escape, taking the disjunction over coordinates. In particular, **do not require smallness of \(Z\) at its escape shift**.
+
+Since \(\epsilon_q=o(\tau)\), these corrected tests give exactly the margins used in §3.
+
+### 4.2 Bounds on the floor witnesses
+
+Impose externally, for every nonzero scalar,
+\[
+ \beta^{C_2S}<Y/B<\beta^{K_{\max}+C_3S},
+\]
+where \(K_{\max}\) bounds the sparse support. These are fixed sparse comparisons after multiplying by \(B\).
+
+The lower bound is available in completeness by the sparse nonvanishing estimate for \(H\), the algebraic norm lower bound for nonzero \(N(\beta)\), and a sufficiently large minimum support. The upper bound is immediate from the format.
+
+Choose
+\[
+ W=\left\lfloor\beta^{K_{\max}+C_4S}\right\rfloor
+\]
+with \(C_4>C_3+C\) and \(C_4>C_3+C_0\), increasing it for constant factors. Then every required floor witness lies in \([h,W]\), for large \(q\).
+
+All defining comparisons here are legitimate outer comparisons. For example, \(W\le\beta^b<W+1\) is expressed by comparing
+\[
+ W\beta^W,\quad \beta^{W+b},\quad (W+1)\beta^W,
+\]
+where the last expression is a sum of allowed terms.
+
+### 4.3 Uniform guarded rows
+
+This is the point that must be proved explicitly in the manuscript.
+
+Fix the outer dictionary. Include in its actual size parameter a sufficiently large constant multiple of
+\[
+ 1+W+T+C_0q+\sum_{\text{outer addressed offsets}}r.
+\]
+Call the resulting parameter \(B_*\), and take compiler precision \(R_c=H_0(B_*+1)\). The compiler's own precision padding is excluded from this sum. As in Period, these parameters must be fixed by equalities, not merely lower bounds.
+
+The following three properties are needed.
+
+1. **Totality.** Every row at a relative index in the required bounded interval admits the translated anchor table. Indeed, the sharp anchor estimate gives
+   \[
+   \eta=a-\sum_i c_i\beta^{k_i}=O(\beta^{-2R_c}),
+   \]
+   and at relative index \(r\) the normalized coarse residual is
+   \[
+   r+\eta+O(a\rho^a),\qquad \rho<1,
+   \]
+   uniformly in the interval. Since \(k_1\ge10R_c\), this is far below the coarse tolerance \(\epsilon\beta^{k_1}\). The translated rows satisfy the guards.
+
+2. **Uniqueness.** Every admissible guarded table has the anchor's relative marker list. This is the original separated-leading-exponent argument: two different signed lists differ by \(\gg\beta^{k_*}\) at their highest unmatched exponent, whereas the two coarse tolerances and the guarded index difference are too small. This argument does not depend on whether the row was chosen externally or quantified internally.
+
+3. **Uniform comparison accuracy.** For every allowed candidate \(w,u\), all *actual exponents* used in (8) are bounded by \(B_*\). After clearing fixed rational denominators, a nonzero intended comparison therefore has magnitude at least
+   \[
+   \bigl(C(B_*+1)\beta^{B_*}\bigr)^{-(d-1)}
+   \]
+   by the algebraic norm, up to a fixed denominator factor. The anchor residual contributes \(O(\beta^{B_*-2R_c})\), and the conjugate errors are smaller still because \(a\gg\beta^{10R_c}\). The fixed raw threshold \(T_{a-R_c}\) separates the three signs uniformly.
+
+The third assertion concerns the exponents in the **decoded comparison**, not the hidden marker exponents. No additional bound on those exponents enters the norm estimate.
+
+For syntax, an addressed outer offset \(r\) has a fixed marker pair with separation \(g+r\). Comparing the second marker at an arbitrary guarded row \(s\) with the first marker at another guarded row shifted by \(g\) enforces the translation \(s\mapsto s+r\). Thus we can obtain all of
+\[
+ w+s_i,\quad u+r,\quad w+L,\quad w+s_i-h
+\]
+using only outer addressed offsets, with the last obtained by a backwards translation. The condition \(w\ge h\) ensures nonnegativity. Order of rows gives the remaining bounds.
+
+After clearing the positive denominator in (8), the threshold \(\tau=\beta^{-h}\) uses just the powers at \(w+s_i-h\). There is no need for a term \(w\beta^{u+r}\), no need to name \(u-w\), and no variable-length list.
+
+Most importantly, the forbidden-pair test has the logical form
+\[
+ \neg\exists(\text{candidate rows and their local tables})\
+ [\text{guards}\land\text{links}\land\text{bad comparison}].
+\]
+Totality prevents a genuine bad pair from disappearing for lack of local tables. Uniqueness and uniform precision prevent a false bad pair from being introduced.
+
+**This resolves the polarity issue.** Merely proving that selected outer rows have tables would not suffice.
+
+## 5. Finite fibres and the lower reduction
+
+The original support tower works: three iterated floors of powers of \(\beta\) starting at \(x\) eventually dominate every fixed multiple of
+\[
+ R=\lceil\exp(\exp(x^{110}))\rceil.
+\]
+All additional quantities, including \(W\) and the precision parameter, are bounded for each fixed square input. The original consecutive-gap caps and first-marker cap then give finitely many possible anchors and marker tables.
+
+The internal forbidden-pair variables are **bound variables**, not coordinates of an external witness tuple.
+
+Consequently the constructed square gate has:
+
+* exact soundness;
+* nonempty finite outer fibres for every true input;
+* fixed first-order syntax.
+
+Multiplication follows by polarization. With the single-fold theorem stated in the source notes, the infinitude-to-truth reduction is now valid.
+
+There is, however, a useful way to remove that external dependency.
+
+### Independent replacement for the single-fold input
+
+The available offset language already has multiplication and the finite-fibre function \(b=\lfloor\beta^r\rfloor\). Together they give a finite-fibre definition of variable exponentiation.
+
+For \(a\ge2\), define
+\[
+ X_s(a)+Y_s(a)\sqrt{a^2-1}
+ =(a+\sqrt{a^2-1})^s.
+\]
+The positive solutions of \(X^2-(a^2-1)Y^2=1\) are exactly these powers, by the usual least-unit argument. Moreover
+\[
+ Y_s(a)\equiv s\pmod{a-1},\qquad Y_s(a)\ge a^{s-1}.
+\]
+Thus, whenever \(a\) is sufficiently large and \(n+1<a-1\), the conditions
+\[
+ X^2-(a^2-1)Y^2=1,\quad
+ Y>0,\quad
+ Y\equiv n+1\pmod{a-1},\quad Y\le\beta^a
+\]
+select precisely \(Y_{n+1}(a)\), provided that value satisfies the cap. Indeed \(s\ge a-1\) violates the cap.
+
+For \(u\ge1\), choose
+\[
+ b=\lfloor\beta^{C(u+n+2)^2}\rfloor
+\]
+with sufficiently large fixed \(C\). Apply this construction at \(a=b,ub\). Both intended Pell values satisfy the cap. The recurrence for \(Y_s\) gives
+\[
+ \frac{Y_{n+1}(a)}{(2a)^n}
+ =1+O(n/a^2).
+\]
+Hence
+\[
+ \left|\frac{Y_{n+1}(ub)}{Y_{n+1}(b)}-u^n\right|<\tfrac12.
+\]
+Nearest-integer comparison defines \(u^n\) with finite fibres. The zero-base cases are elementary.
+
+For completeness, finite computation tableaux can now be checked with finite fibres using binary masks. Binary inclusion of \(A\)'s set bits in \(B\)'s set bits is equivalent, for \(A\le B\), to oddness of \(\binom BA\), by expansion of \((1+X)^B\) modulo two. That coefficient is extracted without carries from
+\[
+ (1+2^{B+1})^B
+\]
+at bit block \(A(B+1)\), using division with remainder. All operations have finite fibres. Inclusion and complement give arbitrary fixed Boolean operations on bounded masks: partition the full mask into the four disjoint truth-value classes of two masks, requiring their sum to be the full mask.
+
+A deterministic machine's first \(t+1\) configurations on a blank tape fit in a \((t+1)\)-by-\((t+1)\) rectangle. Use one bit mask per cell symbol and head-state label. The initial row, one-hot conditions and fixed local transition rule are Boolean mask identities with shifts by \(1,t+1,t+2,t\), using boundary masks and powers of two. The first-column mask, for example, is
+\[
+ \frac{2^{(t+1)^2}-1}{2^{t+1}-1}.
+\]
+This checks the entire tableau by a fixed circuit. The final row tests whether the machine signals an output at time \(t\). Every mask and auxiliary is bounded for fixed \(t\).
+
+Use a machine that signals exactly once for each newly enumerated member of \(W_e\). The resulting external witness relation has infinitely many tuples exactly when \(W_e\) is infinite. This is \(0''\)-hard. Quantifying that some external coordinate exceeds every bound produces a first-order sentence.
+
+This alternative uses no single-fold Diophantine representation theorem. The elementary Pell cap is the key additional observation.
+
+## 6. Matching general upper bound
+
+The specialized upper proof cited in the notes does not by itself establish the claimed general theorem. Here is an independent route.
+
+Write \(W_n=n\operatorname{Tr}(\beta^n)\). Discard the finite initial irregularity; \(W_n\) is eventually positive, increasing and computable.
+
+### Step 1: reduction to index quantification
+
+Replace predicate occurrences by quantification over indices with \(x=W_n\). Ordinary number quantifiers can be eliminated in favour of index quantifiers and Presburger atoms involving the \(W_n\).
+
+Indeed, for an innermost remaining ordinary existential variable \(x\), take a common period \(D\) for all congruence atoms. If the least satisfying \(x\) is at least \(D\), truth changes between \(x-D\) and \(x\). Some linear inequality must change for some assignment of its index variables. Thus \(x\) lies among a fixed finite list of rounded linear boundary expressions in the other numerical parameters and the guessed sequence values. Substitute those candidates by Presburger elimination. The cases \(x<D\) are finite. Negation handles universals.
+
+### Step 2: locality of fixed linear comparisons
+
+Partition indices into dyadic blocks \([2^b,2^{b+1})\). For a fixed sum of at most \(r\) terms \(c_iW_{n_i}\), group occupied blocks into consecutive runs.
+
+Within a run the ratio between maximum and minimum index is bounded in terms of \(r\). Any nonzero subsum on such indices satisfies
+\[
+ \left|\sum_i c_i W_{n_i}\right|
+ \ge \beta^{\min n_i}(\max n_i)^{-C_r} \tag{9}
+\]
+for sufficiently large minimum index.
+
+To prove (9), induct on the number of terms. A gap exceeding a sufficiently large multiple of \(\log(\max n_i)\) separates the upper subsum from the lower by the induction hypothesis; if the upper subsum vanishes, use the lower one. With no such gap, factor \(\beta^{\min n_i}\) from the dominant contribution. Its remaining algebraic integer has polynomially bounded conjugates, so if nonzero its magnitude is inverse-polynomially bounded. The other conjugate contributions are exponentially smaller by strict dominance. If the algebraic integer vanishes, all its conjugates vanish and the sum is zero.
+
+Distinct runs have an empty block between them. By (9), the highest nonzero run determines the sign, except for a fixed finite initial region. Thus all atomic comparisons reduce to block order and computable relations supported on tuples of bounded block span. Congruences reduce to computable unary colours and finite disjunctions.
+
+This argument accommodates neutral conjugates without alteration.
+
+### Step 3: reduction to a computably coloured order
+
+For a structure with finite computable blocks, block order and computable bounded-span relations, eliminate element quantifiers while retaining block quantifiers.
+
+For \(\exists x\), split according to whether its block is within the fixed locality radius of some free element's block.
+
+* In the near case, enumerate the finitely many relative block positions. Search the corresponding finite block for \(x\). This produces a new computable local relation, possibly of larger fixed radius.
+* In the far case, all local atoms involving \(x\) and another free element are false. The remaining local conditions on \(x\) amount to a computable unary colour of its block, and one retains an ordinary block-order quantifier.
+
+Disjunction and negation preserve this form. A sentence therefore reduces effectively to first-order truth on \(\mathbb N\) with order and finitely many computable unary colours.
+
+Finally, translate that sentence into a deterministic parity word automaton by the standard effective logical automata theorem. Its run on the computable colour word is computable. Deciding which of its finitely many states recur infinitely often is a \(0''\) computation, and determines acceptance.
+
+This proves the required general \(0''\) upper bound. It uses only strict dominance, not hyperbolicity or the special arithmetic of the quadratic example.
+
+## 7. Final assessment
+
+| Component | Assessment |
+|---|---|
+| Hyperbolic-only rigidity | Valid with the projected middle-cell correction |
+| Neutral primitive ideal mass | Valid in summed absolute-error form |
+| Simultaneous packing | Valid |
+| Good-modulus interpolation | Valid; goodness need not be definable |
+| Exact logarithmic congruences | Valid; use identity (6) |
+| Nonzero escape | Valid with \(C_0>e\) and sufficiently small \(c\) |
+| Two-row universal comparison | Valid subject to the explicit uniform guarded-row lemma |
+| Finite outer fibres | Valid with the fixed precision and marker caps |
+| Full first-order lower bound | Supported by the repaired argument |
+| Positive existential infinitude in the neutral case | Not established |
+| General matching upper bound | Separate proof required; a route is given in §6 |
+
+**Recommended next target:** formalize the uniform guarded-row lemma, including its negative occurrence. This is the genuinely new semantic obligation. The arithmetic estimates have substantial slack; the greatest remaining risk is a mismatch between the availability of a decoded row and the quantifier polarity of the formula using it.
+
+The mixed-neutral case does not appear to require any further Diophantine approximation theorem, neutral recurrence estimate, or fine neutral grid. The combination of simultaneous coarse packing and forward-shift certification removes precisely those requirements.

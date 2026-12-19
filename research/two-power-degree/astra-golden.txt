@@ -1,0 +1,297 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 15 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+The reviewed draft is Golden.md, Sections 1–5. The quantitative extensions in later sections came after this reading.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+## Referee verdict
+
+**I find the nearly quadratic theorem sound, including the uniform translated version.** I do not find a counterexample or a missing arithmetic hypothesis in the Subspace Theorem or triangle arguments. In particular, the varying multiplier \(b=1-5^l\varphi^{-t}\) does not introduce a moving-coefficient problem in either application of the Subspace Theorem.
+
+I would make a few proof clarifications and add two results:
+
+1. **Mesoscopic localization:** An interior one forces nearly quadratically many ones in every sufficiently large square neighborhood of that site, independently of the row number.
+2. **Thinner moving bands:** For every \(h=h(M)\to\infty\) with \(h=o(M)\), the number of ones in
+   \[
+   M\le n\le2M,\qquad |p-(2n-1)|\le h
+   \]
+   is
+   \[
+   \boxed{\ \omega_\epsilon(h^{2-\epsilon})\ }.
+   \]
+   The same conclusion holds uniformly for disagreements under the interior translation hypotheses. Moreover, even the **seven central positions** contain an unbounded number of ones in every sufficiently late dyadic row interval.
+
+These do not settle the exact single-position problem.
+
+---
+
+## 1. Audit of the draft
+
+### Arithmetic and coding
+
+The identities, lattice map, conjugation signs, digit positions, and residue correction are correct. In particular:
+
+- The lattice element subtracted in obtaining the digit representative is indeed \(P_k-S_k\), not \(S_k-P_k\).
+- The two defining rectangles have areas \(\varphi\) and \(1/\varphi\), summing to \(\sqrt5\).
+- The only possible nonzero interior-overlap translations are the stated pair \(\pm(1/\varphi,-\varphi)\).
+- The odd-time density reduction is valid because \(A\) is an expanding surjective toral endomorphism.
+- Both residue-count inequalities are valid. The individually bounded rounding corrections need not be constant on a box; their bounded number of possibilities suffices, including when advancing even indices.
+
+For (2), retain the warning about actual grid membership and both lift coordinates. Neither the word nor its high-digit residue alone certifies the required small lift.
+
+### Subspace Theorem lemma
+
+The minimal-subspace argument is valid. For clarity, explicitly state the form of the theorem used: for \(d\) independent forms at each place, the sufficient inequality is
+\[
+\prod_{v\in S}\prod_{i=1}^d
+\frac{|L_{iv}(X)|_v}{\|X\|_v}
+\le H(X)^{-d-\delta}.
+\]
+In the lemma, the outside-\(S\) vector norms are exactly one, since at least one coordinate is an \(S\)-unit and all coordinates are integral there.
+
+The first application, to a nonzero linear form in the independent coordinates, uses the lower bound on the replaced coordinate **at the particular embedding being tested**. The hypotheses give precisely this. The second application has two small real factors, each with normalized exponent \(1/2\), hence the stated \(e^{-\eta M}\) bound.
+
+Uniformity follows by contradiction with an arbitrary countersequence, not from any effective uniform version of the theorem.
+
+### Triangles and the translated case
+
+The critical identities are
+\[
+|5^n\varphi^{-p}|=\varphi^{-x},\qquad
+|(5^n\varphi^{-p})'|=\varphi^{x+y}.
+\]
+Consequently the three slacks are exactly the required approximation and integrality margins.
+
+The treatment of varying translations is correct: at a rounded interior site the expression to which the lemma applies is
+\[
+5^n\varphi^{-p}-5^{n+l}\varphi^{-(p+t)}.
+\]
+These are two \(S\)-units with fixed coefficients \(1,-1\), both subject to the required embedding and height bounds. One must **not** instead regard \(b\) as a fixed coefficient. The draft avoids this error.
+
+The exceptional regions, slack redistribution, rounding, disjointness by the integral norm, and cell charging all check out. In the charging argument, the use of the forward cell in the \(n\)-direction is important: it preserves the denominator inequality even when \(n=v_\xi\).
+
+### Section bound and moment argument
+
+I checked the potentially fragile constants:
+
+- At the ramified place, \(|5|_v=1/5\), and minimality of a positive denominator exponent gives
+  \[
+  5^{v_i-1}<|\xi_i|_v\le5^{v_i}.
+  \]
+- The height bound follows from
+  \[
+  \max A_i\le x_0,\quad
+  \max B_i+\max C_i=W-x_0.
+  \]
+  The product of the vector norms over \(S\) is **at least** its projective height, which is the correct direction.
+- The denominator gaps exclude every fixed affine dependence, even with arbitrarily varying \(b\).
+- The uncovered strips below the bases really are disjoint and uncovered. The enlarged norm constant is \(4c^2\varphi<1\).
+- The retained width is \(3r/4\), the greedy grouping coefficient is \(1+2/63<17/16\), and
+  \[
+  \frac{45}{64}-\frac{17}{32}-\frac{2e}{1-e}>0
+  \qquad(0<e\le 1/100).
+  \]
+- The dyadic boundary estimate is sufficient, including triangles whose contact with the square is arbitrarily small.
+
+Minor wording fixes: restrict the minimal-denominator strict inequality to \(v_i>0\), as is automatic for the last nonzero coefficient in the contradiction; and specify that the section removals and lengths in §4.3 are clipped to \(Q\). Neither changes the proof.
+
+---
+
+## 2. A stronger local consequence of the triangle argument
+
+The following refinement is useful because it does **not** require the largest triangle to be small relative to the observation square.
+
+### Lemma (local rigidity)
+
+Fix \(0<e\le1/100\). There are constants \(\kappa_e>0\) and \(H_e\) such that, for an axis-parallel square \(Q\) of side \(H\ge H_e\) in the triangle plane, either
+
+1. its uncovered area satisfies \(F\ge\kappa_e H^{2-e}\); or
+2. one region contains the entire concentric square of side \(H/2\).
+
+The constants are uniform in \(b\). Exceptional unbounded regions are allowed.
+
+### Proof
+
+First retain the sharper conclusion implicit in §4.2. For a fixed number of sections on one vertical line, on a scale \(H\to\infty\), if their sides and span are \(O(H)\) and their lengths are bounded below by a positive multiple of \(H\), then
+\[
+\sum_i r_i\le W+\max_i(x_0-A_i)+o(H).
+\tag{11}
+\]
+Indeed the expression preceding the Subspace Theorem application is exactly
+\[
+P=W+x_0-\min_i A_i.
+\]
+Any violation of (11) by \(\delta H\) gives exponential smallness in \(H\), while the height is \(\exp(O(H))\) and the denominator gaps are \(\gg H\). The same proof applies. The constants in (11) may depend on the fixed section bounds.
+
+Next, without assuming \(r_*=o(H)\), the moment argument gives
+\[
+\sum_{\substack{\triangle\subset Q}}r^{2-e}
+\ll_e H^{2-e}+F.
+\tag{12}
+\]
+To see this, remove triangles of side \(>H\) at every scale, including exceptional regions. Only \(O(1)\) such regions meet \(Q\): each contains a triangle of side comparable to \(H\) in a fixed enlargement of \(Q\), and they are disjoint. Their contribution to the component-count error is therefore \(O(RH)\). For the remaining boundary triangles use
+\[
+\sum_{\mathcal B:\,r\le H}r^{2-e}\ll_e H^{2-e}.
+\]
+Integrate as in §4.3 up to \(K_0H\), rather than \(K_0r_*\). The same positive coefficient proves (12).
+
+Suppose the lemma fails along a sequence with \(H\to\infty\) and \(F=o(H^{2-e})\). Rescale the squares to \([0,1]^2\). By (12) and the boundary estimate, the total area of triangles of side \(<\delta H\) meeting \(Q\) is
+\[
+O_e(\delta^e H^2).
+\]
+At each fixed positive rescaled size there are only boundedly many larger triangles. Passing diagonally to limits of their three defining parameters, allowing infinite limits, gives a countable family of regions with disjoint interiors covering the unit square almost everywhere. The small-triangle estimate ensures that no positive area disappears in taking this limit.
+
+I claim this limiting covering consists of a single region on the square.
+
+Take a generic vertical line \(x=x_0\). A finite limiting triangle with a positive section has section length
+\[
+L_i=r_i-(x_0-A_i).
+\]
+For every finite group of such sections, (11) passes to the limit:
+\[
+\sum_i L_i+\sum_i(x_0-A_i)
+\le W+\max_i(x_0-A_i).
+\tag{13}
+\]
+Here every \(x_0-A_i>0\), excluding the countably many exceptional vertical lines.
+
+There are at most two sections clipped by the top or bottom of the square. There is also at most one positive section coming from a region with limiting left boundary \(A=-\infty\): two such regions would intersect on extending sufficiently far to the left. Any remaining unbounded region with positive section must be clipped at the top or bottom.
+
+Remove these at most three sections. Each remaining component is covered almost everywhere by full sections of finite triangles. **It cannot contain two such sections.** Otherwise choose two, then a finite set including them and covering all but an arbitrarily small length of the component. In (13),
+\[
+\sum_i(x_0-A_i)-\max_i(x_0-A_i)
+\]
+is bounded below by the smaller of the two chosen positive offsets. But \(W-\sum_iL_i\) can be made arbitrarily small, a contradiction.
+
+Thus only finitely many sections cover the generic vertical line. If more than one were needed, an upper endpoint would have to equal a lower endpoint:
+\[
+-C_i-x_0=B_j.
+\]
+There are only countably many such \(x_0\). Hence almost every vertical line is covered entirely by one region.
+
+Finally, any region containing a full vertical segment of the unit square at \(x\) contains the midpoint-height points immediately to its right, up to distance \(1/2\). Consequently two generic full vertical segments less than \(1/2\) apart must belong to the same region. By chaining, one region contains the whole square.
+
+Its defining inequalities have strictly positive margin on the concentric half-square. The corresponding original region therefore contains that half-square for all sufficiently large members of the sequence, a contradiction. \(\square\)
+
+---
+
+## 3. Consequences for the moving center
+
+### A. A one forces a large local population
+
+There exist \(c_e>0,L_e\) such that if \(d(n_0,p_0)=1\), then any square
+\[
+|n-n_0|\le L,\qquad |p-p_0|\le L,\qquad L\ge L_e,
+\]
+lying in the interior cone \(n\ge0,\ |p|\le an\), contains at least
+\[
+c_e L^{2-e}
+\]
+ones.
+
+**Proof.** Take a concentric triangle-coordinate square of comparable side with room for the fixed cell-charging radius. If the conclusion fails along a sequence, the uncovered area is \(o(L^{2-e})\). Local rigidity gives one label \(\xi\) covering the inner half-square.
+
+There is a site in its inner quarter with a zero word of the fixed charging radius, since otherwise the number of ones is already \(\gg L^2\). Its digit representative supplies the same label by disjointness. Thus \(1-\xi\ge0\).
+
+At the original central one the three inequalities have slack \(\gg L\). Writing \(T=5^{n_0}\varphi^{-p_0}\) and \(z=T\xi\), this gives
+\[
+z\in O,\qquad 0\le T-z\ll\varphi^{-cL},\qquad |z'|\ll\varphi^{-cL}.
+\]
+Equality \(T=z\) is impossible because \(|T'|\ge1\). Hence \((T-z,-z')\) lies in the interior of the digit-zero rectangle. This contradicts the central one. \(\square\)
+
+This is a local statement at arbitrary sublinear scales; no relation between \(L\) and \(n_0\) is required.
+
+### B. Thinner bands, including uniform disagreements
+
+Let \(N_b(M,h)\) count the requested ones or disagreements in the moving band of half-width \(h\). Assume the original and translated centers have fixed positive proportional margins inside the interior cone, with row indices \(O_D(M)\). For \(h\le c_0M\), where \(c_0\) is sufficiently small relative to these margins, let \(r_*(M)\) be the largest triangle meeting a slightly enlarged tube. The draft's uniform-smallness argument gives
+\[
+r_*(M)=o(M)
+\]
+uniformly over the translations.
+
+Then the stronger quantitative conclusion is
+\[
+\boxed{\displaystyle
+N_b(M,h)\gg_e
+h^{2-e}\frac{M}{h+r_*(M)}
+}
+\tag{14}
+\]
+for all sufficiently large \(h\).
+
+**Proof.** Place triangle-coordinate squares of side \(H\asymp h\) along the image of the center line, with successive concentric half-squares overlapping in their interiors. Choose the small comparability constant so the full squares and their charging neighborhoods lie in the band.
+
+Call a square good if its uncovered area is at least \(\kappa_e H^{2-e}\). Each good square contributes \(\gg_e h^{2-e}\) requested sites by charging, and the squares have bounded overlap.
+
+Every consecutive run of bad squares has its inner half-squares contained in **one common region**, by local rigidity and disjointness. Its length along the center is consequently \(O(h+r_*)\). The center segment has length \(\asymp M\), so there are \(\gg M/(h+r_*)\) good squares, proving (14). \(\square\)
+
+In particular, uniformly whenever \(h\to\infty\) and \(h=o(M)\),
+\[
+N_b(M,h)=\omega_e(h^{2-e}).
+\]
+For example \(h=M^\theta\), \(0<\theta<1\), gives a lower bound exceeding every fixed multiple of \(M^{\theta(2-e)}\) eventually. This does not give the conjecturally more natural scale \(Mh^{1-e}\).
+
+### C. Seven central positions already suffice for an unbounded count
+
+There is also a direct arithmetic improvement at constant width:
+\[
+\boxed{\displaystyle
+\sum_{M\le n\le2M}\ \sum_{j=-3}^{3}
+d(n,2n-1+j)\longrightarrow\infty .
+}
+\tag{15}
+\]
+
+In fact no interval of \(\delta M\) consecutive rows in this range can have all seven positions zero, for any fixed \(\delta>0\) and sufficiently large \(M\).
+
+**Proof.** Put
+\[
+T_n=5^n\varphi^{-(2n-1)},\quad
+\alpha=\gamma^2,\quad T_n=P_n+R_n,\quad t=\varphi^{-1}.
+\]
+Thus \(T_{n+1}=\alpha T_n\) and \(\alpha'=\beta^2\). Seven central zeros imply, by the separated-digit geometric series,
+\[
+0\le R_n\le t^3,\qquad -t^4\le P_n'\le t^3.
+\]
+For consecutive such rows,
+\[
+E=P_{n+1}-\alpha P_n\in O
+\]
+satisfies
+\[
+-t^3\le E\le\alpha t^3,\qquad
+-t^4-\alpha't^3\le E'\le t^3+\alpha't^4.
+\]
+Numerically these intervals are contained in
+\[
+[-0.237,0.452],\qquad[-3.237,2.147].
+\]
+The only lattice element in this rectangle is zero. Indeed, writing \(E=b+c\varphi\) gives \(|c|\le1\); \(c=1\) has no candidate in the first interval, and \(c=-1\) leaves only \(E=2-\varphi\), whose conjugate is \(\varphi^2>2.147\).
+
+Thus throughout a zero run,
+\[
+P_{n+1}=\alpha P_n,\qquad R_{n+1}=\alpha R_n.
+\]
+At the midpoint of a run of length \(L\), propagation from its two ends yields
+\[
+|T_n-P_n|,\ |P_n'|\ll e^{-cL}.
+\]
+For \(L\ge\delta M\), the draft's Subspace Theorem lemma applied to the single unit \(T_n\) gives a contradiction. Therefore the maximal run is \(o(M)\), proving (15). \(\square\)
+
+The same proof works for any fixed offset of the seven-position window. For disagreements, eleven positions suffice uniformly: with radius five the difference representatives give
+\[
+|E|\le(\alpha+1)t^5,\qquad
+|E'|\le(\alpha'+1)t^4.
+\]
+Their product is less than one, forcing \(E=0\) by the integral norm. The midpoint argument then uses the two translated units.
+
+As an additional consequence, summing (15) over dyadic intervals gives \(\omega(\log X)\) ones in the seven central positions up to row \(X\).
+
+---
+
+## 4. Remaining obstruction
+
+The distinction between a thin band and the exact center is substantive. A long run of zeros at the **single** central digit does not force the integral transition error \(E\) to vanish. The seven-position proof works precisely because the resulting error rectangle contains no nonzero lattice point.
+
+The strongest immediate target is therefore to classify the possible transition errors under a persistent single-central-zero constraint, and determine whether their nonzero itineraries admit an additional arithmetic obstruction for this particular algebraic orbit. Neither the area estimate nor the local rigidity lemma supplies that obstruction.
+
+For condition (1), the missing ingredient remains distinct high-digit residues among repeated central words. None of these population estimates establishes that separation or the small-lift requirement (2).

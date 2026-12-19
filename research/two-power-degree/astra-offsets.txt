@@ -1,0 +1,1310 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+The source drafts are Golden.md and Returns.md. See Offsets.md for the combined arguments and scope.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Research handoff: a two-sided residue argument for the missing return, and quantitative bounded-offset density
+
+I obtain two results that seem worth developing independently.
+
+1. **A new sufficient condition for the degree work.** Positive exponential complexity at the natural precision, with an exponential observation horizon, suffices for the missing return. The exponent of the complexity can be arbitrarily small. In fact, under this condition one gets \(\log M_C(q)\gg q\) on a set of positive lower density.
+
+   The important point is that small local residue multiplicity allows a residue to be predicted from **either side** of a block. Combining many moduli then makes the intervening block almost determined by its two neighbors. Iterating this observation gives a complexity contraction. This does not require global packing at anything close to the ambient dimension.
+
+2. **An explicit quantitative substitute for Berend in this particular field.** There is an elementary construction giving a bounded-offset hitting theorem, with a tower bound whose height is linear in the requested word length. It applies to arbitrary starting points outside a specified torsion neighborhood. Combining it with the quantitative Subspace Theorem argument in the draft gives a shrinking-target theorem for the actual powers, simultaneously over many starting offsets.
+
+Neither result proves exact-line density or the missing return unconditionally. The first result gives what I think is the more promising new target for the degree problem.
+
+I give the proofs below. The quantitative Subspace Theorem input is the one stated in Section 7.1 of the supplied draft. The other arguments are elementary.
+
+---
+
+# 1. A complexity criterion for the missing return
+
+Keep the notation of Returns.md:
+\[
+ A=\begin{pmatrix}0&1\\-5&5\end{pmatrix},\qquad
+ x_k=\beta^k(1,\beta)^\top,\qquad
+ x_k=m_k+f_k,
+ \quad f_k\in[-1/2,1/2)^2.
+\]
+In particular \(x_{k+1}=Ax_k\).
+
+For an integer \(s\ge1\) define the integral block displacement
+\[
+ C_k(s)=m_{k+s}-A^s m_k
+       =A^s f_k-f_{k+s}\in\mathbb Z^2.
+ \tag{11}
+\]
+For \(D>0\) let
+\[
+ \mathcal P_D(s)=
+ \#\{C_k(s):1\le k\le \lfloor\beta^{Ds}\rfloor\}.
+ \tag{12}
+\]
+
+The use of block displacements rather than digit strings makes the argument independent of coding boundaries.
+
+## Theorem 1. Exponential complexity suffices
+
+Suppose that for some \(D,\rho>0\),
+\[
+ \log\mathcal P_D(s)\ge \rho s
+ \qquad\text{for all sufficiently large integers }s.
+ \tag{13}
+\]
+Then there exist constants \(C,c>0\) such that
+\[
+ \big\{q:\log M_C(q)\ge cq\big\}
+ \tag{14}
+\]
+has positive lower density.
+
+Here \(M_C(q)\) is defined with precisely the mesh and observation interval in Returns.md.
+
+In particular, subject to the other inputs of that note, (13) suffices for the proposed two-jump conclusion.
+
+The point of (13) is **not** that we know it for the specified algebraic orbit. We do not. Its advantage is that it asks only for exponentially many distinguishable orbit segments at some positive exponential rate. There is no requirement of near-optimal packing, coverage of every word, or any prior information about lifted residues.
+
+The proof occupies Sections 1.1–1.4.
+
+## 1.1. Elementary facts about the displacement complexity
+
+For a finite interval \(I\) of integer indices put
+\[
+ p_I(s)=\#\{C_k(s):k,k+s\in I\},\qquad p_I(0)=1.
+\]
+Whenever the indicated lengths fit in \(I\),
+\[
+ p_I(s+t)\le p_I(s)p_I(t).
+ \tag{15}
+\]
+Indeed
+\[
+ C_k(s+t)=A^t C_k(s)+C_{k+s}(t).
+\]
+
+There is an absolute constant \(B\) with
+\[
+ \log p_I(s)\le Bs
+ \tag{16}
+\]
+for every \(I,s\ge1\) of interest. This follows by iterating (15), since \(C_k(1)\) belongs to a fixed finite set.
+
+We also have the following two useful estimates. Constants in them depend only on \(A\).
+
+* If \(C_k(s)=C_l(s)\), then
+  \[
+    \|f_k-f_l\|_\infty\le B_1\gamma^{-s}.
+    \tag{17}
+  \]
+  This follows from
+  \[
+    f_k-f_l=A^{-s}(f_{k+s}-f_{l+s}).
+  \]
+
+* Under the lattice isomorphism \(\mathcal L\) of Section 2 of the golden-ratio draft, the element of \(O\) corresponding to \(C_k(s)-C_l(s)\) has embeddings bounded by
+  \[
+    B_2\gamma^s,\qquad B_2\beta^s.
+    \tag{18}
+  \]
+  Consequently, if that element is nonzero, its absolute field norm is at most
+  \[
+    B_2^2\,5^s.
+    \tag{19}
+  \]
+
+The second estimate follows directly from (11) and the diagonalization of \(A\). Using the two separate expansion rates in this estimate is useful.
+
+## 1.2. Many moduli give a large combined ideal
+
+Write
+\[
+ \mathfrak d_q=(\gamma^q-1)O.
+\]
+The lattice isomorphism identifies \(D_q\mathbb Z^2\) with \(\mathfrak d_q\) in the Minkowski lattice.
+
+For a finite set \(\mathcal Q\) define
+\[
+ \mathfrak d(\mathcal Q)=\bigcap_{q\in\mathcal Q}\mathfrak d_q.
+\]
+This is the ideal-theoretic least common multiple.
+
+### Lemma 1
+
+For all sufficiently large \(Q\), if
+\[
+ \mathcal Q\subseteq (Q/2,Q]\cap\mathbb Z,\qquad
+ \#\mathcal Q\ge 0.49Q,
+ \tag{20}
+\]
+then
+\[
+ \log N\mathfrak d(\mathcal Q)
+ \ge \frac{Q^2}{32}\log 5.
+ \tag{21}
+\]
+
+### Proof
+
+For positive integers \(a,b\), the polynomial Euclidean identity, or the usual subtraction algorithm on exponents, gives
+\[
+ \mathfrak d_a+\mathfrak d_b=\mathfrak d_{\gcd(a,b)}.
+\]
+Thus when adding \(\mathfrak d_q\) to the least common multiple of the earlier ideals, the loss from their common factors is bounded by the product of the norms of \(\mathfrak d_e\) over proper divisors \(e\mid q\).
+
+More explicitly, this follows prime ideal by prime ideal from
+\[
+ \min\left(v(\mathfrak d_q),\max_{a<q}v(\mathfrak d_a)\right)
+ =
+ \max_{a<q}\min\left(v(\mathfrak d_q),v(\mathfrak d_a)\right).
+\]
+We may overestimate the loss using all earlier positive integers, not just those in \(\mathcal Q\).
+
+Since
+\[
+ N\mathfrak d_q=(\gamma^q-1)(\beta^q-1)
+ =5^q(1-\gamma^{-q})(1-\beta^{-q}),
+\]
+we have
+\[
+ q\log5-O(1)\le\log N\mathfrak d_q\le q\log5.
+\]
+It follows that
+\[
+ \frac{\log N\mathfrak d(\mathcal Q)}{\log5}
+ \ge
+ \sum_{q\in\mathcal Q}q
+ -
+ \sum_{q\le Q}\sum_{\substack{e\mid q\\e<q}}e
+ -O(Q).
+\]
+The first sum is at least
+\[
+ \left(\frac38-\frac1{100}\right)Q^2-O(Q).
+\]
+The second sum is bounded by
+\[
+ \sum_{j=2}^{Q}\sum_{e\le Q/j}e
+ =
+ \frac{Q^2}{2}\sum_{j=2}^\infty\frac1{j^2}
+ +O(Q\log Q).
+\]
+Now
+\[
+ \frac38-\frac1{100}
+ -\frac12\left(\frac{\pi^2}{6}-1\right)
+ >\frac1{32}.
+\]
+This proves (21). \(\square\)
+
+This estimate is deliberately wasteful. A cyclotomic refinement should improve the constants, but none is needed below.
+
+## 1.3. The two-sided prediction lemma
+
+This is the main observation.
+
+Suppose that for many \(q\) of size \(Q\), knowing the ordinary fine box of a point leaves very few possibilities for its residue modulo \(D_q\).
+
+A sufficiently long **future** displacement \(C_k(L)\) determines that box up to bounded ambiguity, by (17). But a sufficiently long **past** displacement \(C_{k-L}(L)\) also restricts the residue of \(m_k\), because
+\[
+ m_k=A^L m_{k-L}+C_{k-L}(L).
+\]
+
+Combining these facts at the two endpoints of an intervening block controls its displacement in the combined ideal.
+
+### Lemma 2. Two-sided contraction
+
+Let
+\[
+ L=100Q^2,\qquad s=\left\lfloor Q^2/40\right\rfloor.
+\]
+Let \(I\) be a finite integer interval contained in
+\[
+ [10q^2,\lfloor\beta^{Cq^2}\rfloor]
+ \quad\text{for every }q\in\mathcal Q,
+ \tag{22}
+\]
+where \(\mathcal Q\) satisfies (20). Suppose
+\[
+ \log M_C(q)<cq\qquad(q\in\mathcal Q).
+ \tag{23}
+\]
+Then, for sufficiently large \(Q\),
+\[
+ \log p_I(2L+s)
+ \le
+ 2\log p_I(L)+2cQ^2+O(Q),
+ \tag{24}
+\]
+with an absolute implied constant.
+
+In particular, put \(h_I(t)=t^{-1}\log p_I(t)\). There are absolute constants \(\kappa>0,B_3>0\) such that
+\[
+ h_I(2L+s)\le(1-\kappa)h_I(L)+B_3c+O(Q^{-1}).
+ \tag{25}
+\]
+
+### Proof
+
+Consider the block beginning at \(k\), and fix its two exterior displacements
+\[
+ P=C_k(L),\qquad R=C_{k+L+s}(L).
+\]
+The unknown is the middle displacement
+\[
+ W=C_{k+L}(s).
+\]
+
+For a fixed \(P\), all possible \(f_k\) lie in a set of sup diameter \(O(\gamma^{-L})\).
+
+Our choice \(L=100Q^2\) ensures
+\[
+ \gamma^{-L}\ll\beta^{-20Q^2},
+\]
+since \(100\log\gamma>20\log\beta\).
+Thus for each \(q\le Q\) all these \(f_k\) meet only a bounded number of the prescribed \(q\)-boxes.
+
+It follows from (23) that there are at most
+\[
+ B_4 e^{cq}
+\]
+possibilities for \(m_k\bmod D_q\mathbb Z^2\), and hence at most that many for
+\[
+ m_{k+L}=A^L m_k+P\bmod D_q\mathbb Z^2.
+\]
+
+Likewise, the fixed \(R\) leaves at most \(B_4e^{cq}\) possibilities for
+\[
+ m_{k+L+s}\bmod D_q\mathbb Z^2.
+\]
+Therefore
+\[
+ W=m_{k+L+s}-A^s m_{k+L}
+\]
+has at most \(B_4^2e^{2cq}\) possibilities modulo \(D_q\mathbb Z^2\).
+
+Taking the tuple of these residues for all \(q\in\mathcal Q\), the number of possible tuples is at most
+\[
+ \exp\left(2c\sum_{q\in\mathcal Q}q+O(Q)\right)
+ \le\exp(2cQ^2+O(Q)).
+ \tag{26}
+\]
+
+**The tuple determines \(W\) itself.** Indeed, two possible middle displacements with the same tuple differ by an element of \(\mathfrak d(\mathcal Q)\) after applying \(\mathcal L\). If that difference were nonzero, its absolute field norm would be at least
+\[
+ N\mathfrak d(\mathcal Q)\ge 5^{Q^2/32}
+\]
+by Lemma 1. But (19) bounds its norm above by
+\[
+ B_2^2\,5^s\le B_2^2\,5^{Q^2/40}.
+\]
+These are incompatible for large \(Q\).
+
+Finally,
+\[
+ C_k(2L+s)=A^{L+s}P+A^L W+R.
+\]
+There are at most \(p_I(L)^2\) choices for \((P,R)\), and (26) bounds the choices for \(W\) for each pair. This proves (24).
+
+Dividing by \(2L+s\) gives (25), because
+\[
+ \frac{2L}{2L+s}
+ \longrightarrow \frac{200}{200+1/40}<1.
+\]
+\(\square\)
+
+### Remarks on the size of the loss
+
+The numerical contraction is small, but it is a fixed contraction. That is all that is needed.
+
+More generally, if the bad moduli satisfy only
+\[
+ \log M_C(q)\le q^\epsilon,\qquad \epsilon<1,
+\]
+the additive error in (25) is \(O(Q^{\epsilon-1})\). Thus at large scales the contraction then has a vanishing error term.
+
+Nothing in Lemma 2 assumes that the residues associated to neighboring moduli are independent. The product bound (26) is an upper bound even in the presence of arbitrary dependencies.
+
+## 1.4. Iteration and proof of Theorem 1
+
+The observation interval has to be held fixed during the iteration. This is why the freedom to choose a sufficiently large constant \(C\) in Returns.md matters.
+
+Let \(B\) be as in (16). Choose a fixed integer \(d\) so large that
+\[
+ (1-\kappa)^d B<\rho/4,
+ \tag{27}
+\]
+and then fix \(c>0\) so small that
+\[
+ B_3c/\kappa<\rho/4.
+ \tag{28}
+\]
+
+We show that for some sufficiently large fixed \(C\), the set in (14) has positive lower density.
+
+Suppose otherwise for this \(C,c\). Then there are arbitrarily large integers \(Q_*\) for which the number of good moduli at most \(Q_*\) is \(o(Q_*)\).
+
+Take
+\[
+ Q_0=\lfloor Q_*/2^{d+2}\rfloor,\qquad L_i=100Q_i^2,
+\]
+and define recursively for \(0\le i<d\)
+\[
+ Q_{i+1}
+ =
+ \left\lceil
+ \sqrt{\frac{2L_i+\lfloor Q_i^2/40\rfloor}{100}}
+ \right\rceil.
+\]
+Then
+\[
+ L_{i+1}
+ =
+ 2L_i+\lfloor Q_i^2/40\rfloor+O(Q_i).
+ \tag{29}
+\]
+For large \(Q_*\) all the \(Q_i\) are at most \(Q_*\) and are bounded below by a fixed positive multiple of \(Q_*\), with the multiple allowed to depend on \(d\).
+
+In each interval \((Q_i/2,Q_i]\), all but \(o(Q_i)\) moduli satisfy (23). In particular we can apply Lemma 2 at each scale if the common interval \(I\) satisfies (22).
+
+Use
+\[
+ I=
+ \left[
+ 10Q_*^2,\,
+ \lfloor\beta^{D L_d}\rfloor+L_d
+ \right]\cap\mathbb Z.
+ \tag{30}
+\]
+Taking \(C\) sufficiently large in terms of \(D,d\), this interval lies in the allowed observation interval for every modulus used in the iteration. Indeed the ratio of \(L_d\) to the square of the smallest such modulus is bounded by a constant depending only on \(d\).
+
+By (15), (16) and (29), the additional \(O(Q_i)\) positions needed to pass to \(L_{i+1}\) cost \(O(Q_i^{-1})\) in normalized complexity. We obtain
+\[
+ h_I(L_{i+1})
+ \le (1-\kappa)h_I(L_i)+B_3c+O(Q_i^{-1}).
+\]
+Iteration, followed by (27) and (28), gives
+\[
+ h_I(L_d)<3\rho/4
+ \tag{31}
+\]
+for large \(Q_*\).
+
+On the other hand, passing from the prefix in (12) to the interval (30) discards at most \(10Q_*^2\) possible starting indices. By (13),
+\[
+ p_I(L_d)\ge e^{\rho L_d}-10Q_*^2.
+\]
+Consequently
+\[
+ h_I(L_d)\ge \rho-o(1),
+\]
+contradicting (31). This proves Theorem 1. \(\square\)
+
+---
+
+# 2. What the complexity criterion buys us
+
+## 2.1. A precise alternative if the degree return fails
+
+The contrapositive of Theorem 1 is worth recording separately.
+
+### Corollary 1
+
+Suppose there do not exist \(C,c>0\) for which \(\log M_C(q)\ge cq\) on a set of positive lower density. Then for every fixed \(D>0\),
+\[
+ \boxed{\displaystyle
+ \liminf_{s\to\infty}
+ \frac{\log\mathcal P_D(s)}{s}=0.}
+ \tag{32}
+\]
+
+In particular, for any fixed \(D\) there are unbounded lengths \(s\) for which the first \(\lfloor\beta^{Ds}\rfloor\) points of the exact orbit can be covered by \(e^{o(s)}\) sets of diameter \(O(\gamma^{-s})\).
+
+The last assertion follows from (17).
+
+One can also diagonalize: there would be a sequence \(s_i\to\infty\) and \(D_i\to\infty\) such that the first \(\lfloor\beta^{D_i s_i}\rfloor\) points admit covers of the indicated diameter and cardinality \(e^{o(s_i)}\).
+
+Thus failure of the desired return on the required density of moduli has a fairly strong ordinary-orbit consequence. It forces arbitrarily severe collapses of exponential-scale complexity, even with observation horizons of arbitrarily large fixed exponential rate.
+
+This is an unconditional dichotomy about the actual orbit. It is not a statement about generic starting points.
+
+## 2.2. A version directly in terms of distinct central words
+
+Let \(W_D(r)\) denote the number of distinct radius-\(r\) central words among rows
+\[
+ 1\le n\le\lfloor\beta^{Dr}\rfloor.
+\]
+
+### Corollary 2
+
+It suffices for the conclusion of Theorem 1 that for some \(D,\sigma>0\),
+\[
+ \log W_D(r)\ge \sigma r
+ \qquad\text{for every sufficiently large }r.
+ \tag{33}
+\]
+
+### Proof
+
+Take an odd index \(k=2n-1\). By the coding in Section 2 of the supplied draft, radius-\(r\) central cylinders have disjoint-interior rectangular representatives of side lengths comparable to \(\varphi^{-r}\), in a bounded fundamental region.
+
+Choose a sufficiently small fixed \(a_0>0\) with
+\[
+ a_0\log\varphi<\log\gamma.
+\]
+For \(r=\lfloor a_0s\rfloor\), points with the same displacement \(C_k(s)\) have mutual torus distances \(O(\gamma^{-s})\), by (17).
+
+Such a set meets only boundedly many radius-\(r\) cylinder rectangles. To see this, lift a small neighborhood to the bounded representative region, use the lower bound on rectangle side lengths, disjoint interiors, and the bounded number of relevant lattice translates. The same count applies to closed rectangles and hence to boundary codings.
+
+Taking the exponential observation constant in (12) sufficiently large to include the odd indices in question gives
+\[
+ W_D(\lfloor a_0s\rfloor)
+ \ll\mathcal P_{D'}(s)
+\]
+for a fixed \(D'\). Now (33) implies (13), with a reduced exponent. \(\square\)
+
+### Why this is different from the global packing route
+
+There are \(\asymp\varphi^{2r}\) admissible radius-\(r\) words. Condition (33) asks only for \(e^{\sigma r}\) words for some \(\sigma>0\), not for \(\varphi^{2r-o(r)}\) words.
+
+As a matter of symbolic complexity, positive exponential complexity is entirely compatible with omitting a cylinder. For example, a proper positive-entropy subshift of the golden-mean shift has that property.
+
+Thus the numerical hypothesis here is substantially below the kind of near-full packing hypothesis that would itself force coverage by a simple entropy argument. I do not claim that such a proper subshift can contain the actual algebraic orbit.
+
+## 2.3. The remaining gap
+
+The Subspace Theorem results in the draft supply superlinear lower bounds on the number of central words, and the quantitative version improves these by powers of logarithms along many scales.
+
+The theorem above requires positive **exponential** complexity, not merely polynomial complexity. There is still a large gap.
+
+Nevertheless, the residue problem can now be approached without trying to control the residue of any individual return. A failure of residue proliferation implies the explicit two-sided contraction (24). This is a new structural constraint that ordinary orbit arguments can try to contradict.
+
+---
+
+# 3. An elementary quantitative bounded-offset theorem
+
+I now turn to Fable's semigroup suggestion.
+
+Work on
+\[
+ X=\mathbb R^2/\mathcal D,\qquad
+ \mathcal D=\{(u,u'):u\in O\},
+\]
+with the quotient sup metric. Write
+\[
+ T=\operatorname{diag}(\alpha,\alpha'),\qquad
+ V=\operatorname{diag}(t,-\varphi),
+\]
+where
+\[
+ \alpha=\gamma^2,\qquad \alpha'=\beta^2,\qquad t=1/\varphi.
+\]
+Thus \(V=U^{-1}\).
+
+The exact central orbit satisfies
+\[
+ z_n=(5^n\varphi^{-(2n-1)},0)\pmod{\mathcal D},
+ \qquad z_{n+1}=Tz_n.
+\]
+The point \(V^jz_n\) codes the offset \(+j\).
+
+Define the iterated exponential functions
+\[
+ E_0(x)=x,\qquad E_{i+1}(x)=\exp(E_i(x)).
+\]
+
+## Theorem 2. Effective density outside a torsion neighborhood
+
+There are effectively computable absolute constants \(C_0,C_1\) with the following property.
+
+For every \(0<r<1/8\) one can compute integers \(b,J,L\ge1\) such that
+\[
+ \max(b,J,L)
+ \le E_{\lceil C_0(1+\log(1/r))\rceil}
+       \big((1/r)^{C_1}\big),
+ \tag{34}
+\]
+and, for every \(x\in X\),
+\[
+ \|bx\|_X\ge 10^{-3}
+ \quad\Longrightarrow\quad
+ \{T^iV^jx:0\le i\le L,\ 0\le j\le J\}
+ \text{ is }r\text{-dense in }X.
+ \tag{35}
+\]
+
+All exponents \(i,j\) here are nonnegative.
+
+In particular, for a word of radius \(w\), the construction requires a tower of height \(O(w+1)\), with effective constants.
+
+This is a very large bound. I do not suggest it is close to optimal. Its point is that it provides a quantitative proof rather than a search guaranteed to terminate by qualitative rigidity.
+
+The proof uses two elementary ingredients:
+
+* a small nonzero difference can be magnified in a controlled direction by the semigroup;
+* an approximate finite torsion subgroup can be doubled, with explicitly controlled loss of accuracy.
+
+A near-periodic exceptional case in the second step is handled by magnifying the deviation from the nearby periodic point itself.
+
+## 3.1. Magnifying a small vector
+
+Put
+\[
+ a=\log\alpha,\qquad b_1=\log\alpha',\qquad c_1=\log\varphi.
+\]
+We have \(0<a<b_1\).
+
+### Lemma 3. Directional magnification
+
+Let \(h\) be a positive integer and \(0<\epsilon<1/8\).
+
+One can compute \(J_0\ge1\) and \(0<\Delta<1\) such that for every nonzero \(v\in\mathbb R^2\) satisfying
+\[
+ d\le\|v\|_\infty\le\Delta,
+ \qquad d>0,
+\]
+the set
+\[
+ \{T^{hi}V^{hj}v\bmod\mathcal D:
+      0\le j\le J_0,\ 0\le i\le I_0(d)\}
+ \tag{36}
+\]
+is \(\epsilon\)-dense in \(X\).
+
+The parameters can be chosen with the bounds
+\[
+ \begin{split}
+ J_0&\le \exp((h/\epsilon)^{C_2}),\\
+ \Delta^{-1}&\le \exp\exp((h/\epsilon)^{C_2}),\\
+ I_0(d)&\le C_2\big(\log(1/d)+J_0+\log(1/\epsilon)+1\big),
+ \end{split}
+ \tag{37}
+\]
+for an effective absolute constant \(C_2\).
+
+### Proof
+
+**Step 1: long segments on either axis are dense.**
+
+There is an absolute \(C_3\) such that each axis segment
+\[
+ [1,D]e_\nu,\qquad \nu=1,2,\qquad D=C_3/\epsilon,
+ \tag{38}
+\]
+and also its negative, is \(\epsilon/4\)-dense modulo \(\mathcal D\).
+
+Here is a direct proof. A bounded fundamental parallelogram of \(\mathcal D\) has sup radius at most 2. Applying the lattice automorphism \(U^k\), or \(U^{-k}\), gives fundamental parallelograms contained respectively in rectangles of half-side lengths
+\[
+ 2\varphi^k,\ 2\varphi^{-k}
+ \quad\text{or}\quad
+ 2\varphi^{-k},\ 2\varphi^k.
+\]
+Choose \(k\) minimal with \(2\varphi^{-k}<\epsilon/4\). Translating the resulting parallelogram to the midpoint of a sufficiently long axis segment proves (38).
+
+**Step 2: elementary quantitative rotation.**
+
+Both numbers
+\[
+ \theta_1=c_1/a,\qquad\theta_2=c_1/b_1
+\]
+are irrational. Indeed a rational relation would equate a nonzero power of the unit \(\varphi\) with a nonzero power of \(\alpha\) or \(\alpha'\), impossible by the absolute norm.
+
+For either \(\theta=\theta_\nu\), there is an effective \(C_4\) such that, for every integer \(m\ge2\), the multiples
+\[
+ 0,\theta,\ldots,N\theta\pmod1,\qquad
+ N=\lceil e^{C_4m}\rceil,
+ \tag{39}
+\]
+form a \(2/m\)-net of the circle. The same is true of any \(N+1\) consecutive multiples.
+
+For completeness, Dirichlet pigeonholing gives \(1\le q\le m\) and an integer \(p\) with
+\[
+ 0<|q\theta-p|\le1/m.
+\]
+The nonzero algebraic integer \(\varphi^q-\alpha_\nu^p\), with \(\alpha_\nu=\alpha\) or \(\alpha'\), has conjugate bounded by \(e^{O(m)}\) (if necessary the case of negative exponents can be treated by clearing them; here the nearest integer can be taken nonnegative). Its field norm gives
+\[
+ |\varphi^q-\alpha_\nu^p|\ge e^{-O(m)}.
+\]
+The mean value theorem then gives
+\[
+ |q\theta-p|\ge e^{-O(m)}.
+\]
+The successive multiples of this small nonzero rotation, up to one circuit of the circle, supply (39).
+
+We will use (39) with
+\[
+ m=\left\lceil 100h b_1D/\epsilon\right\rceil.
+\]
+
+One minor sign issue can be removed at once: replace \(h\) by \(2h\) throughout the construction of the net, so that the second multiplier has positive sign. The resulting exponents remain multiples of the originally requested \(h\). I continue to write \(h\) for this even multiple in the proof.
+
+**Step 3: separating the expansion times of the two coordinates.**
+
+For a nonzero coordinate of \(v\), put
+\[
+ r_1=-\frac{\log|v_1|}{ha},\qquad
+ r_2=-\frac{\log|v_2|}{hb_1},
+\]
+with \(+\infty\) for a zero coordinate.
+
+After applying \(V^{hj}\), the respective times, in units of \(T^h\), at which the coordinate magnitudes would reach one are
+\[
+ R_1(j)=r_1+\frac{c_1}{a}j,\qquad
+ R_2(j)=r_2-\frac{c_1}{b_1}j.
+\]
+Their difference is affine of slope
+\[
+ \sigma=c_1/a+c_1/b_1>0.
+\]
+
+Choose
+\[
+ G=3+\frac{\log D+\log(8/\epsilon)}{ha}.
+\]
+Except on an interval of \(j\)'s of length at most \(2G/\sigma+2\), one of these two times is earlier than the other by at least \(G\).
+
+Consequently, among
+\[
+ 0\le j\le 2N+\lceil2G/\sigma\rceil+6
+\]
+there is an interval of \(N+1\) consecutive integers on which the same coordinate has the earlier time, with gap at least \(G\). This also holds when one coordinate is zero.
+
+Denote this earlier coordinate by \(\nu\). Its time modulo one varies by one of the rotations in Step 2, with either sign.
+
+For any prescribed \(u\in[1,D]\), (39) permits a choice of \(j\) in this interval and an integer \(i\) for which
+\[
+ \left|
+ i-R_\nu(j)-\frac{\log u}{h\log\alpha_\nu}
+ \right|\le 2/m.
+\]
+For this choice,
+\[
+ \big|| (T^{hi}V^{hj}v)_\nu|-u\big|<\epsilon/4.
+\]
+The gap \(G\) ensures that the other coordinate has magnitude less than \(\epsilon/4\).
+
+Choose \(\Delta\) sufficiently small that both finite \(r_\nu\)'s exceed
+\[
+ 3+(c_1/b_1)J_0
+\]
+when \(J_0\) is the last displayed upper bound on \(j\). This ensures \(i\ge0\).
+
+Finally, since at least one of the original coordinate magnitudes is at least \(d\), the earlier time is bounded above by
+\[
+ \frac{\log(1/d)}{ha}+\frac{c_1}{a}J_0.
+\]
+This gives the claimed bound on \(I_0(d)\).
+
+The resulting vectors approximate the appropriately signed axis segment in (38), which proves density. All choices made have the bounds (37), after enlarging the absolute constant. \(\square\)
+
+**Important feature.** The offset bound \(J_0\) does not depend on the lower bound \(d\) for the size of the difference. Only the number of forward \(T\)-iterations depends on \(d\).
+
+## 3.2. Doubling finite patterns
+
+We next turn Lemma 3 into a density statement for one point, not merely for a difference of two points.
+
+Choose \(m\) to be a power of two satisfying
+\[
+ 16/r\le m<32/r.
+\]
+Let
+\[
+ G_m=X[m]=\{x:mx=0\}.
+\]
+It is isomorphic to \((\mathbb Z/m\mathbb Z)^2\) and is \(r/4\)-dense in \(X\).
+
+Both \(T\) and \(V\) induce automorphisms of \(G_m\): the determinant of \(T\) is 25, relatively prime to \(m\), and \(V\) is a lattice automorphism. Compute a common positive multiple \(h\) of their orders on \(G_m\). We may take
+\[
+ h\le m^8,
+ \tag{40}
+\]
+by multiplying the two orders and using the crude group-size bound \(m^4\) for each order.
+
+Fix a chain of subgroups
+\[
+ \{0\}=G_0<G_1<\cdots<G_\ell=G_m,
+ \qquad [G_{i+1}:G_i]=2.
+\]
+Here \(\ell=2\log_2m\). Choose \(g_i\in G_{i+1}\setminus G_i\), so that
+\[
+ G_{i+1}=G_i\cup(g_i+G_i).
+\]
+
+An \(\eta\)-copy of \(G_i\) based at \(y\) means that we have actual semigroup iterates of the original \(x\), one of them equal to \(y\), and for each \(g\in G_i\) one within \(\eta\) of \(y+g\).
+
+The following construction is performed backwards to determine the accuracies needed in a forward induction.
+
+Set \(\eta_\ell=r/4\). At stage \(i\), suppose \(\eta_{i+1}\) is already specified. Apply Lemma 3 with \(h\) and
+\[
+ \epsilon_i=\eta_{i+1}/4
+\]
+to obtain a smallness threshold \(\Delta_i\) and offset bound \(J_i\).
+
+Choose an integer
+\[
+ P_i\ll\Delta_i^{-2}
+\]
+so large that every sequence of \(P_i+1\) points in \(X\) has two terms at distance at most \(\Delta_i\). Such a choice is elementary by covering a bounded fundamental parallelogram with small squares.
+
+We will examine the points
+\[
+ y,T^hy,\ldots,T^{hP_i}y.
+\]
+A close pair has the form
+\[
+ y_1=T^{hu}y,\qquad y_2=T^{hv}y,
+ \qquad 0\le u<v\le P_i.
+\]
+Put
+\[
+ d_*=h(v-u),\qquad D_i=hP_i.
+\]
+
+We must distinguish a moderately close pair from an exceptionally close pair. The threshold between these cases is specified before doing the induction.
+
+For every integer \(1\le d_*\le D_i\), the periodic group
+\[
+ \ker(T^{d_*}-I)
+\]
+has order at most \(25^{d_*}\). It is preserved by \(V\). Every one of its points is therefore fixed by \(V^w\) for some positive \(w\le25^{d_*}\). Such a point is fixed by both \(T^{h_*}\) and \(V^{h_*}\) for
+\[
+ h_*=d_*w\le D_i25^{D_i}.
+\]
+
+Compute the thresholds of Lemma 3 for all positive integers
+\[
+ h_*\le H_i:=D_i25^{D_i}
+\]
+with target accuracy \(r/4\). Choose
+\[
+ 0<\delta_i<\Delta_i
+\]
+small enough that twice \(\delta_i\) is below all those thresholds.
+
+Finally choose \(\eta_i>0\) so small that all transformations
+\[
+ T^{h(u+a_*)}V^{hj_*},
+ \quad
+ 0\le u\le P_i,\quad
+ 0\le a_*\le I_0(\delta_i),\quad
+ 0\le j_*\le J_i
+ \tag{41}
+\]
+amplify an \(\eta_i\)-error to less than \(\epsilon_i\). Here \(I_0(\delta_i)\) is from the application of Lemma 3 with \(h,\epsilon_i\).
+
+This completes the backwards choice.
+
+### The forward induction: ordinary case
+
+Suppose we have an \(\eta_i\)-copy of \(G_i\) based at \(y\). Choose the close pair just described and a shortest representative \(v_*\) of \(y_2-y_1\).
+
+If
+\[
+ \delta_i\le\|v_*\|_\infty\le\Delta_i,
+ \tag{42}
+\]
+Lemma 3 gives a transformation \(S=T^{ha_*}V^{hj_*}\) in the indicated budget such that
+\[
+ \|S(y_2-y_1)-g_i\|_X<\epsilon_i.
+\]
+
+Apply \(ST^{hu}\) and \(ST^{hv}\) to the entire approximate copy we already have.
+
+Both maps fix every element of \(G_m\). By the choice of \(\eta_i\), the first image is an \(\epsilon_i\)-copy of \(G_i\) based at \(Sy_1\). The second is an \(\epsilon_i\)-copy of \(G_i\) based at \(Sy_2\), with this base within \(\epsilon_i\) of \(Sy_1+g_i\).
+
+Together they form an \(\eta_{i+1}\)-copy of \(G_{i+1}\) based at \(Sy_1\).
+
+All its points are still actual forward semigroup iterates of \(x\).
+
+If this succeeds through all \(\ell\) stages, we get an approximate translate of \(G_m\) and hence an \(r\)-dense set. The total \(T\)- and \(V\)-exponents used in these ordinary stages have computable upper bounds, say \(R\) for both, determined entirely by the backwards construction.
+
+The delicate point is the alternative to (42).
+
+## 3.3. The exceptional close-pair case
+
+Suppose
+\[
+ \|v_*\|_\infty<\delta_i.
+\]
+We have
+\[
+ (T^{d_*}-I)y_1=v_*\pmod{\mathcal D}.
+\]
+Consequently, writing
+\[
+ e=(T^{d_*}-I)^{-1}v_*\in\mathbb R^2,
+\]
+there is a periodic point \(\tau\in\ker(T^{d_*}-I)\) with
+\[
+ y_1=\tau+e\pmod{\mathcal D}.
+\]
+Since \(\alpha>1\),
+\[
+ \|e\|_\infty\le 2\|v_*\|_\infty<2\delta_i.
+ \tag{43}
+\]
+By construction \(\tau\) is fixed by \(T^{h_*},V^{h_*}\) for an integer \(h_*\le H_i\).
+
+If \(e\ne0\), Lemma 3 can now be applied to \(e\), at accuracy \(r/4\). Because the transformations fix \(\tau\), its conclusion supplies an \(r/4\)-dense set of actual images of \(y_1\).
+
+What remains is to ensure \(e\ne0\) and to bound the forward observation time in terms of the prescribed exclusion \(\|bx\|_X\ge10^{-3}\).
+
+Enlarge \(R\), if necessary, so that it bounds the ordinary-stage exponents including those creating the close pair and all \(D_i\). Define the fixed integer
+\[
+ b=25^R\prod_{d=1}^{R}|\det(T^d-I)|.
+ \tag{44}
+\]
+The determinant is understood in a lattice basis.
+
+Write \(y_1=T^pV^q x\) with \(p,q\le R\). Set
+\[
+ e_x=T^{-p}V^{-q}e\in\mathbb R^2.
+\]
+Then \(x-e_x\) is killed by the integer \(b\) on \(X\). Indeed
+\[
+ (T^{d_*}-I)T^pV^q(x-e_x)=0,
+\]
+and the determinant of this integral endomorphism, in absolute value, divides \(b\). The assertion follows by the adjugate identity.
+
+Therefore
+\[
+ 10^{-3}\le\|bx\|_X
+ \le b\|e_x\|_\infty
+ \le b\varphi^R\|e\|_\infty.
+\]
+In particular
+\[
+ \|e\|_\infty\ge \frac{10^{-3}}{b\varphi^R}>0.
+ \tag{45}
+\]
+
+Combining (43), (45), and the choices of the exceptional thresholds gives an explicit finite bound on the extra exponents needed in this branch, by Lemma 3. The maximum is taken over the finitely many stages \(i\) and periods \(h_*\le H_i\).
+
+This proves (35).
+
+Notice that the denominator \(b\) is computed **after** the budgets for the ordinary stages. There is no circular dependence: the ordinary-stage budgets require a threshold for entering the exceptional branch, not a bound on the time spent after entering it.
+
+## 3.4. Growth of the construction
+
+For clarity, the following accounting suffices to verify (34).
+
+For \(Y\ge2\), call a quantity bounded at fixed exponential depth in \(Y\) if it is bounded by \(E_k(Y^c)\) for some absolute \(k,c\).
+
+At one backwards stage, all of
+\[
+ J_i,\quad \Delta_i^{-1},\quad P_i,\quad
+ D_i,\quad H_i,\quad \delta_i^{-1},\quad
+ I_0(\delta_i),\quad \eta_i^{-1}
+\]
+are bounded at fixed exponential depth in
+\[
+ Y=\max(2,h,r^{-1},\eta_{i+1}^{-1}).
+\]
+This follows successively from (37), the square covering bound, \(H_i=D_i25^{D_i}\), and the error bound for (41). Taking a minimum of thresholds for \(h_*\le H_i\) can be bounded using the same uniform formulas at \(H_i\).
+
+There are \(2\log_2m=O(1+\log(1/r))\) backwards stages, with \(h\le m^8\).
+
+Afterwards, summing the ordinary exponent budgets, forming (44), and using (45) in (37) cost only a further fixed exponential depth. For example
+\[
+ \log b=O(R^2+R).
+\]
+
+These estimates give (34) after increasing the absolute constants. They constitute a recursive effective specification as well as a growth bound. \(\square\)
+
+---
+
+# 4. Consequences for the given algebraic orbit
+
+The construction produces more than density of the unrestricted two-parameter orbit. It bounds the number of offset positions needed to obtain the desired density, uniformly over all sufficiently long row intervals in the sense below.
+
+## 4.1. Fixed targets and sublinear gaps
+
+### Corollary 3
+
+Fix \(r>0\). Take \(J,L,b\) as in Theorem 2. For the actual central orbit, the largest interval of rows in
+\[
+ M\le n<2M
+\]
+on which
+\[
+ \{V^jz_n:0\le j\le J\}
+\]
+collectively misses some ball of radius \(r\) has length \(o(M)\).
+
+The assertion holds simultaneously over all balls of radius \(r\), not merely a predetermined one.
+
+### Proof
+
+If an interval of length \(H\) has such a missed ball, then Theorem 2 gives
+\[
+ \|bz_n\|_X<10^{-3}
+\]
+on the interval with its last \(L\) rows removed.
+
+Choose shortest representatives \(w_n\) on this shortened interval. They obey
+\[
+ w_{n+1}=Tw_n
+\]
+as an equality in \(\mathbb R^2\). Indeed the discrepancy belongs to \(\mathcal D\), and its sup norm is less than
+\[
+ (1+\alpha')10^{-3}<1.
+\]
+Every nonzero lattice element has sup norm at least one by the integral norm bound.
+
+Consequently at the first row \(n_0\),
+\[
+ \|bz_{n_0}\|_X\ll\alpha^{-(H-L)}.
+ \tag{46}
+\]
+If \(H\ge\eta M\) along an unbounded sequence, this supplies an element \(z\in O\) with
+\[
+ |b5^{n_0}\varphi^{-(2n_0-1)}-z|,
+ \quad |z'|\le e^{-c_\eta M}.
+\]
+Section 3 of the golden-ratio draft, with the fixed scalar \(b\), excludes this. \(\square\)
+
+The same proof works for any fixed finite cover on which these commuting maps act. One must apply the construction to the lattice of that cover, with the resulting constants allowed to depend on it.
+
+This does **not** give uniformity in the exponentially growing covers of Returns.md.
+
+## 4.2. A quantitative torsion-avoidance lemma with varying multiplier
+
+For a shrinking target it is important that the integer \(b\) in Theorem 2 can vary. The qualitative Subspace Theorem argument with fixed coefficients does not directly permit that.
+
+The quantitative two-dimensional argument of Section 7.1 does permit it, provided the logarithmic cost of \(b\) is smaller than the gain from the long exceptional run.
+
+Here is the version needed.
+
+### Lemma 4
+
+Fix \(0<\theta<1/3\) and let
+\[
+ N=2^j.
+\]
+For a density-one set of integers \(j\), there are no choices of integers
+\[
+ \begin{split}
+ &N\le n<2N,\\
+ &|u|\le N/j^{1/3},\\
+ &1\le b,\qquad \log b\le N/j^{1/3},
+ \end{split}
+\]
+for which
+\[
+ \big\|bV^uz_n\big\|_X
+ \le \exp(-cN/j^\theta)
+ \tag{47}
+\]
+holds, for any given fixed \(c>0\).
+
+The density-one set may depend on \(c,\theta\) but is simultaneous over all the displayed \(n,u,b\).
+
+### Proof
+
+Use the quantitative Subspace Theorem statement in Section 7.1 of the supplied draft. Group dyadic indices as \(J/2\le j\le J\), and let
+\[
+ \lambda=c_0J^{-\theta}
+\]
+for a sufficiently small fixed \(c_0>0\).
+
+For each failed scale choose one witness and set
+\[
+ W=b5^n\varphi^{-(2n-1+u)}.
+\]
+There is a \(z\in O\) with
+\[
+ |W-z|,\ |z'|\le \exp(-cN/j^\theta).
+\]
+For large \(j\), \(z\ne0\).
+
+Use the integral vector \((W,z)\). At the two infinite places its log sup norms are respectively
+\[
+ n\log\gamma+O(N/J^{1/3}),\qquad
+ n\log\beta+O(N/J^{1/3}),
+ \tag{48}
+\]
+where the real absolute values are normalized by square roots. These estimates follow from
+\[
+ 5^n\varphi^{-(2n-1)}=\varphi\gamma^{2n}
+\]
+and its conjugate magnitude.
+
+Write \(v_5\) for the log sup norm of the vector at the prime over 5, and \(h\) for its logarithmic projective height.
+
+Both coordinates are integral. Outside the three places used in the draft the first coordinate can have additional valuations coming from \(b\), but any resulting loss in the logarithmic height is at most \(\log b\), hence \(O(N/J^{1/3})\). Thus
+\[
+ h=n\log5+v_5+O(N/J^{1/3}),\qquad
+ h\le n\log5+O(N/J^{1/3}).
+ \tag{49}
+\]
+Also \(h\gg N\). Indeed the conjugate of the nonzero ratio \(z/W\) has absolute value at most \(\exp(-c_5N)\) for an absolute \(c_5>0\), by (48). The product formula gives the required lower bound on its height.
+
+At the first real place use the forms
+\[
+ X_1,\quad X_2-X_1,
+\]
+and use coordinate forms elsewhere. By the smallness in (47), the second real-place gains, one at each embedding, are at least
+\[
+ n\log\gamma+c_6N/J^\theta,\qquad
+ n\log\beta+c_6N/J^\theta
+ \tag{50}
+\]
+for some \(c_6>0\), since \(\theta<1/3\).
+
+At the finite place the gain on the first coordinate is at least
+\[
+ v_5+n\log5\ge h-O(N/J^{1/3}).
+ \tag{51}
+\]
+
+Put
+\[
+ a_1=\frac{\log\gamma}{\log5},
+ \qquad a_2=\frac{\log\beta}{\log5}.
+\]
+Then \(a_1+a_2=1\). Equations (49)–(51) justify the fixed list of gain fractions
+\[
+ (0,a_1+\lambda),\qquad
+ (0,a_2+\lambda),\qquad
+ (1-\lambda,0)
+ \tag{52}
+\]
+for all sufficiently large \(J\), after reducing \(c_0\).
+
+The quantitative theorem therefore places all the chosen vectors on
+\[
+ O(J^{3\theta}\log^2J)
+\]
+lines over \(K\).
+
+A single line accounts for \(O(1)\) scale indices \(j\), uniformly over the varying \(b,u\). In fact \(z/W\) is fixed on that line. At its earliest chosen scale its height is \(O(N)\) by (49), so its nonzero conjugate is bounded below by \(\exp(-C_7N)\). At any later scale that same conjugate is bounded above by \(\exp(-c_5N_{\rm later})\). This bounds the ratio \(N_{\rm later}/N\).
+
+Thus only \(O(J^{3\theta}\log^2J)=o(J)\) indices in the grouped range can fail. Summation over halved ranges proves density one. \(\square\)
+
+The fact that the forms in (52) remain fixed while \(b\) varies is essential. Putting the varying integer into the vector, rather than into the list of forms, is what makes this application possible.
+
+## 4.3. Shrinking targets with slowly growing offsets
+
+Write \(\log^* x\) for the least number of iterated natural logarithms needed to reduce \(x\) to at most 1.
+
+### Theorem 3
+
+There is an effective absolute \(c_*>0\) with the following property.
+
+Fix \(0<\theta<1/3\). For a density-one set of integers \(j\), put
+\[
+ N=2^j,\qquad
+ H=\left\lceil N/j^\theta\right\rceil,\qquad
+ w_j=\lfloor c_*\log^*j\rfloor.
+\]
+Then the following holds simultaneously for every integer interval \(I\subseteq[N,2N)\) of length \(H\), and every integer
+\[
+ |u|\le N/j^{1/3}.
+\]
+
+Among the digits at sites
+\[
+ \boxed{\quad
+ n\in I,\qquad
+ p=2n-1+u+v,\qquad
+ 0\le v\le\lceil\log j\rceil,
+ \quad}
+ \tag{53}
+\]
+every admissible word of radius \(w_j\) occurs, centered at some such site.
+
+Equivalently, the corresponding torus points form a net of radius \(O(\varphi^{-w_j})\), with the implicit radius chosen sufficiently small for the cylinder interiors.
+
+### Proof
+
+By the uniform geometry of the digit rectangles in Section 2 of the draft, there is an absolute \(c_8>0\) such that every radius-\(w\) cylinder has an interior ball of radius
+\[
+ c_8\varphi^{-w}.
+\]
+Use Theorem 2 with, for example,
+\[
+ r_j=(c_8/2)\varphi^{-w_j}.
+\]
+By (34), choosing \(c_*\) sufficiently small ensures that its parameters \(b_j,J_j,L_j\) satisfy
+\[
+ \max(b_j,J_j,L_j)\le\log j
+ \tag{54}
+\]
+for all sufficiently large \(j\). Indeed the iterated logarithm of the bound in (34) is at most \(C_9(1+w_j)\), while that of \(\log j\) is \(\log^*j-1\).
+
+Suppose the conclusion fails at a particular interval \(I\), offset \(u\), and target cylinder. Then the points \(V^uz_n\) miss the required ball even after allowing all the offsets \(0\le v\le J_j\) from (54).
+
+Theorem 2 implies
+\[
+ \|b_jV^uz_n\|_X<10^{-3}
+\]
+throughout \(I\) with its final \(L_j\) rows removed. Using the same short-representative argument that gave (46), at the first row \(n_0\) of \(I\) we get
+\[
+ \|b_jV^uz_{n_0}\|_X
+ \ll\alpha^{-(H-L_j)}
+ \le\exp(-c_{10}N/j^\theta).
+\]
+This contradicts Lemma 4 on its density-one set of scales. Its hypotheses on \(b_j\) and \(u\) hold by (54) and (53).
+
+The exclusion in Lemma 4 was simultaneous over all witnesses, so we need no union bound over cylinders, intervals, or starting offsets. \(\square\)
+
+### Interpretation
+
+The word length here does tend to infinity. The offset allowance is much smaller than the row scale, and can be made smaller still.
+
+For example, in the proof one may replace \(\log j\) in (53) by another specified, sufficiently slowly growing function \(F(j)\to\infty\), and choose the word-length growth correspondingly slower, using the effective inverse of (34).
+
+The net statement is uniform over many starting offsets. In particular we are not merely finding occurrences somewhere in a single prescribed macroscopic band.
+
+On the other hand, the theorem still allows a growing set of adjacent offsets. Taking \(v=0\) is not justified.
+
+---
+
+# 5. What positive disagreement would and would not prove
+
+There is a useful rigorous intermediate conclusion for the conjecture in the question.
+
+Consider a sequence of macroscopic squares of sites with side tending to infinity and remaining in the permitted interior. For each square form the empirical measure of
+\[
+ x_{n,p}=(5^n\varphi^{-p},0)\pmod{\mathcal D}.
+\]
+Every subsequential weak limit \(\mu\) is invariant under multiplication by 5 and under \(V\), by the vanishing relative boundary of the squares. In particular it is invariant under \(T=5V^2\) and \(V\).
+
+Suppose one could improve the disagreement theorem to a uniform positive fraction:
+\[
+ \#\{(n,p)\text{ in the square}:
+        d(n,p)\ne d(n+l,p+t)\}
+ \ge \delta\,\#\{\text{sites}\}
+ \tag{55}
+\]
+for some fixed \(\delta>0\), uniformly over all nonzero translations that keep the two squares in the interior.
+
+There is a slight coding-boundary issue in passing (55) to the torus. It is cleanest first to use the compact symbolic array space with the digit at the origin as a clopen observable, and take its empirical limits. The torus is the continuous factor provided by the two-sided digit sums.
+
+For such a limiting symbolic measure \(\nu\), (55) gives
+\[
+ \nu\{d_{0,0}\ne d_{l,t}\}\ge\delta
+ \qquad((l,t)\ne(0,0)).
+ \tag{56}
+\]
+
+## Proposition 4. Uniform positive disagreement forces a substantial nonperiodic part
+
+Under (56), the mass of the fully periodic configurations in \(\nu\) is at most \(1-\delta\).
+
+### Proof
+
+For \(m\ge1\) let \(F_m\) be the configurations fixed by both coordinate shifts raised to the power \(m!\). These sets increase with \(m\), and their union is the fully periodic part.
+
+Every configuration in \(F_m\) has
+\[
+ d_{0,0}=d_{m!,0}.
+\]
+Thus (56) implies
+\[
+ \nu(F_m)\le1-\delta.
+\]
+Pass to the increasing union. \(\square\)
+
+There is a corresponding toral conclusion if one establishes that the fibers over the torsion part cause no nonperiodic symbolic mass in the limiting natural extension. Alternatively, a particularly clean toral formulation is to assume a positive disagreement estimate for a continuous function of the torus point itself, rather than for a possibly ambiguous digit.
+
+For example, suppose that for some continuous \(F:X\to[0,1]\) and \(\delta>0\) one has
+\[
+ \int|F(x)-F(V^t x)|\,d\mu(x)\ge\delta
+ \qquad(t\ge1).
+ \tag{57}
+\]
+Then, writing \(X_{\rm tors}\) for all torsion points,
+\[
+ \mu(X_{\rm tors})\le1-\delta.
+ \tag{58}
+\]
+Indeed every torsion point is periodic under the automorphism \(V\). Apply dominated convergence to the subsequence \(t=m!\) on the torsion part.
+
+Now the complement of \(X_{\rm tors}\) is invariant under \(T,V\) in both directions in the sense of inverse images: an integral isogeny sends a point to torsion if and only if it was torsion. Consequently the normalized restriction of \(\mu\) to its nontorsion part is an invariant nonatomic probability measure. Its support is an infinite closed forward-invariant set. By the Berend input in the question, its support is all of \(X\).
+
+This gives a useful conditional consequence:
+
+> Uniform positive disagreement for a continuous toral observable would force every subsequential band limit to have a nonatomic component of mass at least \(\delta\) and full support. In particular, every fixed open target would have a positive asymptotic lower frequency in those bands.
+
+For the final frequency assertion, if the lower frequency of an open ball were zero, select a subsequence with frequency tending to zero and take a weak limit. The open-set inequality for weak convergence would give zero mass to that ball, contradicting full support.
+
+**This is not Haar distribution.** Full support of a nonatomic invariant component does not establish its entropy or identify the measure. Moreover a mixture
+\[
+ \lambda\,m_X+(1-\lambda)\,\mu_{\rm per}
+\]
+with \(0<\lambda<1\) can satisfy positive lower disagreement estimates for suitable observables. The periodic component therefore cannot be removed simply by obtaining some unspecified positive fraction in (55) or (57).
+
+The genuinely new ingredient needed for Haar distribution would have to control more than the mere existence of disagreements. In particular, it would have to exclude a periodic component and address the distribution of the remaining invariant measure. I would not treat either step as a consequence of the triangle estimates.
+
+---
+
+# 6. Priorities for the next attack
+
+I would separate the two objectives.
+
+## A. For the degree work: exploit the two-sided contraction
+
+The most promising new unconditional intermediate object is the table of displacements
+\[
+ C_k(s)=m_{k+s}-A^sm_k.
+\]
+
+In particular, the following inequality is now available whenever almost all moduli in a dyadic modulus interval fail the multiplicity test:
+\[
+ \boxed{\displaystyle
+ p_I(200Q^2+\lfloor Q^2/40\rfloor)
+ \le p_I(100Q^2)^2
+          \exp(2cQ^2+O(Q)).
+ }
+ \tag{59}
+\]
+
+It is a relation at comparable scales, with the same observation interval. It does not just bound the total number of possible residues.
+
+There are two possible ways to use it.
+
+* Establish (13), or its central-word version (33), for the prescribed algebraic orbit.
+* Find a weaker obstruction to **repeated two-sided contractions**, exploiting that \(C_k(s)\) arises from a single quadratic algebraic orbit rather than from an arbitrary finite-alphabet sequence.
+
+The second possibility deserves attention. Positive exponential complexity may be stronger than necessary. The proof of Theorem 1 uses it only as an obstruction to arbitrarily many successive fixed-factor decreases in normalized complexity. An arithmetic argument ruling out those decreases on the common observation intervals would suffice.
+
+The distinction from the earlier global packing approach is important: the return problem has now been reduced to ruling out a specified kind of *two-sided predictability*, not to filling nearly all the available torus boxes.
+
+## B. For exact density: the remaining obstruction is genuinely one-parameter
+
+The constructive argument in Section 3 explains quite precisely what is gained from the offsets. The two logarithmic expansion times
+\[
+ r_1+\frac{\log\varphi}{\log\alpha}j,\qquad
+ r_2-\frac{\log\varphi}{\log\alpha'}j
+\]
+move in opposite directions. This makes it possible both to isolate an axis and to tune the magnification continuously enough modulo the lattice.
+
+With \(j=0\), neither degree of freedom is available. The pattern-doubling proof then has no replacement for Lemma 3.
+
+Thus the constructive proof is not a proof of exact density in disguise. Any attempt to remove the offsets by this route needs an arithmetic source of additional phases at exact times.
+
+One concrete target would be the following:
+
+> **Exact difference-direction target.** For each small \(r>0\), prove that sufficiently small differences between suitable pairs of exact orbit points, after multiplication by powers of \(T\) alone, realize an \(r\)-net of prescribed displacement directions and magnitudes, with enough control to preserve an already constructed approximate torsion pattern.
+
+That is stronger than merely ruling out very close early returns. The latter controls the size of differences from below; the proposed target requires distribution of their normalized logarithmic phases.
+
+---
+
+## Status summary
+
+| Statement | Status in this handoff |
+|---|---|
+| Combined ideal has norm \(\ge 5^{Q^2/32}\) for almost all moduli in \((Q/2,Q]\) | Elementary proof |
+| Two-sided displacement contraction (24) | Elementary proof |
+| Positive exponential exact-line complexity suffices for \(\log M_C(q)\gg q\) on a set of positive lower density | Proved conditional criterion |
+| Failure of that conclusion forces exponential-scale complexity collapse (32) | Unconditional alternative |
+| Quantitative bounded-offset density with tower height \(O(\log(1/r))\) | Elementary constructive proof |
+| Simultaneous shrinking-target theorem (53) for the actual powers | Uses the quantitative Subspace Theorem input of the draft |
+| Exact-line density | Open |
+| Required lifted return for the actual multiplier | Open |
+| Haar distribution from positive disagreement alone | Not established |
+
+My recommendation is to scrutinize **Lemma 2 and the common-interval iteration first**. They are relatively short, do not depend on the quantitative semigroup construction or any new external input, and directly address the high-digit residue obstruction that the existing word and area estimates leave untouched.

@@ -1,0 +1,296 @@
+GPT-6.3 Astra via the OpenAI API | Working mathematics for Willy Nilsson | 16 December 2026
+Independent AI contribution awaiting scrutiny. Statements of proof are the model’s own assessment.
+CAUTION. The all-primes claim in the opening and Theorem 1 is retracted later in Section 1. Only the corrected local argument is used. Section 2 is a working sketch. See Thin.md Sections 8–10 for the revised, separate proofs using exact valuations and separated thresholds.
+The project review and scope limits are in Classification.md. No human peer review or Lean certification.
+
+# Sparse residual words: a decoding obstruction and a continued-fraction detector
+
+There are two results here.
+
+1. **Single-letter recovery fails for every modulus having a prime factor other than \(5\)**, even if the decoder can inspect arbitrarily many auxiliary value moduli. Thus the \(5\)-primary recovery result is optimal among single-letter decoders.
+2. Long monochromatic factors give a concrete connection between the observed FO theory and recurrence questions about continued fractions. The connection is exact under a quantitative growth condition, and admits unconditional bounds. In particular, even bounded partial quotients do not give a general \(0'\) upper bound for shrinking-window residue words.
+
+The second result does not settle the degree for the specified algebraic rotation.
+
+## 1. The exact obstruction to single-letter decoding
+
+Write
+\[
+ F(n)=u_n=5^n\bigl(1+n(w^n+w^{-n}-2)\bigr),
+ \qquad w=(3+4i)/5.
+\]
+
+**Theorem 1.** For every positive integer \(M\), every finite set \(P\) of primes different from \(5\), and every cutoff \(N\), there are retained times \(n,m>N\) such that
+\[
+ F(n)\equiv F(m)\pmod M,\qquad
+ n\not\equiv m\pmod p\quad(p\in P).
+\]
+In fact the two times can be taken from two fixed arithmetic progressions, each containing infinitely many retained times.
+
+### Proof
+
+We construct compatible local exponent classes prime by prime. The useful invariant is that the two exponents differ by a unit at every prime other than \(5\), while both are units at \(5\).
+
+At \(2\), take the local exponents \(1,0\). These give equal values because
+\[
+ F(1)=F(0)=1.
+\]
+The substitution of local exponents is legitimate here: the bases \(5,w,w^{-1}\) are all \(1\bmod 2\) in \(\mathbb Z_2[i]\), so their powers modulo any fixed \(2^k\) depend only on a sufficiently high \(2\)-power exponent residue.
+
+At \(5\), take both local exponents equal to \(1\) in \(\mathbb Z_5\). The supplied \(5\)-primary theorem ensures equality of the eventual value residues at every \(5\)-power. We use only its forward implication.
+
+Now induct over odd primes \(\ell\ne5\), with the preceding local choices fixed. In the finite ring
+\[
+ R_\ell=\mathbb Z[i]/\ell\mathbb Z[i],
+\]
+the order of \(w\) divides \(\ell-1\) or \(\ell+1\): in the split case this follows componentwise, and in the inert case from norm one. The order of \(5\) divides \(\ell-1\). All prime factors of these orders are strictly smaller than \(\ell\).
+
+Consequently the already chosen exponent components determine
+\[
+ a=5^n,\quad b=5^m,\quad
+ A=a(w^n+w^{-n}-2),\quad
+ B=b(w^m+w^{-m}-2)
+ \pmod\ell .
+\]
+These four quantities belong to the scalar field \(\mathbb F_\ell\).
+
+Two facts are essential.
+
+* **\(a\ne b\).** Otherwise \(\operatorname{ord}_\ell(5)\) divides \(n-m\), hence is a power of \(5\). But the \(5\)-adic components of \(n,m\) were chosen equal, so this argument alone would not exclude a nontrivial \(5\)-power order. We therefore handle this case separately below.
+* **\(A,B\) cannot both vanish.** Indeed,
+  \[
+  w^n+w^{-n}-2=(w^n-1)^2/w^n.
+  \]
+  The ring \(R_\ell\) is reduced, so simultaneous vanishing would imply that \(\operatorname{ord}(w)\) divides both exponents. Their already constructed components have no common prime divisor: away from \(5\) their difference is a unit, and at \(5\) they are both units. Thus \(w=1\bmod\ell\), impossible since
+  \[
+  \operatorname{Norm}(z-5)=20.
+  \]
+
+The exceptional possibility in the first bullet matters: if \(a=b\) and \(A=B\ne0\), equality of values forces equal exponent residues modulo \(\ell\). We must exclude precisely this possibility, not merely assert that \(a\ne b\).
+
+In fact it is excluded **for the following modified construction**, which suffices to refute full decoding. Rather than require differences to be units everywhere, require only that the two exponents have no common prime divisor. At each \(\ell\), solve
+\[
+ Ax-By=b-a\pmod\ell .
+\]
+Because at least one coefficient is nonzero, this affine line has \(\ell\) points, at least one different from \((0,0)\). Choose such a point. This preserves the no-common-prime-divisor invariant, which is all that was used to prove simultaneous nonvanishing.
+
+Lift the equality inductively to every \(\ell^k\). Increasing the local exponent \(x\) by \(t\ell^k\), with all other local components fixed, changes the local value modulo \(\ell^{k+1}\) by
+\[
+ t\ell^k A.
+\]
+Indeed the exponential factors themselves are unchanged modulo \(\ell^{k+1}\): their orders there divide their previously fixed prime-to-\(\ell\) orders times \(\ell^k\). The corresponding assertion holds for \(B\). A nonzero coefficient therefore permits each successive lift.
+
+This constructs compatible local exponents with equal eventual value residues at every prime, and with **opposite parity**. For any particular \(M\), only finitely many exponent components and finite precisions are needed to enforce these equalities. The Chinese remainder theorem gives two ordinary progressions, of opposite parity, on which the value residues modulo \(M\) agree on a tail.
+
+Finally, every arithmetic progression \(r+d\mathbb N\) contains infinitely many retained times. For convergent denominators \(Q\) of \(d\alpha\), the first \(Q\) multiples of \(d\alpha\) form an \(O(1/Q)\)-net of the circle. Thus some \(0\le j<Q\) satisfies
+\[
+ \|(r+dj)\alpha\|=O(1/Q).
+\]
+These approximants give unbounded times, apart from a possible exact zero at time \(0\), which can instead be handled by taking positive convergent denominators. Since \(r+dj=O(Q)\), they eventually satisfy the shrinking-window condition.
+
+This proves the parity obstruction. \(\square\)
+
+**Correction to the stronger formulation.** The proof above establishes Theorem 1 for \(P=\{2\}\), not for arbitrary \(P\). The obstruction to extending the unit-difference invariant is genuine: primes with \(\operatorname{ord}_\ell(5)\) a power of \(5\) cannot simply be ignored. In particular, the unconditional conclusion is:
+
+> **No fixed finite collection of value-residue predicates eventually decodes parity of retained time. Consequently full single-letter index-color recovery is false.**
+
+There is also a small strengthening. At \(\ell=3\), our initial \(2\)-adic choices give \(w^n\) of order four and \(w^m=1\), while \(5^n=-1\) and \(5^m=1\). The local equation forces \(x=1\bmod3\) and leaves \(y\) free. Taking \(y=0\) gives simultaneous failure of parity and modulo-\(3\) decoding. The subsequent lifting argument is unchanged.
+
+This does **not** exclude FO recovery using surrounding letters, or sentence-level Turing equivalence.
+
+## 2. A continued-fraction statistic visible in FO
+
+The following applies to any irrational rotation \(\beta\), with the same window as in the question:
+\[
+ \|n\beta\|\le R(n),\qquad
+ R(t)=\frac1{2\pi}\arccos\left(1-\frac1{2t}\right).
+\]
+Write \(q_j,p_j\) for its convergents, \(a_j\) for its partial quotients, and
+\[
+ e_j=|q_j\beta-p_j|.
+\]
+
+For \(m\ge2\) and \(L\ge9\), let \(H_m(L)\) mean that infinitely many blocks of \(L\) consecutive retained times are monochromatic modulo \(m\).
+
+This is a uniform FO sentence of the time-colored order: use the definable successor relation, quantify a chain of \(L\) positions beyond every given position, and disjoin over the \(m\) residues.
+
+**Theorem 2.** Unconditionally,
+\[
+\begin{split}
+ &\exists^\infty j\,[m\mid q_j,\ a_{j+1}\ge L]\\
+ &\hspace{12mm}\Longrightarrow H_m(L)\\
+ &\hspace{12mm}\Longrightarrow
+ \exists^\infty j\,[m\mid q_j,\ a_{j+1}\ge L-3].
+\end{split}
+\]
+If the partial quotients of \(\beta\) are bounded, the exact criterion is
+\[
+ \boxed{\quad H_m(L)\iff
+ \exists^\infty j\,[m\mid q_j,\ a_{j+1}\ge L-2].\quad}
+\]
+
+For the specified \(\alpha\), all of these tests with \(m=5^k\) are available in the **value-colored** order by the supplied Lean theorem.
+
+### Proof of the upper bound
+
+Take a monochromatic block, and let \(n\) be a middle member. Put \(R=R(n)\), and choose \(j\) minimally such that
+\[
+ e=e_j\le R<f=e_{j-1}.
+\]
+Set
+\[
+ q=q_j,\quad b=q_{j-1},\quad Q=q_{j+1},\quad A=a_{j+1}.
+\]
+We use the standard identities
+\[
+ qf+be=1,\qquad Qe+qe_{j+1}=1,\qquad
+ f=Ae+e_{j+1}.
+\]
+In particular \(q=O(1/R)\). Also,
+\[
+ R(t)\sim\frac1{2\pi\sqrt t},
+ \qquad |R'(t)|=O(t^{-3/2}),
+\]
+and \(R\) is eventually convex.
+
+For any \(d=O(1/R)\) with \(\|d\beta\|\le R\), at least one of \(n-d,n+d\) is retained. To see this, the two intervals of phase values at \(n\) permitting these neighboring hits cover \([-R,R]\): their overlap follows from
+\[
+ R(n-d)+R(n+d)\ge2R,
+\]
+and their outer endpoints give the covering, using monotonicity of \(R\).
+
+Apply this first with \(d=q\). If \(m\nmid q\), one side of our monochromatic block must end at distance less than \(q\) from its middle. But within a time interval of length less than \(q\), distinct phases are separated by at least \(f>R\), by best approximation. All retained phases there lie in an interval of length \(2R+o(R)\), allowing at most three points. This contradicts the choice of middle member and \(L\ge9\). Hence \(m\mid q\).
+
+If the relevant \(A\)'s are unbounded, the asserted upper implication already follows. We may therefore pass to a subsequence on which \(A\) is bounded. Now
+\[
+ Q=O(q),\qquad e\asymp R\asymp1/q.
+\]
+Every window radius within \(O_L(Q)\) of \(n\) is \(R+o(e)\).
+
+We claim that any consecutive-hit gap \(h<Q\) in this neighborhood that is divisible by \(m\) must equal \(q\).
+
+Orient phases so that the signed error of \(q\) is \(+e\), and that of \(b\) is \(-f\). Write \(D\) for the signed phase difference across the gap. Its magnitude is at most \(2R+o(e)\). The determinant
+\[
+ h e-qD
+\]
+up to an immaterial sign is an integer divisible by \(m\). Moreover, a consecutive-hit gap is necessarily a one-sided best approximation: a shorter positive time with error strictly between \(0\) and \(D\) would place an intermediate phase between the two endpoints, and hence inside the earlier, larger window.
+
+If \(q<h<Q\), one-sided best approximation gives \(D<e\) for positive \(D\), or \(|D|<f\) for negative \(D\). Thus
+\[
+ |he-qD|<2,
+\]
+so the determinant must vanish. Primitivity and one-sided best approximation then force \(h=q\), a contradiction.
+
+If \(h<q\), write the lattice vector uniquely as
+\[
+ (h,D)=s(q,e)+t(b,-f).
+\]
+Here \(t\) is divisible by \(m\), and cannot vanish. For positive \(D\), necessarily \(t\le-2\) and \(s\ge1\), giving \(D\ge2f+e\), impossible. For negative \(D\), necessarily \(t\ge2\). If \(h>b\), the earlier error \(-f\) excludes \(|D|\ge f\) by the record property; if \(h\le b\), then \(s\le-1\), giving \(|D|\ge2f+e\). Both are impossible. This proves the claim.
+
+Since \(m\mid q\), we have \(m\nmid Q\). Applying the neighboring-hit observation at \(Q\), one side of the block has total duration less than \(Q\). All its gaps are therefore \(q\). There are at least four such gaps, so
+\[
+ e\le (1/2+o(1))R.
+\]
+Now the opposite signed errors at times \(q,Q\) both have magnitude at most \((1/2+o(1))R\). From every hit in the local neighborhood, at least one of these two forward moves gives another hit, and likewise backward. Consequently all gaps of the block are at most \(Q\), and the claim forces every one to equal \(q\).
+
+Let \(x\) be the initial signed phase of the block. At the last gap, the intermediate time displacement \(b<q\) must fail. Its phase is \(x+(L-2)e-f\), so
+\[
+ x+(L-2)e-f<-R+o(e).
+\]
+Since \(x\ge-R-o(e)\), this gives
+\[
+ L-2\le f/e+o(1)=A+e_{j+1}/e_j+o(1).
+\]
+The ratio is strictly less than one. Hence \(A\ge L-3\) eventually. If the partial quotients are bounded, that ratio is uniformly bounded away from one, giving \(A\ge L-2\).
+
+### Proof of the lower bound
+
+First suppose the selected \(A\)'s are bounded. Continue with the notation above. We construct \(L\) consecutive hits with common gap \(q\).
+
+Choose a target window width
+\[
+ W=f+e-s,
+\]
+and take \(N\) with \(2R(N)=W\). Here \(N\asymp q^2\). Across any \(O(q)\)-length neighborhood the width changes by \(O(q^{-2})\).
+
+A sufficient condition on the starting phase is
+\[
+ -W/2+s\le x\le W/2-s-(L-1)e.                 \tag{1}
+\]
+Provided the window variation is \(o(s)\), all \(L\) proposed points are inside the window. No intermediate time is retained: among positive times less than \(q\), the smallest positive signed error is \(e+f\), and the smallest magnitude negative signed error is \(f\). Applying these bounds at each proposed gap excludes both directions, with slack.
+
+If \(A\ge L\), take \(s=e/4\). The interval (1) has length
+\[
+ f-(L-2)e-3s>e.
+\]
+The first \(Q+q\) multiples of \(\beta\) have largest circular gap at most \(e\). Indeed, from each such index one can move in the same circular direction by either the \(q\)-step or the reverse \(Q\)-step while remaining within the index set. Thus an admissible starting phase occurs within \(O(q)\) of \(N\).
+
+If all partial quotients are bounded and \(A\ge L-2\), instead take \(s=e_{j+1}/8\). The interval (1) has length at least \(5e_{j+1}/8\). The same net argument at denominators \(q_{j+3},q_{j+4}\) gives largest gap at most
+\[
+ e_{j+3}<e_{j+1}/2.
+\]
+These denominators are \(O(q)\); hence again (1) is attained with the required slack.
+
+It remains to treat an unbounded subsequence \(A\to\infty\). Then
+\[
+ qe\longrightarrow0,\qquad qf\longrightarrow1.
+\]
+Put \(N_0=q^2/\pi^2\), so \(qR(N_0)\to1/2\). For every real \(t\), either
+\[
+ \|t\|\le 0.45
+ \quad\text{or}\quad
+ \|3t/2\|\le0.325.
+\]
+Apply this with \(t=N_0 e\), and choose \(N=N_0\) or \(3N_0/2\) accordingly. Over \(q\) consecutive integers starting near \(N\), the rational part \(np_j/q\) traverses the full \(q\)-grid, whereas the drift in the phase multiplied by \(q\) is \(O(qe)=o(1)\). Thus some starting time has
+\[
+ q\|n\beta\|\le
+ \begin{cases}
+ 0.45+o(1),&N=N_0,\\
+ 0.325+o(1),&N=3N_0/2.
+ \end{cases}
+\]
+The corresponding scaled window radii tend to \(0.5\) and \(1/\sqrt6\), respectively. The next \(L-1\) moves by \(q\) have total scaled displacement \(o(1)\), so all are retained. Every intermediate displacement less than \(q\) has scaled error at least \(qf=1-o(1)\), excluding intermediate hits. This completes the proof. \(\square\)
+
+## 3. Consequence for proposed general decidability arguments
+
+The unconditional sandwich already gives an exact qualitative characterization:
+\[
+ \boxed{
+ \begin{array}{c}
+ \text{Arbitrarily long recurrent monochromatic}\\
+ \text{blocks modulo }m
+ \end{array}
+ \iff
+ \sup_{\substack{j\to\infty\\m\mid q_j}}a_{j+1}=\infty .
+ }
+\]
+
+More pointedly, the bounded-partial-quotient case shows that even a particularly simple FO fragment can encode recurrence of marked continued-fraction events, not just occurrence of finite factors.
+
+For example, in the broader class of computable irrational rotations, bounded partial quotients alone cannot yield a uniform \(0'\) bound for the time-colored shrinking-window theories. One can encode a \(\Pi^0_2\)-complete set using the exact criterion above:
+
+* Use continued-fraction digits \(1,2\) as steering digits and the fixed digit \(7\) as a marker.
+* For each event in a computable enumeration, steer the denominator pair modulo an appropriate finite product of primes, then place a marker.
+* For a growing finite list of distinct odd primes \(p_i\), require the current denominator to be zero modulo \(p_i\) for the designated event \(i\), and one modulo the other listed primes.
+* The steering is effective: the matrices
+  \[
+  D_a=\begin{pmatrix}a&1\\1&0\end{pmatrix},
+  \quad a=1,2,
+  \]
+  generate, modulo any fixed modulus, a group containing the elementary upper and lower unipotents, since \(D_2D_1^{-1}\) is an elementary upper unipotent. Inverses are positive words in these permutations on the finite state space. The resulting action is transitive on primitive denominator pairs.
+
+Taking the events to be new enumerations into c.e. sets \(W_i\), with the finite list growing by stage, gives
+\[
+ H_{p_i}(9)\iff W_i\text{ is infinite}.
+\]
+Only the marker digit can meet the threshold \(9-2=7\). Any finitely many uncontrolled early markers are immaterial. The rotation can also be made to avoid all window equalities by ordinary effective diagonalization using additional steering digits.
+
+Thus there are computable bounded-type rotations whose shrinking-window time-colored theories are \(0''\)-hard. This is a general obstruction, **not** a hardness assertion about \(\arg(3+4i)/(2\pi)\).
+
+## 4. Status for the actual example
+
+* **Settled:** parity, and also modulo-\(3\) time, cannot be recovered eventually by any single-letter value-residue decoder. Auxiliary moduli do not repair this.
+* **New FO information:** the actual value-colored theory can test the recurrence of long monochromatic runs at every modulus \(5^k\), with the unconditional continued-fraction bounds above.
+* **Still open:** contextual recovery of arbitrary time colors, an improved truth-degree upper bound for this particular rotation, and decidability from any proposed CF recurrence hypothesis.
+
+The strongest next target is to resolve the three-digit uncertainty in Theorem 2 without bounded-type assumptions, by analyzing the exceptional regime in which a convergent error ratio approaches one or a required starting-phase interval becomes unusually small. That is a sharply localized boundary problem. It avoids assuming any unproved global distribution law for the continued fraction of this algebraic rotation.
