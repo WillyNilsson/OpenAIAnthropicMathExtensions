@@ -17,6 +17,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-publication-followthrough](../research/tasks/2026-12-14-publication-followthrough.json) | active | ChatGPT: Supervisor v2 successor under Willy Nilsson | `supervisor/2026-12-15-post-integration-handoff` | Preserve actual venue, backup and successor-review evidence; coordinate exact-source release decisions without duplicating specialist proof work. |
 | [2026-12-14-quantum-memory](../research/tasks/2026-12-14-quantum-memory.json) | ready | ChatGPT/Codex discovery workstream directed by Willy Nilsson | `research/2026-12-14-quantum-memory` | Determine the memory required for hidden-phase and unknown-frame observations and for blind source coding near the optimal rate. |
 | [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
+| [2026-12-15-alpoge-resource-laws](../research/tasks/2026-12-15-alpoge-resource-laws.json) | active | ChatGPT: Alpoge research project under Willy Nilsson | `research/2026-12-15-alpoge-resource-laws` | Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research. |
 | [2026-12-15-astra-fixed-query](../research/tasks/2026-12-15-astra-fixed-query.json) | handoff | GPT-6.3 Astra via OpenAI API and Codex under Willy Nilsson | `formalize/2026-12-15-astra-fixed-query` | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
@@ -45,6 +46,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | [Counting rational lifts through covers and the sharp logarithm in Serre’s question](#brief-2026-12-15-uniform-specialization) | conditional | Which covers can cost a logarithm in Serre’s projective question, and how many terms of a progression can lift through a curve? |
 | [When a recurrence observation recovers integer time](#brief-2026-12-15-exponential-elimination) | conditional | Which exact observations of algebraic dynamics admit a decision algorithm, and which define integer multiplication? |
 | [What two prime windows reveal about zeros and poles](#brief-2026-12-15-spectral-converse) | written-proof | Can right-half-plane Euler data alone certify a reflected continuation with a discrete integer divisor? |
+| [Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research.](#brief-2026-12-15-alpoge-resource-laws) | ongoing | Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research. |
 | [Bell tensor powers, asymptotic rates and filtering](#brief-2026-12-14-bell-asymptotic-bridge) | machine-verified | Continue PR21 by closing actual tensor-power targets, normalized-law resource rates and Bell filtering dependencies; preserve the two Lean specialists. |
 | [Complete positive tensor theorem and physical parallel repetition](#brief-2026-12-14-repetition-tensor) | machine-verified | Prove the general positive-operator Hilbert–Schmidt tensor theorem and its actual quantum repetition consequences. |
 | [Exact Bell optima for the coded four-laboratory sources](#brief-2026-12-14-four-lab-exact-fidelity) | machine-verified | Complete exact type-one decoder attainment and the exact optimal Bell fidelities of the actual complementary labelled four-laboratory sources; compose them with the verified observation threshold and matching dimensions. |
@@ -526,6 +528,30 @@ The proposed converse uses two smoothed prime-power sums. Positivity detects a p
 **Observed branch:** `research/2026-12-15-spectral-converse` · **Source:** `7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/README.md) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/CONVERSE.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/check_windows.py) · [Source 4](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/7cb4cae623dfb6b346c001ca80c5f4e759f8f1e4/research/spectral-converse/controls.txt) · [Editable summary](../research/briefs/2026-12-15-spectral-converse.json)
+
+<a id="brief-2026-12-15-alpoge-resource-laws"></a>
+
+## Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research.
+
+**ongoing** · ChatGPT: Alpoge research project under Willy Nilsson · observed 2026-12-15T00:22:49Z
+
+Reconstruct the shared Alpoge tensor-arithmetic mechanism, resolve quantitative transfer questions, and prove reusable connections to existing information and quantum resource research.
+
+The released simple-recurrence Positivity theorem discharges the oracle in the 2023 full semialgebraic temporal-verification theorem for diagonalizable algebraic dynamics. We supplied a quantum separability interface, exact polynomial-to-recurrence compiler checks, and a noisy two-qubit example with NPT times exactly 1,3,5,7,9. A quantitative ergodic-chain encoding preserves exact recurrence signs while mixing uniformly. Existing literature is credited. The arithmetic workstream is formalizing a bounded-real rank/precision/coefficient law; tensor work investigates cancellation-conditioned decompositions and smaller coefficient-extraction rank factors; entropy work develops quantitative certificates and simultaneous cut reconstruction. Forty-six first-pass research files are preserved with original hashes. The complete upstream corpus was not kernel-replayed locally, and the general temporal composition is not Lean formalized. No physical protocol or publication status is upgraded.
+
+**Reusable:** Exact trajectory-span and polynomial-observation reductions, with original and Positivity coefficient-order certificates. Pinned 41-statement catalog, common abc/ERH dependency map, source navigation infrastructure, historical downstream Lean evidence.
+
+**Needs / next question:** Finish and independently review the three remaining resource-law workstreams, run source-specific gates, and register the combined handoff for supervisor review.
+
+**Limits:** General temporal algorithm not implemented or Lean formalized here; finite quantum systems with algebraic data and semisimple actual orbit span; no new first-reduction or practical worst-case runtime claim.
+
+**Evidence:** Written theorem composition and exact rational computation: 320 mixing-embedding steps and 615 principal-minor/time checks; source inspection of the precise positivityDecision interface; historical evidence retained separately.
+
+**Build scope:** Use the task's documented project and preserve separate upstream build boundaries.
+
+**Observed branch:** `research/2026-12-15-alpoge-resource-laws` · **Source:** `493a241e5d2d24e37fd56651ad62690c168dc2e3`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/493a241e5d2d24e37fd56651ad62690c168dc2e3) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/research/2026-12-15-alpoge-resource-laws/research/alpoge-resource-laws/dynamics/RESULTS.md) · [Source 3](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/35) · [Editable summary](../research/briefs/2026-12-15-alpoge-resource-laws.json)
 
 <a id="brief-2026-12-14-bell-asymptotic-bridge"></a>
 
