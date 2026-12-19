@@ -18,6 +18,8 @@ Evidence words follow `docs/RESEARCH_METHODOLOGY.md`: finite computation, Lean c
 | `covering-codes/` | Proof candidate: worst-case density of binary covering codes tends to 1 for every fixed radius (Conjecture 1.1 of Krivelevich, Sudakov and Vu). | Written proof, AI review. No error found in the direct argument; one step was checked in a toy computation. Not formalized. | Would settle a 2003 conjecture. Treat as unverified. |
 | `turan-and-loops/` | Proof candidate: r·t(r+1,r) tends to 1. Also asymptotics for one-deletion covering loops. | Written proof, AI review. The reduction to Lemma 1 was re-derived and holds. **Lemma 1 (appendices) is not verified**, and the whole Turán claim rests on it. | Published bounds put the limit between 1 and 4 (Gao, Kuang, Pikhurko, Wang, arXiv:2608.23967). Treat as unverified. |
 
+`graph-products/certxiv-package/` holds a four-page paper on the graph result (`paper.pdf`), with the Lean proof, references and a check script, laid out as a stand-alone repository for a certXiv submission. It has not been submitted.
+
 `first-batch-proofs.pdf` is ChatGPT's write-up for the arrays, spherical code and autocorrelation items. Its section on 66 charges is superseded (see below). `REVIEW.md` records what was checked for each item and what was not.
 
 ## Reproduce
