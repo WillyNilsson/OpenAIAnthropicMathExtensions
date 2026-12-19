@@ -96,6 +96,7 @@ A central claim can remain written while many supporting declarations compile. A
 | [2026-12-15-recurrence-universality](../research/tasks/2026-12-15-recurrence-universality.json) | ChatGPT under Willy Nilsson's direction | completed | Incorporate one-entry universality and clarify the scope, equality rays and arithmetic inputs of the recurrence classification. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | ChatGPT under Willy Nilsson's direction | handoff | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | ChatGPT under Willy Nilsson's direction | handoff | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
+| [2026-12-19-open-problem-sprint](../research/tasks/2026-12-19-open-problem-sprint.json) | ChatGPT (results) and Claude (review) under Willy Nilsson's direction | handoff | Archive the open-problem results from the 18-19 December sprint that survived adversarial review, each with its own evidence category, and leave out known, third-party and broken items. |
 
 Reservations are advisory. Run `python3 tools/coordination.py preflight --fetch` to inspect fresh remote refs and published reservations. A dated local table cannot establish current ownership in another chat.
 
