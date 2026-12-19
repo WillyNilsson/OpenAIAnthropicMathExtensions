@@ -155,6 +155,16 @@ class CoordinationTests(unittest.TestCase):
         self.write("research/formalization.json", self.plan)
         self.assert_rejected("dependency cycle")
 
+    def test_retired_coordination_gates_are_off_by_default(self):
+        # Retired on 19 December 2026: overlapping task scopes, branch names and missing reservations pass.
+        self.assertFalse(c.ENFORCE_COORDINATION)
+        self.write("research/tasks/2026-12-14-example.json", self.task())
+        self.write("research/tasks/2026-12-14-second.json", self.task("2026-12-14-second", "Extensions/"))
+        c.check(self.root)
+        c.check(self.root, branch="my-stuff")
+        c.check(self.root, branch="research/2026-12-19-anything")
+
+    @mock.patch.object(c, "ENFORCE_COORDINATION", True)
     def test_active_path_collision_rejected(self):
         self.write("research/tasks/2026-12-14-example.json", self.task())
         self.write("research/tasks/2026-12-14-second.json", self.task("2026-12-14-second", "Extensions/"))
@@ -172,11 +182,13 @@ class CoordinationTests(unittest.TestCase):
         self.write("research/tasks/2026-12-14-example.json", self.task(status="ready"))
         self.assert_rejected("Paths must be nonempty")
 
+    @mock.patch.object(c, "ENFORCE_COORDINATION", True)
     def test_branch_convention_and_legacy(self):
         c.check(self.root, branch="research/old-name")
         with self.assertRaisesRegex(ValueError, "Branch naming"):
             c.check(self.root, branch="my-stuff")
 
+    @mock.patch.object(c, "ENFORCE_COORDINATION", True)
     def test_new_branch_requires_its_own_reservation(self):
         with self.assertRaisesRegex(ValueError, "no task reservation"):
             c.check(self.root, branch="formalize/2026-12-14-example")
@@ -527,6 +539,7 @@ class CoordinationTests(unittest.TestCase):
             paper=["example"], claim=["main"], path=["Extensions/New.lean"],
             acceptance=["Compile and audit the exact intended statement."])
 
+    @mock.patch.object(c, "ENFORCE_COORDINATION", True)
     def test_own_summary_is_an_implicit_reserved_path(self):
         self.policy.update(briefs_required=True, legacy_brief_tasks=[])
         self.write("research/coordination.json", self.policy)

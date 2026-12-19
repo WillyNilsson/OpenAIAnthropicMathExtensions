@@ -27,6 +27,10 @@ KINDS = ("lean", "partial", "written", "conditional", "conjecture", "refuted")
 TASK_STATES = {"active", "ready", "blocked", "handoff", "completed", "cancelled"}
 OPEN_STATES = {"active", "ready", "blocked", "handoff"}
 PLAN_STATES = {"available", "active", "blocked", "handoff", "completed", "deferred"}
+# Retired on 19 December 2026 at Willy Nilsson's instruction (see AGENTS.md). The repository no longer
+# runs several agents at once, so branch names, task reservations for new branches and overlapping
+# task scopes are not enforced. Set this to True to restore those multi-agent coordination gates.
+ENFORCE_COORDINATION = False
 BRIEF_RESULTS = {"ongoing", "machine-verified", "written-proof", "numerical", "conjecture",
                  "conditional", "refuted", "inconclusive", "implementation", "review"}
 
@@ -200,7 +204,8 @@ def validate_tasks(root, registry, policy):
                 continue
             shared = sorted({p for p in reservation_scopes(a) for q in reservation_scopes(b)
                              if overlaps(p, q)})
-            require(not shared, f"Active path collision: {a['id']} / {b['id']}: {shared}")
+            require(not ENFORCE_COORDINATION or not shared,
+                    f"Active path collision: {a['id']} / {b['id']}: {shared}")
     return tasks
 
 
@@ -396,12 +401,12 @@ def check(root=ROOT, base=None, branch=None):
     pubs = read_json(root / "research/publications.json")
     policy = read_json(root / "research/coordination.json")
     require(policy.get("schema") == 1, "Unsupported coordination policy")
-    if branch and branch != "main":
+    if ENFORCE_COORDINATION and branch and branch != "main":
         require(BRANCH.fullmatch(branch) or branch in policy["legacy_branches"], f"Branch naming policy: {branch}")
     validate_catalog(root, registry, catalog)
     tasks = validate_tasks(root, registry, policy)
     validate_briefs(root, tasks, policy)
-    if branch and branch != "main" and branch not in policy["legacy_branches"]:
+    if ENFORCE_COORDINATION and branch and branch != "main" and branch not in policy["legacy_branches"]:
         require(any(task["branch"] == branch for task in tasks),
                 f"New research branch has no task reservation: {branch}")
     validate_plan(root, registry, plan, tasks)

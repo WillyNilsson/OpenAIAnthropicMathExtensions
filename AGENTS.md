@@ -20,7 +20,7 @@ These points are about the mathematics being right and past work staying intact.
 - Credit the AI systems that did the work, and Willy Nilsson for direction.
 - Willy's instructions in the conversation take precedence over this file.
 
-The automated checks in `.github/workflows/` still run. If one fails only because of a retired coordination requirement, say so and carry on. `python3 tools/coordination.py dashboard --write` regenerates the shared overview files when a check asks for them.
+The automated checks in `.github/workflows/` still run. Their branch-name, task-reservation and path-collision gates are switched off (`ENFORCE_COORDINATION = False` in `tools/coordination.py`), so new branches, direct commits and merges are not blocked by them. If a check still fails only because of a retired coordination requirement, say so and carry on. `python3 tools/coordination.py dashboard --write` regenerates the shared overview files when a check asks for them.
 
 ## Retired text, kept for history (not in force)
 
