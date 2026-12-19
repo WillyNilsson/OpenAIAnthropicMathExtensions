@@ -1,0 +1,630 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+From two power predicates to finitely many: recurrent cuts and bounded threshold revisions
+
+Research assessment
+
+The immediate Lean failure is a coercion error, not a mathematical obstruction. The more consequential issue is whether the proposed extension to finitely many power predicates retains a uniform one-jump upper bound when the separation threshold is ineffective. I obtain a route to that upper bound, and a separate bounded-revision argument that could strengthen it to a nonadaptive one-jump reduction. The latter requires a quantitative number-theoretic input specified below.
+
+Prioritized Lean plan
+
+1. Repair Extensions/Astra0099.lean before changing any definitions downstream. In echoSlotSum, explicitly cast the power inside the mapped function:
+
+    def echoSlotSum (p : ℕ) (l : List (ℤ × ℕ)) : ℤ :=
+      (l.map (fun x : ℤ × ℕ =>
+        x.1 * (↑(p ^ x.2) : ℤ))).sum
+
+Use exactly this mapped expression in EchoSlots.estimates. The expected type of List.sum was not reliably propagating into the multiplication. For the final bound use Int.natAbs_mul and reduce the natural cast explicitly. The reported metavariable panics are downstream of the first error.
+
+2. In Astra0100, use Astra0095.echoPowerBit_spec and Astra0097.echoGoodMultiples to enumerate marked cuts by successive least strictly larger witnesses. Prove the range characterization before attempting simultaneous alignment. Apply the marked-position alignment result from Astra0080 with the divisibility condition included in the mark.
+
+3. In Astra0101, package the result as recurrence of finite relational diagrams, not just of cut bits. Each diagram must retain block incidence, the two sorts, individual residues and all bounded homogeneous sign rows. Astra0098 and the repaired Astra0099 are sufficient for this step.
+
+4. In a separate module formalize the bounded-revision oracle lemma in Section 6 below, using Astra0079–0081 and FixedQuery.SentenceTable as interfaces. This is independent of the remaining arithmetic estimates and would establish precisely what extra input is needed for a many-power truth-table upper bound.
+
+5. Do not reopen ordinary existential projection merely because the pinned release lacks the upper theorem. The supplied incremental record reports tt_upper in Astra0059 and the numbering interface in Astra0061. Their actual source has not been supplied here, so their exported statements and dependencies still require inspection before treating the formalization as closed.
+
+1. The distinction that matters for the many-power extension
+
+Let
+
+    M = (ℕ,0,1,+,<,p₁^ℕ,…,p_m^ℕ),
+
+where the p_i are fixed integers at least two.
+
+The proposed extension has three logically different objectives:
+
+    (I) Every fixed definable relation is recursive.
+    (II) The full theory and ordinary-program compilation are reducible to K.
+    (III) Sentence truth is truth-table reducible to K.
+
+Here K is the ordinary diagonal halting set.
+
+The supplied general recurrence theorem already implies (I). The new mathematical content is (II) and especially (III).
+
+For (II), an ineffective finite separation threshold is not fatal. If failure of a proposed threshold is computably enumerable, K can find a correct one. The subsequent construction must then produce a recurrent computable word by an ordinary algorithm with this threshold hardwired.
+
+For (III), this reasoning is insufficient. An unbounded search for a correct threshold using K is adaptive. No assertion that an eventual threshold exists, even with a computable failure predicate, licenses an automatic truth-table reduction.
+
+I give two separate arguments. The first addresses recurrence for finitely many bases. The second addresses the missing uniformity for nonadaptive reduction.
+
+2. Arithmetic normalization and the two external qualitative inputs
+
+Group multiplicatively dependent bases together. Each such class consists of integer powers of one primitive integer base, by unique factorization. The original predicates become power predicates with ultimately periodic exponent restrictions. It therefore suffices to consider pairwise multiplicatively independent integer bases.
+
+Choose one of the bases as a reference a. Use the bin
+
+    bin(x) = floor(log_a x)
+
+for positive x.
+
+Fix the number k of term slots and coefficient bound H. All estimates below concern sums of at most k powers with nonzero integer coefficients of absolute value at most H.
+
+Call a list reduced if no nonempty subsum vanishes. Every nonzero sum admits such a representation by deletion.
+
+Two standard qualitative inputs suffice for the recurrence argument.
+
+Input E: small exponential loss.
+
+For every ε>0, all sufficiently large reduced sums with maximum bin M satisfy
+
+    |Σ c_i p_i^{n_i}| ≥ a^{(1−ε)M}.
+
+The bound is uniform over the fixed finite coefficient and base choices. The threshold need not be effective.
+
+This is a direct application of the supplied Evertse estimate, specialized to rational S-units. Include primes dividing the finitely many permitted coefficients in S. The archimedean maximum is at least a^M and below H a^{M+1}; the product of the local absolute values of each S-unit over S is one. Apply the estimate with the ordinary archimedean place as T.
+
+The same estimate implies the usual qualitative finiteness of projective classes of nondegenerate S-unit equations. For clarity, suppose
+
+    x₁ + … + x_r = 0
+
+is minimal, with all x_i rational S-units. Divide by a common S-unit so that the resulting integer vector is primitive. Apply Evertse to the first r−1 terms, with T=S. The left side is one. The product of the maxima over S controls the projective height of the normalized vector, up to a fixed factor for the omitted term. The archimedean maximum of the primitive integer vector is that height. Taking ε<1 gives a bound for the height. There are finitely many primitive rational vectors of bounded height.
+
+In particular a minimal zero involving two independent bases has only finitely many possible exponent tuples for fixed coefficients, apart from positions not belonging to the minimal zero. Indeed the ratio of a term from each base is fixed by the projective class, and
+
+    p^n / q^m = p^{n'}/q^{m'}
+
+forces n=n' and m=m'.
+
+Input B: pairwise logarithmic separation.
+
+For each pair of distinct bases there are positive constants c,L such that
+
+    |p^u/q^v − 1| ≥ c(1+u+v)^{−L}
+
+whenever the ratio is not one.
+
+This is the ordinary two-logarithm lower bound. Only pairwise multiplicative independence is required here. No simultaneous linear independence of the logarithms of all bases is assumed.
+
+The constants can be replaced by a common pair c,L since there are finitely many bases.
+
+The two-base formalization is pursuing a substantially more effective version of these estimates. The argument below deliberately separates the qualitative input needed for many bases from that effective two-base program.
+
+3. A finite-template sparsity theorem
+
+The following observation makes the shift-pair differencing proposal precise. Its useful feature is uniformity over arbitrary real coefficients.
+
+Put
+
+    α_i = log_{p_i} a,
+    y_i(t) = p_i^{floor(α_i t)}/a^t.
+
+Thus 1/p_i < y_i(t) ≤ 1.
+
+Theorem 1. For every fixed number m of bases there exist constants δ>0, c₀>0 and C such that, for every nonzero real vector U=(U₁,…,U_m), every d≥1, and every interval I of N consecutive integers with
+
+    1 ≤ N ≤ exp(c₀d),
+
+one has
+
+    #{t∈I : |Σ U_i y_i(t)| ≤ e^{−d} max_i |U_i|}
+        ≤ C N^{1−δ}.
+
+The constant C may be increased to cover a fixed multiplicative constant in the error tolerance.
+
+Proof.
+
+Normalize max |U_i|=1. Induct on the number r of nonzero coordinates.
+
+For r=1 the assertion is immediate for sufficiently large d, since the y_i are bounded below. Enlarge C for the remaining d.
+
+Suppose r≥2. Select an index i with |U_i|=1 and another nonzero coordinate j≠i. Write E for the set being counted.
+
+For any gap g, 1≤g<N, and t,t+g∈E, define
+
+    ρ_l(t,g) = y_l(t+g)/y_l(t)
+             = p_l^{m_l(t,g)}/a^g.
+
+For each l, the exponent difference m_l(t,g) is either floor(α_l g) or its successor. Consequently there are at most 2^r possible ratio vectors for a fixed g.
+
+All ratios are bounded above and below by positive constants independent of t and g.
+
+Subtract ρ_j times the earlier small-sum inequality from the later one. This gives
+
+    |Σ_{l≠j} U_l(ρ_l−ρ_j)y_l(t)| ≤ C₁e^{−d}.
+
+For all sufficiently large g, the two exponent differences at i and j are positive. Pairwise independence and Input B give
+
+    |ρ_i−ρ_j| ≥ c₁(1+g)^{−L₁}.
+
+Hence the maximum absolute coefficient of the new form is at least c₁(1+g)^{−L₁}.
+
+After normalization its tolerance is at most
+
+    C₂ e^{−d} N^{L₁}.
+
+Choose c₀ sufficiently small that this is at most e^{−d/2} whenever N≤exp(c₀d), after treating finitely many small d separately. Make c₀ small enough also to satisfy the induction hypothesis at tolerance d/2.
+
+For each fixed g and each possible ratio vector the induction hypothesis now bounds the number of such pairs by
+
+    C₃ N^{1−δ_{r−1}}.
+
+There are only boundedly many exceptional small g, which contribute O(N) pairs altogether.
+
+Counting all ordered pairs of distinct elements of E gives
+
+    |E|² ≤ C₄ N^{2−δ_{r−1}} + C₅N.
+
+Thus one may take δ_r=δ_{r−1}/2, decreasing the exponent if necessary. This proves the theorem. ∎
+
+The important point is that the differencing argument does not use a many-logarithm estimate. The new coefficients need not have controlled arithmetic height; they are allowed to be arbitrary real numbers. Only the coefficient retained at the chosen maximum coordinate needs a lower bound, and that is a two-base comparison.
+
+Application to bad cuts.
+
+Fix a rational threshold D>0. A cut t is bad if some reduced high sum with all terms in bins at least t+R satisfies
+
+    0 < |Σ c_i p_i^{n_i}| ≤ D a^t.
+
+Write its top bin as t+d. For fixed d, write every exponent as
+
+    n_i = floor(α_i t) + e_i.
+
+There are O((d+1)^k) choices of the offset template, including the fixed coefficient and sort choices.
+
+After grouping terms with a common base and dividing by a^t, the sum is
+
+    Σ U_i y_i(t),
+
+where each U_i is independent of t for the fixed template.
+
+At least one |U_i| is bounded below by c a^d. To see this without a logarithmic estimate, use the elementary one-base compression argument: a reduced one-base sum is at least a fixed positive multiple of its largest underlying power. The necessary constant depends only on k,H and the bases. One proof splits at any exponent gap exceeding a fixed constant so that the lower terms cannot cancel even half the smallest possible nonzero upper subtotal. If there is no such gap, all exponents are within a fixed distance of their maximum, and divisibility gives the bound.
+
+Therefore Theorem 1 implies the following useful local estimate: for some c₂,δ>0, every interval of N≤exp(c₂d) consecutive cuts contains at most
+
+    C(d+1)^k N^{1−δ}
+
+bad cuts having top displacement d.
+
+This proves the required exponential sparsity for short scales. It does not by itself handle d comparable to an arbitrary large power of the interval length.
+
+4. The large-scale cluster lemma
+
+The second ingredient is the following.
+
+Theorem 2. There are constants A,C₀ depending on the bases, k and H, but not on the integer B≥2, with the following property.
+
+For every fixed sufficiently large B and all sufficiently large s, in any interval of B²s consecutive cuts, the cuts having a reduced bad witness of top displacement
+
+    s ≤ d < Bs
+
+are contained in the union of at most C₀ intervals of length A Bs.
+
+The threshold for s is allowed to depend on B.
+
+Proof.
+
+Work with a collection of such bad cuts. In row r let t_r be the cut, put M_r=t_r+d_r, and let X_{ri} be the subtotal of the terms of base p_i in the witness.
+
+Every nonempty base subtotal is nonzero by reducedness. The one-base estimate in the preceding section implies that its maximum term is at most a fixed multiple of its magnitude.
+
+After division by a^{M_r}, all subtotal magnitudes are bounded above by a fixed constant, at least one is bounded below by a fixed positive constant, and their sum has magnitude O(a^{-s}).
+
+We first pass to uniformly separated active coordinates. Choose a fixed sequence
+
+    0 < η₁ < η₂ < … < η_{m+2} < 1
+
+such that η_{j+1}>(m+1)η_j.
+
+For each row there is a j such that no normalized subtotal has magnitude in the interval between a^{-η_{j+1}s} and a^{-η_js}. There are more candidate intervals than coordinates.
+
+Retain the coordinates of normalized magnitude at least a^{-η_js}, and omit the smaller ones. At least one coordinate remains, for large s. The retained rows satisfy
+
+    |Σ_{i active} X_{ri}| ≤ C₁ a^{M_r−η_{j+1}s}.
+
+There are only finitely many choices of j and of the active subset, independently of B. It suffices to bound the number of separated clusters of rows having one fixed choice.
+
+Write l for the number of active coordinates. Each active subtotal contains at least one term whose logarithm to base a lies in
+
+    [M_r−η_js−C₂, M_r+C₂].
+
+All of its terms have logarithms in [t_r,t_r+Bs+1].
+
+Suppose we can choose l rows so that no determinant monomial belonging to one permutation can participate in a minimal zero subsum with a monomial belonging to another permutation.
+
+For these rows consider the l×l subtotal matrix X. Expand its determinant, then expand each product of subtotals into signed products of individual terms.
+
+For each fixed permutation, the product of the subtotals is nonzero. Therefore deleting vanishing subsums internal to that permutation leaves a nonempty collection of monomials. The assumption on the chosen rows means that the surviving collection can have no vanishing subsum across permutations either, after all minimal deletions have been made.
+
+A small detail is needed to get the right lower bound. For each permutation, the absolute value of its product of subtotals is at least
+
+    a^{Σ M_r−lη_js}.
+
+The number of expanded monomials is bounded independently of B and s. Thus after internal deletion at least one monomial has magnitude at least a fixed multiple of this bound.
+
+Factor from each column the least power of its base common to the terms in that column across these rows. After factoring, all monomials are S-units of logarithmic height O(B²s). This bound is uniform in the initial position of the interval, because only exponent differences remain.
+
+Input E, applied to the surviving determinant expansion with a sufficiently small ε depending on B, gives, for all sufficiently large s,
+
+    |det X| ≥ a^{Σ M_r−(lη_j+η_j)s}.
+
+On the other hand replace one column by the sum of all active columns. The determinant does not change. Expansion using this column gives
+
+    |det X| ≤ C₃ a^{Σ M_r−η_{j+1}s}.
+
+These inequalities contradict η_{j+1}>(l+1)η_j.
+
+It remains to justify the choice of rows, which is the most delicate part of the cluster argument.
+
+Qualitative S-unit finiteness gives a finite set of possible ratios between any two monomials appearing together in a minimal vanishing subsum of a determinant expansion of the permitted size. The set depends on the bases, k,H and m, not on the exponents, B or s.
+
+For a positive rational x, let v(x) be its vector of prime valuations at the fixed primes dividing the bases. Define
+
+    w_i = v(p_i)/log_a p_i.
+
+These real vectors are pairwise distinct: equality would imply multiplicative dependence.
+
+A term of sort i in row r has valuation vector
+
+    t_r w_i + O(Bs),
+
+with an implied constant independent of B. The finitely many coefficients contribute only O(1).
+
+Choose rows successively. Suppose some rows have already been chosen. For two different permutations, consider the last selected row where they choose different columns. If two expanded monomials belonging to these permutations occur in a common minimal zero subsum, their valuation difference is bounded by a fixed constant. The terms from later rows, on which the permutations agree, still introduce errors O(Bs) because they may select different individual terms from the same subtotal.
+
+Consequently, writing r for this last differing row, one obtains a constraint
+
+    t_r(w_i−w_j) = V + O(Bs),
+
+where V depends only on the previously selected row positions and choices of columns.
+
+Since w_i−w_j≠0, this excludes an interval of length O(Bs) for t_r. It is enough to use a coordinate in which the difference is nonzero.
+
+There are boundedly many choices of the two permutations and of the relevant row and column assignments. Hence at each selection step there is a bounded number of forbidden intervals, each of length O(Bs). These bounds do not depend on B.
+
+If the available rows are not covered by those intervals, continue the selection. If the procedure reaches l rows, the determinant contradiction applies. Otherwise the previously selected rows and the forbidden intervals give the claimed cluster cover.
+
+Taking the finite union over the active subsets and gap choices proves the theorem. ∎
+
+Two safeguards in this proof deserve emphasis.
+
+First, it would be incorrect simply to argue that different permutations give different products because the original bases are pairwise independent. For example, 2, 3 and 6 are pairwise multiplicatively independent but have a joint multiplicative relation. The last-differing-row argument uses only a pairwise difference of valuation directions and avoids that mistake.
+
+Second, the erroneous version of the determinant argument that uses Evertse on the original, unfactored huge terms would give an error depending on the initial position of the interval. Factoring the column powers is essential.
+
+5. Combining the two scales without an unjustified density argument
+
+Here is a precise way to perform the proposed pruning. It also clarifies what the distortion estimate must mean.
+
+Take B so large that the number of children discarded at each step by Theorem 2 is less than B/2.
+
+More explicitly, consider a parent interval of length B²s, divided into B children of length Bs. The cluster lemma permits discarding at most C children, for a constant C independent of B, to remove every bad displacement in [s,Bs). Enlarging a cluster by any fixed finite interval of offsets changes this constant by only a bounded amount once s exceeds the offset length.
+
+Keep at least B−C children and distribute the parent mass equally among them.
+
+Do this down a finite B-adic tree, stopping at a large leaf scale W. Distribute mass uniformly within the surviving leaves. The resulting probability measure μ is supported on shifts avoiding the large-scale bad events.
+
+If the root has length X and an aligned descendant interval J has length N, the elementary upper bound is
+
+    μ(J) ≤ (N/X)^{1−ε},
+
+where
+
+    ε = log_B(B/(B−C)).
+
+This is not the estimate one should use directly for local sparsity. The factor (X/N)^ε relative to uniform mass can be enormous.
+
+The useful estimate is conditional:
+
+    μ(E∩J) ≤ μ(J) N^ε |E∩J|/N
+
+for an aligned descendant J and any set E, provided the measure is distributed uniformly after stopping.
+
+Indeed each occupied point of J has conditional mass at most N^{-1+ε}; stopping early only improves this inequality.
+
+This distinction matters. An unconditional distortion bound growing like N^ε on every interval does not follow from the tree construction. Conditional distortion does, and is enough.
+
+For a displacement d below the pruning range, partition the root into aligned intervals of length
+
+    N_d = B^{floor(c₃d/log B)},
+
+with c₃ smaller than the constant in Theorem 1.
+
+The local sparsity bound and conditional distortion give
+
+    μ(bad displacement d)
+        ≤ C₄(d+1)^k N_d^{−δ+ε}.
+
+Choose B large enough that ε<δ/2. The resulting bound is exponentially summable in d, uniformly in the root length.
+
+There is one order-of-choices requirement. Once the desired simultaneous-return accuracy is fixed, choose the leaf length W sufficiently large for uniform recurrence of the corresponding open set in the rotation on the compact closure of the joint orbit. Then choose the root length much larger than exp(c₃W), so that every intermediate test interval N_d for d below the pruning range fits inside the root. No effective equidistribution rate is required.
+
+The compact rotation need not have full-dimensional orbit closure. A neighborhood of the identity in the actual orbit closure has positive Haar measure. By uniform recurrence, every sufficiently long interval contains a fixed positive fraction of return times to that neighborhood, using a smaller continuous test function supported inside it. Because the measure is uniform in each occupied leaf, these returns have a positive lower bound under μ.
+
+To compare the lower bound with the exponentially small tail as the neighborhood shrinks, a polynomial lower bound in its radius is available without any Diophantine independence assumption. Cover the compact subgroup of the ambient torus by O(ρ^{-m}) translates of a ball of radius ρ. Haar invariance gives measure at least cρ^m to such a ball.
+
+Take return accuracy ρ=a^{-z}. For displacements d>C₅z the preceding summable bound is smaller than this Haar lower bound, if C₅ is large enough.
+
+For displacements between a small multiple of z and C₅z, one may instead use the original, unshifted source sum. Input E shows that a nonzero source sum with top displacement d has magnitude at least
+
+    a^{(1−ε')(t+d)}
+
+for all sufficiently large d.
+
+The perturbation caused by the return is at most
+
+    C₆ a^{t+d−z}.
+
+Choose ε' small enough that ε'C₅<1/2. For fixed source cut t, the source lower bound then dominates both the fixed badness threshold and this perturbation throughout the indicated range. This is the same overlap principle as in the two-base transfer, with arbitrary small exponential loss replacing polylogarithmic loss.
+
+Finitely many remaining displacement templates are handled by continuity, with a rational tie-free threshold. For example,
+
+    D = K + 1/(a+1)
+
+works because (a+1) does not divide a^t.
+
+At the largest end of the tree, Input E ensures that for shifts in a root of length X and for all sufficiently large X there is no bad displacement greater than X/B. Use ε' small compared with 1/B. Thus the tree begins high enough to account for every possible large displacement.
+
+This establishes simultaneous recurrence of every fixed finite list of late cut tests. It also permits imposing exponent shifts in any prescribed arithmetic progressions: perform the rotation argument on the subgroup generated by the corresponding multiple of the rotation vector.
+
+For the homogeneous signs, choose the source interval beyond the last minimal mixed zero. Then exact zeros decompose into one-base zero subsums, which are preserved identically under the shifts. Every nonzero sign in the finite diagram is preserved by sufficiently small relative perturbations.
+
+Together these arguments supply recurrence of the finite diagrams needed by the additive block construction.
+
+The conclusion I would currently extract from Sections 2–5 is the following.
+
+Theorem 3, qualitative one-jump upper bound. Subject to the qualitative S-unit and two-logarithm estimates stated in Section 2, the first-order theory of any fixed finite family of separately named integer power predicates is Turing reducible to K. An oracle computing K suffices to compile its queries into ordinary total deciders.
+
+The justification for the oracle bound is worth spelling out. Input E, with exponent loss 1/2, implies that beyond some threshold no reduced nonzero sum has magnitude below a^{M/2}. Existence of a violation beyond a proposed threshold is computably enumerable. The same is true of the existence of a minimal mixed zero beyond a proposed exponent threshold. K therefore finds a valid threshold.
+
+After hardwiring it, sufficiently late good-cut tests are decidable by finite search, because a bad witness of top bin M must satisfy
+
+    a^{M/2} ≤ D a^t,
+
+hence M≤2t+O(1).
+
+A sufficiently large separation width also gives an initial finite seed of good cuts. The recurrence argument provides arbitrarily late copies, so enumeration of marked boundaries terminates. The resulting ordinary computable word has recurrent tail.
+
+The finite-state recurrent-tail argument of Astra0077–0081 then supplies the K upper bound. In particular the output decider uses no oracle: it stores finitely many recurrent-observation verdicts, and synchronizes suffix runs by the ordinary finite search justified by recurrence.
+
+This is a proposed written proof, not a claim that these many-base steps have been checked in Lean. The most valuable independent checks are the determinant selection in Theorem 2 and the conditional-measure application above.
+
+6. A stronger route: bounded threshold revisions suffice for truth tables
+
+The preceding proof does not establish (III). There is, however, a promising way to remove the adaptive threshold search.
+
+Theorem 4. Suppose a family of sentence reductions has these properties.
+
+(a) There is a computable initial parameter θ₀ and a computable process that produces successive candidate parameters θ₁,θ₂,…, changing its candidate at most b(z) times on input z, where b is computable.
+
+(b) Eventually the parameter is correct.
+
+(c) For each fixed candidate, the provisional reduction can be expressed by at most q(z) computably generated c.e. questions and a total computable Boolean decoder. The correctness assertion is required only for the final candidate. Provisional searches may fail to terminate, as long as their positive events are still uniformly c.e.
+
+Then sentence truth is truth-table reducible to K.
+
+Proof.
+
+For 0≤i≤b(z), ask in parallel whether the i-th candidate is ever generated. For every such i and every prospective question slot, ask whether the candidate is generated and its corresponding positive event occurs.
+
+Each question is c.e.: simulate the revision process until the specified candidate is generated, and then simulate the designated positive event.
+
+The decoder selects the largest generated candidate number and applies its decoder to the appropriate block of replies. The selection is bounded and total, with arbitrary defaults on inconsistent reply lists.
+
+The actual reply list always selects the eventual correct candidate. ∎
+
+This lemma does not require a computable upper bound on the numerical value of any candidate. It requires a computable upper bound only on the number of revisions.
+
+The distinction is useful in Diophantine applications, where numerical thresholds can be extremely ineffective but the number of exceptional configurations may be effectively bounded.
+
+7. An arithmetic route to a bounded number of revisions
+
+Here is the stronger new direction I recommend investigating before accepting a merely adaptive K upper bound for many powers.
+
+For a reduced sum of at most k terms call an occurrence exceptional if
+
+    0 < |Σ c_i p_i^{n_i}| ≤ a^{M/2},
+
+where M is the maximum bin.
+
+Consider the following packing assertion:
+
+    There are a computable increasing function F and a computable integer b
+    such that there cannot be more than b exceptional occurrences with
+    successive maximum bins satisfying M_{i+1}>F(M_i).
+
+The constants and function may depend computably on k,H and the bases.
+
+This assertion does not follow formally from qualitative finiteness. Nevertheless it admits a dimension-reduction proof from a standard type of quantitative Subspace Theorem input. I state the input explicitly rather than implicitly assuming an effective bound for the largest exceptional solution.
+
+Quantitative covering input Q.
+
+For fixed dimension n, finite rational place set S and rational δ>0, there is an effectively bounded number Q(n,S,δ) of proper rational subspaces covering all sufficiently high primitive rational integer vectors satisfying the Subspace Theorem inequality with exponent δ. The starting height is effectively computable from the forms. The number of subspaces is independent of the heights of the rational forms, after the starting height is allowed to depend on them.
+
+The application needs only coordinate forms at the finite places and coordinate forms with one rational linear form substituted at the infinite place.
+
+This is the precise literature obligation. Quantitative versions of the Subspace Theorem are the relevant source, but I have not independently checked a specific published formulation against all these uniformity requirements here. In particular a bound on the number of subspaces that itself grows with the coefficients would not suffice for the argument as stated.
+
+Proposition 5. Input Q implies the exceptional-occurrence packing assertion.
+
+Proof.
+
+By a finite partition we may fix the number of slots, their bases and coefficients.
+
+Choose a rational grid between 1/2 and 3/4 having more intervals than the number of slots. For each occurrence there is a consecutive pair λ<μ in the grid such that no underlying power lies between a^{λM} and a^{μM}.
+
+Retain the powers at least a^{μM}, and discard the powers below a^{λM}. Pass to one of the finitely many choices of retained slots and grid gap.
+
+Write the retained vector as x=(x₁,…,x_n), so that
+
+    a^{μM} ≤ x_i ≤ a^{M+1}.
+
+Its fixed rational linear form L satisfies
+
+    0 < |L(x)| ≤ C a^{λM}.
+
+Nonvanishing follows from reducedness.
+
+I prove, more generally, a bound on the length of fast-separated sequences of such vectors in dimension n, allowing any fixed nonzero rational form L. The bound on the number of vectors will be independent of L; the required separation function may incorporate the coefficients of L when they are already known.
+
+All coordinates are S-units.
+
+For a nonzero coefficient position j, replace the j-th archimedean coordinate form by L. The Subspace Theorem product on the primitive representative of x is, up to the fixed determinant normalization,
+
+    |L(x)| / x_j ≤ C a^{−(μ−λ)M}.
+
+The projective height is at most a^{M+1}. It also tends effectively to infinity with M: after clearing the fixed denominator of L, the nonzero value of L on the primitive integer representative has a fixed positive lower bound, while the displayed ratio is exponentially small.
+
+Consequently Input Q applies for a fixed δ smaller than μ−λ, once M exceeds an effective threshold depending on L.
+
+In dimension one there are no sufficiently large such vectors, because |L(x)|/x₁ is a fixed nonzero constant.
+
+For n>1, partition the sufficiently large vectors among at most Q(n,S,δ) proper subspaces. These subspaces need not be computed.
+
+Within a single such subspace, consider the successive spans of the vectors already encountered. The dimension can increase at most n−1 times. Between increases, every subsequent vector belongs to the span of at most n−1 previously encountered vectors.
+
+That span has a rational linear equation computable by finite-dimensional linear algebra from the earlier vectors. Eliminate one coordinate using that equation and substitute into L.
+
+The resulting form L' on the remaining coordinates is nonzero on every vector of the interval being considered. If the restriction of L to the span is identically zero, that interval has no permitted vector and may be discarded.
+
+The remaining coordinates are still original powers, and still satisfy the same two size bounds. The form L' has effectively bounded height in terms of the maximum size of the already encountered vectors and the coefficients used at the previous elimination steps.
+
+Choose F large enough that after any such elimination the next maximum bin exceeds the effective starting threshold for Input Q in the lower dimension. This can be done computably: at a given maximum bin M there are only finitely many vectors with coordinates at most a^{M+1}, and at most k elimination steps. Enumerate the corresponding possible rational linear-algebra calculations and take the maximum of their effective thresholds.
+
+The induction hypothesis now bounds each interval between span increases by a number depending only on the lower dimension and the fixed initial parameters, not on the actual eliminated form.
+
+For example, after allowing a fixed initial exception, a conservative recursive bound has the shape
+
+    b_n = 1 + Q(n,S,δ) n (1+b_{n−1}).
+
+The finite partition over slots, coefficient choices and grid gaps multiplies this by a computable factor. This proves the packing assertion. ∎
+
+The main idea is to avoid any need to compute the exceptional subspaces themselves. Their number bounds the number of branches. Whenever a branch contains enough solutions, the solutions already found supply the linear relations needed for the next dimension.
+
+A proof that instead asks for effective equations of all exceptional subspaces would be making a substantially stronger number-theoretic demand.
+
+8. Applying the packing assertion to the many-power construction
+
+Start with a proposed threshold T.
+
+Dovetail searches for:
+
+    (a) an exceptional reduced nonzero sum with maximum bin above T;
+    (b) a minimal mixed zero lying entirely beyond T.
+
+On discovering a counterexample of maximum bin M, increase the threshold to at least F(M)+1.
+
+The failures of type (a) can occur only a computably bounded number of times by Proposition 5, since their maximum bins form a fast-separated subsequence.
+
+For type (b), one needs a computable bound on the number of minimal mixed zeros. A quantitative nondegenerate S-unit equation bound, with the coefficients and bases fixed and normalized by one term, is the appropriate input. A fixed projective class fixes a pair of exponents of independent bases and then fixes all the other exponents in that minimal zero. Thus the quantitative projective-class bound supplies the required absolute count.
+
+This second quantitative input is important. The qualitative mixed-zero finiteness proved in Section 2 is not by itself enough for a truth-table upper bound.
+
+With both quantitative inputs, the number of threshold revisions is bounded computably. The final threshold is valid, and every provisional reduction can be implemented as a partial computable search for the required finite observations.
+
+The automaton state bound and the number of possible observation tests must remain independent of the numerical threshold. This is possible in the block construction: the number of sign rows, slots, colors, local predicates and automaton states is determined by the formula. A larger threshold changes the initial block and the numerical algorithms for its cells, not the finite syntax of the projecting word formula.
+
+If some provisional threshold gives no further valid block boundary, its provisional positive-event computation simply diverges. Theorem 4 deliberately permits this.
+
+The proposed consequence is therefore:
+
+Conditional Theorem 6. Assuming the quantitative covering input Q and an effective bound on the number of nondegenerate S-unit solution classes, the many-power recurrent-cut construction yields a truth-table reduction of full sentence truth to K, rather than merely a Turing reduction.
+
+This would be stronger than the currently described many-power proposal. It would also show why an ineffective separation threshold does not automatically force the second jump, or even an adaptive first jump, in this particular class.
+
+The quantitative input is the first matter to verify before undertaking a large formalization of this strengthening.
+
+9. Checks on the two-base arithmetic currently being formalized
+
+The supplied Astra0097–0098 statements have a useful advantage over the many-base argument: they avoid the ineffective separation issue by assuming an explicit EchoNearBound.
+
+The signed-row transport in Astra0099 is mathematically immediate once the sum is correctly typed.
+
+For a list l of at most k pairs (c,n), with |c|≤H and p^n<a^T,
+
+    |Σ_{(c,n)∈l} c p^n|
+        ≤ Σ |c|p^n
+        ≤ length(l) H a^T
+        ≤ k H a^T.
+
+For an exponent shift j,
+
+    Σ c p^{n+j} = p^j Σ c p^n.
+
+The slice bijection transports every list termwise, including repetitions and zero coefficients. It preserves list length and coefficient bounds. The source second subtotal therefore satisfies the Y bound required by EchoCutCopy.signs.
+
+One implementation detail is worth preserving: apply the sign lemma to the source subtotals before transport. A bound kHa^T on the transported second subtotal is generally false. The transported subtotal is multiplied by b^j. The currently proposed structure uses the correct direction.
+
+The next result should explicitly include the following enumeration lemma.
+
+Let
+
+    E(t) ↔ P ∣ t ∧ good(t),
+
+where P>0 and E is decidable and unbounded. Define
+
+    e(0) = min{t:E(t)},
+    e(n+1) = min{t>e(n):E(t)}.
+
+Then e is computable, strictly increasing, and has range exactly E.
+
+If h is divisible by P and
+
+    E(t) ↔ E(t+h)    for all L≤t≤T,
+
+and e(i)+h=e(j), then for every r with e(i+r)≤T,
+
+    e(i+r)+h=e(j+r).
+
+Proof of the last assertion is by induction on r. The shifted successor is marked by the equivalence. A marked point strictly between the two shifted endpoints would, by subtraction of h and the reverse equivalence, give an original marked point strictly between consecutive enumerated marks. This is impossible.
+
+This is the precise bridge from cut-diagram copies to consecutive block alignment. It must use both directions of the cut equivalence. A mere forward implication would permit additional marks in the copied interval and would not establish a block isomorphism.
+
+10. Comparison with the supplied literature and scope
+
+The cited work of Hieronymi–Schulz is directly relevant to a lower bound for two independent full power predicates. However, the supplied description of its machine-grid construction is not enough to establish here that the reduction has exactly the required effective uniformity, language and domain for many-one K-hardness. That remains a separate inspection obligation. Boolean closure would then lift many-one K-hardness to hardness for arbitrary finite truth tables on K.
+
+Schulz’s undefinability-of-multiplication result concerns an important obstruction, but as described it does not imply recursive fixed queries, a one-jump theory upper bound, or one-jump compilation.
+
+The supplied SODA 2025 reference concerns existential decidability for pure power predicates. That is compatible with, and substantially different from, the proposed full-theory upper bound.
+
+The direct multiplicative-dependent-root precedent and the repeated-root open case attributed to Karimov–Nieuwveld–Ouaknine concern distinct languages and should remain distinguished.
+
+For the general recurrence article, the Fuchs–Heintze growth result described in the supplied notes is plausibly close enough to subsume the main qualitative noncancellation estimate. That would change the novelty assessment of the number-theoretic lemma, but not automatically of the additive projection or theory-degree conclusions.
+
+For the many-power extension, the mathematical ideas most deserving independent priority checking are:
+
+    • uniform small-value sparsity for sums of exponential rotation coordinates;
+    • the valuation-direction determinant cluster argument;
+    • the bounded-revision use of quantitative exceptional-subspace covers.
+
+I cannot establish priority from the supplied citations alone. No independent bibliographic verification or Lean build has been performed for this note.
+
+11. Recommended research decision
+
+The immediate two-base work should continue through the actual recurrent-diagram theorem and its connection to the existing code-level reduction. That is a finite, well-defined milestone.
+
+For the independent mathematical branch, I would prioritize Proposition 5 and its quantitative covering hypothesis over another round of three-column optimization.
+
+There is a genuine distinction between the following outcomes:
+
+    A. Qualitative many-power separation plus recurrent diagrams:
+       one-jump Turing upper bound.
+
+    B. The same arithmetic with computably bounded threshold revisions:
+       nonadaptive one-jump upper bound.
+
+    C. Effective many-power separation thresholds:
+       a considerably stronger effective Diophantine assertion.
+
+The route in Sections 6–8 aims at B without demanding C. That is the most promising missing uniformity result identified in this review. It also gives a clear failure test: if the available quantitative Subspace Theorem bounds cannot be made independent of the substituted coefficient heights after an effective starting threshold, the proposed induction does not yet establish B. The qualitative one-jump argument remains separate from that issue.

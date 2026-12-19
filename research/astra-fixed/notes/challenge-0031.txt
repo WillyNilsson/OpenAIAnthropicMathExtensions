@@ -1,0 +1,941 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Finite-fibre compilation: a one-jump promise, a two-jump totalization, and a finite test for all targets
+
+Research direction
+
+The most important missing distinction is between a compiler that is permitted to diverge outside the finite-fibre promise and a compiler that must return a program on every matrix. I obtain different exact oracle degrees for these two requirements. The distinction persists even when the compiler has no correctness or termination obligations for its returned programs outside the promise.
+
+There is a second issue: finiteness along a designated one-dimensional target family does not automatically establish finiteness for every right-hand side of the resulting matrix. The companion construction can be modified to remove this problem.
+
+Prioritized Lean plan
+
+1. Introduce `Extensions.FinitePattern.lean`. Starting from `Separation`, `SeparationCut`, `SeparationPositive`, and the affine elimination machinery in `Eliminate`, `EliminateSyntax`, `EliminateSubst`, formalize the high-pattern pumping lemma below. Its essential conclusion is that every finite individual restricted fibre satisfies a common size bound, even when other fibres are infinite. No effective computation of the pattern table is required.
+
+2. Introduce `Extensions.FinitePromise.lean`. Use the preceding bound and ordinary-variable projection to express the all-target promise as existence of a constant satisfying a universal decidable condition. Reuse the compiler and jump interfaces in `Jump`, `JumpHalting`, `JumpSearch`, and `Promise`. Explicitly distinguish partial from total compiler indices.
+
+3. Introduce `Extensions.RobustMarker.lean`. Strengthen the family from `DirectMarker`, `DirectValid`, `DirectBounds`, `DirectMatrix`, and `Article` using the anchor margin construction below. Add ordinary slack columns using `Slack` where its interface permits. Prove the all-target escape lemma separately; do not infer it merely from `Direct.article_fibers`.
+
+4. Introduce `Extensions.PromiseTotal.lean`. Combine the robust family with `Second`, `SecondLower`, `SentenceExtract`, and the existing compiler lower-bound machinery. The new logical ingredient is a two-test recognition of finiteness from an arbitrary returned program.
+
+5. Independently repair `Astra0019` and implement `OrderedResidue`. The residue reader needs width m, not m². Neither ordered-reader development is a prerequisite for the finite-fibre theorem.
+
+The following are mathematical proofs and proposed formalization interfaces, not claims that the new Lean modules have been checked.
+
+1. The precise compiler problem
+
+Fix B ≥ 2. Write A_n = nBⁿ and U = {A_n : n ∈ ℕ}.
+
+Consider a matrix presentation
+
+    Mx + Ny = b,
+
+where x ∈ U^k, y ∈ ℕ^d, and b ∈ ℤ^r. Both matrices are integral. Allowing signed targets is equivalent to representing their coordinates by pairs of naturals.
+
+Write
+
+    F_D(b) = {(x,y) : Mx + Ny = b}
+
+for the full solution fibre of the presentation D.
+
+The promise is
+
+    FinAll(D) :⇔ ∀ b, F_D(b) is finite.
+
+A decision compiler returns an ordinary program deciding whether F_D(b) is nonempty.
+
+Distinguish the following requirements.
+
+Partial promise compiler:
+
+    If FinAll(D), compilation terminates and returns a correct total decider.
+
+Total promise compiler:
+
+    Compilation terminates for every D.
+    If FinAll(D), the returned program is a correct total decider.
+
+In the second definition there is deliberately no restriction on what the returned program does for an unpromised matrix.
+
+Theorem 1.
+
+For the matrix presentations above, at every fixed B ≥ 2:
+
+(a) The partial promise compiler has exact oracle degree 0′.
+
+(b) The total promise compiler has exact oracle degree 0″.
+
+(c) FinAll is Σ²₀-complete.
+
+(d) Both compiler upper bounds can require polynomial-time output deciders, with polynomial bounds depending on the compiled presentation.
+
+(e) On promised inputs, the compiler can additionally return a bound on every coordinate of every solution, and an ordinary polynomial-delay enumeration procedure for the full fibre.
+
+The lower bounds in (a)–(c) already hold within a family of fixed dimensions, with one varying matrix entry and a fixed choice of restricted columns.
+
+The last sentence uses the supplied companion representation theorem. The upper bounds require no single-fold Diophantine representation.
+
+2. A stronger finite-fibre bound
+
+The size theorem needed here is stronger than a statement conditional on FinAll.
+
+Theorem 2.
+
+For each fixed presentation D there exists a constant C such that, for every b whose individual full fibre is finite, every (x,y) ∈ F_D(b) satisfies
+
+    max(‖x‖∞, ‖y‖∞)
+        ≤ C(1 + ‖b‖∞)(1 + log₂(2 + ‖b‖∞))^k.
+
+In particular, its restricted indices satisfy
+
+    n_j ≤ log_B(1 + ‖b‖∞)
+          + (k−1) log_B(1 + log₂(2 + ‖b‖∞)) + O_D(1)
+
+for k ≥ 1.
+
+The constants work simultaneously for all finite individual fibres. There is no assumption about the other fibres.
+
+The proof of the restricted-index assertion needs only finiteness of the projection of the fibre onto all restricted coordinates.
+
+Proof.
+
+First eliminate the ordinary variables by Presburger elimination. We obtain a fixed Boolean combination of sign and congruence tests on affine forms
+
+    c_ℓ(b) + Σ_j a_ℓj A_{n_j}.
+
+Let q be a common positive multiple of the congruence moduli.
+
+For every nonempty set I of restricted coordinates and every joint high pattern σ, consider
+
+    H(I,σ) =
+      {min_{j∈I} n_j :
+       the high tuple realizes σ}.
+
+Here σ comprises the signs of the high sums
+
+    Σ_{j∈I} a_ℓj A_{n_j}
+
+and their residues modulo q, retaining all required tests simultaneously.
+
+There are only finitely many pairs (I,σ).
+
+Consequently there is an integer T such that every bounded H(I,σ) is contained in [0,T]. Empty sets impose no condition.
+
+This is an existence statement. We have not computed T.
+
+Choose H ≥ 1 sufficiently large that whenever the low coordinates have maximum value at most X,
+
+    |c_ℓ(b) + Σ_low a_ℓj A_{n_j}|
+       ≤ H(1 + ‖b‖∞ + X)
+
+for every row.
+
+Order a solution's indices as
+
+    n₁ ≤ n₂ ≤ ⋯ ≤ n_k,
+
+renaming their coordinate labels together with them. Put A_{n₀} = 0.
+
+I claim that for every j = 1,…,k,
+
+    n_j ≤ T
+
+or
+
+    B^{n_j} ≤ H(1 + ‖b‖∞ + A_{n_{j−1}}).             (1)
+
+Suppose neither condition holds.
+
+Take the high subset consisting of coordinates j,…,k. Every high row sum is divisible by B^{n_j}. Therefore every nonzero high sum has magnitude strictly greater than the entire corresponding low contribution.
+
+The truth of every sign test is consequently determined by the high sign when it is nonzero, and by the fixed low contribution otherwise. All congruences are determined by the same fixed low data and the high residue pattern.
+
+The particular high pattern realized by this solution has minimum index greater than T. Its set H(I,σ) must therefore be unbounded.
+
+Replace the high tuple by realizations of the same pattern having arbitrarily large minimum index. The separating inequality continues to hold. Every original Boolean test retains its truth value.
+
+This produces infinitely many distinct restricted tuples in the projected fibre, a contradiction.
+
+This proves (1).
+
+Now enlarge a constant D so that (1) implies
+
+    B^{n_j} ≤ D(1 + ‖b‖∞ + A_{n_{j−1}})              (2)
+
+even in the case n_j ≤ T.
+
+Write
+
+    R = 1 + ‖b‖∞,
+    L = 1 + log₂(2 + ‖b‖∞).
+
+Inductively, (2) gives
+
+    B^{n_j} ≤ C_j R L^{j−1},
+    n_j ≤ C'_j L,
+    A_{n_j} ≤ C''_j R L^j.
+
+Indeed, the first step follows directly from A_{n₀} = 0. At each subsequent step, substitute the preceding bound on A_{n_{j−1}} into (2), take logarithms, and multiply by n_j.
+
+Taking logarithms of the first inequality also gives the announced sharper index estimate.
+
+It remains to bound ordinary variables.
+
+For each ordinary coordinate y_i, project the Presburger system onto the parameters (b,x) and the one free ordinary coordinate y_i. Its defining formula is a fixed Boolean combination of affine comparisons and fixed-modulus congruences.
+
+There is a constant E such that above
+
+    E(1 + ‖b‖∞ + ‖x‖∞)
+
+every comparison involving y_i has constant truth value. Above this threshold the formula is periodic in y_i, with a fixed positive period.
+
+If one admissible y_i exceeded this threshold, infinitely many larger values of y_i would be admissible. That would contradict finiteness of the full fibre.
+
+Thus
+
+    ‖y‖∞ ≤ E(1 + ‖b‖∞ + ‖x‖∞).
+
+Combining the estimates proves the theorem. ∎
+
+Why this advances the existing argument
+
+The supplied existential-table proof already contains the necessary pattern idea. The additional observation is that one can cut at each successive occupied index, rather than first selecting an empty band.
+
+One thereby obtains:
+
+• A result for every finite individual fibre.
+
+• A logarithmic leading term with coefficient one in the restricted indices.
+
+• A nearly linear numerical coordinate bound, rather than merely an unspecified polynomial in the target magnitude.
+
+• A proof that the nonuniform constant can be searched for using only a universal verification condition.
+
+The sharp leading term is genuine. The single equation x = b with x restricted gives singleton fibres at b = A_n, and
+
+    n / log_B A_n → 1.
+
+I do not claim optimality of the secondary logarithmic term.
+
+3. The partial compiler and the complexity of the promise
+
+The previous theorem immediately supplies an elementary arithmetical characterization of FinAll.
+
+For C ∈ ℕ define Good(D,C) to mean that every solution of every target satisfies
+
+    max(‖x‖∞, ‖y‖∞)
+      ≤ C(1 + ‖b‖∞)(1 + ℓ₂(2 + ‖b‖∞))^k,
+
+where ℓ₂ is integer bit length.
+
+The use of integer bit length avoids any need to formalize real logarithms in the oracle argument.
+
+For arbitrary finite matrix codes, the predicate
+
+    ¬Good(D,C)
+
+is computably enumerable. Enumerate b, the restricted indices, and the ordinary coordinates; check the equations and the proposed bound.
+
+Theorem 2 gives
+
+    FinAll(D) ↔ ∃ C, Good(D,C).                         (3)
+
+The reverse implication requires only that a bounded subset of a finite-dimensional natural box is finite.
+
+Hence FinAll ∈ Σ²₀.
+
+A partial 0′ compiler searches C = 0,1,2,…, asking whether a violation exists. It stops at the first constant with no violation.
+
+On every promised input it terminates.
+
+No computation of the high-pattern table, no decision of its infinite entries, and no second jump are needed.
+
+Polynomial output programs
+
+Once C is available, the compiler can use the above bound to obtain O_D(1+L) candidate indices per restricted coordinate, where L is the binary target length.
+
+For each restricted tuple, ordinary feasibility is a fixed Presburger problem with varying parameters. Use fixed Presburger elimination, evaluating only the resulting affine comparisons and fixed-modulus congruences.
+
+This gives a polynomial-time decider.
+
+For enumeration, after finding a feasible restricted tuple, use binary subdivision of the bounded ordinary-coordinate box. At each node test whether an ordinary solution exists in the current sub-box. This is again a fixed Presburger relation on its endpoints, x and b.
+
+Discard empty sub-boxes. Traverse the remaining binary subdivision tree depth first.
+
+Its depth is O_D(1+L), and between consecutive output leaves only O_D(1+L) feasibility tests are needed. The restricted tuple loop itself has polynomially many iterations. Thus the initial delay, successive delays and final termination delay are polynomial.
+
+This does not imply polynomial total enumeration time: a single fibre can contain exponentially many ordinary tuples as a function of binary target length.
+
+4. An additional finite test for the all-target promise
+
+There is a useful structural simplification that does not require the particular sequence nBⁿ beyond its growing tail divisibility.
+
+Let
+
+    K_N = {Nu : u ∈ ℝ^d, u ≥ 0}
+
+be the ordinary-column cone, and put
+
+    X_D = {x ∈ U^k : −Mx ∈ K_N}.
+
+Theorem 3.
+
+The following are equivalent:
+
+(i) Every full fibre F_D(b) is finite.
+
+(ii) Both conditions hold:
+
+    ker(N) ∩ ℝ^d_{≥0} = {0},
+    X_D is finite.
+
+(iii) Every full fibre at a target in the explicit finite box
+
+    |b_i| ≤ Σ_j |N_ij|
+
+is finite.
+
+Proof.
+
+(i) implies (iii) trivially.
+
+Suppose that the ordinary cone has a nonzero nonnegative kernel vector. Since it is a rational polyhedral cone, it has a nonzero nonnegative integral kernel vector. With x = 0, its nonnegative multiples supply infinitely many solutions at b = 0.
+
+Suppose instead that X_D is infinite.
+
+For every x ∈ X_D choose a nonnegative real u satisfying
+
+    Mx + Nu = 0.
+
+Let y = ⌊u⌋ coordinatewise. Then
+
+    b = Mx + Ny = N(⌊u⌋ − u),
+
+and hence
+
+    |b_i| ≤ Σ_j |N_ij|.
+
+Infinitely many different restricted tuples therefore give solutions in a finite box of targets. Some target in this box has an infinite fibre.
+
+This proves (iii) implies (ii).
+
+For the remaining direction suppose a target b has infinitely many solutions.
+
+If only finitely many restricted tuples occur, then one fixed restricted tuple admits infinitely many ordinary solutions. Dickson's lemma supplies two distinct coordinatewise comparable ordinary vectors. Their difference is a nonzero nonnegative kernel vector of N.
+
+Otherwise infinitely many distinct restricted tuples occur.
+
+Pass to a subsequence on which every restricted index is either constant or tends to infinity. Let I be the nonempty set of coordinates tending to infinity.
+
+Absorb the constant restricted coordinates into a new fixed target b′. Write x_I for the remaining tuple, extended by zeros elsewhere.
+
+We have
+
+    b′ − Mx_I ∈ K_N.
+
+Choose a finite integral half-space presentation
+
+    K_N = {v : λ_h v ≥ 0 for all h}.
+
+Equalities can be represented by pairs of inequalities.
+
+Thus, for every row h,
+
+    λ_h(−Mx_I) ≥ −λ_h b′.
+
+Each integer λ_h(−Mx_I) is divisible by B raised to the minimum index of the coordinates in I.
+
+A negative value would therefore eventually have magnitude larger than |λ_h b′|. This is impossible.
+
+Accordingly, eventually all rows satisfy
+
+    λ_h(−Mx_I) ≥ 0.
+
+Hence −Mx_I ∈ K_N and x_I ∈ X_D.
+
+These tuples are infinitely many, contradicting (ii). ∎
+
+Consequences and cautions
+
+The theorem reduces an all-target structural condition to a finite family of target conditions whose size is computably determined by the ordinary columns. It does not make those individual finiteness tests decidable.
+
+For systems expressed directly as equations and weak inequalities on restricted variables, use one private ordinary slack variable per inequality. In that case the rounding argument can be avoided and the zero target alone suffices for the corresponding homogeneous system.
+
+This special case is what makes the lower-bound construction below particularly clean.
+
+For arbitrary signed ordinary columns, replacing the finite target box by the zero target is not justified.
+
+For example, with B even consider
+
+    x − 3y = b,   x ∈ U, y ∈ ℕ,
+
+and add restrictions if needed to select a residue class. The issue in general is the difference between real-cone feasibility and feasibility in the integral monoid generated by the ordinary columns. The finite-box argument deliberately avoids assuming that these coincide.
+
+5. The missing robustness of the lower-bound family
+
+The companion gives a fixed homogeneous system of equations and strict inequalities whose full restricted solutions at coefficient z correspond to the labels of a computably enumerable relation E(z,t).
+
+This does not by itself prove the all-target promise for the associated slack matrix.
+
+The problem is that translating a strict inequality into an equation with an ordinary slack variable introduces a new right-hand-side coordinate. The promise ranges over arbitrary values of that coordinate, not merely the intended value.
+
+For example, the homogeneous strict inequality
+
+    x < x
+
+has no solution. Its slack encoding
+
+    x − x + s = −1,  s ≥ 0
+
+has no solutions at the designated target, but has infinitely many restricted solutions at target zero.
+
+Thus finiteness at the original target cannot simply be transported through slack introduction.
+
+The following modification repairs this for the supplied companion construction.
+
+6. Anchor-margin normalization
+
+Take the system in the companion, with its anchor position represented by the restricted pair
+
+    P_M = A_{M−1},   Q_M = A_M,
+
+and its linear power reading
+
+    T_M = Q_M − BP_M.
+
+Write every strict inequality in the form
+
+    L(v) > 0,
+
+where v is the complete restricted solution vector.
+
+Replace every such inequality by the homogeneous weak inequality
+
+    B L(v) ≥ T_M.                                  (4)
+
+Keep all original equations unchanged.
+
+Call the resulting weak system W_z.
+
+Lemma 4.
+
+The restricted solutions of W_z are exactly the zero vector together with the original restricted solutions at z.
+
+Proof.
+
+First consider an original solution.
+
+Every ordinary pair position m lies in the anchor window, so m ≥ M. Each of its raw coordinates has index at least M−1. All raw coordinates representing the higher power readings also have index at least M−1.
+
+The distinguished extra column q has value
+
+    q = T_{M+e} = B^{M+e},
+
+and is therefore divisible by B^{M−1}, regardless of its own index as a member of U.
+
+Consequently every raw coordinate value, and every integral linear combination of them, is divisible by B^{M−1}.
+
+Every original strict form L(v) is positive. Therefore
+
+    L(v) ≥ B^{M−1},
+
+and (4) follows because T_M = B^M.
+
+This proves that all original solutions survive.
+
+The zero vector plainly satisfies the weak homogeneous system.
+
+Now suppose v satisfies W_z.
+
+The anchor-pair test Q_M > BP_M was among the original strict inequalities. Its replacement gives
+
+    B T_M ≥ T_M.
+
+Since B ≥ 2, this implies T_M ≥ 0.
+
+If T_M > 0, every inequality (4) forces L(v) > 0, recovering exactly the original system.
+
+It remains to exclude a nonzero solution with T_M = 0.
+
+For every position pair (P,Q), the weakened pair inequalities give
+
+    BP ≤ Q ≤ 2BP.
+
+For members of U, the equality Q = BP is possible only when P = Q = 0.
+
+Indeed, if P = A_i > 0 and Q = A_j > P, then j > i and
+
+    Q/P = (j/i) B^{j−i} > B.
+
+Thus T_M = 0 implies that the anchor pair is zero.
+
+Every power reading V_i(M) is nonnegative, because its position pair satisfies the weakened pair conditions. The anchor equation now says
+
+    0 = Σ_i V_i(M).
+
+Hence every anchor power reading vanishes, and every corresponding raw pair vanishes.
+
+For each working block the weakened window inequality gives
+
+    T_m ≤ B V_0(M) = 0.
+
+Since T_m ≥ 0, this forces the working position pair to vanish.
+
+The weakened lower remainder inequality gives
+
+    R(m) ≥ −T_m = 0.
+
+But
+
+    R(m) = A_m − Σ_i V_i(m) = −Σ_i V_i(m).
+
+Every summand is nonnegative, so all these readings vanish as well. Their raw pairs therefore vanish.
+
+Finally the distinguished column satisfies
+
+    q = T_{M+e},
+
+where the reading on the right is from a working block already shown to vanish. Thus q = 0.
+
+All coordinates of v are zero. ∎
+
+This proof uses the actual structure of the anchor and working blocks. The coordinate-bound field in the companion, by itself, is insufficient: the proof needs the block equations to exclude degenerate weak solutions.
+
+It also matters that the marked coefficient occurs in an equality. The normalization (4) changes only strict inequalities, so the literal varying entry remains z.
+
+7. From weak homogeneous finiteness to all-target finiteness
+
+Write the resulting weak system as
+
+    E_z v = 0,
+    Gv ≥ 0,
+
+where every coordinate of v is restricted.
+
+Introduce private ordinary slack coordinates s and use
+
+    E_z v = b₁,
+    Gv − s = b₂,
+    s ≥ 0.
+
+Add one more ordinary slack coordinate u and the row
+
+    v_j − u = b₃,
+
+where j is the anchor Q_M coordinate.
+
+At zero target this extra row imposes no new restriction on v.
+
+Call the resulting mixed matrix D_z.
+
+Lemma 5.
+
+Every full fibre of D_z is finite if and only if the weak homogeneous system W_z has finitely many restricted solutions.
+
+Proof.
+
+If W_z has infinitely many solutions, at the zero target each has exactly one slack extension. Thus the zero fibre is infinite.
+
+Conversely suppose some target has infinitely many solutions.
+
+Private slacks are uniquely determined by v and the target. Hence infinitely many distinct restricted tuples occur.
+
+Pass to a subsequence on which each restricted coordinate is either constant or has index tending to infinity.
+
+Set the constant coordinates to zero, retaining just the escaping restricted coordinates.
+
+For any equality row, the resulting high sum is a fixed integer because the target and all removed coordinates are fixed.
+
+It is also divisible by arbitrarily large powers of B. Consequently it is zero.
+
+For any inequality row, the high sum is bounded below by a fixed integer, after absorbing the constant coordinates and the target.
+
+Again divisibility by arbitrarily large powers of B implies that eventually this high sum is nonnegative.
+
+There are only finitely many rows, so eventually the escaping tuples, extended by zeros, satisfy all equations and all weak homogeneous inequalities.
+
+They are infinitely many distinct solutions of W_z, a contradiction. ∎
+
+Combining Lemmas 4 and 5 with the companion gives the exact relationship
+
+    FinAll(D_z) ↔ {t : E(z,t)} is finite.               (5)
+
+This establishes all-target robustness, not just finiteness along a selected target line.
+
+8. Exact promise complexity and totalization
+
+Choose E(z,t) to mean t ∈ W_z^ce, where W_z^ce is the domain of ordinary program z in a fixed acceptable numbering.
+
+To avoid confusion, the superscript distinguishes this computably enumerable set from the weak homogeneous system above.
+
+The companion fixes a finite system for this single universal relation. Therefore z ↦ D_z is computable, and the dimensions and restricted-column positions are fixed before z is chosen.
+
+Equation (5) yields
+
+    FinAll(D_z) ↔ W_z^ce is finite.
+
+Since FIN is Σ²₀-complete, and (3) gives the upper bound, FinAll is Σ²₀-complete.
+
+For completeness, the standard reduction to FIN is elementary. Given a predicate
+
+    ∃a ∀s R(e,a,s)
+
+with R decidable, at stage t enumerate the least a ≤ t satisfying R(e,a,s) for every s ≤ t, or t+1 if there is no such a. If a true witness exists, the sequence of least surviving candidates eventually stabilizes. Otherwise it tends to infinity. Its range is finite precisely in the first case.
+
+Now consider the designated target line
+
+    b₁ = 0, b₂ = 0, b₃ = b.
+
+Let P_z(b) denote feasibility there.
+
+The preceding construction gives
+
+    P_z(b) ↔ ∃v ∈ W_z, b ≤ v_j.
+
+The zero vector ensures P_z(0).
+
+When W_z^ce is finite, the weak system has finitely many solutions, so P_z is a finite initial segment.
+
+When W_z^ce is infinite, the companion's coordinate lower bound makes v_j unbounded. Hence P_z(b) holds for every b.
+
+Thus
+
+    W_z^ce finite   ⇒ D_z promised and P_z a finite initial segment,
+    W_z^ce infinite ⇒ D_z unpromised and P_z = ℕ.       (6)
+
+8.1. Partial compiler lower bound
+
+Given a halting instance e, computably construct an index z(e) whose enumerated set is
+
+    {0} if program e halts on itself,
+    ∅   otherwise.
+
+Every D_{z(e)} is promised.
+
+At b = 1, feasibility holds exactly when the original companion system has a nonzero solution, hence exactly when e halts.
+
+Any partial promise compiler can therefore decide the halting set. Its oracle computes 0′.
+
+Together with Section 3 this proves part (a) of Theorem 1.
+
+8.2. Total compiler lower bound
+
+Let O compute a total promise compiler.
+
+By the preceding argument O computes 0′.
+
+For arbitrary z, run the compiler on D_z. It must return an ordinary program p_z, even when the input matrix violates the promise.
+
+Restrict p_z to the designated target line.
+
+Define rejection to mean halting with output zero, as in the supplied compiler convention.
+
+Consider two computably enumerable conditions:
+
+    A(z,p): ∃b, p rejects b.
+
+    E(z,p): ∃b, p rejects b and P_z(b).
+
+The second condition is computably enumerable because matrix feasibility is uniformly computably enumerable. Dovetail a rejecting computation with a search for a corresponding restricted tuple and ordinary slack witnesses.
+
+The oracle O can decide both conditions because it computes 0′.
+
+I claim
+
+    W_z^ce is finite
+       ↔ A(z,p_z) ∧ ¬E(z,p_z).                         (7)
+
+If W_z^ce is finite, the matrix is promised. Its program correctly decides a finite initial segment. There is at least one rejection, and no rejection is erroneous.
+
+If W_z^ce is infinite, P_z = ℕ. Every rejection is then erroneous, so A implies E. If the returned program never rejects, A is false.
+
+This covers every possible behavior of a program returned outside the promise, including divergence everywhere.
+
+Equation (7) decides FIN using O. Therefore O computes 0″.
+
+For the upper bound, a 0″ oracle first decides FinAll using (3). On promised inputs use the partial 0′ construction. On other inputs return any fixed ordinary program.
+
+This proves part (b) of Theorem 1. ∎
+
+The important point is that no off-promise runtime guarantee was used in (7). Totality of the compiler itself is the decisive additional requirement.
+
+9. Another hidden boundary: which fibre is finite?
+
+Finiteness must concern the complete restricted witness tuple, not merely a displayed output coordinate or a leading tuple.
+
+Suppose one allowed a formula of the form
+
+    ∃x ∃w, x = 0 ∧ R_D(b,w)
+
+and declared the promise to mean that the set of possible x is finite for each b.
+
+This promise holds for every presentation, since that set is either empty or {0}.
+
+Nevertheless the feasibility predicate is exactly
+
+    ∃w, R_D(b,w),
+
+and the unrestricted compiler lower bound survives unchanged.
+
+Thus a finite-output or single-valued-output promise with arbitrary hidden restricted witnesses does not reduce the compiler degree to 0′.
+
+The distinction is also relevant to the supplied uniqueness results for leading tuples. Unique winning leading tuples do not imply finiteness of all auxiliary witnesses.
+
+A useful intermediate theorem from Section 2 is that finiteness of the projection onto all restricted coordinates suffices for the restricted-index bound and hence for polynomial-time decision. Finiteness of the ordinary extensions is unnecessary for that particular conclusion.
+
+10. Which existing modules remove which assumptions?
+
+The supplied source supports the following division of responsibilities.
+
+`Front.every_fixed_query`, `Tarski.sat_fixed`, `SuffixWord`
+
+These remove the assumption that an ordinary decider for each fixed formula is supplied externally. They establish ordinary fixed-query computability through the fixed-word argument. They do not produce a uniform finite-pattern bound or a polynomial-time code.
+
+`TarskiUpper.equations`, `TarskiUpper.upper`
+
+These remove the assumption that a correct table is accompanied by an independently verified semantic proof. Local equations and totality yield the relevant verification condition. The construction supplies the unrestricted second-jump upper bound, not the one-jump promise upper bound.
+
+`SentenceDegree`, `SentenceComplete`, `SentenceTable`
+
+These connect the abstract compiler and truth reductions to actual formula codes. The supplied `table_hardness` is the lower direction. It does not supply the nonadaptive upper reduction.
+
+`DirectConverse`
+
+The companion identifies this module with uniform computable enumerability of matrix solvability. This is the relevant ingredient for the error test E(z,p) in (7). Unique witnesses are not required for that test.
+
+`DirectMarker`, `DirectBounds`, `DirectValid`, `DirectMatrix`, `Article`
+
+These provide the useful direction of the labelled representation, including the coordinate-growth information and the single varying coefficient. The combined `Direct.article_fibers` is the appropriate source for the quantifier order.
+
+They do not, from the statements supplied here, prove that arbitrary perturbations of all right-hand-side coordinates preserve finiteness. Lemmas 4 and 5 are the missing bridge.
+
+`Spectrum`, `DirectCount`
+
+These give the single-solution spectrum and extremely large finite solution counts. The latter is especially relevant to avoiding an incorrect claim of polynomial total enumeration time.
+
+`Promise`, `PromiseConverse`, `PromiseSpec`
+
+The supplied overview explicitly limits the existing formal result to an isolated target family. Those results should be reused for the partial-compiler interface and halting lower bound where their actual types permit. Their existence is not evidence that the general finite-fibre upper bound or the all-target robustness lemma has already been formalized.
+
+`Second`, `SecondLower`, `Jump`, `JumpSearch`, `JumpHalting`
+
+These are the natural sources for reusing the existing second-jump and halting machinery. The new totalization argument needs a uniform rejection-domain construction and a uniform conjunction with matrix feasibility. It does not require another arithmetic representation theorem.
+
+`Astra0001`–`Astra0016`
+
+According to the supplied catalog, these progressively remove the need for a separately provided recurrent-event table, an assumed ordered-history computation, a finite raw state space, and a fixed syntax-depth bound.
+
+They address the nonadaptive truth upper bound. The finite-fibre compiler proof above does not need them.
+
+`Astra0017`, `Astra0018`
+
+These establish the signed carry capacity and the arithmetic semantics of the sparse affine digits. Joint effectiveness on the selected natural state representation is precisely the remaining responsibility of `Astra0019`.
+
+11. Immediate repair of Astra0019
+
+The reported failures appear local. The following are proposed edits against the supplied text, not a compilation report.
+
+11.1. Width projection
+
+Replace
+
+    refine ⟨t,ht,C.map put,by simpa using hC,?_⟩
+
+by
+
+    refine ⟨t, ht, C.map put, ?_, ?_⟩
+    · change (C.map put).length ≤ R.width
+      rw [List.length_map]
+      exact hC
+
+The problem is definitional unfolding of the transported reader's width, not the mathematical capacity argument.
+
+11.2. Signed nonnegativity test
+
+The intended computable predicate is
+
+    y − x = 0  ↔  0 ≤ (x : ℤ) − y,
+
+where the subtraction on the left is natural subtraction.
+
+Rather than ask `omega` to discover the shape after simplification of `decide`, expose the two sides explicitly:
+
+    apply Bool.eq_iff_iff.mpr
+    simp only [decide_eq_true_iff]
+    change (p x).2 - (p x).1 = 0 ↔
+      0 ≤ ((p x).1 : ℤ) - ((p x).2 : ℤ)
+    rw [Nat.sub_eq_zero_iff_le, sub_nonneg]
+    exact_mod_cast (Iff.rfl :
+      (p x).2 ≤ (p x).1 ↔ (p x).2 ≤ (p x).1)
+
+An alternative final step is `simp` after the two rewrites, provided the expected cast simplification is available.
+
+The key point is to make both natural projections explicit before the arithmetic tactic. The counterexample display containing only one natural variable is evidence that the tactic was not seeing the intended two-coordinate arithmetic goal.
+
+11.3. Remove the unused `change`
+
+In the final branch of `ageSigned_ttInf`, delete the reported redundant `change` and start with
+
+    rw [AgeReader.recode_iff]
+    unfold ageSignedReader
+    rw [AgeReader.transport_iff _ ageDiff_split,
+        ageAffineReader_iff hB]
+
+The equality
+
+    ⌊(x−y)/B⌋ = ⌊(x+(B−1)y)/B⌋ − y
+
+itself is valid including negative dividends. It follows from
+
+    x + (B−1)y = (x−y) + By
+
+and integer Euclidean division by a positive divisor. There is no need for a sign case split and no primality assumption on B.
+
+12. OrderedResidue: use width m instead of m²
+
+There is a small but worthwhile simplification to the pending residue construction.
+
+Fix m > 0 and put
+
+    enc_m(x,y) = (x + (m−1)y) mod m.
+
+Then
+
+    enc_m(x,y) ≡ x−y mod m.
+
+The reader state is a single natural residue, not a pair of residues.
+
+For an affine row p define
+
+    r₀ = enc_m(p.constant).
+
+At time t, write
+
+    (d⁺_t,d⁻_t) = ageAffineDigit p t a_t.
+
+Update by
+
+    r_{t+1} =
+      (r_t + (d⁺_t + (m−1)d⁻_t) B^t) mod m.          (8)
+
+Use one event bit, testing r_t = 0.
+
+The invariant is
+
+    (r_n : ℤ) ≡ ageDiff p.1
+       + Σ_{i<n} ageDiff(ageAffineDigit p i a_i) B^i
+       (mod m).                                      (9)
+
+It follows by induction from (8) and the identity
+
+    x + (m−1)y = (x−y) + my.
+
+The invariant remains valid at m = 1.
+
+By `ageAffine_stable`, on every finite marked stack the right-hand side of (9) eventually equals `ageAffineEval B p xs`.
+
+Since every state is eventually in [0,m), the zero event occurs infinitely often precisely when
+
+    (m : ℤ) ∣ ageAffineEval B p xs.
+
+Capacity proof
+
+For any starting time s and any finite list of natural states, after one transition all resulting states belong to
+
+    List.range m.
+
+Use t = s+1 and this list as the capacity cover. Its length is m.
+
+Thus
+
+    AgeCapacity transition m.
+
+There is no need for eventual periodicity of B^t modulo m, no need for an additional power-register state, and no need for a pair-state width m². The time-dependent transition interface already provides t.
+
+This is particularly useful because capacity bounds are propagated through conjunction and existential projection. Reducing an atomic modulus bound from m² to m reduces the input to every subsequent capacity-growth operation.
+
+A suitable proposed reader definition is:
+
+    def ageNatResidue (m : ℕ) (p : ℕ × ℕ) : ℕ :=
+      (p.1 + (m - 1) * p.2) % m
+
+    def ageResidueReader (B m : ℕ) (p : AgeAffine) :
+        AgeReader ℕ where
+      init := ageNatResidue m p.1
+      step t a r :=
+        (r + ageNatResidue m (ageAffineDigit p t a)
+             * B ^ t) % m
+      event _ _ _ r := decide (r = 0)
+      count := 1
+      rule b := b.getD 0 false
+      width := m
+
+Using `ageNatResidue` inside the update instead of the unreduced digit is equivalent modulo m.
+
+The six effective fields should follow from the same primitive-recursive arithmetic used in `Astra0018` and the repaired signed reader. For the combined atom family:
+
+• Recode the signed reader to natural states.
+
+• Keep the residue reader on natural states.
+
+• Select the relevant reader by a computable tag.
+
+• Normalize a coded modulus using m+1, so malformed zero-modulus codes do not create a capacity-zero case.
+
+• Apply `ageIndex_ttInf` from `Astra0016`.
+
+This establishes arbitrary index-quantifier alternation over both atomic families. It still leaves a genuine translation obligation from ordinary value quantification to the coded index syntax. In particular, a theorem about the coded index language alone must not be registered as `Tarski.TTInf (fun z => sat B z 0)` without this translation.
+
+13. Novelty assessment
+
+The supplied version of the main manuscript already claims the one-jump partial finite-fibre compiler and a common linear bound on restricted indices. Those claims should not be presented as new consequences of this note.
+
+The apparent improvements over the supplied material are:
+
+1. The distinction between partial and total promise compilers, with an exact second-jump lower bound for the latter even when all off-promise output behavior is unrestricted.
+
+2. The anchor-margin normalization establishing robustness under arbitrary target perturbations.
+
+3. The finite target box characterization of all-target finiteness.
+
+4. The stronger bound applying simultaneously to every finite individual fibre, with the explicit nearly linear numerical magnitude estimate.
+
+5. Polynomial-delay enumeration as a compiled output guarantee.
+
+6. The width-m modular reader.
+
+The supplied discussion of Lempp–Miller–Nies–Soskova and Brattka is relevant to the distinction between obtaining an index and having a computable object. It does not, on the information supplied, establish the particular robust matrix realization or the exact partial-versus-total promise result above.
+
+The supplied finite-support counting reference is relevant to recovering finite information with a halting oracle. Again, that is not the same as the all-target arithmetic bound or the normalization used here.
+
+The companion is a direct prerequisite for the fixed-dimension literal-coefficient lower bound. Its single-fold representation and coordinate-growth theorem must be credited as such. The new normalization should be described as a modification of that construction, not as an independent proof of the coefficient spectrum theorem.
+
+I have not independently checked the cited publications, repository contents beyond the supplied excerpts, or priority against other literature. In particular, the abstract computability-theoretic totalization argument may have precedents under different promise-problem terminology. The more distinctive mathematical content is its realization in the stated matrix class with the all-target guarantee.
+
+14. Recommended next acceptance criterion
+
+The next substantive formal milestone should establish a theorem of the following form, with the quantifier order made explicit:
+
+    ∃ fixed dimensions and a computable family D,
+      ∀ z,
+        (∀ b, Finite (Solutions (D z) b))
+          ↔ Finite (domain z),
+
+together with
+
+    ∀ z,
+      Infinite (domain z) →
+        ∀ b, Feasible (D z) (targetLine b),
+
+and
+
+    ∀ z,
+      Finite (domain z) →
+        ∃ b, ¬Feasible (D z) (targetLine b).
+
+These three statements give the complete structural lower-bound interface. They separate the arithmetic work from the oracle work and prevent the accidental replacement of the all-target promise by a promise only about the designated target line.
+
+Once that interface and (3) are formalized, the exact compiler classification follows without the ordered-word machinery, without the general recurrence estimate, and without any effective computation of an infinite high-pattern table.
+
+The principal conclusion is that the finite-fibre result is stronger, but also more sensitive to its formal specification, than the simple slogan “the promise lowers compilation by one jump” suggests. It lowers compilation by one jump precisely when compilation itself is allowed to be partial away from the promise.

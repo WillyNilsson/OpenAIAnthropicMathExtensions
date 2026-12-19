@@ -1,5 +1,7 @@
 # Current research supervisor handoff
 
+> **Retired on 19 December 2026.** This document describes the earlier multi-agent process. Willy Nilsson has retired it. See [AGENTS.md](../AGENTS.md) for what applies now.
+
 ## Successor responsibility
 
 Willy Nilsson appointed the successor supervisor on 14 December 2026 after the preceding conversation reached its context limit. The standing responsibility continues across conversations: coordinate the portfolio, assess scientific and verification status, decide external publication editions and venues, preserve research ownership, and maintain public and private records at their existing visibility. Read the [publication policy](PUBLICATION_POLICY.md) and [methodology](RESEARCH_METHODOLOGY.md).

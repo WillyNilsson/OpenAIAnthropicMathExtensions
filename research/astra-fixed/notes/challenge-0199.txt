@@ -1,0 +1,461 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Total promise compilation: exact degrees for a single affine family
+
+Priority Lean plan
+
+1. Finish Astra0114 by factoring the totalization argument through a general domain-decision lemma. The immediate obstruction in the submitted proof is the explicit application of the universal evaluator in `line_halt_of_inf`. Follow the accepted higher-order pattern in `Astra0111.line_domain_template`: quantify over a partial recursive evaluator `F`, prove the result generically, and specialize using `Code.eval_part`. This requires no new computability theorem.
+
+2. Separate `line_fill_relative` into a lemma requiring the partial function and its domain characteristic function relative to the same oracle, followed by the specialization using `Jump.second_jump` from `Second`. This small generalization is necessary for the intermediate-degree theorem below.
+
+3. For Astra0115, use `Astra0111.line_labeled_template`, not merely `line_domain_tall`. Construct one enumerable relation with two coefficient branches. The even branch forces ordinary halting through finite cardinalities; the odd branch controls the finite-fibre promise. Use `Astra0112.tall_expand` to turn a correct rejection into a cardinality bound. This gives the lower bound for one fixed family without invoking `affine_partial_degree` for all families.
+
+4. For Astra0116, prove the stronger listing lower bound directly from `Astra0110.LineLists`: on a single target, an output cardinality can be challenged by an enumerable overflow test. No listing-to-decision transformation is needed. Combine with `list_exact` for the matching upper bound.
+
+5. Then establish the spectrum theorem below. The necessary arithmetic realization is already supplied by `line_labeled_template`; the remaining work is computability theory and finite-set bounds.
+
+The main new result is that every degree of the form \(0'\oplus S\), for \(S\) c.e. in \(0'\), occurs as the exact cost of total promise compilation for one fixed affine family. Moreover, listing and decision compilation can be separated on a single sparse family whose decision predicate is identically true.
+
+1. Assessment of the current milestone
+
+The distinction between partial and total promise compilation is genuine.
+
+Write
+\[
+ F_D(z)=\{\text{all solution vectors at coefficient }z
+                    \text{ and target }0\},
+\]
+and write
+\[
+ \mathcal P_D(z)\iff
+       \forall b,\; (D.\mathrm{fiber}\ B\ z\ b)\text{ is finite}.
+\]
+
+There are three different contracts:
+
+- Partial promise compilation: the compiler must return a correct ordinary program on \(\mathcal P_D\).
+- Exact-domain compilation: additionally, its domain must equal \(\mathcal P_D\).
+- Total promise compilation: it must return an index everywhere, but that index need satisfy no condition outside \(\mathcal P_D\).
+
+The last contract does not follow from the second at the same oracle degree. Indeed, totalizing an exact-domain partial function generally requires deciding its domain, not merely enumerating it.
+
+The supplied Astra0110 establishes the exact-domain listing upper bound relative to halting. The supplied Astra0113 establishes the lower bound for total decision compilation relative to infinitude. These are mathematically compatible and leave a short upper-bound argument.
+
+There is no reason to redo the affine geometry, the box bounds, or the sparse coefficient simulation to close this gap.
+
+2. Repair of the second-jump totalization proof
+
+The following is the proposed replacement for the first theorem in the pending Astra0114. It follows the higher-order evaluator pattern already used in Astra0111.
+
+Proposed Lean proof, not replayed:
+
+```lean
+theorem line_halt_of_inf
+    (ho : Nat.RecursiveIn O Jump.infOracle) :
+    Nat.RecursiveIn O Jump.haltOracle := by
+  have lift {F : Code → ℕ →. ℕ} (hf : Partrec₂ F) :
+      Nat.RecursiveIn O (fun x : ℕ => Part.some
+        (if (F (Jump.decodeCode x.unpair.1)
+          x.unpair.2).Dom then 0 else 1)) := by
+    have hr : Partrec (fun x : ℕ =>
+        F (Jump.decodeCode x.unpair.1) x.unpair.2) :=
+      hf.comp
+        (Jump.decodeCode_computable.comp (fst.comp unpair))
+        (snd.comp unpair)
+    exact Jump.second_jump.mp ho _
+      (Partrec.nat_iff.mp hr).recursiveIn
+  simpa [Jump.haltOracle, Jump.halts, Jump.machine]
+    using lift Code.eval_part
+```
+
+The relevant mathematical fact is simply that the universal ordinary computation is partial recursive relative to the halting oracle as well. Consequently the second jump decides its domain.
+
+The stronger reusable lemma should have the following specification:
+
+```lean
+theorem line_fill_domain
+    {p : ℕ →. ℕ}
+    (hp : Nat.RecursiveIn O p)
+    (hd : Nat.RecursiveIn O (fun z => Part.some
+      (if (p z).Dom then 0 else 1)))
+    (k : ℕ) :
+    Nat.RecursiveIn O
+      (fun z => if (p z).Dom then p z else Part.some k)
+```
+
+Its proof can use the existing proposed primitive-recursion construction, replacing `hp'` by `hp` and `Jump.second_jump.mp ho p hp` by `hd`.
+
+The crucial detail is that the conditional must be non-strict in its unused branch. A construction that first evaluates \(p(z)\) and subsequently chooses between that result and the fallback does not totalize anything.
+
+The proposed recursion correctly avoids this:
+
+- Compute \(d(z)=1\) when \(p(z)\) is defined and \(0\) otherwise.
+- Start primitive recursion at the constant \(k\).
+- Execute the step computing \(p(z)\) precisely when the recursion length is one.
+
+Thus the computation terminates everywhere.
+
+After this general lemma, `line_fill_relative` follows by oracle substitution and `Jump.second_jump`. The proposed `line_fill_compiler`, `compile_total`, and `list_total` then have the right mathematical specifications.
+
+One must retain the exact-domain hypothesis for the prescribed-fallback conclusion. Merely knowing correctness on the promise does not imply that the partial compiler diverges elsewhere.
+
+3. A general exact-degree principle
+
+Let \(K\) denote ordinary halting. Fix a computable affine family \(D\) for which the supplied exact-domain compilation theorem holds. Let
+\[
+ P=\{z:\mathcal P_D(z)\}.
+\]
+
+Proposition 1. If an oracle \(O\) computes both \(K\) and \(P\), then it totally compiles decision and listing programs for \(D\), with any prescribed fallback program off \(P\).
+
+Proof.
+
+Use the exact-domain \(K\)-compiler. On coefficient \(z\), decide membership in \(P\) using \(O\).
+
+If \(z\notin P\), return the prescribed fallback. Otherwise simulate the exact-domain compiler using the available computation of \(K\). This simulation terminates by exactness of its domain.
+
+The returned program is ordinary, since the oracle was used only to obtain its index. ∎
+
+This proves the desired \(0''\) upper bound immediately, because an exact-domain partial \(K\)-recursive compiler makes \(P\) c.e. in \(K\).
+
+More importantly, it does not require the entire second jump if the particular promise has lower degree.
+
+The next proposition gives a matching lower bound under a natural additional condition.
+
+Proposition 2. Suppose
+\[
+ \mathcal P_D(z)\iff F_D(z)\text{ is finite}.
+\]
+Suppose \(O\ge_T K\) totally compiles programs which, on promised coefficients, return at target zero a numerical upper bound for \(|F_D(z)|\).
+
+Then \(P\le_T O\).
+
+The returned programs may diverge or return arbitrary numbers off the promise.
+
+Proof.
+
+Given \(z\), use the total compiler to obtain an index \(c\). Ask \(K\) whether \(c(0)\) halts.
+
+If not, \(z\notin P\), because termination at zero is required on the promise.
+
+Otherwise run \(c(0)\), obtaining \(N\).
+
+The assertion
+\[
+ |F_D(z)|>N
+\]
+is computably enumerable uniformly in \(z,N\): search for \(N+1\) pairwise distinct solution vectors and check their defining conditions.
+
+Ask \(K\) whether this search succeeds.
+
+If it succeeds, the coefficient cannot be promised, since the alleged bound would be incorrect. If it fails, \(F_D(z)\) is finite, so the coefficient is promised.
+
+This decides \(P\). ∎
+
+This proposition applies to a substantially weaker output requirement than the current `LineLists` specification. Neither a duplicate-free list nor an exact cardinality is necessary. A finite upper bound at one target suffices.
+
+The assumption that target zero detects failure of the entire promise is substantive. It holds for the templates constructed by Astra0111, but cannot simply be assumed for arbitrary affine families.
+
+4. New spectrum theorem
+
+Theorem. Fix \(B\ge2\). For every set \(S\subseteq\mathbb N\) computably enumerable in \(K\), there exists a single sparse one-entry template \(T\), with associated affine family \(D=\mathrm{boxOfTemplate}(T)\), satisfying all of the following.
+
+(a) Every coefficient and every target has a solution.
+
+(b) The finite-fibre promise has degree \(\deg_T(S)\).
+
+(c) Partial promise listing compilation and exact-domain listing compilation have degree \(0'\).
+
+(d) Total promise listing compilation has degree
+\[
+ \deg_T(K\oplus S).
+\]
+
+(e) The same total lower bound holds if the output need only compute an upper bound for the number of solutions at target zero.
+
+(f) Total decision compilation for \(D\) is computable without an oracle.
+
+(g) The fixed affine family \(D^\uparrow=D.\mathrm{tall}\) has partial promise decision compilation degree \(0'\) and total promise decision compilation degree
+\[
+ \deg_T(K\oplus S).
+\]
+
+For the tall family, the latter degree also suffices for correct decision compilation at every coefficient, including coefficients outside the finite-fibre promise.
+
+Proof.
+
+Step 1: construct a uniformly enumerable family of nonempty sets.
+
+Since \(S\) is c.e. in \(K\), choose a computable predicate \(R\) satisfying
+\[
+ x\in S\iff \exists r\,\forall t\, R(x,r,t).
+\]
+
+This is the usual \(\Sigma^0_2\) normal form. It can also be obtained directly from finite halting transcripts with positive oracle answers witnessed by bounded computations and negative answers checked at every subsequent stage.
+
+For \(s\ge0\), define
+\[
+ m(x,s)=
+ \min\left(
+ \{r\le s:\forall t\le s,\ R(x,r,t)\}
+ \cup\{s+1\}\right).
+\]
+
+The sequence \(s\mapsto m(x,s)\) is nondecreasing.
+
+Indeed, a candidate rejected at stage \(s\) remains rejected at all later stages. A newly introduced candidate at the next stage has value \(s+1\), not smaller than the previous minimum.
+
+If \(x\in S\), let \(r_0\) be the least genuine witness. Every smaller candidate is eventually rejected, whereas \(r_0\) is never rejected. Hence \(m(x,s)\) eventually equals \(r_0\).
+
+If \(x\notin S\), every fixed candidate is eventually rejected. Hence \(m(x,s)\to\infty\).
+
+Define the odd sections by
+\[
+ E_{2x+1}
+ =
+ \{0\}\cup
+ \{j+1:\exists s,\ j<m(x,s)\}.
+\]
+
+It follows that
+\[
+ E_{2x+1}\text{ is finite}\iff x\in S.
+\]
+
+In fact the finite sections are initial segments, and the infinite sections are all of \(\mathbb N\).
+
+For the even sections, use the ordinary diagonal halting problem. Let \(H(x,t)\) be the computable predicate saying that the relevant computation first halts at stage \(t\). Set
+\[
+ E_{2x}
+ =
+ \{0\}\cup
+ \{j+1:\exists t,\ H(x,t)\land j\le t\}.
+\]
+
+Every even section is finite. Its size is
+\[
+ |E_{2x}|=
+ \begin{cases}
+  1,&x\notin K,\\
+  t+2,&H(x,t).
+ \end{cases}
+\]
+
+All sections are nonempty. The binary relation \(i\in E_z\) is computably enumerable.
+
+Step 2: realize the sections by a single sparse template.
+
+Apply `Astra0111.line_labeled_template` to this binary relation. Obtain a template \(T\) and a label function \(\lambda\) satisfying, simultaneously for all \(z,b\),
+\[
+ \lambda[T.\mathrm{fiber}(B,z,b)]=E_z
+\]
+with \(\lambda\) injective on that fibre.
+
+Consequently every fibre has exactly the cardinality of \(E_z\). In particular,
+\[
+ \mathcal P_D(2x)
+\]
+always holds, and
+\[
+ \mathcal P_D(2x+1)\iff x\in S.
+\]
+
+Therefore the promise has exactly the Turing degree of \(S\).
+
+Every target is accepted, because \(0\in E_z\) for every \(z\). Thus the constant acceptance program solves the decision problem at every coefficient, without any oracle. This proves (a), (b), and (f).
+
+Step 3: force ordinary halting even from weak bounds.
+
+Suppose a partial oracle compiler returns a program on every promised coefficient, with the sole guarantee that its value at target zero is an upper bound on the number of solutions.
+
+Given \(x\), compile at \(2x\). This coefficient is always promised. Run the returned ordinary program at zero and obtain \(N\).
+
+If the original computation ever halts, say first at stage \(t\), the cardinality bound gives
+\[
+ t+2\le N.
+\]
+Consequently, if the original computation has not halted within \(N\) stages, it never halts.
+
+This decides \(K\) using the compiler oracle.
+
+No assumption about off-promise output is used. Even the compiler itself may be partial away from the promise.
+
+Combining this lower bound with `Astra0110.list_exact` proves (c).
+
+Step 4: establish the total listing degree.
+
+For the upper bound, \(K\oplus S\) decides the promise. Apply Proposition 1.
+
+For the lower bound, Step 3 gives \(K\le_T O\). Proposition 2 now applies because all target fibres have the same cardinality. It gives
+\[
+ \mathcal P_D\le_T O,
+\]
+and therefore \(S\le_T O\).
+
+Thus
+\[
+ K\oplus S\le_T O.
+\]
+
+This proves (d) and (e).
+
+Step 5: transfer to decision compilation.
+
+Consider the tall transformation from Astra0112. Its solutions at target \(b\) are exactly
+\[
+ (t,u),\qquad
+ u\in F_D(z),\qquad
+ \sum_{j<d}u_j=b+t,
+\]
+where \(d\) is the dimension of \(D\).
+
+Hence its acceptance predicate is
+\[
+ Q_z(b)\iff
+ \exists u\in F_D(z),\quad b\le\sum_{j<d}u_j.
+\]
+
+If \(F_D(z)\) is finite, the accepted targets form a finite initial segment. If \(F_D(z)\) is infinite, then the coordinate sums are unbounded, since a fixed sum bound admits only finitely many natural vectors of fixed dimension. Thus every target is accepted.
+
+Moreover, `Astra0112.tall_finite` gives
+\[
+ \mathcal P_{D^\uparrow}(z)\iff\mathcal P_D(z).
+\]
+
+Now suppose a partial decision compiler works on promised coefficients. At any even coefficient, compile and search for a rejected target \(b\). Such a target exists by finiteness.
+
+Every underlying solution \(u\) satisfies
+\[
+ \sum_{j<d}u_j<b.
+\]
+In particular, each coordinate is less than \(b\). Consequently
+\[
+ |E_z|=|F_D(z)|\le b^d.
+\]
+
+This produces precisely the upper bound required in Step 3. It follows that even partial decision compilation for this single tall family computes \(K\).
+
+The matching upper bound is the existing exact-domain decision compiler.
+
+For total decision compilation, the same search gives an ordinary partial numerical program: on input zero, search for a rejected target and output \(b^d\). On promised coefficients it returns a correct cardinality bound. Outside the promise it need not terminate or be correct.
+
+This is exactly the weaker task in (e), so every total decision compiler computes \(K\oplus S\).
+
+Conversely, \(K\oplus S\) decides the promise. On promised coefficients use the existing compiler; on unpromised coefficients return the constant acceptance program. The latter is correct because an infinite underlying fibre makes every target accepted.
+
+This proves (g). ∎
+
+5. Consequences not supplied by the existing aggregate lower bound
+
+The universal second-jump example.
+
+Take
+\[
+ S=\mathrm{FIN}
+   =\{e:\operatorname{dom}\varphi_e\text{ is finite}\}.
+\]
+
+Then \(S\) is c.e. in \(K\) and has degree \(0''\). The theorem yields two fixed affine families:
+
+\[
+\begin{array}{c|cc}
+ & D & D^\uparrow\\ \hline
+\text{Partial decision compiler} & 0 & 0'\\
+\text{Total decision compiler} & 0 & 0''\\
+\text{Partial listing compiler} & 0' & 0'\\
+\text{Total listing compiler} & 0'' & 0''
+\end{array}
+\]
+
+For the final two entries in the tall column, the lower bounds follow by extracting decisions from listings, and the upper bounds by the exact-domain listing construction and totalization.
+
+The base family has a particularly sharp separation: its entire decision problem is trivial, including outside the promise, but obtaining finite solution information by a total compiler requires the second jump.
+
+This cannot be explained by hardness of deciding nonemptiness. The difficulty lies entirely in producing a finite description of an unbounded amount of finite information.
+
+Intermediate degrees.
+
+If \(S\) is c.e. in \(K\) with
+\[
+ 0'<_T K\oplus S<_T0'',
+\]
+the same construction gives exactly that intermediate total compiler degree.
+
+The result is a realization theorem. It does not assert that every degree in the Turing interval \([0',0'']\) is c.e. in \(0'\), nor that arbitrary affine families have least compiler degrees of this particular form.
+
+Fixed family versus a scheme of families.
+
+The supplied Astra0113 has lower-bound hypothesis
+\[
+ \forall D,\ \exists p_D
+\]
+with the oracle fixed. The proof obtains halting strength from the entire collection of families and then applies it to a particular tall family.
+
+The theorem above instead supplies
+\[
+ \exists D,\ \forall O,\quad
+ \bigl[O\text{ totally compiles }D
+       \iff K\oplus S\le_T O\bigr].
+\]
+
+This is strictly stronger in quantifier structure. It is not merely a change in presentation of Astra0113.
+
+6. A shorter route if the immediate target is only one-family hardness
+
+The full spectrum construction is worthwhile, but the following smaller construction closes the proposed Astra0115 objective with fewer cardinality lemmas.
+
+Define an enumerable relation by
+\[
+ E_{2x}=
+ \begin{cases}
+ \{0\},&x\in K,\\
+ \varnothing,&x\notin K,
+ \end{cases}
+ \qquad
+ E_{2x+1}=\operatorname{dom}\varphi_x.
+\]
+
+Apply `line_labeled_template` and then `tall`.
+
+At even coefficients every fibre is finite, and the answer at target zero is exactly the halting bit. Thus a promise compiler for this one family computes \(K\).
+
+At odd coefficients, apply the already established rejection argument `Astra0112.line_rejection_test` together with `Astra0113.AffineBoxData.rejection_key` and `line_halting_implication`.
+
+This yields infinitude from the total compiler for that same family.
+
+The shorter version avoids counting arguments, but it does not prove the stronger separation between trivial decision and difficult listing. The padded, cardinality-based construction is preferable as the eventual mathematical statement.
+
+7. Formal and mathematical boundaries
+
+There are four limitations worth recording explicitly.
+
+First, the supplied affine results establish existence of a relative compiler for each fixed computable family. They do not, merely by their current quantifier order, establish a single compiler accepting arbitrary encodings of affine families together with proofs or indices of their computability. That is a separate representation and uniformity question.
+
+Second, `LineLists` specifies correct duplicate-free finite output, not a polynomial running-time guarantee. The proof of `list_exact` uses a computable size majorant and finite enumeration. A polynomial-time enumeration theorem would require additional information about the unrestricted coordinates and the output length. It should not be inferred from the current declaration.
+
+Third, the sparse assertion is justified for the original template by `line_labeled_template`. The displayed tall transformation adds a row touching every original column. Preservation of a particular column-incidence bound needs a separate forced-copy normalization. The new degree theorem does not silently attribute the original sparsity bound to the tall matrix.
+
+Fourth, the proposed spectrum theorem relies on the labelled-fibre realization, not merely on existence of a solution whenever the enumerable relation is nonempty. The latter would not preserve cardinalities, and the even-branch halting argument would fail.
+
+8. Assessment against the supplied literature
+
+The generic second-jump totalization argument is standard computability theory. I would not present Astra0114 alone as a new mathematical principle.
+
+The supplied discussion of Lempp–Miller–Nies–Soskova and Brattka already places ordinary program-index extraction within a developed literature. The supplied finite-support counting comparison also anticipates the basic difficulty of recovering finite information from an enumeration.
+
+The more distinctive claim is the simultaneous realization of:
+
+- a prescribed finite-fibre promise degree;
+- a fixed sparse coefficient family with universally true decision predicate;
+- exact partial and total listing compiler degrees;
+- hardness even for a one-target cardinality upper bound;
+- transfer to a single affine decision family.
+
+The cited comparisons, as described in the supplied material, do not establish this combination. The companion's labelled realization furnishes the arithmetic ingredient but does not by itself give the oracle spectrum or the total-versus-partial distinction. I cannot establish independent priority from the supplied excerpts alone.
+
+Recommendation
+
+Complete Astra0114 with the general domain-controlled totalization lemma. Then make the next substantive milestone the single-family degree spectrum, rather than another aggregate compiler equivalence.
+
+The highest-value additional declaration would say that one sparse family has identically true decision predicate but total promise compilation of even a single numerical solution-count bound has degree \(0''\). Its proof requires no further recurrence estimates, automata constructions, or Diophantine encoding. It uses the existing labelled template exactly where its full strength matters.

@@ -1,0 +1,650 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Three-column threshold tables without an exponential minimum scan
+
+Priority Lean plan
+
+1. Add Extensions.Astra0042, importing Extensions.Astra0041. Prove an abstract interval-endpoint sampling lemma before introducing any further exponential arithmetic. For a predicate on naturals that is the conjunction of an interval condition and an eventually periodic condition, retain the exceptional prefix and the last q² points of the permitted interval. Prove a cardinality bound q+q², independent of the interval endpoint. Use ThreePhase and three_read_period from Astra0038. The period is a proof witness, not an argument to the candidate generator.
+
+2. In Astra0043, prove the interval condition for fixed-gap ThreeTest.sign conjunctions by factoring out B^m, following three_ray_signs in Astra0040. Compute a single upper endpoint by folding minima over the sign rows. Use three_residue_move from Astra0041 for the other conjunct. This is stronger and simpler than retaining a window at every affine boundary.
+
+3. Replace the minimum quantifier in three_test_scan by membership in this candidate list. Retain both existing infinity flags. Export an explicit bound on the total number of candidate triples:
+   (E+1)(F+1)(q+q²).
+   Include a separate exact-maximum statement, not just a strict-threshold equivalence.
+
+4. Next, replace the coefficient-sized gap bounds. The mathematical argument below gives a polynomial combined-complexity algorithm for three exclusively restricted columns with arbitrary signed affine comparisons, and a polynomial-in-q algorithm with congruences. It avoids the product denominator in threeLoad altogether.
+
+5. Only then address TapeCost. Prove correctness for a normalized arithmetic evaluator that never constructs B^m for a candidate minimum m. Counting candidates for the existing Three.row evaluator is insufficient. ThreeFO is relevant to comparison semantics; DirectSparse concerns a different sparsity condition and should not be used to infer this complexity bound.
+
+The immediate deliverable is the endpoint theorem. The more consequential deliverable is the improved gap classification.
+
+1. The actual obstruction in Astra0041
+
+The accepted threshold theorem is already a substantial uniformity result. Its cutoffs are computable from the rows and the base, and its infinity flags have pumping proofs. The problem remaining is quantitative.
+
+Write its bounds as
+
+  C = (threeLoad l).1,
+  L = (threeLoad l).2,
+  E = 2C + q + q²,
+  D = (C+1)(E+1) + L(q+q²),
+  F = D + q²(Lq²),
+  M = q + CE B^F + C(F+E).
+
+The current minimum scan is through M+q². Even for fixed q, this is not a plausible implementation of an efficient uniform algorithm.
+
+Two different costs must be separated:
+
+• The number of minimum candidates.
+
+• The bit length of the arithmetic needed to test one candidate.
+
+Removing the first dependence on M does not remove the second. In particular, evaluating Three.row literally can be exponentially more expensive than evaluating its normalized equivalent.
+
+There is also a more elementary opportunity: the requested ThreeTest pattern is a conjunction of specified signs, not an arbitrary Boolean function of them. For fixed gaps, its permissible minima form an interval. There is no need to partition the line into all sign cells to decide one specified pattern.
+
+2. Endpoint sampling theorem
+
+Theorem 1. Let q,P,W be positive integers with P≤W. Let H⊆N be an integer interval, possibly empty. Let R⊆N satisfy
+
+  x,y≥q and x≡y mod P  ⇒  (x∈R ↔ y∈R).
+
+Fix N≥0. Suppose U≤N has the following two properties:
+
+  (i)  x∈H and x≤N imply x≤U;
+
+  (ii) x∈H and x≤y≤U imply y∈H.
+
+Define
+
+  Cand(q,W,U)
+    = {0,...,q−1}
+      ∪ {U−j : 0≤j<W, j≤U}.
+
+Then for every x∈H∩R with x≤N there exists y∈Cand(q,W,U) such that
+
+  x≤y≤N,    y∈H∩R.
+
+Consequently the candidate list has length at most q+W, and it preserves the maximum of every nonempty bounded feasible set in question.
+
+Proof.
+
+If x<q, take y=x.
+
+Otherwise x≥q and x≤U. Write
+
+  U−x = kP+r,    0≤r<P.
+
+Put y=U−r=x+kP. Then
+
+  x≤y≤U≤N.
+
+Property (ii) gives y∈H. Both x and y are at least q and congruent modulo P, so y∈R. Finally r<P≤W, hence y is in the last window. This proves the claim.
+
+If the feasible set has maximum x, the constructed y is feasible and y≥x, so y=x. Thus the maximum itself is retained. ∎
+
+A convenient Lean optimization is to allow truncated subtraction without the condition j≤U:
+
+  def threeEndCandidates (q W U : ℕ) : List ℕ :=
+    List.range q ++ (List.range W).map (fun j => U - j)
+
+This list has exactly q+W entries, including possible repetitions. Extra zeros are harmless after rechecking feasibility. If U<q, the exceptional prefix may also contain entries exceeding U; a bound check removes them.
+
+The theorem requires no sorting, no rational roots, and no computed period.
+
+For Astra0042 the most useful conclusion is a dominating representative, not merely existence:
+
+  ∀ x, x ≤ N → H x → R x →
+    ∃ y ∈ threeEndCandidates q W U,
+      x ≤ y ∧ y ≤ N ∧ H y ∧ R y.
+
+That stronger statement will let the existing threshold disjunction pass through unchanged.
+
+3. Computing the endpoint from signed rows
+
+Use the ordering convention in Astra0041:
+
+  upper index  = m+d+e,
+  middle index = m+d,
+  lower index  = m.
+
+At fixed d,e put
+
+  A = aB^e+b,
+  H = aeB^e,
+  s = AB^d+c,
+  v = (Ad+H)B^d.
+
+The exact row identity is
+
+  aA_{m+d+e}+bA_{m+d}+cA_m
+    = B^m(sm+v).
+
+Here A_i=iB^i, while A without a subscript denotes the transformed coefficient.
+
+Because B^m is positive, the specified sign is a sign condition on sm+v.
+
+For a specified sign σ define an upper cap h_N(s,v,σ) as follows.
+
+If s=0, use N.
+
+Otherwise replace (s,v,σ) by (−s,−v,−σ) if necessary, so that s>0. Here −σ interchanges positive and negative and fixes zero. Then use
+
+  σ positive:  N;
+
+  σ zero:      min(N, floor(|v|/s));
+
+  σ negative:  min(N, floor((|v|−1)_+/s)),
+
+where (t)_+=max(t,0).
+
+These definitions are total even for an impossible row. No separate impossibility marker is needed.
+
+Lemma 2. Let h be this cap. If the row has its specified sign at x≤N, then
+
+  x≤h,
+
+and it has that same sign at every y with x≤y≤h.
+
+Proof.
+
+The constant case is immediate. Normalize to s>0.
+
+For positive sign, sm+v is increasing, so the assertion follows with h=N.
+
+For zero, sx=−v, whence v≤0 and |v|=sx. The cap is exactly x.
+
+For negative sign, sx+v≤−1, whence v<0 and sx≤|v|−1. Thus x is at most the indicated quotient. Every nonnegative y up to that quotient satisfies sy+v≤−1. ∎
+
+Take U to be the minimum of N and all the sign-row caps. Give residue rows cap N.
+
+By Lemma 2, the simultaneous sign conjunction satisfies properties (i) and (ii) of Theorem 1. No assumption about the consistency of the sign rows is needed.
+
+The natural Lean decomposition is:
+
+  three_affine_factor
+  three_affine_cap_spec
+  three_caps_spec
+  three_fits_end_move
+
+For the third theorem, induct on the list and combine the bounds by Nat.min. Do not introduce a rational-number type. Integer casts, natAbs, and natural division suffice.
+
+One alternative that may reduce formalization effort is to define the sign cap by testing whether σ matches s or zero:
+
+  if s = 0 then N
+  else if σ.matchesValue s then N
+  else if σ.matchesValue 0 then min N (v.natAbs / s.natAbs)
+  else min N ((v.natAbs - 1) / s.natAbs).
+
+The proof can split on the sign constructor and the slope orientation. This avoids introducing a separate operation on Three.Sign.
+
+The cap is determined by the requested sign, not just by the coefficients. This is why a single window suffices.
+
+4. Exact integration with the accepted threshold scan
+
+Let C,L,E,D,F,M have their accepted definitions in Astra0041. Set
+
+  W=q²,    N=M+W.
+
+For fixed f,g let U(f,g) be the simultaneous sign cap just constructed, with truncation N.
+
+Define
+
+  V(f,g) = threeEndCandidates q W (U(f,g)).
+
+Theorem 3. Under the hypotheses of three_test_scan,
+
+  ∃ m d e, T<m ∧ threeFits B q l m d e
+
+if and only if there exist f≤F, g≤E and n∈V(f,g) such that
+
+  n≤N,
+  threeFits B q l n f g,
+
+and
+
+  T<n ∨ M<n ∨ (D<f ∧ q<n).
+
+The number of candidate triples, counted with repetitions, is at most
+
+  (F+1)(E+1)(q+q²).
+
+In particular the candidate count is independent of M and T.
+
+Proof.
+
+Apply three_test_scan in the forward direction. Obtain n,f,g satisfying its conclusion.
+
+Choose P from three_read_period. Then 0<P≤q².
+
+Apply Theorem 1 to the simultaneous sign rows and the simultaneous residue rows at gaps f,g. The sign interval conditions are given by Lemma 2 and the minimum fold.
+
+For the residue condition, if n,n′≥q and n≡n′ mod P, then
+
+  ThreePhase q P n n′
+
+holds. Apply three_residue_move with the reflexive phase proofs for the gaps. This preserves each residue row, simultaneously. The same argument with the indices reversed establishes equivalence.
+
+We obtain n′∈V(f,g) with n≤n′≤N satisfying all rows.
+
+Each of the three alternatives in
+
+  T<n ∨ M<n ∨ (D<f ∧ q<n)
+
+is upward closed in n with f fixed. Thus the same disjunction holds at n′.
+
+Conversely, every retained candidate passing the stated checks is already a witness to the right side of three_test_scan. Apply its reverse direction. The list-length bound is immediate. ∎
+
+This gives the requested Astra0042 improvement, with one window per gap pair rather than one per sign boundary.
+
+A second practical advantage is that the maximum of the finite entries requires no separate search through the minimum coordinate.
+
+5. Exact table entries, including zero
+
+The strict-threshold formulation alone does not distinguish absence from a pattern realized only at minimum zero. This matters if the desired result is an exact threshold_table implementation.
+
+Define the key value
+
+  K = sup{m : ∃d,e, threeFits B q l m d e},
+
+using −1 for absence and ∞ for unboundedness.
+
+Enumerate the candidates of Theorem 3, retaining those satisfying the rows and the bound n≤N.
+
+Then:
+
+• If some retained candidate satisfies
+
+    M<n ∨ (D<f ∧ q<n),
+
+  return ∞.
+
+• Otherwise, if the retained list is nonempty, return its largest n.
+
+• Otherwise return −1.
+
+The infinity assertion follows from three_ray_move and three_wide_pump.
+
+For the finite maximum assertion, start with any feasible m,d,e, without assuming m>0. Apply three_compress_gaps from Astra0039.
+
+Its output satisfies either n=m or D<f and q<n. In the second case there is an infinity witness after ray reduction if needed, followed by endpoint sampling.
+
+In the first case, if n>M then three_ray_move supplies an infinity witness in the terminal window. Otherwise n≤N and endpoint sampling supplies a retained candidate at least m.
+
+Thus, in the absence of infinity flags, every feasible minimum is dominated by a retained feasible minimum. Conversely every retained minimum is an actual feasible minimum. This proves the exact maximum and emptiness assertions.
+
+This is a small but important additional obligation: applying Theorem 3 only with T=0 would miss the zero-only case.
+
+6. Why this alone is not a satisfactory complexity result
+
+Consider B=2 and two exclusively restricted positive variables x=A_j, y=A_i subject to
+
+  2x<y,
+  Ky≤(2K+1)x,
+
+where K≥1 is supplied in binary.
+
+Every solution has i=j+1. Indeed, a gap of at least two gives y/x>4, whereas the upper bound is at most 3.
+
+For consecutive indices the ratio is
+
+  y/x=2+2/j.
+
+Consequently the system is feasible exactly when j≥2K.
+
+Choosing K=2^k gives a system of bit length O(k) whose smallest index is at least 2^{k+1}. The raw restricted value x has at least 2^{k+1} bits.
+
+This provides an explicit unconditional obstruction to a polynomial combined-time algorithm that writes out a raw solution tuple. It also rules out evaluating every candidate with a literal construction of A_m.
+
+It does not obstruct polynomial-time decision or a compact index witness. The difference between these output conventions is essential.
+
+The remaining question is therefore whether the gap bounds themselves can be improved enough for normalized arithmetic to give an efficient decision procedure.
+
+The following theorem answers that question affirmatively for the three-column model.
+
+7. Improved three-column decision theorem
+
+Theorem 4. Consider systems on at most three variables in U_B, with arbitrary signed integer affine equality and inequality rows. The base B≥2 and all coefficients and constants may be supplied in binary.
+
+Feasibility is decidable in deterministic polynomial time in the combined binary input length.
+
+If arbitrary linear congruence rows modulo a common positive q are also allowed, feasibility is decidable in time polynomial in the combined binary input length and the numerical value q. In particular, the congruence-free assertion is obtained with q=1.
+
+For binary q, feasibility is in NP.
+
+In these statements the variables are exclusively restricted. No unbounded collection of ordinary integer variables is included.
+
+The result also supplies a polynomial-bit representation of witnesses using indices and a small number of symbolic endpoint expressions; the raw restricted coordinates need not have polynomial bit length.
+
+The proof below does not use the decision theorem for the exponential function.
+
+8. Homogeneous sign patterns: small upper gap
+
+First consider a conjunction of homogeneous signs and row congruences at sorted indices
+
+  m+d+e, m+d, m.
+
+A weak inequality can be handled directly as a weak sign constraint. Alternatively the interval arguments below apply to the three exact signs. There is no need to enumerate exponentially many joint sign assignments.
+
+Let C≥1 bound the absolute values of all coefficients in sign rows. Let S denote the combined binary description length.
+
+Choose U≥1 with
+
+  B^U>2C.
+
+One may take U=ℓ₂(2C), with ℓ₂ the positive binary bit length.
+
+Use an eventual reading period P≤q², valid from q, as in Astra0038.
+
+When e≥U:
+
+• If a≠0, the sign of the row is the sign of a by upper-term dominance.
+
+• If a=0, the sign does not depend on e.
+
+This includes m=d=0 because e is positive.
+
+Thus every upper gap can be replaced by a representative
+
+  0≤e<U+q+P
+
+preserving all signs and all three reading phases. For e≥U+q, choose the representative in
+
+  [U+q,U+q+P).
+
+This is already polynomial in S and q. For large e, do not compute B^e for sign evaluation: replace the sign by the constant sign just established, or use A=b,H=0 when a=0.
+
+For each remaining nonconstant sign row we therefore have the normalized expression
+
+  B^d(A(m+d)+H)+cm,                         (1)
+
+where the integers A,H have bit length polynomial in S alone.
+
+In particular one may use
+
+  H₀ = C U B^U,
+  V = 2H₀+1,
+
+so that |H|≤H₀.
+
+Although V may be exponentially large numerically, its binary length is polynomial in S.
+
+9. The lower-gap split
+
+Write v=m+d.
+
+Choose G≥1 such that
+
+  B^G > C²(V+q+P+2).
+
+The size of G as a number is polynomial in S+log(q+1). It may be enlarged below by another polynomial amount.
+
+We distinguish four cases. This is the step that removes the coefficient-sized lower-gap scan.
+
+Case I: d<G.
+
+For every fixed d,e, (1) is affine in m.
+
+Use interval intersection and the last-period window of Theorem 1. To decide an unbounded interval, scan one period after the maximum of its lower endpoint and q.
+
+All transformed coefficients have polynomial bit length. There are only G choices of d.
+
+Case II: d≥G and m<q.
+
+For fixed m, the comparison in (1) has the exact lexicographic sign
+
+  sign(A(m+d)+H) if A(m+d)+H≠0,
+  sign(cm) otherwise.                       (2)
+
+Indeed, the nonzero bracket is an integer of absolute value at least one, and
+
+  B^d≥B^G>Cq>|cm|.
+
+The lexicographic condition (2) is an interval condition on d for each requested sign. To see this explicitly, write u=A(m+d)+H. The test for positivity is u≥0 if cm>0 and u≥1 otherwise. The test for negativity is u≤0 if cm<0 and u≤−1 otherwise. The test for equality is either impossible or u=0.
+
+Intersect these affine conditions over all rows.
+
+Residue rows are periodic once d≥q, because then the upper and middle indices are at least q. Retain the exceptional d<q and one final period of the feasible interval, or one period in its terminal ray.
+
+There are q choices of m. The potentially enormous endpoint in d is manipulated only in binary. Its size as a binary integer is polynomial in S+log(q+1).
+
+Case III: d≥G, m≥q and v≤V.
+
+Again the lexicographic rule (2) is exact, now because
+
+  |cm|≤CV<B^G.
+
+Suppose a solution in this region uses some d. Choose f≤d such that
+
+  G≤f<G+P,
+  f≡d mod P.
+
+Put n=v−f.
+
+Then n≥m≥q, and the upper and middle indices are unchanged:
+
+  n+f+e=m+d+e,
+  n+f=m+d.
+
+Also n≡m mod P, preserving the bottom reading residue.
+
+The bracket in (2) is unchanged. At a zero bracket the remaining sign is the sign of cm, which is preserved because both m and n are positive.
+
+Thus the entire joint pattern is preserved, and the minimum is not decreased.
+
+For the P representative gaps f, the lexicographic condition is now an affine condition on n, restricted by
+
+  n≥q,    n+f≤V.
+
+Use the affine interval sampler. No scan through V is necessary.
+
+This case is crucial. The large value of an intercept H does not require checking all d up to |H|. In this region the invariant is v=m+d, not m alone.
+
+Case IV: d≥G, m≥q and v>V.
+
+If A≠0, then
+
+  |Av+H|≥v−H₀>v/2.
+
+The bracket has the sign of A. Since B^d>2C and |cm|≤Cv, the row has exactly the sign of A.
+
+If A=0, the row is
+
+  HB^d+cm.                                  (3)
+
+Rows of this form with c≠0 have rational positive roots only at
+
+  m=rB^d,    r=−H/c>0.
+
+The other rows have constant signs for m>0, or are identically zero.
+
+In lowest terms write a positive root as r=u/w. Then
+
+  1≤w≤C,    r≥1/C.
+
+Distinct positive roots differ by at least 1/C².
+
+For d≥G their actual positions satisfy
+
+  rB^d>V+q+P+1,
+
+and distinct root positions differ by more than
+
+  V+q+P+1.
+
+Therefore every open interval between successive roots contains all residue classes modulo P among integers satisfying m≥q and m+d>V. This includes the first interval after zero and the final unbounded interval.
+
+This leaves only the integral endpoints to be classified.
+
+10. Endpoint transport without the product denominator
+
+The denominator L used in Astra0041 is a product of nonzero bottom coefficients. Even if its bit length is modest, enumerating a range proportional to its numerical value is expensive.
+
+The actual endpoint classification does not need that product.
+
+Let
+
+  t=ℓ₂(C).
+
+If w≤C and w divides some power of B, then w divides B^t. Indeed, every prime exponent in w is at most t, and every relevant prime divides B.
+
+It follows that for d≥t,
+
+  (u/w)B^d is integral
+    iff w divides B^t.
+
+When integral, its residue modulo P is precisely that of
+
+  (uB^t/w) B^{d−t}.                          (4)
+
+All endpoint denominators can therefore be handled using the same exponent t, regardless of the number of rows.
+
+We need a power period modulo P with a short preperiod. The following elementary refinement of the collision argument is useful.
+
+Lemma 5. For every B≥2 and h≥1 there exists 1≤p≤h such that
+
+  B^{i+p}≡B^i mod h
+
+for all i≥ℓ₂(h).
+
+Proof.
+
+Split h=h₁h₂, where every prime divisor of h₁ divides B and gcd(h₂,B)=1. Then h₁ divides B^{ℓ₂(h)}.
+
+The powers on the coprime component have a positive period at most h₂, by cancellation following any collision among the first h₂+1 residues. On the other component they are identically zero from ℓ₂(h) onwards. Combine the congruences. ∎
+
+The existence proof does not require factorization as part of the algorithm. A period can be found by checking candidates up to h using modular exponentiation from the stated preperiod. For binary h a valid period can instead be guessed and checked.
+
+Apply the lemma to h=P and obtain p₀≤P.
+
+Enlarge G so that
+
+  G≥t+ℓ₂(P).
+
+By (4), each integral endpoint residue modulo P repeats with period p₀ in d. The index-phase requirements on d repeat with period P once d≥q. To avoid enlarging G numerically to q when seeking the NP result, use the same short-preperiod lemma for the power component of the reading period, or handle the exceptional d<q separately. A particularly simple option in Case IV is that m≥q already ensures both m+d and m+d+e are beyond the reading preperiod, so only d modulo P matters.
+
+Choose representatives
+
+  G≤f<G+Pp₀.
+
+For every d≥G there is such an f with
+
+  f≡d mod P,
+  f≡d mod p₀.
+
+The open interval types are independent of d, every one of them contains every allowable phase of m, and their signs are determined by the same ordered rational roots. Integral endpoint types have the same m phase by (4).
+
+Thus the joint feasible patterns in Case IV are exactly those obtained from these representative gaps, the open intervals, and the integral endpoints. Every feasible pattern in this region occurs at arbitrarily large minimum indices: increase f by repeated multiples of Pp₀ and use the same interval type or integral endpoint.
+
+For an open interval, choose points in the prescribed residue class tending to infinity. In the first interval this follows from the growth of its upper endpoint; for the remaining bounded intervals both endpoints tend to infinity. For the last ray it is immediate.
+
+The argument preserves all congruence rows on the same tuple. No independent row-wise choice of residue witnesses is being made.
+
+11. Uniform bit complexity of the homogeneous solver
+
+For clarity, let r be the number of sign rows.
+
+A direct implementation needs at most the following order of magnitude of candidate or cell examinations:
+
+  O((U+q+P) ·
+      [G(q+P)
+       + q(q+P)
+       + P(q+P)
+       + P²(2r+1)P]).
+
+The four summands correspond to Cases I through IV.
+
+This is deliberately a loose bound; it suffices that P≤q² and that U,G are polynomial in S+log(q+1).
+
+Arithmetic evaluation is as follows.
+
+• Cases I–III use affine comparisons, integer division, and modular exponentiation. Their integer operands have polynomial binary length in S+log(q+1).
+
+• Case IV uses rational comparison by cross multiplication, classification of interval types, and modular endpoint arithmetic via (4).
+
+• The sign of a row in Case IV is obtained from its classification or the ordering of rational roots. It is never obtained by expanding B^m.
+
+• Congruences are evaluated from the input phases. Choose a representative ≥q of the required residue modulo P, and use modular exponentiation for its reading.
+
+• An integral endpoint for a representative large gap need not be written as an ordinary integer. The expression (uB^t/w)B^{f−t}, with f written in binary, suffices both for sign classification and for computing its residue.
+
+All loops have polynomially many iterations in S+q. Each iteration is implementable using polynomial-bit integer arithmetic. Schoolbook multiplication and division, repeated squaring modulo a supplied modulus, and straightforward finite-list operations suffice. This proves the deterministic polynomial-in-(S+q) assertion.
+
+For binary q, nondeterministically guess valid reading and power periods using Lemma 5. For the reading period one can choose P=q p, where p≤q is a power period for B modulo q. Validity is checked by one modular equality at the short preperiod; multiplication by B propagates it.
+
+Guess a case, the representative gaps in binary, the relevant interval or endpoint, and the required reading phase. In the first three cases a single feasible affine representative has polynomial binary length. In the final case the symbolic classification and the modular tests have polynomial binary length. The exceptional selections in m<q also have logarithmic descriptions.
+
+Every guessed condition is checkable in polynomial time, and the preceding transport proofs establish completeness. This proves NP membership without a claim of deterministic polynomial time in log q.
+
+12. Restoring affine targets
+
+It remains to justify that homogeneous analysis suffices for the stated affine theorem.
+
+Fix a branch with at most three restricted columns. Choose a common bound H≥1 on the absolute constant parts and the sums of absolute coefficients of its sign rows. Let k≤3.
+
+Choose a positive width W of size O(1+ℓ₂(H)) satisfying
+
+  2^W>H(1+kW).
+
+For example, the effective width in Section 4 of the supplied article is sufficient with its stated coefficient bound.
+
+Among the k+1 bands
+
+  (jW,(j+1)W],    0≤j≤k,
+
+one contains no index of a given solution.
+
+For a chosen empty band and a chosen partition into low and high columns, enumerate all low index assignments up to jW. There are only polynomially many because k≤3.
+
+Every affine sign row now has a fixed low contribution z with
+
+  |z|<B^{(j+1)W}.
+
+Each high homogeneous sum y is divisible by B^{(j+1)W}. Consequently:
+
+  y>0 ⇒ y+z>0;
+  y<0 ⇒ y+z<0;
+  y=0 ⇒ sign(y+z)=sign(z).
+
+For instance, the condition y+z>0 reduces to y≥0 if z>0 and to y>0 otherwise. Equality either forces y=0 or is impossible, according to z. The other comparisons are analogous.
+
+Thus each row becomes a single homogeneous sign condition, possibly weak, or a constant truth value.
+
+For a congruence row, subtract the low contribution from the prescribed residue.
+
+Retain the common high lower bound
+
+  m>(j+1)W.
+
+Sort the at most three high indices by trying their finitely many permutations, padding missing sign coefficients by zeros when necessary. The lower bound on m is simply an additional interval constraint in Cases I–III. In Case IV it can be met by pumping.
+
+The low assignments and sorting permutations contribute only polynomially many calls to the homogeneous algorithm. This proves Theorem 4. ∎
+
+13. What this advances, and what it does not
+
+The endpoint theorem is a direct quantitative improvement over the accepted Astra0041 box scan. Its candidate bound is independent of the exponential ray cutoff. The one-cap version improves slightly on the implementation argument in Section 4 of the supplied article, which samples the last period at every affine cell boundary. That implementation computes many joint keys at once; the one-cap improvement is for deciding a specified joint pattern. Those are different tasks.
+
+The more significant proposed advance is Theorem 4. The supplied article establishes effective compilation for three projected sign columns and polynomial data complexity for fixed queries. Neither statement, as supplied, establishes polynomial combined complexity for systems with three exclusively restricted columns and inequalities.
+
+The earlier supplied research note already suggests the split at m+d versus a large intercept bound in the congruence-free case. The full argument above adds:
+
+• A joint transport preserving the middle index for the small-intercept region.
+
+• A separate treatment of small minimum indices.
+
+• A common endpoint exponent independent of the product of the sign-row denominators.
+
+• A symbolic arithmetic evaluator and an explicit combined-complexity distinction for binary congruence moduli.
+
+• An obstruction to polynomial-time raw-witness output.
+
+The cited Semënov decision result and the supplied discussion of integer linear-exponential programming are relevant precedents, but their stated scopes do not directly give this three-column combined-complexity theorem. I cannot determine priority from the supplied citations alone, and have not independently checked those sources.
+
+The formal status must also remain precise. Astra0038–0041 supply the ingredients for the endpoint argument and the existing finite scan. They do not themselves establish the new gap classification, its bit-cost implementation, or correctness of the complete Python solver. The contents of Three, ThreeFO, DirectSparse and TapeCost were not included as source excerpts here, so no claim about their internal interfaces beyond the supplied uses is warranted.
+
+Recommendation
+
+Accept the one-cap endpoint theorem as the immediate mathematical target for Astra0042. Do not spend substantial effort optimizing the existing coefficient-sized gap box after that.
+
+The next high-value proof is Case III: preserve m+d while decreasing the lower gap by a multiple of a reading period, and use the integer-bracket lexicographic comparison to preserve all signs. That lemma removes the main obstacle to polynomial combined complexity in the congruence-free three-column problem. The endpoint transport and normalized cost accounting can then be developed as separate, independently testable extensions.
