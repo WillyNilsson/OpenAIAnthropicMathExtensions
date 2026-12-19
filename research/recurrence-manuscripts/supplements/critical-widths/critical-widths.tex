@@ -1,0 +1,456 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12496D}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Critical widths and hidden indices in recurrence ranges}}
+\title[Critical widths and hidden indices]{Critical widths and hidden indices\\ in recurrence ranges}
+\date{}
+\thanks{Research draft for Willy Nilsson's recurrence classification project. Codex developed the arguments and finite checks for this draft. Written mathematics for review. No formal verification or claim of priority.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\repo}[2]{\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c342886bfd0683095bbe7520905195574f160194/research/#1}{#2}}
+\newcommand{\proj}[1]{\repo{two-power-degree/#1.md}{\textsf{#1}}}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cof}{\mathsf{Coinf}}
+\newcommand{\Pow}{\mathsf{Pow}}
+\newcommand{\FP}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\HT}{\mathrm h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CP}{\mathcal P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\om}{\omega}
+\newcommand{\gap}{\operatorname{dist}}
+\newcommand{\code}{\mathsf{Prog}}
+\newcommand{\link}{\mathsf{Link}}
+\newcommand{\near}{\mathsf{Near}}
+\newcommand{\End}{\operatorname{end}}
+\newcommand{\st}{\operatorname{step}}
+\newcommand{\orb}[1]{\langle #1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\Trc}{\mathsf{Trace}}
+\newcommand{\Cross}{\mathsf{Cross}}
+\newcommand{\agree}{\mathsf{Agree}}
+\newcommand{\rec}{\mathsf{Record}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\GG}{\mathsf{G}}
+\newcommand{\sM}{\mathsf{M}}
+\begin{abstract}
+We study an additive test for the differences of two points on a curve. Its version with a lower bound on correction times works below exponent $2/3$ and fails above $2/3$ for a fixed pair of algebraic rotations, subject to a stated arithmetic input. At width $1/n$ even unrestricted witnesses must use widely separated scales. For almost every pair of angles the unrestricted test fails above exponent $4/5$, even though at exponent one the hit count is asymptotic to a positive constant times $\log X$ through time $X$. Separately, we characterize when definable relations between large observations and small numbers split into boundedly many rectangles. This gives an obstruction to reading actual times and a criterion for fixed-query computability.
+\end{abstract}
+\maketitle
+\sect{1. The question}
+Work in $\mathcal M(U)=(\N;0,1,+,<,U)$, with $\N$ starting at zero. Our observations are the nonnegative values of an integer linear recurrence, with order of enumeration and multiplicity forgotten. Put
+\[
+ w_1=(3+4i)/5,\qquad w_2=(5+12i)/13,\qquad
+ w_j=e^{2\pi i\theta_j},\qquad \orb n=n\theta\in\T^2 .
+\]
+Here $\T=\R/\Z$. For $\delta>0$ define
+\[
+ F(x)=\cos(2\pi x_1)+\cos(2\pi x_2)-1,\quad
+ S_\delta=\{n\ge1:|F(\orb n)|<n^{-\delta}/\sqrt2\}.
+\]
+The problem left by [C] was whether at $\delta=1$ the progression argument could recover the differences of points of $C=\{F=0\}$. This would suffice for multiplication in the paired example. We find an obstruction to the proposed construction, as well as a distinction between recovering states and recovering times.
+
+\para{Status} These are written arguments for review. We use [CP] as an explicit assumption where stated. Neither the degree of the paired example at $\delta=1$ nor the general recurrence classification follows from the present results.
+\newpage
+\sect{2. Progressions and the conclusions}
+Use the following two tests on positive $h$. Fix a finite number $J$ of corrections. Ask whether above every threshold there are $n,m\in S_\delta$ and $J$ six-term progressions in $S_\delta$ with
+\[
+       h=n-m+6\sum_{j=1}^J b_j,\qquad
+               a_j+i b_j\in S_\delta\quad(0\le i\le5).                \tag{1}
+\]
+Every index occurring in $S_\delta$ must exceed the threshold. The steps $b_j$ may be signed or zero. Put $N=\min(n,m)$ and $B_j=\max(a_j,a_j+5b_j)$. Write $\PP_J(h)$ for this test and $\GG_J(h)$ for the version with $B_j\ge N$ for all $j$. These are first-order tests using addition, order and $S_\delta$. Differences can be moved across equations. Let $D=C-C$ in the torus.
+
+\para{Theorem 1} For the displayed algebraic rotations, assume [CP].
+\begin{enumerate}
+\item If $0<\delta<2/3$, some fixed $J$ gives
+\[
+             \GG_J(h)\ \Longleftrightarrow\ \PP_J(h)
+                         \ \Longleftrightarrow\ \orb h\in D
+                    \qquad(h>0).
+\]
+In particular the paired recurrence of Section 3 defines multiplication.
+\item If $\delta>2/3$, $\GG_J(h)$ fails for every $J$ and every $h>0$. More precisely, for each $\eta>0$ there is no sequence of arbitrarily late witnesses with every nonzero step satisfying $B_j\ge N^{2/(3\delta)+\eta}$ when $2/3<\delta\le1$.
+\item At $\delta=1$, assume also logarithm independence [LI] of Section 11. For each $\eta>0$ every sufficiently late witness has some $b_j\ne0$ with $B_j<N^\eta$. For $\delta>1$ even $\PP_J(h)$ fails, using [CP] alone.
+\end{enumerate}
+
+\para{Metric comparison} For almost every pair of angles, with no arithmetic assumption, the same positive result holds below $2/3$, the guarded version fails above $2/3$, and $\PP_J(h)$ fails above $4/5$. At exponent one the hits still accumulate on the entire curve for almost every rotation. This metric statement cannot be specialized to the two displayed algebraic points.
+\newpage
+\sect{3. What the range supplies}
+For rational $\delta=a/(2r)$ with $a,r$ positive integers let
+\[
+          A_n=(4\cdot65^{2r})^n
+                     (1-2^r n^a F(\orb n)^{2r}).
+\]
+Consider first the predicate $U=\{A_n,A_n+n:n\ge0\}\cap\N$. The choice $a=2,r=1$ gives the specific open case. Expanding in the two Gaussian integer numerators and their conjugates after clearing the denominator $65^n$ gives an integer recurrence. The conjugate bases give a monic integer annihilator. The two rows have a common such annihilator $f$ and $f(X^2)$ annihilates their interleaving.
+
+The integer $A_n/4^n$ is odd, so $|A_n|\ge4^n$. Both observations of a pair have the same sign. At distinct times $n,m$ the anchors cannot agree since their exact powers of two differ. If they were at distance $\le4\max(n,m)$ for unbounded larger time $L$, both magnitudes would be at least $4^L-4L$. An exponential upper bound then gives $\min(n,m)\gg L$. Their nonzero difference is divisible by $4^{\min(n,m)}$, a contradiction. Thus, outside a finite prefix, mutual unique nearest neighbours are the original pairs. Their positive differences give $S_\delta$ up to finite changes. Nearest neighbours are definable, and any fixed finite change can be made with numerals.
+
+\para{The other direction of the question} If we keep only $A_n$, no term polynomial in $n$ alone remains. In fact every exponential base in the expansion has modulus $4\cdot65^{2r}$. In Sections 16--18 we give an obstruction to defining $n$ from the surviving values. It applies even to formulas that quantify over arbitrarily many ordinary numbers and observations, with any fixed quantifier depth.
+
+The earlier state recovery argument [R] concerns vectors of consecutive recurrence values under an open positivity hypothesis. A numerical time coordinate is additional information. The present curved examples have no open positive leading region.
+\newpage
+\sect{4. The geometry at the ends of a difference}
+Use Euclidean lifts in $[-1/2,1/2]^2$. The set $K=\{F\ge0\}$ is contained in $[-1/4,1/4]^2$. It is a centrally symmetric strictly convex body since cosine is strictly concave there in each coordinate. Its smooth boundary $C$ has positive curvature. Indeed the gradient does not vanish there, and the negative Hessian is positive in the tangent direction even at the four axis points, where one of its diagonal entries vanishes.
+
+In the plane $C-C=2K$. For every $v\in2K$, $K$ and $K+v$ meet. If their interiors meet and the boundaries were disjoint, one would contain the other by connectedness of both boundaries. This is impossible for a nonzero translation by equal area. The other cases are immediate. Projection to the torus gives $D$. It is regular closed with nonempty interior. Its slice at either coordinate $1/2$ consists only of the corresponding axis point. No positive-dimensional connected subgroup can stabilize it, since such a subgroup could translate a ball in $D$ to be centred on that slice. Thus [C, Theorem 2] applies to its orbit predicate.
+
+\para{Transversality} If $0\ne v\in\T^2$ and $P,P-v\in C$ have parallel normals, they coincide or are antipodal by strict convexity and symmetry. The latter requires $v=2P$ in the torus. For $v=\orb h$, $h\ne0$, this is impossible. More generally
+\[
+         t\theta+z\notin C\quad
+            (0\ne t\in\Q,\ z\in\Q^2).                           \tag{2}
+\]
+Indeed in circle coordinates the first coordinate is a root of unity times a rational power of $w_1$. At a place above $2+i$ it has nonzero valuation, whereas the second coordinate is a unit. In $X+X^{-1}+Y+Y^{-1}=2$ a unique term of negative valuation is impossible. The argument works in a common number field. Valuations above $2+i$ and $3+2i$ also give the independence of $1,\theta_1,\theta_2$ over $\Q$. For fixed $h\ne0$ the intersections are therefore transverse and finite. Their circle coordinates are algebraic by real quantifier elimination.
+\newpage
+\sect{5. What a progression forces}
+Write $|y|_{\T}$ for distance to zero in the torus. Consider $a+i b$ for $0\le i\le5$ as in (1), with $B=\max(a,a+5b)$. Reverse its order if necessary. Its last five indices are at least $B/5$. Put $\epsilon=B^{-\delta}$.
+
+\para{Lemma 2} Uniformly as $B\to\infty$,
+\[
+      |2b\theta|_{\T}\ll\sqrt\epsilon,\qquad
+                |6b\theta|_{\T}\ll\sqrt\epsilon.                 \tag{3}
+\]
+If $x$ is the phase at the middle of those five terms and $y$ the small lift of $2b\theta$, then
+\[
+           |F(x)|\ll\epsilon,\qquad |\nabla F(x)\cdot y|\ll\epsilon .
+\]
+
+\para{Proof} In any limit of those five phases we have five consecutive zeros of $F$ along a torus progression with step $v$. The expression along the progression is a sum of at most five geometric terms. Grouping equal ratios and using Vandermonde inversion gives zeros at every integer position. Each coordinate stays in the closed half-circle $[-1/4,1/4]$. The cyclic subgroup generated in that coordinate has order at most two, since three or more equally spaced points cannot fit there. Thus $2v=0$. By compactness $|2b\theta|_{\T}\to0$.
+
+Now $F$ at $x,x+y,x-y$ is $O(\epsilon)$. If $|y|/\sqrt\epsilon$ were unbounded, take a subsequence on which $x$ and $y/|y|$ converge and that ratio tends to infinity. The first central difference divided by $2|y|$ makes the limiting direction tangent. The second difference divided by $|y|^2$ makes the second derivative in that direction zero, contradicting Section 4. This proves (3). The first difference then gives the gradient estimate by Taylor expansion.
+
+\para{Consequence} For either test (1) every limiting pair of endpoint phases is in $C^2$ and has difference $\orb h$. This proves necessity of the region condition, independently of any Diophantine input.
+\newpage
+\sect{6. The two sides of the exponent bound}
+We assume the integer curve-period Subspace Theorem [CP] in the form of [C, Section 12]. For $k\ge2$ fixed independent linear forms in $k$ variables over the curve-period field, nonzero integer vectors $v$ with product of absolute form values $\le |v|_\infty^{-\epsilon}$ lie in a finite union of proper rational linear subspaces for each $\epsilon>0$. We use algebraic coefficients and normalized arguments of algebraic circle points, including sums and products in this field.
+
+\para{Below $2/3$} In coordinates normal and tangent to $C$ at an algebraic circle point, a box with widths $c n^{-\delta}, c n^{-\delta/2}$ lies inside the test for $S_\delta$ for small $c$, by Taylor expansion. The matrix can be taken algebraic using the gradient divided by $2\pi$. The sum $3\delta/2$ of the exponents is less than one. Apply [C, Sections 11--15] to $C-C$, taking $L=5,M=6$ as justified in Section 5. The constructor uses two main times $T+o(T)$, with a fixed additive adjustment, and a fixed finite number of pairs of auxiliary times. At the first scale the pair targets are $(5-1/6)T,5T$. At each later scale they are both $3T^{\rho^l}$ with $\rho>1$. Thus every correction satisfies $B_j\ge N$ on a tail. This proves the guarded assertion, and the coding theorem cited in Section 4 gives multiplication. For the recurrence, the upper bound by true arithmetic follows by expressing the computation of the sequence in arithmetic.
+
+\para{Above $2/3$} Suppose all active corrections have $B_j\ge N^\beta$, with $\beta>0$. Interchange the two endpoints and reverse the signs if necessary, so the first time is $N$ and the difference parameter is $h$ or $-h$. Pass to a limiting pair $P,Q$. By (3), the difference of the phases differs from $P-Q$ by $O(N^{-\delta\beta/2})$. Both $F$ values are $O(N^{-\delta})$. The map
+\[
+                     (x,y)\mapsto(F(x),F(y),x-y)
+\]
+has invertible derivative at $(P,Q)$ by transversality. We use its local inverse next.
+\newpage
+\sect{7. The normal coordinate gains an extra power}
+Take $\beta'=\min(\beta,1)$. Write $N\theta-p=P+e$ in a local lift, $p\in\Z^2$. The inverse function theorem and Taylor expansion of $F$ give
+\[
+ |e|\ll N^{-\delta\beta'/2},\qquad
+ |(\nabla F(P)/(2\pi))\cdot e|\ll N^{-\delta\beta'} .
+\]
+Use the four coordinates $(1,N,p_1,p_2)$, with forms $1,N$ and the normal and tangent readings of $e$. Their coefficients are permitted by Section 6 and the forms are independent. If $3\delta\beta'/2>1$ their product saves a power of $N$. A rational dependence on an infinite subsequence is impossible, by dividing by $N$ and using independence of $1,\theta_1,\theta_2$, then checking the constant. This proves part 2 of Theorem 1 and excludes the guarded test at every $\delta>2/3$. With no nonzero corrections take $\beta'=1$.
+
+If $\delta>1$, even a single nonzero step cannot persist as $B\to\infty$. Use coordinates $(6b,q_1,q_2)$, where $q$ is nearest to $6b\theta$, and the three forms $6b,6b\theta_j-q_j$ for $j=1,2$. By (3) the product is $O(B^{1-\delta})$. A bounded nonzero $b$ is impossible by irrationality. An infinite rational dependence for unbounded $b$ is again impossible. Thus the unrestricted assertion follows.
+
+\para{The issue at $\delta=1$} An auxiliary time much smaller than $N$ incurs a large phase error, and the preceding direct estimate no longer suffices. But its step contributes a vector
+\[
+       (6b,q_1,q_2),\qquad |6b|\ll B,\quad
+                       |6b\theta-q|\ll B^{-1/2}.                 \tag{4}
+\]
+The product of these three bounds is constant. We will apply the same principle to all products of error coordinates, even if the steps are correlated. This permits subtracting a Taylor polynomial for the moving intersection.
+\newpage
+\sect{8. Products of critical approximation errors}
+Here is the linear algebra needed to handle all rational dependencies. For fixed $\theta$ as above put
+\[
+ L(v_0,v_1,v_2,v_3)=(v_0,v_1,\theta_1v_1-v_2,\theta_2v_1-v_3),
+ \quad L_B=\operatorname{diag}(1,B^{-1},\sqrt B,\sqrt B)L.
+\]
+At $\delta=1$, (4) says $L_B(1,6b,q_1,q_2)$ is bounded.
+
+\para{Lemma 3} Given a fixed number of factors with $1\le B_i\le N^A$ for a fixed $A$, form their tensor product $T=\bigotimes_i L_{B_i}$. Repetition of factors is allowed. On any fixed rational subspace of the input space, the volume of the image under $T$ of a fixed rational basis parallelepiped is at least $N^{-o(1)}$.
+
+\para{Proof} First the shortest nonzero vector of $L_B\Z^4$ has length at least $B^{-o(1)}$ for large $B$. Otherwise for fixed $0<\epsilon<1$ there is an unbounded sequence $B$ with a nonzero vector of length $\le B^{-\epsilon}$. The first integer coordinate is zero. The remaining three forms before diagonal scaling have product at most $B^{-3\epsilon}$, and their integer inputs have size $O(B)$. The final three-coordinate argument of Section 7 applies. On bounded $B$ the shortest length has a positive lower bound.
+
+These lattices have determinant one. Minkowski's second theorem gives four independent lattice vectors of length $N^{o(1)}$ in each. The same holds for each dual lattice by taking the cofactor vectors of the four independent columns. Indeed cofactors pair integrally with the whole lattice since it has determinant one. Tensor products of the dual vectors give a full independent list in the dual of $T\Z^{4^k}$, all of length $N^{o(1)}$ for $k$ factors. Therefore every nonzero vector of the latter primal lattice has length at least $N^{-o(1)}$. Clear fixed denominators of the rational basis and apply Minkowski's first theorem in its image subspace to the lattice spanned by the resulting vectors. This proves the claimed volume bound.
+\newpage
+\sect{9. A basis of forms including the constant}
+Work along a sequence $N\to\infty$ with fixed finitely many steps satisfying (4) and $N^\eta\le B_j\le N^A$ for some $\eta>0$. Put $z_j=(1,6b_j,q_{j1},q_{j2})$. For an arbitrary fixed $D_0\ge1$ let
+\[
+             W=\bigotimes_j z_j^{\otimes D_0}.
+\]
+The repeated factors include every monomial of total degree through $D_0$ in the step coordinates, since the first coordinate equals 1. This redundancy is intentional.
+
+Take a subsequence on which the coordinate relations over $\Q$ are fixed and every further infinite subsequence has exactly those relations. This is obtained by minimizing the dimension of a rational subspace containing infinitely many vectors. It can be done for $W$ and any finite list of additional coordinates jointly. Work in a rational coordinate basis of the span of $W$, chosen among its entries and including 1. Allow $W=(1)$ when the list is empty.
+
+\para{Lemma 4} There is a fixed basis of linear forms on those coordinates with product of absolute values $\le N^{o(1)}$, along a further subsequence. It includes the form 1, meaning the coordinate whose value is always one. In this basis every fixed curve-period form with value $O(N^{-c})$, $c>0$, has zero coefficient on the form 1.
+
+\para{Proof} In the ambient tensor coordinates split the rational subspace into the kernel of its first coordinate and one vector with first coordinate 1. Apply Lemma 3 on this kernel. On a fixed rational basis of the kernel the scaled matrix $T$ has a maximal minor of absolute value $\ge N^{-o(1)}$ by Cauchy--Binet. Its first row is zero there. Fix the selected rows on a subsequence. Each is a positive scale $s_i$ times a fixed row of the tensor product of the unscaled $L$'s. The nonzero unscaled minor is constant, so $\prod_i s_i\ge N^{-o(1)}$. The scaled rows have bounded values on $W$. Their unscaled forms, augmented by the constant coordinate, give the desired basis. For a zero-dimensional kernel just take the constant coordinate.
+\newpage
+\sect{10. Subtracting the motion of the intersection}
+If a form as in Lemma 4 has nonzero coefficient on 1, replace 1 by that form. The product now saves a fixed power of $N$. The integer coordinate basis has size polynomial in $N$. Thus [CP] gives a rational dependence on a subsequence, excluded by construction. In dimension one a nonzero constant cannot tend to zero. This proves Lemma 4.
+
+\para{Applying the lemma} Suppose there are arbitrarily late witnesses to (1) at $\delta=1$ with $B_j\ge N^\eta$ for each nonzero correction. We may assume $0<\eta<1$, orient the endpoints as in Section 6, and fix the list of nonzero steps on a subsequence. Ignore steps with $B_j>N^4$ in the phase calculations, as their combined phase error is $O(N^{-2})$. Use $W$ for the remaining steps with $A=4$. Take limiting endpoints $P,Q$ as before.
+
+Write $t_j=6b_j\theta-q_j$, with sign reversed if needed. The phase difference varies from $P-Q$ by the signed sum of these errors up to $O(N^{-2})$. Each error is $O(N^{-\eta/2})$. Use the inverse of the map in Section 6. Replacing the first two arguments of this inverse by zero costs $O(N^{-1})$. Taylor expansion in the remaining difference variables to degree $D_0$ with $(D_0+1)\eta/2>1$ gives, in the chosen lift,
+\[
+                 N\theta-p=P+H((t_j)_j)+O(N^{-1}).                \tag{5}
+\]
+Here $H$ is a fixed vector polynomial with zero constant term. Its coefficients are in the curve-period field. In fact derivatives at the intersection are obtained by arithmetic and inversion of the fixed nonsingular Jacobian, using algebraic circle coordinates and powers of $2\pi$. Each component of $H$ is a fixed form on $W$ of size $O(N^{-\eta/2})$. Thus it has zero coefficient on the form 1 in Lemma 4. This conclusion survives any exact rational dependencies among the step coordinates.
+\newpage
+\sect{11. Excluding the remaining coordinates}
+Use the minimal-subspace subsequence of Section 9 for $W$ together with the entries of $(N,p_1,p_2)$. Let $s$ be the rank these last three entries add modulo the span of the ordinary $W$ coordinates. Choose $s$ new integer coordinates from those entries if necessary.
+
+If $s=3$, append the form $N$ and the two error forms (5), moving the terms on the right to the left and writing the constants using the coordinate 1. Their product is $O(N^{-1})$. Together with Lemma 4 this violates [CP]. If $s=1$ or 2, the two error forms have projected rank $s$. Indeed the allowed variations in the three new entries with $W$ fixed form a rational subspace of dimension $s$. The common kernel of the two error rows on the three entries is the line through $(1,\theta_1,\theta_2)$, which intersects no proper rational subspace nontrivially. Append $s$ independent projected errors. The same contradiction follows.
+
+If $s=0$, all three entries are rational combinations of the coordinate basis for $W$. Their coefficients on the form 1, expressed in the basis of Lemma 4, belong to $\Q(\theta_1,\theta_2)$ by matrix inversion. They need not be assumed rational. By the vanishing constant contribution of the errors in (5) and of $H$, this forces both coordinates of $P$ to belong to $\Q(\theta_1,\theta_2)$.
+
+\para{The additional arithmetic input [LI]} Assume that any rationally linearly independent logarithms of nonzero algebraic numbers are algebraically independent over $\overline{\Q}$, allowing the logarithm $2\pi i$ of 1. We need this only for the two circle points, the two algebraic circle coordinates of an intersection, and $2\pi i$. See Section 22. It implies that a normalized argument of an algebraic point in $\Q(\theta_1,\theta_2)$ lies in the rational affine span of the two angles. Otherwise its logarithm together with $2\pi i$ and the two given logarithms would be rationally independent, contradicting the polynomial relation obtained by clearing denominators.
+
+Consequently $P$ has both coordinates in $\Q+\Q\theta_1+\Q\theta_2$. The same holds for $Q$. Section 4 excludes scalar rational slopes. We still have to exclude a general rational matrix of slopes, for which the valuations can cancel in pairs.
+\newpage
+\sect{12. The two Gaussian points exclude matrix slopes}
+We can order the endpoints so $P-Q=h\theta$ in the torus, $h>0$. Write the circle coordinates of $P$ as
+\[
+             X=\zeta w_1^a w_2^b,\qquad Y=\xi w_1^c w_2^d
+\]
+with rational exponents and roots of unity. Use $X+X^{-1}+Y+Y^{-1}=2$ and the corresponding equation at $Q$. At a place above $2+i$, normalized by $v(5)=1$, the two equations force $|a|=|c|=|a-h|$, since a unique term of strictly least negative valuation is impossible. At a place over $3+2i$ they force $|d|=|b|=|d-h|$. Thus
+\[
+          a=d=h/2,\qquad b,c\in\{h/2,-h/2\}.
+\]
+Replace $Y$ by its inverse if needed so that $c=h/2$ in the equation at $P$, changing its $w_2$ exponent to $d'=\pm h/2$. Now
+\[
+        2=(X+Y)(1+(XY)^{-1}),\qquad v(1+X/Y)=h/2 .
+\]
+Indeed $v(X)=v(Y)=h/2$. If $b=d'$, $X/Y$ is torsion. For a root of unity $\omega$, a finite positive $v(1-\omega)$ is at most $1/4$, by the cyclotomic polynomial at 1 for order $5^j$ and reduction of roots of order prime to 5. Thus $b=-d'$ and $X/Y=\omega w_2^{\pm h}$.
+
+The residue of $w_2$ has order four since $w_2^2+1=(10/13)w_2$. Also $v(w_2^4-1)=1$. On positive valuation of $1+\omega w_2^{\pm h}$, the prime-to-five part of $-\omega$ is uniquely determined by the residue, of order dividing four. With this part alone the valuation is $1+v_5(h)$, by raising to the fourth power and using the binomial theorem. A nontrivial five-power part lowers it to at most $1/4$. Thus $h/2=1+v_5(h)$, possible only at $h=2$ since $5^j>2+2j$ for $j\ge1$. Then $\omega=1$ and $|X+Y|=|1+w_2^{\pm2}|=10/13$. The factorization of 2 is impossible since the second factor has modulus at most 2. This finishes Theorem 1.
+\newpage
+\sect{13. Almost every pair of angles}
+Now vary $\theta$ with Haar measure on $\T^2$. No arithmetic hypothesis is used in Sections 13--15. We prove the metric comparison in Section 2. Remove the null sets of rational dependence and of tangency for any fixed $h\ne0$, since $\orb h$ must belong to $\{0\}\cup 2C$ for tangency. Use countably many compact coordinate patches in the transverse locus for each $h$. On each, the endpoint pair $P,Q$ is smooth in $\theta$, and we may use the arclength coordinates of $P,Q$ as parameters, since $h\theta=P-Q$ locally and the directions are transverse. Work with patches small enough that transversality and curvature have fixed margins and all derivatives used below are bounded.
+
+\para{The guarded negative result} If $\delta>2/3$, fix $2/3<\gamma<\min(1,\delta)$. The proof of Section 7 with $\beta=1$ places $N\theta-P(\theta)$ modulo one in a rectangle of normal width $O(N^{-\gamma})$ and tangent width $O(N^{-\gamma/2})$. The corresponding set of angles has area $O(N^{-3\gamma/2})$. Indeed partition the parameter domain in $\theta$ coordinates into squares of side $1/N$. On each freeze the centre and axes at one point at cost $O(1/N)$, absorbed in the widths. The map $\theta\mapsto N\theta$ carries a full square onto the torus with constant area scaling. Sum over the squares. Borel--Cantelli proves failure for every fixed $J,h$. Countably many $\gamma$ and constants suffice.
+
+\para{The positive result} For $\delta<2/3$, we need the dual estimate (3) of [C] at the two moving frames. Fix exponents $u>v>0$ with $u+v<1$, using $u=\rho\delta$, $v=\rho\delta/2$, for some $\rho>1$. Let $\tau(P)$ be the unit tangent. The required exclusion for dyadic $T$ concerns nonzero $k\in\Z^2$ with
+\[
+ |k|\ll T^u,\qquad |k\cdot\tau(P)|\ll T^v,\qquad
+                         \dist{k\cdot\theta}\ll T^{-1}.           \tag{6}
+\]
+Enlarging constants covers the intermediate scales.
+\newpage
+\sect{14. The moving frame and the metric lift}
+For $|k|\le C T^v$ ignore the tangent restriction. Each last condition in (6) has area $O(1/T)$ by Haar measure. For larger $k$, take $C$ large compared with the tangent bound and the transversality margin. Positive curvature restricts $P$ to arcs of total length $O(T^v/|k|)$, since the normal direction varies at speed bounded below with arclength. For each such $P$, $k$ is close in direction to a normal at $P$ up to sign. Thus $|k\cdot\tau(Q)|\gg |k|$ by transversality on the patch. Varying $Q$ along its arc, $k\cdot\theta$ has derivative of fixed sign and size comparable with $|k|$, with constants depending on $h$ and the patch. The set passing the last condition has arclength $O(1/T)$, by summing $O(1+|k|)$ intervals of length $O(1/(T|k|))$. The parameter Jacobian is bounded. Summing the resulting area bound over lattice points gives
+\[
+             O(T^{2v-1}+T^{u+v-1}).
+\]
+This is summable over dyadic $T$. The proof for $Q$ interchanges the endpoints. The final comparison between different frames in [C, Section 14] needs only $|k|\ll T^w$ with $2w<1$ and the same last condition, handled by Haar measure directly.
+
+Thus the lattice proof of [C, Sections 13--15] works at every fixed transverse pair for almost every rotation. In that proof the algebraicity of the points and frames serves to prove these dual exclusions. The remaining construction uses only the exclusions, inner boxes, the prescribed sum of lifted phases and Euclidean transference. The choices of scales and number of pairs are uniform in $h$, although the threshold can depend on the pair. Take countably many rational widths below exponent $2/3$. For any smaller real exponent the same witnesses work by inclusion, and necessity still follows by Section 5. This proves the claimed positive metric result.
+
+In particular, for almost every angle the progression method has an exact dividing exponent for the guarded version, up to the unresolved endpoint. The next estimate needs no guard.
+\newpage
+\sect{15. Counting progressions without a time restriction}
+For almost every $\theta$, if $\delta>4/5$ there are only finitely many nonconstant six-term progressions in $S_\delta$. It suffices to prove this for countably many $\delta$ in $(4/5,1)$. Fix dyadic $T\le B<2T$ and put $\epsilon=T^{-\delta}$. Orient a progression increasingly. Let $n$ be the middle time of the last five entries, $q=2b>0$. Then $n\asymp T$, $q\ll T$. With $x=n\theta$ and $y$ the small lift of $q\theta$, Section 5 requires
+\[
+  |F(x)|\ll\epsilon,\quad |y|\ll\sqrt\epsilon,\quad
+                               |\nabla F(x)\cdot y|\ll\epsilon .
+\]
+Write $g=\gcd(n,q)$. Conditional on $x$, the variable $q\theta$ is uniform on a translated square grid of mesh $g/n$. The $x$ condition has area $O(\epsilon)$. Cover each admissible grid point by its mesh square. The two conditions on $y$ bound it by a rectangle of side lengths $O(\sqrt\epsilon), O(\epsilon)$ in rotated axes. Thus the probability for a fixed pair is at most
+\[
+                O\big(\epsilon(\sqrt\epsilon+g/T)(\epsilon+g/T)\big).
+\]
+There are $O((T/g)^2)$ pairs for each $g$. Sum this bound up to $G=T\epsilon^{1/4}$.
+
+For $g>G$ use instead the uniform point $z=g\theta$. Write $n'=n/g$, $q'=q/g$. The $y$ condition puts $z$ in $q'^2$ disks of radius $O(\sqrt\epsilon/q')$. Each maps by $n'$ to a disk of radius $O(n'\sqrt\epsilon/q')=o(1)$. The area in that disk with $|F|\ll\epsilon$ is $O(\epsilon n'\sqrt\epsilon/q')$ by smoothness and compactness. Pulling back and summing gives $O(\epsilon^{3/2}q'/n')=O(\epsilon^{3/2})$ per pair. Together the expected count is
+\[
+   O(T^2\epsilon^{5/2}+T\epsilon^{3/2}\log T+T\epsilon^{5/4}).
+\]
+This is dyadically summable. Eventually only zero corrections are possible, reducing (1) to the guarded case. This proves the assertion about the two tests.
+\newpage
+\sect{15A. There are still infinitely many hits}
+Here is a separate check on the metric conclusion. For almost every pair of angles, at $\delta=1$,
+\[
+  \#(S_1\cap[1,X])\sim c\log X,\qquad
+              c=\sqrt2\int_C\frac{d\sigma}{|\nabla F|}>0,          \tag{7a}
+\]
+where $d\sigma$ is Euclidean arclength in turns. In particular there are infinitely many hits despite the eventual absence of nonconstant six-term progressions. In fact every open subset of the torus meeting $C$ contains infinitely many hit phases. We give the weighted proof.
+
+Take any smooth nonnegative function $\psi$ on the torus. Write $a_n(x)=\psi(x)\mathbf1_{\{|F(x)|<1/(\sqrt2 n)\}}$ and $Z_n(\theta)=a_n(n\theta)$. For all sufficiently large $n$, the band lies in a fixed tubular neighbourhood with nonvanishing gradient. Its level curves are smooth strictly convex ovals of uniformly positive curvature by Section 4 and compactness. By coarea and smooth dependence on the level,
+\[
+         \mathbb E Z_n=\frac{\sqrt2}{n}
+                    \int_C\frac{\psi\,d\sigma}{|\nabla F|}+O_\psi(n^{-2}).
+\]
+For $k\in\Z^2\setminus\{0\}$ we have
+\[
+  |\widehat a_n(k)|\ll_\psi |k|^{-1/2}
+                                 \min(n^{-1},|k|^{-1}).
+\]
+Indeed an oscillatory integral over any of these level curves against a uniformly smooth amplitude is $O_\psi(|k|^{-1/2})$. The portion where the unit tangent has projection $\le |k|^{-1/2}$ in absolute value on the frequency direction has length $O(|k|^{-1/2})$ by curvature. On the other arcs integrate by parts, splitting where the projection changes monotonicity. The total variation of the reciprocal projection on each piece is $O(|k|^{1/2})$. Coarea gives the first estimate. For the second, integrate by parts over the band in the frequency direction. The two boundary terms gain the stated arclength estimate and the remaining integral with differentiated amplitude gains another factor $O(|k|^{-1})$ by one more integration by parts.
+\newpage
+\sect{15B. Summing the correlations}
+Take $m\le n$ sufficiently large and $g=\gcd(m,n)$. Common nonzero frequencies of $Z_m,Z_n$ come from multiples of $n/g,m/g$ in their respective unscaled functions. Parseval and the preceding estimates give
+\[
+ |\operatorname{Cov}(Z_m,Z_n)|\ll_\psi
+ \frac{g}{(mn)^{3/2}}\sum_{k\in\Z^2\setminus\{0\}}
+ \frac1{|k|}\min\left(1,\frac{A}{|k|}\right)
+              \min\left(1,\frac{B}{|k|}\right),
+\]
+where $A=mg/n$, $B=ng/m$. The sum is $O(A(1+\log(B/A)))$. Indeed each unit annulus of radius $j\ge1$ has $O(j)$ lattice points. Sum the decreasing majorant, or integrate it from zero to infinity splitting at $A,B$. This works also for $A<1$. Consequently
+\[
+ |\operatorname{Cov}(Z_m,Z_n)|
+                  \ll_\psi\frac{g^2}{m^{1/2}n^{5/2}}(1+\log(n/m)).
+\]
+Put $m=gu,n=gv$. Summation over $g$ costs $O(\log X)$ and
+\[
+ \sum_{v\ge1} v^{-5/2}
+        \sum_{1\le u\le v}u^{-1/2}(1+\log(v/u))<\infty
+\]
+since the inner sum is $O(\sqrt v)$ by integration. This includes the diagonal. Thus the variance of the partial sum, ignoring a fixed initial segment, is $O_\psi(\log X)$.
+
+Take $X_j=\lfloor\exp(j^2)\rfloor$. Chebyshev's inequality gives summable probabilities of deviations exceeding $\epsilon\log X_j$ for each $\epsilon>0$. Apply Borel--Cantelli for a countable sequence of $\epsilon$ tending to zero. Monotonicity and $\log X_{j+1}/\log X_j\to1$ interpolate the limits. This proves (6a) with $\psi=1$, and the analogous weighted limit for any fixed smooth nonnegative $\psi$. A countable family of smooth bumps on balls from a countable base gives all the asserted open sets.
+
+The proof averages over the rotations. It gives no lower bound for the number of hits of the two algebraic circle points at this width.
+\newpage
+\sect{16. A separate test for hidden indices}
+Return to an arbitrary $U\subseteq\N$. Write
+\[
+ S_k(t)=\Big\{\sum_{i=1}^j\pm u_i:0\le j\le k,\ u_i\in U,\ u_i\ge t\Big\},
+ \qquad D_k=\bigcap_{t\ge0}S_k(t).
+\]
+Here $S_k(t)$ denotes signed sums and $S_\delta$ without an argument denotes hits as in Section 1. We ask how many distinct small answers a formula can obtain from large observations. A rectangle means a product of an arbitrary subset of one domain with an arbitrary subset of the other. The sides need not be definable or computable.
+
+Use either of two classes of scales $f:\N\to\N$. The first consists of $c(1+X)^c$ with positive integer $c$. The second consists of all nondecreasing total computable functions $\ge X+1$. In each class compositions and finite maxima are bounded above by members of the class. We may always increase $f$.
+
+\para{Theorem 5} For either choice of scales the following are equivalent.
+\begin{enumerate}
+\item For every $k$ there are $f,K$ with
+\[
+               \#(S_k(f(X))\cap[-X,X])\le K
+                       \quad\text{for all sufficiently large }X.       \tag{7}
+\]
+\item For every first-order formula $\phi(\bar x,\bar y)$ in $\mathcal M(U)$ there are $f,K$ such that at every large $X$ its restriction to
+\[
+       [0,X]^{|\bar x|}\ \times\
+                (U\cap[f(X),\infty))^{|\bar y|}
+\]
+is a union of at most $K$ rectangles.
+\end{enumerate}
+The scale and constant can depend on the formula. The bound is uniform in the size of the cut $X$. Repeated observations, congruences, parameters fixed in advance and arbitrary first-order quantifiers are allowed.
+
+In particular if each large tuple $\bar y$ names at most one small answer $\bar x$, at most $K$ different such answers can occur across the entire cut. This assertion is about definable partial functions. It does not require the recurrence to be injective.
+\newpage
+\sect{17. Proof of the rectangle criterion}
+First replace each range atom by equality with a variable quantified over $U$. Eliminate ordinary quantifiers from inside out, using negation for universals. In a least-witness test for an ordinary existential variable $z$, let $P>0$ be a common period of all congruences in its scope. If the least witness is at least $P$, truth changes on replacing it by $z-P$. Some linear comparison must change on some assignment to the inner observation variables, since otherwise the entire child truth is unchanged. For a comparison with coefficient $a\ne0$ of $z$, the discrepancy at $z$ is then one of finitely many integers bounded by $|a|P+1$. Thus a finite disjunction gives candidates for $z$ as rational affine functions of the remaining variables and fresh observation witnesses. Include $0,\ldots,P-1$, check integrality and nonnegativity, and substitute each candidate in the entire child using fresh names. Clear fixed denominators. Only observation binders remain.
+
+For a linear comparison, low terms have total magnitude at most $c(1+X)$ with fixed $c$. The high subtotal belongs to $S_k(f(X))$ at fixed cost. Apply (7) at $c(1+X)$, enlarging the scale accordingly. Outside that interval only the sign matters. Inside there are boundedly many exact subtotals. Group high tuples by these cases. Within each group truth depends only on the low tuple. Congruences use finitely many residue classes. Boolean operations preserve a uniform finite rectangle bound, since $K$ rectangles partition each side into at most $2^K$ patterns of membership.
+
+For $\exists z\in U$ use the child's assertion twice. For $z$ on the low side let its scale be $f_1$, and on the high side let the scale be $f_2$. Put $Y=f_2(X)$. Split $z$ at $Y$. Below $Y$ take the low cut $Y$ and the high threshold at least $f_1(Y)$. At or above $Y$ take low cut $X$ and high threshold $Y$. Projecting one coordinate of one side preserves rectangles. Restrict both results to the common domain and take their union. This completes the induction.
+
+Conversely, test equality of a nonnegative low variable to each signed high sum of at most $k$ terms. A nonempty rectangle of this graph has a singleton low side. Take common bounds for all sign lists and use symmetry. This gives (7).
+\newpage
+\sect{18. When elapsed time cannot be recovered}
+Say $U$ satisfies the power bound if, for each fixed $k$, for all sufficiently large $t$, every $z\in S_k(t)$ satisfies $|z|\le B$ or $|z|\ge t^\epsilon$ with fixed $B,\epsilon>0$. This implies (7) for polynomial scales. By [G, Sections 2--6], it holds for every monic integer recurrence with no repeated root of unity among its active roots, even with repeated nontorsion roots. More generally the sufficient and necessary condition in [G] is bounded polynomial outputs of minimal exponential cancellations at each fixed cost.
+
+\para{Corollary 6} Suppose $U$ satisfies (7) for polynomial scales. On a set $I$ of times let observations $u_n\in U$ have $u_n\ge e^{c n}$ eventually, for fixed $c>0$. If a definable partial function sends $u_n$ to $n$ on $I$, there are constants $A,K$ with
+\[
+                        \#(I\cap[A\log X,X])\le K
+\]
+for all large $X$. Indeed all these observations exceed the polynomial threshold for the function by taking $A$ large. If $n_i$ enumerate an infinite $I$ in increasing order, then $n_{i+K}>\exp(n_i/A)$ eventually, increasing $K$ to at least one. The same bound on counts holds if the defined graph has uniformly bounded numbers of possible times per observation, with the corresponding constant factor. In particular any positive-density set of times is excluded.
+
+\para{The single curved row} For $U_0=\{A_n:n\ge0\}\cap\N$ of Section 3, $A_n\ge4^n$ at hits. The power bound applies. If $0<\delta<2/3$, [CP] gives arbitrarily many hits between $X/2$ and $X$. Indeed take the frame at $(1/4,0)$ and the lattice $(n,n\theta-p)$ scaled by $X^{-1},X^\delta,X^{\delta/2}$. Its dual shortest length tends to infinity by [C, (3)] and the argument of [C, Section 14] for one slot. Thus the covering radius tends to zero. Target any fixed finite list of distinct times in $(1/2,1)$ after scaling, with that same angular centre. The boxes of Section 6 give the hits. Consequently this single range cannot read the indices, whereas adding its partners gives full arithmetic.
+\newpage
+\sect{19. Even very sparse times under a character constraint}
+For this section assume the projective curve-period Subspace Theorem in the form used in [P, Sections 2--4]. Consider a finite pool of recurrence rows with no repeated active root of unity. Allow finitely many observations as separate constants. Let $I$ be a set of times satisfying, for some $\epsilon>0$ and all sufficiently large $n\in I$,
+\[
+                     \dist{n\alpha-\beta}\ll n^{-\epsilon},       \tag{8}
+\]
+where $\alpha$ is a transcendental real number in the curve-period field and $\beta$ is in that field and real. A finite list of such alternatives is allowed. For example take normalized arguments of algebraic circle points, the first of infinite order. Transcendence of its normalized argument follows from Gelfond--Schneider applied to a power of $-1$.
+
+\para{Corollary 7} No definable partial function on tuples of observations can have infinitely many values in $I$. This includes the case where (8) holds for a single integer character of a higher-dimensional orbit, even on an arbitrarily sparse subset of its hits.
+
+\para{Proof} In the graph formula leave the output $n$ and its observation inputs free. Eliminate ordinary binders as in Section 17. Replacing a successful $n$ by $n+P$ for a common positive period of all moduli changes truth. A linear comparison crosses its threshold for some assignment of the inner observation variables. Including the input observations in the signed list, we obtain
+\[
+                            a n+c\in S_k(0),\qquad a\ne0
+\]
+for fixed $k$ and one of finitely many integer pairs $a,c$. The same argument works for fibres bounded by a fixed $l$ by trying the first $l$ positive multiples of $P$.
+
+On an infinite subsequence fix these data, the signs, the rows and torsion residues of the representing observations. After collecting constant terms and dividing by $a$, we have $n=S_0+c'$ with $c'$ fixed rational and $S_0$ a bounded-length rational sum of exponential terms with polynomial coefficients. There are no nonconstant polynomial terms at the base 1. By [P, (1)] the largest surviving time $L$ after deleting zero parts satisfies $L\asymp\log n$. Then (8) contradicts [P, Lemma 1] with target $-\beta$.
+\newpage
+\sect{20. An exact criterion for computability of fixed queries}
+\para{Theorem 8} Suppose $U$ is computable and every $D_k$ is finite. Under these assumptions the two conditions of Theorem 5 for computable scales are equivalent to
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item Every fixed first-order query in $\mathcal M(U)$ has an ordinary decision program on its free inputs.
+\end{enumerate}
+In particular the statement concerns separate programs. No computable way of choosing them from formulas is assumed.
+
+\para{From queries to (7)} Each $E_k(t,z)$ saying $z\in S_k(t)$ is a fixed query for nonnegative $z$. With the finite $D_k$ fixed as constants, search for $t$ excluding every nonpersistent $z$ with $0\le z\le X$. This terminates by monotonicity. Increasing the bound to be at least $X+1$ gives the required computable scale.
+
+\para{From (7) to queries} Fix $k$ with a computable scale $f$. Let
+\[
+    r=\limsup_{X\to\infty}
+       \#\big((S_k(f(X))\cap[0,X])\setminus D_k\big).
+\]
+This is a finite integer. Fix it and a threshold beyond which the counts are $\le r$ as constants. Given $s$, search in parallel over larger $X$ beyond that threshold for $r$ distinct nonpersistent outputs in $(s,X]$ with witnesses above $f(X)$. This is an enumerable search since $D_k$ is a fixed finite set. Every nonpersistent output through $s$ eventually disappears, so the search succeeds, including when $r=0$. At the successful $X$ no such output through $s$ remains. Thus a computable bound $b_k(s)$ excludes all nonpersistent outputs through $s$ on that tail.
+
+Now decide $E_k(t,z)$ recursively. Use symmetry and accept every persistent target. Otherwise some term must be below $b_k(|z|)$. Enumerate it in the finite permitted interval with both signs and recurse with the same $t$ at cost $k-1$. The empty sum handles zero. Thus each $E_k$ is separately computable. Apply the local projection argument of [W, Theorem B, Sections 3--5] to obtain condition 3. Section 21 recalls why this last implication respects alternation.
+\newpage
+\sect{21. Why projection yields separate programs}
+Here are details of the implication from [W]. Treat the maximum $m$ of the input tuple and zero as a permanent bottom position carrying that tuple. Split each observation variable into a choice through $m$, carried at $m$, or a position above $m$. Use ordinary order and computable relations that vanish unless their positions have maximum at most $g$ of their minimum, for some computable nondecreasing $g(s)>s$. Allow bottom data only in relations including $m$. Such relations will be called local.
+
+A signed test becomes a Boolean combination of local tests and order. Sort the positions and break at adjacent $s<t$ with $t>g(s)$. For a fixed cost choose $B$ bounding all persistent sums through that cost, and take $g(s)$ large enough to exclude all tail outputs between $B$ and $C(1+s)+kB$ in magnitude, using Section 20. Here $C$ bounds the lower contributions and $k$ bounds the number of summands. Within a group a fixed iterate of $g$ gives locality. Above a break carry small subtotals exactly. The first larger subtotal controls the sign despite every lower contribution and accumulated carry. At the bottom compute directly. Congruences split into residues.
+
+For one high projection take a conjunction, split by weak order and substitute equalities. Use a common local bound $g$. If the projected position is within this bound of another position $y$ in either order, split all remaining positions by proximity to $y$ using $g^{\circ2}$. More distant mixed relations with the projected variable vanish and the order relative to them is fixed. Search through $g(y)$ on the close part. The guarded result is local with bound $g^{\circ4}$. Otherwise all mixed relations with that variable vanish. Its remaining unary condition defines a computable set independent of the bottom data. For an infinite set find its first member $s(l)$ above $g(l)$ for the immediate left position $l$. If there is a right neighbour $r$, test $g(s(l))<r$, using order and the complement of a local test. A finite set can be listed nonuniformly. The bottom ensures a left neighbour.
+
+For a low projection split by proximity to $m$. Distant mixed relations with the low data vanish. Search through $m$ on the local part. Boolean operations preserve the description. This treats arbitrary alternation, with the finite or infinite choices made only finitely often for a fixed formula.
+\newpage
+\sect{22. Dependencies and review priorities}
+\para{Arithmetic inputs} At the examined revision of \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md}{OpenAI family 382}, the source entry points used here are
+\begin{itemize}\raggedright
+\item[{[CP]}] \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{\texttt{ApproximationAndSubspace.lean}}, declaration \texttt{integer\_subspace} with the finite places empty. Section 19 uses the projective version with finite places via [P].
+\item[{[LI]}] \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean}{\texttt{NumericalPeriods.lean}}, declaration \texttt{algebraicIndependent\_logarithms}. It is needed only for the strengthened $N^\eta$ exclusion at $\delta=1$. The files under \texttt{ComparatorChallenges} give target statements. We have checked the declarations in the solution sources, without a kernel replay or a transitive axiom audit.
+\end{itemize}
+These dependencies are stated as hypotheses for the new arguments. Classical inputs include Minkowski's first and second theorems, real quantifier elimination, the inverse function theorem, Borel--Cantelli and the Euclidean transference inequality of Banaszczyk.
+
+\para{Earlier project drafts} The bundle includes [C] \emph{Multiplication from curved return sets in integer recurrence ranges}, [P] \emph{Rare returns across different scales in integer recurrence ranges}, [G] \emph{What can cross a gap in a recurrence range?}, and [W] \emph{Witness bounds, cancellation and arithmetic in recurrence ranges}. The earlier \repo{two-power-degree/Recovery.md}{[R] state recovery note} gives a broader result on recovering consecutive values in the presence of open positive phases. Its finite colouring argument predates [C]. No priority for a new state recovery result is claimed.
+
+\para{Independent review} The main places to check are the rational-subspace volume bound, the constant coordinate in Lemma 4, the logarithm and valuation steps in Sections 11--12, and the change of conditioning in Section 15. The rectangle argument uses none of [CP], [LI] or the geometry of the curve. Its computability application requires finite $D_k$ in the converse from fixed-query programs.
+\newpage
+\sect{23. Diagnostics and what remains open}
+For the two displayed Gaussian points the script tests $S_\delta$ at all times from 1 through $10^6$, keeping the common multiplier $1/\sqrt2$. It enumerates all nonconstant six-term progressions in increasing order and counts the distinct positive gaps through 200 witnessed by two hits at or above the indicated cutoff. These last columns use no corrections.
+\[
+\begin{array}{crrrr}
+\toprule
+ \delta&\text{Hits}&\text{Progressions}&\text{Gaps from 100}&
+                            \text{Gaps from }10^4\\
+\midrule
+ 1/2 &616&21&100&58\\
+ 2/3 &107&0&8&2\\
+ 3/4 &36&0&3&0\\
+ 4/5 &23&0&1&0\\
+ 1 &6&0&0&0\\
+\bottomrule
+\end{array}
+\]
+The six times in the last row are $1,386,2773,6450,24434,819502$. Of the 200 tested $h$, exactly 146 have $\orb h\in D$, checked separately by half-angle identities. Each rotation update uses integer rounding at scale $10^{39}$. Because each unrounded update is an isometry, the combined error in the two scaled real parts is at most $4n$. Both ends of the resulting enclosure give the same answer in every comparison. The first 2000 enclosures are also checked by exact Gaussian powers.
+
+\para{The numerical index} For $u_n=2^n$ the reading $2u_n-u_{n+1}+1$ is constant. For $u_n=2^n+n$ it equals $n$. On consecutive pairs above $X^2$ through index $X+1$, the numbers of distinct outputs in $[0,X]$ for $X=16,32,64,128$ in the second example are $9,23,53,115$. The same unbounded growth follows for every fixed polynomial threshold. This illustrates the rectangle test.
+
+\para{Limits} The finite checks cannot decide any infinite threshold. At $\delta=1$ the first open question for the actual rotations is whether infinitely many nonconstant six-term progressions occur at all. A negative answer would rule out (1) for every nonzero $h$. Neither answer by itself determines whether multiplication is definable. The exact degree at this width and the full classification remain open.
+\end{document}

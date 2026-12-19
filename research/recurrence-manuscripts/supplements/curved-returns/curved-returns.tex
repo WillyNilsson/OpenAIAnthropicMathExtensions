@@ -1,0 +1,473 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12496D}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Multiplication from curved return sets}}
+\title[Multiplication from curved return sets]{Multiplication from curved return sets\\ in integer recurrence ranges}
+\date{}
+\thanks{Research draft for Willy Nilsson's recurrence classification project. Codex developed the arguments and finite checks for this draft. Written mathematics for review. No formal verification or claim of priority.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\repo}[2]{\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/c342886bfd0683095bbe7520905195574f160194/research/#1}{#2}}
+\newcommand{\proj}[1]{\repo{two-power-degree/#1.md}{\textsf{#1}}}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cof}{\mathsf{Coinf}}
+\newcommand{\Pow}{\mathsf{Pow}}
+\newcommand{\FP}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\HT}{\mathrm h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CP}{\mathcal P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\om}{\omega}
+\newcommand{\gap}{\operatorname{dist}}
+\newcommand{\code}{\mathsf{Prog}}
+\newcommand{\link}{\mathsf{Link}}
+\newcommand{\near}{\mathsf{Near}}
+\newcommand{\End}{\operatorname{end}}
+\newcommand{\st}{\operatorname{step}}
+\newcommand{\orb}[1]{\langle #1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\Trc}{\mathsf{Trace}}
+\newcommand{\Cross}{\mathsf{Cross}}
+\newcommand{\agree}{\mathsf{Agree}}
+\newcommand{\rec}{\mathsf{Record}}
+\begin{abstract}
+We give a first-order definition of multiplication from the visits of a dense cyclic orbit to a semialgebraic region with at least two essential directions. This part uses classical results and also applies to certain perturbed signs. Overlapping recurrence equations recover the indices of blocks in a class of unpaired ranges. For shrinking visits to a lower-dimensional set, we give a way of reading exact sums of limiting phases. With a curve-period approximation input this proves the degree of true arithmetic for the curved example of the preceding work and supplies examples in every dimension at least two.
+\end{abstract}
+\maketitle
+\sect{1. The curved example}
+Let $w_1=(3+4i)/5$, $w_2=(5+12i)/13$ and put
+\[
+  f_n=\operatorname{Re}w_1^n+\operatorname{Re}w_2^n-1,\qquad
+  A_n=(4\cdot65^2)^n(1-2nf_n^2).
+\]
+Use the single predicate $U=\{A_n,A_n+n:n\ge0\}\cap\N$ on the ordered additive naturals. There are no separate labels for the two rows.
+
+\para{Theorem 1} Assuming the integer form of the curve-period Subspace Theorem [CP] specified in Section 12, ordinary multiplication is definable in $(\N;0,1,+,<,U)$. Thus its truth degree is exactly $0^{(\omega)}$, the degree of true arithmetic.
+
+The earlier argument [P, Section 30] gave signed representations on arbitrarily late tails. Our new step is to define the entire region of differences of two points on the limiting curve. Translated membership tests on this region encode arbitrary finite sets. Sections 19--26 also give a classical argument for a class of single unpaired rows, including a strictly positive order-seven recurrence.
+
+\para{Status} This is a research draft for review. The dependency on the recent arithmetic theorem is explicit. No independent replay or Lean verification of the new arguments is claimed. The exact degree classification for all integer recurrences remains open.
+\newpage
+\sect{2. A theorem about regions with interior}
+Use $\T^d=(\mathbb R/\Z)^d$ in additive coordinates. Semialgebraicity refers to the real and imaginary parts of the circle coordinates $e^{2\pi i x_j}$. Write $\orb n=n\theta$ in this torus. Throughout, $1,\theta_1,\ldots,\theta_d$ are rationally independent, so each positive orbit tail is dense. Put
+\[
+  \Trc(B)=\{n\in\N:\orb n\in B\},\qquad
+                   H(B)=\{y:B+y=B\}.
+\]
+A set is regular closed if it is the closure of its interior.
+
+\para{Theorem 2} Let $B$ be a semialgebraic regular closed region. If $\dim(\T^d/H(B))\ge2$, then $(\N;0,1,+,<,\Trc(B))$ defines multiplication. The same holds after any finite change. This theorem uses no [CP] and does not require the angles to come from algebraic numbers.
+
+\para{How the definition works} A sequence of yes-or-no tests gives each point a sequence of bits. Knowing a long initial segment places the point in a small set. We use this twice.
+\begin{enumerate}
+\item A natural number serving as a parameter selects a finite sequence of times when a longer match is found. The gaps can be made as large as desired, one at a time.
+\item A second parameter chooses a point. At each selected time we have a small open region containing it. We assign a symbol to a still smaller region by testing where a translated boundary passes through it. Two different directions of the boundary allow any symbol from a prescribed finite alphabet to be assigned.
+\end{enumerate}
+The decoding formula has fixed arity. Only the values of its numerical parameters change. This proves that every finite subset of $\N$ can be coded. Sections 3--9 give the details, including how to test a boundary crossing without quantification over real points.
+
+\para{Further applications} Section 10 treats signs with errors near their zero set. Sections 11--15 transfer shrinking visits to exact region tests. Sections 16--18 work out the recurrence examples, their arithmetic assumptions and limitations.
+\newpage
+\sect{3. Reducing to separated boundary tests}
+The character group of the quotient by the closed subgroup $H(B)$ is the lattice of integral characters killing $H(B)$. A basis realizes the quotient as a torus by monomials in the original coordinates. The image of $B$ is semialgebraic by real quantifier elimination and is regular closed since the quotient is open. The predicate is unchanged and the projected orbit is dense. Thus we assume $d\ge2$ and $H(B)=0$.
+
+\para{The boundary} Write $Y=\bd B$. The smooth hypersurface patches of $Y$ have an open side inside $B$ and another outside. They are dense in $Y$ by semialgebraic stratification and regular closedness. Indeed a neighbourhood meeting both open sides cannot be separated by a finite union of strata of codimension at least two. There are two smooth points with nonparallel normals. Otherwise a common nonzero vector tangent to all these patches would preserve $B$ by translation along its line. For detail, the distributional derivative of the indicator of $B$ in that direction is zero by integration by parts on the strata. One can instead slice by lines in that direction. Almost every such line misses the lower-dimensional strata and the smooth patches, by projection onto the perpendicular space and Sard's theorem. The indicator is then constant on those lines. Invariance up to null sets gives equality of the regular closed sets. This contradicts $H(B)=0$.
+
+\para{Avoiding exceptional translates} The complex Zariski closure of $Y$ in the algebraic torus is proper. This follows also by taking a real semialgebraic description, as boundary points must satisfy one of finitely many nontrivial polynomial equalities on the torus. An orbit of a dense rotation meets any proper algebraic hypersurface only finitely often. Indeed restriction of a nonzero Laurent polynomial to the orbit gives a power sum with no torsion quotient of distinct bases. By Skolem--Mahler--Lech, infinitely many zeros would include an infinite progression, impossible by density on every progression.
+
+Only finitely many nonzero integers $n$ can make $Y$ and $Y+\orb n$ share an open hypersurface patch. Such sharing identifies two irreducible hypersurface components of the Zariski closure by translation. The same ordered pair cannot occur twice, since invariance under a nonzero orbit step forces a nonempty closed algebraic component to be the whole torus.
+\newpage
+\sect{4. Finite tests that locate points}
+Taking a sufficiently large fixed stride avoids all nonzero exceptional translates of Section 3. This changes $\theta$ to a fixed multiple, which preserves density, and the new trace is definable by substitution. Keep the notation $\theta$. Thus $Y$ and $Y+\orb n$ share no open patch for any nonzero integer $n$. Choose $J\ge1$ so all $\orb n$ for $n\ge J$ avoid $Y$. Let $P$ denote the trace.
+
+\para{Addresses} For $u\ge0$ and depth $k\ge0$ use the tests
+\[
+             P(u+J+i),\quad 0\le i<k .
+\]
+Write $\agree_k(u,v)$ when all these bits agree. Such comparisons have a single formula with bounded quantification over $i$. The corresponding open cell $B_k(u)$ consists of points with the same tests at the shifts $\orb{J+i}$, using strict membership in $\intr B$ or its open exterior. It contains $\orb u$. We require neither connectedness nor an effective computation of its components.
+
+The diameters of the nonempty cells tend uniformly to zero. For distinct points $x,y$ some shift places them on opposite open sides of $Y$, by regular closedness and $H(B)=0$. This separation survives small perturbations and some positive orbit shift achieves it. Compactness of the set of pairs at distance at least $\epsilon$ gives a finite list of tests separating all of them. In particular two distinct indices have a longest finite matching prefix, of length $\ell(u,v)$. Comparisons of such lengths are definable using $\agree_k$ alone.
+
+\para{Neighbourhoods} The set of $u$ satisfying $V_k(u)=\agree_k(u,0)$ consists of all nonnegative orbit indices in the open cell of zero. It contains indices with phases dense in a neighbourhood of zero, and all its phases approach zero uniformly with $k$. These two properties will turn a numerical quantifier into a test of having room on both sides of a boundary.
+
+Every assertion about phases in this proof is a justification of a formula or a method of finding its parameters. All variables in the formulas themselves range over $\N$.
+\newpage
+\sect{5. An exact boundary crossing test}
+Fix $s\ge1$. Let $G(v)$ be a finite Boolean combination of membership tests at shifts of $v$, possibly given by bounded quantification over a fixed finite parameter range. For all sufficiently large $v$ all these tests avoid $Y$. Use their strict open versions on the torus to obtain an open set $G^*$. We will always take $v,w\ge s+J$ and use shifts at least $-s$. Our combinations specify a finite union of open sign cells, ignoring all boundary points of the tests.
+
+\para{The test} Define $\Cross(G,s)$ by the following numerical condition. There is a depth $l$ such that for every $k$ there are $v,w\ge s+J$ satisfying
+\[
+  \agree_k(v,w),\qquad P(v-s)\ne P(w-s),\qquad
+                   \forall a\ (V_l(a)\ \Longrightarrow\ G(v+a)).
+\]
+Here and below $\Cross$ is a template into which a fixed formula for $G$ is substituted. Subtractions are implemented by additive equations.
+
+\para{Sufficiency of a geometric crossing} If $G^*$ contains a point $z$ of $Y+\orb s$ on a smooth patch, first choose $l$ large enough that adding any phase from $V_l$ to any point sufficiently close to $z$ stays in $G^*$. For each $k$ perturb $z$ along that patch within this neighbourhood to avoid the finitely many address boundaries. This is possible by Section 3, since $s$ is positive and the address boundaries are translates by $-\orb{J+i}$. There is an open ball about the perturbed point in just one depth-$k$ cell. Orbit points on its two sides give $v,w$.
+
+\para{Necessity} On a subsequence as $k$ increases, both phases converge to a common point $z$ by the diameter bound. Opposite answers force $z\in Y+\orb s$. For each chosen $v$, the translate of the open cell of zero of depth $l$ by $\orb v$ lies in $\overline{G^*}$ by the universal test and density. Consequently $z$ lies in $\intr\overline{G^*}$. In the uses below $G^*$ is a single address cell intersected with a union of sign cells for additional cuts. We will ensure that even this weaker conclusion yields a crossing on the required open patch.
+\newpage
+\sect{6. Making arbitrarily many distinct labels}
+Fix an alphabet $\{0,\ldots,m\}$. For parameters $b,t\in\N$ label a point $y$ by $e$ if the two signs at
+\[
+                y+\orb{b+j},\qquad y+\orb{b+j+t}
+\]
+differ for $j=e$ and agree for every other $0\le j\le m$. Write $L_e$ for this open set of strict sign patterns. These sets are pairwise disjoint, and $L_e$ misses the closure of every different $L_j$.
+
+\para{Claim} A fixed number of choices of $(b,t)$ suffices so every label has a nonempty open patch of $Y$ inside its $L_e$ for at least one choice. We can require $b\ge1$ throughout.
+
+Take small smooth patches $Y_1,Y_2$ with normals everywhere nonparallel across the pair. The map $(y,z)\mapsto z-y$ is a submersion on $Y_1\times Y_2$ and has open image $O$. Finitely many translates of $O$ cover the torus. Thus the labels split into a bounded number of groups so that in each group there is a nonempty open set of shifts $b^*$ with $b^*+\orb e\in O$ for all its labels. The grouping is for the choice of parameters alone.
+
+For a fixed label $e$ in a group, restrict $z\in Y_2$ to avoid $Y-\orb{j-e}$ for every other $j$ in the full alphabet. This leaves an open dense subset by Section 3. Its product with $Y_1$ maps onto an open dense subset of $O$. Intersect the resulting finitely many open dense requirements on $b^*$ within the permitted open set, and choose $b^*=\orb b$. Thus for each such $e$ we have $y_e\in Y_1$ and $z_e=y_e+\orb{b+e}\in Y_2$, with no other cut passing through $y_e$.
+
+Choose a sufficiently small orbit displacement $\orb t$ in a direction transverse to all the finitely many normals at $z_e$, staying in a cone bounded away from tangency. On $Y_1$ the original and displaced $e$ cuts bound a nonempty relatively open strip near $y_e$ by transversality. All other answers stay unchanged there. This proves the claim.
+\newpage
+\sect{7. Decoding a label inside any cell}
+Fix one choice of $(b,t)$ and a cell $B_d(c)$, with $d$ a depth and $c$ a parameter. For each label $e\le m$ try $s=1,2,\ldots$ in the crossing test with guard
+\[
+           G_{d,e,s}(v)=
+             \agree_d(v,c)\ \land\ \big(\orb{v-s}\in L_e\big).
+\]
+The second expression abbreviates the sign test of Section 6 at $v-s$. In particular no angle occurs in the formula. When there is a successful $s$, let $s_e$ be the least. This minimum is first-order by one bounded universal check.
+
+\para{Exactness here} The test succeeds precisely if the cell contains a smooth patch of $Y+\orb s$ lying in $L_e+\orb s$. For necessity Section 5 gives a point in the interior of the closure of the guard on this boundary. In that open neighbourhood choose a smooth boundary point avoiding all guard cuts. This is possible by density of smooth patches and Section 3, since all guard cuts have nonzero relative shifts ($b\ge1$). The point lies in the guard, as its signs are locally constant and it lies in the closure. Sufficiency is Section 5. Thus $s_e$ exists whenever $L_e$ contains an open boundary patch, by density of the positive shifts. It depends only on the address of $c$ through depth $d$.
+
+\para{Reading a symbol} Output $e$ if for some $k\ge d$ the test $\Cross(G_{k,e,s_e},s_e)$ succeeds and all the corresponding tests for other labels with a defined $s_j$ fail. The shifts are kept from depth $d$. No output is allowed for a label lacking a shift. Success of each individual test decreases monotonically as $k$ increases, so at most one label can be output.
+
+For any label having an open patch, its output is available on an open subcell. Indeed take its successful patch at $s_e$. Avoid the finitely many other selected boundaries with different shifts by Section 3. Those with the same shift have disjoint label sets, even after taking the closure of the other set. Thus a neighbourhood of a piece of this patch excludes all competing closed loci. Choose $k$ so large that cells meeting a smaller neighbourhood stay inside it, then pick a patch point off the depth-$k$ cuts. Every orbit point in its cell gives exactly the desired output.
+\newpage
+\sect{8. Selecting as few record times as we need}
+We need a definable way to choose the depths in Section 7. Use a second numerical parameter $a$ and bounds $l\le u<a$. Call $i\in[l,u]$ a record if
+\[
+              \ell(a,i)>\ell(a,j)\quad\text{for all }l\le j<i .
+\]
+This is a numerical formula by Section 4. We show how to arrange exactly a prescribed finite number of records, each after the first exceeding any lower bound imposed after the previous record was selected.
+
+\para{Construction} Begin at $i_1=l$. Given the last record $i$ and a desired lower bound $R>i$, choose a prefix length $p$ greater than every previous prefix length used, and greater than $\ell(i,j)$ for $l\le j\le R$, $j\ne i$. Let $i'$ be the least $j>i$ with $\agree_p(j,i)$. It exists since every open cell contains arbitrarily late orbit points, and $i'>R$.
+
+Every future parameter sharing this prefix matches $i$ for at least $p$ tests. No index strictly between $i$ and $i'$ matches it that well. To make $i'$ the next record, the next chosen prefix about $i'$ must be longer than $\ell(i',i)$ as ensured by the rule. All future prefixes are nested. At the final record choose one more prefix by the same rule and take $a$ larger than the final record in its cell. End the interval there. Earlier record decisions persist, since matching a later selected prefix preserves the first disagreement with every earlier unequal address. Thus exactly the selected indices are records. A separate empty-interval option is definable.
+
+\para{Combining the two parameters} At a record $i$ use $i$ itself as depth $d$ in Section 7, with the independent parameter $c$. Start with any nonempty open cell at the first depth and choose an open subcell prescribing the first desired label. Require the next record to exceed the depth of that subcell. Pick a cell at the new depth inside it by taking an orbit point in it. Section 7 supplies a further subcell prescribing the next label. At the end take $c$ from the final subcell. All earlier labels remain fixed. This realizes precisely the requested finite list, with no unspecified intervening records.
+\newpage
+\sect{9. From labels to ordinary multiplication}
+For each of the fixed number of parameter groups from Section 6, use the test that some record from Section 8 outputs $e$ in Section 7. Take the disjunction of those tests with $0\le e\le m$. This is a fixed formula with a fixed number of parameters. In particular testing all labels for uniqueness uses a quantifier bounded by $m$, not a formula of length depending on $m$.
+
+\para{Finite sets} Given any finite subset $E$ of $\N$, take $m$ at least its maximum, using zero for an empty set. Choose the parameters of Section 6. Assign each member of $E$ to one of the groups where it has a patch. In that group realize the list of assigned members in any order by Section 8. Use the empty option for empty groups. No other outputs occur by uniqueness. Thus a single formula with parameters realizes every finite subset of $\N$.
+
+\para{Multiplication} For $a>0$, the relation $a\mid z$ is equivalent to existence of a coded set with least member zero, greatest member $z$, and every consecutive pair having gap $a$. The conditions are first-order. The least positive common multiple of $n,n+1$ for $n>0$ is $n^2+n$. This defines squaring, adding the case $n=0$, and then
+\[
+                      (x+y)^2=x^2+y^2+2z
+\]
+defines $xy=z$. This proves Theorem 2.
+
+\para{Role of the two directions} One smooth boundary patch supplies the points from which symbols can be read. A second transverse patch separates the symbols by the shifted cuts of Section 6. The argument works even for flat patches in different directions. In particular no approximation exponent, curvature bound or effective hitting-time theorem was used in Theorem 2. At quotient dimension one this argument has no pair of transverse patches. We draw no converse from that failure.
+\newpage
+\sect{10. A direct application to signs with lower-order errors}
+Suppose a definable predicate $S$ of times has the sign of
+\[
+                       F(\orb n)+o(1)>0,
+\]
+where $F$ is a real trigonometric polynomial with both signs. The choice at equality is immaterial. Put $B=\overline{\{F>0\}}$ and assume $H(B)$ is finite and $d\ge2$.
+
+\para{Theorem 3} Multiplication is definable from $S$ and additive order. This includes a readable sign predicate of a recurrence after normalization by a positive dominant exponential and polynomial factor. No [CP] is required.
+
+\para{Removing the errors} Define $P(h)$ by
+\[
+  \forall R\ \exists t,u>R\quad S(u+h)\ \land\
+       \forall j\le R\ \big(S(t+j)\leftrightarrow S(t+u+j)\big).
+\]
+If $F(\orb h)>0$, for each $R$ choose a phase whose first $R+1$ shifts avoid the zero set. This is possible since that set is closed with empty interior. Take $t$ arbitrarily late near this phase and $u$ arbitrarily late near phase zero. The finitely many signs are stable, so $P(h)$ holds.
+
+Conversely, take witnesses as $R$ grows and pass to limiting phases $x,y$ of $t,u$. No fixed $j$ can have opposite strict signs at $x+\orb j$ and $x+y+\orb j$. By density and regular closedness this implies $y\in H(B)$. Otherwise an open set separates the two regions, and both zero sets can be avoided inside it. Also $F(\orb h+y)\ge0$. If $\orb h$ is outside $B$ this forces equality. Only finitely many $h$ can give equality for any $y\in H(B)$, by the power-sum argument of Section 3 and finiteness of the group. The same holds for $F(\orb h)=0$. Thus $P$ agrees with the trace up to a finite change, proving the result.
+
+This step needs access to times. A range of recurrence values need not present its time predicate. Section 16 explains why the paired examples do.
+\newpage
+\sect{11. Shrinking visits and a formula for exact sums}
+Now take a dense rotation with algebraic circle coordinates. Suppose $S$ is a definable set of nonnegative times, and $C$ is compact semialgebraic over the real algebraic numbers. Assume the following conditions.
+\begin{enumerate}
+\item Every limiting phase of unbounded times in $S$ lies in $C$. The set $C$ lies in a trigonometric zero set containing no translate of a positive-dimensional subtorus.
+\item At each algebraic point $P\in C$, all sufficiently large times with
+\[
+    |(R_P(\orb n-P))_j|<c_P n^{-\nu_{Pj}},\quad
+      \nu_{Pj}>0,\quad\sum_j \nu_{Pj}\le1-\kappa                 \tag{1}
+\]
+belong to $S$. Use local angular lifts and an invertible real algebraic matrix $R_P$. The constants may depend on $P$, but $\kappa>0$ is uniform.
+\end{enumerate}
+For fixed nonzero integers $a_1,\ldots,a_m$ of gcd one, put
+\[
+                        D=a_1 C+\cdots+a_m C
+\]
+using torus addition with independent points in the summands.
+
+\para{Theorem 4} Under [CP], $\Trc(D)$ is definable from $S$. If $B=\overline{\intr D}$ has $\dim(\T^d/H(B))\ge2$, multiplication follows. Indeed $D$ is semialgebraic and $D\setminus B$ is lower-dimensional, so Section 3 makes the trace difference finite.
+
+\para{A way of forcing phase corrections to vanish} Write the containing zero set as the zero set of a trigonometric polynomial with $L$ nonzero terms. If $P,P+y,\ldots,P+Ly$ are in $C$, the full progression lies in that zero set by the Vandermonde equations after grouping equal frequencies on $y$. Its closure forces $y$ torsion. To bound its order uniformly, group the frequencies by their values on $y$. All steps preserving equality within those groups give vanishing on the full progression by the same coefficient sums. These steps form a closed subgroup. It is finite by the no-subtorus assumption. There are finitely many groupings. Fix an integer $M>L$ killing every such finite subgroup.
+\newpage
+\sect{12. The phase correction formula and its arithmetic input}
+Fix a sufficiently large number $s$ of further scales as specified below. Define $P(h)$ by requiring, for every threshold $b$, a representation
+\[
+        h=\sum_{i=1}^m a_i
+           \left(n_i+M\sum_{l=0}^s(u_{il}-v_{il})\right)          \tag{2}
+\]
+with each $n_i$ and every $v_{il}+j(u_{il}-v_{il})$, $0\le j\le L$, in $S$ and greater than $b$. This is a fixed formula. All coefficients are constants, and signed expressions can be moved across equations.
+
+As $b$ increases take limiting phases of all these times on a subsequence. By Section 11 each correction multiplied by $M$ has limiting phase zero. Thus $P(h)$ implies $\orb h\in D$. This is why the extra terms in (2) do not enlarge the target. For the other implication the extra terms allow approximation while preserving the exact integer equation.
+
+\para{The arithmetic input} Use [CP] in its integer form with no finite places. For fixed independent linear forms in $k\ge2$ variables with curve-period coefficients, nonzero integer vectors $w$ with product of absolute form values at most $|w|_\infty^{-\epsilon}$ lie in a finite union of proper rational linear subspaces for each $\epsilon>0$. Normalized arguments of algebraic points are in the coefficient field by taking the integral of $dz/z$ from 1 to the point divided by the integral around the circle. The field includes all algebraic numbers.
+
+\para{Consequence} If $R$ is invertible real algebraic, $\mu_j>0$ and $\sum_j\mu_j<1$, there are no nonzero $k\in\Z^d$ at arbitrarily large $N$ satisfying, with fixed implied constants,
+\[
+          |(R^{-t}k)_j|\ll N^{\mu_j},\qquad
+                  \dist{k\cdot\theta}\ll N^{-1}.                \tag{3}
+\]
+Here $R^{-t}$ means the inverse transpose. The same estimate with $R=I$ and equal exponents will compare different scales.
+\newpage
+\sect{13. Lifting a sum of phases}
+\para{Proof of (3)} Append the nearest integer $p$ to $k\cdot\theta$. Take a smallest rational linear subspace containing infinitely many vectors $(k,p)$ of a putative countersequence. The error form $k\cdot\theta-p$ is nonzero there, since no nonzero rational vector annihilates it. Complete it on that subspace to a basis of forms using a subset of the rotated coordinates $R^{-t}k$. Express the forms in a basis of independent coordinate entries of $(k,p)$, which are integers. The product gains a fixed power of $N$, and the entries are of polynomial size in $N$. Thus [CP] contradicts minimality. Dimension one is immediate on a rational line.
+
+\para{The phase targets} Suppose $\orb h\in D$. By real closed field transfer the points $P_i\in C$ with $\sum_i a_iP_i=\orb h$ can be taken algebraic in circle coordinates. Pick angular lifts. All slots $n_i,u_{il},v_{il}$ associated to $i$ will have phase target $P_i$. Denote the individual slots by $b$ and their signed coefficients in (2) by $c_b$. Use the lattice
+\[
+             \Lambda=\{(x,\theta x-p):x\in\Z,\ p\in\Z^d\}.
+\]
+The desired weighted total is the lattice vector $(h,\sum_i a_i P_i)$.
+
+Choose $\rho>1$ with $\rho(1-\kappa)<1$ and fix $s$ with $\rho^s>d$. Use $N_l=T^{\rho^l}$, $0\le l\le s$. Put $n_i$ at scale zero and each pair at its indicated scale. For a real slot vector $(x,y)$ belonging to $i,l$, use the Euclidean norm of
+\[
+           \left(x/N_l,\ \big(N_l^{\nu_{P_i j}}(R_{P_i}y)_j\big)_j\right).
+\]
+Use the product Euclidean norm on the space of tuples.
+
+\para{The lattice to cover} In the subspace $\sum_b c_b z_b=0$ take the full lattice of tuples $z_b\in\Lambda$. Full rank there follows by taking a basis of $\Lambda$ and solving the resulting rational linear equations. We show its covering radius tends to zero as $T$ tends to infinity.
+\newpage
+\sect{14. Why the extra scales suffice}
+A bounded dual functional on the weighted-sum kernel extends to the ambient product with the same norm. Write its ordinary slot coefficients as $F_b=(t_b,q_b)$, so for a slot at $i,l$,
+\[
+           |t_b|\ll N_l^{-1},\qquad
+          |(R_{P_i}^{-t}q_b)_j|\ll N_l^{\nu_{P_i j}} .
+\]
+For slots $b,b'$ we may put $c_{b'}z,-c_b z$ in those two slots for any $z\in\Lambda$. Hence
+\[
+        c_{b'}F_b-c_bF_{b'}=(t,k)\in\Lambda^*,\qquad
+                 k\in\Z^d,\quad t+k\cdot\theta\in\Z .          \tag{4}
+\]
+
+First compare any two slots for the same point on the same or adjacent scales. With $N$ the smaller scale, (3) applies to $k$ with exponents $\rho\nu_{P_i j}$, whose sum is less than one. Thus $k=0$ and then $t=0$ for large $T$. Since the coefficients are nonzero, $F_b/c_b$ is identical throughout the slots for that point. The scale-zero bounds consequently give $|q_b|\ll T$ in every slot, with constants allowed to depend on the chosen centres.
+
+Now compare any two points on the final scale. Use (3) with $R=I$, $N=T^{\rho^s}$ and all exponents $1/\rho^s$, whose sum is less than one. Again (4) vanishes. Thus all $F_b/c_b$ agree, making the functional zero on the kernel. This excludes every sequence of bounded nonzero dual functionals.
+
+The shortest nonzero dual length tends to infinity. The fixed-dimensional Euclidean transference inequality [Tr] implies the covering radius tends to zero. Since $\gcd_b c_b=1$, the fibre of lattice tuples over the desired total is nonempty by B\'ezout, and is a translate of the kernel lattice. In particular any real tuple with that total admits approximation to error $o(1)$ in the indicated product norm by such a lattice tuple. The number of scales is uniform, even though the required starting size can depend on $h$.
+\newpage
+\sect{15. Completing the exact definition}
+Give all slots for $i$ the same lifted angular target $P_i$. For the real time targets take
+\[
+  n_i=T,\quad u_{i0}=(5-1/M)T,\quad v_{i0}=5T,\qquad
+                   u_{il}=v_{il}=3N_l\quad(l\ge1)
+\]
+and add $h/a_1$ to the first $n_1$. The total time in (2) is then $h$ exactly. The total angular target is $\sum_i a_iP_i$. Thus Section 14 gives actual integer times and corresponding lifted phases with the required weighted total.
+
+All these times go to infinity. The times $v_{il}+j(u_{il}-v_{il})$ for $0\le j\le L$ are positive and comparable to $N_l$, since $M>L$. Their lifted phases have target $P_i$ and errors $o(N_l^{-\nu_{P_i j'}})$ in each rotated coordinate $j'$, as they are fixed affine combinations with coefficient sum one. The same holds for $n_i$ at scale zero. Thus (1) puts every required time in $S$. We have witnesses above every threshold. This proves Theorem 4.
+
+\para{Choosing the sum} In applications $C-C$ is a useful first choice. If $C$ is lower-dimensional, more summands may be necessary. A sufficient condition for interior is that the tangent spaces at the chosen smooth points, translated to the identity, span $\mathbb R^d$. Indeed the corresponding sum map is then a submersion. Interior alone does not ensure the hypothesis about periods. A sum filling the entire torus gives no information to Theorem 2.
+
+For a fixed proposed sum with semialgebraic data, the interior, closure and stabilizer are semialgebraic by real quantifier elimination. The quotient dimension is $d-\dim H(B)$. A compact region inside a sufficiently small cube has no nontrivial translation symmetry, since the iterates of any nonzero translation leave that cube. These tests are on the given data. They are not an algorithm to produce suitable inner boxes or a suitable sum for an arbitrary recurrence.
+\newpage
+\sect{16. The original curved recurrence}
+Use the two points in Section 1 with $w_j=e^{2\pi i\theta_j}$. They equal $(2+i)/(2-i)$ and $(3+2i)/(3-2i)$ respectively. Valuations at Gaussian primes above 5 and 13 show independence modulo torsion, so the rotation is dense.
+
+\para{Reading the times} Expansion gives $65^n f_n\in\Z$. Hence $A_n/4^n=65^{2n}-2n(65^nf_n)^2$ is odd. The two values at time $n$ have the same sign since $4^n>n$. Both rows are integer recurrences. The bases obtained by expanding the square after clearing $65^{2n}$ are Gaussian integers closed under conjugation, with polynomial factors of degree at most one. A common monic integer annihilator for the rows evaluated at $X^2$ annihilates the interleaving.
+
+For distinct large positive anchors at indices $n,m$, put $N=\max(n,m)$. A distance at most $4N$ would force both anchors to have magnitude at least $4^N-4N$. An exponential upper bound then gives $\min(n,m)\gg N$, incompatible with their nonzero difference being divisible by $4^{\min(n,m)}$. Anchors at different indices cannot coincide by the exact powers of two. Thus on a tail each observation has its partner as unique nearest neighbour. Taking differences of mutual unique neighbours, definable using order and addition, gives up to finite changes
+\[
+  S=\{n\ge1:|F(\orb n)|<(2n)^{-1/2}\},\qquad
+          F(x)=\cos(2\pi x_1)+\cos(2\pi x_2)-1 .
+\]
+This is the only access to the recurrence needed below.
+
+\para{The inner boxes} The zero set $C$ is a smooth curve. The gradient cannot vanish at a zero. At each algebraic circle point choose one normal and one tangent coordinate using the gradient divided by $2\pi$, so the matrix is algebraic. Taylor expansion gives (1) with exponents $1/2,1/4$, since displacements along the tangent enter quadratically. Their sum $3/4$ is less than one. Every limiting phase lies in $C$ by continuity.
+\newpage
+\sect{17. A family in every dimension}
+Let $d\ge2$ and let $w_j$ be multiplicatively independent modulo torsion on the unit circle, with Gaussian integer numerators and odd positive denominators $b_j$. Put $B_0=\prod b_j$ and
+\[
+  F(x)=\sum_{j=1}^d\cos(2\pi x_j)-(d-1),\qquad C=\{F=0\}.
+\]
+In $[-1/2,1/2]^d$ let $K=\{F\ge0\}$. Every coordinate has magnitude at most $1/4$, since its cosine is nonnegative. The cosine is strictly concave on $[-1/4,1/4]$ in turns. Thus $K$ is a centrally symmetric convex body with smooth boundary $C$. No translate of a positive-dimensional subtorus is contained in $C$, since one of its coordinate projections would cover a whole circle.
+
+\para{The difference region} In Euclidean coordinates $\partial K-\partial K=2K$. For $v\in 2K$ the bodies $K$ and $K+v$ meet. Their boundaries meet too. Indeed if the interiors overlap and the boundaries were disjoint, connectedness of the boundaries for $d\ge2$ forces one body to contain the other, impossible for a nonzero translation of equal volume. The case of exterior contact or $v=0$ is immediate. The reverse inclusion follows by symmetry and convexity.
+
+Thus $D=C-C$ is the image of $2K$ modulo $\Z^d$, regular closed with interior. It is proper since a corner of the fundamental cube lies outside. Its slice at any single coordinate equal to $1/2$ consists only of the axis point with all other coordinates zero. No positive-dimensional connected subgroup can stabilize $D$. Otherwise one of its projections would be the whole circle and one could translate an open ball in $D$ to be centred on that slice. Thus $\dim H(D)=0$. This verifies the remaining conditions of Theorem 4 for $d=2$, proving Theorem 1. The upper degree follows by writing the recurrence computation in ordinary arithmetic.
+\newpage
+\sect{18. A criterion on the coefficients and its limit}
+\para{Theorem 5} With the data of Section 17 and $w_j=e^{2\pi i\theta_j}$, take positive integers $a,r$ and the interleaved rows
+\[
+            A_n=(4B_0^{2r})^n\big(1-2n^a F(\orb n)^{2r}\big),
+                             \qquad A_n+n .
+\]
+Under [CP], if
+\[
+                              a(d+1)<4r,                        \tag{5}
+\]
+the nonnegative range has first-order definable multiplication and truth degree $0^{(\omega)}$.
+
+Indeed $B_0^n F(\orb n)$ is integral, so the odd quotient, growth and pair argument of Section 16 applies unchanged. Expansion uses only Gaussian integer bases after clearing denominators, with polynomial degrees at most $a$. The observable time predicate has threshold $2^{-1/(2r)} n^{-a/(2r)}$ for $|F|$. The normal exponent is $\delta=a/(2r)$ and each of the $d-1$ tangent exponents can be $\delta/2$, using algebraic coordinates at algebraic circle points. Their total is $\delta(d+1)/2$, exactly the strict inequality in (5). Apply Sections 11--17. Independent points in arbitrary finite number are supplied by ratios of distinct Gaussian primes above different rational primes congruent to 1 modulo 4 and their conjugates.
+
+\para{A limitation of the local box argument} Already for $d=2$, replacing $2nf_n^2$ by $2n^2f_n^2$ forces normal width of order $1/n$. At any regular point, an inscribed box with fixed invertible axes must have at least one exponent at least one. Indeed some axis has nonzero first derivative of $F$, and displacing along it by a fixed fraction of its allowed width proves the assertion. This excludes the continuous inner-box proof of (1). It does not show that the hit set is finite or that the theory is weaker. Controlling exact sums of times at this width would require another argument.
+
+A sign theorem on indices needs a separate way to access the times from an unpaired range. We next give such a method under different hypotheses.
+\newpage
+\sect{19. An unpaired range with a polynomial part}
+Consider an integer sequence with a monic integer recurrence, given on a tail by
+\[
+           u_n=E_n+P(n),\qquad
+              E_n=\sum_{\lambda\in\Lambda} C_\lambda(n)\lambda^n .
+\]
+Here $P\in\Q[X]$ has degree $p\ge1$. The nonempty exponential part has nonzero algebraic polynomial coefficients and distinct nonzero bases, none a root of unity, with no torsion quotient of distinct bases. Use actual terms after collection, so the bases with multiplicities $\deg C_\lambda+1$ are closed under Galois conjugacy. Put $R=\max|\lambda|>1$ and let $b$ be the largest polynomial degree at that modulus.
+
+Suppose the leading terms give
+\[
+       u_n/(R^n n^b)=F(\orb n)+o(1),\qquad
+       F(x)=\sum_{\lambda\in\Lambda_*} c_\lambda
+                                      e^{2\pi i k_\lambda\cdot x},
+\]
+where $\Lambda_*$ consists of terms at modulus $R$ and degree $b$, and $\lambda/R=e^{2\pi i k_\lambda\cdot\theta}$ for these terms. Assume the frequencies generate $\Z^d$, the rotation is dense, and $F$ has a positive value. Allow $d=0$ for a constant leading phase. These assumptions describe one sequence, with no other interleaved rows.
+
+\para{Theorem 6} If $p\ge2$ or $d\ge2$, ordinary multiplication is definable from the single nonnegative range and additive order. Thus the truth degree is $0^{(\omega)}$. This includes strictly positive examples, repeated exponential roots and different moduli. It uses only classical inputs.
+
+\para{Mechanism} A true block with stride $h$ satisfies a fixed system of overlapping additive equations. To prove a converse we normalize at the greatest time in a proposed block. A single dominant base then gives a limiting vector with coordinates zero or powers of that base. A finite colouring argument forces this vector to be geometric. Crucially its required length is uniform in $h$. Only after fixing the length do we choose a stride with phases near zero. The polynomial part then reads the actual starting index.
+\newpage
+\sect{20. Two classical estimates used for block recovery}
+We give details to separate the new argument from its arithmetic inputs. Work over a fixed number field with product-formula weights, and a finite set of places containing infinity and the nonunit places of the bases. Write $\HT$ for absolute logarithmic height, projective for vectors.
+
+\para{A minimal relation} In a minimal vanishing sum of bounded length of terms $x_i=b_i g_i$, with $g_i$ units outside the chosen places and $\HT(b_i)\le H$, $H\ge1$, one has $\HT(x_i/x_j)=O(H)$ uniformly. This is the estimate of [G, Lemma 1]. For completeness, if it fails take a sequence with $\HT(x)/H\to\infty$ and induct on length, two terms being immediate. Delete the last term to form $y$ of dimension $r$ and use $x_{r+1}=-\sum y_i$. At each chosen place omit a largest of the full list and take the other $r$ as independent forms on $y$. Pass to fixed choices. The log product of all these form values is $-\HT(x)+O(H)$ by the product formula, since the total absolute log contributions outside the chosen places are $O(H)$. Normalization by the local maximum norms subtracts another $r\HT(y)+O(H)$, with $\HT(y)=\HT(x)+O(1)$.
+
+The classical Subspace Theorem [ST] gives a fixed nontrivial relation on $y$ along a subsequence. A minimal part of that shorter relation gives a pair with ratio height $O(H)$ by induction, absorbing the fixed coefficients. Merge those two original terms. Their sum is nonzero and is one of them times a factor of height $O(H)$. Minimality persists, so induction gives all ratio bounds, a contradiction.
+
+\para{Individual growth} We have $\log|u_n|=n\log R+o(n)$. The upper bound is direct. Take the vector of individual exponential terms. If there is a lower violation by a fixed exponential factor infinitely often, replace at the specified infinite place a coordinate form for a dominant term by the sum. This saves an exponential factor, whereas the product over the selected places before replacement costs at most a polynomial in $n$ by the product formula for the bases. The polynomial part is negligible. The log height is $O(n)$ and all coordinates are integral outside fixed places. Thus [ST] gives a fixed nontrivial relation on a subsequence. This contradicts Skolem--Mahler--Lech and linear independence of exponential polynomials with distinct bases, since on every progression the powered bases remain distinct. A single exponential term needs only the direct bound.
+\newpage
+\sect{21. A uniform lemma for finite blocks of powers}
+For a positive integer $h$ form the integer polynomials
+\[
+ Q_h(X)=\prod_{\lambda\in\Lambda}(X-\lambda^h)^{1+\deg C_\lambda},
+ \qquad D_h(X)=(X-1)^p Q_h(X)=\sum_{j=0}^m d_j X^j .
+\]
+Here $m$ is fixed, $d_0\ne0$, $Q_h(1)\ne0$. Fix one base $\lambda_0$ of modulus $R$. Write $E$ for the forward shift in operator expressions.
+
+\para{Lemma 7} There is a length $L$ independent of $h$ such that a nonzero vector $(v_0,\ldots,v_{L-1})$ with entries in $\{0\}\cup\lambda_0^\Z$, satisfying $D_h(E)v=0$ on all complete windows, has no zero entries and has constant consecutive ratio.
+
+\para{Proof} Extend the vector by the recurrence to all integer positions. At each complete window starting at $i$, give a zero first entry a special colour. Otherwise expand the recurrence into a sum of terms
+\[
+                   \pm g^h v_{i+j},
+\]
+where $g$ runs through a fixed finite list of products of bases, allowing 1. Drop zero entries and partition into minimal vanishing parts. Some part connects position $i$ to a different position $i+j$, since the total contributed by position $i$ is $d_0v_i\ne0$. The terms are units outside a fixed set of places. By Section 20 with $H=1$, the ratio of any two terms in a part belongs to a fixed finite list by Northcott finiteness. Thus $v_{i+j}/v_i$ is one of a bounded number of possibilities for fixed $h$, obtained by multiplying these ratios by signed powers $(g_1/g_2)^h$. Colour $i$ by $j$ and the choice in this list. The number of colours is independent of $h$.
+
+By the finite van der Waerden theorem take $L$ so large that the starting positions have a monochromatic arithmetic progression of length $m$. In the zero colour $v$ vanishes there. Otherwise $v_{\cdot+j}-c v$ vanishes there for a fixed $j>0$ and $c\ne0$. Both are solutions of the recurrence.
+\newpage
+\sect{22. From a candidate block to a geometric vector}
+On that progression the solution still has a recurrence of order at most $m$ with nonzero constant coefficient, since its bases are raised to a common power and its polynomial degrees do not increase. It therefore vanishes on the whole progression. The restriction to that progression is injective on the original solution space by distinctness of the powered bases and independence of the corresponding exponential polynomials. Thus the zero colour is impossible. The other case gives $v_{i+j}=cv_i$ identically. Only one root can have $j$th power $c$ and its coefficient polynomial must be constant. This proves Lemma 7.
+
+\para{The observable block test} Increase $L$ if needed so $L>m$. Fix $h$ and a positive rational $\epsilon$. For $L$ large observations $y_i$ require $\min y_i\ge\epsilon\max y_i$ and, on all complete windows,
+\[
+                 D_h(E)y=p!\operatorname{lc}(P)h^p Q_h(1).    \tag{6}
+\]
+These are fixed additive tests. We show that on a sufficiently large tail every passing block has times $n_i=n_0+i h'$ with $(h')^p=h^p$.
+
+Take any sequence of passing blocks with $\min y_i\to\infty$ and choose times giving the observations. Put $N=\max n_i$. By Section 20 and comparability, all $n_i/N\to1$. In each window expand the exponential terms of (6), moving the polynomial terms and constant to a single rational remainder. That remainder has height $O_h(\log N)$ if nonzero. A minimal vanishing part containing it would have to contain an exponential term of height $\gg N$, impossible by Section 20 with $H=O_h(\log N)$. Thus the remainder vanishes.
+
+In the resulting zero sum, two entries in a minimal part must use the same base. Otherwise $\HT(\lambda^{n_i}/\mu^{n_j})=O_h(\log N)$, but this height is at least $N\HT(\lambda/\mu)-o(N)$ by $n_i,n_j=N+o(N)$, and $\HT(\lambda/\mu)>0$. Thus the equations separate by base, giving in particular
+\[
+                        D_h(E)(C_{\lambda_0}(n_i)\lambda_0^{n_i})=0.
+\]
+\newpage
+\sect{23. Exact times and the polynomial readings}
+Pass to a subsequence so each integer $n_i-N$ is constant or tends to $-\infty$, keeping one maximizing position fixed. Divide the last vector by $C_{\lambda_0}(N)\lambda_0^N$. Its limit $v$ is nonzero and each entry is either zero or $\lambda_0^{n_i-N}$ for the fixed difference, since $n_i/N\to1$. Lemma 7 applies. There are no zero entries, so every difference is fixed, and the geometric ratio forces an exact arithmetic progression of integer times since $|\lambda_0|>1$.
+
+Write its step as $h'$. The polynomial equation left by (6) is
+\[
+                 p!\operatorname{lc}(P)(h')^p Q_h(1)
+                            =p!\operatorname{lc}(P)h^p Q_h(1).
+\]
+Thus $h'=h$ or, for even $p$, possibly $-h$. The subsequence argument proves the claimed tail statement, since an unbounded sequence of counterexamples would contradict it. On each accepted block, the exponential component for each base is separately killed by $Q_h(E)$ by the following argument.
+
+\para{Removing the extra factor} At the outset enlarge $L$ so $L-m>\max_\lambda\deg C_\lambda$. For an arithmetic block, applying $D_h(E)$ to a single base gives that base to the running power times a polynomial of degree at most $\deg C_\lambda$. Its zeros on the complete windows force an identity. Since $\lambda^{h'}\ne1$, the factor $(E-1)^p$ is invertible on this exponential-polynomial space. Hence $Q_h(E)$ kills the exponential part.
+
+\para{Reading the start} For $h'=h$, the entry at zero of $(E-1)^{p-1}Q_h(E)y$ is a fixed affine function of $n_0$ with nonzero slope $p!\operatorname{lc}(P)h^{p-1}Q_h(1)$. Require this identity with a nonnegative variable $t$. If $p$ is even and $h'=-h$, the slope is opposite, and large $n_0$ cannot pass. Thus the decoded $t$ is exactly $n_0$.
+\newpage
+\sect{24. Obtaining multiplication from the recovered blocks}
+Choose $h$ with $\orb h$ so close to zero that
+\[
+                      Z_j(x)=R^{jh}F(x+j\orb h),\quad 0\le j<L ,
+\]
+are all positive on a nonempty open set. For true blocks the normalized observations $y_j/(R^t t^b)$ equal $Z_j(\orb t)+o(1)$. Choose the comparison constant $\epsilon$ small enough to leave an open set with strict margins in the block test. Throughout, take a fixed observation cutoff above the finite exceptions in Sections 22--23.
+
+\para{Nonlinear polynomial} For $p\ge2$ the entry at zero of $(E-1)^{p-2}Q_h(E)y$ is a known quadratic polynomial in $t$ with nonzero leading coefficient. Clearing denominators gives the graph of $t^2$ on the recovered domain, which contains all large visits to a nonempty open set. For two increments $u,v\ge0$, ask for four such graph values at $t,t+u,t+v,t+u+v$. The mixed difference is $2uv$, so this is a sound partial product. It is available for all $u,v$ with both phases sufficiently close to zero, by choosing $\orb t$ inside a smaller ball.
+
+Every natural number is a signed sum of boundedly many such small-phase increments. Indeed a fixed number of copies of a symmetric open ball about zero fills the connected torus. Decompose the desired phase into that many points of the ball. Choose integer orbit times approximating all but the last point so closely that the exact remaining time has phase in the ball. Take absolute values and signs. Expanding two such sums and testing the finitely many partial products defines multiplication.
+
+\para{At least two directions} For $p=1$ restrict the phase further by requiring $y_j/y_0$ in chosen rational open intervals for $1\le j<|\Lambda_*|$, by linear inequalities. The first $|\Lambda_*|$ entries of $Z$ are an invertible Vandermonde transform of the Fourier vector $(c_\lambda e^{2\pi i k_\lambda\cdot x})_\lambda$ by nontorsion of the quotients. Thus two vectors proportional by a positive scalar have that scalar equal to 1 by the fixed moduli. They then have identical phases by generation of the character lattice.
+\newpage
+\sect{25. Completing the single-row proof}
+The vector of the first $|\Lambda_*|$ entries is never zero by Vandermonde inversion. On normalization to Euclidean length one it defines a continuous injection from the compact torus, hence an embedding. Choose a point of the positive open set in Section 24. Small rational boxes around its ratios, with $y_0>0$, thus restrict the limiting direction to phases inside a ball of radius less than $1/10$ in the maximum coordinate metric. Shrink the box if needed to keep its closure in that neighbourhood. Choose $\epsilon$ and the box endpoints so no boundary inequality vanishes identically.
+
+Define the set of starts by existence of an accepted block with the reading of Section 23 and these additional comparisons. On a tail, a passing block must be the genuine one at the specified time and conversely every genuine block satisfying the tests passes. A fixed lower observation cutoff causes no extra asymptotic restriction, since $|u_n|\to\infty$. Hence membership agrees off vanishing errors with the sign of the minimum of finitely many trigonometric margins, including the positivity and comparability tests. This continuous minimum has zero set inside a finite union of proper trigonometric zero sets. The proof of Section 10 works unchanged. Its positive region has nonempty interior and closure with trivial stabilizer by the small ball bound. This proves Theorem 6.
+
+\para{Finite periodic factors in the leading phases} The same argument applies when the leading phases have finite torsion factors. Write $\lambda/R=\zeta_\lambda e^{2\pi i k_\lambda\cdot\theta}$ for roots of unity of common exponent $D$, and take a residue $r$ on which the leading function with coefficients $c_\lambda\zeta_\lambda^r$ has a positive value. Choose $h$ a multiple of $D$ with $\orb h$ sufficiently small, and after reading the start impose $t=Dm+r$. The leading variable is then $m(D\theta)+r\theta$ with dense rotation $D\theta$. The box argument is identical. In the nonlinear case the quadratic reading of $t$ gives the square of $m$ after removing linear terms. This variation retains the nontorsion quotient hypothesis on distinct exponential bases. No choice of a residue predicate on the original observations was needed.
+\newpage
+\sect{26. A single positive row and the remaining questions}
+Return to $w_1,w_2$ in Section 1. The single integer recurrence
+\[
+           u_n=65^n(3+\operatorname{Re}w_1^n+
+                                   \operatorname{Re}w_2^n)+n
+\]
+is strictly positive. Its five simple exponential roots are $65$, $39\pm52i$, $25\pm60i$. Together with the double root 1 they give an order-seven recurrence, with all seven multiplicities needed by uniqueness of the exponential-polynomial expansion. The frequencies $0,\pm e_1,\pm e_2$ generate $\Z^2$. Theorem 6 gives ordinary multiplication from its unlabelled range. This conclusion requires neither a new transcendence theorem nor a second observed row.
+
+\para{What connects the proofs} The quantity used for coding is a region of phase space whose boundary can be tested after translation. In Section 10 a sign supplies the region. In Section 15 the region is a sum of limiting phases and each individual hit can be arbitrarily close to a lower-dimensional set. In Section 25 the region comes from inequalities between observable values. All three applications use the same test for finite sets.
+
+\para{Limits} Theorem 6 requires a nonconstant polynomial part, excludes torsion quotients among distinct exponential bases, and needs open positive phases. Its affine case requires at least two active leading directions. Theorem 4 needs a uniform margin in (1), a way of forcing phase corrections to vanish, and a sum with sufficiently small stabilizer and nonempty interior. Theorem 2 gives no negative conclusion in dimension one. In particular these results do not settle the synchronized sum $2^n+3^n$ or exclude intermediate degrees for all recurrences.
+
+\para{Next concrete test} In the example of Section 18 with $d=2,a=2,r=1$, the target tube has width proportional to $1/n$. One could ask directly whether (2) still realizes every point of the difference region on the orbit. An affirmative answer for a fixed number of correction terms would suffice by Theorem 2. Individual visits to the tube, even infinitely many of them, do not establish this simultaneous assertion.
+\newpage
+\sect{27. Dependencies and review guide}
+\para{Classical inputs} We use Kronecker density, the Skolem--Mahler--Lech theorem, standard semialgebraic stratification and real quantifier elimination, the finite van der Waerden theorem, Northcott finiteness, the submersion theorem, and the character description of closed subgroups of a torus. [ST] is the classical number-field Subspace Theorem with a finite set of places, for example \href{https://arxiv.org/abs/1008.2340}{Evertse and Ferretti, equation (1.1)}. [Tr] is the Euclidean transference bound of Banaszczyk, \emph{New bounds in some transference theorems in the geometry of numbers}, Math.\ Ann.\ 296 (1993), 625--635.
+
+\para{Recent input} [CP] is the integer form of the curve-period Subspace Theorem in \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{OpenAI family 382}, declaration \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{\texttt{integer\_subspace}} with no finite places. It is used in Section 13 only, for (3). Theorems 1, 4 and 5 use this input. Theorems 2, 3 and 6 are independent of it. Any proof of the required instances of (3) will suffice.
+
+\para{Project background} [P] \emph{Rare returns across different scales in integer recurrence ranges} gives the earlier lift for persistence. The corrected formula (2) also controls the converse, which is essential to the present result. [G] \emph{What can cross a gap in a recurrence range?} supplies the small-coefficient argument reproduced in Section 20. The previous note on two shrinking windows used finite progressions in a different way. The present paper uses the finite-set criterion directly.
+
+\para{Review priorities} Check the distinction between an open guard and its closure in Sections 5--7, the two independent parameters in Section 8, the exact integer fibre in Sections 13--15, and the order of quantifiers in Sections 21--25. The code in the accompanying bundle checks finite instances, including incorrect candidate blocks. It does not check the infinite theorems. The arguments are proposed proofs, with no claim of novelty or formal verification.
+\newpage
+
+\sect{28. Finite checks and their limits}
+\para{The decoder} For the rectangle $[0,1/2]^2$ on the torus, the script uses the two turns $\sqrt2-1,\sqrt3-1$, with $J=1$, $b=1$ and $t=2$. Splitting each boundary face at the translated cuts gives the open pieces for labels 0, 1 and 2. Intersecting translated pieces with address cells implements the exact geometric crossing test in Section 7 for these data. The checker uses a rational approximation with a proved order margin for every endpoint comparison. Positions used in one coordinate are compared only within that coordinate.
+
+The script finds parameters for all eight subsets of these labels. A minimum shift is accepted only after checking every preceding shift. An output uses a finite depth where it is the unique surviving choice. The finite bounds in the search limit only the candidate witnesses, with a separate empty flag for the empty set.
+
+\para{The unpaired rows} For Section 26 the script checks the annihilator on 400 terms. It tests a single seven-entry equation at strides 1, 2 and 3, with each time chosen from 0 through 22. Splitting into groups of three and four and matching partial sums covers $3\cdot23^7$ ordered tuples, allowing repetitions. The 33 matching tuples are exactly the genuine ones.
+
+For $(n+1)3^n-2^n+2n^2-5n+7$ it tests $3\cdot30^6$ single-window tuples at the same strides. Overlapping four successive equations gives 42 nine-entry blocks. Every one has the right stride and passes the independent linear and quadratic reading identities. These are small examples. Neither window length used here is asserted to be a sufficient general bound in Lemma 7.
+
+\para{The curved example} The checker uses exact Gaussian integer powers to find the 37 hits from 500 through 5000. It also tests membership of the first 200 positive orbit points in the difference region $2K$ by half-angle identities and integer square-root enclosures. There are 146 such members. This checks the arithmetic description of the region. It does not test the infinitely many thresholds required in (2), and the region counts alone are not evidence of definability.
+\end{document}

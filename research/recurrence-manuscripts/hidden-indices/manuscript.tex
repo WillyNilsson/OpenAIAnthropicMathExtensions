@@ -1,0 +1,317 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,left=1.09in,right=1.09in,top=1.04in,bottom=1in,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace}
+\definecolor{ink}{HTML}{144B61}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Multiplication from polynomial values at hidden rotation times},pdfauthor={Willy Nilsson},pdfsubject={Research draft for review}}
+\title[Multiplication from hidden times]{Multiplication from polynomial values at hidden rotation times}
+\author{Willy Nilsson}
+\date{Research draft, 18 December 2026}
+\keywords{definability, Presburger arithmetic, irrational rotations, linear recurrences}
+\thanks{Willy Nilsson directed the research. Codex developed the mathematical arguments, code and drafts. Claude Fable contributed discussion and critique. The proofs are offered for review. The computations check finite instances only.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\Needspace{6\baselineskip}\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\parttitle}[1]{\clearpage\begin{center}\large\bfseries\color{ink}#1\end{center}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.2pt}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Let $P$ be an integer polynomial of degree $d\ge 2$ with positive leading coefficient. Suppose a set of times for an irrational rotation contains all sufficiently late visits within $c n^{-\alpha}$ of a fixed target and contains no late time farther than $C n^{-\alpha}$ from that target. From the values of $P$ at these times alone, additive arithmetic defines multiplication for $0<\alpha\le 1/2$ when $d=2$ and $0<\alpha\le(d-1)/(d+1)$ otherwise. The proof uses a forced close pair, finite differences and a bounded representation of the inputs. We apply the result to two integer recurrences with the same minimal characteristic polynomial of degree seventeen. A change in one polynomial offset yields true arithmetic, while the other range has sentence theory at most the second Turing jump.
+\end{abstract}
+\maketitle
+
+\sect{1. The hidden index problem}
+Fix an irrational \(\theta\), a target \(\beta\) modulo one, and constants \(0<c\le C\). Write \(\|\cdot\|\) for distance to the nearest integer. Let \(P\in\mathbb Z[X]\) have degree \(d\ge2\) and positive leading coefficient. Assume \[
+ 0<\alpha\le
+ \begin{cases}
+ 1/2 & d=2,\\
+ (d-1)/(d+1)&d\ge3 .
+ \end{cases}
+\] Suppose only that for all sufficiently large positive integers \(n\), \[
+ \|n\theta-\beta\|<c n^{-\alpha}\ \Longrightarrow\ n\in S
+ \ \Longrightarrow\ \|n\theta-\beta\|\le C n^{-\alpha}.
+ \tag{1}
+\] \textbf{Theorem 1.} If \(V\subseteq\mathbb N\) differs finitely from \(P(S)\cap\mathbb N\), the structure \((\mathbb N;0,1,+,<,V)\) defines the ordinary graph \(xy=z\).
+
+\subsection*{Strategy}
+
+We impose no separate condition on neighbouring hits. The proof uses two well-separated observations at larger scales to obtain one close pair where it is needed. The set between the two bounds in (1) can be arbitrary. Section 3 gives an example with isolated observations.
+
+The final test uses parity to impose bounded linear relations. A separate local unit lets us retain bounded capacities. Reading a product as an ordinary output removes the need to represent that product as another hidden step. This simplifies the translation to a fixed formula.
+
+\begin{quotation}
+Only \(V\) is named. The rotation, the set \(S\), the polynomial inverse, the available scales and the representation bounds are used in proving the formula correct. They are never supplied as predicates.
+\end{quotation}
+
+This is an existence theorem for each fixed structure. The argument does not extract every cutoff uniformly. If \(V\) is arithmetically definable, its theory then has exactly the degree of true arithmetic. No such upper bound is assumed for arbitrary choices in (1).
+
+\sect{2. Two distant observations force a pair}
+\textbf{Lemma.} For \(0<\alpha<1\) and (1), choose \(D\) sufficiently large. Fix any \(B>2D\). If \(T\) is large and \(u,v\in S\) satisfy \[
+                    DT\le u,\qquad 2u\le v\le BT,
+\] there are \(n,n+h\in S\) with \(T\le n<n+h\le(4B+3)T\) and \(1\le h\le A T^\alpha\). Here \(A\) is fixed independently of \(T\).
+
+Choose \(A>12/c\). Take \(D>4\) so large that \(2AC D^{-\alpha}<1/4\) and \(3C D^{-\alpha}<c\,2^{-\alpha}\). Let \(Q\) be the first convergent denominator at least \(A T^\alpha\), and \(p/h\) the preceding convergent. Then \(h<A T^\alpha=o(T)\) and \(|h\theta-p|<1/Q\).
+
+\subsection*{If the next grid fits}
+
+Suppose \(Q\le4BT\). Among \(Q\) consecutive integers beginning at \(\lceil T\rceil\), some \(n\) has \(\|n\theta-\beta\|<2/Q\). Compare the phases with the translated rational grid of the convergent at \(Q\), with mesh \(1/Q\) and errors less than \(1/Q\). Thus both errors at \(n,n+h\) are below \(3/Q\).
+
+For \(Q\le T/2\) use \(n+h\le2T\) and \(3/A<c\,2^{-\alpha}\). For \(Q>T/2\) the error is below \(6/T=o(T^{-\alpha})\) and \(n+h\le(4B+3)T\). Both times pass the inner test.
+
+\subsection*{If the next grid is too far away}
+
+Suppose \(Q>4BT\). Let \(e_u,e_v\) be signed errors relative to \(\beta\). The difference \[
+       h(e_v-e_u)-(v-u)(h\theta-p)
+\] is an integer of magnitude below \(1/2\), by the choices of \(D,Q\). So it vanishes. Writing \(e_i=i\theta-\beta-l_i\) with \(l_i\in\mathbb Z\) gives \(h(l_v-l_u)=(v-u)p\), hence \(h\mid(v-u)\) since \(\gcd(p,h)=1\).
+
+Choose \(n\equiv u\bmod h\) in \([T,T+h)\). For \(j=n,n+h\), the error modulo one is represented by \[
+ e_u+\frac{j-u}{v-u}(e_v-e_u).
+\] Since \(0<j\le u\) and \(v-u\ge u\), its magnitude is at most \(3C(DT)^{-\alpha}<c(2T)^{-\alpha}\). Both are hits.
+
+\sect{3. Why the weaker assumption matters}
+Here is a set satisfying (1) with no uniform sublinear neighbour bound, already for \(\alpha=1/2\). Take \(\beta=0\), \(c=1\), \(C=3\). Choose an irrational \(\theta\) with infinitely many consecutive convergent denominators \(h,Q\) with \(Q>h^6\), by making selected partial quotients sufficiently large. For the convergent \(p/h\) put \(\varepsilon=|h\theta-p|\).
+
+For each selected pair let \(n\) be the nearest positive multiple of \(h\) to \[
+                         (2h/\varepsilon)^{2/3}.
+\] We have \(1/(Q+h)<\varepsilon<1/Q\). Thus \(n^{1/2}/h\to\infty\) and \[
+                    n^{1/2}\|n\theta\|
+                 = n^{3/2}\varepsilon/h\longrightarrow2 .
+\] Here \(n\varepsilon/h\to0\), so no wrap is possible. Keep an infinite subsequence with successive selected times more than four times apart, discarding initial terms as needed.
+
+\subsection*{Build the irregular predicate}
+
+Take every positive time passing the inner test and add just the selected times \(n\). This satisfies (1). For \(0.9n\le m\le1.1n\), consider two cases.
+
+\begin{itemize}
+
+\item
+  If \(h\mid m\), then \(\sqrt m\,\|m\theta\|=(m/n)^{3/2}(2+o(1))>1\) uniformly for large \(n\).
+\item
+  Otherwise \(\|m\theta\|\ge 1/h-m\varepsilon/h\). After multiplying by \(\sqrt m\), the first term tends to infinity and the second stays bounded.
+\end{itemize}
+
+Thus the only hit in this interval is the added point itself. In particular a neighbour at distance \(O(\sqrt n)\) need not exist.
+
+\begin{quotation}
+For this example the proposed theorem still recovers multiplication from the set of observed squares. The gain comes from using the pair lemma only at scales certified by the formula. Isolated observations need not provide certificates of their own.
+\end{quotation}
+
+These jumps can be imposed recursively by choosing a next digit larger than \(h^5\) whenever needed. The theorem on section 1 allows every irrational angle. No assumption of density or effective recurrence is imposed on the outer part of the window.
+
+\sect{4. Recognizing progressions from values}
+Write \(P(t)=a t^d+b t^{d-1}+\cdots\), \(a>0\), and \(J=d^3\). Discard a fixed initial segment of the values so the remainder comes from the strictly increasing positive tail of \(P\) and has no exceptions. Increase the cutoff further wherever required below.
+
+For a fixed finite collection of proposed starts in \(V\), write \(Y\) for the largest. Require all starts to be at least \(Y/B_0\) for some fixed large \(B_0\). With \(D\) an integer as on section 2 and a fixed large integer \(K\), require a value of \(V\) in each of the intervals \[
+ [(4D)^d KY,(8D)^d KY],\qquad [(32D)^d KY,(64D)^d KY].
+\] Set \(F(Y)=\min\{v-u:v,u\in V,\ v>u\ge KY\}\). This minimum exists by the convergent grids and (1). All these tests use only addition, order and \(V\).
+
+For the two extra observations put \(z=(KY/a)^{1/d}\) in the proof. Their indices satisfy the lemma with \(T=2z\) and \(B=40D\) for large \(Y\), since \(P(t)\sim at^d\). Both members of the resulting pair are above \(KY\) in value. By the mean value theorem, \[
+                         F(Y)=O_K(Y^{(d-1+\alpha)/d}).
+\]
+
+\subsection*{The list test}
+
+From each start require an increasing list \(y_0,\ldots,y_J\) in \(V\) of span at most \(F(Y)\) whose order-\((d+1)\) differences all vanish. Its values agree with a polynomial in \(j\) of degree at most \(d\). Write \(y_j=P(t_j)\) and \(U=Y^{1/d}\). All \(t_j\asymp U\).
+
+The \(k\)th derivative of the increasing inverse is \(O(U^{1-kd})\) on the relevant interval, by successive differentiation. Taylor expansion to order \(d\) gives \(t_j\) within \[
+ O(U^{1-(d+1)(1-\alpha)})=o(1)
+\] of a polynomial in \(j\) of degree at most \(d^2\). Indeed \(1-(d+1)(1-\alpha)\le-1/2\) throughout the stated range. The integer differences of order \(d^2+1\) must therefore vanish. Thus \(t_j=Q(j)\) with \(\deg Q\le d^2\). Since \(P(Q(j))\) of degree at most \(d^3\) agrees with a degree-\(d\) polynomial at \(J+1\) places, the two agree identically. Hence \(t_j=t_0+jh\) with integral \(h>0\).
+
+\sect{5. A sound partial product}
+Require the order-\(d\) differences of all the lists to agree. They equal \(d!a h^d\) and hence force one common positive step \(h\). The order-\((d-1)\) difference at the start of each list is \[
+ (d-1)!\big((da t_0+b)h^{d-1}+a\tbinom d2 h^d\big).
+\] It is a common affine function of the starting index with nonzero slope. Every linear relation on starting indices whose coefficients sum to zero can now be tested on these differences.
+
+\subsection*{The predicate used below}
+
+A token for a nonnegative integer \(u\) is the ordinary integer \(u^d\). Define a relation on tokens \(U_1,\ldots,U_d\) and an ordinary output \(w\) by requiring lists with starting indices of the form \[
+ t+\sum_{i\in I}u_i\quad(I\subseteq\{1,\ldots,d\}),\qquad
+ t+j u_i\quad(0\le j\le d).
+\] Specify each index relative to the empty and singleton starts by the preceding linear tests. Require singleton values to be at least the empty value. Coincident starts are allowed. On each line \(t+j u_i\) require the order-\(d\) difference of the starting \textbf{values} to equal \(d!a U_i\). On subset starts require the mixed difference, with signs \((-1)^{d-|I|}\), to equal \(d!a w\).
+
+These conditions force \(U_i=u_i^d\) and \(w=\prod_i u_i\), by the finite-difference identities for a polynomial of degree \(d\). This is a partial relation. Availability needs a separate proof. In particular no non-power can be accepted as an input to any successful product call.
+
+\subsection*{How to supply the lists}
+
+Suppose proposed starting indices lie in \([t,2t]\), have signed errors of magnitude at most \(\xi t^{-\alpha}\), and the two extra value tests pass. Choose \(B_0>2^{d+1}\) and \(2\xi<c\,3^{-\alpha}\). A minimizing pair for \(F(Y)\) has indices \(s,s+h\) with \(s\gg K^{1/d}t\). Thus \[
+ F(Y)\gg s^{d-1}h,\qquad \|h\theta\|\le2C s^{-\alpha}.
+\] By section 4, \(h=O_K(t^\alpha)=o(t)\). Take \(K\) so large that \(J\|h\theta\|\le\xi t^{-\alpha}\) and \(P(v+Jh)-P(v)\le F(Y)\) for every start \(v\), using the derivative bound on \([t,3t]\). These choices are made before the cutoff. The same step now works for every list.
+
+\sect{6. Available steps in two regimes}
+For every sufficiently large convergent \(p/q\), a block of \(q\) successive integers reaches any target phase within \(2/q\). We use this first near a starting time \(t\) and then twice more. Given \(Y\) from starts in \([t,2t]\), let \(z=(KY/a)^{1/d}\asymp K^{1/d}t\). The intervals \([5Dz,7Dz]\) and \([40Dz,56Dz]\) lie strictly inside the required index bands from section 4 for large \(t\). Both contain a full grid block whenever \(t\ge q\). All indices in these blocks are at most a fixed multiple of \(t\).
+
+\subsection*{Squares}
+
+Let \(\sqrt q\le L\le q\). For some fixed \(\delta>0\) the product relation works simultaneously on any two steps obeying \[
+             0\le u\le\delta L^2,\qquad \|u\theta\|\le\delta/L .
+ \tag{2}
+\] Indeed, for small fixed \(\epsilon>0\) choose \(t\) by the grid beginning at \(q+\lceil\epsilon L^2\rceil\). Then \(\epsilon L^2\le t\le 4L^2\) and \(\sqrt t/q\le\sqrt{\epsilon+3/q}\). Since \(\alpha\le1/2\), sufficiently small \(\epsilon\) and large \(q\) make the grid errors at \(t\) and in both extra bands small enough for (1), with error at most \(\xi t^{-\alpha}/2\) at \(t\). Finally choose \(\delta\) small compared with \(\epsilon,\xi,1/d\). All starts on section 5 then meet its conditions.
+
+\subsection*{Degrees three and above}
+
+Take \(r=q+j\) with \(1\le j<q\) and \(pj\equiv1\bmod q\). Then \(\gcd(q,r)=1\) and both \(q,r\) have phase distance below \(3/q\). Put \(T=q^{1+1/d}\). Choose \(t\) by a grid beginning at \(\lceil T\rceil\). The grid errors are \(o(T^{-\alpha})\) since \((1+1/d)\alpha\le(d-1)/d\).
+
+All multiples of \(q\) or \(r\) through multiplier \(A=\lfloor\epsilon q^{1/d}\rfloor\) work together as steps for sufficiently small fixed \(\epsilon\). Their sizes are at most \(2\epsilon T\) and their errors at most \(3\epsilon q^{1/d-1}\le3\epsilon T^{-\alpha}\). This proves availability without a separate higher-degree induction.
+
+\sect{7. One list of weights for a whole interval}
+For each large convergent denominator \(q\) we need a list of products \(h_1\cdots h_d\) of positive steps. Each product comes with one common regime from section 6 and integer capacities \(A_i\ge1\) allowing all multiples up to \(A_i h_i\) there. We claim every \(|x|\le q^d\) is a linear combination of that same list with integer coefficients \(O(\prod A_i)\) for their respective products. All constants are uniform in \(q,x\).
+
+\subsection*{Degrees three and above}
+
+Use \(q^{d-i}r^i\) for \(0\le i\le d\), with capacities \(A\) from section 6. Starting with \(x\), choose a digit \(b_0\) in \([0,r)\) matching \(x\) modulo \(r\) after multiplication by \(q^d\). Subtract that term and divide by \(r\). Continue with \(q^{d-1}\) down through \(q\). The last quotient is \(b_d\). This gives \[
+ x=\sum_{i=0}^d b_i q^{d-i}r^i,\qquad |b_i|=O_d(q)=O(A^d).
+\] The last bound follows by dividing the original equality by \(r^d\), since \(q<r<2q\).
+
+\subsection*{Squares need several scales}
+
+Take \(0<\rho<\delta/10\), \(H\) large and \(0<\eta<\rho/10\). Use \(H\sqrt q\le L\le\eta q\). For a vector \((h,e_h)=(h,h\theta-p_h)\) in the rotation lattice, capacity \(A\) is allowed if \[
+             A h\le\rho L^2,\qquad A|e_h|\le\rho/L .
+\] Multiply two such vectors as linear forms, giving coordinates \((hh',he_{h'}+h'e_h,e_h e_{h'})\). The integral span of the three basis products is exactly \[
+ (X,Y,Z)=(X,2\theta X-b,\theta^2 X-\theta b+f),\qquad X,b,f\in\mathbb Z .
+\] This follows by expanding in \((1,\theta),(0,-1)\), and holds for every unimodular basis by applying the integral basis change in both directions.
+
+For \(|x|\le q^2\) put \(X=x\). Take \(b\) in a grid of \(q\) consecutive integers beginning at \(\lfloor 2\theta x\rfloor\) targeting \(\theta^2x\) modulo one. Choose \(f\) so \(|Z|\le2/q\). We have \(|Y|\le2q\).
+
+\sect{8. Six products suffice for squares}
+Start at \(L=H\sqrt q\). Let \(Q\) be the first convergent denominator at least \(q^{2/3}\) and \(P_*\) its predecessor. Use targets \(P_*\) if at least \(L\), then \(Q\), then \(q\), omitting duplicates. Stop before any stage with \(L>\eta q\). At each target \(R\) with predecessor \(h\), \(hR\le L^3\). For the first possible target use \(P_*^2\le q^{4/3}\). For \(Q\) use \(P_*\le L\), \(Q\le L^2\). For the last use \(L\ge q^{2/3}\) if \(Q<q\).
+
+\subsection*{Rounding the last coordinate}
+
+Initially \(Z=O(L^{-2})\). If \(R/L<4/\rho\), skip the correction. Otherwise use the convergent vector \(v=(h,e_h)\), with \(1/(2R)<|e_h|<1/R\). Subtract \(m v^2\) for the nearest integer \(m\) to \(Z/e_h^2\). Then \(m=O((R/L)^2)\) and \(|Z_{\rm new}|\le1/(2R^2)\). The capacity \(\lfloor\rho R/L\rfloor\) on each factor works by \(hR\le L^3\). The changes in \(X,Y\) are \(O(L^4),O(L)\).
+
+Reset \(L=R\) after each stage. Skips cost bounded factors and there are at most three stages. The remaining coordinates are \(O(q^4),O(q),O(q^{-2})\).
+
+\subsection*{Reading the remainder at the last scale}
+
+Put \(L=\eta q\). Let \(q_i\) be first with \(q_i q_{i+1}\ge L^3\). Normalize a vector by \((h,e)\mapsto(h/L^2,Le)\). For the convergent vectors \(u,v\) at \(q_i,q_{i-1}\) the maximum norms are bounded respectively by \(A=q_i/L^2\), \(B=L/q_i\). This uses the two adjacent product inequalities. The normalized determinant has magnitude \(1/L=AB\), so dividing the columns by \(A,B\) gives a matrix with entries and inverse entries bounded by one.
+
+For large \(q\), \(q_i\ge q\), so \(B\le\eta\). If \(q_i>q\), then \(q_i<L^3/q\) and \(A<\eta\). Otherwise \(A=1/(\eta^2q)\). Capacities \(\lfloor\rho/A\rfloor,\lfloor\rho/B\rfloor\) thus work. The normalized remainder \((X/L^4,Y/L,ZL^2)\) is bounded. Applying the symmetric square of the bounded inverse gives integral coefficients in \(u^2,uv,v^2\) of sizes \(O(A^{-2}),O((AB)^{-1}),O(B^{-2})\). Restore the corrections and read first coordinates.
+
+\sect{9. Making the number of witnesses fixed}
+Write each coefficient from sections 7--8 in mixed radix. The place value at position \(i\) is \(\prod_{j<i} A_j\), starting at one. Ordinary successive division of its magnitude gives digits of size \(O(A_i)\), allowing a bounded factor at the top. Restore the sign. In place \(i\) absorb every earlier capacity into the corresponding factor, using that allowed multiple.
+
+This gives fixed positive weights \(W_i\), each a product of \(d\) steps with one distinguished factor \(h_i\) of capacity \(A_i\). Reindexing, for every \(0\le x\le q^d\) we have \[
+      W\cdot c(x)=x,\qquad c(x)\in\mathbb Z^s,\qquad
+      |c_i(x)|\le C_0 A_i.
+\] Take \(c(0)=0\). Use \(s=12\) for squares and \(s=d(d+1)\) for higher degrees, padding with duplicate weights of zero coefficient if necessary. The list depends on \(q\) and is independent of \(x\). Even a skipped correction on section 8 is decided from the scale data alone.
+
+\subsection*{Compressing integer zero relations}
+
+For \(x\ge1\) sum the \(x\) relations \[
+ c(j)-c(j-1)-c(1),\qquad 1\le j\le x.
+\] Each has dot product zero with \(W\) and lies in the box \(|v_i|\le3C_0A_i\). If two distinct vectors have identical coordinatewise parity, replace the pair by two copies of its midpoint. Integrality, the box, the zero equations and the sum are preserved. The sum of squared Euclidean norms decreases by half the squared distance between the replaced vectors. It is a nonnegative integer, so the process terminates.
+
+At termination there is at most one distinct vector per parity class. Group equal vectors and pad with zeros to obtain \[
+ c(x)=x c(1)+\sum_{\nu=1}^{2^s} m_\nu z_\nu,\qquad
+ W\cdot z_\nu=0,\qquad 0\le m_\nu\le x .
+ \tag{3}
+\] This also holds for zero. Thus for each fixed input \(x\) the multipliers are bounded independently of \(q\), even when the vectors themselves grow.
+
+\begin{quotation}
+No list of length \(x\) is requested in the formula. Its only witnesses for this compression are at most \(2^s\) distinct relations and their scalar multipliers.
+\end{quotation}
+
+\sect{10. Copying scalars without overflow}
+In this section write \([u]\) for the token \(u^d\) and \(\mathcal P(u_1,\ldots,u_d)\) for an ordinary output certified by section 5 on the corresponding tokens. The arguments in this notation denote roots only in the proof. In a formula every call uses the actual tokens and an output variable.
+
+A scalar \(r\) at a positive unit \(b\) consists of a sign and a token for \(|r|b\). Its semantic value is a signed rational. A call on this step and \(d-1\) copies of \(b\) reads the signed ordinary integer \(rb^d\). A call on two such steps and \(d-2\) copies reads \(rsb^d\). Use a positive master token \([q]\) and copy a scalar \(r\) to \(r'\) at \(b\) by matching signed outputs \[
+ \mathcal P(|r|q,b,\ldots,b),\qquad
+ \mathcal P(q,|r'|b,b,\ldots,b).
+\] Equality with signs forces \(r=r'\). Positive units are required, and every token used is checked in a successful call, adding a repeated-input call if needed.
+
+\subsection*{Why copies exist for the intended witnesses}
+
+For higher degrees take \(b=q\) throughout. All bounded integer multiples work by section 6. For squares at scale \(L\), choose an auxiliary positive integer \(b\le L^{3/2}\) with \(\|b\theta\|\le 2L^{-3/2}\) by Dirichlet approximation. Every bounded multiple works at \(L\) for large \(q\). For copying, replace \(L\) by \[
+ L'=\min(q^{7/8},\max(L,q^{5/8})).
+\] Both \(q/(L')^2\) and \(L'\|q\theta\|\) tend to zero. Also \(b/(L')^2\) and \(L'\|b\theta\|\) tend to zero uniformly. When lowering \(L\) use \(q^{3/2}/q^{7/4}\) for the size ratio. When raising \(L\) use \(2q^{5/8}/q^{3/4}\) for the error ratio. Thus bounded multiples of both units work at \(L'\). Calls with the master alone work at \(q^{3/4}\).
+
+The product formula permits different calls at different scales. Equality of tokens enforces equality of the roots across those calls. No distinguished weight factor needs growing capacity. The auxiliary unit supplies that freedom.
+
+\sect{11. The complete first-order test}
+Represent each signed integer coordinate \(a_i\) on section 9 by a formal expression for \(a_i h_i\). Pick a fixed integer \(J_0>3C_0+1\). For the intended witnesses write \(a_i=J_0 k_i+e_i\) by division toward zero. Then \(|k_i|\le A_i\), \(|e_i|<J_0\). Supply a signed token for \(|k_i|h_i\) and a finite choice of \(e_i\). For arbitrary witnesses this represents the rational \[
+                  a_i=J_0\,\frac{\text{signed token root}}{h_i}+e_i.
+\] Require all weight factors positive. Store the exact same tokens and sign choices in every use of a coordinate.
+
+\textbf{Ordinary reading.} In \(W_i\) replace \(h_i\) by the signed token root, using one product call and its sign. Take \(J_0\) times this output plus \(e_i\) times the original weight. This reads \(a_i W_i\).
+
+\textbf{Scalar reading.} To test \(\sum_j r_j a_{j,i}=0\) at a coordinate, copy all scalar multipliers to its auxiliary unit \(b\). For each term use the product on \(|r_j|b\), the signed token root, and \(d-2\) copies of \(b\), applying the two signs externally. Combine \(J_0\) times that output with the \(e_{j,i}\) contribution, using \(h_i\) instead of the root. The result is \(r_j a_{j,i}h_i b^{d-1}\). Require the signed sum of these ordinary outputs to vanish. The common positive factor cancels. No call takes a token for the product of two scalars.
+
+\subsection*{\texorpdfstring{The final formula on inputs \(x,y,z\)}{The final formula on inputs x,y,z}}
+
+Guess three master scalars \(X,Y,Z\) with \(XY=Z\) by comparing their ordinary readings at \(q\). Use one common list of weights. Require vectors \(c_*,c_x,c_y,c_z\) with ordinary dot products \(1,x,y,z\). For \(x\) require \(2^s\) vectors \(z_\nu\) with zero ordinary reading and impose \[
+           c_x=X c_*+\sum_\nu m_\nu z_\nu
+\] coordinatewise by scalar readings. Share each master multiplier across all its coordinates. Repeat with fresh relations for \(y,z\).
+
+Taking the dot product gives \(x=X\), and likewise \(y=Y,z=Z\). Conversely for a true triple choose \(q\) sufficiently large. Sections 9--10 supply (3), all coefficient pieces and all copies since the multipliers are bounded for that triple. This proves both directions.
+
+\sect{12. Two recurrences of order seventeen}
+
+Let $w=(3+4i)/5=e^{2\pi i\theta}$ and put
+\[
+ \begin{split}
+ v(t)&=5^t+2t\big(\operatorname{Re}((3+4i)^t)-5^t\big),\\
+ A(t)&=5^t v(t)+t^2,\\
+ u_\epsilon(2t)&=A(t),\qquad
+ u_\epsilon(2t+1)=5A(t)+\epsilon t^2,\qquad \epsilon=0,1 .
+ \end{split}
+\]
+Here the real part is taken after exponentiation. The integer $v(t)$ is odd, and $w$ is nontorsion since its rational trace $6/5$ is nonintegral. Both rows are positive eventually exactly at the hits
+\[
+                        2t(1-\operatorname{Re}(w^t))<1 .
+\]
+
+\para{Separation of the markers}
+At a hit, $\|t\theta\|<\pi^{-1}\arcsin(1/(2\sqrt t))$. This radius satisfies the two bounds of Theorem 1 with exponent $1/2$. By the fixed logarithm bound of Baker and W\"ustholz [BW], $\|h\theta\|\gg h^{-a}$ for some effective $a>0$. Thus the difference $h$ to the next hit satisfies $h\gg t^{1/(2a)}$.
+
+To check the effect of integer rounding at the boundary, let $\xi,\bar\xi$ be the two roots of $X^2-(2-1/t)X+1$ for $t\ge1$. They have degree at most two and logarithmic height $O(\log(2t))$. Neither equals $w^t$ because $v(t)$ is odd. The nonzero form $t\log w-\log\xi-2j\log(-1)$ with imaginary part in $[-\pi,\pi]$ uses $j=O(t)$. In [BW] one height factor and the logarithm of the coefficient bound are each $O(\log(2t))$ and the remaining parameters are bounded. Applying the same estimate to the other root and multiplying the distances gives
+\[
+ |v(t)|=5^t t\,|w^t-\xi|\,|w^t-\bar\xi|\ \ge\ 5^t \exp(-O(\log^2(2t))).
+\]
+Consequently the polynomial offsets do not change the signs eventually. This also justifies the asserted characterization of positive times. On consecutive hits $t<t'$ the ratio $A(t')/A(t)$ eventually exceeds every fixed power of $t'$. For $t'\le 2t$ use the gap bound and $|5^t v(t)|\le (1+4t)25^t$. Otherwise the gap exceeds $t'/2$.
+
+\para{The two logical degrees}
+In each nonnegative range, after a finite initial segment, the two values in a pair are successive with ratio at most six. No successive values across pairs meet this test. For $\epsilon=1$ the second minus five times the first gives exactly $t^2$ on the retained times. Theorem 1 defines multiplication, and the theory has the degree of true arithmetic since membership in a recurrence range is arithmetical.
+
+For $\epsilon=0$ the two values are $A(t),5A(t)$. Here the sentence degree is at most $0''$. To see this, replace each range test by equality to a range variable. Eliminate innermost natural number quantifiers, rewriting universals by negation. For a least witness $x$ take a common positive multiple $m$ of all congruence moduli. Either $x<m$ or the child formula changes truth at $x-m$. In the latter case some linear inequality changes at an assignment of its bound range variables, since otherwise all atoms and hence the child would agree. Its nonzero $x$ coefficient is $a$, so its integer expression at $x$ has absolute value at most $m|a|$. Guess that bounded integer and fresh range values for the assignment, solve for $x$, check integrality and nonnegativity, and recheck the full child after substitution. Clearing denominators leaves the same types of atoms.
+
+Split remaining range choices into an exceptional prefix and slots at hits. Group each linear comparison by time. Equal-time contributions are integer multiples of $A(t)$. Above a computable threshold the last nonzero group decides the sign by the separation estimates. Congruences use only ultimately periodic time predicates because recurrence states are finite modulo each modulus. A sentence therefore reduces to first-order truth on a computable word of the hit times with finitely many residue labels. The hit list is infinite by continued fractions. A deterministic Muller automaton for the sentence has a computable run, and its infinitely recurring states are decidable with $0''$ by the standard infinite-word theorem [DG]. We leave the exact degree on this side open.
+\para{Minimality} Both minimal polynomials are
+\[
+           (X-1)^3(X+1)^3 (X-5)^2(X+5)
+                      (X^4-30X^2+625)^2 .
+\]
+For each row mode $\lambda^t$ the two full-index roots $\pm\sqrt\lambda$ have top linear coefficients proportional to $1\pm5/\sqrt\lambda$. For the two nonreal modes $15\pm20i$ neither vanishes. For the real mode $25$ the negative root loses its linear coefficient. It retains a nonzero constant, since after factoring out $5^n$ the even and odd polynomials are $1-n$ and $2-n$. The polynomial slots have distinct positive quadratic leading coefficients $1/4,(5+\epsilon)/4$ in the full index. Thus the mean and alternating parts both have degree two. Summing the multiplicities gives seventeen.
+
+\sect{13. Finite computations and scope}
+The file \texttt{verify\_hidden\_indices.py} uses exact rational arithmetic with deterministic inputs. The rotation examples use rational proxies chosen for controlled continued-fraction prefixes. Infinite recurrence properties are outside their scope.
+
+\begin{itemize}
+
+\item
+  \textbf{180 pair tests.} Sixty examples each use \(Q\le T/2\), \(T/2<Q\le4BT\) and \(Q>4BT\) at \(\alpha=1/2\). The first two cases construct the translated grid point and test its neighbour. The last case constructs two distant observations, checks the integer identity and verifies both extrapolated errors.
+\item
+  \textbf{275 local-unit tests.} At powers of two \(q=2^{8j}\), \(10\le j\le20\), five scales and five numerators per scale test the two simultaneous size and error inequalities. Each check allows slack by a factor of one thousand for the indicated unit.
+\item
+  \textbf{500 scalar tests.} Degrees two to six include capacity one, negative digits and arbitrary signed token roots. The latter check that the ordinary weight reading and scalar reading give consistent rational semantics.
+\end{itemize}
+
+For each sequence in Section 12 the same script generates 1,000 terms, verifies all 983 recurrence updates and checks that the leading $17$ by $17$ Hankel matrix has rank seventeen modulo $10^9+7$. These tests check algebraic identities and sample inputs. The eventual separation and the first-order definition depend on the written arguments.
+
+\section*{References}
+\par\smallskip\noindent [BW] Alan Baker and Gisbert Wüstholz. \href{https://doi.org/10.1515/crll.1993.442.19}{\emph{Logarithmic forms and group varieties}}. Journal für die reine und angewandte Mathematik 442 (1993), 19–62.
+\par\smallskip\noindent [DG] Volker Diekert and Paul Gastin. \href{https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/DG-WT08.pdf}{\emph{First-order definable languages}}. Logic and Automata, Texts in Logic and Games 2 (2008), 261–306.
+
+\end{document}

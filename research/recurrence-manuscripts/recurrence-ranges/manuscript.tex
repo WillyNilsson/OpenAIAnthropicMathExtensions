@@ -1,0 +1,464 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,left=1.09in,right=1.09in,top=1.04in,bottom=1in,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace}
+\definecolor{ink}{HTML}{144B61}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Signed sums and computational degrees of linear recurrence ranges},pdfauthor={Willy Nilsson},pdfsubject={Research draft for review}}
+\title[Degrees of recurrence ranges]{Signed sums and computational degrees of linear recurrence ranges}
+\author{Willy Nilsson}
+\date{Research draft, 18 December 2026}
+\keywords{linear recurrences, Turing degrees, Ultimate Positivity, additive arithmetic}
+\thanks{Willy Nilsson directed the research. Codex developed the mathematical arguments, code and drafts. Claude Fable contributed discussion and critique. The proofs are offered for review. The computations check finite instances only.}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\sect}[1]{\Needspace{6\baselineskip}\section*{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Inf}{\mathsf{Inf}}
+\newcommand{\parttitle}[1]{\Needspace{10\baselineskip}\begin{center}\large\bfseries\color{ink}#1\end{center}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.2pt}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We study additive arithmetic with a unary predicate for the nonnegative range of a monic integer linear recurrence. Signed sums of fixed cost satisfy a dichotomy between a power lower bound outside a bounded set and unbounded outputs of polylogarithmic size. In the first case each fixed query is computable and the sentence theory is at most the second Turing jump. We characterize cancellation when all active roots have a common positive real power, and compare finite-subset coding for even-coefficient presentations with Ultimate Positivity. Finally, a recurrence of order at most 105 has exactly the theory degree of a residue word associated with rational approximation to an angle. The classification of arbitrary recurrence ranges remains open.
+\end{abstract}
+\maketitle
+\para{Problem}
+How much arithmetic can be recovered when only the nonnegative values of a recurrence are named? We isolate two possible sources of information. Differences of large values can bring small integers into view. Even when that fails, the order of the remaining positive times can retain a nontrivial word. Part I studies signed sums and an upper bound on the theory, Part II applies this analysis to coefficients, and Part III gives an exact reduction for one family with rare positive values. Numbering of results and displays is local to each part.
+
+\parttitle{I. Signed sums and the cost of deciding formulas}
+\sect{1. The common question}
+Let $\N$ contain zero. For an integer sequence satisfying a monic constant-coefficient recurrence over $\Z$, put
+\[
+ U=\{u_n:n\ge0\}\cap\N,\qquad T_U=\Th(\N;0,1,+,<,U).
+\]
+We see values only. Write $S_k(t)$ for all signed sums of at most $k$ observations from $U\cap[t,\infty)$, allowing repetitions. The first question is how much information a group of large values can send to a much smaller one in an additive comparison.
+
+\para{Theorem A} Exactly one of the following holds.
+\begin{enumerate}
+\item For every $k$ there are $B,\delta>0$ such that, for all large $t$,
+\[
+                 z\in S_k(t)\ \Longrightarrow\ |z|\le B
+                              \quad\text{or}\quad |z|\ge t^\delta .
+\]
+\item For some fixed $k,C,D$ there are $t\to\infty$ and $z\in S_k(t)$ with
+\[
+                   |z|\to\infty,\qquad |z|\le C(\log t)^D .
+\]
+\end{enumerate}
+In the first case every fixed formula with free variables has an ordinary decision program and $T_U\le_T0''$. The second case is necessary for escaping this ceiling. It does not imply escape.
+
+Sections 2--6 identify the exact algebraic source of the second case. Sections 7--10 give the logical reduction. Part III connects it to an algebraic rotation. All asymptotic thresholds may depend on the input. We claim no algorithm to choose the case.
+
+\sect{2. What to compute from the recurrence}
+Remove a finite transient from zero roots. Take a common stride killing the root-of-unity roots and all torsion quotients between distinct nonzero roots. Group equal bases after taking powers. On each row the sequence is
+\[
+   u_r(n)=P_r(n)+E_r(n),\qquad
+   E_r(n)=\sum_{\lambda\in\Lambda_r}Q_{r,\lambda}(n)\lambda^n .
+\]
+Here $P_r\in\Q[X]$ may vanish identically. The $Q_{r,\lambda}$ are nonzero algebraic polynomials for the indicated bases. The bases in $\Lambda_r$ are nonzero algebraic integers of infinite multiplicative order. Distinct bases in a row have nontorsion quotient. Galois invariance gives $E_r(n)\in\Q$. All these data follow by factorization, root-of-unity testing and linear algebra. Discard initial indices so every displayed exponential coefficient is nonzero at the remaining indices. Constant rows can be discarded. These changes affect the range by a finite set.
+
+\para{Minimal cancellations} A list of signed occurrences $(r_i,n_i,\epsilon_i)$, $\epsilon_i=\pm1$, is admitted only if each $u_{r_i}(n_i)>0$. It is a minimal cancellation when
+\[
+             \sum_i\epsilon_i E_{r_i}(n_i)=0
+\]
+and no nonempty proper sublist has this property. Its output is the integer
+\[
+             z=\sum_i\epsilon_i P_{r_i}(n_i)
+               =\sum_i\epsilon_i u_{r_i}(n_i).
+\]
+An occurrence on a purely polynomial row is a singleton cancellation. Occurrences can repeat. Minimality here concerns whole occurrences, whereas the next section also uses individual exponential terms.
+
+\para{Theorem B} Alternative 1 of Theorem A holds if and only if, for every fixed length bound, the outputs of minimal cancellations are bounded in absolute value. At fixed length, for minimal cancellations on exponential rows with maximum time $N$ tending to infinity, all times are comparable to $N$. After finitely many choices of positive integers $a_i$, they have the form
+\[
+                     n_i=a_i t+d_i,\qquad |d_i|=O(\log(2+t)).
+\]
+Here $t$ is a common integer comparable to $N$. Section 5 gives the equations on the offsets.
+
+The decomposition is a tool for proving properties of the observed set. No branch names, time indices or polynomial readings are added to its language.
+
+\sect{3. Heights in a minimal zero relation}
+We give the separation details because variable polynomial coefficients and unrelated time scales both matter. Use a fixed number field $K$ containing all the bases and coefficients. Use product-formula absolute values normalized so that $h(x)=\sum_v\log\|x\|_v$ is the absolute projective height in logarithmic units, with the local sup norm. For scalars use $h(a)=h(1,a)$. Fix $S$ containing the infinite places and all finite places at which a base is not a unit.
+
+\para{Lemma 1} Let $x_i=b_i g_i\ne0$, where $g_i$ are $S$-units, $h(b_i)=O(\log(2+N))$, and the list has bounded length. In a minimal vanishing sum $\sum_{i=1}^l x_i=0$,
+\[
+                         h(x_i/x_j)=O(\log(2+N)).
+\]
+The bound does not require $h(g_i)=O(N)$.
+
+\para{Proof} Write $L=\log(2+N)$. Outside $S$ the sum of absolute logarithms of each coordinate is $O(L)$. If the assertion fails, take a sequence with $h(x)/L\to\infty$ and fixed length. Length two is immediate. Induct on length. Use $y=(x_1,\ldots,x_{l-1})$ in dimension $r=l-1$, with $x_l=-\sum y_i$. Then $h(y)=h(x)+O(1)$. At each $v\in S$ use the $r$ forms obtained by omitting a largest of the $l$ full coordinates. They are independent. Pass to fixed choices. The logarithm of the product of their absolute values over $S$ is
+\[
+        \sum_i\sum_{v\in S}\log|x_i|_v-\sum_{v\in S}\log\|x\|_v
+                          =-h(x)+O(L).
+\]
+Dividing each form by the local sup norm of $y$ subtracts $r h(y)+O(L)$. The Subspace Theorem [ST] gives a fixed nonzero linear relation on $y$ along a subsequence.
+
+Take a minimal vanishing subsum in this new relation, absorbing its fixed coefficients into the $b_i$. Induction supplies a pair in $y$ with ratio of height $O(L)$. Merge the two original terms. Their sum is nonzero by minimality and is one original term times a factor of height $O(L)$. The shortened zero sum stays minimal, so induction again bounds all ratios, including those before merging. This contradicts $h(x)/L\to\infty$ since the number of coordinates is fixed.
+
+\sect{4. A nonzero rational remainder has exponential size}
+\para{Lemma 2} From a bounded list of signed exponential terms $\pm Q_{r,\lambda}(n)\lambda^n$ remove vanishing subsums until no nonempty zero subsum remains. Suppose the remaining sum $Z$ is a nonzero rational number and let $N$ be the maximum \emph{remaining} time. For all sufficiently large $N$,
+\[
+                               |Z|\ge \exp(cN)
+\]
+for a constant $c>0$ depending on the input and length bound. In particular the weaker bound with the minimum original time in place of $N$ holds.
+
+\para{Why rationality matters} Every allowed base has a conjugate of modulus greater than one by Kronecker's theorem. For a term at time $N$, choose an embedding exhibiting such a conjugate. Its coefficient has height $O(\log(2+N))$, so in ordinary complex modulus the largest term at this embedding has size at least $\exp(2cN)$ for some common $c>0$. At the same embedding the sum is still $Z$.
+
+\para{Proof} Suppose there are violations for $N\to\infty$. Pass to fixed length, embedding and largest coordinate. The absolute value of the sum divided by that largest modulus is exponentially small. We explain why this is impossible for a reduced list of $S$-units times factors of height $O(\log(2+N))$, with coordinate heights $O(N)$. This assertion itself is stable under the merges below.
+
+For length one the ratio is one. Otherwise, in dimension $l$ use coordinate forms at all places in $S$, replacing a largest one by the sum at the indicated infinite place. The logarithm of the normalized product is bounded above by
+\[
+           -l h(x)-c_1 N+O(\log(2+N)),\qquad c_1>0 ,
+\]
+using the product formula as in Lemma 1. Since $h(x)=O(N)$ this gives the strict exponent gain in [ST]. If the projective heights stay bounded, Northcott finiteness already excludes a ratio tending to zero. Otherwise pass to a fixed proper hyperplane on a subsequence.
+
+Apply Lemma 1 to a minimal relation in that hyperplane to obtain two terms with ratio of height $O(\log(2+N))$. Their sum is nonzero. Merging preserves reducedness and loses at most a polynomial factor in the largest modulus, since the nonzero multiplier $1+x_i/x_j$ has small height. The exponential gain survives, contradicting induction.
+
+For a single exponential row, ratios of distinct base powers have height linear in the time. Lemma 1 therefore excludes zero subsums eventually. Lemma 2 gives $|E_r(n)|\ge\exp(cn)$ on the tail, and hence $|u_r(n)|=\exp(\Theta(n))$ there.
+
+\sect{5. One time variable and logarithmic offsets}
+Consider a minimal cancellation of whole exponential occurrences (Section 2). Expand its zero sum and partition the individual terms into minimal zero sums. Join occurrences if they contribute to the same part. The resulting graph is connected, since a disconnected component would already give a zero sum of whole occurrences.
+
+\para{Time matching} In each part, let $M$ be the maximum time in that part. By Lemma 1, any pair of its terms satisfies
+\[
+                    h(\lambda^{n_i}/\mu^{n_j})=O(\log(2+M)).
+\]
+In the finitely generated group of $S$-units modulo torsion, height is comparable to a norm on exponent vectors in a free basis. This follows from the logarithmic lattice of the $S$-unit theorem. Write $v_\lambda$ for the nonzero integral vector of a base. Pair a term at time $M$ with every other term. Unless the two vectors are on the same positive rational ray, the norm of $M v_\lambda-n_j v_\mu$ is bounded below by a positive constant times $M$. Hence for large $M$ every time in the part is a positive rational multiple of $M$ up to $O(\log(2+M))$.
+
+Propagate from a largest occurrence along the connected graph. Its bounded size and the finite list of bases give finitely many possible ratios to $N$. A cycle with incompatible ratios is impossible for large $N$. Clear denominators and round the common parameter down, obtaining $n_i=a_i t+d_i$ as in Theorem B. Enlarge the denominator by a fixed multiple killing torsion, so the bases $\lambda^{a_i}$ in each part agree exactly. Rounding changes the offsets by bounded amounts.
+
+\para{The remaining equations} For a fixed pattern, divide each part by its common exponential in $t$. What remains is
+\[
+            \sum_{(i,\lambda)\ {\rm in\ part}}
+             \epsilon_i\lambda^{d_i} Q_{r_i,\lambda}(a_i t+d_i)=0 .
+\]
+For fixed offsets these are polynomial equations in $t$ of bounded degree. Either all are identities, or only boundedly many $t$ can work for those offsets. In the identity case one must still test the simultaneous signs of $u_{r_i}(a_i t+d_i)$ and minimality. Only the signs are needed if one merely wants a zero sum.
+
+There is no uniform bound on the number of offset choices here. If all $Q$ are constant the proof instead uses bounded heights in Lemma 1 and gives bounded offsets.
+
+\sect{6. Proof of the size dichotomy}
+\para{Bounded outputs imply the power bound} Fix $k$ and suppose outputs through length $k$ are bounded by $B_0$. An unbounded positive polynomial row would itself violate this assumption as a singleton. After discarding finite ranges all observations therefore come from exponential rows.
+
+Take a signed sum from $S_k(t)$ with $t$ large. Successively remove minimal cancellations of whole occurrences, saving at most $kB_0$ in total absolute output. If nothing remains we are done. Otherwise the remaining exponential sum is nonzero and rational. The subtlety is that some of its individual terms may cancel. A bound using only the minimum time would not in general dominate the polynomial terms at the maximum time.
+
+Let $N$ be the largest remaining time. Partition all individual terms into disjoint minimal zero sums and a reduced remainder. Connect occurrences as in Section 5, keeping isolated vertices. Every component contains an occurrence contributing a surviving term. Otherwise that component alone is a cancellation of whole occurrences, contrary to the removal step. Follow a path from a largest occurrence to such a survivor. The time matching in Section 5 shows that at least one surviving term has time $\ge c_0 N$ for a fixed $c_0>0$.
+
+Lemma 2 now gives exponential size in $N$. Restoring all polynomial terms costs $O((1+N)^D)$ for a fixed degree bound $D$, and previously removed cancellations cost at most $kB_0$. The total still has magnitude at least $\exp(c_2 N)$ for large $N$. Since every remaining observation is at most $\exp(CN)$ for a fixed $C$, this proves the required power bound in $t$.
+
+\para{Unbounded outputs give polylogarithmic witnesses} First suppose a positive polynomial row is unbounded, with degree $d$ and leading coefficient $a$. Its $(d-1)$st forward difference is affine with slope $A=d!a\ne0$. Taking two such differences at $n+h,n$ gives $Ah$ at a fixed cost on every sufficiently late tail, for any $h\ge1$. Take $h\to\infty$ and a tail threshold $t\ge e^h$.
+
+Otherwise take minimal cancellations of bounded length with outputs tending to infinity in magnitude. By Section 5 all their times are comparable to the maximum $N$. Section 4 gives $\log t\asymp N$ for their smallest observation $t$. The surviving output is polynomial in the times, so has magnitude $O((\log t)^D)$. This proves alternative 2. A positive power eventually dominates every fixed polylogarithm, so the alternatives exclude one another.
+
+This proves Theorem B and the size assertion of Theorem A. The characterization uses the actual initial values through the admitted times.
+
+\sect{6A. A consequence for isolated positive times}
+Here is another route from the rotation problem to the general result. Consider one exponential row $u(n)=E(n)+P(n)$ as in Section 2, with no other unbounded rows in the observed set. Suppose that for each fixed $C$ only finitely many distinct positive times $m<n$ satisfy
+\[
+                         n-m\le C\log(2+n).
+\]
+Then every fixed query is computable and $T_U\le_T0''$, even for a nonconstant polynomial $P$ of arbitrarily high degree.
+
+\para{Proof} In a minimal cancellation repeated times of opposite signs already give a zero-output pair. Otherwise collect equal times, retaining nonzero integer coefficients of bounded size. Suppose nontrivial minimal cancellations of a fixed bounded length have largest time $N\to\infty$. Expand the collected exponential parts. Choose a term at $N$ with base $\lambda$ of largest modulus $R>1$ and take a minimal zero subsum containing it by partitioning the full sum. Every other term there has base $\mu$ and time $m\le N$. Lemma 1 and the fixed embedding give
+\[
+                    N\log R-m\log|\mu|=O(\log(2+N)).
+\]
+As $|\mu|\le R$, we must have $N-m=O(\log(2+N))$. A distinct time violates the hypothesis. A distinct base at the same time is impossible because $h((\lambda/\mu)^N)$ grows linearly by nontorsion. There is only one collected term per time and base. This rules out the minimal subsum. Hence the outputs are bounded at each fixed cost and Theorem A applies.
+
+\para{Application} In Part III the gate implies $|1-w^n|\ll1/n$. Two successful times $m<n$ with $m\ge n/2$ give $|1-w^{n-m}|\ll1/n$. Baker--W\"ustholz gives $|1-w^h|\gg h^{-A}$ for some fixed $A>0$. This forces a gap at least a positive power of $n$. Therefore one may take the single row $M_n$ of Part III and add any integer polynomial $P(n)$, retaining the two-jump ceiling. Indeed $|M_n|\ge D^n$ by its rational denominator and nonvanishing, so the positive times change only finitely.
+
+The single-row qualification matters. Distinct slots at the same rare time can cancel a shared exponential term while retaining a polynomial difference. An estimate on gaps between distinct times does not prevent this.
+
+\sect{7. The comparisons that matter}
+For the logical argument first allow any infinite $U$, ignoring zero by a finite change. A finite range has a decidable theory. Use the ordered set of positive observations with unary comparisons to fixed constants and residue colors modulo all fixed moduli. For a descending tuple $x_1\ge\cdots\ge x_k$ of observations, repetitions allowed, put
+\[
+                        s_j=\sum_{i\le j}\epsilon_i x_i,\qquad
+                        \epsilon_i\in\{-1,1\}.
+\]
+Fix a nonnegative integer $B$. For $k\ge2$, a sign list, $b\in\Z$ and $\tau\in\{-1,0,1\}$, record the relation
+\[
+ \begin{split}
+ &|s_j|>B\quad(1\le j<k),\\
+ &\sgn(s_k-b)=\tau\ne\sgn(s_{k-1}-b).
+ \end{split}                                                     \tag{1}
+\]
+It is false on tuples outside descending order. Call these relations changes of sign, counting arrival at or departure from zero. Denote the colored order with these relations by $\mathcal H_B$.
+
+\para{Theorem C} For every $B$, $\Th(\mathcal H_B)\equiv_T T_U$. The translations work uniformly with $B$ as input. For every tuple in (1),
+\[
+                  |s_j|\le |b|+(k-j)x_{j+1}\qquad(j<k).         \tag{2}
+\]
+Indeed $|s_{k-1}-b|\le x_k$ and the earlier estimates follow by the triangle inequality.
+
+\para{Recovering signs} To test $s_k$ against $b$, use induction on length, with unary comparisons for length one. By shorter tests check whether some proper prefix lies in $[-B,B]$. If so, read its value $c$ by finitely many comparisons and test the suffix against $b-c$. Otherwise use the sign at length $k-1$ unless (1) reports a new one. Thus every signed test is recovered at no increase in length. Split by the finitely many orderings and repeat variables to handle all integer coefficients. Congruences use unary colors. Conversely the relations themselves are additive formulas.
+
+\para{Why observation quantifiers suffice} Replace each range atom by equality to a quantified observation. For an innermost ordinary existential variable $y$, let $P$ be a common positive multiple of all remaining moduli. If a least witness is at least $P$, truth changes at $y-P$. Congruences agree, so a linear inequality changes on some choice of inner observations. Its discrepancy is at most $P$ times the absolute coefficient of $y$.
+
+\sect{8. Where polynomial information enters}
+The discrepancy in Section 7 gives a finite list of rational affine candidate witnesses in the other variables and fresh observations. Include $0,\ldots,P-1$. Check integrality and nonnegativity, then recheck the full child at the proposed value. Clearing denominators leaves the same kinds of tests. Iteration with negation handles arbitrary quantifier alternations. This finishes Theorem C, also allowing ordinary free inputs to be left untouched.
+
+\para{Across a gap} Consider a change (1) for a recurrence. Suppose all large observations come from exponential rows. For fixed $k$ there is an $\eta>0$ such that at the first split $j<k$ satisfying
+\[
+                   x_{j+1}\le x_j^\eta,\qquad x_j\ \text{large},
+                                                                    \tag{3}
+\]
+the exponential parts of the first $j$ occurrences sum to zero. The threshold may depend on $b$. To see the issue, remove minimal whole cancellations from that prefix. Section 6 bounds any nonempty remainder below by a power of $x_j$. The removed outputs may themselves be unbounded. We must exclude their cancelling that remainder.
+
+\para{The correct scope of the split} We use (3) at the \emph{first} such split, so that $x_j\ge x_1^{\eta^{j-1}}$. All polynomial contributions in the prefix, including those removed, cost $O((1+\log x_1)^D)=O((1+\log x_j)^D)$, with constants depending on $\eta,k$. Choose $0<\eta<1$ smaller than every lower-bound exponent for nonempty remainders through length $k$. Inequality (2) is impossible for such a remainder. Thus at this first split the only possible transmitted value is
+\[
+                         s_j=\sum_{i\le j}\epsilon_i P_{r_i}(n_i).
+\]
+Its minimal groups have the form in Section 5. At later splits this same conclusion needs the previously removed outputs kept as additional inputs. An unbounded polynomial row already gives the second case of Theorem A and is itself a direct source of such inputs.
+
+\para{When outputs are bounded} Under alternative 1 choose $B$ for all costs through $k$. For any fixed $b$, (2) and the power bound imply $x_j\le C(1+x_{j+1})^A$ at \emph{every} split, for finite integers $C,A$. Indeed values with $|s_j|\le B$ were omitted in (1). Thus all tuples in a finite collection of these relations have their maximum bounded by a fixed computable function of their minimum. Effective discovery of its constants is unnecessary for a fixed query.
+
+\sect{9. Local comparisons give ordinary programs}
+Call a computable relation on positions local if its truth implies that the largest position is at most $f$ of the smallest, for some computable nondecreasing $f\ge\mathrm{id}+1$. We allow numerals, unary predicates, order and Boolean combinations of local relations. We give the projection argument, including the role of ordinary free inputs.
+
+\para{Projection of one position} Work in disjunctive normal form. Fix the order pattern, substituting for equalities. Take a common $f$ for the local atoms. Say two positions are near if the larger is at most $f$ of the smaller. If the eliminated position $x$ is near a remaining $y$, split the others according to nearness to $y$ using $f^{\circ2}$. Outside this enlarged neighborhood every local atom mixing such a position with $x$ is false before negations, and its order relative to $x$ is forced. Search $x\le f(y)$ in the remaining tests involving it. This new relation on $y$ and nearby positions is computable and local with bound $f^{\circ4}$ when guarded by the specified nearness tests.
+
+If $x$ is far from all, mixed local atoms with $x$ vanish. Seek a member of a fixed computable unary set $A$ satisfying
+\[
+                        f(l)<x,\qquad f(x)<r
+\]
+for the nearest remaining left and right positions when present. Include membership in the domain in $A$. For finite $A$ use its finite list. For infinite $A$ search for the first member $s(l)>f(l)$. Failure at the right endpoint is local under $l<r$ with bound $f(s(l))$. Missing endpoints use the first member or omit the right test. These choices can be hard-coded for each fixed formula.
+
+\para{Inputs} For free ordinary inputs keep a permanent lowest position $m$ equal to their maximum or zero. Carry the inputs at $m$. Split every observation binder into a low choice $\le m$ carried at $m$, or a high position $>m$. Low data are ordinary bounded variables. We detail how to localize a signed atom without assuming a power function is definable in the original language.
+
+For a fixed cost choose $B$ and a computable increasing polynomial bound $g(s)>s$ so that every sum at this cost or less from observations $\ge g(s)$ has magnitude at most $B$ or greater than $C(1+s)+kB$. Here $C$ bounds the contribution of the inputs and all observations at most $s$, and $k$ bounds the number of observation occurrences. Such $g$ exists by alternative 1. Its use is internal to the evaluating program.
+
+\sect{10. The common return test}
+Sort the high observations together with the bottom position $m$. Break at adjacent $s<t$ with $t>g(s)$. Adjacency within the bound is a local test. Within a group the maximum is bounded by $g$ iterated at most $k+1$ times on the minimum. Thus any prescribed subtotal test guarded by this grouping is local. Read groups from the top. Record subtotals of magnitude at most $B$ exactly. The first larger one above a break decides the sign, since it dominates every lower term and all previously recorded small subtotals. At the bottom evaluate the local test with the accumulated constant. Congruences split into unary tests and bottom data.
+
+Project high variables by Section 9. When a low variable is eliminated, split high positions by nearness to $m$. Any atom involving the low data and a distant position vanishes. Search the low variable through $m$ in the remaining tests involving it. This is local on the bottom and nearby positions. This works at every alternation. Membership in $U$ is computable for a fixed recurrence by Section 4, using the exponential lower bound on each exponential row and elementary growth on polynomial rows.
+
+\para{The ceiling} This proves computability of every fixed query in alternative 1. With $0''$ search for total Boolean programs for the subformulas of any given sentence. Totality and the semantic conditions are jointly $\Pi^0_2$. In particular acceptance at an existential node requires a finite successful child computation, and every such child requires parent acceptance. Some tuple works by fixed-query computability. This finishes Theorem A.
+
+\para{One invariant for all inputs} On infinite $U$ use $\mathcal H_0$. Write $\Inf q$ for \emph{for arbitrarily large observations $q$}. Ask for the truth of
+\[
+            \Inf q_1\ \cdots\ \Inf q_d\quad
+                    \psi(\mathcal H_0\!\upharpoonright[0,q_d];q_1,\ldots,q_d)
+                                                                    \tag{4}
+\]
+for any finite $d\ge1$, taking increasing cuts and any finite first-order test $\psi$. These questions together have exactly degree $T_U$. One direction is relativization. Conversely put a sentence in prenex form, bounding its $i$th quantifier by $q_i$. For fixed earlier bounds the last bounded quantifier stabilizes to the correct answer simultaneously on finitely many earlier assignments. Take the iterated limits from inside out. This proves the reverse direction, also for universal quantifiers. Finite $U$ is handled separately.
+
+At depth one (4) is a $\Pi^0_2$ question. General depths may add complexity. This equality alone gives no collapse to four degrees.
+
+
+\parttitle{II. What can be determined from coefficients}
+\sect{1. The input and the two questions}
+The input is $(c_0,\ldots,c_{r-1})$ and $(u_0,\ldots,u_{r-1})$ in $\Z^r$, $r>0$, with $u_{n+r}=\sum_{i<r}c_i u_{n+i}$. The structure is $\M_U=(\N;0,1,+,<,U)$, where $U=\{u_n:n\ge0\}\cap\N$. It sees neither the indices nor the branches. Put
+\[
+ S_k(t)=\left\{\sum_{i=1}^{j}\epsilon_i v_i:
+ 0\le j\le k,\ \epsilon_i=\pm1,\ v_i\in U,\ v_i\ge t\right\},
+ \qquad D_k=\bigcap_{t\ge0}S_k(t).
+\]
+Terms can repeat. We ask whether
+\begin{itemize}
+\item some $D_K$ contains $d\Z$ with $d>0$ \emph{(cancellation)},
+\item one formula $R(v,\bar p)$ of fixed parameter arity can realize every finite subset of $U$ as $\{v\in U:R(v,\bar p)\}$ \emph{(coding)}.
+\end{itemize}
+For a fixed formula the parameters range over all natural numbers, even when the observation set is sparse. If multiplication is definable then coding is possible, for example by divisibility at the primes indexed by the chosen observations. In arithmetic the relation between an index and the corresponding prime is definable. For finite sets coding also follows directly by taking a sufficiently long list of equality tests.
+\sect{2. Compressing parameters to observations}
+\para{Theorem A} If $U$ is infinite and every $D_k$ is finite, then $U$ does not admit finite-subset coding. No computability assumption is needed.
+
+\para{Why ordinary parameters matter} The coding formula can use arbitrary natural numbers as parameters. A locality argument restricted to parameters from $U$ needs the following preliminary step. For each fixed formula $R(v,\bar p)$ there are finitely many formulas $T_i(v,\bar w)$ such that every trace of $R$ on $U\cap[0,m]$, $m\in U$, is a trace of some $T_i$ with $\bar w$ from $U$. The arities are bounded independently of $m$. Only observation quantifiers, linear tests and congruences are needed in the $T_i$.
+
+\para{Least witnesses} Work with linear tests over the integers and variables over the naturals. Replace $U(\tau)$ by $\exists w\in U\ (w=\tau)$. Eliminate an innermost ordinary existential quantifier $\exists y$ as follows, treating universal quantifiers by negation. Take a common positive multiple $P$ of all moduli in its child. If the least witness $y$ is at least $P$, truth changes at $y-P$. Congruences agree. Some inequality with a nonzero coefficient $a$ of $y$ must change on some assignment to inner observation variables. Otherwise the entire child agrees by induction on formulas. The linear expression at $y$ is within $P|a|$ of zero.
+
+Therefore a successful $y$ can be taken from a fixed finite list of rational affine expressions in the remaining variables and fresh observations. Include $0,\ldots,P-1$. Guess the observations outside the child, check integrality and nonnegativity, and recheck the child after substitution. Clear denominators throughout. The test is exact. It also works with extra unary colors tested only on observation variables.
+
+\para{Recording a whole trace} Eliminate the ordinary bound variables inside $R$. Give the desired trace a temporary color $C$ on $U$ and apply the same procedure to
+\[
+ \exists\bar p\ \forall v\in U\
+       (v\le m\ \Longrightarrow\ (R(v,\bar p)\leftrightarrow C(v))).
+\]
+The color is fixed as the parameters change. Eliminate the parameters from the inside out. For a successful disjunct, reconstruct their values in reverse order. Each chosen expression is a rational affine function of $m$ and a bounded tuple of observations after composing the substitutions. The fresh witnesses for a parameter are chosen outside the test of its child, hence once for the whole trace. Substituting these expressions into the original reduced $R$ gives the finite family $T_i$. Include $m$ in $\bar w$. The color has disappeared.
+
+\sect{3. Finite persistent sums rule out arbitrary traces}
+Call a relation on a nonempty tuple of observations local if truth implies $\max v_i\le f(\min v_i)$ for some nondecreasing $f\ge\mathrm{id}+1$. We allow arbitrary such relations. We adapt the locality argument of Part I without requiring effectiveness.
+
+\para{Signs} Take $k\ge1$ bounding the sum of absolute coefficients in each test, $C$ bounding the constants, and $B$ large enough that $D_k\subseteq[-B,B]$. For every $s$ choose a nondecreasing threshold $g(s)>s$ with
+\[
+ S_k(g(s))\cap\{z:B<|z|\le ks+C+kB+1\}=\varnothing.
+\]
+Use the nested tails and the finite list of excluded numbers. Sort the distinct observations with nonzero coefficients. Break between adjacent $s<t$ if $t>g(s)$. Within each group the maximum is at most $g^{\circ k}$ of the minimum. Group tests guarded by this bound are local. From the top, record small subtotals exactly up to magnitude $B$. The first larger subtotal above a break decides the sign, since it dominates every lower term and all recorded carries together. At the bottom use the sign with the specified carry. Congruences split into unary tests.
+
+\para{Projection} Use disjunctive normal form with fixed weak order. To eliminate $x\in U$, substitute in equality cases. Take a common $f$ for the local atoms. If $x$ is near a remaining $y$ (their maximum is at most $f$ of the minimum), split the others by nearness to $y$ with bound $f^{\circ2}$. Outside this larger neighborhood their order with $x$ is determined, and local atoms containing both are false before negation. Keep tests independent of $x$ outside. The projected test on $y$ and nearby variables, guarded by their specified nearness, is local with bound $f^{\circ4}$.
+
+If $x$ is far from all, mixed local atoms with $x$ vanish. Seek a member of a fixed unary set $A$ above $f(l)$ with $f(x)<r$, for nearest endpoints $l,r$. For infinite $A$ take its least such candidate above $f(l)$, denoted $s(l)$. Failure at the right endpoint is local under $l<r$ with bound $f(s(l))$. Finite $A$ or missing endpoints use finite disjunctions or unary tests. This proves closure under projection.
+
+\para{Alternation} For the finite family in Section 2 take a common final $f$. Choose infinitely many $a_i\in U$ with $a_{i+1}>f^{\circ2}(a_i)$ and thin to constant unary truth values. Each fixed parameter is near at most one $a_i$. Away from these exceptions mixed local atoms vanish and order comparisons change only boundedly often. Thus no trace alternates on arbitrarily long initial segments of this list. Coding would give all such alternations. This proves Theorem A.
+
+\sect{4. An exact reduction to Ultimate Positivity}
+Ultimate Positivity asks if an input integer recurrence is nonnegative at all sufficiently large indices. Write $\mathrm{UP}$ for this decision problem.
+
+\para{Theorem B} On the class of presentations with all coefficients even, the coding problem is many-one equivalent to $\mathrm{UP}$ on unrestricted integer recurrences. The same holds for the class whose coefficients have a common divisor greater than one. On either class cancellation and ordinary multiplication always fail.
+
+\para{Divisibility} If $a\ge2$ divides all coefficients of a recurrence $v$ of order $r$, then
+\[
+                        a^{\lfloor n/r\rfloor}\mid v_n .
+\]
+This follows by induction from the preceding $r$ terms. For all-zero coefficients use $a=2$. Given $h$, observations sufficiently large in \emph{value} cannot come from the finitely many indices $n<hr$. Every sum on a sufficiently late tail is therefore divisible by $a^h$. Thus $D_k=\{0\}$ for all $k$.
+
+By Theorem A coding fails for an infinite range, and hence multiplication is not definable there. If $U$ is finite, its predicate is a finite disjunction of equalities to numerals. In this case the theory is decidable by Presburger arithmetic, so multiplication again cannot be definable. Every finite $U$ admits coding by a fixed list of equality tests, using a number outside $U$ to fill unused slots. Also, only finitely many indices can give any particular positive integer, by divisibility. Zero causes no problem. Consequently
+\[
+  \text{coding for }v\ \Longleftrightarrow\
+  U(v)\text{ finite}\ \Longleftrightarrow\
+  v_n\le0\text{ eventually}.
+\]
+This is $\mathrm{UP}$ for $-v$. The reverse map merely negates the initial values and retains all coefficients.
+
+\para{Forward map} For any input $u$, set $v_n=-2^n u_n$. Its starting values are given by this formula and
+\[
+              v_{n+r}=\sum_{i<r} 2^{r-i}c_i v_{n+i}.
+\]
+Every coefficient is even. The displayed equivalence says exactly that coding for $v$ answers $\mathrm{UP}$ for $u$. Both maps are effective. The forward map preserves order of presentation.
+
+\para{What the barrier says} This establishes a reduction for the literal coding question above. If finiteness is excluded by a promise, the coding answer on this class is always negative. In particular this argument supplies no hardness for cancellation, for multiplication, or for determining the exact degree. It does not show that an algorithm is impossible.
+
+\sect{5. Cancellation after a positive real power}
+Form the monic annihilator $p=X^r-\sum_{i<r}c_i X^i$. If $X^e$ is its exact zero-root factor, remove it and shift the starting index by $e$. Compute the generating function of the shifted sequence. For an annihilator $f$ of degree $d$ with $f(0)\ne0$, its denominator before reduction is $Q(z)=z^d f(1/z)$, and the numerator is $Q(z)\sum_{j<d}u_j z^j$ truncated below degree $d$, using shifted values. Cancel the gcd. Reversing the normalized denominator gives the minimal polynomial of this tail. The zero tail has polynomial $1$.
+
+\para{Which strides work} Ask whether some $s>0$ makes every active root positive real on powering. For each irreducible factor $f$, the resultant in $X$ of $f(X)$ and $f(XY)$ contains every quotient of roots as a zero in $Y$. Let $m$ be the lcm of orders of its cyclotomic factors. If a positive stride exists, $\lambda/\bar\lambda$ has order dividing $m$, so $\lambda^{2m}>0$. Test that stride by real root isolation and take an lcm across factors. For a cyclotomic factor of degree $d$, trying orders through $2d^2$ suffices by $\varphi(n)\ge\sqrt{n/2}$.
+
+Separate $v_j(n)=u_{e+sn+j}$, $0\le j<s$. The powered roots with multiplicities give an annihilator by a resultant. Minimize each row again. A nonconstant row has largest root $>1$ or is a polynomial. Indeed each nonunit factor with positive conjugates has maximum $>1$ by its integer norm. The sign just to the left of the first positive pole of its reduced generating function is its eventual sign, by the leading partial fraction. Keep the growing positive rows. An empty list means a finite range.
+
+\para{Theorem C} With such a stride, cancellation holds exactly when some retained row has $(X-1)^2\mid p_j$, for its minimal polynomial $p_j$.
+
+For sufficiency set $B=p_j/(X-1)^2$ and let $E$ shift forward. Then $B(E)v_j(n)=mn+c$ with $m\in\Z\setminus\{0\}$ by minimality. Subtract the readings at $n+x,n$ and let $n$ increase. This certifies
+\[
+                   m\Z\subseteq D_{2\sum_i|B_i|}.
+\]
+
+For necessity, if no retained row has a multiple root at one, all polynomial parts $P_r$ in Part I have degree at most zero. There are finitely many of them. At each fixed cost their total contribution is bounded, in particular on minimal cancellations. Part I, Section 6, therefore gives the power bound. Each $D_k$ is finite, since a fixed member must fall on the bounded side as $t$ increases. A finite range gives only the empty sum on a sufficiently late tail. This proves Theorem C, including the case of no retained rows.
+
+\parttitle{III. A recurrence and its residue word}
+\sect{1. The question a complete solution must answer}
+Let $U=\{u_n:n\ge0\}\cap\N$ for a monic integral linear recurrence with integer initial terms. Write $T_U=\operatorname{Th}(\N;0,1,+,<,U)$. Only the range is named. We ask whether the only possible Turing degrees are
+\[
+                            0,\quad 0',\quad 0'',\quad 0^{(\omega)}.
+\]
+We distinguish this assertion from an algorithm deciding the degree.
+
+\para{The arithmetic requirement} Put $w=(3+4i)/5=e^{2\pi i\theta}$, or take any nontorsion $w\in\Q(i)$ on the unit circle. Keep the positive times $n$ satisfying
+\[
+            |16n(1-w^n)+i|^2<1/(64\sqrt{77}).
+\]
+In increasing order give these times their residues modulo every fixed positive integer. Call this colored order $W_\theta$. Its domain is the retained times with order and unary colors only. We allow the empty order. A complete four-degree theorem would imply
+\[
+                    \deg\operatorname{Th}(W_\theta)\in\{0,0',0''\}
+\]
+for every such phase. This follows by an exact transfer in Sections 2--6.
+
+\sect{2. A monic integral recurrence with a selectable angular window}
+Let $D>1$ be a common denominator of the real and imaginary parts of $w$, $R=D^3$, and set $c_n+i s_n=w^n$. Define
+\[
+ \begin{split}
+ G_n&=512n^2(1-c_n)-32n s_n+1\\
+    &=(16n(1-c_n))^2+(16n s_n-1)^2,\\
+ F_n&=1-77(64G_n)^2,\qquad M_n=R^n F_n,\\
+ u_{3n}&=M_n,\qquad
+ u_{3n+1}=(3+c_n)M_n,\qquad
+ u_{3n+2}=(6+s_n)M_n .
+ \end{split}
+\]
+Thus $G_n=|16n(1-w^n)+i|^2$. The positive times $S$ in Section 1 are exactly those with $F_n>0$. Equality to zero is impossible because $G_n$ is rational. The three slots have the same sign. There are no observations at $n=0$.
+
+\para{An explicit input} Each row is integral. The denominator of $G_n$ divides $D^n$, so $D^{3n}$ suffices even for the last factor. Each row is a sum of polynomials of degree at most four times $(R w^j)^n$ for $-3\le j\le3$. The full sequence is annihilated by
+\[
+                   p(X)=\prod_{j=-3}^{3}(X^3-R w^j)^5 .
+\]
+Indeed applying the stride-three shift acts on each row by the ordinary shift. The numbers $R w^j$ are Gaussian integers and conjugation permutes them. Thus $p$ is monic integral of degree $105$. Its negatives below the top coefficient, in increasing order, with the first 105 terms of $u$, are a conventional recurrence input. No minimality is asserted.
+
+\para{Theorem A} For this input, $T_U\equiv_T\operatorname{Th}(W_\theta)$ and both are at most $0''$. The equivalence concerns each fixed input. Neither its infinitude nor its exact degree is assumed.
+
+The proof must do three things. It has to recover the triples from their unordered values, recover every modular time color even at primes dividing some marker values, and exclude extra information from additive comparisons of distinct triples.
+
+\sect{3. Size separation of the triples}
+Write $\delta_n=n\theta-p_n\in(-1/2,1/2]$, where here $p_n$ is the nearest integer. In fact $G_n<1/400$ implies
+\[
+             \frac1{110}< n\delta_n<\frac1{90}.                 \tag{1}
+\]
+Indeed $16n(1-c_n)<1/20$ and $0.95<16n s_n<1.05$. Hence $t=2\pi\delta_n$ lies in $(0,0.1)$ and $1\le t/\sin t<1.01$. This gives (1). All hits satisfy this condition. In particular $s_n\asymp n^{-1}$ and $1-c_n\asymp n^{-2}$ there.
+
+\para{The arithmetic input} For fixed algebraic nontorsion $w$ the Baker--W\"ustholz estimate [BW] gives effective constants with
+\[
+ |w^h-1|\gg h^{-C},\qquad
+             |F_n|\ge\exp(-C'\log^2(2+n))
+\]
+for $h\ge1$ and all sufficiently large $n$. We detail the second use since its target moves. In $F_n$ substitute $c_n=(z+z^{-1})/2$, $s_n=(z-z^{-1})/(2i)$ and multiply by $z^2$. The resulting polynomial in $z$ has bounded degree, coefficients polynomial in $n$ over a fixed number field, and a leading coefficient bounded away from zero eventually. Its nonzero roots $\rho$ have bounded algebraic degree and logarithmic height $O(\log(2+n))$, by the elementary height bound for roots.
+
+For a root close to $w^n$ use a small logarithm of $w^n/\rho$. It is a nonzero linear form in $\log w,\log\rho,\log(-1)$ with coefficients $O(n)$, by the choice of arguments and $F_n\ne0$. Drop zero logarithms. Only one height grows. The lower bound [BW] gives $\exp(-O(\log^2(2+n)))$ for its magnitude. Distance is comparable to this magnitude near equality. Multiply the distance estimates, treating remote or zero roots directly.
+
+\para{Consequence} If $n,n+h$ are consecutive hits, (1) gives $|w^h-1|\ll1/n$. Thus $h\gg n^\eta$ for some $\eta>0$. Since $0<F_n\le1$ on hits, $M_{n+h}/M_n$ grows faster than every power of $n+h$, effectively. This follows from $h\log R-O(\log^2(2+n+h))$ for the log ratio, splitting at $h=n$.
+
+\sect{4. Recovering every modulus}
+On the tail each triple consists of three distinct consecutive observations in the displayed order, with last at most seven times first. Every boundary between triples eventually has ratio greater than seven, by Section 3. This recognizes the triples by fixed additive comparisons. A finite initial segment can be removed by numerals.
+
+\para{Prime selection lemma} For every prime power $\ell^a$ there is an effectively findable odd prime $p\nmid 77D$, and a reduction of Gaussian rationals with denominators prime to $p$ using $i\mapsto i_0$, $i_0^2=-1\bmod p$, such that
+\[
+       77\ \text{is nonsquare mod }p,\qquad
+       \ell^a\mid\operatorname{ord}_{\mathbb F_p^\times}(\bar w).
+\]
+Here the bar denotes reduction. A proof follows on the next page.
+
+\para{How the prime is used} At this prime $1-77(64G_n)^2$ is always nonzero modulo $p$. Hence $M_n$ is a unit. From the residues of the three slots $x,y,z$ we recover
+\[
+              \bar w^n=(y/x-3)+i_0(z/x-6)\quad\text{in }\mathbb F_p.
+\]
+All operations in this display are implemented by a finite table of allowed residue triples. The order condition reads $n\bmod\ell^a$. Taking conjunctions for prime powers recovers $n$ modulo any fixed integer. No field operation on ordinary variable inputs has been introduced into the language.
+
+\para{The first reduction} Interpret a retained time by its triple, ordered by the first value, using these color tests. Restore any finite prefix as a finite ordered sum. This proves $\operatorname{Th}(W_\theta)\le_T T_U$. If $S$ is finite, both theories are decidable. In the infinite case the effective gap estimates allow an index threshold after which the triples are separated also from every earlier observation. Equivalently a fixed finite prefix can be hard-coded for this degree comparison.
+
+The reason to use the particular coefficient $77$ is that its two distinct ramified primes allow the nonsquare test to be combined with every required prime power. At the same time the gate is an ordinary real inequality selecting a small interval on the circle. These two roles have to be compatible for a single recurrence.
+
+\sect{5. Proof of the prime selection lemma}
+By unique factorization in $\Z[i]$ and $w\bar w=1$ over the complex numbers, write
+\[
+                        w=\zeta v^e,\qquad e\ge1 ,
+\]
+where $\zeta$ is a Gaussian unit, $v\in\Q(i)$ has modulus one, and the nonzero valuations of $v$ have gcd one. Indeed inert and ramified primes have valuation zero, and the valuations at conjugate split primes are opposite. Divide these valuations by their gcd and take the corresponding product of prime ratios. At least one split prime occurs by nontorsion.
+
+Take $j=a+\nu_\ell(e)+2$ and $K=\Q(\zeta_{\operatorname{lcm}(4,\ell^j)})$, where the subscript now denotes a primitive root of unity. We have $\sqrt{77}\notin K$, since one of $7,11$ is unramified in $K$ but ramified in $\Q(\sqrt{77})$.
+
+\para{The second extension} For odd $\ell$, $v$ is not an $\ell$th power in $K$. Over $\Q(i)$ a root of $X^\ell-v$ has degree $\ell$, since a valuation of $v$ prime to $\ell$ forces ramification index divisible by $\ell$. The root field cannot be normal over $\Q(i)$, since normality would put a primitive $\ell$th root of unity in it, of relative degree $\ell-1$ over $\Q(i)$. This contradicts divisibility of degrees. Every subfield of the abelian extension $K/\Q$ is Galois over $\Q$, which excludes the root field. Thus $K(v^{1/\ell})/K$ is cyclic of degree $\ell$ since $K$ contains the roots of unity of order $\ell$. It is disjoint from $K(\sqrt{77})$ over $K$.
+
+For $\ell=2$, a split odd prime at which $v$ has odd valuation lies above neither $7$ nor $11$, since both are inert. It is unramified in $K(\sqrt{77})/\Q(i)$. Thus $v$ is still nonsquare there. The two quadratic extensions over $K$ are distinct.
+
+\para{Choosing a residue field} Apply Chebotarev  over $K$ to an element nontrivial in both factors of the compositum. The prime ideals can be chosen of residue degree one over $\Q$, since higher-degree prime ideals have density zero. Exclude the finitely many bad primes. Then $p\equiv1\bmod\ell^j$, $77$ is nonsquare, and the reduction of $v$ is not an $\ell$th power. In the cyclic group its order contains the full $\ell$-part of $p-1$. Raising to $e$ and multiplying by a fourth root of unity leaves order divisible by $\ell^a$. Enumerating primes and both roots of $-1$ terminates by existence.
+
+\sect{6. Why comparisons carry no extra information}
+Replace each range atom by a quantifier over observations and an equality. Eliminate innermost ordinary existential variables first, using negation for universals. Given a least witness $x$, let $P$ be a common positive multiple of all moduli in the child. Either $x<P$ or replacing $x$ by $x-P$ changes truth. Congruences agree. Some inequality with nonzero coefficient of $x$ must change on some assignment to inner observation variables. Otherwise the child agrees by induction. Its linear expression is within $P$ times that coefficient's magnitude of zero. Thus a fixed finite list of rational affine candidate witnesses in the other variables and fresh observations suffices. Check integrality, nonnegativity and the full child after substitution. Iteration leaves only observation quantifiers and linear tests.
+
+\para{From values to times} Split each observation into its time and one of three slots. Congruences reduce to time residues since the recurrence state is ultimately periodic modulo each fixed modulus by finite-state iteration. Group equal times in a linear sign test. At one late hit the contribution has the form
+\[
+                         M_n(A+B c_n+C s_n)
+\]
+for integers $A,B,C$. The map from the three slot coefficients is invertible. A nonzero group has fixed eventual sign and absolute size at least a fixed multiple of $M_n/n^2$. Inspect $A+B$, then $C$, then $B$, using $s_n\asymp1/n$ and $1-c_n\asymp1/n^2$. Hence the last nonzero group decides the sign above an effective cutoff by Section 3. Enumerate earlier cases. This uses order and time colors only, proving the reverse reduction.
+
+
+\para{The upper bound} If the hit set is infinite, its word for each fixed palette is computable by enumeration. Each sentence uses a finite alphabet. Translate it to a deterministic Muller automaton by the effective infinite-word theorem [DG]. Infinite recurrence of a state in its computable run is a $\Pi^0_2$ question. The answers determine acceptance, giving a $0''$ bound. A fixed finite hit list gives a decidable theory. No uniform decision of infinitude is used. This proves Theorem A of Part III.
+
+\sect{7. Finite tests and the remaining question}
+For $w=(3+4i)/5$ and $D=5$ the script \texttt{verify\_recurrence\_ranges.py} forms the degree-105 annihilator from its factors. It separately generates 1,200 terms by Gaussian integer arithmetic and checks all 1,095 updates. For 31 prime powers the verifier constructs recovery tables and compares 500 integer triples per table with the known time residues. These 15,500 comparisons include negative rows in order to test the modular identities independently of the sign filter. They do not prove that the window contains infinitely many hits.
+
+The reduction leaves the degree of the word open. A different recurrence in the companion study of shrinking targets uses a wider window and an additional residue of the nearest integer. The two words need not have the same theory. Neither reduction gives an algorithm for assigning a degree to arbitrary recurrence coefficients. In particular we do not deduce that the four benchmark degrees exhaust the possibilities.
+
+\para{Arithmetic inputs}
+Part I uses the number-field Subspace Theorem [ST] in normalized projective form, the product formula, the $S$-unit theorem, Kronecker's theorem and Northcott finiteness. Part III uses the lower bound on linear forms in logarithms [BW] and the Chebotarev density theorem for the existence of primes. All of these applications are written arguments.
+
+\section*{References}
+\par\smallskip\noindent [BW] Alan Baker and Gisbert Wüstholz. \href{https://doi.org/10.1515/crll.1993.442.19}{\emph{Logarithmic forms and group varieties}}. Journal für die reine und angewandte Mathematik 442 (1993), 19–62.
+\par\smallskip\noindent [DG] Volker Diekert and Paul Gastin. \href{https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/DG-WT08.pdf}{\emph{First-order definable languages}}. Logic and Automata, Texts in Logic and Games 2 (2008), 261–306.
+\par\smallskip\noindent [ST] Jan-Hendrik Evertse and Roberto G. Ferretti. \href{https://arxiv.org/abs/1008.2340}{\emph{A further improvement of the quantitative Subspace Theorem}}. arXiv preprint (2010).
+
+\end{document}
