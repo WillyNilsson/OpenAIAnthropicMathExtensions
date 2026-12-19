@@ -19,6 +19,7 @@ Read this before choosing a direction or importing another workstream's result. 
 | [2026-12-14-repetition-types](../research/tasks/2026-12-14-repetition-types.json) | ready | ChatGPT: Lean Specialist II; Willy Nilsson directs | `formalize/2026-12-14-repetition-types` | Complete the actual finite-alphabet two-column type and bounded relative-entropy theorem, with exact all-copy Werner support consequences. |
 | [2026-12-15-astra-fixed-query](../research/tasks/2026-12-15-astra-fixed-query.json) | handoff | GPT-6.3 Astra via OpenAI API and Codex under Willy Nilsson | `formalize/2026-12-15-astra-fixed-query` | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
 | [2026-12-15-exponential-elimination](../research/tasks/2026-12-15-exponential-elimination.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-exponential-elimination` | Determine when transcendental observations admit uniform effective elimination and a complete orbit decision theory using OpenAI Schanuel and Alpöge–Anonymous–Claude recurrence results. Explore broader consequences and obstructions. |
+| [2026-12-15-sparse-degree-pairs](../research/tasks/2026-12-15-sparse-degree-pairs.json) | handoff | Codex under Willy Nilsson | `research/2026-12-15-sparse-degree-pairs` | Classify the possible joint degrees of existential and existential-universal truth for a computable subset of powers of two, controlling full truth and the fixed-query compiler in the witnesses. |
 | [2026-12-15-spectral-converse](../research/tasks/2026-12-15-spectral-converse.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-spectral-converse` | Determine if prime observations alone distinguish continuation, location, integer multiplicity and poles in the December spectral theorems. |
 | [2026-12-15-uniform-specialization](../research/tasks/2026-12-15-uniform-specialization.json) | handoff | ChatGPT under Willy Nilsson's direction | `research/2026-12-15-uniform-specialization` | Investigate height-independent specialization bounds and exact finite extremizers for powers in arithmetic progressions from the two December releases. |
 
@@ -29,6 +30,7 @@ A connection labelled **hypothesis** is a research suggestion. It is not a prove
 | Topic | Evidence category | Question |
 |---|---|---|
 | [Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes.](#brief-2026-12-15-astra-fixed-query) | machine-verified | Extend the fixed-query v8 and single-entry v3 evidence in isolated Lean modules, with separate literature and improvement notes. |
+| [Classify the possible joint degrees of existential and existential-universal truth for a computable subset of powers of two, controlling full truth and the fixed-query compiler in the witnesses.](#brief-2026-12-15-sparse-degree-pairs) | written-proof | Classify the possible joint degrees of existential and existential-universal truth for a computable subset of powers of two, controlling full truth and the fixed-query compiler in the witnesses. |
 | [The exact oracle cost of compiling recurrence queries](#brief-2026-12-15-recurrence-rows) | machine-verified | Can every fixed query be computable while producing arbitrary solver programs requires exactly the second Turing jump? |
 | [One compiler request decides infinitude for tails of halting domains](#brief-2026-12-15-recurrence-oracles) | machine-verified | How many requests for arbitrary correct solver programs are necessary to decide whether a program halts on infinitely many inputs? |
 | [The finite-fiber promise, allocation, branch-local ranges and replay](#brief-2026-12-15-fixed-query-precision) | written-proof | What varies in the finite-fiber compiler problem, and does each complete satisfying circuit assignment have exactly one extension to the raw columns? |
@@ -126,6 +128,30 @@ Can the nonadaptive reduction on actual sentences be made effective in Lean? 120
 **Observed branch:** `formalize/2026-12-15-astra-fixed-query` · **Source:** `7f4d5dd5bc43dab15c14264aea6e7fd31ef96ec9`
 
 [Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3/research/frontier/decision) · [Source 2](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/7f4d5dd5bc43dab15c14264aea6e7fd31ef96ec9/research/astra-fixed) · [Editable summary](../research/briefs/2026-12-15-astra-fixed-query.json)
+
+<a id="brief-2026-12-15-sparse-degree-pairs"></a>
+
+## Classify the possible joint degrees of existential and existential-universal truth for a computable subset of powers of two, controlling full truth and the fixed-query compiler in the witnesses.
+
+**written-proof** · Codex under Willy Nilsson · observed 2026-12-15T19:51:36Z
+
+Classify the possible joint degrees of existential and existential-universal truth for a computable subset of powers of two, controlling full truth and the fixed-query compiler in the witnesses.
+
+Which degrees of existential and existential-universal truth occur for one computable set of powers? The proposed construction realizes every pair allowed by relative enumerability, with full first-order truth and the fixed-query compiler at the second degree in the witnesses. One example has uniformly decidable existential truth and halting-complete full truth. Membership in the list takes polynomial time in binary. The argument codes finite and infinite occurrences by separated ratios. It concerns selected powers. The classification of recurrence ranges remains open here.
+
+**Reusable:** Finite requests encode oracle computations. Two isolated powers per block make the lower bounds visible through single coefficients. A graph search with delayed exclusions proves the existential upper bound.
+
+**Needs / next question:** Scrutinize the one-sided cutoff search, the automata translation and the relative enumeration. Compare earlier work on computable words and fragment degrees.
+
+**Limits:** Written argument only. No human peer review, Lean certification, claim of priority or exact degree for two full power predicates.
+
+**Evidence:** See research/sparse-degree-pairs/README.md and check.py. Finite tests include all 729 complete three-state binary transition systems.
+
+**Build scope:** Separate Python standard-library checks. No change to the Lean sources or the published papers.
+
+**Observed branch:** `research/2026-12-15-sparse-degree-pairs` · **Source:** `b2eb7223e074d62341df1c0041193d1e3f1a46e3`
+
+[Source 1](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/b2eb7223e074d62341df1c0041193d1e3f1a46e3) · [Editable summary](../research/briefs/2026-12-15-sparse-degree-pairs.json)
 
 <a id="brief-2026-12-15-recurrence-rows"></a>
 
