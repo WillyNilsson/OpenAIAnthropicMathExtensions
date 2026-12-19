@@ -364,12 +364,497 @@ def test_hidden_clock():
     print(f"Renewals: {cases} exact stable-window comparisons.")
 
 
+def test_grid():
+    # The actual unperturbed grids at the three endpoint/interior
+    # rotations. Angles are rational multiples of pi. Center modulo 2
+    # before summing the cosines of half angles. Their two sine terms
+    # telescope. The last bounds certify the continuous perturbation.
+    trials = harmonics = 0
+    for m in range(9,102,2):
+        alpha,beta = Q(1,50),Q(1,50*m)
+        r,eps = Q(2,m**4),Q(1,m**6)
+        check((m-1)*(m*eps+m*r*r)<r and (m-1)*m*r<1)
+        margin = beta/(6*m*m)*((1-alpha-beta)/4-3*Q(22,7)*alpha/8)
+        check(margin>alpha*eps+beta*r)
+        check(Q(3,4*m)-2*r-eps>eps)
+        for t in (Q(1,4),Q(1,3),Q(1,2)):
+            for a in (0,1):
+                y = sorted(((2*j+t)/m-a+1)%2-1 for j in range(m))
+                check(y[0]>-1 and y[-1]<1)
+                check(all(z-x==Q(2,m) for x,z in zip(y,y[1:])))
+                center = t if not a else t-1
+                check(y[0]-Q(1,m)==center/m-1 and y[-1]+Q(1,m)==center/m+1)
+                trials += 1
+        for ell in range(1,(m+1)//2):
+            # Multiplying the grid by the ell-th character visits
+            # every element of a nontrivial cyclic subgroup equally.
+            v = Counter(j*ell%m for j in range(m))
+            check(len(v)>1 and len(set(v.values()))==1)
+            harmonics += 1
+    print(f"Regular grid: {trials} centered sums and {harmonics} vanishing characters, all odd m from 9 to 101 pass the perturbation margins.")
+
+
+def test_product_readout():
+    # Independent evaluation of the calibrated one-shot second moment
+    # in the physical state, including overlapping edges. The complex
+    # transverse directions are Pythagorean pairs of rational numbers.
+    def conj(x):
+        return x[0],-x[1]
+    def mul(x,y):
+        return x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]
+    def unit(t):
+        return ((1-t*t)/(1+t*t),2*t/(1+t*t))
+    totals = pairs = 0
+    for L,sgn in product((8,10,12,16,24),(1,-1)):
+        mask = [(1<<i)|(1<<((i+1)%L)) for i in range(L)]
+        signs = [sgn]+[1]*(L-1)
+        amp = dict(zip(mask,signs))
+        for setting in (0,1):
+            u = [unit(Q(1,2) if not setting else Q((3*i+5)%11-5,7)) for i in range(L)]
+            # exp(i epsilon) = i * sign * conjugate of the two axes.
+            a = [mul((0,signs[i]),conj(mul(u[i],u[(i+1)%L]))) for i in range(L)]
+            for lam in (Q(1),Q(2,3),Q(1,2)):
+                second = Q(0)
+                for i,j in product(range(L),repeat=2):
+                    flip = mask[i]^mask[j]
+                    if i==j:
+                        direct = target = L/lam**4
+                    else:
+                        # Two or four flips never take vacuum to a member
+                        # of the support here. Each edge ket has amplitude
+                        # sign/sqrt(2L). Repeated measured sites cancel.
+                        real = imag = Q(0)
+                        for x,c in amp.items():
+                            y = x^flip
+                            if y not in amp:
+                                continue
+                            z = (c*amp[y],0)
+                            for k in range(L):
+                                if flip>>k&1:
+                                    z = mul(z,conj(u[k]) if x>>k&1 else u[k])
+                            real += z[0]
+                            imag += z[1]
+                        check(imag==0)
+                        direct = real*lam**(flip.bit_count()-4)/2
+                        target = mul(a[i],conj(a[j]))[0]
+                        if mask[i]&mask[j]:
+                            target /= lam**2
+                    check(direct==target,L,i,j)
+                    second += (-1)**(i+j)*direct
+                    pairs += 1
+                mean = sum((-1)**i*v[1] for i,v in enumerate(a))
+                offset = sum((-1)**i*v[0] for i,v in enumerate(a))
+                near = sum(mul(a[i],conj(a[i-1]))[0] for i in range(L))
+                check(second-mean**2==L**2/lam**4-L+offset**2-2*(1/lam**2-1)*near)
+                totals += 1
+    print(f"Calibrated product readout: {totals} variances from {pairs} ordered pairs at two settings, both signs and three retentions.")
+
+
+def test_link_cost():
+    cases = 0
+    for L,B in product((8,10,16,32),range(2,11)):
+        law = Counter()
+        for word in product((-1,1),repeat=B):
+            score = sum(x*y for x,y in zip(word,word[1:]))
+            law[score] += (L-1)**word.count(1)
+        r = 1-Q(2,L)
+        mean = Q(sum(x*w for x,w in law.items()),L**B)
+        var = sum((x-mean)**2*w for x,w in law.items())/L**B
+        check(mean==(B-1)*r*r)
+        check(var==(B-1)*(1-r**4)+2*(B-2)*r*r*(1-r*r) and var<=Q(16*B,L))
+        cases += 1
+    print(f"Spatial links: {cases} exact phase-generator variances by weighted sign enumeration.")
+
+
+def test_lifted_loops():
+    """Correct face sums on an annulus using only integer residues.
+
+    A turn is 65536. The caller chooses arbitrary representatives of
+    the site angles, including changes by several integer turns. Merged
+    rectangles may straddle the periodic cut. All path identities below
+    are checked exactly with signed integer arithmetic.
+    """
+    from random import Random
+    rand = Random(860107)
+    turn = 65536
+    def principal(x):
+        return (x+turn//2)%turn-turn//2
+
+    def rectangles(sites,L):
+        rect = [(x,x,y,y) for x,y in sorted(set(sites))]
+        # Merge in a common lift. Test instances have width below L/2.
+        while True:
+            choice = None
+            for i,(a,b,c,d) in enumerate(rect):
+                for j,(u,v,w,z) in enumerate(rect[:i]):
+                    if max(c-z,w-d)>3:
+                        continue
+                    off = round(Q(a+b-u-v,2*L))*L
+                    if max(a-v-off,u+off-b)<=3:
+                        choice = (i,j,(min(a,u+off),max(b,v+off),min(c,w),max(d,z)))
+                        break
+                if choice:
+                    break
+            if not choice:
+                break
+            i,j,r = choice
+            rect.pop(i)
+            rect.pop(j)
+            rect.append(r)
+        return [(a-1,b+1,c-1,d+1) for a,b,c,d in rect]
+
+    trials = faces = crossings = lifted = rejected = 0
+    for L,N in ((24,18),(36,24),(48,30),(60,42)):
+        def H(x,y):
+            return 0,x%L,y
+        def V(x,y):
+            return 1,x%L,y
+        def boundary(a,b,c,d):
+            return ([(H(x,c),1) for x in range(a,b)]+[(V(b,y),1) for y in range(c,d)]
+                    +[(H(x,d),-1) for x in range(a,b)]+[(V(a,y),-1) for y in range(c,d)])
+        for k in range(10):
+            # Two defects separated by the periodic seam plus irregular
+            # clusters, with a second merge sometimes needed.
+            bad = [(L-1,5),(1,6),(L//2,N-5),(L//2+2,N-4)]
+            for j in range(k):
+                bad.append((rand.randrange(L//5,4*L//5),rand.randrange(3,N-2)))
+            boxes = rectangles(bad,L)
+            check(all(0<c<d<N for a,b,c,d in boxes))
+            if any(2*(b-a)>=L for a,b,c,d in boxes):
+                # The protocol rejects these large-hole screens.
+                rejected += 1
+                continue
+            crossings += sum(a//L!=b//L for a,b,c,d in boxes)
+            inside = {(x%L,y) for a,b,c,d in boxes for x in range(a,b) for y in range(c,d)}
+            cells = [boundary(*b) for b in boxes]
+            cells += [boundary(x,x+1,y,y+1) for x in range(L) for y in range(N)
+                      if (x,y) not in inside]
+            incid = defaultdict(list)
+            for i,edges in enumerate(cells):
+                for e,sgn in edges:
+                    incid[e].append((i,sgn))
+            graph = defaultdict(list)
+            for e,hits in incid.items():
+                if len(hits)==1:
+                    check(e[0]==0 and e[2] in (0,N))
+                    hits.append((-1,-hits[0][1]))
+                (i,t),(j,u) = hits
+                check(t+u==0)
+                graph[i].append((j,e,u))
+                graph[j].append((i,e,t))
+            parent,order = {-1:None},[-1]
+            for i in order:
+                for j,e,u in graph[i]:
+                    if j not in parent:
+                        parent[j] = (i,e,u)
+                        order.append(j)
+            check(len(order)==len(cells)+1)
+            for b in (0,turn//2):
+                psi = {(x,y):rand.randrange(-4*turn,4*turn)
+                       for x in range(L) for y in range(N+1)}
+                raw,hidden,noise = {},{},{}
+                for e in incid:
+                    vert,x,y = e
+                    z = ((x+1-vert)%L,y+vert)
+                    hidden[e] = psi[x,y]-psi[z]+b*int(x==0 and not vert)
+                    noise[e] = rand.randrange(-23,24)
+                    raw[e] = principal(hidden[e]+noise[e])
+                def value(path,f):
+                    return sum(s*f[e] for e,s in path)
+                # No use of hidden or noise in the lifting procedure.
+                need = [-round(Q(value(path,raw),turn)) for path in cells]+[0]
+                out = raw.copy()
+                for j in reversed(order[1:]):
+                    i,e,u = parent[j]
+                    out[e] += turn*u*need[j]
+                    need[i] += need[j]
+                for path in cells:
+                    check(value(path,out)==value(path,noise))
+                    faces += 1
+                offset = set()
+                for y in range(1,N):
+                    line = {H(x,y):1 for x in range(L)}
+                    for a,z,c,d in boxes:
+                        if c<y<d:
+                            for x in range(a,z):
+                                line.pop(H(x,y))
+                                line[H(x,d)] = 1
+                            for q in range(y,d):
+                                line[V(a,q)] = 1
+                                line[V(z,q)] = -1
+                    net = Counter()
+                    for (vert,x,t),sgn in line.items():
+                        net[x,t] -= sgn
+                        net[(x+1-vert)%L,t+vert] += sgn
+                    check(not any(net.values()) and all(x not in net for x in bad))
+                    path = list(line.items())
+                    check(value(path,hidden)==b)
+                    offset.add(value(path,out)-value(path,noise)-b)
+                    lifted += 1
+                check(len(offset)==1 and next(iter(offset))%turn==0)
+                trials += 1
+    check(trials+2*rejected==80 and trials>=60 and crossings>0)
+    print(f"Cylinder: large-hole fallbacks {rejected}, {trials} signed screens, {crossings} seam-crossing holes, {faces} face corrections and {lifted} consistent lifted loops.")
+
+
+def test_site_clocks():
+    """Enumerate all interval schedules and all supported words.
+
+    Sites get new vertex IDs only on a reset. The weights of vacuum
+    and of each edge in units 1/(2L) are L and 1. Count exact signed
+    sector collisions and check the occupied spanning condition.
+    """
+    clocks = draws = informative = without_global_run = flagged = 0
+    for L,k in ((4,3),(6,2),(6,3)):
+        words = []
+        for word in product(range(L+1),repeat=k):
+            subset = [(t,j) for t,j in enumerate(word) if j<L]
+            words.append((subset,word.count(0)%2,L**(k-len(subset))))
+        for mask in range(1<<(L*(k-1))):
+            times = [list(range(L))]
+            each_boundary = True
+            for t in range(1,k):
+                updates = (mask>>((t-1)*L))&((1<<L)-1)
+                each_boundary &= bool(updates)
+                times.append([t*L+i if (updates>>i)&1 else times[-1][i] for i in range(L)])
+            allowed = {tuple(sorted((row[j],row[(j+1)%L]))) for row in times for j in range(L)}
+            hist = defaultdict(lambda:[0,0])
+            for events,parity,w in words:
+                counts = []
+                for t,j in events:
+                    counts.extend((times[t][j],times[t][(j+1)%L]))
+                hist[tuple(sorted(counts))][parity] += w
+            check(sum(a+b for a,b in hist.values())==(2*L)**k)
+            sensitive = False
+            for C,(a,b) in hist.items():
+                if not a*b:
+                    continue
+                sensitive = True
+                flagged += 1
+                check(k>=L//2)
+                # Components use all allowed edges between occupied sites,
+                # including edges absent from the particular representative.
+                left = set(C)
+                spans = False
+                while left:
+                    seen = {left.pop()}
+                    while True:
+                        new = {i for i in left
+                               if any(tuple(sorted((i,j))) in allowed for j in seen)}
+                        if not new:
+                            break
+                        seen.update(new)
+                        left.difference_update(new)
+                    spans |= len({i%L for i in seen})==L
+                check(spans)
+            clocks += 1
+            informative += sensitive
+            draws += len(words)
+            without_global_run += int(sensitive and each_boundary)
+    check(without_global_run>0)
+    print(f"Site clocks: {clocks} schedules, {draws} words and {flagged} sign-sensitive sectors. Among {informative} informative schedules, {without_global_run} reset somewhere at every boundary.")
+
+
+def test_common_clock():
+    # Laplace transform for a synthetic rational mark survival function
+    # using the actual renewal convention. The last run is censored.
+    cases = 0
+    for stay in (Q(1,5),Q(1,2),Q(8,9)):
+        for t in range(2,12):
+            weights = [Q(1)]+[Q(5,5+j*j) for j in range(1,t+1)]
+            mass = direct = Q(0)
+            for pattern in product((0,1),repeat=t-1):
+                runs = [1]
+                for bit in pattern:
+                    if bit:
+                        runs[-1] += 1
+                    else:
+                        runs.append(1)
+                count = sum(pattern)
+                p = stay**count*(1-stay)**(t-1-count)
+                mass += p
+                direct += p*prod(weights[j] for j in runs)
+            dp = [Q(1)]
+            for j in range(1,t+1):
+                dp.append(stay**(j-1)*weights[j]+sum(
+                    stay**(r-1)*(1-stay)*weights[r]*dp[j-r] for r in range(1,j)))
+            check(mass==1 and direct==dp[-1])
+            cases += 1
+    print(f"Common clock: {cases} exact last-run recursions with rational survival weights.")
+
+
+def test_layouts():
+    # Compare exactly the summed root-fidelity loss over schedules for
+    # a diagonal phase oracle WITH the clocks revealed, at first order.
+    # Only two perfect matchings occur in a sign-sensitive sector there.
+    # Every ordering of either matching is included.
+    cases = 0
+    values = []
+    for L,G in ((6,3),(8,2),(8,4),(10,2)):
+        q = L//2
+        w = L//G
+        pairs = [list(permutations(range(j,L,2))) for j in (0,1)]
+        def profile(groups):
+            loss = 0
+            for mask in range(1<<(G*(q-1))):
+                labels = [tuple(range(L))]
+                for t in range(1,q):
+                    resets = mask>>(G*(t-1))
+                    labels.append(tuple(t*L+j if resets>>groups[j]&1 else labels[-1][j]
+                                        for j in range(L)))
+                def flag(word):
+                    x = [-1]*L
+                    for t,j in enumerate(word):
+                        x[j] = labels[t][j]
+                        x[(j+1)%L] = labels[t][(j+1)%L]
+                    return tuple(x)
+                e,f = [Counter(map(flag,M)) for M in pairs]
+                loss += 2*sum((e&f).values())
+            return loss
+        a,b = profile([i//w for i in range(L)]),profile([i%G for i in range(L)])
+        check(a>0 and b>0)
+        values.append((a,b))
+        cases += 2*(1<<(G*(q-1)))
+    check(values==[(48,156),(104,928),(2304,15952),(1152,10420)])
+    # For equal-size groups, conjugacy of the full channels just
+    # permutes site labels j*w+i to i*G+j at all times. The schedule
+    # statistic above keeps the ring edges in their original positions.
+    print(f"Clock layouts: {cases} labeled schedules at first distinction. Summed orientation weights (contiguous, interleaved) {values}.")
+
+
+def test_paired_log():
+    # Purely algebraic check of the bias removal by independent factors.
+    # Correlated reuse of a single group gives a different answer.
+    def cmul(x,y):
+        return x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]
+    def series(seq):
+        z,s = (Q(1),Q(0)),Q(0)
+        for i,v in enumerate(seq,1):
+            z = cmul(z,v)
+            s += Q((-1)**(i+1),i)*z[1]
+        return s
+    cases = 0
+    for p,r in product((Q(1,2),Q(1,4),Q(5,8)),range(2,9)):
+        x,y = (Q(1,8),Q(1,9)),(-Q(1,7),Q(1,15))
+        mean = tuple(p*u+(1-p)*v for u,v in zip(x,y))
+        direct = sum(p**sum(b)*(1-p)**(r-sum(b))*series([x if j else y for j in b])
+                     for b in product((0,1),repeat=r))
+        check(direct==series([mean]*r))
+        check(direct!=p*series([x]*r)+(1-p)*series([y]*r))
+        cases += 1
+    print(f"Phase correction: {cases} independent logarithm expansions and negative controls for reusing a sample.")
+
+
+def phase_walk(n,counts,k):
+    M,q = 2*n+1,8*n-1
+    w = [1]+[0]*(M-1)
+    for j,c in enumerate(counts,1):
+        for s in [j]*c+[-j]*(k-c):
+            w = [q*e+w[(i-s)%M] for i,e in enumerate(w)]
+    return w
+
+
+def test_cyclic_profiles():
+    # Exactly enumerate the coefficients of the residue law. Its cyclic
+    # autocorrelation is equivalent to squared Fourier moduli at all labels.
+    cases = 0
+    for n,k in product(range(2,6),range(1,5)):
+        M,q = 2*n+1,8*n-1
+        seen = set()
+        ref = None
+        for counts in product(range(k+1),repeat=n):
+            w = phase_walk(n,counts,k)
+            check(sum(w)==(q+1)**(n*k))
+            peak = [i for i,x in enumerate(w) if x%q]
+            check(len(peak)==1 and w[peak[0]]%q==1)
+            t = peak[0]
+            key = tuple(w[t:]+w[:t])
+            check(key not in seen)
+            seen.add(key)
+            check(all(key[-j]//q%q==counts[j-1] and key[j]//q%q==k-counts[j-1]
+                      for j in range(1,n+1)))
+            if k>=2:
+                check(min(key)>0)
+            corr = tuple(sum(w[j]*w[(j+i)%M] for j in range(M)) for i in range(M))
+            if ref is None:
+                ref = corr
+            check(ref==corr)
+            cases += 1
+        check(len(seen)==(k+1)**n)
+    print(f"Sign profiles: {cases} distinct cyclic translations with a common autocorrelation at each size.")
+
+
+def test_address_witness():
+    cases = 0
+    for n in range(2,7):
+        q,M = 8*n-1,2*n+1
+        data = {x:phase_walk(n,x,1) for x in product(range(2),repeat=n)}
+        for src,w in data.items():
+            pos = [j if x else M-j for j,x in enumerate(src,1)]
+            for dst,v in data.items():
+                a = sum(x!=y for x,y in zip(src,dst))
+                score = sum(w[j]-v[j] for j in pos)
+                check(score*4>=3*a*(q+1)**(n-1))
+                cases += 1
+    print(f"One-copy transport: {cases} exact signed-address witnesses, all ordered flag pairs through n=6.")
+
+
+def test_word_masks():
+    # The sign code on all nonzero addresses. Multiplying by a
+    # deterministic mask does not change one- or two-coordinate laws.
+    pairs = 0
+    for d in range(2,7):
+        n = 2**d-1
+        rows = [tuple((a&b).bit_count()%2 ^ ((b*b+b//3)%2)
+                      for b in range(1,n+1)) for a in range(1<<d)]
+        for i in range(n):
+            check(sum(x[i] for x in rows)*2==len(rows))
+            for j in range(i):
+                check(set(Counter((x[i],x[j]) for x in rows).values())=={1<<(d-2)})
+                pairs += 1
+    print(f"Walsh flags: {pairs} masked pairs with all four outputs equally frequent.")
+
+
+def test_martingale_control():
+    # Forward simulation in the two-row example. The target average
+    # profile is a convolution of two independent fair orientations at
+    # each site. The reverse cost E|Bin(2,1/2)-1| is exactly 1/2.
+    cases = []
+    for n in (2,4,8,16,32):
+        M,q = 2*n+1,8*n-1
+        src = phase_walk(n,[1]*n,2)
+        w = [1]+[0]*(M-1)
+        for j in range(1,n+1):
+            for _ in range(2):
+                w = [2*q*x+w[(i+j)%M]+w[(i-j)%M] for i,x in enumerate(w)]
+        d = Q(sum(abs(a*2**(2*n)-b) for a,b in zip(src,w)),2*(2*(q+1))**(2*n))
+        check(sum(w)==(2*(q+1))**(2*n) and 0<d<=Q(1,32*n))
+        # The telescoping error is at most the sum of the probabilities
+        # of two successes at the same site, as the one-hit laws agree.
+        check(d<=Q(n,(q+1)**2))
+        cases.append(d)
+    check(sum(Q(comb(2,i)*abs(i-1),4) for i in range(3))==Q(1,2))
+    print(f"Conditional means: {len(cases)} forward profile comparisons through n=32 and reverse cost 1/2.")
+
+
 if __name__ == "__main__":
+    test_cyclic_profiles()
+    test_address_witness()
+    test_word_masks()
+    test_martingale_control()
     test_counts()
     test_flags()
     test_phase_variance()
     test_calibration()
     test_flag_xor()
     test_matching()
+    test_grid()
+    test_product_readout()
+    test_link_cost()
+    test_lifted_loops()
+    test_site_clocks()
+    test_common_clock()
+    test_layouts()
+    test_paired_log()
     test_hidden_clock()
     rate_interval()

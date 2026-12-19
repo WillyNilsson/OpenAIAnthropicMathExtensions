@@ -1,0 +1,2769 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson with ChatGPT/Codex},pdftitle={Recurrence zeros and exact quantum memory}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Recurrence zeros and exact quantum memory}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note\quad\textbar\quad Arithmetic and quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\dagger}
+\newcommand{\imag}{\mathrm i}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\trn}{\mathsf T}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dt}[2]{\tfrac12\|#1-#2\|_1}
+\newcommand{\alfile}[3]{\href{https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-#1/src/#2.lean}{\texttt{#3}}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}ARITHMETIC AND QUANTUM INFORMATION\hfill RESEARCH NOTE\par}
+\vspace{4pt}
+{\color{rulegray}\hrule height 1.15pt}
+\vspace{13pt}
+{\sffamily\bfseries\color{navy}\fontsize{24}{28}\selectfont\raggedright
+Recurrence zeros and\\exact quantum memory\par}
+\vspace{5pt}
+{\sffamily\large\color{secondary}\raggedright
+Finding every change of the required memory along a rational evolution\par}
+\vspace{13pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Research direction and coordination\par}
+{\sffamily\small ChatGPT/Codex\hfill\color{secondary}Mathematical development and checks\par}
+\vspace{7pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+Let $q$ count the distinct nonzero characteristic roots of
+an integer linear recurrence given in $S$ bits. Using the
+explicit Subspace Theorem of Alp\"oge, an anonymous collaborator
+and Claude, we give a deterministic algorithm for the entire
+zero set in time $\exp(2^{O(q\log(q+1))})S^{O(1)}$.
+Root multiplicities are unrestricted. A zero caused by
+cancellation occurs early on each progression. A later
+zero must be a common polynomial root and can be found
+without evaluating the recurrence there. The released number-field
+Riemann hypothesis, combined with earlier $p$-adic methods,
+gives a deterministic candidate list and a randomized full
+algorithm in $2^{O(q\log(q+1))} S^{O(1)}$ time.
+
+For finite quantum experiments, matrix ranks determine the
+minimal memory blocks for exact recovery and whether two
+experiments simulate each other without error. This gives
+a corresponding algorithm for all integer times. We construct
+fully separable, full-rank families that agree exactly on every
+small linear fraction of their labels. One family needs more
+qubits even with free classical storage. The other needs more
+bits when all storage counts. Both gaps are linear at small
+fixed error. Any integer recurrence can control exactly
+when the gaps in the zero-error costs disappear.
+A fixed error threshold can instead encode the sign of a
+recurrence, already on one qubit.
+\end{abstract}
+
+\section{Why an isolated late zero matters}\label{intro}
+
+Consider
+\[
+                 u_t=(t-2^b)(2^t+3^t),\qquad t\ge0 .
+\]
+This is an integer recurrence of order four with an
+$O(b+1)$-bit description. Its unique zero has index $2^b$.
+A direct evaluation near that index can use exponentially
+many bits. Yet the factor giving the zero is easy to read
+in this formula. The first problem is to recover that
+information \emph{from the recurrence alone}. The second
+is to prove when a search can safely stop.
+
+We use the convention $\NN=\{0,1,\ldots\}$. An order-$k$
+integer input consists of $k\ge1$ coefficients and $k$
+initial values in ordinary binary, with signs. We write
+\[
+ u_{t+k}=\sum_{i=1}^{k}c_i u_{t+k-i},
+ \qquad f(X)=X^k-\sum_{i=1}^{k}c_i X^{k-i}.
+\]
+The input is explicit, including its zeros. Sparse or
+circuit input is outside the running time claim.
+
+\begin{theorem}[All zeros, with unrestricted multiplicity]\label{fpt}
+Let $q$ be the number of distinct nonzero roots of $f$
+over $\C$. The set of $t\in\NN$ with $u_t=0$ can be
+returned as disjoint arithmetic progressions and isolated
+indices, all in binary, in deterministic bit time
+\begin{equation}\label{timebound}
+                    2^{2^{O(q\log(q+1))}} S^{O(1)} ,
+\end{equation}
+where $S$ is the input length and the polynomial exponent
+is absolute. One can use the number for the minimal
+annihilator instead. For fixed order there is a computable
+$C_k$ such that beyond $C_k(S+1)$ every zero, on the
+progressions specified in the proof, arises from simultaneous
+vanishing of the polynomial coefficients.
+\end{theorem}
+
+This is a fixed-parameter bound in $q$, including when
+$k$ grows. It also gives deterministic polynomial time
+at each fixed order for both bounded and unbounded Skolem
+questions. A binary search horizon need only be compared
+with the output. The constants from the arithmetic input
+are exceptionally large. Section~\ref{practice} separates
+the bit theorem from the shortcuts actually run.
+
+\paragraph{The arithmetic input.}
+The decision problem itself and the computability of the
+complete integer zero set are in the released
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/SkolemProblem.lean}{\texttt{SkolemProblem.Statement}}
+of Alp\"oge, the anonymous collaborator and Claude
+\cite{aac,mit}. We use their \emph{other} result
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/EffectiveSubspace.lean}{\texttt{EffectiveSubspace.Statement}}.
+The direct height proof below depends on that precise
+statement. It gives the dependence on $q$ in \eqref{timebound}.
+Section~\ref{inside} gives a shorter route to fixed-parameter
+tractability through an internal lemma in project 03. The
+lemma itself distinguishes genuine cancellations from
+simultaneous coefficient zeros.
+
+Goel \cite[Lemma 2.5]{goel} gives a related descent for
+polynomial-exponential sums, keeping the set of finite
+places fixed. A Cauchy bound in that argument allows a
+cutoff exponential in coefficient height. We retain the
+polynomial exceptions in the output and bound cancellations
+after specialization. At fixed order the earlier complexity
+work of Bacik, Ouaknine and Worrell \cite{bow} gives
+a randomized bounded-index algorithm and, in particular,
+a $\mathsf{coRP}$ bound at order at most four for the
+unbounded question. Their work uses $p$-adic isolation.
+The present algorithm uses rational linear systems, a
+height bound and exact polynomial root isolation.
+No assertion of priority is needed for any of the proofs.
+
+\paragraph{A reason to care about all the zeros.}
+Suppose an apparatus emits an unknown member of a finite
+list of density matrices. The time $t$ is known to the
+encoder and decoder. They must use the same maps for
+all labels at that time. A recovered state must match
+the original density matrix. We demand no preservation
+of an inaccessible purification. No shared entanglement
+or external side information is allowed. A classical
+message is counted in total memory.
+
+A memory with quantum blocks of dimensions
+$D_1,\ldots,D_l$ is a direct sum of matrix algebras
+$\bigoplus_{a=1}^l M_{D_a}(\C)$. The block index is
+classical. We charge $\log_2\sum_a D_a$ total bits,
+or $\log_2\max_a D_a$ qubits if classical storage
+is free. A quantum experiment is just the indexed list
+of states. Two experiments are reversible copies of
+one another if there is a quantum channel in each
+direction preserving the labels. Here and below a
+channel is completely positive and trace preserving.
+
+\begin{theorem}[Complete exact memory profiles]\label{profiles}
+Suppose the real and imaginary parts of all entries of
+one or two finite experiments are rational linear
+readouts of a common rational matrix power $F^t$.
+Constant terms may use an extra identity block.
+The matrices are promised to be states at each integer
+time. Write $p$ for the largest output Hilbert space
+dimension, and $q$ for the number of distinct nonzero
+eigenvalues of $F$. There is a deterministic algorithm,
+with bit time $g(p,q) S^{O(1)}$ for computable $g$,
+which returns the following data.
+\begin{enumerate}
+\item All times for each possible list of irreducible
+memory dimensions. A given direct-sum memory works
+exactly when the dimensions in that list can be packed
+as indivisible items into its blocks.
+\item All times of exact reversible equivalence for
+the two experiments with matching labels.
+\end{enumerate}
+The output consists of finitely many isolated times
+and progressions, possibly with binary endpoints. The polynomial exponent is independent
+of both parameters. The sizes of Jordan blocks and the
+number of labels need no separate bounds.
+\end{theorem}
+
+The quantum part of this theorem builds on the
+Koashi--Imoto decomposition and quantum statistical
+sufficiency \cite{ki,ki2,jp}. Sections~\ref{algebra}
+and \ref{ranks} give a proof that avoids spectral
+choices in the computation. They also give an
+unconditional polynomial algorithm in unbounded
+output dimension for a single rational geometric
+scale with polynomial modulation.
+
+\paragraph{What can be hidden from small comparisons.}
+In Section~\ref{pauli}, a binary matrix specifies
+which pairs of Pauli operators anticommute. Even
+one common unitary on each small sublist can fail
+to predict the memory required for the entire list.
+Bell measurements give a converse against approximate
+compression, including encoders that change the
+classical block. Section~\ref{clocks} makes the time
+dependence explicit and separates equality questions
+from sign questions. The Pauli constructions use
+mixed states in a calibrated frame and a single
+unknown label. The hidden-frame copying problems of
+\cite{frames} use different experiments.
+
+\section{How far can a cancellation occur?}\label{arithmetic}
+
+Let $K$ be a number field of degree $d$. For finite
+places use $|x|_v=(\mathrm N\mathfrak p)^{-\operatorname{ord}_{\mathfrak p}x}$
+and weight one. For infinite places use the ordinary
+absolute value with weight $d_v=1$ or $2$ according
+as the place is real or complex. Thus
+$\sum_v d_v\ln |x|_v=0$ for $x\ne0$. Write
+\[
+ h(x)=d^{-1}\sum_v d_v\ln\|x\|_v,\qquad
+ \|x\|_v=\max_i |x_i|_v
+\]
+for a nonzero vector, and $h_+(b)=h(1,b)$ for a
+scalar or list. In particular $h$ is projective.
+We use $h_+(bc)\le h_+(b)+h_+(c)$ for scalars,
+$h_+(b^t)=t h_+(b)$ for $t\in\NN$, and
+$h_+(x_i/x_j)\le h(x)$ for $x_j\ne0$. These
+follow place by place and from the product formula.
+
+Let $T$ be a finite set of finite places, $\mathcal S$
+its union with the infinite places, and put
+\[
+ B_K(T)=1+\ln|\operatorname{disc} K|
+                    +\sum_{v\in T}\ln\mathrm N\mathfrak p_v .
+\]
+An $\mathcal S$-unit has absolute value one outside
+$\mathcal S$. For $r,R,d\ge1$ put
+\begin{equation}\label{single}
+ \begin{split}
+ C(r,R,d)&=2^{U(r,R,d)},\\
+ U(r,R,d)&=(16(r+R+1))^{3r+70}(d+1)^7\,2^6\\
+         &\hspace{12mm}\cdot
+          (1+\lfloor\log_2(2(d+1))\rfloor)^7 .
+ \end{split}
+\end{equation}
+
+\paragraph{Exact external hypothesis used \cite{aac}.}
+Take $r\ge2$ and a list of $R$ linear forms on
+$K^r$, each with coefficient height $h_+=0$.
+At every $v\in\mathcal S$ select $r$ linearly
+independent forms $L_{vi}$ from the list. If
+$x\in K^r\setminus\{0\}$ satisfies
+\begin{equation}\label{subspace}
+ \prod_{v\in\mathcal S}\prod_{i=1}^r
+ \left(\frac{|L_{vi}(x)|_v}{\|x\|_v}\right)^{d_v}
+ \le e^{-(r+1/2)d h(x)},\qquad h(x)>C(r,R,d)B_K(T),
+\end{equation}
+there exists $y\in K^r\setminus\{0\}$ with
+$\sum_i y_ix_i=0$ and $h(y)\le4^r(r+1)^2$.
+This is the case $n=1$ of the released statement.
+Its function named \texttt{affineHeight} is $h$
+on vectors. Its height for forms prepends $1$.
+This distinction makes the normalization below work.
+The choices of forms are independent across places.
+
+\begin{lemma}[Specialized coefficients]\label{mixed}
+Let $2\le s\le q$, $d\le D$ and let
+$\beta_1,\ldots,\beta_s$ be nonzero $\mathcal S$-units.
+Suppose
+\[
+          h_+(\beta_i/\beta_j)\ge\kappa>0
+                    \qquad(i\ne j).
+\]
+Fix a time $t\in\NN$. Suppose that $a_i\in K$,
+$h_+(a_i)\le H$, and
+\[
+          \sum_i a_i\beta_i^t=0,\qquad
+                     (a_i)_i\ne0 .
+\]
+The following bound holds even if the $a_i$ depend on $t$.
+\begin{equation}\label{cancellation}
+ t\kappa \le G(H+W)+C(q,q+1,D)B_K(T),\qquad
+ G=2+2(q+1)^2,\quad W=q\,4^q(q+1)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Delete zero terms. We will descend to a shorter
+relation. Each descent can increase the individual
+coefficient height by at most $4^q(q+1)^2$.
+Since there are fewer than $q$ descents, throughout
+we may use $H_*=H+W$. Suppose \eqref{cancellation}
+fails. A two-term relation would give
+$t\kappa\le h_+(a_j/a_i)\le2H_*$, a contradiction.
+One term is impossible.
+
+In a relation with $r+1\ge3$ terms, reindex and put
+$z_i=a_i\beta_i^t$ and $x=(z_1,\ldots,z_r)$.
+Now $z_{r+1}=-\sum_{i\le r}z_i$. Taking the ratio
+of two coordinates of $x$ gives
+\[
+             h(x)\ge t\kappa-2H_*
+       > 2(q+1)^2 H_*+C(q,q+1,D) B_K(T).
+\]
+Use the $r$ coordinates and their negative sum as
+the list of $r+1$ forms. All have coefficient height
+zero. At each place omit a largest term of $z$ in
+absolute value. The remaining forms are independent,
+including when a coordinate is omitted. At $v$ the
+unweighted local product on the left of \eqref{subspace}
+is bounded by
+\[
+               \frac{\prod_{i=1}^{r+1}|z_i|_v}
+                    {\|x\|_v^{r+1}} .
+\]
+The logarithm of the numerator, summed with weights
+over $\mathcal S$, is at most $d(r+1)H_*$. Indeed
+the contributions of each $\beta_i$ sum to zero.
+Outside $\mathcal S$, $\|x\|_v$ is the maximum of
+the corresponding coefficient norms. The weighted
+sum of its logarithm there is at most $drH_*$.
+Consequently the log of the full product is at most
+\[
+      -(r+1)d h(x)+d(r+1)^2 H_*
+                      \le -(r+1/2)d h(x).
+\]
+In particular no new primes from a varying coefficient
+are added to $T$. Monotonicity in \eqref{single}
+gives the strict height hypothesis. Apply
+\eqref{subspace} and divide the resulting $y$ by
+one nonzero coordinate. Each entry then has scalar
+height at most $4^r(r+1)^2$. The new relation
+$\sum_{i=1}^{r} (y_i a_i)\beta_i^t=0$ has at least one
+nonzero coefficient, before deleting zero terms,
+and strictly fewer terms. Its coefficient heights obey
+the promised increment. This proves the contradiction
+by finite descent.
+\end{proof}
+
+A feature of Lemma~\ref{mixed} is that only the values
+$a_i$ enter its proof. We can specialize a polynomial
+of degree $E$ at $t$, pay a term $E\ln(t+1)$ in
+height, and use the same subspace constant for all
+degrees. If \emph{all} values vanish we do no descent.
+
+\subsection{What the internal Lean lemma supplies}\label{inside}
+
+There is an alternative derivation of the parameter
+dependence $f(q)S^{O(1)}$ for some computable $f$.
+It also identifies which idea was already in the
+released proof. The file names below link to the
+unofficial mirror at a fixed commit. Section~\ref{sources}
+gives the source and verification details.
+
+In project 03, \alfile{03}{P/M44426}{M44426}
+defines \texttt{w339044}. In our notation its
+hypotheses include nonzero bases with no torsion
+quotients, polynomial degrees at most $e$, a zero
+of the sum at an integer $t$, and at least one
+nonzero coefficient \emph{value} at $t$.
+It bounds $|t|$ by $A$ times one plus the
+height of the bases, the sum of the coefficient-list
+heights and the log absolute discriminant.
+Here the list heights prepend $1$.
+The same file defines \texttt{w955737}, the
+uniform version. In \alfile{03}{P/M15024}{M15024},
+\texttt{w464577} proves it for the explicit
+function \texttt{w425891} of the term count,
+degree bound and field degree. The large constant
+in that route depends on all three parameters.
+
+Use the lemma at degree \emph{zero}, with the
+constant polynomials $a_i=P_i(t)$. This is allowed
+because the uniform quantifier over polynomials
+is taken afresh at every application. It avoids putting
+the multiplicity bound into the parameter function.
+The extra height of the bases is harmless for the
+bit estimates below. This gives another route to a
+uniform cutoff linear in the coefficient heights up
+to a logarithm in $t$. For the explicit dependence
+in \eqref{timebound} we rely only on
+\eqref{subspace} and the preceding proof.
+
+The public periodicity proof in
+\alfile{03}{P/M44661}{M44661} uses the general
+reduction in \alfile{03}{P/M85133}{M85133}.
+The intermediate conditions in
+\alfile{03}{P/M75280}{M75280} include both
+a coefficient root bound and regrouping on
+progressions. We replace the root bound by a
+rational common-root computation. This matters when
+a polynomial supplies a late isolated zero.
+
+\section{A rational algorithm for all the zeros}\label{algorithm}
+
+The proof of Theorem~\ref{fpt} has three steps. We
+separate torsion using traces. We then put the
+polynomial exceptions in a rational basis. Finally
+we account for the bit cost of every operation,
+including the search.
+
+\subsection{Traces and periods}
+
+We may first minimize the input. Take the columns
+$(u_{i+j})_{0\le i<k}$ for $0\le j\le k$ and stop at
+the first column dependent on the previous ones.
+The resulting monic relation holds for all shifts.
+Indeed its residual obeys the original order-$k$
+recurrence and vanishes on the first $k$ terms.
+The minimal monic relation divides $f$ by polynomial
+division, so has integral coefficients by Gauss's lemma.
+A dependent first column gives the identically zero
+sequence. Otherwise use the new order and coefficients
+in what follows. The first $2k$ values, the system and
+its minors have polynomial bit length. In particular
+minimization preserves a linear bound in $S+1$ at
+fixed original order.
+
+Write $f=X^\nu f_*$ with $f_*(0)\ne0$. Let
+$\alpha_1,\ldots,\alpha_q$ be the distinct roots of
+$f_*$ and $m_i$ their multiplicities. Starting at
+index $\nu$, the sequence obeys $f_*$. If $q=0$,
+only the prefix of length $\nu$ needs inspection.
+Otherwise compute the integer power sums
+\[
+           T_j=\sum_i m_i\alpha_i^j\quad(j\ge0)
+\]
+by Newton identities, with $T_0=k-\nu$.
+For any integer $L\ge1$ and any $b$ at least the
+number of distinct $\alpha_i^L$,
+\begin{equation}\label{hankel}
+       \rank(T_{L(i+j)})_{0\le i,j<b}
+                 =\#\{\alpha_i^L:1\le i\le q\}.
+\end{equation}
+Indeed this matrix is $V\diag(w)V^{\mathsf T}$ with
+$V$ the rectangular Vandermonde matrix and $w$ the
+positive combined multiplicities. The first matrix
+has full column rank and its transpose is onto. No
+positive-definiteness over $\C$ is needed.
+
+Compute $q$ by \eqref{hankel} at $L=1,b=k$.
+If $\alpha_i/\alpha_j$ has finite order $m$, then
+$\varphi(m)\le q^2$, since each $\alpha_i$ has
+degree at most $q$. Moreover $\varphi(m)\ge\sqrt{m/2}$.
+For an odd prime power $p^a$ one has
+$p^{a-1}(p-1)\ge p^{a/2}$, and for powers of two
+one loses at most $\sqrt2$. Start at $P=1$ and for
+$m=2,\ldots,2q^4$ replace $P$ by $mP$ exactly if
+this decreases the rank in \eqref{hankel}. One can
+skip $m$ with $\varphi(m)>q^2$. A pair of order $m$
+has merged by the end of its step, even if other
+pairs have already merged. No nontorsion quotient
+can become torsion after powering. There are at most
+$q-1$ decreases, so
+\begin{equation}\label{period}
+ P\le(2q^4)^{q-1}.
+\end{equation}
+Write $\beta_1,\ldots,\beta_s$ for the distinct
+$\alpha_i^P$, and $w_i$ for their grouped multiplicities.
+No number field operations were needed to find $P$ or $s$.
+
+\subsection{The common polynomial roots}
+
+For each $0\le a<P$ let
+\[
+           v_t=u_{\nu+a+Pt},\quad
+           h_0=k-\nu-q+1,\quad b=s h_0 .
+\]
+There are rational polynomials $Q_0,\ldots,Q_{s-1}$
+of degree less than $h_0$, allowing zero polynomials,
+such that
+\begin{align}
+  v_t&=\sum_{j=0}^{s-1}Q_j(t)T_{P(t+j)}
+       =\sum_{i=1}^{s} w_i\beta_i^t
+                     \sum_{j=0}^{s-1}\beta_i^j Q_j(t).
+              \label{tracebasis}
+\end{align}
+They are unique and obtained by solving the system
+with row $t$ given by
+\[
+     \big(t^\ell T_{P(t+j)}\big)_
+     {0\le j<s,\,0\le\ell<h_0},
+       \quad\text{right side } v_t,\qquad 0\le t<b.
+\]
+
+To prove these assertions, the solutions of $f_*$
+are spanned by $t^\ell\alpha_i^t$, $0\le\ell<m_i$.
+The shift minus $\alpha_i$ lowers the polynomial
+degree on its own component and is invertible
+on the other components. Applying the other factors
+therefore isolates each component, which proves
+independence. The total dimension is $\deg f_*$ by
+the initial-value description. Since $m_i\le h_0$,
+the section $v$ lies in the span of $t^\ell\beta_i^t$
+for $\ell<h_0$. These $b$ sequences are independent
+by the same argument. Their first $b$ evaluations
+are independent since they obey a common monic
+order-$b$ recurrence. The transformation from $Q_j$
+to their coefficients in \eqref{tracebasis} is a
+Vandermonde matrix times an invertible diagonal
+matrix on the appropriate side. Thus the rational
+system is invertible.
+
+In particular, for each fixed $t$, all the
+coefficients of the $\beta_i^t$ vanish if and only if
+\begin{equation}\label{joint}
+                         Q_j(t)=0\quad(0\le j<s).
+\end{equation}
+An all-zero table gives an entire progression.
+Otherwise the common nonnegative integer roots are
+the roots of the rational gcd of the nonzero rows.
+There are at most $h_0-1$ of them. One can instead
+isolate the integer roots of any one nonzero row
+and test those candidates against the others, with
+no gcd required. When $s=1$ this completes the section.
+
+\paragraph{Integer roots in binary.}
+For completeness, clear denominators of a nonzero
+polynomial $p$ of degree $E$. Use a Cauchy bound
+$2+\max_{j<E}\lfloor |p_j/p_E|\rfloor$ for the
+nonnegative roots, returning none for a constant.
+We need the bound only in binary. To find the
+intervals of constant sign on an integer interval
+$[0,M]$, recurse on $p(t+1)-p(t)$ on $[0,M-1]$.
+Each such interval gives a monotone stretch of $p$
+including one more endpoint. Bisect for the first
+weak and strict crossings of zero on each nonconstant
+stretch. Join adjacent intervals of equal sign, counting
+shared endpoints once. Stop at constants or singletons.
+A nonzero degree-$E$ polynomial has at most $2E+1$
+sign intervals by its real roots. All orders of finite
+differences through $E$ have polynomial bit sizes,
+as is also seen by expanding them as binomial
+combinations of shifts by integers at most $E$.
+Evaluation uses polynomial time in $E$, coefficient
+length and $\log(M+2)$. This proves the claimed bit
+bound, including for large repeated integer roots.
+
+\subsection{Explicit cutoff for the rest}\label{cut}
+
+Assume $s\ge2$. For a positive integer $a$ let
+$\ell(a)=1+\lfloor\log_2 a\rfloor$. Use
+\[
+ D=q!,\qquad U=1+\max_i|c_i|,\qquad e=q^2,\qquad
+ N_e=1+e^2(2\cdot4^e+1)^{e+1},\qquad I=2eN_e .
+\]
+Every conjugate of each $\alpha_i$ has modulus at
+most $U$. The splitting field $K$ has degree $d\le D$.
+Take $T$ to consist of primes of $K$ above rational
+primes dividing $f_*(0)$. These include all the
+finite places at which a $\beta_i$ fails to be a
+unit, by integrality and the product of the roots.
+The sum of log norms in $T$ is at most $d\ln U$.
+
+There is an integral primitive element of $K$ of
+the form $\sum_i b_i\alpha_i$, $0\le b_i\le D^2$.
+Each pair of distinct embeddings excludes one
+proper hyperplane in this grid. Such a hyperplane
+contains at most $(D^2+1)^{q-1}$ grid points, so
+the union cannot fill the grid. The discriminant
+of the resulting power basis dominates the absolute
+field discriminant in magnitude. Bound every conjugate
+difference by $2q(D^2+1)U$ to get
+\begin{equation}\label{disc}
+ B_K(T)\le L:=1+D\ell(U)+D^2\ell(2q(D^2+1)U).
+\end{equation}
+
+Also $h_+(\beta_i/\beta_j)>1/I$ for distinct
+indices. Each such ratio is a power of an element
+of degree at most $e$. If its height were at most
+$1/I$, the first $N_e$ positive powers would have
+height at most $1/(2e)$. Each would be integral
+because a finite denominator would contribute
+at least $\ln(2)/e$. Each conjugate would have
+modulus at most $\exp(1/2)<3$. Their monic minimal
+polynomials then have integer coefficients of
+magnitude at most $4^e$, by elementary symmetric
+functions. There are fewer than $N_e$ possible
+roots, counting all degrees through $e$. Two powers
+would agree, contradicting the choice of $P$.
+
+Take a positive common denominator $J$ of the
+$Q_j$ and let $V$ be the largest absolute integer
+coefficient of the $JQ_j$. The all-zero case has
+already been removed. The scalar heights of the
+specialized coefficients $w_i\sum_j \beta_i^j Q_j(t)$
+are at most
+\begin{equation}\label{coefheight}
+ H_0+k\ln(t+1),\qquad
+ H_0=\ell(J)+\ell(s k^2 V)+P(s-1)\ell(U).
+\end{equation}
+Indeed after multiplying by $J$ each is integral,
+and every conjugate has absolute value at most
+$s k^2 V U^{P(s-1)}(t+1)^k$.
+Lemma~\ref{mixed}, with $\kappa=1/I$, shows that
+a zero outside \eqref{joint} requires
+\[
+ t\le I\big(G(H_0+W)+C(q,q+1,D)L\big)+IGk\ln(t+1).
+\]
+Since $\ln(1+t)\le\sqrt t$ for $t\ge0$ and
+$2B\sqrt t\le t+B^2$, it suffices to inspect
+\begin{equation}\label{mixedbound}
+ 0\le t\le
+  2IG(H_0+W)+(IGk)^2+2IL\, C(q,q+1,D).
+\end{equation}
+The larger constants in this display are independent
+of $k$ and $S$ once $q$ is fixed, apart from the
+displayed degree and input height factors. The extra
+factor $P$ in \eqref{coefheight} is harmless by
+\eqref{period}. To return a disjoint list, inspect
+the transient directly, emit the zero progressions,
+and in each other section take the union of the
+common roots and the zeros found through
+\eqref{mixedbound}, counting a coincidence only once.
+
+\subsection{Bit cost}
+
+The largest period tested is at most $(2q^4)^q$.
+Before the search, powers and initial terms are needed
+only through $2^{O(q\log(q+1))}\poly(k)$.
+A recurrence step increases the bit length of
+the running maximum by at most
+$O(1+\log(k+1)+\ell(U))$. Trace powers satisfy
+$|T_j|\le k U^j$. The linear systems have at most
+$k^2$ unknowns each. By the determinant formula,
+a $b$-row integral system with entries of bit length
+at most $B$, including the right side, has all
+minors of bit length $O(b(B+\log(b+1)))$.
+Use fraction-free elimination or reduced rational
+elimination with the usual minor ratios. These
+observations bound $\ell(J)$ and $\ell(V)$ by
+$2^{O(q\log(q+1))} S^{O(1)}$, for example by
+using the determinant as common denominator.
+At fixed $k$ all these bit lengths are $O_k(S+1)$.
+
+Finally $\log_2 C(q,q+1,q!)=2^{O(q\log(q+1))}$
+and $\ell(I)$ is polynomial in $q$. Thus even
+direct evaluation through \eqref{mixedbound} after
+restoring the period and prefix takes the time
+in \eqref{timebound}. The bit lengths of the terms
+grow at most linearly in the number of steps times
+the cost per step in bits. Any fixed polynomial
+overhead in that bound is absorbed in \eqref{timebound}.
+At fixed order \eqref{mixedbound} is linear in
+$S+1$, while each isolated polynomial root has a
+binary description of length $O_k(S+1)$. This
+proves Theorem~\ref{fpt}.
+
+\paragraph{Rational input.}
+The same statement holds for rational coefficients
+and initials. Clear initial denominators by a
+common nonzero integer $J_0$ and take $b_0>0$
+clearing the recurrence denominators. The sequence
+$J_0 b_0^t u_t$ has integral initials and lags
+$b_0^i c_i$, the same zero set, and the same number
+of distinct nonzero roots. The conversion has
+polynomial bit cost and preserves the fixed-order
+linear length bound.
+
+\section{A shorter candidate list via a second arithmetic input}\label{fast}
+
+The exponent in \eqref{mixedbound} has a useful
+feature. The \emph{bit length} of the search horizon
+is singly exponential in $q\log(q+1)$ and polynomial
+in the input length. A second result of the same
+release allows one to exploit this.
+
+\begin{theorem}[Uniform candidate isolation]\label{fastresult}
+Use \eqref{subspace} and the Dedekind zeta hypothesis
+specified below. In deterministic bit time
+\begin{equation}\label{fasttime}
+                    2^{O(q\log(q+1))} S^{O(1)}
+\end{equation}
+one can compute all the identically zero progressions
+and a list of candidate indices covering all other
+zeros, together with a straight-line integer circuit
+for the value at each candidate. The same time bound,
+with an additional polynomial factor in
+$1+\log(1/\delta)$, gives a randomized full zero list
+which never misses a zero and is exact with probability
+at least $1-\delta$, for $0<\delta<1$.
+For a bounded interval supplied in binary the
+deterministic candidate and randomized list statements
+hold with the bit length of the endpoint added to $S$
+and with only the zeta hypothesis.
+\end{theorem}
+
+This uses the strategy of Bacik, Ouaknine and Worrell
+\cite[Section 3]{bow}. In particular the use of
+$p$-adic discs for bounded Skolem and a final
+integer circuit test is theirs. The issue here
+is the dependence of the exponent of $S$ on
+the order. An arbitrary good prime followed by
+a general matrix group period can give a power
+of $S$ depending on the order. We instead choose
+a prime using the splitting field of the
+\emph{distinct} roots and handle all multiplicities
+with one more factor of that prime. We give the
+finite-precision argument to track the uniform cost.
+
+\subsection{The choice of prime}
+
+The second external input is
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ExtendedRiemannHypothesis.lean}{\texttt{ExtendedRiemannHypothesis.Statement}}
+\cite{aac,mit}. For a number field it supplies an entire
+function agreeing with $(s-1)\zeta_K(s)$ on $\Re s>1$,
+whose zeros in $\Re s>0$ lie on $\Re s=1/2$.
+Uniqueness of analytic continuation gives the usual
+hypothesis for the Dedekind zeta function used below.
+Only a splitting field of an integer polynomial is
+needed. The universe restriction of the released
+form causes no difficulty for such a field.
+
+Use $\psi_K(x)=\sum_{(\mathrm N\mathfrak p)^j\le x}
+\ln\mathrm N\mathfrak p$, with $j\ge1$ and
+$\mathfrak p$ a prime ideal. Greni\'e and Molteni
+\cite[Corollary 1.2]{gm} give, under that hypothesis,
+for $x\ge100$,
+\begin{equation}\label{psi}
+ |\psi_K(x)-x|\le\sqrt x
+ \left[\left(\frac{\ln x}{2\pi}+2\right)
+          \ln|\operatorname{disc} K|
+       +\left(\frac{\ln^2 x}{8\pi}+2\right)d\right].
+\end{equation}
+The contribution from prime ideal powers or prime
+ideals of residue degree greater than one is at most
+$d\sqrt x\ln x$. Indeed the underlying prime is at
+most $\sqrt x$, with at most $d$ prime ideals above
+it and at most $\ln x$ total weight per ideal.
+Excluding rational primes dividing
+$(k+1)!\, f_*(0)$ costs at most
+$d\ln |(k+1)!\, f_*(0)|$ in the remaining degree-one
+terms. Thus there is a degree-one prime ideal outside
+these exclusions of norm at most
+\[
+ O\left(\big(2+d+\ln|\operatorname{disc} K|
+                  +d\ln |(k+1)!\, f_*(0)|\big)^4\right).
+\]
+For example put $x=C_0 y^4$ with $y$ the quantity in
+parentheses. Dividing the error and excluded weights
+by $x$ gives a bound tending uniformly to zero as
+the absolute $C_0$ grows, since $(1+\ln^2 y)/y$ is
+bounded on $[2,\infty)$. Use \eqref{disc} to bound
+this norm by \eqref{fasttime}. All roots are integral,
+so reduction at that prime ideal puts all roots of
+$f_*$ in $\mathbb F_p$, where $p$ is the norm. It
+does not matter if some coincide after reduction.
+
+Find any such rational $p>k+1$ by enumerating primes,
+rejecting divisors of $f_*(0)$ and testing splitting
+by trial linear division modulo $p$. No construction
+of $K$ or integer factorization of its discriminant
+is needed. Trial division even for primality is within
+\eqref{fasttime}. For the companion $A$ of $f_*$
+of size $b=k-\nu$ set $L=p(p-1)$. Then
+\begin{equation}\label{unitstep}
+                              A^L\equiv\Id\pmod p.
+\end{equation}
+Indeed $A^{p-1}$ is unipotent over $\mathbb F_p$,
+and the nilpotence index of its difference from the
+identity is at most $b<p$. This proves the claimed
+uniform bound on the number of initial sections.
+If $b=0$ there is no need to choose a prime.
+
+\subsection{Finite lifting with a degree budget}\label{budget}
+
+\begin{proof}[Proof of Theorem~\ref{fastresult}]
+Treat the length-$\nu$ prefix directly. For each
+$0\le a<L$ write the section
+$u_{\nu+a+Lj}=\lambda (A^L)^j v$, with integral
+row and column vectors. If the first $b$ values vanish,
+the full section vanishes by Cayley--Hamilton.
+Its indices form an infinite progression, intersected
+with the supplied interval in the bounded variant.
+
+Consider any remaining section. At a node of depth
+$h$, corresponding to indices $j=z+p^h t$,
+$0\le z<p^h$, write the function as
+\[
+ F(t)=\lambda' B^t v,\quad
+ B=(A^L)^{p^h},\quad
+ \lambda'=\lambda (A^L)^z,\quad D_0=B-\Id .
+\]
+Then $p^{h+1}$ divides every entry of $D_0$ by
+\eqref{unitstep} and the binomial theorem.
+Put $w_i=\lambda' D_0^i v$ and
+$V=\min_{0\le i<b}v_p(w_i)$, with $v_p(0)=\infty$.
+At the root $V<\infty$ by the triangular relation
+between differences and values. For $i\ge b$,
+\[
+                 v_p(w_i)\ge V+(i-b+1)(h+1).
+\]
+Apply Cayley--Hamilton to $D_0/p^{h+1}$ to express
+its $i$-th power as an integral linear combination
+of the first $b$ powers, then restore the scaling.
+Since $p>b+1$, $v_p(i!)\le(i-1)/(p-1)<i-b+1$
+for $i\ge b$. Thus in the finite formula
+\[
+                     F(t)=\sum_{i=0}^t w_i\binom ti
+\]
+the terms $i\ge b$ have polynomial coefficients
+divisible by $p^{V+1}$, in the ring of rationals
+whose denominators are prime to $p$. Upon division
+by $p^V$ and reduction modulo $p$ the first
+$b$ terms give the nonzero polynomial
+\[
+          P(X)=\sum_{i<b}(w_i/p^V)\binom Xi
+                            \quad\text{over }\mathbb F_p .
+\]
+Its degree $r$ is less than $b$. Only residues
+$c\in\{0,\dots,p-1\}$ with $P(c)=0$ need children.
+
+Suppose $c$ has multiplicity $s$ as a root of $P$.
+For an elementary proof of the budget at its child,
+truncate the parent expansion at
+$J\ge\max(b,c+p(b-1))$. This gives the exact
+values needed at all $c+p t$ for $0\le t<b$.
+As a polynomial in $X$, this truncation divided
+by $p^V$ has integral coefficients at $p$ and
+reduces to $P$. After substituting $X=c+pY$,
+its coefficient of degree $s$ has valuation exactly
+$s$ and those of larger degree have valuation
+at least $s+1$. The minimum valuation $j$ of all
+its coefficients satisfies $0\le j\le s$. Divide
+by $p^j$. The result modulo $p$ is a nonzero
+polynomial of degree at most $s<b$. Its values at
+$0,\ldots,b-1$ determine it, including in the
+binomial basis, since $p>b$. The child's initial
+$b$ differences therefore have minimum valuation
+$V+j$ and its reduced degree is at most $s$.
+In particular no such child is identically zero.
+
+The sum of degrees over the children is at most
+the parent degree. Discard degree-zero nodes.
+The width of the retained tree in each section
+is at most $b-1$ at every depth. Its valuations
+at depth $h$ are at most $V_{\rm root}+hb$.
+The initial $V_{\rm root}$ is bounded by the
+largest bit length of a nonzero one of the first
+$b$ section values, since a common power of $p$
+divides the values exactly when it divides their
+differences through order $b-1$. These initial
+terms are computable exactly within \eqref{fasttime}
+as $L$ itself satisfies that bound. Subsequently
+one can use matrix powering modulo
+$p^{V_{\rm root}+hb+1}$ at depth $h$. Testing all
+$p$ residues and computing all indicated differences
+has polynomial bit cost in $S,p,L,h,V_{\rm root}$
+with an absolute exponent.
+
+For the unbounded question take a binary horizon
+$N_*$ covering the prefix, \eqref{mixedbound}
+restored to original indices, and all integer roots
+from \eqref{joint} on nonidentity sections of
+\eqref{tracebasis}. Its bit length satisfies
+\eqref{fasttime}. The progressions for $P$ and $L$
+need not start with the same residue subdivision.
+One may simply use $\operatorname{lcm}(P,L)$ in
+place of $L$ from the beginning. It obeys
+\eqref{unitstep} and the same time bound. Thus
+each retained section is inside a nonidentity
+$P$-section, as required. In the bounded question
+use $L$ directly with the supplied endpoint.
+
+Stop at $p^h>N_*$. Each retained residue gives
+at most one candidate. Matrix powering by repeated
+squaring gives the straight-line circuits for
+their values. There are at most $b-1$ candidates
+per retained initial section. All of these steps
+satisfy \eqref{fasttime}.
+
+For clarity, false positives can be removed with
+bounded one-sided error as follows. A term at
+$n\le N_*$ has at most $B_*=(N_*+1)\poly(S)$
+bits for a readily computed bound from the initial
+vector and companion row norm. A nonzero value
+therefore has at most $B_*$ distinct prime divisors.
+Draw uniform integers up to $X=(100(B_*+2))^2$
+and use any modulus giving nonzero residue to
+remove the candidate. At least a constant times
+$1/\ln X$ of the draws are primes not dividing
+that nonzero value. Indeed for even $X=2m$,
+\[
+  \frac{2^{2m}}{2m+1}\le\binom{2m}{m}\le X^{\pi(X)}.
+\]
+The right inequality follows because the exponent
+of each prime $p$ in the binomial is at most
+$\lfloor\log_p X\rfloor$ by the factorial formula.
+Hence $\pi(X)>X/(2\ln X)$ for $X\ge100$ and
+our choice of $X$ leaves more than $X/(4\ln X)$
+usable primes. Primality testing is unnecessary. Independent repetitions per candidate,
+$O(\log X\,\log(2J_*/\delta))$ with $J_*$ the
+maximum of one and the candidate count, suffice by
+a union bound. One may sample uniformly in a
+power-of-two interval by rounding $X$ up to the
+next power of two. A true zero is never removed.
+Since $\log X$ satisfies \eqref{fasttime}, the
+randomized bound follows.
+\end{proof}
+
+All crucial input-dependent exponents in this proof
+were traded for dependence on $q$ before the
+final integer circuit tests. The cost of the
+deterministic alternative in Theorem~\ref{fpt}
+is higher. No efficient deterministic solution of
+general integer circuit identity testing is assumed.
+
+\section{How to recognize an exact memory}\label{algebra}
+
+Consider a nonempty finite family $\mathcal E=(\rho_i)$
+of density matrices on a finite-dimensional Hilbert
+space. Put $\tau$ equal to their uniform average and
+restrict to its support $V$. This loses nothing
+because every $\rho_i$ is supported there. An output
+off the support can be retracted by projection and
+preparation of a fixed state on the missing trace.
+Write $r=\dim V$. Define the following unital
+complex algebra on $V$.
+\begin{equation}\label{minimal}
+ \AAa=\operatorname{alg}
+ \big\{\Ad_{\tau}^{\,j}(\rho_i\tau^{-1}):
+             0\le j<r^2,\ i\text{ a label}\big\},
+ \qquad \Ad_{\tau}(x)=\tau x\tau^{-1}.
+\end{equation}
+This expression uses the ordinary integer powers
+of a linear map. The map is invertible on a space
+of dimension $r^2$, so its characteristic equation
+supplies all positive and negative powers. In particular
+$\Ad_{\tau}$ maps $\AAa$ onto itself. The adjoint of
+$\Ad_{\tau}^{\,j}(\rho_i\tau^{-1})$ has exponent
+$-1-j$. Thus $\AAa$ is a $*$-algebra.
+
+\begin{lemma}[The blocks that must survive]\label{blocks}
+In a unitary decomposition one has
+\begin{equation}\label{product}
+ V=\bigoplus_j \C^{d_j}\otimes\C^{b_j},
+ \qquad \AAa=\bigoplus_j M_{d_j}\otimes \Id_{b_j},
+ \qquad \rho_i=\bigoplus_j p_i^j\otimes\omega_j,
+\end{equation}
+where $\omega_j$ are faithful density matrices,
+and $p_i^j\ge0$ need not have trace one.
+Every channel on $V$ preserving all the $\rho_i$
+also preserves all matrices
+$\bigoplus_j x_j\otimes\omega_j$.
+\end{lemma}
+
+\begin{proof}
+Use the finite-dimensional structure theorem for
+a unital matrix $*$-algebra. Here the algebra acts
+as a full matrix algebra on each simple representation,
+with multiplicity space of dimension $b_j$.
+We spell out the two directions of the invariance argument.
+
+\paragraph{Modular invariance gives the product.}
+The automorphism $\Ad_\tau$ permutes the minimal
+central idempotents. These are mutually orthogonal
+projections. Moving one would send its range by
+$\tau$ to an orthogonal subspace, contradicting
+strict positivity. On each block the algebra
+automorphism of $M_{d_j}$ is inner. Indeed the images
+of the matrix units form matrix units in the algebraic
+sense. Acting on a nonzero vector in the image of
+the first diagonal unit with the first column produces
+a basis implementing this identification. Dividing
+the implementing operator out of $\tau$ leaves
+an element of the commutant. Hence the block of
+$\tau$ is a tensor product. A strictly positive
+tensor product is the tensor product of its two
+positive partial traces divided by its trace.
+Normalize it as $\tau_j\otimes\omega_j$ with
+$\tr\omega_j=1$. Multiplication by
+$\rho_i\tau^{-1}\in\AAa$ gives \eqref{product}.
+
+\paragraph{Preservation forces the modular algebra.}
+For a channel $T$ fixing the list, consider the unital
+completely positive map
+\[
+  U(x)=\tau^{-1/2} T(\tau^{1/2}x\tau^{1/2})\tau^{-1/2}.
+\]
+It preserves the faithful functional $x\mapsto\tr\tau x$.
+For any fixed $x$, the positive defect
+$U(x^\ad x)-x^\ad x$ has zero value under this
+functional and hence vanishes. The same holds for
+$xx^\ad$. These two equalities imply
+$U(xy)=xU(y)$ and $U(yx)=U(y)x$. For example, in
+a Stinespring representation $U(y)=W^\ad\pi(y)W$,
+the first defect is
+$W^\ad\pi(x)^\ad(\Id-WW^\ad)\pi(x)W$. Its vanishing
+implies $\pi(x)W=Wx$. The second gives the adjoint
+version. It follows that the fixed space $\mathcal B$
+is a unital $*$-algebra. The Ces\`aro averages of
+powers of $U$ converge to a $\mathcal B$-bimodule
+projection $E$ onto it. This follows by Jordan form
+since the powers are contractions in operator norm.
+The functional remains invariant under $E$.
+
+In the block representation of $\mathcal B$, bimodularity
+kills off-diagonal blocks under $E$. In a diagonal block,
+$E(\Id\otimes y)$ commutes with the full first factor
+and lies in that factor, hence is a scalar
+$\varphi(y)\Id$. Bimodularity gives
+$E(x\otimes y)=x\otimes\varphi(y)\Id$.
+Invariance of the functional now shows directly by
+testing matrix units that $\tau$ is block diagonal
+and a product in each block. Hence all conjugations
+by real powers of $\tau$ preserve $\mathcal B$.
+Since $\tau^{-1/2}\rho_i\tau^{-1/2}$ is fixed,
+$\mathcal B$ contains $\rho_i\tau^{-1}$ and all
+generators of \eqref{minimal}. Undoing normalization
+shows that $T$ fixes $\tau^{1/2}\AAa\tau^{1/2}$.
+This is the asserted space by the first part.
+\end{proof}
+
+\begin{proposition}[Packing]\label{packing}
+The exact memory criterion in Theorem~\ref{profiles}
+is the packing rule for the $d_j$ in \eqref{product}.
+In particular the least total dimension is $\sum_j d_j$.
+With unrestricted classical memory the least quantum
+dimension is $\max_j d_j$.
+\end{proposition}
+
+\begin{proof}
+Discarding the redundant factors in \eqref{product}
+and restoring them later are channels between the
+given experiment and its reduction
+$\widehat{\mathcal E}=(\bigoplus_j p_i^j)_i$.
+The reduction embeds reversibly in any memory with
+the specified packing, by isometries with mutually
+orthogonal ranges in each block.
+
+Conversely, an encoder and decoder giving exact
+recovery can be precomposed with restoration and
+postcomposed with discarding. By Lemma~\ref{blocks}
+this sends \emph{every} matrix on the reduced direct
+sum through the memory unchanged. For source block
+$j$ and memory block $a$ let $K_{ajv}$ be Kraus
+operators of the corresponding part of the encoding.
+For the return from block $a$ take decoder Kraus
+operators $R_{aw}$ into the full reduced Hilbert
+space, including its block dephasing. The composite
+on block $j$ is the embedding by the canonical
+isometry $J_j$. Its Choi matrix has rank one, so
+\[
+             R_{aw}K_{ajv}=\gamma_{awjv} J_j .
+\]
+Summing products over $w$ and using trace preservation
+on block $a$, every nonzero $K_{ajv}$ is a multiple
+of an isometry. The ranges used for different $j$ in
+the same $a$ are orthogonal since $J_j^\ad J_{j'}=0$.
+Choose one nonzero Kraus operator per $j$. Their
+blocks give the packing. This also shows that any
+channel on the reduced experiment fixing all its
+states is the identity on the direct sum.
+\end{proof}
+
+\section{Rank tests for dimensions and reversibility}\label{ranks}
+
+The ordinary matrix representation of $\AAa$ on
+$V$ can include redundant multiplicities. Instead
+use left multiplication $L_x$ on the algebra itself.
+There are two useful trace forms.
+
+\begin{proposition}[Two linear systems]\label{linear}
+Let $Z$ be the center of $\AAa$. Determine $z\in Z$
+and $a_i\in\AAa$ by
+\begin{align}
+ \tr_Z L_{z y}&=\tr_{\AAa} L_y &&(y\in Z),\label{zt}\\
+ \tr_{\AAa} L_{a_i b}&=\tr_V \rho_i b &&(b\in\AAa).
+                                                        \label{ai}
+\end{align}
+These systems have unique solutions.
+\begin{enumerate}
+\item The dimension of the kernel of $L_z-\ell^2\Id$
+on $Z$ counts the blocks of size $\ell$.
+\item For two experiments $A,B$ on the same labels,
+let $I_{AB}$ be the dimension over $\C$ of the
+space of rectangular matrices $X$ satisfying
+\[
+         X L_{a_i^A}= L_{a_i^B} X\quad\text{for all }i.
+\]
+Define $I_{AA},I_{BB}$ in the same way. The experiments
+are reversible copies of each other if and only if
+\begin{equation}\label{intertwine}
+                    I_{AA}+I_{BB}=2 I_{AB}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On a matrix block, the trace of left multiplication
+by $x$ is $d_j\tr(x)$. On a center block it is
+ordinary scalar multiplication. Both bilinear
+trace pairings are nondegenerate. In the block
+description we obtain $z_j=d_j^2$ and
+$a_i^j=p_i^j/d_j$. This proves the first assertion.
+
+The $a_i$ generate the abstract algebra. Indeed
+their mean $\bar a$ is invertible with inverse
+polynomial in $\bar a$. The block factors $1/d_j$
+cancel in $a_i\bar a^{-1}$ and in conjugation by
+$\bar a$, giving exactly the generators in
+\eqref{minimal}. The $L_{a_i}$ are self-adjoint
+on the Hilbert space of the algebra with inner
+product $\tr_{\AAa} L_{x^\ad y}$.
+
+If the two reduced experiments simulate each other,
+both compositions fix the reduced lists and hence are
+identities by Proposition~\ref{packing}. The adjoints
+are inverse unital completely positive maps. Applying
+the Schwarz inequality in both directions gives equality
+in it for every element, so they are inverse
+$*$-isomorphisms. Conversely, a $*$-isomorphism
+matching the state functionals gives both channels
+by duality. This condition is equivalent to an
+isomorphism taking the $a_i$ to their namesakes by
+\eqref{ai}, because the regular trace is invariant
+under algebra isomorphism.
+
+Such an isomorphism intertwines the left representations.
+Conversely a simultaneous unitary intertwiner of the
+left tuples gives a $*$-isomorphism by conjugation
+since the tuples generate the respective left algebras.
+Finally split the two self-adjoint tuples into irreducible
+representations of the same free $*$-algebra on
+self-adjoint variables. One can equivalently use the
+finite-dimensional $*$-algebra generated on their
+direct sum. For each common index $\gamma$ let
+$m_{A,\gamma},m_{B,\gamma}$ denote multiplicities,
+using zero for absent types. By Schur's lemma,
+\[
+ I_{AA}+I_{BB}-2I_{AB}
+     =\sum_\gamma(m_{A,\gamma}-m_{B,\gamma})^2.
+\]
+This vanishes exactly for unitary equivalence.
+\end{proof}
+
+\subsection{Computing the full time sets}
+
+\begin{proof}[Proof of Theorem~\ref{profiles}]
+First reduce the number of linear data determining
+the computation. Use real coordinates on Hermitian
+matrices. For a common label $i$, concatenate the
+coordinates in both experiments into a vector $v_i$.
+Use
+\[
+           W=\sum_i v_i v_i^{\mathsf T}
+\]
+and the two means. For a single experiment use just
+its coordinates. The columns of $W$ span exactly the
+real span of all $v_i$, by the kernel identity
+$x^{\mathsf T}Wx=\sum_i(v_i^{\mathsf T}x)^2$.
+Use these columns in place of the labels in
+\eqref{minimal}, \eqref{ai} and the intertwining
+equations, retaining the original means. Each
+insertion into these equations is linear in the
+states once the means and algebras are fixed.
+The columns themselves need not be states. Their
+number depends only on $p$. Using the joint span
+ensures that linear dependences across experiments
+are preserved.
+
+The computation now branches only on zero tests.
+Choose a basis of the support from independent
+columns of $\tau$ and form its coordinate left
+inverse using an invertible row minor. Represent the
+restrictions in those coordinates. No square roots
+occur, and the proof of adjoint closure was intrinsic
+to the support. Keep the identity and independent
+words in the generators, multiplying on the right
+by one generator until their span stabilizes.
+At most $p^2$ independent words are needed. Find
+the center by commutation, the multiplication table
+by linear equations, then the ranks in Proposition~\ref{linear}.
+All computations use rational operations over $\QQ(\imag)$
+and tests for zero. In fixed dimension, after clearing
+denominators on each branch, this gives a bounded
+list of polynomials of bounded degree in the entries
+of $W$ and the means, with both bounds computable
+from $p$. Denominators are tested before inversion.
+One can enumerate every branch in advance, ignoring
+branches with a required nonzero identically zero
+pivot. Equivalently one can use determinants for all
+rank decisions. A complex zero is a simultaneous
+zero of two real coordinates.
+
+Under the hypothesis of Theorem~\ref{profiles} each
+such real polynomial test is a rational linear
+readout of a direct sum of tensor powers of $F$,
+including the constant power. The maximum tensor
+order $b$ depends only on $p$. For example, the
+squared entries entering $W$ use at most two
+copies of $F^t$. Each test has at most
+$Q=\sum_{j=0}^b q^j$ distinct nonzero characteristic
+roots by triangularization. It matters here that
+Jordan blocks of $F$ can have unbounded size.
+Building a tensor space of dimension $(\dim F)^b$
+would give an input exponent depending on $p$.
+We avoid it as follows.
+
+If $F$ has size $m$, each entry after time $m$
+is a sum of polynomial-exponential terms of degree
+less than $m$. Products of at most $b$ of them
+therefore have polynomial degree at most $b(m-1)$.
+A rational scalar test has a rational recurrence
+of order at most
+\begin{equation}\label{samplebound}
+                  R=m+Q(1+b(m-1)).
+\end{equation}
+Indeed use the roots just described with multiplicity
+$1+b(m-1)$, including all their conjugates as they arise
+from the same rational $F$, and put the transient
+under a factor $X^m$. Recover the minimal relation
+from $2R$ direct scalar samples as in
+Section~\ref{algorithm}. Take $q$ from the distinct
+nonzero roots of the characteristic polynomial
+of $F$, using the trace rank test or polynomial gcd.
+All entries at these times have bit length at most
+a function of $p,q$ times a fixed polynomial in
+the input length. To see this, clear a common matrix
+denominator first. Integer powers grow by at most
+the bit length of the row norm per step. The labels
+can also be read with one common denominator, of
+bit length bounded by the input length. The remaining
+system sizes, degrees and heights follow from the
+minor bounds in the proof of Theorem~\ref{fpt}.
+
+Use Theorem~\ref{fpt} on each real test. To combine
+the answers, first take a common period, for example
+the product of the finitely many periods. Its value
+is bounded in terms of $p,q$ only by \eqref{period}.
+All infinite progressions begin by a time at most
+the scalar order plus this period, since only the
+zero-root transient was dropped. Inspect this short
+prefix. On every subsequent residue class there
+is a default vector of truth values and an explicit
+list of isolated exceptions. Evaluate the branching
+rule on the default and at those exceptions.
+\end{proof}
+
+\paragraph{Representing the output.}
+For a Boolean combination, a progression with an
+isolated point deleted far out has a long but finite
+initial piece. We use \emph{bounded progressions}
+as well as infinite ones for the computed profiles.
+The endpoints are in binary. Equivalently give a
+periodic rule and a finite list of overrides.
+This convention is essential for the time bound,
+even for the complement of the singleton in
+Section~\ref{intro}. In Theorem~\ref{fpt} itself
+bounded progressions are unnecessary.
+
+\begin{theorem}[One geometric scale]\label{onemode}
+Suppose every real and imaginary entry is supplied
+as a dense rational polynomial in $t,b^t$ with a
+common nonzero rational $b$. With no restriction on
+the dimensions or number of labels, the profiles and
+reversible equivalence times in Theorem~\ref{profiles}
+are computable in deterministic polynomial bit time.
+This assertion uses no external arithmetic theorem.
+The output of the memory computation is the block
+list, leaving any subsequent integer packing problem
+separate.
+\end{theorem}
+
+\begin{proof}
+We detail how to keep degrees and heights polynomial
+in the absence of a dimension bound. Use the actual
+labels. Carry out a single generic calculation on the
+two variables $t,x$ using rational functions. In rank
+computations choose successive nonzero minors by
+bordering the current invertible minor with one new
+row and column. If no such extension exists the
+Schur complement is zero. This also supplies bases
+and linear solutions by ratios of minors. Do not
+substitute successively normalized vectors as new
+algebra generators.
+
+Here are explicit degree and size controls. Give
+the inputs at any one stage a common denominator,
+first clearing rational constants to integer
+coefficients (Gaussian integers for complex data).
+If its degree and the numerator degrees are at most
+$D_0$, and the logs of the maximum of $2$ and the
+coefficient $\ell_1$ norms are at most $B_0$, products
+of $j$ factors have bounds $jD_0,jB_0$. Summing
+$h$ such products over a common denominator adds
+at most $\ln h$ to the log bound. Matrices and
+minors of order $u$ thus cost at most an additional
+$O(u\ln(u+1))$ in that log bound from summation,
+with a polynomial number of new denominators if
+needed. The determinant itself can be computed
+by polynomially many operations, for instance by
+polynomial interpolation on a grid up to the
+resulting degree in each of two variables. Evaluation
+points and these rational interpolation systems
+have polynomial bit length.
+
+There are only a bounded number of such stages.
+They are support restriction, inversion on that
+support, generator powers up to $p^2$, raw words
+of length at most $p^2$, multiplication tables,
+center and trace systems, and final ranks.
+Within the word stage, retain the original independent
+words and form extensions of those words, never
+of a basis produced by repeated inversion. The
+number of attempted extensions is at most the
+number of generators times the dimension bound
+$p^2$. Products of polynomially many raw generator
+matrices have polynomial bounds by the same norm
+estimate, since a length-$h$ matrix product has
+at most $p^{h-1}$ summands per entry. Every
+zero test along any path therefore uses a
+polynomial-size bivariate polynomial after clearing
+denominators.
+
+For $b\ne\pm1$ write $b=c/d$ in lowest terms with
+$d>0$. Consider a nonzero test polynomial
+$G(t,x)=\sum_j g_j(t)x^j$ over the integers, using
+a nonzero real or imaginary part for a necessary
+test. Let $D_1$ bound the degrees of the $g_j$,
+and let $2^B$ bound their coefficient $\ell_1$
+norms. If $G(t,b^t)=0$ and some $g_j(t)\ne0$,
+the rational root theorem, after removing any
+power of $x$, gives
+\[
+      2^t\le\max(|c|,d)^t\le 2^B (t+1)^{D_1}.
+\]
+Thus $t\le2B+4D_1^2$, using
+$\log_2(1+t)\le2\sqrt t$.
+Common integer roots are listed as above. Outside
+the union of these polynomially many candidates for
+all nonzero tests on the generic path, the generic
+answers hold on the actual inputs. This justifies
+using generic coordinates even if the free variables
+do not represent physical states. Every nonzero
+branch test on the generic path holds at all but
+finitely many actual times. Identities needed on
+that path can equally be understood after specialization.
+
+At each candidate, rerun the rank procedure with
+the time fixed in binary. For every new branch
+test, substitute the integer $t$ in the polynomial
+coefficients only. If all vanish, the test is zero.
+If the displayed bit bound fails, the test cannot
+vanish. Otherwise $t$ is polynomially small for
+that test and one evaluates $b^t$ exactly. The
+degree and height bounds apply to these branches
+as well. The case $b=1$ uses univariate polynomials
+directly, and $b=-1$ separates into the two parities
+first. This proves the theorem.
+\end{proof}
+
+\section{When more qubits mean fewer total bits}\label{pauli}
+
+The input in this section is one unknown state in
+a known finite experiment. Put $Q_\epsilon$ equal
+to the minimum log largest quantum block dimension
+and $T_\epsilon$ equal to the minimum log total
+dimension, in bits, among all encoders and decoders
+with trace distance at most $\epsilon$ on every label.
+Here the two optimizations can use different maps.
+
+\begin{theorem}[Reversal invisible on small lists]\label{reverse}
+Fix $0<\eta<1$. For unbounded $N$ there are two
+experiments $A,B$ of fewer than $2N$ labels on
+$N$ qubits with the following properties.
+\begin{enumerate}
+\item All states are fully separable. Their eigenvalues
+are $(1\pm\eta)/2^N$ with equal multiplicities.
+Within either experiment distinct labels have trace
+distance at least $\eta/2$.
+\item On any subset of at most $N/128$ labels, one
+unitary takes the entire restricted list in $A$
+to the corresponding list in $B$. The unitary may
+depend on the subset. In particular every trace of
+a product of at most $N/128$ members agrees, and
+any number of copies or words using just those
+labels leaves the two restricted experiments
+reversibly equivalent.
+\item For $0\le\epsilon\le\eta/1000$,
+\begin{equation}\label{reversal}
+       Q_\epsilon(B)-Q_\epsilon(A)>N/32,\qquad
+       T_\epsilon(A)-T_\epsilon(B)>N/32 .
+\end{equation}
+In fact the two lower bounds hold with the
+subtracted costs replaced by their zero-error values.
+The exact block lists and the costs up to $o(N)$
+at vanishing error are given below.
+\item A channel simulating one full experiment from
+the other in either direction must incur worst-label
+trace distance at least $\eta/100$.
+\end{enumerate}
+\end{theorem}
+
+Only a fixed fraction of the label set is under
+comparison in part 2. A different choice of labels
+can use a different unitary. The generator strings
+in this theorem may have large weight.
+A separate two-body example appears in
+Section~\ref{twobody}.
+
+\subsection{Pauli operators with prescribed commutation}
+
+Let $M$ be an $a$ by $b$ binary matrix of rank $r$,
+and put $m=a+b$. On $m$ qubits take
+\begin{equation}\label{markers}
+  P_i=X_i \ (1\le i\le a),\qquad
+  P_{a+j}=Z_{a+j}\prod_{i=1}^{a} Z_i^{M_{ij}}
+                       \ (1\le j\le b),
+\end{equation}
+with the usual Pauli matrices $X,Z$.
+The two types anticommute exactly on the ones
+of $M$. A product using each generator zero
+or one times is traceless except for the empty
+product. Indeed any column generator leaves a
+distinct column $Z$, and the remaining row
+products are distinct $X$ strings. Such products
+in a fixed order therefore form an orthogonal
+basis of the generated algebra, with multiplication
+determined by the commutation signs. The same
+facts hold on a subset of generators.
+
+\begin{lemma}[One matrix]\label{onematrix}
+Subsets with matching labelled commutation matrices
+in equal physical dimension are unitarily identified.
+The algebra of \eqref{markers} has $2^{m-2r}$ central
+blocks of size $2^r$, each repeated $2^r$ times in
+the given representation.
+\end{lemma}
+
+\begin{proof}
+Matching sends ordered products to corresponding
+products. It preserves multiplication, adjoints,
+the identity and the ordinary trace. Hence it is
+a $*$-isomorphism with identical multiplicities
+of simple representations, implemented by a unitary.
+For the block count, perform invertible binary row
+and column operations separately. These replace
+generators of each commuting type by independent
+products and preserve their algebra. The transformed
+matrix is an identity of size $r$ with zeros elsewhere.
+Each anticommuting pair generates a copy of $M_2$,
+and each unpaired generator a copy of $\C^2$.
+These factors commute, and product independence
+gives the tensor product of the algebras. The trace
+of each nonempty product still vanishes. The central
+sign projections have equal trace by expansion,
+so the multiplicity is $2^m/(2^{m-2r}2^r)=2^r$.
+\end{proof}
+
+Now let a visible classical record $s$ be uniform
+on a set of size $2^h$. For each value choose
+a matrix $M_s$ of the same size and rank.
+Write $P_{i,s}$ for the corresponding operators.
+There are $2m$ labels $(i,\pm)$ and the states are
+\begin{equation}\label{paulistate}
+ \rho_{i,\pm}=2^{-h}\bigoplus_s
+                 \frac{\Id\pm\eta P_{i,s}}{2^m}.
+\end{equation}
+Use a computational basis on $h$ flag qubits.
+Each conditional density is diagonal in a product
+basis. This proves separability, and testing the
+conditional generator for one of two distinct
+labels proves the claimed separation by orthogonality.
+The flags are visible at the input, but the decoder
+does not receive them separately.
+
+For each $s$ discard the common multiplicity factor
+from Lemma~\ref{onematrix}. Write
+\[
+             d=2^r,\qquad c=2^{m-2r},\qquad
+             L=cd=2^{m-r}.
+\]
+The remaining conditional representation has $c$
+blocks of dimension $d$. It uses the same formula
+as \eqref{paulistate}, with $L$ in the denominator
+in place of $2^m$ and the represented generators on
+the smaller space. These reduced experiments are
+reversibly equivalent to the original ones by
+controlled discarding and restoration. All memory
+and comparison errors can be transferred by channels
+in either direction. In particular
+\begin{equation}\label{pauupper}
+               Q_0\le r,\qquad T_0\le h+m-r .
+\end{equation}
+
+\subsection{A channel cannot cheaply change the record}
+
+Compare two families of the displayed kind, with the
+same label indices and $\eta$. Source and target
+matrix ranks can differ. The target record is denoted
+by $t$. Allow any channel between the reduced experiments.
+This includes an encoder followed by a decoder with
+the specified memory. Let $\epsilon$ be the maximum
+trace error and $\delta=\epsilon/\eta$.
+
+For a uniform source record $s$, feed the channel
+half of a normalized maximally entangled vector of
+dimension $L$ on the reduced conditional space,
+retaining a reference. Dephase the input between
+the $c$ central blocks as part of this test. Allow
+the channel to change the record and measure the
+output record $t$. For each pair $(s,t)$ consider
+the reference-output observables
+\begin{equation}\label{correlations}
+               C_i=P_{i,s}^{\mathsf T}\otimes P'_{i,t}.
+\end{equation}
+The transpose uses the basis of the test vector.
+Let $\delta_i(s,t)$ be the conditional probability
+of the outcome $-1$ for $C_i$, setting it arbitrarily
+on null events. Then
+\begin{equation}\label{deficits}
+                         \E_{s,t}\delta_i(s,t)\le\delta .
+\end{equation}
+Indeed, writing $P_i=\bigoplus_s P_{i,s}$ and
+$\tau=\Id/(2^h L)$, the difference of the two
+input states is $2\eta P_i\tau$. On the target
+the corresponding expectation against $P'_i$ is
+$2\eta$. The channel error changes that difference
+of expectations by at most $4\epsilon$.
+The normalized Choi identity gives
+$\E\langle C_i\rangle=\tr(P'_i T(P_i\tau))$
+for the channel $T$. The dephasing leaves
+$P_i\tau$ unchanged. Thus $\E\langle C_i\rangle
+\ge1-2\delta$. This uses the channel on ordinary
+states only. It adds no requirement to preserve
+an entangled reference.
+
+If $(M_s-M'_t)_{ij}=1$ over $\Ftwo$ then
+$C_i$ and $C_{a+j}$ anticommute. Their squared
+expectations sum to at most one, as seen by
+squaring a real linear combination. Hence at
+least one of the corresponding deficits is
+at least
+\[
+                 \xi=(1-1/\sqrt2)/2.
+\]
+The row and column vertices with at least this
+deficit cover every nonzero entry of $M_s-M'_t$.
+A matrix covered by $j$ rows and columns in total
+has rank at most $j$. Sum \eqref{deficits} to get
+\begin{equation}\label{ranktransport}
+         \xi \,\E_{s,t}\rank_{\Ftwo}(M_s-M'_t)\le m\delta .
+\end{equation}
+The second marginal here is whichever one the
+channel produces on the mean state. The estimate
+does not assume exact preservation of that marginal.
+
+\begin{proposition}[Memory from matching blocks]\label{countBell}
+Consider recovery of the same family. Suppose
+$\rank(M_s-M_t)\ge l$ whenever $s\ne t$, for
+some $l\ge1$. For $0<\alpha\le1/2$ let
+\[
+ p_*=1-\frac{m\delta}{\xi l}-\frac{\delta}{\alpha},
+ \qquad h_2(x)=-x\log_2 x-(1-x)\log_2(1-x).
+\]
+If $p_*>0$ then
+\begin{equation}\label{paubound}
+ \begin{split}
+ Q_\epsilon&\ge r-m h_2(\alpha)+\log_2 p_* ,\\
+ T_\epsilon&\ge h+m-r-m h_2(\alpha)+\log_2 p_* .
+ \end{split}
+\end{equation}
+Equality holds in both upper bounds \eqref{pauupper}
+at zero error.
+\end{proposition}
+
+\begin{proof}
+By \eqref{ranktransport} the output record agrees
+with the input except with probability at most
+$m\delta/(\xi l)$. On a matching record the $C_i$
+commute, since each commutation sign appears twice.
+Measure them jointly and write $e\in\Ftwo^m$ for the
+string of minus outcomes. Equation~\eqref{deficits}
+bounds the probability of a match and $\wt(e)>\alpha m$
+by $\delta/\alpha$. Thus matches of weight at most
+$\alpha m$ have total probability at least $p_*$.
+
+Fix a single syndrome $e$. Its projector on a
+matching pair of records $s$ is
+$\Pi_{s,e}=2^{-m}\prod_i(\Id+(-1)^{e_i}C_i)$.
+Nonempty ordered products are traceless also in
+the reduced representation, because removing the
+uniform multiplicity divides all traces by $2^r$.
+Therefore
+\begin{equation}\label{partial}
+             \tr_{\rm ref} \Pi_{s,e}=(L/2^m)\Id .
+\end{equation}
+
+\paragraph{Largest quantum dimension.}
+On each pair of input and output central characters
+the projector is either zero or projects onto one
+maximally entangled line of dimension $d$ on each
+side. Indeed the generator changes of
+Lemma~\ref{onematrix} transform the signs of $e$
+by invertible binary operations. Each unpaired
+generator tests the fixed central signs, and each
+remaining pair gives the two commuting Bell tests
+$X^{\mathsf T}\otimes X,Z^{\mathsf T}\otimes Z$.
+A memory with maximum quantum dimension $D_*$,
+even with classical branches, leaves a mixture of
+vectors of Schmidt rank at most $D_*$ across the
+reference and decoded system. This follows by
+resolving the block and the Kraus operators of the
+encoder and decoder. Local projections onto the
+two central characters preserve the rank bound.
+The squared overlap with a maximally entangled
+line is at most $D_*/d$ times the squared norm,
+by Cauchy--Schwarz on the Schmidt coefficients.
+Summing the sector weights shows that the
+probability of a match and this one $e$ is at
+most $D_*/d$.
+
+\paragraph{Total dimension.}
+Let the memory have total dimension $D_\Sigma$.
+Given $s$, the reference-memory state immediately
+after encoding is block diagonal on the reference
+central characters with trace $1/c$ in each.
+Hence it is bounded by $\Id/c$. Let $R_s$ be the
+decoding subchannel for output record $s$,
+including the final dephasing. By positivity and
+\eqref{partial}, the probability of a match and
+this one $e$, averaged over $s$, is at most
+\[
+  \frac1{2^h c}\sum_s
+   \tr\big[(\mathrm{id}\otimes R_s^*)\Pi_{s,e}\big]
+   =\frac{L}{2^h c\,2^m}\sum_s\tr R_s^*(\Id)
+   =\frac{D_\Sigma}{2^h L}.
+\]
+Here the memory adjoints use the ordinary
+direct-sum trace. The factor $1/c$ from the
+reference is needed when much of the information
+is classical.
+
+There are at most $2^{m h_2(\alpha)}$ syndromes
+of weight at most $\alpha m$. Summing each of the
+two probability bounds proves \eqref{paubound}.
+At zero error only the zero syndrome on matching
+records occurs, giving \eqref{pauupper} with equality.
+\end{proof}
+
+\subsection{Two ensembles of commutation matrices}
+
+\begin{proof}[Proof of Theorem~\ref{reverse}]
+Use the Garcia--Stichtenoth tower \cite{gs} over
+$K_0=\mathbb F_{256}$. We need only curves with
+$n+1$ distinct rational points and genus $g<n/12$
+for unbounded $n$. These exist since the tower
+attains a ratio of rational points to genus tending
+to $16-1$. The coding ingredients below are the
+usual evaluation and product properties of algebraic
+geometry codes, also used in quantum coding
+\cite{ccz,good}. We give the parameters explicitly.
+
+Reserve one point $P$, and evaluate functions
+at the other $n$ points. Put
+\[
+           a_0=\lfloor 3n/8\rfloor,\quad
+           u=\lfloor n/5\rfloor,\quad
+           C=\operatorname{ev}\mathcal L(a_0 P),\quad
+           W=\operatorname{ev}\mathcal L(2a_0 P).
+\]
+Here $\mathcal L(D)$ consists of functions with
+divisor at least $-D$, together with zero.
+Coordinatewise products of two words of $C$ belong
+to $W$. Nonzero words have weight at least
+$n-a_0$ in $C$ and $n-2a_0$ in $W$, by the
+degree of the zero divisor. Evaluation is injective.
+By Riemann--Roch the dimensions of $C,W$ are
+$k=a_0+1-g$ and $2a_0+1-g$. On any at most $u$
+coordinates the restriction of $C$ is onto, since
+subtracting the corresponding points from $a_0 P$
+leaves degree greater than $2g-2$ for large $n$.
+Thus the dimension decreases by exactly the number
+of coordinates imposed.
+
+Let $G$ be an $n$ by $k$ generator matrix for $C$
+and $H$ a full row rank check matrix for $W$,
+with $v=n-2a_0-1+g$ rows. Every set of $u$ rows
+of $G$ is independent. Every set of $u$ columns
+of $H$ is independent since $u<n-2a_0$.
+Choose $s_0$ equal to $1$ on a set $J$ of size $u$
+and zero elsewhere. In experiment $A$ use the
+uniform records $s\in C$, and in $B$ use
+$s\in s_0+C$. For each $s$ form the matrix
+\begin{equation}\label{schur}
+          \mathcal M(s)=
+             \begin{pmatrix}
+                   \Id_n & G\\
+                   H\diag(s)&0
+             \end{pmatrix}.
+\end{equation}
+Replace each entry by its eight-by-eight binary
+matrix of multiplication in a fixed binary basis
+of $K_0$. This gives $M_s$. Restriction of scalars
+multiplies rank by eight, as follows by comparing
+the dimensions of the image over the two fields.
+
+\paragraph{The concealed rank.}
+Over $K_0$, eliminate the top left block in
+\eqref{schur}. The remaining rank is that of
+$H\diag(s)G$. This matrix is zero on $C$ by
+the product property. On $s_0+C$ it equals
+$H_{:,J}G_{J,:}$ and has rank $u$ by the two
+independence assertions. Consequently
+\begin{align}
+  r_A&=8n,\qquad r_B=8(n+u),\qquad l=8u,\label{ranksizes}\\
+  h&=8k,\qquad m=8(2n+k+v)=8(3n-a_0),\nonumber\\
+  N&=m+h=8(3n+1-g).\nonumber
+\end{align}
+Within either family a difference of two distinct
+records is a nonzero word of $C$. Its support
+contains at least $u$ coordinates. Hence the
+difference $H\diag(s-t)$ already has rank at
+least $u$ over $K_0$. Between families the rank
+difference gives the same lower bound on
+$\rank_{\Ftwo}(M_s-M_t)$, namely $l$.
+
+\paragraph{What a sublist sees.}
+An arbitrary set of at most $u$ labels includes
+at most $u$ column indices that inspect the varying
+block of \eqref{schur}. After binary expansion these
+refer to at most $u$ field coordinates of $s$.
+The laws on those coordinates are identical and
+uniform. Match the records by a bijection agreeing
+on those coordinates. In each matched pair the
+selected generators have the same commutation matrix.
+Lemma~\ref{onematrix} supplies a common unitary on
+the selected list, and the controlled direct sum
+together with the flag permutation gives the
+physical unitary. For large $n$, $u\ge N/128$.
+The total count $2m$ of labels is less than $2N$.
+
+\paragraph{Exact dimensions and stability.}
+The exact reduced experiment in either case has
+$2^{h+m-2r}$ blocks of size $2^r$.
+Indeed within a flag, distinct central characters
+give inequivalent representations. Between different
+flags a commutation sign differs, so no irreducible
+representation of one tuple is a representation of
+the other. Their joint generated algebra is the full
+direct sum of these simple blocks, by the
+finite-dimensional double commutant theorem. As the
+mean state is scalar this is also \eqref{minimal}.
+For any $\epsilon=o(1)$ take $\alpha\to0$ with
+$\delta/\alpha\to0$ in Proposition~\ref{countBell}.
+The rates are $r+o(N)$ qubits and $h+m-r+o(N)$
+total bits.
+
+For a fixed tolerance take $\alpha=1/256$.
+We have $m/n\to21$, $l/n\to8/5$ and
+$\xi>0.146$. At $\delta\le10^{-3}$, $p_*>0.64$
+for large $n$. Also
+$h_2(1/256)\le(8+\log_2 e)/256<0.037$.
+The loss in either lower bound is less than
+$0.037m+1$. The difference of the exact costs
+in the directions of \eqref{reversal} is $l$.
+For large $n$,
+\[
+           l-0.037m-1 > N/32
+\]
+since $1.6-0.037\cdot21>24/32$. Finally any
+cross-simulation pays $\epsilon\ge\eta\xi l/m$
+by \eqref{ranktransport}, giving part 4.
+\end{proof}
+
+The classical record affects both resources.
+A matrix of higher rank turns two independent
+commuting generator directions into one
+anticommuting pair. It removes two central signs
+and adds one qubit. This accounts for the opposite
+unit changes in $\log_2 D_\Sigma$ and $\log_2 D_*$
+per rank increase. All statements concern recovery
+of the states, with no restriction on the operations
+used for compression.
+
+\section{Two-body signals and directed simulation}\label{twobody}
+
+A related example gives exact simulation errors.
+Here the advantage concerns total storage. It
+also gives a limitation on any attempt to infer
+channel comparison from all binary tests of mixtures.
+
+For a law $\mu$ on $\Ftwo^n$, use a visible record
+$s\sim\mu$ and $n$ qubits. At site $j$ the three
+marked observables in the block $s$ are
+\[
+             P_{j,1,s}=X_j,\quad
+             P_{j,2,s}=(-1)^{s_j}Y_j,\quad
+             P_{j,3,s}=Z_j .
+\]
+For each site, axis and choice of sign the state is
+\[
+        \bigoplus_s\mu_s\frac{\Id\pm\eta P_{j,i,s}}{2^n}.
+\]
+Denote this experiment by $E_\mu$. Omit records of
+zero probability. One can split any record into
+several copies with an arbitrary conditional law,
+or recombine them. Both are channels preserving
+all labels. In particular for two rational laws we
+can split to a common number of equally likely slots.
+
+\paragraph{Every two linear combinations.}
+Within one slot any real linear combination of the
+list is a scalar identity plus a sum of single-qubit
+operators. Changing the sign record reflects some
+of the Bloch vectors. At each position a common
+reflection applied to any two vectors can be matched
+on those vectors by a proper rotation, because they
+span at most a plane. The rotations give a product
+unitary. Match the equally likely slots arbitrarily
+and control these rotations on the slot. Thus for any
+two real linear combinations the corresponding two
+matrices across the experiments are simultaneously
+unitarily equivalent. This includes arbitrary pairs
+of mixtures, with the unitary chosen for the pair.
+
+\begin{proposition}[Exact directed error]\label{flow}
+Write $\Delta(\mu,\nu)$ for the minimum worst-label
+trace distance in converting $E_\mu$ to $E_\nu$.
+Minimize over nonnegative tables $\pi_{st}$ with
+\emph{only the first marginal prescribed}, equal to
+$\mu$. Here $t$ runs through the target support.
+Put
+\[
+   y_t=\sum_s\pi_{st},\quad d_t=y_t-\nu_t,\qquad
+   b_{jt}=\sum_{s:s_j\ne t_j}\pi_{st}.
+\]
+Then
+\begin{equation}\label{floweq}
+  \Delta(\mu,\nu)=
+      \min_\pi \max_j\frac12\sum_t
+        \max\{|d_t|,\,\eta(2b_{jt}/3-d_t)\}.
+\end{equation}
+This is a linear program by adjoining variables
+for the maxima.
+\end{proposition}
+
+\begin{proof}
+Use the same reference test as in
+\eqref{correlations}, now with input record law $\mu$.
+It produces a table $\pi$ on the two records.
+Within any pair of records the three correlation
+operators at a site commute and their product is
+$(-1)^{s_j+t_j}\Id$ by transposition of the first
+Pauli triple. Let $b_{jit}$ be the joint probability
+of output $t$ and a minus outcome at axis $i$ of
+site $j$. Their sum over $i$ is at least $b_{jt}$.
+Average the two trace distances for the $\pm$
+labels of that axis. In each output block, testing
+the identity against the average difference gives
+a trace-norm lower bound $|d_t|$. Testing the
+corresponding target Pauli against the signed
+difference gives $\eta|d_t-2b_{jit}|$ by the Choi
+identity. More precisely both bound the average
+of the two trace norms on that block, hence so
+does their maximum. Average this over the three
+axes and sum over $t$. Convexity of the maximum
+gives the right side of \eqref{floweq} as a lower
+bound, with the factor $1/2$ for trace distance.
+
+Conversely, given $s$, choose $t$ using the table.
+For a matched site transmit unchanged. For a
+mismatched site choose a uniformly random one
+of the three axes to reverse relative to the
+target, aligning the other two. These sign changes
+are proper rotations and can be implemented by
+a product of unitaries. For any one labelled axis,
+the scalar and Pauli coefficients of the output
+difference in block $t$, before the common
+normalization by $2^n$, are $d_t$ and
+$\pm\eta(d_t-2b_{jt}/3)$. The normalized trace
+norm is the larger absolute value. If $d_t-2b_{jt}/3$
+is positive its contribution is at most $|d_t|$.
+This attains the stated objective.
+\end{proof}
+
+\begin{example}[A strict asymmetry]\label{asym}
+Take four sites, $\eta=9/10$, and let $\mu$ be
+uniform on the four strings of weight one. Let
+$\nu$ put probability $p=1/20$ on $1111$ and
+the rest on $0000$. Both experiments can be
+realized with twenty equally likely slots.
+We have
+\[
+          \Delta(\mu,\nu)=\frac{21}{275},\qquad
+          \Delta(\nu,\mu)=\frac{33}{400}.
+\]
+Indeed average the flow over permutations of
+the four positions by convexity. In the forward
+direction it is then specified by the mass $x$
+sent to $1111$. For every site the two mismatch
+masses are $(1-x)/4,3x/4$, in order $0000,1111$.
+With $c_0=\eta/3$, retaining the second expression
+in both maxima gives the lower bound
+$c_0(1+2x)/4$. Retaining $p-x$ instead for the
+second block gives the lower bound
+$c_0(1-x)/4+(1-\eta)(p-x)/2$. The first line
+increases and the second decreases. They intersect
+at $x=1/110$, where direct substitution gives
+equality. In reverse the symmetric flow necessarily
+splits each source mass equally over all four
+target strings. There is no marginal discrepancy
+and the value is $c_0(1+2p)/4$. Enforcing the
+target marginal in the forward problem would
+therefore miss the optimum.
+\end{example}
+
+\begin{proposition}[Only two qubits per marked observable]\label{local}
+For arbitrarily large $n$ there are experiments on
+$2n$ qubits in which every state is the maximally
+mixed state plus or minus a normalized Pauli operator
+of weight two and amplitude $\eta$. Every two real
+linear combinations match as above. Every sublist
+of at most $\lfloor n/65536\rfloor$ labels matches
+by one unitary. Nevertheless the total memory costs
+differ by more than $n/4$ bits for every
+$\epsilon\le\eta/100$.
+\end{proposition}
+
+\begin{proof}
+Take $n$ even. Use $n$ core qubits and $n$ flag
+qubits. Assign a flag neighbor $f(j,i)$ to each
+of the three axes of core $j$. Use as marked
+operator the corresponding ordinary Pauli on $j$
+times $Z$ on its neighbor. Conditional on the
+uniform computational flag bits $z$, proper
+rotations reduce the three signs to the single
+orientation
+\[
+               s_j=\sum_{i=1}^3 z_{f(j,i)}\pmod2 .
+\]
+Taking $f(j,i)=j$ gives the full uniform law.
+For the other design use only $n/2$ flag qubits.
+Match the three sockets per core uniformly to six
+sockets per used flag. Repetitions are permitted.
+The resulting law is uniform on a binary subspace
+$C$ of dimension at most $n/2$.
+
+We may ensure that every collection of at most
+$n/65536$ of these parity forms is independent.
+If $t$ columns sum to zero, $t$ is even and their
+$3t$ sockets are matched into at most $3t/2$ flag
+vertices. For $2\le t\le n/65536$ even, a union bound
+for this event is
+\[
+ \binom nt\binom{n/2}{3t/2}(3t/n)^{3t}
+        \le \big(e^{5/2}3^{3/2}\sqrt{t/n}\big)^t<4^{-t}.
+\]
+Sampling without replacement only decreases the
+probability of staying in the prescribed sockets.
+The sum is less than one. The restriction of both
+laws to any such set of positions is uniform.
+Matching the corresponding slots gives the unitary
+on any stated sublist.
+
+For a uniform law on any subspace of dimension $h$,
+the exact upper cost is $n+h$ total bits. We show
+the lower bound $n+h-3n h_2(\epsilon/\eta)$ for
+$\epsilon/\eta\le1/2$. In the reference experiment
+all $3n$ correlations commute conditionally.
+For fixed output $t$ a string $e$ of minus outcomes
+determines the input $s$, by the parity relation
+in Proposition~\ref{flow}. In that pair the
+projector is one Bell line per site and has partial
+trace $\Id/2^n$. If $D_\Sigma$ is the total memory
+dimension, the same adjoint argument as
+\eqref{partial}, now with the unique possible
+$s$ for each $t$ and $e$, gives
+\[
+              \Pr(e)\le D_\Sigma/2^{n+h}.
+\]
+The register may change during recovery. The bound
+uses no matching assumption. By \eqref{deficits}
+and entropy subadditivity,
+\[
+       n+h-\log_2 D_\Sigma\le H_2(e)
+                             \le3n h_2(\epsilon/\eta).
+\]
+Here $H_2$ denotes Shannon entropy in bits.
+Taking $h=n$ for the lower bound and $h\le n/2$
+for the upper gives the assertion since
+$3h_2(1/100)<1/4$.
+\end{proof}
+
+Local independent depolarization with a common Bloch
+retention $\lambda$ simply replaces $\eta$ by
+$\lambda^2\eta$ in Proposition~\ref{local}, because
+all the physical marked strings have weight two.
+This statement does not extend by the same reasoning
+to the long strings of Theorem~\ref{reverse}.
+
+\section{What changes when the apparatus evolves?}\label{clocks}
+
+\begin{lemma}[A rational clock]\label{clock}
+Given an order-$k$ integer recurrence as in
+Theorem~\ref{fpt}, one can construct a strictly
+positive doubly stochastic rational matrix of size
+$2k$ and a bounded rational readout with mean
+\[
+                        z_t=u_t/(U_0 B^t)\in[-1,1]
+\]
+at time $t$. Both normalizers have polynomial bit
+length. There is no postselection.
+\end{lemma}
+
+\begin{proof}
+Use a companion matrix $A$ and column $v$ of
+initial values with $u_t=e_1^{\mathsf T}A^t v$.
+Take $B>k\max_{ij}|A_{ij}|$ a positive integer,
+say one plus the right side, and
+$U_0=\max(1,\max_i|v_i|)$. Use states $(i,s)$
+with $s\in\{-1,1\}$ and transition
+\[
+       K_{(i,s),(j,s')}=\frac1{2k}+\frac{ss' A_{ij}}{2B}.
+\]
+It is positive and both row and column sums are one.
+It sends functions of the form $s f_i$ to
+$s(Af)_i/B$. Start at $(1,1)$ and read $s v_i/U_0$.
+This proves the claim. This sign-pair construction
+is related to established Skolem reductions for
+ergodic Markov chains \cite{vahanwala}.
+\end{proof}
+
+All states below are affine functions of this mean.
+They can be prepared using a fixed output map by
+mixing endpoint states according to the readout.
+The clock is internal. The receiver is given only
+the output state. The rates of Theorem~\ref{profiles}
+concern fixed output dimension and fixed spectral
+count. The following realizations can grow in size
+with the input or the code length.
+
+\begin{theorem}[A prescribed set of coincidences]\label{gate}
+Given the integer recurrence, there are pairs of
+full-rank separable experiments on unbounded $N$
+qubits with the small-list equivalences of
+Theorem~\ref{reverse} at every time. All distinct
+labels within either experiment remain separated
+by trace distance at least $\eta/4$.
+\begin{enumerate}
+\item They are reversible copies of each other
+exactly at the zeros of $u_t$. At precisely those
+times their two exact costs coincide.
+\item At a nonzero time in the sense $u_t\ne0$,
+both gaps in \eqref{reversal} hold for every
+$\epsilon\le \eta |z_t|/3000$. The best simulation
+error in either direction is between
+$\eta |z_t|/300$ and $\eta |z_t|/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Keep the two models of Theorem~\ref{reverse}.
+Only the first $8n$ column generators of the
+binary expansion depend on the record. For each
+such column $j$ replace the marker $P_{a+j,s}$
+in both signs of \eqref{paulistate} by
+\begin{equation}\label{oblique}
+                       (X_j+z_t P_{a+j,s})/2 .
+\end{equation}
+The corresponding row generator $X_j$ remains a
+separate test. The states are mixtures of separable
+states with marker $X_j$ or $\pm P_{a+j,s}$, with
+possible extra maximally mixed weight. Distinct
+labels remain separated by testing a row $X_j$
+or an unchanged generator. In particular a marked
+column and its row have row expectations differing
+by at least $\eta/2$. This gives the stated trace
+distance bound.
+
+A sublist of at most $u$ labels still uses at most
+$u$ varying field coordinates. The previous record
+bijection matches those columns and all rows at
+once, so also matches \eqref{oblique}. If $z_t=0$
+the flags are redundant and the remaining lists
+are identical after the flags are dropped. The
+independent generators now consist of the rows and
+the last $8k$ columns. Their commutation matrix
+has rank $8k$ in the rectangular convention, since
+$G$ has rank $k$. The exact costs are $8k$ qubits
+and $m-8n-8k$ total bits in both experiments.
+
+For $z_t\ne0$ the linear span of the labelled
+states is unchanged from the construction with
+all original markers. Hence the exact memory is
+unchanged within each model. Quantitatively, the
+two signs of any test $P$ bound the trace-norm
+error on its mean-normalized operator $P\tau$ by
+$2\epsilon/\eta$, as in \eqref{deficits}. Taking
+twice \eqref{oblique} minus the row test and dividing
+by $z_t$ gives an error bound $6\epsilon/(\eta|z_t|)$
+for every original varying operator. This argument
+applies between the two models and for recovery of
+either one. Accordingly use
+$\delta=3\epsilon/(\eta|z_t|)$ in
+\eqref{ranktransport} and Proposition~\ref{countBell}.
+The stated lower bounds follow. To obtain the upper
+bound, erase the input flag, insert a uniform target
+flag and leave the physical core unchanged. At
+$z_t=0$ this is exact. Each experiment has moved by
+at most $\eta |z_t|/4$ in worst-label trace distance.
+\end{proof}
+
+The dependence on $|z_t|$ is essential. For a clock
+whose signal decays exponentially, an exact cost can
+remain large long after a fixed experimental error
+tolerance has made the two models interchangeable.
+
+\subsection{A sign question at fixed accuracy}\label{signs}
+
+For the next result, Positivity asks if
+$u_t\ge0$ for \emph{all} $t\ge0$. This is an
+unrestricted integer recurrence input.
+
+\begin{theorem}[Risk thresholds contain Positivity]\label{risk}
+Each of the following all-times tests admits a
+reduction from Positivity with a positive rational
+clock as in Lemma~\ref{clock}.
+\begin{enumerate}
+ \item Recover six labelled qubit states to trace
+ distance $1/6$ using only a classical memory of
+ six values. The same holds for unrestricted
+ classical memory.
+ \item Simulate one experiment from another with
+ worst-label error at most $1/48$. At every time
+ the two experiments can have the same spectrum
+ for every real linear combination and exact
+ simultaneous unitary identification for every
+ two such combinations. They can also agree by
+ one unitary on every sublist of size a fixed
+ positive fraction of the label count.
+\end{enumerate}
+The test at time $t$ in each case holds exactly
+when $u_t\ge0$. For fixed dimensions the reduction
+from the recurrence uses only polynomially many
+bits in its description.
+\end{theorem}
+
+\begin{proof}
+We use two different operational tasks to read the same sign.
+
+\paragraph{Classical storage.}
+Consider the qubit ensemble $(\Id\pm r_i\sigma_i)/2$
+along the three Pauli axes with
+$r_1=r_3=1/2$ and $r_2=1/2-z_t/8$. The least
+worst-label trace error through a classical
+memory is exactly
+\begin{equation}\label{harmonic}
+                      b_*=\left(\sum_i 1/r_i\right)^{-1}.
+\end{equation}
+Indeed, for the normalized Choi state after a
+measurement and preparation let $a_i$ be the
+correlation of $\sigma_i^{\mathsf T}\otimes\sigma_i$.
+The state is separable, so $\sum_i a_i\le1$ by
+Cauchy--Schwarz on the Bloch vectors of product
+states. The two signs imply
+$a_i\ge1-2\epsilon/r_i$. This gives the lower bound.
+Conversely measure a random axis $i$ with probability
+$1-2b_*/r_i$, record the axis and sign and prepare the
+corresponding eigenstate. These numbers sum to one
+and are nonnegative because
+$2b_*\le 2/(4+8/5)<3/8$. The error is exactly $b_*$
+on every label. It is at most $1/6$ just when
+$z_t\ge0$.
+
+\paragraph{Directed comparison.}
+In the triple experiment of Section~\ref{twobody}
+allow positive radii $r_i<1$ in place of $\eta$
+along the three axes. Use uniform records on
+two cosets $C$ and $v+C$ of a binary linear code.
+Define
+\[
+     g=\min_{\text{laws of }e\text{ on }v+C}
+                           \max_j\Pr(e_j=1).
+\]
+The optimum simulation error in either direction
+is exactly $b_* g$. In fact, for the records of
+any channel their difference belongs to $v+C$.
+The three correlation deficits at a site have
+sum at least its mismatch probability by parity,
+and each is at most $\epsilon/r_i$. This proves
+the lower bound. Conversely draw an optimal $e$
+independently, add it to the record and on each
+mismatched site choose a single incorrect axis $i$
+with probability $b_*/r_i$. Proper rotations
+implement the other two matches. The new record
+is uniform and independent of $e$. A labelled
+axis incurs error $b_*\Pr(e_j=1)$, proving equality.
+
+For a fixed small realization one may take $n=1$,
+$C=\{0\}$ and $v=1$, so $g=1$. To obtain large
+lists, use a code $C$ of dimension $\lfloor n/2\rfloor$
+with dual distance greater than $n/10$ and a
+coset of distance greater than $n/10$.
+Such codes exist for large $n$. A fixed nonzero
+vector belongs to the dual of a random such code
+with probability at most $2^{-\lfloor n/2\rfloor}$.
+A union bound works since $h_2(1/10)<1/2$.
+The same ball volume bound shows that the balls
+of that radius around the code cannot cover the
+space. Then $1/10<g\le1$, by summing the mismatch
+probabilities. The value is rational by linear
+programming. These codes may be fixed first,
+independently of the recurrence.
+
+Put $a=1/(16g)$ and take
+$r_1=r_3=a$, $r_2=a(1-z_t/4)$. All radii are
+positive and less than one. The error $g b_*$
+is at most $1/48$ exactly when $z_t\ge0$.
+On a sublist of at most $n/10$ labels the selected
+positions have identical uniform marginals, and
+matching the records gives a unitary. The assertion
+about pairs of linear combinations follows from
+the same spatial rotations as before.
+\end{proof}
+
+\paragraph{Scope of the sign result.}
+There is a positive decidability statement under
+a spectral restriction. With a diagonalizable
+rational evolution and a fixed finite memory,
+a specified recovery error threshold in trace
+distance is semialgebraic in the entries. Quantify
+over positive Choi matrices with the linear trace
+constraints and use positive and negative parts
+to express trace norm upper bounds. The composed
+channel gives polynomial equations in their entries.
+Real quantifier elimination yields a semialgebraic
+predicate. The same argument applies to simulation.
+Karimov et al. \cite{power} reduce even regular
+infinite-word model checking for diagonalizable
+linear systems to Positivity for simple integer
+recurrences. Apply the simple-recurrence clause
+of \texttt{SkolemProblem.Statement} \cite{aac}.
+Zero characteristic roots can be removed after
+a finite prefix. This supplies decidability in
+that case. The general zero-set theorem does not
+by itself decide arbitrary signs. Theorem~\ref{risk}
+is a reduction, with no assertion of undecidability.
+
+\section{What the implementation establishes}\label{practice}
+
+The program \texttt{recurrence.py} uses integer and
+rational arithmetic. The following commands take a
+JSON object with integer arrays \texttt{lag} and
+\texttt{initial} on standard input, for example
+\texttt{\{"lag":[2,-1],"initial":[-8,-7]\}}.
+Labels in the output use zero-based indices.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Task & Command following \texttt{python3 -I -S -B}\\
+\midrule
+All-time certificates & \texttt{recurrence.py}\\
+Inclusive bounded horizon & \texttt{recurrence.py -{}-through 1000000}\\
+Reproduce the finite examples & \texttt{dynamics\_check.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A status of \texttt{unresolved} is part of the interface.
+The all-time command returns code 2 for an incomplete
+tail. It does not expand or silently scan the large
+height bound. In the programmatic function
+\texttt{zero\_set}, the value \texttt{scan=None} specifies
+the full theoretical fallback. This can be infeasible.
+The bounded command uses deterministic candidate
+isolation and a few fixed moduli to discard candidates
+with a witnessed nonzero residue. It reports any
+remaining large candidates as unresolved, even if they
+are true zeros. The randomized test in
+Theorem~\ref{fastresult} is not needed for a
+successful deterministic certificate.
+
+\subsection{Finite certificates for an infinite tail}
+
+In \eqref{tracebasis} first divide all the $Q_j$
+by their common polynomial gcd, recording the
+integer roots separately. Clear denominators of
+the remaining rows by a common scalar. The reduced
+sum has an integer recurrence. Indeed the monic
+polynomial on the distinct powered roots is integral
+by Galois invariance and integrality. Its coefficients
+follow from the invertible $s$ by $s$ trace Hankel
+system. A power equal to one more than the largest
+remaining polynomial degree annihilates the sum.
+The program minimizes this recurrence once more.
+A zero of the original section is either a recorded
+common root or a zero of this residual sequence.
+The original bound \eqref{mixedbound} still covers
+all residual zeros outside the recorded set.
+
+The following shortcuts are optional.
+\begin{itemize}
+\item Nonnegative lag coefficients with at least one
+positive and an entire state window of one strict
+sign propagate that sign forever.
+\item With distinct integer root magnitudes, discard
+zero polynomial components. Suppose the largest
+base in modulus is $a$ and the next largest is at
+most $b<a$. Let the leading polynomial have degree
+$d$ and leading coefficient $c$. If $T\ge1$ and
+$T|c|$ exceeds twice the sum of absolute values of its
+other coefficients, its absolute value is at least
+$|c|t^d/2$ for all $t\ge T$. Bound all competitors
+together by $H t^{d+e}b^t$ with $H$ the sum of
+their absolute coefficients and $e\ge0$ the maximum
+excess degree or zero. Check $|c|a^T>2H b^T T^e$
+and $a T^e\ge b(T+1)^e$. The ratio then stays
+strictly favorable. With no competitor the first
+polynomial check suffices.
+\item A finite modular certificate, given next,
+applies without a real dominant root. It uses
+the same differences as Section~\ref{budget},
+also for primes below the order of the recurrence.
+\end{itemize}
+
+Choose an odd prime $p$ and a period $L$ with
+$A^L\equiv\Id\bmod p$ for the current companion.
+We verify this by reduction of $X^L$ modulo the
+characteristic polynomial. Consider a single class
+$f(t)=u_{a+Lt}$ of the current sequence. Then
+\[
+  f(t)=\sum_{j=0}^t w_j\binom tj,\qquad
+  w_j=\sum_{i=0}^j(-1)^{j-i}\binom ji f(i),
+       \qquad p^j\mid w_j .
+\]
+The last fact follows from $(A^L-\Id)^j$.
+Compute $v=\min_{0\le j<6}v_p(w_j/j!)$.
+When $v\le3$, let $r$ be the largest minimizing
+index. All later divided coefficients have valuation
+strictly above $v$ since $j-v_p(j!)\ge(j+1)/2$
+for $j\ge6$. The six values modulo $p^7$ suffice
+to decide the case and to find $r$.
+
+There are at most $r$ distinct nonnegative integer
+zeros on this class. To see it, truncate at any
+index at least five and at least the largest of
+$r+1$ proposed roots. After division by $p^v$
+the truncated polynomial has coefficients integral
+at $p$ and reduction of degree exactly $r$. It
+cannot vanish at $r+1$ distinct integers. Otherwise
+it is divisible over the local ring by the product
+of their monic linear factors, and reduction modulo
+$p$ contradicts the degree. This works even when
+some roots agree modulo $p$.
+
+The same counting bound holds for integer indices
+of either sign on a bilateral recurrence with
+$p$-unit last coefficient. For negative indices
+use $(\Id+D)^t=\sum_{j\ge0}\binom tjD^j$
+modulo arbitrary powers of $p$ for $p\mid D$,
+valid by finite geometric inversion and integer
+powers in the nilpotent quotient. For a finite
+set of proposed roots, the same polynomial
+truncations after normalization then take values
+arbitrarily divisible by $p$ at them. Their
+remainders on division by the fixed monic root
+product also have coefficients arbitrarily divisible
+by $p$, by interpolation at the distinct roots
+with a fixed denominator. This gives the same
+degree contradiction. Thus if $u_0=0$ and
+$u_j=D_1^j u_{-j}$ for some nonzero integer $D_1$,
+a class $0\bmod L$ with $r\le2$ cannot contain
+a further positive zero. Such a zero would bring
+its negative as well. The program verifies the
+reciprocal identity by the characteristic
+polynomial and initial values, using a trailing
+coefficient prime to $p$.
+
+A class with enough distinct known zeros is now
+closed to new zeros. Intersect the remaining
+classes across several small primes exactly modulo
+a common multiple. Empty intersection rules out
+any further zero. These finite checks, like the
+tests in \cite{tool,padic,bilu}, use extra structure
+beyond a direct scan.
+
+\subsection{Benchmarks and an obstruction}\label{benchmark}
+
+In the order below, the public examples of
+\cite{tool} give the following output. All indices
+are nonnegative. Candidate counts use a horizon
+of $2^{128}$ inclusive and the first split prime
+above the order plus one, excluding the constant
+term divisors. The code shortens $p(p-1)$ to the
+least common multiple of the multiplicative
+orders of the reduced roots, times $p$ if there
+is a repeated factor modulo $p$.
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Input label & $p$ & Candidates & All-time generic certificate\\
+\midrule
+Berstel & 11 & 6 & $0,1,4,6,13,52$\\
+Derksen--Masser &17&0& empty\\
+Order five &17&1& $2$\\
+Order six &137&1& $0$\\
+Reversible order eight &137&3& $0,1,4$\\
+Former hard order six &17&1& unresolved\\
+New hard order six &17&5& unresolved\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct checks and modular exclusions leave no
+undecided candidates through the stated horizon
+on these examples. An unresolved all-time result
+in the table refers only to the generic shortcuts
+implemented here.
+
+The two final inputs share one recurrence. Write
+$A=-4+7\imag$, $B=8+\imag$. The earlier survey
+example \cite[Section 8.3]{survey} is
+$u_t=4\Re A^t+8\Re B^t+t$. Its nonvanishing has
+a published argument \cite{tornado,machura}.
+For comparison, a zero requires $t=36\bmod48$
+by the 48 residues and return of the six-entry
+window. For $t=23^j m$ with $23\nmid m$ we then
+have $m=12\bmod24$. Both $A^{12}$ and $B^{12}$
+are $21\imag$ modulo 23 and their squares are
+$19$ there. Thus both real parts at $m$ vanish
+modulo 23. If $23^a$ divides the real part of a
+Gaussian integer for $a\ge1$, the binomial theorem
+shows that $23^{a+1}$ divides the real part of
+its 23rd power. Consequently $u_t\equiv t\bmod
+23^{j+1}$, impossible. The indexing and modular
+data are checked in \texttt{dynamics\_check.py}.
+
+The later input from \cite{tool} is
+\begin{equation}\label{largecase}
+       v_t=t+2\Re((4+\imag) A^t)+68\Re B^t .
+\end{equation}
+The six initials are $76,499,4134,37393,228720,1799543$.
+Its corresponding class is $4\bmod48$.
+The coefficient of $A^t$ also sees the imaginary
+part, so the preceding lifting argument does not
+apply to it.
+
+\begin{proposition}[A finite lower bound and congruence obstruction]\label{finitebound}
+The sequence \eqref{largecase} has at most one
+zero. Any such index is at least $2^{4092}$.
+Every residue occurs with frequency $1/M$ modulo
+every positive integer $M$.
+\end{proposition}
+
+\begin{proof}
+Both Gaussian bases are congruent to $\imag$
+modulo 2. Hence their squares are $1\bmod2$,
+and for $j\ge1$ their $2^j$-th powers are
+$1\bmod 2^j$ by squaring. For distinct $s,t$
+we obtain
+\begin{equation}\label{isometry}
+                   v_2(v_t-v_s)=v_2(t-s).
+\end{equation}
+For an odd difference use just evenness of the
+other terms. Otherwise those terms differ by a
+multiple of $2^{1+v_2(t-s)}$. This proves injectivity
+and gives a unique zero residue modulo $2^j$
+at every precision. Starting with $r_0=0$, take
+$r_{j+1}=r_j$ or $r_j+2^j$ according as the
+$j$-th bit of $v_{r_j}$ is zero or one, numbering
+bits from zero. At $j=4096$ the least nonnegative
+residue has bit length 4093. The implementation
+uses Gaussian multiplication and separately
+verifies the residue by powering $X$ modulo
+\[
+             (X-1)^2(X^2+8X+65)(X^2-16X+65)
+\]
+over $\ZZ/2^{4096}\ZZ$ and applying the initial
+values. The SHA256 of the 512-byte big-endian
+unsigned residue is
+{\small\ttfamily
+b16c89b03f02870f1ca78288abd2df3c\allowbreak
+db6832963e0b9eb3541df2a7547f6312}.
+This proves the finite lower bound.
+
+For completeness extend the modulus argument of
+\cite[Proposition 53]{survey}. Enlarge $M$ to
+a multiple $M'$ divisible by $p^2-1$ for every
+odd $p\mid M'$. This process terminates because
+all prime divisors of $p^2-1$ are smaller than
+$p$ for odd $p$. For odd $p$ and $U\in\ZZ[\imag]$,
+$U^{p^2}\equiv U\bmod p$ by Frobenius.
+Raising both sides to $p^j$ gives congruence
+modulo $p^{j+1}$. Thus for exponents at least
+$p^j$ the value of $U^t\bmod p^{j+1}$ has
+period dividing $(p^2-1)p^j$, even at primes
+dividing the norm. This proves eventual periodicity
+with period $M'$ modulo $M'$, using \eqref{isometry}
+at two.
+
+Two sufficiently late indices incongruent modulo
+$M'$ differ modulo a full prime power of $M'$.
+Take the smallest such prime $p$. At two apply
+\eqref{isometry}. Otherwise $p^2-1$ divides the
+index difference and $j=v_p(t-s)<v_p(M')$.
+The Gaussian powers then agree modulo $p^{j+1}$
+while the linear terms do not. This proves
+injectivity on the late residue classes, hence
+bijectivity. Reducing the resulting uniform counts
+from $M'$ to $M$ proves the assertion.
+\end{proof}
+
+This leaves open here whether \eqref{largecase}
+has an integer zero. Even arbitrarily many fixed
+congruence tests in combination cannot exclude
+one. The decision theorem and the size of the
+finite bound do not decide this example in practice.
+
+\section{Checks, provenance and limits}\label{sources}
+
+\paragraph{Finite arithmetic.}
+In addition to the certificates above,
+\texttt{dynamics\_check.py} compares the sign
+partitions of 5,993 nonzero polynomial samples
+on the integers from zero through forty and tests
+all their nonnegative roots. For 258 small recurrence
+inputs it constructs 476 sections and compares the
+rational power-sum change of basis to direct
+companion matrix powers. This covers the zero-root
+transient, multiplicity and merging on subsequences.
+A separate lifting comparison checks 45,924 terms,
+including 15,886 zeros. The bit bound itself is
+tested on small symbolic endpoints.
+
+For an example with large multiplicities take
+\[
+           b=2^{240}+37,\qquad
+           u_t=(t-b)(t^{18}+3)(2^t+3).
+\]
+Its minimal characteristic polynomial is
+$(X-1)^{20}(X-2)^{20}$, by shift independence.
+Given only the expanded lags and forty initials,
+the program returns the unique nonnegative zero
+$b$. The independent product formula verifies
+this immediately. Four more test inputs exercise
+a large singleton, adjacent late roots, ordinary
+cancellation and a progression. The online
+Skolem solver did not run these tests.
+
+\paragraph{Finite quantum examples.}
+The rational implementation tests 378 clock outputs
+and the classical threshold. Seven tuples test
+the trace systems in Proposition~\ref{linear},
+with all 21 cross comparisons. These include
+an orthogonally rotated support with zero
+eigenvalue, a redundant mixed tensor factor,
+a classical experiment and two qubit tuples
+with equal block sizes but distinct labelled
+states. The code checks 256 logical syndrome
+multiplicities and 2,576 commutation covers, the
+two-body example on ten cores with all ten
+weight-three flag columns on five bits, and the
+piecewise-linear minimum in Example~\ref{asym}.
+
+A finite model for \eqref{schur} uses $\mathbb F_8$
+in the polynomial basis modulo $x^3+x+1$.
+Use all eight field points and take the rows of
+$G$ to be $(1,x,x^2)$ and $H=G^{\mathsf T}$.
+All field power sums through degree six vanish,
+including the constant sum in characteristic two.
+Thus $H$ checks the products of codewords. Move
+the flag by the word supported on the first two
+positions with value one. There are 512 flags per
+list. Direct binary reduction gives
+\[
+\begin{array}{c|cc}
+     & A & B\\\hline
+ \text{flag bits} &9&9\\
+ \text{generators} &66&66\\
+ \text{minimum qubits with free classical memory}&24&30\\
+ \text{minimum total bits}&51&45
+\end{array}
+\]
+on 75 physical qubits. The code verifies all 56
+three-position marginals in each coset, all 1,024
+binary ranks and all 1,023 nonzero difference ranks.
+The last count suffices by linearity. These are
+calculations on generator matrices. We do not
+construct a $2^{75}$-dimensional density array.
+The exact costs use the proved algebraic conversion.
+The asymptotic parameter claim relies separately
+on the curve tower.
+
+\paragraph{Source audit.}
+The fourteen source archives from MIT \cite{mit}
+were checked against their SHA256 list and indexed.
+For a cross-check, twelve selected source files
+in projects 03 and 11 agreed byte for byte with
+the \href{https://github.com/Deicyde/alpoge-dec14/tree/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92}{unofficial mirror}
+at commit \texttt{e4d4ff2f8631}.
+The public statement files and the implementations
+have different roles. For the subspace input,
+\alfile{11}{Statements/EffectiveSubspaceProved}{EffectiveSubspaceProved}
+ties the statement to \texttt{w403962.w560503.w268253}
+in \alfile{11}{P/M50883}{M50883}. The numerical
+constant is defined in \alfile{11}{P/M55144}{M55144}.
+For the zeta input,
+\alfile{zeros}{Statements/ExtendedRiemannHypothesisProvedB}{project-zeros}
+uses \texttt{w493061.w765667}. For the internal
+Skolem argument, \texttt{w339044} is a predicate,
+and \texttt{w464577} proves its uniform form.
+The list heights in \alfile{03}{P/M47247}{M47247}
+are important in the substitution of
+Section~\ref{inside}.
+
+Andrew Sutherland reports the statement comparisons,
+axiom checks and kernel results at MIT \cite{mit}.
+The arithmetic input here is read with the
+normalizations stated above. No local kernel
+replay of the large external projects or machine
+verification of our translations is claimed. In
+particular, $\mathsf{Lean}$ verification of those
+statements supplies no machine verification of
+our complexity or quantum consequences.
+
+\paragraph{Research roles and limitations.}
+Willy Nilsson directed the research and identified
+the relevance of the newly available proof sources.
+ChatGPT/Codex developed the mathematical argument,
+programs and manuscript. The earlier hidden-phase
+research and the contributions of the independent
+ChatGPT research team under his direction are
+documented in \cite{frames}. The finite examples
+illustrate the stated mechanisms. They give no
+asymptotic guarantee on their own. The analytic
+arguments require independent expert review.
+No scientific priority, human peer review or
+complete formal verification is asserted.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{aac} L. Alp\"oge, an anonymous collaborator and Claude.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{Lean
+source received 12 December 2026}. See especially
+projects 03, 11 and zeros. The corresponding
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256}{source digests}
+identify the archives.
+\bibitem{mit} A. V. Sutherland.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{Verification
+of the Alp\"oge--Anonymous--Claude Lean proofs}.
+MIT report, 14 December 2026.
+See the
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/bridges/index.html}{statement comparisons}
+for the scope of the ERH bridge.
+\bibitem{goel} D. Goel.
+\href{https://hexagonmath.org/pdf/2612.01119v1}{Effective growth,
+Pisot $d$-th root, and sparse Hadamard quotient theorems
+for linear recurrence sequences}. Hexagon 2612.01119v1.
+\bibitem{bow} P. Bacik, J. Ouaknine and J. Worrell.
+\href{https://arxiv.org/abs/2507.11234}{On the complexity
+of the Skolem problem at low orders}. arXiv 2507.11234v3.
+\bibitem{gm} L. Greni\'e and G. Molteni.
+\href{https://arxiv.org/abs/1312.4463}{Explicit versions of
+the prime ideal theorem for Dedekind zeta functions under GRH}.
+Corollary 1.2 in arXiv 1312.4463v4.
+\bibitem{ki} M. Koashi and N. Imoto.
+\href{https://arxiv.org/abs/quant-ph/0101144}{What is possible
+without disturbing partially known quantum states?}
+\bibitem{ki2} M. Koashi and N. Imoto.
+\href{https://arxiv.org/abs/quant-ph/0103128}{Compressibility of
+mixed-state signals}.
+\bibitem{jp} A. Jen\v cov\'a and D. Petz.
+\href{https://arxiv.org/abs/math-ph/0412093}{Sufficiency in
+quantum statistical inference}.
+\bibitem{frames} W. Nilsson with ChatGPT/Codex.
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/b1694196a0563ebed6bd1da44ead982346c2feb9/research/quantum-memory/frames.pdf}{Hidden phases and quantum memory}.
+Research note in this collection, in particular Section 11.
+\bibitem{gs} A. Garcia and H. Stichtenoth.
+\href{https://doi.org/10.1007/BF01884295}{A tower of Artin--Schreier
+extensions of function fields attaining the Drinfeld--Vl\u{a}du\c{t}
+bound}. Invent. Math. 121, 211--222 (1995).
+\bibitem{ccz} Q. T. Nguyen.
+\href{https://arxiv.org/abs/2408.10140}{Good binary quantum codes
+with transversal CCZ gate}.
+\bibitem{good} L. Golowich and V. Guruswami.
+\href{https://arxiv.org/abs/2408.09254}{Asymptotically good quantum
+codes with transversal non-Clifford gates}.
+\bibitem{vahanwala} M. Vahanwala.
+\href{https://arxiv.org/abs/2305.04881}{Skolem and positivity
+completeness of ergodic Markov chains}.
+\bibitem{power} T. Karimov, E. Kelmendi, J. Nieuwveld,
+J. Ouaknine and J. Worrell.
+\href{https://people.mpi-sws.org/~jnieuwve/Papers/ThePowerOfPositivity.pdf}{The power of positivity}.
+\bibitem{tool} D. Purser, P. Bacik and J. Nieuwveld.
+\href{https://skolem.mpi-sws.org/}{SKOLEM Tool}.
+The public example list as retrieved 15 December 2026.
+\bibitem{padic} P. Bacik, J. Ouaknine, D. Purser and J. Worrell.
+\href{https://arxiv.org/abs/2504.14413}{On the $p$-adic Skolem problem}.
+\bibitem{bilu} Y. Bilu, F. Luca, J. Nieuwveld, J. Ouaknine,
+D. Purser and J. Worrell.
+\href{https://arxiv.org/abs/2204.13417}{Skolem meets Schanuel}.
+\bibitem{survey} P. Bacik, T. Karimov, F. Luca, J. Nieuwveld,
+J. Ouaknine, D. Purser and J. Worrell.
+\href{https://people.mpi-sws.org/~joel/publications/skolem_and_positivity_survey26.pdf}{A survey of the Skolem and positivity problems for
+linear recurrence sequences}. Section 8.3, equation (13).
+\bibitem{tornado} Tornado guy.
+\href{https://aixiv.online/abs/2612.03712}{An elementary proof
+that a specific order-six Skolem sequence never vanishes}.
+11 December 2026.
+\bibitem{machura} M. Machura.
+\href{https://aixiv.online/abs/2612.04401}{A Lean 4 formalization
+of the zero-free order-six Skolem sequence via discrete orbital
+axis synchronization}. 13 December 2026.
+\end{thebibliography}
+\end{document}
