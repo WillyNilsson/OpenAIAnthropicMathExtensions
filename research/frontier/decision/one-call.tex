@@ -1,0 +1,101 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,microtype}
+\usepackage[paper=a4paper,margin=29mm]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{23,65,112}
+\usepackage[colorlinks=true,urlcolor=navy,linkcolor=navy]{hyperref}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Inf}{\mathsf{INF}}
+\newcommand{\olink}[2]{\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/research/frontier/decision/lean/FixedQuery/#1.lean}{\texttt{#2}}}
+\newtheorem{theorem}{Theorem}
+\title[One compiler request]{One compiler request decides infinitude}
+\author{Willy Nilsson}
+\date{15 December 2026}
+\thanks{Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical argument, Lean proofs and text. This supplement extends the two-call argument of \href{https://certxiv.org/abs/certxiv:2612.00110v6}{certXiv 2612.00110v6}. It is a separate research note. No independent human review or claim of priority.}
+\begin{document}
+\begin{abstract}
+For a program $e$, ask whether it halts on any input at least $b$. Every fixed $e$ gives a cutoff test. Suppose a compiler, on request, returns any ordinary total program deciding that test. One request suffices to decide whether another program halts on infinitely many inputs. The request is computed before seeing the reply. A single partial recursive procedure terminates on every correct reply, with no restriction on the code chosen by the compiler. We prove the result for a larger class of cutoffs and give an application to the two-answer formulas of Section 8 of the accompanying article.
+\end{abstract}
+\maketitle
+
+\section{A question with an arbitrary choice of solver}
+Use ordinary partial recursive program codes, identified with natural numbers. Let $W_e$ be the halting domain of program $e$ and set
+\[
+ P_e(b)\quad\Longleftrightarrow\quad \exists i\ge b\ (i\in W_e).
+\]
+If $W_e$ is empty or infinite the answers are constant. If it is finite and nonempty the test is $b\le\max W_e$. A correct reply at $e$ is \emph{any} program $d$ that halts on all $b$, returning zero for rejection and a nonzero value for acceptance.
+
+\begin{theorem}\label{main}
+There is a total computable request $q$ and an ordinary partial recursive procedure $F$ such that, for every $e$ and every correct reply $d$ at $q(e)$, $F(e,d)$ halts and
+\[
+                   F(e,d)=0\quad\Longleftrightarrow\quad |W_e|=\infty .
+\]
+Thus one request is necessary and sufficient. The same one-request upper bound holds for every predicate $\forall i\,\exists t\,R(x,i,t)$ with $R$ computable.
+\end{theorem}
+
+The right to choose the reply matters. There is no preferred index for a cutoff, no promise of a short program and no indication that a proposed cutoff is finite. We allow any number of ordinary computations on the one returned program. The postprocessing need only terminate for a correct reply.
+
+\subsection*{Proof}
+For every code $c$ start a search for a rejection, running $c$ successively at $0,1,\dots$. Write $r(c)$ for the first rejected input if the search reaches one. If the computation at any preceding input diverges, the search stalls. Thus even a partial program contributes at most one value.
+
+Define the enumerable set
+\[
+ V_e=\{ b:\ \exists i\in W_e\ \exists c\le i\ (r(c)\downarrow=b)\}.
+\]
+An enumeration dovetails all the searches, so a stalled search cannot block another. Bounded simulation of the two halting computations gives a uniform index $q(e)$ with $W_{q(e)}=V_e$. This construction makes no reference to the compiler or its future reply.
+
+\newpage
+\noindent Request the solver $d$ for $P_{q(e)}$. Run the following two searches in parallel.
+\begin{enumerate}
+\item Look for $i\in W_e$ with $i\ge d$. On success return zero.
+\item Look for $r(d)$. On success return one.
+\end{enumerate}
+
+\emph{The two searches cannot both succeed.} Suppose the first finds $i$ and the second returns $b$. Take $c=d$ in the definition of $V_e$. Then $b\in V_e$, forcing $P_{q(e)}(b)$ to hold. Yet $d$ rejected $b$.
+
+\emph{One search must succeed.} If $W_e$ is infinite, the first succeeds. If $W_e$ is finite, only finitely many program numbers ever qualify for the definition of $V_e$. Each contributes at most one integer. Thus $V_e$ is finite, including the possibility of being empty. The solver $d$ must reject some input, so the second search succeeds. This proves correctness for every choice of $d$.
+
+With no request the same procedure would decide $\Inf=\{e:|W_e|=\infty\}$ by ordinary computation, which is impossible. To handle a computable matrix $R$, first construct a program that on input $n$ waits for witnesses to $R(x,i,t)$ for every $i\le n$. Its domain is infinite precisely when all rows have witnesses. Apply the same construction to its index.
+\hfill$\square$
+
+\section{The labels may move}
+The proof survives a substantial change in what the solver sees. For each program $p$ suppose there is a set of valid records, a number $a$ called the anchor of each record, and a label $t$. Assume exactly one valid record per $t\in W_p$, none for any other $t$, and $a\ge t$. The query asks whether some valid record has anchor at least $b$. The parameter used to request this query must be computable from $p$. No computable upper bound on the anchor, and no monotonicity of anchors as functions of their labels, is needed.
+
+\begin{theorem}\label{mark}
+One solver request for this family suffices in Theorem~\ref{main}. Correctness of the solver is required only on the indicated requests.
+\end{theorem}
+
+\begin{proof}
+Request the parameter for $p=q(e)$. If both searches succeed, the newly certified label $b$ has a valid record with anchor at least $b$, contradicting rejection. If $W_e$ is finite, then $V_e$ is finite. Uniqueness gives finitely many records and hence an upper bound on their anchors. A correct solver rejects somewhere. The infinite case is unchanged.
+\end{proof}
+
+This explains why the index bound $c\le i$ and single-valuedness of the rejection search enter the argument. They keep the set finite even when individual rejected inputs are extraordinarily large. More generally the written argument permits any positive finite number of records per label in $W_p$, with no records at other labels. The Lean theorem uses the unique-record hypothesis of the paper.
+
+\subsection*{Application to the arithmetic family}
+Under the representation of Corollary 6.2 in the article, specialize to a program that emits just the positive events with labels $t\in W_{q(e)}$. The coefficient is computable from $e$. The two-record formula at this coefficient agrees with the anchor query, including on an empty set of records. Thus the same single request works for the formulas with unique first witnesses on both answers. Constructing that representation for the recurrence is still an open formalization task.
+
+\newpage
+\section{What the formal proof checks}
+The one-request theorem is stated in \olink{One}{FixedQuery.One}. It quantifies over \emph{all} correct replies after choosing the request and the postprocessor. The latter is partial recursive. No oracle computation occurs after the reply.
+\begin{itemize}
+\item \olink{OneDomain}{One.build} constructs an ordinary code for $V_e$ using certificates with two separate simulation budgets.
+\item \olink{OneSupport}{One.finite\_outputs} bounds the values obtained from a finite range of program numbers. The proof uses only the single-valuedness of a partial computation. It gives no algorithm computing this bound from the range.
+\item \olink{OneRace}{One.race\_exists} implements the two searches. \olink{One}{One.race\_spec} proves their exclusivity and identifies which search wins.
+\item \olink{One}{One.one\_tail}, \olink{One}{One.no\_zero\_calls} and \olink{One}{One.OneCall.transfer} give the unconditional theorem, optimality and the general matrix version. \olink{One}{One.one\_marked} proves Theorem~\ref{mark}.
+\item \olink{One}{One.one\_line} and \olink{One}{One.one\_witness} are conditional on the arithmetic realization. No such input is used for the ordinary program example.
+\end{itemize}
+
+\section{The reverse problem}
+How strong an oracle suffices to build a solver? For a uniformly enumerable family of downward closed sets, let $P(x,i)$ mean that row $i$ has a witness. Search for the first successful test among
+\[
+  T(x,0)\ \Longleftrightarrow\ \forall i\,P(x,i),\qquad
+  T(x,k+1)\ \Longleftrightarrow\ \neg P(x,k).
+\]
+These tests form one computable $\Pi^0_2$ predicate. An infinitude oracle answers each test. Index zero yields the always-accept program. Index $k+1$ yields acceptance precisely below $k$. The search terminates, although the number of oracle questions for this direction need not be bounded by one.
+
+The proofs \olink{JumpCanonical}{Jump.tail\_degree} and \olink{JumpCanonical}{Jump.strict\_oracles} give the exact criterion and separate infinitude from ordinary halting in Mathlib's relative recursion model. A related result considers the full two-record family. A test of occurrence at an exact key lets the compiled program find the first eligible key once the cutoff program says an event exists. \olink{JumpGeometry}{Jump.geometric\_degree} derives this test using the arithmetic realization and a bound on the geometry of the raw indices. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/research/frontier/decision/oracles.md}{companion proof guide}.
+
+\medskip
+\noindent\textit{Scope.} The single request counts calls to a solver-producing oracle. Running the code it returns, searching for a rejection and simulating other programs can take arbitrarily long. This result gives no practical time bound and does not settle the priority of the reduction.
+\end{document}

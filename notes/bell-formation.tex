@@ -43,9 +43,11 @@ i.i.d.\ tensor target, the equivalence of operational and normalized-law
 asymptotic rates, and the identity between this cost and the
 mean-constrained finite-block infimum, including both endpoint laws
 and attainment of every finite-block minimum.
-The potential-theoretic evaluation, the exponential strong converse
-and the two sharper quantitative filtering schedules remain written
-proofs.
+It also proves the exponential strong converse directly at the
+operational cost, for both global trace distance and squared
+purification fidelity, without using the potential-theoretic formula.
+The explicit analytic evaluation and the two sharper quantitative
+filtering schedules remain written proofs.
 \end{abstract}
 
 \section{Operational setting and results}
@@ -68,6 +70,20 @@ The logarithms are natural. Division by $\ln2$ converts the answer to
 Bell pairs per output. Rounding $M_n$ up to a power of two does not
 change a rate. The requirement concerns the full output state, including
 all correlations among its copies.
+
+We use squared fidelity in the purification convention of
+Uhlmann~\cite{U76},
+\begin{equation}
+ F_{\rm sq}(\rho,\sigma)
+ =\sup_{\substack{k\ge1,\ A,B\in\C^{d\times k}\\
+                  AA^*=\rho,\ BB^*=\sigma}}
+       |\Tr(AB^*)|^2.
+ \label{eq:fidelity-definition}
+\end{equation}
+The supremum ranges over every finite common ancillary dimension.
+For density matrices these amplitude matrices represent normalized
+purifications. Positive square roots supply witnesses, and
+Cauchy--Schwarz bounds the supremum by one.
 
 For $b>0$ and $x\ge0$, define
 \begin{align}
@@ -103,6 +119,11 @@ If $\limsup_n n^{-1}\ln M_n<C_{\PPT}(\rho_c)$, every corresponding
 output sequence has trace distance tending to one exponentially. Its
 squared fidelity with the target tends to zero exponentially.
 \end{theorem}
+
+The strong-converse part has a proof independent of the analytic
+evaluation in \eqref{eq:main}. Section~\ref{sec:strong-converse}
+proves it directly at the operational cost in
+\eqref{eq:cost-definition}, using the finite-mean characterization.
 
 The finite result is stated for arbitrary laws and therefore also
 applies to correlated targets. For $s\in\{+1,-1\}^n$ and
@@ -149,7 +170,8 @@ It includes an explicit completion of every feasible subnormalized law.
 
 Vidal, D\"ur, and Cirac computed the LOCC cost of mixtures of two Bell
 states \cite{VDC02}. Thus the LOCC benchmark for this precise family
-is already known. Rains computed the PPT distillable entanglement
+is already known. Fang's more recent treatment covers all two-qubit
+Bell-diagonal states under LOCC \cite{Fang26}. Rains computed the PPT distillable entanglement
 of maximally correlated states and developed the corresponding
 semidefinite and polynomial methods \cite{Rains01}.
 Irreversibility under PPT operations was established
@@ -183,6 +205,17 @@ cost formula for the operation class used here. We also do not invoke
 the general additivity claim for $E_\kappa$ in \cite{WW20};
 \cite{LMR25} gives a counterexample to that claim while establishing
 the corrected zero-error computation framework.
+
+Kondra, Brinster, Kampermann, Bru\ss{}, and Wyderka
+\cite{KBKBW26} establish exponential formation converses under
+completely PPT-preserving operations and exact thresholds for
+antisymmetric families. Their general fidelity bound uses a
+computable lower bound on cost. Our strong-converse argument reaches
+the full vanishing-error cost of this Bell family through its
+mean-constrained Fourier representation. The existence of exponential
+formation converses is therefore established prior work; the
+family-specific full threshold and its direct proof are the
+contributions examined here.
 
 \section{Quantum reduction and the finite linear program}
 \label{sec:quantum}
@@ -838,13 +871,15 @@ $f_m'(x)\to a_b(x)$. Tilt the probability polynomial by
  \widetilde G_m(w)=G_m(e^xw)/G_m(e^x).
 \]
 Its plus-count mean fraction tends to $p_x=1/2+a_b(x)$.
-Because $G_m(e^x)\ge1$, dilation of the imaginary axis and
+The normalizer obeys
+$m^{-1}\ln G_m(e^x)=x/2+h_b(x)+o_m(1)$. Dilation of the imaginary
+axis and
 \[
  \frac{\sqrt{1+e^{2x}|w|^2}}{\sqrt{1+|w|^2}}\le e^x
 \]
 show from \eqref{eq:weighted-bound} and
 \eqref{eq:norm-compare} that the tilted Fourier budget has
-upper rate at most $e_b+x+o_m(1)$.
+upper rate at most $e_b+x/2-h_b(x)+o_m(1)$.
 
 For $p=(1+c_b)/2\in(0,1)$, append the independent mean-correction
 signs from Theorem~\ref{thm:mean}. First choose $x>0$ small and
@@ -893,27 +928,160 @@ normalization in \eqref{eq:half}. The sign error is
 $1/2-1/\pi\simeq0.1816901$.
 
 \subsection{Exponential strong converse}
+\label{sec:strong-converse}
 
-Fix a rate $R<e_b$. Choose $b'<b$ with $R<e_{b'}$ and a
-number $p_0$ strictly between $(1+c_{b'})/2$ and
-$(1+c_b)/2$. For any output, its measured subprobability $q$
-satisfies $B(q)\le M_n$. Lemma~\ref{lem:mean-bound} applies
-for all large $n$. Therefore for each $x>0$,
+This proof uses the mean-constrained characterization
+$C_{\PPT}(\rho_c)=L((1+c)/2)$ from Theorem~\ref{thm:mean}.
+It does not use the obstacle function, its explicit evaluation,
+or the positive-polynomial approximation theorem.
+
+\begin{lemma}[Mean regularity and a one-sided constraint]
+\label{lem:mean-regularity}
+For $0<p<1$ and $0\le u\le1$,
+\begin{equation}
+ L(p)\le L(u)+\frac{|p-u|\ln2}{\min(p,1-p)}.
+ \label{eq:mean-regularity}
+\end{equation}
+If $u\ge1/2$ and a normalized law $\mu$ on $n\ge1$ signs
+has $\EE_\mu J\ge nu$, then $B(\mu)\ge e^{nL(u)}$.
+Consequently, if $1/2<p<1$ and $R<L(p)$, there is
+$1/2<u<p$ with $R<L(u)$.
+\end{lemma}
+\begin{proof}
+Repeat a fixed law on $m\ge1$ signs with mean $mu$ a total of
+$k$ times and append the
+mean-correction reserve from Theorem~\ref{thm:mean}. The reserve
+length divided by $km$ tends to $|p-u|/\min(p,1-p)$, and each
+reserve sign costs at most $\ln2$. Taking $k$ to infinity removes
+the integer rounding term. Taking the infimum over the original
+blocks proves \eqref{eq:mean-regularity}.
+
+The uniform sign law has mean $n/2$ and Fourier budget one.
+Mixing it with $\mu$ lowers the mean exactly to $nu$ without
+increasing the budget, since $B(\mu)\ge1$. The definition of
+$L(u)$ gives the second assertion. Finally choose $u<p$ close
+enough that the correction term in \eqref{eq:mean-regularity}
+is smaller than $L(p)-R$. All costs here are finite real numbers:
+their lower bound is zero and their upper bound is $\ln2$.
+\end{proof}
+
+\begin{lemma}[Finite exponential-tilt bound]
+\label{lem:tilted-tail}
+Let $q\ge0$ on $n\ge1$ signs satisfy $\sum_s q_s\le1$ and
+$B(q)\le e^{nR}$. For $x>0$, $1/2\le u\le1$, $\ell\le L(u)$,
+and any real $t$,
+\begin{equation}
+ q\{J\ge nt\}\le
+ \max\left\{e^{-nx(t-u)},
+             e^{-n[\ell-R-x(1-t)]}\right\}.
+ \label{eq:tilted-tail}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $Q=\sum_s q_s e^{xJ(s)}$. If $Q=0$, positivity of the
+exponential forces $q=0$, and the result follows. Otherwise
+$\mu_s=q_s e^{xJ(s)}/Q$ is a probability law. Since
 \[
- q\{J\ge np_0\}\le
- \exp\!\left(n\left[h_{b'}(x)-x(p_0-1/2)\right]\right).
+ e^{xJ(s)}=\prod_{i=1}^n
+   \left(\frac{e^x+1}{2}+\frac{e^x-1}{2}s_i\right),
 \]
-The exponent is negative for all sufficiently small fixed $x$,
-because $h_{b'}'(0+)=c_{b'}/2$. On the target, the same event
-has probability $1-e^{-\Omega(n)}$ by the binomial tail
-bound. This event includes the test for the target support;
-its missing mass is correctly charged to failure. The
-probability difference proves $T\ge1-e^{-\Omega(n)}$.
-Fidelity is monotone under measurement, and for this binary
-test its square root is at most the sum of the square roots
-of the two small error probabilities. Squared fidelity
-therefore also vanishes exponentially. At $c=1$, choose
-any finite $b'$ with $R<e_{b'}$ and use the same test.
+and multiplication by a sign permutes the Fourier coefficients,
+the two nonnegative coefficients in each factor give
+\[
+ B(\mu)\le e^{nx}B(q)/Q.
+\]
+If $\EE_\mu J\le nu$, Jensen's inequality and the original
+subnormalization give
+\[
+ e^{-x\EE_\mu J}\le\EE_\mu e^{-xJ}
+       =\frac{\sum_s q_s}{Q}\le\frac1Q,
+ \qquad Q\le e^{nxu}.
+\]
+If $\EE_\mu J\ge nu$, Lemma~\ref{lem:mean-regularity}
+instead gives $e^{n\ell}\le B(\mu)$, so
+$Q\le e^{n(x+R-\ell)}$. In either case,
+$q\{J\ge nt\}\le e^{-nxt}Q$, which proves the bound.
+\end{proof}
+
+\begin{theorem}[Operational exponential strong converse]
+\label{thm:strong-converse}
+Fix $0\le c\le1$ and $R<C_{\PPT}(\rho_c)$. There is
+$\gamma>0$ such that every completely PPT-preserving formation
+channel with integer input rank $M\ge1$ and $n^{-1}\ln M\le R$
+satisfies, at every positive integer length $n$,
+\begin{align}
+ T\!\left(\rho_c^{\otimes n},\Lambda(\proj{\Phi_M})\right)
+    &\ge 1-2e^{-\gamma n},\nonumber\\
+ F_{\rm sq}\!\left(\rho_c^{\otimes n},\Lambda(\proj{\Phi_M})\right)
+    &\le 4e^{-\gamma n}.
+ \label{eq:strong-converse}
+\end{align}
+For any channel sequence with
+$\limsup_n n^{-1}\ln M_n<C_{\PPT}(\rho_c)$, the same conclusions
+hold for some fixed $\gamma>0$ at every sufficiently large length.
+Both assertions are formalized in Lean, including the endpoints.
+\end{theorem}
+\begin{proof}
+First suppose $p=(1+c)/2$ lies strictly between $1/2$ and one.
+Choose $u$ from Lemma~\ref{lem:mean-regularity}, set
+\[
+ \ell=L(u),\qquad t=(u+p)/2,\qquad x=(\ell-R)/2>0.
+\]
+Then $u<t<p$ and
+$\ell-R-x(1-t)=x(1+t)\ge x>0$. By
+Lemma~\ref{lem:necessity}, any actual output
+$\sigma=\Lambda(\proj{\Phi_M})$ has measured sublaw
+$q_s=\bra{\Phi_s}\sigma\ket{\Phi_s}$ satisfying the hypotheses
+of Lemma~\ref{lem:tilted-tail}. Hence
+\[
+ q\{J\ge nt\}\le e^{-\beta n},\qquad
+ \beta=\min\{x(t-u),x\}>0.
+\]
+
+The target count has law $\bin(n,p)$. For any $y>0$, its
+exponential moment gives
+\[
+ \PP_p\{J<nt\}
+   \le\left[(1-p+pe^{-y})e^{yt}\right]^n.
+\]
+The bracket equals one at $y=0$ and has derivative $t-p<0$
+there. Choose one positive $y$ for which it lies in $(0,1)$,
+and let $\gamma_0>0$ be its negative logarithm. With
+$\gamma=\min\{\beta,\gamma_0\}$, target rejection and output
+acceptance are each at most $e^{-\gamma n}$.
+
+The actual quantum test is the projection
+\[
+ E=\sum_{J(s)\ge nt}\proj{\Phi_s},\qquad 0\le E\le I.
+\]
+Its rejection outcome $I-E$ includes the entire complement of the
+Bell-sign subspace. Thus no assumption on output support or
+diagonality is needed. The probability difference gives the first
+bound in \eqref{eq:strong-converse}. For any two purifications,
+splitting their overlap with $\sqrt E$ and $\sqrt{I-E}$ and
+applying Cauchy--Schwarz gives
+\[
+ |\langle\psi_\rho,\psi_\sigma\rangle|
+ \le\sqrt{\Tr(E\rho)\Tr(E\sigma)}
+       +\sqrt{\Tr((I-E)\rho)\Tr((I-E)\sigma)}.
+\]
+Taking the supremum in \eqref{eq:fidelity-definition} yields
+\[
+ F_{\rm sq}(\rho,\sigma)
+ \le2\bigl(\Tr(E\sigma)+\Tr((I-E)\rho)\bigr),
+\]
+which proves the second bound directly.
+
+At $p=1$, Fourier inversion gives
+$q_{(+1,\ldots,+1)}\le B(q)/2^n\le M/2^n$. The one-word
+test gives $T\ge1-M/2^n$ and $F_{\rm sq}\le2M/2^n$.
+Since the endpoint cost is $\ln2$, choose $\gamma=\ln2-R$.
+At $p=1/2$, the cost is zero and $M\ge1$ makes the premise
+$n^{-1}\ln M\le R<0$ impossible. Finally, a strict limsup gap
+provides an intermediate real rate $R$ that eventually bounds
+every finite rate. The uniform finite estimates then apply at all
+sufficiently large integer lengths.
+\end{proof}
 
 \subsection{Known rates and strict separation}
 
@@ -1117,10 +1285,24 @@ the smaller-overhead schedule in Corollary~\ref{cor:sqrt-filter}
 remain written quantitative refinements; their generic finite
 filter, budget and error inequalities are formalized.
 
+Theorem~\ref{thm:strong-converse} is also formalized end to end.
+The new proof derives interior mean-cost regularity, the actual
+positive exponential tilt and its two-case Fourier tail bound, the
+binomial target tail, and the physical count projection. It then
+proves both inequalities for arbitrary CP/TP/PPT outputs and their
+sequence-level consequences under the literal extended-real limsup.
+The endpoint arguments cover the entire manuscript interval
+$0\le c\le1$. Squared fidelity is defined by all finite
+common-ancilla purifications; existence, boundedness and the binary
+test inequality are proved. The exported statement
+\texttt{Extensions.BellStrongConverse.operational\_strong\_converse}
+uses the actual operational cost as its threshold, without any
+potential-theory premise or output-convergence assumption.
+
 The generated evidence appendix gives the exact compiled statements.
 The finite rational checker supplies separate evidence for its
 displayed examples. These results do not formalize the remaining
-potential-theoretic evaluation or exponential strong converse.
+potential-theoretic evaluation, including the half-pair value.
 
 The proof depends on the classical maximum principle and
 boundary point lemma, elementary potential theory, and
@@ -1283,5 +1465,21 @@ L.~Lami, F.~A.~Mele, and B.~Regula,
 F.~A.~Mele, S.~Sen, and L.~Lami,
 ``Cost of entanglement simplified: a single-letter formula (after all),''
 \href{https://arxiv.org/abs/2611.41528}{arXiv:2611.41528} (2026).
+
+\bibitem{KBKBW26}
+T.~V.~Kondra, R.~Brinster, H.~Kampermann, D.~Bru\ss{}, and N.~Wyderka,
+``Very strong irreversibility of quantum entanglement,''
+\href{https://arxiv.org/abs/2607.27195}{arXiv:2607.27195} (2026).
+
+\bibitem{U76}
+A.~Uhlmann,
+``The `transition probability' in the state space of a $*$-algebra,''
+\emph{Rep. Math. Phys.} \textbf{9}, 273--279 (1976).
+\href{https://doi.org/10.1016/0034-4877(76)90060-4}{doi:10.1016/0034-4877(76)90060-4}.
+
+\bibitem{Fang26}
+K.~Fang,
+``Entanglement cost of quantum depolarization,''
+\href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187} (2026).
 \end{thebibliography}
 }

@@ -1,5 +1,7 @@
 # Scientific publication policy
 
+> **Retired on 19 December 2026.** This document describes the earlier multi-agent process. Willy Nilsson has retired it. See [AGENTS.md](../AGENTS.md) for what applies now.
+
 Willy Nilsson's standing instruction of 14 December 2026 assigns the designated research supervisor final responsibility for deciding which discoveries are submitted externally, where they are submitted, and when they are ready. This policy applies across the research portfolio, including standalone repositories, private workspaces and exploratory branches. It completes that instruction and preserves existing authorization for ordinary research contributions and reversible coordination work.
 
 ## Responsibility and continuity

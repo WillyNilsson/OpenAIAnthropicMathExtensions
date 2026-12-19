@@ -1,0 +1,48 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Research note — 15 December 2026
+
+1. Exact match and complexity distinction
+
+Willy Nilsson, “Every fixed query is computable, but the theory needs two jumps,” certXiv:2612.00110v8 (15 December 2026), §4, Propositions 4.1–4.2, is the directly reusable source. It establishes polynomial data complexity through finite simultaneous sign/residue tables and effective compilation for three restricted columns. The latter extends to arbitrary column counts when every projected sign row has support at most three. Neither polynomial preprocessing nor a general four-column compiler is claimed. ([certxiv.org](https://certxiv.org/abs/certxiv:2612.00110v8))
+
+https://certxiv.org/abs/certxiv:2612.00110v8
+
+The distinction is substantive:
+
+• Fixed matrix, varying binary targets: polynomial-time decision.
+
+• Variable matrix, exclusively restricted variables, equations only: NP-complete in general, but polynomial-time for any fixed column count, including four, by the explicit empty-band bound and enumeration.
+
+• Three restricted columns with ordinary existential variables: effective compilation, not necessarily polynomial combined complexity.
+
+• Unbounded ordinary columns already permit NP-hardness through ordinary integer programming. ([certxiv.org](https://certxiv.org/abs/certxiv:2612.00110v6))
+
+2. Potential strengthening for three columns
+
+For fixed B, exclusively restricted variables, inequalities allowed and no congruences, §4 suggests a polynomial combined-complexity proof.
+
+After sorting and bounding the upper gap d logarithmically, each homogeneous sign row becomes
+
+B^g[A(n+g)+H]+cn.
+
+Choose M exceeding twice every |H| and choose G logarithmic in the coefficient and M magnitudes. For g≥G and n+g≤M, the integer bracket dominates whenever nonzero; otherwise cn determines the sign. These conditions reduce to affine integer feasibility. For n+g>M, nonzero A determines the sign; remaining rows compare n against rational multiples of B^g. Their ordered endpoints and eventual separation admit interval sampling.
+
+This is a proposed refinement of §4, not a located published combined-complexity theorem. Endpoint integrality and simultaneous lower bounds require explicit verification. ([certxiv.org](https://certxiv.org/abs/certxiv:2612.00110v6))
+
+3. Related literature, not exact anticipation
+
+Karimov, Nieuwveld and Ouaknine, “Rich Sequences and Decidability of Arithmetic Theories,” arXiv:2609.20415v1, §1.4, pp. 9–10, identifies the repeated-root range problem; its two-simple-dominant-root theorem does not settle these solvers. ([arxiv.org](https://arxiv.org/pdf/2609.20415))
+
+https://arxiv.org/pdf/2609.20415#page=9
+
+Chistikov, Mansutti and Starchak, “Integer Linear-Exponential Programming in NP by Quantifier Elimination,” arXiv:2407.07083v1, provides relevant elimination machinery, but its exponential and remainder syntax does not directly include n2ⁿ. ([arxiv.org](https://arxiv.org/pdf/2407.07083))
+
+https://arxiv.org/abs/2407.07083
+
+4. Four-column obstruction and next test
+
+Nilsson §9 defines multiplication using a four-argument comparison on named indices. This is not a counterexample for four restricted values: index addition is unavailable there. ([certxiv.org](https://certxiv.org/abs/certxiv:2612.00110v8))
+
+The next target is simultaneous four-term cancellation with two unbounded gaps. A nonrecursive feasibility reduction using only four shared restricted values would refute effective compilation. An NP-hardness reduction in that exact model would challenge polynomial combined complexity, not fixed-query tractability. I found neither an independent exact anticipation nor such a counterexample.

@@ -1,0 +1,594 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+Gap dominance and sharp witness bounds for pure power predicates
+
+Priority Lean plan
+
+1. Complete Extensions.Astra0109 against Astra0108, Astra0106, Astra0105 and Astra0100. Separate the proof into a generic maximum-low-block lemma, a low-row absolute-value estimate, and a tagged high-row decomposition. Use K = kH + 1 unless the existing good-cut interface fixes a smaller budget. Crucially, require a bound on the origin contribution at the first usable cut. EchoBaseCells alone does not provide this.
+
+2. In Astra0110, instantiate the result for the actual input-dependent partition, including block zero. Combine echoRowTree_sat and echoRowTree_safe into one construction carrying semantic correctness and patch safety. Do not assume that the base partition and every input partition coincide near the origin.
+
+3. Audit Astra0059 and Astra0061 at their exported theorem types, not their catalogue descriptions. The original target is Tarski.TTInf (fun z => Tarski.sat B z 0), with the same sat and TTInf as FixedQuery.SentenceTable and SentenceDegree. If this is already obtained, the new uniformity target is a computable family of recurrent-word readers for the two-predicate language, connecting Astra0105 to Astra0080 and Astra0079. An existence theorem for readers separately at each formula code will not suffice.
+
+4. Keep the number-theoretic interface explicit. Astra0091–0095 reduce the two-base argument to EchoNearBound. For fixed bases an existentially supplied constant is sufficient for a computable family indexed by formulas; for uniformity in the bases it must be effectively supplied.
+
+5. A separate high-value result below is a near-optimal small-witness theorem for existential formulas over pure powers. It does not require recurrent-word projection. The first formal target should be its finite-pattern compression lemma, using the pure-subtotal decomposition already developed in Astra0087–0099.
+
+I have not run Lean or inspected modules beyond the supplied material. The distinction matters particularly for the reported completion of Astra0059 and Astra0061.
+
+1. The precise gap-dominance bridge
+
+The pending obligation is elementary once its hypotheses are correctly stated. There is, however, an actual missing assumption if it is formulated using only the currently displayed EchoBaseCells interface.
+
+Write
+\[
+ w_i=\operatorname{echoTaggedPower}(a,b,(\rho i).\mathrm{index}),
+ \qquad p_i=(\rho i).\mathrm{block},
+\]
+and
+\[
+ V(T)=\mathbf1_{o\in T}z+\sum_{i\in T}c_iw_i .
+\]
+Let \(S\) have cardinality at most \(k\), and let \(|c_i|\le H\) on \(S\).
+
+The following version deliberately separates numerical cuts from block numbers. This avoids committing to an incorrect offset for the input-dependent partition.
+
+Theorem 1 (gap dominance with an exceptional first block).
+
+Suppose there are numerical cuts \(t_m\), indexed by block numbers \(m\ge0\), and a separation width \(R\), satisfying the following conditions.
+
+(a) The origin is in block zero.
+
+(b) For every \(m\), \(|z|\le a^{t_m}\).
+
+(c) For every active slot \(i\in S\),
+\[
+ p_i\le m\ \Longrightarrow\ w_i<a^{t_m},
+ \qquad
+ m+1<p_i\ \Longrightarrow\ w_i\ge a^{t_m+R}.
+\]
+A slot with \(c_i=0\) need not satisfy either numerical condition.
+
+(d) At each \(t_m\), every nonzero sum of an \(a\)-power subtotal and a \(b\)-power subtotal, each of at most \(k\) terms with coefficients bounded by \(H\) and underlying powers at least \(a^{t_m+R}\), has absolute value greater than
+\[
+ (kH+1)a^{t_m}.
+\]
+
+Then
+\[
+ \operatorname{EchoGapDominates}(p,V,S).
+\]
+
+Proof.
+
+Take \(L,G\subseteq S\), with \(L\ne\varnothing\), satisfying the gap condition and \(V(G)\ne0\). Choose
+\[
+ m=\max_{i\in L}p_i .
+\]
+
+For every \(i\in L\), the low condition gives
+\[
+ |c_iw_i|\le H a^{t_m}.
+\]
+This remains true for inactive slots. Consequently
+\[
+ \begin{aligned}
+ |V(L)|
+ &\le |z|+\sum_{i\in L}|c_iw_i|\\
+ &\le (1+|L|H)a^{t_m}\\
+ &\le (1+kH)a^{t_m}.
+ \end{aligned}
+\]
+
+Every \(i\in G\) satisfies \(m+1<p_i\). In particular \(o\notin G\), since \(p_o=0\). Thus \(V(G)\) contains no origin contribution.
+
+Partition the active slots of \(G\) by tag. The two resulting lists, in any order, give
+\[
+ V(G)=\sum_{\text{tag }0}c_i a^{n_i}
+       +\sum_{\text{tag }1}c_i b^{n_i}.
+\]
+Each list has length at most \(k\); all its underlying powers clear the high cutoff. Condition (d), applied to these actual lists and not separately to their sums, gives
+\[
+ |V(G)|>(kH+1)a^{t_m}\ge |V(L)|.
+\]
+This is exactly the required conclusion. ∎
+
+Two details are useful for integration.
+
+First, if the previously proved good-cut condition uses the rational separator
+\[
+ \left(K+\frac1{a+1}\right)a^t,
+\]
+take \(K=kH+1\). The goodness condition is then stronger than (d). No irrational arithmetic or additional rounding lemma is needed in the downstream dominance proof.
+
+Second, the extra unit of budget can often be removed. If \(H\ge1\), \(V(G)\ne0\) implies \(G\ne\varnothing\), while the gap implies \(L\cap G=\varnothing\). Therefore \(|L|+1\le k\), and
+\[
+ |V(L)|\le(1+|L|H)a^{t_m}\le kH a^{t_m}.
+\]
+This justifies \(K=kH\) if existing definitions require it. I would initially use the larger budget to avoid unnecessary cardinality arithmetic.
+
+The generic Lean kernel should have approximately the following type. This is proposed code, not a compilation claim.
+
+```
+theorem echoGap_from_cut
+    {J : Type} {S : Finset J}
+    {p : J → ℕ} {val : Finset J → ℤ}
+    (budget : ℕ → ℕ)
+    (low : ∀ L : Finset J, L ⊆ S →
+      ∀ m, (∀ i ∈ L, p i ≤ m) →
+        (val L).natAbs ≤ budget m)
+    (high : ∀ G : Finset J, G ⊆ S →
+      ∀ m, (∀ i ∈ G, m + 1 < p i) →
+        val G ≠ 0 → budget m < (val G).natAbs) :
+    EchoGapDominates p val S := by
+  intro L G hL hG ne gap nz
+  obtain ⟨i, hi, top⟩ := Finset.exists_max_image L p ne
+  refine lt_of_le_of_lt (low L hL (p i) top) ?_
+  exact high G hG (p i) (fun j hj => gap i hi j hj) nz
+```
+
+The downstream high-list lemma should be structurally simpler than EchoBlockCopy.patch_sums: it produces two lists and one sum identity, without any transported list or second assignment. Its insertion proof can follow Astra0106, replacing the upper window endpoint by a lower cutoff only.
+
+Do not introduce distinctness assumptions on indices or variable names. The support is a finite set of slots, not a finite set of power values. Two slots may make identical or cancelling contributions.
+
+2. A genuine counterexample to the insufficient interface
+
+Suppose one attempts to derive dominance from good cuts, EchoBaseCells, bounded coefficients, bounded support and the statement that the origin is in block zero, without an input-size condition.
+
+Choose two slots \(o,j\), with \(c_o=0\), \(c_j=1\). Put \(o\) in block zero and \(j\) in block two or later at any legal tagged power \(w_j\). Set
+\[
+ z=2w_j,\quad L=\{o\},\quad G=\{j\}.
+\]
+Then the gap holds and the high sum is nonzero, but
+\[
+ |V(L)|=2w_j>w_j=|V(G)|.
+\]
+
+No improvement to the number-theoretic estimate can repair this. The input bound is logically necessary.
+
+There is a second interface problem. EchoBaseCells, as displayed in Astra0105, states
+\[
+ B.\mathrm{cells}\ B.\mathrm{base}\ i
+   =\operatorname{echoTaggedCells}(a,b,p(i),p(i+1))
+\]
+only for the base input and sufficiently late \(i\). It does not by itself constrain cells at an arbitrary input \(x\), nor the exceptional first block. This is entirely adequate for patch recurrence, but not adequate for semantic correctness.
+
+The correct integration is to prove explicitly that the input partition has the following shape, or its indexing-equivalent variant:
+\[
+ I_0(x)=\{w:1\le w<a^{p(s(x)+1)}\},
+\]
+\[
+ I_j(x)=\{w:a^{p(s(x)+j)}
+                 \le w<a^{p(s(x)+j+1)}\},\quad j\ge1,
+\]
+where each value is retained with its tag and exponent. Choose \(s(x)\) so that
+\[
+ |z(x)|\le a^{p(s(x)+1)}
+\]
+for every row origin in the finite formula.
+
+Now take \(t_m=p(s(x)+m+1)\). The upper low bound is immediate, and a high slot in block at least \(m+2\) lies above
+\[
+ a^{p(s(x)+m+2)}\ge a^{t_m+R}
+\]
+by spacing. Goodness at \(p(s(x)+m+1)\) furnishes (d).
+
+This also explains why the origin can be treated by a height-one atom in Astra0107: the input-dependent first block need not recur; it is only the later homogeneous diagram that must recur.
+
+3. The main unresolved uniformity question
+
+The supplied history distinguishes two different nonadaptive objectives:
+
+- The original \(nB^n\) theory, with target TTInf.
+- The proposed theory of two pure power predicates, with target truth-table reducibility to ordinary halting.
+
+If the reported Astra0059 result has the exact original sentence-code conclusion, rebuilding its existential projection is no longer the highest-value task. The remaining difficulty is uniformity of the new first-jump argument.
+
+The displayed declaration EchoPartition.compiled_recurrent gives a recurrence theorem for the word associated with a supplied formula \(f\), subject to the stated arithmetic and patch hypotheses. It is not itself a computable transformation from arbitrary sentence codes to finite numerical readers.
+
+In particular, the following two assertions are different:
+\[
+ \forall z\ \exists c\quad \mathrm{ReaderCorrect}(z,c)
+\]
+and
+\[
+ \exists F\quad \mathrm{Computable}(F)\land
+ \forall z\quad \mathrm{ReaderCorrect}(z,F(z)).
+\]
+
+The first will not establish the proposed nonadaptive upper bound. Indeed, a uniformly presented family of constant predicates can encode an arbitrary undecidable truth set while possessing trivial individual readers.
+
+The obligation to inspect next is therefore a uniform construction with the following output data, all computable from a total formula code:
+
+- A bound on the number and coefficients of signed slots.
+- A bound on all residue moduli.
+- The cut enumeration and its provisional numerical algorithms.
+- The projected alphabet and reader, including a numerical bound on states.
+- The recurrence offset.
+- The computable Boolean decoder for the relevant recurrent observations.
+
+The already developed bounded-score result is particularly helpful here. Rather than searching with an oracle for a minimal rank or a representative factor and then generating further questions adaptively, construct all threshold/observation questions from the computable state bound. This is exactly the distinction captured by Astra0078–0080.
+
+For the original theory, the same audit should insist on the literal Tarski.sat predicate at environment zero, not a separately defined relation known only to be extensionally equivalent at each fixed code. The bridge to syntax must itself be computable.
+
+4. A stronger result: almost input-length existential witnesses
+
+There is a useful consequence of the two-power arithmetic estimates that does not require completing the word argument.
+
+Theorem 2 (small witnesses for two independent pure powers).
+
+Let \(a,b\ge2\) be multiplicatively independent. Work in
+\[
+ (\mathbb N,0,1,+,<,a^{\mathbb N},b^{\mathbb N}).
+\]
+Fix an existential formula, allowing negated memberships. After eliminating unrestricted existential variables, let \(r\ge1\) be an upper bound on the number of power slots in any individual signed comparison, with all coefficients fixed.
+
+Assume the effective logarithmic-form bound used for the two-power loss argument.
+
+There is a constant \(C\), depending on the formula and bases, such that every true instance with maximum input bit length \(L\) has a witness whose every coordinate has bit length at most
+\[
+ L+C\bigl(1+\log(L+2)\bigr)^{r-1}.
+\]
+
+Here the witnesses include the original unrestricted existential variables, not just the restricted power coordinates.
+
+For \(r=2\), the additive \(O(\log L)\) term cannot in general be replaced by \(O(1)\).
+
+The upper-bound theorem is a mathematical deduction below. Effectivity of all its constants from the formula is addressed separately.
+
+4.1. Reduction to homogeneous high patterns
+
+Negative power memberships are harmless. For \(q\ge2\) and \(x\in\mathbb N\),
+\[
+ x\notin q^{\mathbb N}
+ \iff x=0\ \lor\
+ \exists u\in q^{\mathbb N}\ (u<x<qu).
+\]
+This identity is valid also for \(x=1\): both sides are false.
+
+Make the usual finite Boolean decomposition and eliminate the ordinary existential variables with retained power coordinates free. We obtain finitely many sign and residue conditions on
+\[
+ c_\ell(\mathbf x)+\sum_j d_{\ell j}w_j,
+ \qquad w_j\in a^{\mathbb N}\text{ or }b^{\mathbb N}.
+\]
+All coefficients and moduli are fixed. Write \(k\) for the total number of power coordinates in a branch. The number \(r\) bounds the size of any one sign row; \(k\) can be considerably larger.
+
+Take bins \(\lfloor\log_a w\rfloor\).
+
+We need two arithmetic facts.
+
+First, there is a constant \(C_0\) such that a reduced nonzero row with at most \(r\) terms and maximal bin \(M\) has magnitude at least
+\[
+ a^{M-C_0(1+\log(M+3))^{r-1}}.                 \tag{1}
+\]
+Reduced means that zero terms and nonempty vanishing subsums have been removed.
+
+Second, there is a threshold \(T_0\) beyond which every zero row splits into two zero subtotals, one for each base.
+
+Here is why the exponent \(r-1\), rather than \(r\), suffices in (1).
+
+Order the nonzero terms by decreasing bin. The leading term already has magnitude at least \(a^M\). Suppose a prefix has span \(s\) and contains \(j\) terms. Grouping by base gives
+\[
+ U a^m+V b^n,
+ \qquad
+ |U|,|V|\le rH a^{s+1},
+\]
+where \(H\) bounds the coefficients. If a subtotal is the only nonzero one, its magnitude is at least \(a^{M-s}\). Otherwise the rational logarithmic-form estimate, in the cancellation case, gives a lower bound
+\[
+ a^{M-C_1(s+1)(1+\log(M+3))}.
+\]
+In the noncancelling case the same weaker bound holds immediately.
+
+If the next term and everything below it have aggregate magnitude less than half the prefix lower bound, the proof is finished. Otherwise the next span is bounded by the present loss plus a fixed constant.
+
+For the first term the loss is zero, so the second term must have bounded span unless the proof is already finished. Each subsequent extension introduces at most one additional logarithmic factor. This proves (1).
+
+For a minimal mixed zero row the early stopping case is impossible, and all terms have span \(O((1+\log(M+3))^{r-1})\). The equation
+\[
+ U a^m=-V b^n
+\]
+then has multipliers of logarithmic height \(O((1+\log(M+3))^{r-1})\). Two independent prime-valuation rows, as in the arithmetic behind Astra0090–0091, force both \(m,n\) to be of this order. This contradicts large \(M\).
+
+Every zero row decomposes into minimal zero rows by successive deletion. Once all its terms have sufficiently high bins, none of those minimal rows can be mixed. The two pure subtotals must therefore vanish separately.
+
+4.2. A bounded-overhead dilation lemma
+
+The following finite-pattern lemma is the main additional step. It is independent of the lower bounds just established.
+
+Lemma 3.
+
+Fix a finite tuple of \(a\)- and \(b\)-powers. Suppose every specified homogeneous equality splits into two zero pure subtotals. Also specify finitely many strict homogeneous sign conditions, and require the individual residues of the powers modulo a fixed integer \(q\).
+
+Assume the tuple realizes all these conditions and its exponents are beyond the modular preperiods.
+
+There is a constant \(D\) such that for every sufficiently large real \(T\) some realizing tuple has every bin in
+\[
+ [T,T+D].
+\]
+
+Proof.
+
+For each nonzero signed row let its two subtotals at the given realization be \(A_\ell,B_\ell\). At ratio \(1\) the quantity
+\[
+ A_\ell+\lambda B_\ell
+\]
+is nonzero. There is therefore an open interval \(J\) around \(1\) on which every specified strict sign is preserved.
+
+The equalities are preserved for every positive \(\lambda\), by the separate vanishing assumption.
+
+Choose a common positive period \(P\) for all the eventual modular sequences. Shifts
+\[
+ h\in P\mathbb N,\qquad j\in P\mathbb N
+\]
+of the \(a\)- and \(b\)-exponents preserve the individual residues.
+
+It remains to choose such shifts with
+\[
+ \frac{b^j}{a^h}\in J
+\]
+and \(h\) in a bounded interval above a prescribed target.
+
+Let \(\alpha=\log_b a\), which is irrational. The condition is equivalent to
+\[
+ j-h\alpha\in \log_b J.
+\]
+Writing \(h=Pu\), \(j=Pv\) reduces the question to a return of the irrational rotation \(u\mapsto u\alpha\bmod1\) to a fixed open neighborhood of zero.
+
+Such returns have bounded gaps. For completeness, the sets
+\[
+ \{x:x+i\alpha\bmod1\in U\},\quad i\ge0,
+\]
+cover the circle for every nonempty open interval \(U\), by density of the rotation. Compactness gives a finite subcover. Its largest index bounds the return time from any starting phase.
+
+Thus one can choose \(h\) just above the required common bin displacement, with a bounded excess. The corresponding \(j\) satisfies
+\[
+ j\log_a b=h+O(1).
+\]
+The original tuple has fixed finite bin spread. After the shifts all bins lie in \([T,T+D]\), enlarging \(D\) to cover rounding and this spread. All signs, equalities and residues are preserved. ∎
+
+The important point is that \(D\) need not be uniform over arbitrary input tuples. It must only be uniform over the finitely many relevant patterns for a fixed formula.
+
+4.3. Completion of the witness bound
+
+Let \(N\) be chosen so that
+\[
+ a^N\asymp 2^L,
+\]
+with a sufficiently large fixed multiplicative adjustment to absorb the affine coefficients and constants. Thus
+\[
+ N=L\log_a2+O(1).
+\]
+
+For sufficiently large \(N\) set
+\[
+ W=C_2(1+\log(N+3))^{r-1}.
+\]
+Choose \(C_2\) large enough that for all \(t\) between \(N\) and \(N+(k+1)W\), every nonzero high sum with all surviving bins at least \(t+W\) dominates the combined low and input contributions of a row whose low bins are below \(t\).
+
+This follows from (1). More explicitly, the desired inequality is
+\[
+ M-C_0(1+\log(M+3))^{r-1}>t+C_3
+\]
+whenever \(M\ge t+W\). The left side is eventually increasing as a function of \(M\); increasing \(C_2\) proves the assertion at the lower endpoint. The finitely many small \(N\) can be absorbed into the final constant.
+
+Among the \(k+1\) bands
+\[
+ [N+iW,N+(i+1)W),\quad 0\le i\le k,
+\]
+some band is empty of witness bins. Set \(t=N+iW\). Retain all low coordinates exactly.
+
+The remaining high coordinates realize a simultaneous homogeneous pattern: their homogeneous signs for all sign rows and individual residues for all modulus tests. Every equality in that pattern splits into pure zero subtotals once \(N\) exceeds the threshold established above.
+
+There are only finitely many high subsets and patterns. For each pattern realized beyond the fixed arithmetic threshold with split equalities, choose one representative. Apply Lemma 3 to each representative and take the maximum of the finitely many resulting overhead constants.
+
+Replace the original high tuple by the corresponding realization with all bins in
+\[
+ [t+W,t+W+D].
+\]
+
+This replacement preserves the sign of every full row. If the high sum is nonzero, it dominates before and after replacement and has the same sign. If the high sum is zero, it remains zero and the low row is unchanged. All modular conditions are also unchanged.
+
+The largest resulting power bin is at most
+\[
+ N+(k+1)W+D.
+\]
+Converting back to bit lengths gives
+\[
+ L+O\bigl((1+\log(L+2))^{r-1}\bigr).
+\]
+
+Finally restore unrestricted existential variables. In a fixed Presburger elimination step, a least successful nonnegative variable is either below a fixed period or is obtained from an affine expression in the retained variables by division by a fixed integer and addition of a bounded offset. Consequently it is bounded by a fixed multiple of one plus the largest retained numerical value. Iterating through the fixed number of elimination steps adds only \(O(1)\) bits.
+
+This proves Theorem 2's upper bound. ∎
+
+5. Sharpness already for two power slots
+
+Consider the fixed positive existential query
+\[
+ \psi(x)\equiv
+ \exists y,z\,
+ (y\in a^{\mathbb N}\land z\in b^{\mathbb N}\land y=x+z).
+\]
+
+I claim that infinitely many positive inputs require \(L+\Omega(\log L)\) bits in the coordinate \(y\), where \(L\) is the input bit length.
+
+Choose infinitely many positive integers \(m,n\) satisfying
+\[
+ 0<m\log_b a-n<1/m.
+\]
+These exist by the one-sided convergents of the continued fraction of the irrational number \(\log_b a\).
+
+Set
+\[
+ x=a^m-b^n>0.
+\]
+Then
+\[
+ x=a^m(1-b^{-(m\log_b a-n)})
+   \le \frac{(\log b)a^m}{m}.                \tag{2}
+\]
+
+We must rule out a substantially smaller alternative representation; the existence of a large witness alone would prove nothing.
+
+Suppose
+\[
+ a^u-b^v=a^m-b^n,\qquad u<m.
+\]
+Then \(v<n\), and
+\[
+ a^u(a^{m-u}-1)=b^v(b^{n-v}-1).             \tag{3}
+\]
+
+For a fixed prime \(\ell\) and integer \(c\ge2\), one has
+\[
+ v_\ell(c^d-1)=O(1+\log d)
+\]
+whenever the left side is defined for \(d>0\). If \(\ell\mid c\), the valuation is zero. Otherwise reduce to multiples of the multiplicative order modulo \(\ell\) and use the elementary lifting-the-exponent estimate, with the usual separate treatment of \(\ell=2\).
+
+Choose two primes \(\ell_1,\ell_2\) whose valuation vectors on \(a,b\) are linearly independent. Multiplicative independence guarantees such a choice.
+
+Taking valuations in (3) therefore gives a nonsingular two-by-two linear system
+\[
+ u\,v_{\ell_i}(a)-v\,v_{\ell_i}(b)=O(\log(m+n)),
+ \qquad i=1,2.
+\]
+Hence
+\[
+ u,v=O(\log m),
+\]
+since \(n\asymp m\).
+
+But the two-term nonzero logarithmic-form bound gives
+\[
+ x\ge a^{m-O(\log m)}.
+\]
+This contradicts \(x\le a^u=m^{O(1)}\) for sufficiently large \(m\).
+
+Thus every representation has \(y\ge a^m\). From (2),
+\[
+ \log_2 y-\log_2 x\ge \log_2 m-O(1).
+\]
+Also the logarithmic-form lower bound gives \(L=\Theta(m)\). Therefore every successful witness has
+\[
+ \operatorname{bitlength}(y)\ge L+\log_2 L-O(1)
+\]
+along this infinite family of inputs.
+
+The upper and lower bounds have the same additive order for two-slot comparisons.
+
+This is a useful contrast with \(nB^n\): the pure-power setting supports large witnesses, but at the two-slot level their excess length is logarithmic in the input bit length, rather than arbitrarily large as in the weighted construction.
+
+6. Effectivity and the existential compiler
+
+The preceding proof separates three different contributions to the constant:
+
+1. The arithmetic separation and mixed-zero threshold.
+2. A representative for each realizable split homogeneous pattern.
+3. A bounded-gap return constant for each representative.
+
+For two independent bases, the first is effective given the appropriate logarithmic-form estimate. The third is effective by finite search: shrink the sign interval to a rationally certified neighborhood and search for a finite collection of rotation translates covering the circle. One can also implement the small-return construction using rational comparisons of integer powers.
+
+The second contribution is the one requiring attention. It is not enough to enumerate realizations, since there may be impossible patterns. However, realizability of a split homogeneous pattern above a fixed numerical threshold is itself an existential sentence in the same pure-power language. The separate zero-subtotal conditions are ordinary linear equations, not new operations.
+
+Consequently:
+
+Corollary 4.
+
+Given an existential-theory decision procedure for the two pure-power predicates and effective constants in the two-power logarithmic-form estimate, one can compute the witness-bound constant in Theorem 2 and compile existential queries uniformly into ordinary polynomial-time decision procedures with polynomial-time witness production.
+
+Proof.
+
+Decide realizability for the finite list of patterns. Enumerate a representative for each positive answer. Compute the finitely many dilation bounds. Theorem 2 then bounds all retained power exponents by \(O(L)\).
+
+Enumerate the tuples of these exponents. There are \(O((1+L)^k)\) choices for the fixed query. Test the resulting fixed Presburger conditions and recover eliminated ordinary witnesses as in the proof. All arithmetic has polynomial bit complexity. ∎
+
+This is stronger than the bare fact that existential theory is decidable. It extracts both a polynomial decision algorithm in the numerical inputs and a near-input-length witness guarantee.
+
+Importantly, this corollary is not a proof of existential decidability from scratch. Using an existential decision procedure to determine the finite pattern inventory is legitimate for the stated compiler theorem, but circular if advertised as a new proof of that decision procedure.
+
+7. Extension to any fixed finite family of pure powers
+
+There is also a qualitative multibase consequence of the supplied Evertse estimate. It avoids the more speculative determinant and density argument in the correspondence.
+
+Theorem 5.
+
+Let \(q_1,\ldots,q_s\ge2\) be fixed integers. For each fixed existential formula over the separately named pure-power predicates, including negative occurrences, true instances of maximum input bit length \(L\) admit witnesses of bit length
+\[
+ L+o(L).
+\]
+
+No effective modulus of the \(o(L)\) term is asserted.
+
+Proof.
+
+Group the bases into multiplicative dependence classes. Within each class they are positive integral powers of a common integer base: this follows by taking the primitive integer direction of their prime-valuation vectors. The original predicates can be tracked by congruences on exponents.
+
+We now have pairwise multiplicatively independent base classes.
+
+The supplied Evertse estimate, applied over \(\mathbb Q\) with the finite set of primes dividing the bases and fixed nonzero coefficients, gives the following two facts.
+
+First, for every \(\epsilon>0\), a reduced sum with largest underlying power \(Y\) satisfies
+\[
+ |\text{sum}|\ge c_\epsilon Y^{1-\epsilon}.
+\]
+Indeed, the individual signed terms are \(S\)-units, so their products of absolute values over \(S\) are one. Take \(T\) to be the archimedean place in the stated estimate.
+
+Second, a minimal vanishing sum involving distinct base classes cannot have all its powers arbitrarily large.
+
+For the second assertion write a minimal vanishing relation as
+\[
+ x_1+\cdots+x_{d-1}=-x_d.
+\]
+The left list has no nonempty vanishing subsum. Apply the supplied estimate to it with \(T=S\). The product of the absolute values of the total is one, since the total is an \(S\)-unit. It follows that
+\[
+ \prod_{v\in S}\max_{j<d}|x_j|_v
+ \le C_\epsilon Y^\epsilon .
+\]
+Including the omitted term changes this product by at most a fixed factor: at finite places use the ultrametric inequality, and at the real place use the triangle inequality.
+
+After dividing every coordinate by a chosen term \(x_i\), the product is unchanged by the product formula. It therefore bounds the ordinary multiplicative height of every ratio \(x_i/x_j\).
+
+Choose \(x_i\) of maximum underlying power and \(x_j\) from a different base class. For their two fixed independent valuation rows, the logarithmic height of their ratio is at least
+\[
+ c\max(n_i,n_j)-O(1)
+\]
+for some \(c>0\), where \(n_i,n_j\) are their exponents. To see this, the inverse of the fixed nonsingular valuation matrix bounds both exponents by a constant multiple of the maximum absolute valuation of the ratio, up to the fixed coefficient contribution. Each absolute valuation is in turn bounded by a constant times the logarithmic height. Since \(n_i\gg\log Y\), this contradicts the preceding estimate for sufficiently small \(\epsilon\) and large \(Y\).
+
+Thus sufficiently high exact zeros split into zero subtotals in each base class.
+
+The dilation lemma now generalizes using simultaneous returns on a finite-dimensional torus. One need not assume rational independence of all the logarithmic ratios. Translate by the rotation vector in the compact closure of its cyclic subgroup. Returns to any relative neighborhood of zero have bounded gaps, by the same finite-subcover argument. Require exponent shifts divisible by all the necessary periods and dependence-class moduli. Strict signs remain stable by continuity near the common scale, and all split equalities remain exact.
+
+Finally, for any fixed \(\delta>0\), use \(k+1\) empty-band candidates of width \(\delta L\) in logarithmic scale. The first arithmetic fact, with sufficiently small \(\epsilon\) depending on \(\delta\), makes every surviving high sum dominate the low part across an empty band, for sufficiently large \(L\). The finite pattern dilation replaces the high tuple with a bounded-spread tuple just above that band.
+
+The resulting witness length is at most
+\[
+ (1+(k+1)\delta)L+O_\delta(1).
+\]
+Since \(\delta\) is arbitrary, the minimum possible maximum witness length is at most \(L+o(L)\). ∎
+
+This theorem does not establish a one-jump bound for arbitrary finite families. In particular, qualitative \(o(L)\) separation is not a substitute for effective good-cut recurrence. Its advantage is that it yields a stronger existential witness statement without depending on that unresolved multibase step.
+
+8. What is new relative to the supplied comparisons?
+
+The comparison needs qualification.
+
+The pinned manuscript already establishes polynomial data complexity for positive existential queries for general recurrence ranges, and arbitrary existential queries for \(nB^n\). Pure powers have existentially definable complements by the elementary consecutive-power formula above, so polynomial data complexity for the finite pure-power family is already a direct consequence of that manuscript.
+
+That is not the new assertion of Theorems 2 and 5.
+
+The additional claim is that successful power witnesses themselves can be compressed to almost the bit length of the input. The finite-table decision algorithm in the pinned paper does not provide this: its infinite table entries can be accepted without constructing any high witnesses. In general recurrence settings the distinction is indispensable.
+
+The supplied description of the SODA 2025 paper on Presburger arithmetic expanded with powers gives an existential decidability result. It may contain stronger quantitative witness bounds or machinery from which these bounds follow. I cannot determine that from the excerpts. A priority claim for the effective two-base corollary should await a direct comparison, especially with its bounds on solutions to homogeneous sign systems.
+
+Likewise, the cited Fuchs–Heintze result appears closely related to the near-linear growth estimate for reduced sums. The multibase proof above additionally uses a finite-place argument to exclude high mixed minimal zeros. The displayed Evertse estimate supports that step directly. I would not replace it by an archimedean growth theorem without separately checking this application.
+
+For the full theory of two independent powers, the supplied descriptions of Hieronymi–Schulz and Schulz do not alone establish the proposed exact first-jump classification. The lower-bound reduction must be effective for the specified language, and the uniform recurrent-reader construction remains the essential upper-bound obligation. Neither should be inferred solely from undecidability or undefinability of multiplication.
+
+9. Strategic conclusion
+
+Astra0109 should be completed without further number-theoretic refinements. The required dominance argument is short, but it must carry the origin budget and the numerical geometry of the actual input partition. Omitting either produces an inadequate theorem.
+
+After that, the highest-value formal milestone is the uniform formula-code-to-reader transformation, followed by the bounded-score halting table. Further improvements to arithmetic constants will not close that gap.
+
+The strongest independent mathematical lead is the witness-compression theorem. It yields a concrete, falsifiable improvement over the existing finite-pattern method, has a matching lower bound at two-slot width, and isolates precisely where effective existential decidability is used. It also gives a meaningful multibase result without presupposing the proposed general one-jump theorem.

@@ -44,6 +44,47 @@ import Extensions.RepetitionTraceNorm
 import Extensions.RepetitionUniversal
 import Extensions.RepetitionVectorized
 
+import Extensions.RepetitionAttainment
+import Extensions.RepetitionCountBounds
+import Extensions.RepetitionCountConditional
+import Extensions.RepetitionCountDiagonal
+import Extensions.RepetitionCountEnvironment
+import Extensions.RepetitionCountLatent
+import Extensions.RepetitionCountLaw
+import Extensions.RepetitionCountLocal
+import Extensions.RepetitionCountMultinomial
+import Extensions.RepetitionCountParity
+import Extensions.RepetitionCountPushforward
+import Extensions.RepetitionCountRestriction
+import Extensions.RepetitionCountStirling
+import Extensions.RepetitionCountTilt
+import Extensions.RepetitionCountUniform
+import Extensions.RepetitionEntropyRemainder
+import Extensions.RepetitionIidMoments
+import Extensions.RepetitionPOVM
+import Extensions.RepetitionPOVMClosure
+import Extensions.RepetitionPOVMCompare
+import Extensions.RepetitionPOVMEntropy
+import Extensions.RepetitionPOVMFaithful
+import Extensions.RepetitionPOVMOptima
+import Extensions.RepetitionPOVMPair
+import Extensions.RepetitionPOVMProducts
+import Extensions.RepetitionPOVMRestriction
+import Extensions.RepetitionPOVMState
+import Extensions.RepetitionPairDuality
+import Extensions.RepetitionPairFace
+import Extensions.RepetitionPairFamily
+import Extensions.RepetitionPairOptimizer
+import Extensions.RepetitionPositivePair
+import Extensions.RepetitionRelativeEntropy
+import Extensions.RepetitionTypeLaw
+import Extensions.RepetitionTypeRemainder
+import Extensions.RepetitionTypeSites
+import Extensions.RepetitionWernerBridge
+import Extensions.RepetitionWernerRate
+import Extensions.RepetitionWernerSharpness
+import Extensions.RepetitionWernerValues
+
 /-!
 Audit the compiled union of the existing root and the complete repetition packet.
 Every project declaration, including private and generated declarations, is

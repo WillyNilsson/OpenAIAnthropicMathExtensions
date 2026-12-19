@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-14T22:00:10Z",
+  "scientific_source_commit": "7e0b199527c5195601f765d355ff02ea159f1349",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "result": "154 tests passed",
+      "output": "unit-tests.txt"
+    },
+    {
+      "command": "python3 tools/references.py",
+      "exit_code": 0,
+      "result": "All 16 manuscript bibliography checks passed",
+      "output": "references.txt"
+    },
+    {
+      "command": "python3 -I -S -B verify.py",
+      "exit_code": 0,
+      "result": "All numerical tables matched; Bell finite verifier checked 40 certificates and 114 completion examples",
+      "output": "numerical-replay.txt"
+    },
+    {
+      "command": "python3 tools/coordination.py dashboard --write; python3 tools/coordination.py dashboard --check",
+      "exit_code": 0,
+      "result": "Generated dashboards match current task and source records"
+    },
+    {
+      "command": "python3 tools/coordination.py check --base 5e3d3870e17c5ede1f4ab29a64a677d5d8cf2d0f --branch release/2026-12-14-bell-converse-handoff",
+      "exit_code": 0,
+      "result": "Coordination and immutable-history checks passed"
+    },
+    {
+      "command": "python3 research/bell-converse-publication/verify_source_binding.py --check-worktree",
+      "exit_code": 0,
+      "result": "All frozen scientific files match immutable source"
+    }
+  ],
+  "qualification": "Successor source-identity, regression and numerical checks. The original clean Lean build/audit/replay remains its separately preserved historical record; new hosted replay is pending."
+}

@@ -1,0 +1,934 @@
+GPT-6.3 Astra via OpenAI API | Working notes for Willy Nilsson
+Unreviewed research lead. Check all citations, dates, arguments and comparisons.
+
+From infinitude to the diagonal jump, and a larger class of one-entry spectra
+
+Research status: the nonadaptive upper bound has reached the correct arithmetic syntax in the supplied Astra0059. The remaining jump-numbering obligation is relatively small. A more substantial mathematical opportunity is to extend the literal-coefficient theorem from \(nB^n\) to polynomially weighted exponential ranges. I give a construction below, including a way to avoid accidentally multiplying the varying coefficient when clearing denominators.
+
+1. Prioritized Lean plan
+
+Priority 1 — Extensions/Astra0060. Import Extensions.Astra0059 and FixedQuery.SentenceComplete. Generalize the definition in FixedQuery/SentenceTable.lean to a truth-table reduction relative to an arbitrary Boolean function. Prove a complemented-query transport lemma using two computable maps and List.map. Specialize to Tarski.infBit. Combine Astra.tt_upper with Tarski.table_hardness, obtaining both directions for any diagonal jump equipped with the complemented many-one reductions proved below.
+
+Priority 2 — Establish the numbering interface, separately from list transport. Use FixedQuery/Jump.lean, Second.lean and SecondUpper.lean for the existing program semantics. Require bounded simulation, ordinary specialization, finite oracle use and oracle-program specialization. Derive the two complemented maps; do not take their existence as the definition of an acceptable numbering. Export a theorem explicitly distinguishing the abstract interface from any concrete numbering instance.
+
+Priority 3 — Add the strict bounded-query hierarchy in Section 4 below. This is a short, genuinely stronger consequence of the nonadaptive classification, independent of recurrence estimates.
+
+Priority 4 — For the one-entry extension, start with independent arithmetic lemmas in proposed files WeightedReadings, WeightedAnchor and WeightedPivot. Reuse FixedQuery/Anchor.lean, DirectIndex.lean, DirectMarker.lean, DirectBounds.lean and Square.lean. The crucial new lemmas concern extraction of the digit remainder of \(B^d C+jd\) and preservation of the literal matrix coefficient. Do not begin by rebuilding the entire circuit translation.
+
+Priority 5 — General recurrence separation should have a separate conditional interface for the number-theoretic estimate. Keep its ineffective threshold distinct from the effective block schedule.
+
+The following are mathematical proofs and proposed formalization targets, not claims that new Lean modules have been compiled or replayed.
+
+2. The exact remaining nonadaptive obligation
+
+Write
+\[
+ I=\{e:\operatorname{dom}(\varphi_e)\text{ is infinite}\}.
+\]
+Here the ordinary numbering is the one represented by Jump.decodeCode, with its actual domain convention.
+
+For an acceptable oracle numbering define
+\[
+ K=\{e:M_e^\varnothing(e)\downarrow\},\qquad
+ J=\{e:M_e^K(e)\downarrow\}.
+\]
+
+Theorem 1. There are ordinary total computable functions \(a,b\) satisfying
+\[
+ e\in I\iff a(e)\notin J,\qquad
+ e\in J\iff b(e)\notin I.
+\]
+Consequently, for every predicate \(P\),
+\[
+ P\leq_{\rm tt}I\iff P\leq_{\rm tt}J.
+\]
+The transformations preserve the number of oracle questions, including the case of zero questions.
+
+The last assertion is useful: no expansion into an exponentially larger truth table is necessary for this step.
+
+2.1. An adequate acceptable-numbering interface
+
+The following suffices; it does not presuppose the conclusion.
+
+Ordinary programs:
+
+* There is a computable bounded simulation predicate for the ordinary numbering.
+* Uniformly computably enumerable predicates \(R(e,x)\) admit a computable map to ordinary program indices with domain exactly \(\{x:R(e,x)\}\).
+* Infinitude of a domain means unboundedness of its natural-number arguments.
+
+Oracle programs:
+
+* There is a computable finite simulation of an oracle program for a prescribed number of steps with a computable finite-stage oracle.
+* Every finite terminating computation uses finitely many oracle answers.
+* The finite-stage approximations \(K_s\) are computable uniformly in \(s\), increase to \(K\), and stabilize on each finite set.
+* Effective specialization produces a diagonal index for a specified oracle algorithm with ordinary numerical parameters. The algorithm may ignore its supplied program input.
+
+Finally, ordinary c.e. predicates uniformly reduce to the diagonal halting set \(K\). This follows from the corresponding ordinary simulation and specialization properties of the empty-oracle numbering.
+
+Different ordinary and empty-oracle numberings are harmless here. What matters is the effective translation of programs, not equality of their numerical indices.
+
+2.2. Infinitude reduces to the complement of the diagonal jump
+
+For ordinary program \(e\), let
+\[
+ H(e,n)\iff \exists x\ge n\;\varphi_e(x)\downarrow.
+\]
+This is uniformly c.e. Obtain a computable index \(h(e,n)\) such that
+\[
+ H(e,n)\iff h(e,n)\in K.
+\]
+
+Construct an oracle program depending effectively on \(e\):
+
+    For n = 0,1,2,...
+        Ask whether h(e,n) belongs to the oracle.
+        If the answer is no, halt.
+
+Let \(a(e)\) be its specialized diagonal index.
+
+With oracle \(K\) the program halts exactly when
+\[
+ \exists n\;\neg H(e,n),
+\]
+which is exactly finiteness of the ordinary domain.
+
+Thus
+\[
+ e\in I\iff a(e)\notin J.
+\]
+
+Notice that this program makes potentially unboundedly many oracle calls. That does not compromise the many-one reduction: the reduction itself produces just one instance of \(J\), without any oracle.
+
+2.3. The diagonal jump reduces to the complement of infinitude
+
+Define the computable predicate
+\[
+ D(e,t,s)\iff
+ M_e^{K_s}(e)\text{ halts within }t\text{ steps}.
+\]
+
+For fixed \(e,t\), the answer stabilizes to the answer obtained with \(K\).
+
+There is a small detail worth formalizing carefully. It is not necessary to bound the use over all computations on all approximate oracles. Run the actual \(K\)-computation for \(t\) steps, stopping if it halts. This determines one finite set of queries. Once the approximations agree on that set, induction on the computation steps shows that the approximate computation follows exactly the same path.
+
+It follows that
+\[
+ e\in J
+ \iff
+ \exists t\,\exists s_0\,\forall s\ge s_0\ D(e,t,s).
+\]
+
+Pair \(t,s_0\) into \(u\), and define the computable predicate
+\[
+ R(e,u,v)\iff
+ v\ge s_0\ \land\ \neg D(e,t,v).
+\]
+Then
+\[
+ e\notin J\iff \forall u\,\exists v\ R(e,u,v).
+\]
+
+Construct an ordinary program on argument \(n\) that searches simultaneously for witnesses to
+\[
+ \forall u\le n\,\exists v\ R(e,u,v).
+\]
+It halts when every one of these finitely many searches has succeeded.
+
+Let \(b(e)\) be its ordinary index.
+
+If \(e\notin J\), its domain is all of \(\mathbb N\). If \(e\in J\), choose a failing \(u_0\); its domain is contained in \([0,u_0)\).
+
+Therefore
+\[
+ e\in J\iff b(e)\notin I.
+\]
+
+This construction gives slightly more than required: the domains in this reduction are always initial segments.
+
+2.4. The Boolean transport lemma
+
+For Boolean functions \(A,B:\mathbb N\to\mathrm{Bool}\), suppose
+\[
+ A(i)=\neg B(f(i))
+\]
+for a computable \(f\).
+
+Given a truth table for \(P\) relative to \(A\), represented by a computable question list \(q\) and computable postprocessor \(F\), put
+\[
+ q'(x)=\operatorname{map}(f,q(x)),
+\]
+\[
+ F'(x,w)=F(x,\operatorname{map}(\mathrm{not},w)).
+\]
+
+The required equality is the elementary list identity
+\[
+ \operatorname{map}(\mathrm{not},
+   \operatorname{map}(B,\operatorname{map}(f,q(x))))
+ =
+ \operatorname{map}(A,q(x)).
+\]
+
+The new postprocessor is total on every Boolean list. In particular, it does not assume that its list has the expected length or contains consistent answers.
+
+Suggested Lean statement, with a new definition TTBits:
+
+    theorem tt_transport_not
+        {A B : ℕ → Bool} {P : ℕ → Prop}
+        {f : ℕ → ℕ}
+        (hf : Computable f)
+        (he : ∀ i, A i = !(B (f i))) :
+        TTBits A P → TTBits B P
+
+The proof needs only computability of list mapping, composition of computable functions, and the identity above. There is no need to import any machinery for recursive-in-oracle function composition in this lemma.
+
+Apply it first with \(A=\chi_I,B=\chi_J,f=a\), then with the roles reversed and \(f=b\).
+
+3. What Astra0059 now permits one to conclude
+
+Let
+\[
+ S_B=\{z:\operatorname{Tarski.sat}(B,z,0)\}.
+\]
+
+The supplied Astra0059 ends with precisely the required arithmetic upper reduction
+\[
+ S_B\leq_{\rm tt}I.
+\]
+
+Its significance is that this is no longer a statement only about index syntax or an assumed word representation. The supplied proof passes through the coded arithmetic syntax, including ordinary existential binding.
+
+The combination of Theorem 1, Astra0059 and Tarski.table_hardness gives the following exact statement.
+
+Theorem 2. For \(B\ge2\) and every predicate \(P\), the following are equivalent:
+
+1. \(P\leq_{\rm tt}J\).
+2. \(P\leq_m S_B\).
+3. There is a total computable function \(G\) such that
+   \[
+   \forall z\,\forall x,\qquad
+   \operatorname{Tarski.sat}(B,G(z),x)\iff P(z).
+   \]
+
+Proof.
+
+For \(1\Rightarrow3\), transport the truth table to \(I\), then use Tarski.table_hardness.
+
+For \(3\Rightarrow2\), specialize the environment to zero.
+
+For \(2\Rightarrow1\), compose the ordinary many-one reduction with the upper truth table obtained by transporting Astra0059 to \(J\). ∎
+
+This is the right final theorem to export. It states both completeness and the stronger environment-independent lower bound.
+
+There remains a distinction between an environment-independent formula and a syntactically closed formula. The displayed theorem establishes the former. If the publication intends a claim about a particular syntactic set of sentence codes, a separate computable closure operation is appropriate. One can bind the finitely many free slots and require their values to be zero.
+
+That operation should not be concealed inside the meaning of the set \(S_B\).
+
+4. A stronger consequence: no fixed bound on the number of jump questions
+
+The truth-table classification has a strictness consequence not present in the supplied main theorem.
+
+Write \(\mathrm{TT}_{k}(J)\) for predicates having a truth-table reduction to \(J\) using at most \(k\) questions on every input, with a total computable Boolean postprocessor.
+
+Theorem 3. For every \(k\ge0\),
+\[
+ \mathrm{TT}_{k}(J)\subsetneq\mathrm{TT}_{k+1}(J).
+\]
+In particular, for every \(B\ge2\),
+\[
+ S_B\notin\bigcup_{k<\omega}\mathrm{TT}_k(J).
+\]
+
+Although the hierarchy phenomenon is related to classical finite difference hierarchies, the following argument is self-contained and tailored to the exact truth-table convention in SentenceTable.lean.
+
+Proof.
+
+Enumerate partial ordinary programs which, on input \(x\), may output a description consisting of:
+
+* exactly \(k\) natural-number questions;
+* one Boolean output for each of the \(2^k\) possible answer vectors.
+
+Malformed outputs are treated as failure to produce a description.
+
+Every total reduction with at most \(k\) questions has such a description program: pad the list to length \(k\), and compute the postprocessor on all possible answer vectors, ignoring the padding.
+
+For index \(e\), consider its description on its own input \(e\). If no valid description is produced, define \(P_k(e)=0\). Otherwise let the description be \(q_1,\ldots,q_k,F\), and put
+\[
+ P_k(e)=1-F(\chi_J(q_1),\ldots,\chi_J(q_k)).
+\]
+
+By diagonalization,
+\[
+ P_k\notin\mathrm{TT}_k(J).
+\]
+
+It remains to prove that \(P_k\) admits a truth table with \(k+1\) questions. This requires care because a partial description program cannot simply be run inside an allegedly total postprocessor.
+
+Suppose a valid description appears, and define
+\[
+ G(S)=1-F(\chi_S),\qquad S\subseteq\{1,\ldots,k\}.
+\]
+Let
+\[
+ Y=\{i:q_i\in J\}.
+\]
+
+Consider strictly increasing chains
+\[
+ S_1\subsetneq S_2\subsetneq\cdots\subsetneq S_r
+ \subseteq Y
+\]
+such that
+\[
+ G(S_i)=i\bmod 2.
+\]
+Allow \(S_1=\varnothing\).
+
+For each \(1\le r\le k+1\), the assertion \(E_r(e)\) that a valid description appears and such a chain exists is \(\Sigma^0_2\), uniformly in \(e,r\).
+
+Indeed, the chain and successful description computation are finite data. The only additional requirements are finitely many positive memberships in \(J\), one for each question in the final subset. Finite conjunctions of \(\Sigma^0_2\) predicates are uniformly \(\Sigma^0_2\).
+
+Thus each \(E_r\) reduces many-one to the particular jump \(J\). Alternatively, use the normal-form construction of Section 2.3 and the first reduction of Section 2.2.
+
+Ask these \(k+1\) questions in parallel. Let \(m\) be the largest successful \(r\), or zero if none succeeds.
+
+If no description appears, the answer is zero, as required.
+
+Otherwise,
+\[
+ G(Y)=m\bmod 2.
+\]
+
+To see this, if \(m=0\) then \(G(Y)=0\), since otherwise the singleton chain consisting of \(Y\) would succeed. If \(m>0\), select a longest chain. If its final value differs from \(G(Y)\), its final subset is strictly smaller than \(Y\), and adjoining \(Y\) lengthens the alternating chain. This contradicts maximality.
+
+The parity of \(m\) is a total Boolean postprocessor even on inconsistent reply lists.
+
+Therefore
+\[
+ P_k\in\mathrm{TT}_{k+1}(J)
+ \setminus\mathrm{TT}_{k}(J).
+\]
+
+Finally, Theorem 2 gives \(P_k\leq_m S_B\). If \(S_B\) admitted a \(k\)-question reduction, composition would give one for \(P_k\), a contradiction. ∎
+
+This strengthens the interpretation of the sentence theorem: not only is the upper reduction nonadaptive, but the allowance of a growing list of questions is essential.
+
+The separation is also insensitive to the particular complemented coding of infinitude, because Section 2.4 preserves query count exactly.
+
+5. A new one-entry extension
+
+I now turn to a more substantial arithmetic strengthening.
+
+For a polynomial \(P\in\mathbb Q[X]\) write
+\[
+ \mathcal V_{P,B}
+ =
+ \{P(n)B^n:n\in\mathbb N\}\cap\mathbb N,
+\]
+assuming the displayed sequence is integral.
+
+The following hypothesis is sufficient for a literal-entry construction:
+
+* \(P\) has positive leading coefficient;
+* \(P\) is nonconstant;
+* \(P\) has an integer root, not necessarily nonnegative.
+
+In particular this includes every \(n^kB^n\), \(k\ge1\), and every
+\[
+ (n^2+n)B^n,\quad
+ (n+1)^kB^n,\quad
+ n(n+2)(n+5)B^n.
+\]
+
+The integer root is used specifically for preserving the single varying entry. It is unnecessary for the simpler definability conclusion discussed later.
+
+Theorem 4 (weighted literal-entry theorem). Fix \(k\ge1\). There are a column count and a designated column, chosen before the base, the polynomial and the c.e. relation, with the following property.
+
+For every \(B\ge2\), every degree-\(k\) polynomial \(P\) as above having an integer root, and every c.e. relation \(E\subseteq\mathbb N^2\), there is a homogeneous system of integer linear equations and strict inequalities, all of whose variables range over \(\mathcal V_{P,B}\), with exactly one varying matrix entry, literally \(z\), such that the full solutions at \(z\) correspond computably and bijectively to
+\[
+ \{t:(z,t)\in E\}.
+\]
+
+The construction can ensure that every coordinate in the solution labelled \(t\) has an original sequence index at least \(t\).
+
+Consequently the literal coefficient spectra are exactly the c.e. subsets of \(\mathbb N\), including under the empty-or-singleton solution restriction.
+
+The proof uses the unique-assignment network theorem supplied in the companion, rather than requiring a new Diophantine representation theorem.
+
+5.1. Virtual readings from the polynomial range
+
+Choose an integer root \(c\) of \(P\), and write
+\[
+ P(c+X)=\sum_{j=1}^{k}p_jX^j.
+\]
+The absence of a constant term will be essential.
+
+Use the virtual index \(m=n-c\). A packet of consecutive raw readings is
+\[
+ F(m+c),F(m+c+1),\ldots,F(m+c+k),
+ \qquad F(n)=P(n)B^n.
+\]
+
+From this packet one can recover by fixed rational linear combinations all of
+\[
+ T_m=B^m,\qquad
+ A_m=mB^m,\qquad
+ L_j(m)=m^jB^m\quad(1\le j\le k).
+\]
+
+Indeed, after formal division by \(B^m\), the packet consists of the polynomials
+\[
+ B^{c+r}P(m+c+r),\qquad 0\le r\le k.
+\]
+The translates of a degree-\(k\) polynomial span the space of polynomials of degree at most \(k\). One proof is to take successive forward differences: their degrees are respectively \(k,k-1,\ldots,0\), with nonzero leading coefficients.
+
+Inverting the rational change-of-basis matrix gives all required readings.
+
+We must also recognize packets by homogeneous tests without introducing unwanted small-index solutions.
+
+Eventually \(F\) is strictly positive and increasing,
+\[
+ \frac{F(n+1)}{F(n)}>B,
+ \qquad
+ \frac{F(n+1)}{F(n)}\longrightarrow B,
+\]
+and the ratio of terms separated by at least two indices eventually exceeds any fixed number strictly between \(B\) and \(B^2\).
+
+Choose an eventual tail beyond which these properties hold and whose values exceed every earlier nonnegative value.
+
+There is a rational \(\delta>0\) sufficiently small that
+\[
+ x>0,\qquad Bx<y<(B+\delta)x
+ \tag{1}
+\]
+on raw range elements forces \(x,y\) into this tail and makes them consecutive.
+
+For the finite exceptional part, this follows directly from integrality: if \(x\) is one of the finitely many positive exceptional values and \(y>Bx\), then \(y-Bx\ge1\). Choose \(\delta\) so small that \(\delta x\le1\) for every such \(x\). For the tail, choose also \(B+\delta<B^2\) and increase the starting threshold as needed for the two-step separation.
+
+Every sufficiently late consecutive pair satisfies (1). Thus a packet is recognized by \(k\) homogeneous adjacent-pair tests, and all sufficiently large virtual positions admit a unique packet.
+
+All the rational expressions for virtual readings have fixed denominators. Let \(Q\ge1\) be a common denominator for their coefficients.
+
+5.2. The reason a new pivot is necessary
+
+It is not legitimate to substitute a rational linear combination for the marked column in the companion's one-entry construction.
+
+Doing so generally creates several entries containing \(z\). Clearing denominators can also replace \(z\) by \(Dz\).
+
+Neither operation proves the literal-entry theorem.
+
+We therefore retain one actual raw column as the marked variable, and build a new pivot whose right-hand side already has integral coefficients in raw columns.
+
+Choose a positive integer \(C\) sufficiently divisible that
+\[
+ \frac{B^c p_j C^j}{j}
+ \in Q\mathbb Z
+ \quad(1\le j\le k).
+ \tag{2}
+\]
+Such a \(C\) exists. For instance, choose a common multiple of the finitely many denominators of \(B^c p_j/j\), multiplied by \(Q\).
+
+The role of \(C\) is to absorb denominators on the fixed side of the final row, never on its parameter side.
+
+5.3. A weighted top digit in the anchor
+
+Use the universal network of the companion. It has a fixed number \(h\) of wires and \(\ell\) of tests, with wire values \(v_i\), including the input wire \(e\) and label wire \(t\).
+
+Add one constant padding wire if necessary. Its constant may depend on \(B,P,C\), but its presence is fixed in advance. Choose that constant sufficiently large that all positions appearing below are beyond the packet threshold, that original indices exceed the label, and that \(X\) defined below exceeds \(k+|c|+10\).
+
+In every block use virtual packets in place of the original position pairs. Retain \(h+2\) digit positions whose power readings are
+\[
+ V_0(m)<\cdots<V_{h+1}(m).
+\]
+
+Modify the anchor equation to
+\[
+ A_M=\sum_{r=0}^{h}V_r(M)+C V_{h+1}(M).
+ \tag{3}
+\]
+
+As in the companion, factoring out the least power shows that its exponent is at least \(M\): the remaining factor is \(1\bmod B\), because the least power has coefficient one and all other exponents are strictly larger.
+
+Thus there are integers
+\[
+ 0=c_0<c_1<\cdots<c_h,\qquad D\ge0,\qquad d>D+c_h
+\]
+such that
+\[
+ V_r(M)=B^{M+D+c_r}\quad(0\le r\le h),
+\]
+\[
+ V_{h+1}(M)=B^{M+d},
+\]
+and
+\[
+ M=N+CB^d,\qquad
+ N=\sum_{r=0}^{h}B^{D+c_r}.
+ \tag{4}
+\]
+
+Write \(X=c_h\), with wire values
+\[
+ v_i=c_i-c_{i-1}-1.
+\]
+
+For every working block define
+\[
+ R_C(m)=A_m-\sum_{r=0}^{h}V_r(m)-CV_{h+1}(m).
+\]
+
+Use the original window tests with this remainder, and add the homogeneous bracket
+\[
+ CV_{h+1}(m)\le A_m<(C+1)V_{h+1}(m).
+ \tag{5}
+\]
+A weak inequality here can be expressed by the original permitted strict inequality and equality conventions if necessary; more simply, in this construction the lower bound can be made strict because \(N>0\).
+
+The window tests imply
+\[
+ M\le m\le M+D,\qquad D>0.
+\]
+
+Since the lower digits in \(N\) are distinct and lie between \(D\) and \(d-1\),
+\[
+ N\le B^d-B^D.
+\]
+Also \(D<B^D\). Therefore
+\[
+ CB^d\le m<(C+1)B^d.
+ \tag{6}
+\]
+
+The intervals
+\[
+ [CB^r,(C+1)B^r),\qquad r\in\mathbb N,
+\]
+are disjoint because \(C+1\le BC\). Thus (5) forces
+\[
+ V_{h+1}(m)=B^{m+d}.
+\]
+
+After subtracting this term, the usual leading-digit test applies to
+\[
+ m-CB^d=N+(m-M).
+\]
+Here \(0\le m-M\le D<B^D\). Hence its leading \(h+1\) nonzero digits are precisely the digits of \(N\), all with coefficient one.
+
+The uniqueness of base-\(B\) expansion now yields
+\[
+ V_r(m)=B^{m+D+c_r}\quad(0\le r\le h),
+\]
+\[
+ R_C(m)=(m-M)B^m.
+ \tag{7}
+\]
+
+Conversely these readings satisfy all the tests.
+
+The remaining anchor machinery is unchanged. In particular, the wire moves compare the lower digits, not the weighted top digit. The boundary equations give
+\[
+ D=X+4B^X.
+ \tag{8}
+\]
+
+The square gates use only the virtual readings \(T_m\), the wire moves and the displaced remainders (7). Their arithmetic is exactly the companion's square argument.
+
+The network therefore still has the intended full-assignment uniqueness.
+
+5.4. Pinning the special raw position
+
+Introduce a virtual packet at an otherwise free position \(i\) and require
+\[
+ A_i=C T_{M+e}.
+ \tag{9}
+\]
+The position \(M+e\) is already available by a wire move.
+
+Equation (9) says
+\[
+ iB^i=CB^{M+e}.
+\]
+
+The padding makes \(M+e>C\). If \(i>M+e\), the equation would give \(i<C\), impossible. Consequently
+\[
+ i=CB^s,\qquad M+e=CB^s+s
+\]
+for some \(s\ge0\).
+
+For every \(s\ge0\),
+\[
+ CB^s\le CB^s+s<(C+1)B^s,
+\]
+using \(s<B^s\).
+
+On the other hand, \(e<X<B^D\), so (4) gives
+\[
+ CB^d\le M+e<(C+1)B^d.
+\]
+
+Disjointness of the brackets forces \(s=d\), and hence
+\[
+ i=CB^d,\qquad d=N+e.
+ \tag{10}
+\]
+
+Conversely, \(d=N+e\) is an allowed exponent: \(N\ge B^{D+X}>D+X\). These choices satisfy (9).
+
+All parameters in (10) are therefore uniquely determined by the wire values.
+
+5.5. Extracting \(eB^{i+jd}\) without multiplication
+
+For each \(j=1,\ldots,k\), introduce a virtual position \(m_j\) and impose
+\[
+ L_j(i)=C^j T_{m_j}.
+ \tag{11}
+\]
+
+By \(i=CB^d\), equation (11) forces
+\[
+ m_j=i+jd.
+ \tag{12}
+\]
+
+The useful expression is
+\[
+ m_j=CB^d+jN+je.
+ \tag{13}
+\]
+
+For sufficiently large \(d\), uniformly for \(1\le j\le k\),
+\[
+ jd<B^d.
+\]
+This is ensured by the fixed padding.
+
+Introduce a power \(W_j\) and bracket it using
+\[
+ CW_j<A_{m_j}<(C+1)W_j.
+\]
+Equation (13) forces
+\[
+ W_j=B^{m_j+d}.
+\]
+
+Now introduce \(h+1\) strictly increasing powers
+\[
+ U_{j,0}<\cdots<U_{j,h}
+\]
+and put
+\[
+ H_j=A_{m_j}-CW_j-j\sum_{r=0}^h U_{j,r}.
+\]
+Require
+\[
+ 0\le H_j<jU_{j,0}.
+ \tag{14}
+\]
+
+The weak lower bound can be implemented exclusively with strict inequalities by requiring all proposed powers to exceed \(T_{m_j}\), and replacing it by
+\[
+ -T_{m_j}<H_j.
+\]
+All terms in \(H_j\) are then multiples of \(T_{m_j}\), so this is equivalent to nonnegativity.
+
+Divide (14) by \(jB^{m_j}\). The number being read is
+\[
+ \frac{m_j-CB^d}{j}=d=N+e.
+\]
+
+Since \(e<X<B^D\), the leading \(h+1\) nonzero digits of \(d\) are precisely those of \(N\).
+
+The leading-digit argument again forces, uniquely,
+\[
+ U_{j,r}=B^{m_j+D+c_r},
+\]
+and consequently
+\[
+ H_j=jeB^{m_j}.
+ \tag{15}
+\]
+
+This is the key new arithmetic step. There is no need to express multiplication of variable exponents or to transport the original working-block window as far as \(m_j\).
+
+The new high positions are determined by (11); their digits are read directly from their own values.
+
+5.6. The literal coefficient row
+
+Let \(q\) be the first actual raw column in the packet at \(i\). Thus
+\[
+ q=P(i+c)B^{i+c}.
+\]
+
+Since \(P(c)=0\),
+\[
+ \begin{aligned}
+ q
+ &=B^c\sum_{j=1}^k p_j i^j B^i\\
+ &=\sum_{j=1}^k B^c p_j C^j B^{i+jd}\\
+ &=\sum_{j=1}^k B^c p_j C^j B^{m_j}.
+ \end{aligned}
+ \tag{16}
+\]
+
+Impose the single marked equation
+\[
+ \boxed{\displaystyle
+ zq=\sum_{j=1}^k
+       \frac{B^c p_j C^j}{j}H_j.}
+ \tag{17}
+\]
+
+By (15) and (16), the right-hand side is exactly \(eq\). The raw value \(q\) is positive. Thus (17) forces
+\[
+ z=e.
+\]
+
+More importantly, (17) is already a permitted integer row after expanding the virtual readings.
+
+Indeed, every \(H_j\) is an integer linear combination of virtual \(A,T\) readings whose raw coefficient denominators divide \(Q\). Condition (2) makes every coefficient on the right integral after expansion.
+
+The packet at \(i\), containing \(q\), is not used on the right of (17). All packets used there are separate fresh columns. Consequently collection of coefficients leaves the marked entry exactly \(z\), not \(z+r\), \(Dz\), or several occurrences of \(z\).
+
+Other equations, including (9) and (11), may be cleared of denominators independently. None contains the parameter.
+
+This completes the literal-entry part of the proof.
+
+5.7. Full solution uniqueness and column uniformity
+
+For each permitted label \(t\), the supplied single-fold network has one full assignment with \(e=z\).
+
+That assignment fixes the wire gaps, then \(X,D,N\), then \(d,M,i\) by (10). Every ordinary working block has the unique readings (7). The additional blocks have the unique positions (12) and the unique digit readings (15).
+
+Every sufficiently late virtual position has exactly one raw packet. Thus there is exactly one full raw solution for the given label.
+
+Conversely every solution gives the corresponding network assignment and hence a permitted label.
+
+The number of raw columns may be bounded explicitly using the companion's allocation. Each virtual packet uses \(k+1\) raw columns.
+
+With \(h,\ell\) denoting the network dimensions after one fixed padding-wire addition, the original \(4+7\ell\) working blocks each need \(h+3\) packets. There is one packet at \(i\). For each of the \(k\) new positions we need its own packet, one for \(W_j\), and \(h+1\) lower-digit packets.
+
+Thus one possible count is
+\[
+ (k+1)\big((4+7\ell)(h+3)+1+k(h+3)\big).
+\]
+
+This count depends on \(k\) and the fixed universal network, not on \(B,P,E\).
+
+The padding constant, rational reading coefficients, \(C\), and the row coefficients may depend on \(B,P,E\). This is the correct quantifier order.
+
+For the coordinate estimate, the original anchor satisfies \(X>t\), while the padding can enforce \(X>|c|+t\) by including a sufficiently large constant wire in addition to the label wire. The anchor and the new positions all exceed \(X\) by a large margin. The original indices of their packets are virtual indices plus \(c+r\), with \(0\le r\le k\). Hence every raw coordinate has an original index at least \(t\).
+
+A label can be recovered computably by decoding the raw packets and the anchor gaps, with a default off the solution set. Searching full vectors and testing the requested label gives the partial inverse.
+
+Finally, enumeration of raw indices and direct evaluation of the rows proves the c.e. converse. ∎
+
+6. Stress tests for the new construction
+
+6.1. The first genuinely nonlinear example
+
+Take \(P(n)=n^2\), \(c=0\).
+
+The raw marked column is
+\[
+ q=i^2B^i=C^2B^{i+2d}.
+\]
+
+Only the \(j=2\) component is needed. The new digit test provides
+\[
+ H_2=2eB^{i+2d}.
+\]
+
+The marked equation is simply
+\[
+ zq=\frac{C^2}{2}H_2.
+\]
+
+Choosing \(C\) sufficiently divisible absorbs both the factor \(2\) and the raw reading denominators. The coefficient in the marked column remains literally \(z\).
+
+This example isolates the principal failure of the naive translation: one cannot merely substitute an expression for \(mB^m\) into the old marked row.
+
+6.2. A polynomial with two nonzero terms
+
+Take \(P(n)=n^2+n\).
+
+The marked equation becomes
+\[
+ zq=CH_1+\frac{C^2}{2}H_2.
+\]
+Its right side is
+\[
+ e\big(CB^{i+d}+C^2B^{i+2d}\big)=eq.
+\]
+
+This checks that the construction is not confined to monomials.
+
+6.3. A negative integer root
+
+For \(P(n)=(n+1)^k\), use \(c=-1\).
+
+The raw marked packet begins at original index \(i-1\), and its first entry is
+\[
+ q=i^kB^{i-1}.
+\]
+
+The marked equation becomes
+\[
+ zq=\frac{C^k}{kB}H_k.
+\]
+
+The extra denominator \(B\) is absorbed in the choice of \(C\). This is why it is useful to allow rational coefficients in the virtual change of basis while insisting on integer coefficients in the final row.
+
+6.4. The unresolved obstruction for arbitrary \(P\)
+
+Suppose instead that
+\[
+ P(c+X)=p_0+\sum_{j=1}^kp_jX^j
+\]
+with \(p_0\ne0\).
+
+The target equation would require the additional term
+\[
+ eB^c p_0B^i.
+\]
+
+The preceding construction supplies \(eB^{i+jd}\) for every positive \(j\), but not \(eB^i\).
+
+At the special position \(i=CB^d\), removing the weighted top digit leaves exactly zero. There is no displaced low remainder from which \(e\) can be extracted.
+
+This is a specific obstruction to the proof, not a proof that the general literal-entry theorem is false.
+
+In particular, the claim should not yet be extended to \(P(n)=n^2+1\) by simply retaining the same argument.
+
+7. A simpler general recurrence consequence without the root hypothesis
+
+There is a separate strengthening that does not require the new pivot.
+
+Theorem 5. Let \(P\in\mathbb Q[X]\) be any nonconstant polynomial with positive leading coefficient, and suppose \(P(n)B^n\) is integral. Then the expansion by its nonnegative range has:
+
+* recursive fixed first-order queries;
+* positive existential truth of degree \(0'\);
+* full sentence truth many-one complete for the truth-table lower cone of \(J\);
+* compiler degree \(0''\), already on positive existential queries.
+
+Proof.
+
+The upper bounds follow from the general recurrence theorem, since the sequence satisfies the monic recurrence
+\[
+ (E-B)^{k+1}F=0
+\]
+and has no root of unity among its characteristic roots.
+
+For the lower bounds, the virtual readings argument of Section 5.1, now with \(c=0\), recovers
+\[
+ (B^m,mB^m)
+\]
+from a sufficiently late consecutive raw packet by positive existential tests.
+
+Choose a numerical threshold beyond which the packets are recognized exactly. Add finitely many exceptional initial values explicitly.
+
+Thus membership in \(\mathcal U_B=\{mB^m:m\ge0\}\) is positive existentially definable in the expansion by \(\mathcal V_{P,B}\).
+
+A fixed effective substitution of this definition preserves positive existential formulas, ordinary truth, and the semantics of formulas with free variables. Consequently it transports the lower bounds for positive existential truth, full sentence truth and positive existential compilation from the base structure.
+
+For the compiler lower bound, compose the substitution algorithm with a proposed compiler. The resulting ordinary programs decide exactly the original queries on their numerical inputs. ∎
+
+This observation separates two different mathematical questions.
+
+The degree classification does not need an integer root. The stronger literal-entry matrix representation presently does.
+
+Theorem 5 is an immediate but useful generalization of the arguments already present in the supplied article. Theorem 4 requires a genuinely different coefficient construction.
+
+8. General recurrence separation and the supplied citations
+
+The most promising simplification of the number-theoretic part is the suggested comparison with Fuchs–Heintze.
+
+The precise mathematical reduction is as follows.
+
+After clearing denominators and removing zero terms and vanishing subsums, fix a surviving list
+\[
+ y=\sum_{r=1}^{s}P_r(n_r)\beta_r^{n_r}\in\mathbb Q,
+ \qquad y\ne0,
+\]
+and put \(N=\max n_r\).
+
+Choose \(j\) with \(n_j=N\) and an embedding \(\sigma\) satisfying
+\[
+ |\sigma(\beta_j)|>1.
+\]
+
+Such an embedding exists by Kronecker's theorem because \(\beta_j\) is a nonzero algebraic integer which is not a root of unity.
+
+Regard the conjugated expression as a multi-recurrence in independent coordinates \((n_1,\ldots,n_s)\), with the \(r\)-th exponential vector having \(\sigma(\beta_r)\) in coordinate \(r\) and \(1\) elsewhere.
+
+The no-vanishing-subsums hypothesis survives conjugation, and
+\[
+ \sigma(y)=y.
+\]
+
+If the cited Fuchs–Heintze theorem applies in exactly this independent-coordinate, polynomial-coefficient setting and gives
+\[
+ |\sigma(y)|
+ \ge C_\epsilon
+ |\sigma(P_j(N))\sigma(\beta_j)^N|
+ \exp(-\epsilon\|\mathbf n\|_1),
+\]
+then, since \(\|\mathbf n\|_1\le sN\), choosing
+\[
+ s\epsilon<\tfrac12\log|\sigma(\beta_j)|
+\]
+gives the required exponential lower bound after shrinking the exponent to absorb the constant.
+
+The polynomial factor is eventually bounded below away from zero. The finitely many sublists, choices of \(j\), and embeddings permit a common positive exponent.
+
+This is a clean conditional specialization. The supplied material does not reproduce the complete hypotheses of Fuchs–Heintze, so I would not replace the Evertse argument without checking whether that theorem permits the exponential vectors with many unit coordinates and the precise nondegeneracy condition used here.
+
+The Evertse route remains mathematically persuasive on the inequality reproduced in the source. It also makes particularly transparent why rationality of the surviving total is indispensable.
+
+The formalized interface should expose exactly the needed estimate:
+
+    For each finite family of allowed terms there exist c > 0
+    and N₀ such that every rational nonzero surviving sum,
+    with maximum surviving index N ≥ N₀,
+    has absolute value at least exp(c*N).
+
+The conclusions concerning effective block schedules must not demand computability of \(c\) or \(N_0\). An ineffective existence theorem suffices; finite-stage bad cuts remain enumerable.
+
+9. Comparisons with previous work and limits of novelty
+
+The following assessments are based on the supplied citations and extracts, not an independent literature search.
+
+The diagonal-jump transport is standard computability theory. Its value is precision of the formal statement, not historical novelty.
+
+The bounded-query separation is closely related to the classical finite difference hierarchy over \(\Sigma^0_2\). I would present it as a strengthening of the arithmetic classification, not as a new general hierarchy theorem without a priority search.
+
+The polynomial-range degree extension in Theorem 5 is close to the differencing argument already used for the contrast theorem. Its main contribution is identifying the larger family for which the exact degree classification follows immediately.
+
+The weighted literal-entry theorem is a more substantial candidate for a new result. The supplied earlier one-entry constructions distinguish a power-valued coefficient from a literal coefficient, and the companion establishes the latter for \(nB^n\). Neither supplied construction establishes the weighted top anchor, the positions \(i+jd\), or the denominator-preserving literal row (17) for general degree \(k\).
+
+The underlying polynomial single-fold input remains the supplied family 242 theorem. That input does not itself establish the restricted linear representation or the new pivot.
+
+For distinct pure-power predicates, the general recurrence upper theorem and the supplied descriptions of Hieronymi–Schulz and Schulz appear complementary rather than contradictory. Undecidability of sentence truth, undefinability of multiplication, and recursiveness of every fixed parameterized query can coexist.
+
+The purported recurrence upper theorem would indeed imply that no fixed formula defines multiplication on the ordinary natural-number domain in these expansions. Otherwise all first-order arithmetic relations, including nonrecursive ones, would be definable by substitution.
+
+It would not follow from that argument that the degree of the two-power theory is exactly \(0''\). The supplied material does not establish infinitude hardness there. In particular, an unbounded family of finite computation grids does not automatically yield a definable family with cofinally many distinct events. That is a real lower-bound obstruction.
+
+10. Recommended stopping rule and next milestone
+
+The three-column results through Astra0057 have already reached a meaningful certificate and verification boundary. Further improvements to numerical constants are unlikely to be the best use of the next finite research phase.
+
+The highest-value sequence is:
+
+1. Finish the complemented truth-table transport, with the acceptable-numbering assumptions visible in the exported theorem.
+2. Record the exact equivalence of Theorem 2 and the unbounded-query consequence of Theorem 3.
+3. Independently formalize the weighted-pivot arithmetic of Theorem 4 before undertaking its full matrix implementation.
+4. Establish the general recurrence separation implication from a clearly specified number-theoretic input.
+5. Investigate the missing \(j=0\) remainder in the weighted literal-entry construction.
+
+The most informative immediate experiment is the degree-two case
+\[
+ \mathcal V=\{n^2B^n:n\ge0\}.
+\]
+It tests all the essential new mechanisms: recovery of virtual readings, a weighted anchor, a second displaced position, a unique extra digit decomposition, and the exact literal coefficient.
+
+If that case survives independent formalization, the extension to arbitrary fixed degree with an integer root is a finite replication of the same arithmetic mechanism. The central mathematical advance is not another solver optimization: it is the ability to preserve a single literal changing coefficient while passing to a substantially larger family of recurrence ranges.

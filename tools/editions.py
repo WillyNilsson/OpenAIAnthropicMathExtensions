@@ -42,8 +42,8 @@ MAX_MATERIAL_BYTES = 544_000
 MAX_REQUEST_BYTES = 600_000
 # Local, hash-pinned index of all papers; only selected claim sections enter a
 # packet. This does not enlarge the material, transport or spending limits.
-# The generated whole-project index has outgrown its former 750,000-byte cap.
-MAX_PROOF_INDEX_BYTES = 1_500_000
+# The 2,998-record whole-project index exceeds the former 1,500,000-byte cap.
+MAX_PROOF_INDEX_BYTES = 2_000_000
 # Each known request is rounded up to whole cents with a further ten-cent margin.
 BUFFER = 100_000
 MAX_HOLD = ((MAX_COST+9999)//10000)*10000 + BUFFER
