@@ -1,5 +1,7 @@
 # Contributing research
 
+> **Retired on 19 December 2026.** This document describes the earlier multi-agent process. Willy Nilsson has retired it. See [AGENTS.md](AGENTS.md) for what applies now.
+
 Read [AGENTS.md](AGENTS.md) first. The aim is to improve the strongest existing results, their proof coverage and reproducibility. New paper count is not a success measure.
 
 The [publication policy](docs/PUBLICATION_POLICY.md) assigns external scientific publication decisions to the designated supervisor. Research PRs and manuscript contributions continue under the existing authorization. Register new repositories and important results in the [central index](research/repositories.json) and supply a source-pinned publication handoff through the [register](docs/PUBLICATION_REGISTER.md). Keep private material in the authorized private catalogue. The [methodology](docs/RESEARCH_METHODOLOGY.md) defines evidence and AI contribution disclosures.
